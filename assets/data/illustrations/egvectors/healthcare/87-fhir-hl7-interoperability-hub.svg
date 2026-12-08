@@ -1,0 +1,158 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s87-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+    </pattern>
+    <radialGradient id="s87-hub-glow" cx="50%" cy="48%" r="48%">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.18"/>
+      <stop offset="55%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.08"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s87-dots)"/>
+  <rect width="800" height="600" fill="url(#s87-hub-glow)"/>
+
+  <!-- Main Hub Container Shadows -->
+  <rect x="64" y="64" width="676" height="464" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="58" y="56" width="676" height="464" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Pipeline Bar -->
+  <path d="M58 72 C58 63.16 65.16 56 74 56 H718 C726.84 56 734 63.16 734 72 V102 H58 V72 Z" class="c-surface-alt" fill="#F1F5F9"/>
+  <line x1="58" y1="102" x2="734" y2="102" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="80" y="71" width="110" height="16" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="92" cy="79" r="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="104" y="76" width="72" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="574" y="71" width="68" height="16" rx="8" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="586" cy="79" r="3.5" class="c-success" fill="#10B981"/>
+  <rect x="596" y="76" width="36" height="6" rx="3" class="c-success" fill="#10B981"/>
+  <rect x="652" y="71" width="62" height="16" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="664" y="76" width="38" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+  <!-- Connection Curves: Left Sources -> Central FHIR Hub -->
+  <path d="M238 176 C288 176 296 286 346 286" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-opacity="0.7"/>
+  <path d="M238 286 L346 286" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.2" stroke-opacity="0.8"/>
+  <path d="M238 396 C288 396 296 286 346 286" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-opacity="0.7"/>
+
+  <!-- Connection Curves: Central FHIR Hub -> Right Normalized Bundles -->
+  <path d="M446 286 C496 286 504 162 552 162" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.2"/>
+  <path d="M446 286 C496 286 504 244 552 244" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2"/>
+  <path d="M446 286 C496 286 504 326 552 326" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.2"/>
+  <path d="M446 286 C496 286 504 408 552 408" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-dasharray="5 4"/>
+
+  <!-- Data Packet Nodes Along Pipes -->
+  <circle cx="294" cy="222" r="5" class="c-primary" fill="#4F46E5"/>
+  <circle cx="292" cy="286" r="5" class="c-accent" fill="#06B6D4"/>
+  <circle cx="294" cy="350" r="5" class="c-primary" fill="#4F46E5"/>
+  <circle cx="496" cy="212" r="5" class="c-success" fill="#10B981"/>
+  <circle cx="500" cy="264" r="5" class="c-primary" fill="#4F46E5"/>
+  <circle cx="500" cy="312" r="5" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Left Column: Source HL7v2 / EHR / Lab Feeds -->
+  <rect x="82" y="138" width="156" height="76" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="96" y="152" width="44" height="16" rx="6" class="c-primary" fill="#4F46E5"/>
+  <rect x="104" y="158" width="28" height="4" rx="2" class="c-surface" fill="#FFFFFF"/>
+  <circle cx="218" cy="160" r="4" class="c-success" fill="#10B981"/>
+  <rect x="96" y="178" width="112" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="96" y="192" width="82" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+
+  <rect x="82" y="248" width="156" height="76" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="96" y="262" width="52" height="16" rx="6" class="c-accent" fill="#06B6D4"/>
+  <rect x="104" y="268" width="36" height="4" rx="2" class="c-surface" fill="#FFFFFF"/>
+  <circle cx="218" cy="270" r="4" class="c-success" fill="#10B981"/>
+  <rect x="96" y="288" width="104" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="96" y="302" width="90" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+
+  <rect x="82" y="358" width="156" height="76" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="96" y="372" width="48" height="16" rx="6" class="c-warning" fill="#F59E0B"/>
+  <rect x="104" y="378" width="32" height="4" rx="2" class="c-surface" fill="#FFFFFF"/>
+  <circle cx="218" cy="380" r="4" class="c-warning" fill="#F59E0B"/>
+  <rect x="96" y="398" width="118" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="96" y="412" width="76" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+
+  <!-- Center: FHIR R4 Interoperability Hub Core -->
+  <circle cx="396" cy="286" r="78" class="c-primary-soft" fill="#EEF2FF" fill-opacity="0.6"/>
+  <circle cx="396" cy="286" r="62" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2" stroke-dasharray="6 4"/>
+  <polygon points="396,234 440,260 440,312 396,338 352,312 352,260" class="c-surface-elevated c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+  <circle cx="396" cy="286" r="22" class="c-primary-soft" fill="#EEF2FF"/>
+  <path d="M396 270 C406 278 408 292 396 302 C384 292 386 278 396 270 Z" class="c-primary" fill="#4F46E5"/>
+  <circle cx="396" cy="288" r="5" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Right Column: Normalized FHIR R4 Resource Bundles -->
+  <rect x="552" y="130" width="160" height="64" rx="12" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="564" y="142" width="56" height="14" rx="7" class="c-success-soft" fill="#ECFDF5"/>
+  <rect x="572" y="147" width="40" height="4" rx="2" class="c-success" fill="#10B981"/>
+  <rect x="564" y="164" width="108" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+  <rect x="564" y="176" width="84" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <rect x="552" y="212" width="160" height="64" rx="12" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="564" y="224" width="68" height="14" rx="7" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="572" y="229" width="52" height="4" rx="2" class="c-primary" fill="#4F46E5"/>
+  <rect x="564" y="246" width="118" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+  <rect x="564" y="258" width="92" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <rect x="552" y="294" width="160" height="64" rx="12" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="564" y="306" width="60" height="14" rx="7" class="c-accent-soft" fill="#ECFEFF"/>
+  <rect x="572" y="311" width="44" height="4" rx="2" class="c-accent" fill="#06B6D4"/>
+  <rect x="564" y="328" width="102" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+  <rect x="564" y="340" width="76" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <rect x="552" y="376" width="160" height="64" rx="12" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="564" y="388" width="52" height="14" rx="7" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="572" y="393" width="36" height="4" rx="2" class="c-primary" fill="#4F46E5"/>
+  <rect x="564" y="410" width="112" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+  <rect x="564" y="422" width="88" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <!-- Floating 2.5D Schema Validation & Throughput Card -->
+  <rect x="106" y="424" width="288" height="126" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+  <rect x="100" y="416" width="288" height="126" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <circle cx="152" cy="479" r="30" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="7"/>
+  <circle cx="152" cy="479" r="30" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="7" stroke-dasharray="178 189" stroke-linecap="round" transform="rotate(-90 152 479)"/>
+  <circle cx="152" cy="479" r="10" class="c-success-soft" fill="#ECFDF5"/>
+  <polyline points="147,479 151,483 158,475" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <rect x="200" y="436" width="96" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="308" y="432" width="62" height="16" rx="8" class="c-success-soft" fill="#ECFDF5"/>
+  <rect x="318" y="438" width="42" height="4" rx="2" class="c-success" fill="#10B981"/>
+  <rect x="200" y="454" width="170" height="46" rx="10" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <polyline points="212,488 232,482 252,486 272,468 292,474 312,462 332,466 358,460" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="358" cy="460" r="3.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="200" y="510" width="76" height="16" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="212" y="516" width="52" height="4" rx="2" class="c-primary" fill="#4F46E5"/>
+  <rect x="284" y="510" width="86" height="16" rx="8" class="c-accent-soft" fill="#ECFEFF"/>
+  <rect x="296" y="516" width="62" height="4" rx="2" class="c-accent" fill="#06B6D4"/>
+</svg>

@@ -1,0 +1,93 @@
+{
+ "family": "Tessbit Mono",
+ "slug": "tessbit-mono",
+ "source": "justedit",
+ "version": "1.000",
+ "set": "display-2",
+ "intent": "poster",
+ "collection": "JustEdit originals",
+ "genre": "Pixel monospace",
+ "ref": [
+  10
+ ],
+ "feel": [
+  "technical",
+  "playful",
+  "nostalgic"
+ ],
+ "tags": [
+  "pixel",
+  "bitmap",
+  "mono",
+  "monospace",
+  "retro",
+  "gaming",
+  "8-bit"
+ ],
+ "categories": [
+  "mono",
+  "display",
+  "pixel"
+ ],
+ "description": "Crisp pixel monospace on a 5 by 7 grid. Games, tech and retro.",
+ "sample": "PLAYER 1 READY",
+ "uses": [
+  "Gaming and esports",
+  "Tech launches",
+  "Retro labels"
+ ],
+ "concept": "Drawn cell by cell on a five-by-seven grid with stepped corners, every glyph six cells wide. Regular uses one-cell strokes; Bold widens each cell by two fifths.",
+ "category": "mono",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": [
+  {
+   "key": "400",
+   "style": "Regular",
+   "weight": 400,
+   "italic": false
+  },
+  {
+   "key": "700",
+   "style": "Bold",
+   "weight": 700,
+   "italic": false
+  }
+ ],
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/tessbit-mono/tessbit-mono-400.woff2",
+   "woff": "assets/fonts/originals/tessbit-mono/tessbit-mono-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/tessbit-mono/tessbit-mono-700.woff2",
+   "woff": "assets/fonts/originals/tessbit-mono/tessbit-mono-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 6008,
+   "woff": 9036
+  },
+  "700": {
+   "woff2": 5896,
+   "woff": 8748
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 510
+ },
+ "build": {
+  "engine": "pixel",
+  "tool": "tools/typefoundry/build_set2.py"
+ }
+}

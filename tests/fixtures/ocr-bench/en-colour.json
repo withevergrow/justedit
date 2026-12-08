@@ -1,0 +1,1406 @@
+{
+ "id": "en-colour",
+ "lang": "en",
+ "langs": [
+  "eng"
+ ],
+ "kind": "clean",
+ "dpi": 150,
+ "width": 1241,
+ "height": 589,
+ "image": "en-colour.png",
+ "text": "Northwind Traders, 14 Harbour Street, Leeds LS1 4AB\nInvoice number 4471, issued on 12 March 2026.\nTwelve boxes of printer paper and three toner cartridges were delivered to the warehouse on Monday morning.\nThe driver asked for a signature at the loading bay, and the parcel was checked against the order before it was\nstored. Please pay the total of 1,250.00 EUR within thirty days, quoting the reference 88213 on your transfer.\nQuestions about this invoice can be sent to accounts@example.com or by phone on +44 20 7946 0958.\nOur office is closed on public holidays. Orders placed after 4 pm are packed the next working day, and a tracking\ncode is sent by text message once the van leaves. Returns are accepted for 28 days if the seal on the box is\nunbroken; damaged goods should be photographed and reported within 48 hours. Account 30-91-77, sort code\n40-11-62.",
+ "lines": [
+  {
+   "text": "Northwind Traders, 14 Harbour Street, Leeds LS1 4AB",
+   "words": [
+    {
+     "text": "Northwind",
+     "box": [
+      90,
+      96,
+      193.8,
+      111
+     ]
+    },
+    {
+     "text": "Traders,",
+     "box": [
+      199.6,
+      96,
+      281.4,
+      114
+     ]
+    },
+    {
+     "text": "14",
+     "box": [
+      287.2,
+      96,
+      310.6,
+      111
+     ]
+    },
+    {
+     "text": "Harbour",
+     "box": [
+      316.4,
+      96,
+      398.1,
+      111
+     ]
+    },
+    {
+     "text": "Street,",
+     "box": [
+      403.9,
+      96,
+      469.3,
+      114
+     ]
+    },
+    {
+     "text": "Leeds",
+     "box": [
+      475.1,
+      96,
+      535.8,
+      111
+     ]
+    },
+    {
+     "text": "LS1",
+     "box": [
+      541.6,
+      96,
+      580.1,
+      111
+     ]
+    },
+    {
+     "text": "4AB",
+     "box": [
+      586,
+      96,
+      628,
+      111
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Invoice number 4471, issued on 12 March 2026.",
+   "words": [
+    {
+     "text": "Invoice",
+     "box": [
+      90,
+      145,
+      156.5,
+      160
+     ]
+    },
+    {
+     "text": "number",
+     "box": [
+      162.4,
+      145,
+      233.6,
+      160
+     ]
+    },
+    {
+     "text": "4471,",
+     "box": [
+      239.4,
+      145,
+      292,
+      163
+     ]
+    },
+    {
+     "text": "issued",
+     "box": [
+      297.8,
+      145,
+      358.5,
+      160
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      364.3,
+      149,
+      387.7,
+      160
+     ]
+    },
+    {
+     "text": "12",
+     "box": [
+      393.5,
+      145,
+      416.9,
+      160
+     ]
+    },
+    {
+     "text": "March",
+     "box": [
+      422.7,
+      145,
+      481.1,
+      160
+     ]
+    },
+    {
+     "text": "2026.",
+     "box": [
+      486.9,
+      145,
+      539.4,
+      160
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Twelve boxes of printer paper and three toner cartridges were delivered to the warehouse on Monday morning.",
+   "words": [
+    {
+     "text": "Twelve",
+     "box": [
+      90,
+      194,
+      155.4,
+      209
+     ]
+    },
+    {
+     "text": "boxes",
+     "box": [
+      161.2,
+      194,
+      217.2,
+      209
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      223.1,
+      194,
+      240.6,
+      209
+     ]
+    },
+    {
+     "text": "printer",
+     "box": [
+      246.4,
+      194,
+      305.9,
+      213
+     ]
+    },
+    {
+     "text": "paper",
+     "box": [
+      311.8,
+      198,
+      365.5,
+      213
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      371.3,
+      194,
+      406.4,
+      209
+     ]
+    },
+    {
+     "text": "three",
+     "box": [
+      412.2,
+      194,
+      460.1,
+      209
+     ]
+    },
+    {
+     "text": "toner",
+     "box": [
+      465.9,
+      194,
+      513.8,
+      209
+     ]
+    },
+    {
+     "text": "cartridges",
+     "box": [
+      519.6,
+      194,
+      611.8,
+      213
+     ]
+    },
+    {
+     "text": "were",
+     "box": [
+      617.6,
+      198,
+      663.1,
+      209
+     ]
+    },
+    {
+     "text": "delivered",
+     "box": [
+      669,
+      194,
+      754.2,
+      209
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      760,
+      194,
+      777.5,
+      209
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      783.4,
+      194,
+      812.6,
+      209
+     ]
+    },
+    {
+     "text": "warehouse",
+     "box": [
+      818.4,
+      194,
+      921.1,
+      209
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      927,
+      198,
+      950.3,
+      209
+     ]
+    },
+    {
+     "text": "Monday",
+     "box": [
+      956.2,
+      194,
+      1030.9,
+      213
+     ]
+    },
+    {
+     "text": "morning.",
+     "box": [
+      1036.7,
+      194,
+      1118.4,
+      213
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The driver asked for a signature at the loading bay, and the parcel was checked against the order before it was",
+   "words": [
+    {
+     "text": "The",
+     "box": [
+      90,
+      226,
+      126.2,
+      241
+     ]
+    },
+    {
+     "text": "driver",
+     "box": [
+      132,
+      226,
+      184.5,
+      241
+     ]
+    },
+    {
+     "text": "asked",
+     "box": [
+      190.4,
+      226,
+      246.4,
+      241
+     ]
+    },
+    {
+     "text": "for",
+     "box": [
+      252.2,
+      226,
+      276.7,
+      241
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      282.6,
+      230,
+      294.3,
+      241
+     ]
+    },
+    {
+     "text": "signature",
+     "box": [
+      300.1,
+      226,
+      386.5,
+      245
+     ]
+    },
+    {
+     "text": "at",
+     "box": [
+      392.3,
+      226,
+      409.8,
+      241
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      415.7,
+      226,
+      444.9,
+      241
+     ]
+    },
+    {
+     "text": "loading",
+     "box": [
+      450.7,
+      226,
+      518.4,
+      245
+     ]
+    },
+    {
+     "text": "bay,",
+     "box": [
+      524.3,
+      226,
+      562.4,
+      245
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      568.2,
+      226,
+      603.3,
+      241
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      609.1,
+      226,
+      638.3,
+      241
+     ]
+    },
+    {
+     "text": "parcel",
+     "box": [
+      644.1,
+      226,
+      701.3,
+      245
+     ]
+    },
+    {
+     "text": "was",
+     "box": [
+      707.2,
+      230,
+      744.5,
+      241
+     ]
+    },
+    {
+     "text": "checked",
+     "box": [
+      750.3,
+      226,
+      828.5,
+      241
+     ]
+    },
+    {
+     "text": "against",
+     "box": [
+      834.4,
+      226,
+      902.1,
+      245
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      907.9,
+      226,
+      937.1,
+      241
+     ]
+    },
+    {
+     "text": "order",
+     "box": [
+      943,
+      226,
+      992,
+      241
+     ]
+    },
+    {
+     "text": "before",
+     "box": [
+      997.8,
+      226,
+      1057.4,
+      241
+     ]
+    },
+    {
+     "text": "it",
+     "box": [
+      1063.2,
+      226,
+      1073.7,
+      241
+     ]
+    },
+    {
+     "text": "was",
+     "box": [
+      1079.5,
+      230,
+      1116.9,
+      241
+     ]
+    }
+   ]
+  },
+  {
+   "text": "stored. Please pay the total of 1,250.00 EUR within thirty days, quoting the reference 88213 on your transfer.",
+   "words": [
+    {
+     "text": "stored.",
+     "box": [
+      90,
+      258,
+      154.2,
+      273
+     ]
+    },
+    {
+     "text": "Please",
+     "box": [
+      160,
+      258,
+      224.2,
+      273
+     ]
+    },
+    {
+     "text": "pay",
+     "box": [
+      230.1,
+      262,
+      263.9,
+      277
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      269.8,
+      258,
+      299,
+      273
+     ]
+    },
+    {
+     "text": "total",
+     "box": [
+      304.8,
+      258,
+      344.5,
+      273
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      350.3,
+      258,
+      367.8,
+      273
+     ]
+    },
+    {
+     "text": "1,250.00",
+     "box": [
+      373.7,
+      258,
+      455.4,
+      276
+     ]
+    },
+    {
+     "text": "EUR",
+     "box": [
+      461.3,
+      258,
+      505.6,
+      273
+     ]
+    },
+    {
+     "text": "within",
+     "box": [
+      511.4,
+      258,
+      565.1,
+      273
+     ]
+    },
+    {
+     "text": "thirty",
+     "box": [
+      570.9,
+      258,
+      616.5,
+      277
+     ]
+    },
+    {
+     "text": "days,",
+     "box": [
+      622.3,
+      258,
+      672.5,
+      277
+     ]
+    },
+    {
+     "text": "quoting",
+     "box": [
+      678.3,
+      258,
+      747.2,
+      277
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      753,
+      258,
+      782.2,
+      273
+     ]
+    },
+    {
+     "text": "reference",
+     "box": [
+      788.1,
+      258,
+      876.8,
+      273
+     ]
+    },
+    {
+     "text": "88213",
+     "box": [
+      882.6,
+      258,
+      941,
+      273
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      946.9,
+      262,
+      970.2,
+      273
+     ]
+    },
+    {
+     "text": "your",
+     "box": [
+      976.1,
+      262,
+      1016.9,
+      277
+     ]
+    },
+    {
+     "text": "transfer.",
+     "box": [
+      1022.7,
+      258,
+      1098.6,
+      273
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Questions about this invoice can be sent to accounts@example.com or by phone on +44 20 7946 0958.",
+   "words": [
+    {
+     "text": "Questions",
+     "box": [
+      90,
+      290,
+      184.6,
+      306
+     ]
+    },
+    {
+     "text": "about",
+     "box": [
+      190.4,
+      290,
+      242.9,
+      305
+     ]
+    },
+    {
+     "text": "this",
+     "box": [
+      248.8,
+      290,
+      281.5,
+      305
+     ]
+    },
+    {
+     "text": "invoice",
+     "box": [
+      287.3,
+      290,
+      352.7,
+      305
+     ]
+    },
+    {
+     "text": "can",
+     "box": [
+      358.5,
+      294,
+      392.3,
+      305
+     ]
+    },
+    {
+     "text": "be",
+     "box": [
+      398.2,
+      290,
+      421.5,
+      305
+     ]
+    },
+    {
+     "text": "sent",
+     "box": [
+      427.4,
+      290,
+      467.1,
+      305
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      472.9,
+      290,
+      490.4,
+      305
+     ]
+    },
+    {
+     "text": "accounts@example.com",
+     "box": [
+      496.2,
+      290,
+      726.5,
+      309
+     ]
+    },
+    {
+     "text": "or",
+     "box": [
+      732.3,
+      294,
+      751,
+      305
+     ]
+    },
+    {
+     "text": "by",
+     "box": [
+      756.8,
+      290,
+      779,
+      309
+     ]
+    },
+    {
+     "text": "phone",
+     "box": [
+      784.9,
+      290,
+      843.3,
+      309
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      849.1,
+      294,
+      872.4,
+      305
+     ]
+    },
+    {
+     "text": "+44",
+     "box": [
+      878.3,
+      290,
+      913.9,
+      305
+     ]
+    },
+    {
+     "text": "20",
+     "box": [
+      919.7,
+      290,
+      943.1,
+      305
+     ]
+    },
+    {
+     "text": "7946",
+     "box": [
+      948.9,
+      290,
+      995.6,
+      305
+     ]
+    },
+    {
+     "text": "0958.",
+     "box": [
+      1001.5,
+      290,
+      1054,
+      305
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Our office is closed on public holidays. Orders placed after 4 pm are packed the next working day, and a tracking",
+   "words": [
+    {
+     "text": "Our",
+     "box": [
+      90,
+      339,
+      125,
+      354
+     ]
+    },
+    {
+     "text": "office",
+     "box": [
+      130.8,
+      339,
+      180.7,
+      354
+     ]
+    },
+    {
+     "text": "is",
+     "box": [
+      186.5,
+      339,
+      201.7,
+      354
+     ]
+    },
+    {
+     "text": "closed",
+     "box": [
+      207.5,
+      339,
+      268.2,
+      354
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      274,
+      343,
+      297.4,
+      354
+     ]
+    },
+    {
+     "text": "public",
+     "box": [
+      303.2,
+      339,
+      358.1,
+      358
+     ]
+    },
+    {
+     "text": "holidays.",
+     "box": [
+      363.9,
+      339,
+      446.8,
+      358
+     ]
+    },
+    {
+     "text": "Orders",
+     "box": [
+      452.6,
+      339,
+      516.8,
+      354
+     ]
+    },
+    {
+     "text": "placed",
+     "box": [
+      522.7,
+      339,
+      584.5,
+      358
+     ]
+    },
+    {
+     "text": "after",
+     "box": [
+      590.4,
+      339,
+      632.4,
+      354
+     ]
+    },
+    {
+     "text": "4",
+     "box": [
+      638.2,
+      339,
+      649.9,
+      354
+     ]
+    },
+    {
+     "text": "pm",
+     "box": [
+      655.7,
+      343,
+      684.9,
+      358
+     ]
+    },
+    {
+     "text": "are",
+     "box": [
+      690.7,
+      343,
+      721.1,
+      354
+     ]
+    },
+    {
+     "text": "packed",
+     "box": [
+      726.9,
+      339,
+      794.6,
+      358
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      800.5,
+      339,
+      829.7,
+      354
+     ]
+    },
+    {
+     "text": "next",
+     "box": [
+      835.5,
+      339,
+      875.2,
+      354
+     ]
+    },
+    {
+     "text": "working",
+     "box": [
+      881,
+      339,
+      953.4,
+      358
+     ]
+    },
+    {
+     "text": "day,",
+     "box": [
+      959.2,
+      339,
+      997.4,
+      358
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      1003.2,
+      339,
+      1038.2,
+      354
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      1044.1,
+      343,
+      1055.8,
+      354
+     ]
+    },
+    {
+     "text": "tracking",
+     "box": [
+      1061.6,
+      339,
+      1135.1,
+      358
+     ]
+    }
+   ]
+  },
+  {
+   "text": "code is sent by text message once the van leaves. Returns are accepted for 28 days if the seal on the box is",
+   "words": [
+    {
+     "text": "code",
+     "box": [
+      90,
+      371,
+      135.5,
+      386
+     ]
+    },
+    {
+     "text": "is",
+     "box": [
+      141.4,
+      371,
+      156.5,
+      386
+     ]
+    },
+    {
+     "text": "sent",
+     "box": [
+      162.4,
+      371,
+      202.1,
+      386
+     ]
+    },
+    {
+     "text": "by",
+     "box": [
+      207.9,
+      371,
+      230.1,
+      390
+     ]
+    },
+    {
+     "text": "text",
+     "box": [
+      235.9,
+      371,
+      269.8,
+      386
+     ]
+    },
+    {
+     "text": "message",
+     "box": [
+      275.6,
+      375,
+      360.8,
+      390
+     ]
+    },
+    {
+     "text": "once",
+     "box": [
+      366.6,
+      375,
+      412.2,
+      386
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      418,
+      371,
+      447.2,
+      386
+     ]
+    },
+    {
+     "text": "van",
+     "box": [
+      453,
+      375,
+      486.9,
+      386
+     ]
+    },
+    {
+     "text": "leaves.",
+     "box": [
+      492.7,
+      371,
+      559.3,
+      386
+     ]
+    },
+    {
+     "text": "Returns",
+     "box": [
+      565.1,
+      371,
+      638.6,
+      386
+     ]
+    },
+    {
+     "text": "are",
+     "box": [
+      644.5,
+      375,
+      674.8,
+      386
+     ]
+    },
+    {
+     "text": "accepted",
+     "box": [
+      680.7,
+      371,
+      765.9,
+      390
+     ]
+    },
+    {
+     "text": "for",
+     "box": [
+      771.7,
+      371,
+      796.2,
+      386
+     ]
+    },
+    {
+     "text": "28",
+     "box": [
+      802.1,
+      371,
+      825.4,
+      386
+     ]
+    },
+    {
+     "text": "days",
+     "box": [
+      831.3,
+      371,
+      875.6,
+      390
+     ]
+    },
+    {
+     "text": "if",
+     "box": [
+      881.4,
+      371,
+      891.9,
+      386
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      897.8,
+      371,
+      927,
+      386
+     ]
+    },
+    {
+     "text": "seal",
+     "box": [
+      932.8,
+      371,
+      971.3,
+      386
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      977.2,
+      375,
+      1000.5,
+      386
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      1006.4,
+      371,
+      1035.6,
+      386
+     ]
+    },
+    {
+     "text": "box",
+     "box": [
+      1041.4,
+      371,
+      1075.2,
+      386
+     ]
+    },
+    {
+     "text": "is",
+     "box": [
+      1081.1,
+      371,
+      1096.2,
+      386
+     ]
+    }
+   ]
+  },
+  {
+   "text": "unbroken; damaged goods should be photographed and reported within 48 hours. Account 30-91-77, sort code",
+   "words": [
+    {
+     "text": "unbroken;",
+     "box": [
+      90,
+      403,
+      183.4,
+      421
+     ]
+    },
+    {
+     "text": "damaged",
+     "box": [
+      189.2,
+      403,
+      276.8,
+      422
+     ]
+    },
+    {
+     "text": "goods",
+     "box": [
+      282.6,
+      403,
+      339.9,
+      422
+     ]
+    },
+    {
+     "text": "should",
+     "box": [
+      345.7,
+      403,
+      407.6,
+      418
+     ]
+    },
+    {
+     "text": "be",
+     "box": [
+      413.4,
+      403,
+      436.8,
+      418
+     ]
+    },
+    {
+     "text": "photographed",
+     "box": [
+      442.6,
+      403,
+      572.2,
+      422
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      578.1,
+      403,
+      613.1,
+      418
+     ]
+    },
+    {
+     "text": "reported",
+     "box": [
+      618.9,
+      403,
+      697.1,
+      422
+     ]
+    },
+    {
+     "text": "within",
+     "box": [
+      703,
+      403,
+      756.7,
+      418
+     ]
+    },
+    {
+     "text": "48",
+     "box": [
+      762.5,
+      403,
+      785.9,
+      418
+     ]
+    },
+    {
+     "text": "hours.",
+     "box": [
+      791.7,
+      403,
+      850.1,
+      418
+     ]
+    },
+    {
+     "text": "Account",
+     "box": [
+      855.9,
+      403,
+      931.8,
+      418
+     ]
+    },
+    {
+     "text": "30-91-77,",
+     "box": [
+      937.6,
+      403,
+      1027.5,
+      421
+     ]
+    },
+    {
+     "text": "sort",
+     "box": [
+      1033.3,
+      403,
+      1068.3,
+      418
+     ]
+    },
+    {
+     "text": "code",
+     "box": [
+      1074.2,
+      403,
+      1119.7,
+      418
+     ]
+    }
+   ]
+  },
+  {
+   "text": "40-11-62.",
+   "words": [
+    {
+     "text": "40-11-62.",
+     "box": [
+      90,
+      435,
+      178.3,
+      450
+     ]
+    }
+   ]
+  }
+ ]
+}

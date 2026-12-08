@@ -1,0 +1,149 @@
+/* Mockup studio (le-mockup-studio.js): what is its own on top of the shared studio-dialog shell (studio-lab.css,
+   docs/STUDIO-LAB.md). Used in two places: the Design Studio's dialog (.mu.is-embed on the .sx-lab root) and the page
+   /mockup-generator/studio/ (.mu.mu-page, with its own top bar and footer). Theme tokens only, so dark mode follows.
+   Motion: presses scale to 0.98, state changes take 120 to 180 ms, nothing moves under reduced motion. */
+
+/* ---------- The picture on the stage ---------- */
+.mu-wrap { position: relative; flex: none; max-width: none; border-radius: 10px; overflow: hidden; background: var(--fill); box-shadow: 0 1px 2px rgba(20, 24, 40, .08), 0 24px 60px -24px rgba(20, 24, 40, .45); transition: opacity 180ms ease; }
+.mu[data-busy] .mu-wrap { opacity: .6; }   /* a scene still loading after 250 ms */
+.mu[data-state="loading"] .mu-wrap { width: min(72%, 720px) !important; height: auto !important; aspect-ratio: 3 / 2; }
+.mu[data-state="loading"] .mu-wrap::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--surface) 55%, transparent) 50%, transparent 70%) 0 0 / 200% 100%; animation: mu-shimmer 1.2s linear infinite; }
+@keyframes mu-shimmer { to { background-position: -200% 0; } }
+.mu-canvas { display: block; width: 100%; height: 100%; }
+.mu-hot { position: absolute; inset: 0; }
+.mu-spot { position: absolute; display: grid; place-items: center; padding: 0; border: 0; background: transparent; cursor: pointer; touch-action: none; user-select: none; -webkit-user-select: none; container-type: inline-size; transition: background-color 140ms ease; }
+.mu-spot.is-filled { cursor: grab; }
+.mu-spot.is-filled:active { cursor: grabbing; }
+.mu-spot.is-filled .mu-pill { display: none; }
+@media (hover: hover) { .mu-spot.is-multi.is-filled:hover { background: rgba(255, 255, 255, .07); } }
+.mu-spot:focus-visible { outline: none; box-shadow: none; background: color-mix(in srgb, var(--primary) 22%, transparent); }
+.mu-pill { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px 0 10px; border-radius: 999px; background: rgba(17, 17, 19, .82); color: #fff; font: 600 13px/1 var(--font); white-space: nowrap; box-shadow: 0 4px 16px rgba(0, 0, 0, .25); pointer-events: none; }
+.mu-pill svg { width: 16px; height: 16px; }
+@container (max-width: 130px) { .mu-pill > span { display: none; } }
+
+/* Zoomed in: the stage scrolls; margin: auto keeps the picture centred and every edge reachable */
+.mu .sx-lab-stage-canvas { transition: none; }
+.mu .sx-lab-stage-canvas.is-zoomed { display: flex; overflow: auto; overscroll-behavior: contain; }
+.mu .sx-lab-stage-canvas.is-zoomed .mu-wrap { margin: auto; }
+
+/* A file dragged over the studio */
+.mu-drop { position: absolute; inset: 12px; z-index: 6; display: grid; place-items: center; border: 2px dashed var(--primary); border-radius: 18px; background: color-mix(in srgb, var(--primary) 10%, var(--surface)); pointer-events: none; }
+.mu-drop[hidden] { display: none; }
+.mu-drop p { margin: 0; padding: 0 16px; text-align: center; font: 700 17px/1.3 var(--font); color: var(--primary); }
+
+/* The library button in the stage bar only shows when the library is a slide-over (761 to 900 px) */
+.mu .mu-libbtn { display: none; }
+
+/* ---------- Library ---------- */
+.mu .sx-lab-chips { flex-wrap: wrap; overflow: visible; margin: 0; padding: 0; }
+/* every settings section here has a Reset: it sits by the chevron */
+.mu .sx-lab-sec > summary::after { margin-left: 6px; }
+.mu-col-note { margin: -4px 0 10px; color: var(--muted); font: 500 12.5px/1.4 var(--font); }
+.mu .sx-lab-empty { display: grid; justify-items: center; gap: 12px; }
+.mu .sx-lab-empty p { margin: 0; }
+.mu .sx-lab-tile:active .sx-lab-tile-pic { transform: scale(.98); }
+
+/* ---------- Your design (the key section) ---------- */
+.mu-src { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.mu-src-opt { display: grid; grid-template-columns: 20px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 8px; align-items: center; min-height: 58px; padding: 9px 8px 9px 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; user-select: none; -webkit-user-select: none; transition: border-color 140ms ease, background-color 140ms ease, box-shadow 140ms ease, transform 120ms cubic-bezier(.23, 1, .32, 1); }
+.mu-src-opt svg { grid-row: 1 / 3; width: 20px; height: 20px; color: var(--muted); }
+.mu-src-opt strong { font: 650 13px/1.25 var(--font); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-src-opt small { font: 500 11.5px/1.3 var(--font); color: var(--muted); min-width: 0; overflow-wrap: break-word; }
+@media (hover: hover) { .mu-src-opt:hover:not(:disabled) { border-color: var(--border-hover, var(--border)); background: var(--surface-2); } }
+.mu-src-opt:active:not(:disabled) { transform: scale(.98); }
+.mu-src-opt[aria-pressed="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--accent) 9%, var(--surface)); box-shadow: inset 0 0 0 1px var(--accent); }
+.mu-src-opt[aria-pressed="true"] svg { color: var(--accent); }
+.mu-src-opt:disabled { cursor: default; opacity: .5; }
+.mu-src-opt:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; box-shadow: none; }
+.mu-cur { display: grid; grid-template-columns: 64px minmax(0, 1fr); gap: 12px; align-items: center; padding: 8px; border-radius: 14px; background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.mu-cur-pic { width: 64px; height: 48px; border-radius: 6px; background: conic-gradient(var(--surface-3) 25%, var(--surface-2) 0 50%, var(--surface-3) 0 75%, var(--surface-2) 0) 0 0 / 10px 10px; }
+.mu-cur-txt { display: grid; gap: 2px; min-width: 0; }
+.mu-cur-txt strong { font: 650 13px/1.3 var(--font); color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mu-cur-txt small { font: 500 12px/1.35 var(--font); color: var(--muted); font-variant-numeric: tabular-nums; }
+.mu-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.mu-row > .sx-lab-btn { flex: 1 1 0; min-width: 0; }
+.mu-color { display: inline-flex; flex: 1 1 0; align-items: center; justify-content: space-between; gap: 8px; min-height: 30px; padding: 0 4px 0 10px; border-radius: 9px; box-shadow: inset 0 0 0 1px var(--border); font: 600 12.5px var(--font); color: var(--ink); cursor: pointer; }
+.mu-color[hidden] { display: none; }
+.mu-color input { width: 34px; height: 24px; padding: 0; border: 0; border-radius: 6px; background: none; cursor: pointer; }
+/* Scene lighting, Mood, Shape */
+.mu-light { display: grid; gap: 12px; }
+.mu-swatches { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 6px; }
+.mu .mu-swatches .sx-lab-swatch { width: 100%; height: auto; aspect-ratio: 1 / 1; min-width: 24px; position: relative; }
+.mu .mu-swatches .sx-lab-swatch::after { content: ""; position: absolute; inset: -4px; }   /* a finger-sized target around a small dot */
+.mu .mu-swatches .sx-lab-swatch:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.mu-color.mu-color-wide { display: flex; min-height: 36px; }
+.mu-moods { margin-top: -2px; }
+.mu-subhead { margin: 4px 0 -4px; font: 700 11.5px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.mu .sx-lab-seg.mu-shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.mu-lookreset { display: flex; justify-content: center; padding: 10px 16px; border-bottom: 1px solid var(--line); }
+.mu-privacy { margin: 2px 0 0; color: var(--muted); font: 500 12.5px/1.45 var(--font); }
+.mu [hidden] { display: none !important; }
+.mu .mu-show-s { display: none; }
+.mu-say { min-width: 0; margin: 0 0 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* ---------- Sliders: a filled track (from the middle for two-way settings), the same in both places ---------- */
+.mu input.mu-range[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer; --t: 0%; }
+.mu input.mu-range[type="range"]:disabled { cursor: default; opacity: .5; }
+.mu input.mu-range[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--primary) 0 var(--t), var(--surface-3) var(--t) 100%); }
+.mu input.mu-range[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 0 0 1px rgba(21, 21, 21, .14), 0 2px 6px rgba(21, 21, 21, .28); transition: transform 120ms ease; }
+.mu input.mu-range[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
+.mu input.mu-range[type="range"]:focus-visible { outline: none; box-shadow: none; }
+.mu input.mu-range[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+.mu .mu-bi input.mu-range[type="range"]::-webkit-slider-runnable-track {
+  background: linear-gradient(90deg, transparent 0 min(var(--t), 50%), var(--primary) min(var(--t), 50%) max(var(--t), 50%), transparent max(var(--t), 50%)),
+    linear-gradient(var(--border), var(--border)) calc(50% - 1px) 0 / 2px 100% no-repeat, var(--surface-3);
+}
+.mu input.mu-range[type="range"]::-moz-range-track { height: 4px; border-radius: 4px; background: var(--surface-3); }
+.mu input.mu-range[type="range"]::-moz-range-progress { height: 4px; border-radius: 4px; background: var(--primary); }
+.mu input.mu-range[type="range"]::-moz-range-thumb { width: 18px; height: 18px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 0 0 1px rgba(21, 21, 21, .14), 0 2px 6px rgba(21, 21, 21, .28); }
+
+/* ---------- The page /mockup-generator/studio/: a top bar, the three panes, a footer ---------- */
+.mu-body { margin: 0; background: var(--surface-2); color: var(--ink); }
+.mu-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.mu-page { display: flex; flex-direction: column; height: 100vh; height: 100dvh; overflow: hidden; color: var(--ink); font-family: var(--font); background: var(--surface); }
+.mu-page > .sx-lab { flex: 1 1 auto; min-height: 0; position: relative; }
+.mu-top { flex: none; display: flex; align-items: center; gap: 12px; min-height: 60px; padding: 8px 12px 8px 16px; background: var(--surface); border-bottom: 1px solid var(--line); min-width: 0; }
+.mu-brand { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.mu-crumb { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 14px; white-space: nowrap; }
+.mu-crumb a { color: var(--muted); text-decoration: none; }
+@media (hover: hover) { .mu-crumb a:hover { color: var(--ink); text-decoration: underline; } }
+.mu-crumb span { color: var(--muted); }
+.mu-crumb strong { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; }
+.mu-scene-name { margin: 0 0 0 4px; padding: 4px 12px; border-radius: 999px; background: var(--fill); color: var(--muted); font: 600 13px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.mu-scene-name:empty { display: none; }
+.mu-grow { flex: 1; }
+.mu-acts { display: flex; align-items: center; gap: 8px; flex: none; }
+.mu-foot { flex: none; display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); border-top: 1px solid var(--line); background: var(--surface); }
+.mu-foot .sx-lab-foot-left { min-width: 0; flex: 1 1 auto; }
+.mu-page .sx-lab-seg > button:focus-visible, .mu-page .sx-lab-tabs > button:focus-visible, .mu-page .sx-lab-reset:focus-visible, .mu-page .sx-lab-sec > summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.mu-page .sx-lab-sec > summary:focus-visible { outline-offset: -2px; }
+
+/* The dialog: the status line takes the room the buttons leave */
+.sx-modal-card.sxml-card .sx-lab-foot-left { min-width: 0; flex: 1 1 auto; }
+
+/* ---------- Narrower screens ---------- */
+@media (max-width: 1180px) { .mu-page .mu-acts [data-mu="copy-head"] { display: none; } .mu-scene-name { display: none; } }
+@media (max-width: 900px) and (min-width: 761px) { .mu .mu-libbtn { display: inline-flex; } }
+/* up to 900 px the stage is small: no zoom toggle, so the bar holds its labelled buttons without scrolling */
+@media (max-width: 900px) { .mu .sx-lab-stagebar [data-mu="zoom-stage"], .mu .sx-lab-stagebar .sx-lab-sep:last-of-type { display: none; } }
+@media (max-width: 760px) {
+  .mu .sx-lab-tabs > button { height: 40px; }
+  /* one primary action, in the footer within thumb reach; the head keeps the title and Close */
+  .sxml-card .sx-lab-head-actions [data-mu="add-head"], .mu-acts [data-mu="download-head"] { display: none; }
+  .mu-foot [data-mu="studio"] { display: none; }
+  .mu .mu-show-s { display: inline-flex; }
+  .mu-foot, .sx-modal-card.sxml-card .sx-modal-foot { flex-wrap: nowrap; gap: 6px; }
+  .mu-foot .sx-lab-foot-left, .sx-modal-card.sxml-card .sx-lab-foot-left { gap: 6px; }
+  .mu-foot .sx-lab-btn, .sx-modal-card.sxml-card .sx-modal-foot .sx-lab-btn { padding: 0 10px; gap: 6px; }
+  .mu-top { min-height: 52px; padding: 6px 8px 6px 12px; gap: 8px; }
+  .mu-crumb a, .mu-crumb > span { display: none; }
+  .mu-acts .sx-lab-btn:not(.is-primary) { display: none; }
+  .mu-foot { padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .mu-say { display: none; }
+  .mu-foot .sx-lab-btn.is-lg, .sx-modal-card.sxml-card .sx-modal-foot .sx-lab-btn.is-lg { height: 40px; padding: 0 14px; font-size: 13px; }
+  .mu .sx-lab-stagebar .sx-lab-btn { padding: 0 10px; }
+}
+@media (prefers-reduced-motion: reduce) { .mu *, .mu { transition: none !important; animation: none !important; } }
+
+/* More settings: the whole collection as one ZIP */
+.mu-collection { display: grid; gap: 8px; justify-items: start; }

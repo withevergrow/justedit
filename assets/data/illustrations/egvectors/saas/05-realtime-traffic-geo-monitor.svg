@@ -1,0 +1,158 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <pattern id="s05-grid" width="28" height="28" patternUnits="userSpaceOnUse">
+      <path d="M 28 0 L 0 0 0 28" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <pattern id="s05-dots" width="12" height="12" patternUnits="userSpaceOnUse">
+      <circle cx="6" cy="6" r="2.2" class="c-muted" fill="#94A3B8" fill-opacity="0.32"/>
+    </pattern>
+    <radialGradient id="s05-glow-1" cx="0.5" cy="0.45" r="0.55">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.16"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s05-glow-2" cx="0.25" cy="0.3" r="0.45">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s05-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s05-grid)"/>
+  <rect width="800" height="600" fill="url(#s05-glow-1)"/>
+  <rect width="800" height="600" fill="url(#s05-glow-2)"/>
+
+  <!-- Main Geo Monitor Card -->
+  <rect x="74" y="76" width="656" height="444" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s05-blur)"/>
+  <rect x="68" y="68" width="656" height="444" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header Bar -->
+  <rect x="94" y="90" width="62" height="26" rx="13" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="109" cy="103" r="4" class="c-success" fill="#10B981"/>
+  <rect x="119" y="100" width="24" height="6" rx="3" class="c-success" fill="#10B981"/>
+  <rect x="168" y="95" width="120" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="168" y="108" width="74" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+  <rect x="486" y="90" width="44" height="26" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="498" y="100" width="20" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="536" y="90" width="44" height="26" rx="8" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="548" y="100" width="20" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+  <rect x="586" y="90" width="44" height="26" rx="8" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="598" y="100" width="20" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <line x1="68" y1="136" x2="724" y2="136" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Map Viewport Surface -->
+  <rect x="92" y="154" width="608" height="334" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Latitude / Longitude subtle guides -->
+  <line x1="92" y1="238" x2="700" y2="238" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="92" y1="322" x2="700" y2="322" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="92" y1="406" x2="700" y2="406" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="244" y1="154" x2="244" y2="488" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="396" y1="154" x2="396" y2="488" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="548" y1="154" x2="548" y2="488" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Geometric Dot-Matrix Continent Shapes -->
+  <!-- North America -->
+  <path d="M126 196C150 180 202 180 238 194C254 202 262 222 248 242C236 258 214 274 198 282C182 288 158 278 144 256C132 238 116 212 126 196Z" fill="url(#s05-dots)"/>
+  <!-- South America -->
+  <path d="M222 312C242 308 268 328 272 356C276 382 260 420 242 444C228 446 218 416 214 388C210 360 206 318 222 312Z" fill="url(#s05-dots)"/>
+  <!-- Europe -->
+  <path d="M352 186C378 176 420 180 436 198C446 212 434 234 412 242C388 248 358 244 346 226C338 212 338 192 352 186Z" fill="url(#s05-dots)"/>
+  <!-- Africa -->
+  <path d="M360 264C392 258 430 272 440 302C448 330 430 388 408 412C390 416 376 384 366 350C356 318 342 272 360 264Z" fill="url(#s05-dots)"/>
+  <!-- Asia -->
+  <path d="M460 186C514 172 606 184 640 218C662 240 652 282 618 302C584 320 518 314 480 292C452 274 442 204 460 186Z" fill="url(#s05-dots)"/>
+  <!-- Oceania -->
+  <path d="M588 354C618 348 652 364 656 392C660 416 636 436 606 432C582 428 572 362 588 354Z" fill="url(#s05-dots)"/>
+
+  <!-- Bezier Traffic Arcs -->
+  <path d="M168 232 C214 196, 266 196, 376 212" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M214 238 C286 178, 360 176, 404 214" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-dasharray="5 4" stroke-linecap="round"/>
+  <path d="M404 214 C462 178, 526 184, 584 244" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M214 238 C242 278, 250 314, 244 358" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M584 244 C612 292, 622 336, 622 388" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Edge POP Pulse Nodes -->
+  <circle cx="168" cy="232" r="14" class="c-accent" fill="#06B6D4" fill-opacity="0.18"/>
+  <circle cx="168" cy="232" r="5" class="c-accent" fill="#06B6D4"/>
+  <circle cx="214" cy="238" r="18" class="c-primary" fill="#4F46E5" fill-opacity="0.18"/>
+  <circle cx="214" cy="238" r="10" class="c-primary" fill="#4F46E5" fill-opacity="0.28"/>
+  <circle cx="214" cy="238" r="5.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.8"/>
+  <circle cx="404" cy="214" r="18" class="c-primary" fill="#4F46E5" fill-opacity="0.18"/>
+  <circle cx="404" cy="214" r="5.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.8"/>
+  <circle cx="584" cy="244" r="16" class="c-accent" fill="#06B6D4" fill-opacity="0.2"/>
+  <circle cx="584" cy="244" r="5" class="c-surface c-accent-stroke" fill="#FFFFFF" stroke="#06B6D4" stroke-width="2.5"/>
+  <circle cx="244" cy="358" r="11" class="c-accent" fill="#06B6D4" fill-opacity="0.2"/>
+  <circle cx="244" cy="358" r="4.5" class="c-accent" fill="#06B6D4"/>
+  <circle cx="622" cy="388" r="12" class="c-success" fill="#10B981" fill-opacity="0.2"/>
+  <circle cx="622" cy="388" r="4.5" class="c-success" fill="#10B981"/>
+
+  <!-- Floating Top-Right POP Health Pill -->
+  <rect x="546" y="48" width="212" height="74" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09" filter="url(#s05-blur)"/>
+  <rect x="540" y="42" width="212" height="74" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="558" y="59" width="40" height="40" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="578" cy="79" r="9" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8"/>
+  <ellipse cx="578" cy="79" rx="4.5" ry="9" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.4"/>
+  <line x1="569" y1="79" x2="587" y2="79" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.4"/>
+  <rect x="610" y="64" width="46" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+  <rect x="610" y="79" width="74" height="12" rx="4" class="c-ink" fill="#0F172A"/>
+  <circle cx="722" cy="79" r="5" class="c-success" fill="#10B981"/>
+
+  <!-- Floating Bottom-Left Regional Telemetry Card -->
+  <rect x="46" y="380" width="268" height="162" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.11" filter="url(#s05-blur)"/>
+  <rect x="40" y="372" width="268" height="162" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="62" y="392" width="76" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="62" y="408" width="84" height="16" rx="5" class="c-ink" fill="#0F172A"/>
+  <rect x="228" y="394" width="60" height="22" rx="11" class="c-accent-soft" fill="#ECFEFF"/>
+  <rect x="242" y="402" width="32" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Regional Load Bars -->
+  <rect x="62" y="447" width="22" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="92" y="446" width="194" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="92" y="446" width="142" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+
+  <rect x="62" y="472" width="22" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="92" y="471" width="194" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="92" y="471" width="112" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+
+  <rect x="62" y="497" width="22" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="92" y="496" width="194" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="92" y="496" width="76" height="8" rx="4" class="c-success" fill="#10B981"/>
+</svg>

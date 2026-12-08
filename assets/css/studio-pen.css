@@ -1,0 +1,101 @@
+/* The pen tool and Edit points (le-studio-pen.js): the overlay over the canvas, its points and handles, and the bar.
+   Prefix sxv-. Tokens only; the points themselves are white on Lapis so they read on any design, in both themes. */
+
+/* ---------- The overlay (while the pen or Edit points is on) ---------- */
+.le-scene .sxv-ov {
+  position: absolute; inset: 0; z-index: 7; touch-action: none; cursor: default;
+  -webkit-user-select: none; user-select: none; -webkit-tap-highlight-color: transparent;
+}
+.le-scene .sxv-ov[data-mode="pen"] { cursor: crosshair; }
+.le-scene .sxv-ov[data-mode="pen"].is-hot { cursor: pointer; }
+.le-scene .sxv-svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.le-scene .sxv-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* The outline: a Lapis line over a soft white one, so it shows on dark and light artwork alike. */
+.sxv-svg .sxv-halo { fill: none; stroke: #fff; stroke-width: 3.5; stroke-opacity: .7; stroke-linejoin: round; stroke-linecap: round; }
+.sxv-svg .sxv-line { fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-linejoin: round; stroke-linecap: round; }
+.sxv-svg .sxv-band { fill: none; stroke: var(--primary); stroke-width: 1.5; stroke-dasharray: 4 4; stroke-linecap: round; }
+.sxv-svg .sxv-arm { stroke: var(--primary); stroke-width: 1.25; }
+.sxv-svg .sxv-marq { fill: var(--primary); fill-opacity: .1; stroke: var(--primary); stroke-width: 1; stroke-dasharray: 3 3; }
+.sxv-svg .sxv-ghost { fill: #fff; stroke: var(--primary); stroke-width: 1.5; }
+
+/* ---------- Points and handles ----------
+   Each is a 44 px box centred on its place (24 px with a mouse); the mark is drawn in the middle. The overlay does the
+   hit testing (the nearest point wins), so the boxes take no pointer events: they are there for focus and for names. */
+.le-scene .sxv-nodes { position: absolute; inset: 0; pointer-events: none; }
+.le-scene .sxv-a, .le-scene .sxv-k {
+  position: absolute; left: 0; top: 0; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0; border: 0;
+  background: transparent; pointer-events: none; outline: none; display: block; -webkit-appearance: none; appearance: none;
+}
+.le-scene .sxv-a::after, .le-scene .sxv-k::after {
+  content: ""; position: absolute; left: 50%; top: 50%; box-sizing: border-box; transform: translate(-50%, -50%);
+  width: 12px; height: 12px; border-radius: 2px; background: #fff; border: 2px solid var(--primary);
+  box-shadow: 0 1px 3px rgba(21, 21, 21, .3);
+  transition: width 120ms ease, height 120ms ease, background-color 120ms ease;
+}
+.le-scene .sxv-a.is-smooth::after { border-radius: 50%; }
+.le-scene .sxv-a.is-sel::after { background: var(--primary); border-color: #fff; }
+.le-scene .sxv-a.is-first::after { width: 14px; height: 14px; }
+.le-scene .sxv-a.is-hot::after { width: 20px; height: 20px; background: var(--primary); border-color: #fff; }
+.le-scene .sxv-k::after { width: 10px; height: 10px; border-radius: 50%; background: var(--primary); border-color: #fff; }
+.le-scene .sxv-a:focus-visible::after, .le-scene .sxv-k:focus-visible::after { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--focus-ring); }
+@media (pointer: fine) {
+  .le-scene .sxv-a, .le-scene .sxv-k { width: 24px; height: 24px; margin: -12px 0 0 -12px; }
+  .le-scene .sxv-a::after { width: 10px; height: 10px; }
+  .le-scene .sxv-a.is-first::after { width: 12px; height: 12px; }
+  .le-scene .sxv-a.is-hot::after { width: 16px; height: 16px; }
+  .le-scene .sxv-k::after { width: 8px; height: 8px; }
+}
+/* "Close shape" beside the first point, when the next click would close it. */
+.le-scene .sxv-tip {
+  position: absolute; left: 14px; top: -34px; padding: 4px 8px; border-radius: 8px; pointer-events: none; white-space: nowrap;
+  background: var(--text); color: var(--surface); font: 600 12px/1.3 var(--font, inherit); box-shadow: var(--shadow-lg);
+}
+.le-scene .sxv-tip[hidden] { display: none; }
+
+/* ---------- The bar on the stage: labelled buttons, Done always in sight ----------
+   Top centre like the studio's own mode bar (this mode opts out of it). It wraps to a second row on a narrow phone
+   instead of running off the side. 36 px buttons, 44 px on touch; the outer radius is the button's plus the padding. */
+.sxv-bar {
+  position: absolute; z-index: 40; top: 12px; left: 12px; right: 12px; margin: 0 auto; width: fit-content; max-width: calc(100% - 24px);
+  box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px; padding: 4px;
+  border-radius: 22px; background: var(--surface-glass, var(--surface)); color: var(--text);
+  border: 1px solid var(--border); box-shadow: var(--shadow-lg);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  animation: sxv-bar-in 180ms cubic-bezier(.23, 1, .32, 1);
+  -webkit-user-select: none; user-select: none;
+}
+.sxv-bar-t { display: inline-flex; align-items: center; gap: 6px; padding: 0 6px 0 8px; font-size: 13px; font-weight: 650; white-space: nowrap; }
+.sxv-bar-t svg { width: 16px; height: 16px; flex: none; color: var(--muted); }
+.sxv-btn {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; min-height: 36px; margin: 0; padding: 0 12px;
+  border-radius: 999px; border: 1px solid transparent; background: transparent; color: var(--text);
+  font: inherit; font-size: 13px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background-color 150ms ease, color 150ms ease, opacity 150ms ease, transform 120ms ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sxv-btn:hover { background: var(--fill, var(--surface-2)); }
+  .sxv-btn.is-primary:hover { background: var(--text); opacity: .88; }
+  .sxv-btn[aria-disabled="true"]:hover { background: transparent; }
+}
+.sxv-btn:active { transform: scale(.98); }
+.sxv-btn:focus-visible { outline: 2px solid var(--focus-ring, var(--primary)); outline-offset: 2px; }
+.sxv-btn[aria-pressed="true"] { background: var(--selected-bg); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--selected-edge); }
+[data-theme="dark"] .sxv-btn[aria-pressed="true"] { color: var(--ink); }
+.sxv-btn[aria-disabled="true"] { opacity: .45; cursor: default; }
+.sxv-btn[aria-disabled="true"]:active { transform: none; }
+/* Done is ink on the bar, like the mode bar's: the one filled, coloured button of the screen stays Download. */
+.sxv-btn.is-primary { background: var(--text); color: var(--surface); }
+@keyframes sxv-bar-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (pointer: coarse), (max-width: 767px) {
+  .sxv-bar { top: 8px; left: 8px; right: 8px; max-width: calc(100% - 16px); gap: 2px; border-radius: 26px; }
+  .sxv-bar-t { display: none; }
+  .sxv-btn { min-height: 44px; min-width: 44px; padding: 0 10px; }
+}
+/* The pen's note on the quick toolbar. */
+.sx-tb-label.sxv-tb-hint { font-weight: 500; color: var(--muted); }
+@media (prefers-reduced-motion: reduce) {
+  .sxv-bar { animation: none; }
+  .sxv-btn, .le-scene .sxv-a::after, .le-scene .sxv-k::after { transition: none; }
+  .sxv-btn:active { transform: none; }
+}

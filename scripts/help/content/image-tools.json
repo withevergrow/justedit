@@ -1,0 +1,736 @@
+{
+  "area": "image-tools",
+  "title": "Small image tools",
+  "blurb": "Make a photo smaller, resize it, change its format, crop, turn, watermark, add a filter, or get a favicon, a colour, a passport photo or a form-ready signature.",
+  "icon": "wrench",
+  "hue": "convert",
+  "order": 21,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "compress-an-image",
+      "title": "Make an image smaller (compress it)",
+      "summary": "Shrink photos so they upload and send faster, compare them with the original, and download. There are also pages that aim for an exact size such as 50 KB.",
+      "time": "2 min",
+      "featured": true,
+      "keywords": ["compress image", "reduce image size", "make photo smaller", "shrink jpg", "reduce kb", "image compressor", "compress to 50kb", "compress to 100kb"],
+      "launch": { "href": "image-compressor/", "label": "Open the image compressor" },
+      "video": {
+        "name": "compress",
+        "alt": "Screen recording: two photos are added to the Image Compressor, the Smallest and then Balanced sizes are picked, the Original and Compressed slider is dragged across one photo, and both photos are downloaded.",
+        "caption": "Add photos, pick a size, drag the slider to compare, then download."
+      },
+      "steps": [
+        {
+          "title": "Open the image compressor and add photos",
+          "text": "Open the page and choose **Choose photos**, or drag photos onto the box. You can add as many as you like, and you can also paste a copied image with `Ctrl+V`. It takes JPG, PNG, WebP, GIF and BMP files.",
+          "shot": { "name": "compress-open", "alt": "The Image Compressor page with a large drop box in the middle. The Choose photos button is ringed.", "caption": "The page before any photo is added." }
+        },
+        {
+          "title": "Check the saving",
+          "text": "Each photo shows its old and new size, for example a drop from 111.7 KB to 109.5 KB. Above the photos, one line adds it all up, and the card on the right shows how much you saved so far.",
+          "shot": { "name": "compress-result", "alt": "Two compressed photos side by side. Each has an Original and Compressed slider, and the old and new file sizes underneath. The Download all button is ringed.", "caption": "The numbers on screen are for the sample photos used here. Yours will differ." }
+        },
+        {
+          "title": "Pick a size",
+          "text": "Under **Size** choose **Smallest**, **Balanced** or **Best**. **Smallest** gives the smallest files, **Best** keeps the most detail. Every photo is redone at once.",
+          "shot": { "name": "compress-smallest", "alt": "The Smallest button under Size is ringed and the files on screen are smaller than before.", "caption": "Smallest makes the smaller files." }
+        },
+        {
+          "title": "Compare, then download",
+          "text": "Drag the round handle on a photo left and right to see the **Original** next to the **Compressed** version. When you are happy, choose **Download** (for one photo) or **Download all** (for several). To save just one, use the small download arrow on that photo.",
+          "shot": { "name": "compress-result", "alt": "The Download all button is ringed above two compressed photos." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Quality, format and width",
+          "text": "The panel on the right has three finer controls. **Quality** is a slider, and the three size buttons simply set it for you. **Format** is **WebP** or **JPEG**: the page says WebP is about 30% smaller and keeps see-through areas, while JPEG opens everywhere. **Max width** scales wider photos down to that many pixels. Leave it empty to keep the original size.",
+          "shot": { "name": "compress-settings", "alt": "The settings panel with the Size buttons, the Format buttons for WebP and JPEG, and the Max width box all ringed.", "caption": "Size, Format and Max width." },
+          "note": "The page remembers these settings on this device for next time."
+        },
+        {
+          "title": "Remove or clear photos",
+          "text": "Choose the small cross on a photo to remove just that one, or **Clear** above the photos to start again. Choosing **Choose photos** again adds more to the list."
+        },
+        {
+          "title": "Pages that aim for an exact size: 10, 20, 50, 100 and 200 KB",
+          "text": [
+            "Many forms say 'photo under 50 KB'. For those, use a page that aims for the size you were given. You pick the limit, and the page works the picture down until it fits. Every photo comes out as a JPG without camera or location data.",
+            "The pages are: [10 KB](compress-image-to-10kb/), [20 KB](compress-image-to-20kb/), [50 KB](compress-image-to-50kb/), [100 KB](compress-image-to-100kb/) and [200 KB](compress-image-to-200kb/). They all work the same way. You can also switch between the limits inside any of them."
+          ],
+          "shot": { "name": "exact-result", "alt": "The Compress Image to 50 KB page with two photos marked Under 50 KB, a card showing the largest file and the message that every file fits, and the Download all button ringed.", "caption": "The 50 KB page. Each photo is marked once it fits." }
+        },
+        {
+          "title": "Choose a limit or type your own",
+          "text": "Under **Size limit** tap **10 KB**, **20 KB**, **50 KB**, **100 KB** or **200 KB**, or type any number in **Or type a limit**. The page counts 1 KB as 1,000 bytes, so the file also passes forms that count 1,024. The card above shows the largest file and whether every file fits.",
+          "shot": { "name": "exact-limits", "alt": "The Settings panel of the 50 KB page with the limit buttons, the Or type a limit box ringed, and the Pixel size buttons below.", "caption": "Size limit and pixel size." }
+        },
+        {
+          "title": "Set the pixel size",
+          "text": "Under **Pixel size**, **Keep shape** only makes the picture smaller in pixels when it has to. If a form asks for exact pixels, choose **200 × 230** or **140 × 60**, or **Custom** and type a width and a height."
+        },
+        {
+          "title": "A smaller limit means a smaller picture",
+          "text": "At a very small limit the page also reduces the pixels so the picture stays sharp, and says so on the photo. For example, at 10 KB the sample photos came out much smaller in pixels.",
+          "shot": { "name": "exact-10kb", "alt": "The 10 KB button is ringed. Both photos are marked Under 10 KB and each card says it was made smaller in pixels so it stays sharp.", "caption": "At 10 KB the page shrinks the pixels too." }
+        },
+        {
+          "title": "Turn the result into a PDF",
+          "text": "On the exact-size pages, **Make a PDF** puts the compressed photos into one PDF, which is handy for forms that want a document instead of a picture."
+        }
+      ],
+      "tips": [
+        "Not sure which to pick? Start with **Balanced**, then look at the slider. If you cannot see a difference, try **Smallest**.",
+        "Photos are not sent anywhere. They are compressed on this device, so large batches use your own computer or phone.",
+        "To change the size in pixels as well, use [Resize an image](help:resize-an-image)."
+      ],
+      "faq": [
+        { "q": "Does it change my original file?", "a": "No. It makes new files and your originals stay where they are." },
+        { "q": "Why did one photo barely shrink?", "a": "A photo that was already compressed hard has little left to remove. The first photo in the picture above went from 111.7 KB to 109.5 KB for that reason. Try **Smallest**, or set a **Max width**." },
+        { "q": "Which format should I choose, WebP or JPEG?", "a": "Choose JPEG if the file has to open anywhere or go on a form. Choose WebP for websites, where it is smaller." }
+      ],
+      "related": ["resize-an-image", "convert-image-formats", "resize-a-signature", "passport-size-photo"]
+    },
+    {
+      "slug": "resize-an-image",
+      "title": "Resize an image to exact pixels or a percentage",
+      "summary": "Set a size in pixels, pick a ready-made size for Instagram or WhatsApp, or scale by a percentage. Choose how the photo fits when the shape changes.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": ["resize image", "change image size", "image dimensions", "resize photo pixels", "instagram size", "whatsapp profile photo", "scale image"],
+      "launch": { "href": "image-resizer/", "label": "Open the image resizer" },
+      "video": {
+        "name": "resize",
+        "alt": "Screen recording: a photo is added to the Image Resizer, the Instagram square preset is chosen, the Contain and Stretch fit options are tried, then Percent mode is switched on, 50% is picked and the photo is downloaded.",
+        "caption": "Pick a size, choose how the photo fits, then download."
+      },
+      "steps": [
+        {
+          "title": "Add your photo",
+          "text": "Open the page and choose **Choose photos**, or drop one or more photos onto it. The bar above the preview shows the current size and file size, for example 640 × 428.",
+          "shot": { "name": "resize-added", "alt": "The Image Resizer with a cottage photo added and the Preset box ringed. The Width and Height boxes show 640 and 428.", "caption": "A photo added. The Preset list is ringed." }
+        },
+        {
+          "title": "Pick a preset, or type a size",
+          "text": "Open **Preset** to choose a ready-made size such as Instagram square, Story, WhatsApp profile photo, Full HD or an app icon. Or leave it on **Custom size** and type a **Width** and **Height** in pixels. Each side can be up to 16,384 pixels.",
+          "shot": { "name": "resize-preset", "alt": "The Preset box now says Instagram square: 1080 × 1080 and the Width and Height boxes show 1080. The Download button is ringed.", "caption": "A preset fills in the width and height for you." }
+        },
+        {
+          "title": "Choose how the photo fits",
+          "text": "If the new shape is different from the photo, a row called **When the shape changes** appears: **Cover** crops the photo to fill the new size, **Contain** fits the whole photo and adds padding, and **Stretch** squeezes it to fit. Cover is the usual choice.",
+          "shot": { "name": "resize-fit", "alt": "The lower part of the resizer showing Cover, Contain and Stretch, with Cover selected, and a note under the preview saying the photo was enlarged so it may look soft.", "caption": "Cover, Contain and Stretch." }
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download** at the top. The file name includes the new size. If you added several photos, they all get the same size."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Keep the shape with Lock ratio",
+          "text": "While **Lock ratio** is on, typing a width sets the height for you so the photo is never squashed. Switch it off when you need to type both numbers yourself."
+        },
+        {
+          "title": "Resize by percent",
+          "text": "Under **Resize by**, choose **Percent**. Tap **25%**, **50%**, **75%** or **200%**, or drag the **Scale** slider to any value. 50% makes the photo half as wide and half as tall.",
+          "shot": { "name": "resize-percent", "alt": "Resize by is set to Percent with 50% selected. The photo is now 320 × 214.", "caption": "Percent mode. 50% gave 320 × 214 for this photo." }
+        },
+        {
+          "title": "File format and quality",
+          "text": "Under **File**, **Format** can stay **Same** or become **JPG**, **PNG** or **WebP**. **Quality** controls how much detail JPG and WebP keep. A lower number gives a smaller file."
+        },
+        {
+          "title": "Making a photo bigger",
+          "text": "If the new size is larger than the original, the page tells you the photo was enlarged and may look soft. Resizing cannot add detail that was never there."
+        }
+      ],
+      "tips": [
+        "To shrink the file size without changing the pixels, use [Make an image smaller](help:compress-an-image).",
+        "The pixel boxes were measured on the picture itself, so the downloaded file is exactly that size."
+      ],
+      "faq": [
+        { "q": "Which preset should I use for an Instagram post?", "a": "The list has Instagram square (1080 × 1080) and Instagram portrait (1080 × 1350). Pick the one that matches the post type." },
+        { "q": "Why are Cover, Contain and Stretch missing?", "a": "They appear when the new size has a different shape from the photo, for example after you pick a square preset." }
+      ],
+      "related": ["compress-an-image", "crop-an-image", "convert-image-formats"]
+    },
+    {
+      "slug": "convert-image-formats",
+      "title": "Convert an image to another format",
+      "summary": "Change JPG, PNG, WebP, BMP and AVIF pictures into JPG, PNG, WebP or BMP. There are single-purpose pages too, such as PNG to JPG.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": ["convert image", "png to jpg", "jpg to png", "webp to png", "webp to jpg", "png to webp", "jpg to webp", "avif to jpg", "image converter", "change image format"],
+      "launch": { "href": "image-converter/", "label": "Open the image converter" },
+      "video": {
+        "name": "convert",
+        "alt": "Screen recording: two photos are added to the Image Converter, then PNG, WebP and PNG are chosen in turn under Convert to, and both converted images are downloaded.",
+        "caption": "Add images, pick a format, download."
+      },
+      "steps": [
+        {
+          "title": "Open the converter and add images",
+          "text": "Choose **Choose images** or drop files onto the page. It takes JPG, PNG, WebP, GIF, BMP, SVG and AVIF, as many as you like.",
+          "shot": { "name": "convert-open", "alt": "The Image Converter page with the Choose images button ringed in the drop box.", "caption": "The converter before any image is added." }
+        },
+        {
+          "title": "Pick the format under Convert to",
+          "text": "Choose **JPG**, **PNG**, **WebP** or **BMP**. A line under the buttons explains each one, for example that PNG is lossless and keeps transparency. The bar above the pictures says how many files you have and how large they are.",
+          "shot": { "name": "convert-png", "alt": "PNG is selected under Convert to. Two pictures are labelled JPG to PNG and show their new, larger sizes.", "caption": "PNG chosen. Files often get larger when a photo becomes PNG." }
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download** for one file or **Download all** for several. You can also save one picture with the arrow on its card.",
+          "shot": { "name": "convert-added", "alt": "Two photos added, with the Download all button ringed.", "caption": "Download all saves every converted file." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Quality for JPG and WebP",
+          "text": "When the target is JPG or WebP a **Quality** slider appears. The default, 92%, is described on the page as looking the same as the original. Lower it for smaller files.",
+          "shot": { "name": "convert-jpg-options", "alt": "The Convert to panel set to JPG, with the Quality slider and the Background colour box ringed.", "caption": "Quality and Background." }
+        },
+        {
+          "title": "Background for see-through pictures",
+          "text": "JPG and BMP cannot hold see-through areas. Under **Background**, choose **White**, **Black** or pick any colour with the colour box, and that colour fills the clear parts."
+        },
+        {
+          "title": "Single-purpose pages",
+          "text": [
+            "If you only ever do one conversion, there is a page for it with the right format already chosen. They do the same job as the converter:",
+            "[PNG to JPG](png-to-jpg/), [JPG to PNG](jpg-to-png/), [WebP to PNG](webp-to-png/), [WebP to JPG](webp-to-jpg/), [PNG to WebP](png-to-webp/), [JPG to WebP](jpg-to-webp/) and [AVIF to JPG](avif-to-jpg/)."
+          ],
+          "shot": { "name": "convert-pngtojpg", "alt": "The PNG to JPG page with one picture marked JPG, a Save as setting set to JPG, and the Make a PDF and Download JPG buttons ringed.", "caption": "A single-purpose page. The format is already set, and the buttons say what they do." }
+        },
+        {
+          "title": "Make a PDF from the converted pictures",
+          "text": "The single-purpose pages also have **Make a PDF**, which puts the converted pictures into one PDF. Their **Save as** row lets you pick another format, and **Fill transparent areas** sets the colour that replaces clear parts when saving as JPG."
+        }
+      ],
+      "tips": [
+        "Pick JPG for photos that must open anywhere, PNG for logos and screenshots, and WebP for websites.",
+        "Converting to JPG cannot bring back detail that is already gone, and converting to PNG makes the file larger but not sharper."
+      ],
+      "faq": [
+        { "q": "Can I convert AVIF files?", "a": "Yes. The converter accepts AVIF, and [AVIF to JPG](avif-to-jpg/) is a page for it." },
+        { "q": "Why did my PNG file get so big?", "a": "PNG keeps every pixel without loss, so photos become much larger than as JPG." }
+      ],
+      "related": ["compress-an-image", "resize-an-image", "image-to-base64"]
+    },
+    {
+      "slug": "crop-an-image",
+      "title": "Crop an image",
+      "summary": "Drag a frame over the part you want, pick a ready-made ratio such as 1:1 or 16:9, or type exact pixel numbers. The crop keeps the original pixels.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": ["crop image", "crop photo", "image cropper", "square crop", "aspect ratio", "cut out part of photo"],
+      "launch": { "href": "image-cropper/", "label": "Open the image cropper" },
+      "video": {
+        "name": "crop",
+        "alt": "Screen recording: a family photo is added to the Image Cropper, the 16:9 and 1:1 ratio buttons are tried, the crop frame is dragged sideways, and the crop is downloaded.",
+        "caption": "Pick a ratio, move the frame, then download."
+      },
+      "steps": [
+        {
+          "title": "Add a photo",
+          "text": "Choose **Choose photo** or drop a photo onto the page. A frame appears over the photo.",
+          "shot": { "name": "crop-open", "alt": "The Image Cropper page with the Choose photo button ringed.", "caption": "The page before a photo is added." }
+        },
+        {
+          "title": "Pick a shape",
+          "text": "Under **Shape**, choose **Free** to draw any shape, **Original** to keep the photo's own ratio, or a fixed ratio: **1:1**, **4:5**, **4:3**, **3:2**, **16:9** or **9:16**. The page notes that 1:1 suits posts and profile photos, 4:5 Instagram portrait, 16:9 YouTube and 9:16 Stories and Reels.",
+          "shot": { "name": "crop-square", "alt": "The 1:1 button is ringed. The crop frame over the photo is square and a label on it says 576 × 576.", "caption": "1:1 gives a square frame." }
+        },
+        {
+          "title": "Move and resize the frame",
+          "text": "Drag the frame to choose which part to keep. Drag the white squares on its corners and edges to make it larger or smaller. The label on the frame, and the bar above, show the size of the crop in pixels.",
+          "shot": { "name": "crop-added", "alt": "A family photo with a crop frame over it. The Download crop button is ringed.", "caption": "The frame and the Download crop button." }
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download crop**. **Reset** puts the frame back where it started if you want to try again."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Exact position and size",
+          "text": "Under **Position and size**, the **X**, **Y**, **Width** and **Height** boxes show where the frame is. You can type new numbers. They are measured on the original photo, so the file comes out exactly that size.",
+          "shot": { "name": "crop-numbers", "alt": "The Shape buttons and the X and Width boxes ringed in the Position and size panel, with the File format row below.", "caption": "Position and size, in pixels." }
+        },
+        {
+          "title": "File format",
+          "text": "Under **File**, **Format** can stay **Same** or become **JPG**, **PNG** or **WebP**. **Quality** appears for the formats that use it."
+        },
+        {
+          "title": "Crop another photo",
+          "text": "Choose **Choose another photo** at the top to start over with a different picture. Your ratio and format are remembered on this device."
+        }
+      ],
+      "tips": [
+        "To make the picture smaller as well, crop first and then use [Resize an image](help:resize-an-image).",
+        "Photos with a person in them? To remove the background instead, see the Design Studio."
+      ],
+      "faq": [
+        { "q": "Does cropping lower the quality?", "a": "The crop keeps the original pixels. Saving as JPG or WebP uses the Quality slider." }
+      ],
+      "related": ["resize-an-image", "rotate-and-flip-an-image", "image-filters"]
+    },
+    {
+      "slug": "rotate-and-flip-an-image",
+      "title": "Rotate and flip an image",
+      "summary": "Turn a photo left or right, mirror it, or straighten a tilted horizon by a small angle. See it change before you download.",
+      "time": "1 min",
+      "featured": false,
+      "keywords": ["rotate image", "flip image", "mirror photo", "straighten photo", "sideways photo", "rotate jpg"],
+      "launch": { "href": "rotate-flip-image/", "label": "Open the rotate and flip page" },
+      "video": {
+        "name": "rotate",
+        "alt": "Screen recording: a beach photo is added, rotated right twice, flipped horizontally, reset, then tilted by 3 degrees using the angle box and downloaded.",
+        "caption": "Turn, flip, straighten, download."
+      },
+      "steps": [
+        {
+          "title": "Add photos",
+          "text": "Choose **Choose photos** or drop one or more photos onto the page. The bar shows the size and 'No change yet' until you turn something.",
+          "shot": { "name": "rotate-added", "alt": "A beach sunset photo with four small buttons ringed under Rotate and flip: rotate left, rotate right, flip horizontal and flip vertical.", "caption": "The four buttons under Rotate and flip." }
+        },
+        {
+          "title": "Turn or flip",
+          "text": "Under **Rotate and flip**, use the first button to turn left and the second to turn right, 90 degrees each time. The third mirrors the photo left to right and the fourth mirrors it top to bottom. The bar above the photo says what you have done, for example 90° and flipped.",
+          "shot": { "name": "rotate-turned", "alt": "The rotate right and flip horizontal buttons are ringed. The photo is now on its side and mirrored, and the bar says 90 degrees, flipped.", "caption": "Rotated right once and flipped." }
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download** (or **Download all** for several photos). **Reset** puts the photo back as it was."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Straighten a tilted photo",
+          "text": "Use **Straighten** for small corrections, such as −2.5° to level a tilted horizon. Drag the slider or type an angle in the box next to it. The preview shows the new angle, and the total turn is shown above.",
+          "shot": { "name": "rotate-straighten", "alt": "The Straighten slider and its number box are ringed. The photo is slightly tilted with empty corners at the edges.", "caption": "A small angle tilts the picture and leaves empty corners." }
+        },
+        {
+          "title": "Corners after tilting",
+          "text": "A tilted photo leaves empty corners. Under **Corners**, pick a colour, or leave **Transparent (PNG, WebP)** on. JPG always fills the corners with the colour."
+        },
+        {
+          "title": "File format",
+          "text": "Under **File**, **Format** can stay **Same** or become **JPG**, **PNG** or **WebP**, with a **Quality** slider."
+        }
+      ],
+      "tips": [
+        "If nothing has changed, the page says your original would be kept, so you do not get a needlessly re-saved file."
+      ],
+      "faq": [
+        { "q": "Why is my phone photo sideways?", "a": "Use **Rotate right** or **Rotate left** until it looks right, then download." }
+      ],
+      "related": ["crop-an-image", "image-filters", "resize-an-image"]
+    },
+    {
+      "slug": "watermark-an-image",
+      "title": "Add a watermark to photos",
+      "summary": "Put your name or logo on one photo or many. Choose the position, repeat it across the photo, and set how faint it looks.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": ["watermark photo", "add watermark", "watermark image", "copyright text on photo", "logo on photo", "batch watermark"],
+      "launch": { "href": "watermark-image/", "label": "Open the watermark page" },
+      "video": {
+        "name": "watermark",
+        "alt": "Screen recording: a cottage photo is added, the watermark text is replaced with Maple Street Bakery, moved to the centre, repeated across the photo with Tile across the photo, and downloaded.",
+        "caption": "Type the mark, pick where it goes, tile it, download."
+      },
+      "steps": [
+        {
+          "title": "Add photos",
+          "text": "Choose **Choose photos** or drop photos onto the page. The same watermark goes on every photo you add.",
+          "shot": { "name": "watermark-added", "alt": "Two photos added to the watermark page. The Text box in the Watermark panel is ringed.", "caption": "The Text box starts with a sample mark. Type your own." }
+        },
+        {
+          "title": "Type your mark",
+          "text": "With **Text** chosen at the top of the **Watermark** panel, type in the **Text** box. The preview updates at once.",
+          "shot": { "name": "watermark-position", "alt": "The watermark Maple Street Bakery faintly across the middle of a cottage photo, with the centre square in the Position grid ringed.", "caption": "Text typed, position set to the centre." }
+        },
+        {
+          "title": "Pick a position",
+          "text": "In the **Position** grid choose one of the nine dots: top, middle or bottom, left, centre or right."
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download**, or **Download all** if you added several. The page notes that each watermark is scaled to each photo's width."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Repeat the mark across the photo",
+          "text": "Turn on **Tile across the photo** to repeat the text diagonally over the whole picture. This is harder to crop out. The position grid fades while tiling is on, because the mark now covers everything.",
+          "shot": { "name": "watermark-tile", "alt": "Tile across the photo is on. The words Maple Street Bakery repeat diagonally over the whole cottage photo.", "caption": "Tiled watermark." }
+        },
+        {
+          "title": "Opacity, size and rotation",
+          "text": "Under **Look**, **Opacity** sets how faint the mark is, **Size** sets its width as a percentage of the photo's width, and **Rotation** tilts it.",
+          "shot": { "name": "watermark-look", "alt": "The Look panel with the Opacity, Size and Rotation sliders ringed, showing 50%, 6% of width and 0 degrees.", "caption": "The three sliders under Look." }
+        },
+        {
+          "title": "Colour, shadow and bold",
+          "text": "Further down the Look panel are **Text colour**, **Shadow** and **Bold**. A shadow helps the mark stay readable on both light and dark parts of a photo."
+        },
+        {
+          "title": "Use a logo instead of text",
+          "text": "Choose **Logo** at the top of the panel, then **Choose logo** and pick an image. A PNG with a see-through background is a good choice. Until you choose a logo, the page says 'Choose a logo to continue'.",
+          "shot": { "name": "watermark-logo", "alt": "The Logo button is ringed. The panel shows a Choose logo button and the Download all button is greyed with the message Choose a logo to continue.", "caption": "Logo mode, before a logo is chosen." }
+        },
+        {
+          "title": "A logo in place",
+          "text": "Once the logo is chosen, its name and a small picture appear, the button becomes **Change logo**, and the logo shows on the photo. Position, **Opacity** and **Size** work the same way as for text.",
+          "shot": { "name": "watermark-logo-placed", "alt": "A round app logo faintly in the middle of the cottage photo, with the Change logo button and file name in the panel. The Download all button is ringed.", "caption": "A logo watermark." }
+        }
+      ],
+      "tips": [
+        "Your watermark settings are remembered on this device. Photos and logos are not.",
+        "Keep the opacity around the middle so the mark can be seen without hiding the photo."
+      ],
+      "faq": [
+        { "q": "Can I watermark many photos at once?", "a": "Yes. Add them all, and every photo gets the same watermark. Then use **Download all**." },
+        { "q": "Does it change the photo's size?", "a": "The page's note says the download is full size and in the same format as the original." }
+      ],
+      "related": ["resize-an-image", "image-filters", "compress-an-image"]
+    },
+    {
+      "slug": "image-filters",
+      "title": "Add a filter to a photo",
+      "summary": "Try one-tap looks such as Vintage, Noir or Warm, then fine-tune with sliders. Drag the compare handle to see before and after.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": ["photo filter", "image filters", "vintage filter", "black and white photo", "sepia", "brightness contrast", "online photo filter"],
+      "launch": { "href": "image-filters/", "label": "Open the image filters page" },
+      "video": {
+        "name": "filters",
+        "alt": "Screen recording: a family photo is added and the Vintage, Cool, Noir and Vivid looks are tapped in turn, with the preview changing each time, and the edited photo is downloaded.",
+        "caption": "Tap a look, compare, download."
+      },
+      "steps": [
+        {
+          "title": "Add a photo",
+          "text": "Choose **Choose photo** or drop one on the page. The twelve looks appear as small previews of your own photo.",
+          "shot": { "name": "filters-added", "alt": "A family photo with a compare handle and a Look panel showing twelve small previews. The Vintage tile is ringed.", "caption": "The looks, shown on your photo." }
+        },
+        {
+          "title": "Tap a look",
+          "text": "Under **Look** choose **Original**, **Vivid**, **Mono**, **Noir**, **Vintage**, **Warm**, **Cool**, **Fade**, **Dramatic**, **Sepia**, **Invert** or **Dreamy**. The bar above the photo names the look in use.",
+          "shot": { "name": "filters-vintage", "alt": "The Vintage tile is ringed and selected. The photo on the left of the compare handle is the original, and the right side has the faded Vintage tones.", "caption": "Vintage selected." }
+        },
+        {
+          "title": "Compare and download",
+          "text": "Drag the round handle across the photo to compare **Original** with **Edited**. When you like it, choose **Download**. **Reset** goes back to the original."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Fine-tune with sliders",
+          "text": "Under **Adjust**, open **Fine-tune 8 sliders**: **Brightness**, **Contrast**, **Saturation**, **Blur**, **Grayscale**, **Sepia**, **Hue rotate** and **Invert**. Each shows its value, and the preview follows as you drag.",
+          "shot": { "name": "filters-sliders", "alt": "The Adjust panel with the Brightness and Contrast sliders ringed, showing 105% and 90%, next to a photo with the compare handle.", "caption": "Brightness and Contrast, two of the eight sliders." }
+        },
+        {
+          "title": "File format",
+          "text": "Under **File**, **Format** can stay **Same** or become **JPG**, **PNG** or **WebP**. The page notes that JPG and WebP stay as they are at 92% quality, and other photos save as PNG."
+        }
+      ],
+      "tips": [
+        "The look tiles are a quick way to find a mood. Then use the sliders to take it down a little.",
+        "For more detailed editing, such as masks and layers, use the Design Studio."
+      ],
+      "faq": [
+        { "q": "Can I combine a look with the sliders?", "a": "Yes. Pick a look first, then move the sliders from there." }
+      ],
+      "related": ["rotate-and-flip-an-image", "crop-an-image", "watermark-an-image"]
+    },
+    {
+      "slug": "favicon-generator",
+      "title": "Make a favicon for your website",
+      "summary": "Turn a logo, a letter or an emoji into the small icon browsers show on a tab. You get every size, a favicon.ico, the code to paste and a web manifest.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": ["favicon", "favicon generator", "website icon", "app icon", "apple touch icon", "favicon.ico", "site manifest"],
+      "launch": { "href": "favicon-generator/", "label": "Open the favicon generator" },
+      "video": {
+        "name": "favicon",
+        "alt": "Screen recording: a logo is added to the Favicon Generator, which shows six icon sizes, the Circle, Square and Rounded shapes are tried, and all eight files are downloaded together.",
+        "caption": "Add a logo, style it, download all the files."
+      },
+      "steps": [
+        {
+          "title": "Pick a source",
+          "text": "Open the page. It starts in **Text or emoji** mode, with a sample letter. Under **Source**, choose **Image** to use your logo instead.",
+          "shot": { "name": "favicon-open", "alt": "The Favicon Generator on first opening, in Text or emoji mode, showing the letter A as an icon at six sizes, with the Source and Look panels on the right.", "caption": "The generator when it first opens." }
+        },
+        {
+          "title": "Add your logo",
+          "text": "With **Image** chosen, choose **Choose logo** or drop a picture onto the box. The panel shows its file name and size.",
+          "shot": { "name": "favicon-sizes", "alt": "The logo shown at 16, 32, 48, 180, 192 and 512 pixels. The Download all 8 files button is ringed.", "caption": "One logo, six sizes." }
+        },
+        {
+          "title": "Style it",
+          "text": "Under **Look**, pick a **Shape**: **Square**, **Rounded** or **Circle**. Use **Corner radius** and **Padding** to fine-tune. A little padding keeps the mark readable at 16 pixels. **Background** sets the colour behind the logo, and **Transparent** removes it.",
+          "shot": { "name": "favicon-circle", "alt": "The Circle shape is ringed and all six previews now show the logo inside a round shape.", "caption": "Circle shape." }
+        },
+        {
+          "title": "Download everything",
+          "text": "Choose **Download all 8 files**, which saves favicon.ico, six PNG icons and site.webmanifest together. To save one, use the **favicon.ico** button or the arrow under any size."
+        }
+      ],
+      "sections": [
+        {
+          "title": "The sizes you get",
+          "text": "The page shows each size with where it is used: 16 × 16 for the browser tab, 32 × 32 for the taskbar, 48 × 48 for Windows, 180 × 180 for iPhone and iPad, 192 × 192 for Android and 512 × 512 for splash screens and stores."
+        },
+        {
+          "title": "Text or emoji instead of a logo",
+          "text": "If you have no logo, choose **Text or emoji** and type one to three characters or paste an emoji. You can also pick a **Font** and a **Text color**. The same **Look** settings apply.",
+          "shot": { "name": "favicon-text", "alt": "The Source panel in Text or emoji mode with a Text or emoji box, a Font choice and a Text color box, and the Look panel starting below.", "caption": "Text or emoji mode." }
+        },
+        {
+          "title": "The code and the manifest",
+          "text": "Under the previews, **HTML for your <head>** is the code to paste into your site. Choose **Copy** to copy it. **site.webmanifest** is the file that tells phones the app name and icons. Copy it or choose **Download**. Under **Manifest**, change **App name**.",
+          "shot": { "name": "favicon-code", "alt": "The HTML for your head box and the site.webmanifest box are ringed, showing link tags and a short JSON file.", "caption": "The code and the manifest." }
+        }
+      ],
+      "tips": [
+        "Check the 16 × 16 preview first. If it looks muddy, increase Padding or use a simpler logo.",
+        "Your style settings are remembered on this device. Your text and logo are not."
+      ],
+      "faq": [
+        { "q": "Where do I put the files?", "a": "Put them in the top folder of your website and paste the HTML from the page into the head of your pages." }
+      ],
+      "related": ["resize-an-image", "convert-image-formats", "image-to-base64"]
+    },
+    {
+      "slug": "colour-picker",
+      "title": "Pick a colour from a photo",
+      "summary": "Click anywhere on a photo to get the colour as HEX, RGB and HSL, or copy a whole palette of the main colours in it.",
+      "time": "1 min",
+      "featured": false,
+      "keywords": ["colour picker", "color picker", "eyedropper", "hex code from image", "image colour palette", "pick colour from photo"],
+      "launch": { "href": "color-picker/", "label": "Open the colour picker" },
+      "video": {
+        "name": "picker",
+        "alt": "Screen recording: a cottage photo is added to the Colour Picker, two spots are clicked to pick their colours, a magnifying loupe follows the pointer, and the HEX code is copied.",
+        "caption": "Add a photo, click a colour, copy the code."
+      },
+      "steps": [
+        {
+          "title": "Add a photo",
+          "text": "Choose **Choose photo** or drop a picture on the page. PNG, JPG, WebP, GIF and SVG work. You can also paste with `Ctrl+V`. No picture to hand? Under the box there is a **Pick from screen** link.",
+          "shot": { "name": "picker-open", "alt": "The Color Picker page with a large drop box and a Pick from screen link under it.", "caption": "The page before a photo is added." }
+        },
+        {
+          "title": "Click a colour",
+          "text": "Move over the photo. A round magnifier shows the pixels under the pointer. Click the one you want. You can also use the arrow keys to move one pixel at a time, `Shift` with an arrow for ten, and `Enter` to pick.",
+          "shot": { "name": "picker-picked", "alt": "A loupe over the cottage photo and the Color panel showing the HEX, RGB and HSL values of the picked pixel. The HEX box and the Copy HEX button are ringed.", "caption": "A picked colour in HEX, RGB and HSL." }
+        },
+        {
+          "title": "Copy the code",
+          "text": "Choose **Copy HEX** at the top, or the small copy button next to **HEX**, **RGB** or **HSL**. A 'Copied' message appears."
+        }
+      ],
+      "sections": [
+        {
+          "title": "The dominant palette",
+          "text": "Under the colour boxes, **Dominant palette** shows eight swatches of the main colours in the photo. Click a swatch to copy it. **Copy HEX list** copies all eight and **Copy as CSS vars** copies them as CSS variables.",
+          "shot": { "name": "picker-palette", "alt": "Eight colour swatches under Dominant palette with the Copy HEX list and Copy as CSS vars buttons ringed.", "caption": "Palette of the main colours." }
+        },
+        {
+          "title": "Picked colors",
+          "text": "Every colour you pick is added to **Picked colors** further down, so you can collect several from one photo."
+        },
+        {
+          "title": "Pick from the screen",
+          "text": "**Pick from screen** lets you take a colour from anywhere on your screen, not just the photo."
+        },
+        {
+          "title": "Try another photo",
+          "text": "Choose **New photo** to start again with a different picture."
+        }
+      ],
+      "tips": [
+        "Pick from a flat area for the truest colour. Edges and textured parts mix several colours."
+      ],
+      "faq": [
+        { "q": "Is the photo uploaded?", "a": "No. The colours are read from the photo on this device and nothing is uploaded or saved." }
+      ],
+      "related": ["image-filters", "favicon-generator", "image-to-base64"]
+    },
+    {
+      "slug": "image-to-base64",
+      "title": "Turn an image into Base64 text",
+      "summary": "Encode a picture as text you can paste into a web page, a stylesheet or a JSON file, or turn Base64 text back into an image.",
+      "time": "1 min",
+      "featured": false,
+      "keywords": ["image to base64", "base64 image", "data uri", "base64 to image", "embed image in html", "inline image css"],
+      "launch": { "href": "image-to-base64/", "label": "Open Image to Base64" },
+      "video": {
+        "name": "base64",
+        "alt": "Screen recording: a photo is added to Image to Base64, the CSS background and HTML img outputs are chosen in turn, and the code is copied.",
+        "caption": "Add an image, pick a format, copy."
+      },
+      "steps": [
+        {
+          "title": "Add images",
+          "text": "Make sure **Image → Base64** is selected at the top, then choose **Choose images** or drop pictures onto the page. PNG, JPG, WebP, GIF, SVG and ICO are accepted.",
+          "shot": { "name": "base64-open", "alt": "The Image to Base64 page. Two buttons at the top, Image to Base64 and Base64 to Image, with the second ringed.", "caption": "The two modes at the top of the page." }
+        },
+        {
+          "title": "Read the size note",
+          "text": "The page shows the image file size, the size of the text it becomes, the number of characters and the image type and dimensions. The text is about a third larger than the file, and the page warns you when it is large.",
+          "shot": { "name": "base64-result", "alt": "A photo summary showing 137.9 KB as an image file and 183.8 KB as a data URI, a warning that this is a lot of text, and the Copy button ringed.", "caption": "File size against text size. These numbers are for the sample photo." }
+        },
+        {
+          "title": "Pick an output and copy",
+          "text": "Under **Output**, choose **Data URI**, **Raw Base64**, **CSS background**, **HTML <img>** or **Markdown**. The box below shows the code. Choose **Copy** to copy it.",
+          "shot": { "name": "base64-css", "alt": "The CSS background output is ringed and selected. The code box starts with background-image.", "caption": "CSS background output." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each output is for",
+          "bullets": [
+            "**Data URI** goes into a src attribute, a CSS url() or JSON.",
+            "**Raw Base64** is the encoded text on its own, without the prefix.",
+            "**CSS background** is a ready-made background-image rule for a stylesheet.",
+            "**HTML <img>** is an img tag with width, height and alt filled in.",
+            "**Markdown** is an image in Markdown form."
+          ]
+        },
+        {
+          "title": "Base64 back to an image",
+          "text": "Choose **Base64 → Image** at the top, paste a data URI or raw Base64 into the **Data URI or raw Base64** box, and the page shows the picture. Then choose **Download image**.",
+          "shot": { "name": "base64-decode", "alt": "Base64 to Image is selected and ringed. A large box labelled Data URI or raw Base64 is ready for pasted text, and a Download image button is greyed out above it.", "caption": "Decode mode." }
+        },
+        {
+          "title": "Keep it small",
+          "text": "The page suggests inlining only small images such as icons and logos, under about 10 KB. Larger pictures are better served as files, or [made smaller first](help:compress-an-image)."
+        }
+      ],
+      "tips": [
+        "Clear removes the images so you can start again.",
+        "Your output choice is remembered on this device."
+      ],
+      "faq": [
+        { "q": "Why is the text bigger than the image?", "a": "Base64 stores binary data as text, which takes about a third more space." }
+      ],
+      "related": ["compress-an-image", "convert-image-formats", "favicon-generator"]
+    },
+    {
+      "slug": "passport-size-photo",
+      "title": "Make a passport size photo",
+      "summary": "Line up your face with the guides, choose a standard size, keep the file under an upload limit, and download one photo or a print sheet.",
+      "time": "3 min",
+      "featured": false,
+      "keywords": ["passport photo", "passport size photo", "visa photo", "35x45 photo", "2x2 inch photo", "id photo", "print sheet", "photo under 100kb"],
+      "launch": { "href": "passport-size-photo-maker/", "label": "Open the passport photo maker" },
+      "video": {
+        "name": "passport",
+        "alt": "Screen recording: a portrait is added to the passport photo maker with guide lines over the face, the zoom slider is moved, the 2 by 2 inch and 35 by 45 millimetre sizes are tried, a 100 KB limit is chosen and the photo is downloaded.",
+        "caption": "Line up the face, choose a size, set a limit, download."
+      },
+      "steps": [
+        {
+          "title": "Add a photo of your face",
+          "text": "Choose **Choose a photo** or drop one on the page. The page says: face the camera, plain light background, even light, nothing covering your face.",
+          "shot": { "name": "passport-open", "alt": "The passport size photo page with a drop box that says Drop a photo of your face and a Choose a photo button.", "caption": "The page before a photo is added." }
+        },
+        {
+          "title": "Fit the face to the guides",
+          "text": "Guide lines and an oval appear on the photo. Put the top of the head on the upper line and the chin on the lower line, with the eyes level. Use the **Zoom** slider under the picture to make the photo larger or smaller in the frame.",
+          "shot": { "name": "passport-framed", "alt": "A man in a blue shirt on a plain backdrop, with two horizontal guide lines and a dashed oval over his face. The Zoom slider is ringed.", "caption": "The guides help you fit the head." }
+        },
+        {
+          "title": "Choose a size",
+          "text": "Under **Size**, pick **35 × 45 mm**, **2 × 2 in**, **50 × 70 mm** or **33 × 48 mm**. The page says 35 × 45 mm is used by India, the UK, the EU and many others, and 2 × 2 in by the US, and tells you to check your own form. The bar above shows the size in pixels at 300 dpi."
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download photo**. The page tells you the file name, the size in pixels and the file size."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Plain background",
+          "text": "Under **Background**, **Make the background plain** replaces the background with a flat colour, and **Keep it** leaves it as it is. Making the background plain runs on this device. The first time it downloads a 44 MB people model, which is kept for next time, so it needs a connection once. Then **Colour** lets you pick **White**, **Light grey** or **Light blue**.",
+          "note": "This guide's pictures did not use the plain background, because that needs the one-off 44 MB download.",
+          "shot": { "name": "passport-options", "alt": "The lower part of the page showing the Background buttons, the Colour choices, the Size limit for upload buttons and the Print sheet panel.", "caption": "Background, colour, upload limit and print sheet." }
+        },
+        {
+          "title": "Keep the file under an upload limit",
+          "text": "Many online forms ask for a small file. Under **Size limit for upload**, choose **None**, **50 KB**, **100 KB** or **200 KB**, and the page keeps the file within it."
+        },
+        {
+          "title": "Print several on one sheet",
+          "text": "Under **Print sheet**, choose a **Paper**, **4 × 6 in** or **A4**. The page tells you how many photos fit, for example 6 photos on 4 × 6 in paper. Then choose **Download print sheet**."
+        }
+      ],
+      "tips": [
+        "Check the size on your own form first. Offices ask for different sizes.",
+        "Use even light and a plain wall behind you, and the guides are easier to match."
+      ],
+      "faq": [
+        { "q": "Is my photo uploaded?", "a": "No. The page says it works offline and that your photos never leave your device. The only download is the one-off people model for the plain background." }
+      ],
+      "related": ["compress-an-image", "resize-a-signature", "crop-an-image"]
+    },
+    {
+      "slug": "resize-a-signature",
+      "title": "Resize a signature for an online form",
+      "summary": "Photograph your signature on white paper, clean the paper to pure white, and get a small JPG at the exact pixel size and file size a form asks for.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": ["resize signature", "signature 140x60", "signature under 20kb", "exam form signature", "upload signature", "signature image"],
+      "launch": { "href": "resize-signature/", "label": "Open the signature resizer" },
+      "video": {
+        "name": "signature",
+        "alt": "Screen recording: a sample signature photo is added, the 280 by 120 and 140 by 60 pixel sizes are tried, a 10 KB limit is chosen, the ink is set to Black, and the JPG is downloaded.",
+        "caption": "Add the photo, pick the size and limit, download."
+      },
+      "steps": [
+        {
+          "title": "Add a photo of your signature",
+          "text": "Choose **Choose a photo** or drop one on the page. The page suggests signing in dark ink on plain white paper and taking the photo straight on, in good light. JPG, PNG and WebP work. The picture here is an invented sample signature.",
+          "shot": { "name": "signature-open", "alt": "The resize signature page with a drop box that says Drop a photo of your signature and a Choose a photo button.", "caption": "The page before a photo is added." }
+        },
+        {
+          "title": "Pick the pixel size and the limit",
+          "text": "Under **Pixel size**, choose **140 × 60**, **280 × 120**, **Trimmed** or **Custom**. The page notes that many online forms ask for 140 × 60 pixels, so check yours. Under **Size limit**, choose **10 KB**, **20 KB**, **30 KB** or **50 KB**, or type your own in **Or type a limit**.",
+          "shot": { "name": "signature-result", "alt": "A signature on a clean white background. A card says 2.7 KB and Under 20 KB. The pixel size buttons show 140 by 60 selected, and the Download JPG button is ringed.", "caption": "The result and its file size. The Download JPG button is ringed." }
+        },
+        {
+          "title": "Check the file size",
+          "text": "The card at the top right shows the file size and whether it is under your limit, with a green tick when it is."
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download JPG**. The page confirms the file name and size."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Ink and cleaning the paper",
+          "text": "Under **Ink**, choose **As written**, **Black** or **Blue**. **Clean the paper** is a slider that the page sets for you to turn the paper white. Move it right if grey patches stay, and left if thin strokes disappear. **Reset** returns it to the automatic value.",
+          "shot": { "name": "signature-ink", "alt": "The Black ink button and the Clean the paper slider are ringed. The signature is now black on white.", "caption": "Ink and Clean the paper." }
+        },
+        {
+          "title": "Trimmed and custom sizes",
+          "text": "**Trimmed** cuts the picture down to the signature with a small margin. **Custom** is for a pixel size of your own."
+        }
+      ],
+      "tips": [
+        "Sign with a dark pen and take the photo in daylight. Shadows are the usual cause of grey patches.",
+        "Check which size and file limit your form asks for. They differ between exams and offices."
+      ],
+      "faq": [
+        { "q": "Is my signature uploaded?", "a": "No. The page says your signature is cleaned on this device and never uploaded." }
+      ],
+      "related": ["passport-size-photo", "compress-an-image", "resize-an-image"]
+    }
+  ]
+}

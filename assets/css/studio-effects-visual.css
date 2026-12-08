@@ -1,0 +1,25 @@
+/* Effects panel: visual preset tiles (blend, outline, highlight, curve). Kit tokens only. */
+.sxev-grid { display: grid; gap: 8px; margin: 2px 0 10px; }
+.sxev-grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sxev-grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sxev-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 420px) { .sxev-grid-5 { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.sxev-tile {
+  display: flex; flex-direction: column; align-items: stretch; gap: 4px;
+  min-height: 44px; padding: 4px; margin: 0;
+  background: var(--surface-2); color: var(--text);
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  cursor: pointer; font: inherit; text-align: center;
+  transition: border-color .15s ease, transform .15s ease, box-shadow .15s ease;
+}
+.sxev-tile canvas {
+  display: block; width: 100%; height: auto; aspect-ratio: 96 / 60;
+  border-radius: calc(var(--r-md) - 3px); background: var(--surface, transparent);
+}
+.sxev-tile small { font-size: 11px; line-height: 1.2; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-bottom: 2px; }
+.sxev-tile:hover { border-color: var(--primary); }
+.sxev-tile:active { transform: scale(0.98); }
+.sxev-tile:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.sxev-tile[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
+.sxev-tile[aria-pressed="true"] small { color: var(--primary); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) { .sxev-tile { transition: none; } .sxev-tile:active { transform: none; } }

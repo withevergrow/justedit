@@ -1,0 +1,280 @@
+{
+  "stock-gallery-open": {
+    "title": "Open media gallery",
+    "short": "Open every photo in a wide gallery with collections, filters and a big preview. It keeps your search.",
+    "long": "The large gallery shows the whole JustEdit collection and any photo library you connected in one wide, scrolling grid. Collections sit on the left, filters above the photos. Choose any photo to see it big, read its credit and edit it before it goes on the page.",
+    "where": ["Browsing for the right mood before you start a design", "Comparing several photos side by side", "Finding a photo for a background or a frame"]
+  },
+  "stock-search": {
+    "title": "Search photos",
+    "short": "Results as you type, even offline; it understands synonyms and small typos.",
+    "long": "Type what you need, such as “coffee on marble” or “woman in a suit”. The JustEdit collection answers as you type, even offline, and understands what designers mean: “latte” finds coffee, “corporate” finds office, “cofee” offers “Did you mean coffee?”. Several words narrow the results. Enter opens the first photo, the arrow keys move between photos, Esc clears. Openverse and libraries you connected add their photos after a short pause; nothing is sent anywhere before you type.",
+    "where": ["Finding a photo that matches your headline", "Narrowing a big collection to one subject"]
+  },
+  "stock-source-chips": {
+    "title": "Photo sources",
+    "short": "Show all sources together, or just one library.",
+    "long": "“All” mixes the JustEdit collection with every library you connected. Pick one name to see only its photos. A name with a plus sign is not connected yet: choosing it opens a short guide to connect it for free.",
+    "where": ["Keeping to photos that need no credit line", "Seeing only Unsplash or only Pexels results"]
+  },
+  "stock-source-local": {
+    "title": "JustEdit collection",
+    "short": "Photos made for JustEdit designs. Offline, no key, no credit needed.",
+    "long": "The JustEdit collection is a library of photographs made for this studio, in collections such as business portraits, food, interiors and luxury backdrops. It is part of the app, so it works offline and needs no key or credit line.",
+    "where": ["Working offline or on a plane", "Designs where a credit line would not fit", "Quick mood boards and templates"]
+  },
+  "stock-collections": {
+    "title": "Collections",
+    "short": "Browse the JustEdit collection by subject.",
+    "long": "Each collection groups photos for one kind of design: portraits, products, food, interiors, travel, textures, seasonal and more. Choose one to see only those photos; choose Featured to see everything.",
+    "where": ["Finding a backdrop for a product shot", "Picking a portrait for a business card or CV"]
+  },
+  "stock-filter-orient": {
+    "title": "Orientation",
+    "short": "Only landscape, portrait or square photos.",
+    "long": "Keep the photos whose shape suits your design: landscape for banners and slides, portrait for stories and posters, square for posts. Online libraries apply it too.",
+    "where": ["A 9:16 story that needs a tall photo", "A website banner that needs a wide one"]
+  },
+  "stock-filter-color": {
+    "title": "Colour",
+    "short": "Photos with a main colour.",
+    "long": "Pick a colour to keep JustEdit photos whose descriptions name it (“turquoise sea” is teal, “walnut table” is brown), and to ask Pexels, Pixabay and Unsplash for photos dominated by it.",
+    "where": ["Matching a brand colour", "Building a calm, single-colour mood board"]
+  },
+  "stock-filter-people": {
+    "title": "People",
+    "short": "Only photos with people, or only photos without.",
+    "long": "Uses the descriptions of the JustEdit collection: portraits, teams, families and anyone named in a photo count as people. Handy when a design needs a human face, or a clean product or backdrop with nobody in it.",
+    "where": ["A testimonial card that needs a face", "A product page that must not show people"]
+  },
+  "stock-size": {
+    "title": "Photo size",
+    "short": "Standard (1400 px, fast) or Full size (the photo's own resolution).",
+    "long": "Standard is quick to add and plenty for screens and social posts. Full size is the photo at the resolution it was made, as a high-quality JPEG: best for print, big crops, heavy edits and strong filters. It is chosen for you on large pages such as A4 or posters; your own choice is remembered on this device.",
+    "where": ["Print designs: flyers, posters, A4 pages", "Cropping in tight on part of a photo", "Strong looks and edits"]
+  },
+  "stock-enhance": {
+    "title": "Enhance 2× with AI",
+    "short": "Doubles the full-size photo's resolution on this device after it is added.",
+    "long": "Runs the studio's AI upscaler on the photo once it is on the page, adding fine detail at twice the width and height. It works on this device (the AI model downloads once) and is one step you can undo.",
+    "where": ["Large posters and banners", "A photo cropped very tightly"]
+  },
+  "stock-favs": {
+    "title": "Favourites",
+    "short": "Photos you marked with the heart, kept on this device.",
+    "long": "Tap the heart on any photo to keep it in Favourites. The list lives only in this browser on this device; it is not uploaded anywhere.",
+    "where": ["Shortlisting photos for a client", "Coming back to a photo you liked yesterday"]
+  },
+  "stock-recent": {
+    "title": "Recent",
+    "short": "Photos you recently added, replaced or downloaded from the gallery.",
+    "long": "Every photo you use from the gallery is listed here, newest first, so you can use it again in another design. The list stays on this device.",
+    "where": ["Using the same photo across a carousel", "Finding the photo from your last design"]
+  },
+  "stock-fav-toggle": {
+    "title": "Favourite",
+    "short": "Keep this photo in Favourites on this device.",
+    "long": "The heart adds the photo to Favourites, or removes it. Favourites stay in this browser only.",
+    "where": ["Shortlisting while you browse"]
+  },
+  "stock-quick-add": {
+    "title": "Quick add",
+    "short": "Put the photo on the page straight away, without the preview.",
+    "long": "The plus button adds the photo to your design at once, centred on the page. Open the photo instead when you want to crop, rotate or change its look first.",
+    "where": ["Filling a mood board quickly"]
+  },
+  "stock-connect": {
+    "title": "Connect a photo library",
+    "short": "Add Pexels, Pixabay, Unsplash or Openverse to your searches, free.",
+    "long": "Each library gives you a free personal key in two or three minutes. The guide shows each step with links to the right pages and a video if you prefer. Keys are stored only on this device and are sent only to their own library when you search.",
+    "where": ["When the JustEdit collection does not have the subject you need", "Searching millions of extra photos"]
+  },
+  "stock-connect-pexels": {
+    "title": "Pexels",
+    "short": "Free high-quality photos. Needs a free API key.",
+    "long": "Sign in to Pexels, request an API key on its API page and paste it here. Free keys allow 200 searches an hour. Credit is appreciated but not required.",
+    "where": ["Lifestyle, people and travel photography"]
+  },
+  "stock-connect-pixabay": {
+    "title": "Pixabay",
+    "short": "Free photos and illustrations. Needs a free API key.",
+    "long": "Create a Pixabay account, open its API documentation while signed in and copy the key shown under Parameters. No credit is required.",
+    "where": ["Illustrations and simple product photos", "Seasonal and holiday images"]
+  },
+  "stock-connect-unsplash": {
+    "title": "Unsplash",
+    "short": "Beautiful free photography. Needs a free Access Key.",
+    "long": "Join Unsplash, create a developer application under Your apps and paste its Access Key, never the Secret key. New apps allow 50 searches an hour. The photographer’s credit is shown with each photo.",
+    "where": ["Editorial and fine-art photography", "Backgrounds with lots of space for text"]
+  },
+  "stock-connect-openverse": {
+    "title": "Openverse",
+    "short": "Openly licensed images from museums and Flickr. On by default, no key needed.",
+    "long": "Openverse joins your searches from the start (only once you type a search). Switch it off to keep to your other libraries; the choice is remembered on this device. It needs no key; registering this device with an email is optional and only raises how many searches you can make. Many images ask for a credit line, which is shown with each one.",
+    "where": ["Historical and museum images", "Creative Commons photos for education"]
+  },
+  "stock-verify": {
+    "title": "Verify and connect",
+    "short": "One test search checks that the key works, then saves it.",
+    "long": "Verify makes a single search with the key you pasted, only when you press it. If the library accepts it, the key is saved on this device and the library joins your searches. If not, you see why, and nothing is saved.",
+    "where": ["Right after pasting a new key", "Checking a key that stopped working"]
+  },
+  "stock-key-remove": {
+    "title": "Remove key",
+    "short": "Delete the saved key from this device.",
+    "long": "Removes the key from this browser. The library stops joining your searches until you connect it again. Photos you already used stay in your designs.",
+    "where": ["On a shared computer", "Before replacing a key"]
+  },
+  "stock-video": {
+    "title": "Video guide",
+    "short": "A short tutorial on YouTube, in a new tab.",
+    "long": "These videos were made by other people and show the same steps. The library’s website may look a little different today; the written steps above are kept current.",
+    "where": ["If you prefer to watch before you try"]
+  },
+  "stock-attribution": {
+    "title": "Credit line",
+    "short": "Who took the photo and where it comes from.",
+    "long": "Online libraries ask you to name the photographer and the library when you share a design, and some licences require it. The credit line is kept with the photo; Design → Credits lists every credit in your design. JustEdit collection photos need no credit.",
+    "where": ["Posting a design that uses an Openverse or Unsplash photo", "Client work that must list its sources"]
+  },
+  "stock-edit": {
+    "title": "Quick edit before adding",
+    "short": "Crop, rotate, flip and pick a look before the photo goes in.",
+    "long": "Quick edit works on the large preview. The crop, flips and look stay editable once the photo is on the page. For everything else (remove the background, adjust light and colour, effects, retouch, upscale) choose Add and edit: the photo goes in and Edit photo opens.",
+    "where": ["Cropping to the exact shape of a frame", "Matching a photo to the mood of your design"]
+  },
+  "stock-lb-edit": {
+    "title": "Add and edit",
+    "short": "Add the photo, then open Edit photo with every photo tool.",
+    "long": "The photo goes on the page as one step you can undo, selected, and Edit photo opens: Remove background, Adjust, Filters, Looks, Effects, Retouch, Upscale, Text behind and more. A free photo keeps its credit and licence.",
+    "where": ["Cutting out a person or product", "Giving a stock photo your own look"]
+  },
+  "stock-edit-aspect": {
+    "title": "Crop shape",
+    "short": "Crop to square, 4:5, 3:2, 16:9, 9:16 or 2:3.",
+    "long": "Choose a shape and a frame appears on the photo. Drag the frame, or use the arrow keys, to choose what stays; Zoom makes it smaller. Original keeps the whole photo.",
+    "where": ["A 4:5 Instagram post", "A 16:9 slide or thumbnail", "A 9:16 story"],
+    "demo": "crop"
+  },
+  "stock-edit-rotate": {
+    "title": "Rotate",
+    "short": "Turn the photo a quarter turn left or right.",
+    "long": "Rotates the photo in 90° steps before it is added, so a sideways photo comes in upright.",
+    "where": ["Turning a landscape photo into a portrait one"]
+  },
+  "stock-edit-flip": {
+    "title": "Flip",
+    "short": "Mirror the photo horizontally or vertically.",
+    "long": "Flip horizontally so a person faces into your design rather than out of it. Flip vertically for reflections and abstract textures.",
+    "where": ["Making a subject face your headline", "Balancing a layout"]
+  },
+  "stock-edit-looks": {
+    "title": "Looks",
+    "short": "The studio’s filters, previewed on this photo.",
+    "long": "Each thumbnail shows the photo with that look. Strength sets how much of it is applied. The look stays editable after the photo is added, in the Filters panel.",
+    "where": ["Warm, golden light for food and lifestyle", "Mono or Noir for editorial designs"],
+    "demo": "golden"
+  },
+  "stock-edit-light": {
+    "title": "Light and colour",
+    "short": "Brightness, contrast, saturation and warmth.",
+    "long": "Small corrections before the photo goes in. They stay editable afterwards in the Adjust panel.",
+    "where": ["Brightening a dark photo so text reads on it", "Cooling a photo to match a blue brand"]
+  },
+  "stock-edit-reset": {
+    "title": "Reset edits",
+    "short": "Back to the photo as it was.",
+    "long": "Clears the crop, rotation, flips, look and light changes made in the preview.",
+    "where": ["Starting the edit again"]
+  },
+  "stock-lb-add": {
+    "title": "Add to page",
+    "short": "Put the photo, with your edits, on the current page.",
+    "long": "Adds the photo centred on the page as one step you can undo. Without an open design it opens the photo as a new design.",
+    "where": ["Building a collage or mood board", "Adding a product shot to a flyer"]
+  },
+  "stock-lb-replace": {
+    "title": "Replace selected",
+    "short": "Swap the selected photo for this one; the frame and edits stay.",
+    "long": "The selected photo on the page takes this picture. Its size, position, mask, border, shadow and rotation stay; the new picture is fitted to fill the frame. It is one step you can undo.",
+    "where": ["Trying different photos in a template", "Filling an empty photo frame"]
+  },
+  "stock-lb-background": {
+    "title": "Set as background",
+    "short": "Make this photo fill the whole page behind everything.",
+    "long": "The photo becomes the page background, covering the page. Change its fit, blur or dim later in the Background panel. One step you can undo.",
+    "where": ["A full-bleed poster or story", "A soft backdrop behind text"]
+  },
+  "stock-lb-download": {
+    "title": "Download",
+    "short": "Save the photo, with your edits, to this device.",
+    "long": "Downloads the photo with the crop, rotation, flips, look and light you chose. Photos from online libraries come at the size their library allows for apps.",
+    "where": ["Using the photo in another app", "Keeping an edited copy"]
+  },
+  "photos-search": {
+    "title": "Search photos",
+    "short": "One search over your photos and the free photos.",
+    "long": "Type once and see your own photos (by name) and the free photos together, in two groups. The JustEdit collection answers as you type, even offline. Openverse and any library you connected join after a short pause, and only for a search you typed: nothing is sent anywhere before that. The arrow keys move into the results; Esc clears.",
+    "where": ["Finding a photo that matches your headline", "Checking whether you already used a photo"]
+  },
+  "photos-yours": {
+    "title": "Your photos",
+    "short": "Photos on this device, the ones in this design first.",
+    "long": "Every photo you added stays on this device and shows up here to use again, the ones already in this design first. Click one to add it, drag it onto the page, or drop it on a frame to fill it. See all lists every photo.",
+    "where": ["Using the same photo in another design", "Filling a collage with your own photos"]
+  },
+  "photos-free": {
+    "title": "Free photos",
+    "short": "Photos you may use in your designs: click to add, drag to place.",
+    "long": "The JustEdit collection is free to use with no credit line; photos from online libraries show their author and licence when you point at them. Click to add one, drag it where you want it, or drop it on a frame. See all opens the whole gallery with filters, favourites and the large preview.",
+    "where": ["A backdrop for a quote", "A product shot for a sale post"]
+  },
+  "photos-chips": {
+    "title": "Collections",
+    "short": "Narrow the free photos to one subject.",
+    "long": "Each chip is a collection of the JustEdit library: nature, people, food, business, textures, backgrounds and more. Choose one to see only those photos; choose it again to see everything.",
+    "where": ["Finding a texture for a background", "A portrait for a business card"]
+  },
+  "photos-drop": {
+    "title": "Add photos",
+    "short": "Choose photos, or drop them here.",
+    "long": "Add photos from this device: choose them, drop them on this box or on the page, or paste with Ctrl V. They stay on this device and are kept in Your photos for next time.",
+    "where": ["Bringing in photos from a shoot", "Pasting a screenshot"]
+  },
+  "photos-folders": {
+    "title": "Add folder",
+    "short": "Use the photos in a folder on this device.",
+    "long": "Choose a folder and its photos show up in Your photos and in the large gallery, found by file and folder names. JustEdit only reads the folder, never changes it, and nothing is uploaded. A photo you use is copied into your design, so it still works if the folder moves. Chrome and Edge remember the folder; after a restart they may ask once more (Allow access again). Firefox and Safari bring the photos in for this tab only.",
+    "where": ["A shoot sorted into folders", "Your brand photos folder", "A folder of logos and SVG icons"]
+  },
+  "photos-background": {
+    "title": "Use as background",
+    "short": "The photo fills the whole page behind everything.",
+    "long": "Sets the photo as the page background: it covers the page and stays behind every layer. Change or remove it later in Background.",
+    "where": ["A full-bleed photo behind a quote", "A texture behind a menu"]
+  },
+  "photos-shelf": {
+    "title": "Photos",
+    "short": "A few photos to add at once; See all opens every photo.",
+    "long": "Photos you used in this design and free photos, ready to add with one click or to drag onto the page or a frame. See all opens Photos inside Elements with the same search.",
+    "where": ["Adding a photo without leaving Elements"]
+  },
+  "photos-elements": {
+    "title": "Photos",
+    "short": "Your photos and free photos, with the same search as the Photos panel.",
+    "long": "Search your own photos and the free photos together. Click to add, or drag onto a frame to fill it; with a frame selected, a click fills it.",
+    "where": ["Filling a frame you just added", "Finding a photo while you browse elements"]
+  },
+  "stock-consent": {
+    "title": "Online photo libraries",
+    "short": "Set up once: may a search you type also go to online libraries?",
+    "long": "The JustEdit collection is part of the app and works offline. Online libraries such as Openverse (and Pexels, Pixabay or Unsplash once you connect them with a key) have many more photos and vectors, but to search them the words you type are sent to them. JustEdit asks once, in Set up photo libraries (it opens the first time you open Photos), and remembers your answer on this device. Openverse is on by default; connect it or add Pixabay, Pexels or Unsplash there too. Nothing is sent before you type, and nothing else leaves the device. Change it here any time.",
+    "where": ["Finding more photos than the built-in collection has", "Keeping every search on this device"]
+  },
+  "photos-vectors": {
+    "title": "Free vectors online",
+    "short": "Drawn images from online libraries, after the built-in graphics.",
+    "long": "For a search you type, Openverse adds SVG drawings that are CC0 or public domain (free for any use, no credit needed), and Pixabay adds its vectors if you connected it with a key (Pixabay Content License). They come in as pictures, with their credit kept in Design → Credits. They are fetched only when you search and are never part of the app.",
+    "where": ["An icon or drawing the built-in packs do not have", "Clip art for a flyer"]
+  }
+}

@@ -1,0 +1,587 @@
+{
+ "maker-menu": {
+  "title": "Menu and price list",
+  "short": "Menus for cafés, restaurants, bars, bakeries, salons and spas, in print, folded, on the table or on a screen.",
+  "long": "Type or paste your sections and items, pick one of 34 looks and a format: A4, Letter or A3, a DL long menu, a bi-fold or tri-fold, an A5 or A6 table tent, a menu board for a screen, or an Instagram post or story. Prices take your currency, the text fits itself to the page, and an \"Order here\" QR code, Wi-Fi, opening hours and dietary marks are built in. Everything stays editable layers.",
+  "where": [
+   "A new menu for the counter or the tables",
+   "A salon or spa price list",
+   "This week’s specials as a post or story",
+   "A menu per branch from one list"
+  ]
+ },
+ "maker-size": {
+  "title": "Size and format",
+  "short": "Pages, folded menus, table tents, screen boards and social sizes.",
+  "long": "Print sizes are laid out at the real paper size with print-ready PDFs: A4, US Letter, an A3 poster and a DL long menu. The bi-fold and tri-fold print on A4 sideways, outside and inside, with fold lines. Table tents print both faces on one sheet, the top one upside down, so both read the right way up once folded. Boards and posts are sized for screens and Instagram.",
+  "where": [
+   "A4 or Letter for most menus",
+   "Tri-fold for takeaway menus",
+   "A6 tent for café tables",
+   "Board 16:9 for a TV behind the counter"
+  ]
+ },
+ "menu-editor": {
+  "title": "Your menu",
+  "short": "Sections and items you type into, drag into order, or paste in.",
+  "long": "Each section (Coffee, Starters, Hair…) holds its items with a price. The arrow on an item opens its description, dietary marks, a time for salon services and a dish photo. Drag the dotted handle to reorder items or whole sections, or move them with Alt and the arrow keys. Everything you change shows in the preview straight away.",
+  "where": [
+   "Building a menu from scratch",
+   "Fixing a price or a typo",
+   "Moving the specials to the top"
+  ]
+ },
+ "menu-add-section": {
+  "title": "Add a section",
+  "short": "A new heading with its own items.",
+  "long": "Sections become the headings on the menu: Breakfast, Mains, Desserts, Cocktails, or Cuts, Colour and Treatments on a price list. Leave a section name empty for items that need no heading.",
+  "where": [
+   "A new course or category",
+   "Seasonal items in their own block"
+  ]
+ },
+ "menu-paste": {
+  "title": "Paste rows",
+  "short": "Paste cells from a spreadsheet or lines from a document.",
+  "long": "With a header row (Item, Price, Description, Section, Tags, Time, Photo) the columns are matched by name. Without one, each line is read on its own: a short line on its own is a section heading, and \"Flat white ..... 3.40\" becomes an item and its price. Add the rows to the menu, or replace it.",
+  "where": [
+   "Moving last year’s menu out of a document",
+   "Copying prices from your till or spreadsheet"
+  ]
+ },
+ "menu-import": {
+  "title": "CSV or Excel file",
+  "short": "Open a price list file; nothing leaves your device.",
+  "long": "Choose a CSV, TSV or Excel file. The first sheet is read on your device and matched to the menu’s columns the same way as pasted rows.",
+  "where": [
+   "A stock or till export",
+   "A price list kept in Excel"
+  ]
+ },
+ "menu-drag": {
+  "title": "Drag to reorder",
+  "short": "Hold the dotted handle and drag; or Alt and the arrow keys.",
+  "long": "Drag an item to move it within its section or into another one; drag a section’s handle to move the whole section with its items. On the keyboard, focus the handle and press Alt with the up or down arrow.",
+  "where": [
+   "Putting best sellers first",
+   "Changing the course order"
+  ]
+ },
+ "menu-tags": {
+  "title": "Dietary and other marks",
+  "short": "Veg, non-veg, vegan, gluten-free, nuts, spicy, chef’s pick, new.",
+  "long": "Marks are small neutral symbols: a ringed dot for vegetarian and a ringed triangle for non-vegetarian (different shapes as well as colours), letter rings for vegan, gluten-free, dairy-free, nuts and dairy, a chilli for spicy, a star for a chef’s pick and a NEW tab. They are generic marks, not any certification body’s logo, and the legend explains the ones you used. In a pasted Tags column you can write words such as \"veg, gf, spicy\".",
+  "where": [
+   "Allergen and diet information",
+   "Highlighting new and signature dishes"
+  ]
+ },
+ "menu-item-more": {
+  "title": "More about an item",
+  "short": "Description, marks, time and photo.",
+  "long": "Open an item to add a short description, its dietary marks, a time (for salon and spa services, such as 45 min) and which dish photo goes with it.",
+  "where": [
+   "Adding ingredients",
+   "Showing treatment times"
+  ]
+ },
+ "menu-kind": {
+  "title": "Menu or price list",
+  "short": "A food and drink menu, or a salon and spa price list.",
+  "long": "A price list uses words for services (\"Book here\", \"This month\") and shows the time of each service when you give one.",
+  "where": [
+   "Salons, barbers, nail studios and spas"
+  ]
+ },
+ "menu-business": {
+  "title": "Business name",
+  "short": "The name at the top of the menu.",
+  "long": "Shown large in the style’s headline face. Filled in from your business profile when there is one.",
+  "where": []
+ },
+ "menu-title": {
+  "title": "Title",
+  "short": "Menu, All-day menu, Brunch, Wine list…",
+  "long": "A short title above the name, in small spaced capitals.",
+  "where": []
+ },
+ "menu-tagline": {
+  "title": "Tagline",
+  "short": "A line under the name.",
+  "long": "For example \"Coffee · Kitchen · Bakery\" or \"Neapolitan pizza since 1998\".",
+  "where": []
+ },
+ "menu-items": {
+  "title": "Menu",
+  "short": "Your sections and items.",
+  "long": "Up to 120 items. The text shrinks a little to fit; before it gets too small to read in print you get a note, and long menus continue on another page.",
+  "where": []
+ },
+ "menu-currency": {
+  "title": "Prices",
+  "short": "Your currency, its symbol and how numbers are written.",
+  "long": "Type plain numbers and they are shown the local way: £12.50, $12.50, 12,50 € in most of Europe, €12.50 in Ireland, ₹1,250 with Indian grouping (₹1,25,000), AED 45, SAR 45 and more. Variants such as \"4.5 / 6\" keep both prices. Words such as \"Market price\" stay as you typed them.",
+  "where": [
+   "Any country",
+   "Menus in a second currency"
+  ]
+ },
+ "menu-decimals": {
+  "title": "Pence and cents",
+  "short": "Automatic, always, or only when needed.",
+  "long": "Automatic shows whole numbers when every price on the menu is whole (12, 14, 9) and two decimals when any price has pence or cents. Always shows 12.00. Only when needed shows 12 next to 12.50.",
+  "where": []
+ },
+ "menu-specialsTitle": {
+  "title": "Specials heading",
+  "short": "The heading of the specials box.",
+  "long": "Today’s specials, Chef’s specials, This month…",
+  "where": []
+ },
+ "menu-specials": {
+  "title": "Specials",
+  "short": "Up to four dishes in a box of their own.",
+  "long": "The box sits at the top of the menu; on a tri-fold it fills the inside flap, on a bi-fold the back, and on a table tent the back when you choose it.",
+  "where": [
+   "Daily dishes",
+   "Seasonal offers",
+   "Salon offers"
+  ]
+ },
+ "menu-photos": {
+  "title": "Dish photos",
+  "short": "Small round or square photos beside items.",
+  "long": "Up to 12. Put a number (1, 2, 3…) or the file name in an item’s Photo, or leave Photo empty everywhere and the photos go to the first items in order.",
+  "where": [
+   "Best sellers",
+   "Bakery counters"
+  ]
+ },
+ "menu-hero": {
+  "title": "Header or cover photo",
+  "short": "A wide photo above the name, or on a folded menu’s cover.",
+  "long": "Shown inside the border at the top of page menus and boards, and on the cover of bi-fold and tri-fold menus.",
+  "where": []
+ },
+ "menu-logo": {
+  "title": "Logo",
+  "short": "Your logo above the name.",
+  "long": "Keeps its own shape. A logo with a transparent background looks best.",
+  "where": []
+ },
+ "menu-orderUrl": {
+  "title": "Order or menu link",
+  "short": "The link the QR code opens.",
+  "long": "An online ordering page, a booking page or your menu online. The code holds exactly this link; try it with your phone before printing. Leave it empty for no code.",
+  "where": [
+   "Ordering at the table",
+   "Booking a salon appointment"
+  ]
+ },
+ "menu-qrLabel": {
+  "title": "Words by the code",
+  "short": "Order here, Scan to order, Book here…",
+  "long": "Printed under the code so people know what it does.",
+  "where": []
+ },
+ "menu-qrlook": {
+  "title": "QR style",
+  "short": "The plain code, a code look or a QR sticker.",
+  "long": "Every look is test-scanned. Stickers such as \"Order here\" or \"Menu\" bring their own words around the code.",
+  "where": []
+ },
+ "menu-wifi": {
+  "title": "Wi-Fi name",
+  "short": "Shown in the footer with the password.",
+  "long": "Shown as \"Wi-Fi  Name · Password  …\" so guests stop asking.",
+  "where": []
+ },
+ "menu-wifiPass": {
+  "title": "Wi-Fi password",
+  "short": "Printed next to the network name.",
+  "long": "Leave it empty for an open network.",
+  "where": []
+ },
+ "menu-hours": {
+  "title": "Opening hours",
+  "short": "Up to four lines.",
+  "long": "One line per period, for example \"Mon–Fri 7am–6pm\".",
+  "where": []
+ },
+ "menu-address": {
+  "title": "Address",
+  "short": "Shown in the footer and on the back of folded menus.",
+  "long": "",
+  "where": []
+ },
+ "menu-phone": {
+  "title": "Phone",
+  "short": "For bookings and takeaway.",
+  "long": "",
+  "where": []
+ },
+ "menu-social": {
+  "title": "Website and social",
+  "short": "Your handle and website.",
+  "long": "For example \"@yourcafe · yourcafe.example\".",
+  "where": []
+ },
+ "menu-branch": {
+  "title": "Branch or location line",
+  "short": "A line naming this branch.",
+  "long": "For several branches, \"Make one for each row of a list\" makes one menu per row of a list, filling the branch line, address, phone, Wi-Fi and the code’s link from each row.",
+  "where": [
+   "Chains and franchises",
+   "Pop-ups and market stalls"
+  ]
+ },
+ "menu-about": {
+  "title": "About us",
+  "short": "A few lines for the back of folded menus.",
+  "long": "Shown on the back panel of bi-fold and tri-fold menus.",
+  "where": []
+ },
+ "menu-note": {
+  "title": "Small print",
+  "short": "Allergy notes, service charge, prices include tax…",
+  "long": "Shown in italics at the foot of the menu.",
+  "where": []
+ },
+ "menu-legend": {
+  "title": "Explain the marks",
+  "short": "A key to the dietary marks you used.",
+  "long": "Lists only the marks on this menu, each with its words, so the meaning never depends on colour alone.",
+  "where": []
+ },
+ "menu-tentBack": {
+  "title": "Table tent back",
+  "short": "What the second face shows.",
+  "long": "Split the menu when long puts what does not fit on the front onto the back. Same on both sides repeats the front. Code, specials and Wi-Fi turns the back into an information face with a large code.",
+  "where": []
+ },
+ "menu-accent": {
+  "title": "Accent colour",
+  "short": "Replace the style’s accent with your brand colour.",
+  "long": "Used for prices, headings and ornaments. Text colours are adjusted so they stay readable.",
+  "where": []
+ },
+ "mk-style-menu-bistro": {
+  "title": "Bistro",
+  "short": "Cream paper, a fine double rule, Lora and dotted leaders to the price.",
+  "long": "Cream paper, a fine double rule, Lora and dotted leaders to the price. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-chalk": {
+  "title": "Café chalkboard",
+  "short": "A slate board in a wooden frame, chalk lettering and a yellow chalk accent.",
+  "long": "A slate board in a wooden frame, chalk lettering and a yellow chalk accent. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-kraft": {
+  "title": "Kraft paper",
+  "short": "Brown kraft board, stamped capitals and typewriter prices.",
+  "long": "Brown kraft board, stamped capitals and typewriter prices. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-diner": {
+  "title": "Classic diner",
+  "short": "Red bands, a checkerboard edge, a neon-sign script and bold prices.",
+  "long": "Red bands, a checkerboard edge, a neon-sign script and bold prices. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-street": {
+  "title": "Street food",
+  "short": "Sunny yellow, black pills, poster capitals: loud and quick to read.",
+  "long": "Sunny yellow, black pills, poster capitals: loud and quick to read. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-thali": {
+  "title": "Thali house",
+  "short": "Turmeric and saffron with a jaali border and mandala corners.",
+  "long": "Turmeric and saffron with a jaali border and mandala corners. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-tiffin": {
+  "title": "South Indian tiffin",
+  "short": "Banana-leaf green, leaf corners and rounded Baloo type.",
+  "long": "Banana-leaf green, leaf corners and rounded Baloo type. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-dhaba": {
+  "title": "Dhaba",
+  "short": "Truck-art colours: bunting, stripes and bright section bands.",
+  "long": "Truck-art colours: bunting, stripes and bright section bands. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-pizzeria": {
+  "title": "Pizzeria",
+  "short": "Gingham edges, tomato red and basil green, tall Oswald capitals.",
+  "long": "Gingham edges, tomato red and basil green, tall Oswald capitals. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-sushi": {
+  "title": "Sushi bar",
+  "short": "Rice paper, a wave band, a vermilion seal and quiet spaced type.",
+  "long": "Rice paper, a wave band, a vermilion seal and quiet spaced type. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-bakery": {
+  "title": "Bakery",
+  "short": "Scalloped edges, a sweet script and cocoa brown.",
+  "long": "Scalloped edges, a sweet script and cocoa brown. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-juice": {
+  "title": "Juice bar",
+  "short": "Citrus slices, orange and lime, round friendly type.",
+  "long": "Citrus slices, orange and lime, round friendly type. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-scandi": {
+  "title": "Scandinavian",
+  "short": "Oat paper, sage, a round sans and a great deal of air.",
+  "long": "Oat paper, sage, a round sans and a great deal of air. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-deco": {
+  "title": "Art Deco",
+  "short": "Black and gold, stepped corners, fans and tall capitals.",
+  "long": "Black and gold, stepped corners, fans and tall capitals. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-swiss": {
+  "title": "Swiss",
+  "short": "Flush left on a grid, a red square, numbered sections.",
+  "long": "Flush left on a grid, a red square, numbered sections. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-taqueria": {
+  "title": "Taquería",
+  "short": "Papel picado bunting, hot pink and teal, chunky type.",
+  "long": "Papel picado bunting, hot pink and teal, chunky type. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-gastropub": {
+  "title": "Gastropub",
+  "short": "Racing green, a cream frame, slab serifs and gold prices.",
+  "long": "Racing green, a cream frame, slab serifs and gold prices. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-garden": {
+  "title": "Garden café",
+  "short": "Cream with olive sprigs in the corners and a soft italic serif.",
+  "long": "Cream with olive sprigs in the corners and a soft italic serif. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-seafood": {
+  "title": "Seafood shack",
+  "short": "Sand and sea blue, wave lines and Raleway capitals.",
+  "long": "Sand and sea blue, wave lines and Raleway capitals. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-minimal": {
+  "title": "Minimal",
+  "short": "White, one sans, hairlines: calm and modern.",
+  "long": "White, one sans, hairlines: calm and modern. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-ink": {
+  "title": "Ink saver",
+  "short": "Black on white, outlines only: sharp on any home printer.",
+  "long": "Black on white, outlines only: sharp on any home printer. The same look on every format: page, fold, table tent, board and post.",
+  "where": [
+   "Everyday café, restaurant and takeaway menus",
+   "Table tents, boards and posts in the same look"
+  ]
+ },
+ "mk-style-menu-fine": {
+  "title": "Fine dining",
+  "short": "Ivory, centred courses, tracked Cormorant capitals and a gilt hairline.",
+  "long": "Ivory, centred courses, tracked Cormorant capitals and a gilt hairline. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-winebar": {
+  "title": "Wine bar",
+  "short": "Claret pages, Playfair italics and old-gold prices.",
+  "long": "Claret pages, Playfair italics and old-gold prices. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-patisserie": {
+  "title": "Pâtisserie",
+  "short": "Blush paper, rose-gold arches and a flowing script.",
+  "long": "Blush paper, rose-gold arches and a flowing script. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-omakase": {
+  "title": "Omakase",
+  "short": "Ink black, an ensō and a vermilion seal, courses in quiet capitals.",
+  "long": "Ink black, an ensō and a vermilion seal, courses in quiet capitals. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-grandhotel": {
+  "title": "Five-star hotel",
+  "short": "Midnight navy, an engraved gold border, Cinzel and Garamond.",
+  "long": "Midnight navy, an engraved gold border, Cinzel and Garamond. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-noir": {
+  "title": "Noir and gold",
+  "short": "Black lacquer, a gilt double frame and Bodoni capitals.",
+  "long": "Black lacquer, a gilt double frame and Bodoni capitals. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-champagne": {
+  "title": "Champagne brunch",
+  "short": "Champagne paper, rose-gold hairlines and Italiana capitals.",
+  "long": "Champagne paper, rose-gold hairlines and Italiana capitals. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-emerald": {
+  "title": "Emerald room",
+  "short": "Deep emerald, gold laurels and Cinzel, like a grand salon.",
+  "long": "Deep emerald, gold laurels and Cinzel, like a grand salon. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-chefs": {
+  "title": "Chef’s table",
+  "short": "Pure white, a tasting menu of centred courses, Bodoni and air.",
+  "long": "Pure white, a tasting menu of centred courses, Bodoni and air. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-marble": {
+  "title": "Marble and brass",
+  "short": "White marble with grey veins, Gloock and brass leaders.",
+  "long": "White marble with grey veins, Gloock and brass leaders. A luxury look: refined type, fine rules and generous space, in the manner of a starred restaurant or a five-star hotel, with no real brand’s marks.",
+  "where": [
+   "Tasting menus and fine dining",
+   "Hotel restaurants, wine bars and cocktail lounges",
+   "Special-occasion and seasonal menus"
+  ]
+ },
+ "mk-style-menu-spa": {
+  "title": "Spa serenity",
+  "short": "Sage mist, a hairline frame, Cormorant and spaced capitals.",
+  "long": "Sage mist, a hairline frame, Cormorant and spaced capitals. Made for price lists: services, times and prices line up, with the same layouts as the food menus.",
+  "where": [
+   "Salon, barber and spa price lists",
+   "Treatment menus with times",
+   "Reception desks and mirrors"
+  ]
+ },
+ "mk-style-menu-salon": {
+  "title": "Blush salon",
+  "short": "Blush pink, an arch frame, Playfair italics and Montserrat.",
+  "long": "Blush pink, an arch frame, Playfair italics and Montserrat. Made for price lists: services, times and prices line up, with the same layouts as the food menus.",
+  "where": [
+   "Salon, barber and spa price lists",
+   "Treatment menus with times",
+   "Reception desks and mirrors"
+  ]
+ },
+ "mk-style-menu-barber": {
+  "title": "Barber shop",
+  "short": "Charcoal, pole stripes down the edges, Oswald capitals.",
+  "long": "Charcoal, pole stripes down the edges, Oswald capitals. Made for price lists: services, times and prices line up, with the same layouts as the food menus.",
+  "where": [
+   "Salon, barber and spa price lists",
+   "Treatment menus with times",
+   "Reception desks and mirrors"
+  ]
+ }
+}

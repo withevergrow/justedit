@@ -1,0 +1,130 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s107-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s107-glow" cx="0.28" cy="0.45" r="0.5">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.16"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s107-glow-2" cx="0.72" cy="0.45" r="0.5">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.15"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s107-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s107-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s107-glow-2)"/>
+
+<!-- Wireless Sync Connection Arcs -->
+<path d="M238 286 C276 286 282 220 318 220" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M238 318 C294 318 390 360 510 360" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 5"/>
+
+<!-- Left Smartwatch Frame (Pure Hardware Device, Zero Humans) -->
+<circle cx="152" cy="300" r="112" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.2" stroke-opacity="0.25"/>
+<rect x="120" y="138" width="64" height="324" rx="18" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="120" y="138" width="64" height="324" rx="18" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="92" y="218" width="128" height="164" rx="32" class="c-shadow" fill="#0F172A" fill-opacity="0.12"/>
+<rect x="86" y="212" width="128" height="164" rx="30" class="c-ink" fill="#0F172A"/>
+<rect x="214" y="262" width="8" height="28" rx="4" class="c-muted" fill="#94A3B8"/>
+<rect x="96" y="222" width="108" height="144" rx="22" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Smartwatch Concentric Activity Rings -->
+<circle cx="150" cy="284" r="38" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="7"/>
+<path d="M150 246 A38 38 0 1 1 116 302" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="7" stroke-linecap="round"/>
+<circle cx="150" cy="284" r="25" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="7"/>
+<path d="M150 259 A25 25 0 1 1 132 302" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="7" stroke-linecap="round"/>
+<circle cx="150" cy="284" r="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="6"/>
+<path d="M150 272 A12 12 0 1 1 138 286" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="6" stroke-linecap="round"/>
+
+<rect x="116" y="338" width="68" height="12" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="128" y="341" width="44" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<!-- Companion Smartphone 1 (Center - Activity Rings & Waveform) -->
+<rect x="308" y="76" width="222" height="440" rx="30" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="300" y="68" width="222" height="440" rx="28" class="c-ink" fill="#0F172A"/>
+<rect x="312" y="80" width="198" height="416" rx="20" class="c-surface" fill="#FFFFFF"/>
+<rect x="384" y="88" width="54" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+
+<!-- Phone 1 Header & Rings -->
+<rect x="328" y="112" width="166" height="134" rx="14" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="384" cy="178" r="40" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="8"/>
+<path d="M384 138 A40 40 0 1 1 348 196" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="8" stroke-linecap="round"/>
+<circle cx="384" cy="178" r="26" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="8"/>
+<path d="M384 152 A26 26 0 1 1 364 194" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="8" stroke-linecap="round"/>
+<rect x="438" y="152" width="42" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+<rect x="438" y="170" width="38" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+<rect x="438" y="188" width="34" height="8" rx="4" class="c-success" fill="#10B981"/>
+
+<!-- Phone 1 Waveform Card -->
+<rect x="328" y="260" width="166" height="122" rx="14" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="344" y="276" width="84" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+<path d="M342 352 L362 352 L370 322 L378 362 L386 340 L404 340 L414 316 L422 362 L430 344 L452 344 L462 326 L478 344" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+
+<rect x="328" y="396" width="166" height="80" rx="14" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="344" y="414" width="106" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="344" y="432" width="134" height="26" rx="8" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Companion Smartphone 2 (Right - Chat Bubbles & Alerts) -->
+<rect x="520" y="128" width="222" height="416" rx="30" class="c-shadow" fill="#0F172A" fill-opacity="0.12"/>
+<rect x="512" y="120" width="222" height="416" rx="28" class="c-ink" fill="#0F172A"/>
+<rect x="524" y="132" width="198" height="392" rx="20" class="c-surface" fill="#FFFFFF"/>
+<rect x="596" y="140" width="54" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+
+<!-- Chat Bubbles inside Phone 2 -->
+<rect x="540" y="168" width="146" height="58" rx="14" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="556" y="184" width="104" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="556" y="200" width="84" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<rect x="562" y="240" width="144" height="50" rx="14" class="c-primary" fill="#4F46E5"/>
+<rect x="578" y="256" width="104" height="7" rx="3.5" class="c-surface" fill="#FFFFFF"/>
+<rect x="578" y="270" width="76" height="6" rx="3" class="c-surface" fill="#FFFFFF" fill-opacity="0.7"/>
+
+<rect x="540" y="304" width="166" height="84" rx="14" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="562" cy="330" r="10" class="c-success" fill="#10B981"/>
+<rect x="580" y="324" width="96" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="556" y="352" width="134" height="20" rx="8" class="c-surface" fill="#FFFFFF"/>
+<rect x="566" y="359" width="88" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<rect x="540" y="402" width="148" height="50" rx="14" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="556" y="418" width="108" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="556" y="432" width="74" height="6" rx="3" class="c-accent" fill="#06B6D4" fill-opacity="0.6"/>
+
+<rect x="540" y="468" width="166" height="36" rx="18" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="688" cy="486" r="12" class="c-primary" fill="#4F46E5"/>
+</svg>

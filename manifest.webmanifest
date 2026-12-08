@@ -1,0 +1,202 @@
+{
+  "id": "/",
+  "name": "JustEdit",
+  "short_name": "JustEdit",
+  "description": "Design Studio, PDF Studio and everyday tools. Everything stays on your device and works offline.",
+  "lang": "en",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": [
+    "standalone",
+    "minimal-ui"
+  ],
+  "orientation": "any",
+  "background_color": "#FAFAFA",
+  "theme_color": "#161616",
+  "categories": [
+    "photo",
+    "productivity",
+    "utilities",
+    "graphics"
+  ],
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "type": "image/webp",
+      "src": "assets/screenshots/studio-narrow.webp",
+      "sizes": "780x1688",
+      "form_factor": "narrow",
+      "label": "The Design Studio on a phone: layers, text and filters, all on your device"
+    },
+    {
+      "type": "image/webp",
+      "src": "assets/screenshots/home-narrow.webp",
+      "sizes": "780x1688",
+      "form_factor": "narrow",
+      "label": "Every tool in one place, working offline"
+    },
+    {
+      "type": "image/webp",
+      "src": "assets/screenshots/studio-wide.webp",
+      "sizes": "1440x900",
+      "form_factor": "wide",
+      "label": "Design with layers, templates and collages"
+    },
+    {
+      "type": "image/webp",
+      "src": "assets/screenshots/home-wide.webp",
+      "sizes": "1440x900",
+      "form_factor": "wide",
+      "label": "Design Studio, PDF Studio and 30 tools"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Design Studio",
+      "short_name": "Studio",
+      "description": "Start a new design",
+      "url": "./studio/",
+      "icons": [
+        {
+          "src": "assets/icons/shortcuts/studio-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Make a collage",
+      "short_name": "Collage",
+      "description": "Arrange several photos",
+      "url": "./studio/?tool=collage",
+      "icons": [
+        {
+          "src": "assets/icons/shortcuts/collage-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "PDF Studio",
+      "short_name": "PDF",
+      "description": "Edit, sign and fill PDFs",
+      "url": "./pdf-studio/",
+      "icons": [
+        {
+          "src": "assets/icons/shortcuts/pdf-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    },
+    {
+      "name": "Protect a PDF",
+      "short_name": "Protect",
+      "description": "Lock a PDF with a password, on this device",
+      "url": "./pdf-studio/?panel=bulk&job=protect",
+      "icons": [
+        {
+          "src": "assets/icons/shortcuts/protect-96.png",
+          "sizes": "96x96",
+          "type": "image/png"
+        }
+      ]
+    }
+  ],
+  "file_handlers": [
+    {
+      "action": "./studio/",
+      "accept": {
+        "application/vnd.justedit.pack+zip": [
+          ".jepack",
+          ".leproject"
+        ],
+        "application/vnd.justedit.recipe+json": [
+          ".jerecipe",
+          ".leworkflow"
+        ],
+        "image/png": [
+          ".png"
+        ],
+        "image/jpeg": [
+          ".jpg",
+          ".jpeg"
+        ],
+        "image/webp": [
+          ".webp"
+        ],
+        "image/gif": [
+          ".gif"
+        ],
+        "image/avif": [
+          ".avif"
+        ]
+      },
+      "icons": [
+        {
+          "src": "assets/icons/icon-192.png",
+          "sizes": "192x192",
+          "type": "image/png"
+        }
+      ],
+      "launch_type": "single-client"
+    }
+  ],
+  "share_target": {
+    "action": "./studio/?share-target=1",
+    "method": "POST",
+    "enctype": "multipart/form-data",
+    "params": {
+      "title": "title",
+      "text": "text",
+      "url": "url",
+      "files": [
+        {
+          "name": "media",
+          "accept": [
+            "image/*",
+            ".jepack",
+            ".leproject",
+            ".jerecipe",
+            ".leworkflow"
+          ]
+        }
+      ]
+    }
+  },
+  "launch_handler": {
+    "client_mode": [
+      "navigate-existing",
+      "auto"
+    ]
+  }
+}

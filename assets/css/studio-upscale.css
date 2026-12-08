@@ -1,0 +1,49 @@
+/* Apps → Upscale (assets/js/le-studio-upscale.js). Tokens only (docs/DESIGN.md). */
+.sxu { display: grid; gap: 14px; min-width: 0; }
+.sxu-photo { display: grid; grid-template-columns: 48px minmax(0, 1fr); gap: 12px; align-items: center; padding: 10px; border: 1px solid var(--line); border-radius: var(--r-md, 14px); background: var(--surface); }
+.sxu-thumb { width: 48px; height: 48px; border-radius: 10px; overflow: hidden; background: var(--surface-2); display: block; }
+.sxu-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sxu-photo-t { display: grid; gap: 2px; min-width: 0; }
+.sxu-photo-t b { font-size: var(--text-sm, 14px); font-weight: 650; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sxu-photo-t small { font-size: var(--text-xs, 12px); color: var(--muted); font-variant-numeric: tabular-nums; }
+.sxu .sx-sec { margin: 0; }
+.sxu-dims { margin: 8px 0 0; font-size: var(--text-sm, 14px); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sxu-methods { display: grid; gap: 8px; }
+.sxu-method {
+  display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; width: 100%; padding: 12px 14px; min-height: 44px;
+  text-align: left; font: inherit; color: var(--ink); cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--r-md, 14px); background: var(--surface);
+  transition: border-color var(--dur-2, 200ms) var(--ease, ease), background-color var(--dur-2, 200ms) var(--ease, ease);
+}
+.sxu-method:hover { border-color: var(--border-hover); }
+.sxu-method[aria-checked="true"] { border-color: var(--selected-edge); background: var(--selected-bg); box-shadow: 0 0 0 1px var(--selected-edge); }
+.sxu-method[aria-disabled="true"] { cursor: default; background: var(--surface-2); border-style: dashed; }
+.sxu-method:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sxu-radio { width: 18px; height: 18px; margin-top: 1px; border-radius: 50%; border: 2px solid var(--border-strong); box-sizing: border-box; position: relative; }
+.sxu-method[aria-checked="true"] .sxu-radio { border-color: var(--primary-edge); }
+.sxu-method[aria-checked="true"] .sxu-radio::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; background: var(--primary); }
+.sxu-m-t { display: grid; gap: 4px; min-width: 0; }
+.sxu-m-t b { font-size: var(--text-sm, 14px); font-weight: 650; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.sxu-m-t small { font-size: var(--text-xs, 12px); line-height: 1.45; color: var(--muted); }
+.sxu-badge { font-style: normal; font-size: 11px; font-weight: 600; letter-spacing: 0.02em; padding: 1px 7px; border-radius: 99px; background: var(--surface-2); color: var(--muted); }
+.sxu-method[aria-checked="true"] .sxu-badge { background: var(--surface); }
+.sxu-status { font-size: var(--text-xs, 12px); font-weight: 600; color: var(--private); line-height: 1.45; }
+.sxu-status.is-off { color: var(--warn); }
+.sxu-go { min-height: 44px; }
+.sxu-progress { display: grid; gap: 10px; padding: 16px 2px 6px; text-align: center; }
+.sxu-stage { margin: 0; font-size: var(--text-sm, 14px); font-weight: 650; font-variant-numeric: tabular-nums; color: var(--ink); min-height: 1.4em; }
+.sxu-sub { margin: 0; font-size: var(--text-xs, 12px); color: var(--muted); font-variant-numeric: tabular-nums; }
+.sxu-bar { position: relative; height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.sxu-bar i { position: absolute; inset: 0 auto 0 0; width: 0; border-radius: inherit; background: var(--primary); transition: width var(--dur-2, 200ms) var(--ease, ease); }
+.sxu-cancel { margin-top: 10px; min-height: 44px; }
+.sxu-result { display: grid; gap: 10px; }
+.sxu-compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.sxu-compare figure { margin: 0; display: grid; gap: 6px; min-width: 0; }
+.sxu-compare canvas { width: 100%; height: auto; display: block; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); image-rendering: auto; }
+.sxu-compare figure:first-child canvas { image-rendering: pixelated; }
+.sxu-compare figcaption { font-size: var(--text-xs, 12px); font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); text-align: center; }
+.sxu-done { margin: 4px 0 2px; display: grid; gap: 2px; text-align: center; }
+.sxu-done b { font-size: var(--text-md, 16px); color: var(--ink); font-variant-numeric: tabular-nums; }
+.sxu-done small { font-size: var(--text-xs, 12px); color: var(--muted); }
+.sxu-again { justify-self: center; min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .sxu-method, .sxu-bar i { transition: none; } }

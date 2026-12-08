@@ -1,0 +1,232 @@
+/* JustEdit: studio cut-out (background remover, Beta) and thumbnail kit. Prefix: sxc-. Tokens from app.css. */
+
+.sxc-lead { margin: 0 0 14px; font-size: 14px; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.sxc-beta {
+  display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: var(--r-pill, 999px);
+  border: 1px solid var(--border); color: var(--muted); font-size: 11px; font-weight: 700; letter-spacing: 0.04em; vertical-align: 1px;
+}
+
+/* First run: one decision. Options live behind "Other quality options". */
+.sxc-ask { margin: 0 0 12px; }
+.sxc-ask h3 { margin: 0 0 6px; font-size: 17px; font-weight: 700; letter-spacing: -0.01em; text-wrap: balance; }
+.sxc-ask-p { margin: 0 0 12px; font-size: 13.5px; line-height: 1.5; color: var(--muted); text-wrap: pretty; min-height: 3em; }
+.sxc-ask .btn-gold, .sxc-tk-go .btn-gold { color: var(--gold-ink); }
+.sxc-other { margin: 4px 0 0; border-top: 1px solid var(--line); }
+.sxc-other > summary, .sxc-about > summary {
+  display: flex; align-items: center; gap: 6px; min-height: 44px; cursor: pointer; list-style: none;
+  font-size: 13.5px; font-weight: 650; color: var(--ink);
+}
+.sxc-other > summary::-webkit-details-marker, .sxc-about > summary::-webkit-details-marker { display: none; }
+.sxc-other > summary::after, .sxc-about > summary::after {
+  content: ""; width: 7px; height: 7px; margin-left: 2px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-1, 120ms) var(--ease, ease);
+}
+.sxc-other[open] > summary::after, .sxc-about[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.sxc-other > summary:focus-visible, .sxc-about > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
+
+/* Option cards */
+.sxc-models { display: grid; gap: 10px; padding-bottom: 6px; }
+.sxc-opt { border: 1px solid var(--border); border-radius: var(--r-md, 14px); background: var(--surface); overflow: hidden; }
+.sxc-opt:has(.sxc-pick[aria-checked="true"]) { border-color: var(--amethyst); box-shadow: 0 0 0 1px var(--amethyst); }
+.sxc-pick {
+  display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 12px; align-items: start; width: 100%; padding: 12px; text-align: left;
+  border: 0; background: transparent; color: var(--ink); cursor: pointer; font: inherit;
+}
+.sxc-pick[aria-checked="true"] { background: var(--accent-soft); }
+.sxc-pick:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; border-radius: var(--r-md, 14px); }
+.sxc-ex { display: block; width: 92px; height: auto; aspect-ratio: 294 / 144; border-radius: 6px; object-fit: cover; background: var(--surface-2); }
+.sxc-otext { display: grid; gap: 4px; min-width: 0; }
+.sxc-ohead { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; }
+.sxc-ohead b { font-size: 14.5px; font-weight: 700; }
+.sxc-rec { display: inline-flex; align-items: center; height: 20px; padding: 0 7px; border-radius: 99px; background: var(--ink); color: var(--surface); font-size: 11px; font-weight: 700; }
+.sxc-obest { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.sxc-ometa { display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; font-size: 12px; font-weight: 650; color: var(--ink); }
+.sxc-q { display: inline-flex; align-items: center; gap: 6px; }
+.sxc-dots { display: inline-flex; gap: 3px; }
+.sxc-dots i { width: 7px; height: 7px; border-radius: 50%; background: var(--surface-3, var(--border)); box-shadow: inset 0 0 0 1px var(--border-hover); }
+.sxc-dots i.on { background: var(--amethyst); box-shadow: none; }
+.sxc-speed { color: var(--muted); font-weight: 600; }
+.sxc-odl { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.sxc-odl.is-ready { color: var(--ok); font-weight: 650; }
+.sxc-verdict { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 650; color: var(--faint); }
+.sxc-verdict::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+.sxc-verdict.is-ok { color: var(--ok); }
+.sxc-verdict.is-warn { color: var(--warn); }
+.sxc-verdict.is-err { color: var(--err); }
+.sxc-orow { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; padding: 0 12px 4px; }
+.sxc-link {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0; border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-size: 12.5px; font-weight: 650; color: var(--accent);
+}
+.sxc-link:hover span { text-decoration: underline; }
+.sxc-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 4px; }
+.sxc-about { flex-basis: 100%; }
+.sxc-about > summary { font-size: 12.5px; color: var(--muted); font-weight: 600; }
+.sxc-about dl { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 4px 12px; margin: 0 0 10px; font-size: 12px; line-height: 1.45; }
+.sxc-about dt { color: var(--faint); }
+.sxc-about dd { margin: 0; color: var(--muted); overflow-wrap: anywhere; }
+@media (max-width: 380px) {
+  .sxc-pick { grid-template-columns: 80px minmax(0, 1fr); gap: 10px; }
+  .sxc-ex { width: 80px; }
+}
+
+/* Quality ladder (Quick / Better / Best) and the folded groups */
+.sxc-ladder { display: grid; gap: 10px; }
+.sxc-fold { border-top: 1px solid var(--line); }
+.sxc-fold > summary {
+  display: flex; align-items: center; gap: 8px; min-height: 44px; cursor: pointer; list-style: none;
+  font-size: 13px; font-weight: 650; color: var(--muted);
+}
+.sxc-fold > summary::-webkit-details-marker { display: none; }
+.sxc-fold > summary::after {
+  content: ""; width: 6px; height: 6px; margin-left: auto; margin-right: 4px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+  transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-1, 120ms) var(--ease, ease);
+}
+.sxc-fold[open] > summary::after { transform: rotate(-135deg) translateY(-1px); }
+.sxc-fold > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
+.sxc-count {
+  display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px; border-radius: 99px;
+  background: var(--surface-2); color: var(--muted); font-size: 11px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.sxc-foldbody { display: grid; gap: 10px; padding-bottom: 10px; }
+.sxc-opt.is-weak, .sxc-opt.is-missing { background: var(--surface-2); border-style: dashed; }
+.sxc-opt.is-weak .sxc-ex, .sxc-opt.is-missing .sxc-ex { opacity: 0.6; filter: grayscale(0.6); }
+.sxc-pick.is-static { cursor: default; }
+span.sxc-ex { display: block; }
+.sxc-confirm h3 { overflow-wrap: anywhere; }
+.sxc-confirm .sxc-confirm-no { margin-top: 8px; width: 100%; justify-content: center; min-height: 44px; }
+.sxc-confirm .sx-note { margin: 0 0 12px; }
+
+/* Action rows (the other ways to cut out; the tools that fix a cut-out): one even list, full width, so a name is
+   never cut short. Each row: icon, name, one plain line on what it is for. A tool that stays on says "On". */
+.sxc-acts { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; margin: var(--pk-section-gap, 20px) 0 0; }
+.sxc-acts-h { margin: 0 0 6px; font-size: 13px; font-weight: 650; letter-spacing: -0.005em; color: var(--ink); }
+.sxc-act {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-width: 0; min-height: 52px; padding: 8px 10px; box-sizing: border-box;
+  border: 0; border-radius: var(--r-sm, 10px); background: transparent; color: var(--ink); text-align: left; cursor: pointer; font: inherit;
+  transition: background-color .15s ease, transform .12s cubic-bezier(.23, 1, .32, 1);
+}
+.sxc-act-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--r-xs, 8px); background: var(--surface-2); color: var(--ink); }
+.sxc-act-ic .sx-ic { width: 18px; height: 18px; }
+.sxc-act-t { flex: 1 1 auto; min-width: 0; display: grid; gap: 1px; }
+.sxc-act-t b { font-size: 13.5px; font-weight: 650; line-height: 1.3; overflow-wrap: anywhere; }
+.sxc-act-t small { font-size: 12.5px; line-height: 1.35; color: var(--muted); overflow-wrap: anywhere; }
+.sxc-act-on { display: none; flex: none; height: 22px; padding: 0 8px; border-radius: var(--r-pill, 99px); background: var(--primary); color: var(--on-primary); font-size: 11.5px; font-weight: 700; line-height: 22px; }
+.sxc-act[aria-pressed="true"] { background: var(--selected-bg, var(--accent-soft)); box-shadow: inset 0 0 0 1px var(--selected-edge, var(--accent)); }
+.sxc-act[aria-pressed="true"] .sxc-act-on { display: inline-block; }
+.sxc-act:active { transform: scale(.98); }
+.sxc-act:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: -2px; }
+@media (hover: hover) and (pointer: fine) { .sxc-act:hover { background: var(--fill, var(--surface-2)); } .sxc-act[aria-pressed="true"]:hover { background: var(--selected-bg, var(--accent-soft)); } }
+@media (prefers-reduced-motion: reduce) { .sxc-act { transition: none; } .sxc-act:active { transform: none; } }
+.sxc-ask + .sxc-other + .sxc-acts { margin-top: 12px; }
+/* Run again: the quality choices as chips, the soft-edges setting under them. */
+.sxc-redo { margin-top: var(--pk-section-gap, 20px); }
+.sxc-redo > .sx-note { margin: -2px 0 8px; }
+.sxc-redo:not(.has-choices) > .sx-note, .sxc-redo:not(.has-choices) > .sxc-acts-h { display: none; }
+.sxc-matte { display: flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 6px; font-size: 13.5px; cursor: pointer; }
+.sxc-matte input { width: 18px; height: 18px; margin: 0; accent-color: var(--accent, currentColor); }
+
+/* Errors */
+.sxc-alert { margin: 0 0 14px; padding: 12px 14px; border-radius: var(--r-md, 14px); border: 1px solid var(--border); background: var(--surface-2); }
+.sxc-alert strong { display: block; font-size: 14px; margin-bottom: 4px; }
+.sxc-alert p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.sxc-alert-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.sxc-alert-act:empty { display: none; }
+
+/* Progress */
+.sxc-progress { display: grid; justify-items: center; gap: 10px; padding: 18px 4px 14px; text-align: center; }
+.sxc-run-art { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 14px; background: var(--surface-2); color: var(--ink); }
+.sxc-run-art .sx-ic { width: 26px; height: 26px; }
+.sxc-stage { margin: 0; font-size: 14px; font-weight: 600; font-variant-numeric: tabular-nums; min-height: 1.4em; }
+.sxc-bar { position: relative; width: 100%; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
+.sxc-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: var(--amethyst); transition: width var(--dur-2, 200ms) var(--ease, ease); }
+.sxc-bar.is-busy i { width: 34%; animation: sxc-slide 1.15s var(--ease, ease) infinite; }
+@keyframes sxc-slide { from { transform: translateX(-100%); } to { transform: translateX(300%); } }
+@media (prefers-reduced-motion: reduce) { .sxc-bar.is-busy i { animation: none; width: 100%; opacity: 0.45; } }
+
+/* After a cut-out */
+.sxc-donehead { display: flex; align-items: center; gap: 8px; margin-bottom: 10px; }
+.sxc-donehead .sx-note { margin: 0; }
+.sxc-seg { width: 100%; }
+.sxc-seg button { flex: 1; }
+.sxc-retry { display: flex; flex-wrap: wrap; gap: 6px; }
+.sxc-retry .sx-chip { min-height: 36px; }
+.sxc-retry:empty { display: none; }
+.sxc-colors { margin-top: 10px; }
+.sxc-put { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.sxc-put .sx-chip { min-height: 40px; }
+.sxc-foot { margin-top: 6px; }
+
+/* Entry card inside Edit photo / Effects */
+.sxc-entry {
+  display: flex; align-items: center; gap: 12px; margin: 0 0 14px; padding: 10px 10px 10px 14px;
+  border: 1px solid var(--border); border-radius: var(--r-md, 14px); background: var(--surface);
+}
+.sxc-entry-txt { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.sxc-entry-txt b { font-size: 14px; font-weight: 700; }
+.sxc-entry-txt small { font-size: 12px; color: var(--muted); }
+.sxc-entry .btn { flex: none; min-height: 44px; }
+
+/* Brush overlay (Refine) */
+.sxc-brush { position: absolute; inset: 0; z-index: 4; touch-action: none; cursor: none; }
+.sxc-brush canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sxc-size { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 8px; flex: none; font-size: 12.5px; font-weight: 650; color: var(--muted); }
+.sx .sxc-size input[type="range"] { width: 110px; min-width: 0; flex: none; margin: 0; padding: 0; accent-color: var(--amethyst); }
+@media (max-width: 767px) {
+  .sxc-size { padding: 0 4px; gap: 0; }
+  .sxc-size span { display: none; }
+  .sx .sxc-size input[type="range"] { width: 70px; height: 44px; }
+  .sx-tool .sxc-tb span { white-space: nowrap; }
+}
+
+/* Thumbnail kit */
+.sxc-tk-photos { margin-bottom: 4px; }
+.sxc-tk-add { display: grid; place-items: center; color: var(--muted); border: 1.5px dashed var(--border-hover); background: var(--surface); }
+.sxc-tk-add .sx-ic { width: 22px; height: 22px; }
+.sxc-tk-add { align-content: center; gap: 4px; } .sxc-tk-add span { font-size: 11.5px; font-weight: 600; line-height: 1.1; }
+.sxc-tk-head { width: 100%; font-size: 16px; }
+.sxc-tk-go { display: grid; gap: 8px; justify-items: center; }
+.sxc-tk-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sxc-tk-card {
+  display: grid; gap: 6px; padding: 0; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; font: inherit; min-width: 0;
+}
+.sxc-tk-art {
+  display: block; aspect-ratio: 16 / 9; border-radius: var(--r-xs, 6px); overflow: hidden; background: var(--surface-2);
+  box-shadow: 0 0 0 1px var(--line); transition: transform var(--dur-1, 120ms) var(--ease, ease), box-shadow var(--dur-1, 120ms) var(--ease, ease);
+}
+.sxc-tk-card:hover .sxc-tk-art { box-shadow: 0 0 0 2px var(--amethyst); }
+.sxc-tk-card:active .sxc-tk-art { transform: scale(0.98); }
+.sxc-tk-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: var(--r-xs, 6px); }
+.sxc-tk-canvas { display: block; width: 100%; height: 100%; }
+.sxc-tk-card small { font-size: 12px; font-weight: 600; color: var(--muted); line-height: 1.3; }
+
+/* While refining (mode 'cutout-refine') or using the precise tools: the mini toolbar hides; Done and Cancel are on the studio's
+   mode bar (top centre of the canvas), never in the toolbar or its More menu. */
+.sx.is-cutbrush .sx-mini { display: none !important; }
+.sxc-refine-ov[data-tool="pen"], .sxc-refine-ov[data-tool="lasso"], .sxc-refine-ov[data-tool="magic"] { cursor: crosshair; }
+.sxc-refine-ov:focus { outline: none; }
+.sxc-refine-ov.is-pan { cursor: grab; }
+.sxc-refine-ov.is-panning { cursor: grabbing; }
+.sxc-tip {
+  position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); max-width: min(520px, calc(100% - 24px)); margin: 0;
+  padding: 8px 12px; border-radius: 10px; background: rgba(23, 19, 31, .86); color: #fff; font-size: 12.5px; line-height: 1.35;
+  text-align: center; pointer-events: none;
+}
+.sxc-tip:empty { display: none; }
+.sxc-refine-ov .sx-sr { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* The mode bar shows the tool hint on wide screens; the tip is for touch and narrow screens. */
+@media (min-width: 768px) and (pointer: fine) { .sxc-tip { display: none; } }
+/* Refine toolbar sliders: labelled on wide bars, bare when the bar is tight. */
+.sx .sxc-range input[type="range"] { width: 96px; }
+#sx-tool.is-tight .sxc-range span { display: none; }
+#sx-tool.is-tight .sxc-range input[type="range"] { width: 76px; }
+#sx-tool .sxc-keep[aria-pressed="true"] .sx-ic { color: var(--ok); }
+#sx-tool .sxc-erase[aria-pressed="true"] .sx-ic { color: var(--err); }
+.sx-pop-menu kbd { margin-left: auto; padding-left: 16px; font: inherit; font-size: 12px; color: var(--muted); }
+@media (max-width: 767px) {
+  .sx #sx-tool .sxc-range input[type="range"] { width: 60px; height: 44px; }
+  .sxc-tip { bottom: 8px; font-size: 12px; }
+}
+@media (pointer: coarse) {
+  #sx-tool .sxc-range { min-height: 44px; }
+}

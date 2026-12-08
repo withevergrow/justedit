@@ -1,0 +1,406 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>JSON Formatter &amp; Validator: Beautify, Minify | Free</title>
+<meta name="description" content="Free JSON formatter and validator: beautify as you type with 2/4-space or tab indent, minify, sort keys, see errors by line and column, fix common mistakes and browse a JSON tree. Offline.">
+<meta name="keywords" content="json formatter, json validator, json beautifier, pretty print json, minify json, json viewer, json tree viewer, sort json keys, json lint, fix json">
+<link rel="canonical" href="https://justedit.io/json-formatter/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F5F5F7">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JustEdit">
+<meta property="og:title" content="JSON Formatter &amp; Validator: Free &amp; Private">
+<meta property="og:description" content="Beautify, minify, validate, fix and explore JSON in a collapsible tree, private and offline in your browser.">
+<meta property="og:url" content="https://justedit.io/json-formatter/">
+<meta property="og:image" content="https://justedit.io/assets/photos/tools/json-formatter/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/le-skins.css">
+<link rel="stylesheet" href="../assets/css/le-kit.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="stylesheet" href="../assets/css/le-footer.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JSON Formatter & Validator","url":"https://justedit.io/json-formatter/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser-based)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free JSON formatter and validator: beautify as you type with 2/4-space or tab indent, minify, sort keys, see errors by line and column, fix common mistakes and browse a JSON tree. Offline.","featureList":["Formats as you type","Indent with 2 spaces, 4 spaces or tabs","Minify","Sort keys A–Z at every level","Errors with line, column and the exact spot","Try to fix: trailing commas, comments, single quotes, unquoted keys","Collapsible tree view","Open or drop a .json file","Copy or download .json","Settings remembered on this device","Works offline","No upload: data stays on your device"]},{"@type":"HowTo","name":"How do I format and validate JSON?","totalTime":"PT1M","step":[{"@type":"HowToStep","position":1,"name":"Paste or open","text":"Paste JSON into the box, drop a .json file onto it, or press Open file. It is checked and formatted as you go."},{"@type":"HowToStep","position":2,"name":"Pick the output","text":"Choose Format or Minify, the indent (2 spaces, 4 spaces or Tab) and whether to sort keys A–Z. Switch to Tree to fold and unfold the data."},{"@type":"HowToStep","position":3,"name":"Fix or copy","text":"If there is an error, jump to it or press Try to fix. When it is valid, copy the result or download it as a .json file."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I find the error in invalid JSON?","acceptedAnswer":{"@type":"Answer","text":"The box shows the parser message with the line and column number and a few lines around it with a caret under the spot. Press Jump to error to select that position in the input."}},{"@type":"Question","name":"Can it fix broken JSON?","acceptedAnswer":{"@type":"Answer","text":"Often. Try to fix removes comments and trailing commas, turns single-quoted strings into double-quoted ones, quotes bare keys and replaces undefined and NaN with null. It is offered only when the repaired text is valid, and Undo fix brings your original back."}},{"@type":"Question","name":"What is the difference between format and minify?","acceptedAnswer":{"@type":"Answer","text":"Format (beautify) adds line breaks and indentation for readability. Minify removes all unnecessary whitespace to make the JSON as small as possible for transfer or storage."}},{"@type":"Question","name":"Why is my JSON invalid?","acceptedAnswer":{"@type":"Answer","text":"The most common causes are trailing commas, single-quoted strings, unquoted property names, comments and special values like NaN or undefined. Standard JSON allows none of these."}},{"@type":"Question","name":"Can it sort JSON keys?","acceptedAnswer":{"@type":"Answer","text":"Yes. Turn on Sort keys and the formatter orders object keys alphabetically at every level. Array order is never changed."}},{"@type":"Question","name":"Is my JSON sent to a server?","acceptedAnswer":{"@type":"Answer","text":"No. Parsing and formatting run entirely in your browser with JavaScript, so your data never leaves your device and the tool works offline."}},{"@type":"Question","name":"How large a JSON file can it handle?","acceptedAnswer":{"@type":"Answer","text":"Files of tens of megabytes work on most devices. The limit is your device's memory; the tree view stays fast because it only renders the nodes you expand."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JustEdit","item":"https://justedit.io/"},{"@type":"ListItem","position":2,"name":"Developer tools","item":"https://justedit.io/#dev"},{"@type":"ListItem","position":3,"name":"JSON Formatter & Validator","item":"https://justedit.io/json-formatter/"}]}]}
+</script>
+<style>
+/* JSON formatter only. Shared parts are in tools.css. */
+.jf-opts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-5); }
+.jf-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.jf-grp .tl-label { font-size: var(--text-sm); color: var(--muted); margin-right: 4px; }
+.jf-opts .check { margin: 0; }
+.jf-opts .tl-sp { flex: 1; }
+.jf-panes { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s-4); margin-top: var(--s-4); align-items: start; }
+.jf-pane { display: grid; gap: 8px; min-width: 0; }
+.jf-tb { display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 44px; }
+.jf-tb label, .jf-tb .tl-label { font-weight: 680; font-size: var(--text-sm); }
+.jf-tb small { color: var(--muted); font-size: var(--text-sm); font-variant-numeric: tabular-nums; }
+.jf-pane textarea, .jf-tree { width: 100%; min-height: 420px; max-height: 70vh; padding: var(--s-3) var(--s-4); border-radius: var(--r-lg); font: 400 0.88rem/1.6 var(--mono); tab-size: 2; }
+.jf-pane textarea { resize: vertical; white-space: pre; overflow: auto; }
+#out { background: var(--surface-2); }
+#inp.is-over { outline: 2px dashed var(--accent); outline-offset: 2px; }
+#inp.is-bad { border-color: color-mix(in srgb, var(--err) 55%, var(--border)); }
+.jf-status { margin: 0; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; min-height: 32px; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
+.jf-badge { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-weight: 650; }
+.jf-badge.ok { background: color-mix(in srgb, var(--ok) 14%, transparent); color: var(--ok-ink, var(--ink)); }
+.jf-badge.bad { background: color-mix(in srgb, var(--err) 14%, transparent); color: var(--ink); }
+.jf-badge svg { width: 16px; height: 16px; }
+.jf-err { display: grid; gap: 8px; border: var(--hair-w) solid color-mix(in srgb, var(--err) 40%, var(--line)); background: color-mix(in srgb, var(--err) 7%, var(--surface)); color: var(--ink); border-radius: var(--r-lg); padding: 14px 16px; }
+.jf-err h3 { margin: 0; font-size: var(--text-md); }
+.jf-err p { margin: 0; font-size: var(--text-sm); }
+.jf-err pre { margin: 0; font: .82rem/1.5 var(--mono); overflow-x: auto; white-space: pre; color: var(--ink); }
+.jf-err .caret { color: var(--err); font-weight: 800; }
+.jf-err .jf-acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.jf-tree { background: var(--surface); border: var(--hair-w) solid var(--border); overflow: auto; }
+.jf-tree details { padding-left: 16px; }
+.jf-tree > details { padding-left: 0; }
+.jf-tree summary { cursor: pointer; list-style: none; margin-left: -14px; padding-left: 14px; position: relative; min-height: 24px; }
+.jf-tree summary::-webkit-details-marker { display: none; }
+.jf-tree summary::before { content: '\25B8'; position: absolute; left: 0; color: var(--muted); }
+.jf-tree details[open] > summary::before { content: '\25BE'; }
+.jf-tree .ln { padding-left: 16px; white-space: nowrap; }
+.jf-k { color: var(--accent-ink, var(--brand)); } .jf-s { color: var(--ok); } .jf-n { color: var(--warn); } .jf-b { color: var(--brand-2); } .jf-z { color: var(--muted); }
+.jf-c { color: var(--muted); font-size: .8rem; }
+.jf-acts2 { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.jf-acts2 .btn-primary { min-height: 48px; padding: 0 24px; min-width: 140px; }
+@media (max-width: 899px) {
+  .jf-panes { grid-template-columns: minmax(0, 1fr); }
+  .jf-pane textarea, .jf-tree { min-height: 220px; }
+}
+</style>
+</head>
+<body class="tl-page" data-tl-cat="dev">
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site-header"><div class="container">
+  <a class="logo" href="../"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>JustEdit</a>
+  <span class="nav-spacer"></span>
+  <button class="btn btn-sm install-btn" type="button"> Install app</button>
+  <a class="btn btn-sm" href="../#all-tools">All tools</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../#dev">Developer tools</a> › JSON Formatter &amp; Validator</nav>
+
+  <section class="tl-hero" aria-labelledby="tl-title">
+    <div class="tl-hero-copy">
+      <p class="tl-kicker"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></i>JSON Formatter &amp; Validator</p>
+      <h1 id="tl-title">Format and check JSON, <em>as you paste.</em></h1>
+      <p class="tl-promise">Paste JSON and get it <strong>beautified, minified or sorted at once</strong>, with any error pointed out by line and column, and a fix for the usual mistakes. Your data stays on this device.</p>
+      <ul class="tl-trust" aria-label="Why it is safe">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free, no account</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No upload</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works offline</li>
+      </ul>
+    </div>
+    <figure class="tl-art" aria-hidden="true">
+      <span class="tl-blob"></span>
+      <span class="tl-art-fb"><svg viewBox="0 0 400 400">
+        <text x="58" y="290" font-size="230" font-weight="300" font-family="ui-monospace,monospace" style="fill:var(--tl-a)">{</text>
+        <text x="232" y="290" font-size="230" font-weight="300" font-family="ui-monospace,monospace" style="fill:var(--tl-a)">}</text>
+        <rect x="150" y="120" width="110" height="24" rx="8" style="fill:var(--tl-b)"/><rect x="170" y="156" width="90" height="24" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/><rect x="170" y="192" width="70" height="24" rx="8" style="fill:var(--tl-c)"/><rect x="150" y="228" width="100" height="24" rx="8" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/>
+        <rect x="120" y="306" width="170" height="44" rx="22" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/><text x="205" y="334" text-anchor="middle" font-size="17" font-weight="700" font-family="system-ui,sans-serif" style="fill:var(--ink)">✓ Valid JSON</text></svg></span>
+      <img data-tl-src="json-formatter/hero.webp" alt="" width="720" height="720" decoding="async">
+    </figure>
+  </section>
+
+<section class="tl-app" id="tool" aria-label="JSON Formatter and Validator" data-state="empty">
+    <div class="tl-work" style="margin-top:0">
+      <div class="jf-opts">
+        <div class="jf-grp"><span class="tl-label" id="mode-l">Output</span><div class="tl-chips" role="radiogroup" aria-labelledby="mode-l" id="modeG"><button type="button" class="tl-chip" role="radio" aria-checked="true" id="fmt" data-v="format">Format</button><button type="button" class="tl-chip" role="radio" aria-checked="false" id="min" data-v="minify">Minify</button></div></div>
+        <div class="jf-grp"><span class="tl-label" id="indLbl">Indent</span><div class="tl-chips" role="radiogroup" aria-labelledby="indLbl" id="ind"><button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="2">2 spaces</button><button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="4">4 spaces</button><button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="tab">Tab</button></div></div>
+        <label class="check"><input type="checkbox" id="sort"> Sort keys A–Z</label>
+      </div>
+      <div class="jf-panes">
+        <div class="jf-pane">
+          <div class="jf-tb"><label for="inp">Your JSON <small id="inInfo"></small></label>
+            <span class="jf-acts2"><button class="btn btn-quiet btn-sm" type="button" id="open">Open file</button><button class="btn btn-quiet btn-sm" type="button" id="sample">Sample</button><button class="btn btn-quiet btn-sm" type="button" id="clear">Clear</button></span>
+            <input type="file" id="file" accept=".json,application/json,text/plain" hidden aria-label="Open a JSON file"></div>
+          <textarea id="inp" class="textarea" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder='Paste JSON here, drop a .json file, or press Sample. For example {"name":"JustEdit","free":true}'></textarea>
+          <p class="jf-status" id="msg" role="status"></p>
+          <div id="err" hidden></div>
+        </div>
+        <div class="jf-pane" id="result">
+          <div class="jf-tb"><div class="tl-chips" role="radiogroup" aria-label="View" id="view"><button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="text">Text</button><button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="tree">Tree</button></div>
+            <span class="jf-acts2"><small id="sizes"></small><button class="btn btn-quiet btn-sm" type="button" id="expand" hidden>Expand all</button><button class="btn btn-quiet btn-sm" type="button" id="collapse" hidden>Collapse all</button></span></div>
+          <label for="out" class="tl-sr">Formatted JSON</label>
+          <textarea id="out" class="textarea" readonly spellcheck="false" placeholder="The formatted JSON appears here as you paste."></textarea>
+          <div id="tree" class="jf-tree" role="tree" aria-label="JSON tree" hidden></div>
+          <div class="jf-acts2">
+            <button class="btn btn-primary" type="button" id="copy" disabled><span class="tl-morph">Copy JSON</span></button>
+            <button class="btn" type="button" id="dl" disabled>Download .json</button>
+            <button class="btn btn-quiet" type="button" id="val">Validate</button>
+          </div>
+        </div>
+      </div>
+      <p class="tl-private" style="margin-top:var(--s-4)">Checked and formatted on this device with your browser’s own JSON parser. Nothing is uploaded.</p>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="how">
+    <p class="k-label">Three steps</p>
+    <h2 id="how">How do I format and validate JSON?</h2>
+    <p class="tl-answer"><strong>Paste your JSON into the left box: it is checked and formatted on the right at once.</strong> If it is broken, the error shows the line and column, and Try to fix repairs the usual mistakes.</p>
+    <ol class="tl-howto">
+      <li><h3>Paste or open</h3><p>Paste JSON into the box, drop a .json file onto it, or press Open file. It is checked and formatted as you go.</p></li>
+      <li><h3>Pick the output</h3><p>Choose Format or Minify, the indent (2 spaces, 4 spaces or Tab) and whether to sort keys A–Z. Switch to Tree to fold and unfold the data.</p></li>
+      <li><h3>Fix or copy</h3><p>If there is an error, jump to it or press Try to fix. When it is valid, copy the result or download it as a .json file.</p></li>
+    </ol>
+    <figure class="tl-clip" data-tl-clip="json-formatter/clip" hidden>
+      <div class="tl-clip-frame"><video muted playsinline loop preload="none" aria-label="Screen recording: a sample JSON is formatted, its last brace is deleted so the error and its line show, and typing the brace back makes it valid again."></video>
+        <button type="button" class="btn btn-sm tl-clip-btn" hidden><span>Play</span></button></div>
+      <figcaption>Paste, see the error and its line, fix it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="what">
+    <p class="k-label">How it works</p>
+    <h2 id="what">What does a JSON formatter and validator do?</h2>
+    <div class="tl-duo">
+    <div class="tl-prose">
+<p><strong>A JSON formatter re-indents JSON so it is easy to read, and a validator checks that it follows the JSON standard (RFC 8259).</strong> This tool does both as you type, and also minifies, sorts keys and shows the data as a collapsible tree.</p>
+      <p>Validation uses your browser’s own <code>JSON.parse</code>, the same strict parser web apps use. When the JSON is invalid, the tool reports the line and column of the error and selects that spot in the input. Common causes are trailing commas, single quotes, unquoted keys and comments, none of which standard JSON allows. Try to fix removes comments and trailing commas, turns single quotes into double quotes, quotes bare keys and turns <code>undefined</code> and <code>NaN</code> into <code>null</code>; the result is checked again before it replaces your text, and Undo puts the original back.</p>
+      <p>Everything runs on your device, so it is safe for API keys and private data. Multi-megabyte files work because the tree only draws the parts you open; above 1 MB the page formats when you pause rather than on every key.</p>
+    </div>
+    <div class="tl-statgrid">
+      <div class="k-card k-stat"><span class="k-stat__label">Uploaded</span><b class="k-stat__value">0 bytes</b><span class="tl-help">everything runs in this browser tab</span></div>
+      <div class="k-card k-stat"><span class="k-stat__label">Try to fix</span><b class="k-stat__value">4 repairs</b><span class="tl-help">trailing commas, comments, single quotes and bare keys</span></div>
+      <div class="k-card k-stat"><span class="k-stat__label">Offline</span><b class="k-stat__value">Yes</b><span class="tl-help">works with no connection after the first visit</span></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="tl-sec tl-faq" aria-labelledby="faq">
+    <p class="k-label">FAQ</p>
+    <h2 id="faq">Questions people ask</h2>
+    <div class="faq">
+      <details><summary>How do I find the error in invalid JSON?</summary><p>The box shows the parser message with the line and column number and a few lines around it with a caret under the spot. Press Jump to error to select that position in the input.</p></details>
+      <details><summary>Can it fix broken JSON?</summary><p>Often. Try to fix removes comments and trailing commas, turns single-quoted strings into double-quoted ones, quotes bare keys and replaces undefined and NaN with null. It is offered only when the repaired text is valid, and Undo fix brings your original back.</p></details>
+      <details><summary>What is the difference between format and minify?</summary><p>Format (beautify) adds line breaks and indentation for readability. Minify removes all unnecessary whitespace to make the JSON as small as possible for transfer or storage.</p></details>
+      <details><summary>Why is my JSON invalid?</summary><p>The most common causes are trailing commas, single-quoted strings, unquoted property names, comments and special values like NaN or undefined. Standard JSON allows none of these.</p></details>
+      <details><summary>Can it sort JSON keys?</summary><p>Yes. Turn on Sort keys and the formatter orders object keys alphabetically at every level. Array order is never changed.</p></details>
+      <details><summary>Is my JSON sent to a server?</summary><p>No. Parsing and formatting run entirely in your browser with JavaScript, so your data never leaves your device and the tool works offline.</p></details>
+      <details><summary>How large a JSON file can it handle?</summary><p>Files of tens of megabytes work on most devices. The limit is your device's memory; the tree view stays fast because it only renders the nodes you expand.</p></details>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="rel">
+    <p class="k-label">Keep going</p>
+    <h2 id="rel">What other developer tools are here?</h2>
+    <ul class="tl-more">
+      <li class="tl-more-hub"><a class="tl-hub" href="../tools/">
+        <img class="tl-hub-bg" src="../assets/photos/jobs/tools-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <img class="tl-hub-art" src="../assets/photos/jobs/art/tools.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+        <span class="tl-hub-body"><span class="k-label">All tools</span><b>Every free browser tool</b><small>Images, PDFs, text and utilities on one page. Private and offline.</small></span>
+      </a></li>
+      <li><a class="tl-rel" href="../base64-encoder/""><span class="tl-rel-pic"><img data-tl-src="base64-encoder/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h4v10H4zM10 7h4M12 7v10M16 7h4v4h-4v6h4"/></svg></span><span class="tl-rel-body"><b>Base64 Encode &amp; Decode</b><small>Text and files to Base64 and back.</small></span></a></li>
+      <li><a class="tl-rel" href="../hash-generator/""><span class="tl-rel-pic"><img data-tl-src="hash-generator/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></span><span class="tl-rel-body"><b>Hash Generator</b><small>SHA-256, SHA-1 and MD5 for text and files.</small></span></a></li>
+      <li><a class="tl-rel" href="../uuid-generator/""><span class="tl-rel-pic"><img data-tl-src="uuid-generator/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M7 9h10M7 13h6"/></svg></span><span class="tl-rel-body"><b>UUID Generator</b><small>Random v4 and time-ordered v7 IDs.</small></span></a></li>
+      <li><a class="tl-rel" href="../text-diff/""><span class="tl-rel-pic"><img data-tl-src="text-diff/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h4M7 6v4M15 16h4"/></svg></span><span class="tl-rel-body"><b>Text Compare</b><small>See what changed between two texts.</small></span></a></li>
+    </ul>
+  </section>
+
+  <aside class="k-cta tl-cta" aria-labelledby="cta-t">
+    <div>
+      <h2 class="k-title" id="cta-t">Thirty tools, all on your device</h2>
+      <p>Images, PDFs, text and everyday utilities. Free, no account, and they keep working offline.</p>
+    </div>
+    <div class="k-actions"><a class="btn btn-lg k-btn-on-deep" href="../tools/">Browse every tool</a></div>
+    <img class="tl-cta-art" src="../assets/photos/jobs/art/tools.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+  </aside>
+</main>
+
+<!-- BEGIN site footer -->
+        <footer class="hp-foot lh-mega">
+          <div class="lh-sky lh-deco" aria-hidden="true"></div>
+          <div class="lh-foot-lead">
+            <a class="le-brand lh-brand26" href="../"><span class="lh-mark26"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><clipPath id="lefa-tile"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z"/></clipPath><radialGradient id="lefa-gb" cx=".96" cy=".98" r=".66"><stop offset="0" stop-color="#B0114F" stop-opacity=".55"/><stop offset="1" stop-color="#B0114F" stop-opacity="0"/></radialGradient><linearGradient id="lefa-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lefa-cream" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#F1E3CF"/></linearGradient><radialGradient id="lefa-warm" cx=".96" cy=".98" r=".7"><stop offset="0" stop-color="#EF7A45" stop-opacity=".16"/><stop offset="1" stop-color="#EF7A45" stop-opacity="0"/></radialGradient><linearGradient id="lefa-drop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B0114F"/><stop offset=".45" stop-color="#EF8C57"/><stop offset="1" stop-color="#FEB38C"/></linearGradient></defs><g clip-path="url(#lefa-tile)"><g class="je-ink"><rect width="512" height="512" fill="#14162B"/><rect width="512" height="512" fill="url(#lefa-gb)"/><rect width="512" height="512" fill="url(#lefa-sheen)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(255,255,255,.34)"/></g><g class="je-cream" display="none"><rect width="512" height="512" fill="url(#lefa-cream)"/><rect width="512" height="512" fill="url(#lefa-warm)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(20,22,43,.28)"/></g></g><g class="je-glyph"><path class="je-j" d="M175.6 429.5 177.3 422.6Q191.1 422.6 202.9 412.8Q214.6 402.9 220.5 379.1L266.4 214.7Q268.5 206.7 267.8 203.5Q267.1 200.2 263 200.2Q257.8 200.2 253.3 205.2Q248.8 210.2 244.3 221.9L236.4 243H229.8L239.5 216.1Q246.7 196 261.4 188.3Q276.1 180.5 291.6 180.5Q309.2 180.5 317 187.9Q324.8 195.3 325.5 206.6Q326.2 217.8 323.1 228.8L293.4 336.9Q288.5 357.3 282.6 371.1Q276.8 384.9 269 394.6Q261.2 404.3 250.2 412.2Q239.5 419.8 221.9 424.7Q204.3 429.5 175.6 429.5Z" fill="#fff"/><path d="M279.5 131.1Q279.5 112.5 291.6 103.5Q303.7 94.5 321.7 94.5Q336.9 94.5 344.6 100.4Q352.4 106.2 352.4 118Q352.4 134.2 340.2 144.1Q327.9 153.9 309.9 153.9Q295.1 153.9 287.3 148Q279.5 142.2 279.5 131.1Z" fill="url(#lefa-drop)"/></g></svg></span><span class="lh-word26 le-wordmark">justedit<span></span></span></a>
+            <p class="lh-foot-title lh-rebus">Built for <span class="lh-rb lh-rb-a" aria-hidden="true"><img src="../assets/img/home/people-08.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></span> people who believe their <span class="lh-rb lh-rb-b" aria-hidden="true"><img src="../assets/img/home/travel-08.webp" width="560" height="374" alt="" loading="lazy" decoding="async"></span> photos and <span class="lh-rb lh-rb-c" aria-hidden="true"><img src="../assets/photos/jobs/pdf-card.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span> papers are <em>their own.<svg class="lh-rb-loop" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 60 14, 150 10, 292 18 M 284 9 C 250 30, 120 38, 18 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em><span class="lh-rb-pet" aria-hidden="true"><img src="../assets/photos/landing/corgi.webp" width="322" height="520" alt="" loading="lazy" decoding="async"></span></p>
+            <div class="lh-foot-cta"><a class="btn btn-gold btn-lg" href="../studio/"><span data-i18n="home.cta">Edit a photo or design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn btn-lg lh-foot-install" data-le-install>Install the app</button></div>
+          </div>
+          <div class="lh-lcards"><div class="lh-lcard lc-a"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><div><h3>Studios</h3><p>Make anything, start to finish</p></div></div><ul><li><a href="../studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><span>Design Studio <em class="lh-badge">Popular</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span>PDF Studio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../quick-makers/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Quick makers <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?mode=expert"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Expert mode</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../design-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Templates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../social-media-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="18" rx="1.5"/></svg></span><span>Social media templates <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?tool=collage"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></span><span>Collage maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-b"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><h3>Photo tools</h3><p>One job, one tap</p></div></div><ul><li><a href="../studio/?tool=cutout"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span>Remove a background</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-compressor/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span>Compress images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-resizer/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span>Resize images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-converter/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span>Convert images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-cropper/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span>Crop images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../photo-privacy/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Photo privacy check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-c"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div><h3>PDF tools</h3><p>Paperwork, without the paper</p></div></div><ul><li><a href="../merge-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h10a2 2 0 0 1 2 2v12"/><rect x="2" y="2" width="12" height="16" rx="2"/></svg></span><span>Merge PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../split-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M12 22v-8"/></svg></span><span>Split PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../jpg-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><span>JPG to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-to-jpg/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>PDF to JPG</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/?panel=sign"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2.5-2 4-8 6.5-8 2.8 0-.8 8 2.2 8 2 0 2.6-3.5 4.6-3.5 1.6 0 1.7 2.5 4.7 2.5"/><path d="M3 21h18"/></svg></span><span>Sign a PDF <em class="lh-badge">Free</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../convert-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></span><span>Convert to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-d"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/></svg></span><div><h3>Make and learn</h3><p>Recipes, agents and more</p></div></div><ul><li><a href="../recipes/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg></span><span>Recipes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../ai-agents/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>For AI agents</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../open-design-format/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>Open design format</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../device-check/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span>Device check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../tools/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Every tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../llms.txt"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>llms.txt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div>
+<section class="lh-stage" data-lh-stage aria-label="The studio pets">
+            <div class="lh-stage-word" aria-hidden="true">justedit</div>
+            <div class="lh-stage-mid">
+              <div class="lh-stage-head"><p class="lh-stage-name" aria-live="polite" data-lh-pet-name>Miso the cat</p></div>
+              <button type="button" class="lh-stage-nav lh-stage-prev" data-lh-pet-prev aria-label="Previous pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="lh-stage-pet" data-lh-pet role="img" aria-label="Miso the cat, the studio pet. It watches your pointer."></div>
+              <button type="button" class="lh-stage-nav lh-stage-next" data-lh-pet-next aria-label="Next pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            </div>
+          </section>
+          <div class="lh-foot-base">
+            <div class="lh-fb-brand"><div class="lh-fb-id"><span class="lh-fb-mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><linearGradient id="lefb-sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D2040"/><stop offset="1" stop-color="#121427"/></linearGradient><linearGradient id="lefb-sc" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EFE0C9"/></linearGradient><linearGradient id="lefb-sd" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C21E58"/><stop offset="1" stop-color="#FF9A5E"/></linearGradient></defs><g class="je-ink"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sb)"/></g><g class="je-cream" display="none"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sc)"/></g><g class="je-glyph"><path class="je-j" d="M152.5 473 154.7 464.1Q172.5 464.1 187.5 451.5Q202.6 438.9 210.1 408.3L269.1 197.3Q271.8 187.1 270.9 182.9Q270 178.6 264.7 178.6Q258 178.6 252.3 185.1Q246.5 191.5 240.7 206.6L230.5 233.6H222.1L234.5 199Q243.8 173.3 262.7 163.4Q281.5 153.4 301.5 153.4Q324.1 153.4 334 162.9Q344 172.4 344.9 186.9Q345.8 201.3 341.8 215.4L303.7 354.2Q297.5 380.4 289.9 398.1Q282.4 415.8 272.4 428.2Q262.5 440.6 248.3 450.8Q234.5 460.6 211.9 466.8Q189.3 473 152.5 473Z" fill="#fff"/><path d="M285.9 90Q285.9 66.1 301.5 54.5Q317 43 340 43Q359.5 43 369.5 50.5Q379.5 58.1 379.5 73.1Q379.5 94 363.7 106.6Q348 119.2 325 119.2Q305.9 119.2 295.9 111.7Q285.9 104.2 285.9 90Z" fill="url(#lefb-sd)"/></g></svg></span><p><b>&copy; 2026 <span class="le-wordmark">justedit<span></span></span></b><span>Made for people who keep their files to themselves.</span></p></div>
+            <p class="lh-fb-safe"><span class="lh-fb-dot" aria-hidden="true"></span><span data-i18n="footer.privacy">Works offline. Your bills, IDs, and photos never leave your device.</span></p><a class="lh-fb-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Evergrow gets businesses recommended on ChatGPT and AI search"><img src="../assets/img/evergrow/evergrow-mark-64.webp" width="20" height="20" alt="" decoding="async" loading="lazy"><span>Powered by <b>Evergrow</b></span></a></div>
+            <nav class="lh-fb-links" aria-label="Legal and more"><a href="../about/" data-i18n="footer.privacyPolicy">Privacy policy</a><a href="../terms/" data-i18n="footer.terms">Terms of Use</a><a href="../licenses/" data-i18n="footer.licences">Licences</a><a href="../privacy-proof/" data-i18n="footer.checkIt">Check it yourself</a><a href="../help/" data-i18n="drawer.help">Help and guides</a><a href="../llms.txt">llms.txt</a></nav>
+            <div class="lh-fb-lang" data-le-lang-slot></div>
+            <details class="lh-credits"><summary data-i18n="footer.credits">Image credits</summary><p class="hp-credits">Photos via Openverse: <a href="https://stocksnap.io/photo/friends-fun-TK55STNQN8" rel="noopener">Matt Moloney</a> (CC0), <a href="https://www.flickr.com/photos/135396164@N05/29183443693" rel="noopener">freestocks.org</a> (CC0), <a href="https://www.flickr.com/photos/92082510@N04/49728296203" rel="noopener">*rboed*</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), <a href="https://www.flickr.com/photos/59383938@N04/52540347293" rel="noopener">Robin Mulligan</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), resized and cropped. The homepage cut-outs and all screen recordings were made with JustEdit itself; some backgrounds and illustrations were generated for JustEdit. Flowers, leaves, people, objects and backgrounds on this site are from <a href="https://pixabay.com/" rel="noopener">Pixabay</a> (<a href="https://pixabay.com/service/license-summary/" rel="noopener license">Pixabay Content License</a>), cut out with JustEdit; sources in <a href="../assets/photos/landing/credits.json">credits.json</a>.</p></details>
+          </div>
+        </footer>
+        <!-- END site footer -->
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/le-tool-ui.js"></script>
+<script>
+(function(){
+'use strict';
+function $(id){return document.getElementById(id)}
+var inp=$('inp'),out=$('out'),msg=$('msg'),tree=$('tree'),errBox=$('err');
+var prefs=LETool.prefs('json-formatter',{mode:'format',indent:'2',sort:false,view:'text'}),P=prefs.get();
+var mode=P.mode,indent=P.indent,view=P.view,data,hasData=false,lastName='formatted',treeBuilt=false;
+var OK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+var BAD='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>';
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bytes(s){return new Blob([s]).size}
+function sortKeys(v){if(Array.isArray(v))return v.map(sortKeys);if(v&&typeof v==='object'){var o={};Object.keys(v).sort(function(a,b){return a<b?-1:a>b?1:0}).forEach(function(k){o[k]=sortKeys(v[k])});return o}return v}
+function scan(t){
+  var i=0,n=t.length;function ws(){while(i<n&&/[ \t\n\r]/.test(t[i]))i++}
+  function fail(){throw i}
+  function val(){ws();var c=t[i];
+    if(c==='{'){i++;ws();if(t[i]==='}'){i++;return}for(;;){ws();if(t[i]!=='"')fail();str();ws();if(t[i]!==':')fail();i++;val();ws();if(t[i]===','){i++;continue}if(t[i]==='}'){i++;return}fail()}}
+    if(c==='['){i++;ws();if(t[i]===']'){i++;return}for(;;){val();ws();if(t[i]===','){i++;continue}if(t[i]===']'){i++;return}fail()}}
+    if(c==='"')return str();
+    var m=/^-?(0|[1-9]\d*)(\.\d+)?([eE][+-]?\d+)?/.exec(t.slice(i,i+400));if(m&&m[0]){i+=m[0].length;return}
+    if(t.startsWith('true',i)){i+=4;return}if(t.startsWith('false',i)){i+=5;return}if(t.startsWith('null',i)){i+=4;return}fail()}
+  function str(){i++;while(i<n){var c=t.charCodeAt(i);if(c===34){i++;return}if(c<32)fail();if(c===92){i++;if(t[i]==='u'){if(!/^[0-9a-fA-F]{4}$/.test(t.substr(i+1,4)))fail();i+=5;continue}if('"\\/bfnrt'.indexOf(t[i])<0)fail()}i++}fail()}
+  try{val();ws();if(i<n)return i;return null}catch(e){return typeof e==='number'?Math.min(e,n):null}
+}
+function locate(text,err){
+  var m=String(err.message),line,col,pos;
+  var lc=m.match(/line (\d+) column (\d+)/i);
+  if(lc){line=+lc[1];col=+lc[2]}
+  else{var p=m.match(/position (\d+)/i);if(p)pos=+p[1];else if(/end of (JSON )?(data|input)/i.test(m))pos=text.length}
+  if(pos==null&&!line)pos=scan(text);
+  if(pos==null&&line){var ls=text.split('\n'),q=0;for(var i=0;i<line-1&&i<ls.length;i++)q+=ls[i].length+1;pos=q+col-1}
+  if(pos!=null&&!line){var before=text.slice(0,pos).split('\n');line=before.length;col=before[before.length-1].length+1}
+  return {pos:pos,line:line,col:col,msg:m.replace(/^JSON\.parse: /,'').replace(/ in JSON at position \d+.*$/,'').replace(/\s*\(line \d+ column \d+\)$/,'')};
+}
+/* A cautious repair for the usual hand-written mistakes. Only offered when its output parses. */
+function repair(t){
+  var o='',i=0,n=t.length,c,j,s,m,k,w;
+  while(i<n){c=t[i];
+    if(c==='"'){j=i+1;while(j<n&&t[j]!=='"'){if(t[j]==='\\')j++;j++}o+=t.slice(i,j+1);i=j+1;continue}
+    if(c==="'"){j=i+1;s='';while(j<n&&t[j]!=="'"){if(t[j]==='\\'&&t[j+1]==="'"){s+="'";j+=2;continue}if(t[j]==='"'){s+='\\"';j++;continue}s+=t[j];j++}o+='"'+s+'"';i=j+1;continue}
+    if(c==='/'&&t[i+1]==='/'){while(i<n&&t[i]!=='\n')i++;continue}
+    if(c==='/'&&t[i+1]==='*'){k=t.indexOf('*/',i+2);i=k<0?n:k+2;continue}
+    if(c===','){k=i+1;while(k<n&&/\s/.test(t[k]))k++;if(t[k]==='}'||t[k]===']'){i++;continue}}
+    if(/[A-Za-z_$]/.test(c)){m=/^[A-Za-z_$][\w$]*/.exec(t.slice(i,i+200));w=m[0];k=i+w.length;while(k<n&&/\s/.test(t[k]))k++;
+      if(t[k]===':'){o+='"'+w+'"';i+=w.length;continue}
+      if(w==='undefined'||w==='NaN'||w==='Infinity'||w==='None'){o+='null';i+=w.length;continue}
+      if(w==='True'||w==='False'){o+=w.toLowerCase();i+=w.length;continue}
+      o+=w;i+=w.length;continue}
+    o+=c;i++}
+  return o;
+}
+function setState(s){$('tool').setAttribute('data-state',s)}
+function enable(on){$('copy').disabled=!on;$('dl').disabled=!on}
+var undoText=null,undoT=0;
+function showError(t,err){
+  hasData=false;enable(false);inp.classList.add('is-bad');setState('error');
+  var L=locate(t,err),fixed=repair(t),canFix=false;
+  try{if(fixed!==t){JSON.parse(fixed);canFix=true}}catch(e){}
+  msg.innerHTML='<span class="jf-badge bad">'+BAD+'Invalid JSON</span>'+(L.line?'Line '+L.line+', column '+L.col:'');
+  var h='<div class="jf-err" role="alert"><h3>Invalid JSON'+(L.line?' at line '+L.line+', column '+L.col:'')+'</h3><p>'+esc(L.msg)+'</p>';
+  if(L.line){
+    var ls=t.split('\n'),s0=Math.max(0,L.line-3),ex='',st=0;
+    for(var i=s0;i<Math.min(ls.length,L.line);i++){var raw=ls[i];st=0;if(raw.length>120){st=Math.max(0,(i===L.line-1?L.col:0)-60);raw=(st?'…':'')+raw.slice(st,st+120)}ex+=String(i+1).padStart(5)+' | '+esc(raw)+'\n'}
+    var cc=L.col-1;if(ls[L.line-1]&&ls[L.line-1].length>120){var st2=Math.max(0,L.col-60);cc=L.col-1-st2+(st2?1:0)}
+    ex+='      | '+' '.repeat(Math.max(0,cc))+'<span class="caret">^</span>';
+    h+='<pre>'+ex+'</pre>';
+  }
+  h+='<div class="jf-acts">'+(L.pos!=null?'<button type="button" class="btn btn-sm" id="jump">Jump to error</button>':'')+(canFix?'<button type="button" class="btn btn-sm" id="fix">Try to fix</button>':'')+'</div></div>';
+  errBox.innerHTML=h;errBox.hidden=false;
+  if($('jump'))$('jump').addEventListener('click',function(){try{inp.focus();inp.setSelectionRange(L.pos,Math.min(t.length,L.pos+1));var lh=parseFloat(getComputedStyle(inp).lineHeight)||20;inp.scrollTop=Math.max(0,(L.line-4)*lh)}catch(e){}});
+  if($('fix'))$('fix').addEventListener('click',function(){undoText=t;inp.value=fixed;run(true);showUndo()});
+}
+function showUndo(){
+  msg.insertAdjacentHTML('beforeend',' <button type="button" class="btn btn-quiet btn-sm" id="undoFix">Undo fix</button>');
+  $('undoFix').addEventListener('click',function(){if(undoText===null)return;inp.value=undoText;undoText=null;run(true);IT.say('Original put back')});
+  clearTimeout(undoT);undoT=setTimeout(function(){undoText=null;var b=$('undoFix');if(b)b.remove()},8000);
+  IT.say('Fixed. Check the result.');
+}
+function describe(v){return Array.isArray(v)?'array of '+v.length.toLocaleString()+' item'+(v.length===1?'':'s'):v&&typeof v==='object'?'object with '+Object.keys(v).length.toLocaleString()+' key'+(Object.keys(v).length===1?'':'s'):typeof v}
+function parse(){
+  var t=inp.value;
+  errBox.hidden=true;errBox.innerHTML='';inp.classList.remove('is-bad');
+  if(!t.trim()){msg.textContent='';hasData=false;enable(false);out.value='';$('sizes').textContent='';tree.innerHTML='';treeBuilt=false;setState('empty');return false}
+  try{data=JSON.parse(t);hasData=true;return true}catch(err){showError(t,err);return false}
+}
+function render(){
+  var v=$('sort').checked?sortKeys(data):data;
+  var str=mode==='minify'?JSON.stringify(v):JSON.stringify(v,null,indent==='tab'?'\t':+indent);
+  out.value=str;lastName=mode==='minify'?'minified':'formatted';
+  $('sizes').textContent=IT.formatBytes(bytes(inp.value))+' → '+IT.formatBytes(bytes(str));
+  tree.innerHTML='';treeBuilt=false;showView();enable(true);setState('ready');
+  msg.innerHTML='<span class="jf-badge ok">'+OK+'Valid JSON</span>'+describe(data);
+}
+function run(){if(parse())render()}
+$('inInfo').textContent='';
+function info(){var t=inp.value;$('inInfo').textContent=t?(t.split('\n').length.toLocaleString()+' lines · '+IT.formatBytes(bytes(t))):''}
+var timer;
+inp.addEventListener('input',function(){info();clearTimeout(timer);timer=setTimeout(run,inp.value.length>1e6?700:120)});
+inp.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key==='Enter'){e.preventDefault();run()}});
+var modeC=LETool.chips($('modeG'),function(v){mode=v;prefs.set({mode:v});$('ind').closest('.jf-grp').hidden=v==='minify';if(hasData)render()});
+var indC=LETool.chips($('ind'),function(v){indent=v;prefs.set({indent:v});if(hasData)render()});
+var viewC=LETool.chips($('view'),function(v){view=v;prefs.set({view:v});showView()});
+modeC.set(mode,true);indC.set(indent,true);viewC.set(view,true);$('sort').checked=!!P.sort;$('ind').closest('.jf-grp').hidden=mode==='minify';
+/* #fmt and #min are chips; clicking the already-chosen one still re-runs (and the test hooks rely on that). */
+$('fmt').addEventListener('click',function(){mode='format';run()});
+$('min').addEventListener('click',function(){mode='minify';run()});
+$('sort').addEventListener('change',function(){prefs.set({sort:this.checked});if(hasData)render()});
+$('val').addEventListener('click',function(){if(parse()){render();LETool.announce('Valid JSON, '+describe(data))}else LETool.announce('Invalid JSON')});
+function prim(v){if(v===null)return '<span class="jf-z">null</span>';switch(typeof v){case 'string':return '<span class="jf-s">"'+esc(v.length>500?v.slice(0,500)+'…':v)+'"</span>';case 'number':return '<span class="jf-n">'+v+'</span>';case 'boolean':return '<span class="jf-b">'+v+'</span>'}return esc(String(v))}
+function keyHtml(k,isArr){return k===undefined?'':(isArr?'<span class="jf-c">'+k+'</span>: ':'<span class="jf-k">"'+esc(k)+'"</span>: ')}
+function node(k,v,isArr,depth){
+  if(v&&typeof v==='object'){
+    var arr=Array.isArray(v),n=arr?v.length:Object.keys(v).length;
+    var d=document.createElement('details');d.setAttribute('role','treeitem');
+    d.innerHTML='<summary>'+keyHtml(k,isArr)+(arr?'[':'{')+' <span class="jf-c">'+n+(arr?(n===1?' item':' items'):(n===1?' key':' keys'))+'</span></summary>';
+    d._v=v;d._filled=false;
+    d.addEventListener('toggle',function(){if(d.open)fill(d,depth)});
+    if(depth<2&&n<=200)d.open=true;
+    return d;
+  }
+  var l=document.createElement('div');l.className='ln';l.setAttribute('role','treeitem');l.innerHTML=keyHtml(k,isArr)+prim(v);return l;
+}
+function fill(d,depth){
+  if(d._filled)return;d._filled=true;var v=d._v,arr=Array.isArray(v),keys=arr?null:Object.keys(v),n=arr?v.length:keys.length,frag=document.createDocumentFragment(),LIM=1000;
+  for(var i=0;i<Math.min(n,LIM);i++)frag.appendChild(arr?node(i,v[i],true,depth+1):node(keys[i],v[keys[i]],false,depth+1));
+  if(n>LIM){var more=document.createElement('div');more.className='ln jf-c';more.textContent='… '+(n-LIM).toLocaleString()+' more (see Text view)';frag.appendChild(more)}
+  var close=document.createElement('div');close.className='jf-c';close.style.marginLeft='-16px';close.textContent=arr?']':'}';
+  d.appendChild(frag);d.appendChild(close);
+  d.querySelectorAll(':scope>details[open]').forEach(function(c){fill(c,depth+1)});
+}
+function buildTree(){if(treeBuilt||!hasData)return;treeBuilt=true;tree.innerHTML='';var v=$('sort').checked?sortKeys(data):data;var r=node(undefined,v,false,0);tree.appendChild(r);if(r.tagName==='DETAILS'&&r.open)fill(r,0)}
+function showView(){var t=view==='tree';out.hidden=t;tree.hidden=!t;$('expand').hidden=!t;$('collapse').hidden=!t;if(t)buildTree()}
+$('expand').addEventListener('click',function(){var c=0;(function go(){var ds=tree.querySelectorAll('details:not([open])');for(var i=0;i<ds.length&&c<3000;i++,c++){ds[i].open=true;fill(ds[i],9)}if(ds.length&&c<3000)go();else if(c>=3000)IT.say('Opened the first 3,000 parts')})()});
+$('collapse').addEventListener('click',function(){tree.querySelectorAll('details[open]').forEach(function(d){d.open=false});var r=tree.querySelector('details');if(r)r.open=true});
+$('copy').addEventListener('click',function(){LETool.copy(this,out.value)});
+$('dl').addEventListener('click',function(){if(!out.value)return;IT.download(new Blob([out.value],{type:'application/json'}),lastName+'.json')});
+var undoClear=null,uT=0;
+$('clear').addEventListener('click',function(){
+  var b=this;
+  if(undoClear!==null){inp.value=undoClear;undoClear=null;clearTimeout(uT);b.textContent='Clear';info();run();return}
+  if(!inp.value)return;
+  undoClear=inp.value;inp.value='';info();run();b.textContent='Undo clear';IT.say('Cleared');inp.focus();
+  clearTimeout(uT);uT=setTimeout(function(){undoClear=null;b.textContent='Clear'},6000);
+});
+$('sample').addEventListener('click',function(){inp.value='{"name":"JustEdit","version":2,"free":true,"offline":true,"price":0,"tags":["json","formatter","validator"],"author":{"name":"JustEdit","url":"https://justedit.io/"},"tools":[{"slug":"json-formatter","category":"dev"},{"slug":"base64-encoder","category":"dev"}],"deprecated":null}';info();run();LETool.announce('Sample JSON added')});
+function load(f){if(!f)return;if(f.size>200*1024*1024){IT.say('That file is over 200 MB, too big to format in a browser tab.');return}lastName=IT.baseName(f.name)+'-formatted';f.text().then(function(t){inp.value=t;info();run();IT.say('Opened '+f.name)})}
+$('open').addEventListener('click',function(){$('file').click()});
+$('file').addEventListener('change',function(){load(this.files[0]);this.value=''});
+inp.addEventListener('dragover',function(e){e.preventDefault();inp.classList.add('is-over')});
+inp.addEventListener('dragleave',function(){inp.classList.remove('is-over')});
+inp.addEventListener('drop',function(e){inp.classList.remove('is-over');var f=e.dataTransfer&&e.dataTransfer.files[0];if(f){e.preventDefault();load(f)}});
+})();
+</script>
+<script src="../assets/js/le-footer.js" defer></script>
+</body>
+</html>

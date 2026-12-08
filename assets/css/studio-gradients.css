@@ -1,0 +1,220 @@
+/* JustEdit studio: rich gradients (Background → Gradient gallery and editor, palette dropdown, mesh points). Tokens only. */
+
+/* ---------- Gallery ---------- */
+.sxg-intro { margin: 2px 0 12px; }
+.sxg-intro strong { display: block; font-size: 15px; font-weight: 740; color: var(--ink); letter-spacing: -0.01em; }
+.sxg-intro p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.sxg-target { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 10px; margin: 0 0 12px; }
+.sxg-target-l { font-size: 12.5px; font-weight: 650; color: var(--muted); }
+.sxg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; }
+.sxg-folds { display: grid; gap: 2px; margin-top: 6px; }
+.sxg-fold > .sxg-grid { padding: 4px 0 12px; }
+.sxg-tile {
+  position: relative; display: grid; gap: 6px; min-width: 0; padding: 0; border: 0; border-radius: var(--r-md); background: none;
+  color: var(--ink); text-align: left; cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.sxg-art {
+  display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--r-md); background-color: var(--surface-2);
+  background-position: center; background-size: cover; background-repeat: no-repeat;
+  box-shadow: var(--thumb-shadow, var(--shadow-xs));
+  transition: transform var(--dur-1, .15s) var(--ease, ease), box-shadow var(--dur-1, .15s) var(--ease, ease);
+}
+.sxg-art.is-wait { background-image: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3, var(--surface-2)) 50%, var(--surface-2) 70%); background-size: 220% 100%; animation: sxg-shimmer 1.3s linear infinite; }
+@keyframes sxg-shimmer { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+.sxg-tile:hover .sxg-art { transform: translateY(-1px); box-shadow: var(--shadow-sm, var(--shadow-xs)); }
+.sxg-tile:active .sxg-art { transform: scale(0.985); }
+.sxg-tile:focus-visible { outline: none; }
+.sxg-tile:focus-visible .sxg-art { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.sxg-tile[aria-pressed="true"] .sxg-art { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sxg-meta { display: grid; gap: 1px; min-width: 0; padding: 0 2px; }
+.sxg-name { font-size: 12.5px; font-weight: 680; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxg-meta small { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxg-edit {
+  position: absolute; top: 8px; right: 8px; display: none; align-items: center; gap: 4px; height: 26px; padding: 0 9px 0 7px;
+  border-radius: var(--r-pill); background: var(--surface-glass, var(--surface)); color: var(--ink); font-size: 11.5px; font-weight: 700;
+  box-shadow: var(--shadow-xs); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+}
+.sxg-edit .sx-ic { width: 13px; height: 13px; }
+.sxg-tile[aria-pressed="true"] .sxg-edit { display: inline-flex; }
+.sxg-featured .sx-sec-body { padding-top: 2px; }
+
+/* The gradient on the page, and the editor's header */
+.sxg-cur, .sxg-head { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.sxg-cur-art { display: block; width: 56px; height: 56px; border-radius: var(--r-sm); background-color: var(--surface-2); background-size: cover; background-position: center; box-shadow: var(--thumb-shadow, var(--shadow-xs)); }
+.sxg-cur-txt { display: grid; gap: 2px; min-width: 0; }
+.sxg-cur-txt strong { font-size: 14px; font-weight: 720; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxg-cur-txt small { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxg-cur-edit { color: var(--on-primary); min-height: 36px; }
+
+/* ---------- Editor ---------- */
+.sxg-ed-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 10px; }
+.sxg-back {
+  display: inline-flex; align-items: center; gap: 4px; min-height: 36px; padding: 0 10px 0 4px; border: 0; border-radius: var(--r-sm);
+  background: none; color: var(--ink); font: inherit; font-size: 13px; font-weight: 680; cursor: pointer;
+}
+.sxg-back:hover { background: var(--surface-2); }
+.sxg-back:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 1px; }
+.sxg-back .sx-ic { width: 18px; height: 18px; }
+.sxg-ed-what { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxg-shuffle { width: 40px; height: 40px; }
+.sxg-types {
+  display: grid; grid-auto-flow: column; grid-auto-columns: 84px; gap: 8px; overflow-x: auto; padding: 2px 2px 8px; margin: 0 -2px;
+  scroll-snap-type: x proximity; overscroll-behavior-x: contain; scrollbar-width: thin;
+}
+.sxg-type {
+  display: grid; gap: 4px; padding: 0; border: 0; background: none; color: var(--muted); font: inherit; font-size: 11px; font-weight: 640;
+  text-align: center; cursor: pointer; scroll-snap-align: start;
+}
+.sxg-type .sxg-art { aspect-ratio: 4 / 3; border-radius: var(--r-sm); }
+.sxg-type span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxg-type[aria-checked="true"] { color: var(--ink); }
+.sxg-type[aria-checked="true"] .sxg-art { outline: 2px solid var(--primary); outline-offset: 2px; }
+.sxg-type:focus-visible .sxg-art { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.sxg-cols { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sxg-col { width: 36px; height: 36px; padding: 3px; border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface); cursor: pointer; }
+.sxg-col i { display: block; width: 100%; height: 100%; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px var(--border); }
+.sxg-col:hover { border-color: var(--border-hover, var(--border)); }
+.sxg-col:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.sxg-rev { margin-left: auto; }
+.sxg-mesh:empty { display: none; }
+.sxg-mesh-row { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 6px; }
+.sxg-mesh-row .btn[aria-pressed="true"] { background: var(--surface-2); border-color: var(--primary); }
+.sxg-use { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 4px; }
+.sxg-use .btn[aria-disabled="true"] { opacity: 0.6; }
+
+/* ---------- Palette dropdown ---------- */
+.sxg-pal { position: relative; }
+.sxg-pal-btn {
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 52px;
+  padding: 8px 10px 8px 8px; box-sizing: border-box; border: 1px solid var(--field-border, var(--border)); border-radius: var(--r-md);
+  background: var(--field-bg, var(--surface)); color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.sxg-pal-btn:hover { border-color: var(--border-hover, var(--border)); }
+.sxg-pal-btn:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 1px; }
+.sxg-pal-btn > .sx-ic { width: 18px; height: 18px; color: var(--muted); transition: transform var(--dur-1, .15s) var(--ease, ease); }
+.sxg-pal.is-open .sxg-pal-btn > .sx-ic { transform: rotate(180deg); }
+.sxg-pal-name { display: grid; gap: 1px; min-width: 0; }
+.sxg-pal-name strong { font-size: 13.5px; font-weight: 720; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxg-pal-name small { font-size: 11.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxg-strip { display: flex; height: 34px; min-width: 0; border-radius: var(--r-sm); overflow: hidden; box-shadow: inset 0 0 0 1px var(--border); }
+.sxg-strip i { flex: 1 1 0; min-width: 0; }
+.sxg-pal-pop { margin-top: 8px; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface); box-shadow: var(--shadow-sm, var(--shadow-xs)); }
+.sxg-pal-pop[hidden] { display: none; }
+.sxg-pal-search .sx-search { margin: 0 0 8px; }
+.sxg-pal .sxg-pal-cats { margin: 0 0 8px; padding: 2px; max-width: 100%; }
+.sxg-pal-list { display: grid; gap: 6px; max-height: min(52vh, 420px); overflow-y: auto; padding: 2px; margin: 0 -2px; overscroll-behavior: contain; scrollbar-width: thin; }
+.sxg-pal-opt {
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; width: 100%; padding: 6px; box-sizing: border-box; border: 1px solid transparent;
+  border-radius: var(--r-md); background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.sxg-pal-opt .sxg-strip { height: 40px; border-radius: var(--r-sm); }
+.sxg-pal-opt:hover { background: var(--surface-2); }
+.sxg-pal-opt:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 0; }
+.sxg-pal-opt[aria-selected="true"] { border-color: var(--primary); background: var(--surface-2); }
+.sxg-pal-n { font-size: 12.5px; font-weight: 650; padding: 0 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ---------- Mesh points on the page ---------- */
+.sxg-pts-layer { position: absolute; inset: 0; z-index: 7; pointer-events: none; }
+.sxg-pt {
+  position: absolute; width: 30px; height: 30px; margin: -15px 0 0 -15px; padding: 4px; border: 2px solid var(--surface); border-radius: 50%;
+  background: var(--surface); box-shadow: 0 0 0 1px var(--border), var(--shadow-sm, var(--shadow-xs)); cursor: grab; pointer-events: auto; touch-action: none;
+  transition: transform var(--dur-1, .15s) var(--ease, ease);
+}
+.sxg-pt i { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.sxg-pt:hover { transform: scale(1.1); }
+.sxg-pt.is-drag { cursor: grabbing; transform: scale(1.18); }
+.sxg-pt:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.sxg-tb .sx-ic { color: var(--primary); }
+
+/* ---------- Gradient Studio (round 3): grainy looks, colours row, grain & finish, outputs ---------- */
+.sxs-looks .sx-sec-body { display: grid; gap: 10px; }
+/* le-panelux.css pulls the last word of a section title 4px left, which swallows the space in two-word titles. */
+.sxs-looks .sx-sec-head h3 > .le-help-nb, .sxw-sec .sx-sec-head h3 > .le-help-nb, .sxg-featured .sx-sec-head h3 > .le-help-nb, .sxg-ed-top ~ .sx-sec .sx-sec-head h3 > .le-help-nb { margin-left: 0; }
+.sxs-chips { margin: 0 -2px; padding: 2px; }
+.sxs-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+.sxs-grid .sxg-name { font-size: 12px; }
+.sxs-grid .sxg-meta small { font-size: 10.5px; }
+/* While the editor is open the classic gradients wait below the fold of attention: hidden. */
+.sxb-grads:has(.sxg-ed-top) ~ .sxb-classic { display: none; }
+.sxs-grid .sxg-art { aspect-ratio: 4 / 5; }
+.sxs-more { justify-self: start; min-height: 36px; }
+.sxs-more[hidden] { display: none; }
+.sxg-types-sep { display: block; width: 1px; align-self: stretch; margin: 6px 2px 22px; background: var(--border); }
+.sxg-types { grid-auto-columns: 84px; }
+.sxg-types > .sxg-types-sep { grid-auto-columns: 1px; width: 1px; }
+.sxg-rearrange { margin-top: 4px; }
+.sxg-col-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+.sxg-col-acts .sx-chip .sx-ic, .sxg-rearrange .sx-ic { width: 15px; height: 15px; }
+.sxg-noise { margin: 4px 0 10px; }
+.sxg-use .btn[aria-disabled="true"] { opacity: 0.55; }
+.sxg-in-edit { margin-bottom: 8px; }
+
+/* The colours row (shared with Waves & shapes): swatches to tap, drag sideways, remove; a + to add one. */
+.sxc-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sxc-chip { position: relative; display: inline-flex; touch-action: pan-y; transition: transform var(--dur-1, .15s) var(--ease, ease); }
+.sxc-chip.is-drag { z-index: 2; transition: none; }
+.sxc-chip.is-drag .sxc-sw { box-shadow: var(--shadow-sm, var(--shadow-xs)); cursor: grabbing; }
+.sxc-chip.is-first .sxc-sw { border-radius: var(--r-sm); }
+.sxc-chip.is-first .sxc-sw i { border-radius: calc(var(--r-sm) - 3px); }
+.sxc-sw { width: 40px; height: 40px; cursor: grab; }
+.sxc-x {
+  position: absolute; top: -6px; right: -6px; display: grid; place-items: center; width: 20px; height: 20px; padding: 0;
+  border: 1px solid var(--border); border-radius: 50%; background: var(--surface); color: var(--muted); cursor: pointer;
+  opacity: 0; transform: scale(0.85); transition: opacity var(--dur-1, .15s) var(--ease, ease), transform var(--dur-1, .15s) var(--ease, ease);
+}
+.sxc-x .sx-ic { width: 12px; height: 12px; }
+.sxc-chip:hover .sxc-x, .sxc-chip:focus-within .sxc-x { opacity: 1; transform: none; }
+.sxc-x:hover { color: var(--ink); border-color: var(--border-hover, var(--border)); }
+.sxc-add {
+  display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 1px dashed var(--border-hover, var(--border)); border-radius: var(--r-pill);
+  background: none; color: var(--muted); cursor: pointer;
+}
+.sxc-add:hover { color: var(--ink); background: var(--surface-2); }
+.sxc-add:focus-visible, .sxc-sw:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.sxc-add .sx-ic { width: 18px; height: 18px; }
+@media (hover: none) { .sxc-x { opacity: 1; transform: none; } }
+
+/* ---------- Phones: swipeable rows ---------- */
+@media (max-width: 767px) {
+  .sxg-grid {
+    display: grid; grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(136px, 44%); gap: 10px;
+    overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding: 0 2px; padding: 2px 2px 8px; margin: 0 -2px;
+    scrollbar-width: none;
+  }
+  .sxg-grid::-webkit-scrollbar { display: none; }
+  .sxg-tile { scroll-snap-align: start; }
+  .sxg-grid.is-featured { grid-auto-columns: minmax(180px, 72%); }
+  .sxs-grid {
+    grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: minmax(124px, 40%); overflow-x: auto; overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory; padding: 2px 2px 8px; margin: 0 -2px; scrollbar-width: none;
+  }
+  .sxs-grid::-webkit-scrollbar { display: none; }
+  .sxs-grid .sxg-tile { scroll-snap-align: start; }
+  .sxs-more { display: none; }
+  .sxc-sw, .sxc-add, .sxg-shuffle { width: 44px; height: 44px; }
+  .sxg-pal-btn { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .sxg-pal-list { max-height: 46vh; }
+  .sxg-pt { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
+}
+@media (hover: none) { .sxg-tile:hover .sxg-art { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sxg-art, .sxg-pt, .sxg-pal-btn > .sx-ic { transition: none; }
+  .sxg-art.is-wait { animation: none; }
+  .sxg-tile:hover .sxg-art, .sxg-tile:active .sxg-art { transform: none; }
+}
+
+/* ---------- Gradients as shapes (Elements → Gradients; "Add as a shape" in Background → Gradient) ---------- */
+.sxg-cur-shape { grid-column: 1 / -1; justify-self: start; min-height: 44px; }
+.sxg-hint { margin: 2px 0 8px; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.gs-sec .el-sec-h .gs-count { font-size: 12px; color: var(--muted); }
+.gs-shape { display: grid; gap: 6px; margin: 0 0 10px; min-width: 0; }
+.gs-shape-l { font-size: 12.5px; font-weight: 650; color: var(--muted); }
+.gs-shape .pk-chips { flex-wrap: wrap; }
+.gs-sec .pk-chips > * { min-height: 44px; min-width: 44px; }
+.gs-grid { gap: 10px; margin-top: 10px; }
+.gs-tile { position: relative; display: block; width: 100%; padding: 0; aspect-ratio: 1 / 1; min-width: 44px; min-height: 44px; overflow: hidden; border-radius: var(--r-md); }
+.gs-art { display: block; width: 100%; height: 100%; border-radius: inherit; background-color: var(--surface-2); background-position: center; background-size: cover; background-repeat: no-repeat; pointer-events: none; }
+.gs-art.is-wait { background-image: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3, var(--surface-2)) 50%, var(--surface-2) 70%); background-size: 220% 100%; animation: sxg-shimmer 1.3s linear infinite; }
+.gs-tile:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.gs-more { min-height: 44px; }
+@media (prefers-reduced-motion: reduce) { .gs-art.is-wait { animation: none; } }

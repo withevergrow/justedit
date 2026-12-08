@@ -1,0 +1,112 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s104-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.55"/>
+  </pattern>
+  <radialGradient id="s104-glow" cx="0.5" cy="0.28" r="0.55">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s104-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s104-glow)"/>
+
+<!-- Floor Line -->
+<line x1="48" y1="532" x2="752" y2="532" class="c-border-strong" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+
+<!-- Large Wall-Mounted Presentation Display -->
+<rect x="192" y="68" width="424" height="236" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+<rect x="184" y="60" width="424" height="236" rx="16" class="c-ink" fill="#0F172A"/>
+<rect x="196" y="72" width="400" height="212" rx="10" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Display UI Content (Growth Chart + KPI Tiles) -->
+<rect x="214" y="88" width="136" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="522" y="84" width="56" height="16" rx="8" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="532" y="90" width="36" height="4" rx="2" class="c-success" fill="#10B981"/>
+
+<rect x="214" y="112" width="234" height="154" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<path d="M230 240 C266 234 294 196 326 200 C358 204 386 156 432 136" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+<circle cx="326" cy="200" r="5" class="c-primary" fill="#4F46E5"/>
+<circle cx="432" cy="136" r="6" class="c-accent" fill="#06B6D4"/>
+
+<rect x="462" y="112" width="118" height="72" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="476" y="128" width="66" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+<rect x="476" y="144" width="88" height="24" rx="6" class="c-surface" fill="#FFFFFF"/>
+
+<rect x="462" y="194" width="118" height="72" rx="10" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="476" y="210" width="58" height="7" rx="3.5" class="c-accent" fill="#06B6D4"/>
+<rect x="476" y="226" width="88" height="24" rx="6" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Low Media Credenza & Geometric Vases -->
+<rect x="236" y="330" width="320" height="42" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="236" y="330" width="320" height="42" rx="10" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="256" y="304" width="24" height="26" rx="8" class="c-accent" fill="#06B6D4" fill-opacity="0.7"/>
+<rect x="514" y="308" width="20" height="22" rx="10" class="c-primary" fill="#4F46E5" fill-opacity="0.7"/>
+
+<!-- Minimalist Conference Table & Empty Chairs -->
+<rect x="200" y="396" width="392" height="22" rx="11" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="196" y="390" width="400" height="20" rx="10" class="c-surface" fill="#FFFFFF"/>
+<rect x="196" y="390" width="400" height="20" rx="10" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="262" y="410" width="14" height="122" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="516" y="410" width="14" height="122" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+
+<!-- Empty Chairs (Left, Center, Right - Zero Humans) -->
+<rect x="232" y="432" width="76" height="58" rx="16" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="232" y="432" width="76" height="58" rx="16" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5"/>
+<line x1="270" y1="490" x2="270" y2="532" class="c-ink-stroke" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+
+<rect x="358" y="432" width="76" height="58" rx="16" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="358" y="432" width="76" height="58" rx="16" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5"/>
+<line x1="396" y1="490" x2="396" y2="532" class="c-ink-stroke" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+
+<rect x="484" y="432" width="76" height="58" rx="16" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="484" y="432" width="76" height="58" rx="16" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5"/>
+<line x1="522" y1="490" x2="522" y2="532" class="c-ink-stroke" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+
+<!-- Flanking Tall Indoor Plants -->
+<ellipse cx="104" cy="532" rx="42" ry="8" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<path d="M104 422 C86 364 66 320 56 266 C86 286 102 346 108 422 Z" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+<path d="M106 422 C106 348 118 282 136 244 C146 296 130 364 114 422 Z" class="c-success" fill="#10B981"/>
+<rect x="76" y="422" width="56" height="110" rx="14" class="c-surface" fill="#FFFFFF"/>
+<rect x="76" y="422" width="56" height="110" rx="14" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<ellipse cx="696" cy="532" rx="42" ry="8" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<path d="M696 422 C714 364 734 320 744 266 C714 286 698 346 692 422 Z" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+<path d="M694 422 C694 348 682 282 664 244 C654 296 670 364 686 422 Z" class="c-success" fill="#10B981"/>
+<rect x="668" y="422" width="56" height="110" rx="14" class="c-surface" fill="#FFFFFF"/>
+<rect x="668" y="422" width="56" height="110" rx="14" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+</svg>

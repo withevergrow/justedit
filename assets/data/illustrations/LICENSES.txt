@@ -1,0 +1,61 @@
+Illustrations bundled with JustEdit. Checked 19 November 2026. Details: docs/licenses/illustrations.md
+
+Illlustrations (117 files in illlustrations/): https://github.com/realvjy/illlustrations
+Coolshapes (57 files in coolshapes/, plus the Grainy set in coolshapes/noise/SVG and the Solid set in coolshapes/solid/SVG, 115 files each, kept as published): https://github.com/realvjy/coolshap.es
+Both are under the MIT licence:
+
+  Copyright (c) 2015 vijay verma (Illlustrations)
+  Copyright (c) 2024 Coolshapes | coolshap.es (Coolshapes)
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the
+  "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge, publish,
+  distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so, subject to
+  the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF
+  MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR
+  ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
+  SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+Open Doodles (33 files in doodles/) by Pablo Stanley: https://www.opendoodles.com
+Open Peeps (49 files in peeps/) by Pablo Stanley: https://www.openpeeps.com
+Both are released under CC0 1.0 Universal (public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
+
+Flowers from Openclipart (55 files in flowers-openclipart/): https://openclipart.org. Every item was checked on its own page and is released under CC0 1.0 Universal (public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
+The artist and page of each flower are listed in docs/licenses/flowers.md.
+Flowers drawn for JustEdit (41 files in flowers-original/): made in this project from plain geometry (tools/illustrations/flowers-flat.js), no outside source. Drawn for JustEdit and dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/
+
+Design graphics (folders gfx-banners/, gfx-badges/, gfx-frames/, gfx-party/, gfx-shop/, gfx-school/, gfx-food/, gfx-festive/, gfx-business/, gfx-callouts/): drawn for JustEdit from plain geometry (tools/illustrations/graphics/), no outside source. Record: docs/licenses/graphics.md.
+
+CocoMaterial (500 files in cocomaterial/): https://cocomaterial.com (licence page https://cocomaterial.com/license). Released under CC0 1.0 Universal (public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
+Transhumans by Pablo Stanley (38 files in transhumans/): https://www.transhumans.xyz . Released under CC0 1.0 Universal (public domain dedication): https://creativecommons.org/publicdomain/zero/1.0/
+Flowbite Illustrations by Themesberg (52 files in flowbite/): https://github.com/themesberg/flowbite-illustrations , under the MIT licence:
+
+  MIT License
+
+  Copyright (c) 2025 Themesberg
+
+  Permission is hereby granted, free of charge, to any person obtaining a copy
+  of this software and associated documentation files (the "Software"), to deal
+  in the Software without restriction, including without limitation the rights
+  to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+  copies of the Software, and to permit persons to whom the Software is
+  furnished to do so, subject to the following conditions:
+
+  The above copyright notice and this permission notice shall be included in all
+  copies or substantial portions of the Software.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+  AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+  LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+  OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+  SOFTWARE.
+
+The files here are the sanitised, optimised and colour-mapped versions made by tools/illustrations/build.js.
+Watercolour flowers (62 pictures in flowers-watercolour/, WebP with a transparent background): cut out from hand-coloured botanical prints and drawings of 1790 to 1840 (Pierre-Joseph Redouté, Mary Lawrance, John Edwards, and the peonies of an 1820 print and a 1608 Florilegium, and others) in the Cleveland Museum of Art Open Access collection, https://www.clevelandart.org/open-access. The museum released each image under CC0 1.0 Universal: https://creativecommons.org/publicdomain/zero/1.0/ (licence field read from https://openaccess-api.clevelandart.org for every item). Seven of them (wreaths, garlands, corner sprays) are assembled from several of these plates. Four eucalyptus sprigs are original watercolour-style paintings made by tools/illustrations/make-eucalyptus.py (no scan or other picture used), dedicated to the public domain under CC0 1.0 by JustEdit. Artist, date and museum page of each flower: docs/licenses/flowers.md.
+
+Illustrations in egvectors/ (216 files: 116 numbered files 01 to 100, and 100 library files, in mockups/, saas/, ai/, healthcare/, retail/, trades/, clothing/ and payments-wifi/): built for JustEdit by the project agents, and dedicated to the public domain under CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/ . The index of every file is egvectors/index.json.

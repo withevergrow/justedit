@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>code scene</title>
+<!-- Scene for the "code" family still: a real .jedesign.json beside JustEdit's own render of it (the /embed/ page). -->
+<style>
+  html,body{margin:0;background:transparent;font-family:"Inter",system-ui,sans-serif}
+  .wrap{display:flex;gap:28px;align-items:center;padding:24px;width:1180px;box-sizing:border-box}
+  .ed{flex:0 0 590px;height:640px;background:#14121E;border-radius:22px;box-shadow:0 30px 60px -20px rgba(20,16,40,.45);overflow:hidden;display:flex;flex-direction:column}
+  .bar{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid #2A2640;color:#B9B3D6;font-size:14px}
+  .bar i{width:11px;height:11px;border-radius:50%;background:#3A3554;display:inline-block}
+  .bar b{margin-left:10px;font-weight:600;color:#E9E6F7}
+  pre{margin:0;padding:18px 20px;font:14.5px/1.62 "JetBrains Mono",ui-monospace,Consolas,monospace;color:#D8D4EE;white-space:pre;overflow:hidden;flex:1}
+  .k{color:#9FD8E6}.s{color:#F2C98B}.n{color:#C9A7FF}.p{color:#7E78A0}
+  .out{flex:0 0 520px;height:520px;border-radius:22px;overflow:hidden;box-shadow:0 30px 60px -20px rgba(20,16,40,.4);background:#fff}
+  .out iframe{border:0;width:520px;height:520px;display:block}
+</style></head><body>
+<div class="wrap" id="scene">
+  <div class="ed"><div class="bar"><i></i><i></i><i></i><b>summer-sale-post.jedesign.json</b></div><pre id="code"></pre></div>
+  <div class="out"><iframe id="emb" title="render" src="/embed/?src=../examples/designs/summer-sale-post.jedesign.json&theme=light"></iframe></div>
+</div>
+<script>
+  fetch('/examples/designs/summer-sale-post.jedesign.json').then(function (r) { return r.text(); }).then(function (t) {
+    var lines = t.split('\n').slice(0, 26).map(function (l) { return l.length > 62 ? l.slice(0, 61) + '…' : l; }).join('\n');
+    var esc = lines.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    esc = esc.replace(/("[^"]*")(\s*:)/g, '<span class="k">$1</span><span class="p">$2</span>')
+             .replace(/:\s*("[^"]*")/g, ': <span class="s">$1</span>')
+             .replace(/:\s*(-?\d+(\.\d+)?)/g, ': <span class="n">$1</span>');
+    document.getElementById('code').innerHTML = esc;
+    document.body.setAttribute('data-ready', '1');
+  });
+</script>
+</body></html>

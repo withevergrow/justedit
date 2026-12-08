@@ -1,0 +1,39 @@
+{
+  "$schema": "https://justedit.io/schema/design-1.json",
+  "format": "justedit-design",
+  "version": 1,
+  "name": "poster",
+  "pages": [
+    {
+      "id": "page-1",
+      "width": 1080,
+      "height": 1350,
+      "background": { "type": "color", "color": "#14213D" },
+      "layers": [
+        {
+          "id": "title",
+          "type": "text",
+          "x": 75.6,
+          "y": 120,
+          "w": 928.8,
+          "h": 260,
+          "text": "Bake sale",
+          "font": "Anton",
+          "size": 200,
+          "color": "#FFFFFF",
+          "align": "center"
+        },
+        {
+          "id": "hero",
+          "type": "image",
+          "x": 90,
+          "y": 460,
+          "w": 900,
+          "h": 640,
+          "radius": 32,
+          "slot": { "id": "hero", "label": "Photo" }
+        }
+      ]
+    }
+  ]
+}

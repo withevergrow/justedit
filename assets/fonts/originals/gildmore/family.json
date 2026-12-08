@@ -1,0 +1,147 @@
+{
+ "family": "Gildmore",
+ "slug": "gildmore",
+ "source": "justedit",
+ "version": "1.000",
+ "intent": "display",
+ "collection": "display",
+ "genre": "Fat-face ball-terminal serif",
+ "feel": [
+  "elegant",
+  "bold"
+ ],
+ "tags": [
+  "fat face",
+  "didone",
+  "ball terminals",
+  "fashion",
+  "italic"
+ ],
+ "categories": [
+  "Display",
+  "Poster"
+ ],
+ "refs": [
+  1,
+  3
+ ],
+ "description": "Fat face with ball ends. Opulent headlines with a true italic.",
+ "concept": "Fat-face display serif: extreme vertical stress, hairline serifs, big ball terminals and a wide stance; the italic has single-storey a and g, a curved y and a tailed l.",
+ "sample": "The Velvet Hour",
+ "category": "serif",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": true,
+ "styles": {
+  "400": "Regular",
+  "400i": "Italic",
+  "700": "Bold",
+  "700i": "Bold Italic"
+ },
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/gildmore/gildmore-400.woff2",
+   "woff": "assets/fonts/originals/gildmore/gildmore-400.woff"
+  },
+  "400i": {
+   "woff2": "assets/fonts/originals/gildmore/gildmore-400i.woff2",
+   "woff": "assets/fonts/originals/gildmore/gildmore-400i.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/gildmore/gildmore-700.woff2",
+   "woff": "assets/fonts/originals/gildmore/gildmore-700.woff"
+  },
+  "700i": {
+   "woff2": "assets/fonts/originals/gildmore/gildmore-700i.woff2",
+   "woff": "assets/fonts/originals/gildmore/gildmore-700i.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 19772,
+   "woff": 25212
+  },
+  "400i": {
+   "woff2": 20764,
+   "woff": 26312
+  },
+  "700": {
+   "woff2": 20204,
+   "woff": 25612
+  },
+  "700i": {
+   "woff2": 20948,
+   "woff": 26688
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 470
+ },
+ "glyphs": 382,
+ "kerningPairs": {
+  "400": 3481,
+  "400i": 3330,
+  "700": 3445,
+  "700i": 3343
+ },
+ "built": "tools/typefoundry/build_display.py",
+ "parameters": {
+  "base": {
+   "st": 162,
+   "ratio": 0.11,
+   "stress": 0,
+   "serif": "hair",
+   "sl": 62,
+   "sth": 8,
+   "term": "ball",
+   "ball": 0.4,
+   "xh": 470,
+   "wid": 1.06,
+   "sq": 0.58,
+   "aperture": 0.18,
+   "spacing": 0.88,
+   "join": 0.5,
+   "ov": 13
+  },
+  "instances": {
+   "400": {},
+   "400i": {
+    "slant": 13,
+    "wid": 0.98,
+    "v": {
+     "a": 1,
+     "g": 1,
+     "y": "curve"
+    }
+   },
+   "700": {
+    "st": 208,
+    "ratio": 0.09,
+    "ball": 0.42,
+    "wid": 1.12,
+    "join": 0.46
+   },
+   "700i": {
+    "st": 208,
+    "ratio": 0.09,
+    "ball": 0.42,
+    "wid": 1.04,
+    "join": 0.46,
+    "slant": 13,
+    "v": {
+     "a": 1,
+     "g": 1,
+     "y": "curve"
+    }
+   }
+  }
+ }
+}

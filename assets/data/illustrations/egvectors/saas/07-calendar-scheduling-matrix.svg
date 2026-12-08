@@ -1,0 +1,169 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <pattern id="s07-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.26"/>
+    </pattern>
+    <radialGradient id="s07-glow" cx="0.65" cy="0.35" r="0.55">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.15"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s07-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s07-grid)"/>
+  <rect width="800" height="600" fill="url(#s07-glow)"/>
+
+  <!-- Main Calendar Matrix Card -->
+  <rect x="64" y="74" width="600" height="456" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s07-blur)"/>
+  <rect x="58" y="66" width="600" height="456" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Toolbar -->
+  <rect x="84" y="90" width="32" height="32" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="92" y="99" width="16" height="14" rx="3" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8"/>
+  <line x1="92" y1="104" x2="108" y2="104" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.6"/>
+  <line x1="97" y1="96" x2="97" y2="100" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round"/>
+  <line x1="103" y1="96" x2="103" y2="100" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round"/>
+
+  <rect x="128" y="94" width="96" height="10" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="128" y="110" width="62" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+  <rect x="520" y="92" width="52" height="26" rx="8" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="533" y="102" width="26" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+  <rect x="578" y="92" width="56" height="26" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="593" y="102" width="26" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+  <line x1="58" y1="138" x2="658" y2="138" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Weekday Column Header Pills -->
+  <rect x="142" y="156" width="32" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+  <rect x="246" y="156" width="32" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+  <rect x="342" y="148" width="48" height="22" rx="11" class="c-primary" fill="#4F46E5"/>
+  <rect x="352" y="156" width="28" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+  <rect x="454" y="156" width="32" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+  <rect x="558" y="156" width="32" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+  <!-- Matrix Gridlines & Time Gutter -->
+  <line x1="106" y1="178" x2="638" y2="178" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="106" y1="258" x2="638" y2="258" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="106" y1="338" x2="638" y2="338" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="106" y1="418" x2="638" y2="418" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="106" y1="498" x2="638" y2="498" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+
+  <line x1="106" y1="178" x2="106" y2="498" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="210" y1="178" x2="210" y2="498" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="314" y1="178" x2="314" y2="498" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="418" y1="178" x2="418" y2="498" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="522" y1="178" x2="522" y2="498" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+
+  <rect x="74" y="176" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="74" y="256" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="74" y="336" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="74" y="416" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+
+  <!-- Active Day Column Subtle Highlight -->
+  <rect x="315" y="179" width="102" height="318" class="c-primary-soft" fill="#EEF2FF" fill-opacity="0.35"/>
+
+  <!-- Event Blocks -->
+  <rect x="114" y="186" width="88" height="64" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="114" y="186" width="5" height="64" rx="2.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="126" y="198" width="56" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="126" y="211" width="40" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <rect x="114" y="346" width="88" height="92" rx="10" class="c-accent-soft" fill="#ECFEFF"/>
+  <rect x="114" y="346" width="5" height="92" rx="2.5" class="c-accent" fill="#06B6D4"/>
+  <rect x="126" y="360" width="60" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+  <rect x="126" y="373" width="44" height="5" rx="2.5" class="c-accent" fill="#06B6D4" fill-opacity="0.7"/>
+  <rect x="126" y="414" width="18" height="14" rx="4" class="c-surface" fill="#FFFFFF"/>
+  <circle cx="135" cy="421" r="3" class="c-accent" fill="#06B6D4"/>
+
+  <rect x="218" y="242" width="88" height="84" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+  <rect x="218" y="242" width="5" height="84" rx="2.5" class="c-success" fill="#10B981"/>
+  <rect x="230" y="254" width="58" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+  <rect x="230" y="267" width="38" height="5" rx="2.5" class="c-success" fill="#10B981" fill-opacity="0.75"/>
+
+  <rect x="322" y="196" width="88" height="76" rx="10" class="c-warning-soft" fill="#FFFBEB"/>
+  <rect x="322" y="196" width="5" height="76" rx="2.5" class="c-warning" fill="#F59E0B"/>
+  <rect x="334" y="208" width="54" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+  <rect x="334" y="221" width="42" height="5" rx="2.5" class="c-warning" fill="#F59E0B" fill-opacity="0.75"/>
+
+  <rect x="322" y="346" width="88" height="88" rx="10" class="c-primary" fill="#4F46E5"/>
+  <rect x="334" y="360" width="58" height="7" rx="3.5" class="c-surface" fill="#FFFFFF"/>
+  <rect x="334" y="374" width="40" height="5" rx="2.5" class="c-surface" fill="#FFFFFF" fill-opacity="0.65"/>
+  <rect x="334" y="406" width="38" height="16" rx="8" class="c-surface" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="342" y="411" width="22" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+
+  <rect x="426" y="264" width="88" height="68" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="426" y="264" width="5" height="68" rx="2.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="438" y="276" width="50" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="438" y="289" width="36" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+  <!-- Current Time Line -->
+  <circle cx="106" cy="306" r="4.5" class="c-danger" fill="#EF4444"/>
+  <line x1="106" y1="306" x2="638" y2="306" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="4 3" stroke-opacity="0.6"/>
+
+  <!-- Floating 2.5D Scheduling Slot Popover -->
+  <rect x="504" y="198" width="246" height="226" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.11" filter="url(#s07-blur)"/>
+  <rect x="498" y="190" width="246" height="226" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="520" y="210" width="44" height="22" rx="11" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="532" cy="221" r="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="540" y="218" width="16" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="676" y="210" width="46" height="22" rx="11" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="687" y="218" width="24" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+
+  <rect x="520" y="246" width="132" height="9" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="520" y="261" width="90" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+  <!-- Time Slot Picker Pills -->
+  <rect x="520" y="282" width="96" height="32" rx="9" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="546" y="295" width="44" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+  <rect x="626" y="282" width="96" height="32" rx="9" class="c-primary c-primary-stroke" fill="#4F46E5" stroke="#4F46E5" stroke-width="1.5"/>
+  <rect x="652" y="295" width="44" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+
+  <rect x="520" y="324" width="96" height="32" rx="9" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="546" y="337" width="44" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+  <rect x="626" y="324" width="96" height="32" rx="9" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="652" y="337" width="44" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+  <!-- CTA Button -->
+  <rect x="520" y="368" width="202" height="32" rx="10" class="c-success" fill="#10B981"/>
+  <path d="M604 384L609 389L618 379" class="c-surface" fill="#FFFFFF" fill-opacity="0"/>
+  <rect x="588" y="381" width="66" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+</svg>

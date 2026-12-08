@@ -1,0 +1,149 @@
+{
+ "family": "Razorquill",
+ "slug": "razorquill",
+ "source": "justedit",
+ "version": "1.000",
+ "intent": "display",
+ "collection": "display",
+ "genre": "Sharp wedge serif",
+ "feel": [
+  "tense",
+  "elegant"
+ ],
+ "tags": [
+  "wedge serif",
+  "sharp",
+  "italic",
+  "editorial"
+ ],
+ "categories": [
+  "Display",
+  "Poster"
+ ],
+ "refs": [
+  1,
+  3,
+  5
+ ],
+ "description": "Knife-sharp wedge serifs and pointed apexes, with a fast italic.",
+ "concept": "Wedge serif of normal width: triangular serifs, pointed apexes, angled cut terminals and moderate-high contrast with a slight diagonal stress. The italic leans 14 degrees with cursive a and y.",
+ "sample": "Sharp Edges",
+ "category": "serif",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": true,
+ "styles": {
+  "400": "Regular",
+  "400i": "Italic",
+  "700": "Bold",
+  "700i": "Bold Italic"
+ },
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/razorquill/razorquill-400.woff2",
+   "woff": "assets/fonts/originals/razorquill/razorquill-400.woff"
+  },
+  "400i": {
+   "woff2": "assets/fonts/originals/razorquill/razorquill-400i.woff2",
+   "woff": "assets/fonts/originals/razorquill/razorquill-400i.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/razorquill/razorquill-700.woff2",
+   "woff": "assets/fonts/originals/razorquill/razorquill-700.woff"
+  },
+  "700i": {
+   "woff2": "assets/fonts/originals/razorquill/razorquill-700i.woff2",
+   "woff": "assets/fonts/originals/razorquill/razorquill-700i.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 18888,
+   "woff": 24244
+  },
+  "400i": {
+   "woff2": 19732,
+   "woff": 25232
+  },
+  "700": {
+   "woff2": 19836,
+   "woff": 25144
+  },
+  "700i": {
+   "woff2": 20180,
+   "woff": 25728
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 500
+ },
+ "glyphs": 382,
+ "kerningPairs": {
+  "400": 3463,
+  "400i": 3400,
+  "700": 3353,
+  "700i": 3270
+ },
+ "built": "tools/typefoundry/build_display.py",
+ "parameters": {
+  "base": {
+   "st": 112,
+   "ratio": 0.3,
+   "stress": 8,
+   "serif": "wedge",
+   "wedgefill": true,
+   "sl": 72,
+   "sth": 42,
+   "term": [
+    "cut",
+    32
+   ],
+   "apex": "point",
+   "xh": 500,
+   "wid": 0.98,
+   "sq": 0.6,
+   "aperture": 0.35,
+   "spacing": 0.94,
+   "join": 0.62
+  },
+  "instances": {
+   "400": {},
+   "400i": {
+    "slant": 14,
+    "wid": 0.92,
+    "v": {
+     "a": 1,
+     "y": "curve"
+    }
+   },
+   "700": {
+    "st": 152,
+    "ratio": 0.26,
+    "sl": 78,
+    "sth": 50,
+    "join": 0.56
+   },
+   "700i": {
+    "st": 152,
+    "ratio": 0.26,
+    "sl": 78,
+    "sth": 50,
+    "join": 0.56,
+    "slant": 14,
+    "wid": 0.92,
+    "v": {
+     "a": 1,
+     "y": "curve"
+    }
+   }
+  }
+ }
+}

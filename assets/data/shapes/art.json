@@ -1,0 +1,772 @@
+{
+ "art": [
+  {
+   "id": "star-gold",
+   "img": "assets/photos/shapes/art/star-gold.webp",
+   "w": 513,
+   "h": 520,
+   "bytes": 20846,
+   "family": "star",
+   "name": "Stars and polygons",
+   "colour": "sun"
+  },
+  {
+   "id": "burst-coral",
+   "img": "assets/photos/shapes/art/burst-coral.webp",
+   "w": 492,
+   "h": 520,
+   "bytes": 25548,
+   "family": "star",
+   "name": "Stars and polygons",
+   "colour": "coral"
+  },
+  {
+   "id": "squircle-violet",
+   "img": "assets/photos/shapes/art/squircle-violet.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 13798,
+   "family": "squircle",
+   "name": "Superellipse",
+   "colour": "violet"
+  },
+  {
+   "id": "sparkle-sun",
+   "img": "assets/photos/shapes/art/sparkle-sun.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 22696,
+   "family": "squircle",
+   "name": "Superellipse",
+   "colour": "sun"
+  },
+  {
+   "id": "flower-pink",
+   "img": "assets/photos/shapes/art/flower-pink.webp",
+   "w": 520,
+   "h": 503,
+   "bytes": 25216,
+   "family": "flower",
+   "name": "Flowers and petals",
+   "colour": "pink"
+  },
+  {
+   "id": "scallop-mint",
+   "img": "assets/photos/shapes/art/scallop-mint.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 19970,
+   "family": "flower",
+   "name": "Flowers and petals",
+   "colour": "mint"
+  },
+  {
+   "id": "clover-teal",
+   "img": "assets/photos/shapes/art/clover-teal.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 20960,
+   "family": "flower",
+   "name": "Flowers and petals",
+   "colour": "teal"
+  },
+  {
+   "id": "starfish-orange",
+   "img": "assets/photos/shapes/art/starfish-orange.webp",
+   "w": 478,
+   "h": 520,
+   "bytes": 18536,
+   "family": "superformula",
+   "name": "Superformula",
+   "colour": "orange"
+  },
+  {
+   "id": "cloud-sky",
+   "img": "assets/photos/shapes/art/cloud-sky.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 18434,
+   "family": "superformula",
+   "name": "Superformula",
+   "colour": "sky"
+  },
+  {
+   "id": "hexstar-lilac",
+   "img": "assets/photos/shapes/art/hexstar-lilac.webp",
+   "w": 447,
+   "h": 520,
+   "bytes": 17686,
+   "family": "superformula",
+   "name": "Superformula",
+   "colour": "lilac"
+  },
+  {
+   "id": "gear-cobalt",
+   "img": "assets/photos/shapes/art/gear-cobalt.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 24732,
+   "family": "gear",
+   "name": "Gears",
+   "colour": "cobalt"
+  },
+  {
+   "id": "rose-coral",
+   "img": "assets/photos/shapes/art/rose-coral.webp",
+   "w": 478,
+   "h": 520,
+   "bytes": 31954,
+   "family": "rose",
+   "name": "Rose curves",
+   "colour": "coral"
+  },
+  {
+   "id": "rose-violet",
+   "img": "assets/photos/shapes/art/rose-violet.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 25582,
+   "family": "rose",
+   "name": "Rose curves",
+   "colour": "violet"
+  },
+  {
+   "id": "blob-mint",
+   "img": "assets/photos/shapes/art/blob-mint.webp",
+   "w": 492,
+   "h": 520,
+   "bytes": 16410,
+   "family": "blob",
+   "name": "Organic blobs",
+   "colour": "mint"
+  },
+  {
+   "id": "blob-sun",
+   "img": "assets/photos/shapes/art/blob-sun.webp",
+   "w": 499,
+   "h": 520,
+   "bytes": 17884,
+   "family": "blob",
+   "name": "Organic blobs",
+   "colour": "sun"
+  },
+  {
+   "id": "drops-pink",
+   "img": "assets/photos/shapes/art/drops-pink.webp",
+   "w": 392,
+   "h": 520,
+   "bytes": 20212,
+   "family": "metaballs",
+   "name": "Metaballs",
+   "colour": "pink"
+  },
+  {
+   "id": "quarter-cobalt",
+   "img": "assets/photos/shapes/art/quarter-cobalt.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 12042,
+   "family": "pieces",
+   "name": "Tile pieces",
+   "colour": "cobalt"
+  },
+  {
+   "id": "arch-coral",
+   "img": "assets/photos/shapes/art/arch-coral.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 9796,
+   "family": "pieces",
+   "name": "Tile pieces",
+   "colour": "coral"
+  },
+  {
+   "id": "dome-sun",
+   "img": "assets/photos/shapes/art/dome-sun.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 8868,
+   "family": "pieces",
+   "name": "Tile pieces",
+   "colour": "sun"
+  },
+  {
+   "id": "leaf-mint",
+   "img": "assets/photos/shapes/art/leaf-mint.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 16474,
+   "family": "pieces",
+   "name": "Tile pieces",
+   "colour": "mint"
+  },
+  {
+   "id": "drop-violet",
+   "img": "assets/photos/shapes/art/drop-violet.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 14268,
+   "family": "pieces",
+   "name": "Tile pieces",
+   "colour": "violet"
+  },
+  {
+   "id": "pill-orange",
+   "img": "assets/photos/shapes/art/pill-orange.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 10568,
+   "family": "pieces",
+   "name": "Tile pieces",
+   "colour": "orange"
+  },
+  {
+   "id": "ring-teal",
+   "img": "assets/photos/shapes/art/ring-teal.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 14998,
+   "family": "pieces",
+   "name": "Tile pieces",
+   "colour": "teal"
+  },
+  {
+   "id": "cool-ellipse5-sky",
+   "img": "assets/photos/shapes/art/cool-ellipse5-sky.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 36954,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "sky"
+  },
+  {
+   "id": "cool-flower-violet",
+   "img": "assets/photos/shapes/art/cool-flower-violet.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 21798,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "violet"
+  },
+  {
+   "id": "cool-swirl-sun",
+   "img": "assets/photos/shapes/art/cool-swirl-sun.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 26118,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "sun"
+  },
+  {
+   "id": "cool-wheel-coral",
+   "img": "assets/photos/shapes/art/cool-wheel-coral.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 37284,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "coral"
+  },
+  {
+   "id": "cool-abstract-mint",
+   "img": "assets/photos/shapes/art/cool-abstract-mint.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 21190,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "mint"
+  },
+  {
+   "id": "cool-polygon-pink",
+   "img": "assets/photos/shapes/art/cool-polygon-pink.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 9922,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "pink"
+  },
+  {
+   "id": "cool-ellipse-sky",
+   "img": "assets/photos/shapes/art/cool-ellipse-sky.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 29442,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "sky"
+  },
+  {
+   "id": "cool-triangle-orange",
+   "img": "assets/photos/shapes/art/cool-triangle-orange.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 20690,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "orange"
+  },
+  {
+   "id": "cool-flower-lilac",
+   "img": "assets/photos/shapes/art/cool-flower-lilac.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 20782,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "lilac"
+  },
+  {
+   "id": "cool-moon-teal",
+   "img": "assets/photos/shapes/art/cool-moon-teal.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 14526,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "teal"
+  },
+  {
+   "id": "snowflake-sky",
+   "img": "assets/photos/shapes/art/snowflake-sky.webp",
+   "w": 447,
+   "h": 520,
+   "bytes": 29664,
+   "family": "fractal",
+   "name": "Fractals",
+   "colour": "sky"
+  },
+  {
+   "id": "cool-abstract-coral",
+   "img": "assets/photos/shapes/art/cool-abstract-coral.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 63508,
+   "family": "cool",
+   "name": "Cool shapes",
+   "colour": "coral"
+  },
+  {
+   "id": "pinwheel-teal",
+   "img": "assets/photos/shapes/art/pinwheel-teal.webp",
+   "w": 496,
+   "h": 520,
+   "bytes": 25958,
+   "family": "star",
+   "name": "Stars and polygons",
+   "colour": "teal"
+  }
+ ],
+ "mixes": [
+  {
+   "id": "mix-bauhaus-burst",
+   "img": "assets/photos/shapes/mixes/mix-bauhaus-burst.webp",
+   "w": 720,
+   "h": 900,
+   "bytes": 20326,
+   "name": "Bauhaus burst",
+   "note": "A strict grid needs one thing that breaks it: the toothed badge is the only warm colour and the only edge that is not a quarter turn."
+  },
+  {
+   "id": "mix-topo-bloom",
+   "img": "assets/photos/shapes/mixes/mix-topo-bloom.webp",
+   "w": 900,
+   "h": 900,
+   "bytes": 102128,
+   "name": "Topo bloom",
+   "note": "Thin lines and one solid mass: the eye lands on the blob first, then reads the map. The lines keep to the deep green; the blob takes the only warm hue."
+  },
+  {
+   "id": "mix-seed-squircle",
+   "img": "assets/photos/shapes/mixes/mix-seed-squircle.webp",
+   "w": 900,
+   "h": 900,
+   "bytes": 48530,
+   "name": "Seeds in a squircle",
+   "note": "A soft container makes fine texture feel deliberate: the sunflower dots stay inside a calm squircle, and screen blending lets them glow on the night colour."
+  },
+  {
+   "id": "mix-rose-moire",
+   "img": "assets/photos/shapes/mixes/mix-rose-moire.webp",
+   "w": 900,
+   "h": 900,
+   "bytes": 155410,
+   "name": "Rose on moiré",
+   "note": "Optical texture behind, one bold figure in front. The moiré is kept light and grey so it hums without competing with the red rose."
+  },
+  {
+   "id": "mix-pebbles-goo",
+   "img": "assets/photos/shapes/mixes/mix-pebbles-goo.webp",
+   "w": 900,
+   "h": 900,
+   "bytes": 31474,
+   "name": "Pebbles and drops",
+   "note": "Two organic families that share no edges: angular-but-soft Voronoi cells below, liquid metaballs above in the lightest tone so the layers separate."
+  },
+  {
+   "id": "mix-arches-spiral",
+   "img": "assets/photos/shapes/mixes/mix-arches-spiral.webp",
+   "w": 720,
+   "h": 900,
+   "bytes": 18300,
+   "name": "Arches and a spiral",
+   "note": "Arches are all about the quarter circle; the golden spiral is built from quarter circles too, so one dark line ties the whole sheet together."
+  },
+  {
+   "id": "mix-flower-field",
+   "img": "assets/photos/shapes/mixes/mix-flower-field.webp",
+   "w": 900,
+   "h": 900,
+   "bytes": 28458,
+   "name": "Flower field",
+   "note": "Repeat a shape small as texture, then show it once, huge: scale contrast does the work and the palette stays one family."
+  },
+  {
+   "id": "mix-chladni-sun",
+   "img": "assets/photos/shapes/mixes/mix-chladni-sun.webp",
+   "w": 900,
+   "h": 900,
+   "bytes": 20998,
+   "name": "Chladni sun",
+   "note": "A warm disc behind a dark line figure reads like sand on a glowing plate; multiply keeps the lines crisp where they cross the sun."
+  },
+  {
+   "id": "mix-pendulum-stars",
+   "img": "assets/photos/shapes/mixes/mix-pendulum-stars.webp",
+   "w": 720,
+   "h": 900,
+   "bytes": 67232,
+   "name": "Pendulum and stars",
+   "note": "One fine continuous line needs a few small solid accents to anchor it. Keep accents to the corners so the drawing keeps the centre."
+  },
+  {
+   "id": "mix-ripple-moon",
+   "img": "assets/photos/shapes/mixes/mix-ripple-moon.webp",
+   "w": 900,
+   "h": 900,
+   "bytes": 26432,
+   "name": "Ripple swirl",
+   "note": "Ripples radiate, the swirl sits still: one calm solid shape over an energetic field, in two colours only."
+  },
+  {
+   "id": "mix-fern-arch",
+   "img": "assets/photos/shapes/mixes/mix-fern-arch.webp",
+   "w": 720,
+   "h": 900,
+   "bytes": 18300,
+   "name": "Fern in an arch",
+   "note": "A botanical line drawing framed by one architectural shape, the look of a museum print. The frame is pale so the fern stays the subject."
+  },
+  {
+   "id": "mix-wave-dome",
+   "img": "assets/photos/shapes/mixes/mix-wave-dome.webp",
+   "w": 720,
+   "h": 900,
+   "bytes": 30956,
+   "name": "Wave dome",
+   "note": "Stacked lines become a horizon when one solid half circle rises behind them: a sunset from two families and three colours."
+  }
+ ],
+ "families": [
+  {
+   "id": "tiles",
+   "img": "assets/photos/shapes/families/tiles.webp",
+   "w": 560,
+   "h": 419,
+   "bytes": 9336,
+   "name": "Geometric tiles",
+   "group": "Geometry",
+   "preset": "tiles-cobalt",
+   "eq": "cell(i, j) = piece × turn(k·90°), piece ∈ set"
+  },
+  {
+   "id": "pieces",
+   "img": "assets/photos/shapes/families/pieces.webp",
+   "w": 560,
+   "h": 437,
+   "bytes": 7834,
+   "name": "Tile pieces",
+   "group": "Geometry",
+   "preset": "pieces-set",
+   "eq": "r = cell size; every arc has radius r or r/2"
+  },
+  {
+   "id": "cool",
+   "img": "assets/photos/shapes/families/cool.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 7924,
+   "name": "Cool shapes",
+   "group": "Geometry",
+   "preset": "cool-moon",
+   "eq": "one flat shape per cell, repeated on a grid"
+  },
+  {
+   "id": "squircle",
+   "img": "assets/photos/shapes/families/squircle.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 5340,
+   "name": "Superellipse",
+   "group": "Geometry",
+   "preset": "squircle",
+   "eq": "|x/a|ⁿ + |y/b|ⁿ = 1"
+  },
+  {
+   "id": "superformula",
+   "img": "assets/photos/shapes/families/superformula.webp",
+   "w": 537,
+   "h": 560,
+   "bytes": 5858,
+   "name": "Superformula",
+   "group": "Geometry",
+   "preset": "sf-starfish",
+   "eq": "r(φ) = ( |cos(mφ/4)|^n₂ + |sin(mφ/4)|^n₃ )^(−1/n₁)"
+  },
+  {
+   "id": "star",
+   "img": "assets/photos/shapes/families/star.webp",
+   "w": 560,
+   "h": 536,
+   "bytes": 4950,
+   "name": "Stars and polygons",
+   "group": "Geometry",
+   "preset": "star-5",
+   "eq": "vertexₖ = (r_k cos(kπ/n + τ), r_k sin(kπ/n + τ)), r alternates 1, inner"
+  },
+  {
+   "id": "gear",
+   "img": "assets/photos/shapes/families/gear.webp",
+   "w": 553,
+   "h": 560,
+   "bytes": 5762,
+   "name": "Gears",
+   "group": "Geometry",
+   "preset": "gear",
+   "eq": "r(θ) = r₀ + h · tooth(nθ/2π), hole radius h₀"
+  },
+  {
+   "id": "flower",
+   "img": "assets/photos/shapes/families/flower.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 9812,
+   "name": "Flowers and petals",
+   "group": "Nature",
+   "preset": "flower-daisy",
+   "eq": "r(θ) = 1 − d + d · |cos(nθ/2)|^(1/s)"
+  },
+  {
+   "id": "rose",
+   "img": "assets/photos/shapes/families/rose.webp",
+   "w": 537,
+   "h": 560,
+   "bytes": 8114,
+   "name": "Rose curves",
+   "group": "Curves",
+   "preset": "rose-5",
+   "eq": "r = cos(kθ), k = n/d"
+  },
+  {
+   "id": "lissajous",
+   "img": "assets/photos/shapes/families/lissajous.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 25024,
+   "name": "Lissajous",
+   "group": "Curves",
+   "preset": "liss-knot",
+   "eq": "x = sin(a·t + δ), y = sin(b·t)"
+  },
+  {
+   "id": "harmonograph",
+   "img": "assets/photos/shapes/families/harmonograph.webp",
+   "w": 560,
+   "h": 550,
+   "bytes": 40328,
+   "name": "Harmonograph",
+   "group": "Physics",
+   "preset": "harmono",
+   "eq": "x = Σ Aᵢ sin(fᵢt + pᵢ) e^(−dt), same for y"
+  },
+  {
+   "id": "spiro",
+   "img": "assets/photos/shapes/families/spiro.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 32808,
+   "name": "Spirograph",
+   "group": "Curves",
+   "preset": "spiro-classic",
+   "eq": "x = (R ∓ r)cos t ± p·cos((R ∓ r)t/r)"
+  },
+  {
+   "id": "spiral",
+   "img": "assets/photos/shapes/families/spiral.webp",
+   "w": 560,
+   "h": 389,
+   "bytes": 6302,
+   "name": "Spirals",
+   "group": "Nature",
+   "preset": "spiral-golden",
+   "eq": "golden r = φ^(2θ/π) · Archimedes r = aθ · Fermat r = a√θ"
+  },
+  {
+   "id": "phyllotaxis",
+   "img": "assets/photos/shapes/families/phyllotaxis.webp",
+   "w": 560,
+   "h": 558,
+   "bytes": 34134,
+   "name": "Phyllotaxis",
+   "group": "Nature",
+   "preset": "phyllo",
+   "eq": "θₖ = k · 137.508°, rₖ = c√k"
+  },
+  {
+   "id": "voronoi",
+   "img": "assets/photos/shapes/families/voronoi.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 16216,
+   "name": "Voronoi cells",
+   "group": "Nature",
+   "preset": "voronoi",
+   "eq": "cellᵢ = { x : |x − pᵢ| ≤ |x − pⱼ| for all j }"
+  },
+  {
+   "id": "reaction",
+   "img": "assets/photos/shapes/families/reaction.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 11200,
+   "name": "Reaction–diffusion",
+   "group": "Nature",
+   "preset": "rd-coral",
+   "eq": "∂v/∂t = D_v∇²v + uv² − (F + k)v"
+  },
+  {
+   "id": "metaballs",
+   "img": "assets/photos/shapes/families/metaballs.webp",
+   "w": 560,
+   "h": 471,
+   "bytes": 5640,
+   "name": "Metaballs",
+   "group": "Organic",
+   "preset": "metaballs",
+   "eq": "Σ rᵢ² / |x − cᵢ|² = threshold"
+  },
+  {
+   "id": "blob",
+   "img": "assets/photos/shapes/families/blob.webp",
+   "w": 555,
+   "h": 560,
+   "bytes": 4508,
+   "name": "Organic blobs",
+   "group": "Organic",
+   "preset": "blob",
+   "eq": "r(θ) = 1 + w · noise(θ), drawn through n anchor points"
+  },
+  {
+   "id": "topo",
+   "img": "assets/photos/shapes/families/topo.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 47214,
+   "name": "Contour rings",
+   "group": "Organic",
+   "preset": "topo",
+   "eq": "h(x, y) = Σ 2⁻ᵒ noise(2ᵒx, 2ᵒy), drawn at levels h = c₁ … cₙ"
+  },
+  {
+   "id": "interference",
+   "img": "assets/photos/shapes/families/interference.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 33208,
+   "name": "Wave interference",
+   "group": "Physics",
+   "preset": "interference",
+   "eq": "ψ(x) = Σ cos(2π |x − sᵢ| / λ)"
+  },
+  {
+   "id": "chladni",
+   "img": "assets/photos/shapes/families/chladni.webp",
+   "w": 560,
+   "h": 560,
+   "bytes": 13022,
+   "name": "Chladni figures",
+   "group": "Physics",
+   "preset": "chladni",
+   "eq": "cos(nπx)cos(mπy) − cos(mπx)cos(nπy) = 0"
+  },
+  {
+   "id": "standing",
+   "img": "assets/photos/shapes/families/standing.webp",
+   "w": 560,
+   "h": 249,
+   "bytes": 21396,
+   "name": "Standing waves",
+   "group": "Physics",
+   "preset": "standing",
+   "eq": "y = A · sin(kπx) · cos(ωtᵢ)"
+  },
+  {
+   "id": "moire",
+   "img": "assets/photos/shapes/families/moire.webp",
+   "w": 560,
+   "h": 531,
+   "bytes": 84096,
+   "name": "Moiré",
+   "group": "Physics",
+   "preset": "moire",
+   "eq": "two line sets, offset Δ or turned α: beats at 1/|f₁ − f₂|"
+  },
+  {
+   "id": "fractal",
+   "img": "assets/photos/shapes/families/fractal.webp",
+   "w": 495,
+   "h": 560,
+   "bytes": 10602,
+   "name": "Fractals",
+   "group": "Fractals",
+   "preset": "koch",
+   "eq": "L-system: string rewriting, e.g. F → F+F−−F+F, drawn by a turtle"
+  }
+ ],
+ "bg": [
+  {
+   "id": "tiles-cobalt",
+   "img": "assets/photos/shapes/bg/tiles-cobalt.svg",
+   "bytes": 2641
+  },
+  {
+   "id": "topo-night",
+   "img": "assets/photos/shapes/bg/topo-night.svg",
+   "bytes": 66211
+  },
+  {
+   "id": "phyllo-dusk",
+   "img": "assets/photos/shapes/bg/phyllo-dusk.svg",
+   "bytes": 47335
+  },
+  {
+   "id": "waves-sand",
+   "img": "assets/photos/shapes/bg/waves-sand.svg",
+   "bytes": 80581
+  },
+  {
+   "id": "moire-ink",
+   "img": "assets/photos/shapes/bg/moire-ink.svg",
+   "bytes": 7462
+  },
+  {
+   "id": "quarters-clay",
+   "img": "assets/photos/shapes/bg/quarters-clay.svg",
+   "bytes": 3982
+  }
+ ]
+}

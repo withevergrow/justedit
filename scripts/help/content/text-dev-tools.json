@@ -1,0 +1,726 @@
+{
+  "area": "text-dev-tools",
+  "title": "Text and developer tools",
+  "blurb": "Count words, change the case of text, compare two texts, make placeholder text, passwords and IDs, tidy JSON, and convert Base64, hashes, units and colours.",
+  "icon": "wrench",
+  "hue": "util",
+  "order": 23,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "word-counter",
+      "title": "Count the words and characters in a text",
+      "summary": "Paste a text to see its words, characters, sentences and reading time, check it against a limit such as an X post or a meta description, and see your most used words.",
+      "time": "1 min",
+      "keywords": ["word counter", "character counter", "count words", "count characters", "reading time", "meta description length", "tweet length", "essay word count", "keyword density"],
+      "launch": { "href": "word-counter/", "label": "Open the word counter" },
+      "video": {
+        "name": "word-counter",
+        "alt": "Screen recording: a short paragraph about Maple Street Bakery is pasted into the box, the Words and Characters counts rise, then the Meta description goal and the X post goal are picked and each shows how many characters are over.",
+        "caption": "Paste a text, then pick a goal to see how much room is left."
+      },
+      "steps": [
+        {
+          "title": "Open the word counter and paste your text",
+          "text": "Click the big box and paste your text, or just start typing. Every count updates as you type, so there is no button to press.",
+          "shot": { "name": "wc-open", "alt": "The Word and Character Counter page with an empty text box ringed. Words and Characters both show 0.", "caption": "The page before any text is added." }
+        },
+        {
+          "title": "Read the counts",
+          "text": "**Words** and **Characters** are the two big numbers at the top right. Under them are **Characters without spaces**, **Sentences**, **Paragraphs**, **Reading time**, **Speaking time** and **Average word length**.",
+          "shot": { "name": "wc-counts", "alt": "A two paragraph text about Maple Street Bakery in the box, with 54 Words, 312 Characters and the other counts shown on the right.", "caption": "The numbers shown are for the sample text used here." }
+        },
+        {
+          "title": "Pick a goal to see how much room is left",
+          "text": "Under **Goal**, choose **X post** (280 characters), **Meta description** (160 characters) or **Essay** (500 words). A bar fills as you write and says how many are left, or how many you are **over**.",
+          "shot": { "name": "wc-meta", "alt": "The Meta description goal button is ringed. A red bar below reads 312 / 160 characters, 152 over.", "caption": "This text is too long for a meta description." }
+        },
+        {
+          "title": "Copy your text when it fits",
+          "text": "Choose **Copy text** under the box to copy all of it. **Clear** empties the box, and **Try a sample** fills it with an example so you can see how the tool works."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Goals: X post, meta description, essay",
+          "text": "Each goal button shows its limit in small type. **X post** counts characters, **Meta description** counts characters, and **Essay** counts words. **None** hides the bar.",
+          "shot": { "name": "wc-x", "alt": "The X post goal button is ringed. The bar shows 312 / 280 characters, 32 over.", "caption": "The same text against the X post limit." }
+        },
+        {
+          "title": "Set a limit of your own",
+          "text": "Choose **Your own**, type a number, then choose **words** or **chars** to say what the number counts. The bar works the same way as the built-in goals. In the picture a limit of 60 words leaves 6 words free.",
+          "shot": { "name": "wc-custom", "alt": "Your own is ringed, with the number 60 ringed under Your limit and the words button picked. The bar reads 54 / 60 words, 6 left.", "caption": "A limit of 60 words." }
+        },
+        {
+          "title": "Most used words",
+          "text": "Below the box, **Most used words** lists the top 10 words in your text with how often each appears and what share of the text it is. Very common words such as \"the\" and \"and\" are left out, so the list shows the words that matter. Write a few sentences and it fills in.",
+          "shot": { "name": "wc-keywords", "alt": "The Most used words list under the text box, showing bake with 2 uses and several other words with 1 use each as bars with percentages." }
+        }
+      ],
+      "tips": [
+        "Reading time assumes about 238 words a minute and speaking time about 140 words a minute, so treat them as a guide.",
+        "Your text and your goal are kept on this device so they are still there after a reload. They are not uploaded. Choose **Clear** to remove the text."
+      ],
+      "faq": [
+        { "q": "Does it count spaces as characters?", "a": "**Characters** counts everything, spaces included. **Characters without spaces** is shown separately in the list on the right." },
+        { "q": "Is there a limit on how much text I can paste?", "a": "The page says it has no length limit beyond your device's memory." },
+        { "q": "Does it work without internet?", "a": "Yes. Once the page has loaded it works offline." }
+      ],
+      "related": ["case-converter", "compare-two-texts", "lorem-ipsum-generator"]
+    },
+    {
+      "slug": "case-converter",
+      "title": "Change the case of a text",
+      "summary": "Turn a text into UPPERCASE, lowercase, Title Case, camelCase, snake_case and more. See all 11 styles at once and copy the one you need.",
+      "time": "1 min",
+      "keywords": ["case converter", "uppercase", "lowercase", "title case", "sentence case", "camelCase", "snake_case", "kebab-case", "capitalise text", "change capital letters"],
+      "launch": { "href": "case-converter/", "label": "Open the case converter" },
+      "video": {
+        "name": "case",
+        "alt": "Screen recording: the words maple street bakery opens at seven every morning are pasted, then the Title Case, camelCase and snake_case buttons are picked in turn and the result changes each time. Copy result is pressed last.",
+        "caption": "Paste a line, pick a case, copy the result."
+      },
+      "steps": [
+        {
+          "title": "Paste your text",
+          "text": "Open the Case Converter and paste or type into the **Your text** box. The tool also tells you what case your text looks like now, for example \"lowercase\".",
+          "shot": { "name": "case-open", "alt": "The Case Converter page with the empty Your text box ringed, the Convert to buttons below and an empty Result box.", "caption": "The page before any text is added." }
+        },
+        {
+          "title": "Pick a case",
+          "text": "Under **Convert to**, choose one button. The **Result** box changes at once. Here **Title Case** gives capital letters to the main words.",
+          "shot": { "name": "case-title", "alt": "The Title Case button is ringed. The Result box reads Maple Street Bakery Opens at Seven Every Morning.", "caption": "Title Case leaves small words such as at in lowercase." }
+        },
+        {
+          "title": "Copy the result",
+          "text": "Press **Copy result** to copy the Result box. Change the case button at any time and press it again.",
+          "shot": { "name": "case-camel", "alt": "The camelCase button and the Copy result button are ringed. The Result box reads mapleStreetBakeryOpensAtSevenEveryMorning.", "caption": "camelCase joins the words with no spaces." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The 11 cases",
+          "text": "The buttons under **Convert to** are:",
+          "bullets": [
+            "**UPPERCASE** and **lowercase**.",
+            "**Title Case**: capitals on the main words. Small words such as \"a\", \"and\", \"of\", \"the\" and \"to\" stay lowercase unless they start or end the line.",
+            "**Sentence case**: a capital at the start of each sentence.",
+            "**camelCase** and **PascalCase**: words joined together with capitals, for names in code. PascalCase also capitalises the first word.",
+            "**snake_case**, **kebab-case** and **CONSTANT_CASE**: words joined with underscores or hyphens.",
+            "**aLtErNaTiNg** and **iNVERSE**: for fun."
+          ],
+          "shot": { "name": "case-kebab", "alt": "The kebab-case button is ringed. The Result box reads maple-street-bakery-opens-at-seven-every-morning.", "caption": "kebab-case joins the words with hyphens." },
+          "tip": "The tool remembers the last case you picked on this device."
+        },
+        {
+          "title": "See every case at once",
+          "text": "Scroll down to **Every case at once**. Each of the 11 styles is shown on its own line with a small copy button, so you can copy the one you want without choosing it first.",
+          "shot": { "name": "case-all", "alt": "The Every case at once list showing UPPERCASE, lowercase, Title Case, Sentence case, camelCase, PascalCase, snake_case, kebab-case, CONSTANT_CASE and aLtErNaTiNg, each with a copy icon." }
+        },
+        {
+          "title": "Use as input, download, clear, sample",
+          "text": "**Use as input** moves the result into the top box so you can convert it again. **Download .txt** saves the result as a text file. **Clear** empties both boxes. **Try a sample** fills the box with an example. If your text has several lines, each line is converted on its own.",
+          "shot": { "name": "case-actions", "alt": "The Use as input, Try a sample, Download .txt and Clear buttons are each ringed.", "caption": "The four helper buttons." }
+        }
+      ],
+      "tips": ["Your text is changed in your browser. It is not uploaded or stored."],
+      "faq": [
+        { "q": "What is the difference between camelCase and PascalCase?", "a": "camelCase starts with a small letter, as in myVariableName. PascalCase starts with a capital, as in MyVariableName." },
+        { "q": "Can it turn myVariableName into my-variable-name?", "a": "Yes. The code cases split words at spaces, punctuation and existing capitals, so one code style converts cleanly into another." }
+      ],
+      "related": ["word-counter", "compare-two-texts", "lorem-ipsum-generator"]
+    },
+    {
+      "slug": "compare-two-texts",
+      "title": "Compare two texts and see what changed",
+      "summary": "Paste an original and a changed version to see what was added, removed or kept, line by line or word by word, side by side or in one column.",
+      "time": "2 min",
+      "keywords": ["text compare", "text diff", "compare two texts", "find differences", "what changed", "diff checker", "compare versions"],
+      "launch": { "href": "text-diff/", "label": "Open Text Compare" },
+      "video": {
+        "name": "diff",
+        "alt": "Screen recording: a price list is pasted in the Original box and a changed copy in the Changed box, the differences appear in green and red, then the view is switched to Inline and the comparison to Words.",
+        "caption": "Paste two versions, then switch the view."
+      },
+      "steps": [
+        {
+          "title": "Paste the original and the changed text",
+          "text": "Paste the older text into the **Original** box on the left and the newer text into the **Changed** box on the right. You can also drop a text file onto either box.",
+          "shot": { "name": "diff-open", "alt": "The Text Compare page with the Original and Changed boxes both empty and ringed.", "caption": "Two empty boxes." }
+        },
+        {
+          "title": "Read the differences",
+          "text": "The differences appear as you type. Green lines with a plus were added, red lines with a minus were removed, and the darker patches show the exact words that changed inside a line. A summary shows how many lines were added, removed and unchanged, and a **similar** percentage.",
+          "shot": { "name": "diff-split", "alt": "Two columns of a Maple Street Bakery price list. The opening time 5pm is red on the left and 6pm is green on the right, and a Seeded loaf line is added in green. The summary reads +3 added, -2 removed, 4 lines unchanged, 62% similar.", "caption": "Side by side view with the summary above." }
+        },
+        {
+          "title": "Step through the changes",
+          "text": "Use the up and down arrows beside **3 changes** to jump from one change to the next."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Side by side or inline",
+          "text": "Under **View**, **Side by side** puts the two texts in two columns. **Inline** puts everything in one column, with removed lines in red above the added lines in green.",
+          "shot": { "name": "diff-inline", "alt": "The Inline button is ringed. The differences are shown in a single column with red minus lines and green plus lines.", "caption": "The inline view." },
+          "tip": "On a phone the inline view is chosen for you, because two columns are too narrow to read."
+        },
+        {
+          "title": "Compare by lines or by words",
+          "text": "Under **Compare by**, **Lines** is best for lists, code and anything where each line is a unit. **Words** is better for ordinary writing, because it shows only the words that changed.",
+          "shot": { "name": "diff-words", "alt": "The Words button is ringed. The summary counts words (+8 added, -1 removed, 22 words unchanged, 83% similar) and the changed words are highlighted.", "caption": "Word by word comparison of the same two texts." }
+        },
+        {
+          "title": "Ignore case, ignore spaces and the swap arrows",
+          "text": "Turn on **Ignore case** so that capital and small letters count as the same. Turn on **Ignore spaces** so that extra spaces are not counted as changes. The arrows between the two boxes swap the original and the changed text.",
+          "shot": { "name": "diff-swap", "alt": "The swap arrows between the two boxes and the Ignore case and Ignore spaces buttons are ringed." }
+        },
+        {
+          "title": "Show only the changes",
+          "text": "Turn on **Only changes** to hide the long stretches that did not change. A couple of lines around each change are kept so that you can see where it is.",
+          "shot": { "name": "diff-only-changes", "alt": "The Only changes button is ringed and ticked. With 12 lines of text, the results stop after the last change plus a little context.", "caption": "Lines far from any change are hidden." }
+        },
+        {
+          "title": "Copy the diff, sample and clear",
+          "text": "**Copy diff** copies the result as text. **Try a sample** fills both boxes with an example. **Clear** empties both boxes."
+        }
+      ],
+      "tips": ["Nothing is uploaded. The comparison runs in your browser."],
+      "faq": [
+        { "q": "Can I compare two documents?", "a": "Paste their text into the two boxes, or drop text files onto them. To compare two PDFs, use [Compare two PDFs](help:compare-two-pdfs)." }
+      ],
+      "related": ["word-counter", "case-converter", "compare-two-pdfs"]
+    },
+    {
+      "slug": "lorem-ipsum-generator",
+      "title": "Make placeholder (Lorem Ipsum) text",
+      "summary": "Make dummy paragraphs, sentences or words to test a layout. Pick how many, how long, and plain text, HTML or Markdown, then copy it.",
+      "time": "1 min",
+      "keywords": ["lorem ipsum", "placeholder text", "dummy text", "filler text", "lorem ipsum generator", "sample paragraphs"],
+      "launch": { "href": "lorem-ipsum-generator/", "label": "Open the Lorem Ipsum generator" },
+      "video": {
+        "name": "lorem",
+        "alt": "Screen recording: the number of paragraphs is changed to 5, the Long paragraph length is picked, the format is switched to HTML, and Copy text is pressed.",
+        "caption": "Pick the amount and the format, then copy."
+      },
+      "steps": [
+        {
+          "title": "Choose what to make",
+          "text": "Under **Make**, choose **Paragraphs**, **Sentences** or **Words**. The text is ready the moment the page opens.",
+          "shot": { "name": "lorem-open", "alt": "The Lorem Ipsum Generator with three paragraphs of text on the left. The Paragraphs button and the How many box are ringed.", "caption": "The page opens with 3 paragraphs." }
+        },
+        {
+          "title": "Say how many",
+          "text": "Type a number in **How many**, or press one of the quick amounts next to it. The count line under the text shows how many paragraphs, sentences, words and characters you got.",
+          "shot": { "name": "lorem-sentences", "alt": "The Sentences button is ringed and 4 is typed in How many. One paragraph of 4 sentences is shown.", "caption": "Four sentences." }
+        },
+        {
+          "title": "Copy it",
+          "text": "Press **Copy text** and paste it into your design. Use the round arrow beside the text to make a fresh set. **Download .txt** saves it as a file.",
+          "shot": { "name": "lorem-copy", "alt": "The Copy text button, the Download .txt button and the round make new text arrow are each ringed.", "caption": "Copy, download or make new text." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Words and sentences",
+          "text": "Choose **Words** to get an exact number of words. The quick amounts change to suit the unit: for words they are 25, 50, 100 and 250.",
+          "shot": { "name": "lorem-words", "alt": "The Words button is ringed with 25 typed in How many. The text shows 25 words in one paragraph." }
+        },
+        {
+          "title": "Paragraph length",
+          "text": "For paragraphs, **Short**, **Medium** and **Long** set how long each paragraph is. Short paragraphs have 2 or 3 sentences, medium ones 4 to 7, and long ones 8 to 12.",
+          "shot": { "name": "lorem-length", "alt": "The Long button under Paragraph length is ringed. Five long paragraphs of text are shown.", "caption": "Five long paragraphs." }
+        },
+        {
+          "title": "Plain, HTML or Markdown",
+          "text": "Under **Format**, **Plain** is ordinary text. **HTML <p>** wraps each paragraph in paragraph tags, ready to paste into a web page. **Markdown** gives text for Markdown files, and the download becomes a .md file.",
+          "shot": { "name": "lorem-html", "alt": "The HTML <p> button is ringed. Each paragraph starts with a p tag and ends with a closing p tag. The download button reads Download .html.", "caption": "HTML format." }
+        },
+        {
+          "title": "Markdown format",
+          "text": "In Markdown the first paragraph begins with a heading line. The download button reads **Download .md**.",
+          "shot": { "name": "lorem-markdown", "alt": "The Markdown button is ringed. The text begins with a heading line and the download button reads Download .md." }
+        },
+        {
+          "title": "Start with \"Lorem ipsum dolor sit amet\"",
+          "text": "This switch decides whether the text opens with the classic first words. Turn it off to get text that starts with other words.",
+          "shot": { "name": "lorem-start", "alt": "The Start with Lorem ipsum dolor sit amet switch is ringed and turned off. The text begins with the words Ante cillum ex ea.", "caption": "The switch turned off." }
+        }
+      ],
+      "tips": [
+        "You can make from 1 up to 1,000 paragraphs, sentences or words.",
+        "Your settings are remembered on this device. The text is made in your browser and nothing is sent anywhere."
+      ],
+      "faq": [
+        { "q": "What does Lorem Ipsum mean?", "a": "It is scrambled Latin placeholder text used in design and publishing. It lets people judge a layout without being distracted by readable words." }
+      ],
+      "related": ["word-counter", "case-converter", "uuid-generator"]
+    },
+    {
+      "slug": "password-generator",
+      "title": "Make a strong password or passphrase",
+      "summary": "Make a random password or a passphrase of random words, see how strong it is, and copy it. Passwords are made on your device and are never stored.",
+      "time": "1 min",
+      "featured": false,
+      "keywords": ["password generator", "random password", "strong password", "passphrase", "secure password", "make a password"],
+      "launch": { "href": "password-generator/", "label": "Open the password generator" },
+      "video": {
+        "name": "password",
+        "alt": "Screen recording: the Length slider is dragged to a longer password, the symbols button is switched off and on, a new password is made with the round arrow, the Passphrase tab is picked and Copy is pressed.",
+        "caption": "Set the length, check the meter, copy."
+      },
+      "steps": [
+        {
+          "title": "Open the page: a password is ready",
+          "text": "A random password is made the moment the page opens. It appears in the large box, with a strength meter under it and a **Copy** button.",
+          "shot": { "name": "pw-open", "alt": "The Password Generator page. The password box and the Copy button are ringed. The meter reads Excellent, 130 bits.", "caption": "The passwords on screen are random and are not saved." }
+        },
+        {
+          "title": "Set the length",
+          "text": "Drag the **Length** slider on the right. The number above the slider shows the current length. Longer is stronger, and the meter updates.",
+          "shot": { "name": "pw-length", "alt": "The Length slider is ringed, set to 31. The password is longer and the meter reads Excellent, 201 bits.", "caption": "A 31 character password." }
+        },
+        {
+          "title": "Choose the characters",
+          "text": "Under **Use**, switch the character sets on or off: the A to Z, a to z, 0 to 9 and !@#$ buttons. A ticked button means that set is used. Turn on **Avoid look-alikes** if you will type the password by hand, so that characters such as 0, O, l, 1 and I are left out.",
+          "shot": { "name": "pw-sets", "alt": "The !@#$ button, switched off, and the Avoid look-alikes switch, switched on, are ringed.", "caption": "Symbols off, look-alikes avoided." }
+        },
+        {
+          "title": "Make a new one and copy it",
+          "text": "Press the round arrow beside the password to make another. When you like it, press **Copy** and paste it where you need it."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Passphrase mode",
+          "text": "Choose the **Passphrase** tab at the top for a password made of random words, such as four or five words joined together. Passphrases are easier to type and remember than random characters.",
+          "shot": { "name": "pw-passphrase", "alt": "The Passphrase tab is ringed. A phrase of five random words joined by hyphens is shown, with a meter that reads Weak.", "caption": "A five word passphrase. Words are random, so yours will differ." }
+        },
+        {
+          "title": "Passphrase options",
+          "text": "In passphrase mode the right hand panel has **Words** (a slider for how many words), **Between words** (a hyphen, space, dot, underscore or nothing), **Capital first letters** and **Add a number**. The meter shows the strength as you change them. Use more words for a stronger phrase.",
+          "shot": { "name": "pw-passphrase-options", "alt": "The Words slider and the Between words choice are ringed in the passphrase options panel." }
+        },
+        {
+          "title": "Make several at once",
+          "text": "Under **Need several?**, press **Make 5**, **Make 10** or **Make 25**. The passwords appear in a list. Each has its own copy button, and **Copy all** copies the whole list.",
+          "shot": { "name": "pw-bulk", "alt": "The Make 10 button and the Copy all button are ringed above a list of ten random passwords, each with a copy icon." }
+        },
+        {
+          "title": "The strength meter",
+          "text": "The meter names the strength (for example Weak or Excellent), gives it in bits, and says how long it would take to crack at 10 billion guesses a second. As a rough rule the page says 60 bits or more is strong for most accounts and 80 or more is very strong."
+        }
+      ],
+      "tips": [
+        "Passwords are made on your device with your browser's secure random generator. They are never sent, logged or stored. Only your settings are remembered.",
+        "The page itself says to use at least 16 random characters from all four sets, or a passphrase of five or more random words."
+      ],
+      "faq": [
+        { "q": "Is the password stored anywhere?", "a": "No. Your settings are remembered on this device, but passwords never are." },
+        { "q": "Does it work offline?", "a": "Yes, once the page has loaded." }
+      ],
+      "related": ["uuid-generator", "hash-generator", "base64-encoder"]
+    },
+    {
+      "slug": "json-formatter",
+      "title": "Format and check JSON",
+      "summary": "Paste JSON to tidy it, shrink it, sort its keys or browse it as a tree. If it is broken, see the line and column of the mistake and fix the usual ones in one click.",
+      "time": "2 min",
+      "featured": true,
+      "keywords": ["json formatter", "json validator", "beautify json", "minify json", "json viewer", "json tree", "fix json", "pretty print json", "json lint"],
+      "launch": { "href": "json-formatter/", "label": "Open the JSON formatter" },
+      "video": {
+        "name": "json",
+        "alt": "Screen recording: a one line JSON about Maple Street Bakery is pasted and shown tidied on the right, the Tree view is opened, the view returns to Text, the last brace is deleted so an Invalid JSON message appears, and typing the brace back makes it valid again.",
+        "caption": "Paste JSON, see it tidied, break it and fix it."
+      },
+      "steps": [
+        {
+          "title": "Paste your JSON",
+          "text": "Paste JSON into the **Your JSON** box on the left, drop a .json file onto it, or press **Open file**. You can also press **Sample** to see how it works.",
+          "shot": { "name": "json-open", "alt": "The JSON Formatter with an empty Your JSON box. The Open file and Sample buttons and the box are ringed.", "caption": "The page before any JSON is added." }
+        },
+        {
+          "title": "Read the tidied result",
+          "text": "The formatted JSON appears on the right at once, with each item on its own line. Under the left box a green **Valid JSON** badge says what you pasted, for example an object with 5 keys. Above the boxes the sizes are shown, such as 233 B to 365 B.",
+          "shot": { "name": "json-formatted", "alt": "A one line JSON on the left and the same JSON indented over many lines on the right, which is ringed. A Valid JSON badge is shown below the left box.", "caption": "The sample is invented bakery data." }
+        },
+        {
+          "title": "Copy or download",
+          "text": "Press **Copy JSON** to copy the result, or **Download .json** to save it as a file."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Find a mistake and fix it",
+          "text": "If the JSON is broken, an **Invalid JSON** message gives the line and column and a short note about the problem, with the lines around it. Press **Jump to error** to select that spot in your text, or **Try to fix** to repair the usual mistakes. In the picture a stray comma after a price is the problem.",
+          "shot": { "name": "json-error", "alt": "The Your JSON box is ringed with a comma left before a closing brace. Below it a red message reads Invalid JSON at line 5, column 40, Expected double-quoted property name, with the Jump to error and Try to fix buttons.", "caption": "The error points at the exact line and column." }
+        },
+        {
+          "title": "What Try to fix does",
+          "text": "**Try to fix** removes comments and trailing commas, turns single quotes into double quotes, puts quotes round bare keys, and turns undefined and NaN into null. It checks the result before it replaces your text, and an **Undo fix** button puts your original back.",
+          "shot": { "name": "json-fix", "alt": "The Try to fix button is ringed under the Invalid JSON message." }
+        },
+        {
+          "title": "After the fix",
+          "text": "The badge turns green again and the formatted JSON appears on the right. A short message says to check the result.",
+          "shot": { "name": "json-fixed", "alt": "A Valid JSON badge with an Undo fix button beside it, and a small message Fixed. Check the result." }
+        },
+        {
+          "title": "Format or Minify",
+          "text": "At the top, **Format** spreads the JSON out so it is easy to read. **Minify** removes every space and line break to make it as short as possible, which is handy when you send it somewhere.",
+          "shot": { "name": "json-minify", "alt": "The Minify button is ringed. The result on the right is one short line, and the sizes read 233 B to 233 B." }
+        },
+        {
+          "title": "Indent and sort keys",
+          "text": "Under **Indent**, choose **2 spaces**, **4 spaces** or **Tab** to set how far each level moves in. Turn on **Sort keys** (A to Z) to put the keys in alphabetical order at every level.",
+          "shot": { "name": "json-indent-sort", "alt": "The 4 spaces button and the Sort keys switch are ringed. The result is indented more deeply and its keys are in alphabetical order, starting with contact." }
+        },
+        {
+          "title": "Tree view",
+          "text": "Above the result, choose **Tree** to browse the data. Each group has a small arrow to fold or unfold it, and **Expand all** and **Collapse all** open or close everything. Choose **Text** to go back.",
+          "shot": { "name": "json-tree", "alt": "The Tree button is ringed. The data is shown as folding groups: shop, open, hours with 2 keys, loaves with 3 items and contact with 2 keys.", "caption": "Tree view of the same JSON." }
+        },
+        {
+          "title": "Validate, clear",
+          "text": "**Validate** checks the JSON again and shows the result. **Clear** empties the boxes."
+        }
+      ],
+      "tips": [
+        "While your JSON is invalid, the right hand side keeps showing the last good result and **Copy JSON** is greyed out until the mistake is fixed.",
+        "Everything runs on your device with your browser's own JSON parser, so private data is not uploaded. Very large files work: the tree only draws the parts you open."
+      ],
+      "faq": [
+        { "q": "Why does my JSON with comments fail?", "a": "Standard JSON does not allow comments, single quotes, unquoted keys or trailing commas. **Try to fix** removes or repairs them." }
+      ],
+      "related": ["base64-encoder", "compare-two-texts", "hash-generator"]
+    },
+    {
+      "slug": "base64-encoder",
+      "title": "Encode and decode Base64",
+      "summary": "Turn text into Base64 and back as you type, use the URL-safe form for links, and turn any file into Base64 or Base64 back into a file.",
+      "time": "2 min",
+      "keywords": ["base64", "base64 encode", "base64 decode", "base64 to file", "file to base64", "data uri", "url safe base64", "decode base64"],
+      "launch": { "href": "base64-encoder/", "label": "Open Base64 Encode/Decode" },
+      "video": {
+        "name": "base64",
+        "alt": "Screen recording: a sentence about Maple Street Bakery is typed and its Base64 appears beside it as it is typed, the swap button turns the result back into text, and Copy result is pressed.",
+        "caption": "Type, see the Base64, swap back, copy."
+      },
+      "steps": [
+        {
+          "title": "Pick Encode and type your text",
+          "text": "**Encode** turns ordinary text into Base64. Click the **Text to encode** box and type or paste. The Base64 appears on the right as you type.",
+          "shot": { "name": "b64-open", "alt": "The Base64 Encode/Decode page with the Encode button and the empty Text to encode box ringed.", "caption": "The page before any text is added." }
+        },
+        {
+          "title": "Read the Base64",
+          "text": "The result is the **Base64** box. Small size labels above each box show how many bytes each side has.",
+          "shot": { "name": "b64-encode", "alt": "The text Maple Street Bakery: fresh bread at 7am on the left and its Base64 code, which is ringed, on the right." }
+        },
+        {
+          "title": "Decode it back",
+          "text": "Press the swap arrows between the boxes to send the result back as the input and decode it. The page changes to **Decode** and shows the original text in the right hand box. You can also choose **Decode** at the top and paste your own Base64.",
+          "shot": { "name": "b64-decode", "alt": "The Decode button and the swap arrows are ringed. The Base64 is in the left box and the decoded text Maple Street Bakery: fresh bread at 7am is on the right." }
+        },
+        {
+          "title": "Copy the result",
+          "text": "Press **Copy result** to copy the box on the right. **Clear** empties the boxes."
+        }
+      ],
+      "sections": [
+        {
+          "title": "URL-safe Base64",
+          "text": "Normal Base64 can contain the characters + and /, which cause trouble in web addresses and file names. Turn on **URL-safe** to use - and _ instead and leave out the = padding at the end. The first picture is normal Base64 and the second is the same text with URL-safe on.",
+          "shot": { "name": "b64-standard", "alt": "Standard Base64 of a text that includes the characters >>> and ???, with a plus sign and a slash in the result, ringed." }
+        },
+        {
+          "title": "URL-safe switched on",
+          "text": "The plus signs and slashes are replaced by hyphens and underscores.",
+          "shot": { "name": "b64-urlsafe", "alt": "The URL-safe button is ringed and ticked. The same text now encodes with a hyphen and an underscore in the result." }
+        },
+        {
+          "title": "File to Base64",
+          "text": "In **File to Base64**, press **Choose a file** or drop any file on the box. The file is read on your device and never uploaded. It shows the file name, its type, and its size before and after encoding.",
+          "shot": { "name": "b64-file-open", "alt": "The File to Base64 box with a Choose a file button, and the Base64 to file panel beside it." }
+        },
+        {
+          "title": "Copy or download the file's Base64",
+          "text": "The Base64 of the file appears in a box. Turn on **Include the data URI prefix** to add the start that lets a browser use it directly, as in a web page or style sheet. Press **Copy Base64**, or **Download .txt** to save it.",
+          "shot": { "name": "b64-file-result", "alt": "A file named price-list.txt shown as 61 B to 84 B as Base64. The prefix switch, the Copy Base64 button and the Download .txt button are ringed." }
+        },
+        {
+          "title": "Base64 to file",
+          "text": "Under **Base64 to file**, paste a Base64 string or a whole data URI. The tool finds the file type and shows it in **Detected type**. Give the file a name in **File name** and press **Download file** to save the original file.",
+          "shot": { "name": "b64-to-file", "alt": "A data URI is pasted in the Base64 to file box, which is ringed. The detected type reads text/plain, 35 B and the Download file button is ringed." }
+        }
+      ],
+      "tips": [
+        "Base64 is a way of writing data, not a lock. Anyone can decode it, so do not use it to hide private information.",
+        "If you paste Base64 while Encode is picked, the page offers a **Decode it instead** button."
+      ],
+      "faq": [
+        { "q": "Does it handle accents and emoji?", "a": "Yes. Text is turned into UTF-8 first, so accented letters, other scripts and emoji come back exactly." },
+        { "q": "Can I turn a photo into Base64?", "a": "Yes, with **File to Base64** here, or with the photo-specific page described in [Turn an image into Base64 code](help:image-to-base64)." }
+      ],
+      "related": ["image-to-base64", "hash-generator", "json-formatter"]
+    },
+    {
+      "slug": "hash-generator",
+      "title": "Make a hash and check a checksum",
+      "summary": "Get SHA-256, SHA-512, SHA-1 and MD5 hashes of a text or a file, and paste the checksum a website publishes to check that your copy is the same.",
+      "time": "2 min",
+      "keywords": ["hash generator", "sha256", "md5", "sha1", "sha512", "checksum", "file hash", "verify download", "check a file is unchanged"],
+      "launch": { "href": "hash-generator/", "label": "Open the hash generator" },
+      "video": {
+        "name": "hash",
+        "alt": "Screen recording: the word hello is typed and the hashes update with each letter, the expected SHA-256 is pasted into Check a checksum and a green Match appears, and Copy SHA-256 is pressed.",
+        "caption": "Type, check against the hash you expect, copy."
+      },
+      "steps": [
+        {
+          "title": "Type some text or choose a file",
+          "text": "At the top, **Text** and **File** switch between the two. With **Text**, type or paste into the box. The hashes below stay as dashes until you do.",
+          "shot": { "name": "hash-open", "alt": "The Hash Generator page. The Text to hash box and the File button are ringed. Five hash rows below show dashes.", "caption": "Nothing is hashed until you add something." }
+        },
+        {
+          "title": "Read the hashes",
+          "text": "Five hashes appear as you type: **SHA-256** (marked Recommended), **SHA-384**, **SHA-512**, **SHA-1** and **MD5** (both marked Legacy). A small copy button beside each copies that one.",
+          "shot": { "name": "hash-text", "alt": "The word hello in the text box and its five hashes below. The Copy SHA-256 button and the copy icon beside SHA-384 are ringed.", "caption": "The hashes of the word hello." }
+        },
+        {
+          "title": "Check against a published checksum",
+          "text": "If a website gives you a checksum, paste it into **Check a checksum** on the right. A green **Match** names the hash that agrees. The tool works out which type it is from the length.",
+          "shot": { "name": "hash-match", "alt": "The Check a checksum box is ringed. A green box reads Match, Same as the SHA-256 hash.", "caption": "The pasted hash is the same as the SHA-256 of the text." }
+        },
+        {
+          "title": "Copy it",
+          "text": "Press **Copy SHA-256** under the list to copy the main hash."
+        }
+      ],
+      "sections": [
+        {
+          "title": "When it does not match",
+          "text": "A red **No match** means the hash you pasted is different from every hash here, so the text or file is not the same one that the checksum was made from.",
+          "shot": { "name": "hash-nomatch", "alt": "The Check a checksum box is ringed. A red box reads No match, Different from the SHA-256 hash, so the data is not the same." }
+        },
+        {
+          "title": "Hash a file",
+          "text": "Choose **File**, then press **Choose a file** or drop a file onto the box. The file is read on your device and never uploaded. Any type works, and files up to about 2 GB work depending on your device. The tool shows the file name, its size and how long the hashing took.",
+          "shot": { "name": "hash-file-open", "alt": "The File button is ringed. A box reads Drop a file to hash with a Choose a file button." }
+        },
+        {
+          "title": "Check a downloaded file",
+          "text": "After a file is hashed, paste the checksum from the download page into **Check a checksum**. A **Match** means your copy is the same as the one the site published.",
+          "shot": { "name": "hash-file-match", "alt": "A file price-list.txt, 61 B, with its hashes. The Check a checksum box is ringed and a green Match box reads Same as the SHA-256 hash." }
+        },
+        {
+          "title": "UPPERCASE",
+          "text": "Some sites show checksums in capital letters. Turn on **UPPERCASE** to show the hashes in capitals too.",
+          "shot": { "name": "hash-upper", "alt": "The UPPERCASE button is ringed and ticked. The SHA-256 hash is shown in capital letters." }
+        }
+      ],
+      "tips": [
+        "MD5 and SHA-1 are marked Legacy because they are no longer safe for security. Use them only to match an old checksum, and use SHA-256 for anything that matters.",
+        "The same input always gives the same hash, and changing a single character changes it completely."
+      ],
+      "faq": [
+        { "q": "Is my file uploaded?", "a": "No. The page says the hashing is done on this device and nothing is uploaded." },
+        { "q": "Is there another way to check a file?", "a": "The [Verify a file](help:verify-a-file) guide covers the /verify/ page." }
+      ],
+      "related": ["verify-a-file", "base64-encoder", "password-generator"]
+    },
+    {
+      "slug": "unit-converter",
+      "title": "Convert units of measurement",
+      "summary": "Convert length, weight, temperature, area, volume, speed, time, data storage, energy and pressure. Type a question such as 5 km to mi, or pick the units.",
+      "time": "1 min",
+      "keywords": ["unit converter", "convert units", "km to miles", "celsius to fahrenheit", "kg to lb", "cm to inches", "gb to mb", "measurement converter"],
+      "launch": { "href": "unit-converter/", "label": "Open the unit converter" },
+      "video": {
+        "name": "unit",
+        "alt": "Screen recording: 5 km to mi is typed into the search box and the answer appears, then the Weight and Temperature groups are opened and the swap arrows are pressed.",
+        "caption": "Type a question, then try other groups."
+      },
+      "steps": [
+        {
+          "title": "Open the converter",
+          "text": "The page opens on **Length**, with metres and feet ready. The top box is the search box and the rows of buttons below it are the groups: **Length**, **Weight**, **Temperature**, **Area**, **Volume**, **Speed**, **Time**, **Data storage**, **Energy** and **Pressure**.",
+          "shot": { "name": "unit-open", "alt": "The Unit Converter with the search box and the Length button ringed. The From box shows 1 Meter and the To box 3.28083989501 Foot.", "caption": "The page as it opens." }
+        },
+        {
+          "title": "Type a question",
+          "text": "Click the search box and type something like **5 km to mi**, then press `Enter`. The page sets the group, the units and the number for you, and shows the answer under the search box.",
+          "shot": { "name": "unit-question", "alt": "5 km to mi typed in the ringed search box. The From box shows 5 Kilometer and the To box shows 3.10685596119 Mile." }
+        },
+        {
+          "title": "Or choose the units yourself",
+          "text": "Pick a group, type a number in the **From** box and choose the two units from the lists. The other box updates as you type, and you can type in either box.",
+          "shot": { "name": "unit-pick-units", "alt": "The Weight group is picked. The From and To unit lists are ringed, with 2 Kilogram converting to 4.4092452437 Pound." }
+        },
+        {
+          "title": "Swap and copy",
+          "text": "Press the swap arrows between the two boxes to turn the conversion around. Press **Copy result** to copy the answer line.",
+          "shot": { "name": "unit-swap", "alt": "The swap arrows and the Copy result button are ringed. The conversion now runs from Pound to Kilogram." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Temperature",
+          "text": "Temperature needs its own rules because 0 degrees Celsius is not 0 degrees Fahrenheit. Choose **Temperature**, and the tool uses the right formulas. It offers Celsius, Fahrenheit, Kelvin and Rankine.",
+          "shot": { "name": "unit-temperature", "alt": "The Temperature button is ringed. 180 Celsius converts to 356 Fahrenheit, with Kelvin and Rankine shown below." }
+        },
+        {
+          "title": "All the units at once",
+          "text": "Under the converter, a list shows your value in every unit of the group, for example all data storage units for 1 GB. Each tile has a copy button, and the tile for the unit you chose is highlighted. On the right, the common conversions of the group are one press shortcuts.",
+          "shot": { "name": "unit-all", "alt": "A grid of data storage units for 1 GB: bit, byte, kilobyte, megabyte, gigabyte, terabyte and more, each with its value and a copy icon. A list of common data storage conversions is on the right." }
+        }
+      ],
+      "tips": [
+        "Results are shown to 12 significant digits, from exact factors.",
+        "The page remembers your last group and units on this device."
+      ],
+      "faq": [
+        { "q": "Why does the search box still show my old question after I pick another group?", "a": "The search box is only a shortcut and keeps its text. The From and To boxes are what the answer is based on." },
+        { "q": "Are US and UK gallons different?", "a": "Yes. The page lists both, as US cups, pints and gallons differ from the UK gallon." }
+      ],
+      "related": ["colour-converter", "word-counter", "uuid-generator"]
+    },
+    {
+      "slug": "colour-converter",
+      "title": "Convert colour codes and check contrast",
+      "summary": "Type a colour in any format to get HEX, RGB, HSL, HSV and CMYK together, see text on that colour, check contrast for readability, and get shades and tints.",
+      "time": "2 min",
+      "keywords": ["color converter", "colour converter", "hex to rgb", "rgb to hex", "hsl", "cmyk", "contrast checker", "wcag contrast", "colour shades", "css colour name"],
+      "launch": { "href": "color-converter/", "label": "Open the colour converter" },
+      "video": {
+        "name": "color",
+        "alt": "Screen recording: the colour #2F6BFF is typed and every format and the contrast panel appear, the Random button picks a new colour, and Copy HEX is pressed.",
+        "caption": "Type a colour, read every format, copy."
+      },
+      "steps": [
+        {
+          "title": "Enter a colour",
+          "text": "Click **Any color** and type or paste a colour in any of these forms: a HEX code, an RGB, HSL, HSV or CMYK value, or a CSS name such as tomato. You can also press **Pick a color** to choose one with a colour picker, or **Random** to be surprised.",
+          "shot": { "name": "colour-open", "alt": "The Color Converter with the Any color box and the Random button ringed.", "caption": "The colour box and Random." }
+        },
+        {
+          "title": "Read every format",
+          "text": "The big swatch shows the colour. Tiles below show **HEX**, **RGB**, **HSL**, **HSV**, **CMYK**, **Name** (the nearest CSS colour name), **Decimal** and **CSS variable**. A line under the box says how the colour was read.",
+          "shot": { "name": "colour-formats", "alt": "The colour #2F6BFF typed in the ringed box. The tiles show HEX #2F6BFF, RGB rgb(47, 107, 255), HSL, HSV, CMYK, Name royalblue, Decimal 3107839 and a CSS variable." }
+        },
+        {
+          "title": "Copy the one you need",
+          "text": "Press **Copy HEX** to copy the HEX code, or use the small copy icon on any tile to copy that format.",
+          "shot": { "name": "colour-copy", "alt": "The Copy HEX button is ringed under the format tiles." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Type a colour name",
+          "text": "You can type a CSS colour name instead of a code. In the picture, tomato is read as #FF6347 and every format is filled in.",
+          "shot": { "name": "colour-name", "alt": "The word tomato is typed in the ringed box. The swatch is orange red and the tiles show HEX #FF6347 and Name tomato." }
+        },
+        {
+          "title": "Check text on your colour (contrast)",
+          "text": "The **Text on this color** panel shows a preview of large and body text on your colour, the **contrast ratio** (for example 4.49 : 1) and four checks: **AA** and **AAA**, each for normal and large text. A green tick means it passes. Choose the colour of the text in **Text color**, or press **White** or **Black**.",
+          "shot": { "name": "colour-contrast", "alt": "The contrast panel with white text on the blue colour. The ratio reads 4.49 : 1 and AA normal and AAA fail while AA large passes. The Text color box is ringed.", "caption": "White text on #2F6BFF." }
+        },
+        {
+          "title": "Use a colour that passes",
+          "text": "When the pair fails AA, the panel says so and offers the nearest shade that passes. Press the **Use** button to switch to it.",
+          "shot": { "name": "colour-fix", "alt": "The line Fails AA. Nearest that passes, with a Use #2E69FA button, which is ringed." }
+        },
+        {
+          "title": "Shades and tints",
+          "text": "Under the tiles, **Shades and tints** shows the colour in the middle with five darker and five lighter versions. Press any of them to switch to it.",
+          "shot": { "name": "colour-shades", "alt": "A row of eleven shades from very dark to very light blue. One lighter shade is ringed and the current colour has a dark outline." }
+        },
+        {
+          "title": "Random",
+          "text": "**Random** picks a new colour and fills in every format and the contrast check.",
+          "shot": { "name": "colour-random", "alt": "The Random button is ringed. A dark blue colour #121B8A is shown with all its formats and an excellent contrast of 13.55 : 1." }
+        }
+      ],
+      "tips": [
+        "The page remembers your last colour on this device.",
+        "To pick a colour from a photo, see [Pick a colour from an image](help:colour-picker)."
+      ],
+      "faq": [
+        { "q": "What do AA and AAA mean?", "a": "They are two levels of the WCAG contrast guidelines for readable text. AA is the usual aim, and AAA is stricter. Each has a lower bar for large text." }
+      ],
+      "related": ["colour-picker", "unit-converter", "uuid-generator"]
+    },
+    {
+      "slug": "uuid-generator",
+      "title": "Make a UUID (a unique ID)",
+      "summary": "Get a random v4 or time-ordered v7 UUID the moment the page opens, change its format, check a UUID, or make up to 1,000 as lines, JSON or SQL.",
+      "time": "1 min",
+      "keywords": ["uuid generator", "guid generator", "uuid v4", "uuid v7", "unique id", "random id", "generate uuid", "validate uuid"],
+      "launch": { "href": "uuid-generator/", "label": "Open the UUID generator" },
+      "video": {
+        "name": "uuid",
+        "alt": "Screen recording: the v7 time-ordered version is picked, one UUID is copied, a list of 10 is made, the list is shown as JSON, and Copy all is pressed.",
+        "caption": "Pick a version, copy one, make a list."
+      },
+      "steps": [
+        {
+          "title": "Open the page: a UUID is ready",
+          "text": "A random UUID is made as soon as the page opens. Press the round arrow beside it for a new one, or **Copy UUID** to copy it.",
+          "shot": { "name": "uuid-open", "alt": "The UUID Generator with a UUID in the large box. The round arrow and the Copy UUID button are ringed.", "caption": "UUIDs on screen are random and are not kept." }
+        },
+        {
+          "title": "Pick the version",
+          "text": "Under **Version**, **v4 random** is made only of random digits. **v7 time-ordered** starts with the time it was made, so a list of v7 UUIDs sorts in the order they were created.",
+          "shot": { "name": "uuid-v7", "alt": "The v7 time-ordered button is ringed. A UUID starting with 01 is shown." }
+        },
+        {
+          "title": "Choose the format",
+          "text": "Under **Format**, turn on any of **UPPER** (capital letters), **No hyphens** or **{Braces}** to match what your system expects.",
+          "shot": { "name": "uuid-format", "alt": "The UPPER and {Braces} buttons are ringed and ticked. The UUID is in capital letters and inside curly braces.", "caption": "UPPER and Braces together." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "No hyphens",
+          "text": "**No hyphens** gives the 32 digits without the dashes.",
+          "shot": { "name": "uuid-nohyphens", "alt": "The No hyphens button is ringed. The UUID is a single 32 character string." }
+        },
+        {
+          "title": "Make a list",
+          "text": "Under **Need several?**, press **10**, **100** or **1,000**, or type your own number and press **Make list**. The list is made with your chosen version and format. **Copy all** copies it and **Download .txt** saves it.",
+          "shot": { "name": "uuid-list", "alt": "The 10 button and the Copy all button are ringed above a list of ten UUIDs, one per line." }
+        },
+        {
+          "title": "Lines, JSON or SQL",
+          "text": "Under **As**, **Lines** puts one UUID on each line. **JSON** makes a JSON list. **SQL** makes a quoted list in brackets, ready to paste after IN in a database query.",
+          "shot": { "name": "uuid-json", "alt": "The JSON button is ringed. The ten UUIDs are shown as a JSON list of quoted strings." }
+        },
+        {
+          "title": "SQL format",
+          "text": "The same ten UUIDs as a bracketed, quoted list.",
+          "shot": { "name": "uuid-sql", "alt": "The SQL button is ringed. The ten UUIDs are shown in quotes and brackets, separated by commas." }
+        },
+        {
+          "title": "Check a UUID",
+          "text": "In **Check a UUID** on the right, paste any UUID. It accepts standard, capital letter, braced and 32 character forms. A green **Valid UUID** shows the neat form, the version and when it was made if it is a time-based version.",
+          "shot": { "name": "uuid-check", "alt": "A UUID pasted in the ringed Check a UUID box. A green Valid UUID message shows Canonical, Version 7 (Unix time-ordered), Variant and the date it was made." }
+        },
+        {
+          "title": "A bad UUID",
+          "text": "If what you pasted is not a UUID, a red message says so and reminds you of the shape: 32 hexadecimal digits, usually grouped 8-4-4-4-12 with hyphens.",
+          "shot": { "name": "uuid-check-bad", "alt": "The text not-a-uuid in the ringed box and a red message reading Not a valid UUID." }
+        }
+      ],
+      "tips": [
+        "You can make up to 1,000 in one list.",
+        "Your settings are remembered on this device. The UUIDs themselves are made in your browser and are never stored."
+      ],
+      "faq": [
+        { "q": "What is a UUID?", "a": "A UUID, also called a GUID, is a 128 bit value written as 32 digits in groups, used as a unique ID that systems can make on their own without a central list." },
+        { "q": "Which should I use, v4 or v7?", "a": "v4 is fully random. v7 begins with a timestamp, so it sorts by time and suits database keys." }
+      ],
+      "related": ["password-generator", "hash-generator", "lorem-ipsum-generator"]
+    }
+  ]
+}

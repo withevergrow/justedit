@@ -1,0 +1,54 @@
+'use strict';
+const L = require('../pdf-studio/_lib.js');
+const NEW = 'Your salary is \u00A354,000 a year, paid monthly, with 27 days of holiday plus public holidays and a pension matched up to 5%.';
+module.exports = {
+  kind: 'shots',
+  async run(p, base, t) {
+    await L.start(p, base);
+    await L.noHint(p);
+    await t.pause(800);
+    await t.shot('pdf-start', { ring: p.getByRole('button', { name: 'Choose files' }) });
+    await L.choose(p, t, t.sample.pdf('offer-letter'));
+    await p.mouse.move(1000, 780);
+    await t.shot('pdf-opened', { ring: ['#ps-rail > button[data-panel="edit"]', '#ps-rail > button[data-panel="sign"]'] });
+    await L.rail(p, t, 'edit', true);
+    await p.mouse.move(1000, 780);
+    await t.shot('pdf-edit-panel', { ring: p.locator('#ps-panel-body').getByRole('button', { name: 'Edit text' }).first() });
+    await p.locator('#ps-panel-body').getByRole('button', { name: 'Edit text' }).first().click();
+    await p.waitForSelector('.pet-box', { timeout: 20000 });
+    await t.pause(1000);
+    const id = await p.evaluate(() => { const ref = PS.S.pages[0]; return PS.editText.state.paras[ref.docId + ':0'].value.paragraphs.find((x) => /salary/.test(x.text)).id; });
+    await p.locator('.pet-box[data-pet-para="' + id + '"]').click();
+    await p.waitForSelector('.pet-ed .pet-ta');
+    await t.pause(500);
+    await p.keyboard.press('Control+Home');
+    for (let i = 0; i < 17; i++) await p.keyboard.press('ArrowRight');
+    await p.keyboard.press('Shift+ArrowRight');
+    await p.keyboard.type('4', { delay: 200 });
+    await t.pause(500);
+    await t.shot('pdf-edit-line', { ring: '.pet-apply' });
+    await p.locator('.pet-apply').click();
+    await p.waitForSelector('.pet-badge.is-ok', { timeout: 20000 });
+    await t.pause(900);
+    await L.rail(p, t, 'sign', true);
+    await p.locator('.ps-pane[data-pane="sign"] .ps-tab').filter({ hasText: 'Type' }).click();
+    await p.locator('.ps-pane[data-pane="sign"] input[type=text]').first().fill('Asha Rao');
+    await t.pause(600);
+    await t.shot('pdf-sign-type', { ring: ['.ps-pane[data-pane="sign"] input[type=text]', '.ps-place'] });
+    await p.click('.ps-place');
+    await t.pause(400);
+    await p.mouse.click(760, 610);
+    await t.pause(1000);
+    const dateBtn = p.locator('.ps-pane[data-pane="sign"] button').filter({ hasText: /^\s*Date\s*$/ }).first();
+    await dateBtn.evaluate((e) => e.scrollIntoView({ block: 'center' }));
+    await dateBtn.click();
+    await t.pause(300);
+    await p.mouse.click(930, 690);
+    await t.pause(1000);
+    await p.keyboard.press('Escape');
+    await p.mouse.move(1000, 780);
+    await t.pause(500);
+    await t.shot('pdf-signed');
+    await t.shot('pdf-save', { ring: p.getByRole('button', { name: 'Save PDF' }).first() });
+  }
+};

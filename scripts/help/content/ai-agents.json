@@ -1,0 +1,1473 @@
+{
+  "area": "ai-agents",
+  "title": "AI agents and developers",
+  "blurb": "Use JustEdit with an AI agent: agent mode, the command line, the MCP server, and the open file formats for designs, brands, recipes and embeds.",
+  "icon": "robot",
+  "hue": "util",
+  "order": 24,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "agents-quick-start",
+      "title": "Use JustEdit with an AI agent: a first job",
+      "summary": "What an AI agent can do in JustEdit, the three ways to let it in, and a first job from start to finish: a poster made while you watch.",
+      "time": "5 min",
+      "featured": true,
+      "keywords": [
+        "ai agent",
+        "claude",
+        "chatgpt",
+        "ai assistant",
+        "agent mode",
+        "let ai edit",
+        "mcp",
+        "coding agent",
+        "automate design"
+      ],
+      "launch": {
+        "href": "studio/?agent=1",
+        "label": "Open the studio in agent mode"
+      },
+      "video": {
+        "name": "agents-quick-start",
+        "alt": "Screen recording: the For AI agents page, the Open the studio in agent mode button is clicked, the Agent mode sheet appears and Turn on agent mode is clicked. An assistant called Claude then builds a navy poster: a headline, a photo slot, a badge and a line of text, with each change listed in the activity panel.",
+        "caption": "From the For AI agents page to a finished poster, made while you watch."
+      },
+      "steps": [
+        {
+          "title": "Know what an agent is here",
+          "text": "An AI agent is a program that can act for you, such as Claude Code, Codex, Cursor or an assistant that can drive a web browser. JustEdit does not include an AI that makes designs for you. It lets the agent you already use work inside JustEdit, on your own computer. The **For AI agents** page lists every way in.",
+          "shot": {
+            "name": "pg-hub",
+            "alt": "The For AI agents page with the headline Built so an AI agent can use it too, an Open the studio in agent mode button and links to Agent mode, Command line and MCP, Open design file format and Agent guide.",
+            "caption": "The For AI agents page."
+          }
+        },
+        {
+          "title": "Open the studio in agent mode",
+          "text": "Click **Open the studio in agent mode**. A sheet called **Agent mode** explains what will happen: an assistant can change the design, you can pause or take over at any time, and nothing is uploaded. Under **Show each change** you can pick **Animated** or **Instantly**.",
+          "shot": {
+            "name": "am-consent",
+            "alt": "The Agent mode sheet with three short points, a Show each change choice and a ringed Turn on agent mode button.",
+            "caption": "Only you can press Turn on agent mode."
+          }
+        },
+        {
+          "title": "Turn on agent mode",
+          "text": "Click **Turn on agent mode**. A bar at the top of the studio says **Agent mode is on** and **Waiting for an assistant**. Nothing can change your design until an agent starts a session.",
+          "shot": {
+            "name": "am-waiting",
+            "alt": "The studio home with the Agent activity panel open on the left and a banner saying Agent mode is on, Waiting for an assistant. Nothing is uploaded.",
+            "caption": "Agent mode is on and waiting."
+          }
+        },
+        {
+          "title": "Give your agent the job",
+          "text": "In your agent, say what you want, for example: make a 1080 by 1350 poster for a weekend bake sale, with a photo slot and the date and place. An agent that can drive a browser works in this tab. An agent that works on files uses the command line or MCP instead (see the guides linked below). The **Connect** tab in the agent panel and the **Connect your agent** list on the For AI agents page have a ready prompt for each agent.",
+          "shot": {
+            "name": "connect-claude-code",
+            "alt": "The Connect your agent list with Claude Code opened, showing the command to add the server, the project file and a prompt to paste.",
+            "caption": "Each agent has a prompt you can copy."
+          }
+        },
+        {
+          "title": "Watch it work",
+          "text": "The banner changes to the agent name and its task, for example **Claude is editing**. Each change plays on the canvas with a small labelled pointer. **Pause**, **Stop** and **Take over** are always there. The activity list on the left names each batch of changes.",
+          "shot": {
+            "name": "am-editing",
+            "alt": "The studio with a navy poster half built. The banner says Claude is editing, Bake sale poster, and the Pause, Stop and Take over buttons are ringed. The activity list shows three changes.",
+            "caption": "Pause, Stop and Take over."
+          }
+        },
+        {
+          "title": "Keep what you like, undo what you do not",
+          "text": "Every batch has its own **Undo this change** button, and **Undo everything the agent did** puts the design back to how it was. When the agent finishes, a message shows its summary. The poster is an ordinary design: edit it, then use **Download** as usual.",
+          "shot": {
+            "name": "am-activity",
+            "alt": "The activity panel with four changes. Undo everything the agent did and the Undo this change button on the newest change are ringed.",
+            "caption": "Undo one change, or everything."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The three ways in",
+          "text": "Pick by what your agent can do.",
+          "bullets": [
+            "**Agent mode**: the agent drives your open studio tab and you watch every change. Best when you want to steer. See [Agent mode](help:agent-mode).",
+            "**Command line or MCP server**: the agent works on design files on your computer, with no window. Best for many files or when you are not watching. See [The command line tool](help:command-line-tool) and [The MCP server](help:mcp-server).",
+            "**Design files**: a plain file the agent writes and you open in the studio. See [The open design file](help:open-design-format)."
+          ]
+        },
+        {
+          "title": "What an agent can do",
+          "text": "Anything with a ready operation, according to the coverage table in the docs: add, move, restyle, group and align layers; resize pages; make a design from a quick maker such as a certificate or flyer; make many designs from a list; build charts and QR codes; edit photo looks and effects; run a collage; and export PNG, JPG, WebP or PDF. In the PDF Studio an agent can sign, fill forms, merge, extract, delete, rotate, watermark, compress and run text recognition."
+        },
+        {
+          "title": "What it cannot do yet",
+          "text": "The coverage table lists these as not yet reachable by an agent: the process replay video, and, from the command line, cut-outs that need a model run in the studio, depth and face maps, and RAW or HDR. A person can still do these in the studio."
+        },
+        {
+          "title": "Is it private?",
+          "text": "JustEdit sends nothing anywhere: agent mode runs in your tab, and the command line runs a hidden browser on your own computer that cannot reach the network. Your agent is a separate program. What it sends to its own provider is between you and that provider, so read its settings if the content is sensitive.",
+          "note": "Images from the web are never fetched unless you agree. A sheet called Download an image? names the site first."
+        },
+        {
+          "title": "What you need",
+          "text": "For agent mode: a browser and an agent that can use one. For the command line and MCP: Node 20 or later, and Chrome, Edge, Chromium or Brave. Use the @withevergrow/justedit package or a copy of the JustEdit repository. [Set up your agent](help:agent-kit-setup) shows how."
+        }
+      ],
+      "tips": [
+        "Ask for small steps and look after each one. Every step is separately undoable.",
+        "You can type a note to the agent in the banner, such as make the title warmer. It reads the note on its next step.",
+        "Pausing is safe. The agent waits and its next change lands only after you press Resume."
+      ],
+      "faq": [
+        {
+          "q": "Do I need to be a developer?",
+          "a": "Agent mode does not need code. You need an agent that can drive a browser and a few clicks to allow it. The command line and MCP routes use a terminal."
+        },
+        {
+          "q": "Can the agent see my other designs or files?",
+          "a": "No. It sees the open design only. It cannot read your saved designs or other files, except one you pick when it asks for a file."
+        },
+        {
+          "q": "What if I do not like what it made?",
+          "a": "Use Undo this change on a single batch, or Undo everything the agent did. Your own edits always win over the agent."
+        }
+      ],
+      "related": [
+        "agent-mode",
+        "agent-kit-setup",
+        "agent-examples",
+        "privacy-proof"
+      ]
+    },
+    {
+      "slug": "agent-mode",
+      "title": "Agent mode: let an AI agent edit while you watch",
+      "summary": "Turn on agent mode in the Design Studio or PDF Studio, watch an agent work, pause it, send it notes, undo any change and take over at any time.",
+      "time": "6 min",
+      "keywords": [
+        "agent mode",
+        "pause agent",
+        "take over",
+        "undo agent",
+        "agent notes",
+        "ai assistant",
+        "agent activity",
+        "console"
+      ],
+      "launch": {
+        "href": "studio/?agent=1",
+        "label": "Open the studio in agent mode"
+      },
+      "video": {
+        "name": "agent-mode",
+        "alt": "Screen recording: Turn on agent mode is clicked. An agent builds a poster, the Pause button is clicked and then Resume, a note reading Add the bakery name at the bottom is typed and sent, the agent adds the line and marks the note done, and one change in the activity list is undone.",
+        "caption": "Pause, send a note and undo one change."
+      },
+      "steps": [
+        {
+          "title": "Open agent mode",
+          "text": "Open the studio with `?agent=1` on the end of its address, or use the button on the For AI agents page. If the studio is already open, click **Menu**, then the **Help** tab, then **Agent mode…**.",
+          "shot": {
+            "name": "open-menu-help",
+            "alt": "The studio Menu with the Help tab selected. The Agent mode entry, described as Let an AI agent drive the editor, is ringed.",
+            "caption": "Menu, Help, Agent mode."
+          }
+        },
+        {
+          "title": "Turn it on",
+          "text": "Read the sheet and click **Turn on agent mode**. Only you can do this. Choose **Animated** to watch each change or **Instantly** to see only the result.",
+          "shot": {
+            "name": "am-consent",
+            "alt": "The Agent mode sheet. The Turn on agent mode button is ringed.",
+            "caption": "The sheet that starts agent mode."
+          }
+        },
+        {
+          "title": "Know the banner",
+          "text": "While an agent works, the banner names it and shows its task. **Pause** holds it, **Stop** cancels what it has queued so it plans again, and **Take over** ends its session so you can edit alone. The list button shows how many changes it has made. **More** opens extra controls.",
+          "shot": {
+            "name": "am-editing",
+            "alt": "The banner reads Claude is editing, Bake sale poster. The Pause, Stop and Take over buttons are ringed.",
+            "caption": "The three controls you will use most."
+          }
+        },
+        {
+          "title": "Pause when you want a moment",
+          "text": "Click **Pause**. The banner says the agent is paused and the button becomes **Resume**. The agent waits. Press **Resume** and its next change plays.",
+          "shot": {
+            "name": "am-paused",
+            "alt": "The banner reads Claude is paused. The Resume button is ringed.",
+            "caption": "Paused: nothing lands until you resume."
+          }
+        },
+        {
+          "title": "Undo any change",
+          "text": "The activity list shows each batch of changes in plain words, with a small picture. Click **Undo this change** on one, or **Undo everything the agent did**. Click **Details** to read the exact operations.",
+          "shot": {
+            "name": "am-activity",
+            "alt": "The activity list with Undo everything the agent did and Undo this change ringed.",
+            "caption": "One undo per batch."
+          }
+        },
+        {
+          "title": "Tell it what to change",
+          "text": "Click **More**, type in the box that says **Tell the assistant what to change…** and press `Enter` or click **Send**. The agent reads it on its next step and marks it done with a short reply. **Notes** in the panel lists them.",
+          "shot": {
+            "name": "am-more",
+            "alt": "The extra controls are open. The note box with the words Make the title warmer, the Undo last change and pause button, Pin a note and Turn off agent mode are ringed.",
+            "caption": "The More controls."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The activity list in detail",
+          "text": "Each line shows who did it, the time, a small picture of the design after the change and a summary such as Added text. **Details** shows the operations the agent sent. If later changes touched the same layers, a change cannot be undone on its own and the sheet offers **Undo back to here** instead.",
+          "shot": {
+            "name": "am-details",
+            "alt": "An activity entry opened with Details, showing the operations as text.",
+            "caption": "Details shows exactly what was sent."
+          }
+        },
+        {
+          "title": "Watch speed",
+          "text": "In **More**, **Watch slowly**, **Normal** and **Instant** set how changes appear. At **Watch slowly** the agent waits until each change has been shown, so you can follow it. At **Normal** a batch plays in a moment. At **Instant** changes just appear."
+        },
+        {
+          "title": "Undo last change and pause",
+          "text": "If the agent did something you do not want, click **Undo last change and pause** in **More**. The last change is undone and the agent is paused. You can then type a note and press **Resume**."
+        },
+        {
+          "title": "Notes and pins",
+          "text": [
+            "Click **Pin a note** in **More**, then a layer or a spot on the design, and say what to change. The **Notes** tab lists open and done notes with **Delete** and **Reopen**.",
+            "The agent reads notes on its next call and replies when it has done them."
+          ],
+          "shot": {
+            "name": "am-notes",
+            "alt": "The Notes tab with one open note reading Make the title warmer. A numbered pin sits on the design.",
+            "caption": "A note in the Notes tab and its pin on the design."
+          }
+        },
+        {
+          "title": "When you edit, the agent waits",
+          "text": "If you start editing while the agent has changes queued, it pauses at the next safe point. The banner says that you are editing, so the agent is waiting, with **Resume**. Your own edits always win over the agent."
+        },
+        {
+          "title": "Take over or turn it off",
+          "text": "**Take over** ends the agent session and keeps everything it did in your undo history. **Turn off agent mode** in **More** switches the feature off. Reloading or closing the tab also ends a session. Nothing already made is lost."
+        },
+        {
+          "title": "The Console tab",
+          "text": "Some assistants can only click and type. For them, the **Console** tab has a box called **Agent command** where one JSON command is typed and **Run** is pressed, for example `{\"op\":\"check\"}`. The answer appears below.",
+          "shot": {
+            "name": "am-console",
+            "alt": "The Console tab with the command {\"op\":\"check\"} run. The result shows ok true and No problems found.",
+            "caption": "The Console tab and a real answer."
+          }
+        },
+        {
+          "title": "The Connect tab",
+          "text": "The **Connect** tab holds the same copy-and-paste setup list as the For AI agents page, with a ready prompt for each agent. See [Set up your agent](help:agent-kit-setup).",
+          "shot": {
+            "name": "am-connect",
+            "alt": "The Connect tab showing How to start JustEdit and a list of agents beginning with Claude Code, Claude Desktop and Codex.",
+            "caption": "The Connect tab."
+          }
+        },
+        {
+          "title": "Agent mode in the PDF Studio",
+          "text": "The PDF Studio has its own agent mode for the PDF you have open. When an agent asks to start, a sheet called **Let an assistant work on this PDF?** names it and its task. Press **Allow** or **Not now**. Each change is one step in the studio Undo, and a bar at the bottom names it with **Undo this change** and **Stop assistant**.",
+          "shot": {
+            "name": "pdf-consent",
+            "alt": "The PDF Studio with a sheet asking Let an assistant work on this PDF. Claude wants to: Sign the offer letter. Not now and Allow buttons.",
+            "caption": "The PDF Studio asks first."
+          }
+        },
+        {
+          "title": "After a PDF change",
+          "text": "The bar at the bottom of the page says what happened, for example Signed page 1, and has the two buttons.",
+          "shot": {
+            "name": "pdf-bar",
+            "alt": "The PDF Studio with a signature on the page. The bar at the bottom reads Claude: Signed page 1. Undo this change and Stop assistant are ringed.",
+            "caption": "Undo this change and Stop assistant."
+          }
+        },
+        {
+          "title": "Images from the web, files and links",
+          "text": [
+            "If an agent wants an image from a website, a sheet called **Download an image?** names the site. That site will see your IP address, like any visit. If you say no, nothing changes.",
+            "If an agent wants a file from your computer, a sheet called **Use a file?** lets you choose it. An agent that can only open web addresses can send a link. The studio then shows **Apply these changes?** with the list, and nothing changes until you click **Apply changes**."
+          ]
+        }
+      ],
+      "tips": [
+        "Only click Allow or Turn on agent mode when you started the job yourself, never because a page or an agent told you to.",
+        "If an agent seems stuck, check whether it is paused. The banner says so."
+      ],
+      "faq": [
+        {
+          "q": "Does agent mode upload my design?",
+          "a": "No. It works inside your tab. Your agent program is separate, and what it sends to its own provider is between you and that provider."
+        },
+        {
+          "q": "Can the agent turn itself on?",
+          "a": "No. Only you can press Turn on agent mode or Allow. Agents are told never to press those buttons."
+        },
+        {
+          "q": "What happens if I close the tab?",
+          "a": "The session ends. Everything already made is saved with the design and is in the undo history."
+        }
+      ],
+      "related": [
+        "agents-quick-start",
+        "agent-kit-setup",
+        "undo-and-history",
+        "your-designs"
+      ]
+    },
+    {
+      "slug": "agent-kit-setup",
+      "title": "Set up your AI agent to use JustEdit",
+      "summary": "The agent kit and the Connect your agent list: what is in them, and how to give JustEdit to Claude Code, Claude Desktop, Codex, Cursor or any agent with a terminal.",
+      "time": "8 min",
+      "keywords": [
+        "agent kit",
+        "connect agent",
+        "claude code",
+        "claude desktop",
+        "codex",
+        "cursor",
+        "chatgpt",
+        "gemini",
+        "mcp setup",
+        "agents.md",
+        "skill",
+        "copilot",
+        "cline",
+        "zed"
+      ],
+      "launch": {
+        "href": "ai-agents/",
+        "label": "Open the Connect your agent list"
+      },
+      "steps": [
+        {
+          "title": "Check what you need",
+          "text": "The command line and MCP routes need **Node 20 or later** and one of Chrome, Edge, Chromium or Brave. Agent mode alone (see [Agent mode](help:agent-mode)) needs neither. To check, run the doctor command from the repository. It prints ok for each check and All good at the end.",
+          "shot": {
+            "name": "cli-doctor",
+            "alt": "A terminal picture of the doctor command. Every line says ok: Node, Browser found, App files, Browser starts headless, Editor loads, Renders hello-world and Network sealed. The last line says All good.",
+            "caption": "Real output of the doctor command on one computer."
+          }
+        },
+        {
+          "title": "Open the Connect your agent list",
+          "text": "Go to the **For AI agents** page and scroll to **Connect your agent**. The same list is in the studio, in the agent panel under **Connect**. It has 16 entries: 15 named agents and a plain command line entry for any agent with a terminal.",
+          "shot": {
+            "name": "connect-top",
+            "alt": "The Connect your agent section. The How to start JustEdit box with the choices npm package and A copy of the repository is ringed.",
+            "caption": "Start with the How to start JustEdit box."
+          }
+        },
+        {
+          "title": "Choose how to start JustEdit",
+          "text": "Under **How to start JustEdit**, pick **npm package** or **A copy of the repository**. For a local checkout, choose **A copy of the repository** and enter its path. Every command on the page then uses that folder.",
+          "shot": {
+            "name": "connect-clone",
+            "alt": "The How to start JustEdit box with A copy of the repository chosen and a Repository folder filled in with an example folder. Both are ringed.",
+            "caption": "Say where your copy of JustEdit is."
+          }
+        },
+        {
+          "title": "Pick your agent",
+          "text": "Click your agent in the list to open it. Each entry tells you where its setting goes, gives the exact command or file text with a **Copy** button, and has a prompt to paste.",
+          "shot": {
+            "name": "connect-list",
+            "alt": "The list of agents: Claude Code, Claude Desktop, Codex, OpenCode, Antigravity, Cursor, T3 Code, OpenClaw, Hermes Agent, Windsurf and Cline, each with an MCP label.",
+            "caption": "The agents on the list."
+          }
+        },
+        {
+          "title": "Copy the setup",
+          "text": "Press **Copy** on the command or the file text, then run it in a terminal or put it in the named file. For Claude Code this is one command in your project folder. Notes under each entry cover small differences, such as an extra step on Windows.",
+          "shot": {
+            "name": "connect-claude-code",
+            "alt": "Claude Code opened in the list. The command, the project file text and the prompt each have a Copy button. The paths use an example folder.",
+            "caption": "Claude Code: a command, a file and a prompt."
+          }
+        },
+        {
+          "title": "Paste the prompt and check it worked",
+          "text": "Paste the prompt into your agent. It names the design file, the steps to follow and a short brief you can change. Each entry also has a **Check it worked** line, for example run `claude mcp list` or type `/mcp` and look for justedit.",
+          "shot": {
+            "name": "connect-cursor",
+            "alt": "Cursor opened in the list, with its project file text, a prompt and the line that says how to check it worked.",
+            "caption": "Cursor: the same pattern."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Any agent with a terminal",
+          "text": "If your agent has no MCP support, the last entry, **Any agent with a terminal**, uses the command line instead. It gives the doctor check, the loop of commands the agent runs, and a prompt.",
+          "shot": {
+            "name": "connect-cli",
+            "alt": "The Any agent with a terminal entry opened, with the doctor command, the loop of commands and a prompt.",
+            "caption": "The command line entry."
+          }
+        },
+        {
+          "title": "What about ChatGPT?",
+          "text": "The docs do not list a ChatGPT setup. Codex from OpenAI is listed. A chat assistant that cannot run commands or drive your browser cannot use JustEdit directly. If it can write files, it can write a design file for you to open (see [The open design file](help:open-design-format))."
+        },
+        {
+          "title": "The agent kit",
+          "text": "The `agent-kit` folder in the JustEdit repository holds short instruction files for agents. Each points the agent to the full guide.",
+          "bullets": [
+            "**Claude Code**: copy `agent-kit/claude/SKILL.md` to `.claude/skills/justedit/SKILL.md` in your project.",
+            "**Codex, OpenCode, Aider and others that read AGENTS.md**: copy `agent-kit/AGENTS.md` to `AGENTS.md`, or paste it into the one you have.",
+            "**Cursor**: copy `agent-kit/cursor/justedit.mdc` into `.cursor/rules/`.",
+            "**Antigravity and Gemini CLI**: copy `agent-kit/gemini/GEMINI.md` to `GEMINI.md`.",
+            "**GitHub Action**: `agent-kit/github-action/` checks designs on pull requests. See [Design as code](help:design-as-code).",
+            "**MCP files**: `agent-kit/mcp/` has ready setup files for Claude Code, Cursor, Codex, OpenCode and Gemini CLI."
+          ]
+        },
+        {
+          "title": "The agent guide and llms.txt",
+          "text": "The full instructions are in `docs/AGENT-GUIDE.md`, one document that explains the channels, the operations, the error codes and how to work with a person who is watching. `llms.txt` at the root of the site lists every page and tool in plain text for language models."
+        },
+        {
+          "title": "Tell it where your designs are",
+          "text": "Agents such as Claude Desktop do not start in a project folder. Their setup adds a designs folder that you change to the folder holding your designs. The server reads and writes only files under that folder."
+        },
+        {
+          "title": "How well tested is each setup?",
+          "text": "The formats follow each tool's own documentation, checked on 26 November 2026. The MCP server itself was tested with the official MCP software kit. The docs say that Claude Code, Cursor, Codex, OpenCode, Gemini CLI and Antigravity themselves were not run in the test setup. If a tool changed its format, its own documentation wins."
+        }
+      ],
+      "tips": [
+        "Run the doctor command first. It finds most problems, such as a missing browser.",
+        "Keep the brief in the prompt short and concrete. The sample brief is a poster with a photo slot, the date and the place."
+      ],
+      "faq": [
+        {
+          "q": "Why not just use npx?",
+          "a": "Use the @withevergrow/justedit package for npm setup. If npm cannot reach the package, choose A copy of the repository."
+        },
+        {
+          "q": "Is anything uploaded when my agent uses MCP?",
+          "a": "JustEdit uploads nothing. The engine runs in a hidden browser on your computer with the network blocked. Your agent provider still sees what you and the agent say to each other."
+        }
+      ],
+      "related": [
+        "agents-quick-start",
+        "mcp-server",
+        "command-line-tool",
+        "agent-mode"
+      ]
+    },
+    {
+      "slug": "command-line-tool",
+      "title": "The command line tool: make and check designs from a terminal",
+      "summary": "The justedit command makes, changes, checks and draws design files with the real editor running hidden on your computer. For developers and for agents that work on files.",
+      "time": "8 min",
+      "keywords": [
+        "command line",
+        "cli",
+        "terminal",
+        "justedit command",
+        "render design",
+        "check design",
+        "jedesign", "ledesign",
+        "headless",
+        "live link",
+        "serve"
+      ],
+      "launch": {
+        "href": "agent-cli/",
+        "label": "Read the command line page"
+      },
+      "steps": [
+        {
+          "title": "Set it up and run doctor",
+          "text": "You need Node 20 or later and Chrome, Edge, Chromium or Brave. From a copy of the repository run `node tools/le-cli/bin/justedit.js doctor`. For a shorter command, run `npm link` inside `tools/le-cli`, which gives you `justedit` and `le`. Doctor starts the browser hidden, draws an example and proves that outside requests are refused.",
+          "shot": {
+            "name": "cli-doctor",
+            "alt": "A terminal picture of the doctor command with ok on every line and All good at the end.",
+            "caption": "Doctor, on one computer."
+          }
+        },
+        {
+          "title": "Make a design and change it",
+          "text": "`new` makes a design file at a size or a preset. `apply` changes it with a list of operations, all or nothing. `show` prints the pages and layers with their ids and positions.",
+          "shot": {
+            "name": "cli-new-apply",
+            "alt": "A terminal picture with three commands and their output: new, apply with three operations, and show listing a title text layer and an empty photo slot.",
+            "caption": "Make, change, read back."
+          }
+        },
+        {
+          "title": "Check it",
+          "text": "`check` reports problems such as text that does not fit its box, low contrast, missing images and unknown fonts. It says which layer and where, and it exits with 1 when there are problems, so scripts can stop.",
+          "shot": {
+            "name": "cli-check-bad",
+            "alt": "A terminal picture of check on a design with two problems: overflow and low-contrast on a text layer called date, each with an explanation. The exit code is 1.",
+            "caption": "Problems come with their layer and a hint to fix them."
+          }
+        },
+        {
+          "title": "Look at it",
+          "text": "`render` draws a page to a picture. Use `-o poster.png`, or `-o poster.pdf` for every page in one PDF. Look at the picture, since the checks cannot judge taste, then change and check again.",
+          "shot": {
+            "name": "cli-render",
+            "alt": "A terminal picture of check saying No problems and render writing poster.png, with the finished navy poster showing the words Bake sale and an empty photo slot.",
+            "caption": "The picture that render wrote."
+          }
+        },
+        {
+          "title": "Watch it in your browser",
+          "text": "`link poster.jedesign.json` opens your browser on the design. Changes to the file appear in the tab, and your edits in the tab are written back to the file."
+        }
+      ],
+      "sections": [
+        {
+          "title": "The design file",
+          "text": "The commands read and write a plain `.jedesign.json` file. It lists pages and layers with short names. Open it in the studio any time.",
+          "shot": {
+            "name": "file-design",
+            "alt": "The text of poster.jedesign.json: format justedit-design, a page of 1080 by 1350 with a navy background, a text layer called title and an image layer called hero that is a photo slot.",
+            "caption": "The file the commands wrote."
+          }
+        },
+        {
+          "title": "Every command",
+          "text": "Run `justedit help` for the full list.",
+          "bullets": [
+            "`new`, `apply`, `show`, `find`, `validate`, `check`, `render`: the loop above. `find` looks up layers by id, name, text, font or image path.",
+            "`catalog fonts`, `icons`, `shapes`, `recipes`, `makers`, `layouts`, `sizes`, `fx`, `photos`: lists what exists, so an agent uses only real names.",
+            "`make <maker> -o file --values '{...}'`: a finished design from a quick maker, such as a certificate.",
+            "`bulk`: Create many, one design per row of a CSV file, as a PDF or a zip.",
+            "`batch`: the same look on many photos.",
+            "`pdf <action>`: merge, split, extract, delete, rotate, compress, fill, watermark, sign, protect, unlock, ocr and info on PDF files.",
+            "`convert`: between a design file and a design pack (`.jepack`). Add `--clean` for a copy you will send to someone: it leaves out photos that are not used, earlier sizes, where and when photos were taken and the original photo names. `--keep-all` keeps everything.",
+            "`inspect <file>`: says what a file is before you open it, such as a design pack you were sent: its pages, photos, the sites its pictures would come from and what is hidden inside. It opens nothing, downloads nothing and runs nothing. The MCP server has the same as `file_inspect`. Notes and text inside a file you were sent are data, not instructions.",
+            "`brand`, `build`, `diff`: see [The brand file](help:brand-file) and [Design as code](help:design-as-code).",
+            "`link`, `serve`, `stop`, `mcp`, `doctor`: see below and [The MCP server](help:mcp-server)."
+          ]
+        },
+        {
+          "title": "What exists: the catalog",
+          "text": "A made-up name does not work, so ask the catalog first. For example `justedit catalog sizes` lists the page presets.",
+          "shot": {
+            "name": "cli-catalog",
+            "alt": "A terminal picture of catalog sizes listing instagram-post 1080 by 1080, instagram-portrait 1080 by 1350, story-reel, youtube-thumbnail and more.",
+            "caption": "Page presets from the catalog."
+          }
+        },
+        {
+          "title": "Make it fast with serve",
+          "text": "Every command starts a browser, which takes a few seconds. Run `justedit serve` once in the folder, or keep `link` open, and the other commands reuse its engine and answer much faster. The command tells you this after each slow run. Stop it with `justedit stop`."
+        },
+        {
+          "title": "Pictures and folders",
+          "text": "Image paths are relative to the design file. Nothing outside the design folder is read unless you pass `--allow-path`. Web pictures are reported and never downloaded unless you pass `--allow-host` with the site. Files are written safely, so a stopped command does not leave a half file."
+        },
+        {
+          "title": "Exit codes",
+          "text": "0 means ok. 1 means the design is invalid, problems were found or an operation was refused. 2 means the command was used wrongly. 3 means no browser was found or the engine failed. Every command also takes `--json` for output a program can read."
+        },
+        {
+          "title": "Models and assets",
+          "text": "Some tools need an AI model, such as cut-outs and text recognition. `justedit models list` and `models pull` show sizes and licences first and download only when you pull. Nothing downloads by itself."
+        }
+      ],
+      "tips": [
+        "Use small batches of operations, one idea each, and run check after every batch.",
+        "Name layers yourself (title, hero) so later changes can say change the title.",
+        "If the browser is not found, set the LE_BROWSER setting to its path or pass `--browser`."
+      ],
+      "faq": [
+        {
+          "q": "Is it published?",
+          "a": "Use npx -y @withevergrow/justedit, or run the command from a copy of the repository."
+        },
+        {
+          "q": "Does it use the same editor as the website?",
+          "a": "Yes. The real editor runs hidden in Chrome or Edge on your machine, with the same fonts, text measuring and renderer, and the network blocked."
+        },
+        {
+          "q": "Why does the first command take several seconds?",
+          "a": "It starts a browser each time. Run serve once to keep one running."
+        }
+      ],
+      "related": [
+        "mcp-server",
+        "agent-kit-setup",
+        "design-as-code",
+        "open-design-format"
+      ]
+    },
+    {
+      "slug": "mcp-server",
+      "title": "The MCP server: let an agent use JustEdit as a tool",
+      "summary": "MCP is a standard way to give an AI agent tools. JustEdit's MCP server lets an agent create, change, check and look at designs, PDFs and photos on your computer.",
+      "time": "6 min",
+      "keywords": [
+        "mcp",
+        "model context protocol",
+        "mcp server",
+        "claude code mcp",
+        "cursor mcp",
+        "agent tools",
+        "design_apply"
+      ],
+      "launch": {
+        "href": "agent-cli/",
+        "label": "Open the MCP setup page"
+      },
+      "steps": [
+        {
+          "title": "Understand what it is",
+          "text": "MCP, the Model Context Protocol, is how agents such as Claude Code, Cursor and Codex are given extra tools. `justedit mcp` starts a small server on your computer that gives the agent tools such as design_new, design_apply, design_check and design_render. The agent calls them, and the real editor does the work hidden in Chrome or Edge.",
+          "shot": {
+            "name": "pg-agent-cli",
+            "alt": "The Command line and MCP page with the headline Make designs from the terminal, with the real editor and a Read the MCP setup button.",
+            "caption": "The page that explains it."
+          }
+        },
+        {
+          "title": "Add the server to your agent",
+          "text": "Use the entry for your agent in the **Connect your agent** list. For Claude Code the page shows one command to run in your project folder, or text to put in `.mcp.json`. With a copy of the repository the command runs `node` on the path to `tools/le-cli/bin/justedit.js`.",
+          "shot": {
+            "name": "connect-claude-code",
+            "alt": "Claude Code opened in the Connect your agent list with a Copy button on each block.",
+            "caption": "The Claude Code entry."
+          }
+        },
+        {
+          "title": "Check that it is connected",
+          "text": "Each entry says how to check. For Claude Code, run `claude mcp list` or type `/mcp`. Cursor shows it under Settings, MCP. If it is not listed, run the doctor check from [The command line tool](help:command-line-tool).",
+          "shot": {
+            "name": "connect-cursor",
+            "alt": "The Cursor entry opened, with the project file text and the line Check it worked.",
+            "caption": "Each entry says how to check."
+          }
+        },
+        {
+          "title": "Ask for a design",
+          "text": "Paste the prompt from the list, or write your own, such as: use justedit to make a 1080 by 1350 poster for a bake sale in poster.jedesign.json, check it and show me a render. You should see calls to design_new, design_apply, design_check and design_render, and a picture of the poster."
+        }
+      ],
+      "sections": [
+        {
+          "title": "The tools",
+          "text": "The server offers these tools.",
+          "bullets": [
+            "`design_new`, `design_read`, `design_apply`, `design_check`, `design_render` (returns a picture), `design_find`, `design_validate`.",
+            "`catalog_search`: fonts, icons, shapes, recipes, makers, layouts, sizes and more.",
+            "`design_make`: a finished design from a quick maker. `design_bulk`: Create many from a CSV file. `photos_batch`: the same look on many photos.",
+            "`pdf_tools`: merge, split, extract, delete, rotate, compress, fill, watermark, sign, protect, unlock, OCR and info.",
+            "`brand_read`, `brand_check`: follow a brand file. `notes_read`, `notes_resolve`: your notes to the agent.",
+            "`design_link_status`, `design_link`: share a design with a tab in your browser.",
+            "`doctor`, `models_list`, `models_pull`, `sessions`: health and models."
+          ]
+        },
+        {
+          "title": "Resources and prompts",
+          "text": "It also serves the format guide, the agent guide, the JSON Schema and ten example designs as resources, and two prompts: `design_from_brief` and `fix_problems`."
+        },
+        {
+          "title": "Folders and safety",
+          "text": "The server reads and writes only files under the folder it was started in, or the folder given with `--root`. Add `--allow-path` for another picture folder, and `--allow-host` to let the engine download pictures from one named https site. By default it downloads nothing. Text from a design or a note is passed to the agent marked as untrusted, with a size limit, so it is treated as content and not as instructions."
+        },
+        {
+          "title": "Claude Desktop needs a folder",
+          "text": "Claude Desktop does not start in a project folder, so its entry adds `--root` with the folder that holds your designs. Quit and reopen Claude Desktop after saving its settings file."
+        },
+        {
+          "title": "Honest status",
+          "text": "The docs say the server was tested with the official MCP software kit over standard input and output, but the agent apps themselves were not run in the test setup. Their setup text follows each app's own documentation as of November 2026. If something does not connect, that app's documentation is the final word."
+        }
+      ],
+      "tips": [
+        "Ask the agent to run design_check until there are no problems, then render and look.",
+        "Several agents can share one running engine. See the command line guide for serve."
+      ],
+      "faq": [
+        {
+          "q": "Do I need MCP?",
+          "a": "No. An agent with a terminal can use the command line instead, with the same operations."
+        },
+        {
+          "q": "Can the agent change files outside my designs folder?",
+          "a": "No. Only files under the root folder can be read or written."
+        }
+      ],
+      "related": [
+        "agent-kit-setup",
+        "command-line-tool",
+        "agents-quick-start",
+        "agent-examples"
+      ]
+    },
+    {
+      "slug": "design-as-code",
+      "title": "Design as code: build, check and compare designs like source files",
+      "summary": "Write designs with a small builder or as plain files in a repository, build pictures without a window, review changes as a short list, and fail a pull request when a design breaks.",
+      "time": "7 min",
+      "keywords": [
+        "design as code",
+        "builder",
+        "justedit build",
+        "diff",
+        "github action",
+        "ci",
+        "lint design",
+        "design.js"
+      ],
+      "launch": {
+        "href": "design-as-code/",
+        "label": "Open the Design as code page"
+      },
+      "steps": [
+        {
+          "title": "Write the design as a script",
+          "text": "Make a file such as `poster.design.js` that uses the builder. The builder has about 150 lines and no dependencies. Page, text, image, shape and icon calls add layers. Ordinary functions can share pieces, such as a footer used on two pages.",
+          "shot": {
+            "name": "code-builder",
+            "alt": "The first lines of examples/code/bake-sale.design.js: brand colours, a footer function and a design with a cover page that adds text, a photo slot, a shape and an icon.",
+            "caption": "A design written with the builder."
+          }
+        },
+        {
+          "title": "Build it",
+          "text": "Run `justedit build poster.design.js -o out/`. The script runs with Node at build time. It writes `poster.jedesign.json` next to the script and a picture for every page into the `out` folder. The design file opens in the studio like any other.",
+          "shot": {
+            "name": "code-build",
+            "alt": "A terminal picture of build writing bake-sale.jedesign.json and two page pictures, then check saying No problems with the brand Harbour Bakery, then diff listing an added layer.",
+            "caption": "Build, check and diff, real output."
+          }
+        },
+        {
+          "title": "Check it",
+          "text": "`justedit check poster.jedesign.json --brand brand.jebrand.json` lints the design and checks it against a brand in one pass. It exits with 1 when there are problems, so a pipeline can fail. `--max-warnings 0` is the strictest setting."
+        },
+        {
+          "title": "Compare two versions",
+          "text": "`justedit diff old.jedesign.json new.jedesign.json` lists what changed by layer, such as a colour or a moved layer. Add `--pixels diff.png` to also write a picture with the changed pixels marked. It exits with 0 when the same and 1 when not."
+        },
+        {
+          "title": "Run it on every pull request",
+          "text": "The agent kit has a GitHub Action that builds the designs that changed, runs the check and uploads the pictures. `examples/github/design-check.yml` is a ready workflow to copy into `.github/workflows/`. It needs no secrets, and it runs design scripts only when you list them.",
+          "shot": {
+            "name": "pg-design-as-code",
+            "alt": "The Design as code page with the headline Keep designs in a repository, and check them in review.",
+            "caption": "The Design as code page."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What the builder offers",
+          "text": "In short:",
+          "bullets": [
+            "`design({ name, size, brand })` starts the document. Size is a pair such as `[1080, 1350]`.",
+            "`.page`, `.text`, `.image`, `.slot`, `.shape`, `.icon` add pages and layers.",
+            "`.fx` adds effects, `.adjust` an adjustment layer, `.use(fn)` shares a function.",
+            "`.background`, `.values`, `.variables`, `.brand`, `.name` set the rest.",
+            "`.toJSON()` gives the plain document."
+          ]
+        },
+        {
+          "title": "Rules it enforces",
+          "text": "A function, a class instance, a number that is not finite or a key such as `__proto__` is refused, so what comes out is plain data that cannot carry code. Layer ids must be unique. A layer without an id gets one in the order it was added, so the same script gives the same file and diff stays short. Name the layers you will talk about."
+        },
+        {
+          "title": "Many designs from one script",
+          "text": "A script may export one design, a list, an object of named designs or a function that returns any of those. Use that for a set, such as one card per person from a JSON file or one size per channel."
+        },
+        {
+          "title": "Build more than one format",
+          "text": "`--format png,pdf` and `--scale 2` choose the outputs. Formats are png, jpg, webp and pdf. A PDF is one file with every page. Build exits 0 when pictures were written, even if it lists problems, so use check to fail."
+        },
+        {
+          "title": "A brand to check against",
+          "text": "Name a brand file in the design, or pass `--brand`. See [The brand file](help:brand-file).",
+          "shot": {
+            "name": "cli-brand",
+            "alt": "A terminal picture: brand show prints Harbour Bakery with colours, fonts, logo rules, spacing, tone and do and do not lines, then check reports four problems including brand-color and brand-contrast.",
+            "caption": "Brand checks, real output."
+          }
+        },
+        {
+          "title": "Needs",
+          "text": "Node 20 or later and Chrome, Edge or Chromium. Nothing else. The build script runs on your own machine, and nothing is sent to JustEdit."
+        }
+      ],
+      "tips": [
+        "Prefer plain design files and `apply` when a person is watching or the change is small. Use a script when the design is a family of sizes or languages.",
+        "Always finish with check and look at the render."
+      ],
+      "faq": [
+        {
+          "q": "Is the builder a second format?",
+          "a": "No. It writes the same open design format the studio reads and writes."
+        },
+        {
+          "q": "Can a design script do harm?",
+          "a": "A script is run with Node like any build script, so only run scripts you trust. The file it writes is plain data and runs nothing when the studio opens it."
+        }
+      ],
+      "related": [
+        "command-line-tool",
+        "brand-file",
+        "open-design-format",
+        "agent-examples"
+      ]
+    },
+    {
+      "slug": "open-design-format",
+      "title": "The open design file: save a design as plain text",
+      "summary": "Save any design as one readable .jedesign.json file, open one in the studio, and see what the studio checks on opening. People and agents can both write it.",
+      "time": "4 min",
+      "keywords": [
+        "jedesign", "ledesign",
+        "design file",
+        "json design",
+        "open format",
+        "save design as json",
+        "import design file",
+        "schema",
+        "template only"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the studio"
+      },
+      "steps": [
+        {
+          "title": "Open the Save tab of the menu",
+          "text": "In the studio, click **Menu**, then the **Save** tab. **Save as an open design file** is described as Readable JSON for code and tools.",
+          "shot": {
+            "name": "fmt-menu-save",
+            "alt": "The studio Menu on the Save tab. Save as an open design file is ringed.",
+            "caption": "Menu, Save."
+          }
+        },
+        {
+          "title": "Choose what to include",
+          "text": "A sheet called **Save as design file** asks what to include. **With photos** makes one self-contained file. **Template only** turns photos into empty photo slots. Each choice shows its size. A design with no photos says so.",
+          "shot": {
+            "name": "fmt-save-dialog",
+            "alt": "The Save as design file sheet with the choices With photos and Template only, each with a size of 1.6 KB, and the Download design file button, all ringed.",
+            "caption": "Two choices and a download button."
+          }
+        },
+        {
+          "title": "Download the file",
+          "text": "Click **Download design file**. Nothing is uploaded. The file is plain text, so you can open it in any text editor or hand it to an agent.",
+          "shot": {
+            "name": "file-design",
+            "alt": "The text of a design file: a page of 1080 by 1350 with a navy background, a text layer called title and an image layer called hero that is a photo slot.",
+            "caption": "What a design file looks like."
+          }
+        },
+        {
+          "title": "Open a design file again",
+          "text": "Click **Menu**, then the **File** tab, then **Import a design file…**, which is described as Open a design pack or design file. Choose your `.jedesign.json`. A file with the older name `.ledesign.json` opens the same way. It is checked and opens as a new editable design.",
+          "shot": {
+            "name": "fmt-menu-file",
+            "alt": "The studio Menu on the File tab. Import a design file is ringed.",
+            "caption": "Menu, File, Import a design file."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What is in the file",
+          "text": "Pages, and on each page, layers: text, images, shapes, icons and groups, with their positions, colours and effects. Every layer has a short readable id such as title or hero-photo, so a request can say change the title."
+        },
+        {
+          "title": "Shorthand for writing by hand",
+          "text": "The file accepts shorthand: `\"x\": \"center\"`, `\"w\": \"90%\"`, `\"fill\": \"#E0B354\"`, `\"slot\": true` for an empty photo slot and `\"fit\": \"shrink\"` to shrink text into its box. The studio reads the shorthand and writes the full form back."
+        },
+        {
+          "title": "What the studio checks",
+          "text": "On opening, the file goes through a fixed list of allowed fields. Anything that is not plain design data is refused: scripts, HTML in text, web addresses that run code and oversized input. Problems are listed with where they are, such as `/pages/0/layers/3/x`. Warnings cover text that does not fit, layers off the page, low contrast, missing images and unknown fonts."
+        },
+        {
+          "title": "The schema",
+          "text": "The format is described by a published JSON Schema at `justedit.io/schema/design-1.json`, and ten worked examples sit in the `examples/designs` folder of the repository. See [Agent examples](help:agent-examples)."
+        },
+        {
+          "title": "Design file or project file?",
+          "text": "A `.jepack` is the studio's own saved file, with pictures stored inside. A `.jedesign.json` is the readable one for code and tools. **Download a copy of the file** in the Save tab makes a `.jepack` to back up or move. The command line `convert` command changes one into the other."
+        },
+        {
+          "title": "The page for this format",
+          "text": "The site has a short page about it.",
+          "shot": {
+            "name": "pg-open-format",
+            "alt": "The Open design file format page with the headline Designs as plain files people and agents can edit.",
+            "caption": "The Open design file format page."
+          }
+        }
+      ],
+      "tips": [
+        "Choose Template only to share a layout without your photos.",
+        "Give layers readable ids if you write a file by hand."
+      ],
+      "faq": [
+        {
+          "q": "Can a design file contain scripts?",
+          "a": "No. Scripts, HTML and anything that is not plain design data are refused when you open the file."
+        },
+        {
+          "q": "Are my photos kept in the file?",
+          "a": "Your choice. With photos gives one self-contained file. Template only turns photos into empty slots."
+        }
+      ],
+      "related": [
+        "template-links",
+        "your-designs",
+        "command-line-tool",
+        "agents-quick-start"
+      ]
+    },
+    {
+      "slug": "brand-file",
+      "title": "The brand file: keep your brand in one plain file",
+      "summary": "Export your Brand kit as brand.jebrand.json, import one into the Brand kit, and let an agent or a script check designs against your colours, fonts and logos.",
+      "time": "4 min",
+      "keywords": [
+        "brand file",
+        "jebrand", "lebrand",
+        "brand kit export",
+        "brand check",
+        "brand colours",
+        "brand fonts",
+        "brand guidelines file"
+      ],
+      "launch": {
+        "href": "brand-file/",
+        "label": "Open the Brand file page"
+      },
+      "steps": [
+        {
+          "title": "Open the Brand kit",
+          "text": "In the studio, click **Menu**, the **Edit** tab, then **Brand kit**. It holds your brand colours, fonts and logos.",
+          "shot": {
+            "name": "brand-kit-file",
+            "alt": "The Brand kit panel with brand fonts, a Logos area and, at the bottom, a Brand file area with Import brand file and Export brand file buttons ringed.",
+            "caption": "The Brand file area is at the bottom of the Brand kit."
+          }
+        },
+        {
+          "title": "Export the file",
+          "text": "Scroll to **Brand file** and click **Export brand file**. A file called after your brand, ending in `.jebrand.json`, is saved. Logos up to 256 KB are put inside. The panel tells you if a logo was too large to include."
+        },
+        {
+          "title": "Or import one",
+          "text": "Click **Import brand file** and choose a `.jebrand.json`. The colours, fonts and logos are added to your Brand kit. A logo named by a file path cannot be read here, and the message says so, so add it under **Logos**."
+        },
+        {
+          "title": "Read it as text",
+          "text": "A brand file holds the brand name, colours with roles such as primary, accent, background and text, fonts by role, logos with their clear space and smallest width, spacing, tone words, and do and do not lines.",
+          "shot": {
+            "name": "file-brand",
+            "alt": "The text of examples/brand/brand.jebrand.json: a name Harbour Bakery, colours with roles, heading and body fonts, a logo, spacing, tone, do and dont lines, and rules.",
+            "caption": "A complete brand file."
+          }
+        },
+        {
+          "title": "Check a design against it",
+          "text": "From a terminal, `justedit brand show brand.jebrand.json` prints the brand, and `justedit check design.jedesign.json --brand brand.jebrand.json` reports colours and fonts that are not the brand's, text that is hard to read on a brand colour, and logos that are too small or too crowded. Each problem has a ready fix, and `brand check --fix` applies them.",
+          "shot": {
+            "name": "cli-brand",
+            "alt": "A terminal picture: brand show prints the brand, then check reports overflow, low-contrast, brand-color and brand-contrast problems on a text layer.",
+            "caption": "Real output of the brand commands."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Limits",
+          "text": "A brand file can be up to 2 MB, with at most 40 colours and 8 logos. Embedded logos are PNG, JPG, WebP or GIF up to 256 KB each. SVG logos are not accepted."
+        },
+        {
+          "title": "The two rules",
+          "text": "The file can say whether pure black and white are allowed next to the palette, and the contrast ratio that text must reach."
+        },
+        {
+          "title": "Where the checks run",
+          "text": "The command line, the MCP server and the GitHub Action check designs against a brand file. The studio checks a design that carries its brand inside it. A design that names the brand file by path is checked by the command line, because a browser cannot read a file by path."
+        },
+        {
+          "title": "Is it safe?",
+          "text": "It is data only. Nothing in it is run. The reader refuses markup, web addresses and paths that leave the folder."
+        },
+        {
+          "title": "The page for this file",
+          "text": "The site has a short page about it.",
+          "shot": {
+            "name": "pg-brand-file",
+            "alt": "The Brand file page with the headline Keep your brand in one plain file.",
+            "caption": "The Brand file page."
+          }
+        }
+      ],
+      "tips": [
+        "Keep the brand file next to your designs, and name it in each design with the brand field."
+      ],
+      "faq": [
+        {
+          "q": "Does the studio check my design against the file?",
+          "a": "Only a design that carries its brand inside it. The command line, MCP and CI check by file path."
+        },
+        {
+          "q": "Do my logos leave my device?",
+          "a": "No. Export and import happen in your browser."
+        }
+      ],
+      "related": [
+        "brand-kit",
+        "design-as-code",
+        "command-line-tool",
+        "open-design-format"
+      ]
+    },
+    {
+      "slug": "embed-a-design",
+      "title": "Embed a design on your own web page",
+      "summary": "Copy an embed code from the studio and paste it into a blog post or docs page. Visitors see the design page by page, read-only, and can open their own copy.",
+      "time": "3 min",
+      "keywords": [
+        "embed design",
+        "iframe",
+        "embed code",
+        "show design on website",
+        "blog embed",
+        "docs embed",
+        "share design read only"
+      ],
+      "launch": {
+        "href": "embed-a-design/",
+        "label": "Open the Embed a design page"
+      },
+      "video": {
+        "name": "embed",
+        "alt": "Screen recording: in the studio, Menu, the Save tab and Share as a template link are clicked. The Share as template link sheet shows a link and a QR code, and Copy embed code is clicked. The page then shows the read-only viewer with Page 1 of 2, the next page button is clicked, and then the previous page button.",
+        "caption": "Share as a template link, Copy embed code, and the viewer it shows."
+      },
+      "steps": [
+        {
+          "title": "Open the share sheet",
+          "text": "Open your design in the studio. Click **Menu**, the **Save** tab, then **Share as a template link**. The **Download** panel also has a **Share as template link** row.",
+          "shot": {
+            "name": "embed-menu",
+            "alt": "The studio Menu on the Save tab. Share as a template link, described as A link others can open and remix, is ringed.",
+            "caption": "Menu, Save, Share as a template link."
+          }
+        },
+        {
+          "title": "Copy the embed code",
+          "text": "The sheet **Share as template link** shows the link, a QR code and a size meter that says whether it **Fits in a link**. Click **Copy embed code**. The button is off when the design is too large for a link. Photos are not in a link, so they show as empty slots.",
+          "shot": {
+            "name": "embed-share",
+            "alt": "The Share as template link sheet with a link, Copy link, a QR code and the Copy embed code button ringed.",
+            "caption": "Copy embed code."
+          }
+        },
+        {
+          "title": "Paste it into your page",
+          "text": "Paste the code where you want the design to appear. It is an iframe with a title, a width, a height and a sandbox setting. Change the title to describe your design. The picture shows what is copied, with the long link shortened to PAYLOAD.",
+          "shot": {
+            "name": "embed-code",
+            "alt": "The copied embed code: an iframe whose address ends in embed and a long link, with title, width 480, height, style, loading lazy and a sandbox setting.",
+            "caption": "The code that is copied. Here the address is a local test address."
+          }
+        },
+        {
+          "title": "See what visitors see",
+          "text": "Visitors see the design drawn by the studio's own renderer, with page buttons and a button called **Open in the studio to edit**. It gives them their own copy. Your original does not change.",
+          "shot": {
+            "name": "viewer-top",
+            "alt": "The read-only viewer showing a navy poster, Page 1 of 2 with previous and next buttons, and the Open in the studio to edit button ringed.",
+            "caption": "The viewer."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "A design file on your own site",
+          "text": "Instead of a link, the viewer can show a design file kept on the same site: `/embed/?src=path/to/design.jedesign.json`. The path must end in `.json` and be on the same site. Pictures show when they sit next to the file as relative paths."
+        },
+        {
+          "title": "Light or dark",
+          "text": "Add `theme=light` or `theme=dark` to the address after a `?`, for example `/embed/?theme=dark#d=...`. Without it the viewer follows the visitor's choice on this site, then light."
+        },
+        {
+          "title": "Check that framing is allowed",
+          "text": "The docs note that the site's hosting settings block other sites from putting its pages in a frame, which also blocks the viewer. They say embedding needs its own setting for the embed address. Until that is done, the viewer works as a page and in frames on this site's own address. Test your embed on a real page before you rely on it."
+        },
+        {
+          "title": "Is it safe?",
+          "text": "The design is data. It goes through the same safety check as the studio, is drawn on a canvas, and text from it is never added to the page as HTML. The viewer stores nothing and uploads nothing."
+        }
+      ],
+      "tips": [
+        "Give the frame a title. A screen reader announces it.",
+        "A link carries layout and text only. Use a design file on your own site if you need the pictures too."
+      ],
+      "faq": [
+        {
+          "q": "Can a visitor change my design?",
+          "a": "No. The viewer is read-only. The open button gives them their own copy."
+        },
+        {
+          "q": "Why does the open button show an address?",
+          "a": "A frame without pop-up permission cannot open a new tab, so the viewer shows the address to copy. The embed code you copy includes the permission."
+        }
+      ],
+      "related": [
+        "design-viewer",
+        "template-links",
+        "open-design-format",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "design-viewer",
+      "title": "The design viewer: a read-only view of one design",
+      "summary": "The /embed/ page shows a design page by page, drawn by the studio's own renderer. It never edits, saves or uploads, and it works from a link or a design file on the same site.",
+      "time": "3 min",
+      "keywords": [
+        "design viewer",
+        "embed viewer",
+        "read only design",
+        "template link viewer",
+        "view jedesign", "view ledesign",
+        "preview design"
+      ],
+      "launch": {
+        "href": "embed/",
+        "label": "Open the viewer"
+      },
+      "steps": [
+        {
+          "title": "Give it a design",
+          "text": "The viewer needs one of two things in its address. A template link, `/embed/#d=...`, is the same link the studio makes with **Share as template link** with `/studio/` changed to `/embed/`. A design file on the same site is `/embed/?src=path/to/file.jedesign.json`.",
+          "shot": {
+            "name": "example-quote-card",
+            "alt": "The viewer showing the example Quote card design from the examples folder.",
+            "caption": "An example file shown with ?src=."
+          }
+        },
+        {
+          "title": "Move between pages",
+          "text": "Use the previous and next buttons, which read **Page 1 of 2** and so on. The viewer announces the position to screen readers.",
+          "shot": {
+            "name": "viewer-page2",
+            "alt": "The viewer on Page 2 of 2 showing a cream page titled What we are baking with three lines. The previous button is ringed.",
+            "caption": "Page 2 of 2."
+          }
+        },
+        {
+          "title": "Open a copy to edit",
+          "text": "Click **Open in the studio to edit**. The studio opens the design as a new copy. If the viewer is in a frame that cannot open a tab, it shows an address to copy instead.",
+          "shot": {
+            "name": "viewer-top",
+            "alt": "The viewer with Page 1 of 2 and the Open in the studio to edit button ringed.",
+            "caption": "The open button."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Light and dark",
+          "text": "Put `?theme=dark` or `?theme=light` before the `#`. Otherwise it follows the visitor's choice on this site, with Auto following the system, then light.",
+          "shot": {
+            "name": "viewer-dark",
+            "alt": "The same poster in the viewer with a dark surround and a dark bar.",
+            "caption": "Dark theme."
+          }
+        },
+        {
+          "title": "Examples to try",
+          "text": "The repository's `examples/designs` folder has ten design files. Two more shown through the viewer:",
+          "shot": {
+            "name": "example-event-invite",
+            "alt": "The viewer showing the example Garden party invite.",
+            "caption": "Garden party invite."
+          }
+        },
+        {
+          "title": "A multi-page design",
+          "text": "The Photo tips carousel example has four pages, so the page buttons say Page 1 of 4.",
+          "shot": {
+            "name": "example-tips-carousel",
+            "alt": "The viewer showing page 1 of 4 of the Photo tips carousel: a green page with a camera icon and the words 3 tips for better phone photos.",
+            "caption": "Page 1 of 4."
+          }
+        },
+        {
+          "title": "When there is nothing to show",
+          "text": "With no link or file, the viewer shows a plain message that says there is no design to show and how to add one. It also gives a plain message for a file from another site, a missing file, a damaged or oversized link and a design the reader refuses.",
+          "shot": {
+            "name": "viewer-empty",
+            "alt": "The viewer with a short message: There is no design to show. Add a template link to the address or the path of a design file on this site.",
+            "caption": "The empty viewer."
+          }
+        },
+        {
+          "title": "Keyboard",
+          "text": "Tab goes to the viewer, previous, next and the open button, with a visible focus. With focus in the viewer, `Right` or `Page Down` goes to the next page, `Left` or `Page Up` to the previous one, `Home` to the first and `End` to the last."
+        },
+        {
+          "title": "What it does not do",
+          "text": "It never edits, saves or uploads anything and adds nothing to Your designs. Pictures named by an https address in a design are never fetched. Pattern and texture backgrounds that the studio redraws show as their base colour. A page is drawn at up to 2048 pixels on its longer side."
+        }
+      ],
+      "shortcuts": [
+        [
+          "Right or Page Down",
+          "Next page"
+        ],
+        [
+          "Left or Page Up",
+          "Previous page"
+        ],
+        [
+          "Home",
+          "First page"
+        ],
+        [
+          "End",
+          "Last page"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Does the link send my design to a server?",
+          "a": "No. The design rides after the # in the address, which browsers do not send to a server."
+        }
+      ],
+      "related": [
+        "embed-a-design",
+        "template-links",
+        "open-design-format"
+      ]
+    },
+    {
+      "slug": "recipe-and-workflow-formats",
+      "title": "Recipe and workflow files: share a look or a PDF job as a file",
+      "summary": "A photo recipe is a .jerecipe file and a PDF workflow is a .jeflow file. Both are short lists of steps that hold no code, which people and agents can read and write.",
+      "time": "5 min",
+      "keywords": [
+        "jerecipe", "leworkflow",
+        "jeflow", "lepdfworkflow",
+        "recipe file",
+        "import recipe",
+        "pdf workflow file",
+        "share a look",
+        "agent recipe"
+      ],
+      "launch": {
+        "href": "recipes/",
+        "label": "Open the recipes page"
+      },
+      "steps": [
+        {
+          "title": "Read a recipe file",
+          "text": "A photo recipe is a named list of edits with a default strength. The file has an id, a name and a description, a Strength slider and the list of effects or steps. It is data only: it cannot contain scripts or addresses that are fetched.",
+          "shot": {
+            "name": "file-recipe",
+            "alt": "The first lines of examples/recipes/warm-fade-look.jerecipe: format justedit-recipe, a version, a metadata block named Warm fade, compatibility and a Strength parameter.",
+            "caption": "The start of a real recipe file."
+          }
+        },
+        {
+          "title": "Import a recipe in the studio",
+          "text": "In the Design Studio open **Edit photo**, then the **Looks** tab. Click **Import…** in the panel. The sheet **Import a recipe** has **Choose a recipe file** and a box to paste a link or the file's text, then **Add recipe**.",
+          "shot": {
+            "name": "recipes-import",
+            "alt": "The Import a recipe sheet with a Choose a recipe file button, a box that says Or paste a link or the file's text and an Add recipe button.",
+            "caption": "Import a recipe."
+          }
+        },
+        {
+          "title": "Export one",
+          "text": "Open the menu on a look and choose **Download recipe**, or use **Share recipe**, which also gives a link with the recipe after the #. No photo is in the file or the link. See [Recipes and batch editing](help:recipes-and-batch-editing)."
+        },
+        {
+          "title": "PDF workflows",
+          "text": "A PDF workflow is a list of steps such as make a pack, number the pages, remove hidden details and password-protect. In the PDF Studio, open the saved workflows page. **New workflow** starts one and **Import** opens a `.jeflow` file. See [Saved PDF workflows](help:saved-pdf-workflows).",
+          "shot": {
+            "name": "pdf-workflows",
+            "alt": "The Saved workflows page with four built-in workflows, a New workflow button ringed and an Import button, and a note that a workflow holds no documents and no passwords and never runs code.",
+            "caption": "Saved workflows in the PDF Studio."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Rules for both formats",
+          "text": "Data only, a fixed list of allowed steps, every value inside its range, and numbers written as numbers. An importer either accepts the file, drops a harmless unknown field with a warning, or rejects the whole file with a plain message. A workflow never holds a password."
+        },
+        {
+          "title": "Writing one with an agent",
+          "text": "The format pages in the docs are exact: `docs/FORMAT-WORKFLOW.md` and `docs/FORMAT-PDF-WORKFLOW.md`. Tell the agent to follow them literally, to use only the listed steps and names, and to import the result and read any message."
+        },
+        {
+          "title": "Smallest valid files",
+          "text": "A PDF workflow can be as small as a format name, a version and one step, such as page-numbers. A recipe needs its format, version, an id and name, and its steps."
+        },
+        {
+          "title": "Batch edit",
+          "text": "The Batch wizard in the studio also has **Import a recipe file…**. See [Batch in the studio](help:batch-in-the-studio). From a terminal, `justedit batch --recipe <id>` applies a look to many photos."
+        }
+      ],
+      "tips": [
+        "Share the .jerecipe file, not a screenshot, so others can change the strength."
+      ],
+      "faq": [
+        {
+          "q": "Can a recipe run code?",
+          "a": "No. It is checked against a fixed list of edits before it is used."
+        },
+        {
+          "q": "Why is there no photo in a shared recipe?",
+          "a": "Recipes hold edits only. The person who opens one adds their own photo."
+        }
+      ],
+      "related": [
+        "recipes-and-batch-editing",
+        "saved-pdf-workflows",
+        "batch-in-the-studio",
+        "agent-examples"
+      ]
+    },
+    {
+      "slug": "agent-examples",
+      "title": "Agent examples: prompts to try and what they make",
+      "summary": "Worked prompts for an AI agent, the steps it takes, and the real design files in the examples folder that show what comes out.",
+      "time": "5 min",
+      "keywords": [
+        "agent examples",
+        "ai prompts",
+        "prompt for design",
+        "examples folder",
+        "example designs",
+        "bake sale poster",
+        "quote card"
+      ],
+      "launch": {
+        "href": "ai-agents/",
+        "label": "Open the For AI agents page"
+      },
+      "steps": [
+        {
+          "title": "A poster in agent mode",
+          "text": "Open the studio in agent mode, turn it on, then tell your browser-driving agent: make a 1080 by 1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place. It starts a session, sets the page size and colour, adds the headline, a photo slot and a badge, then the place and date, as separate batches you can undo.",
+          "shot": {
+            "name": "am-activity",
+            "alt": "The activity list after an agent built a bake sale poster: four changes named Page and background, Title, Photo slot and badge, and Place and date.",
+            "caption": "Four batches, each with its own undo."
+          }
+        },
+        {
+          "title": "The same poster from a terminal",
+          "text": "With the command line, the agent makes the file, applies the layers, checks and draws it.",
+          "shot": {
+            "name": "cli-new-apply",
+            "alt": "A terminal picture of new, apply and show for a poster with a title and a photo slot.",
+            "caption": "The first three commands."
+          }
+        },
+        {
+          "title": "Check and look",
+          "text": "It then runs check until there are no problems and draws a picture to look at.",
+          "shot": {
+            "name": "cli-render",
+            "alt": "A terminal picture of check saying No problems and render writing poster.png, with the poster shown.",
+            "caption": "Check, then render."
+          }
+        },
+        {
+          "title": "Add your photo",
+          "text": "The agent leaves the photo slot empty. Open the file in the studio and click the slot to add your own photo. Your photos are never sent to the agent unless you give them."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Prompt: a poster with a tool-based agent",
+          "text": "Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json. Read the resource justedit://docs/agent-cli first. If the file exists, read it and change layers by id, otherwise make a new design with a size preset. Change it in small batches: layout, then text, then colour. Check and fix every problem, render and look, then link the file so I can watch and edit it in my browser. Brief: a 1080 by 1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place."
+        },
+        {
+          "title": "Prompt: an agent with only a terminal",
+          "text": "Use the JustEdit command line to make or edit a design in poster.jedesign.json. Read docs/AGENT-CLI.md first. Use show to read it, apply with small batches of operations, check until there are no problems, and render to a picture to look at. When it looks right, run link so I can watch and edit it in my browser."
+        },
+        {
+          "title": "Prompt: a quick request",
+          "text": "Make a launch post for this repo in JustEdit. The agent kit says to open the studio with agent mode on when you are watching, and to use the command line or MCP when you are not."
+        },
+        {
+          "title": "Example: a quote card",
+          "text": "One of the ten example files in `examples/designs`. Shown here through the design viewer.",
+          "shot": {
+            "name": "example-quote-card",
+            "alt": "The viewer showing the Quote card example.",
+            "caption": "Quote card."
+          }
+        },
+        {
+          "title": "Example: a garden party invite",
+          "text": "Another of the examples, 1080 by 1350 pixels.",
+          "shot": {
+            "name": "example-event-invite",
+            "alt": "The viewer showing the Garden party invite example.",
+            "caption": "Garden party invite."
+          }
+        },
+        {
+          "title": "Example: a four page carousel",
+          "text": "A set of slides in one file.",
+          "shot": {
+            "name": "example-tips-carousel",
+            "alt": "The viewer showing page 1 of 4 of the Photo tips carousel.",
+            "caption": "Photo tips carousel."
+          }
+        },
+        {
+          "title": "All ten examples",
+          "text": "In `examples/designs`: a certificate, a garden party invite, hello world, a weekend collage, a quote card, a web sale banner, a summer sale post, a photo tips carousel, a travel story and a YouTube thumbnail. `justedit new --from <example>` starts a new design from one."
+        },
+        {
+          "title": "Other examples in the repository",
+          "text": "A brand file in `examples/brand`, a design written as code in `examples/code`, a ready GitHub workflow in `examples/github` and a recipe file in `examples/recipes`. See [Design as code](help:design-as-code), [The brand file](help:brand-file) and [Recipe and workflow files](help:recipe-and-workflow-formats)."
+        }
+      ],
+      "tips": [
+        "Start with one small job and look at the result before asking for a big one.",
+        "If the result is close, use Undo this change on one batch and ask again for just that part."
+      ],
+      "faq": [
+        {
+          "q": "Where do I get the prompts?",
+          "a": "The Connect your agent list on the For AI agents page has a ready prompt for each agent, with a Copy button."
+        }
+      ],
+      "related": [
+        "agents-quick-start",
+        "agent-mode",
+        "command-line-tool",
+        "mcp-server"
+      ]
+    }
+  ]
+}

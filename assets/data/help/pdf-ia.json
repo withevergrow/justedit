@@ -1,0 +1,520 @@
+{
+ "pdf.rail.pages": {
+  "title": "Pages",
+  "short": "See every page, turn, move, add, delete and number them.",
+  "long": "Pages opens on all the pages of the document as a grid. Pick some, then rotate, duplicate, delete, extract or move them. Insert, arrange, split and page marks (numbers, watermark, header and footer) are one step down.",
+  "where": [
+   "Turning one scanned page the right way up",
+   "Putting two files in the order you want"
+  ]
+ },
+ "pdf.rail.edit": {
+  "title": "Edit",
+  "short": "Add text, change text, highlight, draw, add shapes, notes, stamps and images.",
+  "long": "Edit opens on the tools. Pick one, then click the page. Your style choices (colour, pen width, font) are below the tools.",
+  "where": [
+   "Correcting a typo in a contract",
+   "Marking up a draft"
+  ]
+ },
+ "pdf.rail.sign": {
+  "title": "Sign",
+  "short": "Draw, type or upload your signature and place it on the page.",
+  "long": "Sign opens on the signature pad. Draw, type, upload a photo of your signature, or pick one you saved on this device. Then press Place signature and click where it goes.",
+  "where": [
+   "Signing a rental agreement",
+   "Initialling every page of a form"
+  ]
+ },
+ "pdf.rail.fill": {
+  "title": "Fill",
+  "short": "Fill in a form, or turn a flat PDF into one people can fill in.",
+  "long": "Fill shows the fields found in the document, so you can type into them one by one. Build a form adds text boxes, ticks, choices and signature fields to a PDF that has none.",
+  "where": [
+   "Filling in a tax form",
+   "Making a sign-up sheet"
+  ]
+ },
+ "pdf.rail.protect": {
+  "title": "Protect",
+  "short": "Make a file safe to send, see what it reveals, redact, or add a password.",
+  "long": "Protect has the jobs that keep a file private: remove hidden details, check what a PDF reveals, check it is safe to open, black out information for good, and lock it with a password. Everything runs on this device.",
+  "where": [
+   "Sending a contract without its edit history",
+   "Hiding an account number for good"
+  ]
+ },
+ "pdf.rail.convert": {
+  "title": "Convert",
+  "short": "Turn Word, Excel, PowerPoint, photos and scans into PDF pages, and PDF into images, tables or text.",
+  "long": "Convert has two groups. Into PDF adds the pages of other files. From PDF saves the pages as images, the tables as a spreadsheet, or the words as a text file. Make searchable (OCR) and Compress are below.",
+  "where": [
+   "Joining a Word report and a photo into one PDF",
+   "Making a scan searchable"
+  ]
+ },
+ "pdf.rail.tools": {
+  "title": "Tools",
+  "short": "Business documents, compare, bulk jobs, packs, workflows and legal tools.",
+  "long": "Tools is a searchable list of the bigger jobs: invoices and quotes, comparing two versions, working on many files at once, building a pack, saved workflows and legal tools.",
+  "where": [
+   "Making an invoice",
+   "Comparing two versions of a contract"
+  ]
+ },
+ "pdf.saveoptions": {
+  "title": "Save options",
+  "short": "Save the PDF as images, split it into files, or close the document.",
+  "long": "The arrow beside Save PDF opens the options for how to save: pages as pictures, one file per page, a range of pages as its own file, and the report of the last save.",
+  "where": [
+   "Saving every page as a JPG",
+   "Splitting a long PDF"
+  ]
+ },
+ "pdf.convert.into": {
+  "title": "Into PDF",
+  "short": "Add the pages of a Word, Excel or PowerPoint file, photos, or a scan.",
+  "long": "Each file becomes pages in this document, at the end or after the page you are on. Text stays real text where the file has it.",
+  "where": [
+   "Adding a cover letter to a report",
+   "Adding photos of receipts"
+  ]
+ },
+ "pdf.convert.from": {
+  "title": "From PDF",
+  "short": "Save this PDF as images, tables in a spreadsheet, or plain text.",
+  "long": "These turn the open document into other formats. They use the document as it is now, with your edits.",
+  "where": [
+   "Pulling a table into Excel",
+   "Copying all the words out"
+  ]
+ },
+ "pdf.convert.word": {
+  "title": "Word",
+  "short": "Choose a Word document to add as pages.",
+  "long": "The file is converted on this device and its pages are added to this document. Nothing is uploaded.",
+  "where": [
+   "Combining files in one PDF"
+  ]
+ },
+ "pdf.convert.excel": {
+  "title": "Excel",
+  "short": "Choose a spreadsheet to add as pages.",
+  "long": "The file is converted on this device and its pages are added to this document. Nothing is uploaded.",
+  "where": [
+   "Combining files in one PDF"
+  ]
+ },
+ "pdf.convert.ppt": {
+  "title": "PowerPoint",
+  "short": "Choose a presentation to add as pages.",
+  "long": "The file is converted on this device and its pages are added to this document. Nothing is uploaded.",
+  "where": [
+   "Combining files in one PDF"
+  ]
+ },
+ "pdf.convert.camera": {
+  "title": "Scan with camera",
+  "short": "Photograph paper and make clean, straight pages.",
+  "long": "Take a photo of each page. The corners are found and straightened for you, and you can adjust them. On a computer without a camera you can choose photos instead.",
+  "where": [
+   "Scanning a receipt",
+   "Scanning a signed page"
+  ]
+ },
+ "pdf.convert.toimages": {
+  "title": "PDF to images",
+  "short": "Download every page as a PNG picture in one zip.",
+  "long": "Each page becomes a picture at 2x resolution. For JPG or another resolution open Save options.",
+  "where": [
+   "Putting a page into a slide"
+  ]
+ },
+ "pdf.convert.toword": {
+  "title": "PDF to Word",
+  "short": "Save the PDF as a Word file with real paragraphs, headings, lists, tables and pictures.",
+  "long": "The layout is rebuilt on this device from where the text sits, so check the result. Scanned pages can be read into text first.",
+  "where": [
+   "Editing a contract someone sent as a PDF"
+  ]
+ },
+ "pdf.convert.toexcel": {
+  "title": "PDF to Excel",
+  "short": "Save every table in the PDF as a sheet, with numbers, money and dates as real values.",
+  "long": "A sheet per table or per page, merged headings and a frozen heading row. Check the numbers before you rely on them.",
+  "where": [
+   "Adding up a bank statement"
+  ]
+ },
+ "pdf.convert.toppt": {
+  "title": "PDF to PowerPoint",
+  "short": "A slide for every page, with text you can edit where it was and pictures you can move.",
+  "long": "Lines and shapes are kept as a drawing under the text. Pictures only keeps each page exactly as it looks.",
+  "where": [
+   "Reusing a handout in a presentation"
+  ]
+ },
+ "pdf.convert.totables": {
+  "title": "Excel tables",
+  "short": "Find the tables in a PDF and save them as Excel or CSV.",
+  "long": "Best effort: look at the result before you rely on it. Scanned pages need Make searchable (OCR) first.",
+  "where": [
+   "Moving a price list into a spreadsheet"
+  ]
+ },
+ "pdf.convert.totext": {
+  "title": "PDF to text",
+  "short": "Download all the words of the document as one text file.",
+  "long": "Pages are separated by a line. A scanned page has no words to take until it is made searchable.",
+  "where": [
+   "Copying a report into an email"
+  ]
+ },
+ "pdf.convert.ocr": {
+  "title": "Make searchable (OCR)",
+  "short": "Read the text of scanned pages so it can be searched and copied.",
+  "long": "The reading runs on this device. The words are added behind the page image, so it looks the same and becomes searchable.",
+  "where": [
+   "Finding a name in a scanned contract"
+  ]
+ },
+ "pdf.convert.compress": {
+  "title": "Compress",
+  "short": "Make the file smaller to email or upload.",
+  "long": "Balanced and Smallest turn heavy pages into pictures to save space. Pages that are already small stay sharp text. Estimate size shows the result before you save.",
+  "where": [
+   "Getting a PDF under an email limit"
+  ]
+ },
+ "pdf.tools.documents": {
+  "title": "Business documents",
+  "short": "Invoices, quotes, receipts and payslips for your country.",
+  "long": "Pick a document type, fill in the details once, and download a PDF with real text. Your business details are saved on this device only.",
+  "where": [
+   "Sending an invoice",
+   "Making a payslip"
+  ]
+ },
+ "pdf.tools.resume": {
+  "title": "CV and résumé",
+  "short": "39 designs built for tracking systems, step by step or on the page.",
+  "long": "Fill in your details one step at a time, or click any part of the page and edit it there. The PDF has real, selectable text in reading order with standard headings, so applicant tracking systems can read it. Two-column designs also save a one-column ATS copy. Download as PDF, LaTeX, plain text or JSON Resume. Nothing is uploaded.",
+  "where": [
+   "Applying for a job",
+   "Updating your CV"
+  ]
+ },
+ "pdf.tools.bulk": {
+  "title": "Bulk and mail-merge",
+  "short": "Protect, split, watermark or compress many files, or personalise one per person.",
+  "long": "Pick a job, add the files or a spreadsheet and get a zip. Files never leave this device.",
+  "where": [
+   "One letter for every customer",
+   "A watermarked copy per recipient"
+  ]
+ },
+ "pdf.tools.pack": {
+  "title": "Build a pack",
+  "short": "Several files in one PDF with a cover, contents and page numbers.",
+  "long": "Add files in order. A cover, a contents page, bookmarks and page numbers are added if you want them.",
+  "where": [
+   "A bid with its attachments"
+  ]
+ },
+ "pdf.tools.workflows": {
+  "title": "Saved workflows",
+  "short": "Number, watermark, compress and protect in one go.",
+  "long": "Save a list of steps once and run it on one file or many.",
+  "where": [
+   "The same steps for every report"
+  ]
+ },
+ "pdf.tools.legal": {
+  "title": "Legal tools",
+  "short": "Bates numbers, exhibits, a redaction log and a PDF/A check.",
+  "long": "Tools for court and records work. Each opens as its own page with its own steps.",
+  "where": [
+   "Numbering a set of exhibits"
+  ]
+ },
+ "pdf.tools.fingerprint": {
+  "title": "Fingerprint receipt",
+  "short": "A code anyone can use to check a copy is unchanged.",
+  "long": "The receipt holds a code made from the file. If a copy has the same code it is the same file.",
+  "where": [
+   "Proving a contract was not changed"
+  ]
+ },
+ "pdf.tools.stamps": {
+  "title": "Stamps and comment summary",
+  "short": "Approved, Paid, Received with name and date; list every comment.",
+  "long": "Place a stamp with your name and today’s date, or get one page listing all the comments in the document.",
+  "where": [
+   "Stamping invoices as Paid"
+  ]
+ },
+ "pdf.tools.saveoptions": {
+  "title": "Save options",
+  "short": "Pages as images, split into files, close the document.",
+  "long": "The same options as the arrow beside Save PDF.",
+  "where": [
+   "Saving every page as an image"
+  ]
+ },
+ "pdf.pages.marks": {
+  "title": "Page marks",
+  "short": "Page numbers, a watermark, and a header and footer on every page.",
+  "long": "Turn one on to see it on every page. It is added when you save.",
+  "where": [
+   "Numbering a report"
+  ]
+ },
+ "pdf.tools.page-numbers": {
+  "title": "Page numbers",
+  "short": "Number every page in the style you choose.",
+  "long": "Pick the corner, the format, the size and where to start. It is added when you save.",
+  "where": [
+   "Starting at 3 after a cover"
+  ]
+ },
+ "pdf.tools.header-footer": {
+  "title": "Header and footer",
+  "short": "A line of text at the top or bottom of every page.",
+  "long": "Use {title}, {date} and {page} to fill in the name, the date and the page number.",
+  "where": [
+   "A document title on every page"
+  ]
+ },
+ "pdf.sign.place": {
+  "title": "Place signature",
+  "short": "Put the signature you made on the page.",
+  "long": "Press it, then click where the signature goes. You can move and resize it afterwards. After placing, Save PDF is the main button again.",
+  "where": [
+   "Signing the last page"
+  ]
+ },
+ "pdf.protect.password": {
+  "title": "Password protect",
+  "short": "Lock the file with a password, or remove one you know.",
+  "long": "Uses strong encryption on this device. If you forget the password it cannot be recovered.",
+  "where": [
+   "Sending payslips",
+   "Protecting a tax return"
+  ]
+ },
+ "pdf.edit.edittext": {
+  "title": "Edit text",
+  "short": "Change the words already in the PDF.",
+  "long": "Click a line of text and type. Fonts and layout are kept where possible.",
+  "where": [
+   "Fixing a typo"
+  ]
+ },
+ "pdf.edit.stamp": {
+  "title": "Stamp",
+  "short": "Add a stamp, icon, sticker or emoji.",
+  "long": "Opens the library of stamps and icons. Pick one, then click the page.",
+  "where": [
+   "Approved or Paid stamps"
+  ]
+ },
+ "pdf.edit.image": {
+  "title": "Image",
+  "short": "Add a picture to the page.",
+  "long": "Choose a photo or logo, then click the page.",
+  "where": [
+   "Adding a logo"
+  ]
+ },
+ "pdf.tooffice.layout": {
+  "title": "Layout",
+  "short": "How the Word file is built: flowing, exactly placed, or a picture of each page.",
+  "long": "Editable gives flowing paragraphs, headings, lists, tables and columns that rewrap as you type. Exact layout keeps every block where it was on the page, still as text you can edit; a scanned page stays behind its words. Picture perfect makes each page a picture: it looks exactly the same, but its words cannot be edited.",
+  "where": [
+   "A report you want to rewrite",
+   "A form or flyer that must look the same",
+   "A page to print exactly as it is"
+  ]
+ },
+ "pdf.tooffice.quality": {
+  "title": "Image quality",
+  "short": "How sharp the page pictures are, and so how big the file is.",
+  "long": "Balanced keeps files small and still sharp on screen. High and Maximum draw each page with more detail, for printing or zooming in, and make a bigger file.",
+  "where": [
+   "Sending by email: Balanced",
+   "Printing: High or Maximum"
+  ]
+ },
+ "pdf.tooffice.fonts": {
+  "title": "Fonts and lines",
+  "short": "Which fonts the Word file uses, and whether lines join into paragraphs.",
+  "long": "Closest Office font swaps each PDF font for the nearest one every copy of Office has, so the file looks the same on any computer. Keep the PDF’s fonts uses the original names. One font sets all the text in the font you pick. Join lines makes paragraphs that rewrap as you edit; Keep line breaks ends every line where it did.",
+  "where": [
+   "Sharing a file with others",
+   "Matching a house font"
+  ]
+ },
+ "pdf.tooffice.keep": {
+  "title": "What to keep",
+  "short": "Pictures, tables, headers and footers, columns and drawings.",
+  "long": "Each switch keeps one kind of content. Pictures come across at their full sharpness, tables become real Word tables, lines repeated at the top and foot of the pages become a real header and footer with live page numbers, columns stay columns, and charts and shapes are kept as pictures.",
+  "where": [
+   "Only the text: turn pictures off",
+   "A paper with columns"
+  ]
+ },
+ "pdf.tooffice.pagesize": {
+  "title": "Page size",
+  "short": "Keep the PDF’s page size, or put every page on A4 or Letter.",
+  "long": "As in the PDF keeps each page’s own size. A4 and Letter put every page on that paper, for printing on it.",
+  "where": [
+   "Printing on A4 paper",
+   "A US letter"
+  ]
+ },
+ "pdf.tooffice.slides": {
+  "title": "Slides",
+  "short": "How the slides are built: editable, fully editable, or pictures.",
+  "long": "Editable gives text boxes and pictures you can move, with the page’s drawings underneath where needed. Fully editable also makes real tables, bullet lists and shapes. Picture with selectable text looks exactly like the page, with words you can select. Pictures only makes each slide a picture.",
+  "where": [
+   "Reusing slides in a new deck",
+   "Showing a document as it is"
+  ]
+ },
+ "pdf.tooffice.slidesize": {
+  "title": "Slide size",
+  "short": "Match the PDF pages, or use a standard slide shape.",
+  "long": "Match the PDF gives each slide the shape of its page. 16:9, 4:3 and the A4 shapes are standard slide sizes; Fit shows the whole page with space around it, Fill fills the slide and may cut the edges.",
+  "where": [
+   "A widescreen presentation",
+   "Printing handouts on A4"
+  ]
+ },
+ "pdf.tooffice.boxes": {
+  "title": "Text boxes and notes",
+  "short": "One box per paragraph or per line, speaker notes and background quality.",
+  "long": "One per paragraph is easier to edit, since text rewraps inside each box. One per line keeps each line exactly where it was. Speaker notes puts each page’s text in the notes. Background quality sets how sharp the drawings under the text are.",
+  "where": [
+   "Editing the words on a slide",
+   "Presenting from notes"
+  ]
+ },
+ "pdf.tooffice.excelformat": {
+  "title": "Format and sheets",
+  "short": "An Excel workbook or CSV files, and how tables share sheets.",
+  "long": "Excel gives a workbook with real numbers and formatting. CSV gives plain text tables any app can open, with the separator you choose, one file per table in a ZIP or all in one file. Sheets puts each table on its own sheet, the tables of a page together, or all on one sheet.",
+  "where": [
+   "Importing into accounting software",
+   "Keeping every table together"
+  ]
+ },
+ "pdf.tooffice.values": {
+  "title": "Numbers and dates",
+  "short": "Real numbers and dates, read in the style the PDF uses.",
+  "long": "Numbers and dates as values turns money, percentages and dates into numbers you can add up. Number style and date order say how they are written when the automatic choice could guess wrong, such as 1.234,56 or 03/04 as March the 4th.",
+  "where": [
+   "A statement from another country",
+   "Adding up a column"
+  ]
+ },
+ "pdf.tooffice.excelmore": {
+  "title": "More Excel options",
+  "short": "Text around the tables, formatting, frozen header, joined pages and form fields.",
+  "long": "Text outside tables goes on its own sheet. Formatting keeps fonts, colours, fills and borders. Freeze header and filter keeps the header in view with a filter on each column. Join tables across pages makes one table of a table that runs on. Form fields lists a form’s fields and answers.",
+  "where": [
+   "A bank statement over many pages",
+   "Collecting answers from a filled form"
+  ]
+ },
+ "pdf.tooffice.pages": {
+  "title": "Pages",
+  "short": "Convert every page, or choose them from the thumbnails.",
+  "long": "All pages converts the whole PDF. Choose pages shows a thumbnail of each page: tap to choose, Shift-click to choose every page in between, or type a range such as 1-3, 5.",
+  "where": [
+   "Only the table on page 12",
+   "The first chapter"
+  ]
+ },
+ "pdf.tooffice.scans": {
+  "title": "Scanned pages",
+  "short": "How many pages are pictures of paper, and how their words are read.",
+  "long": "Scanned pages have no text of their own. The panel counts them and turns on Read text in scanned pages when it finds some. Their words are read on this device, in the language and with the reading option you choose. In Word, choose text only, the picture then its words, or the words over the picture. In PowerPoint, keep the scan as the slide with words you can select, or get text boxes only. In Excel, tables in scans become cells.",
+  "where": [
+   "A scanned contract into Word",
+   "A photographed receipt into Excel",
+   "Scanned slides into PowerPoint"
+  ]
+ },
+ "pdf.tooffice.read": {
+  "title": "Read text in scanned pages",
+  "short": "Turns the words in scanned pages into real text in the file.",
+  "long": "Pages that are pictures of paper get real words you can edit and search, with their headings, lists, bold and colours. It runs on this device and nothing is uploaded. The first time, the text reader is a one-time download: you are asked once, before anything downloads, and saying Not now leaves everything as it was. Words it was unsure of are counted in the report, so check them.",
+  "where": [
+   "A scanned letter into Word",
+   "A scanned table into Excel"
+  ]
+ },
+ "pdf.tooffice.inside": {
+  "title": "Text inside pictures",
+  "short": "Also reads words inside photos and diagrams on normal pages.",
+  "long": "Normal pages can have pictures with words in them, such as a chart or a screenshot. This reads those words too. It is slower, and most PDFs do not need it.",
+  "where": [
+   "A slide deck saved as pictures",
+   "A chart with labels"
+  ]
+ },
+ "pdf.tooffice.language": {
+  "title": "Language of the text",
+  "short": "The languages the scanned pages are written in, up to 3.",
+  "long": "Reading works best when it knows the language. Pick up to 3 from the list of more than 100 languages when a page mixes them; ones already stored say on this device. Its reading data downloads once, when you convert, and stays on this device.",
+  "where": [
+   "A French invoice",
+   "An Arabic letter"
+  ]
+ },
+ "pdf.tooffice.readquality": {
+  "title": "How to read it",
+  "short": "Three options after the language: Quick, Balanced or Most accurate.",
+  "long": "Pick the language first, then one of three options. Quick is the smallest download and reads about a page a second; it suits clean printed pages. Balanced is recommended: it reads most scans and phone photos well in a few seconds a page. Most accurate takes noticeably longer (up to half a minute a page) and downloads more, so it is best on a computer, for small print and poor scans. Each option shows its size for the languages you picked, or that it is already on this device, with its speed and accuracy.",
+  "where": [
+   "A faint photocopy: Most accurate",
+   "A clean printed letter: Quick or Balanced"
+  ]
+ },
+ "pdf.tooffice.batch": {
+  "title": "Several PDFs",
+  "short": "Convert more PDFs at once with the same options, into one ZIP.",
+  "long": "Drop up to 50 PDFs here or add them. Each is converted with the options above, every page of each, and you get one ZIP with a file for each. The open PDF is included unless you switch it off; a locked PDF is left out and listed. Scanned pages in each file are read too.",
+  "where": [
+   "A month of statements into Excel",
+   "A folder of reports into Word"
+  ]
+ },
+ "pdf.tooffice.tables": {
+  "title": "Choose tables",
+  "short": "See the tables found, pick which to export, fix cells and set the header row.",
+  "long": "Each table shows its page, its size and its first rows. Untick the ones you do not need, click a cell to change it, and pick how many rows are the header. The export uses your changes.",
+  "where": [
+   "Only the totals table",
+   "Fixing a misread number"
+  ]
+ },
+ "pdf.tooffice.preview": {
+  "title": "Preview before download",
+  "short": "See each page of the made file next to the PDF page.",
+  "long": "The file is made, then read back page by page. Drag the slider to compare it with the PDF page, then download it if it looks right. The preview never downloads anything: until the text reader is on this device, scanned pages show as pictures, and their words are read when you convert.",
+  "where": [
+   "Checking a layout before sending",
+   "Choosing between Editable and Exact layout"
+  ]
+ },
+ "pdf.tooffice.report": {
+  "title": "Page by page",
+  "short": "What each page became, and which ones to check.",
+  "long": "For each page: how it was made, the tables and pictures found, and for scans how many words were read and how many were uncertain. Pages worth checking are marked; tap one to go to it. If a page could not be read it stays a picture, and if another reading option had to be used the result says so.",
+  "where": [
+   "Finding a page that did not read well",
+   "Seeing where the tables went"
+  ]
+ }
+}

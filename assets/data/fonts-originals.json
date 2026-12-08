@@ -1,0 +1,2462 @@
+{
+ "generated": "tools/typefoundry/build_all.py + build_display.py",
+ "source": "justedit",
+ "collection": "JustEdit originals",
+ "research": "docs/research/typeface-psychology.md",
+ "families": [
+  {
+   "family": "Loudline",
+   "slug": "loudline",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "attention",
+   "feel": [
+    "bold",
+    "urgent"
+   ],
+   "description": "Tall, heavy and narrow. Made to be seen from across the street.",
+   "uses": [
+    "Sale posters",
+    "Thumbnails",
+    "Event headlines"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/loudline/loudline-400.woff2",
+     "woff": "assets/fonts/originals/loudline/loudline-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/loudline/loudline-700.woff2",
+     "woff": "assets/fonts/originals/loudline/loudline-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 16684,
+     "woff": 21496
+    },
+    "700": {
+     "woff2": 17216,
+     "woff": 22172
+    }
+   }
+  },
+  {
+   "family": "Wideshout",
+   "slug": "wideshout",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "attention",
+   "feel": [
+    "bold",
+    "playful"
+   ],
+   "description": "Extra wide and loud. Best for one or two big words.",
+   "uses": [
+    "Banners",
+    "Logos",
+    "Short headlines"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/wideshout/wideshout-400.woff2",
+     "woff": "assets/fonts/originals/wideshout/wideshout-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/wideshout/wideshout-700.woff2",
+     "woff": "assets/fonts/originals/wideshout/wideshout-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 18440,
+     "woff": 23516
+    },
+    "700": {
+     "woff2": 18904,
+     "woff": 24012
+    }
+   }
+  },
+  {
+   "family": "Spotlit",
+   "slug": "spotlit",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "attention",
+   "feel": [
+    "elegant",
+    "bold"
+   ],
+   "description": "Dramatic thick-and-thin serif. Glamorous at big sizes.",
+   "uses": [
+    "Magazine covers",
+    "Beauty and fashion",
+    "Event posters"
+   ],
+   "category": "serif",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/spotlit/spotlit-400.woff2",
+     "woff": "assets/fonts/originals/spotlit/spotlit-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/spotlit/spotlit-700.woff2",
+     "woff": "assets/fonts/originals/spotlit/spotlit-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 18944,
+     "woff": 24112
+    },
+    "700": {
+     "woff2": 20016,
+     "woff": 25164
+    }
+   }
+  },
+  {
+   "family": "Headbrick",
+   "slug": "headbrick",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "attention",
+   "feel": [
+    "bold",
+    "nostalgic"
+   ],
+   "description": "Chunky slab serif. Loud, sturdy and a little retro.",
+   "uses": [
+    "Market signs",
+    "Price boards",
+    "Posters"
+   ],
+   "category": "serif",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/headbrick/headbrick-400.woff2",
+     "woff": "assets/fonts/originals/headbrick/headbrick-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/headbrick/headbrick-700.woff2",
+     "woff": "assets/fonts/originals/headbrick/headbrick-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 17508,
+     "woff": 22428
+    },
+    "700": {
+     "woff2": 17904,
+     "woff": 22824
+    }
+   }
+  },
+  {
+   "family": "Flarepoint",
+   "slug": "flarepoint",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "attention",
+   "feel": [
+    "bold",
+    "technical"
+   ],
+   "description": "Round, black and sharp-cut. Modern and punchy.",
+   "uses": [
+    "Social posts",
+    "App promos",
+    "Thumbnails"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/flarepoint/flarepoint-400.woff2",
+     "woff": "assets/fonts/originals/flarepoint/flarepoint-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/flarepoint/flarepoint-700.woff2",
+     "woff": "assets/fonts/originals/flarepoint/flarepoint-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 16756,
+     "woff": 21572
+    },
+    "700": {
+     "woff2": 17232,
+     "woff": 22060
+    }
+   }
+  },
+  {
+   "family": "Anchorline",
+   "slug": "anchorline",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "trust",
+   "feel": [
+    "trust",
+    "calm"
+   ],
+   "description": "Clear, open and steady. Easy to read in long lines.",
+   "uses": [
+    "Menus",
+    "Leaflets",
+    "Captions and body text"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/anchorline/anchorline-400.woff2",
+     "woff": "assets/fonts/originals/anchorline/anchorline-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/anchorline/anchorline-700.woff2",
+     "woff": "assets/fonts/originals/anchorline/anchorline-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 16716,
+     "woff": 21288
+    },
+    "700": {
+     "woff2": 17216,
+     "woff": 21928
+    }
+   }
+  },
+  {
+   "family": "Northwall",
+   "slug": "northwall",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "trust",
+   "feel": [
+    "trust",
+    "nostalgic"
+   ],
+   "description": "Solid, dependable serif. Feels established.",
+   "uses": [
+    "Certificates",
+    "Notices",
+    "Reports"
+   ],
+   "category": "serif",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/northwall/northwall-400.woff2",
+     "woff": "assets/fonts/originals/northwall/northwall-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/northwall/northwall-700.woff2",
+     "woff": "assets/fonts/originals/northwall/northwall-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 18676,
+     "woff": 23836
+    },
+    "700": {
+     "woff2": 19376,
+     "woff": 24688
+    }
+   }
+  },
+  {
+   "family": "Plainfield",
+   "slug": "plainfield",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "trust",
+   "feel": [
+    "calm",
+    "trust"
+   ],
+   "description": "Calm and wide. Good for prices and menus.",
+   "uses": [
+    "Price lists",
+    "Menus",
+    "Business cards"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/plainfield/plainfield-400.woff2",
+     "woff": "assets/fonts/originals/plainfield/plainfield-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/plainfield/plainfield-700.woff2",
+     "woff": "assets/fonts/originals/plainfield/plainfield-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 16628,
+     "woff": 21268
+    },
+    "700": {
+     "woff2": 16960,
+     "woff": 21756
+    }
+   }
+  },
+  {
+   "family": "Clearwell",
+   "slug": "clearwell",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "trust",
+   "feel": [
+    "friendly",
+    "trust"
+   ],
+   "description": "Soft-edged and very legible. Friendly without being silly.",
+   "uses": [
+    "Health and care",
+    "School notices",
+    "Signs"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/clearwell/clearwell-400.woff2",
+     "woff": "assets/fonts/originals/clearwell/clearwell-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/clearwell/clearwell-700.woff2",
+     "woff": "assets/fonts/originals/clearwell/clearwell-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 19072,
+     "woff": 23852
+    },
+    "700": {
+     "woff2": 19364,
+     "woff": 24344
+    }
+   }
+  },
+  {
+   "family": "Hearthbook",
+   "slug": "hearthbook",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "trust",
+   "feel": [
+    "elegant",
+    "trust"
+   ],
+   "description": "Classic bookish serif. Warm, literate and credible.",
+   "uses": [
+    "Invitations",
+    "Quotes",
+    "Long reads"
+   ],
+   "category": "serif",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/hearthbook/hearthbook-400.woff2",
+     "woff": "assets/fonts/originals/hearthbook/hearthbook-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/hearthbook/hearthbook-700.woff2",
+     "woff": "assets/fonts/originals/hearthbook/hearthbook-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 19704,
+     "woff": 25108
+    },
+    "700": {
+     "woff2": 20248,
+     "woff": 25728
+    }
+   }
+  },
+  {
+   "family": "Sunbun",
+   "slug": "sunbun",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "positive",
+   "feel": [
+    "friendly",
+    "playful"
+   ],
+   "description": "Round and sunny. Cheerful without shouting.",
+   "uses": [
+    "Kids and family",
+    "Cafes",
+    "Birthday cards"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/sunbun/sunbun-400.woff2",
+     "woff": "assets/fonts/originals/sunbun/sunbun-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/sunbun/sunbun-700.woff2",
+     "woff": "assets/fonts/originals/sunbun/sunbun-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 18620,
+     "woff": 23512
+    },
+    "700": {
+     "woff2": 19084,
+     "woff": 24132
+    }
+   }
+  },
+  {
+   "family": "Doodlebee",
+   "slug": "doodlebee",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "positive",
+   "feel": [
+    "playful",
+    "friendly"
+   ],
+   "description": "Hand-drawn and bouncy. Like a note from a friend.",
+   "uses": [
+    "Greeting cards",
+    "Stickers",
+    "Casual posts"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/doodlebee/doodlebee-400.woff2",
+     "woff": "assets/fonts/originals/doodlebee/doodlebee-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/doodlebee/doodlebee-700.woff2",
+     "woff": "assets/fonts/originals/doodlebee/doodlebee-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 27776,
+     "woff": 33564
+    },
+    "700": {
+     "woff2": 27916,
+     "woff": 33712
+    }
+   }
+  },
+  {
+   "family": "Butterleaf",
+   "slug": "butterleaf",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "positive",
+   "feel": [
+    "friendly",
+    "nostalgic"
+   ],
+   "description": "Soft, warm serif with round ends. Cosy and inviting.",
+   "uses": [
+    "Bakeries",
+    "Recipes",
+    "Wedding stationery"
+   ],
+   "category": "serif",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/butterleaf/butterleaf-400.woff2",
+     "woff": "assets/fonts/originals/butterleaf/butterleaf-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/butterleaf/butterleaf-700.woff2",
+     "woff": "assets/fonts/originals/butterleaf/butterleaf-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 24864,
+     "woff": 30924
+    },
+    "700": {
+     "woff2": 25604,
+     "woff": 31700
+    }
+   }
+  },
+  {
+   "family": "Puffpop",
+   "slug": "puffpop",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "positive",
+   "feel": [
+    "playful",
+    "bold"
+   ],
+   "description": "Puffy and fun. Big, round and happy.",
+   "uses": [
+    "Party invites",
+    "Toy and sweet shops",
+    "Stickers"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/puffpop/puffpop-400.woff2",
+     "woff": "assets/fonts/originals/puffpop/puffpop-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/puffpop/puffpop-700.woff2",
+     "woff": "assets/fonts/originals/puffpop/puffpop-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 19396,
+     "woff": 24472
+    },
+    "700": {
+     "woff2": 20344,
+     "woff": 25416
+    }
+   }
+  },
+  {
+   "family": "Breezeway",
+   "slug": "breezeway",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "positive",
+   "feel": [
+    "calm",
+    "friendly"
+   ],
+   "description": "Light and breezy, leaning forward. Relaxed and upbeat.",
+   "uses": [
+    "Travel",
+    "Wellness",
+    "Summer posts"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/breezeway/breezeway-400.woff2",
+     "woff": "assets/fonts/originals/breezeway/breezeway-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/breezeway/breezeway-700.woff2",
+     "woff": "assets/fonts/originals/breezeway/breezeway-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 17456,
+     "woff": 22392
+    },
+    "700": {
+     "woff2": 18132,
+     "woff": 23160
+    }
+   }
+  },
+  {
+   "family": "Shardcut",
+   "slug": "shardcut",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "tension",
+   "feel": [
+    "tense",
+    "bold"
+   ],
+   "description": "Sharp and angular. Aggressive energy for games and sport.",
+   "uses": [
+    "Gaming",
+    "Sport",
+    "Rock posters"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/shardcut/shardcut-400.woff2",
+     "woff": "assets/fonts/originals/shardcut/shardcut-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/shardcut/shardcut-700.woff2",
+     "woff": "assets/fonts/originals/shardcut/shardcut-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 18476,
+     "woff": 23748
+    },
+    "700": {
+     "woff2": 18344,
+     "woff": 23616
+    }
+   }
+  },
+  {
+   "family": "Frostgrid",
+   "slug": "frostgrid",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "tension",
+   "feel": [
+    "technical",
+    "tense"
+   ],
+   "description": "Square and cool. Machine-like and precise.",
+   "uses": [
+    "Tech launches",
+    "Sci-fi",
+    "Data and labels"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/frostgrid/frostgrid-400.woff2",
+     "woff": "assets/fonts/originals/frostgrid/frostgrid-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/frostgrid/frostgrid-700.woff2",
+     "woff": "assets/fonts/originals/frostgrid/frostgrid-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 18460,
+     "woff": 23196
+    },
+    "700": {
+     "woff2": 19204,
+     "woff": 24112
+    }
+   }
+  },
+  {
+   "family": "Quakeline",
+   "slug": "quakeline",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "tension",
+   "feel": [
+    "tense",
+    "urgent"
+   ],
+   "description": "Shaky and uneasy. For horror, warnings and suspense.",
+   "uses": [
+    "Horror and Halloween",
+    "Warnings",
+    "Suspense titles"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/quakeline/quakeline-400.woff2",
+     "woff": "assets/fonts/originals/quakeline/quakeline-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/quakeline/quakeline-700.woff2",
+     "woff": "assets/fonts/originals/quakeline/quakeline-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 26892,
+     "woff": 32592
+    },
+    "700": {
+     "woff2": 27236,
+     "woff": 33060
+    }
+   }
+  },
+  {
+   "family": "Spikemark",
+   "slug": "spikemark",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "tension",
+   "feel": [
+    "tense",
+    "elegant"
+   ],
+   "description": "Spiky, high-contrast serif. Dark, dramatic, a bit dangerous.",
+   "uses": [
+    "Thrillers",
+    "Metal and goth",
+    "Luxury with an edge"
+   ],
+   "category": "serif",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/spikemark/spikemark-400.woff2",
+     "woff": "assets/fonts/originals/spikemark/spikemark-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/spikemark/spikemark-700.woff2",
+     "woff": "assets/fonts/originals/spikemark/spikemark-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 19212,
+     "woff": 24376
+    },
+    "700": {
+     "woff2": 19220,
+     "woff": 24504
+    }
+   }
+  },
+  {
+   "family": "Wrongway",
+   "slug": "wrongway",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "tension",
+   "feel": [
+    "tense",
+    "nostalgic"
+   ],
+   "description": "Upside-down contrast. Odd, edgy and attention-grabbing.",
+   "uses": [
+    "Western and circus",
+    "Protest posters",
+    "Music flyers"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/wrongway/wrongway-400.woff2",
+     "woff": "assets/fonts/originals/wrongway/wrongway-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/wrongway/wrongway-700.woff2",
+     "woff": "assets/fonts/originals/wrongway/wrongway-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 17872,
+     "woff": 22564
+    },
+    "700": {
+     "woff2": 17748,
+     "woff": 22448
+    }
+   }
+  },
+  {
+   "family": "Polestack",
+   "slug": "polestack",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Ultra-condensed heavy grotesk",
+   "feel": [
+    "bold",
+    "urgent"
+   ],
+   "tags": [
+    "condensed",
+    "grotesk",
+    "poster",
+    "headline"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Ultra-condensed and heavy. Fits a huge word into a narrow column.",
+   "sample": "NIGHT MARKET",
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular",
+    "700": "Bold"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/polestack/polestack-400.woff2",
+     "woff": "assets/fonts/originals/polestack/polestack-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/polestack/polestack-700.woff2",
+     "woff": "assets/fonts/originals/polestack/polestack-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 17344,
+     "woff": 22040
+    },
+    "700": {
+     "woff2": 17712,
+     "woff": 22496
+    }
+   }
+  },
+  {
+   "family": "Gildmore",
+   "slug": "gildmore",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Fat-face ball-terminal serif",
+   "feel": [
+    "elegant",
+    "bold"
+   ],
+   "tags": [
+    "fat face",
+    "didone",
+    "ball terminals",
+    "fashion",
+    "italic"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Fat face with ball ends. Opulent headlines with a true italic.",
+   "sample": "The Velvet Hour",
+   "category": "serif",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": true,
+   "styles": {
+    "400": "Regular",
+    "400i": "Italic",
+    "700": "Bold",
+    "700i": "Bold Italic"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/gildmore/gildmore-400.woff2",
+     "woff": "assets/fonts/originals/gildmore/gildmore-400.woff"
+    },
+    "400i": {
+     "woff2": "assets/fonts/originals/gildmore/gildmore-400i.woff2",
+     "woff": "assets/fonts/originals/gildmore/gildmore-400i.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/gildmore/gildmore-700.woff2",
+     "woff": "assets/fonts/originals/gildmore/gildmore-700.woff"
+    },
+    "700i": {
+     "woff2": "assets/fonts/originals/gildmore/gildmore-700i.woff2",
+     "woff": "assets/fonts/originals/gildmore/gildmore-700i.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 19772,
+     "woff": 25212
+    },
+    "400i": {
+     "woff2": 20764,
+     "woff": 26312
+    },
+    "700": {
+     "woff2": 20204,
+     "woff": 25612
+    },
+    "700i": {
+     "woff2": 20948,
+     "woff": 26688
+    }
+   }
+  },
+  {
+   "family": "Razorquill",
+   "slug": "razorquill",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Sharp wedge serif",
+   "feel": [
+    "tense",
+    "elegant"
+   ],
+   "tags": [
+    "wedge serif",
+    "sharp",
+    "italic",
+    "editorial"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Knife-sharp wedge serifs and pointed apexes, with a fast italic.",
+   "sample": "Sharp Edges",
+   "category": "serif",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": true,
+   "styles": {
+    "400": "Regular",
+    "400i": "Italic",
+    "700": "Bold",
+    "700i": "Bold Italic"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/razorquill/razorquill-400.woff2",
+     "woff": "assets/fonts/originals/razorquill/razorquill-400.woff"
+    },
+    "400i": {
+     "woff2": "assets/fonts/originals/razorquill/razorquill-400i.woff2",
+     "woff": "assets/fonts/originals/razorquill/razorquill-400i.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/razorquill/razorquill-700.woff2",
+     "woff": "assets/fonts/originals/razorquill/razorquill-700.woff"
+    },
+    "700i": {
+     "woff2": "assets/fonts/originals/razorquill/razorquill-700i.woff2",
+     "woff": "assets/fonts/originals/razorquill/razorquill-700i.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 18888,
+     "woff": 24244
+    },
+    "400i": {
+     "woff2": 19732,
+     "woff": 25232
+    },
+    "700": {
+     "woff2": 19836,
+     "woff": 25144
+    },
+    "700i": {
+     "woff2": 20180,
+     "woff": 25728
+    }
+   }
+  },
+  {
+   "family": "Blimpwell",
+   "slug": "blimpwell",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Inflated balloon display",
+   "feel": [
+    "playful",
+    "friendly"
+   ],
+   "tags": [
+    "bubble",
+    "inflated",
+    "balloon",
+    "puffy",
+    "chrome"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Blown-up balloon letters. Perfect under chrome and gradient effects.",
+   "sample": "Bubble Tea!",
+   "category": "display",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular",
+    "700": "Bold"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/blimpwell/blimpwell-400.woff2",
+     "woff": "assets/fonts/originals/blimpwell/blimpwell-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/blimpwell/blimpwell-700.woff2",
+     "woff": "assets/fonts/originals/blimpwell/blimpwell-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 28584,
+     "woff": 34480
+    },
+    "700": {
+     "woff2": 28424,
+     "woff": 34280
+    }
+   }
+  },
+  {
+   "family": "Cratemark",
+   "slug": "cratemark",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Stencil",
+   "feel": [
+    "bold",
+    "technical"
+   ],
+   "tags": [
+    "stencil",
+    "military",
+    "industrial",
+    "crate"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Heavy stencil with clean bridges. Crates, signage and expedition posters.",
+   "sample": "FIELD DEPOT 07",
+   "category": "display",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular",
+    "700": "Bold"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/cratemark/cratemark-400.woff2",
+     "woff": "assets/fonts/originals/cratemark/cratemark-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/cratemark/cratemark-700.woff2",
+     "woff": "assets/fonts/originals/cratemark/cratemark-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 18704,
+     "woff": 23680
+    },
+    "700": {
+     "woff2": 19080,
+     "woff": 24308
+    }
+   }
+  },
+  {
+   "family": "Deepset",
+   "slug": "deepset",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "3D block display",
+   "feel": [
+    "bold",
+    "playful"
+   ],
+   "tags": [
+    "3d",
+    "extruded",
+    "shadow",
+    "retro"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Letters with a built-in 3D block. One colour, real depth.",
+   "sample": "BLOCK PARTY",
+   "category": "display",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular",
+    "700": "Bold"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/deepset/deepset-400.woff2",
+     "woff": "assets/fonts/originals/deepset/deepset-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/deepset/deepset-700.woff2",
+     "woff": "assets/fonts/originals/deepset/deepset-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 31884,
+     "woff": 39696
+    },
+    "700": {
+     "woff2": 43448,
+     "woff": 53240
+    }
+   }
+  },
+  {
+   "family": "Glintwire",
+   "slug": "glintwire",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Inline display",
+   "feel": [
+    "elegant",
+    "nostalgic"
+   ],
+   "tags": [
+    "inline",
+    "engraved",
+    "art deco",
+    "chrome"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Heavy letters with a fine engraved inline. Deco signs and chrome titles.",
+   "sample": "Starlight Revue",
+   "category": "display",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular",
+    "700": "Bold"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/glintwire/glintwire-400.woff2",
+     "woff": "assets/fonts/originals/glintwire/glintwire-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/glintwire/glintwire-700.woff2",
+     "woff": "assets/fonts/originals/glintwire/glintwire-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 39792,
+     "woff": 48276
+    },
+    "700": {
+     "woff2": 39460,
+     "woff": 48048
+    }
+   }
+  },
+  {
+   "family": "Slabhouse",
+   "slug": "slabhouse",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Wide brutalist caps",
+   "feel": [
+    "bold",
+    "technical"
+   ],
+   "tags": [
+    "wide",
+    "brutalist",
+    "techno",
+    "square"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Extra-wide, square and blunt. Brutalist and techno headlines.",
+   "sample": "CONCRETE",
+   "category": "display",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular",
+    "700": "Bold"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/slabhouse/slabhouse-400.woff2",
+     "woff": "assets/fonts/originals/slabhouse/slabhouse-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/slabhouse/slabhouse-700.woff2",
+     "woff": "assets/fonts/originals/slabhouse/slabhouse-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 20912,
+     "woff": 26040
+    },
+    "700": {
+     "woff2": 20184,
+     "woff": 25196
+    }
+   }
+  },
+  {
+   "family": "Nibgrave",
+   "slug": "nibgrave",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Blackletter-inspired display",
+   "feel": [
+    "nostalgic",
+    "tense"
+   ],
+   "tags": [
+    "blackletter",
+    "gothic",
+    "broad nib",
+    "beer"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Broken, broad-nib gothic forms that still read like a modern sans.",
+   "sample": "Old Town Brewery",
+   "category": "display",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular",
+    "700": "Bold"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/nibgrave/nibgrave-400.woff2",
+     "woff": "assets/fonts/originals/nibgrave/nibgrave-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/nibgrave/nibgrave-700.woff2",
+     "woff": "assets/fonts/originals/nibgrave/nibgrave-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 27348,
+     "woff": 34116
+    },
+    "700": {
+     "woff2": 27292,
+     "woff": 34144
+    }
+   }
+  },
+  {
+   "family": "Syrupdrop",
+   "slug": "syrupdrop",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Psychedelic melt and drip",
+   "feel": [
+    "playful",
+    "tense"
+   ],
+   "tags": [
+    "drip",
+    "melt",
+    "psychedelic",
+    "halloween",
+    "slime"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Heavy, swaying letters with drips running off bars and baseline.",
+   "sample": "Acid Summer",
+   "category": "display",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/syrupdrop/syrupdrop-400.woff2",
+     "woff": "assets/fonts/originals/syrupdrop/syrupdrop-400.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 46964,
+     "woff": 56160
+    }
+   }
+  },
+  {
+   "family": "Gatecode",
+   "slug": "gatecode",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Soft-corner monospace",
+   "feel": [
+    "technical",
+    "calm"
+   ],
+   "tags": [
+    "mono",
+    "monospace",
+    "labels",
+    "techno"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Monospaced with softened corners. Labels, tickets and tech captions.",
+   "sample": "GATE 12 / BOARDING 06:45",
+   "category": "mono",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular",
+    "700": "Bold"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/gatecode/gatecode-400.woff2",
+     "woff": "assets/fonts/originals/gatecode/gatecode-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/gatecode/gatecode-700.woff2",
+     "woff": "assets/fonts/originals/gatecode/gatecode-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 21304,
+     "woff": 25348
+    },
+    "700": {
+     "woff2": 20852,
+     "woff": 25284
+    }
+   }
+  },
+  {
+   "family": "Jollyhop",
+   "slug": "jollyhop",
+   "source": "justedit",
+   "version": "1.000",
+   "intent": "display",
+   "collection": "display",
+   "genre": "Bubbly hand-brushed display",
+   "feel": [
+    "playful",
+    "friendly"
+   ],
+   "tags": [
+    "hand-drawn",
+    "brush",
+    "bubbly",
+    "quirky"
+   ],
+   "categories": [
+    "Display",
+    "Poster"
+   ],
+   "description": "Fat brush lettering that presses, swells and lifts. Lively and cheerful.",
+   "sample": "Lemonade Stand",
+   "category": "handwriting",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "styles": {
+    "400": "Regular"
+   },
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/jollyhop/jollyhop-400.woff2",
+     "woff": "assets/fonts/originals/jollyhop/jollyhop-400.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 62052,
+     "woff": 72484
+    }
+   }
+  },
+  {
+   "family": "Orbitline",
+   "slug": "orbitline",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Geometric sans, hairline to black",
+   "ref": [
+    9,
+    10
+   ],
+   "feel": [
+    "calm",
+    "elegant",
+    "bold"
+   ],
+   "tags": [
+    "geometric",
+    "circle",
+    "hairline",
+    "black",
+    "italic",
+    "brand",
+    "modern"
+   ],
+   "categories": [
+    "sans",
+    "geometric",
+    "display"
+   ],
+   "description": "Pure circles and straight lines, from hairline to black, with italics.",
+   "sample": "Light travels in circles",
+   "uses": [
+    "Brand wordmarks",
+    "Fashion and beauty",
+    "Big quiet headlines"
+   ],
+   "category": "sans",
+   "weights": [
+    100,
+    300,
+    400,
+    700,
+    900
+   ],
+   "italic": true,
+   "styles": [
+    {
+     "key": "100",
+     "style": "Thin",
+     "weight": 100,
+     "italic": false
+    },
+    {
+     "key": "300",
+     "style": "Light",
+     "weight": 300,
+     "italic": false
+    },
+    {
+     "key": "400",
+     "style": "Regular",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "key": "400i",
+     "style": "Italic",
+     "weight": 400,
+     "italic": true
+    },
+    {
+     "key": "700",
+     "style": "Bold",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "key": "900",
+     "style": "Black",
+     "weight": 900,
+     "italic": false
+    },
+    {
+     "key": "900i",
+     "style": "Black Italic",
+     "weight": 900,
+     "italic": true
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "100": {
+     "woff2": "assets/fonts/originals/orbitline/orbitline-100.woff2",
+     "woff": "assets/fonts/originals/orbitline/orbitline-100.woff"
+    },
+    "300": {
+     "woff2": "assets/fonts/originals/orbitline/orbitline-300.woff2",
+     "woff": "assets/fonts/originals/orbitline/orbitline-300.woff"
+    },
+    "400": {
+     "woff2": "assets/fonts/originals/orbitline/orbitline-400.woff2",
+     "woff": "assets/fonts/originals/orbitline/orbitline-400.woff"
+    },
+    "400i": {
+     "woff2": "assets/fonts/originals/orbitline/orbitline-400i.woff2",
+     "woff": "assets/fonts/originals/orbitline/orbitline-400i.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/orbitline/orbitline-700.woff2",
+     "woff": "assets/fonts/originals/orbitline/orbitline-700.woff"
+    },
+    "900": {
+     "woff2": "assets/fonts/originals/orbitline/orbitline-900.woff2",
+     "woff": "assets/fonts/originals/orbitline/orbitline-900.woff"
+    },
+    "900i": {
+     "woff2": "assets/fonts/originals/orbitline/orbitline-900i.woff2",
+     "woff": "assets/fonts/originals/orbitline/orbitline-900i.woff"
+    }
+   },
+   "bytes": {
+    "100": {
+     "woff2": 13732,
+     "woff": 18136
+    },
+    "300": {
+     "woff2": 13536,
+     "woff": 17860
+    },
+    "400": {
+     "woff2": 13580,
+     "woff": 17964
+    },
+    "400i": {
+     "woff2": 14048,
+     "woff": 18600
+    },
+    "700": {
+     "woff2": 13492,
+     "woff": 17816
+    },
+    "900": {
+     "woff2": 13472,
+     "woff": 17776
+    },
+    "900i": {
+     "woff2": 14048,
+     "woff": 18648
+    }
+   }
+  },
+  {
+   "family": "Kantgrid",
+   "slug": "kantgrid",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Tight Swiss grotesk",
+   "ref": [
+    9
+   ],
+   "feel": [
+    "trust",
+    "technical",
+    "bold"
+   ],
+   "tags": [
+    "grotesk",
+    "swiss",
+    "neo-grotesk",
+    "tight",
+    "corporate",
+    "industrial"
+   ],
+   "categories": [
+    "sans",
+    "grotesk"
+   ],
+   "description": "Tight, squared Swiss grotesk. Crisp headlines for business and editorial.",
+   "sample": "Form follows function",
+   "uses": [
+    "Corporate headlines",
+    "Reports and decks",
+    "Signage"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700,
+    900
+   ],
+   "italic": false,
+   "styles": [
+    {
+     "key": "400",
+     "style": "Regular",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "key": "700",
+     "style": "Bold",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "key": "900",
+     "style": "Black",
+     "weight": 900,
+     "italic": false
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/kantgrid/kantgrid-400.woff2",
+     "woff": "assets/fonts/originals/kantgrid/kantgrid-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/kantgrid/kantgrid-700.woff2",
+     "woff": "assets/fonts/originals/kantgrid/kantgrid-700.woff"
+    },
+    "900": {
+     "woff2": "assets/fonts/originals/kantgrid/kantgrid-900.woff2",
+     "woff": "assets/fonts/originals/kantgrid/kantgrid-900.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 14016,
+     "woff": 18456
+    },
+    "700": {
+     "woff2": 14328,
+     "woff": 18796
+    },
+    "900": {
+     "woff2": 14352,
+     "woff": 18720
+    }
+   }
+  },
+  {
+   "family": "Pudgewell",
+   "slug": "pudgewell",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Friendly rounded bold sans",
+   "ref": [
+    11
+   ],
+   "feel": [
+    "friendly",
+    "playful",
+    "bold"
+   ],
+   "tags": [
+    "rounded",
+    "soft",
+    "friendly",
+    "bold",
+    "kids",
+    "food",
+    "sticker"
+   ],
+   "categories": [
+    "sans",
+    "rounded",
+    "display"
+   ],
+   "description": "Soft-cornered, chunky and warm. Made for stickers, snacks and kids.",
+   "sample": "Hello, sunshine!",
+   "uses": [
+    "Stickers and packaging",
+    "Kids and food",
+    "Social posts"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700,
+    900
+   ],
+   "italic": false,
+   "styles": [
+    {
+     "key": "400",
+     "style": "Regular",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "key": "700",
+     "style": "Bold",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "key": "900",
+     "style": "Black",
+     "weight": 900,
+     "italic": false
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/pudgewell/pudgewell-400.woff2",
+     "woff": "assets/fonts/originals/pudgewell/pudgewell-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/pudgewell/pudgewell-700.woff2",
+     "woff": "assets/fonts/originals/pudgewell/pudgewell-700.woff"
+    },
+    "900": {
+     "woff2": "assets/fonts/originals/pudgewell/pudgewell-900.woff2",
+     "woff": "assets/fonts/originals/pudgewell/pudgewell-900.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 19084,
+     "woff": 24232
+    },
+    "700": {
+     "woff2": 18968,
+     "woff": 24140
+    },
+    "900": {
+     "woff2": 19760,
+     "woff": 25032
+    }
+   }
+  },
+  {
+   "family": "Stiltline",
+   "slug": "stiltline",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Ultra-tall condensed sans",
+   "ref": [
+    9
+   ],
+   "feel": [
+    "elegant",
+    "technical",
+    "calm"
+   ],
+   "tags": [
+    "condensed",
+    "compressed",
+    "tall",
+    "narrow",
+    "poster",
+    "fashion"
+   ],
+   "categories": [
+    "sans",
+    "condensed",
+    "display"
+   ],
+   "description": "Very tall and narrow, stadium-shaped bowls. Fills a column with one word.",
+   "sample": "TALL ORDERS",
+   "uses": [
+    "Fashion and music posters",
+    "Tall narrow layouts",
+    "Magazine headlines"
+   ],
+   "category": "sans",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": [
+    {
+     "key": "400",
+     "style": "Regular",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "key": "700",
+     "style": "Bold",
+     "weight": 700,
+     "italic": false
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/stiltline/stiltline-400.woff2",
+     "woff": "assets/fonts/originals/stiltline/stiltline-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/stiltline/stiltline-700.woff2",
+     "woff": "assets/fonts/originals/stiltline/stiltline-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 15276,
+     "woff": 19856
+    },
+    "700": {
+     "woff2": 14964,
+     "woff": 19384
+    }
+   }
+  },
+  {
+   "family": "Buttonhead",
+   "slug": "buttonhead",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Chunky black with dot counters",
+   "ref": [
+    10
+   ],
+   "feel": [
+    "bold",
+    "playful",
+    "friendly"
+   ],
+   "tags": [
+    "black",
+    "chunky",
+    "dot counters",
+    "poster",
+    "cartoon",
+    "retro"
+   ],
+   "categories": [
+    "display",
+    "sans",
+    "black"
+   ],
+   "description": "Wide and ultra-black, with counters shrunk to little ovals.",
+   "sample": "BIG BOLD BAKERY",
+   "uses": [
+    "Bold posters",
+    "Packaging",
+    "Logos and badges"
+   ],
+   "category": "display",
+   "weights": [
+    700,
+    900
+   ],
+   "italic": false,
+   "styles": [
+    {
+     "key": "700",
+     "style": "Bold",
+     "weight": 700,
+     "italic": false
+    },
+    {
+     "key": "900",
+     "style": "Black",
+     "weight": 900,
+     "italic": false
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "700": {
+     "woff2": "assets/fonts/originals/buttonhead/buttonhead-700.woff2",
+     "woff": "assets/fonts/originals/buttonhead/buttonhead-700.woff"
+    },
+    "900": {
+     "woff2": "assets/fonts/originals/buttonhead/buttonhead-900.woff2",
+     "woff": "assets/fonts/originals/buttonhead/buttonhead-900.woff"
+    }
+   },
+   "bytes": {
+    "700": {
+     "woff2": 14184,
+     "woff": 18712
+    },
+    "900": {
+     "woff2": 14456,
+     "woff": 18848
+    }
+   }
+  },
+  {
+   "family": "Kerfline",
+   "slug": "kerfline",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Retro wide display with notched joins",
+   "ref": [
+    9
+   ],
+   "feel": [
+    "nostalgic",
+    "bold",
+    "urgent"
+   ],
+   "tags": [
+    "retro",
+    "ink traps",
+    "notched",
+    "wide",
+    "heavy",
+    "70s",
+    "poster"
+   ],
+   "categories": [
+    "display",
+    "sans",
+    "retro"
+   ],
+   "description": "Heavy, squarish and wide, with narrow notches cut into its joins.",
+   "sample": "SUPER RETRO",
+   "uses": [
+    "Retro posters",
+    "Merch and apparel",
+    "Event titles"
+   ],
+   "category": "display",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": [
+    {
+     "key": "400",
+     "style": "Regular",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "key": "700",
+     "style": "Bold",
+     "weight": 700,
+     "italic": false
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/kerfline/kerfline-400.woff2",
+     "woff": "assets/fonts/originals/kerfline/kerfline-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/kerfline/kerfline-700.woff2",
+     "woff": "assets/fonts/originals/kerfline/kerfline-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 15460,
+     "woff": 20156
+    },
+    "700": {
+     "woff2": 15620,
+     "woff": 20408
+    }
+   }
+  },
+  {
+   "family": "Billbox",
+   "slug": "billbox",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Boxy semi-condensed poster caps",
+   "ref": [
+    9
+   ],
+   "feel": [
+    "bold",
+    "urgent",
+    "technical"
+   ],
+   "tags": [
+    "boxy",
+    "square",
+    "poster",
+    "condensed",
+    "blocky",
+    "sport",
+    "caps"
+   ],
+   "categories": [
+    "display",
+    "sans",
+    "condensed"
+   ],
+   "description": "Square-cut, heavy and semi-condensed. Shouts from a billboard.",
+   "sample": "BIG STAGE NIGHT",
+   "uses": [
+    "Sport and events",
+    "Sale posters",
+    "Streetwear"
+   ],
+   "category": "display",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": [
+    {
+     "key": "400",
+     "style": "Regular",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "key": "700",
+     "style": "Bold",
+     "weight": 700,
+     "italic": false
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/billbox/billbox-400.woff2",
+     "woff": "assets/fonts/originals/billbox/billbox-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/billbox/billbox-700.woff2",
+     "woff": "assets/fonts/originals/billbox/billbox-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 16580,
+     "woff": 21652
+    },
+    "700": {
+     "woff2": 16304,
+     "woff": 21392
+    }
+   }
+  },
+  {
+   "family": "Hewnblock",
+   "slug": "hewnblock",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Woodcut notched block display",
+   "ref": [
+    11
+   ],
+   "feel": [
+    "nostalgic",
+    "tense",
+    "bold"
+   ],
+   "tags": [
+    "woodcut",
+    "wood type",
+    "rough",
+    "blocky",
+    "western",
+    "print",
+    "grunge"
+   ],
+   "categories": [
+    "display",
+    "textured"
+   ],
+   "description": "Wide blocky letters with chipped, hand-cut edges like wood type.",
+   "sample": "GOOD EVENING",
+   "uses": [
+    "Film and gig posters",
+    "Craft beer and food",
+    "Western and folk"
+   ],
+   "category": "display",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": [
+    {
+     "key": "400",
+     "style": "Regular",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "key": "700",
+     "style": "Bold",
+     "weight": 700,
+     "italic": false
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/hewnblock/hewnblock-400.woff2",
+     "woff": "assets/fonts/originals/hewnblock/hewnblock-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/hewnblock/hewnblock-700.woff2",
+     "woff": "assets/fonts/originals/hewnblock/hewnblock-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 19776,
+     "woff": 25092
+    },
+    "700": {
+     "woff2": 19520,
+     "woff": 24900
+    }
+   }
+  },
+  {
+   "family": "Tessbit Mono",
+   "slug": "tessbit-mono",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Pixel monospace",
+   "ref": [
+    10
+   ],
+   "feel": [
+    "technical",
+    "playful",
+    "nostalgic"
+   ],
+   "tags": [
+    "pixel",
+    "bitmap",
+    "mono",
+    "monospace",
+    "retro",
+    "gaming",
+    "8-bit"
+   ],
+   "categories": [
+    "mono",
+    "display",
+    "pixel"
+   ],
+   "description": "Crisp pixel monospace on a 5 by 7 grid. Games, tech and retro.",
+   "sample": "PLAYER 1 READY",
+   "uses": [
+    "Gaming and esports",
+    "Tech launches",
+    "Retro labels"
+   ],
+   "category": "mono",
+   "weights": [
+    400,
+    700
+   ],
+   "italic": false,
+   "styles": [
+    {
+     "key": "400",
+     "style": "Regular",
+     "weight": 400,
+     "italic": false
+    },
+    {
+     "key": "700",
+     "style": "Bold",
+     "weight": 700,
+     "italic": false
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/tessbit-mono/tessbit-mono-400.woff2",
+     "woff": "assets/fonts/originals/tessbit-mono/tessbit-mono-400.woff"
+    },
+    "700": {
+     "woff2": "assets/fonts/originals/tessbit-mono/tessbit-mono-700.woff2",
+     "woff": "assets/fonts/originals/tessbit-mono/tessbit-mono-700.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 6008,
+     "woff": 9036
+    },
+    "700": {
+     "woff2": 5896,
+     "woff": 8748
+    }
+   }
+  },
+  {
+   "family": "Tessbit Dot",
+   "slug": "tessbit-dot",
+   "source": "justedit",
+   "version": "1.000",
+   "set": "display-2",
+   "intent": "poster",
+   "collection": "JustEdit originals",
+   "genre": "Dot-matrix display",
+   "ref": [
+    10
+   ],
+   "feel": [
+    "technical",
+    "nostalgic",
+    "calm"
+   ],
+   "tags": [
+    "dot matrix",
+    "led",
+    "pixel",
+    "mono",
+    "departure board",
+    "signage"
+   ],
+   "categories": [
+    "mono",
+    "display",
+    "pixel"
+   ],
+   "description": "Round LED dots on the Tessbit grid. Departure boards and signs.",
+   "sample": "NOW BOARDING",
+   "uses": [
+    "Transit and event signs",
+    "Tickets",
+    "Tech captions"
+   ],
+   "category": "mono",
+   "weights": [
+    400
+   ],
+   "italic": false,
+   "styles": [
+    {
+     "key": "400",
+     "style": "Regular",
+     "weight": 400,
+     "italic": false
+    }
+   ],
+   "license": "JustEdit-Proprietary (pending owner decision)",
+   "files": {
+    "400": {
+     "woff2": "assets/fonts/originals/tessbit-dot/tessbit-dot-400.woff2",
+     "woff": "assets/fonts/originals/tessbit-dot/tessbit-dot-400.woff"
+    }
+   },
+   "bytes": {
+    "400": {
+     "woff2": 6472,
+     "woff": 12836
+    }
+   }
+  }
+ ]
+}

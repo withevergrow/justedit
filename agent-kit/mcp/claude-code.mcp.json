@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "justedit": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@withevergrow/justedit", "mcp"]
+    },
+    "justedit-checkout": {
+      "type": "stdio",
+      "command": "node",
+      "args": ["/absolute/path/to/justedit/tools/le-cli/bin/justedit.js", "mcp"]
+    }
+  }
+}

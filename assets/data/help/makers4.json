@@ -1,0 +1,86 @@
+{
+  "maker-albumcover": {
+    "title": "Album cover styles",
+    "short": "34 looks for a square cover, from gallery monographs to neon and punk.",
+    "long": "Every style uses your photo, the artist, the title and the small print, and keeps them as ordinary layers you can edit afterwards. Long titles shrink to fit their box, and the round sticker sits where it does not cover the words. Pick the release size for a 3000 × 3000 file that streaming services accept.",
+    "where": ["A single or EP cover", "A playlist or mixtape cover", "A podcast season artwork"]
+  },
+  "maker-albumcover-luxury": {
+    "title": "Luxury album covers",
+    "short": "Ten art-directed covers: refined serif type, hairline rules, deep tones and space.",
+    "long": "These covers follow fashion-house and gallery conventions: a small tracked artist name, a large serif or italic title, fine rules and a quiet, graded photo. They suit classical, jazz, ambient and singer-songwriter releases, and any cover that should feel collected rather than loud.",
+    "where": ["Classical and jazz releases", "Deluxe or anniversary editions", "Covers that sit beside a fashion or art campaign"]
+  },
+  "maker-movieposter": {
+    "title": "Movie poster styles",
+    "short": "34 one-sheet looks: blockbuster, horror, romance, western, Swiss, VHS and more.",
+    "long": "Each style lays out the names row, the title, the tagline, the credits block and the date line the way that kind of film poster does, using only genre conventions: no studio names, ratings, logos or award laurels. Stories keep clear of the app's top and bottom bars.",
+    "where": ["A trip or holiday as a film", "A birthday or wedding premiere", "A school or club film night"]
+  },
+  "maker-movieposter-luxury": {
+    "title": "Art-house and prestige posters",
+    "short": "Ten festival-style one-sheets with restrained serif type and wide margins.",
+    "long": "Art-house, festival noir, auteur, Riviera, monolith, prestige, tableau, silk, minuit and portrait study borrow the look of independent and awards-season posters: a carefully cropped photo, small tracked names, a fine rule and a large serif title.",
+    "where": ["An elegant event announcement", "A short film or documentary you made", "A gift print of a special trip"]
+  },
+  "maker-frontpage": {
+    "title": "Front page styles",
+    "short": "31 made-up newspapers: broadsheets, tabloids, gazettes and prestige weeklies.",
+    "long": "Your masthead, headline, photo and story flow through two or three columns in each style, and the story continues on page 2 when it is long. Every paper is invented: no real newspaper's name or masthead is copied.",
+    "where": ["Birth, wedding and graduation announcements", "A retirement or anniversary surprise", "Family or club news"]
+  },
+  "maker-frontpage-luxury": {
+    "title": "Prestige front pages",
+    "short": "Ten front pages styled like private-bank gazettes and luxury house journals.",
+    "long": "Gazette noir, Ivory review, Private ledger, Atelier journal, Maison quarterly, Midnight edition, Bordeaux, Monograph daily, Gilded broadsheet and Salon use refined serif mastheads, gold or ink rules and calm, graded photos.",
+    "where": ["An elegant anniversary keepsake", "A company milestone announcement", "A printed table piece for an event"]
+  },
+  "maker-zine": {
+    "title": "Mini zine styles",
+    "short": "30 looks for the eight-page fold-and-cut zine.",
+    "long": "Every style keeps the same imposition, so the sheet still folds into a little book with one cut. Styles change the type, colours, photo grade, frames and rules; dark styles print with a lot of ink, so pick Ink saver or a light style for home printers.",
+    "where": ["A class project or club guide", "A lookbook or portfolio handout", "A tiny travel guide"]
+  },
+  "maker-zine-luxury": {
+    "title": "Luxury zines",
+    "short": "Ten pocket lookbooks and gallery booklets.",
+    "long": "Lookbook, Atelier, Noir, Gallery notes, Maison, Velvet, Monograph, Riviera, Obsidian and Champagne give the eight pages the feel of a fashion lookbook or exhibition booklet: serif titles, tracked capitals, hairline frames and graded photos.",
+    "where": ["A product or collection lookbook", "An exhibition handout", "A wedding or event keepsake"]
+  },
+  "maker-photobook": {
+    "title": "Photo book styles",
+    "short": "30 looks for a printed photo book: cover, varied inside pages and back.",
+    "long": "Each style is built on one of four page plans (framed classic, modern bleed, journal prints, dark) and changes the type, colours and rules on top. The page rhythm, captions and page numbers work the same in every style.",
+    "where": ["A holiday or year album", "A wedding or baby book", "A portfolio or catalogue"]
+  },
+  "maker-photobook-luxury": {
+    "title": "Luxury photo books",
+    "short": "Ten monograph and lookbook styles for a book that feels collected.",
+    "long": "Lookbook, Atelier, Noir, Maison, Ivory, Velvet, Obsidian, Gallery catalogue, Riviera and Champagne pair calm page plans with refined serif or tracked capital titles, as in a gallery monograph.",
+    "where": ["A wedding album", "A portfolio for clients", "A gift book for a milestone"]
+  },
+  "maker-film": {
+    "title": "Film camera styles",
+    "short": "30 film looks: 35mm, instant, disposable, slide, half frame, 6 × 6 and more.",
+    "long": "The film look is data on the photo layer (its adjustments), never baked, so you can change it later. Formats draw the frame, sprocket holes, edge print or mount as layers, and the date stamp follows the date you set.",
+    "where": ["A throwback post", "A gift print", "A series with a consistent film look"]
+  },
+  "maker-film-luxury": {
+    "title": "Fine-art prints",
+    "short": "Ten gallery presentations: matted platinum, cyanotype, darkroom fibre and silver 6 × 6.",
+    "long": "Platinum print, Museum frame, Gallery white, Darkroom fibre, Cyanotype, Silver 6 × 6, Noir, Sepia salon, Riviera instant and Atelier strip present a photo the way a gallery or darkroom would: a bevelled mat with a small edition line, a filed negative edge or a medium-format frame.",
+    "where": ["A portrait you want to frame", "An artist's portfolio post", "A gift print"]
+  },
+  "maker-recap": {
+    "title": "Recap collage styles",
+    "short": "30 looks for a week, month, year or trip recap of up to 30 photos.",
+    "long": "Each style borrows one of five layouts (collage grid, big first photo, fitted rows, turned prints, contact sheet) that adapt to how many photos you add and which way they face, then changes the type, colours and spacing.",
+    "where": ["A photo dump post", "A year in review", "A trip summary"]
+  },
+  "maker-recap-luxury": {
+    "title": "Luxury recaps",
+    "short": "Ten gallery-wall and editorial recaps with generous space and serif titles.",
+    "long": "Monograph, Gallery wall, Noir, Atelier, Maison, Velvet, Obsidian, Riviera, Champagne and Editorial cover keep the photos uncropped or calmly gridded and set the title like a magazine or exhibition.",
+    "where": ["A wedding or honeymoon recap", "A brand or studio year in review", "A travel story"]
+  }
+}

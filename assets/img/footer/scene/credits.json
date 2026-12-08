@@ -1,0 +1,229 @@
+{
+ "note": "Footer scene cut-outs in the cartoon style of the studio pets. Generated with OpenAI gpt-image-2 by scripts/gen-media/oa-gen.mjs (OA_MODEL=gpt-image-2), cut out by scripts/gen-media/footer-cutout.py. Cost: 6 sheets at medium quality, US$0.341 (plus two tests, $0.350 in all), estimated from the API's token counts.",
+ "images": [
+  {
+   "file": "assets/img/footer/scene/cloud-long.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'clouds', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet of five different cute cartoon clouds: one long flat cloud, two big puffy clouds and two small clouds, cream white with soft blue-grey shading underneath, no faces. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 648x162",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/cloud-big.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'clouds', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet of five different cute cartoon clouds: one long flat cloud, two big puffy clouds and two small clouds, cream white with soft blue-grey shading underneath, no faces. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 542x334",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/cloud-mid.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'clouds', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet of five different cute cartoon clouds: one long flat cloud, two big puffy clouds and two small clouds, cream white with soft blue-grey shading underneath, no faces. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 525x289",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/cloud-small.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'clouds', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet of five different cute cartoon clouds: one long flat cloud, two big puffy clouds and two small clouds, cream white with soft blue-grey shading underneath, no faces. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 248x156",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/cloud-tiny.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'clouds', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet of five different cute cartoon clouds: one long flat cloud, two big puffy clouds and two small clouds, cream white with soft blue-grey shading underneath, no faces. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 196x118",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/tree-blossom.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'trees', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet of four cartoon trees standing upright, each with a short brown trunk and a flat bottom: a round pink cherry-blossom tree, a round fresh green tree, a tall rounded green pine tree, and a small round orange autumn tree. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 397x410",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/tree-green.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'trees', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet of four cartoon trees standing upright, each with a short brown trunk and a flat bottom: a round pink cherry-blossom tree, a round fresh green tree, a tall rounded green pine tree, and a small round orange autumn tree. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 377x391",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/tree-pine.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'trees', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet of four cartoon trees standing upright, each with a short brown trunk and a flat bottom: a round pink cherry-blossom tree, a round fresh green tree, a tall rounded green pine tree, and a small round orange autumn tree. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 304x423",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/tree-autumn.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'trees', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet of four cartoon trees standing upright, each with a short brown trunk and a flat bottom: a round pink cherry-blossom tree, a round fresh green tree, a tall rounded green pine tree, and a small round orange autumn tree. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 300x317",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/bush.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'plants', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: two round green bushes, one long low hedge with small pink flowers, three small flower clumps (pink tulips, yellow daisies, white daisies with yellow centres), and two tufts of grass. Each has a flat bottom. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 322x265",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/bush-flowers.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'plants', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: two round green bushes, one long low hedge with small pink flowers, three small flower clumps (pink tulips, yellow daisies, white daisies with yellow centres), and two tufts of grass. Each has a flat bottom. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 338x265",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/hedge.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'plants', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: two round green bushes, one long low hedge with small pink flowers, three small flower clumps (pink tulips, yellow daisies, white daisies with yellow centres), and two tufts of grass. Each has a flat bottom. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 844x134",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/tulips.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'plants', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: two round green bushes, one long low hedge with small pink flowers, three small flower clumps (pink tulips, yellow daisies, white daisies with yellow centres), and two tufts of grass. Each has a flat bottom. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 239x171",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/daisies-yellow.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'plants', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: two round green bushes, one long low hedge with small pink flowers, three small flower clumps (pink tulips, yellow daisies, white daisies with yellow centres), and two tufts of grass. Each has a flat bottom. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 264x171",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/daisies-white.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'plants', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: two round green bushes, one long low hedge with small pink flowers, three small flower clumps (pink tulips, yellow daisies, white daisies with yellow centres), and two tufts of grass. Each has a flat bottom. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 253x175",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/grass-a.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'plants', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: two round green bushes, one long low hedge with small pink flowers, three small flower clumps (pink tulips, yellow daisies, white daisies with yellow centres), and two tufts of grass. Each has a flat bottom. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 194x138",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/grass-b.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'plants', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: two round green bushes, one long low hedge with small pink flowers, three small flower clumps (pink tulips, yellow daisies, white daisies with yellow centres), and two tufts of grass. Each has a flat bottom. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 196x154",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/cottage.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'critters', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: a little cozy cottage with a peach-orange roof, a round window, a small door and a chimney; a small sky-blue bird flying with wings up; a butter-yellow butterfly; a red mushroom with white spots; a short wooden fence section. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 573x491",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/bird.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'critters', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: a little cozy cottage with a peach-orange roof, a round window, a small door and a chimney; a small sky-blue bird flying with wings up; a butter-yellow butterfly; a red mushroom with white spots; a short wooden fence section. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 328x290",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/butterfly.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'critters', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: a little cozy cottage with a peach-orange roof, a round window, a small door and a chimney; a small sky-blue bird flying with wings up; a butter-yellow butterfly; a red mushroom with white spots; a short wooden fence section. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 316x270",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/mushroom.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'critters', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: a little cozy cottage with a peach-orange roof, a round window, a small door and a chimney; a small sky-blue bird flying with wings up; a butter-yellow butterfly; a red mushroom with white spots; a short wooden fence section. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 257x284",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/fence.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'critters', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A sprite sheet: a little cozy cottage with a peach-orange roof, a round window, a small door and a chimney; a small sky-blue bird flying with wings up; a butter-yellow butterfly; a red mushroom with white spots; a short wooden fence section. Every object is complete and fully inside the frame, well separated from the others with wide empty space between them. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 552x229",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/hills.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'hills', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A wide panoramic band of soft rolling cartoon hills in two overlapping rows: the back row pale blue-green, the front row fresh light green with a few soft stripes, and a few tiny round trees on the ridges. The hills fill only the bottom half of the image and run straight off the left, right and bottom edges; the top half is empty magenta background. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 1536x530",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/meadow.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-2 (medium, 1536x1024), sheet 'meadow', 2026-11-26",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "A wide panoramic foreground strip of a cartoon grass meadow: a gentle wavy top edge of chunky rounded grass blades with small pink, white and yellow flowers dotted along it. The green fills only the bottom third of the image and runs straight off the left, right and bottom edges; everything above is empty magenta background. Cute kawaii cartoon game-asset style matching chubby pastel mascot stickers: rounded chunky shapes, soft gradient shading (lighter at the top left, a little darker at the bottom), a smooth medium-weight outline in a darker shade of each fill colour (never black), small white highlights. Warm pastel palette: peach orange, cream, soft pink, fresh leaf green, sky blue, butter yellow. Perfectly flat, solid, uniform pure magenta background (#FF00FF): no gradient, no texture, no ground shadows, no glow, no border, no text.",
+   "edited": "rendered on flat magenta (gpt-image-2 has no transparent background), keyed out with a soft alpha ramp and the magenta unmixed from edge pixels, split from the sheet, WebP q84 with alpha (scripts/gen-media/footer-cutout.py); 1536x317",
+   "for": "site footer scene (le-footer.js, le-footer.css), Aqua and Lapis"
+  },
+  {
+   "file": "assets/img/footer/scene/owl.webp",
+   "source": "drawn",
+   "origin": "Drawn by hand as SVG for JustEdit (scripts/gen-media/footer-owl.svg), rendered to WebP by scripts/gen-media/footer-owl.js, 2026-11-28",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "320x290, WebP q86 with alpha",
+   "for": "site footer scene at night (le-footer.js, le-footer.css), Aqua and Lapis"
+  }
+ ]
+}

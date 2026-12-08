@@ -1,0 +1,112 @@
+{
+ "el.search": {
+  "title": "Search elements",
+  "short": "One search over shapes, icons, stickers, emoji and the holiday collection.",
+  "long": "Type a word and the results come back grouped by kind, the best match first. A small typo is fine: the search finds the nearest word it knows and says so. Each group has See all, which opens that kind with your word already in its own search. Nothing you type leaves this device.",
+  "where": [
+   "Finding a coffee cup icon for a café menu",
+   "Every heart in every style at once"
+  ]
+ },
+ "el.search.cat": {
+  "title": "Search this category",
+  "short": "Searches only what is in this category.",
+  "long": "The search in a category looks only at its own elements, so a word like star finds the star shapes here, not star emoji. Clear it to see the whole category again.",
+  "where": [
+   "Only arrows among the lines",
+   "Only stamps among the stickers"
+  ]
+ },
+ "el.back": {
+  "title": "Back to all elements",
+  "short": "Returns to the Elements home, where you left it.",
+  "long": "The home keeps its place: you come back to the same spot in the list, and each category remembers where you were in it too.",
+  "where": [
+   "Trying a few categories one after another"
+  ]
+ },
+ "el.filters": {
+  "title": "Filters",
+  "short": "Narrow the category to one kind.",
+  "long": "Each filter shows one part of the category. When there are more filters than fit, the row scrolls sideways: swipe it, or use the arrows at its ends with a mouse. Arrow keys move between filters too.",
+  "where": [
+   "Only callouts among the shapes",
+   "Only food emoji"
+  ]
+ },
+ "el.recent.clear": {
+  "title": "Clear recently used",
+  "short": "Forgets the list on this device.",
+  "long": "Recently used is kept only in this browser. Clear empties it; Undo in the message that follows brings it back. Your designs are not changed.",
+  "where": [
+   "Starting a new set of designs",
+   "A shared computer"
+  ]
+ },
+ "el.recommended": {
+  "title": "Suggested for this design",
+  "short": "Elements that go with your words, your elements and your colours.",
+  "long": "The studio reads every page of your design: the words in your text (headlines count most), the elements already used, the photos' descriptions and colours, the fonts and the colours. From that it works out what the design is about (a birthday, a sale, a coffee menu…), its style and its palette, and suggests icons in the style you use, graphics, stickers, shapes, photos and more. Each group says why. Things that take colours are added in your palette; Original colours in the message after adding puts theirs back. It all runs on this device: nothing is sent anywhere. See all opens more; a selected text's Suggestions shows ideas for its words.",
+  "where": [
+   "More coffee icons in the Duo style already on a café menu",
+   "Balloons and cake for a birthday invitation, in its colours",
+   "Ideas when a search finds nothing"
+  ]
+ },
+ "el.recommended.adjust": {
+  "title": "Adjust suggestions",
+  "short": "Turn colour matching off, hide a suggestion or a whole kind.",
+  "long": "Match my colours adds suggestions in your design's colours (off: in their own). While Adjust is open, a tap on a suggestion hides it, and Stop suggesting hides a whole kind (emoji, 3D…). What you hide is remembered in this browser only; Show hidden ones again brings everything back.",
+  "where": [
+   "No emoji in a formal design",
+   "A suggestion you will never use"
+  ]
+ },
+ "el.categories": {
+  "title": "Categories",
+  "short": "Every kind of element, one tile each.",
+  "long": "Pick a tile to open that kind of element. Use the arrow keys to move around the tiles and Enter to open one. Tiles marked Soon are on their way.",
+  "where": [
+   "Browsing when you are not sure what you want",
+   "Charts, tables and QR codes for a flyer"
+  ]
+ },
+ "el.cat": {
+  "title": "A category",
+  "short": "Opens this kind of element.",
+  "long": "Inside, the header has a back arrow to the Elements home, a search for this category only and, where it helps, filters.",
+  "where": [
+   "Graphics for a poster",
+   "Waves for the edge of a banner"
+  ]
+ },
+ "el.graphics": {
+  "title": "Graphics",
+  "short": "Drawn pictures, people, scenes and colourful gradient shapes, ready to recolour.",
+  "long": "Graphics has every pack of drawings (Open Peeps, Open Doodles, Coolshapes and more) and two sets of gradient shapes: Noise shapes, with a soft film grain, and Solid shapes, smooth blends. Each pack and set is a row with See all. A tap adds the picture; select it to give it your colours. Search here looks through all of them, then free vectors online if you allowed online libraries.",
+  "where": [
+   "A friendly picture for a poster or slide",
+   "A grainy gradient shape behind a headline",
+   "People and scenes for an empty state"
+  ]
+ },
+ "el.soon": {
+  "title": "Coming soon",
+  "short": "This kind of element is on its way.",
+  "long": "The tile is here so you know where it will be. It opens as soon as it is ready, in a later update, with no setting to change.",
+  "where": [
+   "Graphics, waves, gradients, patterns and 3D objects"
+  ]
+ },
+ "el.tables": {
+  "title": "Tables",
+  "short": "A table in one of several looks, ready for your rows.",
+  "long": "Pick a look to add a table. It opens in the Chart panel, where you type or paste your rows and columns, or bring them from a CSV or Excel file. Every cell stays an ordinary text layer you can still edit.",
+  "where": [
+   "A price list",
+   "A timetable or a comparison"
+  ]
+ },
+  "campaign.part": {"title":"Campaign components","short":"Review cards, chat bubbles and social stickers made of real layers.","long":"Each one is a group: the words are text you can edit, avatars are empty photo frames (drop a photo on them), and the shapes take any colour. Ungroup to move the parts.","where":["Customer reviews on a product photo","Story stickers and calls to action"]},
+  "campaign.sticker": {"title":"Campaign stickers","short":"Badges, bursts, sparkles, swooshes, hands and labels drawn for JustEdit.","long":"Free to use anywhere (CC0). Recolour them in Edit; they stay sharp at any size.","where":["Price and sale callouts","Hand-made accents on posters"]}
+}

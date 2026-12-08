@@ -1,0 +1,1306 @@
+{
+ "expert.search": {
+  "title": "Search effects",
+  "short": "Find any effect or category by name, keyword or what it does.",
+  "long": "Type a few letters: every word must match somewhere in the effect’s name, keywords, section or summary, and the best match comes first. Enter opens the first result’s card in its category; Escape clears the search. Press / anywhere in Expert to start searching.",
+  "where": [
+   "You know the effect’s name but not its category",
+   "Looking for something by what it does, like “blur” or “skin”"
+  ]
+ },
+ "expert.stack": {
+  "title": "Active on this layer",
+  "short": "The layer’s effects in the order they run, with switches, reorder and remove.",
+  "long": "Each row is one effect on the selected photo, group or adjustment layer. The switch turns it off without losing its settings; the arrows (or Alt and the arrow keys) change the order, which changes the result because effects run from the top down; the cross removes it. Choose a name to open its card.",
+  "where": [
+   "Comparing the photo with and without one effect",
+   "Moving a grade before or after a creative effect"
+  ]
+ },
+ "expert.favourites": {
+  "title": "Favourites",
+  "short": "Effects you starred, one click away on the Overview.",
+  "long": "Star any effect on its card and it is listed here, on this device. Choose one to jump to its card in its category.",
+  "where": [
+   "Effects you use on most photos"
+  ]
+ },
+ "expert.recent": {
+  "title": "Recently used",
+  "short": "The last effects you adjusted.",
+  "long": "Every effect you change is remembered here, newest first, on this device only. Choose one to go back to its card.",
+  "where": [
+   "Returning to a setting you just changed"
+  ]
+ },
+ "expert.save-look": {
+  "title": "Save look as a recipe",
+  "short": "Keep this photo’s effect stack as a recipe you can apply to other photos.",
+  "long": "Saves every effect on the photo, with its settings and masks, as a recipe. Apply it to another photo, share it, or let an agent use it. Nothing about the photo itself is stored in the recipe.",
+  "where": [
+   "A grade you want on a whole series",
+   "Sharing a look with a colleague"
+  ]
+ },
+ "expert.rail.layers": {
+  "title": "Layers panel",
+  "short": "Show or hide the layers panel at the foot of the inspector.",
+  "long": "The layers panel lists every layer with its blend mode, opacity, mask and effects. Hiding it gives the cards more room; it remembers your choice.",
+  "where": [
+   "Reordering layers or effects by drag",
+   "Setting blend mode and opacity"
+  ]
+ },
+ "expert.rail.scopes": {
+  "title": "Scopes",
+  "short": "Show or hide the histogram, waveform and vectorscope.",
+  "long": "Scopes measure the picture you see: the histogram for exposure and clipping, the waveform for brightness across the frame, the vectorscope for colour and the skin-tone line. Hide them for more room; they keep measuring when shown again.",
+  "where": [
+   "Checking for clipped highlights",
+   "Matching skin tones"
+  ]
+ },
+ "expert.cat.home": {
+  "title": "Overview",
+  "short": "Favourites, recent effects and every category in one place.",
+  "long": "The Overview starts with what is on the layer now, then your favourites and recent effects, then a card for each category with how many effects it holds and how many are on.",
+  "where": []
+ },
+ "expert.cat.active": {
+  "title": "Active",
+  "short": "This layer’s effects in the order they run.",
+  "long": "A list of every effect on the selected layer, top to bottom in the order they are applied. Switch any of them off, move them up or down, remove them, or open their settings. The number on the rail tab counts them.",
+  "where": []
+ },
+ "expert.cat.light": {
+  "title": "Light",
+  "short": "Exposure, contrast, tone and curves.",
+  "long": "Everything that makes the picture brighter, darker or punchier: exposure, contrast, highlights and shadows, levels, the RAW develop basics and tone curves.",
+  "where": []
+ },
+ "expert.cat.colour": {
+  "title": "Colour",
+  "short": "White balance, colour mixer, grading and looks.",
+  "long": "Warm or cool the picture, change one colour without the others, grade shadows, midtones and highlights, mix channels or apply a LUT or a ready-made look.",
+  "where": []
+ },
+ "expert.cat.detail": {
+  "title": "Detail",
+  "short": "Sharpening, clarity, texture and noise.",
+  "long": "Bring out fine detail or calm it down: sharpening, clarity, texture, dehaze and noise reduction.",
+  "where": []
+ },
+ "expert.cat.lens": {
+  "title": "Lens",
+  "short": "Blur, vignette, lens character and perspective.",
+  "long": "Optical effects and corrections: lens and depth blur, bokeh, vignette, distortion, chromatic aberration and perspective.",
+  "where": []
+ },
+ "expert.cat.creative": {
+  "title": "Creative",
+  "short": "Film grain, glow, light leaks and stylised effects.",
+  "long": "Effects that give a photo a character: grain and film looks, glow and bloom, light leaks and flares, and stylised treatments like halftone or oil paint.",
+  "where": []
+ },
+ "expert.cat.relight": {
+  "title": "Relight",
+  "short": "Add key, rim and fill light shaped by the photo’s depth.",
+  "long": "Light the scene again after the fact: a key, rim or fill light that follows the shapes in the photo, estimated from its depth. Good for mood and emphasis; it does not replace a reshoot.",
+  "where": []
+ },
+ "expert.cat.retouch": {
+  "title": "Retouch",
+  "short": "Skin, eyes, blemishes, dodge and burn, liquify.",
+  "long": "Portrait and clean-up work that stays editable: frequency separation, skin smoothing, blemish removal, eyes, teeth and lips, dodge and burn, healing and liquify.",
+  "where": []
+ },
+ "expert.cat.composite": {
+  "title": "Composite",
+  "short": "Shadows, reflections and blending into a scene.",
+  "long": "Make a cut-out belong: cast, contact and studio shadows, floor and glass reflections, light wrap, colour matching and blending options.",
+  "where": []
+ },
+ "expert.cat.mask": {
+  "title": "Mask",
+  "short": "Limit this layer to an area.",
+  "long": "Build the layer’s mask from gradients, luminance or colour ranges, the subject, depth or a brush, combined by add, subtract and intersect. Each effect can also have its own mask in the layers panel.",
+  "where": []
+ },
+ "expert.cat.history": {
+  "title": "History",
+  "short": "Every step on this design; choose one to go back to it.",
+  "long": "Each change is listed in words, newest last. Choose an earlier step to go back to it; later steps stay listed so you can go forward again until you make a new change.",
+  "where": []
+ },
+ "expert.fx.exposure": {
+  "title": "Exposure",
+  "short": "Brightens or darkens in linear light, in stops: +1 doubles the light, −1 halves it.",
+  "long": "Brightens or darkens in linear light, in stops: +1 doubles the light, −1 halves it. Use LE.fx.analyze first: aim for a median luminance near 0.45 for a normally lit photo. Prefer exposure for overall brightness and highlights-shadows for the ends of the range.",
+  "where": [],
+  "demo": "exposure"
+ },
+ "expert.fx.contrast": {
+  "title": "Contrast",
+  "short": "An S-shaped tone change around a pivot.",
+  "long": "An S-shaped tone change around a pivot. Black and white stay where they are; mid-tones spread or flatten. Positive values also raise saturation slightly, as in other editors. Lower the pivot to protect shadows in a dark picture.",
+  "where": [],
+  "demo": "contrast"
+ },
+ "expert.fx.highlights-shadows": {
+  "title": "Highlights and shadows",
+  "short": "Four tone regions on luminance: highlights and shadows shape the upper and lower mid-tones, whites and blacks move the ends.",
+  "long": "Four tone regions on luminance: highlights and shadows shape the upper and lower mid-tones, whites and blacks move the ends. Hue and saturation are kept. To recover a bright sky: highlights −40 to −70. To open a backlit subject: shadows +30 to +60, then blacks −10 so the picture keeps depth. Check clipping with LE.fx.analyze before and after.",
+  "where": [],
+  "demo": "highlights-shadows"
+ },
+ "expert.fx.levels": {
+  "title": "Levels",
+  "short": "Sets the black point, white point and mid-tone gamma, then the output range.",
+  "long": "Sets the black point, white point and mid-tone gamma, then the output range. Read percentiles from LE.fx.analyze: inBlack = luma p1, inWhite = luma p99 stretches a flat picture to the full range. gamma above 1 brightens mid-tones.",
+  "where": [],
+  "demo": "levels"
+ },
+ "expert.fx.curves": {
+  "title": "Curves",
+  "short": "Tone curves through control points (0–1, display-referred): { master, r, g, b }; each channel first, then the master curve.",
+  "long": "Tone curves through control points (0–1, display-referred): { master, r, g, b }; each channel first, then the master curve. Monotone interpolation, so points never overshoot. A gentle S: { \"master\": [[0,0],[0.25,0.2],[0.75,0.8],[1,1]] }. Lift blacks for a matte look: start the master curve at [0, 0.06]. Warm the highlights: raise r and lower b near x = 0.8.",
+  "where": [],
+  "demo": "curves"
+ },
+ "expert.fx.white-balance": {
+  "title": "White balance",
+  "short": "A chromatic adaptation in linear light along the black-body line (temperature) and across it (tint).",
+  "long": "A chromatic adaptation in linear light along the black-body line (temperature) and across it (tint). Positive temperature warms, positive tint adds magenta. LE.fx.analyze returns whiteBalance.suggest { temperature, tint }: the values that make the near-neutral pixels neutral. Put it first in the stack, before tone controls.",
+  "where": [],
+  "demo": "white-balance"
+ },
+ "expert.fx.saturation": {
+  "title": "Saturation and vibrance",
+  "short": "Saturation scales every colour around its luminance; vibrance does the same but mostly for muted colours, so skin and already vivid areas move less.",
+  "long": "Saturation scales every colour around its luminance; vibrance does the same but mostly for muted colours, so skin and already vivid areas move less. Prefer vibrance for portraits. saturation −100 is a luminance black-and-white.",
+  "where": [],
+  "demo": "saturation"
+ },
+ "expert.fx.gaussian-blur": {
+  "title": "Gaussian blur",
+  "short": "A true Gaussian blur in linear light; radius is the standard deviation in document pixels, so it looks the same at any export size.",
+  "long": "A true Gaussian blur in linear light; radius is the standard deviation in document pixels, so it looks the same at any export size. Edges are extended, so the picture keeps its frame. With a mask it becomes a selective blur: a radial mask inverted gives a soft-focus surround.",
+  "where": [],
+  "demo": "gaussian-blur"
+ },
+ "expert.fx.grain": {
+  "title": "Grain",
+  "short": "Film-like grain defined in document space and seeded: the preview, the export and every tile show the same pattern.",
+  "long": "Film-like grain defined in document space and seeded: the preview, the export and every tile show the same pattern. Strongest in the mid-tones. Put grain last, after blur and tone, so it is not smoothed or stretched. size is in document pixels; under 1 it is finer than the page grid and reads as texture only at export size. Change seed for a different pattern with the same character.",
+  "where": [],
+  "demo": "grain"
+ },
+ "expert.fx.drop-shadow": {
+  "title": "Drop shadow",
+  "short": "A shadow cast by the layer's own silhouette (after cut-out and mask), drawn outside the layer box.",
+  "long": "A shadow cast by the layer's own silhouette (after cut-out and mask), drawn outside the layer box. Offsets and blur are document pixels. It follows the cut-out, unlike the layer's plain `shadow` field, which follows the box. A soft studio look: y 24, blur 40, opacity 0.3. A hard sticker look: x 6, y 6, blur 0, opacity 0.9. Match the shadow colour to the darkest tone of the background instead of pure black.",
+  "where": [],
+  "demo": "drop-shadow"
+ },
+ "expert.fx.develop.basic": {
+  "title": "Develop",
+  "short": "The RAW develop basics in one pass: profile (tone response and colour rendering), white balance in kelvin with the camera's own colour matrices, exposure in stops on linear data, highlights, shadows, whites and blacks shaped on a filmic tone response, highlight recovery, vibrance and saturation.",
+  "long": "The RAW develop basics in one pass: profile (tone response and colour rendering), white balance in kelvin with the camera's own colour matrices, exposure in stops on linear data, highlights, shadows, whites and blacks shaped on a filmic tone response, highlight recovery, vibrance and saturation. On a RAW or HDR layer it is the output transform from scene light to the display (gamut compression plus a hue-preserving filmic tone response) and always runs last of the develop entries; on an ordinary photo, Profile \"Auto\" adds no base response, so it is a set of tone controls. Start from the defaults a RAW layer opens with (profile Auto = Standard, white balance As shot); then exposure first, then highlights and shadows, then whites and blacks. Read LE.fx.analyze after each step. Backlit portrait: exposure +0.3 to +0.7, shadows +40 to +60, highlights -40 to -70, whites -10, blacks -5, vibrance +10; white balance As shot or Custom 5600-6200 K for warm skin. Night city: exposure -0.3 to +0.3 (keep lights from clipping), highlights -60 to -90, shadows +20 to +35, blacks -15 to -25 for depth, white balance Custom 3800-4300 K (sodium and LED light), contrast +10, saturation -5 if signs are garish.",
+  "where": [],
+  "demo": "develop.basic"
+ },
+ "expert.fx.develop.detail": {
+  "title": "Detail (RAW)",
+  "short": "Capture sharpening and noise reduction for RAW and HDR layers, on linear light before the tone response (the creative pack has the generic sharpen and denoise for finished pictures).",
+  "long": "Capture sharpening and noise reduction for RAW and HDR layers, on linear light before the tone response (the creative pack has the generic sharpen and denoise for finished pictures). Luminance noise uses an edge-preserving guided filter in a variance-stabilised domain; colour noise averages chromaticity weighted by brightness; sharpening is an unsharp mask with a noise threshold (Detail) and an edge mask (Masking). A RAW layer opens with values chosen from its ISO. Typical for a clean base-ISO RAW: sharpen 40, radius 1.0, detail 25, masking 0, luminance 0, colour 25. High-ISO indoor (ISO 3200-6400): luminance 35-55, lumDetail 40-50, colour 30-45, sharpen 25-35 with masking 40-60 so flat walls stay smooth. Night city: colour 35 (coloured blotches in the sky), luminance 25-40, sharpen 30, masking 30.",
+  "where": [],
+  "demo": "develop.detail"
+ },
+ "expert.fx.develop.lens": {
+  "title": "Lens corrections",
+  "short": "Lens corrections in linear light, centred on the picture: barrel or pincushion distortion, corner darkening (vignetting) with a midpoint, lateral chromatic aberration (red/cyan and blue/yellow edges) and defringe (purple or green fringes along high-contrast edges).",
+  "long": "Lens corrections in linear light, centred on the picture: barrel or pincushion distortion, corner darkening (vignetting) with a midpoint, lateral chromatic aberration (red/cyan and blue/yellow edges) and defringe (purple or green fringes along high-contrast edges). On a RAW layer the automatic CA estimate from the file can be switched on; DNG gain-map and vignette opcodes are already applied by the decoder. No lens database is used. Wide-angle barrel distortion: distortion +5 to +25; a fisheye-like look is beyond this model. Corner darkening of a fast prime wide open: vignetting +20 to +45, midpoint 40-60. Purple fringes on branches against a bright sky or on backlit hair: defringePurple 4-10; green fringes behind the focus plane: defringeGreen 2-6.",
+  "where": [],
+  "demo": "develop.lens"
+ },
+ "expert.fx.develop.tonemap": {
+  "title": "HDR tone mapping",
+  "short": "Tone mapping for scene-referred HDR (a merged bracket set, or one RAW used for an HDR look): compresses the brightness range before the filmic tone response of develop.basic.",
+  "long": "Tone mapping for scene-referred HDR (a merged bracket set, or one RAW used for an HDR look): compresses the brightness range before the filmic tone response of develop.basic. Local keeps local contrast with an edge-aware base/detail split (little halo); Exposure fusion blends virtual exposures by how well each part is exposed (the bright, airy look of fused brackets); Global is a plain log compression without halos. Natural HDR of a bracketed interior with windows: method local, strength 55-70, detail 15-25, highlights -20, shadows +20, halo 60, saturation 0 to +10. Single-image HDR look from one RAW: method local, strength 35-50, detail 20-35, halo 50; then develop.basic highlights -30, shadows +30. Backlit portrait: method fusion, strength 30-45, detail 0-10, halo 75 (protects the face outline), saturation -5.",
+  "where": [],
+  "demo": "develop.tonemap"
+ },
+ "expert.fx.relight": {
+  "title": "Relight",
+  "short": "Adds one light to a photo using its depth map: a sun, a bulb or a spot (with a window, blinds or leaves pattern), with soft shadows cast through the depth map, contact shadows, and controls to dim or flatten the light already in the photo.",
+  "long": "Adds one light to a photo using its depth map: a sun, a bulb or a spot (with a window, blinds or leaves pattern), with soft shadows cast through the depth map, contact shadows, and controls to dim or flatten the light already in the photo. Stack entries for more lights. Needs layer.maps.depth: run { op: \"map.generate\", layer, kind: \"depth\" } first. Without it the light falls on a flat plane, without shadows. position and aim are fractions of the layer box; height is in layer widths in front of the nearest surface (0.3 to 1 for a key light, negative for a back light). A believable key: intensity 0.8 to 1.6, softness 0.4 to 0.7, existing 0.6 to 0.85, soften 0.2 to 0.4. Put existing and soften on the first light only.",
+  "where": [],
+  "demo": "relight"
+ },
+ "expert.fx.rim-light": {
+  "title": "Rim light",
+  "short": "A back light that outlines the subject: lights the edges whose surface turns away from the camera towards the light (from the depth map), and the edge of a cut-out.",
+  "long": "A back light that outlines the subject: lights the edges whose surface turns away from the camera towards the light (from the depth map), and the edge of a cut-out. angle is where the light comes from on the photo (135 = upper left). Two entries on opposite sides give a classic double rim. Intensity 0.8 to 2 with width 0.3 to 0.6 reads as a studio rim; a cut-out makes the edge crisp. Pair it with \"existing\" below 1 on a relight entry, or a darker background, so the rim shows.",
+  "where": [],
+  "demo": "rim-light"
+ },
+ "expert.fx.light-rays": {
+  "title": "Light rays",
+  "short": "Volumetric light (god rays) streaming from a bright source through haze; with a depth map, near objects such as trees, people and window frames block the rays.",
+  "long": "Volumetric light (god rays) streaming from a bright source through haze; with a depth map, near objects such as trees, people and window frames block the rays. Put source on or just outside the brightest gap (a window, the sun behind leaves); it may lie outside the box (−1 to 2). Subtle is believable: intensity 0.3 to 0.8, threshold 0.55 to 0.75. Add depth-fog for the haze the rays travel through. length is in document pixels and is the tile overlap: very long rays cost time at export.",
+  "where": [],
+  "demo": "light-rays"
+ },
+ "expert.fx.depth-fog": {
+  "title": "Depth fog",
+  "short": "Fog and atmospheric perspective by depth: far parts fade towards a fog colour and lose saturation, near parts stay clear.",
+  "long": "Fog and atmospheric perspective by depth: far parts fade towards a fog colour and lose saturation, near parts stay clear. Aerial perspective in a landscape: amount 0.25 to 0.45, start 0.4, colour a pale blue-grey from the sky. Morning mist: ground 0.6, a warm white colour, amount 0.5. Dusk: a dusty violet colour with low amount.",
+  "where": [],
+  "demo": "depth-fog"
+ },
+ "expert.fx.catchlight": {
+  "title": "Catchlights",
+  "short": "Small highlights in the eyes, the reflection of a light source; off until intensity is raised.",
+  "long": "Small highlights in the eyes, the reflection of a light source; off until intensity is raised. LE.fx.relight.portrait places them from the face landmarks. Tasteful: size about 4 % of the iris width (often 2 to 5 document pixels), intensity 0.5 to 1, and the same clock position as the key light. Use one shape for both eyes; mismatched catchlights look fake. Skip it when the eyes already have catchlights or are closed.",
+  "where": [],
+  "demo": "catchlight"
+ },
+ "expert.fx.frequency-separation": {
+  "title": "Frequency separation",
+  "short": "Splits the picture into a low band (tone and colour) and a high band (texture) at a radius, and edits each: smooth or even the low band, attenuate or boost the high band.",
+  "long": "Splits the picture into a low band (tone and colour) and a high band (texture) at a radius, and edits each: smooth or even the low band, attenuate or boost the high band. Exact recombination (float), so it is neutral until a slider moves. Split radius ≈ the size of the texture to keep: pores on a face 100–200 px wide are 1–2 px; on a 1000 px wide face, 4–8 px. Tone evening on skin: smooth 40–60, smoothRadius 3–4 × radius, lowArea \"skin\" (colour-gated) or \"face\" (needs layer.maps.face). Even colour (redness, blotches): evenColor 30–60; luminance is untouched.",
+  "where": [],
+  "demo": "frequency-separation"
+ },
+ "expert.fx.detail-bands": {
+  "title": "Detail bands",
+  "short": "Five detail bands, each an octave wide (0–1, 1–2, 2–4, 4–8, 8–16 px × scale), with a gain each: −100 removes a band, +100 doubles it.",
+  "long": "Five detail bands, each an octave wide (0–1, 1–2, 2–4, 4–8, 8–16 px × scale), with a gain each: −100 removes a band, +100 doubles it. A multi-band frequency separation for precise texture work. \"Reduce blotchiness at 8–32 px, keep pores\": scale 2, b4 −40, b5 −50, area \"skin\". Bands near the size of pores (b1–b2 at the right scale) should stay at 0 or slightly negative on skin. Positive b3–b4 is a fine-structure clarity; positive b1 is sharpening (watch noise).",
+  "where": [],
+  "demo": "detail-bands"
+ },
+ "expert.fx.portrait-retouch": {
+  "title": "Portrait retouch",
+  "short": "One-stop portrait retouch with familiar sliders (Smoothness, Texture, Blemishes, Eyes, Teeth, Lips, Shine, Contour).",
+  "long": "One-stop portrait retouch with familiar sliders (Smoothness, Texture, Blemishes, Eyes, Teeth, Lips, Shine, Contour). Skin work is frequency-based and edge-aware, so texture survives; eye, teeth and lip work uses the face map (layer.maps.face) and does nothing without it. Every slider at 0 is no change. Natural defaults for a retoucher's eye: smoothness 30–40, texture −10 to 0, blemishes 40–60, eyes 20–35, teeth 20–30, shine 30–50, contour 10–25. Set size to face width ÷ 60 in document pixels (R.face.size(layer) computes it from the face map); too small leaves blotches, too large smears features. Check the mask first: view \"skin\" shows what counts as skin. On strong colour casts use skin \"face\"; beards and glasses frames are inside the face polygon: subtract them with an entry mask.",
+  "where": [],
+  "demo": "portrait-retouch"
+ },
+ "expert.fx.skin-smoothing": {
+  "title": "Skin smoothing",
+  "short": "Texture-preserving skin smoothing: the low band is smoothed with an edge-aware filter on skin only, the fine texture is added back (and can be softened or boosted).",
+  "long": "Texture-preserving skin smoothing: the low band is smoothed with an edge-aware filter on skin only, the fine texture is added back (and can be softened or boosted). smoothness 30–45 and texture 0 is a natural start; raise edges to protect nostrils, lips and the jaw line. evenTone 20–40 evens redness without flattening light.",
+  "where": [],
+  "demo": "skin-smoothing"
+ },
+ "expert.fx.blemish-removal": {
+  "title": "Blemish reduction",
+  "short": "Conservative automatic small-spot suppression on skin: dark outliers of the mid and high bands are pulled towards their surroundings; low-amplitude texture (pores) stays.",
+  "long": "Conservative automatic small-spot suppression on skin: dark outliers of the mid and high bands are pulled towards their surroundings; low-amplitude texture (pores) stays. amount 40–70. For a big or isolated blemish use spot-heal (R.ops.heal) instead.",
+  "where": [],
+  "demo": "blemish-removal"
+ },
+ "expert.fx.under-eye": {
+  "title": "Under-eye",
+  "short": "Lifts the under-eye band (face map) towards the surrounding skin's luminance and colour; texture is kept.",
+  "long": "Lifts the under-eye band (face map) towards the surrounding skin's luminance and colour; texture is kept. Needs layer.maps.face. lighten 25–45; the band is geometric (below the lower lid), not a bag detector.",
+  "where": [],
+  "demo": "under-eye"
+ },
+ "expert.fx.eye-enhance": {
+  "title": "Eyes",
+  "short": "Brightens the eyes (whites and iris, not the pupil), adds fine clarity and iris saturation inside the face map's eye area.",
+  "long": "Brightens the eyes (whites and iris, not the pupil), adds fine clarity and iris saturation inside the face map's eye area. Needs layer.maps.face. brighten 20–35, clarity 15–30, iris 10–25 stays believable.",
+  "where": [],
+  "demo": "eye-enhance"
+ },
+ "expert.fx.teeth-whitening": {
+  "title": "Teeth",
+  "short": "Reduces yellow and lifts slightly, only on light, low-saturation pixels inside the mouth (face map).",
+  "long": "Reduces yellow and lifts slightly, only on light, low-saturation pixels inside the mouth (face map). amount 20–40. Shadowed or stained teeth are often missed by the mask; check visually.",
+  "where": [],
+  "demo": "teeth-whitening"
+ },
+ "expert.fx.lip-color": {
+  "title": "Lips",
+  "short": "Lip colour saturation inside the face map's lip area.",
+  "long": "Lip colour saturation inside the face map's lip area. ±10–25 is subtle; for a hue change use an HSL effect with this area as its mask.",
+  "where": [],
+  "demo": "lip-color"
+ },
+ "expert.fx.shine-reduction": {
+  "title": "Shine",
+  "short": "Specular compression on skin: highlights above the surrounding skin level are compressed and their colour restored, so oily shine reads as skin.",
+  "long": "Specular compression on skin: highlights above the surrounding skin level are compressed and their colour restored, so oily shine reads as skin. amount 30–60. It leaves the catch-lights in the eyes alone (they are not skin).",
+  "where": [],
+  "demo": "shine-reduction"
+ },
+ "expert.fx.face-contour": {
+  "title": "Contour",
+  "short": "Dodge-and-burn along the face's own structure: strengthens large-scale light and shade on skin and, with a face map, softly darkens the face's edge.",
+  "long": "Dodge-and-burn along the face's own structure: strengthens large-scale light and shade on skin and, with a face map, softly darkens the face's edge. amount 10–25. For hand-placed dodge and burn use dodge-burn with a painted or shaped mask.",
+  "where": [],
+  "demo": "face-contour"
+ },
+ "expert.fx.dodge-burn": {
+  "title": "Dodge and burn",
+  "short": "Dodge (lighten), burn (darken) or sponge (saturate / desaturate) through the entry's mask: paint the mask with the Dodge and burn tool, or give it shapes (radial, linear, an asset).",
+  "long": "Dodge (lighten), burn (darken) or sponge (saturate / desaturate) through the entry's mask: paint the mask with the Dodge and burn tool, or give it shapes (radial, linear, an asset). Exposure 100 % is one stop. One colour pass; it merges with other colour effects. The 50 % grey dodge-and-burn layer: R.ops.dodgeBurnLayer(doc) adds an adjustment layer with a dodge and a burn entry whose masks start empty; paint each mask (white = full effect). \"Dodge this polygon\": R.ops.dodgePolygon(doc, layerId, points, { exposure, feather }) paints the polygon into an asset mask (needs a scene to store the asset) — or use a radial mask part for round areas. Typical exposure 10–30 % with a soft mask; build up with several strokes rather than one strong one.",
+  "where": [],
+  "demo": "dodge-burn"
+ },
+ "expert.fx.red-eye": {
+  "title": "Red-eye",
+  "short": "Removes red-eye inside two discs (pupil centres in box fractions, radius in document px).",
+  "long": "Removes red-eye inside two discs (pupil centres in box fractions, radius in document px). Only red pixels change, so a generous radius is safe. With a face map, R.ops.redEye(doc, layerId) places both eyes on the irises and sizes the pupils. radius ≈ 0.4 × the iris radius… 1.2 × the visible red disc. Another entry for each further face.",
+  "where": [],
+  "demo": "red-eye"
+ },
+ "expert.fx.spot-heal": {
+  "title": "Healing and clone",
+  "short": "Healing brush, clone stamp, spot removal and patch as one list of records replayed in order on the GPU.",
+  "long": "Healing brush, clone stamp, spot removal and patch as one list of records replayed in order on the GPU. Heal takes texture from the source and tone and colour from around the destination; clone copies exactly. Write records with LE.fx.retouch.ops (heal, clone, patch) rather than by hand: they live in packed data slots. Heal a spot: LE.fx.ops.apply(doc, LE.fx.retouch.ops.heal(doc, layerId, { x: 0.41, y: 0.33, r: 0.008, image })) — x, y in box fractions, r a fraction of the box's long side; with an image (the layer's picture) the source is chosen automatically (R.suggestSource), else pass source: { dx, dy }. Clone a stroke: ops.clone(doc, layerId, { points: [[x, y], …], r, dx, dy, hardness: 0.8 }). Patch: ops.patch(doc, layerId, { polygon: [[x, y], …], dx, dy, feather: 0.004 }) brings the content from the offset into the polygon with a heal blend (mode \"clone\" for an exact copy).",
+  "where": [],
+  "demo": "spot-heal"
+ },
+ "expert.fx.liquify": {
+  "title": "Liquify",
+  "short": "Manual liquify: forward warp, twirl, pucker, bloat, push left, reconstruct, smooth, freeze and thaw strokes, stored as compact records and replayed into a 128-node displacement mesh, rendered with bicubic sampling.",
+  "long": "Manual liquify: forward warp, twirl, pucker, bloat, push left, reconstruct, smooth, freeze and thaw strokes, stored as compact records and replayed into a 128-node displacement mesh, rendered with bicubic sampling. Write strokes with LE.fx.retouch.ops.liquify. ops.liquify(doc, layerId, { tool: \"forward\", points: [[0.40, 0.62], [0.42, 0.62]], size: 0.04, pressure: 0.6 }) pushes content right by about 0.6 × 2 % of the width under a brush 4 % of the long side. Hold-still tools (twirl, pucker, bloat, reconstruct, smooth, freeze, thaw) act once per point: repeat a point to apply more. Freeze first (tool \"freeze\") to protect an edge, then warp; thaw to release.",
+  "where": [],
+  "demo": "liquify"
+ },
+ "expert.fx.face-liquify": {
+  "title": "Face-aware liquify",
+  "short": "Reshapes one face from its landmarks with named numeric sliders (face width, jawline, chin, forehead, eyes, nose, mouth, lips).",
+  "long": "Reshapes one face from its landmarks with named numeric sliders (face width, jawline, chin, forehead, eyes, nose, mouth, lips). Values are signed percentages of the feature (eye tilt in degrees). Needs the face rig: LE.fx.retouch.ops.face(doc, layerId, { jawline: -8 }) fills it from layer.maps.face. Nothing changes until a slider moves; it never runs on its own. \"Slim the jaw by 8 %\": jawline −8. \"Eyes 5 % bigger\": eyeSize 5. \"A slight smile\": smile 10. Stay within ±10 % for a believable result; several small moves read better than one large one. Faces turned more than about 45° have unreliable anchors: do not use it there.",
+  "where": [],
+  "demo": "face-liquify"
+ },
+ "expert.fx.shape-warp": {
+  "title": "Shape warp",
+  "short": "A smooth elliptical region warp for shapes and bodies: bloat or pinch, narrow or widen along the ellipse's own axis, or shift.",
+  "long": "A smooth elliptical region warp for shapes and bodies: bloat or pinch, narrow or widen along the ellipse's own axis, or shift. It detects nothing: you place the ellipse. \"Narrow the waist slightly\": mode squeeze, amount −10, the ellipse over the waist with rx a little wider than the body. Keep straight lines (door frames, horizons) outside the ellipse or they bend. amount ±10–20 is subtle; the field falls to zero at the ellipse edge.",
+  "where": [],
+  "demo": "shape-warp"
+ },
+ "expert.fx.tone-curve": {
+  "title": "Tone curve",
+  "short": "Pro tone curve: four region sliders (highlights, lights, darks, shadows) with movable splits, then a point curve with R/G/B channels.",
+  "long": "Pro tone curve: four region sliders (highlights, lights, darks, shadows) with movable splits, then a point curve with R/G/B channels. \"Luminosity\" applies the master and region curve to luminance only, so contrast does not shift hue or saturation. Display-referred 0–1. Extends the starter \"curves\". Gentle contrast: lights 15, darks -15. Filmic fade: curve.master [[0,0.06],[0.25,0.22],[0.75,0.8],[1,0.95]], mode \"luminosity\". Recover highlights: highlights -40, split3 0.8.",
+  "where": [],
+  "demo": "tone-curve"
+ },
+ "expert.fx.hue-curves": {
+  "title": "Hue curves",
+  "short": "Secondary-grading curves, master channel only, y = 0.5 means no change.",
+  "long": "Secondary-grading curves, master channel only, y = 0.5 means no change. x of the hue curves is the hue (0 red, 0.167 yellow, 0.333 green, 0.5 cyan, 0.667 blue, 0.833 magenta, 1 red). Hue vs hue turns hues by (y−0.5)×180°; the saturation curves multiply chroma by 2y; hue vs luminance brightens (y > 0.5) or darkens that hue. Greys are never tinted. Keep the first and last points of a hue curve at the same height (red wraps around). Teal sky without touching skin: hueHue [[0,0.5],[0.5,0.5],[0.6,0.46],[0.7,0.5],[1,0.5]]. Darken blue sky: hueLum [[0,0.5],[0.55,0.5],[0.64,0.36],[0.72,0.5],[1,0.5]].",
+  "where": [],
+  "demo": "hue-curves"
+ },
+ "expert.fx.hsl": {
+  "title": "Colour mixer",
+  "short": "HSL colour mixer: 8 bands (red, orange, yellow, green, aqua, blue, purple, magenta) × hue / saturation / luminance, −100…100.",
+  "long": "HSL colour mixer: 8 bands (red, orange, yellow, green, aqua, blue, purple, magenta) × hue / saturation / luminance, −100…100. Band membership by hue with smooth crossfades; changes in OKLCh so luminance moves look even and hue shifts keep lightness. Hue ±100 turns a band ±30° towards its neighbours. Neutral greys never change. Value: 8 objects { h, s, l } in the order above; LE.fx.grade.targetBands(rgb) tells which bands a picked colour belongs to. Teal and orange: orange s +15, aqua h -20 s +20, blue h -30 s -10. Clean product white: all bands s -10 to remove colour casts in near-whites, yellow l +10.",
+  "where": [],
+  "demo": "hsl"
+ },
+ "expert.fx.bw-mix": {
+  "title": "Black & white",
+  "short": "Black-and-white conversion with per-colour brightness (percent of each colour family that becomes grey) and an optional tint.",
+  "long": "Black-and-white conversion with per-colour brightness (percent of each colour family that becomes grey) and an optional tint. Nothing happens until convert is true. Dramatic sky (red-filter look): reds 110, yellows 90, blues -20, cyans -10. Glowing portrait skin: reds 80, yellows 70, greens 30. Infrared-like foliage: greens 200, yellows 160, blues -50.",
+  "where": [],
+  "demo": "bw-mix"
+ },
+ "expert.fx.selective-color": {
+  "title": "Selective colour",
+  "short": "Selective colour: add or remove cyan, magenta, yellow and black ink, −100…100 %, in the six colour families (reds, yellows, greens, cyans, blues, magentas; always relative to the ink already there) and in whites, neutrals and blacks (relative or absolute, by \"method\").",
+  "long": "Selective colour: add or remove cyan, magenta, yellow and black ink, −100…100 %, in the six colour families (reds, yellows, greens, cyans, blues, magentas; always relative to the ink already there) and in whites, neutrals and blacks (relative or absolute, by \"method\"). Params are <family><C|M|Y|K>, e.g. redsC, neutralsY. Warmer, cleaner skin: redsC -15, redsY +8, yellowsC -10, yellowsK -5. Teal and orange: yellowsC -10, yellowsM +5, cyansC +20, bluesY -15. Deeper sky: cyansK +15, bluesK +20, bluesC +10.",
+  "where": [],
+  "demo": "selective-color"
+ },
+ "expert.fx.channel-mixer": {
+  "title": "Channel mixer",
+  "short": "Channel mixer in linear light: each output channel is a percentage mix of the input red, green and blue plus a constant.",
+  "long": "Channel mixer in linear light: each output channel is a percentage mix of the input red, green and blue plus a constant. Rows rr rg rb (red output) … bb. Monochrome makes a grey from the red row. Keep each row near 100 % total to keep brightness. Classic mono: monochrome true, rr 30, rg 59, rb 11; red-filter mono: rr 70, rg 30, rb 0. Teal shadows / warm lights in one move: rr 105, rb -5, br -5, bg 10, bb 95. Infrared false colour: rr 0, rb 100, br 100, bb 0 (swap red and blue).",
+  "where": [],
+  "demo": "channel-mixer"
+ },
+ "expert.fx.color-grading": {
+  "title": "Colour grading",
+  "short": "Three-way colour wheels (shadows, mid-tones, highlights) plus global.",
+  "long": "Three-way colour wheels (shadows, mid-tones, highlights) plus global. Each wheel { h: hue°, a: amount 0–1, l: luminance −1…1 }; blending (0–100) sets how much the regions overlap, balance (−100…100) moves the split towards shadows (−) or highlights (+). Colour never changes luminance. Split toning is shadows + highlights only (LE.fx.grade.splitTone). Teal-orange: shadows {h:195,a:0.35}, highlights {h:35,a:0.3}, balance 10. Filmic fade: shadows {h:220,a:0.15,l:0.25}, highlights {h:45,a:0.12,l:-0.1}, blending 70. Warm portrait: midtones {h:30,a:0.12}, highlights {h:40,a:0.1}.",
+  "where": [],
+  "demo": "color-grading"
+ },
+ "expert.fx.lift-gamma-gain": {
+  "title": "Lift, gamma, gain",
+  "short": "Video-style primaries on display values: lift moves the blacks (white stays), gamma the mid-tones, gain the whites (black stays), offset everything.",
+  "long": "Video-style primaries on display values: lift moves the blacks (white stays), gamma the mid-tones, gain the whites (black stays), offset everything. Each wheel { h, a, l }: l is the master (−1…1), h/a push a colour (a 1 = ±0.5 on that channel). Lifted, matte blacks: lift {l:0.08}. Crushed, contrasty blacks: lift {l:-0.06}. Warm highlights, cool shadows: gain {h:35,a:0.12}, lift {h:210,a:0.1}. Brighten mids without touching ends: gamma {l:0.15}.",
+  "where": [],
+  "demo": "lift-gamma-gain"
+ },
+ "expert.fx.cdl": {
+  "title": "ASC CDL",
+  "short": "ASC Colour Decision List: slope, offset and power per channel, then saturation, on display values.",
+  "long": "ASC Colour Decision List: slope, offset and power per channel, then saturation, on display values. Paste the numbers of a .cdl/.ccc file (SOPNode Slope/Offset/Power, SatNode Saturation) to reproduce a colourist's decision. A CDL from a file: slopeR 1.05 slopeG 1 slopeB 0.94, offsetR 0.01, powerR 0.98 …, saturation 0.9. Warm: slopeR 1.06, slopeB 0.92. Lift blacks: offsetR/G/B 0.02. Contrast via power > 1. Everything is exact and invertible-ish; ideal for agents that grade by numbers.",
+  "where": [],
+  "demo": "cdl"
+ },
+ "expert.fx.color-balance": {
+  "title": "Colour balance",
+  "short": "Colour balance per tonal range: cyan–red, magenta–green, yellow–blue sliders for shadows, mid-tones and highlights (−100…100).",
+  "long": "Colour balance per tonal range: cyan–red, magenta–green, yellow–blue sliders for shadows, mid-tones and highlights (−100…100). Preserve luminosity (default on) keeps brightness. A gentle, classic tool for removing casts by range. Cool shadows, warm highlights: shadowsCR -12, shadowsYB +15, highlightsCR +10, highlightsYB -12. Remove green fluorescent cast in mid-tones: midtonesMG -10. Values above ±40 are strong; it is not luminance-aware like colour-grading, so prefer that for big looks.",
+  "where": [],
+  "demo": "color-balance"
+ },
+ "expert.fx.gradient-map": {
+  "title": "Gradient map",
+  "short": "Maps luminance to a gradient of 2–5 colour stops (colorN at posN, the first `count` stops are used), interpolated perceptually.",
+  "long": "Maps luminance to a gradient of 2–5 colour stops (colorN at posN, the first `count` stops are used), interpolated perceptually. strength is 0 by default: set it (100 replaces the picture; 10–30 tints it). Use blend \"soft-light\" or \"color\" on the entry for classic looks. Duotone: count 2, color0 \"#1b2440\", color1 \"#f2c98a\", strength 100. Subtle cinematic tone: count 3, color0 \"#0f1d2b\" pos0 0, color2 \"#7a8d93\" pos2 0.5, color1 \"#f6dfb8\" pos1 1, strength 20. Clean product white: count 2, color0 \"#202326\", color1 \"#ffffff\", strength 12, blend \"luminosity\".",
+  "where": [],
+  "demo": "gradient-map"
+ },
+ "expert.fx.photo-filter": {
+  "title": "Photo filter",
+  "short": "A coloured lens filter in linear light (warming 85/LBA/81, cooling 80/LBB/82, colours, sepia, or a custom colour).",
+  "long": "A coloured lens filter in linear light (warming 85/LBA/81, cooling 80/LBB/82, colours, sepia, or a custom colour). density 0 by default; 15–35 is natural. Preserve luminosity keeps brightness. Golden hour: filter \"warming-85\", density 25. Cool night: filter \"cooling-80\", density 30 with a slight exposure drop. Sepia over black-and-white: bw-mix first, then filter \"sepia\", density 60.",
+  "where": [],
+  "demo": "photo-filter"
+ },
+ "expert.fx.vibrance": {
+  "title": "Vibrance",
+  "short": "Vibrance in OKLCh: raises muted colours much more than saturated ones (no neon, no clipping) and protects skin tones.",
+  "long": "Vibrance in OKLCh: raises muted colours much more than saturated ones (no neon, no clipping) and protects skin tones. Supersedes the starter saturation effect's vibrance slider for portraits and products. Portrait: amount 20–35, protect 75–90. Landscape: amount 30–50, protect 30. Muted, filmic: amount -25.",
+  "where": [],
+  "demo": "vibrance"
+ },
+ "expert.fx.skin-tone": {
+  "title": "Skin tone",
+  "short": "Skin-tone targeting on the vectorscope: moves only colours near the skin-tone line (center 123°, ±width) and evens them out.",
+  "long": "Skin-tone targeting on the vectorscope: moves only colours near the skin-tone line (center 123°, ±width) and evens them out. Uniformity pulls skin hues onto the line (fixes blotchy red/yellow patches); evenness pulls their saturation to `chroma`. Colour only; texture is untouched. Measure first: LE.fx.analyze(target, { region: skinBox }).hue.vectorscope gives angle and magnitude; set center to the angle (or 123) and chroma to the magnitude. Typical portrait: uniformity 40, evenness 25, saturation -5, hue 5. Too red / sunburnt: hue +20, uniformity 50. Sallow / green: hue -10, saturation +10.",
+  "where": [],
+  "demo": "skin-tone"
+ },
+ "expert.fx.calibration": {
+  "title": "Calibration",
+  "short": "Calibration panel: shifts the hue and saturation of the red, green and blue primaries themselves (a 3×3 matrix in linear light, white preserved), plus a shadows green–magenta tint.",
+  "long": "Calibration panel: shifts the hue and saturation of the red, green and blue primaries themselves (a 3×3 matrix in linear light, white preserved), plus a shadows green–magenta tint. Changes every colour coherently, like a camera profile. Popular cinematic base: redHue +10, redSat +5, greenHue -20, blueHue -40, blueSat +30. Richer skin: redHue +8, redSat -10. Cleaner greens: greenHue +15, greenSat -10. Positive shadowsTint is magenta, negative green.",
+  "where": [],
+  "demo": "calibration"
+ },
+ "expert.fx.temperature": {
+  "title": "White balance (Kelvin)",
+  "short": "White balance in Kelvin with a real chromatic adaptation (Bradford default, CAT16, von Kries) in linear light.",
+  "long": "White balance in Kelvin with a real chromatic adaptation (Bradford default, CAT16, von Kries) in linear light. temp is the colour of the light the photo was taken under: 6504 K with tint 0 changes nothing; lower values cool the picture, higher values warm it. Complements the starter white-balance (relative −100…100). Tungsten-lit room shot as daylight: temp 3200. Shade: temp 7500. Golden warmth: temp 7200, tint 5. Neutralise a grey card: LE.fx.grade.whiteBalanceFrom(sampleRGB) → { temp, tint }. Auto: LE.fx.grade.auto(await LE.fx.analyze(target)).fx.",
+  "where": [],
+  "demo": "temperature"
+ },
+ "expert.fx.lut": {
+  "title": "LUT",
+  "short": "Applies a .cube LUT (1D, 3D up to 65³, or shaper + 3D; tetrahedral interpolation) or a built-in look generated by this pack.",
+  "long": "Applies a .cube LUT (1D, 3D up to 65³, or shaper + 3D; tetrahedral interpolation) or a built-in look generated by this pack. lut is a project asset id (64-hex, from LE.fx.grade.importCube(text)); when lut is set it wins over look. intensity blends it; input says what encoding the LUT expects. Built-in looks: teal-orange, warm-film, cool-film, bleach-bypass, cross-process, faded-matte, golden-hour, silver-mono, night-blue. Looks are strong: intensity 40–70 is usual. Grade exposure and white balance before the LUT; creative LUTs assume a normal display picture.",
+  "where": [],
+  "demo": "lut"
+ },
+ "expert.fx.cast-shadow": {
+  "title": "Cast shadow",
+  "short": "A shadow cast by the cut-out onto the ground, from a light at a direction and elevation: hard at the contact, softer and fainter with distance.",
+  "long": "A shadow cast by the cut-out onto the ground, from a light at a direction and elevation: hard at the contact, softer and fainter with distance. Composited under the subject in linear light. Set the anchor from LE.fx.composite.contact() (or use stage()); a wrong contact point makes the shadow float. Leave height at 0 to take it from the layer box, or set the subject's real height so blur and fade grow at the right rate. Soft daylight: elevation 35–50, blurNear 1–2, blurFar 0.05–0.1 × subject height, opacity 0.5–0.7. Hard sun: elevation 25–40, blurFar 4–8, opacity 0.75. direction 270 (away) hides most of the shadow behind the subject; 300–330 or 210–240 read best. Use shadowFromVanishing() so several subjects agree.",
+  "where": [],
+  "demo": "cast-shadow"
+ },
+ "expert.fx.contact-shadow": {
+  "title": "Contact shadow",
+  "short": "A tight, dark, soft occlusion where the subject touches the ground; the single most important cue that an object sits on a surface.",
+  "long": "A tight, dark, soft occlusion where the subject touches the ground; the single most important cue that an object sits on a surface. Typical: opacity 0.8–0.9, distance 0.06–0.08 × subject height, softness 0.01 × height, squash 0.25–0.3 (the occlusion lies about distance × squash deep on the ground). Always pair with a cast or floating shadow for a product shot; alone it reads as a studio sweep with overhead light. Needs a correct anchor (LE.fx.composite.contact()).",
+  "where": [],
+  "demo": "contact-shadow"
+ },
+ "expert.fx.floating-shadow": {
+  "title": "Floating shadow",
+  "short": "An elliptical shadow on the ground under a hovering object: wider, softer and fainter as height grows.",
+  "long": "An elliptical shadow on the ground under a hovering object: wider, softer and fainter as height grows. One pass, no neighbourhood. Typical floating product: opacity 0.5, height 0.1–0.2 × subject height, width 0.8 × subject width, flatness 0.12. Set anchor to the bottom of the subject (contact()); the shadow sits height × drop below it. For a resting object use contact-shadow instead.",
+  "where": [],
+  "demo": "floating-shadow"
+ },
+ "expert.fx.studio-shadow": {
+  "title": "Studio shadow",
+  "short": "A professional drop shadow from the silhouette: angle, distance, size, spread and noise, optionally stacked in 2–4 layers for a soft natural falloff.",
+  "long": "A professional drop shadow from the silhouette: angle, distance, size, spread and noise, optionally stacked in 2–4 layers for a soft natural falloff. Composited under the subject. UI cards and floating objects: layers 3, distance 0.05 × height, size 0.08 × height, opacity 0.35. Sticker look: layers 1, size 0, spread 0, distance 6, opacity 0.9. angle follows the familiar convention: 120° puts the shadow down and to the right.",
+  "where": [],
+  "demo": "studio-shadow"
+ },
+ "expert.fx.inner-shadow": {
+  "title": "Inner shadow",
+  "short": "A shadow inside the silhouette, as if the shape were cut into the surface; multiplies the subject in linear light.",
+  "long": "A shadow inside the silhouette, as if the shape were cut into the surface; multiplies the subject in linear light. Pressed or engraved look: distance 4, size 6, opacity 0.6. distance 0 with a large size gives an inner vignette that follows the shape.",
+  "where": [],
+  "demo": "inner-shadow"
+ },
+ "expert.fx.outer-glow": {
+  "title": "Outer glow",
+  "short": "A coloured halo around the silhouette, drawn under the subject.",
+  "long": "A coloured halo around the silhouette, drawn under the subject. Neon or backlit look on dark backgrounds: size 20–40, spread 0.1, a saturated colour. On light backgrounds a glow reads as a fringe; prefer a soft studio-shadow.",
+  "where": [],
+  "demo": "outer-glow"
+ },
+ "expert.fx.inner-glow": {
+  "title": "Inner glow",
+  "short": "Light that screens over the subject from its edges inward (or from its centre outward).",
+  "long": "Light that screens over the subject from its edges inward (or from its centre outward). Edge, size 10, opacity 0.4, a warm white: a subtle backlit rim on icons and text.",
+  "where": [],
+  "demo": "inner-glow"
+ },
+ "expert.fx.edge-light": {
+  "title": "Edge light",
+  "short": "Adds light (linear, additive) along the edge of the silhouette that faces a light: a simple rim or kicker light to match a bright background.",
+  "long": "Adds light (linear, additive) along the edge of the silhouette that faces a light: a simple rim or kicker light to match a bright background. True relighting is a later pack. Match the angle to the brightest area of the background; intensity 0.3–0.8, width 3–6, softness 2–4. Use a colour sampled from the background light for integration.",
+  "where": [],
+  "demo": "edge-light"
+ },
+ "expert.fx.long-shadow": {
+  "title": "Long shadow",
+  "short": "The flat-design long shadow: the silhouette extruded along a direction, hard-edged, optionally fading.",
+  "long": "The flat-design long shadow: the silhouette extruded along a direction, hard-edged, optionally fading. Log2(length) passes. Icons and lettering: angle 135, length 3–5× the shape size, opacity 0.25, colour a darker shade of the background. Clip the page or group to the background shape so the shadow ends at its edge.",
+  "where": [],
+  "demo": "long-shadow"
+ },
+ "expert.fx.floor-reflection": {
+  "title": "Floor reflection",
+  "short": "A mirror image of the subject on a glossy floor: flipped about the contact line, fading and blurring with distance, stronger near the contact (fresnel), optionally rippled.",
+  "long": "A mirror image of the subject on a glossy floor: flipped about the contact line, fading and blurring with distance, stronger near the contact (fresnel), optionally rippled. Glossy acrylic: opacity 0.35, distance 0.5 × subject height, roughness 0.1, fresnel 0.6. Satin table: opacity 0.2, roughness 0.5, distance 0.35 × height. Dark glossy surface: tint near the floor colour (e.g. #808080) and opacity 0.5. Put it before the shadows in the stack, so shadows are not reflected; reflections are only drawn below the contact line.",
+  "where": [],
+  "demo": "floor-reflection"
+ },
+ "expert.fx.water-reflection": {
+  "title": "Water reflection",
+  "short": "A reflection on water: the mirrored subject broken by seeded, horizontally stretched waves, tinted by the water colour and fading with distance.",
+  "long": "A reflection on water: the mirrored subject broken by seeded, horizontally stretched waves, tinted by the water colour and fading with distance. Calm lake: waves 0.3, chop 0.2, stretch 6. Choppy: waves 1, chop 0.8, stretch 3. Set the anchor at the waterline. Change seed for another wave pattern.",
+  "where": [],
+  "demo": "water-reflection"
+ },
+ "expert.fx.glass-reflection": {
+  "title": "Glass reflection",
+  "short": "Soft window-light streaks screened over the subject, as reflected on glass or glossy packaging.",
+  "long": "Soft window-light streaks screened over the subject, as reflected on glass or glossy packaging. A colour operation: free when merged with other colour effects. Bottles and phone screens: amount 0.25–0.4, 2 streaks, width 0.08, angle 60, softness 0.6. It follows the layer box, not the shape; the cut-out keeps it inside the subject.",
+  "where": [],
+  "demo": "glass-reflection"
+ },
+ "expert.fx.refine-edge": {
+  "title": "Refine edge",
+  "short": "Cleans a cut-out's edge after the background remover: smooth jagged outlines, feather, harden (contrast), move the edge in or out, and remove the old background's colour from edge pixels (decontaminate).",
+  "long": "Cleans a cut-out's edge after the background remover: smooth jagged outlines, feather, harden (contrast), move the edge in or out, and remove the old background's colour from edge pixels (decontaminate). Typical product cut-out: smooth 1, shift −0.5, decontaminate 0.7, edge band 3. A light halo around a subject cut from a white background: shift −1 and decontaminate 1. Hair: keep contrast 0 and smooth 0; use decontaminate only.",
+  "where": [],
+  "demo": "refine-edge"
+ },
+ "expert.fx.match-color": {
+  "title": "Match colour",
+  "short": "Moves the layer's colour statistics (mean and spread of lightness and both colour axes, in Oklab) toward a target's, so a pasted subject takes on the background's light.",
+  "long": "Moves the layer's colour statistics (mean and spread of lightness and both colour axes, in Oklab) toward a target's, so a pasted subject takes on the background's light. Call LE.fx.composite.match(subject, background) to get the parameters. Start from match() and lower strength to 50–80: a full transfer can flatten a product's own colours. luminance 0 keeps the subject's brightness and matches only colour (temperature and tint); colour 0 matches brightness and contrast only. Put it before the shadows (it is a colour effect, so it runs before the cut-out anyway).",
+  "where": [],
+  "demo": "match-color"
+ },
+ "expert.fx.ambient-light": {
+  "title": "Ambient colour",
+  "short": "Tints the subject with the colour of the light around it (luminance kept), and optionally lifts its shadows with that colour, like light bounced from the surroundings.",
+  "long": "Tints the subject with the colour of the light around it (luminance kept), and optionally lifts its shadows with that colour, like light bounced from the surroundings. Sample the average colour of the background near the subject; amount 0.15–0.35. Warm sunset scene: #ffb36b, amount 0.3, fill 0.15.",
+  "where": [],
+  "demo": "ambient-light"
+ },
+ "expert.fx.light-wrap": {
+  "title": "Light wrap",
+  "short": "Lets the blurred background light bleed over the subject's edges, the classic compositing trick that makes a cut-out sit in a bright scene.",
+  "long": "Lets the blurred background light bleed over the subject's edges, the classic compositing trick that makes a cut-out sit in a bright scene. Reads the scene behind the layer (draw time). Bright or backlit backgrounds: amount 0.4–0.7, width 0.01 × subject height, blur 2× width. Dark backgrounds gain little; use mode normal at a low amount to carry their colour into the edge instead.",
+  "where": [],
+  "demo": "light-wrap"
+ },
+ "expert.fx.blend-options": {
+  "title": "Blending options",
+  "short": "The full professional blend-mode set (27 modes, including vivid, linear and pin light, hard mix, subtract, divide, darker/lighter colour) blended onto the pixels behind the layer, with fill opacity and blend-if ranges for this layer and the underlying pixels (0–255, split for a soft transition).",
+  "long": "The full professional blend-mode set (27 modes, including vivid, linear and pin light, hard mix, subtract, divide, darker/lighter colour) blended onto the pixels behind the layer, with fill opacity and blend-if ranges for this layer and the underlying pixels (0–255, split for a soft transition). Draw time. Leave the layer's own blend at normal when using this, or the two blends stack. Drop a texture only into the dark parts of the background: underLo0 0, underLo1 0, underHi0 90, underHi1 150. Remove a white backdrop from a scanned logo: mode multiply, or thisHi0 200, thisHi1 250.",
+  "where": [],
+  "demo": "blend-options"
+ },
+ "expert.fx.apply-image": {
+  "title": "Apply image",
+  "short": "Blends a channel of the backdrop behind the layer (or of the layer itself) into the layer's pixels with any blend mode; the layer's transparency is kept.",
+  "long": "Blends a channel of the backdrop behind the layer (or of the layer itself) into the layer's pixels with any blend mode; the layer's transparency is kept. Draw time. Carry the background's texture into a pasted label: source backdrop, channel luma, mode soft-light, opacity 0.5. A quick black-and-white with punch: source layer, channel red, mode luminosity, opacity 1.",
+  "where": [],
+  "demo": "apply-image"
+ },
+ "expert.fx.displace": {
+  "title": "Displace",
+  "short": "Wraps the layer over the surface behind it: pixels move by the backdrop's brightness (mid grey = no move) and can take on its shading.",
+  "long": "Wraps the layer over the surface behind it: pixels move by the backdrop's brightness (mid grey = no move) and can take on its shading. For logos on fabric, labels on crumpled paper, prints on stone. Draw time. Fabric: x 6, y 6, smooth 2, shading 0.5, and put the layer's own blend at multiply. Keep the scale under about 2 % of the layer size or the artwork tears.",
+  "where": [],
+  "demo": "displace"
+ },
+ "expert.fx.mesh-warp": {
+  "title": "Mesh warp",
+  "short": "Bends the layer (after its cut-out) over a curved surface with a 4 × 4 Bézier control net, for mockups: mugs, bottles, bent pages, fabric folds.",
+  "long": "Bends the layer (after its cut-out) over a curved surface with a 4 × 4 Bézier control net, for mockups: mugs, bottles, bent pages, fabric folds. Points are fractions of the layer box; the thirds grid is \"no warp\". Start from LE.fx.composite.meshFromQuad(quad) or cylinder(bulge) helpers, then move single points. Combine with transform.quad for the overall perspective and use mesh-warp only for the curvature. Keep the net fold-free (rows and columns must not cross).",
+  "where": [],
+  "demo": "mesh-warp"
+ },
+ "expert.fx.film-grain": {
+  "title": "Film grain",
+  "short": "Photographic film grain modelled as random density on a print: it multiplies linear light, sits mostly in the mid-tones and leaves clean highlights.",
+  "long": "Photographic film grain modelled as random density on a print: it multiplies linear light, sits mostly in the mid-tones and leaves clean highlights. Seeded and defined in document space. Put it last in the stack, after blur and tone, so nothing smooths it. Fine 35 mm stock: amount 25–35, size 1.0–1.4, roughness 40–60. Push-processed or 16 mm: amount 50–70, size 2–3. colour 15–30 adds the faint dye-cloud colour of colour negative film; leave it at 0 for black-and-white.",
+  "where": [],
+  "demo": "film-grain"
+ },
+ "expert.fx.halation": {
+  "title": "Halation",
+  "short": "The red-orange glow film shows around bright highlights and light sources: thresholded highlights, spread and tinted, added in linear light.",
+  "long": "The red-orange glow film shows around bright highlights and light sources: thresholded highlights, spread and tinted, added in linear light. Subtle print look: amount 20–35, radius 6–12, threshold 0.7. Night scenes with lamps and neon: amount 40–60, radius 12–25, threshold 0.6. It is strongest where a highlight meets a dark area; nothing happens in a picture with no bright parts.",
+  "where": [],
+  "demo": "halation"
+ },
+ "expert.fx.bloom": {
+  "title": "Bloom",
+  "short": "Physically based bloom: light above a threshold spreads with a long soft tail and is added in linear light, as from a real lens and sensor.",
+  "long": "Physically based bloom: light above a threshold spreads with a long soft tail and is added in linear light, as from a real lens and sensor. Threshold is linear: 1 is display white. Use 0.7–0.9 for a gentle glow on ordinary photos, 1.0+ to bloom only true highlights in HDR or RAW sources. Dreamy: amount 25, radius 80, softness 0.7. Neon at night: amount 50, threshold 0.6, radius 120. Put it after exposure and white balance and before grain.",
+  "where": [],
+  "demo": "bloom"
+ },
+ "expert.fx.glow": {
+  "title": "Glow",
+  "short": "A tinted glow around bright parts, blended with screen so it brightens without clipping.",
+  "long": "A tinted glow around bright parts, blended with screen so it brightens without clipping. Use for neon, signs, product highlights. Coloured neon: tint the glow with the sign colour, threshold 0.5, radius 20–40. Prefer bloom for a photographic light spread; glow is a graphic look.",
+  "where": [],
+  "demo": "glow"
+ },
+ "expert.fx.light-leak": {
+  "title": "Light leak",
+  "short": "A procedural light leak or film burn entering from a point near the frame edge: warm, turbulent, seeded, screen-blended in linear light.",
+  "long": "A procedural light leak or film burn entering from a point near the frame edge: warm, turbulent, seeded, screen-blended in linear light. Place position on or just outside an edge (x 0.95–1.1 or y −0.05–0.1) so the light seems to come from the gate. Leak: amount 30–50. Burn: amount 40–70 for a dramatic, blown-out corner. Flash: a soft wash over a third of the frame. Change seed for another shape with the same character; angle sets the direction of the streak.",
+  "where": [],
+  "demo": "light-leak"
+ },
+ "expert.fx.dust-scratches": {
+  "title": "Dust and scratches",
+  "short": "Procedural dust specks, hairs and vertical scratches of an old print or scanned negative.",
+  "long": "Procedural dust specks, hairs and vertical scratches of an old print or scanned negative. Seeded; drawn in document space. A believable old print: amount 60, dust 40, hairs 20, scratches 25, polarity dark. A dusty negative scan: polarity light, dust 70, scratches 10. Keep size near 2–3 px at screen sizes; it is in document pixels and scales with the export.",
+  "where": [],
+  "demo": "dust-scratches"
+ },
+ "expert.fx.fade": {
+  "title": "Fade and matte",
+  "short": "Faded print and matte look: blacks lift to a chosen colour, whites dim, colours soften.",
+  "long": "Faded print and matte look: blacks lift to a chosen colour, whites dim, colours soften. A straight remap of the output range, so it stays smooth. Classic matte: amount 60–80, matte black #2a2622, whites 0.95. Tint the matte black to tint the shadows: a teal black #1d2a2c gives a cool matte, #2e2318 a warm one. Put it after contrast and curves, before grain.",
+  "where": [],
+  "demo": "fade"
+ },
+ "expert.fx.cross-process": {
+  "title": "Cross process",
+  "short": "Cross-processing and related chemistry looks as per-channel tone curves (shadows, mid-tones and highlights pushed to different hues), with the matching saturation change.",
+  "long": "Cross-processing and related chemistry looks as per-channel tone curves (shadows, mid-tones and highlights pushed to different hues), with the matching saturation change. slide-in-negative: punchy, yellow-green highlights and blue shadows (the classic). negative-in-slide: flat, cyan-tinted. bleach: high contrast, low saturation (bleach-bypass print). amount 40–70 keeps skin believable; 100 is the full chemistry.",
+  "where": [],
+  "demo": "cross-process"
+ },
+ "expert.fx.chromatic-aberration": {
+  "title": "Chromatic aberration",
+  "short": "Lateral chromatic aberration: red and blue are magnified slightly differently from green about the optical centre, so colour fringes grow towards the corners.",
+  "long": "Lateral chromatic aberration: red and blue are magnified slightly differently from green about the optical centre, so colour fringes grow towards the corners. Positive adds fringing; negative values correct a lens that has it. Creative lens character: redCyan 20–40, blueYellow −10 to −20. To correct a real lens, look at a corner with a dark-light edge and move redCyan until the red/cyan edge disappears, then blueYellow. shift with an angle gives the even RGB split of a cheap scanner; glitch has a stronger version.",
+  "where": [],
+  "demo": "chromatic-aberration"
+ },
+ "expert.fx.vignette": {
+  "title": "Vignette",
+  "short": "Darkens (negative) or lightens (positive) the edges of the frame around a movable centre, in three styles: highlight priority (an exposure change that can protect highlights), colour priority (keeps hues) and paint overlay (blends to a colour).",
+  "long": "Darkens (negative) or lightens (positive) the edges of the frame around a movable centre, in three styles: highlight priority (an exposure change that can protect highlights), colour priority (keeps hues) and paint overlay (blends to a colour). A natural portrait vignette: amount −20 to −30, midpoint 40, feather 70, highlight priority. Move centre onto the subject in an off-centre composition. Paint overlay with a dark brown colour gives an old-print edge burn; positive amounts give a white \"dreamy\" edge.",
+  "where": [],
+  "demo": "vignette"
+ },
+ "expert.fx.lens-distortion": {
+  "title": "Lens distortion",
+  "short": "Barrel and pincushion distortion with the standard radial lens model about a movable centre: creative (bulge, pinch) or corrective (straighten a wide-angle or telephoto lens).",
+  "long": "Barrel and pincushion distortion with the standard radial lens model about a movable centre: creative (bulge, pinch) or corrective (straighten a wide-angle or telephoto lens). To correct barrel distortion from a wide lens use a negative amount (about −5 to −20) until lines near the edges are straight. A creative bulge: amount 60–100. autoScale keeps the frame full for pincushion; with barrel the content shrinks inside the frame and the corners stay filled.",
+  "where": [],
+  "demo": "lens-distortion"
+ },
+ "expert.fx.anamorphic-streaks": {
+  "title": "Anamorphic streaks",
+  "short": "Long horizontal light streaks through bright points, the signature flare of anamorphic cinema lenses.",
+  "long": "Long horizontal light streaks through bright points, the signature flare of anamorphic cinema lenses. Tinted (blue by default) and added in linear light. Works on night scenes, headlights, specular highlights; threshold 0.7–0.85 so only real lights streak. length is in document pixels: about the frame width for a cinematic look. Combine with lens-flare and a gentle vignette for a film-like frame.",
+  "where": [],
+  "demo": "anamorphic-streaks"
+ },
+ "expert.fx.lens-flare": {
+  "title": "Lens flare",
+  "short": "A procedural lens flare from a positionable light: ghosts along the axis through the frame centre, a halo, a starburst, a streak and a glowing core.",
+  "long": "A procedural lens flare from a positionable light: ghosts along the axis through the frame centre, a halo, a starburst, a streak and a glowing core. Seeded, so the same settings always give the same flare. Put position on the real light source (the sun, a lamp); the ghosts then fall on the opposite side of the centre like a real lens. Tasteful: amount 30–50, ghosts 40–60, starburst 30. Keep size near 1 for a 35 mm look. Change seed to rearrange the ghosts; blades sets the ghost polygon and the number of rays.",
+  "where": [],
+  "demo": "lens-flare"
+ },
+ "expert.fx.lens-blur": {
+  "title": "Lens blur",
+  "short": "A blur that looks like an out-of-focus lens: bright points become discs or polygons shaped by the aperture blades, unlike a Gaussian blur.",
+  "long": "A blur that looks like an out-of-focus lens: bright points become discs or polygons shaped by the aperture blades, unlike a Gaussian blur. Use it with a mask (or depth-blur) to separate a subject. Background separation: lens-blur radius 12–25 with an inverted subject mask on the entry. Night bokeh: specular highlights 40–70, threshold 0.75; 6–8 blades, curvature 30 for a vintage polygon, 100 for a modern round aperture. radius is in document pixels; while dragging it uses fewer taps.",
+  "where": [],
+  "demo": "lens-blur"
+ },
+ "expert.fx.depth-blur": {
+  "title": "Depth blur",
+  "short": "Depth of field from the layer's depth map (layer.maps.depth): parts away from the focal distance blur with lens-shaped bokeh, nearer parts spill over the sharp subject, background never bleeds onto it.",
+  "long": "Depth of field from the layer's depth map (layer.maps.depth): parts away from the focal distance blur with lens-shaped bokeh, nearer parts spill over the sharp subject, background never bleeds onto it. Needs layer.maps.depth (map.generate depth); without a map it does nothing and LE.fx.problems reports nothing for it, so check the layer has maps.depth first. focus is depth (0 = nearest). For a portrait: focus near the subject depth (often 0.1–0.3), range 0.05–0.15, radius 10–25. A soft-edged depth map gives halos at the subject edge: combine with a subject mask on a second, plain lens-blur entry for hair-level edges.",
+  "where": [],
+  "demo": "depth-blur"
+ },
+ "expert.fx.tilt-shift": {
+  "title": "Tilt-shift blur",
+  "short": "A sharp band through a point with blur growing above and below it, as a tilted lens makes: the \"miniature\" look, or a way to lead the eye along a line.",
+  "long": "A sharp band through a point with blur growing above and below it, as a tilted lens makes: the \"miniature\" look, or a way to lead the eye along a line. Miniature look: shoot from above, centre on the subject row, focus 0.06–0.1, transition 0.2, blur 10–20, then raise vibrance. angle tilts the band (degrees, counter-clockwise).",
+  "where": [],
+  "demo": "tilt-shift"
+ },
+ "expert.fx.iris-blur": {
+  "title": "Iris blur",
+  "short": "An elliptical sharp area around a point with lens-like blur growing outside it: a shallow-depth-of-field portrait look without a depth map.",
+  "long": "An elliptical sharp area around a point with lens-like blur growing outside it: a shallow-depth-of-field portrait look without a depth map. Centre on the face; width and height are fractions of the layer box; feather 0.4–0.6 for a natural fall-off. Prefer depth-blur when the layer has a depth map; this one does not know what is in front of what.",
+  "where": [],
+  "demo": "iris-blur"
+ },
+ "expert.fx.motion-blur": {
+  "title": "Motion blur",
+  "short": "Blurs along a straight line, as when the camera or the subject moved during the exposure.",
+  "long": "Blurs along a straight line, as when the camera or the subject moved during the exposure. Distance is the length of the movement in document pixels. Speed lines behind a moving subject: apply with an inverted subject mask, angle along the movement, distance 30–80. Camera shake: small distance (3–8) at an odd angle.",
+  "where": [],
+  "demo": "motion-blur"
+ },
+ "expert.fx.box-blur": {
+  "title": "Box blur",
+  "short": "An even (box) blur: every pixel within the radius counts the same.",
+  "long": "An even (box) blur: every pixel within the radius counts the same. Flatter and more graphic than a Gaussian; useful for backgrounds behind text. For a natural defocus use lens-blur; for a smooth soft blur use gaussian-blur.",
+  "where": [],
+  "demo": "box-blur"
+ },
+ "expert.fx.radial-blur": {
+  "title": "Radial blur",
+  "short": "Zoom blur (streaks towards a centre, like zooming during the exposure) or spin blur (arcs around it, like a spinning wheel).",
+  "long": "Zoom blur (streaks towards a centre, like zooming during the exposure) or spin blur (arcs around it, like a spinning wheel). Zoom burst on a subject: amount 15–30 with centre on the subject and a radial mask that keeps the subject sharp. Spin a wheel: mode spin, centre on the hub, amount 20–60, masked to the wheel.",
+  "where": [],
+  "demo": "radial-blur"
+ },
+ "expert.fx.surface-blur": {
+  "title": "Surface blur",
+  "short": "Smooths flat areas and keeps edges: neighbours that differ by more than the threshold are ignored.",
+  "long": "Smooths flat areas and keeps edges: neighbours that differ by more than the threshold are ignored. Good for skin, skies and posterised graphic looks. Skin smoothing base: radius 6–10, threshold 10–20, then lower the entry amount to 0.5 and add texture back with film-grain. Painterly flats: radius 20+, threshold 30+.",
+  "where": [],
+  "demo": "surface-blur"
+ },
+ "expert.fx.soft-focus": {
+  "title": "Soft focus and glow",
+  "short": "Soft-focus looks: diffusion (a diffusion filter's gentle spread of light), Orton (the dreamy sandwich of a sharp and a blurred over-exposure) and soft glow (bright parts glow outward).",
+  "long": "Soft-focus looks: diffusion (a diffusion filter's gentle spread of light), Orton (the dreamy sandwich of a sharp and a blurred over-exposure) and soft glow (bright parts glow outward). Portraits: diffusion 25–40, radius 15–25. Landscapes and forests: orton 30–50, radius 20–40, brightness 0–20. Soft glow 30 with radius 30 gives a 1980s soft-focus portrait.",
+  "where": [],
+  "demo": "soft-focus"
+ },
+ "expert.fx.sharpen": {
+  "title": "Sharpen",
+  "short": "Unsharp-mask sharpening on luminance with threshold, edge masking and halo suppression, so edges crisp up without colour fringes or bright outlines.",
+  "long": "Unsharp-mask sharpening on luminance with threshold, edge masking and halo suppression, so edges crisp up without colour fringes or bright outlines. Output sharpening for screens: amount 60–100, radius 0.6–1.0, halo 50. Portraits: masking 50–70 so skin is left alone; threshold 3–6 protects noise. Local contrast punch: amount 20–30, radius 20–50 (or use clarity, which avoids halos better).",
+  "where": [],
+  "demo": "sharpen"
+ },
+ "expert.fx.smart-sharpen": {
+  "title": "Smart sharpen",
+  "short": "Deconvolution sharpening (Richardson–Lucy): undoes a small Gaussian, lens or motion blur instead of only raising edge contrast, with noise and halo control.",
+  "long": "Deconvolution sharpening (Richardson–Lucy): undoes a small Gaussian, lens or motion blur instead of only raising edge contrast, with noise and halo control. Slightly soft lens: remove lens, radius 1–2, amount 80–150. Small camera shake: remove motion, angle along the smear, radius = half its length. Raise reduce noise if flat areas get gritty. It is slower than sharpen; use sharpen for output sharpening.",
+  "where": [],
+  "demo": "smart-sharpen"
+ },
+ "expert.fx.clarity": {
+  "title": "Clarity",
+  "short": "Local contrast at a large scale on luminance with an edge-aware base, so mid-tone structure gains punch without halos; negative values soften it (a gentle \"glow\" for skin).",
+  "long": "Local contrast at a large scale on luminance with an edge-aware base, so mid-tone structure gains punch without halos; negative values soften it (a gentle \"glow\" for skin). Landscapes and architecture: +20 to +40. Portraits: −10 to −25 on skin with a face or subject mask. radius in document pixels: about 2–4 % of the short side. Lower edge protection for a grittier, more dramatic look; raise it if bright outlines appear around dark objects.",
+  "where": [],
+  "demo": "clarity"
+ },
+ "expert.fx.texture": {
+  "title": "Texture",
+  "short": "Enhances or smooths medium-sized detail (skin texture, foliage, fabric) without touching fine detail or large shapes.",
+  "long": "Enhances or smooths medium-sized detail (skin texture, foliage, fabric) without touching fine detail or large shapes. Negative values are a natural skin smoother. Portrait skin: −20 to −40 with a face/skin mask; keep it above −50 or skin turns plastic. Product and food: +20 to +40 brings out surface detail.",
+  "where": [],
+  "demo": "texture"
+ },
+ "expert.fx.dehaze": {
+  "title": "Dehaze",
+  "short": "Removes (positive) or adds (negative) atmospheric haze with the dark-channel-prior model: estimates how much haze each area has and the colour of the haze, then restores contrast and colour there.",
+  "long": "Removes (positive) or adds (negative) atmospheric haze with the dark-channel-prior model: estimates how much haze each area has and the colour of the haze, then restores contrast and colour there. Landscapes with distant haze: +20 to +40. Above +60 shadows can block up and noise rises: follow with highlights-shadows (shadows +20). Negative values (−20 to −40) add a soft, airy haze; for coloured fog use haze. It reads whole-picture statistics (needs: stats), so the haze colour is the same in every tile and in the preview.",
+  "where": [],
+  "demo": "dehaze"
+ },
+ "expert.fx.noise-reduction": {
+  "title": "Noise reduction",
+  "short": "Edge-aware noise reduction: luminance smoothing that keeps edges, and colour-noise removal guided by luminance so colour edges stay.",
+  "long": "Edge-aware noise reduction: luminance smoothing that keeps edges, and colour-noise removal guided by luminance so colour edges stay. Good for moderate noise; not a replacement for a dedicated learned denoiser on very high ISO files. Phone night shots: colour 40–60, luminance 20–30, detail 50. Colour noise reduction is almost free of side effects; luminance above 50 starts to smooth texture. Put it early, before sharpening and clarity, which would otherwise amplify the noise.",
+  "where": [],
+  "demo": "noise-reduction"
+ },
+ "expert.fx.high-pass": {
+  "title": "High pass",
+  "short": "The high-pass filter: detail finer than the radius around mid-grey.",
+  "long": "The high-pass filter: detail finer than the radius around mid-grey. Blended with overlay or soft light it sharpens or adds local contrast; shown as is it is a detail map. High-pass sharpening: radius 1.5–3, overlay, amount 60–100. Local contrast: radius 30–60, soft light, amount 40. mode show with entry blend set to another mode reproduces any layer recipe.",
+  "where": [],
+  "demo": "high-pass"
+ },
+ "expert.fx.duotone": {
+  "title": "Duotone",
+  "short": "Maps the picture's tones onto two (duotone) or three (tritone) colours, like a two-ink print or a graphic poster.",
+  "long": "Maps the picture's tones onto two (duotone) or three (tritone) colours, like a two-ink print or a graphic poster. Brand duotone: shadows = the darkest brand colour, highlights = a light tint of another; amount 100. A subtle split-tone look: amount 20–35 with warm highlights and cool shadows. balance shifts which tones get which colour.",
+  "where": [],
+  "demo": "duotone"
+ },
+ "expert.fx.halftone": {
+  "title": "Halftone",
+  "short": "Printed halftone screens: round dots or lines in one ink, or four rotated CMYK dot screens, in document space so the pattern scales with the export.",
+  "long": "Printed halftone screens: round dots or lines in one ink, or four rotated CMYK dot screens, in document space so the pattern scales with the export. Comic or pop-art: cmyk, size 6–10, amount 100, after a contrast boost. Newspaper photo: dot, size 4–6, angle 45, ink #111, paper #f3efe6. Very small cells fade into the tone at reduced previews; judge them at 100 %.",
+  "where": [],
+  "demo": "halftone"
+ },
+ "expert.fx.pixelate": {
+  "title": "Pixelate",
+  "short": "Turns the picture (or a masked area) into square blocks of its average colour.",
+  "long": "Turns the picture (or a masked area) into square blocks of its average colour. Use for pixel-art looks or to hide a face or plate with a mask. To anonymise, mask the area (radial or face mask) and use a cell of at least 1/8 of the face width. Pixel art: cell 8–16 then posterize 8–16 levels.",
+  "where": [],
+  "demo": "pixelate"
+ },
+ "expert.fx.posterize": {
+  "title": "Posterize",
+  "short": "Reduces each colour channel to a few tones, for poster and screen-print looks.",
+  "long": "Reduces each colour channel to a few tones, for poster and screen-print looks. 4–6 levels for a screen-print look; follow surface-blur or oil-paint first so the flats are clean.",
+  "where": [],
+  "demo": "posterize"
+ },
+ "expert.fx.threshold": {
+  "title": "Threshold",
+  "short": "Black and white only: pixels brighter than the level become white, the rest black (with an optional soft edge).",
+  "long": "Black and white only: pixels brighter than the level become white, the rest black (with an optional soft edge). Use LE.fx.analyze median luminance as the level for a balanced result. With duotone after it, it becomes a two-colour stencil.",
+  "where": [],
+  "demo": "threshold"
+ },
+ "expert.fx.glitch": {
+  "title": "Glitch",
+  "short": "Digital glitch: sideways-displaced bands, an RGB channel split and scan lines.",
+  "long": "Digital glitch: sideways-displaced bands, an RGB channel split and scan lines. Seeded, so a look can be reproduced exactly. Subtle: split 3–5, scan lines 30. Heavy: blocks 40–70, block height 10–30, split 8. Change seed to move the displaced bands.",
+  "where": [],
+  "demo": "glitch"
+ },
+ "expert.fx.emboss": {
+  "title": "Emboss",
+  "short": "Relief: edges become raised or sunken as if lit from the angle, on grey or on the picture's own colours.",
+  "long": "Relief: edges become raised or sunken as if lit from the angle, on grey or on the picture's own colours. Stamped metal: amount 100, height 2, strength 150, grey. A subtle relief on the photo: keep colour, amount 40.",
+  "where": [],
+  "demo": "emboss"
+ },
+ "expert.fx.edge-glow": {
+  "title": "Glowing edges",
+  "short": "Neon outlines: the picture's edges glow in their own colours on black.",
+  "long": "Neon outlines: the picture's edges glow in their own colours on black. Follow with glow (threshold 0.3) for a neon-sign look. Raise smoothness on noisy photos so only real edges light up.",
+  "where": [],
+  "demo": "edge-glow"
+ },
+ "expert.fx.oil-paint": {
+  "title": "Oil paint",
+  "short": "A painterly look: flat, brush-like patches of colour with crisp edges (a generalised Kuwahara filter).",
+  "long": "A painterly look: flat, brush-like patches of colour with crisp edges (a generalised Kuwahara filter). Brush size 3–6 on a 1,000–2,000 px picture; follow with texture-overlay (canvas) and a little clarity for a painting. Higher sharpness keeps edges crisper.",
+  "where": [],
+  "demo": "oil-paint"
+ },
+ "expert.fx.sketch": {
+  "title": "Sketch",
+  "short": "Turns the photo into a pencil sketch: dark strokes where edges and texture are, white elsewhere; optionally coloured pencil.",
+  "long": "Turns the photo into a pencil sketch: dark strokes where edges and texture are, white elsewhere; optionally coloured pencil. Add texture-overlay (paper) after it for a drawing on paper. Stroke width 2–5 for fine lines; 10+ for charcoal.",
+  "where": [],
+  "demo": "sketch"
+ },
+ "expert.fx.texture-overlay": {
+  "title": "Texture overlay",
+  "short": "A generated surface texture (paper, canvas or concrete) lit from an angle and soft-light blended over the picture, so it looks printed or painted on that surface.",
+  "long": "A generated surface texture (paper, canvas or concrete) lit from an angle and soft-light blended over the picture, so it looks printed or painted on that surface. After oil-paint: canvas, amount 50–70. After sketch: paper, amount 60. scale changes the grain of the surface; relief its depth.",
+  "where": [],
+  "demo": "texture-overlay"
+ },
+ "expert.fx.frosted-glass": {
+  "title": "Frosted glass",
+  "short": "Looks through ground glass: pixels are scattered randomly by up to the given distance (seeded).",
+  "long": "Looks through ground glass: pixels are scattered randomly by up to the given distance (seeded). Background for text: scatter 8–15 on a masked area; combine with gaussian-blur 2 for a smoother frost.",
+  "where": [],
+  "demo": "frosted-glass"
+ },
+ "expert.fx.sun-rays": {
+  "title": "Sun rays",
+  "short": "God rays: light from a point streams through the bright gaps of the picture (trees, windows, clouds) as visible beams.",
+  "long": "God rays: light from a point streams through the bright gaps of the picture (trees, windows, clouds) as visible beams. Put position on the sun or the brightest gap; threshold 0.6–0.8 so only the sky and openings feed the rays. Pair with haze (amount 15–25) for atmosphere and with sun-glow at the same position.",
+  "where": [],
+  "demo": "sun-rays"
+ },
+ "expert.fx.haze": {
+  "title": "Haze and fog",
+  "short": "Atmospheric haze or fog with the physical exponential law: farther parts fade towards the fog colour.",
+  "long": "Atmospheric haze or fog with the physical exponential law: farther parts fade towards the fog colour. Distance comes from the depth map, a ramp towards the horizon, or is even. With a depth map (source depth) the fog follows the scene: amount 30–60, near 0.2, far 1. Landscape without a map: gradient, horizon at the real horizon line, amount 25–40. Match the fog colour to the sky near the horizon (sample it with LE.fx.analyze region).",
+  "where": [],
+  "demo": "haze"
+ },
+ "expert.fx.color-wash": {
+  "title": "Colour wash",
+  "short": "A colour (or two-colour gradient) laid over the picture with a blend mode: warm or cool washes, sunset gradients, brand-colour tints.",
+  "long": "A colour (or two-colour gradient) laid over the picture with a blend mode: warm or cool washes, sunset gradients, brand-colour tints. Golden-hour warmth: color #ff9a5c, soft light, amount 30. Sunset sky: linear from start (0.5, 0) orange to end (0.5, 0.6) violet, soft light, amount 40, masked to the sky. mode color recolours while keeping luminance.",
+  "where": [],
+  "demo": "color-wash"
+ },
+ "expert.fx.sun-glow": {
+  "title": "Sun glow",
+  "short": "A warm glow around a point (the sun, a lamp) with veiling glare that softens contrast near it, added in linear light.",
+  "long": "A warm glow around a point (the sun, a lamp) with veiling glare that softens contrast near it, added in linear light. Golden hour: position on the sun, size 0.4–0.7, amount 40–60, colour #ffb35c. Combine with sun-rays and lens-flare at the same position for a backlit scene.",
+  "where": [],
+  "demo": "sun-glow"
+ },
+ "pdf.inspector": {
+  "title": "All PDF tools",
+  "short": "Every tool of the PDF Studio as a card, by category.",
+  "long": "The inspector on the right lists every PDF tool in categories: annotate, pages, page marks, sign, forms, protect, text and scans, convert, export and office. Search finds a tool by what it does; star the ones you use most. On a phone it opens as a sheet from this button.",
+  "where": [
+   "Finding a tool you cannot see in the left panels",
+   "Keeping your most-used tools in Favourites"
+  ]
+ },
+ "pdf.cat.home": {
+  "title": "Overview",
+  "short": "Favourites, recent tools and every category.",
+  "long": "Favourites, recent tools and every category. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.annotate": {
+  "title": "Annotate",
+  "short": "Text, highlights, drawing, shapes, comments and stamps.",
+  "long": "Text, highlights, drawing, shapes, comments and stamps. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.pages": {
+  "title": "Pages",
+  "short": "Rotate, reorder, insert, delete, split and extract pages.",
+  "long": "Rotate, reorder, insert, delete, split and extract pages. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.marks": {
+  "title": "Page marks",
+  "short": "Page numbers, watermarks, headers, footers and Bates numbers.",
+  "long": "Page numbers, watermarks, headers, footers and Bates numbers. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.sign": {
+  "title": "Sign",
+  "short": "Your signature, initials, the date and check marks.",
+  "long": "Your signature, initials, the date and check marks. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.forms": {
+  "title": "Forms",
+  "short": "Fill in form fields, or place text where a form has none.",
+  "long": "Fill in form fields, or place text where a form has none. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.protect": {
+  "title": "Password and permissions",
+  "short": "Lock the file or limit printing and copying.",
+  "long": "Lock the file or limit printing and copying. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.text": {
+  "title": "Add text",
+  "short": "Click a page and type anywhere.",
+  "long": "Click a page and type anywhere. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.convert": {
+  "title": "Word, slides and sheets",
+  "short": "Turn office files into PDF pages.",
+  "long": "Turn office files into PDF pages. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.export": {
+  "title": "Export options",
+  "short": "Pages as images, compression, a copy.",
+  "long": "Pages as images, compression, a copy. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.cat.office": {
+  "title": "Office kit",
+  "short": "Fill from your details, compare, packs, workflows.",
+  "long": "Fill from your details, compare, packs, workflows. Choose a card to run the tool; cards with an arrow open the panel that holds the tool’s settings.",
+  "where": []
+ },
+ "pdf.insp.select": {
+  "title": "Select and move",
+  "short": "Pick, move and resize what you added.",
+  "long": "Pick, move and resize what you added. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.text": {
+  "title": "Add text",
+  "short": "Click a page and type anywhere.",
+  "long": "Click a page and type anywhere. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.highlighter": {
+  "title": "Highlighter",
+  "short": "Mark lines like a felt pen.",
+  "long": "Mark lines like a felt pen. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.hlbox": {
+  "title": "Highlight box",
+  "short": "Drag a soft box over an area.",
+  "long": "Drag a soft box over an area. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.pen": {
+  "title": "Draw",
+  "short": "Free-hand ink with a pen or finger.",
+  "long": "Free-hand ink with a pen or finger. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.eraser": {
+  "title": "Eraser",
+  "short": "Rub out ink you drew.",
+  "long": "Rub out ink you drew. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.note": {
+  "title": "Comment",
+  "short": "Pin a note for a reader.",
+  "long": "Pin a note for a reader. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.box": {
+  "title": "Box",
+  "short": "Drag a rectangle on a page.",
+  "long": "Drag a rectangle on a page. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.arrow": {
+  "title": "Arrow",
+  "short": "Point at something that matters.",
+  "long": "Point at something that matters. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.stamps": {
+  "title": "Stamps and icons",
+  "short": "Approved, Draft, Paid, icons and images.",
+  "long": "Approved, Draft, Paid, icons and images. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.organize": {
+  "title": "Organise pages",
+  "short": "Every page in a grid: drag to reorder.",
+  "long": "Every page in a grid: drag to reorder. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.rot-l": {
+  "title": "Rotate left",
+  "short": "The selected pages, a quarter turn.",
+  "long": "The selected pages, a quarter turn. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.rot-r": {
+  "title": "Rotate right",
+  "short": "The selected pages, a quarter turn.",
+  "long": "The selected pages, a quarter turn. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.reverse": {
+  "title": "Reverse order",
+  "short": "Last page first.",
+  "long": "Last page first. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.dup": {
+  "title": "Duplicate",
+  "short": "Copy the selected pages.",
+  "long": "Copy the selected pages. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.blank": {
+  "title": "Insert blank page",
+  "short": "After this page, the same size.",
+  "long": "After this page, the same size. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.from-file": {
+  "title": "Insert from a file",
+  "short": "Pages from a PDF, document or photo.",
+  "long": "Pages from a PDF, document or photo. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.delete": {
+  "title": "Delete pages",
+  "short": "The selected pages. Undo brings them back.",
+  "long": "The selected pages. Undo brings them back. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.extract": {
+  "title": "Extract pages",
+  "short": "The selected pages as a new PDF.",
+  "long": "The selected pages as a new PDF. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.split": {
+  "title": "Split by ranges",
+  "short": "Type ranges; each becomes its own PDF.",
+  "long": "Type ranges; each becomes its own PDF. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.page-numbers": {
+  "title": "Page numbers",
+  "short": "Number every page, in the style you choose.",
+  "long": "Number every page, in the style you choose. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.watermark": {
+  "title": "Watermark",
+  "short": "Text or a logo across every page.",
+  "long": "Text or a logo across every page. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.header-footer": {
+  "title": "Header and footer",
+  "short": "A line of text at the top or bottom.",
+  "long": "A line of text at the top or bottom. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.bates": {
+  "title": "Bates numbering",
+  "short": "Legal numbering with a prefix.",
+  "long": "Legal numbering with a prefix. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.signature": {
+  "title": "Signature",
+  "short": "Draw, type or upload yours, then place it.",
+  "long": "Draw, type or upload yours, then place it. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.initials": {
+  "title": "Initials",
+  "short": "Short version of your signature.",
+  "long": "Short version of your signature. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.date": {
+  "title": "Date",
+  "short": "Today’s date where you click.",
+  "long": "Today’s date where you click. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.check": {
+  "title": "Check mark",
+  "short": "Tick a box on a printed form.",
+  "long": "Tick a box on a printed form. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.fill": {
+  "title": "Fill this form",
+  "short": "Type into the form’s own fields.",
+  "long": "Type into the form’s own fields. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.form-text": {
+  "title": "Type on a flat form",
+  "short": "Click a line and type on a scanned form.",
+  "long": "Click a line and type on a scanned form. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.protect": {
+  "title": "Password and permissions",
+  "short": "Lock the file or limit printing and copying.",
+  "long": "Lock the file or limit printing and copying. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.clean": {
+  "title": "Remove hidden data",
+  "short": "Author, history, comments and other leftovers.",
+  "long": "Author, history, comments and other leftovers. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.redact": {
+  "title": "Redact",
+  "short": "Black out text for good when you save.",
+  "long": "Black out text for good when you save. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.whiteout": {
+  "title": "Whiteout",
+  "short": "Cover something with white.",
+  "long": "Cover something with white. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.ocr": {
+  "title": "Read text of scans",
+  "short": "Make scanned pages searchable and copyable.",
+  "long": "Make scanned pages searchable and copyable. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.camera": {
+  "title": "Scan with the camera",
+  "short": "Paper to a clean, straight PDF.",
+  "long": "Paper to a clean, straight PDF. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.find": {
+  "title": "Find in document",
+  "short": "Search the words on every page.",
+  "long": "Search the words on every page. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.merge": {
+  "title": "Merge files",
+  "short": "Add PDFs, documents or photos at the end.",
+  "long": "Add PDFs, documents or photos at the end. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.convert": {
+  "title": "Word, slides and sheets",
+  "short": "Turn office files into PDF pages.",
+  "long": "Turn office files into PDF pages. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.images": {
+  "title": "Images to PDF",
+  "short": "Photos and scans as pages.",
+  "long": "Photos and scans as pages. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.save": {
+  "title": "Save PDF",
+  "short": "Download the edited PDF.",
+  "long": "Download the edited PDF. It works at once on the open document, and Undo takes it back.",
+  "where": []
+ },
+ "pdf.insp.export": {
+  "title": "Export options",
+  "short": "Pages as images, compression, a copy.",
+  "long": "Pages as images, compression, a copy. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.office": {
+  "title": "Office kit",
+  "short": "Fill from your details, compare, packs, workflows.",
+  "long": "Fill from your details, compare, packs, workflows. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.docs": {
+  "title": "Invoices and quotes",
+  "short": "Make one, or pull tables out of a PDF.",
+  "long": "Make one, or pull tables out of a PDF. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ },
+ "pdf.insp.bulk": {
+  "title": "Bulk jobs",
+  "short": "Protect, split, watermark or compress many files.",
+  "long": "Protect, split, watermark or compress many files. It opens the panel with its settings, on the left (in a sheet on a phone).",
+  "where": []
+ }
+}

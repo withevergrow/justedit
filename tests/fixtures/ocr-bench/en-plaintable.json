@@ -1,0 +1,891 @@
+{
+ "id": "en-plaintable",
+ "lang": "en",
+ "langs": [
+  "eng"
+ ],
+ "kind": "plaintable",
+ "dpi": 150,
+ "width": 1241,
+ "height": 595,
+ "image": "en-plaintable.png",
+ "text": "Ferry timetable for the spring, evening crossings\nCrossing\nLeaves quay\nArrives point\nSeats left\nFirst evening\n18:30\n18:55\n42\nSecond evening\n19:45\n20:10\n17\nLate supper run\n21:00\n21:25\n8\nLast crossing\n23:15\n23:40\n30\nThe captain, Owen Marsh, learned to sail on the same stretch of water as a boy. He says the hardest part of the\njob is the fog that rolls in from the estuary in autumn. \"You trust the radar, the chart and your ears,\" he said. \"In\nthat order.\"",
+ "lines": [
+  {
+   "text": "Ferry timetable for the spring, evening crossings",
+   "words": [
+    {
+     "text": "Ferry",
+     "box": [
+      90,
+      96,
+      142.5,
+      115
+     ]
+    },
+    {
+     "text": "timetable",
+     "box": [
+      148.4,
+      96,
+      240.6,
+      111
+     ]
+    },
+    {
+     "text": "for",
+     "box": [
+      246.4,
+      96,
+      274.4,
+      111
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      280.2,
+      96,
+      311.7,
+      111
+     ]
+    },
+    {
+     "text": "spring,",
+     "box": [
+      317.6,
+      96,
+      387.6,
+      115
+     ]
+    },
+    {
+     "text": "evening",
+     "box": [
+      393.4,
+      96,
+      472.7,
+      115
+     ]
+    },
+    {
+     "text": "crossings",
+     "box": [
+      478.6,
+      96,
+      577.8,
+      115
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Crossing",
+   "words": [
+    {
+     "text": "Crossing",
+     "box": [
+      90,
+      145,
+      181,
+      164
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Leaves quay",
+   "words": [
+    {
+     "text": "Leaves",
+     "box": [
+      360,
+      145,
+      431.2,
+      160
+     ]
+    },
+    {
+     "text": "quay",
+     "box": [
+      437.1,
+      149,
+      486.1,
+      164
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Arrives point",
+   "words": [
+    {
+     "text": "Arrives",
+     "box": [
+      563,
+      145,
+      635.4,
+      160
+     ]
+    },
+    {
+     "text": "point",
+     "box": [
+      641.2,
+      145,
+      692.5,
+      164
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Seats left",
+   "words": [
+    {
+     "text": "Seats",
+     "box": [
+      766,
+      145,
+      822,
+      160
+     ]
+    },
+    {
+     "text": "left",
+     "box": [
+      827.9,
+      145,
+      859.4,
+      160
+     ]
+    }
+   ]
+  },
+  {
+   "text": "First evening",
+   "words": [
+    {
+     "text": "First",
+     "box": [
+      90,
+      185,
+      130.8,
+      200
+     ]
+    },
+    {
+     "text": "evening",
+     "box": [
+      136.7,
+      185,
+      210.2,
+      204
+     ]
+    }
+   ]
+  },
+  {
+   "text": "18:30",
+   "words": [
+    {
+     "text": "18:30",
+     "box": [
+      360,
+      185,
+      412.6,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "text": "18:55",
+   "words": [
+    {
+     "text": "18:55",
+     "box": [
+      563,
+      185,
+      615.6,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "text": "42",
+   "words": [
+    {
+     "text": "42",
+     "box": [
+      766,
+      185,
+      789.4,
+      200
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Second evening",
+   "words": [
+    {
+     "text": "Second",
+     "box": [
+      90,
+      225,
+      161.2,
+      240
+     ]
+    },
+    {
+     "text": "evening",
+     "box": [
+      167.1,
+      225,
+      240.6,
+      244
+     ]
+    }
+   ]
+  },
+  {
+   "text": "19:45",
+   "words": [
+    {
+     "text": "19:45",
+     "box": [
+      360,
+      225,
+      412.6,
+      240
+     ]
+    }
+   ]
+  },
+  {
+   "text": "20:10",
+   "words": [
+    {
+     "text": "20:10",
+     "box": [
+      563,
+      225,
+      615.6,
+      240
+     ]
+    }
+   ]
+  },
+  {
+   "text": "17",
+   "words": [
+    {
+     "text": "17",
+     "box": [
+      766,
+      225,
+      789.4,
+      240
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Late supper run",
+   "words": [
+    {
+     "text": "Late",
+     "box": [
+      90,
+      265,
+      130.9,
+      280
+     ]
+    },
+    {
+     "text": "supper",
+     "box": [
+      136.7,
+      269,
+      200.9,
+      284
+     ]
+    },
+    {
+     "text": "run",
+     "box": [
+      206.8,
+      269,
+      237.1,
+      280
+     ]
+    }
+   ]
+  },
+  {
+   "text": "21:00",
+   "words": [
+    {
+     "text": "21:00",
+     "box": [
+      360,
+      265,
+      412.6,
+      280
+     ]
+    }
+   ]
+  },
+  {
+   "text": "21:25",
+   "words": [
+    {
+     "text": "21:25",
+     "box": [
+      563,
+      265,
+      615.6,
+      280
+     ]
+    }
+   ]
+  },
+  {
+   "text": "8",
+   "words": [
+    {
+     "text": "8",
+     "box": [
+      766,
+      265,
+      777.7,
+      280
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Last crossing",
+   "words": [
+    {
+     "text": "Last",
+     "box": [
+      90,
+      305,
+      129.7,
+      320
+     ]
+    },
+    {
+     "text": "crossing",
+     "box": [
+      135.5,
+      305,
+      213.7,
+      324
+     ]
+    }
+   ]
+  },
+  {
+   "text": "23:15",
+   "words": [
+    {
+     "text": "23:15",
+     "box": [
+      360,
+      305,
+      412.6,
+      320
+     ]
+    }
+   ]
+  },
+  {
+   "text": "23:40",
+   "words": [
+    {
+     "text": "23:40",
+     "box": [
+      563,
+      305,
+      615.6,
+      320
+     ]
+    }
+   ]
+  },
+  {
+   "text": "30",
+   "words": [
+    {
+     "text": "30",
+     "box": [
+      766,
+      305,
+      789.4,
+      320
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The captain, Owen Marsh, learned to sail on the same stretch of water as a boy. He says the hardest part of the",
+   "words": [
+    {
+     "text": "The",
+     "box": [
+      90,
+      377,
+      126.2,
+      392
+     ]
+    },
+    {
+     "text": "captain,",
+     "box": [
+      132,
+      377,
+      205.6,
+      396
+     ]
+    },
+    {
+     "text": "Owen",
+     "box": [
+      211.4,
+      377,
+      266.3,
+      392
+     ]
+    },
+    {
+     "text": "Marsh,",
+     "box": [
+      272.1,
+      377,
+      336.3,
+      395
+     ]
+    },
+    {
+     "text": "learned",
+     "box": [
+      342.1,
+      377,
+      412.2,
+      392
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      418,
+      377,
+      435.5,
+      392
+     ]
+    },
+    {
+     "text": "sail",
+     "box": [
+      441.4,
+      377,
+      472.9,
+      392
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      478.7,
+      381,
+      502.1,
+      392
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      507.9,
+      377,
+      537.1,
+      392
+     ]
+    },
+    {
+     "text": "same",
+     "box": [
+      542.9,
+      381,
+      594.3,
+      392
+     ]
+    },
+    {
+     "text": "stretch",
+     "box": [
+      600.1,
+      377,
+      663.1,
+      392
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      669,
+      377,
+      686.5,
+      392
+     ]
+    },
+    {
+     "text": "water",
+     "box": [
+      692.3,
+      377,
+      743.7,
+      392
+     ]
+    },
+    {
+     "text": "as",
+     "box": [
+      749.5,
+      381,
+      771.7,
+      392
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      777.5,
+      381,
+      789.2,
+      392
+     ]
+    },
+    {
+     "text": "boy.",
+     "box": [
+      795,
+      377,
+      833.2,
+      396
+     ]
+    },
+    {
+     "text": "He",
+     "box": [
+      839,
+      377,
+      865.8,
+      392
+     ]
+    },
+    {
+     "text": "says",
+     "box": [
+      871.7,
+      381,
+      914.8,
+      396
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      920.7,
+      377,
+      949.9,
+      392
+     ]
+    },
+    {
+     "text": "hardest",
+     "box": [
+      955.7,
+      377,
+      1025.8,
+      392
+     ]
+    },
+    {
+     "text": "part",
+     "box": [
+      1031.6,
+      377,
+      1067.8,
+      396
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      1073.6,
+      377,
+      1091.1,
+      392
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      1097,
+      377,
+      1126.1,
+      392
+     ]
+    }
+   ]
+  },
+  {
+   "text": "job is the fog that rolls in from the estuary in autumn. \"You trust the radar, the chart and your ears,\" he said. \"In",
+   "words": [
+    {
+     "text": "job",
+     "box": [
+      90,
+      409,
+      118,
+      428
+     ]
+    },
+    {
+     "text": "is",
+     "box": [
+      123.9,
+      409,
+      139,
+      424
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      144.9,
+      409,
+      174.1,
+      424
+     ]
+    },
+    {
+     "text": "fog",
+     "box": [
+      179.9,
+      409,
+      209.1,
+      428
+     ]
+    },
+    {
+     "text": "that",
+     "box": [
+      214.9,
+      409,
+      249.9,
+      424
+     ]
+    },
+    {
+     "text": "rolls",
+     "box": [
+      255.8,
+      409,
+      294.3,
+      424
+     ]
+    },
+    {
+     "text": "in",
+     "box": [
+      300.1,
+      409,
+      316.5,
+      424
+     ]
+    },
+    {
+     "text": "from",
+     "box": [
+      322.3,
+      409,
+      364.3,
+      424
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      370.1,
+      409,
+      399.3,
+      424
+     ]
+    },
+    {
+     "text": "estuary",
+     "box": [
+      405.2,
+      409,
+      474,
+      428
+     ]
+    },
+    {
+     "text": "in",
+     "box": [
+      479.9,
+      409,
+      496.2,
+      424
+     ]
+    },
+    {
+     "text": "autumn.",
+     "box": [
+      502,
+      409,
+      577.9,
+      424
+     ]
+    },
+    {
+     "text": "\"You",
+     "box": [
+      583.7,
+      409,
+      626.6,
+      424
+     ]
+    },
+    {
+     "text": "trust",
+     "box": [
+      632.5,
+      409,
+      673.3,
+      424
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      679.1,
+      409,
+      708.3,
+      424
+     ]
+    },
+    {
+     "text": "radar,",
+     "box": [
+      714.2,
+      409,
+      767.9,
+      427
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      773.7,
+      409,
+      802.9,
+      424
+     ]
+    },
+    {
+     "text": "chart",
+     "box": [
+      808.7,
+      409,
+      855.4,
+      424
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      861.3,
+      409,
+      896.3,
+      424
+     ]
+    },
+    {
+     "text": "your",
+     "box": [
+      902.1,
+      413,
+      943,
+      428
+     ]
+    },
+    {
+     "text": "ears,\"",
+     "box": [
+      948.8,
+      409,
+      1003,
+      427
+     ]
+    },
+    {
+     "text": "he",
+     "box": [
+      1008.8,
+      409,
+      1032.1,
+      424
+     ]
+    },
+    {
+     "text": "said.",
+     "box": [
+      1038,
+      409,
+      1082.3,
+      424
+     ]
+    },
+    {
+     "text": "\"In",
+     "box": [
+      1088.2,
+      409,
+      1113.1,
+      424
+     ]
+    }
+   ]
+  },
+  {
+   "text": "that order.\"",
+   "words": [
+    {
+     "text": "that",
+     "box": [
+      90,
+      441,
+      125,
+      456
+     ]
+    },
+    {
+     "text": "order.\"",
+     "box": [
+      130.9,
+      441,
+      192,
+      456
+     ]
+    }
+   ]
+  }
+ ]
+}

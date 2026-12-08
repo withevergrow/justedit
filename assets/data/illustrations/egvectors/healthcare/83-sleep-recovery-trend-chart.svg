@@ -1,0 +1,117 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s83-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s83-glow" cx="0.3" cy="0.35" r="0.52">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="s83-hypno-fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.25"/>
+    <stop offset="100%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.04"/>
+  </linearGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s83-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s83-glow)"/>
+
+<!-- Main Sleep Architecture & Hypnogram Card -->
+<rect x="60" y="76" width="600" height="444" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="52" y="68" width="600" height="444" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="52" y="68" width="600" height="444" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Header with Crescent Emblem -->
+<rect x="78" y="90" width="40" height="40" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+<path d="M104 102 A10 10 0 1 0 104 118 A8 8 0 1 1 104 102 Z" class="c-primary" fill="#4F46E5"/>
+<rect x="132" y="96" width="166" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="132" y="114" width="108" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<line x1="52" y1="146" x2="652" y2="146" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Hypnogram Stage Chart Area -->
+<rect x="78" y="166" width="548" height="186" rx="14" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.7"/>
+<line x1="94" y1="204" x2="610" y2="204" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="94" y1="242" x2="610" y2="242" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="94" y1="280" x2="610" y2="280" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="94" y1="318" x2="610" y2="318" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+
+<!-- Smooth Hypnogram Curve -->
+<path d="M96 204 C122 204 128 242 152 242 C176 242 182 308 214 308 C246 308 256 242 284 242 C312 242 318 216 346 216 C374 216 382 292 414 292 C446 292 454 218 486 218 C518 218 530 250 562 246 C586 242 596 204 610 204 L610 318 L96 318 Z" fill="url(#s83-hypno-fill)"/>
+<path d="M96 204 C122 204 128 242 152 242 C176 242 182 308 214 308 C246 308 256 242 284 242 C312 242 318 216 346 216 C374 216 382 292 414 292 C446 292 454 218 486 218 C518 218 530 250 562 246 C586 242 596 204 610 204" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.8" stroke-linecap="round"/>
+
+<!-- Stage Highlight Dots -->
+<circle cx="214" cy="308" r="5" class="c-primary" fill="#4F46E5"/>
+<circle cx="346" cy="216" r="5" class="c-accent" fill="#06B6D4"/>
+<circle cx="486" cy="218" r="5" class="c-accent" fill="#06B6D4"/>
+
+<!-- Sleep Stage Breakdown Stacked Bar & Legend -->
+<rect x="78" y="370" width="440" height="16" rx="8" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="78" y="370" width="124" height="16" rx="8" class="c-primary" fill="#4F46E5"/>
+<rect x="206" y="370" width="118" height="16" rx="4" class="c-accent" fill="#06B6D4"/>
+<rect x="328" y="370" width="150" height="16" rx="4" class="c-success" fill="#10B981"/>
+
+<!-- Bottom Overnight Delta Mini Cards -->
+<rect x="78" y="406" width="166" height="82" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="78" y="406" width="166" height="82" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="94" y="422" width="76" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="94" y="440" width="84" height="12" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="94" y="462" width="60" height="12" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+
+<rect x="258" y="406" width="166" height="82" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="258" y="406" width="166" height="82" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="274" y="422" width="68" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="274" y="440" width="76" height="12" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="274" y="462" width="64" height="12" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+
+<!-- Floating 2.5D Readiness / Recovery Score Card (Right) -->
+<rect x="518" y="290" width="242" height="248" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.11"/>
+<rect x="510" y="282" width="242" height="248" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="510" y="282" width="242" height="248" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="530" y="302" width="112" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="530" y="318" width="74" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+<circle cx="631" cy="394" r="46" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="11"/>
+<path d="M631 348 A46 46 0 1 1 592 370" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="11" stroke-linecap="round"/>
+<circle cx="631" cy="394" r="22" class="c-success-soft" fill="#ECFDF5"/>
+<path d="M637 383 A12 12 0 1 0 637 405 A9.5 9.5 0 1 1 637 383 Z" class="c-success" fill="#10B981"/>
+
+<rect x="534" y="462" width="194" height="14" rx="7" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="534" y="462" width="152" height="14" rx="7" class="c-accent" fill="#06B6D4"/>
+<rect x="556" y="490" width="150" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="580" y="498" width="102" height="6" rx="3" class="c-success" fill="#10B981"/>
+</svg>

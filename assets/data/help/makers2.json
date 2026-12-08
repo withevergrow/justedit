@@ -1,0 +1,74 @@
+{
+  "maker-flyer": {
+    "title": "Flyer",
+    "short": "A headline, three points, when and where, and an optional QR code, for print or social.",
+    "long": "Type the words once and pick a look: more than thirty, from clean and Swiss grid to bold retail, botanical and Art Deco, plus ten luxury looks. Every look is ordinary editable layers, so you can change anything afterwards. A5, A4 and US Letter print at 300 dpi; the 4:5 size is for social posts.",
+    "where": ["Classes, open days and events", "A sale or launch in a shop window", "A notice board or a social post"]
+  },
+  "maker-resume": {
+    "title": "CV on one page",
+    "short": "A one-page CV in thirty-plus looks that stay readable by applicant tracking systems.",
+    "long": "Every look keeps real, selectable text in reading order: name, title, contact, profile, experience, education, skills. The luxury looks use refined type, fine rules and a coloured header band, never images of text, so screening software reads them like a plain CV. Save as a PDF from Download.",
+    "where": ["Job applications", "A portfolio or speaker bio page", "A printed CV for an interview"]
+  },
+  "maker-greetingcard": {
+    "title": "Greeting card",
+    "short": "A folded or flat card for thanks, birthdays and congratulations, with your message inside.",
+    "long": "The front carries the words, an ornament or your photo; the inside page carries Dear…, the message and who it is from in the same paper and type. Folded cards print on A4 or A5 with a fold guide you can hide. The name and message are fields, so Create many makes one card per person.",
+    "where": ["Thank-you cards after an event", "Birthday and season's greetings", "Client and staff cards for a business"]
+  },
+  "maker-eventkit": {
+    "title": "Event kit",
+    "short": "One set of details becomes an invitation, a story, a banner and printable name tags that match.",
+    "long": "Pick a look once and every piece follows it: frame, type, colours and photo treatment. Name tags come eight to an A4 or Letter sheet with light cut guides.",
+    "where": ["Supper clubs and parties", "Conferences, launches and workshops", "Private dinners and members' evenings"]
+  },
+  "maker-qrinvite": {
+    "title": "Invitation with QR",
+    "short": "An invitation with a scannable code for RSVPs, the map or the address.",
+    "long": "Paste your RSVP, map or address link; nothing is looked up. The code always prints dark on a white tile with a quiet zone so phones read it, in every look, including the dark luxury ones.",
+    "where": ["Weddings and anniversaries", "Corporate dinners and launches", "Birthdays, showers and housewarmings"]
+  },
+  "maker-wifisign": {
+    "title": "Wi-Fi sign",
+    "short": "A sign with a code that joins your Wi-Fi, and the password in print.",
+    "long": "The code uses the standard Wi-Fi format phones understand. The network name and password are also printed in a clear monospaced face, even in the luxury looks, so guests can type them.",
+    "where": ["Hotel rooms and suites", "Cafés, restaurants and lounges", "Holiday rentals and guest rooms"]
+  },
+  "maker-labels": {
+    "title": "Labels and gift tags",
+    "short": "A sheet of labels or gift tags with cut guides, in thirty-plus looks.",
+    "long": "Generic label grids from 8 to 65 a sheet, or nine gift tags with punch holes. Luxury looks frame each label like an apothecary jar, a cellar bottle or a boutique swing tag; turn the cut guides off for pre-cut sheets.",
+    "where": ["Jars, bottles and pantry", "Gifts and hampers", "Products for a market stall or small shop"]
+  },
+  "maker-calendar": {
+    "title": "Calendar and planner",
+    "short": "A month to hang up or a week to plan, ready to print.",
+    "long": "Mark days with notes, start weeks on Monday or Sunday, add a photo. Light looks print on their own paper colour; dark looks print on white under a band of their colour to save ink.",
+    "where": ["A family or office wall calendar", "A weekly planner", "A client gift calendar with your photo"]
+  },
+  "maker-looks-luxury": {
+    "title": "Luxury looks",
+    "short": "Ten looks in the manner of a five-star hotel, a couture house, a members' club, a watchmaker and fine dining.",
+    "long": "Maison, Grand hotel, Members' club, Horloger, Dégustation, Emerald, Atelier, Noir, Riviera and Heritage pair refined serifs and scripts with fine rules, engraved or Art Deco borders, deep tones and generous space. The same ten looks run across the flyer, CV, card, event kit, invitation, Wi-Fi sign, labels and calendar, so a whole set matches.",
+    "where": ["Hotels, restaurants and boutiques", "Weddings, galas and private dinners", "Premium products and gifts"]
+  },
+  "maker-looks-classic": {
+    "title": "Established looks",
+    "short": "The styles people ask for by name: Swiss grid, Scandinavian, corporate, Art Deco, botanical, retro, magazine and more.",
+    "long": "Each look is a complete pairing of type, colour and ornament: Swiss grid (Inter Tight and a red bar), Scandinavian (Jost and sage), Art Deco (Poiret One with fan rays), Botanical (Fraunces italic with leaf sprigs), Retro seventies (Shrikhand with rainbow arcs), Magazine (Gloock and Newsreader), Bauhaus, Brutalist, Japandi, Neon night and others.",
+    "where": ["Matching a brand's existing style", "Quickly trying very different directions", "Sets of pieces that need one identity"]
+  },
+  "maker-look-horloger": {
+    "title": "Horloger",
+    "short": "Midnight and platinum with an engine-turned guilloché rosette, in the manner of a fine watchmaker.",
+    "long": "Marcellus capitals, light Jost text, a hairline frame and a guilloché pattern drawn as fine lines behind the content. Photos sit in a round dial-like window with a hairline ring.",
+    "where": ["Product launches", "Private client evenings", "Premium Wi-Fi and room signs"]
+  },
+  "maker-look-members": {
+    "title": "Members' club",
+    "short": "Oxblood and brass with an engraved border and a monogram.",
+    "long": "Libre Caslon italic display, EB Garamond text, a triple engraved border with corner rosettes and a faint pinstripe. Without a photo it shows a monogram roundel made from the initials.",
+    "where": ["Club evenings and cellar dinners", "Wine and spirits labels", "Invitations and place cards"]
+  }
+}

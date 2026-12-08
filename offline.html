@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en" data-root="/">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Offline | JustEdit</title>
+<meta name="description" content="You are offline. Everything saved on this device keeps working.">
+<link rel="canonical" href="https://justedit.io/offline.html">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5F5F7">
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="icon" href="/assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="JustEdit">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JustEdit">
+<meta property="og:title" content="Offline | JustEdit">
+<meta property="og:description" content="You are offline. Everything saved on this device keeps working.">
+<meta property="og:url" content="https://justedit.io/offline.html">
+<meta property="og:image" content="https://justedit.io/assets/icons/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/assets/css/app.css">
+<link rel="stylesheet" href="/assets/css/le-skins.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}</script>
+
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<main id="main" class="container" style="max-width:720px"><section class="hero"><span class="eyebrow" data-i18n="offline.eyebrow">Offline</span><h1 data-i18n="offline.title">This page is not on this device yet</h1><p class="lead" id="le-off-lead" data-i18n="offline.lead">You are offline, and this page was never opened here before. Everything below is saved on this device and works without a connection.</p></section><div class="content"><section class="card"><p id="le-off-part" hidden></p><ul id="le-off-links"><li><a href="/" data-i18n="drawer.home">Home</a></li><li><a href="/studio/" data-i18n="drawer.photoStudio">Design Studio</a></li><li><a href="/pdf-studio/" data-i18n="drawer.pdfStudio">PDF Studio</a></li><li><a href="/convert-to-pdf/" data-i18n="drawer.convertToPdf">Convert to PDF</a></li><li><a href="/convert-pdf/" data-i18n="drawer.convertPdf">Convert PDF to anything</a></li><li><a href="/image-compressor/">Compress a photo</a></li><li><a href="/merge-pdf/">Merge PDF</a></li></ul><p style="margin-top:1em"><a class="btn" href="" data-i18n="btn.tryAgain">Try again</a></p></section></div></main><script>(function(){var P=[['/pdf-studio/','The PDF Studio'],['/studio/','The Design Studio']],p=location.pathname,m=P.filter(function(x){return p.indexOf(x[0])===0})[0],el=document.getElementById('le-off-part');
+if(m){el.textContent=m[1]+' is not kept offline on this device. Connect to the internet to open it; it is then saved as you use it. To keep it offline, open Storage on this device, then Downloads for offline use.';el.hidden=false}
+if(!window.caches)return;var L=[].slice.call(document.querySelectorAll('#le-off-links a')),N=0;Promise.all(L.map(function(a){return caches.match(a.href,{ignoreSearch:true}).then(function(r){if(r)N++;else if(a.getAttribute('href')!=='/')a.parentNode.hidden=true}).catch(function(){})})).then(function(){if(N)return;var l=document.getElementById('le-off-lead');if(l){l.removeAttribute('data-i18n');l.textContent='You are offline, and nothing else has been saved on this device yet. Connect to the internet and open the tools you use; they are then saved here and work without a connection.'}})})();</script><footer class="site-footer"><div class="container">
+  <span>© 2026 JustEdit · Works offline. Your bills, IDs, and photos never leave your device.</span>
+  <span><a href="/">All tools</a> · <a href="/about/">About &amp; privacy</a> · <a href="/llms.txt">llms.txt</a></span>
+</div></footer>
+<script src="/assets/js/app.js"></script>
+</body>
+</html>

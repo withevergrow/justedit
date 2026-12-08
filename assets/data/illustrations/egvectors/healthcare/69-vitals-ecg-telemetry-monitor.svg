@@ -1,0 +1,158 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s69-grid" width="20" height="20" patternUnits="userSpaceOnUse">
+    <path d="M 20 0 L 0 0 0 20" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.65"/>
+  </pattern>
+  <pattern id="s69-ecg-grid" width="16" height="16" patternUnits="userSpaceOnUse">
+    <path d="M 16 0 L 0 0 0 16" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.8" stroke-opacity="0.75"/>
+  </pattern>
+  <radialGradient id="s69-glow" cx="0.45" cy="0.45" r="0.52">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="s69-ecg-fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.22"/>
+    <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="s69-pleth-fill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.2"/>
+    <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s69-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s69-glow)"/>
+
+<!-- Main Telemetry Monitor Frame -->
+<rect x="64" y="82" width="676" height="446" rx="20" class="c-shadow" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="54" y="72" width="676" height="446" rx="18" class="c-surface" fill="#FFFFFF"/>
+<rect x="54" y="72" width="676" height="446" rx="18" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Monitor Top Status Bar -->
+<rect x="74" y="90" width="636" height="44" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="96" cy="112" r="6" class="c-success" fill="#10B981"/>
+<circle cx="96" cy="112" r="10" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="1.5" stroke-opacity="0.35"/>
+<rect x="114" y="106" width="110" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="114" y="118" width="64" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+<rect x="476" y="99" width="84" height="26" rx="13" class="c-surface" fill="#FFFFFF"/>
+<rect x="476" y="99" width="84" height="26" rx="13" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="492" y="109" width="52" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<rect x="572" y="99" width="122" height="26" rx="13" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="588" cy="112" r="4" class="c-success" fill="#10B981"/>
+<rect x="598" y="109" width="82" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Left Telemetry Waveforms Panel -->
+<rect x="74" y="150" width="442" height="346" rx="14" class="c-bg" fill="#F8FAFC"/>
+<rect x="74" y="150" width="442" height="346" rx="14" fill="url(#s69-ecg-grid)"/>
+<rect x="74" y="150" width="442" height="346" rx="14" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Channel 1: ECG Lead II -->
+<rect x="90" y="164" width="66" height="20" rx="6" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="100" y="171" width="46" height="6" rx="3" class="c-success" fill="#10B981"/>
+<rect x="446" y="168" width="52" height="10" rx="5" class="c-surface" fill="#FFFFFF"/>
+<rect x="454" y="171" width="36" height="4" rx="2" class="c-muted" fill="#94A3B8"/>
+
+<path d="M88 228 L126 228 L134 221 L142 228 L156 228 L161 236 L168 176 L176 246 L182 228 L198 228 C206 216 218 216 226 228 L272 228 L280 221 L288 228 L302 228 L307 236 L314 176 L322 246 L328 228 L344 228 C352 216 364 216 372 228 L418 228 L426 221 L434 228 L448 228 L453 236 L460 176 L468 246 L474 228 L502 228 L502 260 L88 260 Z" fill="url(#s69-ecg-fill)"/>
+<path d="M88 228 L126 228 L134 221 L142 228 L156 228 L161 236 L168 176 L176 246 L182 228 L198 228 C206 216 218 216 226 228 L272 228 L280 221 L288 228 L302 228 L307 236 L314 176 L322 246 L328 228 L344 228 C352 216 364 216 372 228 L418 228 L426 221 L434 228 L448 228 L453 236 L460 176 L468 246 L474 228 L502 228" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="502" cy="228" r="4.5" class="c-success" fill="#10B981"/>
+
+<line x1="88" y1="264" x2="502" y2="264" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+
+<!-- Channel 2: SpO2 Plethysmograph -->
+<rect x="90" y="276" width="66" height="20" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="100" y="283" width="46" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+<path d="M88 344 C106 344 114 300 128 300 C140 300 146 322 156 320 C166 318 176 344 196 344 C214 344 222 300 236 300 C248 300 254 322 264 320 C274 318 284 344 304 344 C322 344 330 300 344 300 C356 300 362 322 372 320 C382 318 392 344 412 344 C430 344 438 300 452 300 C464 300 470 322 480 320 C488 318 494 334 502 338 L502 362 L88 362 Z" fill="url(#s69-pleth-fill)"/>
+<path d="M88 344 C106 344 114 300 128 300 C140 300 146 322 156 320 C166 318 176 344 196 344 C214 344 222 300 236 300 C248 300 254 322 264 320 C274 318 284 344 304 344 C322 344 330 300 344 300 C356 300 362 322 372 320 C382 318 392 344 412 344 C430 344 438 300 452 300 C464 300 470 322 480 320 C488 318 494 334 502 338" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="502" cy="338" r="4" class="c-accent" fill="#06B6D4"/>
+
+<line x1="88" y1="368" x2="502" y2="368" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+
+<!-- Channel 3: Resp / Capnography -->
+<rect x="90" y="382" width="66" height="20" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="100" y="389" width="46" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<path d="M88 462 L114 462 L124 416 L178 412 L188 462 L248 462 L258 416 L312 412 L322 462 L382 462 L392 416 L446 412 L456 462 L502 462" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="502" cy="462" r="4" class="c-primary" fill="#4F46E5"/>
+
+<!-- Right Numeric Parameter Modules -->
+<!-- HR Card -->
+<rect x="532" y="150" width="178" height="104" rx="14" class="c-surface" fill="#FFFFFF"/>
+<rect x="532" y="150" width="178" height="104" rx="14" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="532" y="150" width="6" height="104" rx="3" class="c-success" fill="#10B981"/>
+<rect x="552" y="166" width="44" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<!-- Geometric Heart Emblem -->
+<path d="M680 174 C677 169 669 170 669 177 C669 183 680 189 680 189 C680 189 691 183 691 177 C691 170 683 169 680 174 Z" class="c-success" fill="#10B981"/>
+<rect x="552" y="192" width="44" height="22" rx="6" class="c-ink" fill="#0F172A"/>
+<rect x="606" y="197" width="38" height="12" rx="6" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="613" y="201" width="24" height="4" rx="2" class="c-success" fill="#10B981"/>
+<rect x="654" y="198" width="36" height="10" rx="5" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="552" y="232" width="140" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="552" y="232" width="96" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- SpO2 Card -->
+<rect x="532" y="270" width="178" height="104" rx="14" class="c-surface" fill="#FFFFFF"/>
+<rect x="532" y="270" width="178" height="104" rx="14" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="532" y="270" width="6" height="104" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="552" y="286" width="52" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<circle cx="680" cy="292" r="8" class="c-accent-soft" fill="#ECFEFF"/>
+<circle cx="680" cy="292" r="4" class="c-accent" fill="#06B6D4"/>
+<rect x="552" y="314" width="68" height="20" rx="6" class="c-ink" fill="#0F172A"/>
+<rect x="634" y="317" width="58" height="14" rx="7" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="642" y="322" width="42" height="4" rx="2" class="c-accent" fill="#06B6D4"/>
+<rect x="552" y="352" width="140" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="552" y="352" width="128" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+<!-- NIBP Card -->
+<rect x="532" y="390" width="178" height="106" rx="14" class="c-surface" fill="#FFFFFF"/>
+<rect x="532" y="390" width="178" height="106" rx="14" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="532" y="390" width="6" height="106" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="552" y="406" width="64" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="552" y="432" width="52" height="20" rx="6" class="c-ink" fill="#0F172A"/>
+<rect x="612" y="432" width="44" height="20" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="620" y="439" width="28" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="552" y="472" width="140" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="552" y="472" width="84" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<!-- Floating 2.5D Alarm Threshold Callout Badge -->
+<rect x="534" y="42" width="222" height="64" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+<rect x="528" y="36" width="222" height="64" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="528" y="36" width="222" height="64" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="544" y="50" width="36" height="36" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+<path d="M552 68 H558 L561 61 L565 75 L568 68 H572" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="592" y="54" width="96" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="592" y="70" width="134" height="6" rx="3" class="c-success" fill="#10B981"/>
+</svg>

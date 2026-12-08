@@ -1,0 +1,156 @@
+/* JustEdit mini app: Bingo card maker pages (assets/js/mini/bingo.js, docs/MINIAPPS.md).
+   Scope .mp-bingo, class prefix bg-. Sizes in mm and pt. Colours come from variables set on each page by the app. */
+.mp-bingo {
+  --bg-a: #1971C2; --bg-b: #F08C00; --bg-a-on: #FFFFFF; --bg-b-on: #16131C; --bg-a-text: #1971C2; --bg-b-text: #8A5000;
+  --bg-a-soft: #E3EEF8; --bg-b-soft: #FDF1DF; --bg-a-line: #7FAEDC;
+  --bg-small: var(--mp-font); --bg-wt: 800; --bg-wc: 700; --bg-wx: 600; --bg-ws: 500;
+  --bg-cut: #8D8A96;
+}
+
+/* ---------- the sheet of cards ---------- */
+.mp-bingo .bg-sheet { flex: 1 1 0; min-height: 0; min-width: 0; display: grid; position: relative; }
+.mp-bingo .bg-slot { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; }
+.mp-bingo .bg-cut { position: absolute; display: block; border: 0 dashed var(--bg-cut); }
+.mp-bingo .bg-cut-v { top: 0; bottom: 0; width: 0; border-left-width: 0.25mm; }
+.mp-bingo .bg-cut-h { left: 0; right: 0; height: 0; border-top-width: 0.25mm; }
+.mp-bingo .bg-warn { flex: none; height: 7mm; padding-top: 1.2mm; overflow: hidden; color: var(--mp-muted); font-family: var(--bg-small); font-weight: var(--bg-ws); font-size: 7pt; line-height: 1.2; }
+
+/* ---------- a card ---------- */
+.mp-bingo .bg-card { position: relative; flex: none; display: flex; flex-direction: column; overflow: hidden; background: #FFFFFF; color: var(--mp-ink); border: 0.8mm solid var(--mp-ink); border-radius: 2mm; }
+.mp-bingo .bg-frame { position: absolute; left: 0.9mm; top: 0.9mm; right: 0.9mm; bottom: 0.9mm; border: 0.2mm solid var(--bg-a-text); }
+.mp-bingo .bg-head { flex: none; display: flex; flex-direction: column; overflow: hidden; margin-bottom: var(--bg-g); position: relative; }
+.mp-bingo .bg-hrow { flex: 1 1 0; min-height: 0; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 2mm; }
+.mp-bingo .bg-htext { flex: 1 1 0; min-width: 0; }
+.mp-bingo .bg-title { display: flex; flex-direction: column; justify-content: center; overflow: hidden; text-align: center; line-height: 1.14; font-weight: var(--bg-wt); overflow-wrap: break-word; }
+.mp-bingo .bg-title.bg-fit { display: block; }
+.mp-bingo .bg-sub { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; text-align: center; line-height: 1.25; font-family: var(--bg-small); font-weight: var(--bg-ws); color: var(--mp-muted); }
+.mp-bingo .bg-deco, .mp-bingo .bg-star, .mp-bingo .bg-orn { flex: none; max-width: none; }
+.mp-bingo .bg-bunt { flex: none; width: 100%; }
+.mp-bingo .bg-ornrow { flex: none; display: flex; align-items: flex-end; justify-content: center; }
+.mp-bingo .bg-stripe { flex: none; display: flex; gap: 0.6mm; }
+.mp-bingo .bg-stripe > i { flex: 1 1 0; border-radius: 9mm; }
+.mp-bingo .bg-name { flex: none; display: flex; align-items: flex-end; gap: 2mm; margin-bottom: var(--bg-g); padding-bottom: 0.6mm; font-family: var(--bg-small); font-weight: var(--bg-ws); line-height: 1.1; white-space: nowrap; }
+.mp-bingo .bg-rule { flex: 1 1 0; min-width: 0; display: block; border-bottom: 0.3mm solid currentColor; margin-bottom: 0.5mm; }
+
+.mp-bingo .bg-letters { flex: none; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.mp-bingo .bg-letter { min-width: 0; display: flex; align-items: center; justify-content: center; font-weight: var(--bg-wt); line-height: 1; }
+.mp-bingo .bg-letter > span { display: flex; align-items: center; justify-content: center; }
+
+.mp-bingo .bg-grid { flex: 1 1 0; min-height: 0; display: grid; }
+.mp-bingo .bg-cell { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 0.7mm 0.9mm; }
+.mp-bingo .bg-t { display: block; max-width: 100%; max-height: 100%; overflow: hidden; text-align: center; line-height: 1.15; font-weight: var(--bg-wx); overflow-wrap: normal; word-break: normal; hyphens: none; }
+.mp-bingo .bg-t.bg-brk { overflow-wrap: anywhere; }
+.mp-bingo .bg-n { font-weight: var(--bg-wc); line-height: 1; white-space: nowrap; }
+.mp-bingo .bg-ft { font-weight: var(--bg-wt); }
+
+.mp-bingo .bg-foot { flex: none; display: flex; align-items: flex-end; gap: 3mm; margin-top: var(--bg-g); font-family: var(--bg-small); font-weight: var(--bg-ws); color: var(--mp-muted); line-height: 1.2; }
+.mp-bingo .bg-how { flex: 1 1 0; min-width: 0; height: 100%; overflow: hidden; }
+.mp-bingo .bg-no { flex: none; margin-left: auto; white-space: nowrap; font-weight: var(--bg-wc); font-family: var(--bg-small); }
+
+/* measuring boxes (never on a finished page) */
+.mp-bingo .bg-mbox { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+.mp-bingo .bg-m { display: block; flex: none; overflow: hidden; text-align: center; line-height: 1.15; font-weight: var(--bg-wx); overflow-wrap: normal; word-break: normal; hyphens: none; }
+.mp-bingo .bg-m.bg-brk { overflow-wrap: anywhere; }
+.mp-bingo .bg-m.bg-ft { font-weight: var(--bg-wt); }
+
+/* ---------- tickets (tambola) ---------- */
+.mp-bingo .bg-ticket .bg-head { flex-direction: row; align-items: center; gap: 3mm; padding: 0 2mm; }
+.mp-bingo .bg-ticket .bg-title { display: block; flex: 0 1 auto; min-width: 0; max-width: 62%; white-space: nowrap; text-overflow: ellipsis; text-align: left; line-height: 1.3; }
+.mp-bingo .bg-ticket .bg-sub { flex: 1 1 0; min-width: 0; text-align: left; }
+.mp-bingo .bg-ticket .bg-name { flex: 0 0 30%; margin-bottom: 0; padding-bottom: 0; align-items: center; }
+.mp-bingo .bg-ticket .bg-rule { margin-bottom: 0; margin-top: 1.4mm; }
+
+/* ---------- classic bold ---------- */
+.mp-bingo.bg-s-classic .bg-head { background: var(--bg-a); color: var(--bg-a-on); border-radius: 1mm; }
+.mp-bingo.bg-s-classic .bg-head .bg-sub { color: var(--bg-a-on); }
+.mp-bingo.bg-s-classic .bg-letters { border-left: 0.5mm solid var(--mp-ink); border-top: 0.5mm solid var(--mp-ink); }
+.mp-bingo.bg-s-classic .bg-letter { background: var(--bg-b); color: var(--bg-b-on); border-right: 0.5mm solid var(--mp-ink); }
+.mp-bingo.bg-s-classic .bg-grid { border-left: 0.5mm solid var(--mp-ink); border-top: 0.5mm solid var(--mp-ink); }
+.mp-bingo.bg-s-classic .bg-cell { border-right: 0.5mm solid var(--mp-ink); border-bottom: 0.5mm solid var(--mp-ink); }
+.mp-bingo.bg-s-classic .bg-free { background: var(--bg-a); color: var(--bg-a-on); }
+.mp-bingo.bg-s-classic .bg-blank { background: var(--bg-a-soft); }
+
+/* ---------- rounded and friendly ---------- */
+.mp-bingo.bg-s-friendly .bg-card { border: 0.7mm solid var(--bg-a); border-radius: 5mm; }
+.mp-bingo.bg-s-friendly .bg-title { color: var(--bg-a-text); }
+.mp-bingo.bg-s-friendly .bg-grid, .mp-bingo.bg-s-friendly .bg-letters { gap: var(--bg-tile); }
+.mp-bingo.bg-s-friendly .bg-letter > span { width: var(--bg-lh); height: var(--bg-lh); border-radius: 50%; background: var(--bg-a); color: var(--bg-a-on); font-size: 0.82em; }
+.mp-bingo.bg-s-friendly .bg-letter.bg-alt > span { background: var(--bg-b); color: var(--bg-b-on); }
+.mp-bingo.bg-s-friendly .bg-cell { background: var(--bg-a-soft); border-radius: 2mm; }
+.mp-bingo.bg-s-friendly .bg-cell.bg-alt { background: var(--bg-b-soft); }
+.mp-bingo.bg-s-friendly .bg-cell.bg-free { background: var(--bg-a); color: var(--bg-a-on); }
+.mp-bingo.bg-s-friendly .bg-cell.bg-blank { background: transparent; border: 0.25mm dashed var(--bg-a-line); }
+
+/* ---------- fine lines ---------- */
+.mp-bingo.bg-s-elegant .bg-card { border: 0.3mm solid var(--bg-a-text); border-radius: 0; }
+.mp-bingo.bg-s-elegant .bg-title { letter-spacing: 0.04em; }
+.mp-bingo.bg-s-elegant .bg-letter { color: var(--bg-a-text); letter-spacing: 0.04em; }
+.mp-bingo.bg-s-elegant .bg-grid { border-left: 0.25mm solid var(--bg-a-text); border-top: 0.25mm solid var(--bg-a-text); }
+.mp-bingo.bg-s-elegant .bg-cell { border-right: 0.25mm solid var(--bg-a-text); border-bottom: 0.25mm solid var(--bg-a-text); }
+.mp-bingo.bg-s-elegant .bg-free { background: var(--bg-a-soft); color: var(--bg-a-text); }
+.mp-bingo.bg-s-elegant .bg-blank { background: var(--bg-a-soft); }
+.mp-bingo.bg-s-elegant .bg-n { font-weight: var(--bg-wx); }
+.mp-bingo.bg-s-elegant .bg-ticket .bg-head { border-bottom: 0.2mm solid var(--bg-a-text); }
+
+/* ---------- bright classroom: a colour for every column ---------- */
+.mp-bingo.bg-s-classroom .bg-card { border: 1mm solid var(--mp-ink); border-radius: 3.5mm; }
+.mp-bingo.bg-s-classroom .bg-letters { border-left: 0.5mm solid var(--mp-ink); border-top: 0.5mm solid var(--mp-ink); }
+.mp-bingo.bg-s-classroom .bg-letter { border-right: 0.5mm solid var(--mp-ink); }
+.mp-bingo.bg-s-classroom .bg-grid { border-left: 0.5mm solid var(--mp-ink); border-top: 0.5mm solid var(--mp-ink); }
+.mp-bingo.bg-s-classroom .bg-cell { border-right: 0.5mm solid var(--mp-ink); border-bottom: 0.5mm solid var(--mp-ink); }
+.mp-bingo.bg-s-classroom .bg-c0 { background: var(--bg-c0s); }
+.mp-bingo.bg-s-classroom .bg-c1 { background: var(--bg-c1s); }
+.mp-bingo.bg-s-classroom .bg-c2 { background: var(--bg-c2s); }
+.mp-bingo.bg-s-classroom .bg-c3 { background: var(--bg-c3s); }
+.mp-bingo.bg-s-classroom .bg-c4 { background: var(--bg-c4s); }
+.mp-bingo.bg-s-classroom .bg-stripe > .bg-c0, .mp-bingo.bg-s-classroom .bg-letter.bg-c0 { background: var(--bg-c0); color: var(--bg-c0o); }
+.mp-bingo.bg-s-classroom .bg-stripe > .bg-c1, .mp-bingo.bg-s-classroom .bg-letter.bg-c1 { background: var(--bg-c1); color: var(--bg-c1o); }
+.mp-bingo.bg-s-classroom .bg-stripe > .bg-c2, .mp-bingo.bg-s-classroom .bg-letter.bg-c2 { background: var(--bg-c2); color: var(--bg-c2o); }
+.mp-bingo.bg-s-classroom .bg-stripe > .bg-c3, .mp-bingo.bg-s-classroom .bg-letter.bg-c3 { background: var(--bg-c3); color: var(--bg-c3o); }
+.mp-bingo.bg-s-classroom .bg-stripe > .bg-c4, .mp-bingo.bg-s-classroom .bg-letter.bg-c4 { background: var(--bg-c4); color: var(--bg-c4o); }
+.mp-bingo.bg-s-classroom .bg-cell.bg-free, .mp-bingo.bg-s-classroom .bg-cell.bg-blank { background: #FFFFFF; }
+
+/* ---------- festive ---------- */
+.mp-bingo.bg-s-festive .bg-card { border: 0.7mm solid var(--bg-a); border-radius: 4mm; }
+.mp-bingo.bg-s-festive .bg-head { background: var(--bg-a-soft); border-radius: 2.4mm; }
+.mp-bingo.bg-s-festive .bg-title { color: var(--bg-a-text); }
+.mp-bingo.bg-s-festive .bg-letter { background: var(--bg-a); color: var(--bg-a-on); border-right: 0.35mm solid #FFFFFF; }
+.mp-bingo.bg-s-festive .bg-letters { border-left: 0.35mm solid var(--bg-a); }
+.mp-bingo.bg-s-festive .bg-grid { border-left: 0.35mm solid var(--bg-a-line); border-top: 0.35mm solid var(--bg-a-line); }
+.mp-bingo.bg-s-festive .bg-cell { border-right: 0.35mm solid var(--bg-a-line); border-bottom: 0.35mm solid var(--bg-a-line); }
+.mp-bingo.bg-s-festive .bg-cell.bg-alt, .mp-bingo.bg-s-festive .bg-cell.bg-blank { background: var(--bg-b-soft); }
+.mp-bingo.bg-s-festive .bg-cell.bg-free { background: var(--bg-b); color: var(--bg-b-on); }
+
+/* ---------- save ink: outlines only ---------- */
+.mp-bingo.bg-ink .bg-head, .mp-bingo.bg-ink .bg-letter, .mp-bingo.bg-ink .bg-letter > span, .mp-bingo.bg-ink .bg-cell, .mp-bingo.bg-ink .bg-stripe > i, .mp-bingo.bg-ink .bg-bh { background: transparent !important; }
+.mp-bingo.bg-ink .bg-head, .mp-bingo.bg-ink .bg-title, .mp-bingo.bg-ink .bg-cell { color: var(--mp-ink) !important; }
+.mp-bingo.bg-ink .bg-head .bg-sub { color: var(--mp-muted) !important; }
+.mp-bingo.bg-ink .bg-letter, .mp-bingo.bg-ink .bg-letter > span, .mp-bingo.bg-ink .bg-bh { color: var(--bg-a-text) !important; }
+.mp-bingo.bg-ink.bg-s-classic .bg-head { border: 0.4mm solid var(--mp-ink); }
+.mp-bingo.bg-ink.bg-s-festive .bg-head { border: 0.3mm solid var(--bg-a-text); }
+.mp-bingo.bg-ink.bg-s-friendly .bg-cell { border: 0.3mm solid var(--bg-a-text); }
+.mp-bingo.bg-ink.bg-s-friendly .bg-letter > span { border: 0.4mm solid var(--bg-a-text); }
+.mp-bingo.bg-ink .bg-stripe > i { border: 0.3mm solid var(--mp-ink); }
+
+/* ---------- call sheet and calling slips ---------- */
+.mp-bingo .bg-chead { flex: none; height: 20mm; overflow: hidden; border-bottom: 0.6mm solid var(--bg-a); margin-bottom: 4mm; }
+.mp-bingo .bg-ctop { display: flex; align-items: baseline; gap: 4mm; height: 10mm; overflow: hidden; white-space: nowrap; }
+.mp-bingo .bg-clabel { flex: none; font-size: 20pt; line-height: 10mm; font-weight: var(--bg-wt); color: var(--bg-a-text); }
+.mp-bingo .bg-cset { flex: 1 1 0; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-size: 11pt; font-family: var(--bg-small); font-weight: var(--bg-ws); color: var(--mp-muted); }
+.mp-bingo .bg-cnote { max-height: 8mm; overflow: hidden; font-size: 9pt; line-height: 1.25; font-family: var(--bg-small); font-weight: var(--bg-ws); color: var(--mp-muted); }
+.mp-bingo .bg-cbody { flex: 1 1 0; min-height: 0; overflow: hidden; }
+.mp-bingo .bg-cols { flex: 1 1 0; min-height: 0; display: flex; gap: 6mm; }
+.mp-bingo .bg-li { display: flex; align-items: flex-start; gap: 2.2mm; padding: 1.4mm 0; border-bottom: 0.2mm solid var(--mp-line); font-size: 10.5pt; line-height: 1.25; font-family: var(--bg-small); font-weight: var(--bg-ws); }
+.mp-bingo .bg-tick { flex: none; display: block; width: 3.8mm; height: 3.8mm; margin-top: 0.3mm; border: 0.35mm solid var(--mp-ink); border-radius: 0.7mm; }
+.mp-bingo .bg-lt { flex: 1 1 0; min-width: 0; }
+.mp-bingo .bg-ans { font-weight: 700; color: var(--bg-a-text); }
+.mp-bingo .bg-board { display: grid; border-left: 0.3mm solid var(--mp-ink); border-top: 0.3mm solid var(--mp-ink); }
+.mp-bingo .bg-bc { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; border-right: 0.3mm solid var(--mp-ink); border-bottom: 0.3mm solid var(--mp-ink); font-weight: var(--bg-wc); line-height: 1; }
+.mp-bingo .bg-bh { background: var(--bg-a); color: var(--bg-a-on); font-weight: var(--bg-wt); }
+.mp-bingo .bg-slips { display: grid; }
+.mp-bingo .bg-slip { min-width: 0; min-height: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; padding: 1.2mm 1.5mm; border-right: 0.25mm dashed var(--bg-cut); border-bottom: 0.25mm dashed var(--bg-cut); }
+.mp-bingo .bg-slip.bg-l { border-left: 0.25mm dashed var(--bg-cut); }
+.mp-bingo .bg-slip.bg-tp { border-top: 0.25mm dashed var(--bg-cut); }
+.mp-bingo .bg-sl { flex: none; margin-right: 0.3em; font-size: 0.7em; font-weight: var(--bg-wt); color: var(--bg-a-text); line-height: 1; }
+/* words need air at the sides of a square */
+.mp-bingo.bg-k-words .bg-cell { padding: 0.8mm 1.7mm; }

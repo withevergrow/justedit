@@ -1,0 +1,64 @@
+/* JustEdit mini apps: the flashcard maker's pages (assets/js/mini/flashcards.js, docs/MINIAPPS.md).
+   A sheet is a grid of equal cards placed in millimetres by the script. Each card (.fc-cell) holds one face (.fc-face):
+   a front or a back. Lengths in mm and pt only; colours come from the script as --fc-* on each face. */
+.mp-flashcards .fc-sheet { position: relative; }
+.mp-flashcards .fc-guides { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; pointer-events: none; }
+.mp-flashcards .fc-sheetnote { position: absolute; left: 12mm; right: 12mm; bottom: 8mm; height: 4mm; display: flex; justify-content: space-between; align-items: center; gap: 6mm; font-size: 7pt; line-height: 4mm; font-weight: 400; color: var(--mp-muted); white-space: nowrap; }
+.mp-flashcards .fc-sheetnote > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.mp-flashcards .fc-sheetnote > span:first-child { flex: 1 1 0; font-weight: var(--fc-bold, 700); }
+.mp-flashcards .fc-sheetnote > span:last-child { flex: 0 1 auto; }
+
+/* one card */
+.mp-flashcards .fc-cell { position: absolute; display: flex; }
+.mp-flashcards .fc-cell.fc-turn { transform: rotate(180deg); }
+.mp-flashcards .fc-face { position: relative; flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; padding: var(--fc-p, 3mm); border-radius: var(--fc-r, 0mm); color: var(--mp-ink); }
+.mp-flashcards .fc-face.fc-round { border: 0.3mm solid var(--fc-edge, var(--mp-line)); }
+.mp-flashcards .fc-face.fc-s-band { border: 0.3mm solid var(--fc-edge, var(--mp-line)); }
+.mp-flashcards .fc-face.fc-s-border { border: var(--fc-b, 1.2mm) solid var(--fc-c); }
+
+/* the strip of colour at the top (colour band style) and the small top row (label and card number) */
+.mp-flashcards .fc-band { flex: none; height: var(--fc-band, 8mm); margin: calc(var(--fc-p, 3mm) * -1) calc(var(--fc-p, 3mm) * -1) var(--fc-p, 3mm); padding: 0 var(--fc-p, 3mm); display: flex; align-items: center; justify-content: space-between; gap: 2mm; background: var(--fc-c); color: var(--fc-on); }
+.mp-flashcards .fc-band .fc-bandname { min-width: 0; font-size: 7pt; line-height: 1.2; font-weight: var(--fc-bold, 700); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-flashcards .fc-top { flex: none; height: 5mm; margin-bottom: 1mm; display: flex; align-items: center; justify-content: space-between; gap: 2mm; }
+.mp-flashcards .fc-tag { min-width: 0; max-width: 82%; height: 4.6mm; padding: 0 2.2mm; border-radius: 2.3mm; background: var(--fc-c); color: var(--fc-on); font-size: 7pt; line-height: 4.6mm; font-weight: var(--fc-bold, 700); letter-spacing: 0.05em; text-transform: uppercase; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-flashcards .fc-num { flex: none; margin-left: auto; font-size: 8pt; line-height: 1.2; font-weight: var(--fc-bold, 700); color: var(--fc-ct); }
+.mp-flashcards .fc-band .fc-num { color: var(--fc-on); }
+
+/* the words. The script sets the font size on .fc-txt so the words fill the room without leaving it. */
+.mp-flashcards .fc-txt { flex: 1 1 0; min-width: 0; min-height: 0; display: flex; flex-direction: column; justify-content: center; text-align: center; font-weight: var(--fc-bold, 700); line-height: 1.14; overflow-wrap: normal; word-break: normal; }
+.mp-flashcards .fc-w { white-space: pre-line; }
+.mp-flashcards .fc-txt.fc-tall { line-height: 1.5; }
+.mp-flashcards .fc-txt.fc-upper .fc-w { text-transform: uppercase; }
+.mp-flashcards .fc-txt.fc-long { text-align: left; font-weight: 400; line-height: 1.36; overflow-wrap: anywhere; }
+.mp-flashcards .fc-txt.fc-long.fc-tall { line-height: 1.6; }
+.mp-flashcards .fc-txt.fc-break { overflow: hidden; overflow-wrap: anywhere; }
+.mp-flashcards .fc-note { margin-top: 0.3em; font-size: clamp(8pt, 0.34em, 15pt); line-height: 1.25; font-weight: 400; color: var(--mp-muted); overflow-wrap: anywhere; }
+.mp-flashcards .fc-tall .fc-note { line-height: 1.5; }
+.mp-flashcards .fc-long .fc-note { margin-top: 0.6em; font-size: clamp(7.5pt, 0.84em, 13pt); }
+.mp-flashcards .fc-measure .fc-txt { justify-content: flex-start; text-align: left; }
+
+/* big letter style: the letter in colour, the word on a soft strip under it */
+.mp-flashcards .fc-s-letter .fc-txt { color: var(--fc-ct); line-height: 1.06; }
+.mp-flashcards .fc-s-letter .fc-txt.fc-tall { line-height: 1.42; }
+.mp-flashcards .fc-s-letter .fc-txt.fc-long { color: var(--mp-ink); line-height: 1.36; }
+.mp-flashcards .fc-strip { flex: none; align-self: center; max-width: 100%; margin-top: 1mm; padding: 0.3em 0.95em; border-radius: 2mm; background: var(--fc-soft); color: var(--mp-ink); font-weight: var(--fc-bold, 700); line-height: 1.2; text-align: center; overflow: hidden; overflow-wrap: anywhere; }
+.mp-flashcards .fc-strip.fc-tall { line-height: 1.5; }
+
+/* a photo or a drawn picture on the front */
+.mp-flashcards .fc-pic { flex: 0 0 auto; min-height: 0; margin-bottom: 1.5mm; display: flex; align-items: center; justify-content: center; }
+.mp-flashcards .fc-pic.fc-under { margin: 1.5mm 0 0; }
+.mp-flashcards .fc-pic.fc-only { flex: 1 1 0; margin: 0; }
+.mp-flashcards .fc-pic svg { width: 100%; height: 100%; }
+.mp-flashcards .fc-pic img { width: 100%; height: 100%; object-fit: cover; border-radius: 1.5mm; }
+.mp-flashcards .fc-bg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; }
+.mp-flashcards .fc-behind > * { position: relative; }
+.mp-flashcards .fc-behind > .fc-bg { position: absolute; }
+.mp-flashcards .fc-behind .fc-txt { flex: 0 0 auto; margin-top: auto; padding: 1.5mm 2.5mm; border-radius: 1.5mm; background: rgba(255, 255, 255, 0.92); }
+.mp-flashcards .fc-behind .fc-num, .mp-flashcards .fc-behind .fc-foot { padding: 0 1.5mm; border-radius: 1mm; background: rgba(255, 255, 255, 0.92); }
+.mp-flashcards .fc-behind .fc-foot { align-self: center; max-width: 100%; }
+
+/* writing lines on an empty card, the set name at the foot of a card */
+.mp-flashcards .fc-rules { flex: 1 1 0; min-height: 0; }
+.mp-flashcards .fc-rules svg { width: 100%; height: 100%; }
+.mp-flashcards .fc-fill { flex: 1 1 0; min-height: 0; }
+.mp-flashcards .fc-foot { flex: none; height: 4mm; margin-top: 1mm; font-size: 7pt; line-height: 4mm; font-weight: 400; color: var(--mp-muted); text-align: center; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }

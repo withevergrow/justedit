@@ -1,0 +1,48 @@
+/* Suggestions (le-recommend.js): "Suggested for this design" on the Elements home, its page, and the no-results state.
+   Built on the Elements tiles (studio-elements.css) and the panel kit tokens; nothing here sets its own palette. */
+.el-sec-recs .el-sec-h { align-items: center; }
+.el-rec-acts { display: inline-flex; gap: 10px; margin-left: auto; }
+.el-rec-acts .sx-link { font-size: 12.5px; padding: 4px 2px; min-height: 28px; }
+.el-sec-recs .el-why { order: 3; }
+
+/* One group per reason: a quiet chip that says why, then its tiles. */
+.el-rgroup + .el-rgroup { margin-top: 10px; }
+.el-rwhy { margin: 0 0 6px; display: flex; min-width: 0; }
+.el-rchip { display: inline-block; max-width: 100%; padding: 2px 8px; border-radius: 999px; font-size: 11.5px; font-weight: 560; line-height: 18px; color: var(--muted); background: var(--fill, color-mix(in srgb, var(--ink) 6%, transparent)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.el-recs > .el-item.el-rec[style*="--rec-ink"] { color: var(--rec-ink); }
+.el-rec-page .el-recs.is-big { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* Adjust: colours on or off, tap to hide, stop a category. */
+.el-rec-adj { margin: 0 0 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); display: grid; gap: 8px; }
+.el-rec-adj[hidden] { display: none; }
+.el-rec-adj .sx-toggle { margin: 0; }
+.el-rec-tip { margin: 0; font-size: 12px; color: var(--muted); }
+.el-rec-cats { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); }
+.el-rec-cats .sx-chip { min-height: 28px; }
+.el-rec-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.el-rec-foot .el-rec-done { margin-left: auto; }
+/* While hiding: each tile shows the × it will do. */
+.is-hiding .el-item[data-rec]::after { content: ''; position: absolute; top: 4px; right: 4px; width: 18px; height: 18px; border-radius: 50%; background: var(--ink) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18'%3E%3Cpath d='M6 6l6 6M12 6l-6 6' stroke='%23fff' stroke-width='1.8' stroke-linecap='round'/%3E%3C/svg%3E") center / 18px no-repeat; opacity: .85; }
+:root[data-theme="dark"] .is-hiding .el-item[data-rec]::after { background-color: var(--muted); }
+.is-hiding .el-item[data-rec] { outline: 1px dashed var(--border); outline-offset: -1px; }
+
+/* The page: what was read from the design, then the groups. */
+.el-rec-page { padding-top: 8px; }
+.el-rec-read { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin: 4px 0 8px; font-size: 12px; color: var(--muted); }
+.el-rec-read p { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+.el-rec-read p span { font-weight: 650; color: var(--ink); margin-right: 4px; }
+.el-rec-pal { display: inline-flex; gap: 4px; }
+.el-rec-pal i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 18%, transparent); }
+.el-rec-adjrow { margin: 0 0 8px; }
+.el-rec-adjrow .sx-link { min-height: 28px; font-size: 12.5px; }
+
+/* No results: suggestions instead of nothing. */
+.el-rec-fallback { margin-top: 16px; text-align: left; }
+.el-rec-fallback .el-gh { margin-top: 0; }
+
+@media (pointer: coarse) {
+  .el-rec-acts .sx-link, .el-rec-adjrow .sx-link, .el-rec-cats .sx-chip, .el-rec-foot .sx-link, .el-rec-foot .btn { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .el-rec-page .el-recs.is-big { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}

@@ -1,0 +1,152 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s66-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.3"/>
+  </pattern>
+  <marker id="s66-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" class="c-primary" fill="#4F46E5"/>
+  </marker>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" fill="url(#s66-grid)"/>
+
+<!-- Main Card Shadow & Frame -->
+<rect x="74" y="70" width="664" height="474" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="66" y="60" width="664" height="474" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Header -->
+<rect x="66" y="60" width="664" height="52" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="66" y="96" width="664" height="16" class="c-surface-alt" fill="#F1F5F9"/>
+<line x1="66" y1="112" x2="730" y2="112" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<circle cx="92" cy="86" r="5" class="c-primary" fill="#4F46E5"/>
+<text x="108" y="90" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" class="c-ink" fill="#0F172A">TOOL SCHEMA</text>
+<rect x="220" y="81" width="114" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+<rect x="366" y="74" width="102" height="24" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+<text x="417" y="90" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-primary" fill="#4F46E5">MCP • STRICT</text>
+
+<!-- Left Panel: Typed JSON Schema Tree -->
+<rect x="88" y="134" width="290" height="374" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="106" y="158" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-muted" fill="#94A3B8">FUNCTION SCHEMA</text>
+
+<!-- Root Function Block -->
+<rect x="104" y="172" width="258" height="46" rx="10" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+<text x="120" y="192" font-family="monospace" font-size="12" font-weight="700" class="c-primary" fill="#4F46E5">query_metrics()</text>
+<text x="120" y="208" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" class="c-muted" fill="#94A3B8">strict: true</text>
+
+<!-- Tree Connector Lines -->
+<line x1="122" y1="218" x2="122" y2="452" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="122" y1="252" x2="142" y2="252" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="122" y1="316" x2="142" y2="316" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="122" y1="380" x2="142" y2="380" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="122" y1="444" x2="142" y2="444" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Schema Parameter Cards (4) -->
+<rect x="142" y="232" width="220" height="46" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="156" y="252" font-family="monospace" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">service</text>
+<rect x="290" y="240" width="58" height="18" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<text x="319" y="252" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" class="c-primary" fill="#4F46E5">string</text>
+<rect x="156" y="264" width="124" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+<rect x="142" y="294" width="220" height="46" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="156" y="314" font-family="monospace" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">window</text>
+<rect x="290" y="302" width="58" height="18" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<text x="319" y="314" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" class="c-accent" fill="#06B6D4">enum</text>
+<rect x="156" y="326" width="146" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+<rect x="142" y="356" width="220" height="46" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="156" y="376" font-family="monospace" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">limit</text>
+<rect x="290" y="364" width="58" height="18" rx="6" class="c-success-soft" fill="#ECFDF5"/>
+<text x="319" y="376" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" class="c-success" fill="#10B981">int32</text>
+<rect x="156" y="388" width="94" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+<rect x="142" y="418" width="220" height="46" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="156" y="438" font-family="monospace" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">strict</text>
+<rect x="290" y="426" width="58" height="18" rx="6" class="c-warning-soft" fill="#FFFBEB"/>
+<text x="319" y="438" text-anchor="middle" font-family="monospace" font-size="9.5" font-weight="700" class="c-warning" fill="#F59E0B">bool</text>
+<rect x="156" y="450" width="110" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+<!-- Right Panel: Execution & MCP Endpoint Dispatch -->
+<line x1="378" y1="264" x2="424" y2="264" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" marker-end="url(#s66-arr-p)"/>
+
+<!-- Validator Box -->
+<rect x="432" y="180" width="274" height="74" rx="12" class="c-success-soft c-success-stroke" fill="#ECFDF5" stroke="#10B981" stroke-width="1.8"/>
+<circle cx="458" cy="217" r="14" class="c-surface c-success-stroke" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+<polyline points="452,217 456,221 464,213" class="c-success-stroke" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="484" y="212" font-family="Inter, system-ui, sans-serif" font-size="12" font-weight="700" class="c-ink" fill="#0F172A">Schema Validator</text>
+<text x="484" y="230" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" class="c-success" fill="#10B981">100% Valid JSON</text>
+
+<!-- Tool Dispatch Connectors -->
+<path d="M569 254 L569 282 L478 282 L478 300" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8"/>
+<line x1="569" y1="254" x2="569" y2="300" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.8"/>
+<path d="M569 254 L569 282 L660 282 L660 300" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.8"/>
+
+<!-- 3 Tool Endpoints -->
+<rect x="432" y="302" width="86" height="82" rx="10" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.8"/>
+<rect x="458" y="316" width="34" height="24" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<text x="475" y="332" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">SQL</text>
+<text x="475" y="358" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" class="c-ink" fill="#0F172A">Postgres</text>
+<rect x="450" y="368" width="50" height="5" rx="2.5" class="c-success" fill="#10B981"/>
+
+<rect x="526" y="302" width="86" height="82" rx="10" class="c-surface c-accent-stroke" fill="#FFFFFF" stroke="#06B6D4" stroke-width="1.5"/>
+<rect x="552" y="316" width="34" height="24" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<text x="569" y="332" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" class="c-accent" fill="#06B6D4">API</text>
+<text x="569" y="358" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" class="c-ink" fill="#0F172A">Search</text>
+<rect x="544" y="368" width="50" height="5" rx="2.5" class="c-accent" fill="#06B6D4"/>
+
+<rect x="620" y="302" width="86" height="82" rx="10" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="646" y="316" width="34" height="24" rx="6" class="c-surface" fill="#FFFFFF"/>
+<text x="663" y="332" text-anchor="middle" font-family="monospace" font-size="10" font-weight="700" class="c-muted" fill="#94A3B8">EXE</text>
+<text x="663" y="358" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" class="c-muted" fill="#94A3B8">Shell</text>
+<rect x="638" y="368" width="50" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+
+<!-- Return Payload Card -->
+<rect x="432" y="406" width="274" height="102" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="450" y="428" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-ink" fill="#0F172A">TOOL PAYLOAD</text>
+<rect x="450" y="440" width="238" height="52" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="464" y="460" font-family="monospace" font-size="10.5" font-weight="600" class="c-primary" fill="#4F46E5">{"ok": true}</text>
+<rect x="464" y="472" width="144" height="6" rx="3" class="c-success" fill="#10B981" fill-opacity="0.65"/>
+
+<!-- Floating Callout Top-Right: Conformance -->
+<rect x="532" y="40" width="228" height="102" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="528" y="34" width="228" height="102" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="546" y="56" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-muted" fill="#94A3B8">GRAMMAR LOCK</text>
+<rect x="674" y="44" width="66" height="18" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+<text x="707" y="57" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-success" fill="#10B981">0 ERRORS</text>
+<text x="546" y="94" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" class="c-ink" fill="#0F172A">100%</text>
+<text x="608" y="93" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500" class="c-muted" fill="#94A3B8">grammar valid</text>
+<rect x="546" y="108" width="192" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="546" y="108" width="192" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+</svg>

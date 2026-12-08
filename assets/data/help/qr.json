@@ -1,0 +1,1459 @@
+{
+ "qr-scan-check": {
+  "title": "Scan check",
+  "short": "Every change is read back by a real decoder",
+  "long": "After each change the code is drawn at a small and a large size and read back with a QR decoder, the same way a phone camera would. Contrast, the empty margin and how much a logo covers are measured too. A code that fails cannot be downloaded or added until you fix it or say you want it anyway.",
+  "where": [
+   "Before you print a batch of signs",
+   "After choosing pale colours or a big logo"
+  ]
+ },
+ "qr-fix": {
+  "title": "One-tap fix",
+  "short": "Applies the change that makes the code scan",
+  "long": "When the check finds a problem it offers the smallest change that solves it: darker dots, a smaller picture, the margin back, corner centres that match their frame, or plainer squares. Tap it and the code is checked again.",
+  "where": [
+   "A code that will not scan",
+   "A colour pair with too little contrast"
+  ]
+ },
+ "qr-look": {
+  "title": "Looks",
+  "short": "Ready-made styles drawn with your own code",
+  "long": "Each look is a tested combination of dot shape, corners and colours, drawn live with your content so you see exactly what you get. A look keeps your logo, margin and strength; change anything afterwards in the folds below.",
+  "where": [
+   "A quick, good-looking start",
+   "Matching codes across a set of signs"
+  ]
+ },
+ "qr-sec-dots": {
+  "title": "Dots and corners",
+  "short": "The shape of the squares and the three corner markers",
+  "long": "The shape of the squares and the three corner markers. Every choice in this fold is shown as a real render of your code, so you can compare them before you pick.",
+  "where": [
+   "Making the code match a brand",
+   "Fine-tuning a code for print"
+  ]
+ },
+ "qr-sec-colours": {
+  "title": "Colours",
+  "short": "Colour pairs, gradients and corner colours",
+  "long": "Colour pairs, gradients and corner colours. Every choice in this fold is shown as a real render of your code, so you can compare them before you pick.",
+  "where": [
+   "Making the code match a brand",
+   "Fine-tuning a code for print"
+  ]
+ },
+ "qr-sec-logo": {
+  "title": "Logo or picture",
+  "short": "A logo in the middle or a photo behind the code",
+  "long": "A logo in the middle or a photo behind the code. Every choice in this fold is shown as a real render of your code, so you can compare them before you pick.",
+  "where": [
+   "Making the code match a brand",
+   "Fine-tuning a code for print"
+  ]
+ },
+ "qr-sec-frame": {
+  "title": "Frame or sticker",
+  "short": "A call to action around the code",
+  "long": "A call to action around the code. Every choice in this fold is shown as a real render of your code, so you can compare them before you pick.",
+  "where": [
+   "Making the code match a brand",
+   "Fine-tuning a code for print"
+  ]
+ },
+ "qr-sec-advanced": {
+  "title": "Margin and strength",
+  "short": "The empty border and how much damage the code survives",
+  "long": "The empty border and how much damage the code survives. Every choice in this fold is shown as a real render of your code, so you can compare them before you pick.",
+  "where": [
+   "Making the code match a brand",
+   "Fine-tuning a code for print"
+  ]
+ },
+ "qr-dot-shape": {
+  "title": "Dot shape",
+  "short": "How each square of the code is drawn",
+  "long": "The data squares can be drawn in seven shapes. Scanners read the centre of each square, so every shape here is kept large enough to scan; the check below the preview confirms it.",
+  "where": [
+   "Matching a brand’s roundness",
+   "A softer look for menus and invitations"
+  ]
+ },
+ "qr-shape-square": {
+  "title": "Square dots",
+  "short": "Classic squares: the most reliable for tiny print and old scanners.",
+  "long": "Classic squares: the most reliable for tiny print and old scanners. The preview tile shows it on your own code.",
+  "where": [
+   "Signs and posters",
+   "Cards and stickers"
+  ]
+ },
+ "qr-shape-rounded": {
+  "title": "Rounded dots",
+  "short": "Softly rounded squares that still read like a classic code.",
+  "long": "Softly rounded squares that still read like a classic code. The preview tile shows it on your own code.",
+  "where": [
+   "Signs and posters",
+   "Cards and stickers"
+  ]
+ },
+ "qr-shape-dots": {
+  "title": "Dots dots",
+  "short": "Round dots: friendly and modern, best at medium to large sizes.",
+  "long": "Round dots: friendly and modern, best at medium to large sizes. The preview tile shows it on your own code.",
+  "where": [
+   "Signs and posters",
+   "Cards and stickers"
+  ]
+ },
+ "qr-shape-diamond": {
+  "title": "Diamond dots",
+  "short": "Soft diamonds: a decorative texture for posters and packaging.",
+  "long": "Soft diamonds: a decorative texture for posters and packaging. The preview tile shows it on your own code.",
+  "where": [
+   "Signs and posters",
+   "Cards and stickers"
+  ]
+ },
+ "qr-shape-vbars": {
+  "title": "Vbars dots",
+  "short": "Tall bars: neighbouring squares join vertically into pills.",
+  "long": "Tall bars: neighbouring squares join vertically into pills. The preview tile shows it on your own code.",
+  "where": [
+   "Signs and posters",
+   "Cards and stickers"
+  ]
+ },
+ "qr-shape-hbars": {
+  "title": "Hbars dots",
+  "short": "Wide bars: neighbouring squares join across into pills.",
+  "long": "Wide bars: neighbouring squares join across into pills. The preview tile shows it on your own code.",
+  "where": [
+   "Signs and posters",
+   "Cards and stickers"
+  ]
+ },
+ "qr-shape-connected": {
+  "title": "Connected dots",
+  "short": "Connected: squares melt into smooth shapes with rounded outer corners.",
+  "long": "Connected: squares melt into smooth shapes with rounded outer corners. The preview tile shows it on your own code.",
+  "where": [
+   "Signs and posters",
+   "Cards and stickers"
+  ]
+ },
+ "qr-eye-outer": {
+  "title": "Corner frames",
+  "short": "The shape of the three big corner markers",
+  "long": "Scanners find a code by its three corner markers. Their frame can be square, rounded, a circle or a leaf; the centres offered next always match, because a mismatched pair can stop phones finding the code.",
+  "where": [
+   "A rounded brand",
+   "Making the code feel designed rather than default"
+  ]
+ },
+ "qr-eye-square": {
+  "title": "Square corners",
+  "short": "Corner markers with a square frame",
+  "long": "Draws the three corner markers with a square outer frame. Only centres that scan inside this frame are offered.",
+  "where": [
+   "Styling the code",
+   "Matching dots and corners"
+  ]
+ },
+ "qr-eye-rounded": {
+  "title": "Rounded corners",
+  "short": "Corner markers with a rounded frame",
+  "long": "Draws the three corner markers with a rounded outer frame. Only centres that scan inside this frame are offered.",
+  "where": [
+   "Styling the code",
+   "Matching dots and corners"
+  ]
+ },
+ "qr-eye-circle": {
+  "title": "Circle corners",
+  "short": "Corner markers with a circle frame",
+  "long": "Draws the three corner markers with a circle outer frame. Only centres that scan inside this frame are offered.",
+  "where": [
+   "Styling the code",
+   "Matching dots and corners"
+  ]
+ },
+ "qr-eye-leaf": {
+  "title": "Leaf corners",
+  "short": "Corner markers with a leaf frame",
+  "long": "Draws the three corner markers with a leaf outer frame. Only centres that scan inside this frame are offered.",
+  "where": [
+   "Styling the code",
+   "Matching dots and corners"
+  ]
+ },
+ "qr-eye-inner": {
+  "title": "Corner centres",
+  "short": "The solid square inside each corner marker",
+  "long": "The centre of each corner marker. The list only shows shapes that keep the marker’s 1:1:3:1:1 rhythm that cameras look for.",
+  "where": [
+   "Finishing a style",
+   "A dot centre for a soft look"
+  ]
+ },
+ "qr-eye-centre-square": {
+  "title": "Square centre",
+  "short": "A square centre in each corner",
+  "long": "Fills the corner markers with a square centre. Shown only with frames it scans inside.",
+  "where": [
+   "Styling the corners"
+  ]
+ },
+ "qr-eye-centre-rounded": {
+  "title": "Rounded centre",
+  "short": "A rounded centre in each corner",
+  "long": "Fills the corner markers with a rounded centre. Shown only with frames it scans inside.",
+  "where": [
+   "Styling the corners"
+  ]
+ },
+ "qr-eye-centre-dot": {
+  "title": "Dot centre",
+  "short": "A dot centre in each corner",
+  "long": "Fills the corner markers with a dot centre. Shown only with frames it scans inside.",
+  "where": [
+   "Styling the corners"
+  ]
+ },
+ "qr-eye-centre-leaf": {
+  "title": "Leaf centre",
+  "short": "A leaf centre in each corner",
+  "long": "Fills the corner markers with a leaf centre. Shown only with frames it scans inside.",
+  "where": [
+   "Styling the corners"
+  ]
+ },
+ "qr-palette": {
+  "title": "Colour pairs",
+  "short": "Dots and background that always scan",
+  "long": "Tested pairs of a dark dot colour and a light background, each well above the contrast phones need. Your brand kit colours appear first when they are dark enough.",
+  "where": [
+   "A coloured code that still scans",
+   "Matching a menu or sign"
+  ]
+ },
+ "qr-gradient": {
+  "title": "Gradient",
+  "short": "Dots that blend from one colour to another",
+  "long": "Paints the dots with a two-colour blend (or a glow from the middle). Both ends are checked against the background, so a gradient that gets too pale is flagged with a fix.",
+  "where": [
+   "Posters and social images",
+   "A premium look on packaging"
+  ]
+ },
+ "qr-gradient-solid": {
+  "title": "One colour",
+  "short": "Plain dots in one colour",
+  "long": "Turns a gradient back into one colour (the first colour of the blend).",
+  "where": [
+   "Print with few inks",
+   "Small codes"
+  ]
+ },
+ "qr-gradient-angle": {
+  "title": "Gradient direction",
+  "short": "Which way the blend runs",
+  "long": "Turns the blend around the code in 15° steps.",
+  "where": [
+   "Matching a background’s light"
+  ]
+ },
+ "qr-eye-color": {
+  "title": "Corner colour",
+  "short": "Give the corner markers their own colour",
+  "long": "Colours the three corner markers separately from the dots, a popular way to add a brand accent. The colour is checked for contrast like the dots.",
+  "where": [
+   "A brand accent",
+   "Drawing the eye to the code"
+  ]
+ },
+ "qr-color-dots": {
+  "title": "Dot colour",
+  "short": "Pick any colour for the dots",
+  "long": "Your own colour for the dots. Keep it clearly darker than the background: the check warns below about 4:1 and stops below 2.5:1.",
+  "where": [
+   "Exact brand colours"
+  ]
+ },
+ "qr-color-bg": {
+  "title": "Background colour",
+  "short": "Pick the tile colour behind the dots",
+  "long": "The colour of the tile behind the code. Light backgrounds scan best.",
+  "where": [
+   "Matching paper or a sign"
+  ]
+ },
+ "qr-transparent": {
+  "title": "See-through background",
+  "short": "No tile behind the code",
+  "long": "Leaves the background out so the code sits on whatever is behind it. Place it on something plain and light; the check reminds you.",
+  "where": [
+   "Placing a code on a coloured design",
+   "Engraving and cutting files"
+  ]
+ },
+ "qr-logo": {
+  "title": "Centre logo",
+  "short": "A logo or icon in the middle of the code",
+  "long": "Puts a picture in a cleared plate in the middle. The code switches to its strongest repair setting and the size is capped so it still scans. The icons are drawn in your dot colour.",
+  "where": [
+   "A shop or brand logo",
+   "An icon that says what the code does"
+  ]
+ },
+ "qr-logo-none": {
+  "title": "No logo",
+  "short": "Keep the middle of the code clear",
+  "long": "Removes the centre picture. Codes without a logo can be printed smallest.",
+  "where": [
+   "Very small codes"
+  ]
+ },
+ "qr-logo-upload": {
+  "title": "Your own logo",
+  "short": "Choose a picture from this device",
+  "long": "Your picture is made small enough to live inside the code and never leaves your device. Logos with a transparent background look best.",
+  "where": [
+   "A brand logo"
+  ]
+ },
+ "qr-logo-icon": {
+  "title": "Icon logo",
+  "short": "A simple icon in the middle",
+  "long": "A built-in line icon (Wi-Fi, phone, menu, rupee and more) drawn in your dot colour on a white plate. Drawn here, not taken from any company.",
+  "where": [
+   "Wi-Fi signs",
+   "Menus and payment signs"
+  ]
+ },
+ "qr-logo-size": {
+  "title": "Logo size",
+  "short": "How much of the code the logo covers",
+  "long": "The share of the code’s width the logo takes. It stops at 30%, where the code can still repair what the logo hides.",
+  "where": [
+   "Balancing a logo with scannability"
+  ]
+ },
+ "qr-logo-fit": {
+  "title": "Logo fit",
+  "short": "Show the whole picture or fill the plate",
+  "long": "Whole picture keeps all of it visible; Fill crops it to the rounded plate.",
+  "where": [
+   "Photos versus logos"
+  ]
+ },
+ "qr-logo-round": {
+  "title": "Logo roundness",
+  "short": "Corner rounding of the logo plate",
+  "long": "From square to a full circle.",
+  "where": [
+   "Round avatars",
+   "Square logos"
+  ]
+ },
+ "qr-picture": {
+  "title": "Picture behind",
+  "short": "A dimmed photo behind the code",
+  "long": "A photo behind the code, washed with the background colour so the dots still read. The corners sit on light plates.",
+  "where": [
+   "Event and product codes",
+   "Social posts"
+  ]
+ },
+ "qr-picture-dim": {
+  "title": "Dimming",
+  "short": "How much the photo is washed out",
+  "long": "More dimming scans more reliably; less shows more of the photo. The check tells you when it is too little.",
+  "where": [
+   "Busy photos"
+  ]
+ },
+ "qr-frame": {
+  "title": "Frame",
+  "short": "A simple call to action around the code",
+  "long": "A label, speech tab, badge or ticket frame in your colour with your words. For more designed treatments, use a sticker.",
+  "where": [
+   "“Scan me” on a poster",
+   "Menus and signs"
+  ]
+ },
+ "qr-frame-none": {
+  "title": "No frame",
+  "short": "Just the code",
+  "long": "Removes the frame or sticker so only the code is drawn.",
+  "where": [
+   "Calls to action"
+  ]
+ },
+ "qr-frame-label": {
+  "title": "Label frame",
+  "short": "Words in a label around the code",
+  "long": "Draws a label frame with your words in it, drawn live with your code.",
+  "where": [
+   "Calls to action"
+  ]
+ },
+ "qr-frame-tab": {
+  "title": "Tab frame",
+  "short": "Words in a tab around the code",
+  "long": "Draws a tab frame with your words in it, drawn live with your code.",
+  "where": [
+   "Calls to action"
+  ]
+ },
+ "qr-frame-badge": {
+  "title": "Badge frame",
+  "short": "Words in a badge around the code",
+  "long": "Draws a badge frame with your words in it, drawn live with your code.",
+  "where": [
+   "Calls to action"
+  ]
+ },
+ "qr-frame-ticket": {
+  "title": "Ticket frame",
+  "short": "Words in a ticket around the code",
+  "long": "Draws a ticket frame with your words in it, drawn live with your code.",
+  "where": [
+   "Calls to action"
+  ]
+ },
+ "qr-frame-words": {
+  "title": "Words",
+  "short": "What the frame or sticker says",
+  "long": "Short words people act on: Scan me, Menu, Pay here, Join Wi-Fi. Keep it under about 20 letters so it stays large.",
+  "where": [
+   "Signs, menus and tickets"
+  ]
+ },
+ "qr-frame-color": {
+  "title": "Frame colour",
+  "short": "The frame’s colour",
+  "long": "The words switch between dark and white automatically so they stay readable.",
+  "where": [
+   "Brand colours"
+  ]
+ },
+ "qr-sticker-color": {
+  "title": "Sticker colour",
+  "short": "The sticker’s main colour",
+  "long": "Recolours the sticker. Your brand kit colours come first. Words on the colour switch to white or dark automatically to keep 4.5:1 contrast.",
+  "where": [
+   "Matching a brand",
+   "Festive colours"
+  ]
+ },
+ "qr-sticker-sub": {
+  "title": "Second line",
+  "short": "A smaller line under the main words",
+  "long": "Some stickers carry a second line, such as “Scan with any UPI app”. Leave it empty to hide it.",
+  "where": [
+   "Extra instructions"
+  ]
+ },
+ "qr-sticker-icon": {
+  "title": "Sticker icon",
+  "short": "The small icon in the sticker",
+  "long": "Stickers with an icon slot can show any of the built-in icons, or none.",
+  "where": [
+   "Saying what the code does at a glance"
+  ]
+ },
+ "qr-sticker-tile": {
+  "title": "QR sticker",
+  "short": "A designed “Scan me” sticker around a code",
+  "long": "Opens the QR maker on its sticker designs. The sticker goes into your design as one group: the art, an editable QR code and editable words. One undo removes it.",
+  "where": [
+   "Posters and flyers",
+   "Menus, tables and counters"
+  ]
+ },
+ "qr-sticker-bubble": {
+  "title": "Speech bubble sticker",
+  "short": "A “Scan me!” speech bubble around your code",
+  "long": "Puts your code inside a speech bubble with the words “Scan me!”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-bubble-up": {
+  "title": "Bubble below sticker",
+  "short": "A “Scan me” bubble below around your code",
+  "long": "Puts your code inside a bubble below with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-badge": {
+  "title": "Rounded badge sticker",
+  "short": "A “Scan me” rounded badge around your code",
+  "long": "Puts your code inside a rounded badge with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-diecut": {
+  "title": "Die-cut sticker sticker",
+  "short": "A “Scan me” die-cut sticker around your code",
+  "long": "Puts your code inside a die-cut sticker with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-circle": {
+  "title": "Round sticker sticker",
+  "short": "A “Scan me” round sticker around your code",
+  "long": "Puts your code inside a round sticker with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-phone": {
+  "title": "Phone frame sticker",
+  "short": "A “Scan me” phone frame around your code",
+  "long": "Puts your code inside a phone frame with the words “Scan me” and “Point your camera here”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-arrow": {
+  "title": "Arrow call-out sticker",
+  "short": "A “Scan me” arrow call-out around your code",
+  "long": "Puts your code inside a arrow call-out with the words “Scan me” and “to see more”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-arrow-down": {
+  "title": "Arrow above sticker",
+  "short": "A “Scan me” arrow above around your code",
+  "long": "Puts your code inside a arrow above with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-brackets": {
+  "title": "Scan corners sticker",
+  "short": "A “Scan to open” scan corners around your code",
+  "long": "Puts your code inside a scan corners with the words “Scan to open”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-pill": {
+  "title": "Top tab sticker",
+  "short": "A “Scan me” top tab around your code",
+  "long": "Puts your code inside a top tab with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-ribbon": {
+  "title": "Ribbon banner sticker",
+  "short": "A “Scan me” ribbon banner around your code",
+  "long": "Puts your code inside a ribbon banner with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-seal": {
+  "title": "Rosette seal sticker",
+  "short": "A “Scan me” rosette seal around your code",
+  "long": "Puts your code inside a rosette seal with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Posters, flyers and social posts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-ticket": {
+  "title": "Ticket stub sticker",
+  "short": "A “Scan to enter” ticket stub around your code",
+  "long": "Puts your code inside a ticket stub with the words “Scan to enter”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Tickets and events",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-tent": {
+  "title": "Table tent sticker",
+  "short": "A “Menu” table tent around your code",
+  "long": "Puts your code inside a table tent with the words “Menu” and “Scan to order”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Cafés, tables and rooms",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-pay": {
+  "title": "Pay here sticker",
+  "short": "A “Pay here” pay here around your code",
+  "long": "Puts your code inside a pay here with the words “Pay here” and “Scan with any UPI app”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Shop counters and windows",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-follow": {
+  "title": "Follow us sticker",
+  "short": "A “Follow us” follow us around your code",
+  "long": "Puts your code inside a follow us with the words “Follow us”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Shop counters and windows",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-wifi": {
+  "title": "Wi-Fi sticker",
+  "short": "A “Free Wi-Fi” wi-fi around your code",
+  "long": "Puts your code inside a wi-fi with the words “Free Wi-Fi” and “Scan to join”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Cafés, tables and rooms",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-review": {
+  "title": "Review us sticker",
+  "short": "A “Review us” review us around your code",
+  "long": "Puts your code inside a review us with the words “Review us” and “Tell us how we did”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Shop counters and windows",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-menu": {
+  "title": "Menu sticker",
+  "short": "A “Menu” menu around your code",
+  "long": "Puts your code inside a menu with the words “Menu” and “Scan to see the menu”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Cafés, tables and rooms",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-order": {
+  "title": "Order here sticker",
+  "short": "A “Order here” order here around your code",
+  "long": "Puts your code inside a order here with the words “Order here”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Shop counters and windows",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-tag": {
+  "title": "Hang tag sticker",
+  "short": "A “Scan me” hang tag around your code",
+  "long": "Puts your code inside a hang tag with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Shop counters and windows",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-polaroid": {
+  "title": "Instant photo sticker",
+  "short": "A “scan me :)” instant photo around your code",
+  "long": "Puts your code inside a instant photo with the words “scan me :)”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Playful posts and gifts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-neon": {
+  "title": "Neon glow sticker",
+  "short": "A “SCAN ME” neon glow around your code",
+  "long": "Puts your code inside a neon glow with the words “SCAN ME”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Playful posts and gifts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-sticker-stamp": {
+  "title": "Postage stamp sticker",
+  "short": "A “Scan me” postage stamp around your code",
+  "long": "Puts your code inside a postage stamp with the words “Scan me”. The code keeps its own light tile and margin, and the whole sticker is test-scanned.",
+  "where": [
+   "Playful posts and gifts",
+   "Printing as a sticker"
+  ]
+ },
+ "qr-margin": {
+  "title": "Margin",
+  "short": "The empty border around the code",
+  "long": "Scanners use the empty border to find the code. Four squares is the standard; less can fail on busy backgrounds.",
+  "where": [
+   "Print",
+   "Codes on coloured paper"
+  ]
+ },
+ "qr-ec": {
+  "title": "Damage it survives",
+  "short": "Error correction: how much can be missing",
+  "long": "Stronger settings let the code survive scratches, dirt or a logo, at the cost of more squares. Light prints smallest; a logo always uses the strongest.",
+  "where": [
+   "Outdoor signs",
+   "Codes with a logo"
+  ]
+ },
+ "qr-ec-L": {
+  "title": "Light repair (L)",
+  "short": "Survives about 7% damage",
+  "long": "The code can lose about 7% of its squares and still read. Compare the density in the tile.",
+  "where": [
+   "Choosing between small print and toughness"
+  ]
+ },
+ "qr-ec-M": {
+  "title": "Standard repair (M)",
+  "short": "Survives about 15% damage",
+  "long": "The code can lose about 15% of its squares and still read. Compare the density in the tile.",
+  "where": [
+   "Choosing between small print and toughness"
+  ]
+ },
+ "qr-ec-Q": {
+  "title": "Strong repair (Q)",
+  "short": "Survives about 25% damage",
+  "long": "The code can lose about 25% of its squares and still read. Compare the density in the tile.",
+  "where": [
+   "Choosing between small print and toughness"
+  ]
+ },
+ "qr-ec-H": {
+  "title": "Strongest repair (H)",
+  "short": "Survives about 30% damage",
+  "long": "The code can lose about 30% of its squares and still read. Compare the density in the tile.",
+  "where": [
+   "Choosing between small print and toughness"
+  ]
+ },
+ "qr-radius": {
+  "title": "Rounded tile",
+  "short": "Round the corners of the code’s tile",
+  "long": "Rounds the background tile’s corners. It never touches the data.",
+  "where": [
+   "Cards and app-like designs"
+  ]
+ },
+ "qr-type-link": {
+  "title": "Link",
+  "short": "Opens a web page.",
+  "long": "Opens a web page. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-link": {
+  "title": "Link fields",
+  "short": "What goes into a link code",
+  "long": "Opens a web page. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-text": {
+  "title": "Text",
+  "short": "Shows a short note when scanned.",
+  "long": "Shows a short note when scanned. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-text": {
+  "title": "Text fields",
+  "short": "What goes into a text code",
+  "long": "Shows a short note when scanned. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-wifi": {
+  "title": "Wi-Fi",
+  "short": "Joins a Wi-Fi network without typing the password (standard WIFI: format).",
+  "long": "Joins a Wi-Fi network without typing the password (standard WIFI: format). The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-wifi": {
+  "title": "Wi-Fi fields",
+  "short": "What goes into a wi-fi code",
+  "long": "Joins a Wi-Fi network without typing the password (standard WIFI: format). Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-contact": {
+  "title": "Contact",
+  "short": "Saves a contact card (vCard 3.0) to the phone.",
+  "long": "Saves a contact card (vCard 3.0) to the phone. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-contact": {
+  "title": "Contact fields",
+  "short": "What goes into a contact code",
+  "long": "Saves a contact card (vCard 3.0) to the phone. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-email": {
+  "title": "Email",
+  "short": "Starts an email with the address, subject and message filled in.",
+  "long": "Starts an email with the address, subject and message filled in. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-email": {
+  "title": "Email fields",
+  "short": "What goes into a email code",
+  "long": "Starts an email with the address, subject and message filled in. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-phone": {
+  "title": "Phone",
+  "short": "Offers to call the number.",
+  "long": "Offers to call the number. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-phone": {
+  "title": "Phone fields",
+  "short": "What goes into a phone code",
+  "long": "Offers to call the number. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-sms": {
+  "title": "SMS",
+  "short": "Starts a text message to the number.",
+  "long": "Starts a text message to the number. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-sms": {
+  "title": "SMS fields",
+  "short": "What goes into a sms code",
+  "long": "Starts a text message to the number. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-chat": {
+  "title": "Chat link",
+  "short": "Opens a chat link you paste from your chat app.",
+  "long": "Opens a chat link you paste from your chat app. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-chat": {
+  "title": "Chat link fields",
+  "short": "What goes into a chat link code",
+  "long": "Opens a chat link you paste from your chat app. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-location": {
+  "title": "Location",
+  "short": "Opens a place in the phone’s map app (geo: link).",
+  "long": "Opens a place in the phone’s map app (geo: link). The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-location": {
+  "title": "Location fields",
+  "short": "What goes into a location code",
+  "long": "Opens a place in the phone’s map app (geo: link). Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-event": {
+  "title": "Event",
+  "short": "Adds an event to the calendar (iCalendar).",
+  "long": "Adds an event to the calendar (iCalendar). The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-event": {
+  "title": "Event fields",
+  "short": "What goes into a event code",
+  "long": "Adds an event to the calendar (iCalendar). Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-pay": {
+  "title": "UPI payment",
+  "short": "Starts a UPI payment to your UPI ID (upi://pay with pa, pn, am, tn and cu). Check it with your own app before printing.",
+  "long": "Starts a UPI payment to your UPI ID (upi://pay with pa, pn, am, tn and cu). Check it with your own app before printing. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-pay": {
+  "title": "UPI payment fields",
+  "short": "What goes into a upi payment code",
+  "long": "Starts a UPI payment to your UPI ID (upi://pay with pa, pn, am, tn and cu). Check it with your own app before printing. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-whatsapp": {
+  "title": "WhatsApp",
+  "short": "Opens a chat with your number in WhatsApp, with a first message if you like (https://wa.me link).",
+  "long": "Opens a chat with your number in WhatsApp, with a first message if you like (https://wa.me link). The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-whatsapp": {
+  "title": "WhatsApp fields",
+  "short": "What goes into a whatsapp code",
+  "long": "Opens a chat with your number in WhatsApp, with a first message if you like (https://wa.me link). Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-social": {
+  "title": "Social profile",
+  "short": "Opens your profile on a social network.",
+  "long": "Opens your profile on a social network. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-social": {
+  "title": "Social profile fields",
+  "short": "What goes into a social profile code",
+  "long": "Opens your profile on a social network. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-type-app": {
+  "title": "App store link",
+  "short": "Opens your app’s page in the App Store or Play Store.",
+  "long": "Opens your app’s page in the App Store or Play Store. The fields below build the exact text the code holds, and say under each field when something is not in the right form.",
+  "where": [
+   "Choosing what a code does"
+  ]
+ },
+ "qr-field-app": {
+  "title": "App store link fields",
+  "short": "What goes into a app store link code",
+  "long": "Opens your app’s page in the App Store or Play Store. Fields marked optional can stay empty. Nothing you type leaves this device.",
+  "where": [
+   "Filling in the code"
+  ]
+ },
+ "qr-export-png": {
+  "title": "Download PNG",
+  "short": "A picture for screens and documents",
+  "long": "A PNG at the size chosen under Size, paper and background, named after the content. Print sizes are worked out at 300 dots per inch.",
+  "where": [
+   "Websites, slides and messages",
+   "Printing at a known size"
+  ]
+ },
+ "qr-export-svg": {
+  "title": "Download SVG",
+  "short": "Sharp at any size, for print",
+  "long": "A vector file that stays crisp however large it is printed. Stickers come out with their art and words.",
+  "where": [
+   "Signs, banners and print shops"
+  ]
+ },
+ "qr-export-pdf": {
+  "title": "Download PDF",
+  "short": "One code on a page, or a sheet of them",
+  "long": "A print-ready page on A4 or Letter: one large code in the middle, or a sheet of the same code with cut marks.",
+  "where": [
+   "Printing at home",
+   "Sticker sheets"
+  ]
+ },
+ "qr-export-copy": {
+  "title": "Copy",
+  "short": "A picture for anywhere, an editable element for the studio",
+  "long": "Copies a picture you can paste into any app. Pasted into the studio it becomes an editable QR element (or sticker group).",
+  "where": [
+   "Quick sharing"
+  ]
+ },
+ "qr-export-studio": {
+  "title": "Open in the editor",
+  "short": "Design a poster or card around the code",
+  "long": "Opens the code (or sticker) on a page in the studio, where you can add text, photos and more around it.",
+  "where": [
+   "Posters, menus and flyers"
+  ]
+ },
+ "qr-export-size": {
+  "title": "PNG size",
+  "short": "Screen sizes and print sizes at 300 dpi",
+  "long": "Pick a pixel size for screens, or a print width (3 cm, 5 cm, 10 cm, A6, A4) worked out at 300 dots per inch.",
+  "where": [
+   "Printing a code at an exact size"
+  ]
+ },
+ "qr-many": {
+  "title": "Make many from a list",
+  "short": "One code per row of a spreadsheet",
+  "long": "Paste rows or open a CSV, TSV or Excel file and get one code per row, in the look you set, as a zip of PNG or SVG files or a PDF sheet with cut marks. Every code is test-scanned; rows that fail are listed and left out.",
+  "where": [
+   "Table numbers",
+   "Name badges and tickets",
+   "Product labels"
+  ]
+ },
+ "maker-qr-style": {
+  "title": "QR style",
+  "short": "Swap the plain code for a code look or a sticker",
+  "long": "Every maker that draws a code can use the standard code (the default), a code look, or any QR sticker. The choice is saved with the design, so Edit details keeps it. Every option is drawn with this maker’s own code.",
+  "where": [
+   "Tickets, badges and business cards",
+   "Wi-Fi signs, invitations and flyers"
+  ]
+ },
+ "qr-look-standard": {
+  "title": "Standard code",
+  "short": "The plain black code the maker always drew.",
+  "long": "The plain black code the maker always drew. Drawn with the maker’s code.",
+  "where": [
+   "Matching a design"
+  ]
+ },
+ "qr-look-rounded-dark": {
+  "title": "Rounded code",
+  "short": "Rounded, connected dots in near-black.",
+  "long": "Rounded, connected dots in near-black. Drawn with the maker’s code.",
+  "where": [
+   "Matching a design"
+  ]
+ },
+ "qr-look-mono-dots": {
+  "title": "Dots code",
+  "short": "Round dots with circular corners.",
+  "long": "Round dots with circular corners. Drawn with the maker’s code.",
+  "where": [
+   "Matching a design"
+  ]
+ },
+ "qr-look-deep-blue": {
+  "title": "Deep blue code",
+  "short": "Deep blue rounded squares.",
+  "long": "Deep blue rounded squares. Drawn with the maker’s code.",
+  "where": [
+   "Matching a design"
+  ]
+ },
+ "qr-look-forest": {
+  "title": "Forest code",
+  "short": "Forest green connected dots on pale green.",
+  "long": "Forest green connected dots on pale green. Drawn with the maker’s code.",
+  "where": [
+   "Matching a design"
+  ]
+ },
+ "qr-look-plum": {
+  "title": "Plum code",
+  "short": "Plum dots on a soft pink tile.",
+  "long": "Plum dots on a soft pink tile. Drawn with the maker’s code.",
+  "where": [
+   "Matching a design"
+  ]
+ },
+ "qr-look-ocean": {
+  "title": "Ocean code",
+  "short": "A teal-to-blue gradient.",
+  "long": "A teal-to-blue gradient. Drawn with the maker’s code.",
+  "where": [
+   "Matching a design"
+  ]
+ },
+ "qr-look-sunset": {
+  "title": "Sunset code",
+  "short": "A red-to-orange gradient.",
+  "long": "A red-to-orange gradient. Drawn with the maker’s code.",
+  "where": [
+   "Matching a design"
+  ]
+ },
+ "qr-look-sticker-bubble": {
+  "title": "Speech bubble",
+  "short": "The code inside a speech bubble",
+  "long": "Replaces the maker’s code tile with the speech bubble sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-bubble-up": {
+  "title": "Bubble below",
+  "short": "The code inside a bubble below",
+  "long": "Replaces the maker’s code tile with the bubble below sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-badge": {
+  "title": "Rounded badge",
+  "short": "The code inside a rounded badge",
+  "long": "Replaces the maker’s code tile with the rounded badge sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-diecut": {
+  "title": "Die-cut sticker",
+  "short": "The code inside a die-cut sticker",
+  "long": "Replaces the maker’s code tile with the die-cut sticker sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-circle": {
+  "title": "Round sticker",
+  "short": "The code inside a round sticker",
+  "long": "Replaces the maker’s code tile with the round sticker sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-phone": {
+  "title": "Phone frame",
+  "short": "The code inside a phone frame",
+  "long": "Replaces the maker’s code tile with the phone frame sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-arrow": {
+  "title": "Arrow call-out",
+  "short": "The code inside a arrow call-out",
+  "long": "Replaces the maker’s code tile with the arrow call-out sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-arrow-down": {
+  "title": "Arrow above",
+  "short": "The code inside a arrow above",
+  "long": "Replaces the maker’s code tile with the arrow above sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-brackets": {
+  "title": "Scan corners",
+  "short": "The code inside a scan corners",
+  "long": "Replaces the maker’s code tile with the scan corners sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-pill": {
+  "title": "Top tab",
+  "short": "The code inside a top tab",
+  "long": "Replaces the maker’s code tile with the top tab sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-ribbon": {
+  "title": "Ribbon banner",
+  "short": "The code inside a ribbon banner",
+  "long": "Replaces the maker’s code tile with the ribbon banner sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-seal": {
+  "title": "Rosette seal",
+  "short": "The code inside a rosette seal",
+  "long": "Replaces the maker’s code tile with the rosette seal sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-ticket": {
+  "title": "Ticket stub",
+  "short": "The code inside a ticket stub",
+  "long": "Replaces the maker’s code tile with the ticket stub sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-tent": {
+  "title": "Table tent",
+  "short": "The code inside a table tent",
+  "long": "Replaces the maker’s code tile with the table tent sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-pay": {
+  "title": "Pay here",
+  "short": "The code inside a pay here",
+  "long": "Replaces the maker’s code tile with the pay here sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-follow": {
+  "title": "Follow us",
+  "short": "The code inside a follow us",
+  "long": "Replaces the maker’s code tile with the follow us sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-wifi": {
+  "title": "Wi-Fi",
+  "short": "The code inside a wi-fi",
+  "long": "Replaces the maker’s code tile with the wi-fi sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-review": {
+  "title": "Review us",
+  "short": "The code inside a review us",
+  "long": "Replaces the maker’s code tile with the review us sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-menu": {
+  "title": "Menu",
+  "short": "The code inside a menu",
+  "long": "Replaces the maker’s code tile with the menu sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-order": {
+  "title": "Order here",
+  "short": "The code inside a order here",
+  "long": "Replaces the maker’s code tile with the order here sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-tag": {
+  "title": "Hang tag",
+  "short": "The code inside a hang tag",
+  "long": "Replaces the maker’s code tile with the hang tag sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-polaroid": {
+  "title": "Instant photo",
+  "short": "The code inside a instant photo",
+  "long": "Replaces the maker’s code tile with the instant photo sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-neon": {
+  "title": "Neon glow",
+  "short": "The code inside a neon glow",
+  "long": "Replaces the maker’s code tile with the neon glow sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "qr-look-sticker-stamp": {
+  "title": "Postage stamp",
+  "short": "The code inside a postage stamp",
+  "long": "Replaces the maker’s code tile with the postage stamp sticker, sized to the same slot.",
+  "where": [
+   "A call to action on print"
+  ]
+ },
+ "maker-paycounter": {
+  "title": "Shop payment display",
+  "short": "Print your own UPI QR counter display",
+  "long": "Table tents (A6 and A5, both faces and a fold line), an A4 poster, a 4×6 in standee and a sheet of six stickers, in 15 designs. The code is the standard UPI link made from your own UPI ID. No payment app logos are built in; add the official ones your bank gave you in the acceptance logos slot.",
+  "where": [
+   "Kirana and general stores",
+   "Cafés, boutiques and stalls"
+  ],
+  "demo": "maker:paycounter"
+ },
+ "mk-style-paycounter-boutique": {
+  "title": "Boutique (payment display)",
+  "short": "Ivory, a fine double frame and Cormorant capitals",
+  "long": "Ivory, a fine double frame and Cormorant capitals: a luxury boutique. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=boutique"
+ },
+ "mk-style-paycounter-jeweller": {
+  "title": "Jeweller (payment display)",
+  "short": "Black lacquer with gold corners and Cinzel capitals",
+  "long": "Black lacquer with gold corners and Cinzel capitals: a jeweller’s counter. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=jeweller"
+ },
+ "mk-style-paycounter-cafe": {
+  "title": "Cafe (payment display)",
+  "short": "Cream and espresso with a striped awning",
+  "long": "Cream and espresso with a striped awning: a café or bakery. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=cafe"
+ },
+ "mk-style-paycounter-kirana": {
+  "title": "Kirana (payment display)",
+  "short": "Sunny yellow, a green name band and bunting",
+  "long": "Sunny yellow, a green name band and bunting: readable across a busy shop. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=kirana"
+ },
+ "mk-style-paycounter-general": {
+  "title": "General (payment display)",
+  "short": "White with a bold red band and huge type",
+  "long": "White with a bold red band and huge type: a general store. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=general"
+ },
+ "mk-style-paycounter-sky": {
+  "title": "Sky (payment display)",
+  "short": "A bright blue band and cyan glow, a colour look of our own.",
+  "long": "A bright blue band and cyan glow, a colour look of our own. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=sky"
+ },
+ "mk-style-paycounter-violet": {
+  "title": "Violet (payment display)",
+  "short": "A deep violet band and lilac, a colour look of our own.",
+  "long": "A deep violet band and lilac, a colour look of our own. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=violet"
+ },
+ "mk-style-paycounter-mint": {
+  "title": "Mint (payment display)",
+  "short": "Fresh green with a soft wave",
+  "long": "Fresh green with a soft wave: pharmacies and greengrocers. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=mint"
+ },
+ "mk-style-paycounter-minimal": {
+  "title": "Minimal (payment display)",
+  "short": "White, black type and one hairline",
+  "long": "White, black type and one hairline: calm and modern. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=minimal"
+ },
+ "mk-style-paycounter-mono": {
+  "title": "Mono (payment display)",
+  "short": "A black poster with a white code card",
+  "long": "A black poster with a white code card: impossible to miss. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=mono"
+ },
+ "mk-style-paycounter-swiss": {
+  "title": "Swiss (payment display)",
+  "short": "Flush left with a red square",
+  "long": "Flush left with a red square: a design studio or modern shop. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=swiss"
+ },
+ "mk-style-paycounter-diya": {
+  "title": "Diya (payment display)",
+  "short": "Deep maroon with a marigold garland",
+  "long": "Deep maroon with a marigold garland: festival days. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=diya"
+ },
+ "mk-style-paycounter-rangoli": {
+  "title": "Rangoli (payment display)",
+  "short": "Teal with petal rosettes in the corners",
+  "long": "Teal with petal rosettes in the corners: festive and cheerful. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=rangoli"
+ },
+ "mk-style-paycounter-bharat": {
+  "title": "Bharat (payment display)",
+  "short": "Your language first in large friendly letters (Hindi unless you pick another).",
+  "long": "Your language first in large friendly letters (Hindi unless you pick another). Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=bharat"
+ },
+ "mk-style-paycounter-ink": {
+  "title": "Ink (payment display)",
+  "short": "Outlines only",
+  "long": "Outlines only: prints sharp on any home printer and uses almost no ink. Every design prints at A6 and A5 tent, A4, standee and sticker sizes, with the code large and the UPI ID in text.",
+  "where": [
+   "Shop counters",
+   "Printing at home"
+  ],
+  "demo": "maker:paycounter?style=ink"
+ }
+}

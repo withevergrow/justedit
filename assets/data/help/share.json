@@ -1,0 +1,146 @@
+{
+  "share.share": {
+    "title": "Share",
+    "short": "Send the finished file straight to WhatsApp, Mail, Messages or AirDrop.",
+    "long": "Share opens your phone's or computer's own share sheet with the file attached, so you can pick WhatsApp, Mail, Messages, AirDrop or any other app. The file goes from this page to the app you choose; nothing is uploaded to JustEdit. When the file took a while to make, the browser may ask for one more tap: the sheet says “Your file is ready” and Share sends it.",
+    "where": ["Sending an invoice or quote to a customer on WhatsApp", "Posting an invitation in a family or school group", "AirDropping a design to your own phone"]
+  },
+  "share.download": {
+    "title": "Download",
+    "short": "Save the file to this device instead of sharing it.",
+    "long": "Saves the file to your downloads folder, or several files as one .zip. Use it when you want to keep a copy, attach the file in a browser email, or send it from another app later.",
+    "where": ["Keeping a copy before you send", "Attaching the file to webmail", "Sending from a computer where sharing is not available"]
+  },
+  "share.copy": {
+    "title": "Copy image",
+    "short": "Put the picture on the clipboard, ready to paste into a chat.",
+    "long": "Copies a single image to the clipboard as PNG. Paste it into WhatsApp Web, Slack, Teams, an email or a document with Ctrl+V (⌘V on a Mac). PDFs cannot go on the clipboard: drag the downloaded file instead.",
+    "where": ["WhatsApp Web or the desktop app", "Pasting into a chat or a document", "Browsers that cannot share files"]
+  },
+  "share.smaller": {
+    "title": "Make it smaller",
+    "short": "A lighter copy that fits WhatsApp's limits and sends fast on mobile data.",
+    "long": "For a photo: the same picture at a sensible size (never under 1080 pixels on the long edge, which is what WhatsApp shows) as a JPEG, or PNG when it has a transparent background. For a PDF: pages with big pictures are compressed to JPEG; pages that are mostly text stay as they are. Your original design is not changed, and you see the new size before you share it.",
+    "where": ["A photo over WhatsApp's 16 MB limit", "A scanned or photo-heavy PDF", "Sending on a slow or metered connection"]
+  },
+  "share.whatsapp-web": {
+    "title": "Sending with WhatsApp on a computer",
+    "short": "Drag the downloaded file into the chat, or paste a copied image.",
+    "long": "Desktop browsers like Firefox cannot hand files to other apps, so JustEdit downloads the file instead. Open WhatsApp Web or the WhatsApp desktop app, open the chat, and drag the file from your downloads into it, or use the paperclip. For a picture, Copy image and paste it with Ctrl+V.",
+    "where": ["Firefox on Windows, Mac or Linux", "Office computers", "Any browser without a share sheet"]
+  },
+  "share.whatsapp-limits": {
+    "title": "WhatsApp size limits",
+    "short": "Photos up to 16 MB, documents up to 100 MB on older apps, 30 files at a time.",
+    "long": "WhatsApp sends photos and videos up to 16 MB. Documents such as PDFs can be up to 2 GB on current apps, but older apps and some WhatsApp Web sessions stop at 100 MB, so JustEdit warns above that. A PDF over 16 MB still sends, but it is slow on mobile data, so you are offered a smaller copy. At most 30 files go in one message: share many pages as one PDF instead.",
+    "where": ["Before sending a big PDF", "Sharing many photos at once"]
+  },
+  "share.documents": {
+    "title": "Share this document",
+    "short": "Send the PDF to WhatsApp or Mail with its number and total as the message.",
+    "long": "Makes the PDF and opens the share sheet with a clear file name, such as “Tax invoice INV-0042 Sharma Traders.pdf”, and a caption with the document number, your business name and the total. WhatsApp shows the caption with the file on Android. Where sharing is not available, the PDF downloads and the sheet explains how to send it from a computer.",
+    "where": ["Sending an invoice to a customer on WhatsApp", "Emailing a quote from your phone", "Sharing a receipt right after payment"]
+  },
+  "share.pdf-studio": {
+    "title": "Share PDF",
+    "short": "Save your edits into a PDF and send it to another app in one tap.",
+    "long": "Builds the PDF with every edit, signature and form answer, exactly as Save PDF does, then opens the share sheet with it attached. The file name is the one in the File name box. Large PDFs get a size check for WhatsApp first.",
+    "where": ["Sending a signed form back", "Sharing a merged or compressed PDF", "Forwarding a document from your phone"]
+  },
+  "share.pdf-images": {
+    "title": "Share as images",
+    "short": "Each page as a JPEG, for apps and people that prefer pictures to PDFs.",
+    "long": "Turns every page into a sharp JPEG (144 dpi) and shares them together, named “File name - page 1.jpg” and so on. Chats show pictures inline, so this suits a one-page flyer, a menu or a receipt. For many pages, Share PDF keeps them in one file.",
+    "where": ["A one-page flyer or menu for a chat", "People who cannot open PDFs", "Posting pages to a group"]
+  },
+  "printshop.open": {
+    "title": "Send to print shop",
+    "short": "A print-ready PDF with a spec page, bleed, crop marks and optional 2-up or 4-up sheets.",
+    "long": "Makes the file a local print shop asks for: page 1 is a specification (finished size, bleed, pages and sides, quantity, paper, folds, a resolution check and a colour note), then the artwork at 100 % with crop marks, then, if you like, sheets with 2 or 4 copies on A4, US Letter or A3 and cut marks. It works for designs from the makers at their print size and for any other page once you choose the finished size.",
+    "where": ["Business and loyalty cards", "Invitations and table tents", "Flyers, menus and stickers"]
+  },
+  "printshop.size": {
+    "title": "Finished size",
+    "short": "The size of the piece after it is cut.",
+    "long": "This is the trim size: what your customer holds after the print shop cuts on the crop marks. Makers' designs already know it; other designs use the size you choose.",
+    "where": ["Checking a card is 85 × 55 mm or 3.5 × 2 in", "Telling the print shop the size"]
+  },
+  "printshop.bleed": {
+    "title": "Bleed",
+    "short": "Extra picture past the cut line, so no white edge shows after cutting.",
+    "long": "Cutting is never perfect to the millimetre. Bleed carries the background 3 mm past the cut line on every side so a slightly off cut still shows colour to the edge. Makers that design with bleed keep theirs; for other designs JustEdit can add 3 mm by extending the outermost pixels.",
+    "where": ["Any design with colour or a photo to the edge", "Cards, invitations and flyers"]
+  },
+  "printshop.addbleed": {
+    "title": "Add 3 mm bleed",
+    "short": "Extend the edges of the design by 3 mm so cutting leaves no white line.",
+    "long": "Stretches the outermost row and column of pixels 3 mm outwards on every side. Your design inside the cut line is unchanged. Turn it off for designs with a white border, where bleed is not needed.",
+    "where": ["Designs made at a screen size", "Photos that run to the edge"]
+  },
+  "printshop.sides": {
+    "title": "Pages and sides",
+    "short": "Two pages print as the front and the back of one piece.",
+    "long": "When you send two designs, page 1 is the front and page 2 the back. On N-up sheets the backs are mirrored so each back lands behind its front when the sheet is turned over on the long edge.",
+    "where": ["Business cards with a back", "Invitations with details on the reverse"]
+  },
+  "printshop.folds": {
+    "title": "Folds",
+    "short": "Fold lines are marked in the margin, not printed on the design.",
+    "long": "Table tents and folded cards carry fold lines. They are hidden from the artwork and marked as dashed ticks in the margin, and the spec page says where each fold is, so the print shop can score the card before folding.",
+    "where": ["Table tents and counter displays", "Folded cards and menus"]
+  },
+  "printshop.pages": {
+    "title": "Which pages",
+    "short": "Send this page, or every design in the project.",
+    "long": "Print sheets that a maker already laid out (several copies on A4) are left out: the print shop's own N-up does that job with proper cut marks.",
+    "where": ["Front and back cards", "An invitation and its RSVP card together"]
+  },
+  "printshop.finished": {
+    "title": "Choose the finished size",
+    "short": "The real-world size this design should print at.",
+    "long": "Designs made at a screen size have no paper size, so choose one. The list puts the closest shape first; the design is printed at that size without stretching. The resolution check tells you if a photo will look soft at that size.",
+    "where": ["An Instagram post printed as a 5 × 7 invitation", "A square post printed as a sticker"]
+  },
+  "printshop.quantity": {
+    "title": "Quantity",
+    "short": "How many copies you want; the spec page works out the sheets.",
+    "long": "Written on the spec page with the number of sheets needed at 2-up or 4-up, so the print shop can quote at once.",
+    "where": ["Ordering 100 business cards", "50 invitations for a party"]
+  },
+  "printshop.paper": {
+    "title": "Paper suggestion",
+    "short": "What print shops usually use for this kind of piece.",
+    "long": "A starting point the print shop will recognise, such as 350 gsm silk card for business cards or 130 to 170 gsm gloss for flyers. Change it if you know what you want, or choose “Ask the print shop”.",
+    "where": ["Cards and invitations", "Flyers and posters", "Stickers"]
+  },
+  "printshop.nup": {
+    "title": "N-up sheets",
+    "short": "2 or 4 copies on one sheet, with cut marks, for cheaper printing.",
+    "long": "Adds sheets with 2 or 4 copies of each design at 100 %, centred, with the bleed kept and cut marks in the margins lined up with every cut. The piece is turned if that fits more. The spec page counts the sheets for your quantity.",
+    "where": ["Invitations two to an A4 sheet", "Four postcards or stickers on Letter", "Printing at home on a good printer"]
+  },
+  "printshop.sheet": {
+    "title": "Sheet size",
+    "short": "A4, US Letter or A3 for the N-up sheets.",
+    "long": "Choose the paper the print shop or your printer uses. If the copies do not fit at 100 %, the panel says so and suggests A3 or 2-up.",
+    "where": ["A4 in most countries", "US Letter in the US and Canada", "A3 for larger invitations"]
+  },
+  "printshop.colour": {
+    "title": "Colour note",
+    "short": "The file is RGB; very bright screen colours print a little duller.",
+    "long": "Screens mix light (RGB); presses mix ink (CMYK) and cannot reach the brightest blues, greens, purples and neon oranges. JustEdit cannot make true CMYK, so the spec page asks the print shop to convert with their own profile and lists any bright colours it found, with swatches, so nobody is surprised.",
+    "where": ["Designs with neon or electric colours", "Brand colours that must match"]
+  },
+  "printshop.make": {
+    "title": "Make print PDF",
+    "short": "Build the spec page, the artwork and any sheets into one PDF.",
+    "long": "Each page is drawn at 300 dpi of the finished size where this device can, with the screen-only guides hidden. Then the checks appear: the page count, the resolution and the colours. Download it or share it straight to the print shop.",
+    "where": ["Before emailing or WhatsApp-ing the print shop", "Before visiting the print counter with a USB stick"]
+  },
+  "printshop.download": {
+    "title": "Download the print PDF",
+    "short": "Save the print-ready PDF to send or take to the print shop.",
+    "long": "The file is named after your design with “print ready” so it is easy to find. It opens in any PDF reader; ask the shop to print at 100 % (Actual size).",
+    "where": ["Taking the file to the print counter", "Emailing it to an online print service"]
+  }
+}

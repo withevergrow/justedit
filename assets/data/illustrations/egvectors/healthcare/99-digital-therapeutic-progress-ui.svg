@@ -1,0 +1,114 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s99-grid" width="34" height="34" patternUnits="userSpaceOnUse">
+      <path d="M 34 0 L 0 0 0 34" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.45"/>
+    </pattern>
+    <radialGradient id="s99-glow" cx="55%" cy="48%" r="54%">
+      <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.16"/>
+      <stop offset="60%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.1"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s99-curve-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.32"/>
+      <stop offset="100%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s99-grid)"/>
+  <rect width="800" height="600" fill="url(#s99-glow)"/>
+
+  <!-- Main Digital Therapeutic Hero Frame Shadows -->
+  <rect x="64" y="88" width="596" height="432" rx="22" class="c-shadow" fill="#0F172A" fill-opacity="0.07"/>
+  <rect x="56" y="78" width="596" height="432" rx="20" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Hero Title & Badges -->
+  <rect x="88" y="108" width="112" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="104" cy="120" r="4.5" class="c-success" fill="#10B981"/>
+  <rect x="116" y="117" width="68" height="6" rx="3" class="c-success" fill="#10B981"/>
+  <rect x="88" y="146" width="236" height="12" rx="6" class="c-ink" fill="#0F172A" fill-opacity="0.82"/>
+  <rect x="88" y="166" width="160" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+
+  <!-- Hero Outcome Trajectory Curve Panel -->
+  <rect x="88" y="196" width="532" height="206" rx="16" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="112" y1="256" x2="596" y2="256" class="c-border-strong" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="112" y1="318" x2="596" y2="318" class="c-border-strong" stroke="#CBD5E1" stroke-width="1" stroke-dasharray="4 4"/>
+
+  <!-- Smooth Rising Clinical Outcome Curve -->
+  <path d="M112 378 L112 356 C188 352 248 312 324 282 C400 252 478 228 596 218 L596 378 Z" fill="url(#s99-curve-grad)"/>
+  <path d="M112 356 C188 352 248 312 324 282 C400 252 478 228 596 218" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Milestone Nodes Along Trajectory -->
+  <circle cx="176" cy="342" r="8" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3"/>
+  <circle cx="324" cy="282" r="9" class="c-surface c-accent-stroke" fill="#FFFFFF" stroke="#06B6D4" stroke-width="3"/>
+  <circle cx="468" cy="238" r="9" class="c-surface c-success-stroke" fill="#FFFFFF" stroke="#10B981" stroke-width="3"/>
+  <circle cx="596" cy="218" r="12" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="596" cy="218" r="6" class="c-success" fill="#10B981"/>
+
+  <!-- Bottom 3 Protocol Milestone Cards -->
+  <rect x="88" y="420" width="164" height="64" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="114" cy="452" r="12" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="114" cy="452" r="5" class="c-primary" fill="#4F46E5"/>
+  <rect x="136" y="443" width="92" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="136" y="456" width="60" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+  <rect x="272" y="420" width="164" height="64" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="298" cy="452" r="12" class="c-accent-soft" fill="#ECFEFF"/>
+  <circle cx="298" cy="452" r="5" class="c-accent" fill="#06B6D4"/>
+  <rect x="320" y="443" width="84" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="320" y="456" width="68" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+  <!-- Floating 2.5D Adherence & ROI Callout Card (Right Overlapping) -->
+  <rect x="466" y="318" width="280" height="214" rx="20" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="458" y="310" width="280" height="214" rx="18" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <circle cx="534" cy="396" r="46" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="10"/>
+  <circle cx="534" cy="396" r="46" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="10" stroke-dasharray="254 289" stroke-linecap="round" transform="rotate(-90 534 396)"/>
+  <rect x="514" y="391" width="40" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+
+  <rect x="602" y="362" width="92" height="20" rx="8" class="c-primary" fill="#4F46E5"/>
+  <rect x="602" y="394" width="106" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="602" y="410" width="82" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+  <rect x="486" y="468" width="224" height="34" rx="11" class="c-primary" fill="#4F46E5"/>
+  <rect x="526" y="482" width="144" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+
+  <!-- Top-Right Floating Pill -->
+  <rect x="528" y="64" width="212" height="64" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+  <rect x="522" y="56" width="212" height="64" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="554" cy="88" r="14" class="c-primary-soft" fill="#EEF2FF"/>
+  <polygon points="554,79 558,88 554,97 550,88" class="c-primary" fill="#4F46E5"/>
+  <rect x="580" y="83" width="118" height="10" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.82"/>
+</svg>

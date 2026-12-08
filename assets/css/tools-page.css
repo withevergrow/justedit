@@ -1,0 +1,238 @@
+/* The All tools page (/tools/) only; loaded after le-page-nav.css and hub-hero.css (the shared search, drop zone and
+   kinds bar). Markup: scripts/build-pages.js (toolsPage). Kit and theme tokens for surfaces, so all eight themes work in
+   light and dark. Tool drawings: assets/img/tool-scenes.svg (scripts/gen-media/tool-scenes.js), coloured here through --ti-*.
+
+   Each family has its accent, the site's category tokens (app.css, --cat-*): indigo for photos, coral for PDFs, emerald
+   for the convert sections, amber for text and utilities. Accents colour drawings, icons and hover fills; text stays ink
+   (AA in every theme).
+   Motion: card lift and press, the drawing eases up on hover (fine pointers only), and the featured row's pictures run a
+   gentle loop in view. Nothing moves under reduced motion. */
+
+/* ---------- Accents ---------- */
+.tl-body {
+  --tl-cobalt: var(--cat-photo); --tl-coral: var(--cat-pdf); --tl-emerald: var(--cat-convert); --tl-amber: var(--cat-util);
+  --tl-hue: var(--tl-cobalt);
+}
+.tl-fam[data-tl-fam="image"] { --tl-hue: var(--tl-cobalt); }
+.tl-fam[data-tl-fam="pdf"] { --tl-hue: var(--tl-coral); }
+.tl-fam[data-tl-fam="text"], .tl-fam[data-tl-fam="dev"] { --tl-hue: var(--tl-amber); }
+.tl-sec[data-tl-accent="convert"] { --tl-hue: var(--tl-emerald); }
+.tl-pic {
+  --ti-ink: var(--k-ink);
+  --ti-paper: var(--k-card-bg);
+  --ti-accent: var(--tl-hue);
+  --ti-soft: color-mix(in srgb, var(--tl-hue) 26%, var(--k-card-bg));
+  --ti-mute: color-mix(in srgb, var(--k-ink) 24%, var(--k-card-bg));
+  background: color-mix(in srgb, var(--tl-hue) 9%, var(--k-card-bg));
+}
+:root[data-skin="contrast"] .tl-pic { --ti-soft: var(--k-card-bg); --ti-mute: var(--k-ink); background: var(--k-card-bg); }
+
+/* ---------- Hero: the home page's warm field and artboard grid ---------- */
+.tl-hero-bg { background: var(--k-page); }
+.tl-hero-glow {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(42% 52% at 18% 8%, color-mix(in srgb, #ff9a62 26%, transparent), transparent 72%),
+    radial-gradient(40% 50% at 86% 18%, color-mix(in srgb, #ffc46b 24%, transparent), transparent 72%),
+    radial-gradient(50% 46% at 50% 100%, color-mix(in srgb, #ff7aa2 14%, transparent), transparent 72%);
+}
+:root[data-theme="dark"] .tl-hero-glow { opacity: 0.45; }
+/* The artboard: a fine grid with a stronger line every fourth, fading out at the edges. */
+.tl-hero-lines {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(color-mix(in srgb, var(--k-ink) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--k-ink) 9%, transparent) 1px, transparent 1px),
+    linear-gradient(color-mix(in srgb, var(--k-ink) 4%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in srgb, var(--k-ink) 4%, transparent) 1px, transparent 1px);
+  background-size: 96px 96px, 96px 96px, 24px 24px, 24px 24px;
+  background-position: 50% -1px;
+  -webkit-mask-image: radial-gradient(75% 70% at 50% 40%, #000 25%, transparent 80%); mask-image: radial-gradient(75% 70% at 50% 40%, #000 25%, transparent 80%);
+}
+/* Crop marks at the artboard's corners, as on a print sheet. */
+.tl-hero-marks { position: absolute; left: 50%; top: calc(var(--header-h, 64px) + 18px); bottom: 22px; width: min(1180px, calc(100% - 32px)); transform: translateX(-50%); }
+.tl-hero-marks::before, .tl-hero-marks::after {
+  content: ""; position: absolute; inset: 0;
+  --m: color-mix(in srgb, var(--k-ink) 28%, transparent);
+  background:
+    linear-gradient(var(--m), var(--m)) 0 0 / 18px 1px, linear-gradient(var(--m), var(--m)) 0 0 / 1px 18px,
+    linear-gradient(var(--m), var(--m)) 100% 0 / 18px 1px, linear-gradient(var(--m), var(--m)) 100% 0 / 1px 18px;
+  background-repeat: no-repeat;
+}
+.tl-hero-marks::after { transform: scaleY(-1); }
+:root[data-skin="contrast"] :is(.tl-hero-glow, .tl-hero-lines, .tl-hero-marks, .tl-trail) { display: none; }
+/* The cursor trail (assets/js/le-grid-trail.js, switched by TL_TRAIL in build-pages.js): a canvas over the grid with
+   the same box and fade, so its cells sit exactly between the grid's lines. Its colour is the theme's accent. */
+.tl-trail { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; color: var(--accent);
+  -webkit-mask-image: radial-gradient(75% 70% at 50% 40%, #000 25%, transparent 80%); mask-image: radial-gradient(75% 70% at 50% 40%, #000 25%, transparent 80%); }
+@media (max-width: 559px) { .tl-hero-marks { display: none; } }
+
+/* ---------- Featured row: four rich, colour-tinted before/after cards ---------- */
+.tp-row { margin: clamp(32px, 4vw, 56px) 0 0; }
+.tp-title { margin: 0 0 14px; font: var(--k-title-weight) var(--k-fs-xl)/1.2 var(--k-font-display); letter-spacing: -0.01em; color: var(--k-ink); }
+.tp-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); }
+.tp-grid > li { display: flex; min-width: 0; }
+.tp-card {
+  --tp: var(--hs-cobalt); --tp-a: #7C86E4; --tp-b: #3A44A8;
+  position: relative; display: flex; flex-direction: column; width: 100%; overflow: hidden;
+  border-radius: 22px; color: var(--k-ink); text-decoration: none;
+  background: color-mix(in srgb, var(--tp) 8%, var(--k-card-bg));
+  border: var(--k-bw) solid color-mix(in srgb, var(--tp) 22%, var(--k-line));
+  box-shadow: var(--k-card-shadow);
+  transition: transform 200ms var(--hs-ease), box-shadow 200ms var(--hs-ease), background-color 200ms ease;
+}
+.tp-emerald { --tp: var(--hs-emerald); --tp-a: #4DC29A; --tp-b: #157A5A; }
+.tp-coral { --tp: var(--hs-coral); --tp-a: #E8897D; --tp-b: #A8433A; }
+.tp-amber { --tp: var(--hs-amber); --tp-a: #E2AD5C; --tp-b: #9C6312; }
+.tp-card:active { transform: scale(0.98); transition-duration: 120ms; }
+.tp-card:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 3px; }
+@media (hover: hover) and (pointer: fine) {
+  .tp-card:hover { transform: translateY(-4px); box-shadow: var(--k-card-shadow-hover); background: color-mix(in srgb, var(--tp) 13%, var(--k-card-bg)); }
+  .tp-card:hover .tp-go { transform: translateX(3px); color: var(--k-ink); }
+}
+.tp-art { position: relative; display: block; aspect-ratio: 16 / 11; margin: 8px 8px 0; overflow: hidden; border-radius: 14px; isolation: isolate; background: radial-gradient(80% 70% at 85% 0%, var(--tp-a), transparent 70%), linear-gradient(160deg, var(--tp-a), var(--tp-b)); }
+.tp-art img { position: absolute; display: block; }
+.tp-t { display: grid; gap: 4px; padding: 12px 44px 16px 16px; }
+.tp-t b { font: 600 var(--k-fs-md)/1.3 var(--k-font-body); color: var(--k-ink); }
+.tp-t small { font-size: var(--k-fs-sm); line-height: 1.4; color: var(--k-muted); }
+.tp-go { position: absolute; right: 16px; bottom: 19px; width: 18px; height: 18px; color: var(--k-muted); transition: transform 200ms var(--hs-ease), color 150ms ease; }
+.tp-tag { position: absolute; z-index: 4; top: 10px; padding: 5px 9px; border-radius: 99px; font: 650 11.5px/1 var(--k-font-body); color: #fff; background: rgba(14, 16, 20, 0.88); white-space: nowrap; }
+.tp-tag-l { left: 10px; }
+.tp-tag-r { right: 10px; }
+
+/* Remove background: the photo on the left, the cut-out on a checkerboard on the right, a clean edge between. */
+.tp-cut { position: absolute; inset: 0; }
+.tp-cut-a, .tp-cut-b img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 26%; }
+.tp-cut-b { position: absolute; inset: 0; z-index: 1; clip-path: inset(0 0 0 50%); background: repeating-conic-gradient(#dfe3ea 0 25%, #ffffff 0 50%) 0 0 / 14px 14px; }
+.tp-edge { position: absolute; z-index: 2; inset: 0; transform: translateX(50%); pointer-events: none; }
+.tp-edge::before { content: ""; position: absolute; left: -1px; top: 0; bottom: 0; width: 2px; background: #fff; box-shadow: 0 0 10px rgba(0, 0, 0, 0.35); }
+/* Compress: the same photo, a meter that drops. */
+.tp-sq { position: absolute; inset: 0; }
+.tp-sq img { inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tp-sq-meter { position: absolute; left: 10px; right: 10px; bottom: 10px; display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 12px; background: rgba(14, 16, 20, 0.88); color: #fff; font: 650 12px/1 var(--k-font-body); }
+.tp-sq-meter s { color: #c7cbd4; text-decoration-thickness: 1.5px; }
+.tp-sq-meter b { font-weight: 750; color: #7ef0c4; }
+.tp-sq-meter i { display: block; height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.22); overflow: hidden; }
+.tp-sq-meter em { display: block; height: 100%; border-radius: inherit; background: #7ef0c4; transform: scaleX(0.16); transform-origin: 0 50%; }
+/* Merge PDF: three pages fanned out. */
+.tp-fan { position: absolute; inset: 0; }
+.tp-pg { position: absolute; left: 50%; top: 56%; width: 34%; aspect-ratio: 4 / 5; box-sizing: border-box; padding: 9px 9px; display: grid; align-content: start; gap: 5px; border-radius: 5px; background: #fff; color: #1d2230; font: 700 10px/1.1 var(--k-font-body); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.2), 0 14px 24px -12px rgba(0, 0, 0, 0.6); transform: translate(calc(-50% + var(--x)), -50%) rotate(var(--r)); transform-origin: 50% 100%; }
+.tp-pg i { display: block; height: 4px; border-radius: 2px; background: #d5d9e2; }
+.tp-pg i.s { width: 60%; }
+.tp-pg-pic { display: block; height: 34%; border-radius: 3px; background: linear-gradient(160deg, #ffd6c7, #f08a6e); }
+.tp-pg1 { --x: -46%; --r: -12deg; }
+.tp-pg2 { --x: 0%; --r: 0deg; z-index: 1; top: 52%; }
+.tp-pg3 { --x: 46%; --r: 12deg; z-index: 2; }
+/* Resize and crop: a crop frame over the photo, the shapes beside it. */
+.tp-crop { position: absolute; inset: 0; }
+.tp-crop img { inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+.tp-crop img + .tp-crop-box { position: absolute; z-index: 1; left: 30%; right: 30%; top: 9%; bottom: 9%; box-shadow: 0 0 0 999px rgba(10, 12, 18, 0.5), inset 0 0 0 2px #fff; }
+.tp-crop-box i { position: absolute; width: 12px; height: 12px; border: 3px solid #fff; }
+.tp-crop-box i:nth-child(1) { left: -3px; top: -3px; border-width: 3px 0 0 3px; }
+.tp-crop-box i:nth-child(2) { right: -3px; top: -3px; border-width: 3px 3px 0 0; }
+.tp-crop-box i:nth-child(3) { left: -3px; bottom: -3px; border-width: 0 0 3px 3px; }
+.tp-crop-box i:nth-child(4) { right: -3px; bottom: -3px; border-width: 0 3px 3px 0; }
+.tp-ratios { position: absolute; z-index: 3; right: 10px; top: 50%; display: grid; gap: 5px; transform: translateY(-50%); }
+.tp-ratios span { padding: 5px 8px; border-radius: 8px; font: 700 11px/1 var(--k-font-body); color: #fff; background: rgba(14, 16, 20, 0.75); text-align: center; }
+.tp-ratios span.on { color: #1d2230; background: #fff; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .tp-cut-b { animation: tp-cut 7s var(--hs-move) infinite; }
+  .tp-edge { animation: tp-edge 7s var(--hs-move) infinite; }
+  .tp-sq-meter em { animation: tp-sq 6s var(--hs-move) infinite; }
+  .tp-pg { transition: transform 420ms var(--hs-ease); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .tp-card:hover .tp-pg { transform: translate(calc(-50% + var(--x) * 0.25), -50%) rotate(calc(var(--r) * 0.3)); }
+}
+@keyframes tp-cut { 0%, 12% { clip-path: inset(0 0 0 50%); } 40%, 60% { clip-path: inset(0 0 0 18%); } 86%, 100% { clip-path: inset(0 0 0 50%); } }
+@keyframes tp-edge { 0%, 12% { transform: translateX(50%); } 40%, 60% { transform: translateX(18%); } 86%, 100% { transform: translateX(50%); } }
+@keyframes tp-sq { 0%, 14% { transform: scaleX(1); } 46%, 86% { transform: scaleX(0.16); } 100% { transform: scaleX(1); } }
+
+@media (max-width: 1099px) { .tp-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 559px) {
+  .tp-grid { gap: 10px; }
+  .tp-card { border-radius: 18px; }
+  .tp-art { margin: 6px 6px 0; border-radius: 12px; }
+  .tp-t { padding: 8px 12px 12px; }
+  .tp-t b { font-size: 14.5px; }
+  .tp-t small { display: none; }
+  .tp-go { display: none; }
+  .tp-tag, .tp-ratios span { font-size: 10px; }
+  .tp-sq-meter { left: 6px; right: 6px; bottom: 6px; padding: 6px 8px; font-size: 10.5px; gap: 6px; }
+}
+
+/* ---------- Layout: one column, full width (no contents list) ---------- */
+.tl-layout { display: grid; gap: var(--k-s-5); margin-top: clamp(28px, 4vw, 56px); min-width: 0; }
+.tl-main { min-width: 0; }
+:is(.tl-find, .tl-fam, .tl-sec, #pg-vault-title, #pg-faq-title, #pg-more-title) { scroll-margin-top: 150px; }
+
+/* ---------- Heading and the sticky kinds bar (app.js filters on data-dir-cat) ---------- */
+.tl-find { margin: 0 0 4px; }
+.tl-find-h { margin: 0; font: var(--k-title-weight) var(--k-fs-2xl)/1.1 var(--k-font-display); letter-spacing: var(--k-display-tracking); color: var(--k-ink); text-wrap: balance; }
+.tl-find + .hs-bar-pin + .hs-pillbar { margin-top: 18px; }
+
+/* ---------- Families and sections ---------- */
+.tl-fam { padding-top: clamp(24px, 3.4vw, 48px); }
+.tl-fam-h {
+  display: flex; align-items: center; gap: 12px; margin: 0; padding-bottom: 16px;
+  border-bottom: 2px solid var(--tl-hue);
+  font: var(--k-title-weight) var(--k-fs-3xl)/1.05 var(--k-font-display); letter-spacing: var(--k-display-tracking); color: var(--k-ink);
+}
+.tl-fam-h small { margin-left: auto; font: 500 var(--k-fs-sm)/1 var(--k-font-body); letter-spacing: 0; color: var(--k-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tl-fam-ic { flex: none; display: grid; place-items: center; width: 44px; height: 44px; border-radius: var(--k-r-md); background: var(--tl-hue); color: #fff; }
+:root[data-theme="dark"] .tl-fam-ic { color: #0c0d10; }
+.tl-fam-ic svg { width: 22px; height: 22px; }
+
+.tl-sec { padding-top: clamp(24px, 3vw, 36px); }
+.tl-sec-head { display: grid; grid-template-columns: auto auto minmax(0, 1fr); align-items: center; column-gap: 10px; row-gap: 4px; margin: 0 0 16px; }
+.tl-num { font: 600 var(--k-fs-sm)/1 var(--k-font-body); font-variant-numeric: tabular-nums; color: var(--k-muted); min-width: 1.6em; }
+.tl-sec-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--k-r-sm); background: color-mix(in srgb, var(--tl-hue) 16%, var(--k-card-bg)); color: var(--k-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--tl-hue) 30%, transparent); }
+.tl-sec-ic svg { width: 17px; height: 17px; }
+.tl-body .tl-dir .tl-h { display: flex; align-items: center; gap: 8px; margin: 0; font: var(--k-title-weight) var(--k-fs-xl)/1.2 var(--k-font-display); letter-spacing: -0.01em; text-transform: none; color: var(--k-ink); }
+.tl-body .tl-dir .tl-h::after { content: none; }
+.tl-body .tl-dir .tl-h .tl-count { display: inline-grid; place-items: center; min-width: 26px; height: 22px; padding: 0 7px; border-radius: 99px; background: color-mix(in srgb, var(--tl-hue) 14%, transparent); color: var(--k-ink); font: 600 12px/1 var(--k-font-body); font-variant-numeric: tabular-nums; }
+.tl-line { grid-column: 3; margin: 0; font-size: var(--k-fs-sm); line-height: 1.45; color: var(--k-muted); text-wrap: pretty; }
+
+/* ---------- The grid: four even columns, the drawing on top ---------- */
+.tl-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(10px, 1.2vw, 16px); }
+@media (max-width: 1023px) { .tl-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 759px) { .tl-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.tl-item { display: flex; min-width: 0; }
+.tl-body a.tl-card { display: flex; flex-direction: column; gap: 0; width: 100%; padding: 0; overflow: hidden; transition: transform 200ms var(--hs-ease, ease-out), box-shadow 200ms ease, background-color 180ms ease, border-color 180ms ease; }
+.tl-pic { display: block; aspect-ratio: 16 / 10; border-bottom: var(--k-bw) solid var(--k-line); overflow: hidden; transition: background-color 180ms ease; }
+.tl-pic svg { display: block; width: 100%; height: 100%; transform-origin: 50% 60%; transition: transform 240ms var(--le-ease-out); }
+.tl-t { display: grid; gap: 4px; align-content: start; padding: 12px 40px 16px 16px; min-width: 0; }
+.tl-t b { font: 600 15px/1.3 var(--k-font-body); color: var(--k-ink); }
+.tl-t small { font-size: 13px; line-height: 1.45; color: var(--k-muted); text-wrap: pretty; }
+.tl-go { position: absolute; right: 14px; bottom: 16px; width: 18px; height: 18px; color: var(--k-muted); transition: transform 200ms var(--le-ease-out), color 150ms ease; }
+@media (hover: hover) and (pointer: fine) {
+  .tl-body a.tl-card:hover { background: color-mix(in srgb, var(--tl-hue) 7%, var(--k-card-bg)); border-color: color-mix(in srgb, var(--tl-hue) 40%, var(--k-line)); }
+  .tl-card:hover .tl-pic { background: color-mix(in srgb, var(--tl-hue) 16%, var(--k-card-bg)); }
+  .tl-card:hover .tl-pic svg { transform: scale(1.04); }
+  .tl-card:hover .tl-go { transform: translateX(3px); color: var(--tl-hue); }
+}
+
+/* Phones: a card is a row (drawing left, words right), so a family reads as a list and stays short. */
+@media (max-width: 559px) {
+  .tl-sec-head { grid-template-columns: auto auto minmax(0, 1fr); }
+  .tl-line { grid-column: 1 / -1; }
+  .tl-fam-h { font-size: var(--k-fs-2xl); }
+  .tl-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .tl-body a.tl-card { flex-direction: row; align-items: stretch; }
+  .tl-pic { flex: none; width: 116px; aspect-ratio: auto; min-height: 76px; border-bottom: 0; border-right: var(--k-bw) solid var(--k-line); display: grid; place-items: center; }
+  .tl-pic svg { height: auto; aspect-ratio: 16 / 10; }
+  .tl-t { padding: 12px 34px 12px 12px; align-content: center; }
+  .tl-body .tl-t small { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .tl-go { right: 10px; bottom: auto; top: 50%; margin-top: -8px; width: 16px; height: 16px; }
+}
+
+.tl-empty { padding: var(--k-s-6) 0; color: var(--k-muted); }
+.tl-empty a { color: var(--k-ink); font-weight: 650; }
+
+/* The privacy, questions and related sections sit in the same column; the kit spaces them. */
+.tl-dir + .pg-sec { margin-top: clamp(32px, 5vw, 72px); }
+
+@media (prefers-reduced-motion: reduce) {
+  .tl-pic svg, .tl-go, .tl-body a.tl-card, .tp-card, .tp-go, .tp-pg { transition: none; }
+}

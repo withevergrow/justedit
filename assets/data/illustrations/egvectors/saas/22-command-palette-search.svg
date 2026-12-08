@@ -1,0 +1,133 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <radialGradient id="s22-glow-primary" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 270) rotate(90) scale(320 380)">
+      <stop class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+      <stop offset="1" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s22-glow-accent" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(580 150) rotate(90) scale(240 280)">
+      <stop class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.12"/>
+      <stop offset="1" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="s22-bg-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-opacity="0.55"/>
+    </pattern>
+    <filter id="s22-shadow-blur" x="-15%" y="-15%" width="130%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <linearGradient id="s22-grad-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="c-stop-primary" stop-color="#4F46E5"/>
+      <stop offset="1" class="c-stop-accent" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s22-bg-grid)"/>
+  <rect width="800" height="600" fill="url(#s22-glow-primary)"/>
+  <rect width="800" height="600" fill="url(#s22-glow-accent)"/>
+  <path d="M44 44v12M38 50h12M756 544v12M750 550h12" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="84" y="70" width="632" height="460" rx="18" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="84" y="70" width="632" height="460" rx="18" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.55"/>
+  <rect x="144" y="116" width="512" height="388" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s22-shadow-blur)"/>
+  <rect x="142" y="106" width="516" height="388" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.04"/>
+  <rect x="142" y="102" width="516" height="388" rx="18" class="c-surface-elevated c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="180" cy="142" r="11" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.4"/>
+  <path d="M188 150l6 6" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round"/>
+  <rect x="208" y="134" width="178" height="14" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.88"/>
+  <rect x="392" y="128" width="3" height="26" rx="1.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="558" y="129" width="42" height="28" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="558" y="127" width="42" height="28" rx="6" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="576" y="138" width="6" height="6" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.4"/>
+  <circle cx="574.8" cy="136.8" r="2.2" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.3"/>
+  <circle cx="583.2" cy="136.8" r="2.2" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.3"/>
+  <circle cx="574.8" cy="145.2" r="2.2" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.3"/>
+  <circle cx="583.2" cy="145.2" r="2.2" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.3"/>
+  <rect x="606" y="129" width="36" height="28" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="606" y="127" width="36" height="28" rx="6" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="614.3" y="138.5" width="19.4" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.75"/>
+  <line x1="142" y1="180" x2="658" y2="180" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="160" y="200" width="480" height="48" rx="12" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>
+  <rect x="160" y="209" width="4" height="30" rx="2" class="c-primary" fill="#4F46E5"/>
+  <rect x="176" y="209" width="30" height="30" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <path d="M193 217l-6 8h5l-2 6 6-8h-5l2-6Z" class="c-primary" fill="#4F46E5"/>
+  <rect x="220" y="219" width="184" height="9" rx="4.5" class="c-primary" fill="#4F46E5" fill-opacity="0.92"/>
+  <rect x="584" y="213" width="42" height="26" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="584" y="211" width="42" height="26" rx="6" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="602" y="221" width="6" height="6" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.4"/>
+  <circle cx="600.8" cy="219.8" r="2.2" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.3"/>
+  <circle cx="609.2" cy="219.8" r="2.2" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.3"/>
+  <circle cx="600.8" cy="228.2" r="2.2" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.3"/>
+  <circle cx="609.2" cy="228.2" r="2.2" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.3"/>
+  <rect x="176" y="267" width="30" height="30" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="187" cy="277" r="2.5" class="c-accent" fill="#06B6D4"/>
+  <circle cx="195" cy="287" r="2.5" class="c-accent" fill="#06B6D4"/>
+  <path d="M187 280v7M187 283c0 3 8 0 8 3" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.6"/>
+  <rect x="220" y="277" width="156" height="9" rx="4.5" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+  <rect x="584" y="271" width="42" height="26" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="584" y="269" width="42" height="26" rx="6" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="593.6" y="279.5" width="22.7" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.75"/>
+  <rect x="176" y="325" width="30" height="30" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <ellipse cx="191" cy="336" rx="6" ry="2.6" class="c-success" fill="#10B981"/>
+  <path d="M185 336v8c0 1.5 2.7 2.6 6 2.6s6-1.1 6-2.6v-8" class="c-success" fill="#10B981" fill-opacity="0.6"/>
+  <rect x="220" y="335" width="168" height="9" rx="4.5" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+  <rect x="584" y="329" width="42" height="26" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="584" y="327" width="42" height="26" rx="6" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="593.6" y="337.5" width="22.7" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.75"/>
+  <rect x="176" y="383" width="30" height="30" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <path d="M186 394l4 4-4 4" class="c-ink-stroke" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="192" y="400.5" width="6" height="2" rx="1" class="c-ink" fill="#0F172A" fill-opacity="0.85"/>
+  <rect x="220" y="393" width="140" height="9" rx="4.5" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+  <rect x="584" y="387" width="42" height="26" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="584" y="385" width="42" height="26" rx="6" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <rect x="593.6" y="395.5" width="22.7" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.75"/>
+  <line x1="142" y1="440" x2="658" y2="440" class="c-border" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="162" y="454" width="26" height="24" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="162" y="452" width="26" height="24" rx="6" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M175 467.5V460.5M171.5 463.3L175 460.5L178.5 463.3" class="c-muted-stroke" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="194" y="454" width="26" height="24" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="194" y="452" width="26" height="24" rx="6" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M207 460.5V467.5M203.5 464.7L207 467.5L210.5 464.7" class="c-muted-stroke" stroke="#94A3B8" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="232" y="461" width="68" height="7" rx="3.5" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="560" y="454" width="28" height="24" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="560" y="452" width="28" height="24" rx="6" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.2"/>
+  <path d="M578 461v4h-8m0 0l2.5-2.5M570 465l2.5 2.5" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="598" y="461" width="44" height="7" rx="3.5" class="c-primary" fill="#4F46E5" fill-opacity="0.8"/>
+  <rect x="568" y="264" width="170" height="114" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s22-shadow-blur)"/>
+  <rect x="566" y="254" width="174" height="114" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.04"/>
+  <rect x="566" y="250" width="174" height="114" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="584" y="268" width="42" height="42" rx="11" fill="url(#s22-grad-1)"/>
+  <polygon points="605,277 608,286 617,289 608,292 605,301 602,292 593,289 602,286" class="c-surface" fill="#FFFFFF"/>
+  <rect x="638" y="276" width="56" height="11" rx="5.5" class="c-success" fill="#10B981" fill-opacity="0.9"/>
+  <rect x="638" y="296" width="76" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+  <rect x="584" y="326" width="138" height="24" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="614.4" y="334.5" width="77.3" height="7" rx="3.5" class="c-primary" fill="#4F46E5" fill-opacity="0.8"/>
+</svg>

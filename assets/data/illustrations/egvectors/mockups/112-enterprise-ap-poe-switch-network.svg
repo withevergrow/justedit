@@ -1,0 +1,120 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s112-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.48"/>
+    </pattern>
+    <radialGradient id="s112-glow" cx="50%" cy="48%" r="54%">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+      <stop offset="60%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.08"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s112-grid)"/>
+  <rect width="800" height="600" fill="url(#s112-glow)"/>
+
+  <!-- Top Row: 3 Enterprise WiFi Access Points -->
+  <!-- AP 1 -->
+  <path d="M126 110 C150 86 198 86 222 110" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M142 122 C158 106 190 106 206 122" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="114" y="136" width="120" height="104" rx="22" class="c-shadow" fill="#0F172A" fill-opacity="0.07"/>
+  <rect x="108" y="128" width="120" height="104" rx="20" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+  <circle cx="168" cy="180" r="24" class="c-accent-soft c-accent-stroke" fill="#ECFEFF" stroke="#06B6D4" stroke-width="3"/>
+  <circle cx="168" cy="180" r="7" class="c-accent" fill="#06B6D4"/>
+
+  <!-- AP 2 -->
+  <path d="M352 110 C376 86 424 86 448 110" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M368 122 C384 106 416 106 432 122" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="346" y="136" width="120" height="104" rx="22" class="c-shadow" fill="#0F172A" fill-opacity="0.07"/>
+  <rect x="340" y="128" width="120" height="104" rx="20" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+  <circle cx="400" cy="180" r="24" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="3"/>
+  <circle cx="400" cy="180" r="7" class="c-primary" fill="#4F46E5"/>
+
+  <!-- AP 3 -->
+  <path d="M584 110 C608 86 656 86 680 110" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.2" stroke-linecap="round"/>
+  <path d="M600 122 C616 106 648 106 664 122" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round"/>
+  <rect x="578" y="136" width="120" height="104" rx="22" class="c-shadow" fill="#0F172A" fill-opacity="0.07"/>
+  <rect x="572" y="128" width="120" height="104" rx="20" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+  <circle cx="632" cy="180" r="24" class="c-success-soft c-success-stroke" fill="#ECFDF5" stroke="#10B981" stroke-width="3"/>
+  <circle cx="632" cy="180" r="7" class="c-success" fill="#10B981"/>
+
+  <!-- PoE++ Uplink Cables from Switch to APs -->
+  <path d="M220 392 C220 314 168 310 168 232" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.8"/>
+  <line x1="400" y1="392" x2="400" y2="232" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.8"/>
+  <path d="M580 392 C580 314 632 310 632 232" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.8"/>
+
+  <!-- Packet Nodes on Cables -->
+  <circle cx="192" cy="312" r="6" class="c-accent" fill="#06B6D4"/>
+  <circle cx="400" cy="312" r="6" class="c-primary" fill="#4F46E5"/>
+  <circle cx="608" cy="312" r="6" class="c-success" fill="#10B981"/>
+
+  <!-- Bottom 1U Managed PoE++ Switch Chassis -->
+  <rect x="114" y="400" width="584" height="102" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+  <rect x="106" y="392" width="584" height="102" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+
+  <!-- Status Strip -->
+  <rect x="132" y="416" width="84" height="12" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="142" y="420" width="44" height="4" rx="2" class="c-primary" fill="#4F46E5"/>
+  <circle cx="132" cy="454" r="6" class="c-success" fill="#10B981"/>
+  <circle cx="152" cy="454" r="6" class="c-accent" fill="#06B6D4"/>
+
+  <!-- 10 RJ45 PoE Ports -->
+  <rect x="234" y="420" width="28" height="24" rx="5" class="c-accent-soft c-accent-stroke" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+  <rect x="270" y="420" width="28" height="24" rx="5" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>
+  <rect x="306" y="420" width="28" height="24" rx="5" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="342" y="420" width="28" height="24" rx="5" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>
+  <rect x="378" y="420" width="28" height="24" rx="5" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>
+  <rect x="414" y="420" width="28" height="24" rx="5" class="c-success-soft c-success-stroke" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <rect x="450" y="420" width="28" height="24" rx="5" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="486" y="420" width="28" height="24" rx="5" class="c-success-soft c-success-stroke" fill="#ECFDF5" stroke="#10B981" stroke-width="1.4"/>
+  <rect x="522" y="420" width="28" height="24" rx="5" class="c-accent-soft c-accent-stroke" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+  <rect x="558" y="420" width="28" height="24" rx="5" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- PoE Activity LEDs Below Ports -->
+  <circle cx="248" cy="458" r="3" class="c-accent" fill="#06B6D4"/>
+  <circle cx="284" cy="458" r="3" class="c-primary" fill="#4F46E5"/>
+  <circle cx="320" cy="458" r="3" class="c-muted" fill="#94A3B8"/>
+  <circle cx="356" cy="458" r="3" class="c-primary" fill="#4F46E5"/>
+  <circle cx="392" cy="458" r="3" class="c-primary" fill="#4F46E5"/>
+  <circle cx="428" cy="458" r="3" class="c-success" fill="#10B981"/>
+  <circle cx="464" cy="458" r="3" class="c-muted" fill="#94A3B8"/>
+  <circle cx="500" cy="458" r="3" class="c-success" fill="#10B981"/>
+  <circle cx="536" cy="458" r="3" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Dual SFP+ Fiber Uplinks -->
+  <rect x="614" y="418" width="46" height="28" rx="6" class="c-primary" fill="#4F46E5"/>
+  <rect x="614" y="454" width="46" height="16" rx="5" class="c-accent-soft" fill="#ECFEFF"/>
+</svg>

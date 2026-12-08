@@ -1,0 +1,170 @@
+/* Present (le-studio-present.js): the pages full screen. A show is on black in every theme, as every slideshow is; the
+   controls are a dark glass bar with light ink (contrast stays above 12:1 on any page behind them). The font, radius, easing
+   and focus ring come from the theme; the contrast skin gets solid black and white edges. */
+html.sxpr-open, html.sxpr-open body { overflow: hidden; }
+.sxpr {
+  --sxpr-glass: rgba(22, 22, 25, 0.86);
+  --sxpr-ink: #FFFFFF;
+  --sxpr-muted: rgba(255, 255, 255, 0.74);
+  --sxpr-line: rgba(255, 255, 255, 0.16);
+  --sxpr-hover: rgba(255, 255, 255, 0.13);
+  --sxpr-on: rgba(255, 255, 255, 0.2);
+  --sxpr-ring: var(--focus-ring, #61A2FD);
+  position: fixed; inset: 0; z-index: 2147483100;
+  background: #000; color: var(--sxpr-ink);
+  font-family: var(--font, system-ui, sans-serif);
+  overflow: hidden; outline: none; touch-action: none; overscroll-behavior: contain;
+  user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent;
+}
+.sxpr:fullscreen, .sxpr:-webkit-full-screen { width: 100%; height: 100%; background: #000; }
+.sxpr::backdrop { background: #000; }
+.sxpr.is-idle, .sxpr.is-idle * { cursor: none; }
+.sxpr-stage { position: absolute; inset: 0; }
+.sxpr-page {
+  position: absolute; display: block; opacity: 0;   /* the picture itself is opaque (white under a page without a background) */
+  transition: opacity 250ms var(--ease, ease);
+}
+.sxpr-page.is-on { opacity: 1; }
+.sxpr-links { position: absolute; z-index: 1; pointer-events: none; }
+.sxpr-links[hidden] { display: none; }
+.sxpr-link {
+  position: absolute; display: block; margin: 0; padding: 0; border: 0; border-radius: 4px; background: transparent;
+  pointer-events: auto; cursor: pointer; transition: background 120ms, box-shadow 120ms;
+}
+.sxpr-link:hover { background: rgba(63, 103, 217, 0.12); box-shadow: inset 0 0 0 2px rgba(63, 103, 217, 0.6); }
+.sxpr-link:focus-visible { outline: 3px solid var(--sxpr-ring); outline-offset: 2px; }
+.sxpr.is-idle .sxpr-link:hover { background: transparent; box-shadow: none; }
+.sxpr.is-idle .sxpr-link { cursor: pointer; }
+.sxpr-black { position: absolute; inset: 0; z-index: 3; background: #000; }
+.sxpr-black[hidden], .sxpr-wait[hidden], .sxpr-jump[hidden] { display: none; }
+.sxpr-wait { position: absolute; inset: 0; z-index: 2; display: grid; place-items: center; pointer-events: none; }
+.sxpr-spin {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.22); border-top-color: #FFFFFF;
+  animation: sxpr-spin 0.9s linear infinite;
+}
+@keyframes sxpr-spin { to { transform: rotate(360deg); } }
+.sxpr-jump {
+  position: absolute; z-index: 5; top: calc(16px + env(safe-area-inset-top)); left: 50%; transform: translateX(-50%);
+  padding: 10px 16px; border-radius: 999px; background: var(--sxpr-glass); color: var(--sxpr-ink);
+  font: 600 15px/1.2 var(--font, system-ui); font-variant-numeric: tabular-nums; white-space: nowrap;
+  box-shadow: inset 0 0 0 1px var(--sxpr-line);
+}
+
+/* ---------- Controls ---------- */
+.sxpr-ui {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 4;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  padding: 12px 16px calc(14px + env(safe-area-inset-bottom));
+  pointer-events: none; transition: opacity 200ms var(--ease, ease), transform 200ms var(--ease, ease);
+}
+.sxpr-ui > * { pointer-events: auto; }
+.sxpr.is-idle .sxpr-ui { opacity: 0; transform: translateY(8px); }
+.sxpr.is-idle .sxpr-ui > * { pointer-events: none; }
+.sxpr-bar {
+  display: flex; align-items: center; gap: 2px; max-width: 100%; box-sizing: border-box;
+  padding: 4px; border-radius: 999px; background: var(--sxpr-glass);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 1px var(--sxpr-line);
+}
+.sxpr-btn {
+  position: relative; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  width: 44px; min-width: 44px; height: 44px; margin: 0; padding: 0; border: 0; border-radius: 999px;
+  background: transparent; color: var(--sxpr-ink); cursor: pointer;
+  font: 600 13px/1 var(--font, system-ui); white-space: nowrap;
+  transition: background 120ms, transform 120ms;
+}
+.sxpr-btn .sx-ic { width: 22px; height: 22px; flex: none; }
+.sxpr-btn[data-act="strip"], .sxpr-btn[data-act="fs"] { width: auto; padding: 0 14px 0 12px; }
+@media (hover: hover) { .sxpr-btn:hover:not(:disabled) { background: var(--sxpr-hover); } }
+.sxpr-btn:active:not(:disabled) { transform: scale(0.98); }
+.sxpr-btn:disabled { opacity: 0.36; cursor: default; }
+.sxpr-btn:focus-visible, .sxpr-thumb:focus-visible, .sxpr-mi:focus-visible { outline: 2px solid var(--sxpr-ring); outline-offset: 1px; }
+.sxpr-btn[aria-pressed="true"], .sxpr-btn[aria-expanded="true"] { background: var(--sxpr-on); }
+.sxpr-auto, .sxpr-exit { width: auto; padding: 0 14px 0 11px; }
+.sxpr-auto-v { color: var(--sxpr-muted); font-size: 12.5px; font-variant-numeric: tabular-nums; }
+.sxpr-auto.is-on .sxpr-auto-v { color: var(--sxpr-ink); }
+.sxpr-count {
+  flex: none; min-width: 58px; padding: 0 4px; text-align: center; color: var(--sxpr-ink);
+  font: 600 14px/44px var(--font, system-ui); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.sxpr-sep { flex: none; width: 1px; height: 24px; margin: 0 4px; background: var(--sxpr-line); }
+
+/* Auto play menu */
+.sxpr-menu {
+  position: absolute; display: grid; min-width: 184px; padding: 6px; box-sizing: border-box;
+  border-radius: 16px; background: var(--sxpr-glass);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5), inset 0 0 0 1px var(--sxpr-line);
+}
+.sxpr-menu[hidden] { display: none; }
+.sxpr-mi {
+  display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px 0 10px; border: 0; border-radius: 10px;
+  background: transparent; color: var(--sxpr-ink); font: 500 14px/1.2 var(--font, system-ui); text-align: left; cursor: pointer;
+}
+.sxpr-mi:hover { background: var(--sxpr-hover); }
+.sxpr-mi .sx-ic { width: 18px; height: 18px; flex: none; opacity: 0; }
+.sxpr-mi[aria-checked="true"] .sx-ic { opacity: 1; }
+
+/* All pages */
+.sxpr-strip {
+  max-width: min(100%, 980px); box-sizing: border-box; overflow-x: auto; overflow-y: hidden;
+  padding: 8px; border-radius: 18px; background: var(--sxpr-glass);
+  -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45), inset 0 0 0 1px var(--sxpr-line);
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, 0.3) transparent; overscroll-behavior-x: contain; touch-action: pan-x;
+}
+.sxpr-strip[hidden] { display: none; }
+.sxpr-thumbs { list-style: none; margin: 0; padding: 2px; display: flex; gap: 8px; }
+.sxpr-thumbs li { flex: none; }
+.sxpr-thumb {
+  position: relative; display: block; height: 64px; min-width: 44px; max-width: 128px; margin: 0; padding: 0;
+  border: 0; border-radius: 8px; overflow: hidden; background: #2B2B30; cursor: pointer;
+  box-shadow: inset 0 0 0 1px var(--sxpr-line);
+}
+.sxpr-thumb img { display: block; width: 100%; height: 100%; object-fit: contain; background: #FFFFFF; pointer-events: none; }
+.sxpr-thumb img[hidden] { display: none; }
+.sxpr-thumb[aria-current="page"] { box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px rgba(0, 0, 0, 0.6); }
+.sxpr-tnum {
+  position: absolute; left: 4px; bottom: 4px; min-width: 18px; height: 18px; padding: 0 5px; box-sizing: border-box; border-radius: 9px;
+  background: rgba(16, 16, 16, 0.78); color: #FFFFFF; font: 650 11px/18px var(--font, system-ui); text-align: center; font-variant-numeric: tabular-nums;
+}
+.sxpr-thumb[aria-current="page"] .sxpr-tnum { background: #FFFFFF; color: #111114; }
+
+/* ---------- Phones and short screens ---------- */
+@media (max-width: 560px) {
+  .sxpr-ui { padding-left: 8px; padding-right: 8px; }
+  .sxpr-bar { gap: 0; }
+  .sxpr-sep { display: none; }
+  /* Every control keeps its word, under the icon (docs/UI-CRAFT.md, audience override 1). */
+  .sxpr-exit, .sxpr-auto, .sxpr-btn[data-act="strip"], .sxpr-btn[data-act="fs"] { width: auto; min-width: 44px; padding: 0 6px; flex-direction: column; gap: 1px; font-size: 10.5px; line-height: 1.1; border-radius: 12px; }
+  :is(.sxpr-exit, .sxpr-auto, .sxpr-btn[data-act="strip"], .sxpr-btn[data-act="fs"]) .sx-ic { width: 18px; height: 18px; }
+  .sxpr-auto-v { font-size: 10.5px; }
+  .sxpr-count { min-width: 50px; font-size: 13px; }
+}
+@media (max-height: 480px) {
+  .sxpr-ui { padding-top: 6px; padding-bottom: calc(8px + env(safe-area-inset-bottom)); gap: 6px; }
+  .sxpr-thumb { height: 48px; }
+  .sxpr-strip { padding: 6px; }
+}
+@media (max-width: 560px), (max-height: 480px) {
+  .sxpr-ui { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+}
+
+/* ---------- Themes ---------- */
+:root[data-skin="contrast"] .sxpr { --sxpr-glass: #000000; --sxpr-line: #FFFFFF; --sxpr-muted: #FFFFFF; --sxpr-ring: #FFFFFF; }
+:root[data-skin="contrast"] .sxpr-bar, :root[data-skin="contrast"] .sxpr-menu, :root[data-skin="contrast"] .sxpr-strip { box-shadow: inset 0 0 0 2px #FFFFFF; }
+:root[data-skin="contrast"] .sxpr-btn:focus-visible, :root[data-skin="contrast"] .sxpr-thumb:focus-visible, :root[data-skin="contrast"] .sxpr-mi:focus-visible { outline-width: 3px; }
+@media (prefers-contrast: more) {
+  .sxpr { --sxpr-glass: #000000; --sxpr-line: rgba(255, 255, 255, 0.7); --sxpr-muted: #FFFFFF; }
+}
+@media (forced-colors: active) {
+  .sxpr-bar, .sxpr-menu, .sxpr-strip, .sxpr-jump { border: 1px solid CanvasText; }
+  .sxpr-btn, .sxpr-mi, .sxpr-thumb { border: 1px solid ButtonText; }
+  .sxpr-link:focus-visible { outline-color: Highlight; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sxpr-page, .sxpr-ui, .sxpr-btn, .sxpr-link { transition: none; }
+  .sxpr.is-idle .sxpr-ui { transform: none; }
+  .sxpr-spin { animation-duration: 2.4s; }
+}

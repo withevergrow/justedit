@@ -1,0 +1,1007 @@
+{
+  "area": "quick-makers",
+  "title": "Quick makers for work",
+  "blurb": "Certificates, business cards, ID badges, letterheads and CVs from a short form, and many designs from a list.",
+  "icon": "bolt",
+  "hue": "photo",
+  "order": 10,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "quick-makers",
+      "title": "Make a finished design from a short form",
+      "time": "3 min",
+      "featured": true,
+      "summary": "Quick makers turn a few words into a finished design. Pick a maker, answer a few questions or fill one form, choose a look and size, and every part stays editable in the studio.",
+      "keywords": [
+        "quick makers",
+        "maker",
+        "form to design",
+        "guided form",
+        "business makers",
+        "certificate card badge letterhead cv"
+      ],
+      "launch": {
+        "href": "studio/?tool=make",
+        "label": "Open the quick makers"
+      },
+      "video": {
+        "name": "quick-makers",
+        "alt": "Screen recording: Apps and Quick makers are opened, business card is searched for and chosen, a name is typed in the guided form, the look step is reached, Make it is chosen and the business card appears on the page.",
+        "caption": "From Apps to a finished business card."
+      },
+      "steps": [
+        {
+          "title": "Open the quick makers",
+          "text": "In the Design Studio, choose **Apps** on the left, then **Quick makers**. Or choose **Open the quick makers** above. You see a gallery of makers, each with a picture of a finished design.",
+          "shot": {
+            "name": "qm-apps",
+            "alt": "The Apps list with the Apps button on the left and the Quick makers row ringed.",
+            "caption": "Apps, then Quick makers."
+          }
+        },
+        {
+          "title": "Find your maker",
+          "text": "Type in **Search makers**, or choose a group such as **Business**, **Social**, **Life**, **Photo**, **Print** or **Events**. Click a card to open its form.",
+          "shot": {
+            "name": "qm-gallery",
+            "alt": "The Make panel with the Search makers box and the Business button ringed above the maker cards.",
+            "caption": "Search, or pick a group."
+          }
+        },
+        {
+          "title": "Answer the questions",
+          "text": "The first time, a maker opens with a finished sample design on the left. Choose **Guide me** and the form asks one question at a time. Type over the sample words, then choose **Next**. **Skip** leaves a question as it is.",
+          "shot": {
+            "name": "qm-guided-question",
+            "alt": "The guided form on step 1 of 5, Your name and role, with Asha Rao typed in Name. The Next and Skip to the look buttons are ringed.",
+            "caption": "One question at a time."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "The last step is **Pick a look**. Every look is drawn with your own words, so you see the result before you choose. Pick one, then check the **Size**.",
+          "shot": {
+            "name": "qm-looks",
+            "alt": "The Style section of the form with the Luxury looks shown as small pictures, and the Style label ringed.",
+            "caption": "Looks are drawn with your words."
+          }
+        },
+        {
+          "title": "Make it",
+          "text": "Choose **Make it**. The design lands on the page as ordinary layers: text, shapes and photos you can click and change. A message says **Made. Tap any part to edit it.**",
+          "shot": {
+            "name": "qm-made",
+            "alt": "A business card on the studio page with the Made message at the bottom and its Edit details button ringed.",
+            "caption": "The finished design, ready to edit."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Guided or all fields",
+          "text": [
+            "Every maker has two ways to fill it in. **Guided** asks a few questions, one at a time, then lets you pick a look. **All fields** shows the whole form on one page, with the rarely used parts folded under **More details**.",
+            "Choose between them at the top right of the form. The app remembers your choice for each maker. When you reopen a made design with **Edit details**, you always get the full form."
+          ],
+          "shot": {
+            "name": "qm-guided-start",
+            "alt": "The start screen of the business card maker with the Guide me and Show all fields buttons and the Guided and All fields switch ringed.",
+            "caption": "Guide me, or show all fields."
+          }
+        },
+        {
+          "title": "The full form",
+          "text": "In **All fields**, the main boxes come first, then the **Style** and **Size**, then a fold called **More details** for extras such as a logo or print settings. Words marked **Sample** are examples so you can see a finished design. Type over them, or choose **Clear the sample** to empty them all.",
+          "shot": {
+            "name": "qm-full-form",
+            "alt": "The business card form in All fields with Name, Role, Company, Phone and Email filled in and the Guided and All fields switch ringed.",
+            "caption": "All fields on one page."
+          }
+        },
+        {
+          "title": "Looks and sizes",
+          "text": "Looks are shown as small pictures made from your own words. The certificate, business card, ID badge and letterhead makers have 30 or more looks, with a group called **Luxury** first. **Use your brand colours** applies the colours from your business profile or Brand kit. The **Size** row lists the sizes that suit the maker, for example A4 wide for a certificate.",
+          "shot": {
+            "name": "qm-size",
+            "alt": "The Size row of the business card form ringed, with 85 by 55, 3.5 by 2 in, 90 by 54, Square and Tall.",
+            "caption": "Size sits under the looks."
+          }
+        },
+        {
+          "title": "Change your details later",
+          "text": "Click the finished design, then open **Apps** and **Quick makers** again. A note says **This page was made with** the maker's name, with an **Edit details** button. It reopens the form with your words in it. The same button is on the message that appears when the design is made. If you moved or changed parts by hand, remaking the page replaces those edits, and you can undo it.",
+          "shot": {
+            "name": "qm-edit-details",
+            "alt": "The Make panel with the note This page was made with Business card and its Edit details button ringed.",
+            "caption": "Edit details reopens the form."
+          }
+        },
+        {
+          "title": "Many designs from a list",
+          "text": "Several makers, such as the certificate, have a button called **Make one for each row of a list** at the bottom of the form. See [Make certificates for a whole list](help:bulk-certificates) and [Make many designs from a list](help:bulk-create)."
+        },
+        {
+          "title": "Business profile",
+          "text": "At the top of every form is **Business profile**. Save your business details once and they fill in on the forms that use them. The details stay on this device."
+        }
+      ],
+      "tips": [
+        "The sample design is already finished. If you only need to change a name, type it and choose **Make it**.",
+        "Nothing you type is sent anywhere. Your forms and designs stay on this device.",
+        "The makers in this area are the work ones: certificate, business card, ID badge, letterhead and CV."
+      ],
+      "faq": [
+        {
+          "q": "Is the result a flat picture?",
+          "a": "No. It is made of ordinary layers, so you can click any text, shape or photo and change it, move it or delete it."
+        },
+        {
+          "q": "Can I use my own photo or logo?",
+          "a": "Yes. Makers that take a logo or photo show a button such as **Use my photo** in the form. The photo is read on this device."
+        },
+        {
+          "q": "Where do I save or print the result?",
+          "a": "Use **Download** at the top right of the studio, as with any design."
+        }
+      ],
+      "related": [
+        "certificate-maker",
+        "business-card-maker",
+        "id-badge-maker",
+        "letterhead-maker",
+        "cv-maker",
+        "bulk-create"
+      ]
+    },
+    {
+      "slug": "certificate-maker",
+      "title": "Make a certificate",
+      "time": "3 min",
+      "summary": "Fill in a name, a reason and who is giving it, pick one of 36 looks, and get an A4 certificate with signature lines and a seal that you can still edit.",
+      "keywords": [
+        "certificate",
+        "award",
+        "certificate of achievement",
+        "completion certificate",
+        "appreciation",
+        "attendance",
+        "participation",
+        "school certificate"
+      ],
+      "launch": {
+        "href": "studio/?make=certificate",
+        "label": "Open the certificate maker"
+      },
+      "video": {
+        "name": "certificate",
+        "alt": "Screen recording: Asha Rao, a reason and Maple Street Bakery are typed into the certificate form, the Noir and gilt look is chosen, Make it is pressed and the dark gold certificate appears on the page.",
+        "caption": "Type the details, pick a look, make it."
+      },
+      "steps": [
+        {
+          "title": "Open the certificate maker",
+          "text": "Choose **Open the certificate maker** above. Or open **Apps**, **Quick makers**, then the **Certificate** card. A finished sample certificate shows on the left.",
+          "shot": {
+            "name": "cert-form",
+            "alt": "The certificate form with the Certificate of choice and the Recipient box ringed, beside a sample certificate.",
+            "caption": "The form and its live preview."
+          }
+        },
+        {
+          "title": "Choose the kind and type the names",
+          "text": "Under **Certificate of**, pick Achievement, Completion, Participation, Appreciation or Attendance. Type the **Recipient**, then what it is **For** and who it is **Issued by**. The preview changes as you type.",
+          "shot": {
+            "name": "cert-filled",
+            "alt": "The form with Completion chosen, Asha Rao as the recipient, a reason and Maple Street Bakery as the issuer, all ringed.",
+            "caption": "Recipient, reason and issuer."
+          }
+        },
+        {
+          "title": "Add signatures",
+          "text": "Choose **More details** to open the extras. Type a name and role for the **First signature** and, if you want, a **Second signature**. Each one adds a signature line to the certificate.",
+          "shot": {
+            "name": "cert-signatures",
+            "alt": "The More details fold open with the first and second signature name boxes ringed and filled in.",
+            "caption": "One or two signature lines."
+          }
+        },
+        {
+          "title": "Pick a look",
+          "text": "Scroll to **Style**. The 36 looks are drawn with your words. **Luxury** looks come first, then **Essentials** and **More styles**. Click one to try it.",
+          "shot": {
+            "name": "cert-looks",
+            "alt": "The Style section with Noir and gilt ringed and chosen, and the preview on the left now a dark certificate with gold lettering.",
+            "caption": "Noir and gilt chosen."
+          }
+        },
+        {
+          "title": "Check the size and make it",
+          "text": "Under **Size**, choose A4 wide, US wide, A4 tall, US tall or Screen. Then choose **Make it**.",
+          "shot": {
+            "name": "cert-size",
+            "alt": "The Size row ringed with A4 wide, US wide, A4 tall, US tall and Screen.",
+            "caption": "Five sizes."
+          }
+        },
+        {
+          "title": "Edit and download",
+          "text": "The certificate lands on the page as editable layers. Click any text to change it. Use **Download** at the top right when you are happy.",
+          "shot": {
+            "name": "cert-made",
+            "alt": "The finished dark certificate for Asha Rao on the studio page, with the Made message at the bottom.",
+            "caption": "The finished certificate."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Logo, seal, own title and colour",
+          "text": "In **More details**, **Logo** adds your school or business logo with **Use my photo**. **Seal** is Seal, Ribbon or None. **Your own title** replaces the words \"Certificate of ...\" with your own, such as Star of the Week. **Colour** sets the accent colour, or choose **Use the style's colour**.",
+          "shot": {
+            "name": "cert-details",
+            "alt": "The Logo, Seal, Your own title and Colour fields ringed.",
+            "caption": "Logo, seal, title and colour."
+          }
+        },
+        {
+          "title": "Guided form",
+          "text": "If you prefer questions, choose **Guided** at the top of the form. The questions are: What kind of certificate is it? Who receives it? What is it for? Who is giving it? Add your logo. Then **Pick a look**."
+        },
+        {
+          "title": "One certificate for every name",
+          "text": "The **Make one for each row of a list** button makes a certificate for each row of a list, such as a whole class. See [Make certificates for a whole list](help:bulk-certificates).",
+          "shot": {
+            "name": "cert-list-button",
+            "alt": "The Make one for each row of a list button at the bottom of the certificate form, ringed.",
+            "caption": "The list button."
+          }
+        }
+      ],
+      "tips": [
+        "Change the date by typing in **Date**. It starts as today.",
+        "Choose a paper size that matches your printer. A4 wide is 3508 by 2480 pixels."
+      ],
+      "faq": [
+        {
+          "q": "Can I add more than two signatures?",
+          "a": "The form has two signature lines. After the certificate is made, you can add text boxes and lines to the page like any design."
+        },
+        {
+          "q": "Can I change the wording after making it?",
+          "a": "Yes. Click the text on the page, or use **Edit details** to reopen the form."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "bulk-certificates",
+        "bulk-create",
+        "business-card-maker"
+      ]
+    },
+    {
+      "slug": "bulk-create",
+      "title": "Make many designs from a list",
+      "time": "5 min",
+      "summary": "Turn one design into many. Put fields in a design, bring a list of names or items, and make a page, picture or PDF for every row. Everything is done on this device.",
+      "keywords": [
+        "bulk create",
+        "mail merge",
+        "fill from a list",
+        "create many",
+        "name badges from list",
+        "spreadsheet to designs",
+        "csv"
+      ],
+      "launch": {
+        "href": "studio/?tool=bulk",
+        "label": "Open Fill from a list"
+      },
+      "video": {
+        "name": "bulk-create",
+        "alt": "Screen recording: Fill from a list is opened, the Name badge template is chosen, Create many is pressed, a list of four people is pasted, the steps Which column is which, Check, Preview and Create are followed, and four extra pages appear after the first.",
+        "caption": "A name badge template and a pasted list become four badges."
+      },
+      "steps": [
+        {
+          "title": "Open Fill from a list",
+          "text": "In the Design Studio, choose **Apps**, then **Fill from a list** under **Brand and data**. The panel says **Make this design a template**.",
+          "shot": {
+            "name": "bulk-apps",
+            "alt": "The Apps list scrolled to the Brand and data group with Fill from a list ringed.",
+            "caption": "Apps, then Fill from a list."
+          }
+        },
+        {
+          "title": "Start from a ready template",
+          "text": "Under **Or start from a ready template**, pick one: Certificate, Name badge, Place card, Price tag, Product card, Event ticket, Gift voucher, Class award, Quote series or Shelf label. It opens as a new design.",
+          "shot": {
+            "name": "bulk-templates",
+            "alt": "The ready templates list with the Name badge card ringed.",
+            "caption": "Ten ready templates."
+          }
+        },
+        {
+          "title": "Fill the fields once",
+          "text": "The panel now shows **Fill in once** with a box for each field, such as Name, Role and Company. Type in them and the page changes. When you are ready for many, choose **Create many**.",
+          "shot": {
+            "name": "bulk-fields",
+            "alt": "The Fill in once panel with the Name, Role, Company, Event and Badge colour boxes and the Create many button ringed.",
+            "caption": "Fields, then Create many."
+          }
+        },
+        {
+          "title": "Bring your list",
+          "text": "Create many has six steps: **Your list**, **Which column is which**, **Photos** (only when your design has a photo field), **Check**, **Preview** and **Create**. On **Your list**, paste cells from a spreadsheet, choose a CSV, TSV or Excel file with **Choose a file**, use **Type it here**, or try **Try the example list**. The first row names the columns.",
+          "shot": {
+            "name": "bulk-list",
+            "alt": "The Your list step with four pasted rows, the paste box and the Next: which column is which button ringed.",
+            "caption": "Paste or choose a list."
+          }
+        },
+        {
+          "title": "Match the columns, check and preview",
+          "text": "**Which column is which** shows which column fills each field. Same-named columns are matched for you. **Check** lists any row with a problem. **Preview** shows each row on the real page. Choose the blue button at the bottom of each step.",
+          "shot": {
+            "name": "bulk-match",
+            "alt": "The Which column is which step with Name, Role, Company, Event and Badge colour, each with a column chosen, and the first row and the Next: check button ringed.",
+            "caption": "Choose a column for each field."
+          }
+        },
+        {
+          "title": "Create them",
+          "text": "On **Create**, choose what you want to end up with: **One PDF with every badge** (the first choice), **One PDF per person**, **One image per person (zip)**, **Several per printed page** or **Add as pages in this design**. Then choose the button, which reads, for example, **Create 4 designs**.",
+          "shot": {
+            "name": "bulk-create",
+            "alt": "The Create step with the five choices for what to end up with ringed and the Create 4 designs button.",
+            "caption": "Five ways to get your designs."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Your list: paste, file, type or example",
+          "text": [
+            "Pasting from a spreadsheet works best: copy the cells, including the header row, and paste. **Choose a file** takes CSV, TSV or Excel. **Type it here** gives a small table. The list is read on this device and never uploaded.",
+            "A line under the box tells you the size, for example \"4 rows, 4 columns\"."
+          ],
+          "shot": {
+            "name": "bulk-list-start",
+            "alt": "The empty Your list step with its introduction line and the Try the example list button ringed.",
+            "caption": "The start of the list step."
+          }
+        },
+        {
+          "title": "Check and fix",
+          "text": "**Check** reports how many rows are ready. Rows with something missing, a wrong kind of value or text that cannot fit are listed, with **Fix here** to edit them. By default rows with missing or wrong values are left out.",
+          "shot": {
+            "name": "bulk-check",
+            "alt": "The Check step reading 4 ready, nothing to fix, with the Next: preview button ringed.",
+            "caption": "All four rows ready."
+          }
+        },
+        {
+          "title": "Preview each row",
+          "text": "**Preview** shows one row at a time on the real page, with arrows to step through and small pictures of the rows to click.",
+          "shot": {
+            "name": "bulk-preview",
+            "alt": "The Preview step reading Row 1, Asha Rao of 4, with four thumbnails and the Next: create button ringed, and the page showing Asha Rao's badge.",
+            "caption": "Each row on the real page."
+          }
+        },
+        {
+          "title": "What to end up with",
+          "text": [
+            "**One PDF with every badge** makes one page for each row, all in one file, so you print once. It is selected to start with. **One PDF per person** gives a zip of separate PDFs named after each person, good for emailing. **One image per person (zip)** makes a picture for each row in PNG, JPG or WebP at half, normal or double size, with file names built from a pattern such as the name. **Several per printed page** puts several on one sheet, with a paper choice, a width and **Cut marks**. **Add as pages in this design** adds one page for each row after the current page.",
+            "Use **Add as pages in this design** when you want to look at or fix each one in the studio first."
+          ],
+          "shot": {
+            "name": "bulk-pages-option",
+            "alt": "Add as pages in this design chosen, with the text Adds 4 pages after this one and the Create 4 designs button ringed.",
+            "caption": "Add as pages in this design chosen."
+          }
+        },
+        {
+          "title": "The result as pages",
+          "text": "After **Add as pages in this design**, open **Pages** at the top. The first page is your template. The four after it each carry one row. **Undo** in the message removes them.",
+          "shot": {
+            "name": "bulk-pages-made",
+            "alt": "The Pages panel showing five pages: the template and four badges for Asha Rao, Ben Carter, Mina Shah and Leo Fernandes.",
+            "caption": "A page for each row."
+          }
+        },
+        {
+          "title": "Make your own template",
+          "text": "Any design can be a template. Type a field name in double curly brackets, such as {{name}}, in any text. Or select a text box and choose **Make this a field**. The panel shows **Fill in once** for the fields it finds. A photo box can be a field too, matched to your list by file name."
+        }
+      ],
+      "tips": [
+        "Name the columns the same as the fields and **Which column is which** fills itself in.",
+        "Try the example list first to see how it works.",
+        "To print a whole run, **One PDF with every badge** is the quickest. To share them one by one, use **One image per person (zip)**."
+      ],
+      "faq": [
+        {
+          "q": "Is my list uploaded?",
+          "a": "No. The list is read and the designs are drawn on this device."
+        },
+        {
+          "q": "How many rows can I make?",
+          "a": "On a desktop up to 5,000 rows in one run. Phones and older devices allow fewer."
+        }
+      ],
+      "related": [
+        "bulk-certificates",
+        "certificate-maker",
+        "id-badge-maker",
+        "quick-makers"
+      ]
+    },
+    {
+      "slug": "bulk-certificates",
+      "title": "Make certificates for a whole list",
+      "time": "4 min",
+      "summary": "Make one certificate for every name on a list, such as a class or a course, and get them as one PDF, a PDF for each person, a zip of pictures, several to a printed page or pages in the design.",
+      "keywords": [
+        "bulk certificates",
+        "certificates for a class",
+        "many certificates",
+        "certificate list",
+        "csv certificates",
+        "class awards"
+      ],
+      "launch": {
+        "href": "studio/?make=certificate",
+        "label": "Open the certificate maker"
+      },
+      "steps": [
+        {
+          "title": "Design one certificate",
+          "text": "Open the certificate maker and fill it in as in [Make a certificate](help:certificate-maker). Pick the look and size. At the bottom of the form, choose **Make one for each row of a list**.",
+          "shot": {
+            "name": "bulkcert-button",
+            "alt": "The certificate form with the Make one for each row of a list button ringed.",
+            "caption": "The list button."
+          }
+        },
+        {
+          "title": "See the example list",
+          "text": "The certificate is made and **Create many** opens on the **Which column is which** step with a short example list already loaded. A message says an example list is loaded and where to go to use your own.",
+          "shot": {
+            "name": "bulkcert-example",
+            "alt": "The Create many panel on step 2, Which column is which, with Name, Reason and Awarded each matched to a column, beside the made certificate.",
+            "caption": "The example list is matched."
+          }
+        },
+        {
+          "title": "Use your own list",
+          "text": "Choose step **1**, **Your list**. Paste your rows or choose a CSV, TSV or Excel file with **Choose a file**. The first row has the column names: `name`, `reason`, `awarded`. A line shows how many rows were read.",
+          "shot": {
+            "name": "bulkcert-list",
+            "alt": "The Your list step showing 12 rows and 3 columns with Choose a file and Next: which column is which ringed.",
+            "caption": "Twelve rows read."
+          }
+        },
+        {
+          "title": "Match the columns, check and preview",
+          "text": "**Which column is which** links each column to a field: **Name**, **Reason** and **Awarded**. **Check** tells you how many are ready. **Preview** steps through every certificate on the real page.",
+          "shot": {
+            "name": "bulkcert-match",
+            "alt": "The Which column is which step with the Name field and the Next: check button ringed.",
+            "caption": "Match the columns."
+          }
+        },
+        {
+          "title": "Create them",
+          "text": "On **Create**, choose what you want to end up with, then the blue button, which reads, for example, **Create 12 designs**. **One PDF with every certificate** is selected to start with.",
+          "shot": {
+            "name": "bulkcert-create",
+            "alt": "The Create step with the five choices, One PDF with every certificate, One PDF per person, One image per person (zip), Several per printed page and Add as pages in this design, ringed.",
+            "caption": "Choose what to make."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Check problems before you make them",
+          "text": "**Check** reports the rows that are ready, and lists rows with something missing or text that will not fit, with **Fix here**.",
+          "shot": {
+            "name": "bulkcert-check",
+            "alt": "The Check step reading 12 ready, nothing to fix.",
+            "caption": "Twelve ready."
+          }
+        },
+        {
+          "title": "Preview each certificate",
+          "text": "**Preview** shows the rows as small pictures and one large on the page. Use the arrows to go through them.",
+          "shot": {
+            "name": "bulkcert-preview",
+            "alt": "The Preview step with twelve small certificates and the Next: create button ringed.",
+            "caption": "Twelve certificates to look through."
+          }
+        },
+        {
+          "title": "One PDF with every certificate",
+          "text": "**One PDF with every certificate** makes one A4 page for each row, all in one file, so you print once. A line says the page size, for example 297 by 210 mm. It is the choice you start with.",
+          "shot": {
+            "name": "bulkcert-pdf",
+            "alt": "One PDF with every certificate chosen with the line One page for each person, 297 by 210 mm, and the Create 12 designs button ringed.",
+            "caption": "One PDF."
+          }
+        },
+        {
+          "title": "One PDF per person and one image per person",
+          "text": "**One PDF per person** gives a zip of separate PDFs, each named after the person, good for emailing one to each. **One image per person (zip)** gives a picture for each row; choose PNG, JPG or WebP and the size, and say what to call each file, for example with the name in curly brackets."
+        },
+        {
+          "title": "Several per printed page",
+          "text": "**Several per printed page** puts several certificates on one sheet. Choose **A4**, **Letter**, **A4 wide** or **Letter wide**, set the width on paper in millimetres, and turn **Cut marks** on or off. A line tells you how many fit on a sheet.",
+          "shot": {
+            "name": "bulkcert-sheets",
+            "alt": "Several per printed page chosen with Paper, Width of each on paper and Cut marks shown.",
+            "caption": "Print sheet settings."
+          }
+        },
+        {
+          "title": "Add as pages in this design",
+          "text": "**Add as pages in this design** adds one page for each row after the first. Open **Pages** to see them all, then fix any by hand before you download.",
+          "shot": {
+            "name": "bulkcert-pages",
+            "alt": "The Pages panel with 13 pages, each a certificate for a different name.",
+            "caption": "A page for every name."
+          }
+        }
+      ],
+      "tips": [
+        "Keep one column per piece of text. A column called `name` goes in the **Name** field automatically.",
+        "Look at the **Preview** step with the longest name on your list, to check it fits."
+      ],
+      "faq": [
+        {
+          "q": "Are the names uploaded?",
+          "a": "No. The list is read on this device, and the certificates are drawn on this device."
+        }
+      ],
+      "related": [
+        "certificate-maker",
+        "bulk-create",
+        "quick-makers"
+      ]
+    },
+    {
+      "slug": "business-card-maker",
+      "title": "Make a business card",
+      "time": "3 min",
+      "summary": "Type your name, role and contact details, pick one of 38 looks, and get a front and back with trim marks, an optional QR code and a print sheet.",
+      "keywords": [
+        "business card",
+        "visiting card",
+        "name card",
+        "card with qr code",
+        "print business cards",
+        "vcard"
+      ],
+      "launch": {
+        "href": "studio/?make=businesscard",
+        "label": "Open the business card maker"
+      },
+      "steps": [
+        {
+          "title": "Open the business card maker",
+          "text": "Choose **Open the business card maker** above. Or open **Apps**, **Quick makers**, then **Business card**. The form shows a sample card with its front and back side by side.",
+          "shot": {
+            "name": "bc-form",
+            "alt": "The business card form with Name, Role and Company ringed beside a sample card, front and back.",
+            "caption": "The form and a sample card."
+          }
+        },
+        {
+          "title": "Type your details",
+          "text": "Fill in **Name**, **Role**, **Company**, **Phone** and **Email**. The card updates as you type. The front carries your name and contact lines. The back carries the company and a QR code.",
+          "shot": {
+            "name": "bc-filled",
+            "alt": "The form with Asha Rao, Owner, Maple Street Bakery and a phone number filled in and ringed.",
+            "caption": "Your details."
+          }
+        },
+        {
+          "title": "Add the extras",
+          "text": "Open **More details** for **Website**, **Address**, **Line for the back**, **Logo**, **Photo** and **QR code**. The QR code can be **Contact card**, **Website** or **None**.",
+          "shot": {
+            "name": "bc-more",
+            "alt": "More details with Website, Line for the back, Logo and QR code ringed.",
+            "caption": "More details."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Pick from 38 looks under **Style**, then a **Size**: 85 by 55, 3.5 by 2 in, 90 by 54, Square or Tall.",
+          "shot": {
+            "name": "bc-looks",
+            "alt": "The Style section with Champagne ringed and the preview a cream card.",
+            "caption": "Champagne chosen."
+          }
+        },
+        {
+          "title": "Make it and check both sides",
+          "text": "Choose **Make it**. The card is made as two pages, front and back. Open **Pages** to see both.",
+          "shot": {
+            "name": "bc-pages",
+            "alt": "The Pages panel with two pages, the front and the back of the card.",
+            "caption": "Front and back."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "QR code style",
+          "text": "Under **Style** there is **QR style**. Choose Standard, Rounded, Dots and other looks for the code. A line says every look has been test-scanned.",
+          "shot": {
+            "name": "bc-size",
+            "alt": "The Size row ringed above the QR style choices.",
+            "caption": "Size, then QR style."
+          }
+        },
+        {
+          "title": "Guides and print sheets",
+          "text": [
+            "**Trim and safe-area guides** draws dashed lines for checking your design. Turn it off before you print.",
+            "**Print sheets** adds a sheet of fronts and a sheet of backs with cut marks, for printing on both sides. Choose **A4** or **US Letter**."
+          ],
+          "shot": {
+            "name": "bc-print",
+            "alt": "The Trim and safe-area guides toggle and the Print sheets choice None, A4, US Letter, both ringed.",
+            "caption": "Guides and print sheets."
+          }
+        },
+        {
+          "title": "The finished card",
+          "text": "The card is made of normal layers. Click any text to change it.",
+          "shot": {
+            "name": "bc-made",
+            "alt": "The front of a cream business card for Asha Rao on the studio page.",
+            "caption": "The front of the card."
+          }
+        },
+        {
+          "title": "Cards for a whole team",
+          "text": "Use **Make one for each row of a list** at the bottom of the form to make a card for each row of a list. See [Make many designs from a list](help:bulk-create)."
+        }
+      ],
+      "tips": [
+        "Turn off the trim guides before printing.",
+        "A photo is used by the **Photo** look."
+      ],
+      "faq": [
+        {
+          "q": "What does the contact card QR code do?",
+          "a": "It saves your details to a phone when scanned. It goes on the back."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "id-badge-maker",
+        "letterhead-maker",
+        "bulk-create"
+      ]
+    },
+    {
+      "slug": "id-badge-maker",
+      "title": "Make an ID badge",
+      "time": "3 min",
+      "summary": "Make a staff, visitor, student or event badge with a photo, an ID number as a QR code, and optional back side and print sheet.",
+      "keywords": [
+        "id badge",
+        "id card",
+        "name badge",
+        "staff badge",
+        "visitor badge",
+        "student id",
+        "lanyard"
+      ],
+      "launch": {
+        "href": "studio/?make=idbadge",
+        "label": "Open the ID badge maker"
+      },
+      "steps": [
+        {
+          "title": "Open the ID badge maker",
+          "text": "Choose **Open the ID badge maker** above, or open **Apps**, **Quick makers**, then **ID badge**.",
+          "shot": {
+            "name": "id-form",
+            "alt": "The ID badge form with Badge for, Organisation or event and Name ringed beside a sample badge.",
+            "caption": "The form and sample badge."
+          }
+        },
+        {
+          "title": "Choose who it is for and type the details",
+          "text": "Under **Badge for** choose Staff, Visitor, Student or Event. Fill in **Organisation or event**, **Name** and **Role, class or company**.",
+          "shot": {
+            "name": "id-filled",
+            "alt": "The form with Maple Street Bakery, Asha Rao and Head baker ringed and the badge updated.",
+            "caption": "Organisation, name and role."
+          }
+        },
+        {
+          "title": "Add the ID number and photo",
+          "text": "Open **More details**. Type the **ID number** and **Valid until**. Add a **Photo** and a **Logo**. **ID number as a QR code** is on by default.",
+          "shot": {
+            "name": "id-more",
+            "alt": "More details with ID number, Valid until, Photo and the ID number as a QR code toggle ringed.",
+            "caption": "ID number and photo."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Pick from 35 looks, then a size: **Card tall**, **Card wide**, **Lanyard A6** or **Lanyard 4x3**.",
+          "shot": {
+            "name": "id-looks",
+            "alt": "The Style section with Colour band ringed and a blue badge as the preview.",
+            "caption": "Colour band chosen."
+          }
+        },
+        {
+          "title": "Make it",
+          "text": "Choose **Make it**. The badge is made as layers you can edit.",
+          "shot": {
+            "name": "id-made",
+            "alt": "A finished blue staff badge for Asha Rao with a photo, an ID number and a QR code.",
+            "caption": "The finished badge."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Back side, slot guide and print sheet",
+          "text": "**Slot punch guide** draws a dashed outline where the lanyard slot goes. Turn it off for card printers. **Back side** adds a second page, and **Words for the back** sets its text. **Print sheet** adds sheets with several badges for A4 or US Letter paper.",
+          "shot": {
+            "name": "id-back",
+            "alt": "The Slot punch guide, Back side and Print sheet options ringed.",
+            "caption": "Slot guide, back and print sheet."
+          }
+        },
+        {
+          "title": "Sizes",
+          "text": "The size row has four choices.",
+          "shot": {
+            "name": "id-size",
+            "alt": "The Size row ringed with Card tall, Card wide, Lanyard A6 and Lanyard 4 by 3.",
+            "caption": "Four sizes."
+          }
+        },
+        {
+          "title": "A badge for each person",
+          "text": "Name, role, ID number and photo can be filled from a list. Use **Make one for each row of a list**, or see [Make many designs from a list](help:bulk-create)."
+        }
+      ],
+      "tips": [
+        "The ID number is also drawn as the QR code, so type it exactly.",
+        "The photo in the sample is an example. Use **Change photo** to put your own."
+      ],
+      "faq": [
+        {
+          "q": "Can I make a double-sided badge?",
+          "a": "Yes. Turn on **Back side**."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "business-card-maker",
+        "bulk-create",
+        "letterhead-maker"
+      ]
+    },
+    {
+      "slug": "letterhead-maker",
+      "title": "Make a letterhead",
+      "time": "3 min",
+      "summary": "Type your business details and get a letterhead page, with an optional watermark, compliment slip and envelope front. A4 or US Letter.",
+      "keywords": [
+        "letterhead",
+        "company paper",
+        "stationery",
+        "compliment slip",
+        "envelope",
+        "business letter"
+      ],
+      "launch": {
+        "href": "studio/?make=letterhead",
+        "label": "Open the letterhead maker"
+      },
+      "steps": [
+        {
+          "title": "Open the letterhead maker",
+          "text": "Choose **Open the letterhead maker** above, or open **Apps**, **Quick makers**, then **Letterhead**.",
+          "shot": {
+            "name": "lh-form",
+            "alt": "The letterhead form with Company or name and Address ringed beside a sample letter page.",
+            "caption": "The form and a sample letterhead."
+          }
+        },
+        {
+          "title": "Type your business details",
+          "text": "Fill in **Company or name**, **Address**, **Phone** and **Email**. They are printed in the head and foot of the page.",
+          "shot": {
+            "name": "lh-filled",
+            "alt": "The form with Maple Street Bakery, an address, a phone number and hello@example.com filled in and ringed.",
+            "caption": "Business details."
+          }
+        },
+        {
+          "title": "Add the extras",
+          "text": "Open **More details** for **Line under the name**, **Website**, **Small print** and **Logo**.",
+          "shot": {
+            "name": "lh-more",
+            "alt": "More details with Line under the name, Website, Small print and Logo ringed.",
+            "caption": "Tagline, website and logo."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Pick from 35 looks, such as Classic, Modern, Bold band, Minimal and Side bar. Then choose **A4** or **US Letter**.",
+          "shot": {
+            "name": "lh-looks",
+            "alt": "The Style section with Modern ringed.",
+            "caption": "Modern chosen."
+          }
+        },
+        {
+          "title": "Make it",
+          "text": "Choose **Make it**. The letterhead is made with a sample letter in the body, ready to type over.",
+          "shot": {
+            "name": "lh-made",
+            "alt": "The finished letterhead page on the studio page with the company name at the top left.",
+            "caption": "The finished letterhead."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The letter itself",
+          "text": "**Recipient**, **Recipient's address** and **Date** fill the top of the letter. The body is sample text to type over.",
+          "shot": {
+            "name": "lh-letter",
+            "alt": "The Recipient and Date fields ringed in More details.",
+            "caption": "Recipient and date."
+          }
+        },
+        {
+          "title": "Watermark, compliment slip and envelope",
+          "text": "**Watermark** puts a faint logo, or a pattern, behind the page. **Compliment slip** adds a matching slip as another page. **Envelope front** adds a matching envelope front as another page.",
+          "shot": {
+            "name": "lh-extras",
+            "alt": "The Watermark, Compliment slip and Envelope front toggles ringed.",
+            "caption": "Three optional extras."
+          }
+        },
+        {
+          "title": "Size",
+          "text": "A4 and US Letter are offered.",
+          "shot": {
+            "name": "lh-size",
+            "alt": "The Size row ringed with A4 and US Letter.",
+            "caption": "A4 or US Letter."
+          }
+        }
+      ],
+      "tips": [
+        "Turn on **Compliment slip** and **Envelope front** to get the whole set at once."
+      ],
+      "faq": [
+        {
+          "q": "Can I type the letter here?",
+          "a": "Type it on the page after making the letterhead. Click the body text and type."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "business-card-maker",
+        "certificate-maker"
+      ]
+    },
+    {
+      "slug": "cv-maker",
+      "title": "Make a CV on one page",
+      "time": "4 min",
+      "summary": "Fill in your name, job title, contact details, summary, experience, education and skills, pick one of 31 looks, and get a one-page CV or resume.",
+      "keywords": [
+        "cv",
+        "resume",
+        "curriculum vitae",
+        "one page cv",
+        "job application",
+        "cv maker"
+      ],
+      "launch": {
+        "href": "studio/?make=resume",
+        "label": "Open the CV maker"
+      },
+      "steps": [
+        {
+          "title": "Open the CV maker",
+          "text": "Choose **Open the CV maker** above, or open **Apps**, **Quick makers**, then **CV on one page**.",
+          "shot": {
+            "name": "cv-form",
+            "alt": "The CV form with Name and Job title ringed beside a sample one-page CV.",
+            "caption": "The form and a sample CV."
+          }
+        },
+        {
+          "title": "Name and contact details",
+          "text": "Type your **Name** and **Job title**. Under **Contact details**, one line each: email, phone, town, website. Choose **Add a line** for more. Write a few sentences in **Summary**.",
+          "shot": {
+            "name": "cv-contact",
+            "alt": "The Contact details lines and the Summary box ringed.",
+            "caption": "Contact details and summary."
+          }
+        },
+        {
+          "title": "Your experience",
+          "text": "Under **Experience**, each entry has a role, an employer, dates and a line about what you did. Put the newest first and keep the last line to a sentence or two.",
+          "shot": {
+            "name": "cv-experience",
+            "alt": "The Experience list with two entries ringed.",
+            "caption": "Two jobs."
+          }
+        },
+        {
+          "title": "Education and skills",
+          "text": "Open **More details** for **Education**, **Skills**, a **Photo** and a **Colour**. Many employers prefer a CV without a photo.",
+          "shot": {
+            "name": "cv-more",
+            "alt": "More details with Education and Skills ringed.",
+            "caption": "Education and skills."
+          }
+        },
+        {
+          "title": "Pick a look and make it",
+          "text": "Choose one of 31 looks, then **A4** or **US Letter**, then **Make it**.",
+          "shot": {
+            "name": "cv-looks",
+            "alt": "The Style section with the Maison look ringed.",
+            "caption": "Maison chosen."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Size",
+          "text": "A4 and US Letter are offered.",
+          "shot": {
+            "name": "cv-size",
+            "alt": "The Size row ringed with A4 and US Letter.",
+            "caption": "A4 or US Letter."
+          }
+        },
+        {
+          "title": "The finished CV",
+          "text": "The CV is made as layers on one page. Click any line to change it.",
+          "shot": {
+            "name": "cv-made",
+            "alt": "The finished one-page CV for Asha Rao on the studio page.",
+            "caption": "The finished CV."
+          }
+        },
+        {
+          "title": "Other ways to make a CV",
+          "text": "For a longer, step-by-step builder with a check for applicant tracking systems, see [Build a CV or resume](help:resume-builder) in the PDF Studio."
+        }
+      ],
+      "tips": [
+        "Keep each experience line short. The page is one page.",
+        "Choose **Clear the sample** at the top of the form to start with empty boxes."
+      ],
+      "faq": [
+        {
+          "q": "Can I make more than one page?",
+          "a": "This maker makes one page. For a longer CV use the PDF Studio builder."
+        }
+      ],
+      "related": [
+        "resume-builder",
+        "quick-makers",
+        "letterhead-maker"
+      ]
+    }
+  ]
+}

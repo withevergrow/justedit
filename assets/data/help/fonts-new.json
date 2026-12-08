@@ -1,0 +1,15 @@
+{
+  "fonts.display": {
+    "title": "Display and poster fonts",
+    "short": "Twelve JustEdit display faces made for headlines and posters.",
+    "long": "These are JustEdit's own display typefaces: an ultra-condensed grotesk, a fat face with italics, a sharp wedge serif with italics, balloon letters, a stencil, a 3D block face, an engraved inline, a wide brutalist sans, a broad-nib gothic, a drip face, a monospace and a bouncy brush hand. They are drawn for big sizes, so use one for the headline and a calm text font for everything else. Each font downloads only when you use it and embeds in PDFs like any other font.",
+    "where": ["Poster and flyer headlines", "Social posts with one or two big words", "Event, menu and product titles", "Logos and wordmarks"],
+    "tip": "Search by idea: try stencil, 3d, inline, drip, balloon, gothic, mono or condensed."
+  },
+  "fonts.display.effects": {
+    "title": "Fonts with the effect built in",
+    "short": "Deepset, Glintwire, Cratemark and Syrupdrop carry their effect inside the letters.",
+    "long": "The 3D block, the engraved inline, the stencil bridges and the drips are part of each letter's shape, so they need no extra effects and stay sharp in PNG, SVG and PDF exports. Colour them like any text; add a gradient or shadow from Effects if you want more.",
+    "where": ["Retro and diner signs", "Military, crate and expedition looks", "Halloween and psychedelic posters"]
+  }
+}

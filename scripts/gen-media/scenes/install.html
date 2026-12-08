@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>install scene</title>
+<!-- Scene for the "install" family still: a phone home screen with the installed JustEdit app icon (the real
+     assets/icons/icon-512.png). The other icons are plain shapes, no other brands. -->
+<style>
+  html,body{margin:0;background:transparent;font-family:"Inter",system-ui,sans-serif}
+  .stage{width:900px;height:700px;display:flex;align-items:center;justify-content:center;gap:40px}
+  .phone{width:330px;height:670px;border-radius:52px;background:#0E0D14;padding:12px;box-sizing:border-box;box-shadow:0 40px 70px -24px rgba(18,16,23,.55),inset 0 0 0 2px #2b2838}
+  .scr{position:relative;width:100%;height:100%;border-radius:41px;overflow:hidden;background:radial-gradient(120% 80% at 10% 0%,#7FD6CF 0%,rgba(127,214,207,0) 55%),radial-gradient(110% 90% at 100% 100%,#8B6BFF 0%,rgba(139,107,255,0) 60%),linear-gradient(160deg,#BFE9E4,#CFC4FF)}
+  .isl{position:absolute;top:12px;left:50%;transform:translateX(-50%);width:96px;height:28px;border-radius:16px;background:#0E0D14}
+  .time{position:absolute;top:15px;left:30px;font-weight:700;font-size:15px;color:#121017}
+  .grid{position:absolute;top:78px;left:22px;right:22px;display:grid;grid-template-columns:repeat(4,1fr);row-gap:20px;column-gap:14px}
+  .ap{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:11px;color:#121017;font-weight:500}
+  .ic{width:58px;height:58px;border-radius:15px;box-shadow:0 6px 14px -6px rgba(18,16,23,.35);display:flex;align-items:center;justify-content:center}
+  .ic svg{width:28px;height:28px;stroke:#fff;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .le .ic{background:#fff url(/assets/icons/icon-512.png) center/cover;outline:3px solid rgba(255,255,255,.9);outline-offset:3px}
+  .le span{font-weight:700}
+  .dock{position:absolute;bottom:16px;left:14px;right:14px;height:84px;border-radius:30px;background:rgba(255,255,255,.38);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:space-around}
+  .toast{position:absolute;left:18px;right:18px;top:430px;background:rgba(255,255,255,.92);border-radius:20px;padding:12px 14px;display:flex;gap:12px;align-items:center;box-shadow:0 10px 30px -10px rgba(18,16,23,.4);font-size:12.5px;color:#121017}
+  .toast img{width:36px;height:36px;border-radius:9px}
+  .toast b{display:block;font-size:13.5px}
+</style></head><body>
+<div class="stage" id="scene"><div class="phone"><div class="scr">
+  <div class="isl"></div><div class="time">9:41</div>
+  <div class="grid" id="grid"></div>
+  <div class="toast"><img src="/assets/icons/icon-512.png" alt=""><div><b>JustEdit is installed</b>Opens offline, like any app on your phone.</div></div>
+  <div class="dock" id="dock"></div>
+</div></div></div>
+<script>
+  var P = { sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
+    cal: '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+    note: '<path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h5"/>', map: '<path d="M9 4l6 2 6-2v16l-6 2-6-2-6 2V6z"/><path d="M9 4v16M15 6v16"/>',
+    mus: '<path d="M9 18V6l11-2v12"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>', clk: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+    msg: '<path d="M4 5h16v11H8l-4 4z"/>', ph: '<path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/>',
+    web: '<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/>', set: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/>' };
+  var apps = [['Weather', 'sun', '#F2A93B'], ['Calendar', 'cal', '#E5534B'], ['Camera', 'cam', '#4B4A58'], ['Notes', 'note', '#E8B931'],
+    ['Maps', 'map', '#3BA67A'], ['JustEdit', 'le'], ['Music', 'mus', '#D94A8C'], ['Clock', 'clk', '#262433'],
+    ['Settings', 'set', '#6E6B80'], ['Photos', 'cam', '#5B3DF5'], ['Files', 'note', '#2F7FD8'], ['Mail', 'msg', '#2B9BD6']];
+  var g = document.getElementById('grid');
+  apps.forEach(function (a) { var d = document.createElement('div'); d.className = 'ap' + (a[1] === 'le' ? ' le' : ''); d.innerHTML = '<div class="ic"' + (a[2] ? ' style="background:' + a[2] + '"' : '') + '>' + (a[1] === 'le' ? '' : '<svg viewBox="0 0 24 24">' + P[a[1]] + '</svg>') + '</div><span>' + a[0] + '</span>'; g.appendChild(d); });
+  var dk = document.getElementById('dock');
+  [['ph', '#3BA67A'], ['msg', '#3BA67A'], ['web', '#2F7FD8'], ['mus', '#D94A8C']].forEach(function (a) { var d = document.createElement('div'); d.className = 'ic'; d.style.background = a[1]; d.innerHTML = '<svg viewBox="0 0 24 24">' + P[a[0]] + '</svg>'; dk.appendChild(d); });
+  document.body.setAttribute('data-ready', '1');
+</script>
+</body></html>

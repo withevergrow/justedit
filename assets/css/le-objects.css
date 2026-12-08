@@ -1,0 +1,217 @@
+/* Layered scene overlay. The page paints on the canvas; this file is handles, guides, and edit chrome. */
+.le-scene {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--stage, var(--bg, #EDEDED));
+  color: var(--ink, #151515);
+  font-family: var(--font, "Plus Jakarta Sans", sans-serif);
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  outline: none;
+}
+.le-scene:focus-visible {
+  outline: 2px solid var(--primary);
+  outline-offset: -2px;
+}
+.le-scene .le-view {
+  position: absolute;
+  inset: 0;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  display: block;
+}
+.le-scene .le-overlay {
+  position: absolute;
+  inset: 0;
+  max-width: none;
+}
+.le-scene[data-tool="pen"] .le-overlay,
+.le-scene[data-tool="marker"] .le-overlay,
+.le-scene[data-tool="highlighter"] .le-overlay,
+.le-scene[data-tool="shape"] .le-overlay { cursor: crosshair; }
+.le-scene[data-tool="text"] .le-overlay { cursor: text; }
+.le-scene[data-tool="eraser"] .le-overlay { cursor: cell; }
+.le-scene.is-space .le-overlay,
+.le-scene[data-tool="hand"] .le-overlay { cursor: grab; }
+.le-scene.is-panning .le-overlay { cursor: grabbing; }
+
+.le-hover,
+.le-sel,
+.le-crop,
+.le-marquee {
+  position: absolute;
+  box-sizing: border-box;
+  pointer-events: none;
+}
+.le-hover {
+  display: none;
+  border: 1.5px solid var(--primary);
+  z-index: 2;
+}
+@media (pointer: fine) {
+  .le-hover.is-on { display: block; }
+}
+.le-sel {
+  display: none;
+  border: 1.5px solid var(--primary);
+  z-index: 3;
+}
+.le-sel.is-on { display: block; }
+.le-crop {
+  display: none;
+  border: 1.5px solid #fff;
+  box-shadow: 0 0 0 9999px rgba(16, 16, 16, 0.5);
+  z-index: 4;
+}
+.le-crop.is-on { display: block; }
+.le-marquee {
+  display: none;
+  border: 1px solid var(--primary);
+  background: rgba(63, 103, 217, 0.14);
+  z-index: 3;
+}
+.le-marquee.is-on { display: block; }
+
+/* Handles: on touch the element is the 44px hit area and the visible knob is drawn smaller inside it (::after);
+   with a mouse the element is the small knob itself. le-objects.js adds .no-ns / .no-ew (edge handles only where there is
+   room), .is-tiny (corner hit areas move outward) and .rot-below / .rot-inside (rotate knob never clipped at the top). */
+.le-h {
+  position: absolute;
+  box-sizing: border-box;
+  width: 44px;
+  height: 44px;
+  margin: -22px 0 0 -22px;
+  background: transparent;
+  border: 0;
+  pointer-events: auto;
+  touch-action: none;
+  z-index: 1;
+}
+.le-h::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border: 1.5px solid var(--primary);
+  border-radius: 4px;
+  box-shadow: 0 1px 3px rgba(21, 21, 21, 0.28);
+  pointer-events: none;
+}
+.le-h[data-h="n"]::after, .le-h[data-h="s"]::after { width: 24px; height: 8px; }
+.le-h[data-h="e"]::after, .le-h[data-h="w"]::after { width: 8px; height: 24px; }
+@media (pointer: fine) {
+  .le-h {
+    width: 12px;
+    height: 12px;
+    margin: -6px 0 0 -6px;
+    background: #fff;
+    border: 1.5px solid var(--primary);
+    border-radius: 2px;
+  }
+  .le-h::after { content: none; }
+  .le-h::before {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 18px;
+    height: 18px;
+    transform: translate(-50%, -50%);
+  }
+}
+.le-h[data-h="nw"] { left: 0; top: 0; }
+.le-h[data-h="n"] { left: 50%; top: 0; }
+.le-h[data-h="ne"] { left: 100%; top: 0; }
+.le-h[data-h="e"] { left: 100%; top: 50%; }
+.le-h[data-h="se"] { left: 100%; top: 100%; }
+.le-h[data-h="s"] { left: 50%; top: 100%; }
+.le-h[data-h="sw"] { left: 0; top: 100%; }
+.le-h[data-h="w"] { left: 0; top: 50%; }
+.le-sel.no-ns .le-h[data-h="n"], .le-sel.no-ns .le-h[data-h="s"],
+.le-sel.no-ew .le-h[data-h="e"], .le-sel.no-ew .le-h[data-h="w"] { display: none; }
+.le-sel.is-tiny .le-h[data-h="nw"] { transform: translate(-12px, -12px); }
+.le-sel.is-tiny .le-h[data-h="ne"] { transform: translate(12px, -12px); }
+.le-sel.is-tiny .le-h[data-h="se"] { transform: translate(12px, 12px); }
+.le-sel.is-tiny .le-h[data-h="sw"] { transform: translate(-12px, 12px); }
+.le-h[data-h="rotate"] {
+  left: 50%;
+  top: -40px;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+}
+.le-h[data-h="rotate"]::after { width: 26px; height: 26px; border-radius: 50%; z-index: 0; }
+.le-sel.rot-below .le-h[data-h="rotate"] { top: calc(100% + 40px); }
+.le-sel.rot-inside .le-h[data-h="rotate"] { top: 30px; }
+@media (pointer: fine) {
+  .le-h[data-h="rotate"] {
+    top: -32px;
+    width: 22px;
+    height: 22px;
+    margin: -11px 0 0 -11px;
+    border-radius: 50%;
+  }
+  .le-sel.rot-below .le-h[data-h="rotate"] { top: calc(100% + 32px); }
+  .le-sel.rot-inside .le-h[data-h="rotate"] { top: 22px; }
+}
+.le-h[data-h="rotate"] svg {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  display: block;
+  pointer-events: none;
+}
+.le-guides {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 5;
+}
+.le-guides line {
+  stroke: #E0668E;
+  stroke-width: 1;
+  shape-rendering: crispEdges;
+}
+.le-textedit {
+  position: absolute;
+  z-index: 6;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  border: 1px dashed var(--primary);
+  border-radius: 2px;
+  background: transparent;
+  color: var(--ink, #151515);
+  caret-color: var(--ink, #151515);
+  resize: none;
+  overflow: hidden;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  outline: none;
+  transform-origin: center center;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.le-textedit[hidden] { display: none !important; }
+.le-textedit:focus-visible { outline: none; }
+@media (prefers-reduced-motion: reduce) {
+  .le-scene,
+  .le-scene * {
+    transition: none !important;
+    animation: none !important;
+  }
+}

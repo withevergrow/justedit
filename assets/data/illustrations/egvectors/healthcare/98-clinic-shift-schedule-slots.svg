@@ -1,0 +1,119 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s98-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.35"/>
+    </pattern>
+    <radialGradient id="s98-glow" cx="48%" cy="46%" r="55%">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+      <stop offset="65%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.1"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s98-dots)"/>
+  <rect width="800" height="600" fill="url(#s98-glow)"/>
+
+  <!-- Main Schedule Hero Card Shadows -->
+  <rect x="66" y="92" width="600" height="428" rx="22" class="c-shadow" fill="#0F172A" fill-opacity="0.07"/>
+  <rect x="58" y="82" width="600" height="428" rx="20" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Header -->
+  <rect x="88" y="112" width="112" height="24" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="104" cy="124" r="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="114" y="121" width="70" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="88" y="148" width="210" height="12" rx="6" class="c-ink" fill="#0F172A" fill-opacity="0.82"/>
+  <rect x="88" y="168" width="140" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+
+  <!-- Timeline Column Guides -->
+  <line x1="204" y1="204" x2="204" y2="480" class="c-border" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="348" y1="204" x2="348" y2="480" class="c-border" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="492" y1="204" x2="492" y2="480" class="c-border" stroke="#E2E8F0" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Shift Track 1 -->
+  <rect x="88" y="212" width="540" height="76" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="104" y="236" width="68" height="28" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="116" y="247" width="44" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+  <rect x="204" y="226" width="136" height="48" rx="12" class="c-primary" fill="#4F46E5"/>
+  <rect x="220" y="242" width="76" height="7" rx="3.5" class="c-surface" fill="#FFFFFF"/>
+  <rect x="220" y="255" width="48" height="5" rx="2.5" class="c-primary-soft" fill="#EEF2FF" fill-opacity="0.7"/>
+  <rect x="352" y="226" width="152" height="48" rx="12" class="c-accent" fill="#06B6D4"/>
+  <rect x="368" y="242" width="84" height="7" rx="3.5" class="c-surface" fill="#FFFFFF"/>
+  <rect x="368" y="255" width="52" height="5" rx="2.5" class="c-accent-soft" fill="#ECFEFF" fill-opacity="0.7"/>
+
+  <!-- Shift Track 2 -->
+  <rect x="88" y="304" width="540" height="76" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="104" y="328" width="68" height="28" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="116" y="339" width="44" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+  <rect x="228" y="318" width="144" height="48" rx="12" class="c-success" fill="#10B981"/>
+  <rect x="244" y="334" width="80" height="7" rx="3.5" class="c-surface" fill="#FFFFFF"/>
+  <rect x="244" y="347" width="54" height="5" rx="2.5" class="c-success-soft" fill="#ECFDF5" fill-opacity="0.75"/>
+  <rect x="386" y="318" width="164" height="48" rx="12" class="c-primary" fill="#4F46E5"/>
+  <rect x="402" y="334" width="90" height="7" rx="3.5" class="c-surface" fill="#FFFFFF"/>
+  <rect x="402" y="347" width="58" height="5" rx="2.5" class="c-primary-soft" fill="#EEF2FF" fill-opacity="0.7"/>
+
+  <!-- Shift Track 3 (1-Click Slot Snap) -->
+  <rect x="88" y="396" width="540" height="76" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="104" y="420" width="68" height="28" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="116" y="431" width="44" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+  <rect x="204" y="410" width="118" height="48" rx="12" class="c-accent" fill="#06B6D4"/>
+  <rect x="220" y="426" width="68" height="7" rx="3.5" class="c-surface" fill="#FFFFFF"/>
+  <rect x="336" y="410" width="148" height="48" rx="12" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 4"/>
+  <circle cx="410" cy="434" r="12" class="c-primary" fill="#4F46E5"/>
+  <rect x="405" y="432" width="10" height="4" rx="2" class="c-surface" fill="#FFFFFF"/>
+  <rect x="408" y="429" width="4" height="10" rx="2" class="c-surface" fill="#FFFFFF"/>
+
+  <!-- Floating 2.5D Capacity ROI Hero Card (Top-Right Overlapping) -->
+  <rect x="478" y="60" width="268" height="176" rx="20" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="470" y="52" width="268" height="176" rx="18" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="494" y="74" width="96" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="508" cy="85" r="4" class="c-success" fill="#10B981"/>
+  <rect x="518" y="82" width="58" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+  <rect x="494" y="114" width="126" height="26" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <polyline points="508,132 520,122 530,127 544,118" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="556" y="122" width="50" height="10" rx="5" class="c-primary" fill="#4F46E5"/>
+  <rect x="494" y="152" width="136" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="494" y="176" width="220" height="28" rx="10" class="c-primary" fill="#4F46E5"/>
+  <rect x="534" y="187" width="140" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+
+  <!-- Floating Bottom-Right Check Pill -->
+  <rect x="524" y="468" width="218" height="64" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+  <rect x="518" y="460" width="218" height="64" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="550" cy="492" r="14" class="c-success" fill="#10B981"/>
+  <rect x="576" y="483" width="124" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="576" y="497" width="84" height="6" rx="3" class="c-success" fill="#10B981"/>
+</svg>

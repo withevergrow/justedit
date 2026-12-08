@@ -1,0 +1,44 @@
+/* Moved from studio.css (docs/LOADING.md): styles for this module's own elements; they load with it. */
+.sx-sub-h { margin: 10px 0 2px; }
+.sx-style-row { gap: 6px; }
+.sx-style-sample { font-size: 22px; line-height: 1.2; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx-style-row small { font-size: 11.5px; color: var(--muted); }
+:root[data-theme="dark"] .sx-style-sample { background: #F1F1F1; border-radius: 8px; padding: 2px 8px; }
+.sx-painter-card { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: var(--brand-soft, rgba(63, 103, 217, 0.12)); border: 1px solid var(--hair); }
+.sx-painter-card strong { font-size: 15px; }
+.sx-painter-card small { font-size: 11.5px; color: var(--muted); }
+.sx-grid-5.sx-tfx-grid { gap: 6px; }
+.sx-tfx { display: grid; gap: 4px; justify-items: center; padding: 0; border: 0; background: none; cursor: pointer; }
+.sx-tfx small { font-size: 10.5px; font-weight: 650; color: var(--muted); }
+.sx-tfx-art { width: 100%; aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; background: var(--surface-2); border: 1px solid var(--hair); font: 800 19px var(--font); color: #151515; transition: transform 0.15s var(--ease-tb); }
+.sx-tfx:hover .sx-tfx-art { transform: translateY(-1px); }
+.sx-tfx[aria-pressed="true"] .sx-tfx-art { border-color: var(--amethyst); box-shadow: 0 0 0 3px rgba(63, 103, 217, 0.16); }
+.sx-tfx[aria-pressed="true"] small { color: var(--ink); }
+:root[data-theme="dark"] .sx-tfx-art { background: #F1F1F1; }
+.sx-duo-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.sx-duo { padding: 0; border: 0; border-radius: 10px; cursor: pointer; aspect-ratio: 1; background: none; }
+.sx-duo i { display: block; width: 100%; height: 100%; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(16, 16, 16, 0.12); transition: transform 0.15s var(--ease-tb); }
+.sx-duo:hover i { transform: translateY(-1px); }
+.sx-grid-art { width: 70%; height: 70%; fill: currentColor; opacity: 0.85; }
+.sx-qr { display: block; min-width: 0; }
+.sx-qr-many { margin-top: 16px; padding-top: 16px; border-top: 1px solid var(--hair); display: grid; gap: 10px; }
+.sx-qr-many h3 { margin: 0; font-size: 15px; }
+.sx-ov { position: absolute; inset: 0; pointer-events: none; z-index: 4; overflow: hidden; }
+.sx-ov[hidden] { display: none; }
+.sx-ov-grid { position: absolute; background-image: linear-gradient(to right, rgba(63, 103, 217, 0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(63, 103, 217, 0.22) 1px, transparent 1px); outline: 1px solid rgba(63, 103, 217, 0.3); }
+.sx-ov-grid[hidden] { display: none; }
+.sx-ruler { position: absolute; display: none; pointer-events: auto; }
+.sx-ov.has-rulers .sx-ruler { display: block; }
+.sx-ruler-x { left: 20px; right: 0; top: 0; height: 20px; width: calc(100% - 20px); cursor: s-resize; border-bottom: 1px solid var(--hair); }
+.sx-ruler-y { top: 20px; left: 0; bottom: 0; width: 20px; height: calc(100% - 20px); cursor: e-resize; border-right: 1px solid var(--hair); }
+.sx-ruler-corner { position: absolute; left: 0; top: 0; width: 20px; height: 20px; background: var(--sx-ruler-bg); display: none; border-right: 1px solid var(--hair); border-bottom: 1px solid var(--hair); }
+.sx-ov.has-rulers .sx-ruler-corner { display: block; }
+.sx-guide { position: absolute; pointer-events: auto; }
+.sx-guide::after { content: ""; position: absolute; background: #E0668E; }
+.sx-guide.is-x { top: 0; bottom: 0; width: 9px; margin-left: -4px; cursor: ew-resize; }
+.sx-guide.is-x::after { left: 4px; top: 0; bottom: 0; width: 1px; }
+.sx-guide.is-y { left: 0; right: 0; height: 9px; margin-top: -4px; cursor: ns-resize; }
+.sx-guide.is-y::after { top: 4px; left: 0; right: 0; height: 1px; }
+.sx-guide:hover::after { background: #c2185b; box-shadow: 0 0 0 1px rgba(224, 102, 142, 0.3); }
+.sx-guide-tip { position: absolute; z-index: 5; pointer-events: none; font: 700 11px ui-monospace, Menlo, monospace; color: #fff; background: #E0668E; border-radius: 6px; padding: 2px 6px; }
+.sx-guides-pop { display: grid; gap: 8px; padding: 4px 10px 10px; width: 280px; max-width: 100%; }

@@ -1,0 +1,132 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s60-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.3"/>
+  </pattern>
+  <marker id="s60-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" class="c-primary" fill="#4F46E5"/>
+  </marker>
+  <marker id="s60-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" class="c-accent" fill="#06B6D4"/>
+  </marker>
+  <marker id="s60-arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" class="c-success" fill="#10B981"/>
+  </marker>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" fill="url(#s60-grid)"/>
+
+<!-- Main Card Shadows & Container -->
+<rect x="76" y="74" width="660" height="464" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="68" y="64" width="660" height="464" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Header -->
+<rect x="68" y="64" width="660" height="52" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="68" y="100" width="660" height="16" class="c-surface-alt" fill="#F1F5F9"/>
+<line x1="68" y1="116" x2="728" y2="116" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<circle cx="94" cy="90" r="5" class="c-primary" fill="#4F46E5"/>
+<text x="110" y="94" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" class="c-ink" fill="#0F172A">MODEL ROUTER</text>
+<rect x="226" y="85" width="114" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+<rect x="576" y="78" width="134" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+<text x="643" y="94" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-success" fill="#10B981">99.99% UPTIME</text>
+
+<!-- Incoming Request Card (Left) -->
+<rect x="92" y="246" width="144" height="114" rx="14" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="110" y="270" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">API Request</text>
+<rect x="110" y="282" width="108" height="18" rx="6" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="164" y="294" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" class="c-primary" fill="#4F46E5">SLA &lt; 500ms</text>
+<rect x="110" y="308" width="108" height="18" rx="6" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<text x="164" y="320" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" class="c-muted" fill="#94A3B8">Budget: Auto</text>
+<rect x="110" y="334" width="76" height="8" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.3"/>
+
+<!-- Connector Request -> Router -->
+<line x1="236" y1="303" x2="290" y2="303" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#s60-arr-p)"/>
+
+<!-- Central Semantic Router Diamond/Hub -->
+<polygon points="348,248 400,303 348,358 296,303" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.2" stroke-linejoin="round"/>
+<circle cx="348" cy="303" r="18" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<path d="M342 303 L354 303 M350 299 L354 303 L350 307" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="348" y="378" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-ink" fill="#0F172A">Router</text>
+
+<!-- Routing Branches -->
+<path d="M380 278 C416 244, 424 190, 466 190" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.5" marker-end="url(#s60-arr-p)"/>
+<path d="M400 303 L466 303" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.5" marker-end="url(#s60-arr-a)"/>
+<path d="M380 328 C416 362, 424 416, 466 416" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#s60-arr-s)"/>
+
+<!-- Failover Cascading Arrows (Between Tiers) -->
+<path d="M686 218 C714 236, 714 270, 686 286" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#s60-arr-a)"/>
+<path d="M686 332 C714 350, 714 384, 686 400" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#s60-arr-s)"/>
+<rect x="658" y="242" width="54" height="18" rx="9" class="c-warning-soft" fill="#FFFBEB"/>
+<text x="685" y="254" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="8.5" font-weight="700" class="c-warning" fill="#F59E0B">429 Retry</text>
+
+<!-- Tier 1: Frontier Reasoning -->
+<rect x="474" y="146" width="212" height="86" rx="14" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<rect x="490" y="160" width="66" height="20" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+<text x="523" y="174" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-primary" fill="#4F46E5">PRIMARY</text>
+<text x="670" y="174" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">Reasoning-L</text>
+<rect x="490" y="192" width="180" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="490" y="192" width="134" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+<rect x="490" y="208" width="108" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+<!-- Tier 2: Fast Flash -->
+<rect x="474" y="260" width="212" height="86" rx="14" class="c-surface c-accent-stroke" fill="#FFFFFF" stroke="#06B6D4" stroke-width="2"/>
+<rect x="490" y="274" width="74" height="20" rx="10" class="c-accent-soft" fill="#ECFEFF"/>
+<text x="527" y="288" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-accent" fill="#06B6D4">FAILOVER 1</text>
+<text x="670" y="288" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">Flash-42ms</text>
+<rect x="490" y="306" width="180" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="490" y="306" width="160" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+<rect x="490" y="322" width="96" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+<!-- Tier 3: Local Circuit Breaker -->
+<rect x="474" y="374" width="212" height="86" rx="14" class="c-surface c-success-stroke" fill="#FFFFFF" stroke="#10B981" stroke-width="1.8"/>
+<rect x="490" y="388" width="76" height="20" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+<text x="528" y="402" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-success" fill="#10B981">EDGE BACKUP</text>
+<text x="670" y="402" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">Local-8B</text>
+<rect x="490" y="420" width="180" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="490" y="420" width="92" height="8" rx="4" class="c-success" fill="#10B981"/>
+<rect x="490" y="436" width="120" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+<!-- Floating Callout Bottom-Right: Gateway Savings -->
+<rect x="522" y="454" width="238" height="106" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="518" y="448" width="238" height="106" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="536" y="472" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-muted" fill="#94A3B8">COST SAVED</text>
+<rect x="674" y="458" width="66" height="18" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+<text x="707" y="470" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-primary" fill="#4F46E5">0% DROP</text>
+<text x="536" y="504" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" class="c-ink" fill="#0F172A">-34%</text>
+<text x="598" y="503" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500" class="c-muted" fill="#94A3B8">inference cost</text>
+<rect x="536" y="520" width="202" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="536" y="520" width="142" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+</svg>

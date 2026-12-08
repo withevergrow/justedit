@@ -1,0 +1,531 @@
+{
+  "area": "getting-started",
+  "title": "Getting started",
+  "blurb": "Find your way around, install JustEdit, use it offline, check what it stores, and see for yourself that nothing is uploaded.",
+  "icon": "device",
+  "hue": "util",
+  "order": 2,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "find-your-way",
+      "title": "Find your way around JustEdit",
+      "summary": "The home page, the search for any tool, the menu on the right with every app listed by category, and the Tools page.",
+      "time": "3 min",
+      "featured": true,
+      "keywords": ["home page", "search", "menu", "find a tool", "apps list", "tools page", "Ctrl+K", "navigation"],
+      "launch": { "href": "tools/", "label": "Open the Tools page" },
+      "video": {
+        "name": "find-your-way",
+        "alt": "Screen recording: the Search tools button is clicked and the words shrink pdf are typed, showing PDF compression results. The menu on the right is opened, a category in the Apps list is expanded, a search for cut out is typed, and the menu is closed. The Tools page then opens.",
+        "caption": "Search, the menu with its Apps list, and the Tools page."
+      },
+      "steps": [
+        {
+          "title": "Start on the home page",
+          "text": "The home page has two big buttons, **Edit a photo or design** and **Edit a PDF**. The bar at the top has **Photo**, **PDF**, **Convert**, **Tools** and **Recipes**, then **Search tools**, an appearance button, the menu button and **Open studio**. The two controls ringed in the picture are the search and the menu.",
+          "shot": { "name": "find-home", "alt": "The JustEdit home page. In the top bar the Search tools box and the menu button are ringed.", "caption": "The Search tools box and the menu button are the two quickest ways to anything." }
+        },
+        {
+          "title": "Search for a tool",
+          "text": "Click **Search tools**, or press `/` or `Ctrl+K` on any page. With nothing typed you see the studios and a row of topic pictures under Browse by need.",
+          "shot": { "name": "find-search-empty", "alt": "The search box open with nothing typed. Studios are shown at the top, with topic pictures such as Photo and design, PDF and documents and Teachers below.", "caption": "The search before you type." }
+        },
+        {
+          "title": "Type what you want to do",
+          "text": "Type a few words, such as `shrink pdf`. The best match is at the top and more matches are below. Press `Enter` to open the top one, or click any result. Press `Esc` once to clear the words and again to close the search.",
+          "shot": { "name": "find-search-results", "alt": "The search box with the words shrink pdf typed. The top result is Compress to a target size and a row of PDF compression tools follows.", "caption": "Results appear as you type." }
+        },
+        {
+          "title": "Open the menu",
+          "text": "Click the menu button at the top right. The menu has the studios, a box to find an app, and the list of Apps. At the bottom are **Install app**, **Storage on this device**, **Appearance**, **Help and guides** and **Privacy and about**.",
+          "shot": { "name": "find-menu", "alt": "The menu open on the right with Home, Design Studio, PDF Studio, Convert to PDF, Convert PDF to anything and Recipes. The Find an app box is ringed.", "caption": "The menu. Type in Find an app to jump straight to a tool." }
+        },
+        {
+          "title": "Open the Tools page",
+          "text": "Choose **Tools** in the top bar. It has a search box, a place to drop any file to see what you can do with it, and every single-job tool in groups.",
+          "shot": { "name": "find-tools-top", "alt": "The Tools page with a search box that says Search all tools, like merge, and a Drop any file area below it.", "caption": "The Tools page." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The Apps list in the menu",
+          "text": "Under **Apps** in the menu, every tool and mini app is listed in categories, each with a count. Click a category to open it and see its apps, and click an app to open it. Type in **Find an app** and the list turns into matching apps.",
+          "shot": { "name": "find-menu-apps", "alt": "The menu with the Quick makers category open, listing apps such as Birthday invitation maker, Bulk certificates from a class list, Business card maker and Certificate maker.", "caption": "One category opened. The counts can change as apps are added." }
+        },
+        {
+          "title": "The tool search",
+          "text": [
+            "The search looks through tools, studios and topics. Use `/` or `Ctrl+K` from any page, or click **Search tools**.",
+            "Inside the Design Studio, `Ctrl+K` with something selected adds a link to it. With nothing selected it opens the search."
+          ]
+        },
+        {
+          "title": "Browse by need",
+          "text": "If you do not know the tool's name, pick the kind of job instead. The topics are Photo and design, PDF and documents, Expert mode, Photographers, Social and creators, Online sellers, Small business, Office work, Teachers, Privacy tools, For AI agents and Every tool. Each opens a page that gathers the right tools for that kind of work."
+        },
+        {
+          "title": "The Tools page",
+          "text": "Every tool on the Tools page does one job on its own page. Scroll down to see them in groups, or search at the top.",
+          "shot": { "name": "find-tools-list", "alt": "The Tools page scrolled down to the drop area with Remove background, Shrink photo size, Combine PDFs and Convert to PDF buttons, and the Most used tools below.", "caption": "Scroll down for the groups of tools." }
+        }
+      ],
+      "tips": [
+        "Not sure where something is? Press `/` and type what you want to do.",
+        "The menu also holds Install app, Storage on this device and Appearance, so you never need to hunt for them.",
+        "Everything on the site runs in your browser. Opening a tool does not upload your files."
+      ],
+      "shortcuts": [["/", "Open the search"], ["Ctrl+K", "Open the search"], ["Esc", "Clear the words, then close the search"]],
+      "faq": [
+        { "q": "Why did the search not close the first time I pressed Esc?", "a": "The first Esc clears the words you typed. Press it again to close the search." },
+        { "q": "Do I need an account?", "a": "No. There is no sign-in anywhere." }
+      ],
+      "related": ["install-justedit", "themes-and-appearance", "storage-manager"]
+    },
+    {
+      "slug": "install-justedit",
+      "title": "Install JustEdit as an app",
+      "summary": "Put JustEdit on your home screen or desktop and pick which parts to keep: everything, the Design Studio only, or the PDF Studio only.",
+      "time": "2 min",
+      "keywords": ["install", "add to home screen", "app", "Design Studio", "PDF Studio", "pwa", "desktop app", "dock"],
+      "launch": { "href": "install/", "label": "Open the install page" },
+      "steps": [
+        {
+          "title": "Open the install page",
+          "text": "Go to the Install and offline use page and choose **Install the app**. You can also reach the same choice from the menu.",
+          "shot": { "name": "install-page", "alt": "The Install and offline use page with the Install the app button ringed.", "caption": "The Install the app button on the install page." }
+        },
+        {
+          "title": "Or use the menu",
+          "text": "On any page, open the menu and choose **Install app** near the bottom. It says Works offline beside it. Once JustEdit is installed in this browser, this entry is hidden.",
+          "shot": { "name": "install-menu", "alt": "The menu open with the Install app and Storage on this device rows ringed at the bottom.", "caption": "Install app is in the menu on every page." }
+        },
+        {
+          "title": "Pick what to install",
+          "text": "The sheet offers three choices, each with its size on your device and the name it gets on your home screen. Choose one, then choose **Install**. You can add the others later.",
+          "shot": { "name": "install-choose", "alt": "The Install JustEdit sheet with three choices: Everything, Design Studio only and PDF Studio only, each with a size and a home screen name.", "caption": "Three choices. Everything is recommended." }
+        },
+        {
+          "title": "Confirm in your browser",
+          "text": "Your browser then asks you to confirm, in its own words and its own window. Accept it and JustEdit opens like any other app, from your home screen, dock or Start menu. If the browser does not show its prompt, the sheet shows the steps for your browser instead."
+        }
+      ],
+      "sections": [
+        {
+          "title": "The three apps and their names",
+          "text": "The names are what appears under the icon on your device.",
+          "bullets": [
+            "**JustEdit**: the whole suite, with the Design Studio, the PDF Studio and every tool. Recommended.",
+            "**Design Studio**: the Design Studio only. Photos, layouts, collages and text. It opens straight into the Design Studio.",
+            "**PDF Studio**: the PDF Studio only. Sign, fill, organise and protect PDFs. It opens straight into the PDF Studio."
+          ],
+          "shot": { "name": "install-choose-design", "alt": "The install sheet with Design Studio only selected, which shows as Design Studio.", "caption": "Design Studio only is selected. It shows as Design Studio." }
+        },
+        {
+          "title": "What each choice keeps offline",
+          "text": "What your device keeps for offline use follows the app you chose. A studio-only app keeps only that studio. You can see and change it later in the offline downloads sheet, see [Work offline](help:work-offline)."
+        },
+        {
+          "title": "Steps in words for each browser",
+          "text": "The browser's own install button cannot be shown here, so these are the steps in words, as the install sheet gives them.",
+          "bullets": [
+            "**Chrome or Edge on a computer:** click the install icon at the right end of the address bar. No icon? Open the browser menu and choose Install JustEdit (Chrome: Cast, save and share, then Install page as app. Edge: Apps, then Install this site as an app).",
+            "**Chrome or Samsung Internet on Android:** open the browser menu, then choose Install app or Add to Home screen.",
+            "**Safari on iPhone or iPad:** tap Share, then Add to Home Screen, then Add. This needs iOS 16.4 or later.",
+            "**Safari on a Mac:** in the menu bar choose File, then Add to Dock. This needs macOS Sonoma (Safari 17) or later.",
+            "**Firefox on a computer:** it cannot install web apps. JustEdit still works offline in the tab after your first visit.",
+            "**Inside another app's viewer (such as a social app):** choose Open in browser first, then install from there."
+          ]
+        },
+        {
+          "title": "Remove it again",
+          "text": "Remove JustEdit the way you remove any app on your device, or from your browser's apps page. Your saved designs live in the browser, so use **Back up everything** in [the storage manager](help:storage-manager) first if you want to keep them."
+        }
+      ],
+      "tips": [
+        "Installing is optional. JustEdit works in a normal browser tab too.",
+        "Installing does not create an account or send anything about you.",
+        "Never clear your browser's site data to fix a problem. That would delete your saved designs."
+      ],
+      "faq": [
+        { "q": "Which one should I pick?", "a": "Pick Everything unless you only ever do one kind of work or are short of space. You can add the others later." },
+        { "q": "Does it cost anything?", "a": "No. It is free and needs no account." },
+        { "q": "Do updates interrupt my work?", "a": "No. New versions install quietly and take over without interrupting work in progress." }
+      ],
+      "related": ["work-offline", "storage-manager", "kit-for-it-teams"]
+    },
+    {
+      "slug": "work-offline",
+      "title": "Work with no internet connection",
+      "summary": "What keeps working when you are offline, what needs a connection, what the offline page means, and how to keep more on your device.",
+      "time": "3 min",
+      "keywords": ["offline", "no internet", "airplane mode", "downloads for offline use", "kept offline", "offline page"],
+      "launch": { "href": "storage-manager/?downloads=1", "label": "Open Downloads for offline use" },
+      "steps": [
+        {
+          "title": "Open JustEdit once while you are online",
+          "text": "Visit the pages you want to use. JustEdit keeps a copy of its files on your device so it can open without a connection. Installing it ([Install JustEdit](help:install-justedit)) is the surest way."
+        },
+        {
+          "title": "Look at what is kept",
+          "text": "Open the menu and choose **Storage on this device**, or go to the storage manager page. The offline downloads sheet shows what is kept and what is not.",
+          "shot": { "name": "offline-menu", "alt": "The menu open with the Install app and Storage on this device rows ringed.", "caption": "Install app and Storage on this device are in the menu." }
+        },
+        {
+          "title": "Check the Kept offline list",
+          "text": "In **Downloads for offline use**, the **Kept offline** list shows the shared app files (always kept), the **Design Studio**, the **PDF Studio** and **Tools and pages**, each with its size. Choose **Download** beside a part to keep it now.",
+          "shot": { "name": "storage-downloads", "alt": "The Downloads for offline use sheet with Automatically, as I use them selected, a Kept offline list with Download buttons, and a Download now list starting with Basic editor.", "caption": "The Downloads for offline use sheet." }
+        },
+        {
+          "title": "Go offline and carry on",
+          "text": "Turn on airplane mode, or switch off Wi-Fi, and keep working. Opening a file, editing it and downloading the result all still work."
+        }
+      ],
+      "sections": [
+        {
+          "title": "What still works with no connection",
+          "text": "Editing photos, designs and PDFs, the small tools, and saving or downloading your results all run on your device. The [privacy proof page](help:privacy-proof) lets you check this yourself."
+        },
+        {
+          "title": "What needs a connection",
+          "text": "Only a few things, and they say so when they need one.",
+          "bullets": [
+            "Searching stock photos, which goes to the provider you connected.",
+            "The first download of an AI model, such as AI upscale or the larger background remover. Once downloaded it is kept on the device.",
+            "Opening a page you have never opened on this device."
+          ]
+        },
+        {
+          "title": "The offline page",
+          "text": "If you open a page that was never opened on this device while offline, you see **This page is not on this device yet**. Choose **Try again** when you are back online. Open the pages you want while you are still connected so they are kept.",
+          "shot": { "name": "offline-page", "alt": "The offline page with the heading This page is not on this device yet and a Try again button ringed.", "caption": "The offline page. Try again checks the connection once more." },
+          "note": "On a device that has the offline copy, this page also lists the pages that are saved there, so you can open one of those instead."
+        },
+        {
+          "title": "Automatic or ask first",
+          "text": "At the top of the downloads sheet, choose **Automatically, as I use them** and features download quietly when you use them or are likely to next. Choose **Always ask first** and you get one short question the first time each feature needs a download."
+        },
+        {
+          "title": "Download now",
+          "text": "Under **Download now** you can fetch the **Basic editor**, the basic editor with models, the Expert editor or everything, in one go, so it is all there before you travel. The sizes are shown beside each one. Choose **Download**, and **Remove** (then tap again to confirm) when you want the space back."
+        }
+      ],
+      "tips": [
+        "Do the downloads on Wi-Fi before a trip.",
+        "Your saved designs are kept on the device either way, online or offline.",
+        "If space runs low, see [the storage manager](help:storage-manager)."
+      ],
+      "faq": [
+        { "q": "Does it work on a plane?", "a": "Yes, once the files are on your device. Open the tools you will need before you go." },
+        { "q": "Will my designs sync to another device?", "a": "No. They are saved on this device only. Use Back up everything in the storage manager to move them." }
+      ],
+      "related": ["install-justedit", "storage-manager", "privacy-proof"]
+    },
+    {
+      "slug": "storage-manager",
+      "title": "See and free up what JustEdit stores",
+      "summary": "A list of everything JustEdit keeps on your device, with sizes and clear buttons. Free up space safely, set limits, back up your designs or erase everything.",
+      "time": "4 min",
+      "keywords": ["storage", "free up space", "clear cache", "backup", "erase", "delete data", "disk space", "protect my work"],
+      "launch": { "href": "storage-manager/?storage=1", "label": "Open Storage on this device" },
+      "steps": [
+        {
+          "title": "Open Storage on this device",
+          "text": "Open the menu and choose **Storage on this device**, or go to the storage manager page and choose **See what is stored**."
+        },
+        {
+          "title": "Read the total",
+          "text": "At the top you see how much JustEdit is using, out of what your browser lets it use, with a coloured bar. The colours match the rows below, such as Fonts, Icon and graphic packs, Your designs and Version history.",
+          "shot": { "name": "storage-open", "alt": "The Storage on this device sheet showing 3.2 MB used and a coloured bar, with the Free up space button ringed and a What is stored list below.", "caption": "The total, the bar and the Free up space button." }
+        },
+        {
+          "title": "Free up space safely",
+          "text": "Choose **Free up space** for a safe cleanup. It says your designs are never touched. If there is nothing to clean up, it tells you so."
+        },
+        {
+          "title": "Look at each part",
+          "text": "Under **What is stored**, each row shows what it holds and how big it is. The rows are App files, Fonts, Icon and graphic packs, Collage and stock photos cache, AI models, Your designs, Version history, Unused images, and Settings and keys. Open a row to see what is inside and its own clear buttons."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Your designs",
+          "text": "This row lists the designs saved in the Design Studio, with the photos inside them. Deleting a design cannot be undone, so back it up first.",
+          "note": "Nothing in Free up space deletes a design. Deleting one is a separate step you take on purpose."
+        },
+        {
+          "title": "Limits",
+          "text": "Under **Limits**, JustEdit keeps to these on its own. You can change them.",
+          "bullets": [
+            "**Space for downloads**: how much room fonts, icon packs and collage photos may take. The least used go first.",
+            "**Versions kept per design**: how many automatic snapshots to keep. Named versions are always kept.",
+            "**Remove icon packs unused for**: icon packs you have not used for a while are removed and download again if you pick them.",
+            "**Keep to these limits automatically**: checks a few times a day, quietly.",
+            "**Free editor memory in the background**: when you switch away, big images are let go and redrawn when you return."
+          ],
+          "shot": { "name": "storage-limits", "alt": "The Limits part of the storage sheet with Space for downloads, Versions kept per design and Remove icon packs unused for choices, and two switches.", "caption": "The limits and their switches." }
+        },
+        {
+          "title": "Keep my work safe",
+          "text": "Browsers can clear a site's data when the device runs low on space. **Protect my work** asks your browser to keep JustEdit's data, including your designs. **Back up everything** saves one .zip with every design and saved recipe. **Erase everything on this device** removes all of it from this browser and cannot be undone.",
+          "shot": { "name": "storage-safe", "alt": "The Keep my work safe part with Not protected yet, a Protect my work button, and Back up everything and Erase everything on this device buttons. The first two are ringed.", "caption": "Protect my work and Back up everything are ringed." },
+          "tip": "Back up before you erase anything."
+        },
+        {
+          "title": "This device",
+          "text": "At the bottom, **This device** shows the device memory, how much this page is using, and whether JustEdit is installed. **What works on this device** opens the [device check](help:device-check)."
+        },
+        {
+          "title": "Downloads for offline use",
+          "text": "The storage manager page also holds the setting for how features download, and the lists of what is kept offline. That is covered in [Work offline](help:work-offline)."
+        }
+      ],
+      "tips": [
+        "If something looks wrong, try Free up space first. It is the safe choice.",
+        "Settings and keys lists things like your theme and any stock photo keys you added, one by one.",
+        "Everything shown here lives in this browser only."
+      ],
+      "faq": [
+        { "q": "Will clearing storage delete my designs?", "a": "Free up space never touches them. Erase everything does remove them, which is why it is a separate, clearly marked button." },
+        { "q": "Why would the browser delete my work?", "a": "A browser can clear a site's data when the device is short of space. Protect my work asks it not to." }
+      ],
+      "related": ["work-offline", "install-justedit", "device-check"]
+    },
+    {
+      "slug": "themes-and-appearance",
+      "title": "Change the theme, and choose Light, Dark or Auto",
+      "summary": "Pick one of eight themes and choose Light, Dark or Auto. The whole site follows, including Design Studio and PDF Studio.",
+      "time": "2 min",
+      "keywords": ["theme", "dark mode", "light mode", "appearance", "aqua", "paper", "graphite", "contrast", "auto"],
+      "launch": { "href": "themes/", "label": "Open the themes page" },
+      "video": {
+        "name": "themes-and-appearance",
+        "alt": "Screen recording: the appearance button is clicked and the Appearance dialog opens. Dark is chosen, then the Graphite, Paper and Lapis themes, then Light and Aqua again, and the whole page changes each time.",
+        "caption": "Open Appearance, choose Dark, try a few themes, then go back to Light and Aqua."
+      },
+      "steps": [
+        {
+          "title": "Open Appearance",
+          "text": "Click the appearance button in the top bar, next to the menu button. You can also open the menu and choose **Appearance**.",
+          "shot": { "name": "theme-button", "alt": "The home page with the appearance button in the top bar ringed.", "caption": "The appearance button is beside the menu button." }
+        },
+        {
+          "title": "Choose Light, Dark or Auto",
+          "text": "At the top of the dialog, choose **Light**, **Dark** or **Auto**. The page changes at once.",
+          "shot": { "name": "theme-dialog", "alt": "The Appearance dialog with the Light, Dark and Auto switch and the eight theme cards ringed.", "caption": "Light, Dark and Auto, and the eight themes." }
+        },
+        {
+          "title": "Pick a theme",
+          "text": "Choose a theme card. Each card has a small picture of how the editor will look and a line about it. The choice is remembered on this device only."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Light, Dark and Auto",
+          "text": [
+            "Every page is **Light** unless you choose **Dark** or **Auto**. This holds on every page, error pages included, whatever your system says.",
+            "**Auto** follows your device. It is dark when your device is set to dark and light when it is set to light, and it changes with your device."
+          ],
+          "shot": { "name": "theme-dark", "alt": "The home page in Dark with the Appearance dialog open and the Dark button ringed.", "caption": "Dark." }
+        },
+        {
+          "title": "Auto",
+          "text": "Auto is a choice you make, not a starting point. Once you choose it, it applies on every page.",
+          "shot": { "name": "theme-auto", "alt": "The Appearance dialog with Auto selected and its button ringed. The page looks light because this computer is set to light.", "caption": "Auto follows your device. Here the device is set to light." }
+        },
+        {
+          "title": "The eight themes",
+          "text": "A theme changes how things look and feel. It does not change what the tools do, and it never changes your downloads.",
+          "bullets": [
+            "**Aqua**: like a Mac, with glass sidebars, system type and blue accents. This is the default.",
+            "**Clear**: Scandinavian white, airy, round and quiet, with a sage accent.",
+            "**Lapis**: deep lapis and brass with serif headings, like a fine edition.",
+            "**Graphite**: brutalist mono, square and dense, with hard shadows and mono labels.",
+            "**Paper**: warm and tactile, with cream stock, grain and serif headings.",
+            "**Contrast**: accessibility first, bold and big, with the strongest contrast.",
+            "**Lumen**: spatial glass that floats on a soft field, with one glowing indigo.",
+            "**Folio**: editorial, with serif headlines, numbered sections and fine rules."
+          ],
+          "shot": { "name": "theme-paper", "alt": "The home page in the Paper theme with a cream background and serif headings, and the Appearance dialog open.", "caption": "Paper." }
+        },
+        {
+          "title": "Graphite",
+          "text": "Graphite is square, dense and high contrast. It suits people who spend long hours in the tools.",
+          "shot": { "name": "theme-graphite", "alt": "The home page in the Graphite theme with square corners, hard shadows and mono type, and the Appearance dialog open.", "caption": "Graphite." }
+        },
+        {
+          "title": "Inside the studios",
+          "text": "The Design Studio and PDF Studio have the same Appearance choices in their settings, and use the same theme as the rest of the site."
+        }
+      ],
+      "tips": [
+        "If text is hard to read, try **Contrast**. It has bold type and the strongest contrast. When your device asks for more contrast, the dialog suggests it.",
+        "Your downloads and exports do not change with the theme. A design looks the same whichever theme you use."
+      ],
+      "faq": [
+        { "q": "Does my choice follow me to another device?", "a": "No. It is stored in this browser only, and is not tied to an account, because there is none." },
+        { "q": "Does the theme change my designs or exports?", "a": "No. Designs and PDFs are drawn from the document, not from the theme." }
+      ],
+      "related": ["find-your-way", "storage-manager"]
+    },
+    {
+      "slug": "privacy-proof",
+      "title": "Check for yourself that nothing is uploaded",
+      "summary": "Edit a sample photo on the Privacy proof page while a live counter shows every request the page makes. Then switch your connection off and carry on.",
+      "time": "3 min",
+      "keywords": ["privacy", "uploads", "private", "prove", "network requests", "counter", "no upload", "airplane mode"],
+      "launch": { "href": "privacy-proof/", "label": "Open Privacy proof" },
+      "steps": [
+        {
+          "title": "Open the Privacy proof page",
+          "text": "The page says it edits a photo in your browser while it counts every request since it opened, split into the app's own files and other sites.",
+          "shot": { "name": "proof-top", "alt": "The Privacy proof page with the heading Edit a photo and watch nothing leave and the buttons Check it yourself and Kit for IT teams.", "caption": "The Privacy proof page." }
+        },
+        {
+          "title": "Find the live counter",
+          "text": "Scroll to **Try it here**. On the right, **Counting live** shows three numbers: requests to other sites, app files from this site, and your files sent anywhere.",
+          "shot": { "name": "proof-counter", "alt": "The Counting live panel ringed. It shows 0 requests to other sites, some app files from this site and 0 of your files sent anywhere.", "caption": "The live counter. Other sites stay at 0." }
+        },
+        {
+          "title": "Edit the photo",
+          "text": "Move the **Brightness**, **Warmth** and **Contrast** sliders and type a **Caption**. You can also choose **Use my own photo**. The counter of other sites does not move.",
+          "shot": { "name": "proof-edit", "alt": "The sample photo with the caption Maple Street Bakery and the Brightness slider moved. The Brightness slider and the Caption box are ringed.", "caption": "Change the sliders and the caption. The counter stays put." }
+        },
+        {
+          "title": "Check the counter works",
+          "text": "Choose **Check the counter: fetch a file from this site**. The app-files number goes up by one and the new request appears in the list, so you can see the counter really does count. Open **Every request** to read the full list.",
+          "shot": { "name": "proof-check", "alt": "The Check the counter button and the open Every request list are ringed. The list shows file names such as robots.txt and the words this site beside each.", "caption": "Every request is listed, with where it went." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Download the edited copy",
+          "text": "Choose **Download the edited copy** to save the result. It is made by your browser on your device, and the counter shows nothing leaving."
+        },
+        {
+          "title": "Turn the connection off",
+          "text": "Turn on airplane mode, or switch off Wi-Fi, then keep editing. The panel says **You are offline now, and the app is still working.** and the count of other sites stays where it was. Only stock search and first-time model downloads stop, and they say they need a connection.",
+          "shot": { "name": "proof-offline", "alt": "The Privacy proof page after the connection was switched off. A green box ringed says You are offline now, and the app is still working.", "caption": "The page notices that you are offline and keeps working." }
+        },
+        {
+          "title": "What could ever reach another site",
+          "text": "Only two things you start can reach another site, and neither sends your files. They are stock photo search, where the search words go to the library you connected, and AI model downloads, when a tool needs a model that is not on your device yet."
+        },
+        {
+          "title": "Brief for IT",
+          "text": "**Brief for IT (PDF)** makes a one-page PDF for whoever approves software at your work. **Kit for IT teams** has the full kit, see [Kit for IT teams](help:kit-for-it-teams)."
+        }
+      ],
+      "tips": [
+        "The counter reads your browser's own records of requests. It sends nothing and blocks nothing.",
+        "Files from this site are the app's own pages, scripts and pictures. Seeing a few dozen is normal."
+      ],
+      "faq": [
+        { "q": "How does the counter know?", "a": "It reads the browser's own timing records of every request the page made since it opened, and sorts them into this site and other sites." },
+        { "q": "Why are there requests at all?", "a": "The page itself has to load its own files from this site. They are listed so you can see them." }
+      ],
+      "related": ["work-offline", "kit-for-it-teams", "install-justedit"]
+    },
+    {
+      "slug": "device-check",
+      "title": "Check what works on your device and browser",
+      "summary": "The Device check page looks at your browser and device and says what runs well, what has limits and what is not available. Nothing is sent anywhere.",
+      "time": "2 min",
+      "keywords": ["device check", "browser support", "compatibility", "what works", "memory", "not available"],
+      "launch": { "href": "device-check/", "label": "Open Device check" },
+      "steps": [
+        {
+          "title": "Open the Device check page",
+          "text": "Go to the page, or choose **What works on this device** at the bottom of Storage on this device. It checks right there in your browser.",
+          "shot": { "name": "device-top", "alt": "The Device check page with the heading What works on this device and notes that it is checked on this device and nothing is sent.", "caption": "The Device check page. It runs in your browser." }
+        },
+        {
+          "title": "Read the summary",
+          "text": "Under **This device and browser** you see your browser, memory, processor, storage, whether JustEdit is installed, the screen type and the largest image it can handle. Below it are three counts: how many run well, how many have limits and how many are not available.",
+          "shot": { "name": "device-summary", "alt": "The This device and browser table, three counts reading 44 run well, 2 with limits and 2 not available, and the start of the Design Studio list.", "caption": "Your device, then the counts." }
+        },
+        {
+          "title": "Go through the lists",
+          "text": "Each feature is listed under Design Studio, PDF Studio, Sharing, Offline and install, On-device AI and Tools, with a label: **Runs well here**, **Works, with limits** or **Not available in this browser**. Where something is missing, a line says why and what would fix it.",
+          "shot": { "name": "device-limits", "alt": "The Sharing and Offline and install lists. Share to other apps is marked Not available in this browser, and Recipe share links is marked Works, with limits, each with a short reason.", "caption": "A red mark means not available, an amber mark means limits." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Memory notes",
+          "text": "Some features show how much memory they use, such as about 300 MB for the Design Studio. A device with less memory may handle fewer big jobs at once."
+        },
+        {
+          "title": "Features that need the app installed",
+          "text": "A few things, such as receiving photos from other apps and opening files from the file manager, only work once JustEdit is installed. See [Install JustEdit](help:install-justedit)."
+        },
+        {
+          "title": "When something is not available",
+          "text": "The message under it says what to do, such as updating your browser. Try the same page in another up to date browser if it suggests that."
+        }
+      ],
+      "tips": [
+        "Run it on the device you plan to use. A phone and a laptop give different answers.",
+        "Nothing about your device is sent anywhere. The check happens in your browser."
+      ],
+      "faq": [
+        { "q": "Why does it say Not available in this browser?", "a": "Some features need something your browser does not offer, such as sharing to other apps. The page says what would unlock it." },
+        { "q": "Is anything sent anywhere?", "a": "No. The page says plainly that nothing is sent." }
+      ],
+      "related": ["install-justedit", "storage-manager", "work-offline"]
+    },
+    {
+      "slug": "kit-for-it-teams",
+      "title": "Approve JustEdit for your organisation (kit for IT teams)",
+      "summary": "A download for whoever approves software: the domains it contacts, its security headers, how to install it for everyone with Chrome or Edge policy, and how to host it yourself.",
+      "time": "5 min",
+      "keywords": ["IT", "administrator", "firewall", "domains", "allowlist", "policy", "force install", "self-host", "intranet", "security headers"],
+      "launch": { "href": "it-teams/", "label": "Open the IT kit page" },
+      "steps": [
+        {
+          "title": "Open the Kit for IT teams page",
+          "text": "The page covers what an IT team asks before it allows a web app: which domains it contacts, the security headers, what it stores on the device, how to install it for everyone and how to host it.",
+          "shot": { "name": "it-page", "alt": "The Kit for IT teams page with the heading Approve it once, for everyone and the buttons Download the IT kit and See the live proof.", "caption": "The Kit for IT teams page." }
+        },
+        {
+          "title": "Download the kit or the brief",
+          "text": "Under **Download**, choose **Download the IT kit (zip)** for plain text and Markdown files: the domain list, the headers, a Chrome and Edge force-install guide with sample policies, and a self-host guide with server examples. Choose **Brief for IT (PDF, made in your browser)** for a one-page brief.",
+          "shot": { "name": "it-download", "alt": "The Download part of the page with the Download the IT kit (zip) and Brief for IT (PDF, made in your browser) buttons ringed.", "caption": "The kit is a zip. The brief is one page, made in your browser." }
+        },
+        {
+          "title": "Check the domains",
+          "text": "**Domains it can contact, and when** is a table with three columns: the domain, when it is used, and what happens if you block it. The app's own host is required. Stock photo search and AI model downloads are the other entries, and the table marks them safe to block.",
+          "shot": { "name": "it-domains", "alt": "The Domains it can contact, and when table showing justedit.io as required and the Pixabay and Pexels stock photo search entries as safe to block.", "caption": "Which domains, when, and what happens if blocked." }
+        },
+        {
+          "title": "Install it for everyone",
+          "text": "**Install it for everyone (Chrome and Edge)** gives the policy to use and where to set it for Chrome and for Edge. The page says to check the result at `chrome://policy` or `edge://policy`.",
+          "shot": { "name": "it-install-policy", "alt": "The Install it for everyone section with a sample policy in a grey box, then steps for Chrome and Edge, and the start of Host it on your intranet.", "caption": "The sample policy and where to set it." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What it is and where it runs",
+          "text": "JustEdit is a static web app. It has no account, no server-side processing and no upload address. The browser opens, edits and saves every file on the device. The page lists no analytics, advertising, tracking pixels, fonts from other sites, error reporting or telemetry."
+        },
+        {
+          "title": "Host it on your intranet",
+          "text": "The same static files can be served from your own web server over HTTPS. The page lists the steps: copy the files, serve folders from `index.html`, set the file types it names, and send the service worker and pages with no-cache headers. A security headers table and a table of what it stores on the device follow."
+        },
+        {
+          "title": "See the live proof",
+          "text": "**See the live proof** opens [Privacy proof](help:privacy-proof), where a counter shows every request as you edit a photo."
+        }
+      ],
+      "tips": [
+        "Send the brief first. It is one page and is written for someone deciding whether to allow the app.",
+        "A web app is force installed with the WebAppInstallForceList policy. The page notes that ExtensionInstallForcelist is for extensions and does not install web apps."
+      ],
+      "faq": [
+        { "q": "Do files leave the device?", "a": "No. The page states that there is no upload address and files a person opens are never sent anywhere by the app." },
+        { "q": "What breaks if we block the stock photo and model domains?", "a": "Stock photo search from that provider stops, or an AI model that is not already on the device cannot download. The table marks them safe to block and everything else still works." }
+      ],
+      "related": ["privacy-proof", "install-justedit", "work-offline"]
+    }
+  ]
+}

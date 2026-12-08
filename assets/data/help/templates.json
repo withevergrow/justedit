@@ -1,0 +1,81 @@
+{
+  "tpl-search": {
+    "title": "Search templates",
+    "short": "Find a template by what it is for, its style or its size.",
+    "long": "Type a word such as “sale”, “wedding”, “menu”, “luxury” or “story”. Every word you type must match, so “dark perfume” finds dark designs made for fragrance. Search works together with the size and category chips.",
+    "where": ["Looking for one occasion quickly", "Narrowing a long list to one style"]
+  },
+  "tpl-size": {
+    "title": "Template sizes",
+    "short": "Show only the templates made for one size.",
+    "long": "Each template is drawn at the exact size the network or printer expects, such as 1080 × 1350 for an Instagram portrait post or A4 at 300 dpi. Pick a size to see all of its templates and a blank page at that size.",
+    "where": ["You already know where the design will be posted or printed", "Starting a series in one format"]
+  },
+  "tpl-cat": {
+    "title": "Template categories",
+    "short": "Filter by occasion or industry: sale, launch, event, real estate, food and more.",
+    "long": "Categories describe what a template is for. Signature shows the most considered luxury pieces. A template can belong to several categories, so a perfume launch appears under Beauty, Luxury and Launch.",
+    "where": ["Browsing ideas for one kind of business", "Finding something for an occasion"]
+  },
+  "tpl-card": {
+    "title": "Use a template",
+    "short": "Open the template at its own size with every photo, text and shape editable.",
+    "long": "With nothing open, the template becomes a new design. On a blank page it fills that page. When your page already has content you choose: add it as a new page, replace this page, or open it as a separate design. Adding or replacing is one step, so Undo takes it back. Photos come from the built-in library and can be replaced by tapping them.",
+    "where": ["Starting a post, flyer or slide from a finished layout", "Adding a matching page to a set"]
+  },
+  "tpl-blank": {
+    "title": "Blank page at this size",
+    "short": "Start an empty design at exactly this size.",
+    "long": "Creates a new, empty design with the pixel size shown, for example 1080 × 1920 for a story. Print sizes are 300 dpi, so A4 is 2480 × 3508 pixels.",
+    "where": ["You want your own layout at a standard size", "Matching a size a printer or platform asked for"]
+  },
+  "tpl-signature": {
+    "title": "Signature collection",
+    "short": "The most considered designs: luxury, editorial and couture compositions.",
+    "long": "A small set of one-off pieces in the manner of luxury houses, private banks and fashion magazines, with restrained type, fine rules and generous space. Brand names in them are invented; replace them with your own.",
+    "where": ["Premium launches and campaigns", "When the design must feel expensive"]
+  },
+  "tpl-new": {
+    "title": "New templates",
+    "short": "Templates added since you last looked. The list updates by itself when you are online.",
+    "long": "New designs are published from time to time. When you are online the gallery checks for them as it opens and adds them without a reload; the New chip lists what the latest update added for 30 days. Offline, the last list you had is shown.",
+    "where": ["Seeing what was just added", "After the gallery says new templates arrived"]
+  },
+  "tpl-full": {
+    "title": "Full-screen gallery",
+    "short": "See every template in a large grid, with the same search, size and categories.",
+    "long": "The gallery opens over the editor with room for many more templates at once. What you typed and the chips you chose come with you, and come back to the panel when you close it. Press / to search, Esc to clear the search, Esc again to close. More templates appear as you scroll.",
+    "where": ["Browsing a long list of ideas", "Comparing many templates side by side"]
+  },
+  "tpl-season": {
+    "title": "Seasonal templates",
+    "short": "Designs for the season that is on now, shown first while it lasts.",
+    "long": "From mid-November to early January the gallery opens with Christmas and holiday designs: cards, posts, stories, flyers, menus, gift tags and opening-hours notices. The shelf uses this device’s date and disappears when the season ends; the templates stay under their category.",
+    "where": ["Holiday cards and greetings", "Seasonal sales and opening hours"]
+  },
+  "tpl-invitations": {
+    "title": "Invitations",
+    "short": "Wedding stationery and party invitations, ready to personalise.",
+    "long": "Invitations for weddings (with save the dates, RSVP and details cards, a menu and a welcome sign) and for parties: birthdays and milestones, baby showers, engagements, graduations, New Year’s Eve, dinners, Diwali and Eid. Print sizes are 300 dpi; story and square versions are for sharing.",
+    "where": ["Sending or printing an invitation", "Matching a set of wedding stationery"]
+  },
+  "tpl-apply-page": {
+    "title": "Add as a new page",
+    "short": "Adds the template after the current page, at the template’s own size.",
+    "long": "Your current page is kept as it is. The new page can have a different size, which is useful for a set such as a post, a story and a banner for the same campaign. Undo removes the template’s content again.",
+    "where": ["Building a campaign set", "Keeping your current work untouched"]
+  },
+  "tpl-apply-replace": {
+    "title": "Replace this page",
+    "short": "Swaps the content and size of the current page for the template.",
+    "long": "Everything on the current page is replaced in one step, including its size and background. Press Undo to bring the page back exactly as it was.",
+    "where": ["Trying a different look for the same page", "Starting over on a page"]
+  },
+  "tpl-apply-new": {
+    "title": "Open as a new design",
+    "short": "Starts a separate design from the template; your open design stays in Your designs.",
+    "long": "The open design is saved first and stays in Your designs. The template opens as its own design with its own history and versions.",
+    "where": ["Keeping projects separate", "Making something for a different client"]
+  },
+  "tpl-campaign": {"title":"Campaign posters","short":"Ad and social posters in the style of big sportswear, beauty, drinks, tech and startup campaigns.","long":"Stacked and bent poster type, review cards, chat bubbles, social stickers and badges over photos made for JustEdit. Every word is live text, every photo is a slot you can replace, and brand names are invented: put your own in.","where":["Product launches and drops","Sales and festive offers","Startup launch days, funding news and hiring"]}
+}

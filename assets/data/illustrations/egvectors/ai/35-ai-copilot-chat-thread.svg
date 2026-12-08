@@ -1,0 +1,126 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s35-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M 32 0 L 0 0 0 32" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-opacity="0.45"/>
+  </pattern>
+  <pattern id="s35-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="12" cy="12" r="1.3" class="c-muted" fill="#94A3B8" fill-opacity="0.3"/>
+  </pattern>
+  <filter id="s35-blur-soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="16"/>
+  </filter>
+  <filter id="s35-blur-float" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="11"/>
+  </filter>
+  <filter id="s35-blur-glow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="40"/>
+  </filter>
+  <linearGradient id="s35-grad-pa" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5"/>
+    <stop offset="100%" class="c-stop-accent" stop-color="#06B6D4"/>
+  </linearGradient>
+  <linearGradient id="s35-grad-ps" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5"/>
+    <stop offset="100%" class="c-stop-success" stop-color="#10B981"/>
+  </linearGradient>
+  <linearGradient id="s35-grad-fade-p" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.24"/>
+    <stop offset="100%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="s35-grad-fade-a" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.26"/>
+    <stop offset="100%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0"/>
+  </linearGradient>
+
+</defs>
+<g id="s35-backdrop">
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s35-grid)"/>
+  <circle cx="190" cy="150" r="190" class="c-primary" fill="#4F46E5" fill-opacity="0.13" filter="url(#s35-blur-glow)"/>
+  <circle cx="620" cy="440" r="195" class="c-accent" fill="#06B6D4" fill-opacity="0.12" filter="url(#s35-blur-glow)"/>
+</g>
+<rect x="122" y="74" width="556" height="458" rx="18" transform="rotate(-1.8 400.0 303.0)" class="c-primary-soft c-border" fill="#EEF2FF" stroke="#E2E8F0" fill-opacity="0.7" stroke-width="1.2"/>
+<rect x="120" y="80" width="560" height="464" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s35-blur-soft)"/>
+<rect x="118" y="68" width="564" height="464" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<line x1="118" y1="120" x2="682" y2="120" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<circle cx="144" cy="94" r="4.5" class="c-danger" fill="#EF4444" fill-opacity="0.78"/>
+<circle cx="159" cy="94" r="4.5" class="c-warning" fill="#F59E0B" fill-opacity="0.78"/>
+<circle cx="174" cy="94" r="4.5" class="c-success" fill="#10B981" fill-opacity="0.78"/>
+<rect x="318" y="80" width="164" height="28" rx="14.0" class="c-primary-soft c-border" fill="#EEF2FF" stroke="#E2E8F0" stroke-width="1.3"/>
+<text x="400.0" y="98.025" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" class="c-primary" fill="#4F46E5">AI Copilot • 4o</text>
+<path d="M 336 87 Q 337.68 92.32 343 94 Q 337.68 95.68 336 101 Q 334.32 95.68 329 94 Q 334.32 92.32 336 87 Z" class="c-primary" fill="#4F46E5"/>
+<circle cx="654" cy="94" r="5" class="c-success" fill="#10B981"/>
+<rect x="312" y="142" width="304" height="54" rx="14" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.4"/>
+<rect x="334" y="158" width="224" height="9" rx="4.5" class="c-primary" fill="#4F46E5" fill-opacity="0.8"/>
+<rect x="334" y="175" width="148" height="8" rx="4.0" class="c-primary" fill="#4F46E5" fill-opacity="0.45"/>
+<rect x="628" y="148" width="34" height="34" rx="10" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.3"/>
+<path d="M 638 161 L 644 165 L 638 169 M 646 169 L 653 169" class="c-ink-stroke" stroke="#0F172A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="158" cy="236" r="18" fill="url(#s35-grad-pa)"/>
+<path d="M 158 227 Q 160.16 233.84 167 236 Q 160.16 238.16 158 245 Q 155.84 238.16 149 236 Q 155.84 233.84 158 227 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="190" y="222" width="168" height="10" rx="5.0" class="c-ink" fill="#0F172A" fill-opacity="0.85"/>
+<rect x="190" y="241" width="418" height="8" rx="4.0" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="190" y="257" width="336" height="8" rx="4.0" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+<rect x="190" y="278" width="446" height="82" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.3"/>
+<rect x="208" y="296" width="82" height="8" rx="4.0" class="c-primary" fill="#4F46E5" fill-opacity="0.85"/>
+<rect x="298" y="296" width="134" height="8" rx="4.0" class="c-accent" fill="#06B6D4" fill-opacity="0.8"/>
+<rect x="226" y="316" width="154" height="8" rx="4.0" class="c-success" fill="#10B981" fill-opacity="0.85"/>
+<rect x="388" y="316" width="96" height="8" rx="4.0" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+<rect x="208" y="336" width="96" height="8" rx="4.0" class="c-primary" fill="#4F46E5" fill-opacity="0.65"/>
+<rect x="570" y="290" width="52" height="22" rx="11.0" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+<text x="596.0" y="304.5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-ink" fill="#0F172A">Copy</text>
+<circle cx="158" cy="396" r="18" class="c-accent-soft c-accent-stroke" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+<path d="M 158 388 Q 159.92 394.08 166 396 Q 159.92 397.92 158 404 Q 156.08 397.92 150 396 Q 156.08 394.08 158 388 Z" class="c-accent" fill="#06B6D4"/>
+<rect x="190" y="386" width="326" height="9" rx="4.5" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+<rect x="190" y="404" width="198" height="9" rx="4.5" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+<rect x="396" y="401" width="3.5" height="14" rx="1.75" class="c-primary" fill="#4F46E5"/>
+<rect x="144" y="448" width="512" height="62" rx="15" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="160" y="465" width="68" height="28" rx="14.0" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.3"/>
+<text x="194.0" y="482.675" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" class="c-primary" fill="#4F46E5">@docs</text>
+<rect x="242" y="475" width="220" height="9" rx="4.5" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+<circle cx="624" cy="479" r="19" fill="url(#s35-grad-pa)"/>
+<path d="M 624 470 L 632 479 L 627 479 L 627 488 L 621 488 L 621 479 L 616 479 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="560" y="48" width="192" height="72" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.12" filter="url(#s35-blur-float)"/>
+<rect x="558" y="38" width="196" height="72" rx="16" class="c-surface-elevated c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+<path d="M 586 65 Q 588.16 71.84 595 74 Q 588.16 76.16 586 83 Q 583.84 76.16 577 74 Q 583.84 71.84 586 65 Z" class="c-primary" fill="#4F46E5"/>
+<text x="606" y="68" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="700" class="c-ink" fill="#0F172A">10x Faster</text>
+<rect x="606" y="76" width="88" height="20" rx="10.0" class="c-success-soft" fill="#ECFDF5"/>
+<text x="650.0" y="89.325" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="9.5" font-weight="700" class="c-success" fill="#10B981">99.4% Acc</text>
+<rect x="46" y="382" width="188" height="134" rx="15" class="c-shadow" fill="#0F172A" fill-opacity="0.12" filter="url(#s35-blur-float)"/>
+<rect x="44" y="372" width="192" height="134" rx="15" class="c-surface-elevated c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="62" y="396" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" class="c-muted" fill="#94A3B8">ACTIONS</text>
+<rect x="56" y="408" width="168" height="30" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+<text x="70" y="427" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="700" class="c-primary" fill="#4F46E5">/generate</text>
+<text x="70" y="459" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" class="c-ink" fill="#0F172A">/refactor</text>
+<text x="70" y="488" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11.5" font-weight="600" class="c-ink" fill="#0F172A">/tests</text>
+</svg>

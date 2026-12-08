@@ -1,0 +1,135 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s63-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.3"/>
+  </pattern>
+  <radialGradient id="s63-glow" cx="35%" cy="48%" r="48%">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.16"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" fill="url(#s63-dots)"/>
+<rect width="800" height="600" fill="url(#s63-glow)"/>
+
+<!-- Main Card Shadow & Container -->
+<rect x="78" y="74" width="656" height="464" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="70" y="64" width="656" height="464" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Header -->
+<rect x="70" y="64" width="656" height="52" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="70" y="100" width="656" height="16" class="c-surface-alt" fill="#F1F5F9"/>
+<line x1="70" y1="116" x2="726" y2="116" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<circle cx="96" cy="90" r="5" class="c-success" fill="#10B981"/>
+<text x="112" y="94" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" class="c-ink" fill="#0F172A">GROUNDEDNESS</text>
+<rect x="234" y="85" width="112" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+<rect x="598" y="78" width="106" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+<text x="651" y="94" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-success" fill="#10B981">LOW RISK</text>
+
+<!-- Left Gauge Panel (Center at 248, 306, Radius 118) -->
+<rect x="94" y="138" width="308" height="352" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="248" y="168" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" class="c-muted" fill="#94A3B8">CONFIDENCE INDEX</text>
+
+<!-- Gauge Background Arc (180 deg top semicircle r=108) -->
+<path d="M140 318 A108 108 0 0 1 356 318" class="c-border" stroke="#E2E8F0" stroke-width="20" stroke-linecap="round"/>
+<!-- Gauge Active Green Arc (~85% sweep) -->
+<path d="M140 318 A108 108 0 0 1 344 268" class="c-success-stroke" stroke="#10B981" stroke-width="20" stroke-linecap="round"/>
+<!-- Gauge Inner Subtle Ring -->
+<path d="M164 318 A84 84 0 0 1 332 318" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5" stroke-dasharray="4 5"/>
+
+<!-- Needle pointing to ~96.8% -->
+<line x1="248" y1="318" x2="328" y2="274" class="c-ink-stroke" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
+<circle cx="248" cy="318" r="10" class="c-surface c-ink-stroke" fill="#FFFFFF" stroke="#0F172A" stroke-width="3"/>
+
+<!-- Score Readout -->
+<text x="248" y="372" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="34" font-weight="700" class="c-ink" fill="#0F172A">96.8%</text>
+<rect x="180" y="392" width="136" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+<text x="248" y="408" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" class="c-success" fill="#10B981">FACTUALITY PASS</text>
+
+<!-- Bottom Legend Bars under Gauge -->
+<rect x="122" y="436" width="76" height="10" rx="5" class="c-danger" fill="#EF4444" fill-opacity="0.75"/>
+<rect x="206" y="436" width="76" height="10" rx="5" class="c-warning" fill="#F59E0B" fill-opacity="0.8"/>
+<rect x="290" y="436" width="84" height="10" rx="5" class="c-success" fill="#10B981"/>
+<text x="160" y="464" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" class="c-muted" fill="#94A3B8">&lt; 50%</text>
+<text x="244" y="464" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" class="c-muted" fill="#94A3B8">50–85%</text>
+<text x="332" y="464" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="600" class="c-success" fill="#10B981">&gt; 85%</text>
+
+<!-- Right Claim Verification Matrix -->
+<text x="422" y="156" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" class="c-muted" fill="#94A3B8">CLAIM MATRIX</text>
+
+<!-- Claim 1 -->
+<rect x="422" y="170" width="280" height="64" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<circle cx="442" cy="190" r="5" class="c-success" fill="#10B981"/>
+<rect x="456" y="185" width="150" height="10" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+<rect x="456" y="204" width="110" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+<rect x="626" y="182" width="60" height="20" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+<text x="656" y="196" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-success" fill="#10B981">0.99</text>
+
+<!-- Claim 2 -->
+<rect x="422" y="246" width="280" height="64" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<circle cx="442" cy="266" r="5" class="c-success" fill="#10B981"/>
+<rect x="456" y="261" width="136" height="10" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+<rect x="456" y="280" width="128" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+<rect x="626" y="258" width="60" height="20" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+<text x="656" y="272" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-success" fill="#10B981">0.97</text>
+
+<!-- Claim 3 -->
+<rect x="422" y="322" width="280" height="64" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<circle cx="442" cy="342" r="5" class="c-success" fill="#10B981"/>
+<rect x="456" y="337" width="144" height="10" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+<rect x="456" y="356" width="96" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+<rect x="626" y="334" width="60" height="20" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+<text x="656" y="348" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-success" fill="#10B981">0.95</text>
+
+<!-- Claim 4 (Flagged Review) -->
+<rect x="422" y="398" width="280" height="64" rx="12" class="c-warning-soft c-border-strong" fill="#FFFBEB" stroke="#CBD5E1" stroke-width="1.2"/>
+<circle cx="442" cy="418" r="5" class="c-warning" fill="#F59E0B"/>
+<rect x="456" y="413" width="124" height="10" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+<rect x="456" y="432" width="102" height="8" rx="4" class="c-warning" fill="#F59E0B" fill-opacity="0.4"/>
+<rect x="616" y="410" width="70" height="20" rx="10" class="c-surface" fill="#FFFFFF"/>
+<text x="651" y="424" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-warning" fill="#F59E0B">UNCITED</text>
+
+<!-- Floating Callout Bottom-Right: NLI Entailment -->
+<rect x="522" y="452" width="238" height="106" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="518" y="446" width="238" height="106" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="536" y="470" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-muted" fill="#94A3B8">NLI ENTAILMENT</text>
+<rect x="662" y="456" width="76" height="18" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+<text x="700" y="469" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-primary" fill="#4F46E5">3/4 CITED</text>
+<text x="536" y="504" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" class="c-ink" fill="#0F172A">0.97</text>
+<text x="594" y="503" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500" class="c-muted" fill="#94A3B8">HHEM-2.1 score</text>
+<rect x="536" y="520" width="202" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="536" y="520" width="190" height="8" rx="4" class="c-success" fill="#10B981"/>
+</svg>

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Background looks lab</title>
+<style>
+  body { font: 12px system-ui, sans-serif; margin: 12px; background: #e4e4e4; color: #111; }
+  main { display: grid; grid-template-columns: repeat(auto-fill, 236px); gap: 8px; }
+  figure { margin: 0; background: #fff; padding: 4px; border: 3px solid #3a3; }
+  figure.bad { border-color: #d22; }
+  figure canvas { display: block; width: 224px; height: auto; }
+  figcaption { padding: 2px; word-break: break-all; font-size: 10px; line-height: 1.3; }
+  h1 { font-size: 16px; margin: 0 0 8px; }
+</style>
+</head>
+<body>
+<h1 id="t">Background looks lab</h1>
+<main id="m"></main>
+<script src="../../assets/js/le-shapes-cool.js"></script>
+<script src="../../assets/js/le-shapes.js"></script>
+<script src="../../assets/js/le-bgfx.js"></script>
+<script src="../../assets/js/bgfx/le-bgfx-glass.js"></script>
+<script src="../../assets/js/bgfx/le-bgfx-photo.js"></script>
+<script src="../../assets/js/bgfx/le-bgfx-forms.js"></script>
+<script>
+/* Dev page for scripts/bgfx-audit.js and for looking by hand: ?look=reeded&n=24&raw=1&photo=garden-01 */
+(function () {
+  'use strict';
+  var B = window.LE.bgfx;
+  function img(name) {
+    return new Promise(function (ok, no) { var i = new Image(); i.onload = function () { ok(i); }; i.onerror = no; i.src = '../../assets/photos/collage/' + name + '.jpg'; });
+  }
+  /* sheet(id, { n, raw, photo, seed0, presets }) -> rows of { ok, fails, m, p, ms } and draws the cells */
+  window.bgfxSheet = function (id, o) {
+    o = o || {};
+    var L = B.get(id), host = document.getElementById('m');
+    document.getElementById('t').textContent = (L ? L.name : id) + (o.photo ? ' on ' + o.photo : '') + (o.raw ? ' (raw)' : ' (gated)');
+    host.innerHTML = '';
+    return (o.photo ? img(o.photo) : Promise.resolve(null)).then(function (src) {
+      var out = [], n = o.n || 24;
+      var list = [];
+      if (o.presets) L.presets.forEach(function (pr, k) { list.push({ p: B.clean(id, pr.p), name: 'preset ' + k + ' ' + pr.name }); });
+      for (var k = 0; k < n; k++) {
+        var seed = (o.seed0 || 1000) + k * 7919;
+        list.push({ p: o.raw ? B.randomRaw(id, seed, { src: src }) : B.random(id, seed, { src: src }), name: '#' + k });
+      }
+      list.forEach(function (it) {
+        var t0 = performance.now();
+        var c = B.render(id, it.p, { w: 448, h: 560, src: src });
+        var ms = performance.now() - t0;
+        var q = B.judge(L, it.p, B.measure(c, src ? B.U.cover(src, 448, 560) : null), !!src);
+        var f = document.createElement('figure');
+        f.className = q.ok ? 'ok' : 'bad';
+        f.appendChild(c);
+        var cap = document.createElement('figcaption');
+        var m = q.m;
+        cap.textContent = it.name + ' ' + (q.ok ? 'ok' : q.fails.join(', ')) + ' | sd ' + m.lumaStd.toFixed(0) + ' rg ' + m.range.toFixed(0) + ' L ' + m.meanL.toFixed(0) +
+          ' dom ' + m.dominant.toFixed(2) + ' col ' + m.colours + ' edg ' + m.edges.toFixed(3) + ' clip ' + m.clipped.toFixed(2) +
+          (m.diff != null ? ' diff ' + m.diff.toFixed(0) + ' sim ' + m.sim.toFixed(2) : '') + ' | ' + ms.toFixed(0) + ' ms | ' + JSON.stringify(it.p);
+        f.appendChild(cap);
+        host.appendChild(f);
+        out.push({ name: it.name, ok: q.ok, fails: q.fails, m: m, p: it.p, ms: ms });
+      });
+      return out;
+    });
+  };
+  /* time(id, w, h, photo): one full-size render in ms */
+  window.bgfxTime = function (id, w, h, photo) {
+    return (photo ? img(photo) : Promise.resolve(null)).then(function (src) {
+      var p = B.preset(id, 0), t0 = performance.now();
+      B.render(id, p, { w: w, h: h, src: src });
+      return performance.now() - t0;
+    });
+  };
+  var q = new URLSearchParams(location.search);
+  if (q.get('look')) window.bgfxSheet(q.get('look'), { n: +q.get('n') || 24, raw: q.get('raw') === '1', photo: q.get('photo') || '', presets: q.get('presets') === '1' });
+})();
+</script>
+</body>
+</html>

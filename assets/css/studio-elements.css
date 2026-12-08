@@ -1,0 +1,316 @@
+/* JustEdit studio: the Elements panel (le-studio-elements.js). Home (search, holiday shelf, photos, recently used,
+   category tiles, category rows, recommended) and the category views. Theme tokens only for the chrome; the tile art is its own small palette (--t1, --t2). */
+
+/* ---------- The sticky header: opaque, edge to edge, a hairline under it. Nothing shows above, beside or under it. ---------- */
+#sx-panel-body.el-panel > .el-head, #sx-panel-body.el-panel > .pk-page > .el-head {
+  position: sticky; top: 0; z-index: 3; max-width: none;
+  /* The panel's side padding differs per skin: le-studio-elements.js reads it into --el-pl / --el-pr, so the header
+     reaches both edges of the panel exactly (no overflow), and a solid band covers the panel's top padding above it. */
+  margin: 0 calc(-1 * var(--el-pr, 16px)) 0 calc(-1 * var(--el-pl, 16px));
+  padding: 10px var(--el-pr, 16px) 10px var(--el-pl, 16px);
+  background: var(--el-head-bg, var(--surface));
+  box-shadow: 0 -12px 0 0 var(--el-head-bg, var(--surface));
+}
+.el-panel > .el-head::after, .el-panel > .pk-page > .el-head::after {
+  content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px;
+  background: var(--line, var(--border)); pointer-events: none;
+}
+.el-panel > .el-head > * + *, .el-panel > .pk-page > .el-head > * + * { margin-top: 8px; }
+/* Glass panels (Aqua, Lumen): the same colour the sheet shows, made solid. */
+@media (min-width: 1024px), (max-width: 767px) {
+  :root[data-skin="aqua"] { --el-glass: color-mix(in srgb, #FFFFFF 80%, var(--bg)); }
+  :root[data-skin="aqua"][data-theme="dark"] { --el-glass: color-mix(in srgb, #2E2E30 80%, var(--bg)); }
+  :root[data-skin="lumen"] { --el-glass: color-mix(in srgb, #FFFFFF 62%, var(--bg)); }
+  :root[data-skin="lumen"][data-theme="dark"] { --el-glass: color-mix(in srgb, #24242C 58%, var(--bg)); }
+  :root:is([data-skin="aqua"], [data-skin="lumen"]) .el-panel > .el-head, :root:is([data-skin="aqua"], [data-skin="lumen"]) .el-panel > .pk-page > .el-head { --el-head-bg: var(--el-glass); }
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root:is([data-skin="aqua"], [data-skin="lumen"]) .el-panel > .el-head, :root:is([data-skin="aqua"], [data-skin="lumen"]) .el-panel > .pk-page > .el-head { --el-head-bg: var(--surface); }
+}
+.el-panel > .el-head + *, .el-panel > .pk-page > .el-head + * { margin-top: 0; }
+/* The one search of this panel: a large target (44 px on every device; the Icons category's is larger still). */
+#sx-panel-body.el-panel > .el-head .el-search input, #sx-panel-body.el-panel > .pk-page > .el-head .el-search input { height: 44px; border-radius: 12px; font-size: 14px; padding-left: 38px; }
+#sx-panel-body.el-panel > .el-head.is-icons .el-search input, #sx-panel-body.el-panel > .pk-page > .el-head.is-icons .el-search input { height: 48px; }
+.el-head.no-search > .el-search { display: none; }
+
+/* ---------- Sub-filters: a sideways row that never clips (fades, arrows where there is a mouse) ---------- */
+.el-filters, .el-scroller { position: relative; min-width: 0; }
+.el-frow {
+  display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity; padding: 2px 1px;
+}
+.el-frow::-webkit-scrollbar { display: none; }
+.el-f {
+  flex: none; scroll-snap-align: start; height: 32px; padding: 0 12px; border-radius: 999px;
+  border: 1px solid var(--border); background: var(--surface); color: var(--muted);
+  font: inherit; font-size: 12.5px; font-weight: 600; white-space: nowrap; cursor: pointer;
+  transition: background-color 0.15s, color 0.15s, border-color 0.15s;
+}
+.el-f:hover { color: var(--ink); border-color: var(--border-hover, var(--border)); }
+.el-f[aria-selected="true"] { background: var(--chip-on-bg, var(--ink)); border-color: var(--chip-on-edge, var(--ink)); color: var(--chip-on-ink, var(--surface)); }
+.el-f:focus-visible, .el-cat:focus-visible, .el-tile:focus-visible, .el-item:focus-visible, .el-cathit:focus-visible, .el-card:focus-visible, .el-qrcard:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 2px; }
+.el-filters.can-l .el-frow, .el-scroller.can-l > :not(.el-fbtn) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px); mask-image: linear-gradient(90deg, transparent, #000 28px); }
+.el-filters.can-r .el-frow, .el-scroller.can-r > :not(.el-fbtn) { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
+.el-filters.can-l.can-r .el-frow, .el-scroller.can-l.can-r > :not(.el-fbtn) { -webkit-mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, transparent, #000 28px, #000 calc(100% - 28px), transparent); }
+.el-fbtn {
+  position: absolute; top: 50%; z-index: 1; width: 28px; height: 28px; margin-top: -14px; padding: 0;
+  display: none; place-items: center; border-radius: 50%; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink); box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12); cursor: pointer;
+}
+.el-fbtn .sx-ic { width: 16px; height: 16px; }
+.el-fbtn.is-prev { left: -4px; }
+.el-fbtn.is-next { right: -4px; }
+@media (hover: hover) and (pointer: fine) {
+  .can-l > .el-fbtn.is-prev, .can-r > .el-fbtn.is-next { display: grid; }
+}
+
+/* ---------- Home sections ---------- */
+.el-main { min-width: 0; }
+.el-main > * + * { margin-top: 18px; }
+.el-sec { margin-top: 14px; min-width: 0; }
+.el-main > .el-sec:first-child { margin-top: 12px; }
+.el-sec-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 8px; min-height: 22px; }
+.el-sec-h h3 { margin: 0; font-size: 13px; font-weight: 650; letter-spacing: -0.005em; color: var(--ink); text-transform: none; }
+.el-sec-h .sx-link { font-size: 12.5px; padding: 4px 2px; }
+.el-sec-recs .el-sec-h { flex-wrap: wrap; row-gap: 0; }
+.el-why { flex: 1 0 100%; font-size: 11.5px; color: var(--faint); min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.el-why:empty { display: none; }
+
+/* The holiday shelf in season, made compact on the home: one sideways row of pictures. */
+.el-panel > .xm-shelf { margin: 12px 0 0; padding: 12px 12px 12px; }
+.el-panel > .xm-shelf .xm-title h3 { font-size: 15px; }
+.el-panel > .xm-shelf .xm-n { display: none; }
+.el-panel > .xm-shelf .xm-head { margin-bottom: 8px; align-items: center; }
+.el-panel > .xm-shelf .xm-chips { margin-bottom: 8px; }
+.el-panel > .xm-shelf .xm-grid { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; scroll-snap-type: x proximity; margin: 0 -12px; padding: 0 12px 2px; scroll-padding-inline: 12px; }
+.el-panel > .xm-shelf .xm-grid::-webkit-scrollbar { display: none; }
+.el-panel > .xm-shelf .xm-tile { flex: none; width: 72px; height: 72px; padding: 7px; scroll-snap-align: start; }
+/* One explainer for the shelf (its title has it), not one per picture. */
+.el-panel > .xm-shelf .xm-tile .le-help-i { display: none; }
+.el-desc { margin: 12px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.el-gh { margin: 16px 0 8px; font-size: 12px; font-weight: 650; color: var(--muted); }
+.el-view > .el-gh:first-child { margin-top: 12px; }
+.el-none { margin: 16px 0; font-size: 13px; color: var(--muted); }
+
+/* Real thumbnails: a shimmer until each one is drawn. */
+.el-item { position: relative; overflow: hidden; }
+.el-item .el-skel { position: absolute; inset: 6px; border-radius: 8px; }
+.el-item img, .el-item > svg { position: relative; }
+.el-item.is-shape { color: var(--ink); padding: 12px; }
+.el-item.is-icon { padding: 10px; }
+.el-item.is-emoji { padding: 7px; }
+.el-item.is-sticker, .el-item.is-xmas { padding: 10px; }
+/* Holiday pictures sit on the paper they were drawn for. */
+.el-item.is-xmas { background: #FFFFFF; }
+.el-item.is-illus { padding: 6px; }
+:root[data-theme="dark"] .el-item.is-illus { background: color-mix(in srgb, var(--ink) 80%, var(--surface)); }
+
+/* Recently used: one sideways strip. */
+.el-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 2px 1px 4px; }
+.el-strip::-webkit-scrollbar { display: none; }
+.el-strip > .el-item { flex: none; width: 60px; height: 60px; aspect-ratio: auto; padding: 9px; scroll-snap-align: start; }
+.el-strip > .el-item.is-missing { display: none; }
+
+/* Recommended: two rows of four (three in a narrow panel). */
+.el-recs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.el-recs > .el-item { padding: 11px; }
+.el-recs > .el-item[style*="color"] { color: inherit; }
+
+/* ---------- Category tiles: three to a row, a picture and a name ---------- */
+.el-sec-tiles { container-type: inline-size; }
+.el-tiles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.el-tile {
+  position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-start; gap: 7px;
+  min-width: 0; min-height: 44px; padding: 10px 4px 9px; border: 0; border-radius: var(--pk-tile-r, 14px);
+  background: transparent; color: var(--ink); font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--pk-dur-fast, 120ms) ease, transform var(--pk-dur-fast, 120ms) cubic-bezier(0.23, 1, 0.32, 1);
+}
+.el-tile-t { font-size: 12px; font-weight: 560; line-height: 1.25; text-align: center; max-width: 100%; overflow-wrap: anywhere; hyphens: auto; }
+.el-tile:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 2px; }
+.el-tile:active { transform: scale(0.98); background: var(--fill-2, var(--fill, rgba(0, 0, 0, 0.06))); }
+.el-tile .el-soon { top: 6px; right: 6px; }
+.el-tile.is-soon .el-art { opacity: 0.8; filter: saturate(0.7); }
+@media (hover: hover) and (pointer: fine) {
+  .el-tile:hover { background: var(--fill, rgba(0, 0, 0, 0.04)); }
+}
+/* A one-off entrance (the first time the home is drawn in a visit): a short rise and fade, 22 ms apart. */
+@keyframes el-tile-in { from { opacity: 0; transform: translateY(6px) scale(0.97); } to { opacity: 1; transform: none; } }
+.el-tiles.is-enter > .el-tile { animation: el-tile-in 280ms cubic-bezier(0.23, 1, 0.32, 1) both; animation-delay: calc(var(--i, 0) * 22ms); }
+.el-soon {
+  position: absolute; top: 4px; right: 6px; padding: 1px 6px; border-radius: 999px;
+  font-size: 9.5px; font-weight: 700; letter-spacing: 0.02em; color: var(--muted); background: var(--surface-2, var(--fill)); border: 1px solid var(--border);
+}
+
+/* The art (le-studio-elements.js ART): a tinted card and two or three layers, inline SVG. On hover or focus the card lifts a
+   little and its layers part (p1 up-left, p2 up-right with a turn, p3 grows): transform only, 240 ms, never looping. */
+.el-art { position: relative; display: block; width: 56px; height: 56px; flex: none; border-radius: 15px; --el-sat: 1;
+  filter: saturate(var(--el-sat)); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 4px 10px -6px var(--t2, rgba(0, 0, 0, 0.3));
+  transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), box-shadow 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+.el-art.is-small, .el-art.is-row { width: 34px; height: 34px; border-radius: 10px; }
+.el-art.is-mid { width: 46px; height: 46px; border-radius: 13px; }
+.el-art.is-big { width: 92px; height: 92px; border-radius: 24px; }
+.el-tart { display: block; width: 100%; height: 100%; overflow: visible; }
+.el-tart .p1, .el-tart .p2, .el-tart .p3 { transform-box: fill-box; transform-origin: center; transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1); }
+.el-art-ic { position: absolute; inset: 0; display: grid; place-items: center; color: #FFFFFF; pointer-events: none; }
+.el-art-ic svg { width: 52%; height: 52%; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, 0.2)); }
+.el-art.is-plain .el-art-ic svg { color: #FFFFFF; stroke: currentColor; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.el-tile, .el-cat, .el-cathit):hover .el-art { transform: translateY(-2px); box-shadow: 0 1px 2px rgba(16, 24, 40, 0.08), 0 10px 16px -8px var(--t2, rgba(0, 0, 0, 0.35)); }
+  :is(.el-tile, .el-cat, .el-cathit):hover .el-tart .p1 { transform: translate(-1.5px, -1.5px); }
+  :is(.el-tile, .el-cat, .el-cathit):hover .el-tart .p2 { transform: translate(1.5px, -2px) rotate(8deg); }
+  :is(.el-tile, .el-cat, .el-cathit):hover .el-tart .p3 { transform: scale(1.06); }
+}
+:is(.el-tile, .el-cat):focus-visible .el-art { transform: translateY(-2px); }
+:is(.el-tile, .el-cat):focus-visible .el-tart .p1 { transform: translate(-1.5px, -1.5px); }
+:is(.el-tile, .el-cat):focus-visible .el-tart .p2 { transform: translate(1.5px, -2px) rotate(8deg); }
+:is(.el-tile, .el-cat):focus-visible .el-tart .p3 { transform: scale(1.06); }
+@media (prefers-reduced-motion: reduce) {
+  .el-tiles.is-enter > .el-tile { animation: none; }
+  .el-tile, .el-art, .el-tart .p1, .el-tart .p2, .el-tart .p3 { transition: none; }
+  .el-tile:active { transform: none; }
+  :is(.el-tile, .el-cat, .el-cathit):is(:hover, :focus-visible) .el-art,
+  :is(.el-tile, .el-cat, .el-cathit):is(:hover, :focus-visible) .el-tart :is(.p1, .p2, .p3) { transform: none; }
+}
+
+/* Each skin's own take on the art. */
+:root[data-theme="dark"] .el-art { box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06), 0 6px 14px -8px rgba(0, 0, 0, 0.7); --el-sat: 0.92; }
+:root[data-skin="graphite"] .el-art { --el-sat: 0.55; }
+:root[data-skin="paper"] .el-art { --el-sat: 0.8; }
+:root[data-skin="folio"] .el-art { --el-sat: 0.75; }
+:root[data-skin="lapis"] .el-art { --el-sat: 0.9; }
+:root[data-skin="contrast"] .el-art { --el-sat: 1.1; box-shadow: none; outline: 2px solid var(--ink); outline-offset: -1px; }
+:root[data-skin="contrast"] .el-tile-t { font-weight: 700; }
+
+/* ---------- Search results ---------- */
+.el-results { min-width: 0; }
+.el-results > .sx-sec .sx-sec-head { margin: 16px 0 8px; }
+.el-results > .sx-sec .sx-sec-head h3 { font-size: 13px; font-weight: 650; letter-spacing: -0.005em; text-transform: none; color: var(--ink); }
+.el-rgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.el-rgrid.is-big { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.el-gskel { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.el-gskel .sx-skel { aspect-ratio: 1; }
+.el-gskel.is-grid { margin-top: 12px; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
+.el-fix { margin: 10px 0 0; font-size: 12.5px; color: var(--muted); }
+.el-fix b { color: var(--ink); }
+.el-cathits { display: grid; gap: 6px; margin-top: 12px; }
+.el-cathit {
+  display: flex; align-items: center; gap: 10px; width: 100%; min-height: 48px; padding: 6px 10px 6px 6px;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--ink);
+  font: inherit; font-size: 13px; font-weight: 600; text-align: left; cursor: pointer;
+}
+.el-cathit > span:not(.el-art) { flex: 1; min-width: 0; }
+.el-cathit > .sx-ic { width: 16px; height: 16px; color: var(--faint); }
+.el-cathit:hover { border-color: var(--border-hover, var(--border)); background: var(--surface-2, var(--surface)); }
+.el-view > .el-cathit { margin-top: 16px; }
+.el-empty { margin: 28px 0; text-align: center; }
+.el-empty b { display: block; font-size: 14px; color: var(--ink); }
+.el-empty p { margin: 4px 0 12px; font-size: 12.5px; color: var(--muted); }
+.el-try { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+
+/* ---------- Category views ---------- */
+.el-view { min-width: 0; }
+.el-view > .sx-grid:first-child, .el-view > .el-desc + .sx-grid { margin-top: 12px; }
+.el-view > .sx-grid + .sx-grid { margin-top: 8px; }
+.el-sgrid .sx-tile { padding: 12px; }
+.el-lgrid { gap: 8px; }
+.el-lgrid .sx-tile { aspect-ratio: 3 / 2; padding: 10px 14px; }
+.el-kgrid { gap: 8px; }
+.el-egrid { gap: 6px; }
+.el-fgrid { margin-top: 12px; }
+/* Christmas & winter: this header has the back arrow and the title; the collection keeps its line about the styles. */
+.el-view .xm-col-head .xm-back, .el-view .xm-col-head h3 { display: none; }
+.el-view .xm-col-head .xm-blurb { margin-top: 10px; }
+/* Photo grids (le-studio-tools.js): the header already says "Grids". */
+.el-view[data-el-cat="grids"] > .sx-sec:first-child > .sx-sec-head { display: none; }
+.el-view[data-el-cat="grids"] > .sx-sec:first-child { margin-top: 12px; }
+.el-scroller.is-chips { margin: 10px 0 4px; }
+.el-scroller.is-chips > .sx-chips.is-scroll { margin: 0; padding: 2px 1px; }
+.el-view .le-load-wait { margin-top: 12px; }
+
+/* Tables: real previews. */
+.el-tgrid { margin-top: 12px; gap: 10px; }
+.el-card {
+  display: grid; gap: 6px; padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface);
+  color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s, box-shadow 0.15s;
+}
+.el-card:hover { border-color: var(--border-hover, var(--border)); box-shadow: 0 6px 14px rgba(16, 16, 16, 0.08); }
+.el-card-art { display: block; aspect-ratio: 3 / 2; border-radius: 8px; overflow: hidden; background: var(--surface-2); }
+.el-card-art canvas, .el-card-art .sx-skel { display: block; width: 100%; height: 100%; }
+.el-card small { padding: 0 2px 2px; font-size: 12px; font-weight: 600; color: var(--muted); }
+
+/* QR codes: two clear choices. */
+.el-qr { display: grid; gap: 8px; margin-top: 12px; }
+.el-qrcard {
+  display: flex; align-items: center; gap: 12px; width: 100%; padding: 12px; min-height: 72px;
+  border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.el-qrcard:hover { border-color: var(--border-hover, var(--border)); background: var(--surface-2, var(--surface)); }
+.el-qrcard > span:not(.el-art) { flex: 1; min-width: 0; display: grid; gap: 2px; }
+.el-qrcard b { font-size: 13.5px; }
+.el-qrcard small { font-size: 12px; line-height: 1.4; color: var(--muted); }
+.el-qrcard > .sx-ic { width: 16px; height: 16px; color: var(--faint); flex: none; }
+
+/* Coming soon */
+.el-soon-view { display: grid; justify-items: center; gap: 8px; margin: 36px 8px; text-align: center; }
+.el-soon-view b { margin-top: 6px; font-size: 15px; color: var(--ink); }
+.el-soon-view p { margin: 0 0 6px; max-width: 30ch; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+
+/* The redaction card (le-studio-privacy.js) sits under the categories on the home. */
+.el-tools:empty { display: none; }
+.el-tools { margin-top: 22px; }
+.el-tools .sxp-entry { margin: 0; }
+
+/* ---------- Narrow panels and phones ---------- */
+@container (max-width: 270px) {
+  .el-tiles > .el-tile .el-art { width: 50px; height: 50px; }
+}
+@media (max-width: 767px) {
+  #sx-panel-body.el-panel > .el-head, #sx-panel-body.el-panel > .pk-page > .el-head { padding-top: 6px; }
+  #sx-panel-body.el-panel > .pk-page > .el-head { padding-top: 6px; }
+  .el-panel > .xm-shelf .xm-chips, .el-panel > .xm-shelf .sx-eyebrow { display: none; }
+  .el-cat, .el-tile { min-height: 44px; }
+  .el-f { height: 36px; }
+  .el-strip > .el-item { width: 64px; height: 64px; }
+}
+@media (max-width: 360px) {
+  .el-recs, .el-rgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* ---------- Round 4: category rows, the chip row, decorative layers ---------- */
+/* The chip row under the home search: while searching it filters the results (empty on the home: the tiles open categories). */
+.el-jump:empty { display: none; }
+.el-jump { min-width: 0; }
+.el-also { margin: 6px 0 0; font-size: 12px; color: var(--faint); }
+/* A category row: its art and name (both open it), the count, See all; then 3 or 4 items to add straight away. */
+.el-sec-cats { margin-top: 18px; }
+.el-row { min-width: 0; }
+.el-row + .el-row { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line, var(--border)); }
+.el-row .pk-shelf-h { position: relative; gap: 8px; min-height: 36px; }
+.el-row .pk-shelf-t { font-size: 13.5px; }
+.el-row .el-cat { flex: none; display: grid; place-items: center; padding: 0; width: 36px; height: 36px; border: 0; border-radius: 10px; background: transparent; cursor: pointer; }
+.el-art.is-row { width: 34px; height: 34px; }
+.el-art.is-row .el-art-card, .el-art.is-row .el-art-back { border-radius: 30%; }
+.el-row .el-soon { position: static; margin-left: 4px; }
+.el-row.is-soon .pk-shelf-d { margin: 0; }
+.pk-shelf-b > .el-item { aspect-ratio: 1; padding: 16px; }
+.pk-shelf-b > .el-item.is-illus, .pk-shelf-b > .el-item.is-3d, .pk-shelf-b > .el-item.is-pat, .pk-shelf-b > .el-item.is-gen { padding: 4px; }
+.pk-shelf-b > .el-item.is-missing { display: none; }
+.el-item.is-glyph { color: var(--accent); padding: 12px; }
+.el-item.is-glyph svg { width: 100%; height: 100%; }
+.el-item.is-glyph .el-art { width: 70%; height: 70%; }
+.el-item.is-pat img, .el-item.is-gen img, .el-item.is-3d img { width: 100%; height: 100%; object-fit: cover; border-radius: 8px; }
+.el-item.is-3d img { object-fit: contain; }
+.el-item.is-gen { background: repeating-conic-gradient(var(--fill, #f2f2f2) 0 25%, transparent 0 50%) 0 0 / 12px 12px; }
+.pk-shelf-all .el-qr { margin-top: 0; }
+/* Decorative layers: what a tap does, then the items. */
+.el-mode, .sxp-tap, .sxw-tap { display: grid; gap: 6px; margin: 12px 0 4px; }
+.el-mode-l, .sxp-tap-l, .sxw-tap-l { font-size: 12px; font-weight: 560; color: var(--muted); }
+.el-wgrid, .el-pgrid, .el-igrid { gap: 8px; }
+.el-links { display: grid; gap: 6px; margin-top: 18px; }
+.el-link > .sx-ic:first-child { width: 20px; height: 20px; margin: 0 4px; color: var(--accent); }
+.el-credit { margin-top: 18px; }
+@media (max-width: 767px) {
+  .el-row .el-cat { width: 44px; height: 44px; }
+  .pk-shelf-b > .el-item { min-height: 44px; }
+}

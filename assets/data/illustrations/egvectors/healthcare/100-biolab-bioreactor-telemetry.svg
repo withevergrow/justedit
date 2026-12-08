@@ -1,0 +1,128 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s100-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.45"/>
+    </pattern>
+    <radialGradient id="s100-glow-1" cx="46%" cy="48%" r="52%">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.2"/>
+      <stop offset="55%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.12"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s100-bio-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.75"/>
+      <stop offset="100%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.9"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Poster Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s100-grid)"/>
+  <rect width="800" height="600" fill="url(#s100-glow-1)"/>
+
+  <!-- Centerpiece Bioreactor Hero Frame Shadows -->
+  <rect x="134" y="76" width="520" height="456" rx="22" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+  <rect x="126" y="66" width="520" height="456" rx="20" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Console Header -->
+  <rect x="156" y="94" width="128" height="24" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="172" cy="106" r="4.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="184" y="103" width="82" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="520" y="94" width="96" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="534" cy="106" r="4" class="c-success" fill="#10B981"/>
+  <rect x="544" y="103" width="54" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+  <!-- Central Geometric Bioreactor Vessel -->
+  <rect x="164" y="138" width="236" height="352" rx="18" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.4"/>
+  <!-- Top Vessel Cap & Ports -->
+  <rect x="234" y="162" width="96" height="16" rx="6" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="252" y="150" width="14" height="12" rx="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="298" y="150" width="14" height="12" rx="3" class="c-accent" fill="#06B6D4"/>
+  <!-- Glass Chamber -->
+  <rect x="206" y="178" width="152" height="278" rx="28" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <!-- Bio-Culture Fluid -->
+  <path d="M212 276 Q244 264 282 276 T352 276 L352 426 C352 440.36 340.36 452 326 452 H238 C223.64 452 212 440.36 212 426 Z" fill="url(#s100-bio-grad)"/>
+  <!-- Impeller Shaft & Blades -->
+  <line x1="282" y1="178" x2="282" y2="412" class="c-ink-stroke" stroke="#0F172A" stroke-width="3" stroke-opacity="0.45"/>
+  <rect x="242" y="346" width="80" height="10" rx="5" class="c-surface" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="248" y="394" width="68" height="10" rx="5" class="c-surface" fill="#FFFFFF" fill-opacity="0.85"/>
+  <!-- Micro-Oxygenation Bubbles -->
+  <circle cx="246" cy="316" r="6" class="c-surface" fill="#FFFFFF" fill-opacity="0.55"/>
+  <circle cx="314" cy="304" r="8" class="c-surface" fill="#FFFFFF" fill-opacity="0.45"/>
+  <circle cx="266" cy="290" r="4.5" class="c-surface" fill="#FFFFFF" fill-opacity="0.65"/>
+  <circle cx="304" cy="370" r="5" class="c-surface" fill="#FFFFFF" fill-opacity="0.5"/>
+
+  <!-- Right Inside Card: 3 Bold Telemetry Readout Tiles -->
+  <rect x="422" y="148" width="194" height="96" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="442" y="168" width="64" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+  <rect x="442" y="190" width="76" height="18" rx="9" class="c-ink" fill="#0F172A" fill-opacity="0.85"/>
+  <rect x="536" y="190" width="60" height="18" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+  <rect x="546" y="196" width="40" height="6" rx="3" class="c-success" fill="#10B981"/>
+  <rect x="442" y="220" width="154" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+  <rect x="442" y="220" width="112" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+  <rect x="422" y="262" width="194" height="96" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="442" y="282" width="82" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+  <rect x="442" y="304" width="88" height="18" rx="9" class="c-accent" fill="#06B6D4"/>
+  <rect x="542" y="304" width="54" height="18" rx="9" class="c-accent-soft" fill="#ECFEFF"/>
+  <rect x="442" y="334" width="154" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+  <rect x="442" y="334" width="136" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+  <rect x="422" y="376" width="194" height="96" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="442" y="396" width="72" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+  <rect x="442" y="418" width="92" height="18" rx="9" class="c-primary" fill="#4F46E5"/>
+  <rect x="442" y="448" width="154" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+  <rect x="442" y="448" width="118" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+  <!-- Floating 2.5D Yield Hero Card (Top-Right Overlapping) -->
+  <rect x="524" y="54" width="232" height="162" rx="20" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="516" y="46" width="232" height="162" rx="18" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="540" y="70" width="60" height="24" rx="10" class="c-primary" fill="#4F46E5"/>
+  <circle cx="554" cy="82" r="4" class="c-surface" fill="#FFFFFF"/>
+  <rect x="564" y="79" width="24" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+  <rect x="614" y="74" width="110" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="614" y="88" width="76" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+  <rect x="540" y="118" width="184" height="68" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <polyline points="556,170 588,162 620,150 652,144 684,132 708,128" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+  <circle cx="708" cy="128" r="5" class="c-success" fill="#10B981"/>
+
+  <!-- Floating 2.5D GMP Batch Seal Card (Bottom-Left Overlapping) -->
+  <rect x="54" y="424" width="224" height="118" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="46" y="416" width="224" height="118" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="88" cy="475" r="22" class="c-success-soft" fill="#ECFDF5"/>
+  <polyline points="79,475 86,482 98,468" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="124" y="456" width="102" height="12" rx="6" class="c-ink" fill="#0F172A" fill-opacity="0.85"/>
+  <rect x="124" y="478" width="114" height="7" rx="3.5" class="c-muted" fill="#94A3B8"/>
+  <rect x="124" y="498" width="84" height="16" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="136" y="504" width="60" height="4" rx="2" class="c-primary" fill="#4F46E5"/>
+</svg>

@@ -1,0 +1,992 @@
+{
+  "area": "expert-retouch",
+  "title": "Expert mode: retouching, RAW and HDR",
+  "blurb": "Retouch portraits, heal and clone, reshape with Liquify, develop RAW files, merge HDR brackets and relight with depth.",
+  "icon": "wand",
+  "hue": "photo",
+  "order": 15,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "portrait-retouching",
+      "title": "Retouch a portrait",
+      "time": "4 min",
+      "featured": true,
+      "summary": "Smooth skin, calm shine and brighten eyes, teeth and lips with the Portrait retouch sliders in Expert mode. Nothing is painted into the photo, so every slider can be changed later.",
+      "keywords": [
+        "portrait retouch",
+        "skin smoothing",
+        "retouching",
+        "blemish",
+        "shine",
+        "teeth whitening",
+        "eyes",
+        "lips",
+        "frequency separation",
+        "face map"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert",
+        "label": "Open Expert mode"
+      },
+      "video": {
+        "name": "portrait-retouching",
+        "alt": "Screen recording: in Expert mode the Retouch tab is opened, the Smoothness and Shine sliders of Portrait retouch are raised on a smiling portrait, and the split view compares before and after.",
+        "caption": "Smoothness and Shine, then the split view."
+      },
+      "steps": [
+        {
+          "title": "Open your photo in Expert mode",
+          "text": "Open the photo in the Design Studio, then click **Expert** at the top of the window. If you are new to Expert mode, read [the Expert mode tour](help:expert-mode-tour) first.",
+          "shot": {
+            "name": "retouch-start",
+            "alt": "The Expert workspace with a portrait open. The Retouch tab on the right-hand rail is ringed.",
+            "caption": "The **Retouch** tab is on the rail at the right."
+          }
+        },
+        {
+          "title": "Open Portrait retouch",
+          "text": "Click **Retouch** on the rail. The first card is **Portrait retouch**. Click it to open its sliders. If the panel feels cramped, fold the **Scopes** and **Layers** headings above and below it to give the sliders more room.",
+          "shot": {
+            "name": "portrait-card",
+            "alt": "The Retouch tab with the Portrait retouch card open: sliders Smoothness, Texture, Blemishes, Eyes, Teeth, Lips, Shine and Contour, all at zero, and Options below."
+          }
+        },
+        {
+          "title": "Raise the sliders you need",
+          "text": "Drag **Smoothness** to soften skin while keeping its texture, **Blemishes** to fade small spots, and **Shine** to calm oily highlights. Small amounts look most natural. Every slider at zero means no change.",
+          "shot": {
+            "name": "portrait-sliders",
+            "alt": "The Portrait retouch card with Smoothness, Blemishes, Shine and Contour raised."
+          }
+        },
+        {
+          "title": "Compare with the original",
+          "text": "Hold `\\` to see the photo before your edits, or press `Y` for a split view with a divider you can drag across the photo.",
+          "shot": {
+            "name": "portrait-after",
+            "alt": "A face after retouching: cheek shine is calmer and the skin is smoother.",
+            "caption": "After."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Click **Download** at the top right when you are happy. The retouching is applied to the saved picture."
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each slider does",
+          "bullets": [
+            "**Smoothness**: softens skin tone and blotches. It works on skin only and keeps fine texture.",
+            "**Texture**: sits in the middle at zero. Move it up to bring pores and fine detail back, or down to soften them.",
+            "**Blemishes**: pulls small dark spots towards the skin around them.",
+            "**Eyes**: brightens the whites and the iris, not the pupil.",
+            "**Teeth**: reduces yellow and lifts them slightly.",
+            "**Lips**: changes how rich the lip colour is.",
+            "**Shine**: calms highlights that are brighter than the skin around them.",
+            "**Contour**: adds gentle light and shade along the face. It also darkens the edge of the face a little when a face map exists."
+          ]
+        },
+        {
+          "title": "Options: Detail size, Skin from and View",
+          "text": [
+            "**Detail size** sets how fine the detail is that counts as texture.",
+            "**Skin from** chooses where the skin work applies: **Face and colour**, **Face map**, **Colour** or **Everywhere**. The default is **Face and colour**.",
+            "**View** can show the **Skin mask**, a picture of exactly where the skin work is applied, so you can check it does not touch hair, lips or the background. Switch back to **Result** when you have checked."
+          ]
+        },
+        {
+          "title": "Eyes, Teeth and Lips need a face map",
+          "text": "These three sliders only work on the face parts JustEdit finds, and they do nothing until the photo has a face map. To make one, open the **Lens** tab, open the **Face-aware liquify** card and click **Find faces**. It runs on your device and your photo is not uploaded. Then go back to **Retouch** and move **Eyes**, **Teeth** and **Lips**. See [Reshape with Liquify and the face sliders](help:liquify).",
+          "shot": {
+            "name": "face-map-after",
+            "alt": "A smile after Eyes, Teeth and Lips were raised with a face map: brighter eyes, whiter teeth and richer lip colour.",
+            "caption": "After. Brighter eyes, whiter teeth and richer lips."
+          },
+          "tip": "Use small values. Teeth and lips look unnatural quickly."
+        },
+        {
+          "title": "More tools in the Retouch tab",
+          "text": "The same tab holds the parts that **Portrait retouch** combines, if you want finer control: **Frequency separation**, **Detail bands**, **Skin smoothing**, **Blemish reduction**, **Under-eye**, **Eyes**, **Teeth**, **Lips**, **Shine**, **Contour**, **Dodge and burn**, **Red-eye** and **Healing and clone**. Use **Search effects** at the top of the panel to jump to one. The brush tools have their own guides: [heal, clone and patch](help:heal-clone-and-patch), [dodge and burn](help:dodge-and-burn) and [red-eye](help:red-eye-removal)."
+        }
+      ],
+      "tips": [
+        "Retouching is non-destructive. Click the reset arrow beside a slider, or the eye switch on the card, to undo it at any time.",
+        "Zoom in to 100% (`Ctrl+1`) to judge skin work. At small zoom it always looks smoother than it is."
+      ],
+      "shortcuts": [
+        [
+          "\\",
+          "Hold to see the original"
+        ],
+        [
+          "Y",
+          "Split view on, side by side, off"
+        ],
+        [
+          "Ctrl+1",
+          "View at 100%"
+        ],
+        [
+          "Ctrl+Z",
+          "Undo"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Will it make everyone look plastic?",
+          "a": "Skin work keeps the fine texture and only works on skin, so low values look natural. Raise **Texture** if skin starts to look flat."
+        },
+        {
+          "q": "Is my photo uploaded for face finding?",
+          "a": "No. **Find faces** runs on your device."
+        }
+      ],
+      "related": [
+        "heal-clone-and-patch",
+        "liquify",
+        "dodge-and-burn",
+        "red-eye-removal",
+        "expert-mode-tour"
+      ]
+    },
+    {
+      "slug": "heal-clone-and-patch",
+      "title": "Remove spots and objects with Heal, Clone and Patch",
+      "time": "4 min",
+      "summary": "Take out a blemish, a stray object or a shadow by painting over it with Heal, Clone or Patch in Expert mode. The original photo is never changed.",
+      "keywords": [
+        "heal brush",
+        "clone stamp",
+        "patch tool",
+        "remove object",
+        "spot removal",
+        "remove blemish",
+        "retouch"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert&tool=heal",
+        "label": "Open the Heal brush"
+      },
+      "video": {
+        "name": "heal-clone-and-patch",
+        "alt": "Screen recording: in Expert mode the Heal brush is chosen, three clicks remove three bushes from a photo of desert dunes, and the split view compares before and after.",
+        "caption": "Three clicks remove the bushes from the dunes."
+      },
+      "steps": [
+        {
+          "title": "Open the photo in Expert mode",
+          "text": "Open your photo in the Design Studio and click **Expert**. A link such as `studio/?mode=expert&tool=heal` picks the tool for you once a photo is open.",
+          "shot": {
+            "name": "heal-before",
+            "alt": "Desert dunes with a small bush on the sand, before any retouching.",
+            "caption": "Before."
+          }
+        },
+        {
+          "title": "Choose the Heal brush",
+          "text": "Click **Heal** in the tool strip on the left, or press `J`. A bar appears above the photo with **Size**, **Hardness**, **Opacity** and **Source**.",
+          "shot": {
+            "name": "heal-tool",
+            "alt": "The Expert workspace with the Heal tool selected and ringed in the tool strip."
+          }
+        },
+        {
+          "title": "Click the spot",
+          "text": "Click once on the spot, or paint over it. Heal copies the texture from a clean area and blends tone and colour with what is around the spot. It picks the clean area for you. Make the brush a little larger than the thing you are removing. Heal suits things with plain space around them; next to a strong edge, use **Clone** or **Patch**.",
+          "shot": {
+            "name": "heal-options",
+            "alt": "The options bar of the Heal tool: Size 85 px, Hardness 50%, Opacity 100% and the Source button ringed."
+          }
+        },
+        {
+          "title": "Choose the source yourself if needed",
+          "text": "If the repair copies from the wrong place, hold `Alt` and click a clean area first, or click **Source** and then click the photo. Your next clicks copy from there.",
+          "shot": {
+            "name": "heal-source",
+            "alt": "The Heal brush ring on a clean patch of sand, the area the next repair will copy from."
+          }
+        },
+        {
+          "title": "Finish",
+          "text": "Click **Done** in the pill above the photo to leave the tool. Press `\\` to compare. Each click is one undo step."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Clone: copy exactly",
+          "text": [
+            "Choose **Clone** (`S`). Hold `Alt` and click the area to copy from, then paint where it should go. The area is copied exactly, with no blending, so it suits repeating patterns.",
+            "**Aligned** keeps the same distance between the source and where you paint for every stroke. Turn it off to start from the source point again each time."
+          ],
+          "shot": {
+            "name": "clone-options",
+            "alt": "The Clone options bar: Size, Hardness, Opacity, the Aligned switch ringed, and Source."
+          },
+          "tip": "Clone copies the light as well. Pick a source with the same brightness."
+        },
+        {
+          "title": "Clone result",
+          "text": "The ball was painted out with Clone from a clean part of the court. The shadow is still there, because only the ball was painted.",
+          "shot": {
+            "name": "clone-result",
+            "alt": "The tennis court after cloning: the ball is gone and its shadow remains."
+          }
+        },
+        {
+          "title": "Patch: repair a whole area",
+          "text": [
+            "Choose **Patch** (`P`). Draw around the area to repair, either by dragging freehand or by clicking corner by corner and clicking the first corner to close the outline (`Enter` also closes it, `Esc` starts again).",
+            "Then drag the outline onto a clean area and let go. The area is repaired in one go.",
+            "The bar has a **Heal** and **Copy** switch, **Feather** to soften the edge and **Opacity**. **Heal** blends tone with the surroundings and **Copy** copies exactly."
+          ],
+          "shot": {
+            "name": "patch-outline",
+            "alt": "A square outline drawn around the tennis ball with the Patch tool, ready to be dragged onto clean court."
+          },
+          "tip": "If a Heal patch leaves a ghost of a very bright or very dark object, try **Copy**."
+        },
+        {
+          "title": "Patch result",
+          "text": "With **Copy** and a small **Feather**, the ball disappears completely.",
+          "shot": {
+            "name": "patch-result",
+            "alt": "The court after the patch: the ball is gone, the shadow remains."
+          }
+        },
+        {
+          "title": "Patch options bar",
+          "text": "This is the bar while Patch is active.",
+          "shot": {
+            "name": "patch-options",
+            "alt": "The Patch options bar with the Heal and Copy switch, Feather 8 px, Opacity 100% and the hint Draw around the area to repair."
+          }
+        }
+      ],
+      "tips": [
+        "`[` and `]` make the brush smaller and larger.",
+        "Heal and Clone save their spots as a list of records and replay them on the original, so the photo itself is never changed.",
+        "One healing layer holds a limited number of spots. When it is full, the next spots go into a new one and a message tells you."
+      ],
+      "shortcuts": [
+        [
+          "J",
+          "Heal"
+        ],
+        [
+          "S",
+          "Clone"
+        ],
+        [
+          "P",
+          "Patch"
+        ],
+        [
+          "Alt+click",
+          "Set the source"
+        ],
+        [
+          "[ and ]",
+          "Smaller and larger brush"
+        ],
+        [
+          "Ctrl+Z",
+          "Undo"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "The repair shows a ghost of the object.",
+          "a": "Use a larger brush so it covers the whole object, set the source yourself with Alt-click, or try Clone or Patch with Copy."
+        }
+      ],
+      "related": [
+        "portrait-retouching",
+        "red-eye-removal",
+        "dodge-and-burn",
+        "expert-mode-tour"
+      ]
+    },
+    {
+      "slug": "dodge-and-burn",
+      "title": "Lighten and darken parts of a photo (dodge and burn)",
+      "time": "3 min",
+      "summary": "Paint light and shadow onto a face or a product with the Dodge and burn tool in Expert mode. The strokes are saved as masks, so you can change or remove them later.",
+      "keywords": [
+        "dodge",
+        "burn",
+        "sponge",
+        "lighten",
+        "darken",
+        "contouring",
+        "shape light"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert&tool=dodge",
+        "label": "Open Dodge and burn"
+      },
+      "steps": [
+        {
+          "title": "Open the photo in Expert mode and choose the tool",
+          "text": "Click **Expert**, then click **Dodge and burn** in the tool strip or press `O`.",
+          "shot": {
+            "name": "dodge-tool",
+            "alt": "The Expert workspace with the Dodge and burn tool ringed in the tool strip."
+          }
+        },
+        {
+          "title": "Pick a mode",
+          "text": "The bar above the photo has four modes: **Dodge** lightens, **Burn** darkens, **Sponge +** adds colour and **Sponge -** removes colour. Press `X` to swap between Dodge and Burn.",
+          "shot": {
+            "name": "dodge-options",
+            "alt": "The options bar with the mode switch Dodge, Burn, Sponge + and Sponge - ringed, then Size, Hardness, Flow, Exposure and Range."
+          }
+        },
+        {
+          "title": "Paint",
+          "text": "Paint over the cheeks and forehead to lighten, or along the sides of the face to darken. Several soft strokes look better than one strong one. Each stroke is one undo step.",
+          "shot": {
+            "name": "dodge-before",
+            "alt": "A portrait before dodge and burn.",
+            "caption": "Before."
+          }
+        },
+        {
+          "title": "Check the result",
+          "text": "Hold `\\` to compare with the original.",
+          "shot": {
+            "name": "dodge-after",
+            "alt": "The same portrait after dodging the forehead and cheeks and burning the sides of the face.",
+            "caption": "After."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The options",
+          "bullets": [
+            "**Size**, **Hardness** and **Flow**: the brush. Low hardness and flow build up softly.",
+            "**Exposure**: how strong each mode is. 100% is one stop.",
+            "**Range**: which tones the tool affects: **Shadows**, **Mid-tones**, **Highlights** or **All**.",
+            "**Protect tones**: keeps the colour and avoids clipping to pure white or black. On a narrow window the end of the bar, including this switch, can be cut off."
+          ]
+        },
+        {
+          "title": "Edit the strokes later",
+          "text": "Each mode becomes an effect called **Dodge and burn** in the Retouch tab, with its own mask. You can change its **Exposure**, hide it with its switch, or paint the mask again from the **Mask** tab.",
+          "shot": {
+            "name": "dodge-burn-mode",
+            "alt": "The options bar of the Dodge and burn tool."
+          }
+        }
+      ],
+      "tips": [
+        "Work at low **Flow** and build up slowly.",
+        "Dodge and burn is a good way to give a face shape without changing colour."
+      ],
+      "shortcuts": [
+        [
+          "O",
+          "Dodge and burn"
+        ],
+        [
+          "X",
+          "Swap Dodge and Burn"
+        ],
+        [
+          "[ and ]",
+          "Smaller and larger brush"
+        ]
+      ],
+      "related": [
+        "portrait-retouching",
+        "relight-and-depth",
+        "expert-masks-and-layers"
+      ]
+    },
+    {
+      "slug": "red-eye-removal",
+      "title": "Remove red-eye",
+      "time": "1 min",
+      "summary": "Click each red pupil to turn it back to a natural dark pupil. Only red pixels change, so a generous click area is safe.",
+      "keywords": [
+        "red eye",
+        "flash",
+        "pupil",
+        "redeye"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert&tool=redeye",
+        "label": "Open the Red-eye tool"
+      },
+      "steps": [
+        {
+          "title": "Choose the Red-eye tool",
+          "text": "Open the photo in Expert mode. Click **Red-eye** in the tool strip, or press `R`.",
+          "shot": {
+            "name": "redeye-tool",
+            "alt": "The Expert workspace with the Red-eye tool ringed in the tool strip."
+          }
+        },
+        {
+          "title": "Click each pupil",
+          "text": "Click the centre of each red pupil, or drag a small box over the eye. The bar above the photo says: Click each pupil, or drag a box over the eye.",
+          "shot": {
+            "name": "redeye-options",
+            "alt": "The Red-eye options bar: Pupil size 12.0 px and Darken 50%."
+          }
+        },
+        {
+          "title": "Adjust if needed",
+          "text": "**Pupil size** sets the area that is checked. **Darken** sets how dark the repaired pupil becomes. Both follow the last eye you placed. Click **Done** when finished."
+        }
+      ],
+      "tips": [
+        "Only red pixels are changed, so it is safe to click slightly larger than the pupil.",
+        "The sample photos used for these pictures have no red eyes, so there is no result picture here."
+      ],
+      "shortcuts": [
+        [
+          "R",
+          "Red-eye"
+        ]
+      ],
+      "related": [
+        "portrait-retouching",
+        "heal-clone-and-patch"
+      ]
+    },
+    {
+      "slug": "liquify",
+      "title": "Reshape with Liquify and the face sliders",
+      "time": "4 min",
+      "summary": "Push, pull, pucker and bloat parts of a photo with the Liquify brush, or reshape a face with named sliders such as Face width and Smile. Edits stay re-editable.",
+      "keywords": [
+        "liquify",
+        "warp",
+        "reshape",
+        "slim",
+        "face reshape",
+        "smile",
+        "pucker",
+        "bloat",
+        "twirl"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert&tool=liquify",
+        "label": "Open Liquify"
+      },
+      "video": {
+        "name": "liquify",
+        "alt": "Screen recording: in Expert mode the Liquify tool is chosen, two gentle strokes push the sides of a jaw inwards, and the split view compares before and after.",
+        "caption": "Two gentle strokes, then the split view."
+      },
+      "steps": [
+        {
+          "title": "Choose Liquify",
+          "text": "Open your photo in Expert mode and click **Liquify** in the tool strip.",
+          "shot": {
+            "name": "liquify-tool",
+            "alt": "The Expert workspace with the Liquify tool ringed in the tool strip."
+          }
+        },
+        {
+          "title": "Set the brush",
+          "text": "The bar above the photo has a **Tool** menu (it starts on **Forward warp**), **Size**, **Pressure** and **Density**. Keep **Pressure** modest: small moves look natural.",
+          "shot": {
+            "name": "liquify-options",
+            "alt": "The Liquify options bar: Tool Forward warp, Size, Pressure, Density, Show mask and Restore all.",
+            "caption": "The Liquify options bar."
+          }
+        },
+        {
+          "title": "Drag on the photo",
+          "text": "Drag from the part you want to move in the direction it should go. A short, gentle stroke is usually enough.",
+          "shot": {
+            "name": "liquify-before",
+            "alt": "A portrait before Liquify.",
+            "caption": "Before."
+          }
+        },
+        {
+          "title": "Compare and finish",
+          "text": "Press `\\` to compare. Click **Restore all** to remove every liquify stroke on the photo, or **Done** to leave the tool.",
+          "shot": {
+            "name": "liquify-after",
+            "alt": "The same portrait after two gentle strokes along the jaw.",
+            "caption": "After. The jaw is slightly narrower."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The Tool menu",
+          "bullets": [
+            "**Forward warp**: pushes pixels along your stroke.",
+            "**Reconstruct**: paints back towards the original.",
+            "**Smooth**: evens out a messy warp.",
+            "**Twirl clockwise** and **Twirl counter-clockwise**: rotate pixels.",
+            "**Pucker**: pulls pixels towards the centre of the brush.",
+            "**Bloat**: pushes them outward.",
+            "**Push left**: slides pixels sideways.",
+            "**Freeze mask** and **Thaw mask**: protect an area from the brush, or release it."
+          ]
+        },
+        {
+          "title": "Freeze an area",
+          "text": "Paint with **Freeze mask** over anything that must not move, such as a hairline or a straight edge. Turn on **Show mask** to see the frozen area in red. **Thaw mask** removes the protection."
+        },
+        {
+          "title": "Reshape a face with sliders",
+          "text": [
+            "For faces there is a second way. Open the **Lens** tab and the **Face-aware liquify** card, then click **Find faces**. It runs on your device. When it says one face was found, move a slider.",
+            "If there is more than one face, choose which one from the **Face** menu.",
+            "The sliders are in groups. **Face shape**: **Face width**, **Jawline**, **Chin height**, **Forehead**. **Eyes**: **Eye size**, **Eye height**, **Eye width**, **Eye tilt**, **Eye distance**. **Nose**: **Nose width**, **Nose height**. **Mouth**: **Smile**, **Upper lip**, **Lower lip**, **Mouth width**, **Mouth height**. Nothing changes until a slider moves."
+          ],
+          "shot": {
+            "name": "face-liquify-sliders",
+            "alt": "The Face-aware liquify card with Find faces, the Face shape and Eyes groups, Face width at minus 14 and Eye size at plus 16."
+          }
+        },
+        {
+          "title": "Before and after with the face sliders",
+          "text": "Here Face width was lowered a little, Eye size raised a little and Smile raised slightly.",
+          "shot": {
+            "name": "face-liquify-after",
+            "alt": "A portrait after small face-slider changes: a slightly narrower face, larger eyes and a slightly broader smile.",
+            "caption": "After."
+          }
+        },
+        {
+          "title": "Find faces first",
+          "text": "The first step is the **Find faces** button.",
+          "shot": {
+            "name": "face-liquify-start",
+            "alt": "The Face-aware liquify card in the Lens tab with the Find faces button ringed."
+          }
+        }
+      ],
+      "tips": [
+        "Small changes look real. Large ones look edited.",
+        "The face map made by **Find faces** is also what the Eyes, Teeth and Lips sliders in [Portrait retouch](help:portrait-retouching) use."
+      ],
+      "shortcuts": [
+        [
+          "[ and ]",
+          "Smaller and larger brush"
+        ],
+        [
+          "Ctrl+Z",
+          "Undo"
+        ],
+        [
+          "\\",
+          "Compare with the original"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "No face was found.",
+          "a": "Faces turned far away or covered are often missed. Try a photo where the face looks towards the camera."
+        }
+      ],
+      "related": [
+        "portrait-retouching",
+        "heal-clone-and-patch",
+        "expert-mode-tour"
+      ]
+    },
+    {
+      "slug": "raw-develop",
+      "title": "Develop a RAW photo",
+      "time": "5 min",
+      "summary": "Open a camera RAW or DNG file, set white balance, exposure and highlights, and save a normal picture. The file is read on your device and is never uploaded.",
+      "keywords": [
+        "raw",
+        "dng",
+        "nef",
+        "cr2",
+        "arw",
+        "develop",
+        "white balance",
+        "camera raw",
+        "exposure",
+        "highlight recovery"
+      ],
+      "launch": {
+        "href": "studio/?open=raw",
+        "label": "Open a RAW photo"
+      },
+      "steps": [
+        {
+          "title": "Start the RAW opener",
+          "text": "In the Design Studio, open the **Menu** at the top left and click **Open RAW photo...**. The address `studio/?open=raw` does the same, but shows a message with a **Choose a photo** button, because a browser only lets a button open the file chooser.",
+          "shot": {
+            "name": "raw-menu",
+            "alt": "The Menu with Open RAW photo... ringed. Next to it is Merge to HDR...."
+          }
+        },
+        {
+          "title": "The link version",
+          "text": "If you arrived from a link, click **Choose a photo** in the message at the bottom.",
+          "shot": {
+            "name": "raw-link",
+            "alt": "A message reading Open a camera RAW photo with the Choose a photo button ringed."
+          }
+        },
+        {
+          "title": "Allow camera RAW support",
+          "text": "DNG files open with JustEdit's own reader. Other camera files (Nikon, Canon, Sony and others) use an extra decoder that is downloaded the first time, and its licence is shown. A question may first say **This may not work here**. Click **Try anyway**. If you tick **Don't ask again on this device**, it will not ask again.",
+          "shot": {
+            "name": "raw-support",
+            "alt": "The Camera RAW support question, saying This may not work here, with the Try anyway button ringed."
+          }
+        },
+        {
+          "title": "Wait for the picture",
+          "text": "A preview appears quickly and the full picture follows while it is processed. The first time takes longer because of the decoder. A large file may be worked on at a smaller size for speed, and a message says when it is. Export uses the full file when the device can.",
+          "shot": {
+            "name": "raw-opened",
+            "alt": "A RAW landscape photo of a lake and mountains open in Expert mode with the Develop card open on the right."
+          }
+        },
+        {
+          "title": "Set the develop controls",
+          "text": "The **Develop** card is on the **Light** tab. Choose a **Profile** and a **White balance**, then drag **Exposure**, **Highlights**, **Shadows** and the other sliders.",
+          "shot": {
+            "name": "raw-develop-card",
+            "alt": "The Develop card: Profile Auto, White balance As shot, Exposure, Contrast, Highlights, Shadows, Whites, Blacks, Highlight recovery and Vibrance."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Click **Download** to save a normal JPEG, PNG or WebP. See [Download a design](help:download-a-design)."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Before",
+          "text": "Here highlights were pulled down, shadows lifted, and contrast and vibrance raised a little. This is the photo as first opened.",
+          "shot": {
+            "name": "raw-before",
+            "alt": "The RAW photo as first opened.",
+            "caption": "Before."
+          }
+        },
+        {
+          "title": "After",
+          "text": "The sky has more detail, the shadows are lighter and the colours richer.",
+          "shot": {
+            "name": "raw-after",
+            "alt": "The same photo after the develop sliders.",
+            "caption": "After."
+          },
+          "tip": "If a sky is washed out, lower **Highlights** first."
+        },
+        {
+          "title": "Tone sliders",
+          "text": "**Exposure** is in stops (EV). **Contrast**, **Highlights**, **Shadows**, **Whites** and **Blacks** shape the tones. **Vibrance** and **Saturation** are under Presence.",
+          "shot": {
+            "name": "raw-tone-sliders",
+            "alt": "The Develop card scrolled to show the sliders after changes."
+          }
+        },
+        {
+          "title": "Profile and white balance",
+          "text": [
+            "**Profile** sets the look of the base picture. The choices are Auto, None (linear), Camera neutral, Standard, Vivid, Portrait, Landscape, Flat (for grading), Monochrome and Monochrome high contrast. **Auto** uses Standard on RAW and HDR layers.",
+            "**White balance** can be As shot, Auto, Daylight, Cloudy, Shade, Tungsten, Fluorescent, Flash or Custom. With **Custom**, **Temp** (in kelvin) and **Tint** sliders appear. A higher temperature warms the picture."
+          ]
+        },
+        {
+          "title": "Highlight recovery",
+          "text": "**Highlight recovery** says what happens where the camera sensor was overexposed. **Reconstruct** rebuilds colour from nearby information, **Clip to white** clips, and **Off** leaves it as recorded. Large overexposed areas can still show faint colour casts at their edges."
+        },
+        {
+          "title": "Sharpening and noise reduction",
+          "text": "Open the **Detail** tab and the **Detail (RAW)** card for **Sharpening amount**, **Radius**, **Detail** and **Masking**, noise reduction (**Luminance noise**, **Luminance detail**, **Colour noise**, **Colour detail**), and a **Demosaic** choice for how the sensor pattern is interpreted.",
+          "shot": {
+            "name": "raw-detail",
+            "alt": "The Detail (RAW) card with Sharpening and Noise reduction sliders and the Demosaic menu."
+          }
+        },
+        {
+          "title": "Lens corrections",
+          "text": "In the **Lens** tab, **Lens corrections** offers **Remove chromatic aberration**, **Distortion**, **Vignetting** with **Midpoint**, **Red / cyan fringe**, **Blue / yellow fringe** and **Defringe** for purple and green edges. There is no lens database, so corrections are by eye.",
+          "shot": {
+            "name": "raw-lens",
+            "alt": "The Lens corrections card with Remove chromatic aberration, Distortion, Vignetting, fringe and defringe sliders."
+          }
+        },
+        {
+          "title": "A single-photo HDR look",
+          "text": "The **HDR tone mapping** card on the **Light** tab squeezes a wide range of brightness into the picture. See [Merge bracketed photos into HDR](help:hdr-merge) for its controls.",
+          "shot": {
+            "name": "raw-tonemap",
+            "alt": "The HDR tone mapping card, with Method, Strength, Detail, Highlights, Shadows, Saturation and Halo control."
+          }
+        }
+      ],
+      "tips": [
+        "After a RAW opens, **Retouch**, **Colour** and the other Expert tabs work on it like on any photo.",
+        "Everything is done on your device. The RAW file is not uploaded.",
+        "Very large RAW files may not be stored inside the design. You are told when that is so."
+      ],
+      "faq": [
+        {
+          "q": "Which files open?",
+          "a": "DNG, plus camera formats from Nikon, Canon, Sony, Fujifilm, Olympus, Panasonic, Pentax, Samsung and others through the extra decoder."
+        },
+        {
+          "q": "Why was I asked about camera RAW support?",
+          "a": "Camera formats need a larger decoder module. The question lets you try it. If it fails, nothing is lost."
+        }
+      ],
+      "related": [
+        "hdr-merge",
+        "expert-mode-tour",
+        "colour-grading",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "hdr-merge",
+      "title": "Merge bracketed photos into HDR",
+      "time": "4 min",
+      "summary": "Combine two to nine photos of the same scene taken at different exposures into one picture with detail in both bright windows and dark corners.",
+      "keywords": [
+        "hdr",
+        "bracket",
+        "exposure bracketing",
+        "merge",
+        "tone mapping",
+        "window",
+        "high dynamic range"
+      ],
+      "launch": {
+        "href": "studio/?open=hdr",
+        "label": "Merge photos to HDR"
+      },
+      "steps": [
+        {
+          "title": "Get your bracketed photos ready",
+          "text": "Take two to nine photos of the same scene at different exposures, ideally from a tripod, with the same size. Use all RAW files or all ordinary pictures (JPEG or PNG), not a mix.",
+          "shot": {
+            "name": "hdr-middle",
+            "alt": "A room with bright windows, shown at normal exposure: the windows are washed out and the corners are dark.",
+            "caption": "One of the photos on its own."
+          }
+        },
+        {
+          "title": "Start the merge",
+          "text": "Open the **Menu** at the top left and click **Merge to HDR...**. From the address `studio/?open=hdr`, a message appears with a **Choose photos** button.",
+          "shot": {
+            "name": "hdr-menu",
+            "alt": "The Menu with Merge to HDR... ringed, and the message Merge 2 to 9 bracketed photos into one HDR picture at the bottom."
+          }
+        },
+        {
+          "title": "Choose the photos",
+          "text": "Click **Choose photos** and select all the brackets at once.",
+          "shot": {
+            "name": "hdr-link",
+            "alt": "The message Merge 2 to 9 bracketed photos into one HDR picture with the Choose photos button ringed."
+          }
+        },
+        {
+          "title": "Wait for the merge",
+          "text": "A message says Merging, with a **Cancel** button. The photos are aligned, moving things are handled and the exposures are combined on your device.",
+          "shot": {
+            "name": "hdr-merging",
+            "alt": "The studio with the message Merging 3 photos to HDR and a Cancel button."
+          }
+        },
+        {
+          "title": "See the result",
+          "text": "A new layer called HDR merge opens with tone mapping and a Standard profile already applied. A message says the merge is ready and the size it was merged at on this device.",
+          "shot": {
+            "name": "hdr-done",
+            "alt": "The studio after the merge: the merged room photo with the Develop card, and the message that the merge is ready."
+          }
+        },
+        {
+          "title": "Fine-tune",
+          "text": "Use the **HDR tone mapping** and **Develop** cards on the **Light** tab to adjust the look, then **Download**.",
+          "shot": {
+            "name": "hdr-merged",
+            "alt": "The merged picture: detail is visible in the windows and in the shadows.",
+            "caption": "After the merge."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "HDR tone mapping controls",
+          "text": [
+            "**Method** chooses between **Local**, **Exposure fusion** and the other options in its menu. **Strength** sets how much the effect does, **Detail** adds or softens local contrast, **Highlights** and **Shadows** pull those tones, **Saturation** sets colour, and **Halo control** limits glow around edges.",
+            "The merged result opens with the local method already at moderate strength."
+          ],
+          "shot": {
+            "name": "hdr-tonemap",
+            "alt": "The HDR tone mapping card with Method, Strength, Detail, Highlights, Shadows, Saturation and Halo control."
+          }
+        },
+        {
+          "title": "Size limit",
+          "text": "The merge is made at up to a set size that depends on your device, and the message after the merge says which. The result can be smaller than your source photos."
+        },
+        {
+          "title": "If the merge fails",
+          "text": "A handheld set that moved a lot, or with a change of position (a step sideways), cannot be aligned. Use a tripod or keep the camera still, and try again."
+        }
+      ],
+      "tips": [
+        "Cancel any time with the **Cancel** button in the message.",
+        "With RAW files, exposures are read from the camera data. Otherwise they are estimated from the pictures.",
+        "The pictures here were made from one stock photo by darkening and brightening it, so they show the controls, not what real brackets give."
+      ],
+      "faq": [
+        {
+          "q": "How many photos do I need?",
+          "a": "Two to nine."
+        },
+        {
+          "q": "Can I get an HDR look from one photo?",
+          "a": "Yes. Use **HDR tone mapping** on a single RAW or ordinary photo. See [Develop a RAW photo](help:raw-develop)."
+        }
+      ],
+      "related": [
+        "raw-develop",
+        "colour-grading",
+        "expert-mode-tour"
+      ]
+    },
+    {
+      "slug": "relight-and-depth",
+      "title": "Add light with Relight and depth",
+      "time": "4 min",
+      "summary": "Place a new light on a photo and see it light the subject and cast shadows on the wall behind. JustEdit makes a depth map of the photo on your device to do this.",
+      "keywords": [
+        "relight",
+        "light",
+        "depth map",
+        "rim light",
+        "catchlight",
+        "light rays",
+        "fog",
+        "lighting",
+        "shadow"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert&tool=light",
+        "label": "Open the Light tool"
+      },
+      "steps": [
+        {
+          "title": "Open the photo in Expert mode",
+          "text": "Click **Expert** and open the **Relight** tab on the rail.",
+          "shot": {
+            "name": "relight-tab",
+            "alt": "The Relight tab on the rail ringed, with a portrait open.",
+            "caption": "Before relighting."
+          }
+        },
+        {
+          "title": "See the Relight cards",
+          "text": "The tab has five cards: **Relight**, **Rim light**, **Catchlights**, **Light rays** and **Depth fog**.",
+          "shot": {
+            "name": "relight-cards",
+            "alt": "The Relight tab with five cards: Relight, Rim light, Catchlights, Light rays and Depth fog."
+          }
+        },
+        {
+          "title": "Choose the Light tool",
+          "text": "Click **Light** in the tool strip, or press `K`.",
+          "shot": {
+            "name": "light-tool",
+            "alt": "The Light tool ringed in the tool strip."
+          }
+        },
+        {
+          "title": "Add a light and make a depth map",
+          "text": "Click **Add light**. A round handle appears on the photo. Click **Depth map** to make the depth map on your device. This takes a few seconds, and the button says **Making depth** meanwhile. Shadows and shaping need a depth map.",
+          "shot": {
+            "name": "light-options",
+            "alt": "The Light tool options bar with Add light, Depth map ringed, and Show depth."
+          }
+        },
+        {
+          "title": "Check the depth map",
+          "text": "Click **Show depth** to see the depth map: near things are lighter, far things darker. Click it again to hide it.",
+          "shot": {
+            "name": "depth-overlay",
+            "alt": "The depth map over a portrait: the person is light, the wall is dark."
+          }
+        },
+        {
+          "title": "Drag the light and set its strength",
+          "text": "Drag the round handle to where the light should come from. Then set **Intensity** and the other sliders on the **Relight** card.",
+          "shot": {
+            "name": "light-on-photo",
+            "alt": "The light handle dragged to the left of the portrait with the Relight card open."
+          }
+        },
+        {
+          "title": "Look at the result",
+          "text": "Click **Done**. The light shapes the face and throws a shadow of the head on the wall.",
+          "shot": {
+            "name": "relight-after",
+            "alt": "The portrait lit from the left with a shadow of the head on the wall behind.",
+            "caption": "After."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The Relight card",
+          "text": "**Light** can be **Sun**, **Bulb** or **Spot**. Then **Position** (X and Y), **Height**, **Intensity**, **Temperature** and **Tint**, and a **Gel** colour. **Softness** and **Falloff** control the edge and the reach. Under **Surface** there is **Shine**, with more controls below.",
+          "shot": {
+            "name": "relight-controls",
+            "alt": "The Relight card with Light type, Position, Height, Intensity, Temperature, Tint, Gel, Softness, Falloff and Surface Shine."
+          }
+        },
+        {
+          "title": "Other cards",
+          "bullets": [
+            "**Rim light**: a back light that outlines the subject.",
+            "**Catchlights**: small highlights in the eyes.",
+            "**Light rays**: streaming light, like sun through trees.",
+            "**Depth fog**: fog and haze that grows with distance."
+          ]
+        },
+        {
+          "title": "Limits",
+          "text": "The depth map is an estimate made by a small model, so edges around hair and thin objects are soft. Relighting adds a light and shifts mood. It will not match a studio reshoot."
+        }
+      ],
+      "tips": [
+        "Start with a small **Intensity** and raise it.",
+        "Without a depth map the light still works, but it cannot shape the subject or cast shadows."
+      ],
+      "shortcuts": [
+        [
+          "K",
+          "Light tool"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Is my photo uploaded to make the depth map?",
+          "a": "No. The depth model runs on your device."
+        }
+      ],
+      "related": [
+        "portrait-retouching",
+        "dodge-and-burn",
+        "creative-effects",
+        "expert-mode-tour"
+      ]
+    }
+  ]
+}

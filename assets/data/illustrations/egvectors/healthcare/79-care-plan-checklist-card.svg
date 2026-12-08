@@ -1,0 +1,136 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s79-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s79-glow" cx="0.3" cy="0.3" r="0.52">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s79-glow-2" cx="0.78" cy="0.72" r="0.45">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s79-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s79-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s79-glow-2)"/>
+
+<!-- Back Stacked Care Document -->
+<rect x="108" y="54" width="548" height="476" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.05"/>
+<rect x="96" y="44" width="548" height="476" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="96" y="44" width="548" height="476" rx="16" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Main Care Plan Checklist Card -->
+<rect x="66" y="80" width="564" height="454" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="58" y="72" width="564" height="454" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="58" y="72" width="564" height="454" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Header with Clipboard/Cross Emblem -->
+<rect x="84" y="94" width="42" height="42" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="98" y="103" width="14" height="24" rx="3" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2"/>
+<line x1="102" y1="112" x2="108" y2="112" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+<line x1="102" y1="118" x2="108" y2="118" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+
+<rect x="140" y="98" width="164" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="140" y="116" width="108" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<!-- Overall Plan Progress Bar -->
+<rect x="84" y="152" width="512" height="44" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="102" y="164" width="128" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="536" y="162" width="42" height="10" rx="5" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="102" y="178" width="476" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="102" y="178" width="372" height="8" rx="4" class="c-success" fill="#10B981"/>
+
+<!-- Milestone Checklist Rows -->
+<!-- Row 1: Completed -->
+<rect x="84" y="212" width="512" height="64" rx="12" class="c-success-soft" fill="#ECFDF5" fill-opacity="0.55"/>
+<rect x="84" y="212" width="512" height="64" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="114" cy="244" r="13" class="c-success" fill="#10B981"/>
+<path d="M108.5 243.5 L112 247 L119.5 239.5 L121 241 L112 250 L107 245 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="140" y="232" width="166" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="140" y="248" width="108" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="510" y="233" width="68" height="22" rx="11" class="c-surface" fill="#FFFFFF"/>
+<rect x="522" y="241" width="44" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Row 2: Completed -->
+<rect x="84" y="288" width="512" height="64" rx="12" class="c-success-soft" fill="#ECFDF5" fill-opacity="0.55"/>
+<rect x="84" y="288" width="512" height="64" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="114" cy="320" r="13" class="c-success" fill="#10B981"/>
+<path d="M108.5 319.5 L112 323 L119.5 315.5 L121 317 L112 326 L107 321 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="140" y="308" width="188" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="140" y="324" width="96" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="510" y="309" width="68" height="22" rx="11" class="c-surface" fill="#FFFFFF"/>
+<rect x="522" y="317" width="44" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Row 3: Active / In Progress -->
+<rect x="84" y="364" width="512" height="64" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="84" y="364" width="512" height="64" rx="12" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5"/>
+<circle cx="114" cy="396" r="13" class="c-primary-soft" fill="#EEF2FF"/>
+<circle cx="114" cy="396" r="6" class="c-primary" fill="#4F46E5"/>
+<rect x="140" y="384" width="152" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="140" y="400" width="120" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="498" y="385" width="80" height="22" rx="11" class="c-primary" fill="#4F46E5"/>
+<rect x="514" y="393" width="48" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Row 4: Scheduled -->
+<rect x="84" y="440" width="512" height="64" rx="12" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.7"/>
+<rect x="84" y="440" width="512" height="64" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="114" cy="472" r="13" class="c-surface" fill="#FFFFFF"/>
+<circle cx="114" cy="472" r="13" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="140" y="460" width="144" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+<rect x="140" y="476" width="90" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+<!-- Floating 2.5D Care Team Note & Goal Badge (Right) -->
+<rect x="506" y="138" width="254" height="202" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="498" y="130" width="254" height="202" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="498" y="130" width="254" height="202" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="518" y="150" width="108" height="24" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+<circle cx="533" cy="162" r="4" class="c-primary" fill="#4F46E5"/>
+<rect x="543" y="159" width="70" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<rect x="518" y="190" width="176" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="518" y="210" width="210" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="518" y="224" width="184" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+<rect x="518" y="238" width="140" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+<!-- Mini Adherence Sparkline -->
+<rect x="518" y="262" width="214" height="50" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<path d="M532 298 L564 292 L596 286 L628 288 L660 276 L692 272 L716 270" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="716" cy="270" r="4.5" class="c-success" fill="#10B981"/>
+</svg>

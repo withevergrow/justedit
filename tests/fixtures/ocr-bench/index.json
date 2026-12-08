@@ -1,0 +1,371 @@
+{
+ "fixtures": [
+  {
+   "id": "en-clean",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-clean.png"
+  },
+  {
+   "id": "en-poor",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "poor",
+   "image": "en-poor.jpg"
+  },
+  {
+   "id": "en-photo",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "photo",
+   "image": "en-photo.jpg"
+  },
+  {
+   "id": "en-100dpi",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "dpi100",
+   "image": "en-100dpi.png"
+  },
+  {
+   "id": "en-columns",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "columns",
+   "image": "en-columns.png"
+  },
+  {
+   "id": "en-table",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "table",
+   "image": "en-table.png"
+  },
+  {
+   "id": "es-clean",
+   "lang": "es",
+   "langs": [
+    "spa"
+   ],
+   "kind": "clean",
+   "image": "es-clean.png"
+  },
+  {
+   "id": "fr-clean",
+   "lang": "fr",
+   "langs": [
+    "fra"
+   ],
+   "kind": "clean",
+   "image": "fr-clean.png"
+  },
+  {
+   "id": "de-clean",
+   "lang": "de",
+   "langs": [
+    "deu"
+   ],
+   "kind": "clean",
+   "image": "de-clean.png"
+  },
+  {
+   "id": "hi-clean",
+   "lang": "hi",
+   "langs": [
+    "hin"
+   ],
+   "kind": "clean",
+   "image": "hi-clean.png"
+  },
+  {
+   "id": "ar-clean",
+   "lang": "ar",
+   "langs": [
+    "ara"
+   ],
+   "kind": "clean",
+   "image": "ar-clean.png"
+  },
+  {
+   "id": "fr-ar-mixed",
+   "lang": "fr+ar",
+   "langs": [
+    "fra",
+    "ara"
+   ],
+   "kind": "mixed",
+   "image": "fr-ar-mixed.png"
+  },
+  {
+   "id": "zh-clean",
+   "lang": "zh",
+   "langs": [
+    "chi_sim"
+   ],
+   "kind": "clean",
+   "image": "zh-clean.png"
+  },
+  {
+   "id": "ja-clean",
+   "lang": "ja",
+   "langs": [
+    "jpn"
+   ],
+   "kind": "clean",
+   "image": "ja-clean.png"
+  },
+  {
+   "id": "ko-clean",
+   "lang": "ko",
+   "langs": [
+    "kor"
+   ],
+   "kind": "clean",
+   "image": "ko-clean.png"
+  },
+  {
+   "id": "en-8pt",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-8pt.png",
+   "hard": true
+  },
+  {
+   "id": "en-150dpi",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-150dpi.png",
+   "hard": true
+  },
+  {
+   "id": "en-75dpi",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-75dpi.png",
+   "hard": true
+  },
+  {
+   "id": "en-jpeg",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-jpeg.jpg",
+   "hard": true
+  },
+  {
+   "id": "en-skew3",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-skew3.png",
+   "hard": true
+  },
+  {
+   "id": "en-skew7",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-skew7.png",
+   "hard": true
+  },
+  {
+   "id": "en-lowcontrast",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-lowcontrast.jpg",
+   "hard": true
+  },
+  {
+   "id": "en-colour",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-colour.png",
+   "hard": true
+  },
+  {
+   "id": "en-styles",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "clean",
+   "image": "en-styles.png",
+   "hard": true
+  },
+  {
+   "id": "en-dense",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "dense",
+   "image": "en-dense.png",
+   "hard": true
+  },
+  {
+   "id": "en-photo-12",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "photo",
+   "image": "en-photo-12.jpg",
+   "hard": true
+  },
+  {
+   "id": "en-photo-rot90",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "photo",
+   "image": "en-photo-rot90.jpg",
+   "hard": true
+  },
+  {
+   "id": "hi-poor",
+   "lang": "hi",
+   "langs": [
+    "hin"
+   ],
+   "kind": "clean",
+   "image": "hi-poor.jpg",
+   "hard": true
+  },
+  {
+   "id": "ar-poor",
+   "lang": "ar",
+   "langs": [
+    "ara"
+   ],
+   "kind": "clean",
+   "image": "ar-poor.jpg",
+   "hard": true
+  },
+  {
+   "id": "fr-ar-poor",
+   "lang": "fr+ar",
+   "langs": [
+    "fra",
+    "ara"
+   ],
+   "kind": "mixed",
+   "image": "fr-ar-poor.jpg",
+   "hard": true
+  },
+  {
+   "id": "zh-poor",
+   "lang": "zh",
+   "langs": [
+    "chi_sim"
+   ],
+   "kind": "clean",
+   "image": "zh-poor.jpg",
+   "hard": true
+  },
+  {
+   "id": "ja-poor",
+   "lang": "ja",
+   "langs": [
+    "jpn"
+   ],
+   "kind": "clean",
+   "image": "ja-poor.jpg",
+   "hard": true
+  },
+  {
+   "id": "ko-poor",
+   "lang": "ko",
+   "langs": [
+    "kor"
+   ],
+   "kind": "clean",
+   "image": "ko-poor.jpg",
+   "hard": true
+  },
+  {
+   "id": "en-news3",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "news3",
+   "image": "en-news3.png",
+   "hard": true
+  },
+  {
+   "id": "en-news2",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "news2",
+   "image": "en-news2.jpg",
+   "hard": true
+  },
+  {
+   "id": "en-plaintable",
+   "lang": "en",
+   "langs": [
+    "eng"
+   ],
+   "kind": "plaintable",
+   "image": "en-plaintable.png",
+   "hard": true
+  },
+  {
+   "id": "ru-clean",
+   "lang": "ru",
+   "langs": [
+    "rus"
+   ],
+   "kind": "clean",
+   "image": "ru-clean.png"
+  },
+  {
+   "id": "ru-poor",
+   "lang": "ru",
+   "langs": [
+    "rus"
+   ],
+   "kind": "clean",
+   "image": "ru-poor.jpg",
+   "hard": true
+  }
+ ],
+ "note": "Generated by tests/fixtures/ocr-bench/make.js; scored by scripts/ocr-bench.js."
+}

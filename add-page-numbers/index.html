@@ -1,0 +1,430 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Add Page Numbers to PDF: Free &amp; Offline | JustEdit</title>
+<meta name="description" content="Add page numbers to a PDF for free. Pick one of six positions and a format like Page 1 of N, set the start number, size and colour, skip the cover, and check a live preview. No upload, works offline.">
+<meta name="keywords" content="add page numbers to pdf, number pdf pages, pdf page numbering, page x of y pdf, insert page numbers pdf, skip cover page numbering, free pdf tool offline">
+<link rel="canonical" href="https://justedit.io/add-page-numbers/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F5F5F7">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JustEdit">
+<meta property="og:title" content="Add Page Numbers to PDF: Free &amp; Private">
+<meta property="og:description" content="Number PDF pages in your browser: six positions, Page 1 of N, skip the cover, live preview. Nothing is uploaded.">
+<meta property="og:url" content="https://justedit.io/add-page-numbers/">
+<meta property="og:image" content="https://justedit.io/assets/photos/tools/add-page-numbers/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/le-skins.css">
+<link rel="stylesheet" href="../assets/css/le-kit.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="stylesheet" href="../assets/css/le-footer.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Add Page Numbers to PDF","url":"https://justedit.io/add-page-numbers/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Add page numbers to a PDF for free. Pick one of six positions and a format like Page 1 of N, set the start number, size and colour, skip the cover, and check a live preview. No upload, works offline.","featureList":["Six positions: top or bottom, left, centre or right","Formats 1, Page 1, Page 1 of N and 1 / N","Any start number","Leave the cover page without a number","Font size, margin and colour","Live preview of any page","Settings remembered on this device","Numbers added as vector text, nothing re-compressed","Works offline","No upload: files stay on your device"]},{"@type":"HowTo","name":"How do I add page numbers to a PDF?","totalTime":"PT1M","step":[{"@type":"HowToStep","position":1,"name":"Add your PDF","text":"Drop a PDF onto the page, or press Choose a PDF. The first page appears in the preview."},{"@type":"HowToStep","position":2,"name":"Choose where and how","text":"Tap a position on the little page, pick a format such as Page 1 of N, and set the start number, size and colour. The preview updates as you go."},{"@type":"HowToStep","position":3,"name":"Add the numbers","text":"Press Add page numbers. The numbered PDF downloads, and the original stays as it was."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I add page numbers to a PDF for free?","acceptedAnswer":{"@type":"Answer","text":"Drop your PDF here, choose a position and format, then press Add page numbers. The numbered PDF downloads at once, with no sign-up, watermark or upload."}},{"@type":"Question","name":"Can I skip the first page or cover?","acceptedAnswer":{"@type":"Answer","text":"Yes. Turn on Leave the cover without a number and numbering starts on page two. The start number you set is used for the first numbered page."}},{"@type":"Question","name":"Can I use the format Page 1 of N?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose Page 1 of N or 1 / N. N is worked out from the number of numbered pages and your start number."}},{"@type":"Question","name":"Are my files uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. The PDF is read and edited locally with JavaScript, so your document never leaves your device. The tool also works offline."}},{"@type":"Question","name":"Will adding page numbers reduce quality?","acceptedAnswer":{"@type":"Answer","text":"No. The original page content is kept as it is. Numbers are added as vector text on top of each page, so nothing is re-compressed or turned into pictures."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JustEdit","item":"https://justedit.io/"},{"@type":"ListItem","position":2,"name":"PDF tools","item":"https://justedit.io/#pdf"},{"@type":"ListItem","position":3,"name":"Add Page Numbers","item":"https://justedit.io/add-page-numbers/"}]}]}
+</script>
+<style>
+/* Position picker drawn as a little page: three spots at the top, three at the bottom. */
+.pn-page { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 56px auto auto; gap: 6px; max-width: 260px; padding: 8px; border-radius: 12px; border: var(--hair-w) solid var(--line); background: var(--surface); }
+.pn-page .tl-chip { min-height: var(--target); padding: 0 6px; font-size: 12.5px; justify-content: center; }
+.pn-page .pn-lab { grid-column: 1 / -1; font-size: 12px; font-weight: 700; letter-spacing: 0.04em; color: var(--muted); padding: 2px 4px 0; }
+.pn-page .pn-lab:first-child { padding-top: 0; }
+.pn-page .pn-lines { grid-column: 1 / -1; display: grid; gap: 7px; align-content: center; padding: 0 10px; }
+.pn-page .pn-lines i { display: block; height: 5px; border-radius: 3px; background: var(--fill-2, var(--fill)); }
+.pn-page .pn-lines i:nth-child(2) { width: 80%; }
+.tl-preview-stage > canvas { max-height: min(58vh, 560px); }
+.tl-preview-stage { min-height: 280px; }
+.pn-color { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.pn-color .tl-chip { min-width: var(--target); padding: 0 10px; }
+.pn-color .tl-chip i { width: 18px; height: 18px; border-radius: 50%; background: var(--c); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.18); }
+.pn-color input[type="color"] { width: var(--target); height: var(--target); padding: 4px; border: var(--hair-w) solid var(--line); border-radius: 999px; background: var(--surface); cursor: pointer; }
+</style>
+</head>
+<body class="tl-page" data-tl-cat="pdf">
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site-header"><div class="container">
+  <a class="logo" href="../"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>JustEdit</a>
+  <span class="nav-spacer"></span>
+  <button class="btn btn-sm install-btn" type="button"> Install app</button>
+  <a class="btn btn-sm" href="../#all-tools">All tools</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../#pdf">PDF tools</a> › Add Page Numbers</nav>
+
+  <section class="tl-hero" aria-labelledby="tl-title">
+    <div class="tl-hero-copy">
+      <p class="tl-kicker"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16M4 15h16M10 3 8 21M16 3l-2 18"/></svg></i>Add Page Numbers</p>
+      <h1 id="tl-title">Number your PDF pages, <em>just so.</em></h1>
+      <p class="tl-promise">Pick a spot and a format like <strong>Page 1 of N</strong>, skip the cover if you like, and see it on the page before you save. Numbers are crisp vector text, and nothing is uploaded.</p>
+      <ul class="tl-trust" aria-label="Why it is safe">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free, no account</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No upload</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works offline</li>
+      </ul>
+    </div>
+    <figure class="tl-art" aria-hidden="true">
+      <span class="tl-blob"></span>
+      <span class="tl-art-fb"><svg viewBox="0 0 400 400">
+        <rect x="96" y="70" width="150" height="200" rx="12" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/>
+        <rect x="126" y="100" width="150" height="200" rx="12" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/>
+        <rect x="156" y="130" width="150" height="200" rx="12" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/>
+        <rect x="176" y="154" width="80" height="11" rx="5.5" style="fill:var(--tl-a)"/><rect x="176" y="180" width="110" height="7" rx="3.5" style="fill:var(--fill-2)"/><rect x="176" y="196" width="94" height="7" rx="3.5" style="fill:var(--fill-2)"/><rect x="176" y="220" width="110" height="60" rx="8" style="fill:var(--tl-c)"/>
+        <rect x="204" y="298" width="54" height="22" rx="11" style="fill:var(--tl-b)"/><text x="231" y="314" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">3 / 12</text>
+        <rect x="150" y="344" width="100" height="34" rx="17" style="fill:var(--tl-a)"/><text x="200" y="367" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">1 … N</text>
+      </svg></span>
+      <img data-tl-src="add-page-numbers/hero.webp" alt="" width="720" height="720" decoding="async">
+    </figure>
+  </section>
+
+  <section class="tl-app" id="tool" aria-label="Add Page Numbers to PDF" data-state="empty">
+    <ol class="tl-steps" aria-label="Steps">
+      <li aria-current="step">Add a PDF</li>
+      <li>Choose the style</li>
+      <li>Save</li>
+    </ol>
+
+    <div class="tl-drop" id="drop" aria-describedby="drop-hint">
+      <span class="tl-stack" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M12 18v-6M9 15l3-3 3 3"/></svg></i></span>
+      <h2 class="tl-drop-title">Drop a PDF here</h2>
+      <button type="button" class="btn btn-primary btn-lg" data-tl-choose>Choose a PDF</button>
+      <span class="tl-drop-more">or drop another PDF to switch</span>
+      <p class="tl-drop-hint" id="drop-hint">One PDF · edited on this device, never uploaded</p>
+      <input type="file" aria-label="Choose a PDF file">
+    </div>
+
+    <div class="tl-work tl-split" id="work" hidden>
+      <div style="display:grid;gap:var(--s-4);min-width:0">
+        <div class="tl-bar">
+          <p class="tl-bar-sum" id="sum"></p>
+          <button class="btn btn-primary" id="go" type="button" disabled>Add page numbers</button>
+        </div>
+        <div class="tl-progress" id="prog" hidden><i></i></div>
+        <div id="note" hidden></div>
+        <div class="tl-preview">
+          <div class="tl-preview-stage" id="stage"><canvas id="cv" role="img" aria-label="Preview of the numbered page"></canvas></div>
+          <div class="tl-preview-nav"><button class="tl-ibtn" type="button" id="prev" aria-label="Previous page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 18-6-6 6-6"/></svg></button><span id="pinfo"></span><button class="tl-ibtn" type="button" id="next" aria-label="Next page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 18 6-6-6-6"/></svg></button></div>
+        </div>
+      </div>
+      <div class="tl-side">
+        <fieldset class="tl-set" id="opts">
+          <legend>Numbers</legend>
+          <div class="tl-row">
+            <div class="tl-row-head"><span class="tl-label" id="posL">Where on the page</span></div>
+            <div class="pn-page" id="pos" role="radiogroup" aria-labelledby="posL">
+              <span class="pn-lab" aria-hidden="true">Top of the page</span>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="tl" aria-label="Top left">Left</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="tc" aria-label="Top center">Center</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="tr" aria-label="Top right">Right</button>
+              <span class="pn-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+              <span class="pn-lab" aria-hidden="true">Bottom of the page</span>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="bl" aria-label="Bottom left">Left</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="bc" aria-label="Bottom center">Center</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="br" aria-label="Bottom right">Right</button>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-row-head"><span class="tl-label" id="fmtL">How it reads</span></div>
+            <div class="tl-chips" id="fmt" role="radiogroup" aria-labelledby="fmtL">
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="n">3</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="page">Page 3</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="pageof">Page 3 of 12</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="slash">3 / 12</button>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-row-head"><label for="start">First page number</label></div>
+            <input class="input" id="start" type="number" min="0" value="1" inputmode="numeric">
+          </div>
+          <label class="check"><input type="checkbox" id="skip"> Leave the cover without a number</label>
+          <div class="tl-row">
+            <div class="tl-row-head"><label for="fs">Size</label><output id="fsV" for="fs">Normal (11 pt)</output></div>
+            <input type="range" id="fs" min="6" max="36" value="11">
+          </div>
+          <div class="tl-row">
+            <div class="tl-row-head"><label for="mg">Distance from edge</label><output id="mgV" for="mg">Normal (28 pt)</output></div>
+            <input type="range" id="mg" min="6" max="100" value="28">
+          </div>
+          <div class="tl-row">
+            <div class="tl-row-head"><span class="tl-label" id="colL">Colour</span></div>
+            <div class="pn-color">
+              <div class="tl-chips" id="colChips" role="radiogroup" aria-labelledby="colL">
+                <button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="#333333" aria-label="Dark grey" style="--c:#333333"><i></i></button>
+                <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="#8a8a8a" aria-label="Light grey" style="--c:#8a8a8a"><i></i></button>
+                <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="#1d4ed8" aria-label="Blue" style="--c:#1d4ed8"><i></i></button>
+              </div>
+              <input type="color" id="col" value="#333333" aria-label="Pick any colour">
+            </div>
+          </div>
+        </fieldset>
+        <p class="tl-private">Edited on this device. Your choices are remembered here.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="how">
+    <p class="k-label">Three steps</p>
+    <h2 id="how">How do I add page numbers to a PDF?</h2>
+    <p class="tl-answer"><strong>Drop your PDF above, pick a position and format, and press Add page numbers.</strong> The preview shows exactly what each page will look like before you save.</p>
+    <ol class="tl-howto">
+      <li><h3>Add your PDF</h3><p>Drop a PDF onto the page, or press Choose a PDF. The first page appears in the preview.</p></li>
+      <li><h3>Choose where and how</h3><p>Tap a position on the little page, pick a format such as Page 1 of N, and set the start number, size and colour. The preview updates as you go.</p></li>
+      <li><h3>Add the numbers</h3><p>Press Add page numbers. The numbered PDF downloads, and the original stays as it was.</p></li>
+    </ol>
+    <figure class="tl-clip" data-tl-clip="add-page-numbers/clip" hidden>
+      <div class="tl-clip-frame"><video muted playsinline loop preload="none" aria-label="Screen recording: a PDF is added, bottom right and Page 1 of N are chosen, the preview updates, and the numbered PDF is saved."></video>
+        <button type="button" class="btn btn-sm tl-clip-btn" hidden><span>Play</span></button></div>
+      <figcaption>Bottom right, Page 1 of N, saved.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="what">
+    <p class="k-label">How it works</p>
+    <h2 id="what">How are page numbers added to a PDF?</h2>
+    <div class="tl-duo">
+      <div class="tl-prose">
+        <p><strong>Each page gets its number drawn on top as real vector text, in the position you chose, measured from the page's visible edge.</strong> Text, images, links and page sizes underneath are kept exactly as they were, so the numbers stay crisp at any zoom and nothing is re-compressed.</p>
+        <p>You can use the formats 1, Page 1, Page 1 of N or 1 / N, start from any number, and leave a cover page unnumbered. Sizes and distances are in PDF points (72 points make an inch). The work is done on your device with the open-source pdf-lib library, in Helvetica; nothing is uploaded, and the tool works offline once loaded.</p>
+      </div>
+    <div class="k-scroll">
+      <table class="k-versus">
+        <caption class="tl-sr">JustEdit compared with a typical upload page numbering tool</caption>
+        <thead><tr><th scope="col"></th><th scope="col" class="is-us">JustEdit</th><th scope="col">Upload sites</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Files leave your device</th><td class="is-us"><span class="k-yes">No</span></td><td><span class="k-no">Yes</span></td></tr>
+          <tr><th scope="row">Account or email</th><td class="is-us"><span class="k-yes">None</span></td><td>Often</td></tr>
+          <tr><th scope="row">Position</th><td class="is-us"><span class="k-yes">Any of six places</span></td><td>Often a few</td></tr>
+          <tr><th scope="row">Start number and skipped pages</th><td class="is-us"><span class="k-yes">You choose</span></td><td>Sometimes</td></tr>
+          <tr><th scope="row">Works offline</th><td class="is-us"><span class="k-yes">Yes</span></td><td><span class="k-no">No</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </section>
+
+  <section class="tl-sec tl-faq" aria-labelledby="faq">
+    <p class="k-label">FAQ</p>
+    <h2 id="faq">Questions people ask</h2>
+    <div class="faq">
+      <details><summary>How do I add page numbers to a PDF for free?</summary><p>Drop your PDF here, choose a position and format, then press Add page numbers. The numbered PDF downloads at once, with no sign-up, watermark or upload.</p></details>
+      <details><summary>Can I skip the first page or cover?</summary><p>Yes. Turn on Leave the cover without a number and numbering starts on page two. The start number you set is used for the first numbered page.</p></details>
+      <details><summary>Can I use the format Page 1 of N?</summary><p>Yes. Choose Page 1 of N or 1 / N. N is worked out from the number of numbered pages and your start number.</p></details>
+      <details><summary>Are my files uploaded?</summary><p>No. The PDF is read and edited locally with JavaScript, so your document never leaves your device. The tool also works offline.</p></details>
+      <details><summary>Will adding page numbers reduce quality?</summary><p>No. The original page content is kept as it is. Numbers are added as vector text on top of each page, so nothing is re-compressed or turned into pictures.</p></details>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="rel">
+    <p class="k-label">Keep going</p>
+    <h2 id="rel">What else can I add to a PDF?</h2>
+    <ul class="tl-more">
+      <li class="tl-more-hub"><a class="tl-hub" href="../pdf/">
+        <img class="tl-hub-bg" src="../assets/photos/jobs/pdf-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <img class="tl-hub-art" src="../assets/photos/jobs/art/pdf.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+        <span class="tl-hub-body"><span class="k-label">PDF Studio</span><b>Sign, fill, edit and organize PDFs on this device</b><small>Add text and signatures, fill forms, reorder pages and export, in one free editor.</small></span>
+      </a></li>
+      <li><a class="tl-rel" href="../watermark-pdf/"><span class="tl-rel-pic"><img data-tl-src="watermark-pdf/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11z"/></svg></span><span class="tl-rel-body"><b>Watermark PDF</b><small>Stamp text across every page.</small></span></a></li>
+      <li><a class="tl-rel" href="../organize-pdf/"><span class="tl-rel-pic"><img data-tl-src="organize-pdf/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span><span class="tl-rel-body"><b>Organize PDF</b><small>Reorder, rotate or delete pages.</small></span></a></li>
+      <li><a class="tl-rel" href="../merge-pdf/"><span class="tl-rel-pic"><img data-tl-src="merge-pdf/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h13"/><path d="M8 12h13"/><path d="M8 18h13"/><path d="M3 6h.01"/><path d="M3 12h.01"/><path d="M3 18h.01"/></svg></span><span class="tl-rel-body"><b>Merge PDF</b><small>Combine PDFs into one file.</small></span></a></li>
+      <li><a class="tl-rel" href="../split-pdf/"><span class="tl-rel-pic"><img data-tl-src="split-pdf/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3h7v7"/><path d="M10 21H3v-7"/><path d="M21 3l-7 7"/><path d="M3 21l7-7"/></svg></span><span class="tl-rel-body"><b>Split PDF</b><small>Take pages out, or split a PDF into parts.</small></span></a></li>
+    </ul>
+  </section>
+
+  <aside class="k-cta tl-cta" aria-labelledby="cta-t">
+    <div>
+      <h2 class="k-title" id="cta-t">Add more than numbers?</h2>
+      <p>Open the PDF in the PDF Studio to add text, a signature or form answers. Free, no account.</p>
+    </div>
+    <div class="k-actions"><a class="btn btn-lg k-btn-on-deep" href="../pdf-studio/">Edit your PDF</a></div>
+    <img class="tl-cta-art" src="../assets/photos/jobs/art/pdf.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+  </aside>
+</main>
+
+<!-- BEGIN site footer -->
+        <footer class="hp-foot lh-mega">
+          <div class="lh-sky lh-deco" aria-hidden="true"></div>
+          <div class="lh-foot-lead">
+            <a class="le-brand lh-brand26" href="../"><span class="lh-mark26"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><clipPath id="lefa-tile"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z"/></clipPath><radialGradient id="lefa-gb" cx=".96" cy=".98" r=".66"><stop offset="0" stop-color="#B0114F" stop-opacity=".55"/><stop offset="1" stop-color="#B0114F" stop-opacity="0"/></radialGradient><linearGradient id="lefa-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lefa-cream" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#F1E3CF"/></linearGradient><radialGradient id="lefa-warm" cx=".96" cy=".98" r=".7"><stop offset="0" stop-color="#EF7A45" stop-opacity=".16"/><stop offset="1" stop-color="#EF7A45" stop-opacity="0"/></radialGradient><linearGradient id="lefa-drop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B0114F"/><stop offset=".45" stop-color="#EF8C57"/><stop offset="1" stop-color="#FEB38C"/></linearGradient></defs><g clip-path="url(#lefa-tile)"><g class="je-ink"><rect width="512" height="512" fill="#14162B"/><rect width="512" height="512" fill="url(#lefa-gb)"/><rect width="512" height="512" fill="url(#lefa-sheen)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(255,255,255,.34)"/></g><g class="je-cream" display="none"><rect width="512" height="512" fill="url(#lefa-cream)"/><rect width="512" height="512" fill="url(#lefa-warm)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(20,22,43,.28)"/></g></g><g class="je-glyph"><path class="je-j" d="M175.6 429.5 177.3 422.6Q191.1 422.6 202.9 412.8Q214.6 402.9 220.5 379.1L266.4 214.7Q268.5 206.7 267.8 203.5Q267.1 200.2 263 200.2Q257.8 200.2 253.3 205.2Q248.8 210.2 244.3 221.9L236.4 243H229.8L239.5 216.1Q246.7 196 261.4 188.3Q276.1 180.5 291.6 180.5Q309.2 180.5 317 187.9Q324.8 195.3 325.5 206.6Q326.2 217.8 323.1 228.8L293.4 336.9Q288.5 357.3 282.6 371.1Q276.8 384.9 269 394.6Q261.2 404.3 250.2 412.2Q239.5 419.8 221.9 424.7Q204.3 429.5 175.6 429.5Z" fill="#fff"/><path d="M279.5 131.1Q279.5 112.5 291.6 103.5Q303.7 94.5 321.7 94.5Q336.9 94.5 344.6 100.4Q352.4 106.2 352.4 118Q352.4 134.2 340.2 144.1Q327.9 153.9 309.9 153.9Q295.1 153.9 287.3 148Q279.5 142.2 279.5 131.1Z" fill="url(#lefa-drop)"/></g></svg></span><span class="lh-word26 le-wordmark">justedit<span></span></span></a>
+            <p class="lh-foot-title lh-rebus">Built for <span class="lh-rb lh-rb-a" aria-hidden="true"><img src="../assets/img/home/people-08.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></span> people who believe their <span class="lh-rb lh-rb-b" aria-hidden="true"><img src="../assets/img/home/travel-08.webp" width="560" height="374" alt="" loading="lazy" decoding="async"></span> photos and <span class="lh-rb lh-rb-c" aria-hidden="true"><img src="../assets/photos/jobs/pdf-card.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span> papers are <em>their own.<svg class="lh-rb-loop" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 60 14, 150 10, 292 18 M 284 9 C 250 30, 120 38, 18 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em><span class="lh-rb-pet" aria-hidden="true"><img src="../assets/photos/landing/corgi.webp" width="322" height="520" alt="" loading="lazy" decoding="async"></span></p>
+            <div class="lh-foot-cta"><a class="btn btn-gold btn-lg" href="../studio/"><span data-i18n="home.cta">Edit a photo or design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn btn-lg lh-foot-install" data-le-install>Install the app</button></div>
+          </div>
+          <div class="lh-lcards"><div class="lh-lcard lc-a"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><div><h3>Studios</h3><p>Make anything, start to finish</p></div></div><ul><li><a href="../studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><span>Design Studio <em class="lh-badge">Popular</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span>PDF Studio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../quick-makers/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Quick makers <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?mode=expert"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Expert mode</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../design-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Templates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../social-media-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="18" rx="1.5"/></svg></span><span>Social media templates <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?tool=collage"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></span><span>Collage maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-b"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><h3>Photo tools</h3><p>One job, one tap</p></div></div><ul><li><a href="../studio/?tool=cutout"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span>Remove a background</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-compressor/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span>Compress images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-resizer/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span>Resize images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-converter/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span>Convert images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-cropper/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span>Crop images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../photo-privacy/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Photo privacy check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-c"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div><h3>PDF tools</h3><p>Paperwork, without the paper</p></div></div><ul><li><a href="../merge-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h10a2 2 0 0 1 2 2v12"/><rect x="2" y="2" width="12" height="16" rx="2"/></svg></span><span>Merge PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../split-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M12 22v-8"/></svg></span><span>Split PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../jpg-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><span>JPG to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-to-jpg/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>PDF to JPG</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/?panel=sign"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2.5-2 4-8 6.5-8 2.8 0-.8 8 2.2 8 2 0 2.6-3.5 4.6-3.5 1.6 0 1.7 2.5 4.7 2.5"/><path d="M3 21h18"/></svg></span><span>Sign a PDF <em class="lh-badge">Free</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../convert-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></span><span>Convert to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-d"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/></svg></span><div><h3>Make and learn</h3><p>Recipes, agents and more</p></div></div><ul><li><a href="../recipes/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg></span><span>Recipes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../ai-agents/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>For AI agents</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../open-design-format/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>Open design format</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../device-check/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span>Device check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../tools/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Every tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../llms.txt"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>llms.txt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div>
+<section class="lh-stage" data-lh-stage aria-label="The studio pets">
+            <div class="lh-stage-word" aria-hidden="true">justedit</div>
+            <div class="lh-stage-mid">
+              <div class="lh-stage-head"><p class="lh-stage-name" aria-live="polite" data-lh-pet-name>Miso the cat</p></div>
+              <button type="button" class="lh-stage-nav lh-stage-prev" data-lh-pet-prev aria-label="Previous pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="lh-stage-pet" data-lh-pet role="img" aria-label="Miso the cat, the studio pet. It watches your pointer."></div>
+              <button type="button" class="lh-stage-nav lh-stage-next" data-lh-pet-next aria-label="Next pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            </div>
+          </section>
+          <div class="lh-foot-base">
+            <div class="lh-fb-brand"><div class="lh-fb-id"><span class="lh-fb-mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><linearGradient id="lefb-sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D2040"/><stop offset="1" stop-color="#121427"/></linearGradient><linearGradient id="lefb-sc" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EFE0C9"/></linearGradient><linearGradient id="lefb-sd" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C21E58"/><stop offset="1" stop-color="#FF9A5E"/></linearGradient></defs><g class="je-ink"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sb)"/></g><g class="je-cream" display="none"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sc)"/></g><g class="je-glyph"><path class="je-j" d="M152.5 473 154.7 464.1Q172.5 464.1 187.5 451.5Q202.6 438.9 210.1 408.3L269.1 197.3Q271.8 187.1 270.9 182.9Q270 178.6 264.7 178.6Q258 178.6 252.3 185.1Q246.5 191.5 240.7 206.6L230.5 233.6H222.1L234.5 199Q243.8 173.3 262.7 163.4Q281.5 153.4 301.5 153.4Q324.1 153.4 334 162.9Q344 172.4 344.9 186.9Q345.8 201.3 341.8 215.4L303.7 354.2Q297.5 380.4 289.9 398.1Q282.4 415.8 272.4 428.2Q262.5 440.6 248.3 450.8Q234.5 460.6 211.9 466.8Q189.3 473 152.5 473Z" fill="#fff"/><path d="M285.9 90Q285.9 66.1 301.5 54.5Q317 43 340 43Q359.5 43 369.5 50.5Q379.5 58.1 379.5 73.1Q379.5 94 363.7 106.6Q348 119.2 325 119.2Q305.9 119.2 295.9 111.7Q285.9 104.2 285.9 90Z" fill="url(#lefb-sd)"/></g></svg></span><p><b>&copy; 2026 <span class="le-wordmark">justedit<span></span></span></b><span>Made for people who keep their files to themselves.</span></p></div>
+            <p class="lh-fb-safe"><span class="lh-fb-dot" aria-hidden="true"></span><span data-i18n="footer.privacy">Works offline. Your bills, IDs, and photos never leave your device.</span></p><a class="lh-fb-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Evergrow gets businesses recommended on ChatGPT and AI search"><img src="../assets/img/evergrow/evergrow-mark-64.webp" width="20" height="20" alt="" decoding="async" loading="lazy"><span>Powered by <b>Evergrow</b></span></a></div>
+            <nav class="lh-fb-links" aria-label="Legal and more"><a href="../about/" data-i18n="footer.privacyPolicy">Privacy policy</a><a href="../terms/" data-i18n="footer.terms">Terms of Use</a><a href="../licenses/" data-i18n="footer.licences">Licences</a><a href="../privacy-proof/" data-i18n="footer.checkIt">Check it yourself</a><a href="../help/" data-i18n="drawer.help">Help and guides</a><a href="../llms.txt">llms.txt</a></nav>
+            <div class="lh-fb-lang" data-le-lang-slot></div>
+            <details class="lh-credits"><summary data-i18n="footer.credits">Image credits</summary><p class="hp-credits">Photos via Openverse: <a href="https://stocksnap.io/photo/friends-fun-TK55STNQN8" rel="noopener">Matt Moloney</a> (CC0), <a href="https://www.flickr.com/photos/135396164@N05/29183443693" rel="noopener">freestocks.org</a> (CC0), <a href="https://www.flickr.com/photos/92082510@N04/49728296203" rel="noopener">*rboed*</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), <a href="https://www.flickr.com/photos/59383938@N04/52540347293" rel="noopener">Robin Mulligan</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), resized and cropped. The homepage cut-outs and all screen recordings were made with JustEdit itself; some backgrounds and illustrations were generated for JustEdit. Flowers, leaves, people, objects and backgrounds on this site are from <a href="https://pixabay.com/" rel="noopener">Pixabay</a> (<a href="https://pixabay.com/service/license-summary/" rel="noopener license">Pixabay Content License</a>), cut out with JustEdit; sources in <a href="../assets/photos/landing/credits.json">credits.json</a>.</p></details>
+          </div>
+        </footer>
+        <!-- END site footer -->
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/le-tool-ui.js"></script>
+<script src="../assets/vendor/pdf-lib.min.js"></script>
+<script src="../assets/vendor/pdf.min.js"></script>
+<script>
+(function () {
+'use strict';
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var PDFDocument = PDFLib.PDFDocument, StandardFonts = PDFLib.StandardFonts, rgb = PDFLib.rgb;
+if (window.pdfjsLib) pdfjsLib.GlobalWorkerOptions.workerSrc = '../assets/vendor/pdf.worker.min.js';
+function isPdf(f) { return /pdf$/i.test(f.type) || /\.pdf$/i.test(f.name); }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function hexRgb(h) { var n = parseInt(h.slice(1), 16); return rgb((n >> 16 & 255) / 255, (n >> 8 & 255) / 255, (n & 255) / 255); }
+function debounce(fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
+
+var ui = LETool.app($('#tool'));
+var prefs = LETool.prefs('add-page-numbers', { pos: 'bc', fmt: 'pageof', start: 1, skip: false, fs: 11, mg: 28, col: '#333333' });
+var P = prefs.get();
+var file = null, bytes = null, srcDoc = null, page = 0, lastOut = null;
+var pos = LETool.chips($('#pos'), function (v) { prefs.set({ pos: v }); changed(); });
+var fmt = LETool.chips($('#fmt'), function (v) { prefs.set({ fmt: v }); changed(); });
+var colChips = LETool.chips($('#colChips'), function (v) { $('#col').value = v; prefs.set({ col: v }); changed(); });
+pos.set(P.pos, true); fmt.set(P.fmt, true);
+$('#start').value = P.start; $('#skip').checked = P.skip; $('#fs').value = P.fs; $('#mg').value = P.mg; $('#col').value = P.col; colChips.set(P.col, true);
+function outputs() {
+  var fs = +$('#fs').value, mg = +$('#mg').value;
+  $('#fsV').textContent = (fs < 10 ? 'Small' : fs <= 14 ? 'Normal' : 'Large') + ' (' + fs + ' pt)';
+  $('#mgV').textContent = (mg < 20 ? 'Close to the edge' : mg <= 40 ? 'Normal' : 'Far from the edge') + ' (' + mg + ' pt)';
+}
+outputs();
+$('#start').addEventListener('input', function () { var v = parseInt(this.value, 10); if (v >= 0) prefs.set({ start: v }); changed(); });
+$('#skip').addEventListener('change', function () { prefs.set({ skip: this.checked }); changed(); });
+['fs', 'mg'].forEach(function (id) {
+  $('#' + id).addEventListener('input', function () { outputs(); changed(); });
+  $('#' + id).addEventListener('change', function () { var o = {}; o[id] = +this.value; prefs.set(o); });
+});
+$('#col').addEventListener('input', function () { colChips.set(this.value, true); prefs.set({ col: this.value }); changed(); });
+
+LETool.drop($('#drop'), { accept: 'application/pdf,.pdf', onFiles: function (f) { onFile(f[0]); } });
+function fail(title, text, actions) { ui.state('error').progress(false); LETool.notice($('#note'), { kind: 'error', title: title, text: text, actions: actions }); }
+
+function opts() { return { pos: pos.get(), fmt: fmt.get(), start: Math.max(0, parseInt($('#start').value, 10) || 0), fs: +$('#fs').value, mg: +$('#mg').value, color: hexRgb($('#col').value), skip: $('#skip').checked }; }
+function text(o, n, total) {
+  var N = o.start + total - 1;
+  return o.fmt === 'n' ? String(n) : o.fmt === 'page' ? 'Page ' + n : o.fmt === 'pageof' ? 'Page ' + n + ' of ' + N : n + ' / ' + N;
+}
+/* list: [{ page, n }], numbers drawn from the visible (crop) box. */
+function stamp(doc, list, o, total) {
+  return doc.embedFont(StandardFonts.Helvetica).then(function (font) {
+    list.forEach(function (it) {
+      var box = it.page.getCropBox(), t = text(o, it.n, total), w = font.widthOfTextAtSize(t, o.fs);
+      var x = o.pos[1] === 'l' ? box.x + o.mg : o.pos[1] === 'c' ? box.x + (box.width - w) / 2 : box.x + box.width - o.mg - w;
+      var y = o.pos[0] === 't' ? box.y + box.height - o.mg - o.fs * 0.72 : box.y + o.mg;
+      it.page.drawText(t, { x: x, y: y, size: o.fs, font: font, color: o.color });
+    });
+  });
+}
+function count() { return srcDoc ? srcDoc.getPageCount() : 0; }
+/* the format buttons show the real thing: this page's number and this file's page count */
+function exampleLabels(o, n, total) {
+  var ex = n === null ? o.start : n;
+  [].forEach.call(document.querySelectorAll('#fmt [data-v]'), function (b) { b.textContent = text({ start: o.start, fmt: b.getAttribute('data-v') }, ex, Math.max(total, 1)); });
+}
+function numberOf(i, o) { return o.skip ? (i === 0 ? null : o.start + i - 1) : o.start + i; }
+var tok = 0;
+var preview = debounce(function () {
+  if (!srcDoc) return;
+  var my = ++tok, o = opts(), cnt = count(), total = o.skip ? cnt - 1 : cnt, n = numberOf(page, o);
+  exampleLabels(o, n, total);
+  $('#stage').classList.add('is-busy');
+  $('#pinfo').innerHTML = 'Page <b>' + (page + 1) + '</b> of ' + cnt + (n === null ? ' · cover, no number' : ' · shows “' + esc(text(o, n, Math.max(total, 1))) + '”');
+  $('#prev').disabled = page === 0; $('#next').disabled = page >= cnt - 1;
+  PDFDocument.create().then(function (d) {
+    return d.copyPages(srcDoc, [page]).then(function (ps) {
+      d.addPage(ps[0]);
+      return (n === null ? Promise.resolve() : stamp(d, [{ page: ps[0], n: n }], o, Math.max(total, 1))).then(function () { return d.save(); });
+    });
+  }).then(function (data) {
+    if (my !== tok) return;
+    return pdfjsLib.getDocument({ data: data, isEvalSupported: false }).promise.then(function (doc) {
+      return doc.getPage(1).then(function (pg) {
+        var v = pg.getViewport({ scale: 1 }), dpr = Math.min(window.devicePixelRatio || 1, 2);
+        var vp = pg.getViewport({ scale: Math.min(620 / v.width, 760 / v.height) * dpr });
+        var off = document.createElement('canvas'); off.width = vp.width; off.height = vp.height;
+        return pg.render({ canvasContext: off.getContext('2d'), viewport: vp }).promise.then(function () {
+          if (my !== tok) return;
+          var cv = $('#cv'); cv.width = off.width; cv.height = off.height; cv.style.width = (off.width / dpr) + 'px';
+          cv.getContext('2d').drawImage(off, 0, 0);
+          cv.setAttribute('aria-label', 'Preview of page ' + (page + 1) + (n === null ? ', no number' : ', numbered ' + text(o, n, Math.max(total, 1))));
+        });
+      }).then(function () { doc.destroy(); }, function () { doc.destroy(); });
+    });
+  }).catch(function () {}).then(function () { if (my === tok) $('#stage').classList.remove('is-busy'); });
+}, 140);
+function summary() {
+  if (!srcDoc) return;
+  var o = opts(), cnt = count(), total = o.skip ? cnt - 1 : cnt;
+  var btn = $('#go'); if (!btn.getAttribute('aria-busy')) btn.disabled = total < 1;
+  $('#sum').innerHTML = total < 1 ? 'Only a cover page: nothing to number' : '<b>' + total + ' page' + (total > 1 ? 's' : '') + '</b> numbered ' + o.start + ' to ' + (o.start + total - 1) + (o.skip ? ' · cover left plain' : '');
+}
+function changed() { if (lastOut) { lastOut = null; LETool.notice($('#note'), null); ui.state('ready').step(2); } summary(); preview(); }
+$('#prev').onclick = function () { if (page > 0) { page--; preview(); } };
+$('#next').onclick = function () { if (page < count() - 1) { page++; preview(); } };
+
+function onFile(f) {
+  if (!f) return;
+  if (!isPdf(f)) { IT.say('That file is not a PDF'); return; }
+  file = f; srcDoc = null; page = 0; lastOut = null; LETool.notice($('#note'), null);
+  $('#work').hidden = false; $('#drop').classList.add('is-compact');
+  $('#sum').textContent = 'Reading ' + f.name + '…'; $('#go').disabled = true;
+  ui.state('working').progress(null);
+  f.arrayBuffer().then(function (b) {
+    bytes = new Uint8Array(b);
+    return PDFDocument.load(bytes, { updateMetadata: false });
+  }).then(function (doc) {
+    srcDoc = doc; ui.progress(false).state('ready').step(2);
+    page = $('#skip').checked && doc.getPageCount() > 1 ? 1 : 0;
+    summary(); preview();
+    /* bring the preview into view: the page and its number should be visible without scrolling */
+    try { var r = $('#tool').getBoundingClientRect(); if (r.top > 90 || r.top < 0) window.scrollTo({ top: window.scrollY + r.top - 72 }); } catch (e) {}
+  }).catch(function (e) {
+    $('#sum').textContent = f.name;
+    if (/encrypt/i.test(e && e.message)) fail('This PDF is protected', 'It needs a password or is locked against changes, so numbers cannot be added. If you know the password, unlock it first, then add the unlocked copy.', [{ label: 'Unlock a PDF', href: '../password-protect-pdf/' }]);
+    else fail('Could not read this PDF', 'The file may be damaged or not a real PDF. Try opening it in another app and saving it again as PDF.');
+  });
+}
+$('#go').onclick = function () {
+  if (!bytes) return;
+  var btn = $('#go'); btn.setAttribute('aria-busy', 'true'); btn.disabled = true;
+  ui.state('working').step(3).progress(null);
+  var o = opts(), doc, list = [];
+  PDFDocument.load(bytes, { updateMetadata: false }).then(function (d) {
+    doc = d;
+    doc.getPages().forEach(function (pg, i) { if (o.skip && i === 0) return; list.push({ page: pg, n: o.start + list.length }); });
+    return stamp(doc, list, o, list.length);
+  }).then(function () { return doc.save(); }).then(function (out) {
+    lastOut = { blob: new Blob([out], { type: 'application/pdf' }), name: IT.baseName(file.name) + '-numbered.pdf' };
+    IT.download(lastOut.blob, lastOut.name, { quiet: true });
+    ui.state('done').progress(false);
+    LETool.notice($('#note'), { kind: 'done', title: lastOut.name, text: list.length + ' page' + (list.length > 1 ? 's' : '') + ' numbered · ' + IT.formatBytes(lastOut.blob.size) + '. Your download has started.', actions: [{ label: 'Download again', onClick: function () { IT.download(lastOut.blob, lastOut.name, { quiet: true }); } }] });
+    IT.celebrate('Numbered PDF ready');
+  }).catch(function (e) {
+    fail('Could not add the numbers', (e && e.message || String(e)) + '. Try again, or save the PDF again from the app that made it.');
+  }).then(function () { btn.removeAttribute('aria-busy'); summary(); });
+};
+ui.state('empty').step(1);
+})();
+</script>
+<script src="../assets/js/le-footer.js" defer></script>
+</body>
+</html>

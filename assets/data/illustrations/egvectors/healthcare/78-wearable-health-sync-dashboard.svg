@@ -1,0 +1,137 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s78-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s78-glow" cx="0.3" cy="0.45" r="0.5">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.16"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s78-glow-2" cx="0.75" cy="0.3" r="0.45">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s78-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s78-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s78-glow-2)"/>
+
+<!-- Sync Telemetry Paths from Wearable Hub to Metric Cards -->
+<path d="M276 238 C326 238 330 144 378 144" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M276 300 H378" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-dasharray="5 5"/>
+<path d="M276 362 C326 362 330 454 378 454" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-dasharray="5 5"/>
+
+<!-- Left Wearable Device Sync Card (Zero Humans, Pure Device!) -->
+<rect x="64" y="102" width="228" height="404" rx="22" class="c-shadow" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="56" y="94" width="228" height="404" rx="20" class="c-surface" fill="#FFFFFF"/>
+<rect x="56" y="94" width="228" height="404" rx="20" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Sync Status Pill -->
+<rect x="92" y="118" width="156" height="28" rx="14" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="110" cy="132" r="4.5" class="c-success" fill="#10B981"/>
+<rect x="122" y="129" width="104" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Concentric Wireless Telemetry Rings -->
+<circle cx="170" cy="284" r="92" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.2" stroke-opacity="0.25"/>
+<circle cx="170" cy="284" r="74" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.3"/>
+
+<!-- Stylized Smartwatch Hardware (Abstract Device Only) -->
+<rect x="144" y="182" width="52" height="204" rx="14" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="144" y="182" width="52" height="204" rx="14" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="120" y="226" width="100" height="116" rx="26" class="c-ink" fill="#0F172A"/>
+<rect x="220" y="264" width="6" height="22" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="128" y="234" width="84" height="100" rx="20" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Watch Face Activity Ring & Pulse -->
+<circle cx="170" cy="284" r="28" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="6"/>
+<path d="M170 256 A28 28 0 1 1 144 294" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="6" stroke-linecap="round"/>
+<path d="M154 284 H161 L165 274 L170 294 L174 284 H185" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+
+<rect x="96" y="432" width="148" height="36" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="114" y="447" width="112" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+
+<!-- Right Card 1: HRV (ms) Waveform Card -->
+<rect x="386" y="72" width="366" height="142" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="378" y="64" width="366" height="142" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="378" y="64" width="366" height="142" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="402" y="84" width="94" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="402" y="98" width="60" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="652" y="82" width="70" height="22" rx="11" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="664" y="90" width="46" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<path d="M402 170 C432 168 446 138 474 140 C502 142 520 162 548 134 C576 106 604 128 634 118 C664 108 690 124 720 112" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="548" cy="134" r="4.5" class="c-primary" fill="#4F46E5"/>
+<circle cx="720" cy="112" r="5" class="c-accent" fill="#06B6D4"/>
+
+<!-- Right Card 2: Resting Heart Rate Bars -->
+<rect x="386" y="232" width="366" height="142" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="378" y="224" width="366" height="142" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="378" y="224" width="366" height="142" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="402" y="244" width="124" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="402" y="258" width="74" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="652" y="242" width="70" height="22" rx="11" class="c-accent-soft" fill="#ECFEFF"/>
+<circle cx="667" cy="253" r="4.5" class="c-accent" fill="#06B6D4"/>
+<rect x="678" y="250" width="32" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+<!-- 7-Day HR Bars -->
+<rect x="404" y="302" width="28" height="44" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="448" y="294" width="28" height="52" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="492" y="310" width="28" height="36" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="536" y="298" width="28" height="48" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="580" y="306" width="28" height="40" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="624" y="288" width="28" height="58" rx="6" class="c-accent" fill="#06B6D4"/>
+<rect x="668" y="296" width="28" height="50" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+
+<!-- Right Card 3: Active Zone & Steps Radial Gauge -->
+<rect x="386" y="392" width="366" height="142" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="378" y="384" width="366" height="142" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="378" y="384" width="366" height="142" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<circle cx="448" cy="455" r="38" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="9"/>
+<path d="M448 417 A38 38 0 1 1 413 471" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="9" stroke-linecap="round"/>
+<circle cx="448" cy="455" r="12" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="448" cy="455" r="5" class="c-success" fill="#10B981"/>
+
+<rect x="506" y="416" width="138" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="506" y="434" width="96" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="506" y="456" width="206" height="12" rx="6" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="506" y="456" width="168" height="12" rx="6" class="c-success" fill="#10B981"/>
+<rect x="506" y="480" width="98" height="18" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="518" y="486" width="74" height="6" rx="3" class="c-success" fill="#10B981"/>
+</svg>

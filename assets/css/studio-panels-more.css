@@ -1,0 +1,191 @@
+/* JustEdit studio: styles for the panels in le-studio-panels-more.js (moved from studio.css unchanged; docs/LOADING.md). */
+.sx-form.sx-inline { display: flex; gap: 8px; }
+.sx-form.sx-inline .sx-input { flex: 1; min-width: 0; }
+.sx-ratio-lock { margin-bottom: 1px; }
+.sx-ratio-lock[aria-pressed="false"] { opacity: 0.45; }
+.sx-proj-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+.sx-proj-grid > .sx-empty { grid-column: 1 / -1; }
+.sx-proj-grid > .skel-cards { margin-top: 0; }
+.sx-dropzone { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 16px; border-radius: 14px; border: 1.5px dashed var(--border-hover); color: var(--muted); font-size: 12.5px; text-align: center; }
+.sx-dropzone.is-over { border-color: var(--gold); background: var(--brand-soft); }
+.sx-dropzone .sx-ic { width: 18px; height: 18px; }
+.sx-usage { display: grid; gap: 10px; }
+.sx-usage-bar { height: 8px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
+.sx-usage-bar i { display: block; height: 100%; border-radius: inherit; background: var(--amethyst); }
+.sx-usage-rows { display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); }
+.sx-usage-rows b { color: var(--ink); font-weight: 700; }
+.sx-ledger { list-style: none; margin: 0; padding: 0; display: grid; }
+.sx-ledger li { display: grid; grid-template-columns: 14px 1fr auto; gap: 8px; align-items: center; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 12.5px; }
+.sx-ledger time { font-size: 11.5px; color: var(--faint); white-space: nowrap; }
+.sx-ledger-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--faint); }
+
+/* ---------- Versions / history ---------- */
+.sx-versions { display: grid; gap: 8px; }
+.sx-version {
+  display: grid; grid-template-columns: 64px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 8px; border-radius: 14px;
+  border: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: left; transition: border-color 0.15s, background 0.15s;
+}
+.sx-version:hover { border-color: var(--border-hover); background: var(--surface-2); }
+.sx-version.is-check { border-color: rgba(63, 103, 217, 0.6); }
+.sx-version-art { width: 64px; height: 48px; border-radius: 9px; background: var(--surface-3); overflow: hidden; display: grid; place-items: center; }
+.sx-version-art img { width: 100%; height: 100%; object-fit: cover; }
+.sx-version-txt { display: grid; gap: 2px; min-width: 0; }
+.sx-version-txt b { font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx-version-txt small { font-size: 11.5px; color: var(--faint); }
+.sx-version-go { font-size: 12px; font-weight: 700; color: var(--amethyst); padding-right: 4px; }
+.sx-hist { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.sx-hist-item { display: grid; grid-template-columns: 30px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 8px 6px 8px 8px; border-radius: 12px; background: var(--surface-2); }
+.sx-hist-item.is-reverted { opacity: 0.6; }
+.sx-hist-ic { width: 30px; height: 30px; border-radius: 9px; display: grid; place-items: center; background: var(--surface); color: var(--amethyst); }
+.sx-hist-ic .sx-ic { width: 16px; height: 16px; }
+.sx-hist-txt { display: grid; gap: 2px; min-width: 0; }
+.sx-hist-txt b { font-size: 13px; font-weight: 700; }
+.sx-hist-txt small { font-size: 11.5px; color: var(--muted); line-height: 1.4; }
+
+/* ---------- Design panel ---------- */
+.sx-cur-size { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 14px; border-radius: 16px; background: linear-gradient(135deg, rgba(63, 103, 217, 0.1), rgba(63, 103, 217, 0.16)); border: 1px solid var(--line); }
+.sx-cur-size > div { display: grid; gap: 2px; }
+.sx-cur-size strong { font-size: 17px; font-weight: 800; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.sx-cur-size small { font-size: 12px; color: var(--muted); }
+.sx-focal { display: grid; gap: 6px; }
+.sx-focal[hidden] { display: none; }
+.sx-focal-pad { position: relative; justify-self: center; border-radius: 10px; overflow: hidden; cursor: crosshair; touch-action: none; line-height: 0; box-shadow: inset 0 0 0 1px var(--line); }
+.sx-focal-pad canvas { display: block; max-width: 100%; }
+.sx-focal-dot { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.35), 0 4px 10px rgba(0, 0, 0, 0.35); background: rgba(63, 103, 217, 0.5); pointer-events: none; }
+.sx-focal small { font-size: 12px; color: var(--muted); text-align: center; }
+
+/* compare sizes */
+.sx-compare { display: grid; gap: 14px; }
+.sx-compare-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 14px; align-items: end; min-height: 120px; }
+.sx-compare-card { margin: 0; display: grid; gap: 8px; }
+.sx-compare-art { display: grid; place-items: center; padding: 10px; border-radius: 14px; background: var(--surface-2); min-height: 150px; }
+.sx-compare-img { max-width: 100%; max-height: 260px; height: auto; border-radius: 4px; box-shadow: 0 6px 18px rgba(21, 21, 21, 0.18); }
+.sx-compare-card figcaption { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.sx-compare-card figcaption b { font-size: 13px; }
+.sx-compare-card figcaption small { font-size: 11.5px; color: var(--faint); flex: 1; }
+
+/* layers */
+.sx-layers { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 4px; }
+.sx-layer {
+  position: relative; display: grid; grid-template-columns: 16px 38px minmax(0, 1fr) 34px 34px; align-items: center; gap: 6px;
+  padding: 4px 4px 4px calc(4px + var(--depth, 0) * 18px); border-radius: 12px; background: var(--surface); border: 1px solid var(--border);
+  transition: background 0.12s, border-color 0.12s;
+}
+.sx-layer:hover { background: var(--surface-2); }
+.sx-layer.is-group { grid-template-columns: 20px 16px 38px minmax(0, 1fr) 34px 34px; }
+.sx-layer-chev { width: 20px; height: 28px; padding: 0; border: 0; background: none; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+.sx-layer-chev .sx-ic { width: 12px; height: 12px; transition: transform 0.12s; }
+.sx-layer-chev[aria-expanded="true"] .sx-ic { transform: rotate(90deg); }
+.sx-layer.is-on { border-color: var(--gold); background: var(--brand-soft); }
+.sx-layer.is-hidden { opacity: 0.55; }
+.sx-layer.is-drag { z-index: 2; box-shadow: var(--shadow-lg); opacity: 0.95; }
+.sx-layer.is-over-top { box-shadow: 0 -2px 0 var(--amethyst); }
+.sx-layer.is-over-bottom { box-shadow: 0 2px 0 var(--amethyst); }
+.sx-layer-grip { cursor: grab; color: var(--faint); font-size: 12px; letter-spacing: -2px; text-align: center; touch-action: none; user-select: none; line-height: 1; padding: 10px 0; }
+.sx-layer-thumb { width: 38px; height: 38px; border-radius: 9px; background: var(--surface-3); display: grid; place-items: center; overflow: hidden; color: var(--amethyst); }
+.sx-layer-thumb img { width: 100%; height: 100%; object-fit: cover; }
+.sx-layer-thumb b { font-size: 16px; color: var(--ink); }
+.sx-layer-thumb .sx-ic { width: 18px; height: 18px; }
+.sx-layer-name { border: 0; background: none; text-align: left; padding: 8px 4px; cursor: pointer; font-size: 13px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; min-width: 0; }
+.sx-layer .sx-iconbtn { width: 34px; height: 34px; color: var(--muted); }
+.sx-layer .sx-iconbtn .sx-ic { width: 17px; height: 17px; }
+.sx-layer-lock[aria-pressed="false"] { opacity: 0.45; }
+.sx-layer-rename { min-height: 34px; }
+.sx-arr { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 10px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; font-size: 12.5px; font-weight: 650; min-width: 0; }
+.sx-arr span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx-arr:hover { background: var(--surface-2); }
+.sx-arr .sx-ic { width: 18px; height: 18px; color: var(--amethyst); }
+.sx-grid-3 .sx-arr { flex-direction: column; justify-content: center; gap: 4px; padding: 8px 4px; font-size: 11.5px; }
+.sx-xywh { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sx-xywh label { position: relative; display: block; }
+.sx-xywh span { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); font-size: 12px; font-weight: 750; color: var(--faint); pointer-events: none; }
+.sx-xywh input { padding-left: 30px; font-variant-numeric: tabular-nums; }
+.sx-palette { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sx-pal { display: grid; gap: 2px; padding: 0 0 8px; border: 1px solid var(--border); border-radius: 12px; overflow: hidden; background: var(--surface); cursor: pointer; text-align: left; }
+.sx-pal i { display: block; height: 54px; }
+.sx-pal b { font: 700 12px var(--mono); padding: 0 8px; }
+.sx-pal small { font-size: 10.5px; color: var(--faint); padding: 0 8px; }
+.sx-dl { margin: 0; display: grid; gap: 0; }
+.sx-dl div { display: flex; justify-content: space-between; gap: 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.sx-dl dt { color: var(--muted); }
+.sx-dl dd { margin: 0; font-weight: 650; text-align: right; overflow-wrap: anywhere; }
+:root[data-theme="dark"] .sx-version-go { color: #81A6FE; }
+@media (max-width: 767px) {
+  .sx-compare-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.sx-lockasp { width: 32px; height: 32px; }
+.sx-lockasp .sx-ic { width: 17px; height: 17px; }
+
+/* Layers (WP4): the same rows as the panel kit's list (44 px, a 32 px picture, hairline between rows, the eye and lock show on
+   hover or when set, selected rows take the selection tint). The behaviour (rename, drag, groups) is unchanged. */
+.sx-panel .sx-layers { margin: 12px 0 0; gap: 0; }
+.sx-panel .sx-layer {
+  grid-template-columns: 14px 32px minmax(0, 1fr) 32px 32px; gap: 4px; min-height: var(--pk-row-h, 44px);
+  padding: 0 2px 0 calc(2px + var(--depth, 0) * 18px); border: 0; border-radius: var(--r-sm, 8px); background: transparent;
+}
+.sx-panel .sx-layer.is-group { grid-template-columns: 20px 14px 32px minmax(0, 1fr) 32px 32px; }
+.sx-panel .sx-layer + .sx-layer { box-shadow: inset 0 1px 0 var(--line); }
+.sx-panel .sx-layer:hover { background: var(--fill); }
+.sx-panel .sx-layer.is-on { background: var(--selected-bg, var(--brand-soft)); box-shadow: none; }
+.sx-panel .sx-layer.is-on + .sx-layer, .sx-panel .sx-layer:hover + .sx-layer { box-shadow: none; }
+.sx-panel .sx-layer-thumb { width: 32px; height: 32px; border-radius: 6px; box-shadow: inset 0 0 0 var(--hair-w, 1px) var(--line); }
+.sx-panel .sx-layer-grip { opacity: 0; transition: opacity var(--pk-dur-fast, 120ms) var(--pk-ease, ease); }
+.sx-panel .sx-layer:hover .sx-layer-grip, .sx-panel .sx-layer:focus-within .sx-layer-grip { opacity: 1; }
+@media (hover: none) { .sx-panel .sx-layer-grip { opacity: 1; } }
+.sx-panel .sx-layer-name { font-size: 13px; font-weight: 560; letter-spacing: -0.005em; padding: 0 4px; min-height: var(--pk-row-h, 44px); }
+.sx-panel .sx-layer .sx-iconbtn { width: 32px; height: 32px; }
+.sx-panel .sx-layer-eye[aria-pressed="true"], .sx-panel .sx-layer-lock[aria-pressed="false"] { opacity: 0; }
+.sx-panel .sx-layer:hover .sx-layer-eye, .sx-panel .sx-layer:hover .sx-layer-lock, .sx-panel .sx-layer:focus-within .sx-layer-eye, .sx-panel .sx-layer:focus-within .sx-layer-lock { opacity: 1; }
+@media (hover: none) { .sx-panel .sx-layer-eye[aria-pressed="true"], .sx-panel .sx-layer-lock[aria-pressed="false"] { opacity: 0.6; } }
+@media (pointer: coarse) { .sx-panel .sx-layer.is-group { grid-template-columns: 24px 14px 32px minmax(0, 1fr) 44px 44px; } .sx-panel .sx-layer { grid-template-columns: 14px 32px minmax(0, 1fr) 44px 44px; } .sx-panel .sx-layer .sx-iconbtn { width: 44px; height: 44px; } }
+
+/* Apps (WP4): two across, a neutral icon (never a coloured square) and one line each. The tile is the panel kit's. */
+.sxm-apps { margin-top: 12px; min-width: 0; }
+.sxm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sxm-app { grid-template-rows: 44px auto auto; gap: 8px; }
+.sxm-app .pk-tile-pv { height: 44px; justify-items: start; }
+.sxm-app .pk-tile-pv.is-one > .sxm-ic {
+  width: 44px; height: 44px; max-height: none; display: grid; place-items: center; border-radius: var(--r-sm, 8px);
+  background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 var(--hair-w, 1px) var(--line);
+}
+.sxm-ic .sx-ic { width: 22px; height: 22px; }
+.sxm-app .pk-tile-l { font-size: 13px; }
+.sxm-d { display: block; margin-top: -4px; font-size: 12px; line-height: 1.35; font-weight: 400; color: var(--faint, var(--muted)); overflow-wrap: anywhere; }
+.sxm-app[hidden] { display: none; }
+/* Grouped rows (round 7): For this photo, Make, Brand and data; each app one compact row (icon, name, one line), so the
+   panel reads as a list of jobs instead of a 1,100 px wall of cards. */
+.sxm-apps { display: grid; gap: 4px; }
+.sxm-sec[hidden] { display: none; }
+.sxm-list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2px; }
+.sxm-row {
+  display: grid; grid-template-columns: 36px minmax(0, 1fr); grid-template-rows: auto; align-items: center; gap: 12px; width: 100%; min-height: 52px; margin: 0; padding: 6px 8px;
+  box-sizing: border-box; border: 0; border-radius: var(--pk-tile-r, var(--r-md, 12px)); background: transparent; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+  transition: background-color var(--pk-dur-fast, 120ms) var(--pk-ease, ease), transform var(--pk-dur-fast, 120ms) var(--pk-ease, ease);
+}
+.sxm-row:hover { background: var(--fill); }
+.sxm-row:active { background: var(--fill-2); transform: scale(var(--pk-press, 0.97)); }
+.sxm-row:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: -2px; }
+.sxm-row > .sxm-ic {
+  width: 36px; height: 36px; display: grid; place-items: center; border-radius: var(--r-sm, 8px);
+  background: var(--surface); color: var(--ink); box-shadow: inset 0 0 0 var(--hair-w, 1px) var(--line);
+}
+.sxm-row .sxm-ic .sx-ic { width: 20px; height: 20px; }
+.sxm-t { display: grid; gap: 1px; min-width: 0; }
+.sxm-row .pk-tile-l { display: block; font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+.sxm-row .sxm-d { margin: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+@media (pointer: coarse) { .sxm-row { min-height: 56px; } }
+@media (prefers-reduced-motion: reduce) { .sxm-row { transition: none; } .sxm-row:active { transform: none; } }
+/* Your designs panel: the find field keeps its full width; the count has its own line under it (always the same height). */
+.sx-proj-find { display: grid; gap: 4px; margin: 2px 0 8px; }
+.sx-proj-find[hidden] { display: none; }
+.sx-proj-find input:disabled { cursor: progress; }
+.sx-proj-n { margin: 0; min-height: 16px; font-size: 12px; line-height: 16px; color: var(--faint); }
+.sx-proj-none { grid-column: 1 / -1; display: grid; justify-items: center; gap: 8px; padding: 18px 8px; text-align: center; color: var(--muted); font-size: 13px; }
+.sx-proj-none p { margin: 0; }
+@media (max-width: 767px) { .sx-proj-find .pk-search input, .sx-proj-find .sx-input { height: 44px; font-size: 16px; } }
+/* Version history: a version being read answers on the tap; past 150 ms a bar runs along its picture. */
+.sx-version { position: relative; }
+.sx-version-art { position: relative; }
+.sx-version.is-opening { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent); }
+.sx-version.is-slow .sx-version-art::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 40%; border-radius: 3px; background: var(--accent); animation: sx-open-bar 0.9s var(--ease-tb, ease) infinite; }
+@media (prefers-reduced-motion: reduce) { .sx-version.is-slow .sx-version-art::after { animation: none; width: 100%; opacity: 0.6; } }

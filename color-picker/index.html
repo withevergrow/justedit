@@ -1,0 +1,421 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Image Color Picker &amp; Palette Extractor | JustEdit</title>
+<meta name="description" content="Pick any pixel color from an image with a zoom loupe and get HEX, RGB and HSL codes, plus an 8-color dominant palette and a list of your picks. Free, private, no upload, works offline.">
+<meta name="keywords" content="image color picker, color picker from image, get color from image, hex color from image, eyedropper online, color palette extractor, dominant colors, rgb hsl">
+<link rel="canonical" href="https://justedit.io/color-picker/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F5F5F7">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JustEdit">
+<meta property="og:title" content="Image Color Picker &amp; Palette: Free &amp; Private">
+<meta property="og:description" content="Pick exact HEX, RGB and HSL colors from any image and extract its dominant palette. Nothing is uploaded.">
+<meta property="og:url" content="https://justedit.io/color-picker/">
+<meta property="og:image" content="https://justedit.io/assets/photos/tools/color-picker/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/le-skins.css">
+<link rel="stylesheet" href="../assets/css/le-kit.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="stylesheet" href="../assets/css/le-footer.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image Color Picker & Palette","url":"https://justedit.io/color-picker/","applicationCategory":"DesignApplication","operatingSystem":"Any (browser-based)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Pick any pixel color from an image with a zoom loupe and get HEX, RGB and HSL codes, plus an 8-color dominant palette and a list of your picks. Free, private, no upload, works offline.","featureList":["Pixel-precise picking with a magnifier loupe","Keyboard picking: arrow keys move a crosshair one pixel, Shift moves ten","HEX, RGB and HSL values with copy buttons","8-color dominant palette (k-means), copy as a list or CSS variables","The last 16 picked colors, one tap to copy","Pick from anywhere on screen with the EyeDropper in Chrome and Edge","Works offline","No upload: files stay on your device"]},{"@type":"HowTo","name":"How do I pick a color from an image?","totalTime":"PT1M","step":[{"@type":"HowToStep","position":1,"name":"Add a photo","text":"Drop or paste a PNG, JPG, WebP, GIF or SVG image, or press Choose photo."},{"@type":"HowToStep","position":2,"name":"Pick a color","text":"Move over the photo to see the loupe, then click or tap the pixel you want. With the keyboard, arrow keys move the crosshair and Enter picks."},{"@type":"HowToStep","position":3,"name":"Copy the code","text":"Press Copy HEX, or copy the RGB or HSL value. The dominant palette and your recent picks are one tap away."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I get the HEX code of a color in an image?","acceptedAnswer":{"@type":"Answer","text":"Add the image, then click the pixel you want. The HEX, RGB and HSL values appear at once, and Copy HEX puts the code on your clipboard. Use the zoom loupe to land on the exact pixel."}},{"@type":"Question","name":"How is the color palette made?","acceptedAnswer":{"@type":"Answer","text":"The image is sampled down to about 10,000 pixels and grouped into 8 clusters with k-means. Each swatch is the average color of a cluster, sorted by how much of the image it covers."}},{"@type":"Question","name":"Can I pick a color from outside the image?","acceptedAnswer":{"@type":"Answer","text":"Yes, in Chrome, Edge and Opera. Press Pick from screen to use the browser's EyeDropper and sample any pixel on your display, even without adding a photo."}},{"@type":"Question","name":"Can I pick colors without a mouse?","acceptedAnswer":{"@type":"Answer","text":"Yes. Tab to the photo, move the crosshair with the arrow keys (hold Shift to move ten pixels) and press Enter to pick and copy the HEX code."}},{"@type":"Question","name":"Does the tool upload my image?","acceptedAnswer":{"@type":"Answer","text":"No. The image is drawn to a canvas in your browser and never leaves your device. The tool also works offline."}},{"@type":"Question","name":"Why does the color differ slightly from my design app?","acceptedAnswer":{"@type":"Answer","text":"Browsers may convert images with embedded color profiles to sRGB. The picker reports the sRGB value your browser shows, which is what matters for the web."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JustEdit","item":"https://justedit.io/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://justedit.io/#image"},{"@type":"ListItem","position":3,"name":"Image Color Picker & Palette","item":"https://justedit.io/color-picker/"}]}]}
+</script>
+<style>
+/* Color picker only. Shared parts are in tools.css. */
+.cp-main { display: grid; gap: var(--s-4); min-width: 0; }
+.cp-dot { display: inline-block; width: 18px; height: 18px; margin-right: 8px; vertical-align: -4px; border-radius: 6px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.14); }
+.cp-stage { position: relative; display: grid; place-items: center; min-height: 220px; padding: var(--s-3); border-radius: var(--r-lg); border: var(--hair-w) solid var(--line); background: var(--surface-2) conic-gradient(var(--fill) 25%, transparent 0 50%, var(--fill) 0 75%, transparent 0) 0 0 / 16px 16px; overflow: hidden; }
+.cp-frame { position: relative; display: inline-block; max-width: 100%; line-height: 0; }
+.cp-frame canvas#cv { display: block; max-width: 100%; max-height: min(70vh, 640px); width: auto; height: auto; cursor: crosshair; touch-action: none; border-radius: 4px; }
+.cp-frame canvas#cv:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 3px; }
+@media (max-width: 599px) { .cp-frame canvas#cv { max-height: 56vh; } }
+.cp-mark { position: absolute; width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.7), 0 2px 8px rgba(0, 0, 0, 0.3); pointer-events: none; }
+.cp-mark::before, .cp-mark::after { content: ""; position: absolute; background: #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.55); }
+.cp-mark::before { left: 50%; top: -9px; width: 2px; height: 6px; margin-left: -1px; }
+.cp-mark::after { top: 50%; left: -9px; width: 6px; height: 2px; margin-top: -1px; }
+#loupe { position: absolute; width: 132px; height: 132px; border-radius: 50%; border: 3px solid var(--surface); box-shadow: var(--shadow-lg); pointer-events: none; image-rendering: pixelated; display: none; z-index: 2; }
+.cp-hint { margin: 0; color: var(--muted); font-size: 14px; }
+.cp-empty { margin: 0; padding: var(--s-5); border-radius: var(--r-lg); border: 1.5px dashed var(--border); color: var(--muted); font-size: var(--text-sm); text-align: center; }
+.cp-swatch { height: 76px; border-radius: var(--r-md); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
+.cp-val { display: grid; grid-template-columns: 38px minmax(0, 1fr) auto; gap: 6px; align-items: center; }
+.cp-val label { font-size: 12.5px; font-weight: 700; color: var(--muted); letter-spacing: 0.02em; }
+.cp-val .input { min-height: var(--target); font-family: var(--mono); font-size: 14px; }
+.cp-coord { margin: 0; color: var(--muted); font: 14px var(--mono); min-height: 1.4em; }
+.palette { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
+.palette button { position: relative; height: 56px; padding: 4px; border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); cursor: pointer; display: flex; align-items: flex-end; justify-content: center; font: 600 10.5px var(--mono); transition: transform 160ms var(--tl-ease); }
+.palette button span { background: var(--surface); color: var(--ink); border-radius: 4px; padding: 1px 4px; }
+.palette button:active { transform: scale(0.96); }
+.palette button:focus-visible, .cp-hist button:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.cp-acts { display: flex; flex-wrap: wrap; gap: 4px 8px; }
+.cp-hist { display: flex; gap: 6px; flex-wrap: wrap; }
+.cp-hist button { width: var(--target); height: var(--target); border: 0; border-radius: 10px; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); cursor: pointer; transition: transform 160ms var(--tl-ease); }
+.cp-hist button:active { transform: scale(0.94); }
+.cp-eye { margin-top: 2px; }
+.tl-drop.is-compact .cp-eye { display: none; }
+</style>
+</head>
+<body class="tl-page" data-tl-cat="image">
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site-header"><div class="container">
+  <a class="logo" href="../"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>JustEdit</a>
+  <span class="nav-spacer"></span>
+  <button class="btn btn-sm install-btn" type="button"> Install app</button>
+  <a class="btn btn-sm" href="../#all-tools">All tools</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../#image">Image tools</a> › Image Color Picker &amp; Palette</nav>
+
+  <section class="tl-hero" aria-labelledby="tl-title">
+    <div class="tl-hero-copy">
+      <p class="tl-kicker"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m2 22 1-1h3l9-9"/><path d="M3 21v-3l9-9"/><path d="m15 6 3.4-3.4a2.1 2.1 0 1 1 3 3L18 9l.4.4a2.1 2.1 0 1 1-3 3l-3.8-3.8a2.1 2.1 0 1 1 3-3z"/></svg></i>Color Picker</p>
+      <h1 id="tl-title">Pick any color from <em>a photo.</em></h1>
+      <p class="tl-promise">Click or tap a pixel and get its <strong>exact HEX, RGB and HSL</strong> code, with a zoom loupe for precision and an 8-color palette of the whole image. Nothing is uploaded.</p>
+      <ul class="tl-trust" aria-label="Why it is safe">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free, no account</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No upload</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works offline</li>
+      </ul>
+    </div>
+    <figure class="tl-art" aria-hidden="true">
+      <span class="tl-blob"></span>
+      <span class="tl-art-fb"><svg viewBox="0 0 400 400">
+        <g transform="rotate(-5 190 190)"><rect x="50" y="80" width="260" height="220" rx="18" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/><rect x="66" y="96" width="228" height="160" rx="10" style="fill:var(--tl-c)"/><circle cx="246" cy="132" r="17" style="fill:var(--tl-b)"/><path d="m66 238 62-62 46 42 32-28 88 60v6H66z" style="fill:var(--tl-a)" opacity=".85"/></g>
+        <circle cx="250" cy="200" r="62" style="fill:var(--surface);stroke:var(--ink)" stroke-width="5"/><circle cx="250" cy="200" r="50" style="fill:var(--tl-b)"/><rect x="242" y="192" width="16" height="16" fill="none" stroke="#fff" stroke-width="3"/>
+        <g><rect x="120" y="330" width="44" height="44" rx="10" style="fill:var(--tl-a)"/><rect x="172" y="330" width="44" height="44" rx="10" style="fill:var(--tl-b)"/><rect x="224" y="330" width="44" height="44" rx="10" style="fill:var(--tl-c);stroke:var(--line)" stroke-width="2"/></g>
+        <rect x="276" y="334" width="104" height="36" rx="18" style="fill:var(--ok-fill,var(--ok))"/><text x="328" y="358" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="ui-monospace,monospace">#5884F8</text>
+      </svg></span>
+      <img data-tl-src="color-picker/hero.webp" alt="" width="720" height="720" decoding="async">
+    </figure>
+  </section>
+
+  <section class="tl-app" id="tool" aria-label="Image Color Picker" data-state="empty">
+    <ol class="tl-steps" aria-label="Steps">
+      <li aria-current="step">Add a photo</li>
+      <li>Pick a color</li>
+      <li>Copy</li>
+    </ol>
+
+    <div class="tl-drop" id="drop" aria-describedby="drop-hint">
+      <span class="tl-stack" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg></i></span>
+      <h2 class="tl-drop-title">Drop a photo here</h2>
+      <button type="button" class="btn btn-primary btn-lg" data-tl-choose>Choose photo</button>
+      <span class="tl-drop-more">or drop another photo here</span>
+      <p class="tl-drop-hint" id="drop-hint">PNG, JPG, WebP, GIF or SVG · paste with <kbd>Ctrl</kbd> <kbd>V</kbd></p>
+      <button type="button" class="btn btn-quiet cp-eye" id="eyeDrop" hidden>No photo? Pick from screen</button>
+      <input type="file" aria-label="Choose an image">
+    </div>
+
+    <div class="tl-work tl-split" id="work" hidden>
+      <div class="cp-main">
+        <div class="tl-bar">
+          <p class="tl-bar-sum" id="sum" role="status"></p>
+          <button type="button" class="btn btn-quiet" id="another">New photo</button>
+          <button type="button" class="btn btn-primary" id="copyHex" disabled><span class="tl-morph">Copy HEX</span></button>
+        </div>
+        <div id="note" hidden></div>
+        <div id="stageWrap" hidden>
+          <div class="cp-stage" id="stage">
+            <div class="cp-frame"><canvas id="cv" tabindex="0" aria-label="Photo. Click to pick a color. Arrow keys move the crosshair, Enter picks."></canvas><span class="cp-mark" id="mark" hidden></span></div>
+            <canvas id="loupe" width="132" height="132" aria-hidden="true"></canvas>
+          </div>
+          <p class="cp-hint" id="hint" style="margin-top:8px">Move over the photo to preview · click or tap to pick · arrow keys move one pixel, Shift ten, Enter picks</p>
+        </div>
+        <p class="cp-empty" id="noPhoto" hidden>Picked from your screen. Add a photo to pick from it and get its palette.</p>
+      </div>
+      <div class="tl-side">
+        <fieldset class="tl-set">
+          <legend>Color</legend>
+          <div class="cp-swatch" id="sw" aria-hidden="true"></div>
+          <div class="cp-val"><label for="hex">HEX</label><input class="input" id="hex" readonly><button type="button" class="tl-ibtn" data-copy="hex" aria-label="Copy HEX value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+          <div class="cp-val"><label for="rgb">RGB</label><input class="input" id="rgb" readonly><button type="button" class="tl-ibtn" data-copy="rgb" aria-label="Copy RGB value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+          <div class="cp-val"><label for="hsl">HSL</label><input class="input" id="hsl" readonly><button type="button" class="tl-ibtn" data-copy="hsl" aria-label="Copy HSL value"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/></svg></button></div>
+          <p class="cp-coord" id="coord"></p>
+          <button type="button" class="btn btn-quiet" id="eye" hidden>Pick from screen</button>
+        </fieldset>
+        <fieldset class="tl-set" id="palSet" hidden>
+          <legend>Dominant palette</legend>
+          <div class="palette" id="pal"></div>
+          <div class="cp-acts"><button type="button" class="btn btn-quiet btn-sm" id="copyPal"><span class="tl-morph">Copy HEX list</span></button><button type="button" class="btn btn-quiet btn-sm" id="copyCss"><span class="tl-morph">Copy as CSS vars</span></button></div>
+        </fieldset>
+        <fieldset class="tl-set" id="histWrap" hidden>
+          <legend>Picked colors</legend>
+          <div class="cp-hist" id="hist"></div>
+          <p class="tl-help">Tap one to copy it. The last 16 are kept until you leave the page.</p>
+        </fieldset>
+        <p class="tl-private">Read from the photo on this device. Nothing is uploaded or saved.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="how">
+    <p class="k-label">Three steps</p>
+    <h2 id="how">How do I pick a color from an image?</h2>
+    <p class="tl-answer"><strong>Add a photo above, click the pixel you want and press Copy HEX.</strong> The loupe magnifies the pixels under your pointer, so you land on the exact color, and RGB and HSL codes are ready to copy too.</p>
+    <ol class="tl-howto">
+      <li><h3>Add a photo</h3><p>Drop or paste a PNG, JPG, WebP, GIF or SVG image, or press Choose photo.</p></li>
+      <li><h3>Pick a color</h3><p>Move over the photo to see the loupe, then click or tap the pixel you want. With the keyboard, arrow keys move the crosshair and Enter picks.</p></li>
+      <li><h3>Copy the code</h3><p>Press Copy HEX, or copy the RGB or HSL value. The dominant palette and your recent picks are one tap away.</p></li>
+    </ol>
+    <figure class="tl-clip" data-tl-clip="color-picker/clip" hidden>
+      <div class="tl-clip-frame"><video muted playsinline loop preload="none" aria-label="Screen recording: a photo is added, two colours are picked by clicking on it, and the HEX code is copied."></video>
+        <button type="button" class="btn btn-sm tl-clip-btn" hidden><span>Play</span></button></div>
+      <figcaption>Click two colours, Copy HEX.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="what">
+    <p class="k-label">Why it is different</p>
+    <h2 id="what">How does an image color picker work?</h2>
+    <div class="tl-duo">
+    <div class="tl-prose">
+      <p><strong>An image color picker reads the exact red, green and blue values of one pixel and turns them into color codes</strong> such as HEX (#1E90FF), RGB (rgb(30, 144, 255)) and HSL (hsl(210, 100%, 56%)). This one draws your photo onto a canvas and reads the pixel data directly, so the value is exact, not estimated.</p>
+      <p>The palette is built with k-means clustering: the photo is sampled down to about 10,000 pixels, grouped into 8 clusters and sorted by how much of the image each color covers. Copy it as a list of HEX codes or as CSS custom properties. In Chrome and Edge, Pick from screen uses the browser’s EyeDropper to sample any color on your display.</p>
+      <p>Everything runs on your device. The photo is never uploaded, picks are not saved, and the tool works offline once loaded.</p>
+    </div>
+    <div class="k-scroll">
+      <table class="k-versus">
+        <caption class="tl-sr">JustEdit compared with upload pickers</caption>
+        <thead><tr><th scope="col"></th><th scope="col" class="is-us">JustEdit</th><th scope="col">Upload pickers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Photos leave your device</th><td class="is-us"><span class="k-yes">No</span></td><td><span class="k-no">Yes</span></td></tr>
+          <tr><th scope="row">Account or email</th><td class="is-us"><span class="k-yes">None</span></td><td>Often</td></tr>
+          <tr><th scope="row">HEX, RGB and HSL</th><td class="is-us"><span class="k-yes">Yes</span></td><td>Sometimes</td></tr>
+          <tr><th scope="row">Keyboard-moveable crosshair</th><td class="is-us"><span class="k-yes">Yes</span></td><td>Rarely</td></tr>
+          <tr><th scope="row">Works offline</th><td class="is-us"><span class="k-yes">Yes</span></td><td><span class="k-no">No</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </section>
+
+  <section class="tl-sec tl-faq" aria-labelledby="faq">
+    <p class="k-label">FAQ</p>
+    <h2 id="faq">Questions people ask</h2>
+    <div class="faq">
+      <details><summary>How do I get the HEX code of a color in an image?</summary><p>Add the image, then click the pixel you want. The HEX, RGB and HSL values appear at once, and Copy HEX puts the code on your clipboard. Use the zoom loupe to land on the exact pixel.</p></details>
+      <details><summary>How is the color palette made?</summary><p>The image is sampled down to about 10,000 pixels and grouped into 8 clusters with k-means. Each swatch is the average color of a cluster, sorted by how much of the image it covers.</p></details>
+      <details><summary>Can I pick a color from outside the image?</summary><p>Yes, in Chrome, Edge and Opera. Press Pick from screen to use the browser's EyeDropper and sample any pixel on your display, even without adding a photo.</p></details>
+      <details><summary>Can I pick colors without a mouse?</summary><p>Yes. Tab to the photo, move the crosshair with the arrow keys (hold Shift to move ten pixels) and press Enter to pick and copy the HEX code.</p></details>
+      <details><summary>Does the tool upload my image?</summary><p>No. The image is drawn to a canvas in your browser and never leaves your device. The tool also works offline.</p></details>
+      <details><summary>Why does the color differ slightly from my design app?</summary><p>Browsers may convert images with embedded color profiles to sRGB. The picker reports the sRGB value your browser shows, which is what matters for the web.</p></details>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="rel">
+    <p class="k-label">Keep going</p>
+    <h2 id="rel">What else can I do with my photos?</h2>
+    <ul class="tl-more">
+      <li class="tl-more-hub"><a class="tl-hub" href="../photo/">
+        <img class="tl-hub-bg" src="../assets/photos/jobs/photo-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <img class="tl-hub-art" src="../assets/photos/jobs/art/photo.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+        <span class="tl-hub-body"><span class="k-label">Design Studio</span><b>Edit, design and collage, all on this device</b><small>Layers, text, background removal, filters and every social size, in one free editor.</small></span>
+      </a></li>
+      <li><a class="tl-rel" href="../image-filters/"><span class="tl-rel-pic"><img data-tl-src="image-filters/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span class="tl-rel-body"><b>Photo Filters</b><small>Adjust brightness, contrast and color.</small></span></a></li>
+      <li><a class="tl-rel" href="../image-cropper/"><span class="tl-rel-pic"><img data-tl-src="image-cropper/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span class="tl-rel-body"><b>Image Cropper</b><small>Crop out a street sign or a face.</small></span></a></li>
+      <li><a class="tl-rel" href="../favicon-generator/"><span class="tl-rel-pic"><img data-tl-src="favicon-generator/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9 8h6M12 8v8"/></svg></span><span class="tl-rel-body"><b>Favicon Generator</b><small>Make an icon in your brand color.</small></span></a></li>
+      <li><a class="tl-rel" href="../image-compressor/"><span class="tl-rel-pic"><img data-tl-src="image-compressor/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span class="tl-rel-body"><b>Image Compressor</b><small>Shrink photos before you convert.</small></span></a></li>
+    </ul>
+  </section>
+  <aside class="k-cta tl-cta" aria-labelledby="cta-t">
+    <div>
+      <h2 class="k-title" id="cta-t">Got the colour. Now use it.</h2>
+      <p>Add text, shapes and backgrounds in the Design Studio. Free, no account, and it keeps working offline.</p>
+    </div>
+    <div class="k-actions"><a class="btn btn-lg k-btn-on-deep" href="../studio/">Edit your photo</a></div>
+    <img class="tl-cta-art" src="../assets/photos/jobs/art/photo.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+  </aside>
+</main>
+
+<!-- BEGIN site footer -->
+        <footer class="hp-foot lh-mega">
+          <div class="lh-sky lh-deco" aria-hidden="true"></div>
+          <div class="lh-foot-lead">
+            <a class="le-brand lh-brand26" href="../"><span class="lh-mark26"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><clipPath id="lefa-tile"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z"/></clipPath><radialGradient id="lefa-gb" cx=".96" cy=".98" r=".66"><stop offset="0" stop-color="#B0114F" stop-opacity=".55"/><stop offset="1" stop-color="#B0114F" stop-opacity="0"/></radialGradient><linearGradient id="lefa-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lefa-cream" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#F1E3CF"/></linearGradient><radialGradient id="lefa-warm" cx=".96" cy=".98" r=".7"><stop offset="0" stop-color="#EF7A45" stop-opacity=".16"/><stop offset="1" stop-color="#EF7A45" stop-opacity="0"/></radialGradient><linearGradient id="lefa-drop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B0114F"/><stop offset=".45" stop-color="#EF8C57"/><stop offset="1" stop-color="#FEB38C"/></linearGradient></defs><g clip-path="url(#lefa-tile)"><g class="je-ink"><rect width="512" height="512" fill="#14162B"/><rect width="512" height="512" fill="url(#lefa-gb)"/><rect width="512" height="512" fill="url(#lefa-sheen)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(255,255,255,.34)"/></g><g class="je-cream" display="none"><rect width="512" height="512" fill="url(#lefa-cream)"/><rect width="512" height="512" fill="url(#lefa-warm)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(20,22,43,.28)"/></g></g><g class="je-glyph"><path class="je-j" d="M175.6 429.5 177.3 422.6Q191.1 422.6 202.9 412.8Q214.6 402.9 220.5 379.1L266.4 214.7Q268.5 206.7 267.8 203.5Q267.1 200.2 263 200.2Q257.8 200.2 253.3 205.2Q248.8 210.2 244.3 221.9L236.4 243H229.8L239.5 216.1Q246.7 196 261.4 188.3Q276.1 180.5 291.6 180.5Q309.2 180.5 317 187.9Q324.8 195.3 325.5 206.6Q326.2 217.8 323.1 228.8L293.4 336.9Q288.5 357.3 282.6 371.1Q276.8 384.9 269 394.6Q261.2 404.3 250.2 412.2Q239.5 419.8 221.9 424.7Q204.3 429.5 175.6 429.5Z" fill="#fff"/><path d="M279.5 131.1Q279.5 112.5 291.6 103.5Q303.7 94.5 321.7 94.5Q336.9 94.5 344.6 100.4Q352.4 106.2 352.4 118Q352.4 134.2 340.2 144.1Q327.9 153.9 309.9 153.9Q295.1 153.9 287.3 148Q279.5 142.2 279.5 131.1Z" fill="url(#lefa-drop)"/></g></svg></span><span class="lh-word26 le-wordmark">justedit<span></span></span></a>
+            <p class="lh-foot-title lh-rebus">Built for <span class="lh-rb lh-rb-a" aria-hidden="true"><img src="../assets/img/home/people-08.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></span> people who believe their <span class="lh-rb lh-rb-b" aria-hidden="true"><img src="../assets/img/home/travel-08.webp" width="560" height="374" alt="" loading="lazy" decoding="async"></span> photos and <span class="lh-rb lh-rb-c" aria-hidden="true"><img src="../assets/photos/jobs/pdf-card.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span> papers are <em>their own.<svg class="lh-rb-loop" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 60 14, 150 10, 292 18 M 284 9 C 250 30, 120 38, 18 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em><span class="lh-rb-pet" aria-hidden="true"><img src="../assets/photos/landing/corgi.webp" width="322" height="520" alt="" loading="lazy" decoding="async"></span></p>
+            <div class="lh-foot-cta"><a class="btn btn-gold btn-lg" href="../studio/"><span data-i18n="home.cta">Edit a photo or design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn btn-lg lh-foot-install" data-le-install>Install the app</button></div>
+          </div>
+          <div class="lh-lcards"><div class="lh-lcard lc-a"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><div><h3>Studios</h3><p>Make anything, start to finish</p></div></div><ul><li><a href="../studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><span>Design Studio <em class="lh-badge">Popular</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span>PDF Studio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../quick-makers/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Quick makers <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?mode=expert"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Expert mode</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../design-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Templates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../social-media-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="18" rx="1.5"/></svg></span><span>Social media templates <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?tool=collage"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></span><span>Collage maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-b"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><h3>Photo tools</h3><p>One job, one tap</p></div></div><ul><li><a href="../studio/?tool=cutout"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span>Remove a background</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-compressor/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span>Compress images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-resizer/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span>Resize images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-converter/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span>Convert images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-cropper/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span>Crop images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../photo-privacy/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Photo privacy check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-c"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div><h3>PDF tools</h3><p>Paperwork, without the paper</p></div></div><ul><li><a href="../merge-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h10a2 2 0 0 1 2 2v12"/><rect x="2" y="2" width="12" height="16" rx="2"/></svg></span><span>Merge PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../split-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M12 22v-8"/></svg></span><span>Split PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../jpg-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><span>JPG to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-to-jpg/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>PDF to JPG</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/?panel=sign"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2.5-2 4-8 6.5-8 2.8 0-.8 8 2.2 8 2 0 2.6-3.5 4.6-3.5 1.6 0 1.7 2.5 4.7 2.5"/><path d="M3 21h18"/></svg></span><span>Sign a PDF <em class="lh-badge">Free</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../convert-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></span><span>Convert to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-d"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/></svg></span><div><h3>Make and learn</h3><p>Recipes, agents and more</p></div></div><ul><li><a href="../recipes/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg></span><span>Recipes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../ai-agents/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>For AI agents</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../open-design-format/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>Open design format</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../device-check/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span>Device check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../tools/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Every tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../llms.txt"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>llms.txt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div>
+<section class="lh-stage" data-lh-stage aria-label="The studio pets">
+            <div class="lh-stage-word" aria-hidden="true">justedit</div>
+            <div class="lh-stage-mid">
+              <div class="lh-stage-head"><p class="lh-stage-name" aria-live="polite" data-lh-pet-name>Miso the cat</p></div>
+              <button type="button" class="lh-stage-nav lh-stage-prev" data-lh-pet-prev aria-label="Previous pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="lh-stage-pet" data-lh-pet role="img" aria-label="Miso the cat, the studio pet. It watches your pointer."></div>
+              <button type="button" class="lh-stage-nav lh-stage-next" data-lh-pet-next aria-label="Next pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            </div>
+          </section>
+          <div class="lh-foot-base">
+            <div class="lh-fb-brand"><div class="lh-fb-id"><span class="lh-fb-mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><linearGradient id="lefb-sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D2040"/><stop offset="1" stop-color="#121427"/></linearGradient><linearGradient id="lefb-sc" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EFE0C9"/></linearGradient><linearGradient id="lefb-sd" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C21E58"/><stop offset="1" stop-color="#FF9A5E"/></linearGradient></defs><g class="je-ink"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sb)"/></g><g class="je-cream" display="none"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sc)"/></g><g class="je-glyph"><path class="je-j" d="M152.5 473 154.7 464.1Q172.5 464.1 187.5 451.5Q202.6 438.9 210.1 408.3L269.1 197.3Q271.8 187.1 270.9 182.9Q270 178.6 264.7 178.6Q258 178.6 252.3 185.1Q246.5 191.5 240.7 206.6L230.5 233.6H222.1L234.5 199Q243.8 173.3 262.7 163.4Q281.5 153.4 301.5 153.4Q324.1 153.4 334 162.9Q344 172.4 344.9 186.9Q345.8 201.3 341.8 215.4L303.7 354.2Q297.5 380.4 289.9 398.1Q282.4 415.8 272.4 428.2Q262.5 440.6 248.3 450.8Q234.5 460.6 211.9 466.8Q189.3 473 152.5 473Z" fill="#fff"/><path d="M285.9 90Q285.9 66.1 301.5 54.5Q317 43 340 43Q359.5 43 369.5 50.5Q379.5 58.1 379.5 73.1Q379.5 94 363.7 106.6Q348 119.2 325 119.2Q305.9 119.2 295.9 111.7Q285.9 104.2 285.9 90Z" fill="url(#lefb-sd)"/></g></svg></span><p><b>&copy; 2026 <span class="le-wordmark">justedit<span></span></span></b><span>Made for people who keep their files to themselves.</span></p></div>
+            <p class="lh-fb-safe"><span class="lh-fb-dot" aria-hidden="true"></span><span data-i18n="footer.privacy">Works offline. Your bills, IDs, and photos never leave your device.</span></p><a class="lh-fb-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Evergrow gets businesses recommended on ChatGPT and AI search"><img src="../assets/img/evergrow/evergrow-mark-64.webp" width="20" height="20" alt="" decoding="async" loading="lazy"><span>Powered by <b>Evergrow</b></span></a></div>
+            <nav class="lh-fb-links" aria-label="Legal and more"><a href="../about/" data-i18n="footer.privacyPolicy">Privacy policy</a><a href="../terms/" data-i18n="footer.terms">Terms of Use</a><a href="../licenses/" data-i18n="footer.licences">Licences</a><a href="../privacy-proof/" data-i18n="footer.checkIt">Check it yourself</a><a href="../help/" data-i18n="drawer.help">Help and guides</a><a href="../llms.txt">llms.txt</a></nav>
+            <div class="lh-fb-lang" data-le-lang-slot></div>
+            <details class="lh-credits"><summary data-i18n="footer.credits">Image credits</summary><p class="hp-credits">Photos via Openverse: <a href="https://stocksnap.io/photo/friends-fun-TK55STNQN8" rel="noopener">Matt Moloney</a> (CC0), <a href="https://www.flickr.com/photos/135396164@N05/29183443693" rel="noopener">freestocks.org</a> (CC0), <a href="https://www.flickr.com/photos/92082510@N04/49728296203" rel="noopener">*rboed*</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), <a href="https://www.flickr.com/photos/59383938@N04/52540347293" rel="noopener">Robin Mulligan</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), resized and cropped. The homepage cut-outs and all screen recordings were made with JustEdit itself; some backgrounds and illustrations were generated for JustEdit. Flowers, leaves, people, objects and backgrounds on this site are from <a href="https://pixabay.com/" rel="noopener">Pixabay</a> (<a href="https://pixabay.com/service/license-summary/" rel="noopener license">Pixabay Content License</a>), cut out with JustEdit; sources in <a href="../assets/photos/landing/credits.json">credits.json</a>.</p></details>
+          </div>
+        </footer>
+        <!-- END site footer -->
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/le-tool-ui.js"></script>
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var ui = LETool.app($('tool'));
+var cv = $('cv'), ctx = cv.getContext('2d', { willReadFrequently: true }), lp = $('loupe'), lx = lp.getContext('2d');
+var data = null, px = 0, py = 0, palette = [], hist = [], locked = false;
+function hex2(n) { return ('0' + n.toString(16)).slice(-2); }
+function toHex(r, g, b) { return '#' + hex2(r) + hex2(g) + hex2(b); }
+function toHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  var mx = Math.max(r, g, b), mn = Math.min(r, g, b), h = 0, s = 0, l = (mx + mn) / 2, d = mx - mn;
+  if (d) { s = l > 0.5 ? d / (2 - mx - mn) : d / (mx + mn); h = mx === r ? (g - b) / d + (g < b ? 6 : 0) : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h *= 60; }
+  return 'hsl(' + Math.round(h) + ', ' + Math.round(s * 100) + '%, ' + Math.round(l * 100) + '%)';
+}
+function show(r, g, b, label) {
+  var h = toHex(r, g, b).toUpperCase();
+  $('sw').style.background = h; $('hex').value = h; $('rgb').value = 'rgb(' + r + ', ' + g + ', ' + b + ')'; $('hsl').value = toHsl(r, g, b);
+  $('coord').textContent = label || '';
+  var sum = $('sum'); sum.innerHTML = '';
+  var dot = document.createElement('i'); dot.className = 'cp-dot'; dot.style.background = h;
+  var bb = document.createElement('b'); bb.textContent = h;
+  sum.append(dot, bb, label ? ' · ' + label : '');
+  $('copyHex').disabled = false;
+}
+function at(x, y) { var i = (y * cv.width + x) * 4, d = data.data; return [d[i], d[i + 1], d[i + 2], d[i + 3]]; }
+function mark() { var m = $('mark'); m.hidden = false; m.style.left = ((px + 0.5) / cv.width * 100) + '%'; m.style.top = ((py + 0.5) / cv.height * 100) + '%'; }
+function pick(x, y) { px = x; py = y; var c = at(px, py); show(c[0], c[1], c[2], 'x ' + px + ', y ' + py); mark(); locked = true; addHist(toHex(c[0], c[1], c[2])); ui.step(3); }
+
+if (window.EyeDropper) { $('eye').hidden = false; $('eyeDrop').hidden = false; }
+function eyeDrop() {
+  new EyeDropper().open().then(function (r) {
+    var h = r.sRGBHex; if (h[0] !== '#') { var m = h.match(/\d+/g); h = toHex(+m[0], +m[1], +m[2]); }
+    var n = parseInt(h.slice(1), 16);
+    openWork();
+    show(n >> 16, n >> 8 & 255, n & 255, 'from screen'); addHist(h); ui.state('ready').step(3);
+  }).catch(function () {});
+}
+$('eye').addEventListener('click', eyeDrop);
+$('eyeDrop').addEventListener('click', function (e) { e.stopPropagation(); eyeDrop(); });
+function openWork() {
+  $('drop').classList.add('is-compact'); $('work').hidden = false;
+  $('stageWrap').hidden = !data; $('noPhoto').hidden = !!data;
+}
+
+var input = LETool.drop($('drop'), { accept: 'image/*', paste: true, onFiles: function (files) {
+  var f = files.filter(function (x) { return /^image\//.test(x.type) || /\.(png|jpe?g|webp|gif|svg|bmp|avif|heic|heif)$/i.test(x.name); })[0];
+  if (!f) { IT.say('That file is not an image'); return; }
+  ui.state('working');
+  IT.loadImage(f).then(function (img) {
+    var W = img.naturalWidth || 800, H = img.naturalHeight || 600, max = 4096, s = Math.min(1, max / Math.max(W, H));
+    cv.width = Math.round(W * s); cv.height = Math.round(H * s);
+    ctx.clearRect(0, 0, cv.width, cv.height); ctx.drawImage(img, 0, 0, cv.width, cv.height);
+    data = ctx.getImageData(0, 0, cv.width, cv.height);
+    LETool.notice($('note'), null);
+    openWork(); locked = false;
+    buildPalette();
+    px = cv.width >> 1; py = cv.height >> 1; var c = at(px, py); show(c[0], c[1], c[2], 'x ' + px + ', y ' + py); mark();
+    ui.state('ready').step(2);
+    LETool.announce('Photo ready. Click or use arrow keys to pick a color.');
+  }).catch(function () {
+    var heic = /\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type);
+    $('work').hidden = false; $('drop').classList.add('is-compact');
+    $('stageWrap').hidden = true; $('noPhoto').hidden = true;
+    ui.state('error');
+    LETool.notice($('note'), { kind: 'error', title: 'Could not open ' + f.name, text: heic ? 'HEIC photos do not open in this browser. Try Safari, or export the photo as JPEG first.' : 'It may be damaged or in a format this browser cannot read. Try a PNG or JPG.', actions: [{ label: 'Choose another photo', onClick: function () { input.click(); } }] });
+  });
+} });
+$('another').addEventListener('click', function () { input.click(); });
+
+function pos(e) {
+  var r = cv.getBoundingClientRect();
+  return [Math.min(cv.width - 1, Math.max(0, Math.floor((e.clientX - r.left) * cv.width / r.width))), Math.min(cv.height - 1, Math.max(0, Math.floor((e.clientY - r.top) * cv.height / r.height))), e.clientX - r.left, e.clientY - r.top];
+}
+function loupe(x, y, sx, sy) {
+  var n = 11, z = 12; lx.imageSmoothingEnabled = false; lx.fillStyle = '#808080'; lx.fillRect(0, 0, 132, 132);
+  lx.drawImage(cv, x - 5, y - 5, n, n, 0, 0, n * z, n * z);
+  lx.strokeStyle = '#fff'; lx.lineWidth = 2; lx.strokeRect(5 * z, 5 * z, z, z); lx.strokeStyle = '#000'; lx.lineWidth = 1; lx.strokeRect(5 * z - 1.5, 5 * z - 1.5, z + 3, z + 3);
+  var st = $('stage').getBoundingClientRect(), cr = cv.getBoundingClientRect(), ox = cr.left - st.left, oy = cr.top - st.top;
+  var L = ox + sx + 18, T = oy + sy - 150;
+  if (T < 0) T = oy + sy + 18; if (L + 132 > st.width) L = ox + sx - 150;
+  L = Math.max(0, Math.min(st.width - 132, L)); T = Math.max(0, Math.min(st.height - 132, T));
+  lp.style.left = L + 'px'; lp.style.top = T + 'px'; lp.style.display = 'block';
+}
+cv.addEventListener('pointermove', function (e) {
+  if (!data) return; var p = pos(e), c = at(p[0], p[1]); loupe(p[0], p[1], p[2], p[3]);
+  if (!locked || e.pointerType !== 'mouse') show(c[0], c[1], c[2], 'x ' + p[0] + ', y ' + p[1]);
+});
+cv.addEventListener('pointerleave', function () { lp.style.display = 'none'; if (locked && data) { var c = at(px, py); show(c[0], c[1], c[2], 'x ' + px + ', y ' + py); } });
+cv.addEventListener('pointerdown', function (e) { if (!data) return; var p = pos(e); pick(p[0], p[1]); });
+cv.addEventListener('pointerup', function (e) { if (e.pointerType !== 'mouse') lp.style.display = 'none'; });
+cv.addEventListener('keydown', function (e) {
+  if (!data) return;
+  var k = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] }[e.key];
+  if (k) {
+    e.preventDefault(); var st = e.shiftKey ? 10 : 1;
+    px = Math.min(cv.width - 1, Math.max(0, px + k[0] * st)); py = Math.min(cv.height - 1, Math.max(0, py + k[1] * st));
+    var c = at(px, py); show(c[0], c[1], c[2], 'x ' + px + ', y ' + py); mark();
+    var r = cv.getBoundingClientRect(); loupe(px, py, (px + 0.5) * r.width / cv.width, (py + 0.5) * r.height / cv.height);
+  }
+  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(px, py); LETool.copy($('copyHex'), $('hex').value); ui.state('done'); LETool.announce('Picked and copied ' + $('hex').value); }
+});
+cv.addEventListener('blur', function () { lp.style.display = 'none'; });
+
+function addHist(h) {
+  h = h.toUpperCase(); hist = hist.filter(function (x) { return x !== h; }); hist.unshift(h); hist = hist.slice(0, 16);
+  $('histWrap').hidden = false; $('hist').innerHTML = '';
+  hist.forEach(function (c) {
+    var b = document.createElement('button'); b.type = 'button'; b.style.background = c; b.title = c; b.setAttribute('aria-label', 'Copy ' + c);
+    b.addEventListener('click', function () { var n = parseInt(c.slice(1), 16); show(n >> 16, n >> 8 & 255, n & 255, 'picked earlier'); IT.copy(c); IT.say('Copied ' + c); });
+    $('hist').appendChild(b);
+  });
+}
+function dist(a, b) { var r = a[0] - b[0], g = a[1] - b[1], bl = a[2] - b[2]; return r * r * 2 + g * g * 4 + bl * bl * 3; }
+function buildPalette() {
+  var d = data.data, total = cv.width * cv.height, step = Math.max(1, Math.floor(total / 10000)), pts = [];
+  for (var i = 0; i < total; i += step) { var o = i * 4; if (d[o + 3] < 128) continue; pts.push([d[o], d[o + 1], d[o + 2]]); }
+  $('pal').innerHTML = ''; palette = [];
+  if (!pts.length) { $('palSet').hidden = true; return; }
+  var K = Math.min(8, pts.length), cents = [];
+  cents.push(pts[Math.floor(pts.length / 2)].slice());
+  while (cents.length < K) { var best = -1, bi = 0; for (var j = 0; j < pts.length; j += 3) { var md = 1e9; for (var c = 0; c < cents.length; c++) { var dd = dist(pts[j], cents[c]); if (dd < md) md = dd; } if (md > best) { best = md; bi = j; } } cents.push(pts[bi].slice()); }
+  var counts;
+  for (var it = 0; it < 12; it++) {
+    var sums = cents.map(function () { return [0, 0, 0]; }); counts = cents.map(function () { return 0; });
+    for (var p = 0; p < pts.length; p++) { var m = 1e9, mi = 0; for (var c2 = 0; c2 < K; c2++) { var dd2 = dist(pts[p], cents[c2]); if (dd2 < m) { m = dd2; mi = c2; } } counts[mi]++; sums[mi][0] += pts[p][0]; sums[mi][1] += pts[p][1]; sums[mi][2] += pts[p][2]; }
+    for (var c3 = 0; c3 < K; c3++) if (counts[c3]) cents[c3] = [sums[c3][0] / counts[c3], sums[c3][1] / counts[c3], sums[c3][2] / counts[c3]];
+  }
+  palette = cents.map(function (c, i) { return { hex: toHex(Math.round(c[0]), Math.round(c[1]), Math.round(c[2])).toUpperCase(), rgb: c.map(Math.round), n: counts[i] }; }).filter(function (x) { return x.n; }).sort(function (a, b) { return b.n - a.n; });
+  var tot = pts.length;
+  palette.forEach(function (c) {
+    var pc = Math.round(c.n / tot * 100), b = document.createElement('button'); b.type = 'button'; b.style.background = c.hex; b.title = c.hex + ' · ' + pc + '% of image';
+    b.setAttribute('aria-label', 'Copy ' + c.hex + ', ' + pc + ' percent of the image');
+    b.innerHTML = '<span>' + c.hex + '</span>';
+    b.addEventListener('click', function () { show(c.rgb[0], c.rgb[1], c.rgb[2], 'palette · ' + pc + '% of image'); IT.copy(c.hex); IT.say('Copied ' + c.hex); });
+    $('pal').appendChild(b);
+  });
+  $('palSet').hidden = false;
+}
+Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+  b.addEventListener('click', function () { var v = $(b.getAttribute('data-copy')).value; if (v) { IT.copy(v); IT.say('Copied ' + v); ui.state('done').step(3); } });
+});
+$('copyHex').addEventListener('click', function () { LETool.copy($('copyHex'), $('hex').value); ui.state('done').step(3); });
+$('copyPal').addEventListener('click', function () { LETool.copy($('copyPal'), palette.map(function (c) { return c.hex; }).join(', ')); });
+$('copyCss').addEventListener('click', function () { LETool.copy($('copyCss'), ':root {\n' + palette.map(function (c, i) { return '  --color-' + (i + 1) + ': ' + c.hex + ';'; }).join('\n') + '\n}'); });
+})();
+</script>
+<script src="../assets/js/le-footer.js" defer></script>
+</body>
+</html>

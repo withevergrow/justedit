@@ -1,0 +1,116 @@
+/* The Photos panel and Elements › Photos (le-studio-photos.js). Built on the panel kit (pk-sticky, pk-search, pk-chips,
+   pk-sec, pk-grid, pk-cell, pk-page): only what the kit has no part for lives here. Tokens only, so every skin and both
+   themes follow. */
+
+/* Collection chips: a small round picture of the collection before its name. */
+.ph-chips { margin-top: 8px; min-width: 0; }
+.ph-chiprow .pk-chip { padding-left: 4px; }
+.ph-chip-pv { width: 20px; height: 20px; flex: none; border-radius: 50%; object-fit: cover; background: var(--fill-2); }
+.ph-chiprow .pk-chip:not(:has(.ph-chip-pv)) { padding-left: 10px; }
+
+/* Add photos and the drop zone: always the first row. */
+.ph-drop {
+  display: flex; align-items: center; gap: 12px; min-width: 0; box-sizing: border-box; margin: 4px 0 var(--pk-section-gap, 20px);
+  padding: 8px; border: 1.5px dashed var(--line); border-radius: var(--pk-tile-r, 12px);
+  transition: border-color var(--pk-dur-fast, 120ms) var(--pk-ease, ease), background-color var(--pk-dur-fast, 120ms) var(--pk-ease, ease);
+}
+.ph-drop .ph-add { flex: none; min-height: var(--pk-field-h, 36px); }
+.ph-drop-t { flex: 1 1 auto; min-width: 0; font-size: 12px; line-height: 1.35; color: var(--faint); }
+.ph-drop.is-over { border-color: var(--accent); background: var(--selected-bg); }
+.ph-drop.is-over .ph-drop-t { color: var(--ink); }
+@media (pointer: coarse) {
+  .ph-drop { padding: 0; border: 0; }
+  .ph-drop .ph-add { flex: 1 1 auto; min-height: 44px; }
+}
+.el-view > .ph-drop { margin-top: 0; }
+/* Add folder beside Add photos (folders: le-studio-folders.js); the hint takes its own line when there is no room. */
+.ph-drop.has-folder { flex-wrap: wrap; gap: 8px 8px; }
+.ph-drop .ph-addfolder { flex: none; min-height: var(--pk-field-h, 36px); }
+.ph-drop.has-folder .ph-drop-t { flex: 1 1 100%; padding: 0 2px; }
+.ph-drop .ph-addfolder .sx-ic, .ph-drop .ph-add .sx-ic { flex: none; }
+@media (pointer: coarse) {
+  .ph-drop.has-folder .ph-add, .ph-drop .ph-addfolder { flex: 1 1 0; min-width: 0; min-height: 44px; }
+}
+/* What a folder needs (access again after a restart) or is doing (reading): under the buttons. */
+.ph-folders:empty { display: none; }
+.ph-folders { display: grid; gap: 8px; margin: calc(-1 * var(--pk-section-gap, 20px) + 8px) 0 var(--pk-section-gap, 20px); min-width: 0; }
+.ph-item.is-locked .pk-cell-art { opacity: .55; }
+.ph-sentinel { height: 1px; }
+
+/* A photo: the cell is the one control (click adds, drag places); the credit shows on hover; ⋯ opens the menu. */
+.ph-grid { min-width: 0; }
+.ph-item { position: relative; min-width: 0; }
+.ph-item > .pk-cell { width: 100%; }
+.ph-item.is-busy .pk-cell-art { opacity: .6; }
+.ph-item.is-broken .pk-cell-art img { visibility: hidden; }
+.ph-credit {
+  position: absolute; left: 4px; right: 4px; bottom: 4px; box-sizing: border-box; padding: 3px 6px; border-radius: var(--r-xs, 6px);
+  background: rgba(0, 0, 0, .62); color: #fff; font-size: 11px; font-weight: 560; line-height: 1.25;
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; pointer-events: none;
+  opacity: 0; transform: translateY(2px); transition: opacity var(--pk-dur-fast, 120ms) var(--pk-ease, ease), transform var(--pk-dur-fast, 120ms) var(--pk-ease, ease);
+}
+.ph-item:hover .ph-credit, .ph-cell:focus-visible .ph-credit { opacity: 1; transform: none; }
+.ph-more {
+  position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 28px; height: 28px; margin: 0; padding: 0;
+  border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; opacity: 0;
+  transition: opacity var(--pk-dur-fast, 120ms) var(--pk-ease, ease);
+}
+.ph-more > i { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: rgba(0, 0, 0, .55); }
+.ph-more svg { width: 16px; height: 16px; }
+.ph-more:hover > i { background: rgba(0, 0, 0, .72); }
+.ph-item:hover .ph-more, .ph-item:focus-within .ph-more, .ph-more[aria-expanded="true"] { opacity: 1; }
+.ph-more:focus-visible { outline: none; }
+.ph-more:focus-visible > i { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+/* Touch: no hover, so the ⋯ is always there, with a 44 px target. */
+@media (hover: none), (pointer: coarse) {
+  .ph-more { top: 0; right: 0; width: 44px; height: 44px; opacity: 1; }
+  .ph-credit { display: none; }
+}
+.ph-menu-credit { max-width: 260px; margin: 2px 0 4px; padding: 6px 10px 8px; border-bottom: var(--hair-w, 1px) solid var(--line); font-size: 12px; line-height: 1.4; color: var(--muted); }
+
+/* Notes inside a group: "Did you mean", "Also looking in Openverse…". */
+.ph-note { margin: 8px 0 0; font-size: 12px; line-height: 1.4; color: var(--faint); }
+.ph-dym { margin: 0 0 8px; color: var(--muted); }
+/* One line per online library that is not done yet (looking, slow, could not answer, key, resting). */
+.ph-online { margin-top: 8px; display: grid; gap: 4px; }
+.ph-online:focus:not(:focus-visible) { outline: none; }
+.ph-online .ph-libnote { margin: 0; display: flex; flex-wrap: nowrap; align-items: center; gap: 2px 6px; color: var(--muted); }
+/* the words wrap beside the spinner, never under it; Try again stays on the line's right */
+.ph-libtext { flex: 1 1 0; min-width: 0; }
+.ph-libnote .pk-link { flex: none; }
+.ph-libnote[data-state="error"], .ph-libnote[data-state="key"], .ph-libnote[data-state="rest"] { color: var(--ink); }
+.ph-libnote .pk-link { font-weight: 700; min-height: 28px; }
+@media (pointer: coarse) { .ph-libnote .pk-link { min-height: 44px; } }
+/* Openverse's budget and the "connect" tip wrap onto a second line on a narrow panel; the tip's × hides it. */
+.ph-libnote[data-state="budget"], .ph-libnote[data-state="near"], .ph-libnote[data-state="nudge"] { flex-wrap: wrap; color: var(--ink); }
+.ph-libnote .ph-nudge-x { font-size: 16px; line-height: 1; min-width: 28px; justify-content: center; color: var(--muted); }
+@media (pointer: coarse) { .ph-libnote .ph-nudge-x { min-width: 44px; } }
+/* Where the online photos come from (Pixabay, Pexels and Openverse ask for it wherever results show). */
+.ph-source { margin: 8px 0 0; font-size: 11.5px; line-height: 1.45; color: var(--faint, var(--muted)); overflow-wrap: anywhere; }
+.ph-source a { color: var(--muted); }
+.ph-source-note { color: var(--faint, var(--muted)); }
+.ph-menu-links a { color: var(--ink); }
+.lsg-setup-line { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
+@media (pointer: coarse) { .lsg-setup-line .sx-link { min-height: 44px; } }
+.ph-spin { flex: none; width: 11px; height: 11px; border-radius: 50%; border: 2px solid color-mix(in srgb, var(--primary) 25%, transparent); border-top-color: var(--primary); animation: ph-spin 0.8s linear infinite; }
+@keyframes ph-spin { to { transform: rotate(360deg); } }
+.pk-sec-b > .ph-dym + * { margin-top: 0; }
+.ph-group[hidden], .ph-group:empty { display: none; }
+.ph-group + .ph-group:not([hidden]):not(:empty) { margin-top: var(--pk-section-gap, 20px); }
+.ph-empty:not(:empty) { margin-top: 8px; }
+.ph-grid.is-wait .pk-cell { pointer-events: none; }
+
+/* The gallery on a See all page keeps to the panel's width. */
+.ph-gallery { min-width: 0; }
+
+/* Elements home: a sideways row of photos under "Recently used". */
+.ph-shelf .ph-strip { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding: 2px 0; }
+.ph-shelf .ph-strip::-webkit-scrollbar { display: none; }
+.ph-item.is-strip { flex: 0 0 76px; scroll-snap-align: start; }
+@media (pointer: coarse) { .ph-item.is-strip { flex-basis: 88px; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .ph-credit, .ph-more, .ph-drop { transition: none; }
+  .ph-credit { transform: none; }
+  .ph-spin { animation: none; }
+}

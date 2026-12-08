@@ -1,0 +1,107 @@
+{
+ "family": "Jollyhop",
+ "slug": "jollyhop",
+ "source": "justedit",
+ "version": "1.000",
+ "intent": "display",
+ "collection": "display",
+ "genre": "Bubbly hand-brushed display",
+ "feel": [
+  "playful",
+  "friendly"
+ ],
+ "tags": [
+  "hand-drawn",
+  "brush",
+  "bubbly",
+  "quirky"
+ ],
+ "categories": [
+  "Display",
+  "Poster"
+ ],
+ "refs": [
+  1,
+  2,
+  4
+ ],
+ "description": "Fat brush lettering that presses, swells and lifts. Lively and cheerful.",
+ "concept": "A round brush with pressure: each stroke lands heavy, carries and lifts off thinner, with a diagonal pen contrast, seeded wobble, letters that bounce off the baseline, and a second drawing of every letter that alternates in a word so doubled letters never match.",
+ "sample": "Lemonade Stand",
+ "category": "handwriting",
+ "weights": [
+  400
+ ],
+ "italic": false,
+ "styles": {
+  "400": "Regular"
+ },
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/jollyhop/jollyhop-400.woff2",
+   "woff": "assets/fonts/originals/jollyhop/jollyhop-400.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 62052,
+   "woff": 72484
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 548
+ },
+ "glyphs": 434,
+ "kerningPairs": {
+  "400": 2868
+ },
+ "built": "tools/typefoundry/build_display.py",
+ "parameters": {
+  "base": {
+   "st": 150,
+   "ratio": 0.62,
+   "stress": -32,
+   "jitter": 1.25,
+   "slant": 5,
+   "stemcap": "round",
+   "term": "round",
+   "diagcut": "round",
+   "round_join": true,
+   "aperture": 0.45,
+   "xh": 548,
+   "wid": 1.02,
+   "sq": 0.55,
+   "spacing": 0.88,
+   "join": 0.8,
+   "seed": 41,
+   "corner": 6,
+   "softin": 12,
+   "brush": 1.0,
+   "alts": true,
+   "v": {
+    "a": 1,
+    "g": 1,
+    "y": "curve"
+   },
+   "fx": [
+    [
+     "rough",
+     {
+      "amp": 3.2,
+      "wave": 40,
+      "marks": false
+     }
+    ]
+   ]
+  },
+  "instances": {
+   "400": {}
+  }
+ }
+}

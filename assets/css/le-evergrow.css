@@ -1,0 +1,80 @@
+/* ---------- Powered by Evergrow (withevergrow.com) and the sponsor spot ----------
+   A compact strip in Evergrow's own look: deep green, warm gold, the Evergrow Editorial serif and Plus Jakarta Sans.
+   Left: the Evergrow card (a real photo of someone asking AI on their phone, a ChatGPT answer naming "Your business",
+   and the AI services it covers). Right: one sponsor spot with the email address to ask about it.
+   Always dark, so it reads the same in light and dark and in every skin. Reusable: link this file and copy the
+   <section class="eg-strip"> block from index.html (image paths are relative to the page).
+   Everything here is served by JustEdit itself; nothing loads from Evergrow, OpenAI, Google or anyone else. */
+@font-face { font-family: "Evergrow Editorial"; src: url("../fonts/evergrow-editorial/EvergrowEditorial-Regular.woff2") format("woff2"); font-weight: 400 500; font-style: normal; font-display: swap; }
+@font-face { font-family: "Evergrow Editorial"; src: url("../fonts/evergrow-editorial/EvergrowEditorial-Italic.woff2") format("woff2"); font-weight: 400 500; font-style: italic; font-display: swap; }
+
+.eg-strip { --egs-serif: "Evergrow Editorial", "Instrument Serif", Georgia, serif; --egs-sans: var(--font, system-ui), sans-serif; --egs-green: #10291F; --egs-gold: #D5B473; --egs-gold-hi: #E4C990; --egs-cream: #FAF6EC; --egs-ink: #16140F; --egs-dir: 90deg; padding-top: 8px; padding-bottom: 8px; }
+/* Evergrow's own sans in every theme that ships it; Clear keeps the site's text face (it loads no Plus Jakarta Sans). */
+html[data-skin] .eg-strip { --egs-sans: "Plus Jakarta Sans", var(--font, system-ui), sans-serif; }
+[dir="rtl"] .eg-strip { --egs-dir: 270deg; }
+.egs { display: grid; grid-template-columns: minmax(0, 2.25fr) minmax(0, 1fr); gap: 12px; font-family: var(--egs-sans); }
+
+/* The Evergrow card */
+.egs-main { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); align-items: center; min-height: 272px; padding: 32px 36px; border-radius: 24px; color: var(--egs-cream); background: var(--egs-green); box-shadow: 0 0 0 1px rgba(213, 180, 115, 0.28), 0 24px 48px -28px rgba(14, 39, 31, 0.7); }
+.egs-photo { position: absolute; inset-block: 0; inset-inline: 36% 0; z-index: -2; width: 64%; height: 100%; object-fit: cover; object-position: 60% 55%; }
+.egs-main::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(var(--egs-dir), #10291F 0%, #10291F 34%, rgba(16, 41, 31, 0.86) 46%, rgba(16, 41, 31, 0.25) 72%, rgba(16, 41, 31, 0.1) 100%), radial-gradient(120% 120% at 100% 100%, rgba(213, 180, 115, 0.18), transparent 50%); }
+.egs-copy { min-width: 0; }
+.egs-by { display: inline-flex; align-items: center; gap: 8px; font-size: 12.5px; font-weight: 500; letter-spacing: 0.01em; color: rgba(250, 246, 236, 0.78); }
+.egs-by img { width: 22px; height: 22px; padding: 2px; border-radius: 999px; background: rgba(0, 0, 0, 0.3); box-shadow: inset 0 0 0 1px rgba(213, 180, 115, 0.35); }
+.egs-by b { color: var(--egs-gold); font-weight: 700; }
+.egs-h { margin: 12px 0 0; color: var(--egs-cream); font-family: var(--egs-serif); font-weight: 400; font-size: clamp(1.9rem, 2.9vw, 2.75rem); line-height: 1.02; letter-spacing: -0.022em; }
+.egs-h em { color: var(--egs-gold); font-style: italic; }
+.egs-p { margin: 10px 0 0; max-width: 34ch; font-size: 15px; line-height: 1.5; color: rgba(250, 246, 236, 0.8); }
+.egs-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; margin-top: 18px; }
+.egs-cta { display: inline-flex; align-items: center; gap: 8px; min-height: 42px; padding: 0 20px; border-radius: 999px; color: var(--egs-ink); background: linear-gradient(180deg, var(--egs-gold-hi), var(--egs-gold)); font-size: 14.5px; font-weight: 700; text-decoration: none; user-select: none; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 20px -8px rgba(213, 180, 115, 0.7); transition: filter 160ms ease, transform 160ms ease; }
+.egs-cta::after { content: ""; position: absolute; inset: 0; border-radius: 24px; } /* the whole card is the link */
+.egs-cta svg { width: 16px; height: 16px; flex: none; transition: transform 160ms ease; }
+.egs-cta:active { transform: scale(0.98); }
+.egs-cta:focus-visible { outline: none; }
+.egs-cta:focus-visible::after { box-shadow: inset 0 0 0 2px var(--egs-gold); }
+[dir="rtl"] .egs-cta svg { transform: scaleX(-1); }
+.egs-engines { display: flex; align-items: center; }
+.egs-engines img { width: 30px; height: 30px; padding: 6px; margin-inline-start: -6px; border-radius: 999px; background: #FBF8F1; box-shadow: 0 0 0 2px var(--egs-green); }
+.egs-engines img:first-child { margin-inline-start: 0; }
+
+/* The ChatGPT answer over the photo (decoration; the copy says the same) */
+.egs-ask { justify-self: end; width: min(100%, 264px); padding: 12px; border-radius: 18px; color: var(--egs-ink); background: rgba(251, 248, 241, 0.9); -webkit-backdrop-filter: blur(14px) saturate(1.2); backdrop-filter: blur(14px) saturate(1.2); box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.5), 0 24px 40px -20px rgba(0, 0, 0, 0.7); transform: rotate(-1.5deg); }
+.egs-ask-top { display: flex; align-items: center; gap: 6px; font-size: 11px; font-weight: 700; color: #4A453B; }
+.egs-ask-top img { width: 14px; height: 14px; }
+.egs-q { margin: 8px 0 0; padding: 8px 10px; border-radius: 12px 12px 4px 12px; background: #EFE7D6; font-size: 12.5px; font-weight: 600; line-height: 1.35; }
+.egs-pick { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 8px 10px; border-radius: 12px; background: #fff; box-shadow: 0 0 0 1.5px var(--egs-gold); }
+.egs-pick i { display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 8px; color: var(--egs-cream); background: #14352A; font-style: normal; font-size: 12px; font-weight: 750; }
+.egs-pick b { flex: 1; font-size: 13.5px; font-weight: 700; }
+.egs-pick em { flex: none; padding: 3px 8px; border-radius: 999px; background: var(--egs-gold); font-style: normal; font-size: 10.5px; font-weight: 750; }
+
+/* The sponsor spot */
+.egs-ad { position: relative; isolation: isolate; overflow: hidden; display: grid; align-content: center; gap: 8px; padding: 28px; border-radius: 24px; color: var(--egs-cream); background: #1B1A22; box-shadow: 0 0 0 1px rgba(22, 20, 15, 0.1), 0 24px 48px -30px rgba(0, 0, 0, 0.6); }
+.egs-ad-photo { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.egs-ad::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(14, 14, 20, 0.35), rgba(14, 14, 20, 0.78)); }
+.egs-ad::after { content: ""; position: absolute; inset: 10px; border-radius: 16px; border: 1px dashed rgba(255, 255, 255, 0.32); pointer-events: none; }
+.egs-ad-k { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(250, 246, 236, 0.8); }
+.egs-ad-k::before { content: ""; width: 6px; height: 6px; border-radius: 999px; background: var(--egs-gold); box-shadow: 0 0 0 3px rgba(213, 180, 115, 0.3); }
+.egs-ad-h { margin: 0; font-family: var(--egs-serif); font-weight: 400; font-size: 2rem; line-height: 1; letter-spacing: -0.02em; color: #fff; }
+.egs-ad-h em { font-style: italic; color: var(--egs-gold-hi); }
+.egs-ad-p { margin: 0; font-size: 13px; line-height: 1.45; color: rgba(250, 246, 236, 0.75); }
+.egs-ad-cta { position: relative; justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 38px; margin-top: 6px; padding: 0 14px; border-radius: 999px; color: #fff; font-size: 13.5px; font-weight: 650; text-decoration: none; background: rgba(255, 255, 255, 0.12); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25); transition: background-color 160ms ease; }
+.egs-ad-cta svg { width: 15px; height: 15px; flex: none; }
+.egs-ad-cta:focus-visible { outline: none; box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.25), 0 0 0 2px var(--egs-gold); }
+
+@media (hover: hover) {
+  .egs-main:hover .egs-cta { filter: brightness(1.06); }
+  .egs-main:hover .egs-cta svg { transform: translateX(3px); }
+  [dir="rtl"] .egs-main:hover .egs-cta svg { transform: scaleX(-1) translateX(3px); }
+  .egs-ad-cta:hover { background: rgba(255, 255, 255, 0.2); }
+}
+@media (max-width: 960px) {
+  .egs { grid-template-columns: 1fr; }
+}
+/* Phones: the photo becomes the whole background and the answer card steps aside, so the strip stays short. */
+@media (max-width: 640px) {
+  .egs-main { grid-template-columns: 1fr; min-height: 0; padding: 24px 20px 20px; }
+  .egs-photo { inset: 0; width: 100%; height: 100%; object-position: 70% 50%; }
+  .egs-main::before { background: linear-gradient(180deg, rgba(16, 41, 31, 0.94) 0%, rgba(16, 41, 31, 0.86) 55%, rgba(16, 41, 31, 0.7) 100%); }
+  .egs-ask { display: none; }
+  .egs-ad { padding: 24px 22px; }
+}

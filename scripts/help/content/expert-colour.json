@@ -1,0 +1,1080 @@
+{
+  "area": "expert-colour",
+  "title": "Expert mode: colour and effects",
+  "blurb": "Switch to Expert mode for curves, colour wheels and LUTs, film and lens effects, product shadows, blend modes, masks and scopes.",
+  "icon": "sliders",
+  "hue": "photo",
+  "order": 14,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "expert-mode-tour",
+      "title": "Get to know Expert mode",
+      "summary": "Switch the studio to Expert and find your way round: the tool strip, the effects panel, search, scopes, layers and the before and after view.",
+      "time": "5 min",
+      "keywords": [
+        "expert mode",
+        "expert workspace",
+        "develop panel",
+        "inspector",
+        "pro editing",
+        "advanced editing",
+        "effects panel",
+        "simple and expert"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert",
+        "label": "Open Expert mode"
+      },
+      "video": {
+        "name": "expert-mode-tour",
+        "alt": "Screen recording: the studio is switched from Simple to Expert, the Colour and Creative pages are opened in the panel on the right, Vignette is found with search, its Amount slider is dragged and the split before and after view is switched on and off.",
+        "caption": "Switch to Expert, open a category, search for an effect and compare."
+      },
+      "featured": true,
+      "steps": [
+        {
+          "title": "Switch to Expert",
+          "text": "Open the Design Studio with a photo in it. At the top of the window click **Expert**, next to **Simple**. The first switch can take a few seconds while the extra parts load. Your design does not change, and the studio remembers your choice on this device. Click **Simple** at any time to go back.",
+          "shot": {
+            "name": "tour-switch",
+            "alt": "The top bar of the studio in Simple mode with the Expert button ringed, next to Simple.",
+            "caption": "Click **Expert** next to **Simple**."
+          }
+        },
+        {
+          "title": "Look at the workspace",
+          "text": "Expert has three parts. On the left is a **tool strip** (Move, Crop, Brush, Heal and more). In the middle is your photo on a mid grey surround, which is easier on the eye when you judge colour. On the right is the **inspector**: scopes at the top, the effects panel in the middle and **Layers** underneath.",
+          "shot": {
+            "name": "tour-workspace",
+            "alt": "The Expert workspace with the tool strip on the left and the inspector on the right both ringed.",
+            "caption": "The tool strip on the left, the inspector on the right."
+          }
+        },
+        {
+          "title": "Choose a category",
+          "text": "The narrow column at the far right lists the categories: **Overview**, **Active**, **Light**, **Colour**, **Detail**, **Lens**, **Creative**, **Relight**, **Retouch**, **Composite**, **Mask** and **History**. Click one to show its effects. A small dot on a category means the photo already has effects from it.",
+          "shot": {
+            "name": "tour-categories",
+            "alt": "The inspector with the Colour page open and the column of category names at its right edge ringed.",
+            "caption": "Click a category name to see its effects."
+          }
+        },
+        {
+          "title": "Find an effect with search",
+          "text": "Click **Search effects** or press `/`, then type a few letters, for example **grain**. The list shows matching effects and categories. Press `Enter` to open the first match, or click the one you want.",
+          "shot": {
+            "name": "tour-search",
+            "alt": "The Search effects box with the word grain typed and two matching effects listed, Grain and Film grain.",
+            "caption": "Type a word to find an effect."
+          }
+        },
+        {
+          "title": "Open a card and move a slider",
+          "text": "Every effect is a card. Click a card to open it and its sliders appear. Drag a slider, or click the number to type a value. Nothing is baked into the photo: you can come back and change it later.",
+          "shot": {
+            "name": "tour-effect-card",
+            "alt": "The Grain card open with sliders for Amount, Size, Mid-tone weighting, Colour and Seed.",
+            "caption": "An open card shows its sliders."
+          }
+        },
+        {
+          "title": "Compare with the original",
+          "text": "In the Scopes bar at the top of the inspector, click the **Split view** button to see the original on one side and your edit on the other. Drag the divider across the photo. Click the same button again to switch it off.",
+          "shot": {
+            "name": "tour-compare",
+            "alt": "The three compare buttons at the top of the inspector ringed, with a photo split into Before and After halves.",
+            "caption": "The compare buttons are in the Scopes bar."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each category holds",
+          "text": "The categories group the effects by the job they do.",
+          "bullets": [
+            "**Light**: exposure, contrast, highlights and shadows, levels and curves. See [Colour grading](help:colour-grading).",
+            "**Colour**: white balance, saturation and vibrance, the colour mixer, colour grading wheels and LUTs.",
+            "**Detail**: sharpening, clarity, texture, dehaze and noise reduction.",
+            "**Lens**: vignette, lens corrections and a set of blurs such as tilt-shift. See [Creative effects](help:creative-effects).",
+            "**Creative**: film grain, glow, light leaks, halftone, oil paint and more.",
+            "**Relight** and **Retouch**: see [Relight and depth](help:relight-and-depth) and [Portrait retouching](help:portrait-retouching).",
+            "**Composite**: shadows and reflections for products, and tools that join photos. See [Product shadows](help:product-shadows) and [Compositing](help:compositing-and-blend-modes).",
+            "**Mask** and **History**: see [Masks, layers and history](help:expert-masks-and-layers)."
+          ]
+        },
+        {
+          "title": "Overview, Active and favourites",
+          "text": "**Overview** shows the effects on this layer, your favourites, the ones you used recently and a card for each category. Click the star on a card to make it a favourite. **Active** lists the effects on the selected layer in the order they run, with a switch on each so you can turn one off and compare.",
+          "shot": {
+            "name": "overview-page",
+            "alt": "The Overview page with a Vibrance effect listed under On this layer, Favourites and Recently used, and category cards below.",
+            "caption": "Overview keeps your favourites and recent effects together."
+          }
+        },
+        {
+          "title": "Scopes and Layers panes",
+          "text": "The **Scopes** and **Layers** panes at the top and bottom of the inspector can be folded away with the arrow on their header, or with the **Layers** and **Scopes** buttons at the foot of the category column. Fold both when you want the effects panel to use the whole height. See [Scopes and compare](help:expert-scopes-and-compare).",
+          "shot": {
+            "name": "tour-panes",
+            "alt": "The inspector with the Scopes header and the Layers header both ringed.",
+            "caption": "Fold or open the Scopes and Layers panes."
+          }
+        },
+        {
+          "title": "Sliders",
+          "text": "Click a slider track to jump there, or drag the thumb. Hold `Shift` while dragging to move in finer steps. Press the arrow keys on a focused slider to nudge it. Double-click a slider label to put it back to its starting value, or click the small reset arrow that appears beside a changed value."
+        },
+        {
+          "title": "Turn effects off, reset or remove",
+          "text": "Each open card has an **ON** switch, an eye button and a reset arrow. Turn an effect off to see the photo without it, or reset it to start again. Each section header (for example **Colour**) has an eye and a reset too, which act on every effect in that section."
+        },
+        {
+          "title": "Save your look as a recipe",
+          "text": "The small disk button at the top of the effects panel is **Save look as a recipe**. It keeps the effects on this photo so you can use them again, for example on a whole folder of photos. See [Recipes and batch editing](help:recipes-and-batch-editing).",
+          "shot": {
+            "name": "save-look",
+            "alt": "The effects panel with the Save look as a recipe button ringed at the top right.",
+            "caption": "Save look as a recipe."
+          }
+        },
+        {
+          "title": "Switching back to Simple",
+          "text": "A design made in Expert opens and draws correctly in Simple. A layer that has Expert effects shows an **Edited in Expert** marker, and opening such a design in Simple offers an **Open in Expert** button."
+        },
+        {
+          "title": "Tablets and phones",
+          "text": "Expert is designed for a larger screen. On a tablet the panels open in the floating panel with **Develop**, **Layers** and **Scopes** tabs. On a phone the same panels sit in the bottom sheet and a short note says the workspace suits a larger screen once. Nothing is blocked."
+        },
+        {
+          "title": "Canvas surround",
+          "text": "In Expert the grey around the page is mid grey so it does not colour your judgement of the photo. You can change it from the Menu. See [Studio settings](help:studio-settings)."
+        }
+      ],
+      "tips": [
+        "Press `\\` to flick to the original while you work.",
+        "Press `?` to see every Expert shortcut.",
+        "Open a link such as `studio/?mode=expert` to start in Expert without changing the saved choice."
+      ],
+      "shortcuts": [
+        [
+          "/",
+          "Search effects"
+        ],
+        [
+          "\\",
+          "Show the original"
+        ],
+        [
+          "Y",
+          "Cycle split view, side by side and off"
+        ],
+        [
+          "?",
+          "List all shortcuts"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Will my photo be uploaded in Expert mode?",
+          "a": "No. Expert mode runs in your browser on your device, like the rest of the studio."
+        },
+        {
+          "q": "Does switching to Expert change my design?",
+          "a": "No. Switching never changes the design and adds no undo step."
+        },
+        {
+          "q": "Expert effects look slow on my computer. Why?",
+          "a": "Expert effects are drawn by the graphics chip. On a computer without a good one they can take longer to appear. While you drag a slider the preview is drawn more roughly and then refined."
+        }
+      ],
+      "related": [
+        "colour-grading",
+        "creative-effects",
+        "product-shadows",
+        "compositing-and-blend-modes",
+        "expert-masks-and-layers",
+        "expert-scopes-and-compare",
+        "expert-shortcuts",
+        "photo-studio-tour"
+      ]
+    },
+    {
+      "slug": "colour-grading",
+      "title": "Grade colour with curves, wheels and LUTs",
+      "summary": "Shape light and colour in Expert mode with tone curves, the colour mixer, colour wheels, white balance and .cube LUT files. Everything stays adjustable.",
+      "time": "6 min",
+      "keywords": [
+        "colour grading",
+        "color grading",
+        "curves",
+        "tone curve",
+        "colour mixer",
+        "hsl",
+        "colour wheels",
+        "lut",
+        "cube file",
+        "white balance",
+        "kelvin",
+        "teal and orange",
+        "split toning"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert",
+        "label": "Open Expert mode"
+      },
+      "video": {
+        "name": "colour-grading",
+        "alt": "Screen recording: in Expert mode an S-curve is drawn on a garden photo, the blue curve is pulled down, then the shadows wheel is dragged towards blue and the highlights wheel towards orange, and the split view compares the result with the original.",
+        "caption": "A curve, then colour wheels, then a before and after check."
+      },
+      "steps": [
+        {
+          "title": "Open Curves in the Light page",
+          "text": "Switch to Expert (see [Get to know Expert mode](help:expert-mode-tour)) and click your photo. Open **Light** in the category column and click the **Curves** card. A graph appears with a straight line. The left is the darkest tones and the right is the lightest.",
+          "shot": {
+            "name": "grade-curves",
+            "alt": "The Curves card with an S-shaped curve and the red, green, blue channel buttons ringed.",
+            "caption": "The Curves card with an S-curve."
+          }
+        },
+        {
+          "title": "Bend the curve",
+          "text": "Click the line to add a point and drag it. Pull a point in the shadows down and one in the highlights up to make an S-shape, which adds contrast. Drag a point off the graph, or double-click it, to remove it. The **Input** and **Output** boxes under the graph show the selected point."
+        },
+        {
+          "title": "Grade one colour at a time",
+          "text": "Above the graph, **RGB** changes everything. The **R**, **G** and **B** buttons give each colour its own curve. Choose **B** and pull the middle of the blue curve down to warm the photo, or lift it to cool it.",
+          "shot": {
+            "name": "grade-curve-channels",
+            "alt": "The Curves card with the blue channel selected and the Preset menu ringed.",
+            "caption": "Choose a colour channel, or start from a **Preset**."
+          }
+        },
+        {
+          "title": "Tune single colours in the Colour mixer",
+          "text": "Open **Colour** and click the **Colour mixer** card. Eight bands are listed: Red, Orange, Yellow, Green, Aqua, Blue, Purple and Magenta. On the **Hue** tab a slider shifts that colour towards its neighbour. **Saturation** makes it paler or stronger and **Luminance** makes it darker or lighter.",
+          "shot": {
+            "name": "grade-mixer",
+            "alt": "The Colour mixer card with the Hue, Saturation, Luminance and All tabs ringed and the Orange slider moved up.",
+            "caption": "Pick a tab, then move the slider for a colour."
+          }
+        },
+        {
+          "title": "Tint shadows and highlights with the wheels",
+          "text": "Scroll to **Colour grading** and open the **Colour grading** card. It shows three wheels for **Shadows**, **Mid-tones** and **Highlights**. Drag the dot in a wheel towards the colour you want. The further from the centre, the stronger the tint. The slider under each wheel makes that part lighter or darker.",
+          "shot": {
+            "name": "grade-wheels",
+            "alt": "The Colour grading card with three colour wheels, the shadows dot moved towards blue and the highlights dot towards orange.",
+            "caption": "Blue in the shadows, orange in the highlights."
+          }
+        },
+        {
+          "title": "Check it against the original",
+          "text": "Use **Split view** in the Scopes bar, or press `\\` to flick to the original. If you went too far, reset a card or turn its **ON** switch off. See [Scopes and compare](help:expert-scopes-and-compare)."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Curve presets",
+          "text": "The **Preset** menu under the channel buttons offers ready-made curves: linear, medium contrast, strong contrast, matte and cross process. Pick one, then adjust the points. The arrow beside the menu resets the curve."
+        },
+        {
+          "title": "White balance in kelvin",
+          "text": "Open **Colour** and the **White balance (Kelvin)** card. **Temperature** is a slider in kelvin, **Tint** moves between green and magenta. **Adaptation** offers Bradford, CAT16 and Von Kries. **Pick a neutral** lets you click something that should be grey or white in the photo, and **Auto white balance** does it for you. The plainer **White balance** card moves warmth and tint without kelvin numbers.",
+          "shot": {
+            "name": "grade-white-balance",
+            "alt": "The White balance (Kelvin) card with Temperature, Tint, Adaptation, Pick a neutral and Auto white balance.",
+            "caption": "White balance in kelvin."
+          }
+        },
+        {
+          "title": "LUTs and built-in looks",
+          "text": "A LUT is a file that remaps colours, usually a `.cube` file. In the **LUT** card, **Built-in look** offers ready-made grades: Teal and orange, Warm film, Cool film, Bleach bypass, Cross process, Faded matte, Golden hour, Silver mono and Night blue. **Intensity** blends the look in. **Import .cube** loads your own file from your device (it is not uploaded), and **Export .cube** saves your grade as a LUT. **Input space** says how the LUT expects colour.",
+          "shot": {
+            "name": "grade-lut",
+            "alt": "The LUT card with Built-in look set to Teal and orange, plus Intensity, Input space and the Import and Export buttons.",
+            "caption": "Pick a built-in look, or import a .cube file."
+          }
+        },
+        {
+          "title": "The result of a look",
+          "text": "This is the garden photo after the curve, mixer, wheels and the Teal and orange look are all stacked. Effects run in a fixed order and you can turn any of them off.",
+          "shot": {
+            "name": "grade-lut-result",
+            "alt": "The whole Expert window with the garden photo graded in teal and orange tones and the LUT card open.",
+            "caption": "Several grading effects stacked on one photo."
+          }
+        },
+        {
+          "title": "More grading cards",
+          "text": "The Light and Colour pages hold more tools for the same job.",
+          "bullets": [
+            "**Tone curve**: a curve with sliders for highlights, lights, darks and shadows.",
+            "**Hue curves**: curves that change hue, saturation or luminance by colour.",
+            "**Black & white**: turn the photo mono and set how bright each colour comes out.",
+            "**Selective colour** and **Channel mixer**: adjust a colour range, or mix the red, green and blue channels.",
+            "**Lift, gamma, gain**, **ASC CDL** and **Colour balance**: video-style controls for shadows, mid-tones and highlights.",
+            "**Gradient map**: replace brightness with a gradient of colours.",
+            "**Vibrance**, **Saturation and vibrance**, **Photo filter** and **Skin tone**: simple colour boosts and tints.",
+            "**Exposure**, **Contrast**, **Highlights and shadows** and **Levels**: the basic tone controls."
+          ]
+        },
+        {
+          "title": "Read the scopes",
+          "text": "The histogram, waveform and vectorscope above the effects panel show what a change does to the picture in numbers. A tint that sits off the skin line on the vectorscope looks unnatural on faces. See [Scopes and compare](help:expert-scopes-and-compare)."
+        }
+      ],
+      "tips": [
+        "Change a little at a time and flick to the original with `\\`.",
+        "Grade in the order light first, then colour, then looks.",
+        "For a quick fix without Expert, use [Adjust a photo](help:adjust-a-photo)."
+      ],
+      "faq": [
+        {
+          "q": "Can I use my own LUT?",
+          "a": "Yes. In the **LUT** card choose **Import .cube** or drop a `.cube` file on the **LUT file** box. It is read on your device and saved inside your design."
+        },
+        {
+          "q": "Are my changes permanent?",
+          "a": "No. Every grade is a setting on the photo. Turn it off, change it or remove it later. The original photo stays untouched."
+        }
+      ],
+      "related": [
+        "expert-mode-tour",
+        "expert-scopes-and-compare",
+        "creative-effects",
+        "adjust-a-photo",
+        "photo-filters-and-looks",
+        "raw-develop"
+      ]
+    },
+    {
+      "slug": "creative-effects",
+      "title": "Add film grain, glow, blur and other effects",
+      "summary": "Add film grain, glow, light leaks, vignettes, tilt-shift and dozens more effects in Expert mode, adjust them, stack them and reorder them.",
+      "time": "5 min",
+      "keywords": [
+        "film grain",
+        "bloom",
+        "glow",
+        "halation",
+        "light leak",
+        "vignette",
+        "tilt shift",
+        "lens blur",
+        "halftone",
+        "oil paint",
+        "creative effects",
+        "sharpen",
+        "clarity",
+        "dehaze"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert",
+        "label": "Open Expert mode"
+      },
+      "steps": [
+        {
+          "title": "Open the Creative page",
+          "text": "In Expert mode click your photo, then **Creative** in the category column. It lists 25 effects as cards: Grain, Film grain, Halation, Bloom, Glow, Light leak, Dust and scratches, Fade and matte, Cross process, Duotone, Halftone, Pixelate and more.",
+          "shot": {
+            "name": "fx-creative-category",
+            "alt": "The Creative page with cards for Grain, Film grain, Halation, Bloom, Glow and Light leak, and Creative ringed in the category column.",
+            "caption": "The Creative page."
+          }
+        },
+        {
+          "title": "Open a card and raise the amount",
+          "text": "Click a card, for example **Film grain**, then drag **Amount**. Most effects start at zero, so adding one changes nothing until you move a slider. The other sliders set the look: **Size**, **Roughness**, **Colour** and **Mid-tone weighting** for grain.",
+          "shot": {
+            "name": "fx-film-grain",
+            "alt": "The Film grain card with Amount at 45, Size, Roughness, Colour, Mid-tone response and Seed.",
+            "caption": "The Film grain card."
+          }
+        },
+        {
+          "title": "Stack another effect",
+          "text": "Open **Glow** and move its **Amount**. It adds a soft glow to the bright parts. Effects add up: the photo can have as many as you like.",
+          "shot": {
+            "name": "fx-glow-result",
+            "alt": "The window with the Glow card open and ringed, showing Amount, Threshold, Softness, Radius and Tint, and the photo glowing softly.",
+            "caption": "Glow added on top of grain."
+          }
+        },
+        {
+          "title": "Drag the handles on the photo",
+          "text": "Effects with a place or an area, such as **Tilt-shift blur** on the **Lens** page, put handles on the photo. Drag the centre to move the sharp band and the edge handles to change its width and softness. The sliders in the card follow.",
+          "shot": {
+            "name": "fx-tilt-shift",
+            "alt": "The photo with a sharp horizontal band, blurred above and below, and handles on the band. The Tilt-shift blur card is ringed on the right.",
+            "caption": "Tilt-shift blur with handles on the photo."
+          }
+        },
+        {
+          "title": "Reorder, switch off or remove in Active",
+          "text": "Open **Active** in the category column. It lists the effects on this photo in the order they run. Use the switch to turn one off, the small arrows to move it, and the cross to remove it. Pressing `Alt` with the up or down arrow moves the focused effect.",
+          "shot": {
+            "name": "fx-active",
+            "alt": "The Active page listing Tilt-shift blur, Film grain and Glow with a switch, up and down arrows and a cross on each.",
+            "caption": "The Active list."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Where the effects are",
+          "text": "Effects live on several pages.",
+          "bullets": [
+            "**Creative**: film grain, halation, bloom, glow, light leak, dust and scratches, fade, cross process, duotone, halftone, pixelate, posterise, threshold, glitch, emboss, glowing edges, oil paint, sketch, texture overlay, frosted glass, sun rays, haze and fog, colour wash and sun glow.",
+            "**Lens**: vignette, chromatic aberration, lens distortion, anamorphic streaks, lens flare, and blurs: lens, depth, tilt-shift, iris, motion, box, radial and surface blur, plus soft focus.",
+            "**Detail**: sharpen, smart sharpen, clarity, texture, dehaze, noise reduction and high pass."
+          ]
+        },
+        {
+          "title": "Film looks",
+          "text": "For an old print look combine **Film grain** with **Fade and matte**, a touch of **Halation** (a red-orange glow around bright lights) and a **Light leak**. For crisp product photos try **Clarity**, **Texture** and **Sharpen**."
+        },
+        {
+          "title": "Why the effects are not instant on slow computers",
+          "text": "Expert effects are drawn by the graphics chip. While you drag a slider the preview is drawn more roughly, then it sharpens when you let go. On a computer without a good graphics chip, blurs and glows can take a moment."
+        },
+        {
+          "title": "Effects on one part of the photo",
+          "text": "Every effect can have its own mask, so it only shows where you want. See [Masks, layers and history](help:expert-masks-and-layers)."
+        }
+      ],
+      "tips": [
+        "Use **Split view** to compare as you go: see [Scopes and compare](help:expert-scopes-and-compare).",
+        "Turn an effect off and on with its **ON** switch to judge it."
+      ],
+      "faq": [
+        {
+          "q": "Is the effect saved into my photo?",
+          "a": "It is saved as a setting on the photo in your design, so you can change it later. It is drawn into the picture when you download."
+        }
+      ],
+      "related": [
+        "expert-mode-tour",
+        "colour-grading",
+        "photo-filters-and-looks",
+        "blur-and-sharpen",
+        "expert-masks-and-layers"
+      ]
+    },
+    {
+      "slug": "product-shadows",
+      "title": "Add shadows and reflections to a product photo",
+      "summary": "Make a cut-out product sit on its background with a contact shadow, a cast or floating shadow and a floor reflection, using one-click presets or sliders.",
+      "time": "5 min",
+      "keywords": [
+        "product shadow",
+        "drop shadow",
+        "contact shadow",
+        "cast shadow",
+        "floating shadow",
+        "reflection",
+        "floor reflection",
+        "product photo",
+        "mockup",
+        "ecommerce",
+        "listing photo"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert",
+        "label": "Open Expert mode"
+      },
+      "video": {
+        "name": "product-shadows",
+        "alt": "Screen recording: a cut-out mug on a peach backdrop is given a hard sun shadow with one click on Hard sun, then a reflection and shadow with one click on Dark glossy.",
+        "caption": "One click on a stage preset gives the mug a shadow or a reflection."
+      },
+      "steps": [
+        {
+          "title": "Start with a cut-out",
+          "text": "Shadows need a product with a transparent background. Cut it out with [Remove a background](help:remove-a-background), or use a photo that is already transparent, and place it on the new background. Then switch to Expert and click the product.",
+          "shot": {
+            "name": "shadow-start",
+            "alt": "The Expert workspace with a cut-out mug on a plain peach backdrop and no shadow.",
+            "caption": "A cut-out mug with nothing under it yet."
+          }
+        },
+        {
+          "title": "Open Composite",
+          "text": "Click **Composite** in the category column. The first section is **Shadows & reflections**. It has cards for **Contact shadow**, **Cast shadow**, **Floating shadow**, **Studio shadow**, **Floor reflection** and more.",
+          "shot": {
+            "name": "shadow-composite-category",
+            "alt": "The Composite page of the inspector with Composite ringed in the category column and the Shadows and reflections section open.",
+            "caption": "The Composite page."
+          }
+        },
+        {
+          "title": "Stage the product in one click",
+          "text": "Open the **Contact shadow** card. At the top, under **Stage product**, are five presets: **Studio white sweep**, **Soft table reflection**, **Hard sun**, **Floating** and **Dark glossy**. Click one. JustEdit works out where the product touches the ground and adds the right effects. A preset can take a few seconds to draw.",
+          "shot": {
+            "name": "shadow-stage-buttons",
+            "alt": "The Contact shadow card with the Stage product buttons and Soft table reflection ringed.",
+            "caption": "The **Stage product** presets."
+          }
+        },
+        {
+          "title": "See the result",
+          "text": "Each preset gives a different feel. **Hard sun** throws a long, sharp shadow to one side. Pick the one closest to what you want, then fine-tune it with the sliders in the next steps.",
+          "shot": {
+            "name": "shadow-hard-sun",
+            "alt": "The mug on a peach backdrop with a long hard shadow stretching to the right.",
+            "caption": "Hard sun."
+          }
+        },
+        {
+          "title": "Fine-tune the shadow",
+          "text": "Open the **Contact shadow** card and move **Opacity** (how dark), **Reach** (how far it spreads), **Softness** and **Squash** (how flat it lies on the ground). The **Contact point** is where the product meets the ground, and you can drag its handle on the photo.",
+          "shot": {
+            "name": "shadow-contact",
+            "alt": "The mug with a soft contact shadow under it and the Contact shadow card ringed with its sliders.",
+            "caption": "The contact shadow at 0.70 opacity."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The five stage presets",
+          "text": "Each preset replaces the shadow and reflection effects from an earlier preset, so you can try them one after another.",
+          "bullets": [
+            "**Studio white sweep**: a soft shadow under the product.",
+            "**Soft table reflection**: a faint reflection on a table.",
+            "**Hard sun**: a strong directional shadow.",
+            "**Floating**: the product hovers above a soft oval shadow.",
+            "**Dark glossy**: a dark glossy surface with a clear reflection."
+          ],
+          "shot": {
+            "name": "shadow-floating",
+            "alt": "The mug hovering above a soft oval shadow on a peach backdrop.",
+            "caption": "Floating."
+          }
+        },
+        {
+          "title": "Studio white sweep",
+          "text": "**Studio white sweep** keeps the photo calm and clean, with a soft shadow close under the product.",
+          "shot": {
+            "name": "shadow-studio-sweep",
+            "alt": "The mug on a peach backdrop with a soft, close shadow under it.",
+            "caption": "Studio white sweep."
+          }
+        },
+        {
+          "title": "Dark glossy",
+          "text": "**Dark glossy** adds a mirror-like reflection under the product, as if it stood on a polished surface.",
+          "shot": {
+            "name": "shadow-dark-glossy",
+            "alt": "The mug with a reflection and shadow below it on a peach backdrop.",
+            "caption": "Dark glossy."
+          }
+        },
+        {
+          "title": "Cast shadow",
+          "text": "The **Cast shadow** card throws a shadow from a light. **Direction** sets where it falls, **Light elevation** how high the light is (a low light gives a long shadow), **Ground tilt** and **Perspective** how the shadow lies on the floor. **Contact blur**, **Far blur** and **Fade** make it sharp where it touches and soft further away. **Subject height** tells it how tall the product is. Drag the tip of the shadow on the photo to change direction and length together.",
+          "shot": {
+            "name": "shadow-cast-card",
+            "alt": "The Cast shadow card open with Opacity, Direction, Light elevation, Ground tilt, Perspective, Contact blur, Far blur, Fade, Contact point and Subject height.",
+            "caption": "The Cast shadow card."
+          }
+        },
+        {
+          "title": "Floor reflection",
+          "text": "The **Floor reflection** card draws a mirror image under the product. **Opacity** sets how strong it is, **Fade distance** how far it reaches, **Blur** and **Roughness** how polished the surface is, and **Surface colour** tints it. **Ripple** is for water. Switch on **Reflection only** to hide the product and keep just the reflection.",
+          "shot": {
+            "name": "shadow-reflection-card",
+            "alt": "The Floor reflection card with Opacity, Fade distance, Blur, Roughness, Fresnel, Perspective, Surface colour, Ripple and Seed.",
+            "caption": "The Floor reflection card."
+          }
+        },
+        {
+          "title": "Other shadow and light cards",
+          "text": "The same section also holds **Drop shadow**, **Studio shadow**, **Inner shadow**, **Outer glow**, **Inner glow**, **Long shadow**, **Water reflection**, **Glass reflection** and **Edge light**. In the **Compositing** section below, **Refine edge**, **Light wrap**, **Match colour** and **Ambient colour** help the product match its new background. See [Compositing and blend modes](help:compositing-and-blend-modes)."
+        },
+        {
+          "title": "Shadow only",
+          "text": "Every shadow card has a **Shadow only** switch. It hides the product and keeps the shadow, so you can [download](help:download-a-design) the shadow on a transparent background."
+        }
+      ],
+      "tips": [
+        "Place the shadows before the reflection in your thinking: the reflection should show the product, not its shadow. The presets already do this.",
+        "Match the shadow direction on every product in a set so they look like they share one light."
+      ],
+      "faq": [
+        {
+          "q": "The shadow does not appear. Why?",
+          "a": "Shadows follow the outline of the product, so the photo needs a transparent background. Cut it out first. Also check that the **Opacity** slider is above zero."
+        },
+        {
+          "q": "Can I use it without the presets?",
+          "a": "Yes. Open any shadow card and move its sliders. The presets only add several cards with sensible values."
+        }
+      ],
+      "related": [
+        "compositing-and-blend-modes",
+        "remove-a-background",
+        "photo-backgrounds",
+        "tutorial-cut-out-a-product-photo",
+        "expert-mode-tour"
+      ]
+    },
+    {
+      "slug": "compositing-and-blend-modes",
+      "title": "Blend photos together with blend modes",
+      "summary": "Layer photos in Expert mode, choose a blend mode and opacity, then use Blending options, Match colour and Light wrap to make them agree.",
+      "time": "5 min",
+      "keywords": [
+        "blend modes",
+        "multiply",
+        "screen",
+        "overlay",
+        "soft light",
+        "opacity",
+        "blend if",
+        "match colour",
+        "light wrap",
+        "compositing",
+        "double exposure",
+        "layers"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert",
+        "label": "Open Expert mode"
+      },
+      "steps": [
+        {
+          "title": "Put one photo over another",
+          "text": "In the studio add a second photo so it sits above the first. Switch to Expert and click the top photo. The **Layers** pane at the bottom of the inspector lists both layers.",
+          "shot": {
+            "name": "blend-layers-panel",
+            "alt": "The Layers pane with two layers, sky on top and Photo below, and the blend mode menu, set to Normal, ringed.",
+            "caption": "The blend mode menu is at the top of the Layers pane."
+          }
+        },
+        {
+          "title": "Choose a blend mode",
+          "text": "Open the menu above **Opacity** in the Layers pane. It lists Normal, Multiply, Screen, Overlay, Darken, Lighten, Colour dodge, Colour burn, Hard light, Soft light, Difference, Exclusion, Hue, Saturation, Colour and Luminosity. The top photo now mixes with the one below instead of covering it.",
+          "shot": {
+            "name": "blend-overlay",
+            "alt": "The garden photo with a warm desert photo blended over it in Overlay mode, and the menu showing Overlay.",
+            "caption": "Overlay mixes the warm photo into the garden."
+          }
+        },
+        {
+          "title": "Set the opacity",
+          "text": "Drag the **Opacity** slider in the Layers pane to let more or less of the top photo through. Here Multiply is at 55%.",
+          "shot": {
+            "name": "blend-opacity",
+            "alt": "The garden photo darkened by a Multiply blend at 55 percent, with the blend menu and Opacity slider ringed.",
+            "caption": "Multiply at 55% opacity."
+          }
+        },
+        {
+          "title": "Limit it to part of the photo",
+          "text": "A blend usually looks best on only part of the picture. Add a layer mask to the top layer so it only shows where you want. See [Masks, layers and history](help:expert-masks-and-layers)."
+        }
+      ],
+      "sections": [
+        {
+          "title": "What the common modes do",
+          "text": "A short guide to the modes you will use most.",
+          "bullets": [
+            "**Multiply**: darkens. White disappears and dark parts stay. Good for shadows and textures.",
+            "**Screen**: lightens. Black disappears. Good for light, glow and smoke.",
+            "**Overlay** and **Soft light**: add contrast and colour from the top photo while keeping the light of the one below.",
+            "**Darken** and **Lighten**: keep only the darker or the lighter of the two at each point.",
+            "**Difference**: shows how much the two photos differ. Useful for lining photos up.",
+            "**Hue**, **Saturation**, **Colour** and **Luminosity**: borrow only the colour or only the brightness from the top photo."
+          ]
+        },
+        {
+          "title": "Blending options: 27 modes and Blend if",
+          "text": "For more control add the **Blending options** card from **Composite**, in the **Compositing** section. **Blend mode** there offers 27 modes, including extra ones such as Linear burn, Vivid light, Hard mix, Subtract and Divide. **Fill opacity** sets how strongly the layer itself shows. **Blend if** limits the blend by brightness or by one colour: the **This layer** and **Underlying layer** sliders say which tones take part, and the split sliders soften the edges.",
+          "shot": {
+            "name": "blend-options-card",
+            "alt": "The Blending options card with the Blend mode menu ringed, Fill opacity and the Blend if section with This layer and Underlying layer sliders.",
+            "caption": "Blending options."
+          }
+        },
+        {
+          "title": "Match colour",
+          "text": "The **Match colour** card moves the colours of the selected layer towards the photo behind it, so a cut-out person or product looks like it was lit there. **Strength**, **Luminance** and **Colour intensity** say how far to go. The **Source** and **Target** sliders let you fine-tune what is compared.",
+          "shot": {
+            "name": "blend-match-colour",
+            "alt": "The Match colour card with Strength, Luminance and Colour intensity sliders and Source, Target and Spread groups.",
+            "caption": "Match colour."
+          }
+        },
+        {
+          "title": "Light wrap",
+          "text": "The **Light wrap** card lets the blurred background light spill onto the edge of a cut-out, so it does not look pasted on. **Amount** sets how much, **Width** how far it reaches and **Background blur** how soft the borrowed light is. Choose **Screen** or **Normal** for **Blend**.",
+          "shot": {
+            "name": "blend-light-wrap",
+            "alt": "The Light wrap card with Amount, Width, Background blur and a Screen or Normal choice.",
+            "caption": "Light wrap."
+          }
+        },
+        {
+          "title": "Layer buttons",
+          "text": "Under the layer list are buttons to add a **New adjustment layer**, **Add effect to the selected layer**, **Add a layer mask** and **Delete layer**.",
+          "shot": {
+            "name": "blend-layer-buttons",
+            "alt": "The foot of the Layers pane with the row of four buttons ringed.",
+            "caption": "The layer buttons."
+          }
+        },
+        {
+          "title": "More joining tools",
+          "text": "The **Compositing** section also has **Refine edge** (cleans the edge of a cut-out), **Ambient colour**, **Apply image**, **Displace** and **Mesh warp** (bends a layer to fit a curved surface). Use the search box to find them."
+        }
+      ],
+      "tips": [
+        "Try Multiply for textures, Screen for light and Soft light for subtle colour.",
+        "Press `\\` to flick back to the unblended photo."
+      ],
+      "faq": [
+        {
+          "q": "Does a blend mode change my photos?",
+          "a": "No. The blend is a setting on the top layer. Set it back to Normal and both photos are as they were."
+        }
+      ],
+      "related": [
+        "product-shadows",
+        "expert-masks-and-layers",
+        "layers-and-arranging",
+        "photo-backgrounds",
+        "expert-mode-tour"
+      ]
+    },
+    {
+      "slug": "expert-masks-and-layers",
+      "title": "Masks, adjustment layers and history in Expert mode",
+      "summary": "Apply an adjustment to part of a photo with an adjustment layer and a gradient mask, manage the Layers pane, and step back through History.",
+      "time": "6 min",
+      "keywords": [
+        "mask",
+        "layer mask",
+        "adjustment layer",
+        "gradient mask",
+        "linear gradient",
+        "brush mask",
+        "history",
+        "selective edit",
+        "exposure"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert",
+        "label": "Open Expert mode"
+      },
+      "steps": [
+        {
+          "title": "Add an adjustment layer",
+          "text": "In Expert mode open the **Layers** pane. Click the first button at its foot, **New adjustment layer**. A list opens with a search box. Type **exposure** and press `Enter`. An adjustment layer affects everything below it, and keeps your photo untouched.",
+          "shot": {
+            "name": "mask-add-adjustment",
+            "alt": "The list of effects for a new adjustment layer with the word exposure typed in the search box.",
+            "caption": "Search for the effect the layer should hold."
+          }
+        },
+        {
+          "title": "Move the slider",
+          "text": "The new layer appears above the photo with its own **Exposure** card. Drag the slider to darken the whole photo. The layer row shows how many effects it has.",
+          "shot": {
+            "name": "mask-adjustment-layer",
+            "alt": "The Layers pane with an Exposure adjustment layer above Photo, ringed, and the Exposure card set to minus 1.89 EV.",
+            "caption": "An Exposure adjustment layer."
+          }
+        },
+        {
+          "title": "Draw a gradient mask",
+          "text": "To darken only the sky, pick the **Gradient mask** tool in the tool strip on the left (key `G`). Drag from where the effect should be full to where it should end, here from the top of the sky down to the horizon. Click **Done** in the bar over the photo.",
+          "shot": {
+            "name": "mask-gradient",
+            "alt": "The photo with a vertical gradient line from the top of the sky to the horizon, the sky tinted red to show the mask, and the Gradient mask tool ringed on the left.",
+            "caption": "Drag to draw the gradient."
+          }
+        },
+        {
+          "title": "Refine the mask on the Mask page",
+          "text": "Open **Mask** in the category column. **Layer mask** lists the parts of the mask. A **Linear gradient** part has **Ends**, **Smoothness** and **Density**. Click **Add** to add another part. **Show** changes how the mask is displayed over the photo, so you can check it.",
+          "shot": {
+            "name": "mask-page",
+            "alt": "The Mask page with a Layer mask containing a Linear gradient part with Ends, Smoothness and Density sliders.",
+            "caption": "The Mask page."
+          }
+        },
+        {
+          "title": "Go back in History",
+          "text": "Open **History**. It lists every step on this design in words. Click a step to go back or forward to it. **Undo** and **Redo** buttons are on the same page.",
+          "shot": {
+            "name": "mask-history",
+            "alt": "The History page with Undo and Redo buttons and steps Opened, Added exposure, Exposure: Exposure and Layer mask.",
+            "caption": "The History page."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Kinds of mask part",
+          "text": "A mask is made of parts that you add, subtract or intersect. The part types are:",
+          "bullets": [
+            "Linear and radial gradients.",
+            "A brightness range and a colour range, picked with the eyedropper.",
+            "A brush, painted with the **Brush** tool (key `B`).",
+            "Subject, depth and face, where the photo has them."
+          ],
+          "note": "Each part has its own mode, an invert switch, feather and density. You can copy a mask and paste it onto another layer or effect."
+        },
+        {
+          "title": "Masks on a single effect",
+          "text": "Every effect card can have its own mask, not only a layer. Use it when you want grain only in the shadows, or a blur only at the edges."
+        },
+        {
+          "title": "The Layers pane",
+          "text": "The Layers pane lists layers from top to bottom. Click the eye to hide one. The menu above **Opacity** sets the blend mode and the slider sets how strong the layer is. The buttons at the foot are **New adjustment layer**, **Add effect to the selected layer**, **Add a layer mask** and **Delete layer**. See [Layers and arranging](help:layers-and-arranging) for moving and grouping layers."
+        },
+        {
+          "title": "Active and History are different",
+          "text": "**Active** lists the effects now on the selected layer. **History** lists everything you did, in order, including steps you undid."
+        }
+      ],
+      "tips": [
+        "Press `V` to go back to the Move tool when you finish drawing a mask.",
+        "Press `Esc` to go back to Move, or to stop a targeted adjustment."
+      ],
+      "faq": [
+        {
+          "q": "What is the difference between an adjustment layer and an effect on the photo?",
+          "a": "An effect on the photo changes that photo. An adjustment layer sits above and changes everything below it, so one layer can colour several photos at once."
+        }
+      ],
+      "related": [
+        "compositing-and-blend-modes",
+        "creative-effects",
+        "colour-grading",
+        "undo-and-history",
+        "layers-and-arranging"
+      ]
+    },
+    {
+      "slug": "expert-scopes-and-compare",
+      "title": "Read the scopes and compare before and after",
+      "summary": "Use the histogram, waveform and vectorscope in Expert mode to judge exposure and colour, spot clipped highlights and compare with the original.",
+      "time": "3 min",
+      "keywords": [
+        "histogram",
+        "waveform",
+        "vectorscope",
+        "clipping",
+        "overexposed",
+        "before and after",
+        "split view",
+        "side by side",
+        "scopes"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert",
+        "label": "Open Expert mode"
+      },
+      "steps": [
+        {
+          "title": "Open the Scopes pane",
+          "text": "Scopes sit at the top of the inspector in Expert mode. If you only see the word **Scopes**, click the arrow on its header to open it. The **Histogram** is shown first: red, green and blue and brightness spread from dark on the left to light on the right.",
+          "shot": {
+            "name": "scopes-histogram",
+            "alt": "The Scopes pane at the top of the inspector with a histogram and the Histogram tab ringed.",
+            "caption": "The histogram."
+          }
+        },
+        {
+          "title": "Switch to Waveform",
+          "text": "Click **Waveform**. It shows brightness across the width of the photo, so you can see which part of the picture is too dark or too bright.",
+          "shot": {
+            "name": "scopes-waveform",
+            "alt": "The Scopes pane showing the waveform with the Waveform tab ringed.",
+            "caption": "The waveform."
+          }
+        },
+        {
+          "title": "Switch to Vectorscope",
+          "text": "Click **Vectorscope**. It shows how much of each colour is in the photo. A line marks the usual colour of skin. Faces should sit near it.",
+          "shot": {
+            "name": "scopes-vectorscope",
+            "alt": "The Scopes pane showing the vectorscope with the Vectorscope tab ringed and the label Skin line 123 degrees.",
+            "caption": "The vectorscope."
+          }
+        },
+        {
+          "title": "Check for clipped tones",
+          "text": "The small triangles at the top corners of the histogram turn on clipping marks. Click the right triangle, **Show highlight clipping on the photo**, and the parts that are pure white are marked in red on the photo. The left triangle does the same for pure black. Click again to hide the marks.",
+          "shot": {
+            "name": "scopes-clipping",
+            "alt": "The photo with red marks on the clipped bright spots and the highlight clipping triangle ringed in the histogram.",
+            "caption": "Clipped highlights are marked on the photo."
+          }
+        },
+        {
+          "title": "Compare before and after",
+          "text": "The three buttons on the Scopes header compare your edit with the original. **Split view** puts the original on the left and the edit on the right with a divider you can drag. **Side by side** shows both photos. The first button, **Before and after**, shows just the original.",
+          "shot": {
+            "name": "compare-split",
+            "alt": "The photo split into a Before half and an After half with the three compare buttons ringed at the top of the inspector.",
+            "caption": "Split view."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Side by side",
+          "text": "Side by side puts the original and the edit next to each other, each one smaller. Click the button again to switch it off.",
+          "shot": {
+            "name": "compare-side",
+            "alt": "Two copies of the photo next to each other labelled Before and After.",
+            "caption": "Side by side."
+          }
+        },
+        {
+          "title": "Keys",
+          "text": "Press `\\` to switch to the original and press it again to return. Press `Y` to cycle from split view to side by side to off. When the divider is focused, the arrow keys move it."
+        }
+      ],
+      "tips": [
+        "The scopes are measured on a small copy of the photo so they stay fast while you drag a slider.",
+        "A histogram bunched against one side means the photo is under or overexposed."
+      ],
+      "shortcuts": [
+        [
+          "\\",
+          "Before and after"
+        ],
+        [
+          "Y",
+          "Split, side by side, off"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Do the scopes change my photo?",
+          "a": "No. They only measure it. The clipping marks are an overlay and are not saved or downloaded."
+        }
+      ],
+      "related": [
+        "colour-grading",
+        "expert-mode-tour",
+        "before-and-after",
+        "adjust-a-photo"
+      ]
+    },
+    {
+      "slug": "expert-shortcuts",
+      "title": "Expert mode keyboard shortcuts",
+      "summary": "Every Expert shortcut in one place: tools, brush, view, layers and search, and how to open the searchable shortcut sheet.",
+      "time": "2 min",
+      "keywords": [
+        "shortcuts",
+        "keyboard",
+        "hotkeys",
+        "expert keys",
+        "tools"
+      ],
+      "launch": {
+        "href": "studio/?mode=expert",
+        "label": "Open Expert mode"
+      },
+      "steps": [
+        {
+          "title": "Open the shortcut sheet",
+          "text": "In Expert mode press `?`. A window lists every shortcut and has a search box at the top. Type a word such as **brush** to filter the list. Close it with **Close** or `Esc`.",
+          "shot": {
+            "name": "shortcuts-sheet",
+            "alt": "The Expert shortcuts window listing Tools, Brush, View and Layers shortcuts with a search box.",
+            "caption": "Press `?` for the list."
+          }
+        },
+        {
+          "title": "Use the tool keys",
+          "text": "Each tool in the strip on the left shows its key under the icon. Press the key to pick the tool, for example `V` for Move or `C` for Crop. Typing in a field never triggers a shortcut.",
+          "shot": {
+            "name": "tour-workspace",
+            "alt": "The Expert workspace with the tool strip on the left, showing a small key letter under each tool.",
+            "caption": "The key for each tool is shown in the strip."
+          }
+        },
+        {
+          "title": "Look at the keys that differ from Simple",
+          "text": "A few keys mean something different in Expert. For example `[` and `]` change the brush size instead of the layer order, and `C` picks Crop. The sheet has a fold named **Keys that differ from the simple studio**."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Tools",
+          "text": "A table of the tool keys.",
+          "bullets": [
+            "`V` Move",
+            "`C` Crop and straighten",
+            "`B` Brush and mask",
+            "`J` Heal",
+            "`S` Clone",
+            "`P` Patch",
+            "`R` Red-eye",
+            "`O` Dodge and burn",
+            "`G` Gradient mask",
+            "`K` Light",
+            "`I` Colour sampler",
+            "`H` Hand",
+            "`Z` Zoom (`Alt` zooms out)"
+          ]
+        },
+        {
+          "title": "Brush",
+          "text": "The brush keys.",
+          "bullets": [
+            "`[` and `]` make the brush smaller or bigger",
+            "`Shift+[` and `Shift+]` make it softer or harder",
+            "`X` swaps paint and erase"
+          ]
+        },
+        {
+          "title": "View",
+          "text": "The view keys.",
+          "bullets": [
+            "`\\` shows the original",
+            "`Y` cycles split view, side by side and off",
+            "`Ctrl+0` fits the photo to the window",
+            "`Ctrl+1` shows it at 100%, or `Ctrl+Alt+0` if your browser keeps `Ctrl+1`",
+            "`Ctrl` with plus or minus zooms",
+            "`Space` and drag pans"
+          ]
+        },
+        {
+          "title": "Layers",
+          "text": "The layer keys.",
+          "bullets": [
+            "`Ctrl+[` and `Ctrl+]` move a layer down or up",
+            "`Ctrl+Shift+[` and `Ctrl+Shift+]` move it to the bottom or top",
+            "`Ctrl+D` duplicates",
+            "`Delete` removes",
+            "`F2` renames",
+            "`Alt` with the up or down arrow moves an effect or layer"
+          ]
+        },
+        {
+          "title": "Panel",
+          "text": "Press `/` to search effects. Alt-click a section header to open only that section. Double-click a slider label to reset it. `Esc` goes back to Move."
+        }
+      ],
+      "faq": [
+        {
+          "q": "Why does a key do nothing?",
+          "a": "Keys are ignored while you type in a box. Click the photo first, then press the key."
+        }
+      ],
+      "related": [
+        "expert-mode-tour",
+        "photo-studio-shortcuts"
+      ]
+    }
+  ]
+}

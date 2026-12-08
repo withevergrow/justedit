@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<title>Mini app preview (development tool)</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="../../assets/css/mini-pages.css">
+<style>
+  body { margin: 0; padding: 16px; background: #D9D6D0; font: 14px system-ui, sans-serif; }
+  #out { display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  #out h2 { margin: 8px 0 0; font: 600 15px system-ui, sans-serif; color: #17131F; }
+  #out .mp-page { box-shadow: 0 1px 3px rgba(0, 0, 0, .25); }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script src="../../assets/js/le-fonts.js"></script>
+<script src="../../assets/js/le-fonts-originals.js"></script>
+<script src="../../assets/js/le-mini.js"></script>
+<script>
+/* Development tool for scripts/mini-preview.js (docs/MINIAPPS.md): shows an app's pages at their real size and runs the
+   checks every mini app must pass. Not shipped. Open it by hand too: preview.html?app=calendar&template=<id>&paper=letter */
+(function () {
+  'use strict';
+  var M = LE.mini, out = document.getElementById('out');
+  var TYPES = { text: 1, number: 1, range: 1, select: 1, toggle: 1, color: 1, font: 1, image: 1, date: 1, seed: 1, lines: 1, rows: 1, action: 1, custom: 1 };
+  function inside(pg) {
+    /* every drawn thing stays on its page: returns a short description of the first thing that does not, or '' */
+    var r = pg.getBoundingClientRect(), bad = '';
+    if (pg.scrollHeight > pg.clientHeight + 1 || pg.scrollWidth > pg.clientWidth + 1) return 'the page content is taller or wider than the page';
+    var bodies = pg.querySelectorAll('.mp-body');
+    for (var b = 0; b < bodies.length; b++) if (M.over(bodies[b])) return 'a .mp-body overflows';
+    var all = pg.querySelectorAll('*');
+    for (var i = 0; i < all.length && !bad; i++) {
+      var n = all[i];
+      if (n.closest('svg') && n.tagName.toLowerCase() !== 'svg') continue;
+      var q = n.getBoundingClientRect();
+      if (!q.width && !q.height) continue;
+      if (q.left < r.left - 1.5 || q.top < r.top - 1.5 || q.right > r.right + 1.5 || q.bottom > r.bottom + 1.5) {
+        var cs = getComputedStyle(n);
+        if (cs.visibility === 'hidden' || cs.display === 'none') continue;
+        /* clipped by an ancestor with overflow hidden inside the page is fine only when that ancestor is not the page itself */
+        var p = n.parentElement, clipped = false;
+        while (p && p !== pg) { if (getComputedStyle(p).overflow !== 'visible') { var pr = p.getBoundingClientRect(); if (pr.left >= r.left - 1.5 && pr.top >= r.top - 1.5 && pr.right <= r.right + 1.5 && pr.bottom <= r.bottom + 1.5) clipped = true; } p = p.parentElement; }
+        if (!clipped) bad = '<' + n.tagName.toLowerCase() + (n.className && n.className.baseVal === undefined ? '.' + String(n.className).split(' ')[0] : '') + '> leaves the page';
+      }
+    }
+    return bad;
+  }
+  function safe(pg) {
+    if (pg.querySelector('script, iframe, object, embed, link, style[data-x]')) return 'a script, frame or link element';
+    var all = [pg].concat([].slice.call(pg.querySelectorAll('*')));
+    for (var i = 0; i < all.length; i++) {
+      var at = all[i].attributes;
+      for (var k = 0; k < at.length; k++) {
+        if (/^on/i.test(at[k].name)) return 'an inline event handler (' + at[k].name + ')';
+        if ((at[k].name === 'src' || at[k].name === 'href' || at[k].name === 'xlink:href') && /^(https?:)?\/\//i.test(at[k].value) && at[k].value.indexOf(location.origin) !== 0) return 'a link to another site (' + at[k].value.slice(0, 60) + ')';
+      }
+    }
+    return '';
+  }
+  function ink(pg) { return (pg.textContent || '').replace(/\s+/g, '').length + pg.querySelectorAll('svg *, canvas, img').length * 4; }
+  function draw(id, spec, o) {
+    var t = performance.now();
+    return M.render(id, spec, o || {}).then(function (r) { r.ms = Math.round(performance.now() - t); return r; });
+  }
+  function put(r, title) {
+    var h = document.createElement('h2'); h.textContent = title + '  ·  ' + r.pages.length + ' page' + (r.pages.length === 1 ? '' : 's') + '  ·  ' + r.paper.name + (r.paper.landscape ? ' landscape' : '') + '  ·  ' + r.ms + ' ms';
+    out.appendChild(h);
+    r.pages.forEach(function (p) { out.appendChild(p); });
+    return document.fonts && document.fonts.ready ? document.fonts.ready.then(function () { return r; }) : r;
+  }
+  function measured(r) {
+    /* mount, wait for pictures, measure, unmount */
+    r.pages.forEach(function (p) { M.sandbox().appendChild(p); });
+    var first = '';
+    r.pages.forEach(function (p, i) { if (!first) { var b = inside(p); if (b) first = 'page ' + (i + 1) + ': ' + b; } });
+    var bad = '';
+    r.pages.forEach(function (p) { if (!bad) bad = safe(p); });
+    var weak = r.pages.filter(function (p) { return ink(p) < 12; }).length;
+    var size = r.pages.every(function (p) { var q = p.getBoundingClientRect(); return Math.abs(q.width - r.paper.w * 96 / 25.4) < 2 && Math.abs(q.height - r.paper.h * 96 / 25.4) < 2; });
+    var html = r.pages.map(function (p) { return p.outerHTML; }).join('\n');
+    r.pages.forEach(function (p) { if (p.parentNode) p.parentNode.removeChild(p); });
+    return { overflow: first, unsafe: bad, empty: weak, size: size, html: html, n: r.pages.length, ms: r.ms };
+  }
+  function strings(v, f, depth) {
+    /* a copy of v with every free-text string replaced by f(string) (colours, ids and dates are left alone) */
+    if (typeof v === 'string') return /^#[0-9a-f]{6}$/i.test(v) || /^\d{4}-\d{2}(-\d{2})?$/.test(v) || /^(sample|pic):/.test(v) ? v : f(v);
+    if (Array.isArray(v)) return v.map(function (x) { return strings(x, f); });
+    if (v && typeof v === 'object') { var o = {}; Object.keys(v).forEach(function (k) { o[k] = strings(v[k], f); }); return o; }
+    return v;
+  }
+
+  window.MiniPreview = {
+    /* show(id, { template, spec, paper, orientation, max }) → pages on this page, for a screenshot */
+    show: function (id, o) {
+      o = o || {};
+      out.textContent = '';
+      return M.load(id).then(function (def) {
+        var list = o.all ? def.templates.map(function (t) { return t.id; }) : [o.template || ''];
+        var chain = Promise.resolve(), info = [];
+        list.forEach(function (tid) {
+          chain = chain.then(function () {
+            var spec = tid ? M.templateSpec(def, tid) : M.clean(def, o.spec || null);
+            if (o.paper) spec.paper = o.paper;
+            if (o.orientation && Object.prototype.hasOwnProperty.call(spec, 'orientation')) spec.orientation = o.orientation;
+            return draw(id, spec);
+          }).then(function (r) {
+            if (o.max) r.pages = r.pages.slice(0, o.max);
+            info.push({ template: tid || 'default', pages: r.pages.length, ms: r.ms });
+            r.pages.forEach(function (p, i) { p.id = 'pg-' + (tid || 'default') + '-' + (i + 1); });
+            return put(r, tid || 'default');
+          });
+        });
+        return chain.then(function () {
+          var imgs = [].slice.call(out.querySelectorAll('img'));
+          return Promise.all(imgs.map(function (im) { return im.complete ? null : new Promise(function (res) { im.onload = im.onerror = res; }); }));
+        }).then(function () { return info; });
+      });
+    },
+    check: function (id) {
+      var res = [];
+      function add(ok, name, detail) { res.push({ ok: !!ok, name: name, detail: detail || '' }); }
+      return M.load(id).then(function (def) {
+        var d = M.clean(def, null), ctl = M.controls(def, d);
+        add(JSON.stringify(M.clean(def, d)) === JSON.stringify(d), 'clean(clean(spec)) changes nothing');
+        add(def.templates.length >= 8, 'at least 8 templates', String(def.templates.length));
+        add(ctl.length >= 6, 'at least 6 controls', String(ctl.length));
+        add(Object.prototype.hasOwnProperty.call(def.defaults, 'paper'), 'defaults.paper is set');
+        add(typeof def.title === 'function' && typeof def.title(d) === 'string' && def.title(d).length > 0, 'title(spec) gives a file name');
+        var seenT = {};
+        def.templates.forEach(function (t) {
+          add(/^[a-z][a-z0-9-]{1,39}$/.test(t.id || '') && !seenT[t.id], 'template ' + t.id + ': a unique plain id');
+          seenT[t.id] = 1;
+          add(typeof t.name === 'string' && t.name.length > 2 && t.name.indexOf('—') < 0, 'template ' + t.id + ': a plain name', t.name);
+          Object.keys(t.spec || {}).forEach(function (k) { add(Object.prototype.hasOwnProperty.call(def.defaults, k), 'template ' + t.id + ': key ' + k + ' is in defaults'); });
+        });
+        (function walk(list, where, dflt) {
+          list.forEach(function (c) {
+            add(TYPES[c.type] === 1, 'control ' + where + c.id + ': known type', c.type);
+            add(typeof c.label === 'string' && c.label.length > 1 && c.label.indexOf('—') < 0, 'control ' + where + c.id + ': a plain label', c.label);
+            if (c.type === 'custom' || c.type === 'action') return;
+            if (dflt) add(Object.prototype.hasOwnProperty.call(dflt, c.id), 'control ' + where + c.id + ': has a default');
+            if (!dflt) return;
+            var v = dflt[c.id];
+            if (c.type === 'range' || c.type === 'number') add(typeof v === 'number' && (c.min == null || v >= c.min) && (c.max == null || v <= c.max), 'control ' + where + c.id + ': default inside its range', String(v));
+            if (c.type === 'select') add(Array.isArray(c.options) && c.options.length >= 2 && c.options.some(function (o) { return o[0] === v; }), 'control ' + where + c.id + ': default is one of its options', String(v));
+            if (c.type === 'rows') { add(Array.isArray(v) && Array.isArray(c.fields) && c.fields.length > 0, 'control ' + where + c.id + ': rows have fields'); if (Array.isArray(c.fields)) walk(c.fields, where + c.id + '.', (def.shapes && def.shapes[where + c.id]) || (Array.isArray(v) && v[0]) || null); }
+          });
+        })(ctl, '', d);
+
+        var chain = draw(id, d).then(function (r) {
+          var a = measured(r);
+          add(a.n >= 1, 'default: makes at least one page', String(a.n));
+          add(a.size, 'default: every page is the paper size');
+          add(!a.overflow, 'default: everything stays on the page', a.overflow);
+          add(!a.unsafe, 'default: pages hold no script, frame, handler or outside link', a.unsafe);
+          add(!a.empty, 'default: no empty pages', a.empty + ' empty');
+          add(a.ms < 2500, 'default: drawn in under 2.5 s', a.ms + ' ms');
+          return draw(id, d).then(function (r2) { var b = measured(r2); add(a.html === b.html, 'same spec, same pages'); });
+        });
+        [['letter', 'portrait'], ['a4', 'landscape'], ['a5', 'portrait']].forEach(function (pp) {
+          chain = chain.then(function () {
+            var s = M.clone(d); s.paper = pp[0];
+            if (Object.prototype.hasOwnProperty.call(s, 'orientation')) s.orientation = pp[1]; else if (pp[1] === 'landscape') return null;
+            var used = M.clean(def, s);
+            if (used.paper !== pp[0]) return null;      /* the app does not offer this paper */
+            return draw(id, used).then(function (r) { var a = measured(r); add(a.n >= 1 && !a.overflow, pp[0] + ' ' + (used.orientation || '') + ': everything stays on the page', a.overflow); },
+              function (e) { add(false, pp[0] + ': draws without an error', String(e && e.message || e)); });
+          });
+        });
+        def.templates.forEach(function (t) {
+          chain = chain.then(function () {
+            return draw(id, M.templateSpec(def, t.id)).then(function (r) {
+              var a = measured(r);
+              add(a.n >= 1 && !a.empty, 'template ' + t.id + ': makes pages with something on them', a.n + ' pages');
+              add(!a.overflow, 'template ' + t.id + ': everything stays on the page', a.overflow);
+              add(!a.unsafe, 'template ' + t.id + ': safe pages', a.unsafe);
+            }, function (e) { add(false, 'template ' + t.id + ': draws without an error', String(e && e.message || e)); });
+          });
+        });
+        [['empty text', function () { return ''; }],
+          ['long text', function (s) { return s.length > 24 ? s + ' ' + s + ' The quick brown fox jumps over the lazy dog and keeps running through the long grass until the sun goes down.' : s + ' and a much longer name than usual'; }],
+          ['other scripts', function (s) { return s.length ? 'विद्यालय परीक्षा 学校 مدرسة Ünïcödé <b>&amp; "q"' : s; }]].forEach(function (c) {
+          chain = chain.then(function () {
+            return draw(id, strings(d, c[1])).then(function (r) {
+              var a = measured(r);
+              add(a.n >= 1, c[0] + ': draws without an error');
+              add(!a.overflow, c[0] + ': everything stays on the page', a.overflow);
+              add(!a.unsafe, c[0] + ': safe pages', a.unsafe);
+            }, function (e) { add(false, c[0] + ': draws without an error', String(e && e.message || e)); });
+          });
+        });
+        chain = chain.then(function () { return draw(id, d, { thumb: true }).then(function (r) { add(r.pages.length === 1, 'thumb: one page only', String(r.pages.length)); add(r.ms < 1200, 'thumb: drawn in under 1.2 s', r.ms + ' ms'); }); });
+        chain = chain.then(function () { return draw(id, { nonsense: 1, paper: 'x', seed: 'abc' }).then(function (r) { add(r.pages.length >= 1, 'a broken spec falls back to the defaults'); }, function (e) { add(false, 'a broken spec falls back to the defaults', String(e && e.message || e)); }); });
+        return chain.then(function () { return res; });
+      }, function (e) { add(false, 'the app file loads and calls LE.mini.define', String(e && e.message || e)); return res; });
+    }
+  };
+  var q = new URLSearchParams(location.search);
+  if (q.get('app')) window.MiniPreview.show(q.get('app'), { template: q.get('template') || '', all: q.has('all'), paper: q.get('paper') || '', orientation: q.get('orientation') || '' });
+})();
+</script>
+</body>
+</html>

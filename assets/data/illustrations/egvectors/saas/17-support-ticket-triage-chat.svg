@@ -1,0 +1,152 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <pattern id="s17-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.26"/>
+    </pattern>
+    <radialGradient id="s17-glow" cx="0.65" cy="0.3" r="0.55">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.15"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s17-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s17-grid)"/>
+  <rect width="800" height="600" fill="url(#s17-glow)"/>
+
+  <!-- Main Support Inbox Window -->
+  <rect x="64" y="72" width="656" height="452" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s17-blur)"/>
+  <rect x="58" y="64" width="656" height="452" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Left Ticket Queue Pane -->
+  <path d="M58 80C58 71.1634 65.1634 64 74 64H264V516H74C65.1634 516 58 508.837 58 500V80Z" class="c-surface-alt" fill="#F1F5F9"/>
+  <line x1="264" y1="64" x2="264" y2="516" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <text x="80" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" class="c-ink" fill="#0F172A">INBOX</text>
+  <rect x="210" y="80" width="34" height="22" rx="11" class="c-primary-soft" fill="#EEF2FF"/>
+  <text x="227" y="95" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">12</text>
+
+  <!-- Ticket 1 (Active) -->
+  <rect x="74" y="118" width="174" height="76" rx="12" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.5"/>
+  <circle cx="92" cy="138" r="5" class="c-danger" fill="#EF4444"/>
+  <text x="104" y="142" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" class="c-ink" fill="#0F172A">#891</text>
+  <rect x="200" y="128" width="34" height="18" rx="6" class="c-danger-soft" fill="#FEF2F2"/>
+  <text x="217" y="141" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-danger" fill="#EF4444">P1</text>
+  <rect x="88" y="158" width="136" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="88" y="172" width="94" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+
+  <!-- Ticket 2 -->
+  <rect x="74" y="206" width="174" height="76" rx="12" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <circle cx="92" cy="226" r="5" class="c-warning" fill="#F59E0B"/>
+  <text x="104" y="230" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">#892</text>
+  <rect x="88" y="246" width="124" height="7" rx="3.5" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="88" y="260" width="84" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+
+  <!-- Ticket 3 -->
+  <rect x="74" y="294" width="174" height="76" rx="12" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <circle cx="92" cy="314" r="5" class="c-accent" fill="#06B6D4"/>
+  <text x="104" y="318" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">#893</text>
+  <rect x="88" y="334" width="140" height="7" rx="3.5" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="88" y="348" width="76" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+
+  <!-- Ticket 4 -->
+  <rect x="74" y="382" width="174" height="76" rx="12" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <circle cx="92" cy="402" r="5" class="c-success" fill="#10B981"/>
+  <text x="104" y="406" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">#894</text>
+  <rect x="88" y="422" width="118" height="7" rx="3.5" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="88" y="436" width="90" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+
+  <!-- Right Thread Pane Header -->
+  <text x="292" y="96" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" class="c-ink" fill="#0F172A">#891</text>
+  <rect x="340" y="80" width="66" height="22" rx="11" class="c-warning-soft" fill="#FFFBEB"/>
+  <text x="373" y="95" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-warning" fill="#F59E0B">SLA 12m</text>
+  <line x1="264" y1="118" x2="714" y2="118" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Chat Message 1 (Org Geometric Badge - Zero Humans) -->
+  <rect x="292" y="142" width="32" height="32" rx="9" class="c-accent-soft" fill="#ECFEFF"/>
+  <polygon points="308,150 315,158 308,166 301,158" class="c-accent" fill="#06B6D4"/>
+  <rect x="336" y="142" width="266" height="68" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="354" y="160" width="212" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="354" y="176" width="164" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+  <rect x="354" y="190" width="112" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+  <!-- Chat Message 2 (System/Bot Sparkle Reply) -->
+  <rect x="386" y="228" width="256" height="72" rx="14" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.2"/>
+  <rect x="404" y="246" width="200" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="404" y="262" width="174" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.5"/>
+  <rect x="404" y="276" width="84" height="12" rx="6" class="c-surface" fill="#FFFFFF"/>
+  <rect x="654" y="228" width="32" height="32" rx="9" class="c-primary" fill="#4F46E5"/>
+  <path d="M670 236L672 242L678 244L672 246L670 252L668 246L662 244L668 242L670 236Z" class="c-surface" fill="#FFFFFF"/>
+
+  <!-- Chat Message 3 -->
+  <rect x="292" y="320" width="32" height="32" rx="9" class="c-accent-soft" fill="#ECFEFF"/>
+  <polygon points="308,328 315,336 308,344 301,336" class="c-accent" fill="#06B6D4"/>
+  <rect x="336" y="320" width="210" height="54" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="354" y="338" width="156" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="354" y="354" width="102" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+  <!-- Composer Bar -->
+  <rect x="292" y="450" width="196" height="40" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="310" y="466" width="102" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="446" y="456" width="36" height="28" rx="8" class="c-primary" fill="#4F46E5"/>
+  <path d="M459 470H469M465 466L469 470L465 474" class="c-ink-stroke" stroke="#0F172A" stroke-width="0"/>
+  <polygon points="460,465 470,470 460,475" class="c-surface" fill="#FFFFFF"/>
+
+  <!-- Floating 2.5D Auto-Triage Classification Card -->
+  <rect x="512" y="384" width="242" height="156" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.12" filter="url(#s17-blur)"/>
+  <rect x="506" y="376" width="242" height="156" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="528" y="396" width="66" height="22" rx="11" class="c-primary-soft" fill="#EEF2FF"/>
+  <text x="561" y="411" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">TRIAGE</text>
+  <rect x="676" y="396" width="50" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+  <text x="701" y="411" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-success" fill="#10B981">96%</text>
+
+  <!-- Classification Tag Pills -->
+  <rect x="528" y="434" width="56" height="26" rx="8" class="c-danger-soft" fill="#FEF2F2"/>
+  <text x="556" y="451" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-danger" fill="#EF4444">BUG</text>
+
+  <rect x="592" y="434" width="56" height="26" rx="8" class="c-accent-soft" fill="#ECFEFF"/>
+  <text x="620" y="451" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-accent" fill="#06B6D4">API</text>
+
+  <rect x="656" y="434" width="70" height="26" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <text x="691" y="451" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">CORE</text>
+
+  <!-- Routing Confidence Bar -->
+  <rect x="528" y="478" width="198" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="528" y="478" width="184" height="8" rx="4" class="c-success" fill="#10B981"/>
+  <rect x="528" y="498" width="126" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+</svg>

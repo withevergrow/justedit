@@ -1,0 +1,137 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s84-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s84-glow" cx="0.5" cy="0.42" r="0.5">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s84-glow-2" cx="0.75" cy="0.7" r="0.45">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s84-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s84-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s84-glow-2)"/>
+
+<!-- Main Encrypted Health Vault Container -->
+<rect x="64" y="64" width="676" height="466" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="56" y="56" width="676" height="466" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="56" y="56" width="676" height="466" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Vault Header -->
+<rect x="82" y="78" width="196" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="82" y="96" width="128" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="564" y="80" width="142" height="28" rx="14" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="580" cy="94" r="4.5" class="c-success" fill="#10B981"/>
+<rect x="592" y="91" width="96" height="6" rx="3" class="c-success" fill="#10B981"/>
+<line x1="56" y1="128" x2="732" y2="128" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Encrypted Mesh Connection Lines -->
+<line x1="226" y1="210" x2="342" y2="262" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="562" y1="210" x2="446" y2="262" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="226" y1="334" x2="342" y2="288" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-dasharray="5 4"/>
+<line x1="562" y1="334" x2="446" y2="288" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 4"/>
+
+<!-- Orbiting Encrypted Record Block 1 (Labs) -->
+<rect x="84" y="166" width="144" height="72" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="84" y="166" width="144" height="72" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="100" y="182" width="24" height="24" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="134" y="186" width="74" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="134" y="198" width="52" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="100" y="216" width="112" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Orbiting Encrypted Record Block 2 (Imaging) -->
+<rect x="560" y="166" width="144" height="72" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="560" y="166" width="144" height="72" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="576" y="182" width="24" height="24" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="610" y="186" width="74" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="610" y="198" width="52" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="576" y="216" width="112" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Orbiting Encrypted Record Block 3 (FHIR) -->
+<rect x="84" y="302" width="144" height="72" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="84" y="302" width="144" height="72" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="100" y="318" width="24" height="24" rx="6" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="134" y="322" width="74" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="134" y="334" width="52" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="100" y="352" width="112" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Orbiting Encrypted Record Block 4 (Rx) -->
+<rect x="560" y="302" width="144" height="72" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="560" y="302" width="144" height="72" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="576" y="318" width="24" height="24" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="610" y="322" width="74" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="610" y="334" width="52" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="576" y="352" width="112" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Central 2.5D Hexagonal Shield Vault Emblem -->
+<circle cx="394" cy="272" r="96" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5" stroke-opacity="0.22"/>
+<circle cx="394" cy="272" r="76" class="c-primary-soft" fill="#EEF2FF"/>
+<path d="M394 210 L444 228 V268 C444 302 422 324 394 336 C366 324 344 302 344 268 V228 Z" class="c-primary" fill="#4F46E5"/>
+<!-- Padlock + Medical Cross Inside Shield -->
+<path d="M378 264 V254 A16 16 0 0 1 410 254 V264 H405 V254 A11 11 0 0 0 383 254 V264 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="372" y="264" width="44" height="36" rx="8" class="c-surface" fill="#FFFFFF"/>
+<rect x="391" y="273" width="6" height="18" rx="2" class="c-primary" fill="#4F46E5"/>
+<rect x="385" y="279" width="18" height="6" rx="2" class="c-primary" fill="#4F46E5"/>
+
+<!-- Bottom Audit Log & AES-256 Verification Strip -->
+<rect x="84" y="410" width="424" height="88" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="102" y="426" width="144" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="102" y="446" width="366" height="16" rx="8" class="c-surface" fill="#FFFFFF"/>
+<circle cx="116" cy="454" r="4" class="c-success" fill="#10B981"/>
+<rect x="128" y="451" width="188" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+<rect x="102" y="470" width="366" height="16" rx="8" class="c-surface" fill="#FFFFFF"/>
+<circle cx="116" cy="478" r="4" class="c-accent" fill="#06B6D4"/>
+<rect x="128" y="475" width="162" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+
+<!-- Floating 2.5D HIPAA / BAA Compliance Seal Card (Bottom-Right) -->
+<rect x="518" y="402" width="236" height="142" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.11"/>
+<rect x="510" y="394" width="236" height="142" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="510" y="394" width="236" height="142" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="530" y="414" width="112" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="545" cy="426" r="6" class="c-success" fill="#10B981"/>
+<path d="M542 426 L544.2 428.2 L548.5 423.8 L549.6 425 L544.2 430.5 L540.9 427.2 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="558" y="423" width="68" height="6" rx="3" class="c-success" fill="#10B981"/>
+<rect x="530" y="450" width="174" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="530" y="468" width="136" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="530" y="488" width="196" height="28" rx="14" class="c-primary" fill="#4F46E5"/>
+<rect x="578" y="499" width="100" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+</svg>

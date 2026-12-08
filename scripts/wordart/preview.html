@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<title>Word art preview (development tool)</title>
+<meta name="robots" content="noindex">
+<style>body { margin: 0; background: #EDEBE7; font: 14px system-ui, sans-serif; } canvas { display: block; }</style>
+</head>
+<body>
+<script src="../../assets/js/le-fonts.js"></script>
+<script src="../../assets/js/le-fonts-originals.js"></script>
+<script src="../../assets/js/le-wordart.js"></script>
+<script>
+/* Development tool for scripts/wordart-preview.js: renders one style's presets, random shuffles and checks. Not shipped. */
+(function () {
+  'use strict';
+  var W = LE.wordart;
+  function png(cv) { return cv.toDataURL('image/png'); }
+  function sum(cv) { var d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, h = 2166136261; for (var i = 0; i < d.length; i += 53) { h ^= d[i]; h = Math.imul(h, 16777619); } return (h >>> 0) + ':' + cv.width + 'x' + cv.height; }
+  function ink(cv) { var d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, n = 0; for (var i = 3; i < d.length; i += 4) if (d[i] > 24) n++; return n / (cv.width * cv.height); }
+  /* one tile of the sheet: the art fitted into a cell on a light or dark card, its name under it */
+  function sheet(items, opts) {
+    var cols = opts.cols || 3, cell = opts.cell || 420, lab = 30, gap = 14, rows = Math.ceil(items.length / cols);
+    var cv = W.canvas(gap + cols * (cell + gap), gap + rows * (cell + lab + gap)), x = cv.getContext('2d');
+    x.fillStyle = '#D9D6D0'; x.fillRect(0, 0, cv.width, cv.height);
+    items.forEach(function (it, i) {
+      var cx = gap + (i % cols) * (cell + gap), cy = gap + Math.floor(i / cols) * (cell + lab + gap);
+      x.fillStyle = it.dark ? '#16151A' : '#FAF9F6'; x.fillRect(cx, cy, cell, cell);
+      var s = Math.min((cell - 24) / it.cv.width, (cell - 24) / it.cv.height), w = it.cv.width * s, h = it.cv.height * s;
+      x.imageSmoothingQuality = 'high';
+      x.drawImage(it.cv, cx + (cell - w) / 2, cy + (cell - h) / 2, w, h);
+      x.fillStyle = '#17131F'; x.font = '600 15px system-ui, sans-serif'; x.textBaseline = 'middle';
+      x.fillText(it.name + '  ' + it.cv.width + '×' + it.cv.height + '  ' + it.ms + ' ms', cx + 2, cy + cell + lab / 2);
+    });
+    return cv;
+  }
+  function timed(spec, o) { var t = performance.now(); return W.render(spec, o).then(function (cv) { return { cv: cv, ms: Math.round(performance.now() - t) }; }); }
+
+  window.WAPreview = {
+    /* presets (and `random` shuffles of the default) at `size`: { sheet, items: [{ name, png, ms }] } */
+    run: function (o) {
+      return W.load(o.id).then(function (def) {
+        var list = def.presets.filter(function (p) { return !o.preset || p.id === o.preset; }).map(function (p) { return { name: p.id, spec: W.presetSpec(def, p.id) }; });
+        if (!o.preset) list.unshift({ name: 'default', spec: W.clean(def, null) });
+        if (o.text) list.forEach(function (it) { it.spec.text = o.text; });
+        var chain = Promise.resolve(), out = [];
+        for (var r = 0; r < (o.random || 0); r++) (function (r) {
+          chain = chain.then(function () { return W.randomise(W.clean(def, o.text ? { text: o.text } : null), 1000 + r * 7919); }).then(function (s) { list.push({ name: 'random-' + (r + 1), spec: s }); });
+        })(r);
+        return chain.then(function () {
+          var c2 = Promise.resolve();
+          list.forEach(function (it) {
+            c2 = c2.then(function () { return timed(it.spec, { size: o.size || 900, fast: !!o.fast }); }).then(function (res) { out.push({ name: it.name, cv: res.cv, ms: res.ms, dark: !!o.dark, spec: it.spec }); });
+          });
+          return c2;
+        }).then(function () {
+          return { sheet: png(sheet(out, { cols: o.cols || 3 })), items: out.map(function (it) { return { name: it.name, png: o.each ? png(it.cv) : '', ms: it.ms, w: it.cv.width, h: it.cv.height, spec: it.spec }; }) };
+        });
+      });
+    },
+    /* the contract checks every style must pass: [{ ok, name, detail }] */
+    check: function (id) {
+      var res = [];
+      function add(ok, name, detail) { res.push({ ok: !!ok, name: name, detail: detail || '' }); }
+      return W.load(id).then(function (def) {
+        var d = W.clean(def, null), ctl = W.controls(def, d), TYPES = { text: 1, range: 1, select: 1, toggle: 1, color: 1, colors: 1, palette: 1, font: 1, image: 1, seed: 1, custom: 1 };
+        add(typeof d.text === 'string' && d.text.length > 0, 'defaults.text is a non-empty string');
+        add(def.presets.length >= 6, 'at least 6 presets', String(def.presets.length));
+        add(typeof def.randomise === 'function', 'has randomise(spec, rnd)');
+        add(ctl.length >= 4, 'at least 4 controls', String(ctl.length));
+        ctl.forEach(function (c) {
+          add(TYPES[c.type] === 1, 'control ' + c.id + ': known type', c.type);
+          add(c.type === 'custom' || Object.prototype.hasOwnProperty.call(def.defaults, c.id), 'control ' + c.id + ': has a default');
+          add(typeof c.label === 'string' && c.label.length > 1 && c.label.indexOf('—') < 0, 'control ' + c.id + ': a plain label', c.label);
+          if (c.type === 'range') add(c.min < c.max && d[c.id] >= c.min && d[c.id] <= c.max, 'control ' + c.id + ': default inside its range');
+          if (c.type === 'select') add(Array.isArray(c.options) && c.options.length >= 2 && c.options.some(function (o) { return o[0] === d[c.id]; }), 'control ' + c.id + ': default is one of its options');
+        });
+        def.presets.forEach(function (p) { Object.keys(p.spec || {}).forEach(function (k) { add(Object.prototype.hasOwnProperty.call(def.defaults, k), 'preset ' + p.id + ': key ' + k + ' is in defaults'); }); });
+        var chain = timed(d, { size: 900 }).then(function (a) {
+          var i = ink(a.cv);
+          add(Math.max(a.cv.width, a.cv.height) <= 960 && Math.max(a.cv.width, a.cv.height) >= 400, 'default: long edge near the asked size (900)', a.cv.width + 'x' + a.cv.height);
+          add(i > 0.02, 'default: draws ink', (i * 100).toFixed(1) + '%');
+          add(a.ms < 2500, 'default at 900 px under 2.5 s', a.ms + ' ms');
+          return timed(d, { size: 900 }).then(function (b) { add(sum(a.cv) === sum(b.cv), 'same spec, same picture'); return a; });
+        }).then(function (a) {
+          return timed(Object.assign({}, d, { text: d.text.length > 3 ? d.text.slice(0, Math.ceil(d.text.length / 2)) : d.text + ' OK' }), { size: 900 }).then(function (b) { add(sum(a.cv) !== sum(b.cv), 'different words, different picture'); });
+        }).then(function () { return timed(d, { size: 600, fast: true }).then(function (f) { add(f.ms < 700, 'fast preview at 600 px under 700 ms', f.ms + ' ms'); }); })
+          .then(function () { return timed(d, { size: 2400 }).then(function (f) { add(f.ms < 9000 && Math.max(f.cv.width, f.cv.height) >= 1400, 'export at 2400 px under 9 s', f.ms + ' ms, ' + f.cv.width + 'x' + f.cv.height); }); });
+        [['empty text', ''], ['one letter', 'A'], ['long text', 'The quick brown fox jumps over the lazy dog and keeps running through the long grass until the sun goes down behind the hills'], ['other scripts and symbols', 'Café №5 & Ünï <b> "q" नमस्ते'], ['three lines', 'ONE\nTWO\nTHREE']].forEach(function (t) {
+          chain = chain.then(function () { return timed(Object.assign({}, d, { text: t[1] }), { size: 600 }).then(function (r) { add(r.cv.width > 0, t[0] + ': draws without an error'); }, function (e) { add(false, t[0] + ': draws without an error', String(e && e.message || e)); }); });
+        });
+        def.presets.forEach(function (p) {
+          chain = chain.then(function () { return timed(W.presetSpec(def, p.id), { size: 600 }).then(function (r) { var i = ink(r.cv); add(i > 0.02, 'preset ' + p.id + ': draws ink', (i * 100).toFixed(1) + '%'); }, function (e) { add(false, 'preset ' + p.id + ' draws', String(e && e.message || e)); }); });
+        });
+        for (var r = 0; r < 12; r++) (function (r) {
+          chain = chain.then(function () { return W.randomise(d, 77 + r * 104729); }).then(function (s) { return timed(s, { size: 500 }); }).then(function (x) { var i = ink(x.cv); add(i > 0.02, 'shuffle ' + (r + 1) + ': draws ink', (i * 100).toFixed(1) + '%'); }, function (e) { add(false, 'shuffle ' + (r + 1), String(e && e.message || e)); });
+        })(r);
+        return chain.then(function () { return res; });
+      }, function (e) { add(false, 'the style file loads and calls LE.wordart.define', String(e && e.message || e)); return res; });
+    }
+  };
+})();
+</script>
+</body>
+</html>

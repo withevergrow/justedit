@@ -1,0 +1,1339 @@
+{
+  "area": "business-documents",
+  "title": "Invoices and business documents",
+  "blurb": "Make tax invoices, quotations, delivery challans, payslips, rent receipts and more in the PDF Studio. Each is laid out for your country and saved as a PDF.",
+  "icon": "receipt",
+  "hue": "pdf",
+  "order": 20,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "invoices-quotes-receipts",
+      "title": "Make an invoice, quote or receipt",
+      "summary": "Pick your country and a document type in the PDF Studio, fill in the form, check it and download a PDF with real, searchable text. Nothing is uploaded.",
+      "time": "4 min",
+      "featured": true,
+      "keywords": [
+        "invoice maker",
+        "invoice generator",
+        "quotation",
+        "receipt",
+        "tax invoice",
+        "business documents",
+        "documents panel",
+        "bill",
+        "free invoice"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents",
+        "label": "Open the Documents panel"
+      },
+      "video": {
+        "name": "invoices-quotes-receipts",
+        "alt": "Screen recording: Invoice is chosen in the Documents panel, All fields is opened, a client name, a quantity and a price are typed, the total on the preview changes, and Download PDF is pressed.",
+        "caption": "Pick Invoice, type a client and a line, and press Download PDF."
+      },
+      "steps": [
+        {
+          "title": "Open Documents and choose your country",
+          "text": "In the PDF Studio, open the **Documents** panel on the left (or use the button above). The panel already says **Made for** a country, taken from the one you used last or your browser language. It sets the currency, how numbers and dates are written, the tax and the registration numbers the document asks for. If it is not yours, choose **Not (country)? Change country** and pick the one you bill from.",
+          "shot": {
+            "name": "docs-panel",
+            "alt": "The Business documents panel with the Country box ringed, set to United Kingdom, and the first document types listed below it.",
+            "caption": "The country comes first, because it changes the list below."
+          }
+        },
+        {
+          "title": "Pick the document type",
+          "text": "A few common types are shown first under **What do you want to make?**. Choose **More types** to see the rest, grouped as **Sell**, **Buy**, **Ship**, **Accounts**, **People** and **Write**. Some are only there for some countries: India adds **Delivery challan**, **Rent receipt** and **Salary slip**. Click a type to open it.",
+          "shot": {
+            "name": "docs-panel-india",
+            "alt": "The same panel with India chosen, scrolled down. Rent receipt and Salary slip are ringed.",
+            "caption": "With India chosen, Rent receipt and Salary slip appear."
+          }
+        },
+        {
+          "title": "Answer a few questions, or show all fields",
+          "text": "A new document opens already looking finished, using invented sample details marked **SAMPLE**. Choose **Answer 6 quick questions** (the number depends on the type) to be asked one thing at a time, **Show all fields** to see the whole form, or **It looks right, finish** to go straight to the download.",
+          "shot": {
+            "name": "docs-intro",
+            "alt": "A new invoice with the sample client. On the left the three choices: Answer 6 quick questions, Show all fields and It looks right, finish. The Start button is ringed.",
+            "caption": "The start screen. Guided and All fields can be switched at any time."
+          }
+        },
+        {
+          "title": "Fill in your details",
+          "text": "In **All fields**, type your business name and address under **From**, the customer under **Bill to**, and each thing you are charging for under **Lines**. The preview on the right changes as you type, and the **SAMPLE** mark goes away as soon as the client or the lines are yours.",
+          "shot": {
+            "name": "docs-form",
+            "alt": "The All fields form for a UK invoice. The Document and Country boxes at the top are ringed. Under Design, From and Bill to follow. A bakery invoice is shown on the right.",
+            "caption": "Your details on the left, the finished page on the right."
+          }
+        },
+        {
+          "title": "Check before you send",
+          "text": "At the end of the form, **Check before you send** lists what your country expects on this document and what is still missing. A tick means it is there. This is a checklist, not legal advice.",
+          "shot": {
+            "name": "docs-check",
+            "alt": "The end of the form: Payment, notes and signature, then the Check before you send list with four ticks.",
+            "caption": "A tick means the document has it."
+          }
+        },
+        {
+          "title": "Download the PDF",
+          "text": "Press **Download PDF** at the bottom right. The file is made on your device, with real text you can select and search, and saved to your downloads. The number counts up by itself for the next document.",
+          "shot": {
+            "name": "docs-bar",
+            "alt": "The bottom bar with Save draft, Share, Edit in the PDF Studio and Download PDF, all four ringed.",
+            "caption": "Four buttons at the bottom: save for later, share, edit further, download."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The finished document",
+          "text": "The page on the right is the real document, laid out the way the PDF will be. Long tables continue on a second page with the heading repeated.",
+          "shot": {
+            "name": "docs-finished",
+            "alt": "A finished invoice from Maple Street Bakery to Asha Rao with three lines, a subtotal, VAT and the total due.",
+            "caption": "A finished invoice, made with the details of an invented bakery."
+          }
+        },
+        {
+          "title": "Guided questions",
+          "text": [
+            "Guided mode asks one question per screen, with the usual answer already picked. Every question is optional. **Back** is always there, and **Skip to finish** goes straight to the finished screen. Anything you skip keeps its sensible default or the sample data.",
+            "For an invoice the questions are:"
+          ],
+          "bullets": [
+            "**Who is this from?** Pick your business, add another business, or keep the sample for now.",
+            "**Who is it for?** Recent clients come first. Clients are remembered on this device when you download a document.",
+            "**What are you billing for?** Add each line with a quantity, a price and a tax rate. A description you used before fills in its price by itself.",
+            "**When should they pay?** Choose a number of days or a date.",
+            "**How should they pay you?** Bank details, and a payment code where your country has one.",
+            "**Pick a look.** Live previews of designs that suit your business."
+          ],
+          "shot": {
+            "name": "docs-wizard-client",
+            "alt": "Step 2 of 6, Who is it for. The sample client and A new client are shown. Next is ringed.",
+            "caption": "Step 2: pick a recent client or add a new one."
+          },
+          "tip": "A quote, a receipt or a credit note asks a slightly different set of questions."
+        },
+        {
+          "title": "The last guided screen",
+          "text": "The last screen says **Your invoice is ready**. From here you can **Download PDF**, **Share**, open **Edit in the PDF Studio**, go to **Edit all fields**, use **Change the design** or **Make another**. **Make another** starts the next document of the same kind and carries over the client, lines and terms; the number moves on.",
+          "shot": {
+            "name": "docs-wizard-done",
+            "alt": "The finished screen of the guided mode with Your invoice is ready, Download PDF ringed, and the buttons Share, Edit in the PDF Studio, Edit all fields, Change the design and Make another.",
+            "caption": "The finished screen of the guided mode."
+          }
+        },
+        {
+          "title": "Lines, discounts and tax",
+          "text": "Each line has a **Description**, a **Qty**, a **Unit** (such as day, box or kg), a **Unit price** and a tax rate. Press **Add a line** for more, or use the small arrow, copy and bin buttons on a line to move, copy or remove it. **Line discounts** adds a discount box to every line (type a percentage such as 10% or an amount). Most people discount the whole document instead, under **Totals and tax**.",
+          "bullets": [
+            "**Totals and tax** holds **Discount on the total**, **Shipping** and **Already paid**.",
+            "Under **Tax options**: whether prices already include the tax, reverse charge, **Tax treatment** (exempt, export and similar), **Tax rounding**, rounding the total to a whole unit, and **Show the amount in words**.",
+            "All sums are worked out in whole cents, so the lines always add up to the total."
+          ],
+          "shot": {
+            "name": "docs-lines",
+            "alt": "The Lines section with three bakery lines, each with Description, Qty, Unit, Unit price and VAT %, then the Add a line and Line discounts buttons and the Totals and tax section.",
+            "caption": "Three lines, with Add a line and Line discounts underneath."
+          }
+        },
+        {
+          "title": "Choose a design",
+          "text": "Under **Design**, press **Choose a design** to see every design drawn with your own details. Filter by style: **Luxury**, **Corporate**, **Minimal**, **Creative**, **Bold**, **Classic**, **Modern** or **Seasonal**. Every design keeps the same legal fields and the same totals, so changing it never loses anything. From mid-November to early January the seasonal designs are shown first.",
+          "shot": {
+            "name": "docs-gallery",
+            "alt": "The Choose a design gallery with filter chips along the top and a grid of invoice designs drawn with the bakery details.",
+            "caption": "Each preview is your own document in that design."
+          }
+        },
+        {
+          "title": "More design options",
+          "text": "Open **More design options** for the **Accent colour** (**Design's own** goes back to the design's colour), a **Stamp** (such as paid or overdue), a **Watermark** word such as DRAFT, **Print-friendly: no page tint or texture**, and the style of **Dates** (numbers, or the month written out). Choose **A4** or **US Letter** with the **Paper** switch. **Add logo** and **Add signature** take a PNG or JPEG from your device. **Seasonal touches** can add a short greeting and a small corner motif.",
+          "shot": {
+            "name": "docs-design-options",
+            "alt": "The More design options section open, with Accent colour, Stamp, Watermark (ringed), Print-friendly and the two date styles.",
+            "caption": "More design options."
+          }
+        },
+        {
+          "title": "Save a draft and come back",
+          "text": "Press **Save draft** to keep the document in this browser. Drafts also save by themselves a moment after you stop typing. Go back with the arrow at the top left; the saved ones are listed in the Documents panel under **Saved on this device**. Click one to open it, or use its bin button to delete it. Drafts, clients and your business details stay on this device only.",
+          "shot": {
+            "name": "docs-drafts",
+            "alt": "The bottom of the Documents panel with the Saved on this device list ringed, showing one invoice.",
+            "caption": "Saved drafts, at the end of the panel."
+          }
+        },
+        {
+          "title": "Share, or edit in the PDF Studio",
+          "text": [
+            "**Share** sends the PDF through your device's share sheet (mail, WhatsApp and so on) with a file name such as \"Invoice INV-2026-0001 Asha Rao\". Where the browser cannot share files it downloads the PDF instead and tells you so.",
+            "**Edit in the PDF Studio** makes the PDF and opens it in the studio, so you can sign it, stamp it, merge it with other files or annotate it."
+          ]
+        },
+        {
+          "title": "Numbers, business details and clients",
+          "text": "The document number is suggested from a **Number pattern** (under **More details** in the Details section) such as INV-{YYYY}-{####}, and is counted when you download. Typing a higher number moves the counter on. **Remember these details on this device** (under **From**) keeps your business, logo and signature for new documents. The **Business profile** button at the top of the panel holds one set of business details for every document and maker.",
+          "note": "This is a document maker, not accounting or tax software. Nothing is filed, registered or signed for you. Check local requirements with your accountant."
+        },
+        {
+          "title": "Every document type",
+          "text": "Each type has its own guide with what it adds: [GST invoice](help:gst-invoice), [quotation and estimate](help:quotation-and-estimate), [delivery challan](help:delivery-challan), [packing list](help:packing-list), [payslip](help:payslip), [rent receipt](help:rent-receipt), [purchase order](help:purchase-order), [proforma invoice](help:proforma-invoice), [UK VAT invoice](help:uk-vat-invoice) and [credit note](help:credit-note). Statements of account, expense reports, timesheets and business letters use the same form."
+        }
+      ],
+      "tips": [
+        "Type over the sample details, or press **Clear sample** to remove the example client, lines and notes and keep your business.",
+        "The **Document** box at the top of the form changes the type and keeps your business, client and design.",
+        "Changing the **Country** in the form changes the currency, tax and fields. Check the lines afterwards."
+      ],
+      "faq": [
+        {
+          "q": "Is my invoice uploaded anywhere?",
+          "a": "No. The PDF is made in your browser. Clients, drafts and your business details are kept on this device only."
+        },
+        {
+          "q": "Can I select and search the text in the PDF?",
+          "a": "Yes. The fonts are embedded and the text is real text, not a picture."
+        },
+        {
+          "q": "Is this the same as accounting software?",
+          "a": "No. It lays out the document and adds up the figures. It does not keep accounts, file taxes or issue official documents."
+        }
+      ],
+      "related": [
+        "gst-invoice",
+        "quotation-and-estimate",
+        "uk-vat-invoice",
+        "tutorial-make-an-invoice",
+        "pdf-studio-tour"
+      ]
+    },
+    {
+      "slug": "gst-invoice",
+      "title": "Make a GST tax invoice for India",
+      "summary": "Choose India and Tax Invoice, add your GSTIN, the customer and each item with its HSN or SAC code. CGST and SGST or IGST are worked out and the PDF is made on your device.",
+      "time": "5 min",
+      "keywords": [
+        "gst invoice",
+        "gst bill",
+        "gst bill format",
+        "tax invoice india",
+        "hsn code",
+        "cgst sgst igst",
+        "gstin",
+        "invoice format india",
+        "gst invoice format"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=tax-invoice&country=IN",
+        "label": "Open the GST tax invoice"
+      },
+      "steps": [
+        {
+          "title": "Open the Tax Invoice for India",
+          "text": "Use the button above. In the PDF Studio, **Documents** opens with **Country** set to India and a **Tax Invoice** ready. It shows a sample marked **SAMPLE**. Press **Show all fields** to see the whole form.",
+          "shot": {
+            "name": "gst-document-intra",
+            "alt": "A finished GST tax invoice from Maple Street Bakery to Asha Rao Catering in the same state, with CGST and SGST columns, the amount in words, a UPI code and an HSN/SAC tax summary.",
+            "caption": "The finished invoice. In the same state, the tax splits into CGST and SGST."
+          }
+        },
+        {
+          "title": "Add your GSTIN, PAN and state",
+          "text": "Under **From**, type your **Business name** and **Address**, then your **GSTIN**, **PAN** and **State**. The GSTIN is checked as you type: it must be 15 characters with a valid last character. Your state decides whether tax is split into CGST and SGST or charged as IGST. **Email**, **Phone**, **CIN** and **LUT / bond no. (exports)** are under **More details**.",
+          "shot": {
+            "name": "gst-seller",
+            "alt": "The From section with the GSTIN, PAN and State boxes ringed, filled with sample bakery details.",
+            "caption": "GSTIN, PAN and State."
+          }
+        },
+        {
+          "title": "Add the customer",
+          "text": "Under **Bill to**, type the customer's **Name** and **Address**. If they are registered, add their **GSTIN** and **State**. A customer with no GSTIN is fine, but for an unregistered customer billed 50,000 rupees or more, the check asks for their address and state.",
+          "shot": {
+            "name": "gst-bill-to",
+            "alt": "The Bill to section with the customer GSTIN and State boxes ringed.",
+            "caption": "The customer's GSTIN and State."
+          }
+        },
+        {
+          "title": "Set the place of supply",
+          "text": "In **Details**, choose the **Place of supply**. When it is your own state, the tax is split into CGST and SGST. For another state it is IGST. For goods this is usually where they are delivered, and for most services it is the customer's state. Choose **Outside India** for exports.",
+          "shot": {
+            "name": "gst-place",
+            "alt": "The Details section with Number, Date, Due date and the Place of supply box ringed, set to 27 Maharashtra.",
+            "caption": "The place of supply decides CGST and SGST or IGST."
+          }
+        },
+        {
+          "title": "Add the lines with HSN or SAC codes",
+          "text": "Under **Lines**, give each item a **Description**, an **HSN/SAC** code, **Qty**, **Unit**, **Unit price** and **GST %**. The rate list is 0, 0.25, 3, 5, 18 and 40 percent, and any other rate (such as 12 or 28) can be typed. Each line is taxed at its own rate, and the totals and the HSN/SAC summary at the end of the invoice are worked out for you.",
+          "shot": {
+            "name": "gst-lines",
+            "alt": "The Lines section with the HSN/SAC and GST % boxes of the first line ringed.",
+            "caption": "HSN/SAC and GST % on every line."
+          }
+        },
+        {
+          "title": "Check and download",
+          "text": "Go to the end of the form and read **Check before you send**. When you are happy, press **Download PDF** at the bottom right.",
+          "shot": {
+            "name": "gst-check",
+            "alt": "The Check before you send list for an Indian tax invoice, with ticks for GSTIN, HSN or SAC code, place of supply and signature, and a note about Rule 46.",
+            "caption": "The list follows what Rule 46 of the CGST Rules asks for."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The same invoice for another state: IGST",
+          "text": "Change the customer's **State** and the **Place of supply** to another state and the two columns become one **IGST** column. The totals and the tax summary change with it.",
+          "shot": {
+            "name": "gst-document-inter",
+            "alt": "The same invoice with the customer in Karnataka: one IGST column and IGST 18% and 5% in the totals.",
+            "caption": "Customer in another state: IGST."
+          }
+        },
+        {
+          "title": "Tax options",
+          "text": "Under **Totals and tax**, open **Tax options**.",
+          "bullets": [
+            "**Prices include GST**: your prices already contain the tax, so the tax is taken out of each rate's total.",
+            "**Tax payable on reverse charge**: the tax is shown as payable by the recipient and is left out of the total. The invoice always says Yes or No.",
+            "**Tax treatment**: exempt, export and similar cases.",
+            "**Tax rounding**: nearest, down or up.",
+            "**Shipping tax rate %**: the tax on the **Shipping** amount. It uses the highest line rate if you leave it empty.",
+            "**Round the total to a whole rupee**: adds a round-off line.",
+            "**Show the amount in words**: written in lakh and crore."
+          ],
+          "shot": {
+            "name": "gst-tax-options",
+            "alt": "The Tax options section open, with Tax payable on reverse charge, Round the total to a whole rupee and Show the amount in words ringed.",
+            "caption": "Tax options."
+          }
+        },
+        {
+          "title": "Print a UPI payment code",
+          "text": "Under **Payment, notes and signature**, tick **Print a UPI payment code**, then type your **UPI ID** and the **Name on the account**. The code holds the amount due and the invoice number, and it is test-scanned before the PDF is saved. If it does not read back, you are told and can fix the ID.",
+          "shot": {
+            "name": "gst-upi",
+            "alt": "Payment details with the Print a UPI payment code box ticked and ringed, a UPI ID and Name on the account.",
+            "caption": "The UPI payment code settings."
+          }
+        },
+        {
+          "title": "E-invoice file for the IRP",
+          "text": "If your business must e-invoice, press **GST e-invoice JSON (for the IRP)** under **E-invoice files**. It builds the file on your device and lists anything to fix first (you can still choose **Download anyway**). Upload the file on the government portal yourself. JustEdit does not connect to the portal and does not make an IRN or its signed QR code. If you were given an IRN, type it in the **IRN (if you e-invoice on the IRP)** box under Details **More details**.",
+          "shot": {
+            "name": "gst-einvoice",
+            "alt": "The E-invoice files section with the GST e-invoice JSON button ringed.",
+            "caption": "The e-invoice file is made here and uploaded by you."
+          },
+          "note": "Nothing is submitted, uploaded or registered by JustEdit."
+        },
+        {
+          "title": "The GST bill format",
+          "text": "A GST bill is the same thing as a GST tax invoice. The [GST bill format page](gst-bill-format/) opens this same tax invoice with a filled sample, so you can see the format first and then type over it. Everything on this page applies to it."
+        },
+        {
+          "title": "Invoice numbers",
+          "text": "The invoice number can be up to 16 letters, digits, hyphens or slashes, as the rules ask. Under **More details**, the **Number pattern** can include {FY}, which starts the count again on 1 April."
+        }
+      ],
+      "tips": [
+        "The sample GSTINs on this page are made up. Type your own, then check it against your registration certificate.",
+        "Press **Clear sample** first if you want to start from an empty client and lines.",
+        "To make a delivery challan or credit note from the same details, change **Document** at the top of the form."
+      ],
+      "faq": [
+        {
+          "q": "Does it work out CGST, SGST and IGST?",
+          "a": "Yes. For your own state it splits the tax into CGST and SGST, and for another state it charges IGST. Each line is taxed at its own rate. Check the result before you send it."
+        },
+        {
+          "q": "Does it make an IRN or the QR code for e-invoicing?",
+          "a": "No. Those come only from the government portal. You can make the e-invoice JSON file here and upload it yourself."
+        },
+        {
+          "q": "Does it file anything on the GST portal?",
+          "a": "No. It makes the PDF only. Check local requirements with your accountant."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "credit-note",
+        "delivery-challan",
+        "quotation-and-estimate"
+      ]
+    },
+    {
+      "slug": "quotation-and-estimate",
+      "title": "Make a quotation or an estimate",
+      "summary": "Write a price before the work starts. A quotation has a valid-until date and a place for the client to accept. An estimate says clearly that it is not binding.",
+      "time": "4 min",
+      "keywords": [
+        "quotation",
+        "quote",
+        "estimate",
+        "price quote",
+        "quotation format",
+        "quote maker",
+        "proposal price"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=quote",
+        "label": "Open the quotation maker"
+      },
+      "steps": [
+        {
+          "title": "Open a quotation",
+          "text": "Use the button above, or open **Documents** in the PDF Studio and click **Quotation** under **Sell**. Choose your **Country** first, because the tax and the currency follow it. The picture below is the United Kingdom.",
+          "shot": {
+            "name": "quote-type",
+            "alt": "A new quotation in All fields mode. The Document box at the top, set to Quotation, is ringed. The preview shows the sample quotation.",
+            "caption": "The Document box says Quotation."
+          }
+        },
+        {
+          "title": "Add your business and the client",
+          "text": "Under **From**, type your business name and address. Under **Prepared for**, type the client's **Name** and **Address**. The **SAMPLE** mark goes away as soon as the client or the lines are yours.",
+          "shot": {
+            "name": "quote-document",
+            "alt": "A finished quotation from Maple Street Bakery to Asha Rao with three lines, VAT, the total, terms and an Accepted by block at the bottom.",
+            "caption": "The finished quotation, with the acceptance block at the foot."
+          }
+        },
+        {
+          "title": "Set the number and the valid-until date",
+          "text": "In **Details**, the **Number** is suggested for you (such as QUO-2026-0001). **Valid until** is how long the prices stand. It prints on the quotation as the date after which the price is no longer offered.",
+          "shot": {
+            "name": "quote-valid",
+            "alt": "The Details section with the Valid until date box ringed.",
+            "caption": "Valid until."
+          }
+        },
+        {
+          "title": "List what you are pricing",
+          "text": "Under **Lines**, give each item a **Description**, **Qty**, **Unit**, **Unit price** and a tax rate. **Add a line** adds more. Tax is worked out for your country as you type, so the total on the page is the number the client will see.",
+          "shot": {
+            "name": "quote-lines",
+            "alt": "The Lines section with three lines for a wedding cake, cupcakes and delivery.",
+            "caption": "Three lines."
+          }
+        },
+        {
+          "title": "Add terms, then download",
+          "text": "Under **Payment, notes and signature**, open **More details** and write your **Terms and conditions**, such as how long the prices last or a deposit. Then press **Download PDF**.",
+          "shot": {
+            "name": "quote-terms",
+            "alt": "The Terms and conditions box ringed, containing a line about prices being valid for 30 days and a deposit.",
+            "caption": "Terms and conditions."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "An estimate instead of a quotation",
+          "text": "An **Estimate** is your best guess at the cost, and it says so. Change the **Document** box to **Estimate**, or click **Estimate** in the panel. The same client and lines carry over. The page is titled **Estimate** and carries a line saying it is an estimate, not a fixed price, and that the final amount may change.",
+          "shot": {
+            "name": "estimate-document",
+            "alt": "The same page titled Estimate, with a note under the totals saying it is an estimate and not a fixed price.",
+            "caption": "An estimate says it is not binding."
+          }
+        },
+        {
+          "title": "When the client says yes",
+          "text": "Change the **Document** box at the top of the form to the tax invoice (called **VAT invoice** in the United Kingdom, **Tax Invoice** in India). Your business, the client, the design and the lines carry over, and you add the invoice-only details such as the tax point or the place of supply.",
+          "shot": {
+            "name": "quote-to-invoice",
+            "alt": "The Document box ringed, now showing VAT invoice, with the same bakery lines in the preview.",
+            "caption": "The same lines, now a VAT invoice."
+          }
+        },
+        {
+          "title": "Discounts, shipping and tax",
+          "text": "Under **Totals and tax**, **Discount on the total** takes a percentage such as 10% or an amount, and **Shipping** adds a delivery charge. **Tax options** holds whether your prices already include the tax, rounding and **Show the amount in words**. The tax follows the country you chose: GST, VAT, sales tax and so on, with rates you can change."
+        },
+        {
+          "title": "Guided questions",
+          "text": "If you prefer questions, choose **Answer quick questions** on the start screen. The quotation asks about your business, the client, what you are quoting for, the dates (including how long the prices stay valid), how to pay you, and the design. Each question is optional."
+        }
+      ],
+      "tips": [
+        "A quotation and an estimate have their own number series (QUO and EST), separate from your invoices.",
+        "Use a proforma invoice instead if the client must pay in advance. See [proforma invoice](help:proforma-invoice)."
+      ],
+      "faq": [
+        {
+          "q": "What is the difference between a quotation and an estimate?",
+          "a": "A quotation is a price you stand by until a date, with a place for the client to accept. An estimate is your best guess at the cost and says it is not binding."
+        },
+        {
+          "q": "Can I turn the quotation into an invoice?",
+          "a": "Yes. Change the Document box to the tax invoice. The client and the lines carry over."
+        },
+        {
+          "q": "Which countries does the tax cover?",
+          "a": "Fourteen: the United States, India, the United Kingdom, China, Germany, France, Japan, Canada, Australia, Brazil, the United Arab Emirates, Singapore, the Netherlands and South Africa. Rates are defaults you can change."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "proforma-invoice",
+        "gst-invoice",
+        "uk-vat-invoice"
+      ]
+    },
+    {
+      "slug": "delivery-challan",
+      "title": "Make a delivery challan in three copies",
+      "summary": "A delivery challan goes with goods that move without a tax invoice. Fill in the consignee and the items once and the PDF prints three copies, each marked for who keeps it.",
+      "time": "4 min",
+      "keywords": [
+        "delivery challan",
+        "challan format",
+        "delivery note",
+        "goods movement",
+        "job work challan",
+        "rule 55",
+        "delivery challan format"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=delivery-note&country=IN",
+        "label": "Open the delivery challan"
+      },
+      "steps": [
+        {
+          "title": "Open the delivery challan",
+          "text": "Use the button above. With **Country** set to India, the type is called **Delivery challan** (in other countries it is **Delivery note**). Press **Show all fields**.",
+          "shot": {
+            "name": "challan-type",
+            "alt": "A new delivery challan in All fields mode with the Document box ringed and the three-page sample on the right.",
+            "caption": "The Document box says Delivery challan. The preview says 3 pages."
+          }
+        },
+        {
+          "title": "Fill in the consignee",
+          "text": "Under **From**, type your business name, address, GSTIN and state. Under **Consignee**, type the receiver's **Name**, **Address** and **State**. Under **More details** in the same section, add the consignee's own **GSTIN**, a **Contact person** and **Email**, and a separate delivery address as **Ship to: name** and **Ship to: address**.",
+          "shot": {
+            "name": "challan-consignee",
+            "alt": "The Consignee section with the Name and State boxes ringed.",
+            "caption": "The consignee is the person the goods are going to."
+          }
+        },
+        {
+          "title": "Say how the goods travel",
+          "text": "In **Details**, choose the **Place of supply** and type the **Carrier**. Under **More details**, add the **Vehicle no.** and the **Purpose**, for example job work or goods sent on approval. There is also a **Delivery date**.",
+          "shot": {
+            "name": "challan-transport",
+            "alt": "The Details section with the Carrier, Vehicle no. and Purpose boxes ringed.",
+            "caption": "Carrier, vehicle and purpose."
+          }
+        },
+        {
+          "title": "List the goods with HSN codes",
+          "text": "Under **Lines**, give each item a **Description**, an **HSN** code, **Qty** and **Unit**. **Value (optional)** is the unit value; leave it empty if you do not want values on the challan.",
+          "shot": {
+            "name": "challan-lines",
+            "alt": "The Lines section with the HSN box of the first line ringed.",
+            "caption": "HSN, quantity, unit and value."
+          }
+        },
+        {
+          "title": "Download all three copies",
+          "text": "Press **Download PDF**. The file has one page for each copy, so you print once and hand each copy to the right person.",
+          "shot": {
+            "name": "challan-document",
+            "alt": "The first page of the challan, titled Delivery Challan, marked Original for consignee at the top right, with the consignee, carrier, vehicle, purpose, a table of three items with HSN codes and values, and a Received by block.",
+            "caption": "Page 1 of 3: the original for the consignee."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The consignee's GSTIN",
+          "text": "Open **More details** under **Consignee** and type the receiver's **GSTIN**. The box checks the number's format and warns you if it looks wrong. The GSTIN prints under the consignee's address.",
+          "shot": {
+            "name": "challan-gstin",
+            "alt": "The GSTIN box ringed under More details in the Consignee section. The challan on the right prints the GSTIN under the consignee's address.",
+            "caption": "The consignee's GSTIN."
+          }
+        },
+        {
+          "title": "The three copies",
+          "text": "Rule 55 of the CGST Rules asks for the original for the consignee, the duplicate for the transporter and the triplicate for the consignor. Each page is marked at the top right. The pages are otherwise the same, and each has a **Received by** block for the receiver.",
+          "shot": {
+            "name": "challan-copy-two",
+            "alt": "The second page of the challan, marked Duplicate for transporter at the top right.",
+            "caption": "Page 2 of 3: the duplicate for the transporter."
+          }
+        },
+        {
+          "title": "Start from an invoice",
+          "text": "If you already made a tax invoice or a quotation for the same goods, open it and change the **Document** box to **Delivery challan**. The business, the party and the lines carry over."
+        },
+        {
+          "title": "Numbers",
+          "text": "A challan has its own number series (such as DN-2026-0001), separate from your invoices. The **Number pattern** under **Details**, **More details** can restart it each financial year with {FY}."
+        },
+        {
+          "title": "What it does not do",
+          "text": "It does not make an e-way bill. That is made on the government portal; you can type its number into the **Notes**.",
+          "note": "The challan is a document maker only. Nothing is filed or registered for you."
+        }
+      ],
+      "tips": [
+        "The check at the end of the form lists the consignor's GSTIN if you have one, and the other things a challan is expected to carry."
+      ],
+      "faq": [
+        {
+          "q": "Why three copies?",
+          "a": "Rule 55 of the CGST Rules asks for the original for the consignee, the duplicate for the transporter and the triplicate for the consignor. The PDF has all three, so you print once."
+        },
+        {
+          "q": "Can I turn an invoice into a challan?",
+          "a": "Yes. Open the invoice and change Document to Delivery challan. Your details, the party and the lines carry over."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "gst-invoice",
+        "packing-list"
+      ]
+    },
+    {
+      "slug": "packing-list",
+      "title": "Make a packing list for a shipment",
+      "summary": "List what is in each package with its weights and size. The packing list adds up the packages, the net and gross weight and the volume, for the carrier, the customer or customs.",
+      "time": "4 min",
+      "keywords": [
+        "packing list",
+        "packing slip",
+        "shipping list",
+        "export packing list",
+        "weights and dimensions",
+        "cbm",
+        "hs code"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=packing-list",
+        "label": "Open the packing list maker"
+      },
+      "steps": [
+        {
+          "title": "Open a packing list",
+          "text": "Use the button above, or choose **Packing list** under **Ship** in the Documents panel. Press **Show all fields**.",
+          "shot": {
+            "name": "packing-type",
+            "alt": "A new packing list in All fields mode with the Document box ringed.",
+            "caption": "The Document box says Packing list."
+          }
+        },
+        {
+          "title": "Add the shipment details",
+          "text": "Fill in **From** and **Consignee** as for any document. In **Details**, open **More details** and add the **Carrier**, the **Mode** (road, air or sea), the **Incoterms**, the **Port of loading** and the **Port of discharge**.",
+          "shot": {
+            "name": "packing-shipment",
+            "alt": "The Details section with Carrier, Incoterms, Port of loading and Port of discharge ringed.",
+            "caption": "Carrier, mode, ports and Incoterms."
+          }
+        },
+        {
+          "title": "List the packages",
+          "text": "Under **Packages**, add a line for each group of boxes. Each line has a **Description**, **Marks / box no.**, **HS code**, **Quantity**, **Packages**, **Net kg**, **Gross kg** and **L×W×H cm**. Type the size as length x width x height in centimetres, for example 60x40x45.",
+          "shot": {
+            "name": "packing-packages",
+            "alt": "The Packages section with the Packages, Net kg, Gross kg and L×W×H cm boxes of the first line ringed.",
+            "caption": "Packages, weights and size on each line."
+          }
+        },
+        {
+          "title": "Check the totals and download",
+          "text": "The page adds up the packages, the net and gross weight and the volume in cubic metres. Check them, then press **Download PDF**.",
+          "shot": {
+            "name": "packing-document",
+            "alt": "A finished packing list from Maple Street Bakery with two package lines and totals for packages, net weight, gross weight and volume.",
+            "caption": "The finished packing list."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Start from an invoice",
+          "text": "Change **Document** at the top of the form from an invoice or a proforma to **Packing list**. The consignee and ship-to address carry over, so you only add the packages."
+        },
+        {
+          "title": "Labels in the local language",
+          "text": "For countries with their own labels, the form can print English, the local language or both on the same document."
+        }
+      ],
+      "tips": [
+        "The packing list has no prices by default. It travels with the goods, while the invoice carries the money.",
+        "Use [labels and gift tags](help:labels-and-gift-tags) for a label on each box."
+      ],
+      "faq": [
+        {
+          "q": "Does it work out the volume?",
+          "a": "Yes. Type the size of a package as length x width x height in centimetres and the number of packages; the volume in cubic metres and the totals follow."
+        },
+        {
+          "q": "Can I print a label for each box?",
+          "a": "The packing list is the document that travels with the shipment. Use the labels maker for labels."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "delivery-challan",
+        "proforma-invoice",
+        "purchase-order"
+      ]
+    },
+    {
+      "slug": "payslip",
+      "title": "Make a payslip or salary slip",
+      "summary": "List the earnings and deductions for the pay period. The payslip adds them up and shows the net pay in figures and words. In India it is called a salary slip.",
+      "time": "4 min",
+      "keywords": [
+        "payslip",
+        "salary slip",
+        "pay slip",
+        "salary slip format",
+        "payslip maker",
+        "wage slip",
+        "earnings and deductions",
+        "hra epf"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=payslip",
+        "label": "Open the payslip maker"
+      },
+      "steps": [
+        {
+          "title": "Open the payslip",
+          "text": "Use the button above, or choose **Payslip** under **People** in the Documents panel. With **Country** set to India the type is called **Salary slip**. Press **Show all fields**.",
+          "shot": {
+            "name": "payslip-type",
+            "alt": "A new salary slip in All fields mode with the Document box ringed and a sample salary slip on the right.",
+            "caption": "The Document box says Salary slip (India)."
+          }
+        },
+        {
+          "title": "Add the employer and the employee",
+          "text": "Under **Employer**, type your business name and address. Under **Employee**, type the **Name**, **Employee ID** and **Designation**, and the **Department**. **PAN**, **UAN**, **Bank account** and **Days paid** are under **More details**.",
+          "shot": {
+            "name": "payslip-employee",
+            "alt": "The Employee section with the Name and Employee ID boxes ringed, and the More details fold open below.",
+            "caption": "The employee."
+          }
+        },
+        {
+          "title": "Choose the pay period",
+          "text": "In **Details**, set the **Pay period** (a month) and the **Pay date**. The **Number** is suggested for you and counts up each month.",
+          "shot": {
+            "name": "payslip-period",
+            "alt": "The Details section with the Pay period and Pay date boxes ringed.",
+            "caption": "The pay period and the pay date."
+          }
+        },
+        {
+          "title": "Type the earnings and deductions",
+          "text": "Under **Earnings and deductions**, the usual lines for your country are already there (in India: basic salary, house rent allowance, special allowance, conveyance, provident fund, professional tax and income tax). Type the **Amount** on each line, change the **Item** names if you like, and add more with **Add an earning** and **Add a deduction**. The grey line underneath shows the gross, the deductions and the net pay as you type. **Year to date** is optional.",
+          "shot": {
+            "name": "payslip-earnings",
+            "alt": "The Earnings and deductions section with four earnings and three deductions, and the summary line showing the gross, deductions and net pay ringed.",
+            "caption": "The summary line adds the figures up."
+          }
+        },
+        {
+          "title": "Download the PDF",
+          "text": "Check the page on the right, then press **Download PDF**. The net pay is shown in figures and in words.",
+          "shot": {
+            "name": "payslip-document",
+            "alt": "A finished salary slip with the employee details, two columns for earnings and deductions, gross pay, total deductions and a Net pay band with the amount and the amount in words.",
+            "caption": "The finished salary slip."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The salary slip format (India)",
+          "text": "With **Country** set to India, the slip is the salary slip format: basic, HRA, allowances, EPF, professional tax and TDS lines are ready to fill in. The [salary slip format page](salary-slip-format/) opens this same form with a filled sample. Everything on this page applies to it."
+        },
+        {
+          "title": "It does not work out tax",
+          "text": "You type the amounts and the payslip adds them up. It does not work out income tax, provident fund or national insurance. Do that with your payroll adviser or accountant. A short note on the page says the figures are as entered.",
+          "note": "France and Germany prescribe the layout of official payslips. Use payroll software for those; here you get a summary only."
+        },
+        {
+          "title": "Next month, and other employees",
+          "text": "Press **Save draft**, then next month open the draft from **Saved on this device** in the Documents panel and change the month and the amounts. For another employee, change the **Employee** details and the amounts. To send each person only their own payslip from one long PDF, use [split a PDF by text](help:split-a-pdf-by-text)."
+        }
+      ],
+      "tips": [
+        "Payslips are private. Everything on this page is made on your device and nothing is uploaded."
+      ],
+      "faq": [
+        {
+          "q": "Does it work out tax and contributions?",
+          "a": "No. You type the amounts; it adds them up."
+        },
+        {
+          "q": "Can employees use it for a loan or visa application?",
+          "a": "It makes a clear slip from the figures the employer enters. Whether a lender or an embassy accepts it is their decision."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "rent-receipt",
+        "hra-proof-pack"
+      ]
+    },
+    {
+      "slug": "rent-receipt",
+      "title": "Make rent receipts for an HRA claim",
+      "summary": "Type the tenant, the landlord, the rented home and the monthly rent once. Choose the first month and how many, and get one receipt a month in a single PDF.",
+      "time": "3 min",
+      "keywords": [
+        "rent receipt",
+        "hra receipt",
+        "rent receipt generator",
+        "house rent allowance",
+        "landlord receipt",
+        "monthly rent receipt"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=rent-receipt&country=IN",
+        "label": "Open the rent receipt maker"
+      },
+      "steps": [
+        {
+          "title": "Open the rent receipt",
+          "text": "Use the button above. Rent receipts are for India, so **Country** is India. You see a sample marked **SAMPLE** and three choices. Press **Start** to answer the three quick questions.",
+          "shot": {
+            "name": "rent-intro",
+            "alt": "The start screen of a new rent receipt with Answer 3 quick questions, Show all fields and It looks right, finish. The Start button is ringed.",
+            "caption": "Three quick questions."
+          }
+        },
+        {
+          "title": "Say who pays rent to whom",
+          "text": "Type the **Tenant (you)**, the **Landlord** and the **Landlord PAN**, and the **Address of the rented home**. The landlord's name is also used for the name at the top of the receipt and for the signature line.",
+          "shot": {
+            "name": "rent-people",
+            "alt": "Step 1 of 3, Who pays rent to whom, with the Tenant, Landlord and Landlord PAN boxes ringed.",
+            "caption": "Step 1: who pays rent to whom."
+          }
+        },
+        {
+          "title": "Choose the rent and the months",
+          "text": "Type the **Monthly rent**, pick the **First month**, then choose how many months (1, 3, 6 or 12). Under **Paid by** pick **Bank transfer**, **UPI**, **Cash** or **Cheque**. Every month gets its own page.",
+          "shot": {
+            "name": "rent-how-much",
+            "alt": "Step 2 of 3, How much and for which months, with the Monthly rent and First month boxes ringed, the month buttons 1, 3, 6 and 12 and the Paid by buttons.",
+            "caption": "Step 2: the rent, the first month and how many months."
+          }
+        },
+        {
+          "title": "Check the page",
+          "text": "The preview shows the first receipt. The amount is written in figures and in words, with the period, the mode of payment and the address of the rented home. Choose the third step to pick a design, then press **Download PDF**.",
+          "shot": {
+            "name": "rent-page",
+            "alt": "A finished rent receipt for November 2026 with the amount in figures and words, the tenant, landlord, landlord PAN and date, and a signature line.",
+            "caption": "The first of three receipts."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Change the landlord later",
+          "text": "Change the **Landlord** box in the **Rent** section at any time. The name at the top of the receipt and the name on the landlord's signature line follow it, on every month's page.",
+          "shot": {
+            "name": "rent-landlord",
+            "alt": "The Landlord box ringed in the Rent section, changed to Ben J. Carter. The receipt on the right shows that name at the top and on the signature line.",
+            "caption": "The page follows the Landlord box."
+          }
+        },
+        {
+          "title": "All fields",
+          "text": "Switch to **All fields** at any time. The **Rent** section has the same boxes, plus **Number of months (one page each)** with a choice from 1 to 12, and **Receipt date**. **Landlord's signature** takes the **Signed by** name and **Add signature**, a PNG or JPEG of the landlord's own signature. Leave it empty to sign by hand. If you change **Landlord** here, the name at the top of the receipt and the name on the signature line change with it.",
+          "shot": {
+            "name": "rent-form",
+            "alt": "The Rent section in All fields with the Number of months and Paid by boxes ringed.",
+            "caption": "Number of months and Paid by."
+          }
+        },
+        {
+          "title": "One page for each month",
+          "text": "With 3 months chosen the PDF has three pages, one for each month. The preview header shows how many pages there are. The last page below is for the third month.",
+          "shot": {
+            "name": "rent-last-month",
+            "alt": "The third receipt page, headed Rent for January 2027 and marked as continued from page 1.",
+            "caption": "The third page is for January 2027."
+          }
+        },
+        {
+          "title": "The landlord's PAN and the revenue stamp",
+          "text": "Many employers ask for the landlord's PAN when the rent is over 1,00,000 rupees a year, and the check tells you so. For cash rent above 5,000 rupees the receipt leaves an empty ruled box for a real revenue stamp. JustEdit never draws one.",
+          "shot": {
+            "name": "rent-check",
+            "alt": "The Check before you send list for a rent receipt, with ticks for business name, tenant, address, rent, the landlord's PAN and signature.",
+            "caption": "The check list for a rent receipt."
+          }
+        },
+        {
+          "title": "Next year, and the HRA proof",
+          "text": "To keep the receipts together with your other proofs and shrink the file for a portal, see [the HRA proof pack](help:hra-proof-pack)."
+        }
+      ],
+      "tips": [
+        "Your employer decides what it accepts. The receipts show what is usually asked for, so check your company's list.",
+        "The landlord's PAN is printed only if you type it, and it stays on this device."
+      ],
+      "faq": [
+        {
+          "q": "Does it need my PAN or phone number?",
+          "a": "No. There is no account. The landlord's PAN is printed on the receipts only if you type it, and it stays on this device."
+        },
+        {
+          "q": "Why is there an empty box?",
+          "a": "Cash rent above 5,000 rupees usually needs a real revenue stamp signed across by the landlord. The receipt leaves a ruled box for it and never draws a stamp."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "hra-proof-pack",
+        "payslip",
+        "compress-a-pdf"
+      ]
+    },
+    {
+      "slug": "purchase-order",
+      "title": "Make a purchase order",
+      "summary": "Put an order in writing: the supplier, what you are buying, at what price, where and when it should arrive. Purchase orders have their own numbers.",
+      "time": "4 min",
+      "keywords": [
+        "purchase order",
+        "po",
+        "purchase order maker",
+        "order form",
+        "supplier order",
+        "purchase order template"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=purchase-order",
+        "label": "Open the purchase order maker"
+      },
+      "steps": [
+        {
+          "title": "Open a purchase order",
+          "text": "Use the button above, or choose **Purchase order** under **Buy** in the Documents panel. Press **Show all fields**.",
+          "shot": {
+            "name": "po-type",
+            "alt": "A new purchase order in All fields mode with the Document box ringed.",
+            "caption": "The Document box says Purchase order."
+          }
+        },
+        {
+          "title": "Add your business as the buyer",
+          "text": "The first section is **Your business (buyer)**. Type your business name and address. These are the details the supplier will deliver to and invoice.",
+          "shot": {
+            "name": "po-buyer",
+            "alt": "The Your business (buyer) section with the bakery name, address, VAT number and company number.",
+            "caption": "Your business is the buyer."
+          }
+        },
+        {
+          "title": "Add the supplier",
+          "text": "Under **Supplier**, type the **Name** and **Address** of the business you are ordering from. On the page they print as the **Vendor**. A supplier's tax number goes under **More details**.",
+          "shot": {
+            "name": "po-supplier",
+            "alt": "The Supplier section with the Name box ringed.",
+            "caption": "The supplier."
+          }
+        },
+        {
+          "title": "Set the number and the delivery date",
+          "text": "In **Details**, the **Number** is suggested (such as PO-2026-0001) and counts up with each order. Choose a **Delivery date**. Under **More details**, **Reference / your order no.** can hold a note such as where to deliver.",
+          "shot": {
+            "name": "po-delivery",
+            "alt": "The Details section with the Number and Delivery date boxes ringed.",
+            "caption": "The number and the delivery date."
+          }
+        },
+        {
+          "title": "List what you are ordering",
+          "text": "Under **Lines**, give each item a **Description**, **Qty**, **Unit**, **Unit price** and a tax rate. Use **Add a line** for more. Tax is worked out for your country.",
+          "shot": {
+            "name": "po-lines",
+            "alt": "The Lines section with three lines for flour and yeast.",
+            "caption": "The items you are ordering."
+          }
+        },
+        {
+          "title": "Add terms and download",
+          "text": "Open **More details** under **Payment, notes and signature** and write your **Terms and conditions**. **Signed by** names whoever approves the order. Then press **Download PDF**.",
+          "shot": {
+            "name": "po-document",
+            "alt": "A finished purchase order from Maple Street Bakery to Sample Flour Mills with Vendor and Deliver to blocks, three lines, the total, payment details, terms and an Approved by block.",
+            "caption": "The finished purchase order."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Your own payment details",
+          "text": "Open **More details** under **Payment, notes and signature** and type your own **Payment details**, such as bank details or \"pay within 14 days\". What you type replaces the sample lines and prints on the order.",
+          "shot": {
+            "name": "po-payment",
+            "alt": "The Payment details box ringed under More details, holding a payment line. The purchase order on the right prints the same words under Payment details.",
+            "caption": "Your own payment details, printed on the order."
+          }
+        },
+        {
+          "title": "Questions instead of the form",
+          "text": "The guided mode asks five things for a purchase order: your business, the supplier, what you are ordering, the dates, and the design. It does not ask about payment, because a purchase order is a request to the supplier, not a bill."
+        },
+        {
+          "title": "When the goods arrive",
+          "text": "The purchase order does not track whether the order arrived. When the goods come, you can make a delivery note or a [packing list](help:packing-list) from the same lines by changing the **Document** box."
+        }
+      ],
+      "tips": [
+        "Your own terms are saved with your business details for next time if you press **Remember these details on this device**."
+      ],
+      "faq": [
+        {
+          "q": "Does it track whether the order arrived?",
+          "a": "No. It makes the document."
+        },
+        {
+          "q": "Can I add my own terms?",
+          "a": "Yes, in Terms and conditions."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "delivery-challan",
+        "packing-list",
+        "quotation-and-estimate"
+      ]
+    },
+    {
+      "slug": "proforma-invoice",
+      "title": "Make a proforma invoice",
+      "summary": "A proforma invoice shows what the final invoice will say, so a buyer can pay in advance, arrange an import or approve an order. It is not a tax invoice.",
+      "time": "4 min",
+      "keywords": [
+        "proforma invoice",
+        "pro forma invoice",
+        "advance payment invoice",
+        "customs invoice",
+        "proforma invoice format"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=proforma",
+        "label": "Open the proforma invoice maker"
+      },
+      "steps": [
+        {
+          "title": "Open a proforma invoice",
+          "text": "Use the button above, or choose **Proforma invoice** under **Sell** in the Documents panel. Press **Show all fields**.",
+          "shot": {
+            "name": "proforma-type",
+            "alt": "A new proforma invoice in All fields mode with the Document box ringed.",
+            "caption": "The Document box says Proforma invoice."
+          }
+        },
+        {
+          "title": "Fill in your business, the buyer and the lines",
+          "text": "Type your business under **From**, the buyer under **Bill to**, and each item under **Lines**. Tax is worked out for your country, or you can choose no tax for an export under **Tax options**, **Tax treatment**.",
+          "shot": {
+            "name": "proforma-document",
+            "alt": "A finished proforma invoice from Maple Street Bakery to Asha Rao with three lines, VAT, the total, payment details and a line saying it is a proforma invoice, not a tax invoice or a demand for payment.",
+            "caption": "The finished proforma invoice."
+          }
+        },
+        {
+          "title": "Set the number and valid-until date",
+          "text": "In **Details**, the **Number** comes from its own series (such as PRO-2026-0001), separate from your invoices. **Valid until** says how long the proforma stands.",
+          "shot": {
+            "name": "proforma-details",
+            "alt": "The Details section with the Number and Valid until boxes ringed.",
+            "caption": "Its own number and a valid-until date."
+          }
+        },
+        {
+          "title": "Add payment details, then download",
+          "text": "Under **Payment, notes and signature**, type your bank details and any note, such as asking the buyer to pay in advance. Then press **Download PDF**.",
+          "shot": {
+            "name": "proforma-payment",
+            "alt": "The Payment details box ringed, containing bank details and a request to pay in advance.",
+            "caption": "Payment details for an advance payment."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "A proforma is not a tax invoice",
+          "text": "The page says clearly that it is a proforma invoice and not a tax invoice or a demand for payment. The check at the end of the form lists this wording as always printed. Issue the tax invoice when the sale happens."
+        },
+        {
+          "title": "When the buyer has paid",
+          "text": "Change the **Document** box to the tax invoice. The buyer and the lines carry over, and you add the invoice-only details.",
+          "shot": {
+            "name": "proforma-to-invoice",
+            "alt": "The Document box ringed, now showing VAT invoice, with the same lines in the preview.",
+            "caption": "The same lines, now a VAT invoice."
+          }
+        },
+        {
+          "title": "Ship-to and other details",
+          "text": "Under **Bill to**, **More details** holds a **Ship-to** name and address if the goods go somewhere else. For a shipment, also make a [packing list](help:packing-list) from the same lines."
+        }
+      ],
+      "tips": [
+        "A proforma is a quotation in invoice form. If the client does not need to pay first, a [quotation](help:quotation-and-estimate) is the simpler choice."
+      ],
+      "faq": [
+        {
+          "q": "Is a proforma invoice a tax invoice?",
+          "a": "No. It is a quotation in invoice form. Issue the tax invoice when the sale happens."
+        },
+        {
+          "q": "Can I add bank details?",
+          "a": "Yes, in Payment details, along with any terms and notes."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "quotation-and-estimate",
+        "packing-list",
+        "uk-vat-invoice"
+      ]
+    },
+    {
+      "slug": "uk-vat-invoice",
+      "title": "Make a UK VAT invoice",
+      "summary": "Choose the United Kingdom and VAT invoice. The invoice carries the details VAT Notice 700 lists: a sequential number, the tax point, your VAT number, and the VAT rate and amount.",
+      "time": "5 min",
+      "keywords": [
+        "vat invoice",
+        "uk vat invoice",
+        "hmrc invoice",
+        "vat invoice template",
+        "vat notice 700",
+        "tax point",
+        "reverse charge"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=tax-invoice&country=GB",
+        "label": "Open the UK VAT invoice"
+      },
+      "steps": [
+        {
+          "title": "Open the VAT invoice",
+          "text": "Use the button above. In the PDF Studio, **Documents** opens with **Country** set to United Kingdom and **VAT invoice** ready. Press **Show all fields**.",
+          "shot": {
+            "name": "vat-document",
+            "alt": "A finished UK VAT invoice from Maple Street Bakery to Asha Rao with the tax point in the heading, three lines with VAT rates, subtotal, taxable value, VAT at 20% and 0%, and the total due.",
+            "caption": "The finished VAT invoice."
+          }
+        },
+        {
+          "title": "Add your VAT number and company details",
+          "text": "Under **From**, type your business name and address, your **VAT reg. no.** and, if you are a limited company, your **Company no.** and **Registered office** (under **More details**). The VAT number is checked as you type: it should be GB and 9 digits.",
+          "shot": {
+            "name": "vat-seller",
+            "alt": "The From section with the VAT reg. no. and Company no. boxes ringed.",
+            "caption": "VAT registration and company number."
+          }
+        },
+        {
+          "title": "Add the tax point",
+          "text": "The tax point (time of supply) is the date the goods or services were supplied. In **Details**, open **More details** if it is not already open, and set **Tax point (date of supply)**. Leave it out if it is the same as the date of issue.",
+          "shot": {
+            "name": "vat-taxpoint",
+            "alt": "The Details section with the Tax point (date of supply) box ringed.",
+            "caption": "The tax point."
+          }
+        },
+        {
+          "title": "Set the VAT rate on each line",
+          "text": "Under **Lines**, each line has a **VAT %** box. Type 20, 5 or 0 for the standard, reduced and zero rates, or another rate. The invoice shows each line's rate and works out the VAT once for each rate on the total at that rate.",
+          "shot": {
+            "name": "vat-lines",
+            "alt": "The Lines section with the VAT % boxes of the first two lines ringed, showing 20 and 0.",
+            "caption": "VAT % on every line."
+          }
+        },
+        {
+          "title": "Check and download",
+          "text": "At the end of the form, **Check before you send** lists what HMRC expects. Read it, then press **Download PDF**.",
+          "shot": {
+            "name": "vat-check",
+            "alt": "The Check before you send list for a UK VAT invoice, with ticks for the VAT registration number, the customer's address, the tax point, the VAT rate on each line and the company number.",
+            "caption": "The list follows VAT Notice 700."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Tax options: prices with VAT, reverse charge",
+          "text": "Open **Totals and tax**, **Tax options**.",
+          "bullets": [
+            "**Prices include VAT**: your prices already contain VAT, so the VAT is taken out of each rate's total and the total stays as typed.",
+            "**Reverse charge (customer accounts for VAT)**: no VAT is charged and the wording that the customer accounts for the VAT is printed.",
+            "**Tax treatment**: exempt, export and similar supplies. No VAT is charged and the matching wording is printed.",
+            "**Tax rounding**, **Round the total to a whole unit** and **Show the amount in words**."
+          ],
+          "shot": {
+            "name": "vat-options",
+            "alt": "The Tax options section with Prices include VAT and Reverse charge ringed, both unticked.",
+            "caption": "Prices include VAT and Reverse charge."
+          }
+        },
+        {
+          "title": "Billing in euros or dollars",
+          "text": "Under **Details**, **More details**, change the **Currency**. An **Exchange rate** box appears (for example 1 EUR = ? GBP). Type the rate so the VAT total is also shown in sterling, as UK invoices in other currencies need.",
+          "shot": {
+            "name": "vat-exchange",
+            "alt": "The Details section with Currency set to EUR and the Exchange rate box ringed.",
+            "caption": "An exchange rate for a bill in euros."
+          }
+        },
+        {
+          "title": "What the invoice carries",
+          "text": "A unique number, the date of issue and the tax point, your name, address and VAT number, the customer's name and address, and for each line the description, quantity, unit price without VAT, VAT rate and amount, with the totals without VAT and the VAT in sterling."
+        },
+        {
+          "title": "Other VAT invoices",
+          "text": "The same form makes VAT invoices for Germany, France and the Netherlands, and tax invoices for Australia, Singapore, South Africa and the United Arab Emirates. Change **Country** at the top and the tax and the checks change with it."
+        }
+      ],
+      "tips": [
+        "Press **Clear sample** first to start with an empty customer and lines.",
+        "Pick another currency only if you really bill in it. The VAT must still be shown in sterling."
+      ],
+      "faq": [
+        {
+          "q": "Does it file VAT returns?",
+          "a": "No. It makes the invoice. It does not connect to HMRC or keep your VAT records."
+        },
+        {
+          "q": "Can I bill in euros or dollars?",
+          "a": "Yes. Choose the currency and type the exchange rate. The VAT total is also shown in sterling."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "credit-note",
+        "quotation-and-estimate",
+        "gst-invoice"
+      ]
+    },
+    {
+      "slug": "credit-note",
+      "title": "Make a credit note",
+      "summary": "A credit note reduces what a customer owes after an invoice: goods returned, a discount given later, or a price put right. It names the original invoice and reverses the tax per line.",
+      "time": "4 min",
+      "keywords": [
+        "credit note",
+        "credit note format",
+        "gst credit note",
+        "sales return",
+        "invoice correction",
+        "credit memo"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=documents&kind=credit-note&country=IN",
+        "label": "Open the credit note maker"
+      },
+      "steps": [
+        {
+          "title": "Open a credit note",
+          "text": "Use the button above, or choose **Credit note** under **Sell** in the Documents panel. The picture is India; every country has it. Press **Show all fields**.",
+          "shot": {
+            "name": "credit-type",
+            "alt": "A new credit note in All fields mode with the Document box ringed.",
+            "caption": "The Document box says Credit note."
+          }
+        },
+        {
+          "title": "Name the original invoice",
+          "text": "In **Details**, type the **Original invoice no.** and the **Original invoice date**, and the **Reason**, such as returned goods or a discount after the sale. They print on the note next to the invoice it corrects.",
+          "shot": {
+            "name": "credit-original",
+            "alt": "The Details section with the Original invoice no., Original invoice date and Reason boxes ringed.",
+            "caption": "The original invoice and the reason."
+          }
+        },
+        {
+          "title": "List what is being credited",
+          "text": "Under **Lines**, type only the items or amounts you are crediting, with their **HSN/SAC** code and **GST %** in India. The tax is reversed for each line the way it was charged, CGST and SGST or IGST.",
+          "shot": {
+            "name": "credit-lines",
+            "alt": "The Lines section with one line, Birthday cake, chocolate, quantity 2 at 850 with GST 18 percent.",
+            "caption": "Only the credited goods."
+          }
+        },
+        {
+          "title": "Check and download",
+          "text": "Check the page on the right, then press **Download PDF**. Send the credit note to the customer and keep a copy with the original invoice.",
+          "shot": {
+            "name": "credit-document",
+            "alt": "A finished credit note from Maple Street Bakery to Asha Rao Catering, naming the original invoice and its date, the reason, one credited line, CGST and SGST, the total and the amount in words.",
+            "caption": "The finished credit note."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Your own payment details",
+          "text": "Open **More details** under **Payment, notes and signature** and type your own **Payment details**, such as the bank account a refund is paid from. What you type replaces the sample lines and prints on the credit note.",
+          "shot": {
+            "name": "credit-payment",
+            "alt": "The Payment details box ringed under More details, with a bank transfer line. The credit note on the right prints the same words under Payment details.",
+            "caption": "Payment details on a credit note."
+          }
+        },
+        {
+          "title": "Start from the invoice",
+          "text": "Open the invoice and change the **Document** box to **Credit note**. The business, the customer and the lines carry over, and a credit note made this way remembers the invoice number it corrects. Delete the lines you are not crediting."
+        },
+        {
+          "title": "India: the rules it follows",
+          "text": "A GST credit note names the original invoice and its date (Rule 53 of the CGST Rules). It has its own number series (such as CN-2026-0001). The **E-invoice files** section can also make the GST e-invoice JSON for a credit note, which you upload on the portal yourself. JustEdit does not issue an IRN.",
+          "note": "It makes the PDF only. Report the credit note in your returns as your accountant advises."
+        },
+        {
+          "title": "Other countries",
+          "text": "In the United Kingdom and the other VAT countries, the credit note reduces the VAT in the same way. The check at the end of the form lists what your country expects."
+        }
+      ],
+      "tips": [
+        "A debit note, which raises the value of an invoice, is not its own document yet. Issue a new tax invoice for the extra amount and mention the original."
+      ],
+      "faq": [
+        {
+          "q": "When do I need a credit note?",
+          "a": "When the value of an invoice goes down after it is issued: goods returned, a discount given later, or a price or tax charged too high."
+        },
+        {
+          "q": "Does it update my GST returns?",
+          "a": "No. It makes the PDF only. Check local requirements with your accountant."
+        }
+      ],
+      "related": [
+        "invoices-quotes-receipts",
+        "gst-invoice",
+        "uk-vat-invoice"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,1398 @@
+{
+ "docs-country": {
+  "title": "Country",
+  "short": "Sets the currency, number and date style, tax and the fields the rules expect.",
+  "long": "Pick the country your business bills from. It sets the currency, how numbers and dates are written (1,00,000 in India, 1.234,56 in Germany), the tax scheme and the registration numbers on the document. It is suggested from your browser’s language; change it if you bill from somewhere else.",
+  "where": [
+   "Setting up for the first time",
+   "Billing from a second country"
+  ]
+ },
+ "docs-kind": {
+  "title": "Document type",
+  "short": "Switch between invoice, quote, receipt, payslip and the rest, keeping your details.",
+  "long": "Changing the type keeps your business, the customer, the design and, where it makes sense, the lines. A credit note made from an invoice remembers the invoice number it corrects.",
+  "where": [
+   "Turning a quote into an invoice",
+   "Making a credit note for an invoice"
+  ]
+ },
+ "docs-kind-tax-invoice": {
+  "title": "Tax invoice",
+  "short": "With the fields the tax rules expect.",
+  "long": "With the fields the tax rules expect. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-invoice": {
+  "title": "Invoice",
+  "short": "Bill a client for work or goods.",
+  "long": "Bill a client for work or goods. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-quote": {
+  "title": "Quotation",
+  "short": "A price before the work starts, with a place to accept.",
+  "long": "A price before the work starts, with a place to accept. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-estimate": {
+  "title": "Estimate",
+  "short": "A best guess at the cost, clearly not binding.",
+  "long": "A best guess at the cost, clearly not binding. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-proforma": {
+  "title": "Proforma invoice",
+  "short": "A preview invoice for advance payment or customs.",
+  "long": "A preview invoice for advance payment or customs. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-receipt": {
+  "title": "Receipt",
+  "short": "Proof that a payment was received.",
+  "long": "Proof that a payment was received. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-credit-note": {
+  "title": "Credit note",
+  "short": "Reduce or cancel an invoice already sent.",
+  "long": "Reduce or cancel an invoice already sent. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-purchase-order": {
+  "title": "Purchase order",
+  "short": "Order goods or services from a supplier.",
+  "long": "Order goods or services from a supplier. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-delivery-note": {
+  "title": "Delivery note",
+  "short": "What was delivered, signed for on arrival.",
+  "long": "What was delivered, signed for on arrival. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-packing-list": {
+  "title": "Packing list",
+  "short": "Packages, weights and sizes for a shipment.",
+  "long": "Packages, weights and sizes for a shipment. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-statement": {
+  "title": "Statement of account",
+  "short": "Invoices, payments and the balance owed.",
+  "long": "Invoices, payments and the balance owed. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-rent-receipt": {
+  "title": "Rent receipt",
+  "short": "Monthly receipts for an HRA claim, one page a month.",
+  "long": "Monthly receipts for an HRA claim, one page a month. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-payslip": {
+  "title": "Payslip",
+  "short": "Earnings, deductions and net pay for a period.",
+  "long": "Earnings, deductions and net pay for a period. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-expense-report": {
+  "title": "Expense report",
+  "short": "Claim back what you spent, with totals by category.",
+  "long": "Claim back what you spent, with totals by category. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-timesheet": {
+  "title": "Timesheet",
+  "short": "Hours worked by day and task, ready to approve.",
+  "long": "Hours worked by day and task, ready to approve. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-kind-letter": {
+  "title": "Business letter",
+  "short": "A letter on your letterhead.",
+  "long": "A letter on your letterhead. The layout follows the country you picked, and the requirements check lists what that country expects on it.",
+  "where": []
+ },
+ "docs-sample": {
+  "title": "Example",
+  "short": "Fills the form with an invented example business so you can see the result.",
+  "long": "The example uses made-up names and numbers. Replace them with your own before sending anything.",
+  "where": [
+   "Trying the designs before typing your details"
+  ]
+ },
+ "docs-design": {
+  "title": "Design",
+  "short": "The look of the document: 31 designs that work for every type and country.",
+  "long": "Every design prints correctly on A4 and US Letter, keeps important text inside safe margins and writes real, searchable text into the PDF.",
+  "where": [
+   "Matching your brand",
+   "A formal look for a private client"
+  ]
+ },
+ "docs-gallery": {
+  "title": "Choose a design",
+  "short": "Shows all 31 designs drawn with your own details.",
+  "long": "Each preview is your document in that design. Filter by style: Luxury, Classic, Corporate, Minimal, Modern, Bold or Creative.",
+  "where": []
+ },
+ "docs-gallery-all": {
+  "title": "All designs",
+  "short": "Show every design.",
+  "long": "Filters the gallery. Your choice is kept for the next document.",
+  "where": []
+ },
+ "docs-gallery-luxury": {
+  "title": "Luxury designs",
+  "short": "Show only the luxury designs.",
+  "long": "Filters the gallery. Your choice is kept for the next document.",
+  "where": []
+ },
+ "docs-gallery-classic": {
+  "title": "Classic designs",
+  "short": "Show only the classic designs.",
+  "long": "Filters the gallery. Your choice is kept for the next document.",
+  "where": []
+ },
+ "docs-gallery-corporate": {
+  "title": "Corporate designs",
+  "short": "Show only the corporate designs.",
+  "long": "Filters the gallery. Your choice is kept for the next document.",
+  "where": []
+ },
+ "docs-gallery-minimal": {
+  "title": "Minimal designs",
+  "short": "Show only the minimal designs.",
+  "long": "Filters the gallery. Your choice is kept for the next document.",
+  "where": []
+ },
+ "docs-gallery-modern": {
+  "title": "Modern designs",
+  "short": "Show only the modern designs.",
+  "long": "Filters the gallery. Your choice is kept for the next document.",
+  "where": []
+ },
+ "docs-gallery-bold": {
+  "title": "Bold designs",
+  "short": "Show only the bold designs.",
+  "long": "Filters the gallery. Your choice is kept for the next document.",
+  "where": []
+ },
+ "docs-gallery-creative": {
+  "title": "Creative designs",
+  "short": "Show only the creative designs.",
+  "long": "Filters the gallery. Your choice is kept for the next document.",
+  "where": []
+ },
+ "docs-design-aurum": {
+  "title": "Aurum",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Aurum uses Cormorant Garamond with Jost. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-sovereign": {
+  "title": "Sovereign",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Sovereign uses Bodoni Moda with Lato. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-maison": {
+  "title": "Maison",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Maison uses Bodoni Moda with Jost. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-heritage": {
+  "title": "Heritage",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Heritage uses EB Garamond with EB Garamond. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-atelier": {
+  "title": "Atelier",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Atelier uses Italiana with Jost. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-noir": {
+  "title": "Noir",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Noir uses Playfair Display with Inter. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-regent": {
+  "title": "Regent",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Regent uses Cormorant Garamond with Manrope. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-ambassador": {
+  "title": "Ambassador",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Ambassador uses Cinzel with Montserrat. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-lumiere": {
+  "title": "Lumière",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Lumière uses Fraunces with DM Sans. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-obsidian": {
+  "title": "Obsidian",
+  "short": "Luxury design. Refined type, generous space and fine rules, like a private bank or a luxury house would send.",
+  "long": "Obsidian uses Marcellus with Inter. Refined type, generous space and fine rules, like a private bank or a luxury house would send. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-ledger": {
+  "title": "Ledger",
+  "short": "Classic design. Traditional, dependable and easy to read.",
+  "long": "Ledger uses Source Serif 4 with Source Sans 3. Traditional, dependable and easy to read. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-charter": {
+  "title": "Charter",
+  "short": "Classic design. Traditional, dependable and easy to read.",
+  "long": "Charter uses Lora with Lato. Traditional, dependable and easy to read. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-gazette": {
+  "title": "Gazette",
+  "short": "Classic design. Traditional, dependable and easy to read.",
+  "long": "Gazette uses Newsreader with Newsreader. Traditional, dependable and easy to read. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-meridian": {
+  "title": "Meridian",
+  "short": "Corporate design. Clear structure and a strong colour band.",
+  "long": "Meridian uses IBM Plex Sans with IBM Plex Sans. Clear structure and a strong colour band. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-northwind": {
+  "title": "Northwind",
+  "short": "Corporate design. Clear structure and a strong colour band.",
+  "long": "Northwind uses Inter with Inter. Clear structure and a strong colour band. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-summit": {
+  "title": "Summit",
+  "short": "Corporate design. Clear structure and a strong colour band.",
+  "long": "Summit uses Manrope with Manrope. Clear structure and a strong colour band. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-pinnacle": {
+  "title": "Pinnacle",
+  "short": "Corporate design. Clear structure and a strong colour band.",
+  "long": "Pinnacle uses Source Serif 4 with Source Sans 3. Clear structure and a strong colour band. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-keystone": {
+  "title": "Keystone",
+  "short": "Corporate design. Clear structure and a strong colour band.",
+  "long": "Keystone uses Public Sans with Public Sans. Clear structure and a strong colour band. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-swiss": {
+  "title": "Swiss",
+  "short": "Minimal design. Quiet, lots of white space.",
+  "long": "Swiss uses Inter Tight with Inter Tight. Quiet, lots of white space. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-paper": {
+  "title": "Paper",
+  "short": "Minimal design. Quiet, lots of white space.",
+  "long": "Paper uses DM Sans with DM Sans. Quiet, lots of white space. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-mono": {
+  "title": "Mono",
+  "short": "Minimal design. Quiet, lots of white space.",
+  "long": "Mono uses IBM Plex Sans with IBM Plex Mono. Quiet, lots of white space. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-air": {
+  "title": "Air",
+  "short": "Minimal design. Quiet, lots of white space.",
+  "long": "Air uses Outfit with Outfit. Quiet, lots of white space. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-studio": {
+  "title": "Studio",
+  "short": "Modern design. Contemporary type with rounded colour blocks.",
+  "long": "Studio uses Space Grotesk with Space Grotesk. Contemporary type with rounded colour blocks. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-horizon": {
+  "title": "Horizon",
+  "short": "Modern design. Contemporary type with rounded colour blocks.",
+  "long": "Horizon uses Plus Jakarta Sans with Plus Jakarta Sans. Contemporary type with rounded colour blocks. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-slate": {
+  "title": "Slate",
+  "short": "Modern design. Contemporary type with rounded colour blocks.",
+  "long": "Slate uses Figtree with Figtree. Contemporary type with rounded colour blocks. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-bold": {
+  "title": "Bold",
+  "short": "Bold design. Big type and confident colour.",
+  "long": "Bold uses Archivo Black with Archivo. Big type and confident colour. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-signal": {
+  "title": "Signal",
+  "short": "Bold design. Big type and confident colour.",
+  "long": "Signal uses Oswald with Inter. Big type and confident colour. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-poster": {
+  "title": "Poster",
+  "short": "Bold design. Big type and confident colour.",
+  "long": "Poster uses Bricolage Grotesque with Bricolage Grotesque. Big type and confident colour. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-canvas": {
+  "title": "Canvas",
+  "short": "Creative design. Friendly shapes and warm colour.",
+  "long": "Canvas uses Fraunces with Karla. Friendly shapes and warm colour. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-prism": {
+  "title": "Prism",
+  "short": "Creative design. Friendly shapes and warm colour.",
+  "long": "Prism uses Sora with Sora. Friendly shapes and warm colour. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-design-botanica": {
+  "title": "Botanica",
+  "short": "Creative design. Friendly shapes and warm colour.",
+  "long": "Botanica uses Lora with Work Sans. Friendly shapes and warm colour. Set your own accent colour under More design options.",
+  "where": []
+ },
+ "docs-paper": {
+  "title": "Paper",
+  "short": "A4 or US Letter; the layout reflows to fit.",
+  "long": "A4 is used almost everywhere; US Letter in the United States and Canada. Margins stay inside what office printers can print.",
+  "where": []
+ },
+ "docs-labels": {
+  "title": "Labels",
+  "short": "English, the local language, or both on one document.",
+  "long": "Both puts the local label first with the English one beside it (Rechnung / Invoice). Chinese and Japanese need their font, which downloads the first time; without it the labels stay in English.",
+  "where": [
+   "Clients abroad",
+   "Customs paperwork"
+  ]
+ },
+ "docs-accent": {
+  "title": "Accent colour",
+  "short": "Use your brand colour in the design.",
+  "long": "The colour is used for titles, rules and the total. Text on a coloured band switches between white and dark to stay readable.",
+  "where": []
+ },
+ "docs-print": {
+  "title": "Print-friendly",
+  "short": "Leaves out the page tint so office printers use less ink.",
+  "long": "Some designs have an ivory or tinted page. Turn this on when you print on white paper.",
+  "where": []
+ },
+ "docs-dates": {
+  "title": "Date style",
+  "short": "Numbers in the local order, or the month written out.",
+  "long": "Numeric dates follow the country (18/11/2026, 11/18/2026, 2026-11-18, 18.11.2026). Written dates avoid any confusion for international clients.",
+  "where": []
+ },
+ "docs-from": {
+  "title": "Your business",
+  "short": "Name, address and registration numbers printed on the document.",
+  "long": "The registration fields change with the country (GSTIN in India, VAT number in the UK, ABN in Australia, T-number in Japan). Formats with a check digit are checked as you type; a pass does not mean the number is registered.",
+  "where": []
+ },
+ "docs-id-ein": {
+  "title": "EIN",
+  "short": "Printed with your business details. Format: 9 digits, like 12-3456789.",
+  "long": "This number appears under your address. Expected format: 9 digits, like 12-3456789. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-salesTaxId": {
+  "title": "Sales tax permit no.",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-gstin": {
+  "title": "GSTIN",
+  "short": "Printed with your business details. Format: 15 characters: state code, PAN, entity number, Z, check digit.",
+  "long": "This number appears under your address. Expected format: 15 characters: state code, PAN, entity number, Z, check digit. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-pan": {
+  "title": "PAN",
+  "short": "Printed with your business details. Format: 10 characters, like ABCDE1234F.",
+  "long": "This number appears under your address. Expected format: 10 characters, like ABCDE1234F. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-cin": {
+  "title": "CIN",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-lut": {
+  "title": "LUT / bond no. (exports)",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-vat": {
+  "title": "VAT reg. no.",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-company": {
+  "title": "Company no.",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-office": {
+  "title": "Registered office",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-uscc": {
+  "title": "Unified social credit code",
+  "short": "Printed with your business details. Format: 18 characters.",
+  "long": "This number appears under your address. Expected format: 18 characters. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-taxNo": {
+  "title": "Tax no. (Steuernummer)",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-register": {
+  "title": "Commercial register (HRB)",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-director": {
+  "title": "Managing director",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-siret": {
+  "title": "SIRET",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-rcs": {
+  "title": "RCS",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-capital": {
+  "title": "Share capital",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-legal": {
+  "title": "Legal form",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-jpReg": {
+  "title": "Registration no. (T + 13 digits)",
+  "short": "Printed with your business details. Format: T followed by 13 digits.",
+  "long": "This number appears under your address. Expected format: T followed by 13 digits. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-bn": {
+  "title": "GST/HST no. (BN + RT)",
+  "short": "Printed with your business details. Format: 9 digits, RT and 4 digits, like 123456789 RT0001.",
+  "long": "This number appears under your address. Expected format: 9 digits, RT and 4 digits, like 123456789 RT0001. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-qst": {
+  "title": "QST no.",
+  "short": "Printed with your business details. Format: 10 digits, TQ and 4 digits.",
+  "long": "This number appears under your address. Expected format: 10 digits, TQ and 4 digits. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-pst": {
+  "title": "PST no.",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-abn": {
+  "title": "ABN",
+  "short": "Printed with your business details. Format: 11 digits.",
+  "long": "This number appears under your address. Expected format: 11 digits. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-acn": {
+  "title": "ACN",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-cnpj": {
+  "title": "CNPJ",
+  "short": "Printed with your business details. Format: 14 digits.",
+  "long": "This number appears under your address. Expected format: 14 digits. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-ie": {
+  "title": "State registration (IE)",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-trn": {
+  "title": "TRN",
+  "short": "Printed with your business details. Format: 15 digits.",
+  "long": "This number appears under your address. Expected format: 15 digits. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-license": {
+  "title": "Trade licence no.",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-gstReg": {
+  "title": "GST reg. no.",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-uen": {
+  "title": "UEN",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-kvk": {
+  "title": "KvK no.",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-id-reg": {
+  "title": "Company reg. no.",
+  "short": "Printed with your business details.",
+  "long": "This number appears under your address. Check it against your registration certificate.",
+  "where": []
+ },
+ "docs-state": {
+  "title": "State",
+  "short": "Your state decides CGST + SGST or IGST.",
+  "long": "When the place of supply is in the same state as you, GST is split into CGST and SGST (UTGST in a union territory without a legislature). In another state it is IGST.",
+  "where": []
+ },
+ "docs-remember": {
+  "title": "Remember my details",
+  "short": "Saves your business details, logo and signature for new documents on this device.",
+  "long": "Kept in this browser only. Each country keeps its own profile.",
+  "where": []
+ },
+ "docs-logo": {
+  "title": "Logo",
+  "short": "Your logo at the top of the document.",
+  "long": "PNG or JPEG, resized on your device. A wide logo with a clear background works best.",
+  "where": []
+ },
+ "docs-to": {
+  "title": "Customer",
+  "short": "Who the document is for.",
+  "long": "Customers you have sent documents to are suggested as you type. Their details stay on this device.",
+  "where": []
+ },
+ "docs-employee": {
+  "title": "Employee",
+  "short": "Who the payslip, expense report or timesheet is for.",
+  "long": "Names and ids are printed as typed.",
+  "where": []
+ },
+ "docs-details": {
+  "title": "Details",
+  "short": "Number, dates and references.",
+  "long": "The number counts up for each type on its own, and restarts each year (or financial year) if the pattern has a year in it.",
+  "where": []
+ },
+ "docs-number": {
+  "title": "Number",
+  "short": "A unique number for this document.",
+  "long": "It is suggested from the pattern and counted when you download the PDF. Typing a higher number moves the counter on. India limits invoice numbers to 16 characters (letters, digits, - and /).",
+  "where": []
+ },
+ "docs-due": {
+  "title": "Due date",
+  "short": "When payment is due.",
+  "long": "Printed with the terms. A credit note and a receipt have no due date.",
+  "where": []
+ },
+ "docs-supply": {
+  "title": "Date of supply",
+  "short": "When the goods or services were supplied.",
+  "long": "The UK calls it the tax point. EU countries and Japan expect it on the invoice when it differs from the date of issue.",
+  "where": []
+ },
+ "docs-pos": {
+  "title": "Place of supply",
+  "short": "The state where the supply is made; decides IGST or CGST + SGST.",
+  "long": "For goods, usually where they are delivered; for most services, the customer’s state. Choose Outside India for exports.",
+  "where": []
+ },
+ "docs-province": {
+  "title": "Province",
+  "short": "Sets GST, HST, PST or QST for Canada.",
+  "long": "HST provinces charge one combined tax; British Columbia, Saskatchewan and Manitoba add PST or RST; Quebec adds QST. Rates are defaults: check them before sending.",
+  "where": []
+ },
+ "docs-pattern": {
+  "title": "Number pattern",
+  "short": "How numbers are built: {YYYY}, {YY}, {MM}, {FY} and {####}.",
+  "long": "For example INV/{FY}/{###} gives INV/26-27/001 in India’s financial year 2026-27, and starts again at 001 on 1 April.",
+  "where": []
+ },
+ "docs-currency": {
+  "title": "Currency",
+  "short": "Bill in another currency.",
+  "long": "Amounts are written in the country’s style with the currency’s symbol. For tax invoices in another currency, add the exchange rate so the tax is also shown in the local currency.",
+  "where": []
+ },
+ "docs-fx": {
+  "title": "Exchange rate",
+  "short": "Shows the tax and total in the local currency too.",
+  "long": "The UAE, Singapore, the UK and EU countries expect the VAT or GST amount in their own currency on a foreign-currency invoice.",
+  "where": []
+ },
+ "docs-lines": {
+  "title": "Lines",
+  "short": "What you are charging for.",
+  "long": "Quantity times unit price, less any discount (type 10% or an amount). Each line can have its own tax rate.",
+  "where": []
+ },
+ "docs-payslip": {
+  "title": "Earnings and deductions",
+  "short": "Type the figures from your payroll; the payslip adds them up.",
+  "long": "This tool does not work out income tax or contributions. Year-to-date figures are optional.",
+  "where": []
+ },
+ "docs-totals": {
+  "title": "Totals and tax",
+  "short": "Discount, shipping, tax treatment and rounding.",
+  "long": "All sums are exact to the cent. India works tax out per line; other countries once per rate, as their rules expect.",
+  "where": []
+ },
+ "docs-discount": {
+  "title": "Discount on the total",
+  "short": "A percentage or an amount off the subtotal, before tax.",
+  "long": "It is shared across the lines in proportion, so each tax rate is worked out on the reduced amount.",
+  "where": []
+ },
+ "docs-inclusive": {
+  "title": "Prices include tax",
+  "short": "Use when your prices already include VAT or GST.",
+  "long": "The tax is then taken out of each rate’s total (amount × rate ÷ (100 + rate)), and the total stays as typed.",
+  "where": []
+ },
+ "docs-rc": {
+  "title": "Reverse charge",
+  "short": "The customer, not you, pays the tax to the tax office.",
+  "long": "In the EU and UK no VAT is charged and the required wording is printed. In India the tax is shown as payable by the recipient and is not added to the total.",
+  "where": [
+   "Business customers in another EU country",
+   "Construction services in the UK"
+  ]
+ },
+ "docs-reason": {
+  "title": "Tax treatment",
+  "short": "Exempt, export, intra-EU or small-business supplies.",
+  "long": "No tax is charged and the matching legal wording is printed, in the local language when labels are local or both.",
+  "where": []
+ },
+ "docs-rounding": {
+  "title": "Tax rounding",
+  "short": "Nearest (default), down or up.",
+  "long": "Japan lets the issuer choose, but tax must be rounded once per rate per invoice; down (切り捨て) is the common choice and the default there.",
+  "where": []
+ },
+ "docs-roundtotal": {
+  "title": "Round the total",
+  "short": "Rounds the total to a whole unit and shows the round-off.",
+  "long": "Common on Indian invoices: the round-off line keeps the arithmetic visible.",
+  "where": []
+ },
+ "docs-words": {
+  "title": "Amount in words",
+  "short": "Writes the total in words.",
+  "long": "India uses lakh and crore (Rupees One Lakh Twenty Thousand Only). Chinese documents can add the capital-numeral form.",
+  "where": []
+ },
+ "docs-taxon": {
+  "title": "Add tax lines",
+  "short": "Adds a tax rate to each line on a commercial document.",
+  "long": "For a commercial invoice or quote that should show a tax amount. It is still not an official tax document.",
+  "where": []
+ },
+ "docs-letter": {
+  "title": "Letter",
+  "short": "A letter on your letterhead.",
+  "long": "Subject, salutation and paragraphs; an empty line starts a new paragraph.",
+  "where": []
+ },
+ "docs-notes": {
+  "title": "Notes, payment and signature",
+  "short": "Bank details, notes, terms and who signs.",
+  "long": "The signature image is your own signature or company stamp; nothing official is drawn.",
+  "where": []
+ },
+ "docs-signature": {
+  "title": "Signature or stamp",
+  "short": "Your own signature or company stamp as an image.",
+  "long": "Upload a photo or scan on a white or clear background. It is placed above the signatory line.",
+  "where": []
+ },
+ "docs-rent": {
+  "title": "Rent receipt",
+  "short": "Monthly rent receipts for an HRA claim.",
+  "long": "One page per month with the amount in words. The landlord’s PAN is needed when rent is over ₹1,00,000 a year. For cash over ₹5,000 a ruled box is left for a real revenue stamp.",
+  "where": []
+ },
+ "docs-check": {
+  "title": "Check before you send",
+  "short": "What this country expects on this document, and what is missing.",
+  "long": "Based on the published rules listed in docs/DOCUMENTS.md. It is a checklist, not legal advice: check local requirements with your accountant.",
+  "where": []
+ },
+ "docs-save": {
+  "title": "Save draft",
+  "short": "Keeps the document in this browser to finish later.",
+  "long": "Drafts also save on their own as you type. They stay on this device only.",
+  "where": []
+ },
+ "docs-pdf": {
+  "title": "Download PDF",
+  "short": "Saves the document as a PDF with real, searchable text.",
+  "long": "The fonts are embedded and subsetted. Downloading also counts the number and remembers the customer.",
+  "where": []
+ },
+ "pdf.insp.documents": {
+  "title": "Business documents",
+  "short": "Tax invoices, quotes, payslips and more, laid out for your country.",
+  "long": "Opens Documents: 16 everyday document types for 14 countries in 31 designs, saved as PDFs with real text. Check local requirements with your accountant.",
+  "where": [
+   "Billing a client",
+   "Paying staff or claiming expenses"
+  ]
+ },
+ "pdf.insp.docs-tax-invoice": {
+  "title": "Tax invoice",
+  "short": "A GST, VAT or local tax invoice with the fields the rules expect.",
+  "long": "Opens a new tax invoice for your country (India GST, UK VAT, EU VAT, Australia, UAE, Singapore, South Africa, Japan, Canada). The checklist shows what is still missing.",
+  "where": [
+   "Selling to a registered business"
+  ]
+ },
+ "pdf.insp.docs-quote": {
+  "title": "Quotation",
+  "short": "A price before the work starts.",
+  "long": "Opens a new quotation with a valid-until date and a place for the client to accept. Turn it into an invoice later with one change of type.",
+  "where": []
+ },
+ "pdf.insp.docs-receipt": {
+  "title": "Receipt",
+  "short": "Proof that a payment was received.",
+  "long": "Opens a new receipt with the amount received and, in India, the amount in words.",
+  "where": []
+ },
+ "pdf.cat.create": {
+  "title": "Create",
+  "short": "Make new documents from scratch.",
+  "long": "Business documents such as invoices, quotations and receipts, made on this device.",
+  "where": []
+ },
+ "docs-link-studio": {
+  "title": "Business documents",
+  "short": "Invoices, tax invoices, quotes and payslips are made in the PDF Studio.",
+  "long": "Opens the PDF Studio with Documents, where business paperwork is laid out for your country and saved as a PDF with real text.",
+  "where": []
+ },
+ "docs-design-evergreen": {
+  "title": "Evergreen Gilt",
+  "short": "Seasonal design (luxury). Festive touches only in the top, bottom and margins.",
+  "long": "Evergreen Gilt uses Cormorant Garamond with Jost. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-mulled": {
+  "title": "Mulled Champagne",
+  "short": "Seasonal design (luxury). Festive touches only in the top, bottom and margins.",
+  "long": "Mulled Champagne uses Playfair Display with Lato. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-midnight": {
+  "title": "Midnight Silver",
+  "short": "Seasonal design (luxury). Festive touches only in the top, bottom and margins.",
+  "long": "Midnight Silver uses Bodoni Moda with Inter. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-gilded": {
+  "title": "Gilded Ivory",
+  "short": "Seasonal design (luxury). Festive touches only in the top, bottom and margins.",
+  "long": "Gilded Ivory uses Cormorant Garamond with Jost. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-firstsnow": {
+  "title": "First Snow",
+  "short": "Seasonal design (luxury). Festive touches only in the top, bottom and margins.",
+  "long": "First Snow uses Fraunces with DM Sans. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-yuletide": {
+  "title": "Yuletide",
+  "short": "Seasonal design (classic). Festive touches only in the top, bottom and margins.",
+  "long": "Yuletide uses Libre Baskerville with Source Sans 3. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-hearth": {
+  "title": "Hearth",
+  "short": "Seasonal design (classic). Festive touches only in the top, bottom and margins.",
+  "long": "Hearth uses Lora with Lato. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-carol": {
+  "title": "Carol",
+  "short": "Seasonal design (classic). Festive touches only in the top, bottom and margins.",
+  "long": "Carol uses EB Garamond with EB Garamond. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-nutcracker": {
+  "title": "Nutcracker",
+  "short": "Seasonal design (classic). Festive touches only in the top, bottom and margins.",
+  "long": "Nutcracker uses Playfair Display with Source Sans 3. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-pinewood": {
+  "title": "Pinewood",
+  "short": "Seasonal design (classic). Festive touches only in the top, bottom and margins.",
+  "long": "Pinewood uses Source Serif 4 with Source Sans 3. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-frost": {
+  "title": "Frost",
+  "short": "Seasonal design (modern). Festive touches only in the top, bottom and margins.",
+  "long": "Frost uses Manrope with Manrope. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-peppermint": {
+  "title": "Peppermint",
+  "short": "Seasonal design (modern). Festive touches only in the top, bottom and margins.",
+  "long": "Peppermint uses Plus Jakarta Sans with Plus Jakarta Sans. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-tinsel": {
+  "title": "Tinsel",
+  "short": "Seasonal design (modern). Festive touches only in the top, bottom and margins.",
+  "long": "Tinsel uses Space Grotesk with Space Grotesk. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-gingerbread": {
+  "title": "Gingerbread",
+  "short": "Seasonal design (modern). Festive touches only in the top, bottom and margins.",
+  "long": "Gingerbread uses Fraunces with Karla. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-design-aurora": {
+  "title": "Aurora",
+  "short": "Seasonal design (modern). Festive touches only in the top, bottom and margins.",
+  "long": "Aurora uses Sora with Sora. The motifs are pale vector drawings in the margins, so the tax table, totals and legal text stay clear, and they fade to light grey in black and white.",
+  "where": []
+ },
+ "docs-gallery-seasonal": {
+  "title": "Seasonal designs",
+  "short": "Show only the 15 winter holiday designs.",
+  "long": "Five luxury, five classic festive and five modern designs for the holiday season. They work for every document type.",
+  "where": []
+ },
+ "docs-shelf": {
+  "title": "Season’s designs",
+  "short": "Shown first from mid-November to early January.",
+  "long": "The gallery puts the seasonal designs on top during the holiday season, by this device’s date. The Seasonal filter shows them at any time.",
+  "where": []
+ },
+ "docs-seasonal-greeting": {
+  "title": "Season’s greeting",
+  "short": "Adds a short greeting above the notes.",
+  "long": "A neutral greeting in your country’s language (and English when labels are both). Edit the wording or switch it off; it never replaces required text.",
+  "where": []
+ },
+ "docs-seasonal-motif": {
+  "title": "Corner motif",
+  "short": "A small snowflake or holly in the top corner of any design.",
+  "long": "Drawn in a pale colour in the page margin, so it stays out of the way and prints lightly.",
+  "where": []
+ },
+ "docs-paycode": {
+  "title": "Payment code",
+  "short": "Prints a code customers scan to pay this document, with the amount and number filled in.",
+  "long": "India: a UPI code (upi://pay) that any UPI app reads. Germany, France and the Netherlands: an EPC QR code for a SEPA bank transfer, read by most European banking apps. Brazil: a Pix code, also printed as text to copy and paste. The code holds your account id, the name on the account, the amount due and the document number. It is drawn as vector in the PDF and test-scanned before you download. Nothing is sent anywhere.",
+  "where": [
+   "Invoices and tax invoices you send on WhatsApp or by e-mail",
+   "Proforma invoices and quotes that ask for an advance"
+  ]
+ },
+ "docs-paycode-id": {
+  "title": "Account for the code",
+  "short": "The UPI ID, IBAN or Pix key the payment goes to.",
+  "long": "Copy it from your bank or payment app. An IBAN is checked with its check digits, a UPI ID by its form (name@bank). Use “Remember these details” to keep it for new documents on this device.",
+  "where": [
+   "Once per business; it is remembered with your details"
+  ]
+ },
+ "docs-einvoice": {
+  "title": "E-invoice files",
+  "short": "Structured invoice files for buyers, software and portals that need them.",
+  "long": "Factur-X / ZUGFeRD is a PDF with the invoice data inside (EN 16931), XRechnung is the XML German public buyers ask for, and the GST e-invoice JSON is what India’s Invoice Registration Portal takes. They are made on this device from the same figures as the PDF and checked for structure and sums. Nothing is sent or registered: you send or upload the file yourself.",
+  "where": [
+   "Germany: B2B buyers must be able to receive e-invoices from 2025",
+   "France: platform e-invoicing phases in from September 2026",
+   "India: businesses above the e-invoice turnover threshold"
+  ]
+ },
+ "docs-einv-facturx": {
+  "title": "Factur-X / ZUGFeRD PDF",
+  "short": "A PDF/A-3 that people read and software imports (EN 16931 profile).",
+  "long": "The invoice data is embedded as factur-x.xml (UN/CEFACT CII), linked as the alternative form of the PDF. Readable by any PDF viewer and by accounting software that supports Factur-X or ZUGFeRD 2.",
+  "where": [
+   "B2B invoices in Germany and France",
+   "Buyers who ask for ZUGFeRD"
+  ]
+ },
+ "docs-einv-xrechnung": {
+  "title": "XRechnung XML",
+  "short": "The German e-invoice format for public-sector buyers (UBL, XRechnung 3.0).",
+  "long": "Needs the buyer reference (Leitweg-ID), your contact name, phone and e-mail, the buyer’s e-mail as electronic address, and your IBAN. Upload it to the buyer’s portal.",
+  "where": [
+   "Invoices to German public authorities"
+  ]
+ },
+ "docs-einv-irp": {
+  "title": "GST e-invoice JSON",
+  "short": "The INV-01 JSON to upload on the Invoice Registration Portal.",
+  "long": "For businesses that must e-invoice. Upload the file on the IRP (or through your GSP); the portal checks it and returns the IRN and a signed QR code, which you then add to the invoice. JustEdit does not connect to the portal and does not issue an IRN.",
+  "where": [
+   "Tax invoices and credit notes above the e-invoice threshold"
+  ]
+ },
+ "docs-buyerref": {
+  "title": "Buyer reference (Leitweg-ID)",
+  "short": "The routing id your public-sector buyer gives you.",
+  "long": "XRechnung needs it (BT-10). For private buyers you can put their order or cost-centre reference, or leave it empty for Factur-X.",
+  "where": [
+   "Invoices to German public authorities"
+  ]
+ },
+ "docs-mode": {
+  "title": "Guided or all fields",
+  "short": "Two ways to fill in the same document. Switch any time; nothing is lost.",
+  "long": "Guided asks one short question at a time with the usual answers already picked. All fields shows the whole form, with only what your business needs open and the rest folded under More details.",
+  "where": [
+   "Your first document: Guided",
+   "Quick edits to a document you know: All fields"
+  ]
+ },
+ "docs-mode-wizard": {
+  "title": "Guided",
+  "short": "A few quick questions, one per screen, then the finished PDF.",
+  "long": "About six steps for an invoice: your business, the client, the lines, dates and terms, payment, and the design. Every step is optional: Back is always there, and Skip to finish goes straight to the PDF.",
+  "where": [
+   "Making a document for the first time",
+   "On a phone"
+  ]
+ },
+ "docs-mode-full": {
+  "title": "All fields",
+  "short": "The whole form on one page, with only the fields your business needs open.",
+  "long": "Fields the law asks for on this document are open; useful extras sit in each section’s More details fold; fields that do not apply to your country, tax registration or business are left out.",
+  "where": [
+   "Changing several details at once",
+   "Rare fields like an exchange rate or an IRN"
+  ]
+ },
+ "docs-clear-sample": {
+  "title": "Clear sample",
+  "short": "Removes the example client, lines and notes, and keeps your business.",
+  "long": "A new document starts with sample data so you can see the finished look. Clear it in one tap, or just type over it: the SAMPLE mark goes away as soon as the client or the lines are yours.",
+  "where": [
+   "Starting from a clean page"
+  ]
+ },
+ "docs-stamp": {
+  "title": "Stamp",
+  "short": "A tilted PAID, OVERDUE, DRAFT or COPY mark beside the totals.",
+  "long": "The stamp sits in free space next to the totals and never covers other text. PAID and RECEIVED add today’s date; the others add the document number.",
+  "where": [
+   "A receipt-style copy of a paid invoice",
+   "A reminder for an overdue invoice",
+   "A draft for approval"
+  ]
+ },
+ "docs-watermark": {
+  "title": "Watermark",
+  "short": "A large, pale diagonal word behind the page, like DRAFT or CONFIDENTIAL.",
+  "long": "It is light enough that every line stays readable and prints as a pale grey in black and white. Leave it empty for none.",
+  "where": [
+   "Drafts and copies",
+   "Confidential quotes"
+  ]
+ },
+ "docs-media": {
+  "title": "Header photo or texture",
+  "short": "Swap the design’s photo or texture for another from the built-in library, or turn it off.",
+  "long": "Photos come from JustEdit’s own library, so nothing is fetched from the internet. Each is darkened or lightened automatically until the text on it is easy to read, and saved as one small image in the PDF.",
+  "where": [
+   "Matching your brand",
+   "A plainer page for printing"
+  ]
+ },
+ "docs-from-card": {
+  "title": "Your business",
+  "short": "The details from your business profile. Tap Edit to change them for this document.",
+  "long": "Set them once in your business profile and every new document starts with them: name, address, tax numbers, logo, signature and payment details.",
+  "where": []
+ },
+ "docs-profile-switch": {
+  "title": "Switch business",
+  "short": "Pick which of your businesses this document is from.",
+  "long": "When you run more than one business, each keeps its own name, tax numbers, logo and payment details.",
+  "where": [
+   "A freelancer with two trading names"
+  ]
+ },
+ "docs-line-discount": {
+  "title": "Line discounts",
+  "short": "Adds a discount box to every line, as a percentage or an amount.",
+  "long": "Most businesses discount the total instead (under Totals and tax). Line discounts show as their own column on the document.",
+  "where": [
+   "Trade discounts on some items only"
+  ]
+ },
+ "docs-wz-setup": {
+  "title": "Set up my business",
+  "short": "Your name, address and tax number, once, for every document.",
+  "long": "Saved on this device in your business profile. Nothing is uploaded.",
+  "where": []
+ },
+ "docs-wz-from": {
+  "title": "Who it is from",
+  "short": "The business that prints at the top of the document.",
+  "long": "Pick one of your businesses, set one up, or keep the sample to try the designs first.",
+  "where": []
+ },
+ "docs-wz-to": {
+  "title": "Who it is for",
+  "short": "Your recent clients come first; tap one, or add a new client.",
+  "long": "Clients are remembered on this device when you download a document, with their address and tax number.",
+  "where": []
+ },
+ "docs-wz-interstate": {
+  "title": "Same state or another state",
+  "short": "Decides CGST + SGST (same state) or IGST (another state).",
+  "long": "JustEdit reads it from the GSTINs or the states when it can, and only asks when it is unclear. The rates themselves come from each line.",
+  "where": [
+   "Indian GST invoices"
+  ]
+ },
+ "docs-wz-rate": {
+  "title": "Tax rate",
+  "short": "The tax rate for this line. Your country’s standard rate is picked first.",
+  "long": "Change it for reduced-rate or zero-rated items. The tax is worked out per rate exactly as the rules ask.",
+  "where": []
+ },
+ "docs-wz-recent-items": {
+  "title": "Lines from last time",
+  "short": "One tap adds a line from your previous document of this kind.",
+  "long": "Descriptions, units and prices you used before also fill in by themselves when you type the same description.",
+  "where": [
+   "Monthly retainers",
+   "Repeat orders"
+  ]
+ },
+ "docs-wz-due": {
+  "title": "Payment due",
+  "short": "When the client should pay. The usual term in your country is picked.",
+  "long": "Pick a number of days or a date. It prints as the due date on the invoice.",
+  "where": []
+ },
+ "docs-wz-valid": {
+  "title": "Valid for",
+  "short": "How long the prices in a quote stay valid.",
+  "long": "Prints as Valid until on the quote.",
+  "where": []
+ },
+ "docs-wz-reason": {
+  "title": "Reason",
+  "short": "Why this credit note is issued.",
+  "long": "Prints on the credit note next to the original invoice it corrects.",
+  "where": []
+ },
+ "docs-wz-paidby": {
+  "title": "Paid by",
+  "short": "How the payment was made.",
+  "long": "Prints on the receipt with any details you add, like a reference number.",
+  "where": []
+ },
+ "docs-wz-bank": {
+  "title": "Bank details",
+  "short": "How to pay you by bank transfer.",
+  "long": "Prints under the totals. Filled from your business profile when it has them.",
+  "where": []
+ },
+ "docs-wz-look": {
+  "title": "Pick a look",
+  "short": "Live previews of designs that suit your business, with your own details.",
+  "long": "Every design keeps the same legal fields and totals. See all designs opens the full gallery.",
+  "where": []
+ },
+ "docs-wz-months": {
+  "title": "Months",
+  "short": "One receipt page for each month.",
+  "long": "For an HRA claim, many employers ask for monthly receipts for the whole period.",
+  "where": []
+ },
+ "docs-wz-finish": {
+  "title": "Finish",
+  "short": "Go straight to the finished document, with Download and Share.",
+  "long": "Everything already filled in stays; you can still change any of it.",
+  "where": []
+ },
+ "docs-wz-another": {
+  "title": "Make another",
+  "short": "Starts the next document of this kind from this one.",
+  "long": "The client, lines and terms carry over; the number moves on.",
+  "where": []
+ },
+ "docs-wz-back": {
+  "title": "Back",
+  "short": "The previous question. Nothing you entered is lost.",
+  "long": "",
+  "where": []
+ },
+ "docs-wz-next": {
+  "title": "Next",
+  "short": "The next question. Every question is optional.",
+  "long": "",
+  "where": []
+ },
+ "docs-wz-skip": {
+  "title": "Skip to finish",
+  "short": "Go straight to the finished document.",
+  "long": "What you have not answered keeps its sensible default or the sample data, marked SAMPLE.",
+  "where": []
+ },
+ "docs-design-marbre": {
+  "title": "Marbre",
+  "short": "Luxury design. A side panel of white marble, fine gold rules and a classic serif.",
+  "long": "Marbre: A side panel of white marble, fine gold rules and a classic serif. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Boutiques, jewellers, interior designers"
+  ]
+ },
+ "docs-design-onyx": {
+  "title": "Onyx",
+  "short": "Luxury design. A black and gold marble header, gold rules and a bold total.",
+  "long": "Onyx: A black and gold marble header, gold rules and a bold total. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Jewellers, fashion houses, hospitality"
+  ]
+ },
+ "docs-design-velours": {
+  "title": "Velours",
+  "short": "Luxury design. An emerald velvet header with a gold edge and high-contrast serif titles.",
+  "long": "Velours: An emerald velvet header with a gold edge and high-contrast serif titles. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Hotels, events, wedding planners"
+  ]
+ },
+ "docs-design-champagne": {
+  "title": "Champagne",
+  "short": "Luxury design. A soft champagne silk gradient card and an airy display face.",
+  "long": "Champagne: A soft champagne silk gradient card and an airy display face. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Weddings, beauty, boutique events"
+  ]
+ },
+ "docs-design-gatsby": {
+  "title": "Gatsby",
+  "short": "Luxury design. Art-deco corners, a fine gold sunburst and a monogram seal.",
+  "long": "Gatsby: Art-deco corners, a fine gold sunburst and a monogram seal. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Hospitality, private clubs, law firms"
+  ]
+ },
+ "docs-design-gallery": {
+  "title": "Gallery",
+  "short": "Luxury design. A deep abstract side panel and a confident modern grotesque.",
+  "long": "Gallery: A deep abstract side panel and a confident modern grotesque. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Galleries, photographers, art studios"
+  ]
+ },
+ "docs-design-chartered": {
+  "title": "Chartered",
+  "short": "Corporate design. A navy margin rule, ruled grid tables and a crisp serif title.",
+  "long": "Chartered: A navy margin rule, ruled grid tables and a crisp serif title. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Chartered accountants, law firms, finance"
+  ]
+ },
+ "docs-design-atlas": {
+  "title": "Atlas",
+  "short": "Corporate design. A sapphire gradient header with fine orbit lines and a navy table head.",
+  "long": "Atlas: A sapphire gradient header with fine orbit lines and a navy table head. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Consultancies, SaaS, logistics"
+  ]
+ },
+ "docs-design-orbit": {
+  "title": "Orbit",
+  "short": "Corporate design. A violet aurora panel, rounded tables and a payment tab.",
+  "long": "Orbit: A violet aurora panel, rounded tables and a payment tab. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "SaaS, startups, digital agencies"
+  ]
+ },
+ "docs-design-capital": {
+  "title": "Capital",
+  "short": "Corporate design. A bold corner block, a big title and a dark total box.",
+  "long": "Capital: A bold corner block, a big title and a dark total box. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Finance, construction, consulting"
+  ]
+ },
+ "docs-design-harbour": {
+  "title": "Harbour",
+  "short": "Corporate design. Layered waves along the foot and a strip of contact details.",
+  "long": "Harbour: Layered waves along the foot and a strip of contact details. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Logistics, travel, health"
+  ]
+ },
+ "docs-design-nordic": {
+  "title": "Nordic",
+  "short": "Minimal design. Quiet type, a pale corner circle and plenty of white space.",
+  "long": "Nordic: Quiet type, a pale corner circle and plenty of white space. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Designers, consultants, freelancers"
+  ]
+ },
+ "docs-design-kumo": {
+  "title": "Kumo",
+  "short": "Minimal design. A small vermilion sun and a fine margin line on warm paper.",
+  "long": "Kumo: A small vermilion sun and a fine margin line on warm paper. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Designers, food, wellness"
+  ]
+ },
+ "docs-design-linen": {
+  "title": "Linen",
+  "short": "Minimal design. A soft cotton-paper texture under a centred, classic layout.",
+  "long": "Linen: A soft cotton-paper texture under a centred, classic layout. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Makers, wellness, weddings"
+  ]
+ },
+ "docs-design-raster": {
+  "title": "Raster",
+  "short": "Minimal design. A twelve-column grid marked in the margins and a red accent square.",
+  "long": "Raster: A twelve-column grid marked in the margins and a red accent square. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "design studios, architects, tech"
+  ]
+ },
+ "docs-design-blueprint": {
+  "title": "Blueprint",
+  "short": "Creative design. A blueprint grid header with a dimension line and technical type.",
+  "long": "Blueprint: A blueprint grid header with a dimension line and technical type. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Architects, engineers, builders"
+  ]
+ },
+ "docs-design-proof": {
+  "title": "Proof",
+  "short": "Creative design. Printer’s crop marks, a registration target and colour swatches.",
+  "long": "Proof: Printer’s crop marks, a registration target and colour swatches. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Agencies, print shops, studios"
+  ]
+ },
+ "docs-design-terrazzo": {
+  "title": "Terrazzo",
+  "short": "Creative design. A strip of terrazzo across the top and warm, rounded type.",
+  "long": "Terrazzo: A strip of terrazzo across the top and warm, rounded type. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Interiors, architecture, restaurants"
+  ]
+ },
+ "docs-design-bloom": {
+  "title": "Bloom",
+  "short": "Creative design. Line-drawn leaves in the corners and soft sage tones.",
+  "long": "Bloom: Line-drawn leaves in the corners and soft sage tones. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Florists, wellness, beauty, cafés"
+  ]
+ },
+ "docs-design-halftone": {
+  "title": "Halftone",
+  "short": "Bold design. Halftone dots, a huge title and a full-width total band.",
+  "long": "Halftone: Halftone dots, a huge title and a full-width total band. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Agencies, events, music, retail"
+  ]
+ },
+ "docs-design-volt": {
+  "title": "Volt",
+  "short": "Bold design. Black and electric lime, with a heavy display face.",
+  "long": "Volt: Black and electric lime, with a heavy display face. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Fitness, tech, events"
+  ]
+ },
+ "docs-design-riviera": {
+  "title": "Riviera",
+  "short": "Bold design. A sunset gradient header and wide modern capitals.",
+  "long": "Riviera: A sunset gradient header and wide modern capitals. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Travel, hospitality, beauty"
+  ]
+ },
+ "docs-design-marquee": {
+  "title": "Marquee",
+  "short": "Bold design. A black panel with a towering condensed title and halftone dots.",
+  "long": "Marquee: A black panel with a towering condensed title and halftone dots. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Events, music, food, retail"
+  ]
+ },
+ "docs-design-tide": {
+  "title": "Tide",
+  "short": "Bold design. A deep teal header with rolling waves.",
+  "long": "Tide: A deep teal header with rolling waves. Every legal field, the tax tables and the totals print exactly as in the other designs; text stays real, selectable text in the PDF and prints cleanly in black and white.",
+  "where": [
+   "Travel, wellness, health, logistics"
+  ]
+ }
+}

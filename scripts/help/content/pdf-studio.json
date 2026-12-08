@@ -1,0 +1,815 @@
+{
+  "area": "pdf-studio",
+  "title": "PDF Studio basics",
+  "blurb": "Open a PDF and change the words, sign it, fill it in, mark it up, reorder its pages, number it and build a CV.",
+  "icon": "file",
+  "hue": "pdf",
+  "order": 16,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "pdf-studio-tour",
+      "title": "Open a PDF and find your way around the PDF Studio",
+      "summary": "Open a file, learn the seven items on the left rail, move between pages, and save your changed PDF. Everything happens on your own device.",
+      "time": "3 min",
+      "featured": true,
+      "keywords": ["PDF Studio", "open a pdf", "edit pdf", "pdf editor", "save pdf", "rail", "pages", "zoom"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "video": {
+        "name": "pdf-studio-tour",
+        "alt": "Screen recording: a tenancy agreement is opened with Choose files, the Edit, Sign, Fill, Protect, Convert and Tools items on the left rail are visited one by one, and Save PDF is pressed.",
+        "caption": "Choose a file, look at each item on the rail, then Save PDF."
+      },
+      "steps": [
+        {
+          "title": "Choose your PDF",
+          "text": "Open the PDF Studio. Press **Choose files** and pick a PDF, or drop a file anywhere on the page. Word, PowerPoint, Excel and image files can be opened too and become pages.",
+          "shot": { "name": "tour-start", "alt": "The PDF Studio start screen with a Drop a PDF here box. The Choose files button is ringed. Below it are the tiles Sign, Fill a form, Merge, Invoice or quote, Scan with camera and All PDF jobs.", "caption": "The start screen. The tiles below the box jump straight to a job." }
+        },
+        {
+          "title": "See your file",
+          "text": "The file opens with its pages in a strip beside the page itself. The file name is at the top. **Kept on this device** next to it means your work is being remembered here, so you can pick up later.",
+          "shot": { "name": "tour-opened", "alt": "A two-page tenancy agreement open in the PDF Studio, with the Pages panel on the left, page thumbnails and the first page large in the middle.", "caption": "The page panel, the thumbnails and the page." }
+        },
+        {
+          "title": "Pick a job from the rail",
+          "text": "The narrow column on the far left is the rail. **Pages** reorders pages, **Edit** changes and marks the page, **Sign** adds a signature, **Fill** completes forms, **Protect** is for privacy and passwords, **Convert** changes file types, and **Tools** holds the bigger jobs such as comparing two files. Click an item and its panel opens beside the page.",
+          "shot": { "name": "tour-rail", "alt": "The left rail ringed, listing Pages, Edit, Sign, Fill, Protect, Convert and Tools, with the Pages panel open beside it.", "caption": "The rail: seven items." }
+        },
+        {
+          "title": "Move around the file",
+          "text": "At the bottom, use the arrows or type a number to go to a page, and use the zoom buttons or **Fit** to change the size. **Thumbnails** shows or hides the page strip and **Organize** shows every page as a grid.",
+          "shot": { "name": "tour-status", "alt": "The bar at the bottom of the studio with the previous and next page arrows and the page number, and the zoom buttons and Fit, both ringed.", "caption": "Page arrows on the left, zoom on the right." }
+        },
+        {
+          "title": "Save the changed PDF",
+          "text": "When you are happy, press **Save PDF** at the top right. A new copy is saved to your device. Your original file is never changed.",
+          "shot": { "name": "tour-save", "alt": "The top right of the studio with the Save PDF button ringed, and the Undo, Redo, Find and Settings buttons beside it.", "caption": "Save PDF is the blue button at the top right." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The quick bar above the page",
+          "text": "Above the page there is a row of quick tools: **Select**, **Text**, **Edit text**, **Highlight**, **Draw**, **Box**, **Arrow**, **Note** and more. Pick one, then use it on the page. Press `Esc` to go back to **Select**. Each tool has its own guide: see the related links below.",
+          "shot": { "name": "tour-quickbar", "alt": "The Edit panel open, with the row of quick tools above the page ringed.", "caption": "The quick bar sits above the page." }
+        },
+        {
+          "title": "Save options",
+          "text": "The small arrow beside **Save PDF** opens the **Save options** panel: change the file name, share, save pages as pictures, send to Word, Excel or PowerPoint, split a file, and close the document. See [Save options](help:save-options-for-a-pdf).",
+          "shot": { "name": "tour-save-options", "alt": "The Save options panel open, ringed, showing the file name box, Save PDF, Share PDF, Before you send checks and Pages as images.", "caption": "The Save options panel." }
+        },
+        {
+          "title": "Undo and redo",
+          "text": "Use **Undo** and **Redo** at the top, or `Ctrl+Z` and `Ctrl+Y`. You can undo every change you made in the studio, one by one."
+        },
+        {
+          "title": "Your work is private",
+          "text": "The studio runs in your browser. Your files are not uploaded to a server, and the **Private by design** badge at the top shows what the page has sent."
+        }
+      ],
+      "tips": [
+        "If you close the page by accident, the studio offers **Pick up where you left off?** the next time you open it.",
+        "On a phone the rail becomes tabs along the bottom, with **More** for the rest."
+      ],
+      "shortcuts": [
+        ["Ctrl+S", "Save PDF"],
+        ["Ctrl+F", "Find in the document"],
+        ["Ctrl+Z", "Undo"],
+        ["Ctrl+Y", "Redo"],
+        ["Ctrl+0", "Fit to width"],
+        ["PageDown", "Next page"],
+        ["PageUp", "Previous page"],
+        ["Esc", "Stop the current tool"]
+      ],
+      "faq": [
+        { "q": "Is my PDF uploaded?", "a": "No. The file is opened and changed in your browser on your own device." },
+        { "q": "Does saving change my original file?", "a": "No. Save PDF makes a new file. Your original stays as it was." }
+      ],
+      "related": ["edit-pdf-text", "sign-a-pdf", "fill-a-pdf-form", "organise-pdf-pages", "find-in-a-pdf", "save-options-for-a-pdf", "convert-to-pdf", "merge-pdfs"]
+    },
+    {
+      "slug": "edit-pdf-text",
+      "title": "Change the words in a PDF",
+      "summary": "Click any line of text in your PDF and retype it. Fix a typo, change a date, or replace a word everywhere with Find and replace.",
+      "time": "3 min",
+      "featured": false,
+      "keywords": ["edit pdf text", "change text in pdf", "fix typo in pdf", "find and replace pdf", "edit words in pdf"],
+      "launch": { "href": "pdf-studio/?panel=edittext", "label": "Open Edit text" },
+      "video": {
+        "name": "edit-pdf-text",
+        "alt": "Screen recording: Edit text is chosen on an invoice, the line Issued 14 March, Due 28 March is clicked, retyped to say Due 11 April, and Apply is pressed. The page shows the new date.",
+        "caption": "Choose Edit text, click the line, retype it and press Apply."
+      },
+      "steps": [
+        {
+          "title": "Open the Edit panel and choose Edit text",
+          "text": "Open your PDF, click **Edit** on the rail, then choose the **Edit text** tile.",
+          "shot": { "name": "edittext-tile", "alt": "The Edit panel with the Edit text tile ringed among the tiles Select, Add text, Highlight, Draw, Eraser, Shapes, Note, Whiteout, Stamp and Image.", "caption": "The Edit text tile." }
+        },
+        {
+          "title": "Click the line you want to change",
+          "text": "Thin boxes appear round every block of text. Click the one you want. The hint at the bottom reads **Click any text to change it**. Press `Esc` to stop.",
+          "shot": { "name": "edittext-boxes", "alt": "The invoice with a thin outline around each block of text. The line Issued 14 March, Due 28 March is ringed.", "caption": "Each outlined block can be clicked." }
+        },
+        {
+          "title": "Retype it",
+          "text": "A small editor opens over the text. Type your new words. The label at the top left tells you how the change will be made, for example **In place**, with the font name. Above the text are the style controls: font, size, bold, italic, underline, strikethrough, colour, highlight, alignment, line height, letter spacing, case, superscript and subscript.",
+          "shot": { "name": "edittext-editor", "alt": "The text editor open over the date line, ringed, showing In place and Helvetica, a font and size box, bold, italic and underline buttons, and the blue Apply button.", "caption": "The editor, with the new date typed." }
+        },
+        {
+          "title": "Press Apply",
+          "text": "Press **Apply**. The page shows your new words and a small green badge confirms how the change was made. Use **Undo** if you change your mind.",
+          "shot": { "name": "edittext-done", "alt": "The invoice after the edit, with a green In place badge ringed beside the date line, which now says Due 11 April.", "caption": "The green badge says the edit is done." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "How edits are made",
+          "text": "The studio picks the best way for each edit and tells you what it did. **Edited in place** keeps the same font, size and colour and removes the old words from the file. **Retyped in a matching font** is used when the file's own font is missing a letter or you chose a new style. **Covered and retyped** hides the old words under a box in the background colour, so the old words are still in the file. Remove them completely before you share the file.",
+          "bullets": [
+            "**Automatic**: in place when the font allows it, otherwise typed again in a matching font.",
+            "**Keep the original font where possible**: only the words that need a new font, weight or slant are typed again.",
+            "**Always use a chosen font**: every edit is typed again in the font you pick."
+          ],
+          "shot": { "name": "edittext-methods", "alt": "The Edit text panel scrolled to How edits are made, ringed, showing the three choices Automatic, Keep the original font where possible and Always use a chosen font, and the three result types.", "caption": "Choose how edits are made. The panel opens from the link at the top of this page." }
+        },
+        {
+          "title": "Find and replace",
+          "text": "In the Edit text panel, open **Find and replace**. Type the words in **Find** and the new words in **Replace with**. The panel counts the matches, for example 2 matches on 1 page. Tick **Match case** or **Whole words** if needed, choose the pages, then press **Replace all**. Tick **Replace with style** to give the replacements a style.",
+          "shot": { "name": "edittext-find", "alt": "The Find and replace section ringed, with Northwind in Find and Maple Street in Replace with, 2 matches on 1 page, and the Replace all button.", "caption": "Find and replace across the whole file." }
+        },
+        {
+          "title": "Add new text",
+          "text": "Inside the Edit text panel, **Add text** places a new line styled like the text next to it. To put text anywhere on a page, see [Add text to a PDF](help:add-text-to-a-pdf)."
+        },
+        {
+          "title": "Scanned pages",
+          "text": "A scanned page is a picture, so it has no words to click. The **Make text editable** section reads the words on scanned pages on your device, so you can change them like normal text. You choose the language and how carefully to read the page: **Quick**, **Balanced** or **Most accurate**. See [Make a scan searchable](help:searchable-scans)."
+        },
+        {
+          "title": "The list of edits",
+          "text": "Every change is listed under **Edits** in the panel with the page and how it was made. The arrows beside **Edits** undo and redo."
+        }
+      ],
+      "tips": [
+        "Check the edit badge. If it says the old words are still in the file, use redaction before you send the file to anyone.",
+        "If a word is not clickable, the page may be a scan. Use Make text editable first."
+      ],
+      "faq": [
+        { "q": "Why did the font change slightly?", "a": "When the file's own font is missing a letter or you pick a new style, the studio types the line again in the closest matching font and says so in the label." },
+        { "q": "Can I change text on every page at once?", "a": "Yes, use Find and replace and set Pages to All pages." }
+      ],
+      "related": ["add-text-to-a-pdf", "whiteout-in-a-pdf", "searchable-scans", "redact-a-pdf", "pdf-studio-tour"]
+    },
+    {
+      "slug": "add-text-to-a-pdf",
+      "title": "Add new text to a PDF",
+      "summary": "Click anywhere on a page and type to add a line of text. Choose the font, size and colour, and move or resize the text afterwards.",
+      "time": "2 min",
+      "keywords": ["add text to pdf", "type on pdf", "text box pdf", "write on a pdf"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Choose Add text",
+          "text": "Open your PDF and click **Edit** on the rail. Choose the **Add text** tile. The hint reads **Click where the text should go**.",
+          "shot": { "name": "addtext-tile", "alt": "The Edit panel with the Add text tile ringed.", "caption": "The Add text tile." }
+        },
+        {
+          "title": "Click the page and type",
+          "text": "Click on the page where the text should start and type. The bar above the page lets you change the font, the size, the text colour, bold, italic, underline and alignment, and the opacity.",
+          "shot": { "name": "addtext-typing", "alt": "A new line, Paid in full, thank you, typed near the bottom of the invoice. The bar above the page is ringed and shows the font Plus Jakarta Sans, size 14, a colour box and bold, italic and underline buttons.", "caption": "The bar above the page changes the text style." }
+        },
+        {
+          "title": "Finish",
+          "text": "Press `Esc` to stop typing. The text stays on the page. Click it with **Select** to move it, drag the corner handles to resize it, or press `Delete` to remove it.",
+          "shot": { "name": "addtext-result", "alt": "The invoice with the new line Paid in full, thank you, added below the payment details.", "caption": "The added line sits on the page." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Font and size",
+          "text": "In the **Edit** panel, the **Style** section has a **Font** list and a **Size** box that apply to the text you add. Pick them before you click the page, or select the text afterwards and use the bar above the page.",
+          "shot": { "name": "addtext-style", "alt": "The Edit panel scrolled to the Style section, with the Font label ringed above the font list set to Plus Jakarta Sans and a Size box showing 14.", "caption": "Font and size in the Style section." }
+        },
+        {
+          "title": "Change words that are already there",
+          "text": "Added text sits on top of the page. To change the words that were already in the PDF, use [Edit text](help:edit-pdf-text) instead."
+        }
+      ],
+      "tips": ["Use the **Text** chip in the quick bar above the page for the same tool."],
+      "related": ["edit-pdf-text", "annotate-a-pdf", "pdf-studio-tour"]
+    },
+    {
+      "slug": "annotate-a-pdf",
+      "title": "Highlight text and add notes to a PDF",
+      "summary": "Highlight words, shade a box over an area, and pin a note with a comment. Good for reviewing a contract or an invoice.",
+      "time": "2 min",
+      "keywords": ["highlight pdf", "annotate pdf", "pdf notes", "comment on pdf", "highlight text"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Open the Edit panel",
+          "text": "Click **Edit** on the rail. The tools you need here are **Highlight**, **Highlight box** and **Note**.",
+          "shot": { "name": "annotate-tools", "alt": "The Edit panel with the Highlight and Note tiles ringed.", "caption": "Highlight, Highlight box and Note." }
+        },
+        {
+          "title": "Highlight words",
+          "text": "Choose **Highlight**. The hint reads **Drag across text to highlight**. Drag across the words. They get a coloured band like a highlighter pen. The colour and width are under **Highlighter** in the Style section.",
+          "shot": { "name": "highlight-result", "alt": "The line Brand photography, half day in the invoice table with a yellow highlighter band over it.", "caption": "A highlighted line." }
+        },
+        {
+          "title": "Shade a whole area",
+          "text": "Choose **Highlight box**. The hint reads **Drag a box to highlight an area**. Drag over the area, such as a total, to shade it.",
+          "shot": { "name": "hlbox-result", "alt": "The Total due line at the bottom of the invoice with a pale yellow box shaded behind it.", "caption": "A highlight box behind the total." }
+        },
+        {
+          "title": "Pin a note",
+          "text": "Choose **Note** and click the page. A note box appears where you click. Type your comment.",
+          "shot": { "name": "note-result", "alt": "A note box on the invoice with the text Please check the retouching count, and a yellow highlight over the first table row.", "caption": "A note typed on the page." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Change colour",
+          "text": "The **Highlighter** colours are in the **Style** section of the Edit panel. Pick a colour before you highlight, or select a highlight afterwards and change its colour in the bar above the page."
+        },
+        {
+          "title": "Remove a mark",
+          "text": "Click a highlight or note with **Select** and press `Delete`, or use **Undo**."
+        }
+      ],
+      "tips": ["Drawing and shapes have their own guides: [Draw on a PDF](help:draw-on-a-pdf) and [Add shapes to a PDF](help:shapes-on-a-pdf)."],
+      "related": ["draw-on-a-pdf", "shapes-on-a-pdf", "add-text-to-a-pdf", "stamps-and-comment-summary"]
+    },
+    {
+      "slug": "draw-on-a-pdf",
+      "title": "Draw on a PDF with a pen",
+      "summary": "Draw freehand on a page, change the pen width and colour, and rub out a drawing with the eraser.",
+      "time": "2 min",
+      "keywords": ["draw on pdf", "pen", "freehand", "sketch on pdf", "eraser"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Choose Draw",
+          "text": "Click **Edit** on the rail and choose **Draw**. The Eraser sits next to it.",
+          "shot": { "name": "draw-tile", "alt": "The Edit panel with the Draw and Eraser tiles ringed.", "caption": "Draw and Eraser." }
+        },
+        {
+          "title": "Draw on the page",
+          "text": "Hold the mouse button, or touch the screen, and draw. The hint reads **Draw on any page, Esc to stop**. Press `Esc` when you are done.",
+          "shot": { "name": "draw-result", "alt": "A black oval drawn around the Total due on the invoice, with the hint Draw on any page ringed at the bottom.", "caption": "An oval drawn round the total." }
+        },
+        {
+          "title": "Set the pen width",
+          "text": "In the **Style** section of the Edit panel, drag **Pen width** to change how thick the line is, and pick an ink colour above it.",
+          "shot": { "name": "draw-width", "alt": "The Style section with the Pen width label ringed above a slider showing 2.2 pt, and the Highlighter colours and width below.", "caption": "Pen width and colours." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Erase a drawing",
+          "text": "Choose **Eraser**. The hint reads **Drag across a drawing to erase it**. Dragging over a drawing removes that drawing. It does not remove the words that were in the PDF.",
+          "shot": { "name": "eraser-result", "alt": "The invoice after the eraser, with the oval gone and the hint Drag across a drawing to erase it at the bottom.", "caption": "The oval has been erased." }
+        }
+      ],
+      "tips": ["The **Draw** chip in the quick bar above the page is the same tool."],
+      "related": ["annotate-a-pdf", "shapes-on-a-pdf", "sign-a-pdf"]
+    },
+    {
+      "slug": "shapes-on-a-pdf",
+      "title": "Add boxes, arrows and shapes to a PDF",
+      "summary": "Drag out a box, an arrow, a star and many more shapes on a page. Choose the fill, the outline and the opacity.",
+      "time": "2 min",
+      "keywords": ["shapes on pdf", "draw box on pdf", "arrow on pdf", "circle on pdf"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Open Shapes",
+          "text": "Click **Edit** on the rail and choose the **Shapes** tile.",
+          "shot": { "name": "shapes-tile", "alt": "The Edit panel with the Shapes tile ringed.", "caption": "The Shapes tile." }
+        },
+        {
+          "title": "Pick a shape",
+          "text": "The panel shows a grid of shapes: boxes, circles, triangles, arrows, stars, hearts, speech bubbles, lines and more. The hint reads **Pick a shape, then drag on a page**. Click one.",
+          "shot": { "name": "shapes-panel", "alt": "The Shapes panel ringed, showing a grid of outline shapes such as a square, circle, triangle, star, heart and arrows.", "caption": "The shape picker." }
+        },
+        {
+          "title": "Drag it onto the page",
+          "text": "Drag on the page to draw the shape. Use the bar above the page for **No fill** or a fill colour, the outline colour, and **Opacity**. Press `Esc` to stop.",
+          "shot": { "name": "shapes-placed", "alt": "A red outline star drawn on the invoice, the star shape selected in the picker, and the bar above the page showing fill, outline and opacity controls.", "caption": "A star dragged out beside the totals." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Quick Box and Arrow",
+          "text": "For the two most common shapes you do not need the picker. The **Box** and **Arrow** chips in the quick bar above the page draw a box or an arrow at once.",
+          "shot": { "name": "shapes-quick", "alt": "The quick bar above the page with the Box and Arrow chips ringed.", "caption": "Box and Arrow in the quick bar." }
+        }
+      ],
+      "related": ["annotate-a-pdf", "draw-on-a-pdf", "stamps-and-icons-on-a-pdf"]
+    },
+    {
+      "slug": "stamps-and-icons-on-a-pdf",
+      "title": "Add stamps, icons and stickers to a PDF",
+      "summary": "Stamp a page as Approved, Draft, Confidential or Paid, or add an icon, sticker or emoji. Place it with one click and move it where you like.",
+      "time": "2 min",
+      "keywords": ["stamp pdf", "paid stamp", "approved stamp", "draft stamp", "icons on pdf", "stickers pdf"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Open Stamp",
+          "text": "Click **Edit** on the rail and choose the **Stamp** tile. The **Stamps and icons** panel opens.",
+          "shot": { "name": "stamps-tile", "alt": "The Edit panel with the Stamp tile ringed.", "caption": "The Stamp tile." }
+        },
+        {
+          "title": "Pick a stamp",
+          "text": "Under **Stamps** are ready-made stamps: **Approved**, **Draft**, **Confidential**, **Paid**, **Verified** and **Seal**. Above them, the buttons **Icons**, **Stickers**, **Emoji** and **Simple** switch to other kinds of pictures, and you can search the icons.",
+          "shot": { "name": "stamps-panel", "alt": "The Stamps and icons panel with the buttons Icons, Stickers, Emoji and Simple ringed, and the six stamps Approved, Draft, Confidential, Paid, Verified and Seal below.", "caption": "Stamps first, then icons, stickers and emoji." }
+        },
+        {
+          "title": "Click the page",
+          "text": "Click the stamp, then click the page. The stamp appears there. Drag it to move it and use the corner handles to resize it.",
+          "shot": { "name": "stamp-placed", "alt": "A blue PAID stamp placed over the lower right of the invoice with its resize handles showing.", "caption": "A Paid stamp placed on the invoice." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Icons and their styles",
+          "text": "Under **Icons** you can pick a style, such as Line, Solid or Duo, and a colour, then click an icon and then the page. Some icon styles are downloaded the first time you use them. A **Use offline** button saves a style on your device so it works with no connection."
+        }
+      ],
+      "tips": ["For stamps with the date and your name, or a summary of the comments in a file, see [Stamps and comment summary](help:stamps-and-comment-summary)."],
+      "related": ["stamps-and-comment-summary", "shapes-on-a-pdf", "sign-a-pdf"]
+    },
+    {
+      "slug": "add-an-image-to-a-pdf",
+      "title": "Add a picture to a PDF",
+      "summary": "Place a photo or logo on a page. Choose the picture, click where it goes, then move and resize it.",
+      "time": "2 min",
+      "keywords": ["add image to pdf", "insert picture pdf", "logo on pdf", "photo in pdf"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Choose Image",
+          "text": "Click **Edit** on the rail and choose the **Image** tile. A window opens so you can pick a picture from your device.",
+          "shot": { "name": "image-tile", "alt": "The Edit panel with the Image tile ringed.", "caption": "The Image tile." }
+        },
+        {
+          "title": "Pick the picture",
+          "text": "Choose a picture file. The hint reads **Click to place the image**.",
+          "shot": { "name": "image-chosen", "alt": "The studio after a picture was chosen, with the hint Click to place the image at the bottom of the page.", "caption": "The studio waits for you to click the page." }
+        },
+        {
+          "title": "Click the page",
+          "text": "Click where the picture should go. It appears there. Drag it to move it, and use the corner handles to resize it.",
+          "shot": { "name": "image-placed", "alt": "A photo of a cottage by a pond placed on the invoice with its resize handles showing.", "caption": "The picture placed on the page." }
+        }
+      ],
+      "tips": ["Your picture stays on your device. It is not uploaded."],
+      "related": ["stamps-and-icons-on-a-pdf", "sign-a-pdf", "pdf-studio-tour"]
+    },
+    {
+      "slug": "whiteout-in-a-pdf",
+      "title": "Cover part of a PDF with white",
+      "summary": "Drag a white box over something you want to hide on the page. It hides it from view. For private details, use redaction instead.",
+      "time": "1 min",
+      "keywords": ["whiteout pdf", "cover text in pdf", "hide text pdf", "white box"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Choose Whiteout",
+          "text": "Click **Edit** on the rail and choose the **Whiteout** tile.",
+          "shot": { "name": "whiteout-tile", "alt": "The Edit panel with the Whiteout tile ringed.", "caption": "The Whiteout tile." }
+        },
+        {
+          "title": "Drag over the area",
+          "text": "The hint reads **Drag to cover content with white**. Drag over the words or the picture you want to hide.",
+          "shot": { "name": "whiteout-result", "alt": "A white box dragged over the Bill to line of the invoice, with its handles showing, so the line is hidden.", "caption": "The Bill to line is covered." }
+        },
+        {
+          "title": "Check the page",
+          "text": "Press `Esc` to stop. The area now looks blank. You can move or delete the white box with **Select**.",
+          "shot": { "name": "whiteout-after", "alt": "The invoice with a blank gap where the Bill to line was.", "caption": "A blank gap on the page." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Whiteout is not redaction",
+          "text": "Whiteout covers what you see, but the hidden words are still in the file, under the box. To remove private details for good, use [Redact a PDF](help:redact-a-pdf)."
+        }
+      ],
+      "related": ["redact-a-pdf", "edit-pdf-text", "safe-to-send"]
+    },
+    {
+      "slug": "sign-a-pdf",
+      "title": "Sign a PDF",
+      "summary": "Draw, type or upload a signature, place it on the page and add the date. Save your signature for next time. Use obviously test names when you practise.",
+      "time": "3 min",
+      "featured": false,
+      "keywords": ["sign pdf", "electronic signature", "add signature to pdf", "type signature", "initials", "date"],
+      "launch": { "href": "pdf-studio/?panel=sign", "label": "Open Sign" },
+      "video": {
+        "name": "sign-a-pdf",
+        "alt": "Screen recording: the Sign panel is opened on an offer letter, the Type tab is chosen, Asha Rao is typed, Place signature is pressed, the signature is placed under the letter, and today's date is added.",
+        "caption": "Type a name, press Place signature, click the page, then add the date."
+      },
+      "steps": [
+        {
+          "title": "Open Sign and make your signature",
+          "text": "Open your PDF and click **Sign** on the rail. There are four tabs: **Draw**, **Type**, **Upload** and **Saved**. For **Draw**, use your mouse, finger or a pen on the pad.",
+          "shot": { "name": "sign-draw", "alt": "The Sign panel on the Draw tab with the signature pad ringed and a hand-drawn wavy signature on it, and the Undo and Clear buttons below.", "caption": "Draw on the pad." }
+        },
+        {
+          "title": "Or type your name",
+          "text": "Choose **Type**, then type your name in the box. You get your name in many handwriting styles. Click the style you like.",
+          "shot": { "name": "sign-type", "alt": "The Sign panel on the Type tab with the name box ringed showing Asha Rao, and the name shown in several handwriting styles such as Caveat, Dancing Script and Great Vibes.", "caption": "Your name in different handwriting fonts." }
+        },
+        {
+          "title": "Place it",
+          "text": "Press **Place signature**. The hint reads **Click where you want to sign**. Click the page. Drag the signature to move it and use the corner handles to resize it.",
+          "shot": { "name": "sign-placed", "alt": "A typed signature, Asha Rao, placed under the closing lines of the offer letter with its resize handles showing, and the Sign panel showing Signed on page 1.", "caption": "The signature placed on the page." }
+        },
+        {
+          "title": "Save the PDF",
+          "text": "Press **Save PDF** at the top right. The signature is saved into the new copy."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Upload a photo of your signature",
+          "text": "Sign on white paper, take a photo and upload it with **Choose a photo** on the **Upload** tab. The paper is removed so only the ink stays.",
+          "shot": { "name": "sign-upload", "alt": "The Sign panel on the Upload tab, the Upload tab ringed, with the text Sign on white paper and a Choose a photo button.", "caption": "The Upload tab." }
+        },
+        {
+          "title": "Saved signatures",
+          "text": "With **Save to my signatures** switched on, each signature you make is kept on this device. They appear on the **Saved** tab ready to place with one tap. Under **Colour of saved signatures** choose **Original colours** or **Selected ink**.",
+          "shot": { "name": "sign-saved", "alt": "The Sign panel on the Saved tab, ringed, with the message that signatures you save appear here, and the choice Original colours or Selected ink.", "caption": "The Saved tab is empty until you save a signature." }
+        },
+        {
+          "title": "Ink colour and pen style",
+          "text": "Under **Ink**, pick black, blue, green, red or purple, or choose **More colours**. For a drawn signature, the **Pen style** section has sliders for **Thickness** and **Smoothing**."
+        },
+        {
+          "title": "Initials",
+          "text": "Switch from **Signature** to **Initials** at the top of the panel to make and place your initials the same way.",
+          "shot": { "name": "sign-initials", "alt": "The Sign panel with the Initials button ringed at the top next to Signature.", "caption": "Signature and Initials." }
+        },
+        {
+          "title": "Name, Date, Initials and Tick",
+          "text": "Under **Also add**, the buttons **Name**, **Date**, **Initials** and **Tick** put a typed name, today's date, your initials or a tick on the page. Press one, then click the page.",
+          "shot": { "name": "sign-also-add", "alt": "The Sign panel scrolled so the Also add heading is ringed, with the buttons Name, Date, Initials and Tick below it.", "caption": "Also add: Name, Date, Initials and Tick." }
+        },
+        {
+          "title": "Sign every page",
+          "text": "In **Every page: initials, date or signature**, choose **Initials**, **Date** or **Signature**, pick one of the position boxes, and press **Add to every page**. Turn on **Skip the first page** or **Only selected pages** if you need to. It uses your typed name in the chosen handwriting font and ink.",
+          "shot": { "name": "sign-every-page", "alt": "The Every page section ringed, with Initials, Date and Signature choices, a position grid, Skip the first page and Only selected pages switches, and the Add to every page button.", "caption": "Put your initials on every page." }
+        }
+      ],
+      "tips": [
+        "A signature placed here is a picture of your handwriting on the page. It is not a certified digital signature.",
+        "Practise with an invented name first so you can see how it looks."
+      ],
+      "faq": [
+        { "q": "Is my signature uploaded?", "a": "No. Saved signatures are kept on your own device only." },
+        { "q": "Can I remove a signature I placed?", "a": "Yes. Click it and press Delete, or use Undo." }
+      ],
+      "related": ["fill-a-pdf-form", "stamps-and-icons-on-a-pdf", "password-protect-a-pdf", "pdf-studio-tour"]
+    },
+    {
+      "slug": "fill-a-pdf-form",
+      "title": "Fill in a PDF form",
+      "summary": "Type into the fields of a fillable form, or mark a printed form with text, ticks, crosses and dates. Move answers in and out as a spreadsheet.",
+      "time": "3 min",
+      "keywords": ["fill pdf form", "fill in pdf", "type on a form", "fillable form", "import answers", "export answers"],
+      "launch": { "href": "pdf-studio/?panel=forms", "label": "Open Fill" },
+      "steps": [
+        {
+          "title": "Open the file and click Fill",
+          "text": "Open the form and click **Fill** on the rail. On the **Fill in** tab, the panel tells you whether the PDF has fillable fields.",
+          "shot": { "name": "fill-panel", "alt": "A printed order form open in the studio with the Fill item on the rail ringed and the Fill panel open, showing Make this PDF fillable and Mark the page.", "caption": "The Fill panel for a form with no fields." }
+        },
+        {
+          "title": "If the form has fields, type into them",
+          "text": "If the PDF has real fields, they appear as boxes on the page. Click a box and type. The panel lists every field with a count such as **4 of 5 filled**, and the boxes for ticks can be ticked in the list too.",
+          "shot": { "name": "fill-fields-filled", "alt": "A fillable order form with the Full name and Email boxes filled in on the page and the Fill panel listing Full Name, Email, Pickup Date, Notes For The Baker and Call Me with a progress bar showing 4 of 5 filled.", "caption": "Fields filled in, with the list in the panel." }
+        },
+        {
+          "title": "If the form is only printed, mark the page",
+          "text": "A printed form has no fields, so the panel says **This PDF has no fillable fields**. Under **Mark the page**, pick **Text**, **Check**, **Cross**, **Dot**, **Date** or **Signature**, then click the page where the answer goes.",
+          "shot": { "name": "fill-marks-tiles", "alt": "The Mark the page tiles Text, Check, Cross, Dot, Date and Signature all ringed in the Fill panel.", "caption": "The mark tools." }
+        },
+        {
+          "title": "Type or tick, then save",
+          "text": "For **Text**, click the page and type your answer. For **Check**, click where the tick goes. Press `Esc` to stop, then **Save PDF**.",
+          "shot": { "name": "fill-marks-placed", "alt": "The order form with Asha Rao typed beside Full name and a tick placed next to the call-me line.", "caption": "A typed answer and a tick." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Fill a form with real fields",
+          "text": "Before you type, the empty boxes are shaded on the page.",
+          "shot": { "name": "fill-fields-empty", "alt": "A fillable order form with the Full name box ringed on the page.", "caption": "A fillable box on the page." }
+        },
+        {
+          "title": "Stamp my details",
+          "text": "**Stamp my details** puts the details you saved on this device, such as your name, into the form. See [Fill forms from saved details](help:fill-forms-from-saved-details).",
+          "shot": { "name": "fill-stamp-details", "alt": "The Fill panel with the Stamp my details button ringed above Mark the page.", "caption": "Stamp my details." }
+        },
+        {
+          "title": "Import and export answers",
+          "text": "Under **Answers and data**, **Import answers** reads answers from a file. **Export answers** saves them as **XFDF (Acrobat, XML)**, **FDF (Acrobat)** or **CSV (spreadsheet)**. **Fill many from a spreadsheet** makes one PDF per row. The column names must match the field names, and the files are made on your device.",
+          "shot": { "name": "fill-answers", "alt": "The Fill panel scrolled to Answers and data, ringed, with Import answers, the Export answers list and Fill many from a spreadsheet.", "caption": "Answers and data." }
+        },
+        {
+          "title": "Flatten and clear",
+          "text": "With real fields, **Flatten form when saving** locks the answers into the page so they cannot be changed. **Clear answers** empties the form."
+        },
+        {
+          "title": "Make a printed form fillable",
+          "text": "To add real fields to a printed form, see [Make a PDF form fillable](help:fillable-pdf-forms)."
+        }
+      ],
+      "tips": ["The **Build a form** tab at the top of the panel is for making forms, not for filling them."],
+      "related": ["fillable-pdf-forms", "sign-a-pdf", "fill-forms-from-saved-details", "pdf-mail-merge"]
+    },
+    {
+      "slug": "fillable-pdf-forms",
+      "title": "Make a PDF form fillable",
+      "summary": "Turn a printed PDF into a form with real fields. Let the studio find the blanks for you, or draw each field. Then save a fillable PDF.",
+      "time": "4 min",
+      "keywords": ["make pdf fillable", "create fillable form", "form builder", "add form fields", "acroform", "worksheet"],
+      "launch": { "href": "pdf-studio/?panel=forms", "label": "Open Fill" },
+      "steps": [
+        {
+          "title": "Open Build a form",
+          "text": "Open your printed form, click **Fill** on the rail, then choose the **Build a form** tab at the top of the panel.",
+          "shot": { "name": "forms-build-tab", "alt": "The Fill panel with the Build a form tab ringed, showing the tiles Text, Paragraph, Date, Tick box and others.", "caption": "The Build a form tab." }
+        },
+        {
+          "title": "Let the studio find the fields",
+          "text": "Press **Find fields for me**. The studio looks for blank lines, boxes, empty table cells, underscores like ____ and labels ending in a colon. Each find is shown as an orange suggestion on the page. A tick adds it and a cross dismisses it. Nothing is added until you say so.",
+          "shot": { "name": "forms-suggestions", "alt": "The printed order form with orange suggested fields over the Full name and Email lines, the notes box and the table cells, each with a green tick and a cross.", "caption": "Suggested fields, waiting for a tick." }
+        },
+        {
+          "title": "Add them",
+          "text": "Press **Add all** to accept every suggestion, or tick the ones you want. The fields now appear as boxes you can move and resize.",
+          "shot": { "name": "forms-fields-added", "alt": "The order form with real field boxes added over the Full name, Email, Pickup date, notes box and table cells.", "caption": "The suggestions have become fields." }
+        },
+        {
+          "title": "Press Done: make fillable",
+          "text": "At the bottom of the panel, press **Done: make fillable**. The PDF is now a real form that anyone can type into, in this studio, a browser or Acrobat. You can also choose **Save fillable PDF** or **Save a flat copy**.",
+          "shot": { "name": "forms-made-fillable", "alt": "The order form after Done: make fillable, with shaded fields on the page and the Fill in tab listing each new field as an empty box, with a message that the PDF is fillable.", "caption": "The form is now fillable." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Draw a field yourself",
+          "text": "Under **Add a field**, pick a type, then drag a box on the page. The types are **Text**, **Paragraph**, **Date**, **Tick box**, **Choice**, **Dropdown**, **Signature** and **Number boxes**. Under **Lists and buttons** there are **List box**, **Clear button** and **Print button**. The buttons only clear the form or print it. They never run scripts.",
+          "shot": { "name": "forms-field-types", "alt": "The Build a form panel with the tiles Paragraph, Tick box, Dropdown and Signature ringed among the field types.", "caption": "Field types." }
+        },
+        {
+          "title": "Fields and tab order",
+          "text": "Every field you add is listed under **Fields and tab order**. The `Tab` key moves through them in this order. **Show the order on the pages** numbers them.",
+          "shot": { "name": "forms-tab-order", "alt": "The Fields and tab order section ringed, listing the fields in the order Tab moves through them.", "caption": "The tab order." }
+        },
+        {
+          "title": "For teachers",
+          "text": "The **For teachers** section has answer lines, multiple choice bubbles and ready-made worksheets.",
+          "shot": { "name": "forms-teachers", "alt": "The For teachers section ringed, saying Answer lines, bubbles and ready-made worksheets.", "caption": "Tools for worksheets." }
+        },
+        {
+          "title": "Look",
+          "text": "Choose a **Look** for the fields: **Light fill**, **Outline** or **Clear**. **Use this style on every field** applies it to all of them."
+        },
+        {
+          "title": "Save buttons",
+          "text": "**Done: make fillable** finishes the form. **Save fillable PDF** saves the new form. **Save a flat copy** saves a copy without fields.",
+          "shot": { "name": "forms-done-buttons", "alt": "The bottom of the Build a form panel with the Done: make fillable button ringed, and Save fillable PDF and Save a flat copy below it.", "caption": "The save buttons." }
+        }
+      ],
+      "tips": ["Fields only work in forms. For answering a form someone sent you, see [Fill in a PDF form](help:fill-a-pdf-form)."],
+      "related": ["fill-a-pdf-form", "pdf-mail-merge", "sign-a-pdf"]
+    },
+    {
+      "slug": "organise-pdf-pages",
+      "title": "Reorder, rotate, delete and add pages in a PDF",
+      "summary": "Use the Pages panel or the Organize grid to turn pages, move them, delete them, copy them, pull some out and add blank pages.",
+      "time": "3 min",
+      "keywords": ["reorder pdf pages", "rotate pdf page", "delete pdf page", "insert blank page", "extract pages", "duplicate page"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Open the Pages panel",
+          "text": "Open your PDF and click **Pages** on the rail. Every page is in the strip, with a number under it. The panel tells you which page you are on, for example **Page 1 of 4**.",
+          "shot": { "name": "pages-panel", "alt": "A four-page file open with the Pages panel ringed, showing page thumbnails and the Selected pages buttons Rotate left, Rotate right, Duplicate, Delete, Extract and Move up.", "caption": "The Pages panel." }
+        },
+        {
+          "title": "Select a page",
+          "text": "Click a page in the strip. Click **Select all** to pick every page, or hold `Ctrl` or `Shift` and click to pick several. Then use the buttons under **Selected pages**: **Rotate left**, **Rotate right**, **Duplicate**, **Delete**, **Extract**, **Move up** and **Move down**.",
+          "shot": { "name": "pages-select", "alt": "Page 2 of 4 selected, with the buttons Rotate left, Rotate right and Delete ringed in the Pages panel.", "caption": "Rotate left, Rotate right and Delete." }
+        },
+        {
+          "title": "Reorder in the Organize grid",
+          "text": "Press **Organize** to see every page as a grid. Drag a page to a new place to reorder. The page you rotated shows turned. On a touch screen, press and hold a page to drag. Press **Done** when finished.",
+          "shot": { "name": "pages-grid", "alt": "The Organize pages grid showing four pages, the second one turned sideways, with the top bar ringed showing Rotate, Duplicate, Delete, Add blank page and Done.", "caption": "The Organize grid." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Insert pages",
+          "text": "Under **Insert pages**, choose a **Blank page size**, such as Same as current, and switch on **Landscape** if you need it. Then press **Blank page** to add an empty page, or **From file** to add pages from another PDF.",
+          "shot": { "name": "pages-insert", "alt": "The Pages panel scrolled to Insert pages, ringed, with Blank page size, Landscape, and the Blank page and From file buttons, and the Page marks list below.", "caption": "Add blank pages or pages from another file." }
+        },
+        {
+          "title": "Page marks, arrange and double-sided scans",
+          "text": "Below that, **Page marks** has **Page numbers**, **Watermark** and **Header and footer**. **Reverse order** flips the whole file. **Scanned double-sided order** with **Interleave pages** fixes a pile where you scanned all the fronts and then all the backs."
+        },
+        {
+          "title": "Extract pages",
+          "text": "**Extract** pulls the selected pages out into a new file. To split a long file into several, see [Split a PDF](help:split-a-pdf)."
+        },
+        {
+          "title": "Delete by key",
+          "text": "Click a thumbnail or a page in the grid and press `Delete` or `Backspace` to remove the page."
+        }
+      ],
+      "tips": ["Every change can be undone with `Ctrl+Z`.", "To put several files together, see [Merge PDFs](help:merge-pdfs)."],
+      "related": ["merge-pdfs", "split-a-pdf", "organise-a-pdf", "add-page-numbers", "watermark-a-pdf"]
+    },
+    {
+      "slug": "find-in-a-pdf",
+      "title": "Find words in a PDF",
+      "summary": "Search the whole PDF for a word, see every match highlighted, and jump from one to the next.",
+      "time": "1 min",
+      "keywords": ["search pdf", "find in pdf", "find word in pdf", "ctrl f"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Open Find",
+          "text": "Press **Find** at the top, or press `Ctrl+F`.",
+          "shot": { "name": "find-button", "alt": "The top of the studio with the Find button ringed beside Undo, Redo and Settings.", "caption": "The Find button." }
+        },
+        {
+          "title": "Type what you want",
+          "text": "Type a word in the **Find in document** box and press `Enter`. Every match is highlighted on the page and the box shows a count, such as 1 of 2.",
+          "shot": { "name": "find-bar", "alt": "The find bar ringed at the top of the page with the word deposit typed and a count of 1 of 2, and the word highlighted in orange and yellow on the page.", "caption": "Matches highlighted, with a count." }
+        },
+        {
+          "title": "Move between matches",
+          "text": "Use the up and down arrows beside the count to go to the previous or next match. Press **Close** or `Esc` to close the bar."
+        }
+      ],
+      "tips": ["Find reads the words in the file. A scanned page has no words to find until it has been through text recognition. See [Make a scan searchable](help:searchable-scans)."],
+      "related": ["searchable-scans", "pdf-studio-tour", "edit-pdf-text"]
+    },
+    {
+      "slug": "save-options-for-a-pdf",
+      "title": "Save, share and export your PDF",
+      "summary": "Choose the file name, save the PDF, share it, save pages as pictures, send it to Word, Excel or PowerPoint, and split it into files.",
+      "time": "3 min",
+      "keywords": ["save pdf", "export pdf", "pdf to jpg", "pdf to png", "share pdf", "one pdf per page", "close document"],
+      "launch": { "href": "pdf-studio/", "label": "Open the PDF Studio" },
+      "steps": [
+        {
+          "title": "Open Save options",
+          "text": "Press the small arrow beside **Save PDF** at the top right. The **Save options** panel opens. The first time, a short card explains it. Press **Try it** to carry on.",
+          "shot": { "name": "save-panel", "alt": "The Save options panel ringed, with the file name box, Save PDF, Share PDF, Share as images and Save as buttons, and the Before you send checks.", "caption": "The Save options panel." }
+        },
+        {
+          "title": "Name it and save",
+          "text": "Change the **File name** if you like and press **Save PDF**. **Share PDF** and **Share as images** hand the file to the sharing options of your device. **Save as** lets you choose where to put it."
+        },
+        {
+          "title": "Check before you send",
+          "text": "**Before you send** lists quick checks: whether the file is signed, has a document title, and has page numbers. A button beside each, such as **Sign** or **Add**, fixes it."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Pages as pictures",
+          "text": "Under **Pages as images**, choose **PNG** or **JPG**, set the **Resolution** (for example 144 dpi), and press **Download images (.zip)**. You get one picture per page in a zip file.",
+          "shot": { "name": "save-images", "alt": "The Save options panel scrolled to Pages as images, ringed, with the PNG and JPG switch, the Resolution slider at 144 dpi and the Download images button.", "caption": "Save every page as a picture." }
+        },
+        {
+          "title": "Word, Excel and PowerPoint",
+          "text": "The **Word**, **Excel** and **PowerPoint** buttons rebuild the file as editable text, tables and pictures on your device. For more about this, see [Convert a PDF to Word](help:pdf-to-word)."
+        },
+        {
+          "title": "Split and extract",
+          "text": "**Extract selected pages** saves just the pages you selected. **One PDF per page (.zip)** makes a separate file for every page. For custom page ranges, use **Pages** then **Split or extract**.",
+          "shot": { "name": "save-more", "alt": "The lower part of the Save options panel, showing Extract selected pages, One PDF per page (.zip), Last save and Start over with a Close document button.", "caption": "Split, last save and close." }
+        },
+        {
+          "title": "Last save and Start over",
+          "text": "**Last save** shows what happened the last time you saved. **Close document** under **Start over** closes the file so you can open another."
+        }
+      ],
+      "related": ["pdf-studio-tour", "organise-pdf-pages", "pdf-to-word", "split-a-pdf", "pdf-to-images"]
+    },
+    {
+      "slug": "bates-numbering",
+      "title": "Number the pages of PDFs with Bates numbers",
+      "summary": "Stamp every page of one or many PDFs with a running number such as MAPLE000001, and keep an index of what number each file starts and ends on.",
+      "time": "4 min",
+      "keywords": ["bates numbering", "bates stamp", "page numbers", "legal numbering", "production", "document numbers"],
+      "launch": { "href": "pdf-studio/?panel=bates", "label": "Open Bates numbering" },
+      "steps": [
+        {
+          "title": "Open the Bates panel",
+          "text": "Open the Bates numbering panel from the link above, or from **Tools**, then **Legal tools**. It says **Runs on this device. Files never leave it.** The panel has numbered parts: **Files**, **Number**, **Place** and **Look**.",
+          "shot": { "name": "bates-panel", "alt": "The Bates numbering panel ringed, with the tabs Bates, Exhibits, Redaction log, PDF/A and Compare, and the numbered steps Files, Number, Place and Look.", "caption": "The Bates panel." }
+        },
+        {
+          "title": "Choose the files",
+          "text": "Under **Files**, the PDF you have open is listed with its page range, for example 2 pages with the numbers it will get. Press **Add PDFs** to add more, or **Use the open document** to include the open one.",
+          "shot": { "name": "bates-files", "alt": "The Files list in the Bates panel ringed, showing three PDFs, each with the page count and the range of numbers it will get.", "caption": "Each file shows its first and last number." }
+        },
+        {
+          "title": "Set the number format",
+          "text": "Under **Number**, set a **Prefix** such as MAPLE, the **First number**, the **Digits** and a **Suffix**. A line shows how the run will look, for example MAPLE000001 to MAPLE000005.",
+          "shot": { "name": "bates-format", "alt": "The Prefix box in the Bates panel ringed with MAPLE typed in it, above the First number, Digits and Suffix boxes.", "caption": "Prefix, first number, digits and suffix." }
+        },
+        {
+          "title": "Check the preview and number the pages",
+          "text": "The preview shows the first page with the number on it. When it looks right, press the button at the bottom, such as **Number 3 files**. The numbered PDFs are saved.",
+          "shot": { "name": "bates-preview", "alt": "The preview of the first page of a tenancy agreement in the Bates panel, ringed, with the number MAPLE000001 stamped at the bottom right.", "caption": "The preview with the number on it." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Across several files",
+          "text": "With several files, choose **Continuous** to keep counting from one file to the next, or **Restart per file** to start again at the first number in every file."
+        },
+        {
+          "title": "Place and look",
+          "text": "Under **Place**, choose where the number goes on the page, including a **Custom** spot, and the **Side margin** and **Top or bottom margin**. Under **Look**, choose the **Font**, **Bold**, the **Size** and the **Colour**. **White box behind the number** keeps it readable over text, photos and dark pages."
+        },
+        {
+          "title": "The button that runs it",
+          "text": "The last button in the panel numbers the files. Its label shows how many files it will number.",
+          "shot": { "name": "bates-run", "alt": "The bottom of the Bates panel with the button Number 3 files ringed under the preview.", "caption": "Number 3 files." }
+        }
+      ],
+      "tips": ["Bates numbers are often used for legal papers. For more legal tools, see [PDF tools for legal work](help:pdf-tools-for-legal-work)."],
+      "related": ["pdf-tools-for-legal-work", "add-page-numbers", "build-a-pdf-pack"]
+    },
+    {
+      "slug": "resume-builder",
+      "title": "Build a CV or resume",
+      "summary": "Choose from 39 designs, fill in eight short steps, check it against what job-tracking systems read, and download a PDF.",
+      "time": "10 min",
+      "keywords": ["resume builder", "cv maker", "create cv", "ats resume", "curriculum vitae", "latex resume"],
+      "launch": { "href": "pdf-studio/?panel=resume", "label": "Open the CV and resume builder" },
+      "steps": [
+        {
+          "title": "Open CV and résumé and start",
+          "text": "Open the builder from the link above, or from **Tools**, then **CV and résumé**. Press **Start step by step**, or **Edit on the page** to type straight onto the page. The designs are grouped as **With images**, **Creative** and **Standard**. You can also **Import** a JSON Resume file or a résumé you saved here.",
+          "shot": { "name": "resume-start", "alt": "The CV and résumé panel with the Start step by step button ringed, the Edit on the page button below it, and small previews of the With images designs.", "caption": "The start of the builder." }
+        },
+        {
+          "title": "Pick a design",
+          "text": "Step 1 is **Design**. A sample résumé is shown so you can see each design filled in. Use the filters **All 39**, **With images**, **Creative**, **Standard**, **With a photo** and **One column** to narrow the choice. Click a design to try it. You can change it at any time and your words stay.",
+          "shot": { "name": "resume-gallery", "alt": "Step 1 of 8, Design, with a sample résumé on the right and the design filters and previews on the left.", "caption": "Step 1: Design." }
+        },
+        {
+          "title": "See the choice on the page",
+          "text": "The page on the right changes as you click. Press **Next: About you** when you have chosen.",
+          "shot": { "name": "resume-design-picked", "alt": "The chosen design, Atelier, shown on the right as a two-column résumé with a dark side column.", "caption": "The page updates as you choose." }
+        },
+        {
+          "title": "Fill in the steps",
+          "text": "The steps are **Design**, **About you**, **Summary**, **Experience**, **Education**, **Skills**, **More sections** and **Check and download**. In **About you**, type your name and how to reach you. The page updates as you type, and typing your name removes the SAMPLE mark.",
+          "shot": { "name": "resume-about", "alt": "Step 2 of 8, About you, with the Full name box ringed and Asha Rao typed in it, and the name shown at the top of the résumé on the right.", "caption": "Step 2: About you." }
+        },
+        {
+          "title": "Check and download",
+          "text": "The last step, **Check and download**, shows an **ATS check** score and a list of things to fix. Then download your résumé as a PDF.",
+          "shot": { "name": "resume-check", "alt": "Step 8 of 8, Check and download, with a score ring reading 100 ATS check and Ready to send, and two ticked checks about the layout and the real text.", "caption": "Step 8: Check and download." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Edit on the page",
+          "text": "The **Edit** and **Preview** buttons at the top switch between the form and the page alone. In **On the page** mode you click a part of the résumé to edit it where it is."
+        },
+        {
+          "title": "Built for tracking systems",
+          "text": "Many employers use software, called an applicant tracking system, to read CVs before a person does. The designs use real text and standard headings so the software can read them. The check at the end looks for the things that trip those systems up. It cannot promise how any one system will score you. An **ATS copy** saves a one-column version for online forms."
+        },
+        {
+          "title": "Job match",
+          "text": "In the last step, paste a job advert into **Match a job advert** to see how many of its key words your résumé covers."
+        },
+        {
+          "title": "Downloads and drafts",
+          "text": "You can download a PDF, the ATS copy, or LaTeX source. A photo makes a zip. **Edit in the PDF Studio** opens the finished file here so you can sign or annotate it. Your drafts are kept on this device and nothing is uploaded."
+        }
+      ],
+      "tips": ["The builder shows a sample person so you can see each design. Replace the words with your own."],
+      "faq": [
+        { "q": "Is my CV uploaded?", "a": "No. It is made on your device and no account is needed." }
+      ],
+      "related": ["pdf-studio-tour", "sign-a-pdf", "cv-maker"]
+    }
+  ]
+}

@@ -1,0 +1,167 @@
+{
+  "text.layouts": {
+    "title": "Text layouts",
+    "short": "Ready-made typographic lockups you can edit word by word.",
+    "long": "Each layout is a set of real text layers (and a few thin rules or rings) designed together: sizes, spacing, letter spacing and case are already balanced. It is added in the middle of the page, scaled to the page and grouped, so it moves as one. Every word stays editable, and one undo removes it. Colours follow your page and, when you have one, your brand kit.",
+    "where": ["Start a poster, post or slide with a finished headline", "Give a plain heading a designed look", "Keep type consistent across a set of designs"],
+    "demo": "text-layout:hl-classic"
+  },
+  "text.layouts.search": {
+    "title": "Search layouts",
+    "short": "Find a layout by mood, use or font.",
+    "long": "Type a mood (luxury, minimal, bold), a use (menu, wedding, sale, quote, event) or a font name. Results come from every layout in the library, best matches first. Clear the box to go back to the groups.",
+    "where": ["You know the feeling you want but not the group", "You want every layout that uses one typeface"]
+  },
+  "text.layouts.moods": {
+    "title": "Moods",
+    "short": "One-tap searches for the most asked-for styles.",
+    "long": "Each chip runs a search for that mood. Tap it again to clear it.",
+    "where": ["Browse quickly on a phone", "Compare styles before you decide"]
+  },
+  "text.layouts.brand": {
+    "title": "Brand kit colours",
+    "short": "Use your brand kit's ink and accent in every layout.",
+    "long": "When on, a layout takes its text colour from the darkest (or, on a dark page, the lightest) brand colour that reads clearly on the page, and its accent from your most vivid brand colour. Contrast is checked, so small text stays readable. Turn it off to use the layout's own accent.",
+    "where": ["Company posts and slides", "Keeping a series on brand"]
+  },
+  "text.fonts": {
+    "title": "Fonts",
+    "short": "Browse every font, set in your own words.",
+    "long": "Opens the full font list with search, favourites and feel filters. Every font is stored on this device, so nothing is fetched and it works offline. Pick one to use it on the text you selected, or on the next text you add.",
+    "where": ["Choosing a typeface for a headline", "Matching a brand font"]
+  },
+  "text.layouts.swap": {
+    "title": "Apply to selected text",
+    "short": "With text selected, a layout restyles it and keeps your words.",
+    "long": "Select a text box (or a group of text) and tap a layout: this happens by itself, and the message offers Undo. Your words move into the layout's lines, largest first, and the layout takes the place of your old text in one undo step. Lines that would not fit are made a little smaller.",
+    "where": ["You wrote the words first and want them designed", "Trying several looks on the same headline"]
+  },
+  "text.layouts.headlines": {
+    "title": "Headlines + subheads",
+    "short": "A clear headline with a kicker and a supporting line.",
+    "long": "Classic hierarchy in sans and serif pairings: a small tracked kicker, a tight headline and a calm subhead. Left, centred and right-aligned versions.",
+    "where": ["Posters and announcements", "Slide titles", "Blog and social headers"]
+  },
+  "text.layouts.luxury": {
+    "title": "Luxury serif lockups",
+    "short": "Wordmarks in the style of fashion houses, hotels and fine goods.",
+    "long": "Didone and Garamond-style serifs with wide letter spacing, hairline rules and small caps details. Names are invented; replace them with your own.",
+    "where": ["Boutique and hotel branding", "Perfume, jewellery and wine labels", "Premium invitations"]
+  },
+  "text.layouts.editorial": {
+    "title": "Editorial / magazine",
+    "short": "Covers, feature openers, pull quotes and mastheads.",
+    "long": "Magazine-style type: big serif headlines with italic decks, bylines and section heads.",
+    "where": ["Newsletters and articles", "Journal covers", "Long-form social posts"]
+  },
+  "text.layouts.swiss": {
+    "title": "Minimal Swiss",
+    "short": "Grid-based, left-aligned type with generous space.",
+    "long": "Grotesque sans, tight headlines, small metadata and rules, inspired by the International Typographic Style.",
+    "where": ["Exhibitions and studios", "Reports and decks", "Architecture and design brands"]
+  },
+  "text.layouts.bold": {
+    "title": "Bold display / sale",
+    "short": "Loud condensed and heavy type for offers and launches.",
+    "long": "Impact faces, outlines and blocks of colour for messages that must be read from across the street.",
+    "where": ["Sales and promotions", "Product drops", "Event posters"]
+  },
+  "text.layouts.price": {
+    "title": "Price tags & offers",
+    "short": "Prices, savings, codes and plans.",
+    "long": "Big numerals with units, was/now pairs, coupon codes and three-plan tables.",
+    "where": ["Shop windows and product posts", "Pricing slides", "Menus of services"]
+  },
+  "text.layouts.badges": {
+    "title": "Badges & seals",
+    "short": "Typographic rings, discs and stamps.",
+    "long": "Curved text on rings, filled discs and framed labels made only from type and simple shapes. Curved text stays editable.",
+    "where": ["Quality marks and guarantees", "Packaging and labels", "Stickers for posts"]
+  },
+  "text.layouts.quotes": {
+    "title": "Quotes & testimonials",
+    "short": "Quotes with names, sources and quiet details.",
+    "long": "Serif and sans quotes with attribution lines, oversized quote marks and review layouts.",
+    "where": ["Customer reviews", "Press quotes", "Inspirational posts"]
+  },
+  "text.layouts.stats": {
+    "title": "Stats & numbers",
+    "short": "Big numbers with a line of context.",
+    "long": "Single statistics, rows of three, a KPI card, a progress ring and a year in numbers.",
+    "where": ["Reports and investor slides", "Impact posts", "Case studies"]
+  },
+  "text.layouts.event": {
+    "title": "Event & date lockups",
+    "short": "Dates, venues and programmes set clearly.",
+    "long": "Conference titles, galas, workshops, concerts, webinars and run-of-show lists.",
+    "where": ["Invitations and tickets", "Event posters and social", "Programmes"]
+  },
+  "text.layouts.wedding": {
+    "title": "Wedding & invitation",
+    "short": "Names, dates and kind words for celebrations.",
+    "long": "Script names with serif details, formal invitations, save the dates, welcome signs and thank-you cards.",
+    "where": ["Invitations and save the dates", "Welcome signs", "Thank-you cards"]
+  },
+  "text.layouts.monogram": {
+    "title": "Monograms & initials",
+    "short": "Initials, crests and simple marks.",
+    "long": "Serif and script initials in rings, discs, diamonds and frames. Swap in your own letters.",
+    "where": ["Personal stationery", "Wedding monograms", "Simple logos"]
+  },
+  "text.layouts.video": {
+    "title": "Titles for video & thumbnails",
+    "short": "Thumbnails, episode titles and lower thirds.",
+    "long": "High-impact thumbnail type, podcast and episode titles, cinematic credits and name captions.",
+    "where": ["Video thumbnails", "Podcast covers", "Title cards and lower thirds"]
+  },
+  "text.layouts.social": {
+    "title": "Social captions",
+    "short": "Announcements, tips, carousels and milestones.",
+    "long": "Ready-to-post captions with handles, counters and small labels.",
+    "where": ["Feed posts and stories", "Carousel covers", "Hiring and launch news"]
+  },
+  "text.layouts.cta": {
+    "title": "Calls to action",
+    "short": "Buttons, links and the next step.",
+    "long": "Headlines with pill buttons, underlined links, phone numbers and addresses.",
+    "where": ["Ads and landing images", "End slides", "Flyers"]
+  },
+  "text.layouts.lists": {
+    "title": "Lists & steps",
+    "short": "Numbered steps, agendas and checklists.",
+    "long": "Lists with aligned numbers, bullets, times and years, in one or two columns.",
+    "where": ["How-it-works slides", "Agendas", "Recipes and checklists"]
+  },
+  "text.layouts.menus": {
+    "title": "Menus & price lists",
+    "short": "Dishes and services with prices lined up.",
+    "long": "Names on the left, prices on the right, with descriptions in italics. Café boards, tasting menus, wine lists and salon price lists.",
+    "where": ["Restaurants and cafés", "Salons and spas", "Bars and bakeries"]
+  },
+  "text.layouts.signoffs": {
+    "title": "Signatures & sign-offs",
+    "short": "Closings, signatures and credits.",
+    "long": "Script signatures with names and titles, letter closings and studio credits.",
+    "where": ["Letters and cards", "Certificates", "Newsletters"]
+  },
+  "text.layouts.seasonal": {
+    "title": "Holiday & seasonal",
+    "short": "Festive greetings for the year's moments.",
+    "long": "Christmas, New Year, Diwali, Eid, Lunar New Year, Holi and seasonal sales, with matching accents.",
+    "where": ["Greeting cards", "Seasonal posts and sales", "Store windows"]
+  },
+  "text.layouts.multilingual": {
+    "title": "Multilingual",
+    "short": "Layouts in Devanagari, Arabic, Hebrew, Thai, Bengali, Tamil, Greek and Cyrillic.",
+    "long": "Each uses a typeface drawn for that script, without letter spacing (which would break joined letters), often with an English line. Chinese, Japanese and Korean layouts appear when those fonts are on this copy.",
+    "where": ["Bilingual signs and notices", "Festival greetings", "Local-language posts"]
+  },
+  "text.layouts.poster": {
+    "title": "Poster & ad styles",
+    "short": "Famous poster and ad looks: soda stacks, bubble rings, 70s groovy, neon, Bauhaus, varsity, vaporwave and more.",
+    "long": "Each is built from editable text: gradient fills, outlines, shadows, highlight bars, curves and poster type (stacked, ring, warp, worn, repeated and echoed words). Change the words and the look follows.",
+    "where": ["Product ads and launches", "Gig and festival posters", "Sale signs and stickers"]
+  },
+  "effects.postertype": {"title":"Poster type","short":"Bend, stack, lean, wear, repeat or echo a headline, and keep it editable.","long":"Bend the words like a flag, a wave or an arch; fit every line to the width for a stacked headline; run the words round a circle for a badge; lean them; give them a worn, printed texture; repeat them across the box as a marquee band; or add stepped echo copies. The text stays text: change the words, font or colour and the effect follows.","where":["Sneaker and sportswear posters","Sale bands and drops","Badges and stamps"]},
+  "effects.textbehind": {"title":"Put text behind subject","short":"The headline goes behind the person or product in the photo, in one tap.","long":"JustEdit copies the photo under the text, cuts the subject out of the copy on this device and places it above the text. Your photo is not changed: move the text freely, or delete the layer named Subject to undo the look.","where":["Big type behind a model","Product hero posters"]}
+}

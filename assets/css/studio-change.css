@@ -1,0 +1,11 @@
+/* The change panels that draw on first paint (WP4): Draw's tool tiles. Everything else of WP4 loads with its module
+   (studio-photo.css, studio-background.css, studio-panels-more.css ...). Tokens only; the panel kit does the rest. */
+
+/* Draw: four tools as segmented tiles, the icon over a short label, so "Highlighter" is never cut. */
+.pk-seg.sx-draw-modes > button { flex-direction: column; justify-content: center; gap: 4px; min-height: 56px; padding: 6px 2px; font-size: 12px; }
+.pk-seg.sx-draw-modes > button > svg { width: 20px; height: 20px; flex: none; }
+.pk-seg.sx-draw-modes > button > span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+@media (pointer: coarse) { .pk-seg.sx-draw-modes > button { min-height: 64px; } }
+
+/* A drilled page's Back chevron (Background types) sits clear of the title, like the shell's own Back. */
+#sx-panel-head > .pk-back { flex: none; margin-right: 8px; }

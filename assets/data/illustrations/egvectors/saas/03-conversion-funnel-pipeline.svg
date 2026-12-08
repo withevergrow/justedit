@@ -1,0 +1,148 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <pattern id="s03-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.26"/>
+    </pattern>
+    <radialGradient id="s03-glow-1" cx="0.2" cy="0.4" r="0.55">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s03-glow-2" cx="0.82" cy="0.55" r="0.5">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.14"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s03-ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.88"/>
+      <stop offset="55%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.82"/>
+      <stop offset="100%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="s03-ribbon-soft" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.18"/>
+      <stop offset="55%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.18"/>
+      <stop offset="100%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.18"/>
+    </linearGradient>
+    <filter id="s03-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s03-grid)"/>
+  <rect width="800" height="600" fill="url(#s03-glow-1)"/>
+  <rect width="800" height="600" fill="url(#s03-glow-2)"/>
+
+  <!-- Main Funnel Container -->
+  <rect x="82" y="76" width="644" height="444" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.07" filter="url(#s03-blur)"/>
+  <rect x="76" y="68" width="644" height="444" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Card Header -->
+  <rect x="104" y="92" width="32" height="32" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+  <path d="M112 101H128L122 109V115L118 113V109L112 101Z" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8" stroke-linejoin="round"/>
+  <rect x="148" y="96" width="112" height="10" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="148" y="112" width="76" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+  <rect x="556" y="94" width="64" height="26" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="572" y="104" width="32" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+  <rect x="628" y="94" width="64" height="26" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="644" y="104" width="32" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+  <line x1="76" y1="142" x2="720" y2="142" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- 4 Stage Column Backdrops -->
+  <rect x="102" y="162" width="136" height="278" rx="12" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.7"/>
+  <rect x="254" y="162" width="136" height="278" rx="12" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.7"/>
+  <rect x="406" y="162" width="136" height="278" rx="12" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.7"/>
+  <rect x="558" y="162" width="136" height="278" rx="12" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.7"/>
+
+  <!-- Stage Headers -->
+  <rect x="118" y="180" width="38" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="118" y="194" width="56" height="12" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="180" y="180" width="44" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+  <rect x="270" y="180" width="38" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="270" y="194" width="48" height="12" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="332" y="180" width="44" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+  <rect x="422" y="180" width="38" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="422" y="194" width="42" height="12" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="484" y="180" width="44" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+  <rect x="574" y="180" width="38" height="6" rx="3" class="c-success" fill="#10B981" fill-opacity="0.75"/>
+  <rect x="574" y="194" width="46" height="12" rx="4" class="c-success" fill="#10B981"/>
+  <rect x="636" y="180" width="44" height="6" rx="3" class="c-success" fill="#10B981" fill-opacity="0.4"/>
+
+  <!-- Soft Drop-off Halo Ribbon -->
+  <path d="M114 232 C196 232, 224 252, 266 258 C348 268, 376 286, 418 292 C500 302, 528 314, 682 316 L682 400 C528 402, 500 412, 418 416 C376 418, 348 424, 266 426 C224 428, 196 428, 114 428 Z" fill="url(#s03-ribbon-soft)"/>
+
+  <!-- Primary Smooth Stepped Funnel Ribbon -->
+  <path d="M114 238 C192 238, 218 268, 266 268 L378 268 C422 268, 434 298, 474 298 L530 298 C568 298, 578 320, 616 320 L682 320 L682 384 L616 384 C578 384, 568 400, 530 400 L474 400 C434 400, 422 414, 378 414 L266 414 C218 414, 192 426, 114 426 Z" fill="url(#s03-ribbon)"/>
+
+  <!-- Stage Divider Pins -->
+  <rect x="234" y="454" width="44" height="22" rx="11" class="c-danger-soft" fill="#FEF2F2"/>
+  <rect x="245" y="462" width="22" height="6" rx="3" class="c-danger" fill="#EF4444"/>
+
+  <rect x="386" y="454" width="44" height="22" rx="11" class="c-warning-soft" fill="#FFFBEB"/>
+  <rect x="397" y="462" width="22" height="6" rx="3" class="c-warning" fill="#F59E0B"/>
+
+  <rect x="538" y="454" width="44" height="22" rx="11" class="c-accent-soft" fill="#ECFEFF"/>
+  <rect x="549" y="462" width="22" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Floating Velocity Pill (Top Left) -->
+  <rect x="44" y="136" width="128" height="62" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.09" filter="url(#s03-blur)"/>
+  <rect x="40" y="130" width="128" height="62" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="62" cy="161" r="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <path d="M62 156V161L66 163" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="82" y="150" width="32" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+  <rect x="82" y="162" width="54" height="10" rx="4" class="c-ink" fill="#0F172A"/>
+
+  <!-- Floating Conversion Lift Callout (Bottom Right) -->
+  <rect x="514" y="392" width="242" height="148" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1" filter="url(#s03-blur)"/>
+  <rect x="510" y="384" width="242" height="148" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="530" y="404" width="48" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+  <path d="M546 415L551 420L562 410" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="586" y="408" width="84" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+  <rect x="586" y="420" width="54" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+  <circle cx="564" cy="478" r="26" class="c-border" stroke="#E2E8F0" stroke-width="6"/>
+  <circle cx="564" cy="478" r="26" class="c-success-stroke" stroke="#10B981" stroke-width="6" stroke-dasharray="110 164" stroke-linecap="round" transform="rotate(-90 564 478)"/>
+  <rect x="550" y="474" width="28" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+
+  <!-- Sparkline inside callout -->
+  <path d="M612 494 C630 492, 642 478, 660 476 C678 474, 692 456, 728 450" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+  <circle cx="728" cy="450" r="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="612" y="506" width="116" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="612" y="506" width="76" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+</svg>

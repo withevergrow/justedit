@@ -1,0 +1,54 @@
+'use strict';
+const L = require('./_lib.js');
+module.exports = {
+  kind: 'shots',
+  async run(p, base, t) {
+    await L.blank(p, t);
+    const photos = L.rail(p, 'Photos');
+    await t.shot('stock-open', { ring: photos });
+    await t.tap(photos);
+    await t.pause(2500);
+    await p.mouse.move(1100, 760);
+    await t.shot('stock-photos-panel', { ring: '#sx-panel-body input[type=search]' });
+    await t.tap(p.getByRole('button', { name: /^All \d+$/ }));
+    await p.getByPlaceholder('Search free photos').waitFor({ timeout: 15000 });
+    await t.pause(2500);
+    await p.mouse.move(1100, 760);
+    await t.shot('stock-panel', { ring: [p.getByRole('button', { name: 'JustEdit', exact: true }), p.getByRole('button', { name: /Openverse/ })] });
+    await t.type(p.getByPlaceholder('Search free photos'), 'coffee');
+    await p.keyboard.press('Enter');
+    await t.pause(2500);
+    await p.mouse.move(1100, 760);
+    await t.shot('stock-search', { ring: p.getByPlaceholder('Search free photos') });
+    await p.getByText('Filters', { exact: true }).first().click();
+    await t.pause(1000);
+    await p.mouse.move(1100, 760);
+    await t.shot('stock-filters');
+    await p.getByText('Filters', { exact: true }).first().click();
+    await t.pause(600);
+    const pt = await p.evaluate(() => { const im = [...document.querySelectorAll('#sx-panel-body img')].filter((i) => { const r = i.getBoundingClientRect(); return r.top > 300 && r.bottom < 780 && r.width > 40; })[2]; const r = im.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+    await t.to(pt, 14);
+    await t.pause(700);
+    await t.shot('stock-quick-add', { ring: p.locator('.lsg-quick').nth(2) });
+    await p.mouse.click(pt.x, pt.y);
+    await p.getByRole('button', { name: 'Add to page' }).last().waitFor({ timeout: 20000 });
+    await t.pause(1500);
+    await t.shot('stock-viewer', { ring: p.getByRole('button', { name: 'Add to page' }).last() });
+    await t.shot('stock-viewer-size', { ring: [p.getByText('Standard', { exact: true }).locator('..'), p.getByText('Full size', { exact: true }).locator('..')] });
+    await t.tap(p.getByRole('button', { name: 'Add to page' }).last());
+    await p.waitForFunction(() => window.LEStudio.scene.layers().length > 0, null, { timeout: 25000 });
+    await t.pause(2500);
+    await p.mouse.move(1100, 760);
+    await t.shot('stock-added');
+    await p.getByRole('button', { name: 'Set up' }).first().scrollIntoViewIfNeeded().catch(() => {});
+    await p.evaluate(() => { const b = document.getElementById('sx-panel-body'); let n = b; while (n && n.scrollHeight <= n.clientHeight + 2) n = n.parentElement; if (n) n.scrollTop = 0; });
+    await t.pause(600);
+    await t.shot('stock-setup-link', { ring: p.getByRole('button', { name: 'Set up' }).first() });
+    await t.tap(p.getByRole('button', { name: 'Set up' }).first());
+    await t.pause(1800);
+    await t.shot('stock-setup');
+    await t.tap(p.getByRole('button', { name: /Continue/ }));
+    await t.pause(1500);
+    await t.shot('stock-libraries');
+  }
+};

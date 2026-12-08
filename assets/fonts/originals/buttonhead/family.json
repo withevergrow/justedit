@@ -1,0 +1,92 @@
+{
+ "family": "Buttonhead",
+ "slug": "buttonhead",
+ "source": "justedit",
+ "version": "1.000",
+ "set": "display-2",
+ "intent": "poster",
+ "collection": "JustEdit originals",
+ "genre": "Chunky black with dot counters",
+ "ref": [
+  10
+ ],
+ "feel": [
+  "bold",
+  "playful",
+  "friendly"
+ ],
+ "tags": [
+  "black",
+  "chunky",
+  "dot counters",
+  "poster",
+  "cartoon",
+  "retro"
+ ],
+ "categories": [
+  "display",
+  "sans",
+  "black"
+ ],
+ "description": "Wide and ultra-black, with counters shrunk to little ovals.",
+ "sample": "BIG BOLD BAKERY",
+ "uses": [
+  "Bold posters",
+  "Packaging",
+  "Logos and badges"
+ ],
+ "concept": "A wide black grotesk whose counters are closed up and punched again as small horizontal ovals at their centre, like buttonholes; open letters keep a narrow aperture. Bold and an even blacker Black.",
+ "category": "display",
+ "weights": [
+  700,
+  900
+ ],
+ "italic": false,
+ "styles": [
+  {
+   "key": "700",
+   "style": "Bold",
+   "weight": 700,
+   "italic": false
+  },
+  {
+   "key": "900",
+   "style": "Black",
+   "weight": 900,
+   "italic": false
+  }
+ ],
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "700": {
+   "woff2": "assets/fonts/originals/buttonhead/buttonhead-700.woff2",
+   "woff": "assets/fonts/originals/buttonhead/buttonhead-700.woff"
+  },
+  "900": {
+   "woff2": "assets/fonts/originals/buttonhead/buttonhead-900.woff2",
+   "woff": "assets/fonts/originals/buttonhead/buttonhead-900.woff"
+  }
+ },
+ "bytes": {
+  "700": {
+   "woff2": 14184,
+   "woff": 18712
+  },
+  "900": {
+   "woff2": 14456,
+   "woff": 18848
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 560
+ },
+ "build": {
+  "engine": "geo",
+  "tool": "tools/typefoundry/build_set2.py"
+ }
+}

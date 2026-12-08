@@ -1,0 +1,117 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s108-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s108-glow" cx="0.45" cy="0.35" r="0.55">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.15"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="s108-area" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.25"/>
+    <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s108-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s108-glow)"/>
+
+<!-- Ultrawide Curved Monitor Stand -->
+<rect x="336" y="408" width="54" height="66" class="c-surface-alt" fill="#F1F5F9"/>
+<path d="M276 474 C312 464 414 464 450 474 H276 Z" class="c-ink" fill="#0F172A" fill-opacity="0.85"/>
+
+<!-- Ultrawide Monitor Frame -->
+<rect x="52" y="96" width="628" height="320" rx="22" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="44" y="88" width="628" height="320" rx="20" class="c-ink" fill="#0F172A"/>
+<rect x="56" y="100" width="604" height="296" rx="12" class="c-surface" fill="#FFFFFF"/>
+
+<!-- 3-Pane Split App Layout inside Ultrawide -->
+<!-- Pane 1: Left Navigation Rail -->
+<rect x="56" y="100" width="114" height="296" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="74" y="118" width="28" height="28" rx="8" class="c-primary" fill="#4F46E5"/>
+<rect x="74" y="164" width="76" height="24" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="84" y="173" width="52" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="74" y="200" width="64" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="74" y="222" width="72" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="74" y="244" width="56" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="74" y="266" width="68" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+<!-- Pane 2: Center Analytics Canvas -->
+<rect x="184" y="116" width="310" height="44" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="200" y="134" width="114" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="416" y="128" width="64" height="20" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+
+<rect x="184" y="172" width="310" height="208" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="184" y="172" width="310" height="208" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<path d="M202 346 C236 338 264 284 300 292 C336 300 364 234 402 242 C438 250 458 212 478 206 L478 360 L202 360 Z" fill="url(#s108-area)"/>
+<path d="M202 346 C236 338 264 284 300 292 C336 300 364 234 402 242 C438 250 458 212 478 206" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="3" stroke-linecap="round"/>
+<circle cx="402" cy="242" r="5" class="c-accent" fill="#06B6D4"/>
+<circle cx="478" cy="206" r="5.5" class="c-primary" fill="#4F46E5"/>
+
+<!-- Pane 3: Right Inspector Column -->
+<rect x="506" y="116" width="140" height="126" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="520" y="132" width="74" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+<rect x="520" y="150" width="112" height="20" rx="6" class="c-surface" fill="#FFFFFF"/>
+<rect x="520" y="178" width="112" height="20" rx="6" class="c-surface" fill="#FFFFFF"/>
+<rect x="520" y="206" width="84" height="20" rx="6" class="c-surface" fill="#FFFFFF"/>
+
+<rect x="506" y="254" width="140" height="126" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="520" y="272" width="82" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="520" y="294" width="112" height="10" rx="5" class="c-surface" fill="#FFFFFF"/>
+<rect x="520" y="294" width="82" height="10" rx="5" class="c-success" fill="#10B981"/>
+
+<!-- Floating Vertical Mobile Companion Mockup (Bottom-Right) -->
+<rect x="566" y="206" width="194" height="344" rx="30" class="c-shadow" fill="#0F172A" fill-opacity="0.14"/>
+<rect x="558" y="198" width="194" height="344" rx="28" class="c-ink" fill="#0F172A"/>
+<rect x="568" y="208" width="174" height="324" rx="20" class="c-surface" fill="#FFFFFF"/>
+<rect x="630" y="216" width="50" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+
+<!-- Mobile Screen Content -->
+<rect x="584" y="240" width="142" height="72" rx="12" class="c-primary" fill="#4F46E5"/>
+<rect x="598" y="254" width="76" height="7" rx="3.5" class="c-surface" fill="#FFFFFF"/>
+<rect x="598" y="270" width="112" height="26" rx="6" class="c-surface" fill="#FFFFFF" fill-opacity="0.22"/>
+
+<rect x="584" y="324" width="142" height="84" rx="12" class="c-accent-soft" fill="#ECFEFF"/>
+<path d="M598 390 C618 386 632 356 652 360 C672 364 686 340 712 338" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.6" stroke-linecap="round"/>
+<circle cx="712" cy="338" r="4.5" class="c-accent" fill="#06B6D4"/>
+
+<rect x="584" y="420" width="142" height="46" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="604" cy="443" r="8" class="c-success" fill="#10B981"/>
+<rect x="620" y="440" width="90" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+<rect x="584" y="478" width="142" height="34" rx="17" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="614" y="492" width="82" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+</svg>

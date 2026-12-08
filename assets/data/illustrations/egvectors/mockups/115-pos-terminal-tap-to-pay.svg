@@ -1,0 +1,104 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s115-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.48"/>
+    </pattern>
+    <radialGradient id="s115-glow" cx="52%" cy="42%" r="54%">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.2"/>
+      <stop offset="60%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.1"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s115-card-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5"/>
+      <stop offset="100%" class="c-stop-accent" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s115-grid)"/>
+  <rect width="800" height="600" fill="url(#s115-glow)"/>
+
+  <!-- Sleek POS Payment Terminal Chassis -->
+  <rect x="178" y="114" width="248" height="410" rx="30" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+  <rect x="168" y="102" width="248" height="410" rx="28" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+
+  <!-- Top NFC Reader Reader Arc Dome -->
+  <rect x="218" y="118" width="148" height="22" rx="11" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="292" cy="129" r="5" class="c-accent" fill="#06B6D4"/>
+
+  <!-- POS Terminal Screen -->
+  <rect x="192" y="156" width="200" height="162" rx="16" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.4"/>
+  <circle cx="292" cy="216" r="32" class="c-success-soft c-success-stroke" fill="#ECFDF5" stroke="#10B981" stroke-width="2.5"/>
+  <polyline points="278,216 288,226 308,206" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="236" y="266" width="112" height="12" rx="6" class="c-ink" fill="#0F172A" fill-opacity="0.82"/>
+  <rect x="256" y="288" width="72" height="8" rx="4" class="c-success" fill="#10B981"/>
+
+  <!-- Geometric Keypad Grid (3x4 Key Tiles, Zero Digits) -->
+  <rect x="198" y="338" width="54" height="32" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="265" y="338" width="54" height="32" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="332" y="338" width="54" height="32" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+
+  <rect x="198" y="378" width="54" height="32" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="265" y="378" width="54" height="32" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="332" y="378" width="54" height="32" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+
+  <rect x="198" y="418" width="54" height="32" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="265" y="418" width="54" height="32" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="332" y="418" width="54" height="32" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+
+  <!-- Bottom Action Keys -->
+  <rect x="198" y="458" width="54" height="32" rx="8" class="c-danger-soft" fill="#FEF2F2"/>
+  <rect x="265" y="458" width="54" height="32" rx="8" class="c-warning-soft" fill="#FFFBEB"/>
+  <rect x="332" y="458" width="54" height="32" rx="8" class="c-success" fill="#10B981"/>
+
+  <!-- Concentric NFC Tap Signal Waves Between Terminal & Card -->
+  <circle cx="436" cy="186" r="36" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <circle cx="436" cy="186" r="64" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-opacity="0.65" stroke-dasharray="6 5"/>
+  <circle cx="436" cy="186" r="92" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.6" stroke-opacity="0.35"/>
+
+  <!-- Tilted Contactless Card Tapping Terminal -->
+  <g transform="rotate(-14 554 252)">
+    <rect x="424" y="168" width="268" height="168" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.14"/>
+    <rect x="414" y="158" width="268" height="168" rx="16" fill="url(#s115-card-grad)"/>
+    <rect x="440" y="206" width="42" height="30" rx="6" class="c-warning-soft" fill="#FFFBEB"/>
+    <path d="M498 214 C503 218 503 224 498 228" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+    <path d="M506 208 C514 215 514 227 506 234" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="2.2" stroke-linecap="round"/>
+    <rect x="440" y="260" width="52" height="8" rx="4" class="c-surface" fill="#FFFFFF" fill-opacity="0.85"/>
+    <rect x="502" y="260" width="52" height="8" rx="4" class="c-surface" fill="#FFFFFF" fill-opacity="0.85"/>
+    <rect x="564" y="260" width="52" height="8" rx="4" class="c-surface" fill="#FFFFFF" fill-opacity="0.85"/>
+    <circle cx="634" cy="292" r="12" class="c-danger" fill="#EF4444" fill-opacity="0.9"/>
+    <circle cx="648" cy="292" r="12" class="c-warning" fill="#F59E0B" fill-opacity="0.9"/>
+  </g>
+</svg>

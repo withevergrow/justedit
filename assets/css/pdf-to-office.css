@@ -1,0 +1,165 @@
+/* JustEdit: PDF Studio "Word, Excel & PowerPoint" panel (le-pdf-to-office.js Part 2) and its preview.
+   Tokens from app.css (docs/DESIGN.md); both themes come from the tokens. Every control is at least 44px tall. */
+
+/* ---------- options ---------- */
+.pto-tabs { margin-top: 12px; }
+.ps-pane .pto-tabs button, .pto-work .pto-seg button { min-height: 44px; }
+.pto-work { min-width: 0; }
+.pto-work > .ps-note:first-child { padding-top: 12px; }
+.pto-work .pto-seg { flex-wrap: wrap; }
+.pto-work .pto-seg button { flex: 1 1 auto; min-width: 0; padding: 6px 12px; white-space: normal; line-height: 1.2; text-align: center; }
+.pto-work .pto-seg button[disabled] { opacity: 0.45; cursor: not-allowed; }
+.pto-work .pto-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.pto-opt { display: grid; gap: 6px; min-width: 0; }
+.pto-opt + .pto-opt, .pto-opt + .ps-toggle, .ps-toggle + .pto-opt { margin-top: 14px; }
+.pto-opt-label { font-size: 13px; font-weight: 650; color: var(--ink); }
+.pto-why { margin: 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.pto-rec {
+  display: inline-block; vertical-align: 1px; padding: 1px 7px; border-radius: var(--r-pill, 999px);
+  background: var(--accent-soft, var(--surface-2)); color: var(--ink); font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap;
+}
+.pto-rec-alt { color: var(--faint); }
+.pto-select { width: 100%; min-height: 44px; }
+.pto-work .ps-toggle { min-height: 44px; }
+.pto-group .ps-toggle + .ps-toggle { margin-top: 8px; }
+
+/* mode cards with a small picture of what the file will look like */
+.pto-cards { display: grid; gap: 8px; }
+.pto-card {
+  display: grid; grid-template-columns: 44px minmax(0, 1fr); align-items: center; gap: 12px; width: 100%; min-height: 64px; padding: 10px 12px;
+  border: 1px solid var(--border); border-radius: var(--r-md, 14px); background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+  transition: border-color var(--dur-1, 120ms) ease, background-color var(--dur-1, 120ms) ease;
+}
+.pto-card:hover { border-color: var(--border-hover); }
+.pto-card[aria-checked="true"] { border-color: var(--selected-edge, var(--ink)); background: var(--selected-bg, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--selected-edge, var(--ink)); }
+.pto-card:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.pto-card-pic { display: grid; place-items: center; width: 44px; height: 48px; color: var(--muted); }
+.pto-card[aria-checked="true"] .pto-card-pic { color: var(--ink); }
+.pto-card-pic svg { width: 40px; height: 46px; }
+.pto-card-t { display: grid; gap: 3px; min-width: 0; }
+.pto-card-t strong { font-size: 14px; font-weight: 700; letter-spacing: -0.01em; }
+.pto-card-t small { font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+
+/* ---------- pages: range field and thumbnail picker ---------- */
+.pto-choose { display: grid; gap: 10px; }
+.pto-choose[hidden], .pto-big[hidden], .pto-tables[hidden] { display: none !important; }
+.pto-range { width: 100%; min-height: 44px; }
+.pto-picker-bar, .pto-tables-bar, .pto-result-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.pto-picker-bar .btn, .pto-tables-bar .btn, .pto-result-acts .btn, .pto-files .btn { min-height: 44px; }
+.pto-count { margin-left: auto; font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.pto-picker {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr)); gap: 8px; max-height: 340px; overflow: auto; overscroll-behavior: contain;
+  padding: 4px; border-radius: var(--r-md, 14px); background: var(--surface-2);
+}
+.pto-thumb {
+  position: relative; display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 4px; min-height: 96px; padding: 6px 6px 4px;
+  border: 1px solid var(--border); border-radius: var(--r-sm, 10px); background: var(--surface); color: var(--muted); font: 600 12px/1 var(--font); cursor: pointer;
+}
+.pto-thumb-img { display: grid; place-items: center; min-height: 72px; }
+.pto-thumb-img canvas { max-width: 100%; max-height: 92px; box-shadow: 0 0 0 1px var(--hair, var(--line)); background: #fff; }
+.pto-thumb-n { text-align: center; font-variant-numeric: tabular-nums; }
+.pto-thumb::after {
+  content: ""; position: absolute; top: 6px; right: 6px; width: 18px; height: 18px; border-radius: 50%;
+  border: 1.5px solid var(--border-strong, var(--border)); background: var(--surface);
+}
+.pto-thumb[aria-checked="true"] { border-color: var(--selected-edge, var(--ink)); background: var(--selected-bg, var(--surface)); color: var(--ink); box-shadow: inset 0 0 0 1px var(--selected-edge, var(--ink)); }
+.pto-thumb[aria-checked="true"]::after {
+  border-color: var(--primary, var(--ink)); background: var(--primary, var(--ink))
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 12px no-repeat;
+}
+.pto-thumb:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---------- scanned pages, several PDFs ---------- */
+.pto-reader { display: grid; gap: 12px; }
+.pto-drop { display: grid; gap: 10px; justify-items: start; padding: 12px; border: 1px dashed var(--border-hover); border-radius: var(--r-md, 14px); }
+.pto-drop.is-over { border-style: solid; border-color: var(--selected-edge, var(--ink)); background: var(--selected-bg, var(--surface-2)); }
+.pto-file-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.pto-file { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 4px 4px 12px; border: 1px solid var(--line); border-radius: var(--r-sm, 10px); background: var(--surface); }
+.pto-file.is-open { padding: 6px 12px; }
+.pto-file-name { display: grid; gap: 2px; flex: 1; min-width: 0; }
+.pto-file-name strong { font-size: 13px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pto-file-name small { font-size: 11.5px; color: var(--faint); }
+.pto-file-x { flex: none; width: 44px; height: 44px; }
+
+/* ---------- actions ---------- */
+.pto-acts { display: grid; gap: 8px; padding: 16px 0 6px; }
+.pto-acts .btn { min-height: 48px; }
+.pto-acts .btn[disabled] { opacity: 0.55; cursor: not-allowed; }
+
+/* ---------- Excel: the tables found ---------- */
+.pto-tables { display: grid; gap: 12px; padding: 8px 0 12px; border-top: 1px solid var(--line); }
+.pto-tbl { display: grid; gap: 8px; min-width: 0; padding: 10px; border: 1px solid var(--border); border-radius: var(--r-md, 14px); background: var(--surface); }
+.pto-tbl-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.pto-tbl-pick { display: flex; align-items: center; gap: 10px; min-height: 44px; flex: 1 1 160px; font-size: 13px; cursor: pointer; }
+.pto-tbl-pick input { width: 20px; height: 20px; flex: none; accent-color: var(--primary, var(--ink)); }
+.pto-tbl-header { flex: 1 1 170px; min-height: 44px; }
+.pto-tbl-wrap { max-width: 100%; max-height: 360px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-sm, 10px); }
+.pto-tbl-wrap:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.pto-grid { border-collapse: collapse; font-size: 12.5px; color: var(--ink); }
+.pto-grid th, .pto-grid td { min-width: 64px; max-width: 220px; padding: 6px 8px; border: 1px solid var(--line); text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.pto-grid th { background: var(--surface-2); font-weight: 700; }
+.pto-grid [contenteditable="true"]:focus { outline: 2px solid var(--focus-ring); outline-offset: -2px; background: var(--surface); }
+.pto-tbl-more { justify-self: start; min-height: 44px; }
+
+/* ---------- result and the page-by-page report ---------- */
+.pto-result { display: grid; gap: 8px; padding: 6px 0 14px; }
+.pto-result:empty { display: none; }
+.pto-result p { margin: 0; }
+.pto-result-head { font-size: 13.5px; overflow-wrap: anywhere; }
+.pto-result-bits { font-size: 12.5px; color: var(--muted); }
+.pto-batch-out { margin: 0; padding-left: 18px; display: grid; gap: 4px; font-size: 12.5px; color: var(--muted); overflow-wrap: anywhere; }
+.pto-batch-out .is-bad { color: var(--warn, var(--muted)); }
+.pto-report { border: 1px solid var(--line); border-radius: var(--r-md, 14px); background: var(--surface); }
+.pto-report > summary { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 12px; cursor: pointer; font-size: 13px; font-weight: 650; list-style: none; }
+.pto-report > summary::-webkit-details-marker { display: none; }
+.pto-report > summary::after { content: ""; width: 6px; height: 6px; margin-left: auto; border: solid var(--faint); border-width: 0 1.6px 1.6px 0; transform: rotate(-45deg); }
+.pto-report[open] > summary::after { transform: rotate(45deg); }
+.pto-report > .ps-note { padding: 0 12px 8px; }
+.pto-pages { list-style: none; margin: 0; padding: 0 6px 6px; display: grid; gap: 2px; max-height: 320px; overflow: auto; }
+.pto-pages li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 2px 6px; border-radius: var(--r-sm, 10px); }
+.pto-pages li.is-check { background: var(--surface-2); }
+.pto-goto { min-height: 44px; min-width: 72px; padding: 0 10px; border: 0; border-radius: var(--r-sm, 10px); background: transparent; color: var(--ink); font: 650 13px var(--font); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.pto-goto:hover { background: var(--surface-2); }
+.pto-goto:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.pto-page-bits { flex: 1 1 140px; min-width: 0; font-size: 12.5px; color: var(--muted); }
+.pto-flag { display: inline-block; padding: 1px 8px; border-radius: var(--r-pill, 999px); background: var(--warn-soft, var(--surface-2)); color: var(--warn, #9A6408); font-size: 11px; font-weight: 700; }   /* the token pair of .badge.warn: readable in light and dark */
+
+/* ---------- preview: the made page against the PDF page ---------- */
+body.pto-pv-open { overflow: hidden; }
+.pto-pv { position: fixed; inset: 0; z-index: 70; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; background: var(--bg); color: var(--ink); }
+.pto-pv-head { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 12px; background: var(--surface); border-bottom: 1px solid var(--line); }
+.pto-pv-close { flex: none; width: 44px; height: 44px; }
+.pto-pv-title { display: grid; gap: 2px; min-width: 0; }
+.pto-pv-title strong { font-size: 15px; font-weight: 700; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pto-pv-title small { font-size: 12.5px; color: var(--muted); }
+.pto-pv-body { overflow: auto; overscroll-behavior: contain; display: grid; align-content: start; justify-items: center; gap: 10px; padding: 16px; }
+.pto-cmp { position: relative; width: min(100%, 760px); aspect-ratio: 0.773; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.2), 0 0 0 1px var(--line); overflow: hidden; touch-action: pan-y; }
+.pto-cmp-before, .pto-cmp-after { position: absolute; inset: 0; overflow: hidden; }
+.pto-cmp-before canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
+.pto-cmp-after { background: #fff; border-left: 0; }
+.pto-cmp-frame { position: absolute; top: 0; left: 0; width: 800px; height: 1035px; border: 0; background: #fff; transform-origin: 0 0; pointer-events: none; }
+.pto-cmp-line { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--primary, #222); pointer-events: none; }
+.pto-cmp-tag { position: absolute; top: 8px; padding: 2px 8px; border-radius: var(--r-pill, 999px); background: rgba(20, 20, 20, 0.72); color: #fff; font-size: 11px; font-weight: 700; pointer-events: none; }
+.pto-cmp-tag.is-l { left: 8px; }
+.pto-cmp-tag.is-r { right: 8px; }
+.pto-cmp-range { width: min(100%, 760px); min-height: 44px; accent-color: var(--primary, var(--ink)); }
+.pto-pv-note { max-width: 760px; text-align: center; }
+.pto-pv-foot { display: flex; align-items: center; justify-content: center; gap: 8px; flex-wrap: wrap; padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px)); background: var(--surface); border-top: 1px solid var(--line); }
+.pto-pv-foot .btn { min-height: 44px; }
+.pto-pv-foot .btn[disabled] { opacity: 0.45; }
+.pto-pv-where { min-width: 96px; text-align: center; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* the studio draws inputs and selects at 40px; here they are touch targets */
+.pto-work input.pto-range, .pto-work select.pto-select, .pto-work select.pto-tbl-header { height: 44px; min-height: 44px; }
+
+@media (max-width: 480px) {
+  .pto-picker { grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); }
+  .pto-card { grid-template-columns: 36px minmax(0, 1fr); gap: 10px; }
+  .pto-card-pic { width: 36px; }
+  .pto-card-pic svg { width: 34px; height: 40px; }
+  .pto-pv-body { padding: 10px; }
+  .pto-pv-foot .btn-primary { flex: 1 0 100%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pto-card, .pto-thumb { transition: none; }
+}

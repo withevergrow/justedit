@@ -1,0 +1,78 @@
+/* Folders on this device (le-studio-folders.js): the notes under Add photos, the "Your folders" rows (Photos › See all), the
+   large gallery's folder list and chips. Tokens only, so every skin and both themes follow. */
+
+/* A note that needs a click: "Your browser asks again…" and Allow access again. */
+.fo-note { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; min-width: 0; padding: 10px 12px; border: var(--hair-w, 1px) solid var(--line); border-radius: var(--pk-tile-r, 12px); background: var(--surface-2, var(--fill)); }
+.fo-note-t { display: flex; align-items: flex-start; gap: 8px; flex: 1 1 180px; min-width: 0; font-size: 12.5px; line-height: 1.4; color: var(--ink); }
+.fo-note-t .fo-ic { flex: none; width: 16px; height: 16px; margin-top: 1px; color: var(--muted); }
+.fo-note .btn { flex: none; }
+.fo-status { display: flex; align-items: center; gap: 8px; margin: 0; min-width: 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
+.fo-status .fo-ic { flex: none; width: 16px; height: 16px; animation: fo-pulse 1.2s var(--ease, ease) infinite alternate; }
+.fo-status span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+@keyframes fo-pulse { from { opacity: .45; } to { opacity: 1; } }
+
+/* Your folders: one row each. */
+.fo-manage { display: grid; gap: 4px; min-width: 0; }
+.fo-row { display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 44px; padding: 4px 4px 4px 8px; border-radius: var(--pk-tile-r, 12px); }
+.fo-row:hover { background: var(--fill, var(--surface-2)); }
+.fo-row-ic { flex: none; display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--pk-thumb-r, 8px); background: var(--fill-2, var(--surface-2)); color: var(--muted); }
+.fo-row-ic .fo-ic { width: 18px; height: 18px; }
+.fo-row-t { display: grid; flex: 1 1 auto; min-width: 0; }
+.fo-row-t b, .fo-row-t small { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fo-row-t b { font-size: 13px; font-weight: 600; color: var(--ink); }
+.fo-row-t small { font-size: 12px; color: var(--faint); font-variant-numeric: tabular-nums; }
+.fo-row[data-state="ask"] .fo-row-t small { color: var(--warn, var(--muted)); }
+.fo-row-acts { display: flex; align-items: center; gap: 2px; flex: none; }
+.fo-manage .fo-add { justify-self: start; margin-top: 4px; gap: 6px; }
+.fo-fine { margin: 6px 2px 0; font-size: 12px; line-height: 1.45; color: var(--faint); }
+
+/* Small round actions: read again, remove. */
+.fo-act { display: grid; place-items: center; flex: none; width: 32px; height: 32px; margin: 0; padding: 0; border: 0; border-radius: 50%; background: none; color: var(--muted); cursor: pointer;
+  transition: background-color var(--pk-dur-fast, 120ms) var(--pk-ease, ease), color var(--pk-dur-fast, 120ms) var(--pk-ease, ease); }
+.fo-act .fo-ic { width: 16px; height: 16px; }
+.fo-act:hover { background: var(--fill-2, var(--surface-2)); color: var(--ink); }
+.fo-act:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.fo-act:active { transform: scale(0.98); }
+@media (pointer: coarse) { .fo-act { width: 44px; height: 44px; } }
+
+/* The large gallery: Your folders in the left list. The name takes the whole row; Read again and Remove sit over the count
+   and show on hover or keyboard focus. On touch they stay out of the list: the folder view's own row has them. */
+.fo-siderow { position: relative; display: flex; align-items: center; min-width: 0; border-radius: 9px; }
+.fo-siderow .fo-nav { flex: 1 1 auto; min-width: 0; }
+.fo-side-acts { position: absolute; top: 50%; right: 3px; display: flex; gap: 1px; padding-left: 14px; transform: translateY(-50%); opacity: 0; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--fill, var(--surface-2)) 14px); border-radius: 0 9px 9px 0; transition: opacity var(--pk-dur-fast, 120ms) var(--pk-ease, ease); }
+.fo-siderow .fo-act { width: 28px; height: 28px; }
+.fo-siderow:hover .fo-side-acts, .fo-siderow:focus-within .fo-side-acts { opacity: 1; pointer-events: auto; }
+.fo-siderow .fo-nav[aria-pressed="true"] + .fo-side-acts { background: linear-gradient(90deg, transparent, var(--selected-bg, var(--fill)) 14px); }
+@media (hover: none) { .fo-side-acts { display: none; } }
+.fo-nav small.fo-lock { display: grid; place-items: center; color: var(--warn, var(--muted)); }
+.fo-nav small.fo-lock .fo-ic { width: 14px; height: 14px; }
+.fo-nav small.is-reading { animation: fo-pulse 1.2s var(--ease, ease) infinite alternate; }
+.fo-sr { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+/* The gallery's folder view: which folder, how many photos, Read again and Remove (44 px, for a phone too). */
+.lsg-fohead:empty { display: none; }
+.lsg-fohead { margin: 0 0 12px; min-width: 0; }
+.fo-head { border: var(--hair-w, 1px) solid var(--line); background: var(--surface, var(--bg)); padding: 4px 4px 4px 10px; }
+.fo-head:hover { background: var(--surface, var(--bg)); }
+.fo-head .fo-act { width: 44px; height: 44px; }
+.fo-head .fo-row-t b { font-size: 14px; }
+.fo-addchip .fo-ic { color: var(--muted); }
+/* With the left list showing, Add folder is there; the chip row keeps only the folders. */
+@container lsg (min-width: 900px) { .lsg.is-wide .lsg-srcs .fo-addchip { display: none; } }
+.lsg-folders .fo-add { margin: 6px 0 0 4px; justify-self: start; gap: 6px; }
+.lsg-nav .fo-ic { width: 17px; height: 17px; color: var(--muted); flex: none; }
+.fo-chip .fo-ic { width: 15px; height: 15px; margin-right: 4px; flex: none; }
+.fo-chip span { max-width: 16ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lsg-tile[data-provider="folder"] .lsg-ph { background: var(--fill-2, var(--surface-2)); }
+/* Your own photos are never cropped: a photo whose shape is not known yet sits whole in its square. */
+.lsg-tile[data-provider="folder"] .lsg-open img { object-fit: contain; }
+.lsg-tile[data-provider="folder"].is-broken .lsg-ph { display: grid; place-items: center; padding: 8px; font-size: 12px; line-height: 1.35; text-align: center; color: var(--muted); }
+.lsg-tile.is-locked img { opacity: .5; }
+.lsg-tools[hidden], .lsg-acts button[hidden], .lsg-lb-fav[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fo-status .fo-ic { animation: none; }
+  .fo-act, .fo-side-acts { transition: none; }
+  .fo-nav small.is-reading { animation: none; }
+  .fo-act:active { transform: none; }
+}

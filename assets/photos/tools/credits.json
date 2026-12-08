@@ -1,0 +1,2322 @@
+{
+ "note": "Pictures and clips made by scripts/gen-media/ for the redesign.",
+ "files": [
+  {
+   "file": "assets/media/tools/add-page-numbers/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/add-page-numbers/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/add-page-numbers/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/add-page-numbers/ (scripts/gen-media/clips/tool-add-page-numbers.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/add-page-numbers/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/add-page-numbers/ (scripts/gen-media/clips/tool-add-page-numbers.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/base64-encoder/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/base64-encoder/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/base64-encoder/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/base64-encoder/ (scripts/gen-media/clips/tool-base64-encoder.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/base64-encoder/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/base64-encoder/ (scripts/gen-media/clips/tool-base64-encoder.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/case-converter/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/case-converter/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/case-converter/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/case-converter/ (scripts/gen-media/clips/tool-case-converter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/case-converter/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/case-converter/ (scripts/gen-media/clips/tool-case-converter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/color-converter/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/color-converter/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/color-converter/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/color-converter/ (scripts/gen-media/clips/tool-color-converter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/color-converter/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/color-converter/ (scripts/gen-media/clips/tool-color-converter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/color-picker/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/color-picker/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/color-picker/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/color-picker/ (scripts/gen-media/clips/tool-color-picker.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/color-picker/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/color-picker/ (scripts/gen-media/clips/tool-color-picker.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/device-check/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/device-check/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/device-check/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/device-check/ (scripts/gen-media/clips/tool-device-check.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/device-check/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/device-check/ (scripts/gen-media/clips/tool-device-check.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/favicon-generator/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/favicon-generator/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/favicon-generator/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/favicon-generator/ (scripts/gen-media/clips/tool-favicon-generator.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/favicon-generator/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/favicon-generator/ (scripts/gen-media/clips/tool-favicon-generator.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/hash-generator/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/hash-generator/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/hash-generator/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/hash-generator/ (scripts/gen-media/clips/tool-hash-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/hash-generator/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/hash-generator/ (scripts/gen-media/clips/tool-hash-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/image-compressor/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-compressor/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-compressor/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-compressor/ (scripts/gen-media/clips/tool-image-compressor.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/media/tools/image-compressor/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-compressor/ (scripts/gen-media/clips/tool-image-compressor.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/media/tools/image-converter/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-converter/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-converter/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-converter/ (scripts/gen-media/clips/tool-image-converter.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/image-converter/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-converter/ (scripts/gen-media/clips/tool-image-converter.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/image-cropper/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-cropper/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-cropper/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-cropper/ (scripts/gen-media/clips/tool-image-cropper.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/image-cropper/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-cropper/ (scripts/gen-media/clips/tool-image-cropper.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/image-filters/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-filters/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-filters/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-filters/ (scripts/gen-media/clips/tool-image-filters.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/image-filters/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-filters/ (scripts/gen-media/clips/tool-image-filters.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/image-resizer/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-resizer/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-resizer/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-resizer/ (scripts/gen-media/clips/tool-image-resizer.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/image-resizer/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-resizer/ (scripts/gen-media/clips/tool-image-resizer.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/image-to-base64/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-to-base64/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/image-to-base64/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-to-base64/ (scripts/gen-media/clips/tool-image-to-base64.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/image-to-base64/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-to-base64/ (scripts/gen-media/clips/tool-image-to-base64.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/jpg-to-pdf/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/jpg-to-pdf/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/jpg-to-pdf/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/jpg-to-pdf/ (scripts/gen-media/clips/tool-jpg-to-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/jpg-to-pdf/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/jpg-to-pdf/ (scripts/gen-media/clips/tool-jpg-to-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/json-formatter/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/json-formatter/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/json-formatter/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/json-formatter/ (scripts/gen-media/clips/tool-json-formatter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/json-formatter/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/json-formatter/ (scripts/gen-media/clips/tool-json-formatter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/lorem-ipsum-generator/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/lorem-ipsum-generator/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/lorem-ipsum-generator/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/lorem-ipsum-generator/ (scripts/gen-media/clips/tool-lorem-ipsum-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/lorem-ipsum-generator/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/lorem-ipsum-generator/ (scripts/gen-media/clips/tool-lorem-ipsum-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/merge-pdf/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/merge-pdf/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/merge-pdf/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/merge-pdf/ (scripts/gen-media/clips/tool-merge-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/media/tools/merge-pdf/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/merge-pdf/ (scripts/gen-media/clips/tool-merge-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/media/tools/organize-pdf/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/organize-pdf/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/organize-pdf/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/organize-pdf/ (scripts/gen-media/clips/tool-organize-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/organize-pdf/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/organize-pdf/ (scripts/gen-media/clips/tool-organize-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/password-generator/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/password-generator/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/password-generator/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/password-generator/ (scripts/gen-media/clips/tool-password-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/media/tools/password-generator/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/password-generator/ (scripts/gen-media/clips/tool-password-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/media/tools/pdf-to-jpg/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/pdf-to-jpg/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/pdf-to-jpg/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/pdf-to-jpg/ (scripts/gen-media/clips/tool-pdf-to-jpg.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/pdf-to-jpg/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/pdf-to-jpg/ (scripts/gen-media/clips/tool-pdf-to-jpg.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/photo-privacy/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/photo-privacy/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/photo-privacy/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/photo-privacy/ (scripts/gen-media/clips/tool-photo-privacy.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/photo-privacy/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/photo-privacy/ (scripts/gen-media/clips/tool-photo-privacy.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/qr-code-generator/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/qr-code-generator/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/qr-code-generator/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/qr-code-generator/ (scripts/gen-media/clips/tool-qr-code-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/qr-code-generator/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/qr-code-generator/ (scripts/gen-media/clips/tool-qr-code-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/rotate-flip-image/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/rotate-flip-image/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/rotate-flip-image/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/rotate-flip-image/ (scripts/gen-media/clips/tool-rotate-flip-image.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/rotate-flip-image/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/rotate-flip-image/ (scripts/gen-media/clips/tool-rotate-flip-image.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/rotate-pdf/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/rotate-pdf/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/rotate-pdf/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/rotate-pdf/ (scripts/gen-media/clips/tool-rotate-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/rotate-pdf/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/rotate-pdf/ (scripts/gen-media/clips/tool-rotate-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/split-pdf/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/split-pdf/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/split-pdf/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/split-pdf/ (scripts/gen-media/clips/tool-split-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/split-pdf/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/split-pdf/ (scripts/gen-media/clips/tool-split-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/text-diff/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/text-diff/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/text-diff/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/text-diff/ (scripts/gen-media/clips/tool-text-diff.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/text-diff/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/text-diff/ (scripts/gen-media/clips/tool-text-diff.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/unit-converter/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/unit-converter/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/unit-converter/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/unit-converter/ (scripts/gen-media/clips/tool-unit-converter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/unit-converter/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/unit-converter/ (scripts/gen-media/clips/tool-unit-converter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/uuid-generator/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/uuid-generator/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/uuid-generator/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/uuid-generator/ (scripts/gen-media/clips/tool-uuid-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/uuid-generator/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/uuid-generator/ (scripts/gen-media/clips/tool-uuid-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/media/tools/verify/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/verify/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/verify/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/verify/ (scripts/gen-media/clips/tool-verify.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/verify/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/verify/ (scripts/gen-media/clips/tool-verify.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/watermark-image/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/watermark-image/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/watermark-image/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/watermark-image/ (scripts/gen-media/clips/tool-watermark-image.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/watermark-image/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/watermark-image/ (scripts/gen-media/clips/tool-watermark-image.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/media/tools/watermark-pdf/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/watermark-pdf/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/watermark-pdf/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/watermark-pdf/ (scripts/gen-media/clips/tool-watermark-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/watermark-pdf/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/watermark-pdf/ (scripts/gen-media/clips/tool-watermark-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/media/tools/word-counter/clip-sm.mp4",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/word-counter/clip-sm.webm",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/media/tools/word-counter/clip.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/word-counter/ (scripts/gen-media/clips/tool-word-counter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/media/tools/word-counter/clip.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/word-counter/ (scripts/gen-media/clips/tool-word-counter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/add-page-numbers/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/add-page-numbers/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/add-page-numbers/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/add-page-numbers/ (scripts/gen-media/clips/tool-add-page-numbers.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/add-page-numbers/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/add-page-numbers/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage pdf mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/background-remover/card.webp",
+   "source": "Pixabay",
+   "origin": "https://pixabay.com/photos/id-4036106/",
+   "license": "Pixabay Content License",
+   "edited": "cut out with JustEdit (the homepage jumper); composed on 640x400 card",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/base64-encoder/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 cut-out on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/base64-encoder/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/base64-encoder/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/base64-encoder/ (scripts/gen-media/clips/tool-base64-encoder.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/base64-encoder/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/base64-encoder/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/case-converter/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/case-converter/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/case-converter/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/case-converter/ (scripts/gen-media/clips/tool-case-converter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/case-converter/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/case-converter/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/color-converter/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 cut-out on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/color-converter/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/color-converter/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/color-converter/ (scripts/gen-media/clips/tool-color-converter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/color-converter/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/color-converter/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/color-picker/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/color-picker/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/color-picker/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/color-picker/ (scripts/gen-media/clips/tool-color-picker.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/color-picker/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/color-picker/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/compare-pdfs/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 cut-out on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/device-check/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 cut-out on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/device-check/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/device-check/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/device-check/ (scripts/gen-media/clips/tool-device-check.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/device-check/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/device-check/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/favicon-generator/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/favicon-generator/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/favicon-generator/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/favicon-generator/ (scripts/gen-media/clips/tool-favicon-generator.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/favicon-generator/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/favicon-generator/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/hash-generator/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/hash-generator/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/hash-generator/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/hash-generator/ (scripts/gen-media/clips/tool-hash-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/hash-generator/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/hash-generator/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/image-compressor/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/image-compressor/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/image-compressor/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-compressor/ (scripts/gen-media/clips/tool-image-compressor.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/image-compressor/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/image-compressor/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/image-converter/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/image-converter/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/image-converter/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-converter/ (scripts/gen-media/clips/tool-image-converter.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-converter/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-converter/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-cropper/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-cropper/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/image-cropper/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-cropper/ (scripts/gen-media/clips/tool-image-cropper.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-cropper/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-cropper/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-filters/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-filters/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/image-filters/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-filters/ (scripts/gen-media/clips/tool-image-filters.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-filters/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-filters/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-resizer/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/image-resizer/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/image-resizer/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-resizer/ (scripts/gen-media/clips/tool-image-resizer.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-resizer/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-resizer/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-to-base64/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-to-base64/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/image-to-base64/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/image-to-base64/ (scripts/gen-media/clips/tool-image-to-base64.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-to-base64/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/image-to-base64/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/install/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 cut-out on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/jpg-to-pdf/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/jpg-to-pdf/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/jpg-to-pdf/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/jpg-to-pdf/ (scripts/gen-media/clips/tool-jpg-to-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/jpg-to-pdf/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/jpg-to-pdf/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage pdf mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/json-formatter/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 cut-out on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/json-formatter/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/json-formatter/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/json-formatter/ (scripts/gen-media/clips/tool-json-formatter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/json-formatter/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/json-formatter/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/lorem-ipsum-generator/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/lorem-ipsum-generator/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/lorem-ipsum-generator/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/lorem-ipsum-generator/ (scripts/gen-media/clips/tool-lorem-ipsum-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/lorem-ipsum-generator/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/lorem-ipsum-generator/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/merge-pdf/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/merge-pdf/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/merge-pdf/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/merge-pdf/ (scripts/gen-media/clips/tool-merge-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/merge-pdf/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/merge-pdf/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/organize-pdf/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/organize-pdf/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/organize-pdf/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/organize-pdf/ (scripts/gen-media/clips/tool-organize-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/organize-pdf/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/organize-pdf/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage pdf mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/password-generator/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/password-generator/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/password-generator/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/password-generator/ (scripts/gen-media/clips/tool-password-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/password-generator/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/password-generator/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/pdf-to-jpg/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/pdf-to-jpg/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/pdf-to-jpg/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/pdf-to-jpg/ (scripts/gen-media/clips/tool-pdf-to-jpg.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/pdf-to-jpg/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/pdf-to-jpg/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage pdf mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/photo-privacy/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/photo-privacy/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/photo-privacy/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/photo-privacy/ (scripts/gen-media/clips/tool-photo-privacy.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/photo-privacy/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/photo-privacy/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/qr-code-generator/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/qr-code-generator/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/qr-code-generator/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/qr-code-generator/ (scripts/gen-media/clips/tool-qr-code-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/qr-code-generator/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/qr-code-generator/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/rotate-flip-image/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/rotate-flip-image/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/rotate-flip-image/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/rotate-flip-image/ (scripts/gen-media/clips/tool-rotate-flip-image.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/rotate-flip-image/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/rotate-flip-image/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/rotate-pdf/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/rotate-pdf/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/rotate-pdf/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/rotate-pdf/ (scripts/gen-media/clips/tool-rotate-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/rotate-pdf/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/rotate-pdf/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage pdf mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/social-media-sizes/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 cut-out on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/split-pdf/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/split-pdf/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/split-pdf/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/split-pdf/ (scripts/gen-media/clips/tool-split-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/split-pdf/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/split-pdf/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage pdf mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/storage-manager/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 cut-out on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/text-diff/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/text-diff/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/text-diff/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/text-diff/ (scripts/gen-media/clips/tool-text-diff.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/text-diff/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/text-diff/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/unit-converter/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 cut-out on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/unit-converter/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/unit-converter/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/unit-converter/ (scripts/gen-media/clips/tool-unit-converter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/unit-converter/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/unit-converter/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/uuid-generator/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/uuid-generator/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/uuid-generator/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/uuid-generator/ (scripts/gen-media/clips/tool-uuid-generator.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/uuid-generator/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/uuid-generator/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert text, utility and QR tools (local_e629668c)"
+  },
+  {
+   "file": "assets/photos/tools/verify/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/verify/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/verify/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/verify/ (scripts/gen-media/clips/tool-verify.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/verify/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/verify/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage pdf mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/watermark-image/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/watermark-image/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/watermark-image/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/watermark-image/ (scripts/gen-media/clips/tool-watermark-image.js); photo from the app's pool",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/watermark-image/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/watermark-image/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the image tools (local_3da7a351)"
+  },
+  {
+   "file": "assets/photos/tools/watermark-pdf/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 hero on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/watermark-pdf/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/watermark-pdf/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/watermark-pdf/ (scripts/gen-media/clips/tool-watermark-pdf.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/watermark-pdf/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/watermark-pdf/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage pdf mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Convert the PDF tools (local_9546345c)"
+  },
+  {
+   "file": "assets/photos/tools/word-counter/card.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background) on a generated pastel gradient (tool-cards.py)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cut-out composed on 640x400 card",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/word-counter/clip-sm.jpg",
+   "source": "screen recording",
+   "origin": "scripts/gen-media/tool-sm.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "phone-size (640x400) copy of the tool clip"
+  },
+  {
+   "file": "assets/photos/tools/word-counter/clip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of http://localhost:8790/word-counter/ (scripts/gen-media/clips/tool-word-counter.js)",
+   "license": "JustEdit's own",
+   "edited": "recorded with record-page-clips.js; 1280x800, 24 fps, muted",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/word-counter/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, centred on 720x720",
+   "for": "Tool page design system (local_1a70f336)"
+  },
+  {
+   "file": "assets/photos/tools/word-counter/og.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scenes/og.html with this tool's hero.webp and the homepage mesh",
+   "license": "JustEdit's own; hero is an AI render, no third-party rights",
+   "edited": "composed social card 1200x630",
+   "for": "Tool page design system (local_1a70f336)"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+'use strict';
+const { tap, to } = require('./_util');
+module.exports = require('./_tool')('image-compressor', 'Screen recording: two photos are added, the Balanced size is picked, the compare slider shows original against compressed, and both are downloaded.', async (p, mark) => {
+  mark('start');
+  const btn = p.locator('main button:has-text("Choose photos")').first();
+  await to(p, btn, 18); await p.waitForTimeout(200);
+  const [fc] = await Promise.all([p.waitForEvent('filechooser'), btn.click()]);
+  await fc.setFiles(['assets/photos/collage/people-07.jpg', 'assets/photos/collage/travel-07.jpg']);
+  await p.waitForTimeout(1600);
+  await tap(p, p.locator('main button.tl-chip:has-text("Smallest")'), 18); await p.waitForTimeout(700);
+  await tap(p, p.locator('main button.tl-chip:has-text("Balanced")'), 12); await p.waitForTimeout(800);
+  const cmp = p.locator('main .tl-compare').first(); const b = await cmp.boundingBox();
+  const y = b.y + b.height / 2;
+  await p.mouse.move(b.x + b.width / 2, y, { steps: 16 }); await p.mouse.down();
+  await p.mouse.move(b.x + b.width * 0.15, y, { steps: 18 }); await p.mouse.move(b.x + b.width * 0.8, y, { steps: 22 });
+  await p.mouse.up(); await p.waitForTimeout(400);
+  p.on('download', () => {});
+  await tap(p, p.locator('#dl-all'), 18); await p.waitForTimeout(1300);
+  mark('end');
+});

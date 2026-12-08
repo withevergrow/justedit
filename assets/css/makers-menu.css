@@ -1,0 +1,49 @@
+/* Menu maker: the table editor inside the form (sections and items, drag to reorder, paste and import). Tokens only
+   (docs/DESIGN.md); loaded with the form by assets/js/makers/menu-editor.js. */
+.mk-field[data-key="items"] > .mk-table { display: none; }
+.mkm { display: grid; gap: 10px; min-width: 0; }
+.mkm-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mkm-bar .btn { min-height: 40px; }
+.mkm-count { font-size: 12.5px; color: var(--muted); margin-left: auto; }
+.mkm-paste { display: grid; gap: 8px; padding: 10px; border: 1px solid var(--border); border-radius: 10px; background: var(--surface-2); }
+.mkm-paste[hidden] { display: none; }
+.mkm-paste textarea { min-height: 112px; font-family: var(--font); }
+.mkm-paste-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.mkm-secs, .mkm-items { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; min-width: 0; }
+.mkm-sec { border: 1px solid var(--border); border-radius: 12px; background: var(--surface); padding: 8px; display: grid; gap: 8px; min-width: 0; }
+.mkm-sec-head, .mkm-row { display: flex; gap: 6px; align-items: center; min-width: 0; }
+.mkm-sec-head .sx-input { flex: 1 1 auto; min-width: 0; font-weight: 700; }
+.mkm-item { border-radius: 8px; background: var(--surface-2); padding: 4px; display: grid; gap: 6px; min-width: 0; }
+.mkm-row .mkm-name { flex: 1 1 auto; min-width: 0; }
+.mkm-row .mkm-price { flex: 0 0 84px; width: 84px; min-width: 0; text-align: right; }
+.mkm-handle { flex: 0 0 auto; width: 32px; min-height: 36px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: grab; touch-action: none; display: grid; place-items: center; }
+@media (hover: hover) { .mkm-handle:hover { color: var(--ink); background: var(--faint); } }
+.mkm-handle:focus-visible, .mkm-chip:focus-visible, .mkm-iconbtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.mkm-handle svg, .mkm-iconbtn svg { width: 16px; height: 16px; }
+.mkm-iconbtn { flex: 0 0 auto; width: 36px; min-height: 36px; border: 0; border-radius: 6px; background: transparent; color: var(--muted); cursor: pointer; display: grid; place-items: center; }
+@media (hover: hover) { .mkm-iconbtn:hover { color: var(--ink); background: var(--faint); } }
+.mkm-iconbtn[aria-expanded="true"] { color: var(--ink); }
+.mkm-more { display: grid; gap: 6px; padding: 2px 4px 6px 38px; min-width: 0; }
+.mkm-more[hidden] { display: none; }
+.mkm-more-row { display: flex; gap: 6px; flex-wrap: wrap; min-width: 0; }
+.mkm-more-row .sx-input { flex: 1 1 120px; min-width: 0; }
+.mkm-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.mkm-chip { min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: inherit; font-size: 12.5px; cursor: pointer; }
+.mkm-chip[aria-pressed="true"] { background: var(--ink); color: var(--surface); border-color: var(--ink); }
+.mkm-add { justify-self: start; }
+.mkm-drag { opacity: .55; outline: 2px dashed var(--focus-ring); outline-offset: 2px; }
+.mkm-dragging, .mkm-dragging * { cursor: grabbing !important; user-select: none; }
+.mkm-empty { margin: 0; font-size: 13px; color: var(--muted); }
+.mkm-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+@media (pointer: coarse) {
+  .mkm-handle, .mkm-iconbtn { min-height: 44px; width: 44px; }
+  .mkm-chip { min-height: 44px; }
+  .mkm-bar .btn { min-height: 44px; }
+}
+@media (max-width: 420px) {
+  .mkm-row .mkm-price { flex-basis: 68px; width: 68px; }
+  .mkm-more { padding-left: 4px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mkm-item, .mkm-sec { transition: background-color var(--dur-1, .12s) ease; }
+}

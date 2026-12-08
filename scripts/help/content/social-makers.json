@@ -1,0 +1,1150 @@
+{
+  "area": "social-makers",
+  "title": "Quick makers for social posts",
+  "blurb": "Quote, review and milestone cards, screenshots, photobooth strips, recaps and more, each made from a short form.",
+  "icon": "sparkles",
+  "hue": "photo",
+  "order": 12,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "screenshot-beautifier",
+      "title": "Make a screenshot or code snippet look good for a post",
+      "summary": "Put a screenshot or a piece of code in a window frame on a coloured backdrop, add a headline, and get a finished picture ready to post.",
+      "time": "3 min",
+      "featured": true,
+      "keywords": [
+        "screenshot beautifier",
+        "beautify screenshot",
+        "code image",
+        "code snippet",
+        "browser frame",
+        "phone mockup",
+        "screenshot backdrop",
+        "share a screenshot",
+        "code to image"
+      ],
+      "launch": {
+        "href": "studio/?make=beautify",
+        "label": "Open the screenshot beautifier"
+      },
+      "video": {
+        "name": "screenshot-beautifier",
+        "alt": "Screen recording: Apps, then Quick makers is opened and Screenshot beautifier is found by search. A screenshot is chosen from this device, a headline is typed, the Peach backdrop is picked and Make it is clicked. The finished design appears on the page.",
+        "caption": "From Apps to a finished design: add a screenshot, type a headline, pick a backdrop, Make it."
+      },
+      "steps": [
+        {
+          "title": "Open the screenshot beautifier",
+          "text": "Choose **Open the screenshot beautifier** above. Or, in the Design Studio, choose **Apps**, then **Quick makers**, type \"screenshot\" in **Search makers** and click **Screenshot beautifier**.",
+          "shot": {
+            "name": "beautify-find",
+            "alt": "The Quick makers panel with the word screenshot typed in the search box. The Screenshot beautifier card is ringed.",
+            "caption": "Apps, Quick makers, then search."
+          }
+        },
+        {
+          "title": "Add your screenshot",
+          "text": [
+            "The form opens with a sample screenshot already in place, so you can see the finished look straight away. To use your own, find **Screenshot** under **More details** and choose **Use my photo** (it reads **Change photo** while a picture is there), then pick the file from your device.",
+            "You can also press `Ctrl+V` anywhere in the form to paste a screenshot you have just taken, or drop an image file onto the form. The preview at the top updates as you go."
+          ],
+          "shot": {
+            "name": "beautify-add",
+            "alt": "The Screenshot field under More details. The Change photo button is ringed.",
+            "caption": "The Screenshot field."
+          }
+        },
+        {
+          "title": "Add a headline and a window title",
+          "text": [
+            "**Headline** is an optional line of words above the window, such as \"Our new online menu is live\". **Window title** is the address shown in the browser bar, or the file name over code.",
+            "Type over the sample words. The preview changes as you type."
+          ],
+          "shot": {
+            "name": "beautify-filled",
+            "alt": "The form filled in with a window title of maplestreetbakery.example and the headline Our new online menu is live. The preview above shows a peach backdrop with the headline over the window.",
+            "caption": "Headline and window title typed in."
+          }
+        },
+        {
+          "title": "Pick a backdrop and a look",
+          "text": [
+            "Under **Style**, choose one of five looks: **Gradient**, **Soft glow**, **Plain**, **Match the screenshot** or **Dot grid**. Each small picture is drawn with your own screenshot.",
+            "Under **Size**, choose **Square**, **4:5**, **16:9** or **Story**. Open **More options** to change the backdrop colours (see below)."
+          ],
+          "shot": {
+            "name": "beautify-looks",
+            "alt": "The Style row with five looks drawn with the sample screenshot, and the Size row below it. Both are ringed.",
+            "caption": "Style and Size."
+          }
+        },
+        {
+          "title": "Make it",
+          "text": "Choose the blue **Make it** button. The finished design appears on the page. Every part is a normal layer, so you can click the headline or the window to change them. Use **Download** at the top right to save the picture.",
+          "shot": {
+            "name": "beautify-made",
+            "alt": "The studio with the finished design: a peach gradient backdrop, the headline Our new online menu is live, and a browser window showing the screenshot.",
+            "caption": "The finished design on the page."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Pick the window frame",
+          "text": "Open **More options**. **Frame** chooses what the screenshot sits in: **No frame**, **Browser window**, **Desktop window**, **Phone** or **Tablet**. **Window** switches the frame between **Light** and **Dark**.",
+          "shot": {
+            "name": "beautify-frame",
+            "alt": "The More options fold with the Frame list set to Browser window and the Window choice Light and Dark. Both are ringed.",
+            "caption": "Frame and Window."
+          },
+          "tip": "**Window title** shows in the browser bar of a browser window, or over code."
+        },
+        {
+          "title": "Change the backdrop colours, space, corners and shadow",
+          "text": [
+            "**Backdrop colours** is a list of colour sets: Dusk, Ocean, Peach, Mint, Sunset, Berry, Slate and Night. **Own backdrop colour** (under **More details**) lets you choose any colour instead.",
+            "**Space around** sets how much backdrop shows around the window: **Small**, **Medium** or **Large**. **Corners** can be **Square**, **Soft** or **Round**, and **Shadow** can be **None**, **Soft** or **Deep**."
+          ],
+          "shot": {
+            "name": "beautify-backdrop",
+            "alt": "The Backdrop colours list showing Dusk and the Space around choice. Both are ringed. Corners and Shadow are below.",
+            "caption": "Backdrop colours and Space around."
+          }
+        },
+        {
+          "title": "Show code instead of a screenshot",
+          "text": [
+            "Next to **What to show**, choose **Code**. Type or paste your code into the **Code** box (up to 40 lines). The code is drawn in a plain window with colours for words, text in quotes and numbers.",
+            "Use **Window title** for the file name, such as `order.js`."
+          ],
+          "shot": {
+            "name": "beautify-code",
+            "alt": "What to show set to Code, with a short piece of code in the Code box and the file name order.js as window title. The preview shows the code in a window on the purple backdrop.",
+            "caption": "Code mode."
+          }
+        },
+        {
+          "title": "Code language and line numbers",
+          "text": "Open **More options**. **Language** is set to **Detect it**, which works out the language for you. You can pick one yourself from the list, including JavaScript, Python, HTML or XML, CSS, JSON, SQL and plain text. The **Line numbers** box turns the numbers on the left on or off.",
+          "shot": {
+            "name": "beautify-code-options",
+            "alt": "The More options fold showing the Language list set to Detect it, the Frame and Window choices, and the Line numbers box. Language and Line numbers are ringed.",
+            "caption": "Language and line numbers."
+          }
+        },
+        {
+          "title": "Hide something private first",
+          "text": "If your screenshot shows a name, email or number you do not want to post, choose **Hide something** at the top of the form. It makes the design, selects the screenshot and opens the Redact panel so you can cover or blur that part. It works on screenshots only, not on code.",
+          "shot": {
+            "name": "beautify-hide",
+            "alt": "The top of the form with the Hide something button ringed."
+          },
+          "note": "Your screenshot stays on this device. It is not uploaded."
+        }
+      ],
+      "tips": [
+        "A screenshot is a normal photo layer once the design is made. Select it to move, crop or replace it.",
+        "**Match the screenshot** picks backdrop colours from your own screenshot.",
+        "To change the form later, open **Apps**, **Quick makers** and choose **Edit details** (also offered in the message that appears after **Make it**)."
+      ],
+      "faq": [
+        {
+          "q": "Can I paste a screenshot straight from the clipboard?",
+          "a": "Yes. With the form open, press `Ctrl+V` (or long-press and choose Paste on a phone). A pasted image becomes the screenshot. Pasted text becomes code."
+        },
+        {
+          "q": "Is my screenshot uploaded?",
+          "a": "No. Everything happens in your browser on this device."
+        },
+        {
+          "q": "Why does the form open with all fields?",
+          "a": "The screenshot beautifier, photobooth and recap makers open in the **All fields** form because they take pictures or pasted content. You can switch to **Guided** at the top right."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "redact-a-photo",
+        "app-store-screenshots",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "quote-cards",
+      "title": "Make a quote card",
+      "summary": "Type a quote and who said it, pick one of 30 looks and a size, and get a finished card for a post or a story.",
+      "time": "2 min",
+      "keywords": [
+        "quote card",
+        "quote graphic",
+        "quote post",
+        "inspirational quote",
+        "instagram quote",
+        "quote image"
+      ],
+      "launch": {
+        "href": "studio/?make=quote",
+        "label": "Open the quote card maker"
+      },
+      "video": {
+        "name": "quote-cards",
+        "alt": "Screen recording: Apps, then Quick makers is opened and Quote card is found by search. A quote and an author are typed over the sample words, the Emerald salon look is picked and Make it is clicked. The finished green card appears on the page.",
+        "caption": "Type a quote, pick a look, Make it."
+      },
+      "steps": [
+        {
+          "title": "Open the quote card maker",
+          "text": "Choose **Open the quote card maker** above, or in the Design Studio choose **Apps**, then **Quick makers**, type \"quote\" in **Search makers** and click **Quote card**.",
+          "shot": {
+            "name": "quote-find",
+            "alt": "The Quick makers panel with quote typed in the search box. The Quote card card is ringed.",
+            "caption": "Apps, Quick makers, search."
+          }
+        },
+        {
+          "title": "See the form",
+          "text": [
+            "The form opens in the **All fields** view with sample words, so the preview is already a finished card. The pale orange note reminds you that these are sample words. Choose **Clear the sample** to empty them all, or just type over a field.",
+            "Every maker form has two modes at the top right: **Guided** asks one question at a time, and **All fields** shows everything at once. Both make the same design. How the form works is explained in [Quick makers](help:quick-makers)."
+          ],
+          "shot": {
+            "name": "quote-form",
+            "alt": "The Quote card form with the sample quote on the left. The Quote and Who said it boxes are ringed.",
+            "caption": "The form opens with a sample."
+          }
+        },
+        {
+          "title": "Type your quote",
+          "text": "In **Quote**, type or paste the words. In **Who said it**, type the name. **Source** is an optional line for where the words come from, such as a book, a talk or your shop. Only **Quote** is required.",
+          "shot": {
+            "name": "quote-filled",
+            "alt": "The form with Good bread takes time, and so does everything worth having typed in as the quote, Asha Rao as the author and Maple Street Bakery as the source. The preview shows them.",
+            "caption": "Quote, who said it and source."
+          }
+        },
+        {
+          "title": "Pick a look",
+          "text": "Under **Style** there are 30 looks, each drawn with your own words. The **Luxury** looks come first. Scroll down to **More styles** for the rest. Click one to choose it. The preview changes straight away.",
+          "shot": {
+            "name": "quote-looks",
+            "alt": "The Style section showing ten Luxury looks drawn with the typed quote, such as Maison ivory, Noir and gold and Emerald salon. The whole section is ringed.",
+            "caption": "Thirty looks, Luxury first."
+          }
+        },
+        {
+          "title": "Choose a size and make it",
+          "text": "Under **Size**, choose **Square**, **Portrait 4:5** or **Story 9:16**. Then choose **Make it**. The card appears on the page as ordinary layers you can edit.",
+          "shot": {
+            "name": "quote-made",
+            "alt": "The studio showing the finished quote card in the Emerald salon look. The Edit details button in the message at the bottom is ringed.",
+            "caption": "Made. Edit details brings the form back."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Sizes",
+          "text": "**Square** suits a feed post, **Portrait 4:5** gives a taller feed post, and **Story 9:16** fills a phone screen. To change the size later, open **Edit details** and pick another size, or use **Resize** in the studio.",
+          "shot": {
+            "name": "quote-size",
+            "alt": "The Size row with Square, Portrait 4:5 and Story 9:16, ringed.",
+            "caption": "The three sizes."
+          }
+        },
+        {
+          "title": "Add a photo and your own colour",
+          "text": [
+            "Under **More details**, **Photo** shows the sample picture. Choose **Change photo** to use your own, or the small **x** on the picture to remove it. Some looks show the photo and some do not.",
+            "**Accent colour** replaces the look's own colour for lines and marks. Choose **Use the style's colour** to go back."
+          ],
+          "shot": {
+            "name": "quote-photo",
+            "alt": "The More details section with the Photo field and the Accent colour field, both ringed.",
+            "caption": "Photo and accent colour."
+          }
+        },
+        {
+          "title": "Use your brand colours",
+          "text": "At the top of **Style**, **Use your brand colours** applies the colours from your business profile or [brand kit](help:brand-kit), if you have saved them."
+        },
+        {
+          "title": "Change it afterwards",
+          "text": "After **Make it**, a small message says \"Made. Tap any part to edit it.\" Click any word to edit it like normal text. To bring the form back, choose **Edit details** in that message, or open **Apps**, **Quick makers** and use **Edit details** in the banner."
+        }
+      ],
+      "tips": [
+        "Short quotes look best. A very long quote is made smaller to fit, so check it reads easily."
+      ],
+      "faq": [
+        {
+          "q": "Can I make several quote cards?",
+          "a": "Make one, then reopen the form with **Edit details**, change the words and choose **Make it** again to get another. For a long list of names or sayings, see [Fill from a list](help:bulk-create)."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "review-cards",
+        "social-media-templates",
+        "brand-kit",
+        "sizes-for-every-platform"
+      ]
+    },
+    {
+      "slug": "review-cards",
+      "title": "Turn a customer review into a post",
+      "summary": "Paste a review, add the customer's name and a star rating, pick a look, and get a finished post for your shop or business.",
+      "time": "2 min",
+      "keywords": [
+        "review card",
+        "testimonial",
+        "customer review",
+        "star rating",
+        "review post",
+        "google review image",
+        "feedback graphic"
+      ],
+      "launch": {
+        "href": "studio/?make=review",
+        "label": "Open the review card maker"
+      },
+      "steps": [
+        {
+          "title": "Open the review card maker",
+          "text": "Choose **Open the review card maker** above, or in the Design Studio choose **Apps**, then **Quick makers**, type \"review\" in **Search makers** and click **Review card**.",
+          "shot": {
+            "name": "review-find",
+            "alt": "The Quick makers panel with review typed in the search box. The Review card card is ringed.",
+            "caption": "Apps, Quick makers, search."
+          }
+        },
+        {
+          "title": "Look at the form",
+          "text": [
+            "The form opens with a sample review and a finished preview. Choose **Clear the sample** to empty the sample words, or type over them. **Review** and **Name** are the two required boxes.",
+            "Every maker form has two modes at the top right: **Guided** asks one question at a time, and **All fields** shows everything at once. Both make the same design. How the form works is explained in [Quick makers](help:quick-makers)."
+          ],
+          "shot": {
+            "name": "review-form",
+            "alt": "The Review card form. The Review and Name boxes are ringed, with a card showing five stars on the left.",
+            "caption": "Review and Name are required."
+          }
+        },
+        {
+          "title": "Type the review and the name",
+          "text": "Paste the customer's words into **Review** (up to 360 characters). Type their name in **Name**. **Role or company** is optional, for example \"Regular since 2021\". Only use a review you have permission to share.",
+          "shot": {
+            "name": "review-filled",
+            "alt": "The form with a review about the seeded loaf, the name Asha Rao and the line Regular since 2021. The preview shows a card with four and a half stars and a round photo.",
+            "caption": "Review, name and role."
+          }
+        },
+        {
+          "title": "Pick a look and size",
+          "text": "Under **Style** there are 30 looks, with the **Luxury** ones first. Click one to see your review in it. Under **Size**, choose **Square**, **Portrait 4:5** or **Story 9:16**.",
+          "shot": {
+            "name": "review-looks",
+            "alt": "The Style section showing ten Luxury looks drawn with the review, such as Concierge ivory, Noir and gold and Gallery label. The section is ringed.",
+            "caption": "Thirty looks, Luxury first."
+          }
+        },
+        {
+          "title": "Make it",
+          "text": "Choose **Make it**. The finished post appears on the page. Click any part to edit it, and use **Download** to save it.",
+          "shot": {
+            "name": "review-made",
+            "alt": "The studio showing the finished review post in the Gallery label look, with a photo, four and a half stars, the review in italics and the name Asha Rao.",
+            "caption": "The finished review card."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Stars, photo and brand colour",
+          "text": [
+            "Open **More details** and **More options**. **Stars** sets the rating from 0 to 5 in steps of one half, so 4.5 shows four and a half stars. **Photo or logo** adds a small picture of the customer or your logo. **Brand colour** changes the accent colour of the look.",
+            "Some looks do not show a photo, so if your picture seems missing, try another look."
+          ],
+          "shot": {
+            "name": "review-stars",
+            "alt": "The More details and More options sections: Photo or logo with a person's picture, Brand colour, and Stars set to 4.5. All three are ringed.",
+            "caption": "Photo or logo, brand colour and stars."
+          }
+        },
+        {
+          "title": "Sizes",
+          "text": "**Square** is for a feed post, **Portrait 4:5** is taller, and **Story 9:16** fills a phone screen.",
+          "shot": {
+            "name": "review-size",
+            "alt": "The Size row with Square, Portrait 4:5 and Story 9:16, ringed."
+          }
+        },
+        {
+          "title": "Change it later",
+          "text": "Choose **Edit details** in the message after **Make it**, or in the banner at the top of **Apps**, **Quick makers**, to reopen the form with your words in it."
+        }
+      ],
+      "tips": [
+        "Keep the review short. A long review is made smaller to fit.",
+        "Pick a look with a photo if you have a face or logo to show, and a text-only look when you do not."
+      ],
+      "related": [
+        "quick-makers",
+        "quote-cards",
+        "social-media-templates",
+        "brand-kit"
+      ]
+    },
+    {
+      "slug": "milestone-cards",
+      "title": "Make a milestone card",
+      "summary": "Celebrate six months, three years or a new job with a card that counts the time from a start date. For a baby, a pet, a couple, sobriety or work.",
+      "time": "2 min",
+      "keywords": [
+        "milestone card",
+        "monthly baby card",
+        "work anniversary",
+        "pet anniversary",
+        "months today",
+        "anniversary post",
+        "sobriety card",
+        "countdown card"
+      ],
+      "launch": {
+        "href": "studio/?make=milestone",
+        "label": "Open the milestone card maker"
+      },
+      "steps": [
+        {
+          "title": "Open the milestone card maker",
+          "text": "Choose **Open the milestone card maker** above, or in the Design Studio choose **Apps**, then **Quick makers**, type \"milestone\" in **Search makers** and click **Milestone card**.",
+          "shot": {
+            "name": "milestone-find",
+            "alt": "The Quick makers panel with milestone typed in the search box. The Milestone card card is ringed.",
+            "caption": "Apps, Quick makers, search."
+          }
+        },
+        {
+          "title": "Say who it is for",
+          "text": [
+            "The form opens with a sample baby card. Under **For**, choose **Baby**, **Pet**, **Couple**, **Sobriety**, **Work anniversary** or **Something else**. This changes the wording, such as \"old\", \"together\" or \"and counting\", and the colours.",
+            "Every maker form has two modes at the top right: **Guided** asks one question at a time, and **All fields** shows everything at once. Both make the same design. How the form works is explained in [Quick makers](help:quick-makers)."
+          ],
+          "shot": {
+            "name": "milestone-form",
+            "alt": "The Milestone card form showing a sample baby card. The For list and the Headline box are ringed.",
+            "caption": "Start with For."
+          }
+        },
+        {
+          "title": "Set the headline, name and note",
+          "text": [
+            "Type a **Name** and a short **Note**. **Headline** is optional, such as \"3 years at Maple Street\". If **Headline** is empty, the card counts the time from the start date for you.",
+            "Open **More details** for the dates: **Start date** is the birthday, adoption day, first date, last drink or first day at work, and **As of** is the day to count to. **As of** uses today when you leave it empty."
+          ],
+          "shot": {
+            "name": "milestone-filled",
+            "alt": "The form for a work anniversary with the headline 3 years at Maple Street, the name Asha Rao and the note Thank you for every loaf. The preview shows them under a photo in an arch.",
+            "caption": "Headline, name and note."
+          }
+        },
+        {
+          "title": "Add a photo",
+          "text": "Under **More details**, **Photo** shows the sample picture. Choose **Change photo**, then **From this device**, and pick your own. **Colour** changes the card's accent.",
+          "shot": {
+            "name": "milestone-photo",
+            "alt": "The More details section with the Start date and As of date boxes, the Photo field showing a picture, and the Colour field. Photo and Colour are ringed.",
+            "caption": "Photo and colour."
+          }
+        },
+        {
+          "title": "Pick a look and make it",
+          "text": "Under **Style** there are 30 looks, such as **Soft arch**, **Big number**, **Snapshot**, **Badge** and **Full photo**. Choose a **Size** (**Square**, **Portrait 4:5** or **Story 9:16**), then choose **Make it**.",
+          "shot": {
+            "name": "milestone-made",
+            "alt": "The studio showing the finished milestone card in a bold look, with a photo at the top, the headline 3 YEARS AT MAPLE STREET in large yellow letters, the name Asha Rao and the note.",
+            "caption": "The finished card."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Looks",
+          "text": "Every look shows the same words in a different design. The **Luxury** looks come first and the rest are under **More styles**.",
+          "shot": {
+            "name": "milestone-looks",
+            "alt": "The Style section with Luxury looks drawn with the typed headline and photo. The section is ringed."
+          }
+        },
+        {
+          "title": "Sizes",
+          "text": "**Square**, **Portrait 4:5** and **Story 9:16**.",
+          "shot": {
+            "name": "milestone-size",
+            "alt": "The Size row, ringed, with More details below it."
+          }
+        }
+      ],
+      "tips": [
+        "Use a real start date and leave **Headline** empty to get the count worked out for you.",
+        "To make next month's card, choose **Edit details**, change **As of** and make it again."
+      ],
+      "related": [
+        "quick-makers",
+        "quote-cards",
+        "receipt-style-lists",
+        "greeting-card-maker"
+      ]
+    },
+    {
+      "slug": "receipt-style-lists",
+      "title": "Turn a list into a receipt, ticket or ledger",
+      "summary": "Make a year, a trip or a week look like a shop receipt, a ticket or a ledger, with a line for each item, a total and a footer.",
+      "time": "3 min",
+      "keywords": [
+        "receipt list",
+        "year in review",
+        "receipt post",
+        "itemised list",
+        "wrapped",
+        "ticket stub",
+        "ledger",
+        "receipt template",
+        "list graphic"
+      ],
+      "launch": {
+        "href": "studio/?make=receipt",
+        "label": "Open the receipt list maker"
+      },
+      "steps": [
+        {
+          "title": "Open the receipt list maker",
+          "text": "Choose **Open the receipt list maker** above, or in the Design Studio choose **Apps**, then **Quick makers**, type \"receipt\" in **Search makers** and click **Receipt list**.",
+          "shot": {
+            "name": "receipt-find",
+            "alt": "The Quick makers panel with receipt typed in the search box. The Receipt list card is ringed.",
+            "caption": "Apps, Quick makers, search."
+          }
+        },
+        {
+          "title": "Look at the form",
+          "text": [
+            "The form opens with a sample receipt called \"My 2026\". Only **Title** is required. Choose **Clear the sample** to start empty.",
+            "Every maker form has two modes at the top right: **Guided** asks one question at a time, and **All fields** shows everything at once. Both make the same design. How the form works is explained in [Quick makers](help:quick-makers)."
+          ],
+          "shot": {
+            "name": "receipt-form",
+            "alt": "The Receipt list form showing a sample receipt. The Title box and the Lines area are ringed.",
+            "caption": "Title, then Lines."
+          }
+        },
+        {
+          "title": "Add a title and a subtitle",
+          "text": "Type a **Title**, such as \"Maple Street 2026\", and a **Subtitle**, such as \"A year of bread\". Both appear at the top of the receipt.",
+          "shot": {
+            "name": "receipt-filled",
+            "alt": "The form with the title Maple Street 2026 and the subtitle A year of bread. The preview shows a paper receipt with five lines.",
+            "caption": "Title and subtitle."
+          }
+        },
+        {
+          "title": "Fill in the lines",
+          "text": [
+            "Open **More details**. Under **Lines**, each row has two boxes: the item on the left, the value on the right. Choose **Add a line** for another row, and the **x** at the end of a row to remove it.",
+            "The value box can hold words or numbers, such as \"plenty\" or \"18,400\"."
+          ],
+          "shot": {
+            "name": "receipt-lines",
+            "alt": "The Lines list with five rows, such as Loaves baked 18,400, and the Add a line button. The list is ringed.",
+            "caption": "One row per line."
+          }
+        },
+        {
+          "title": "Pick a look and make it",
+          "text": "Under **Style** there are 30 looks, including **Receipt**, **Receipt, bright**, **Ticket** and **Ledger**. Choose a **Size**, then choose **Make it**.",
+          "shot": {
+            "name": "receipt-made",
+            "alt": "The studio showing the finished design in the Ticket look: a cream ticket on a navy page with five lines, a total of 1 busy year and a barcode.",
+            "caption": "The finished ticket."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Total, date and footer",
+          "text": "**Total label** (for example \"Total\") and **Total** (for example \"1 busy year\") make the last line. **Date** shows on the receipt, and **Footer** is the closing line, such as \"Thank you, come again\". **Colour** changes the accent. Some of these sit under **More details** and **More options**.",
+          "shot": {
+            "name": "receipt-total",
+            "alt": "The Total label and Total boxes filled with Total and 1 busy year, with Style below. Total label and Total are ringed.",
+            "caption": "Total label and total."
+          }
+        },
+        {
+          "title": "Looks",
+          "text": "Thirty looks turn the same lines into a till receipt, a ticket stub, a ledger page, a menu or a statement. The **Luxury** looks come first.",
+          "shot": {
+            "name": "receipt-looks",
+            "alt": "The Style section with ten Luxury looks drawn with the Maple Street lines. The section is ringed."
+          }
+        },
+        {
+          "title": "Sizes",
+          "text": "**Square**, **Portrait 4:5** and **Story 9:16**.",
+          "shot": {
+            "name": "receipt-size",
+            "alt": "The Size row, ringed, above the Lines list."
+          }
+        }
+      ],
+      "tips": [
+        "The list holds up to 15 lines. Keep each line short so it fits.",
+        "A receipt about a trip, a school year or a month of baking works as well as a year."
+      ],
+      "related": [
+        "quick-makers",
+        "milestone-cards",
+        "chart-poster",
+        "invoices-quotes-receipts"
+      ]
+    },
+    {
+      "slug": "link-card-and-banner",
+      "title": "Make a link preview card or a profile banner",
+      "summary": "A title, one line about it and a few tags become a social preview card, a README banner or a profile header, in the size each place expects.",
+      "time": "2 min",
+      "keywords": [
+        "link preview",
+        "og image",
+        "social preview card",
+        "readme banner",
+        "github banner",
+        "profile header",
+        "project card",
+        "open graph image",
+        "link card"
+      ],
+      "launch": {
+        "href": "studio/?make=linkcard",
+        "label": "Open the link card maker"
+      },
+      "steps": [
+        {
+          "title": "Open the link card maker",
+          "text": "Choose **Open the link card maker** above, or in the Design Studio choose **Apps**, then **Quick makers**, type \"link card\" in **Search makers** and click **Link card and banner**.",
+          "shot": {
+            "name": "linkcard-find",
+            "alt": "The Quick makers panel with link card typed in the search box. The Link card and banner card is ringed.",
+            "caption": "Apps, Quick makers, search."
+          }
+        },
+        {
+          "title": "Look at the form",
+          "text": [
+            "The form opens with a sample for a software project. Only **Title** is required.",
+            "Every maker form has two modes at the top right: **Guided** asks one question at a time, and **All fields** shows everything at once. Both make the same design. How the form works is explained in [Quick makers](help:quick-makers)."
+          ],
+          "shot": {
+            "name": "linkcard-form",
+            "alt": "The Link card and banner form with a dark sample card. The Title and One line about it boxes are ringed.",
+            "caption": "Title and one line."
+          }
+        },
+        {
+          "title": "Type the title and a line about it",
+          "text": "Type a **Title** such as \"Maple Street Bakery\". **One line about it** is a short description. **Site or author** is the small line at the top, such as a web address.",
+          "shot": {
+            "name": "linkcard-filled",
+            "alt": "The form with the title Maple Street Bakery, the line Fresh sourdough, baked every morning and the site maplestreet.example. The preview shows a dark card with three tags.",
+            "caption": "Title, line and site."
+          }
+        },
+        {
+          "title": "Add tags and an icon",
+          "text": "Open **More details**. **Tags** are small labels, up to four, such as \"Bread\" or \"Open daily\". **Icon** picks a simple picture from a list, or **None**. **Logo or photo** lets you use your own picture.",
+          "shot": {
+            "name": "linkcard-tags",
+            "alt": "The More details section with three tags, the Icon list set to Leaf, and the Logo or photo button. Tags and Icon are ringed.",
+            "caption": "Tags and icon."
+          }
+        },
+        {
+          "title": "Pick a look, a size and make it",
+          "text": "Under **Style** there are 30 looks, including **Minimal dark**, **Gradient mesh**, **Grid paper**, **Terminal** and **Big type**. Under **Size** choose **Card**, **Repo** or **Header**. Then choose **Make it**.",
+          "shot": {
+            "name": "linkcard-made",
+            "alt": "The studio showing the finished card in the Gradient mesh look: purple and pink glow, the title Maple Street Bakery, the line about it, three tags and a leaf icon.",
+            "caption": "The finished card."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Card, Repo and Header sizes",
+          "text": "**Card** is 1200 by 630 pixels, a social preview card. **Repo** is 1280 by 640 pixels, for a project's social image. **Header** is 1500 by 500 pixels, a wide banner for the top of a profile page. Check the size the site you are using asks for.",
+          "shot": {
+            "name": "linkcard-size",
+            "alt": "The Size row with Card, Repo and Header, ringed.",
+            "caption": "The three sizes."
+          }
+        },
+        {
+          "title": "Looks",
+          "text": "The looks only change the design. Your words and tags stay.",
+          "shot": {
+            "name": "linkcard-looks",
+            "alt": "The Style section with Luxury looks drawn with the Maple Street Bakery card. The section is ringed."
+          }
+        }
+      ],
+      "tips": [
+        "Use **Download** after **Make it** to save the picture, then upload it where the site asks for a preview image.",
+        "It is not only for code projects. Any shop, page or post can use it."
+      ],
+      "related": [
+        "quick-makers",
+        "social-media-templates",
+        "screenshot-beautifier",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "app-store-screenshots",
+      "title": "Make app store screenshots",
+      "summary": "A headline over each of your app's screens in a simple phone frame, made as a set of pages you can save together.",
+      "time": "4 min",
+      "keywords": [
+        "app store screenshots",
+        "play store screenshots",
+        "app listing",
+        "phone mockup",
+        "device frame",
+        "app marketing",
+        "screenshot set"
+      ],
+      "launch": {
+        "href": "studio/?make=appshots",
+        "label": "Open the app store screenshots maker"
+      },
+      "steps": [
+        {
+          "title": "Open the app store screenshots maker",
+          "text": "Choose **Open the app store screenshots maker** above, or in the Design Studio choose **Apps**, then **Quick makers**, type \"app store\" in **Search makers** and click **App store screenshots**.",
+          "shot": {
+            "name": "appshots-find",
+            "alt": "The Quick makers panel with app store typed in the search box. The App store screenshots card is ringed.",
+            "caption": "Apps, Quick makers, search."
+          }
+        },
+        {
+          "title": "Look at the form",
+          "text": [
+            "The form opens with a sample set of screens. Only **Screens** is required.",
+            "Every maker form has two modes at the top right: **Guided** asks one question at a time, and **All fields** shows everything at once. Both make the same design. How the form works is explained in [Quick makers](help:quick-makers)."
+          ],
+          "shot": {
+            "name": "appshots-form",
+            "alt": "The App store screenshots form with the Screens list ringed and a row of phone pages in the preview.",
+            "caption": "Screens is the main field."
+          }
+        },
+        {
+          "title": "Write a headline for each screen",
+          "text": [
+            "Under **Screens**, each row is one page. The left box is the headline, the right box the sub-line (optional). Choose **Add a line** for another page, up to six, or the **x** to remove one.",
+            "Write each headline as a short benefit, such as \"Order bread in a tap\"."
+          ],
+          "shot": {
+            "name": "appshots-filled",
+            "alt": "The Screens list with three rows: Order bread in a tap, See what is baking now and Never miss a loaf. The list is ringed.",
+            "caption": "One row per page."
+          }
+        },
+        {
+          "title": "Add your screenshots",
+          "text": "Open **More details**. Under **Screenshots**, remove the sample pictures with the small **x**, then choose **Use my photo** and pick your app screenshots, in the same order as your headlines. **Colour** and **Second colour** set the backdrop, and **Device** gives a **Dark** or **Light** phone frame.",
+          "shot": {
+            "name": "appshots-photos",
+            "alt": "The More details section with three screenshots, the Colour and Second colour boxes and the Device choice Dark and Light. All four are ringed.",
+            "caption": "Screenshots, colours and device."
+          }
+        },
+        {
+          "title": "Pick a look and make it",
+          "text": "Under **Style** choose **Device centred**, **Tilted**, **Off the bottom**, **Text below** or **Panorama**. Under **Size** choose **Phone**, **Phone 9:16** or **Tablet**. Then choose **Make it**. You get one page per screen.",
+          "shot": {
+            "name": "appshots-made",
+            "alt": "The studio showing page 1 of 3 of the finished set, a tall purple page with the headline Order bread in a tap above a tilted phone showing a street photo.",
+            "caption": "Page 1 of the set."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Looks",
+          "text": "Five looks place the phone and the headline in different ways.",
+          "shot": {
+            "name": "appshots-looks",
+            "alt": "The Style row with five looks, ringed, drawn with the first screenshot."
+          }
+        },
+        {
+          "title": "Sizes",
+          "text": "**Phone**, **Phone 9:16** and **Tablet**. Check the size your store asks for before you pick one.",
+          "shot": {
+            "name": "appshots-size",
+            "alt": "The Size row with Phone, Phone 9:16 and Tablet, ringed."
+          }
+        },
+        {
+          "title": "Save every page",
+          "text": "The set is made as pages of one design. Use **Download** and choose all pages. See [Download a design](help:download-a-design) and [Design pages](help:design-pages)."
+        }
+      ],
+      "tips": [
+        "Use your own real screenshots. The sample pictures are only there to show the look.",
+        "Keep each headline to a few words so it stays large."
+      ],
+      "related": [
+        "quick-makers",
+        "screenshot-beautifier",
+        "design-pages",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "photobooth-strip",
+      "title": "Make a photobooth strip",
+      "summary": "Turn up to four photos, or pictures taken with your camera, into a photobooth strip with a caption and date, ready to share or print.",
+      "time": "3 min",
+      "keywords": [
+        "photobooth strip",
+        "photo strip",
+        "photo booth",
+        "four frames",
+        "wedding photo strip",
+        "party photos",
+        "2x6 print"
+      ],
+      "launch": {
+        "href": "studio/?make=photobooth",
+        "label": "Open the photobooth strip maker"
+      },
+      "steps": [
+        {
+          "title": "Open the photobooth strip maker",
+          "text": "Choose **Open the photobooth strip maker** above, or in the Design Studio choose **Apps**, then **Quick makers**, type \"photobooth\" in **Search makers** and click **Photobooth strip**. There is also a page about it at [Photobooth strip](photobooth-strip/).",
+          "shot": {
+            "name": "photobooth-find",
+            "alt": "The Quick makers panel with photobooth typed in the search box. The Photobooth strip card is ringed.",
+            "caption": "Apps, Quick makers, search."
+          }
+        },
+        {
+          "title": "Choose how to get your photos",
+          "text": [
+            "At the top of the form, **Use the camera** takes the pictures for you with a countdown. Or use the **Photos** field below to pick up to four from your device. Frames fill in order.",
+            "The camera asks your browser for permission first. If the device has no camera, a note says so and the photo picker still works."
+          ],
+          "shot": {
+            "name": "photobooth-form",
+            "alt": "The Photobooth strip form with the Use the camera button and the Photos field ringed. The preview shows a strip of four photos.",
+            "caption": "Camera button and Photos."
+          }
+        },
+        {
+          "title": "Add your photos and a caption",
+          "text": "In **Photos**, use the small **x** to remove a sample picture, then choose **Use my photo** or **Add another**, then **From this device**. Type a **Caption** such as \"Maple Street Bakery\". The date shows under it.",
+          "shot": {
+            "name": "photobooth-filled",
+            "alt": "The form with four photos in the Photos field and Maple Street Bakery as the caption. The Photos and Caption fields are ringed.",
+            "caption": "Four photos and a caption."
+          }
+        },
+        {
+          "title": "Pick a look and a shape",
+          "text": "Under **Style** choose **Classic white**, **Black**, **Pastel** or **Film edge**. Under **Size** choose **Strip of 4**, **Strip of 3**, **2 x 2** or **Wide**.",
+          "shot": {
+            "name": "photobooth-size",
+            "alt": "The Size row with Strip of 4, Strip of 3, 2 x 2 and Wide, ringed. The preview shows a film edge strip.",
+            "caption": "The four shapes."
+          }
+        },
+        {
+          "title": "Make it",
+          "text": "Choose **Make it**. The strip appears on the page. Every frame is a normal photo layer you can swap or adjust.",
+          "shot": {
+            "name": "photobooth-made",
+            "alt": "The studio showing the finished strip in the Film edge look: four warm-toned photos on black film with the caption MAPLE STREET BAKERY and the date.",
+            "caption": "The finished strip."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Using the camera",
+          "text": [
+            "Choose **Use the camera**. A panel opens that says \"Frame 1 of 4\". Choose **Start** and a countdown runs before each picture, with a flash. Tap a small frame below to retake it. Choose **Use these** when you are happy. **Save mirrored** keeps the pictures flipped like a mirror.",
+            "The camera stops the moment you close the panel."
+          ],
+          "note": "Pictures taken here are not uploaded. The camera only runs while the panel is open."
+        },
+        {
+          "title": "Look, mirror, print sheet and date",
+          "text": [
+            "Open **More options**. **Look on every frame** applies one colour treatment to all frames: **Natural**, **Black and white**, **High contrast black and white**, **Warm**, **Film**, **Vintage** or **Faded**. **Mirror** flips the frames like a mirror. **Print sheet** adds a 4 by 6 inch page with two copies and a cut line.",
+            "**Date line** shows or hides the date under the caption. **Date** is under **More details** and uses today when left empty."
+          ],
+          "shot": {
+            "name": "photobooth-options",
+            "alt": "The More options section with Look on every frame set to Warm, the Mirror box and the Print sheet box, all three ringed.",
+            "caption": "Look, mirror and print sheet."
+          }
+        },
+        {
+          "title": "Looks",
+          "text": "Four styles: a white strip, a black strip, a pastel strip and a film strip.",
+          "shot": {
+            "name": "photobooth-looks",
+            "alt": "The Style section with four looks drawn with the four photos. The section is ringed."
+          }
+        }
+      ],
+      "tips": [
+        "A strip of 4 or 3 is 2 by 6 inches, 2 x 2 is 4 by 6 inches and Wide is 6 by 2 inches when printed.",
+        "Each frame is cropped to fit, so keep faces near the middle."
+      ],
+      "faq": [
+        {
+          "q": "Why can I not use the camera?",
+          "a": "Your browser may have blocked it, or the device may have no camera. The form then says so, and you can pick photos instead."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "recap-collage",
+        "collage-maker",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "recap-collage",
+      "title": "Make a recap collage of your week, month, year or trip",
+      "summary": "Pick four to thirty photos, add a title, the dates and a line of stats, and get a finished collage ready to post.",
+      "time": "3 min",
+      "keywords": [
+        "recap collage",
+        "photo dump",
+        "year in review",
+        "week recap",
+        "trip recap",
+        "photo summary",
+        "highlights collage",
+        "memories collage"
+      ],
+      "launch": {
+        "href": "studio/?make=recap",
+        "label": "Open the recap collage maker"
+      },
+      "steps": [
+        {
+          "title": "Open the recap collage maker",
+          "text": "Choose **Open the recap collage maker** above, or in the Design Studio choose **Apps**, then **Quick makers**, type \"recap\" in **Search makers** and click **Recap collage**. There is also a page about it at [Recap collage](recap-collage/).",
+          "shot": {
+            "name": "recap-find",
+            "alt": "The Quick makers panel with recap typed in the search box. The Recap collage card is ringed.",
+            "caption": "Apps, Quick makers, search."
+          }
+        },
+        {
+          "title": "Look at the form",
+          "text": "The form opens with ten sample photos and a sample trip. **Photos** is the only required field. It takes four to thirty photos.",
+          "shot": {
+            "name": "recap-form",
+            "alt": "The Recap collage form with ten sample photos in the Photos field and a finished sample preview above.",
+            "caption": "Photos, title and stats."
+          }
+        },
+        {
+          "title": "Add your photos",
+          "text": "In **Photos**, remove the sample pictures with the small **x** on each, then choose **Use my photo** or **Add another**, then **From this device**, and pick your photos. You can select many at once.",
+          "shot": {
+            "name": "recap-filled",
+            "alt": "The form with eight photos in the Photos field, the title Maple Street 2026 and the stats line. The Photos and Title fields are ringed. The preview shows a collage in the Big title look.",
+            "caption": "Eight photos and a title."
+          }
+        },
+        {
+          "title": "Type the title and stats",
+          "text": "**Title** is the big heading, such as \"Maple Street 2026\". **Stats line** is a small line of facts, such as \"18,400 loaves, 412 regulars, 1 busy Saturday\". Both are optional."
+        },
+        {
+          "title": "Pick a look and make it",
+          "text": "Under **Style** there are 30 looks, such as **Clean grid**, **Big title**, **Fitted rows**, **Prints** and **Contact sheet**. Under **Size** choose **Square**, **Portrait 4:5** or **Story 9:16**. Then choose **Make it**.",
+          "shot": {
+            "name": "recap-made",
+            "alt": "The studio showing the finished recap collage: a large meadow photo and six smaller photos above the heading MAPLE STREET 2026 and the stats line.",
+            "caption": "The finished collage."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Dates",
+          "text": "Under **More details**, **From** and **To** set the dates shown on the recap. **From** is suggested from your photos when they carry the date they were taken.",
+          "shot": {
+            "name": "recap-dates",
+            "alt": "The From and To date boxes set to 01-01-2026 and 28-11-2026, ringed, above the Colour field.",
+            "caption": "From and To."
+          }
+        },
+        {
+          "title": "Week, month, year or trip, and the order",
+          "text": "Open **More options**. **A recap of** chooses **Week**, **Month**, **Year** or **Trip**. **Order** is **By date taken** or **As picked**. With **By date taken**, photos are put in the order they were taken when the photos know it.",
+          "shot": {
+            "name": "recap-period",
+            "alt": "The More options section with A recap of set to Year and the Order choice By date taken. Both are ringed.",
+            "caption": "Period and order."
+          }
+        },
+        {
+          "title": "Looks",
+          "text": "Thirty looks arrange the same photos in different ways, from a grid to rows, loose prints or a contact sheet. The **Luxury** looks come first.",
+          "shot": {
+            "name": "recap-looks",
+            "alt": "The Style section with looks drawn with the eight photos. The section is ringed."
+          }
+        },
+        {
+          "title": "Sizes",
+          "text": "**Square**, **Portrait 4:5** and **Story 9:16**.",
+          "shot": {
+            "name": "recap-size",
+            "alt": "The Size row, ringed, below the looks."
+          }
+        }
+      ],
+      "tips": [
+        "Thirty is the most photos one collage holds. Fewer, larger photos often look better.",
+        "The form opens with all fields because it works with many photos. You can switch to **Guided** at the top right."
+      ],
+      "related": [
+        "quick-makers",
+        "photobooth-strip",
+        "collage-maker",
+        "carousel-maker"
+      ]
+    },
+    {
+      "slug": "chart-poster",
+      "title": "Make a chart poster",
+      "summary": "Type a headline and a few numbers and get a clear poster with a chart drawn to scale, a note and a source line.",
+      "time": "3 min",
+      "keywords": [
+        "chart poster",
+        "infographic",
+        "bar chart poster",
+        "data poster",
+        "stat card",
+        "chart image",
+        "donut chart",
+        "column chart",
+        "line chart"
+      ],
+      "launch": {
+        "href": "studio/?make=chartposter",
+        "label": "Open the chart poster maker"
+      },
+      "steps": [
+        {
+          "title": "Open the chart poster maker",
+          "text": "Choose **Open the chart poster maker** above, or in the Design Studio choose **Apps**, then **Quick makers**, type \"chart poster\" in **Search makers** and click **Chart poster**.",
+          "shot": {
+            "name": "chartposter-find",
+            "alt": "The Quick makers panel with chart poster typed in the search box. The Chart poster card is ringed.",
+            "caption": "Apps, Quick makers, search."
+          }
+        },
+        {
+          "title": "Look at the form",
+          "text": [
+            "The form opens with a sample poster. Only **Headline** is required.",
+            "Every maker form has two modes at the top right: **Guided** asks one question at a time, and **All fields** shows everything at once. Both make the same design. How the form works is explained in [Quick makers](help:quick-makers)."
+          ],
+          "shot": {
+            "name": "chartposter-form",
+            "alt": "The Chart poster form with a sample bar chart. The Headline box and the Numbers list are ringed.",
+            "caption": "Headline and numbers."
+          }
+        },
+        {
+          "title": "Write a headline that says what the numbers show",
+          "text": "Type one plain sentence in **Headline**, such as \"Sourdough outsells every other loaf at Maple Street\". **Small line above** is an optional label over it, such as \"Loaves sold this week\".",
+          "shot": {
+            "name": "chartposter-filled",
+            "alt": "The form with the small line Loaves sold this week and the headline Sourdough outsells every other loaf at Maple Street. The preview shows four bars.",
+            "caption": "Small line and headline."
+          }
+        },
+        {
+          "title": "Enter your numbers",
+          "text": [
+            "Open **More details**. Under **Numbers**, each row is one bar: the label on the left and the value on the right. Choose **Add a line** for another row, up to twelve. The bars are drawn to scale from your numbers.",
+            "Units are kept as you type them, such as \"120 loaves\", \"$12\" or \"45%\"."
+          ],
+          "shot": {
+            "name": "chartposter-size",
+            "alt": "The Size row with Wide, Square, Portrait 4:5 and Slide 16:9 ringed, and the Numbers list with four rows below it.",
+            "caption": "Numbers, with Size above."
+          }
+        },
+        {
+          "title": "Make it",
+          "text": "Under **Style** choose one of six looks, such as **Paper**, **Clean**, **Dark** or **One accent**. Choose a **Size**, then choose **Make it**.",
+          "shot": {
+            "name": "chartposter-made",
+            "alt": "The studio showing the finished poster: four horizontal bars for Sourdough, Seeded rye, Baguette and Milk loaf, a dark note box and the source line.",
+            "caption": "The finished poster."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Bars, columns, line or donut",
+          "text": "Open **More options**. **Chart** is **Bars**, **Columns**, **Line** or **Donut**. **Highlight** is the label of the one row to show in colour. When it is empty, the first row is highlighted. A tick box also puts the numbers inside the bars.",
+          "shot": {
+            "name": "chartposter-chart",
+            "alt": "The More options section with the Chart choice Bars, Columns, Line and Donut, and the numbers-inside-the-bars box. Both are ringed.",
+            "caption": "Chart type."
+          }
+        },
+        {
+          "title": "Note, source and your name",
+          "text": "**Note: first line** and **Note: second line** make the dark box under the chart. **Source line** says where the numbers come from. **Your name or brand** sits at the bottom right. You can also show the gap between the first two rows, with your own words in **Words in the gap** and **Line under the gap**. Write `{diff}` and `{percent}` in those boxes and the numbers are filled in for you.",
+          "shot": {
+            "name": "chartposter-source",
+            "alt": "The Source line box filled with Source: Maple Street Bakery till records and the Your name or brand box. Both are ringed.",
+            "caption": "Source and brand name."
+          }
+        },
+        {
+          "title": "Looks and sizes",
+          "text": "Six looks change the colours and paper. Sizes are **Wide**, **Square**, **Portrait 4:5** and **Slide 16:9**, so the same poster can go on a feed or a slide.",
+          "shot": {
+            "name": "chartposter-looks",
+            "alt": "The Style section with six looks drawn with the loaf chart. The section is ringed."
+          }
+        }
+      ],
+      "tips": [
+        "Say what the numbers show in the headline. A clear sentence makes the chart easy to understand.",
+        "Replace the sample note, or it stays on the poster.",
+        "For other kinds of chart, use the [Chart maker](help:chart-maker)."
+      ],
+      "related": [
+        "quick-makers",
+        "chart-maker",
+        "receipt-style-lists",
+        "design-templates"
+      ]
+    }
+  ]
+}

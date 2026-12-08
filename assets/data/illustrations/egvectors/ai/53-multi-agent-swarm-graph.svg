@@ -1,0 +1,178 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s53-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.35"/>
+  </pattern>
+  <radialGradient id="s53-hub-glow" cx="50%" cy="50%" r="50%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.2"/>
+    <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+  <marker id="s53-arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" class="c-primary" fill="#4F46E5"/>
+  </marker>
+  <marker id="s53-arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" class="c-accent" fill="#06B6D4"/>
+  </marker>
+  <marker id="s53-arr-s" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+    <path d="M0 1 L9 5 L0 9 Z" class="c-success" fill="#10B981"/>
+  </marker>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" fill="url(#s53-dots)"/>
+
+<!-- Main Card Shadows -->
+<rect x="74" y="76" width="664" height="462" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="68" y="68" width="664" height="462" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.04"/>
+
+<!-- Main Swarm Topology Card -->
+<rect x="64" y="62" width="664" height="462" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="64" y="62" width="664" height="48" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="64" y="94" width="664" height="16" class="c-surface-alt" fill="#F1F5F9"/>
+<line x1="64" y1="110" x2="728" y2="110" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Card Top Bar -->
+<circle cx="90" cy="86" r="5" class="c-primary" fill="#4F46E5"/>
+<circle cx="108" cy="86" r="5" class="c-accent" fill="#06B6D4"/>
+<circle cx="126" cy="86" r="5" class="c-muted" fill="#94A3B8"/>
+<rect x="150" y="81" width="96" height="10" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="256" y="81" width="94" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+<rect x="606" y="74" width="104" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="621" cy="86" r="4" class="c-success" fill="#10B981"/>
+<rect x="633" y="83" width="60" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Subtle Inner Canvas Grid & Radial Aura -->
+<rect x="82" y="126" width="628" height="380" rx="12" class="c-bg c-border" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="82" y="126" width="628" height="380" rx="12" fill="url(#s53-dots)"/>
+<circle cx="396" cy="316" r="145" fill="url(#s53-hub-glow)"/>
+
+<!-- Orbit Rings around Supervisor -->
+<circle cx="396" cy="316" r="88" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.2" stroke-dasharray="5 5"/>
+<circle cx="396" cy="316" r="138" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+
+<!-- Routing Edges -->
+<path d="M350 292 C295 270, 275 235, 250 222" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" marker-end="url(#s53-arr-p)"/>
+<path d="M442 292 C495 270, 515 235, 542 222" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" marker-end="url(#s53-arr-a)"/>
+<path d="M350 340 C295 362, 275 395, 250 408" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" marker-end="url(#s53-arr-p)"/>
+<path d="M442 340 C495 362, 515 395, 542 408" class="c-success-stroke" stroke="#10B981" stroke-width="2" marker-end="url(#s53-arr-s)"/>
+
+<!-- Peer-to-peer handoff edges -->
+<path d="M254 196 C340 165, 452 165, 538 196" class="c-muted-stroke" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 4"/>
+<path d="M180 248 L180 374" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.8" marker-end="url(#s53-arr-a)"/>
+<path d="M256 426 C355 446, 440 446, 534 426" class="c-success-stroke" stroke="#10B981" stroke-width="1.8" marker-end="url(#s53-arr-s)"/>
+
+<!-- Message Packet Pills on Edges -->
+<rect x="278" y="246" width="38" height="18" rx="9" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1"/>
+<rect x="287" y="252" width="20" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="478" y="246" width="38" height="18" rx="9" class="c-accent-soft c-accent-stroke" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1"/>
+<rect x="487" y="252" width="20" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="276" y="368" width="42" height="18" rx="9" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1"/>
+<rect x="285" y="374" width="24" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="476" y="368" width="44" height="18" rx="9" class="c-success-soft c-success-stroke" fill="#ECFDF5" stroke="#10B981" stroke-width="1"/>
+<rect x="486" y="374" width="24" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Central Supervisor Hub -->
+<rect x="336" y="274" width="120" height="84" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="334" y="270" width="120" height="84" rx="16" class="c-surface-elevated c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="364" cy="300" r="14" class="c-primary-soft" fill="#EEF2FF"/>
+<path d="M364 291 L367 297 L373 300 L367 303 L364 309 L361 303 L355 300 L361 297 Z" class="c-primary" fill="#4F46E5"/>
+<rect x="386" y="290" width="48" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="386" y="303" width="38" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.65"/>
+<rect x="350" y="326" width="88" height="14" rx="7" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="353" y="329" width="58" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+
+<!-- Agent 1: Planner (Top-Left) -->
+<rect x="104" y="156" width="146" height="88" rx="14" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="118" y="170" width="28" height="28" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="125" y="177" width="14" height="14" rx="3" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8"/>
+<rect x="156" y="174" width="56" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="156" y="188" width="40" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<circle cx="232" cy="176" r="4" class="c-success" fill="#10B981"/>
+<rect x="118" y="210" width="118" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="118" y="210" width="94" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="118" y="222" width="76" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+
+<!-- Agent 2: Researcher (Top-Right) -->
+<rect x="542" y="156" width="146" height="88" rx="14" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="556" y="170" width="28" height="28" rx="8" class="c-accent-soft" fill="#ECFEFF"/>
+<circle cx="570" cy="184" r="6" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.8"/>
+<line x1="574" y1="188" x2="579" y2="193" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+<rect x="594" y="174" width="58" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="594" y="188" width="44" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<circle cx="670" cy="176" r="4" class="c-accent" fill="#06B6D4"/>
+<rect x="556" y="210" width="118" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="556" y="210" width="80" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="556" y="222" width="96" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+
+<!-- Agent 3: Coder (Bottom-Left) -->
+<rect x="104" y="382" width="146" height="88" rx="14" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="118" y="396" width="28" height="28" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+<polyline points="127,406 123,410 127,414" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="137,406 141,410 137,414" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="156" y="400" width="56" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="156" y="414" width="42" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<circle cx="232" cy="402" r="4" class="c-warning" fill="#F59E0B"/>
+<rect x="118" y="436" width="118" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="118" y="436" width="66" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="118" y="448" width="102" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+
+<!-- Agent 4: Verifier (Bottom-Right) -->
+<rect x="542" y="382" width="146" height="88" rx="14" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="556" y="396" width="28" height="28" rx="8" class="c-success-soft" fill="#ECFDF5"/>
+<polyline points="564,410 568,414 577,405" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="594" y="400" width="52" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="594" y="414" width="44" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<circle cx="670" cy="402" r="4" class="c-success" fill="#10B981"/>
+<rect x="556" y="436" width="118" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="556" y="436" width="112" height="6" rx="3" class="c-success" fill="#10B981"/>
+<rect x="556" y="448" width="82" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+
+<!-- Floating Callout Bottom-Right: Message Bus -->
+<rect x="526" y="454" width="234" height="106" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="522" y="448" width="234" height="106" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="540" y="464" width="92" height="9" rx="4.5" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="698" y="462" width="40" height="14" rx="7" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="706" y="466" width="24" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<rect x="540" y="484" width="198" height="16" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<circle cx="551" cy="492" r="3" class="c-primary" fill="#4F46E5"/>
+<rect x="560" y="489" width="110" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.5"/>
+<rect x="540" y="506" width="198" height="16" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<circle cx="551" cy="514" r="3" class="c-accent" fill="#06B6D4"/>
+<rect x="560" y="511" width="136" height="6" rx="3" class="c-accent" fill="#06B6D4" fill-opacity="0.5"/>
+<rect x="540" y="528" width="198" height="16" rx="6" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="551" cy="536" r="3" class="c-success" fill="#10B981"/>
+<rect x="560" y="533" width="84" height="6" rx="3" class="c-success" fill="#10B981" fill-opacity="0.6"/>
+</svg>

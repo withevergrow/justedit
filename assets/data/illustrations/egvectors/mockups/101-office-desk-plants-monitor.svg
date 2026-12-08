@@ -1,0 +1,151 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s101-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.55"/>
+  </pattern>
+  <radialGradient id="s101-glow" cx="0.5" cy="0.35" r="0.55">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="s101-lamp-glow" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.22"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+
+<!-- Architectural Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s101-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s101-glow)"/>
+
+<!-- Subtle Architectural Wall Panel -->
+<rect x="64" y="48" width="672" height="442" rx="20" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.6"/>
+<line x1="48" y1="508" x2="752" y2="508" class="c-border-strong" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+
+<!-- Wall Framed Art 1 (Left) -->
+<rect x="96" y="88" width="112" height="142" rx="12" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="90" y="82" width="112" height="142" rx="10" class="c-surface" fill="#FFFFFF"/>
+<rect x="90" y="82" width="112" height="142" rx="10" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="102" y="94" width="88" height="118" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<circle cx="164" cy="122" r="14" class="c-accent" fill="#06B6D4" fill-opacity="0.55"/>
+<path d="M102 192 L134 152 L156 176 L172 162 L190 192 V212 H102 Z" class="c-primary" fill="#4F46E5" fill-opacity="0.35"/>
+
+<!-- Wall Framed Art 2 (Right) -->
+<rect x="604" y="96" width="102" height="122" rx="12" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="598" y="90" width="102" height="122" rx="10" class="c-surface" fill="#FFFFFF"/>
+<rect x="598" y="90" width="102" height="122" rx="10" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="610" y="102" width="78" height="98" rx="6" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="649" cy="142" r="22" class="c-success" fill="#10B981" fill-opacity="0.28"/>
+<circle cx="649" cy="142" r="10" class="c-success" fill="#10B981"/>
+<rect x="624" y="176" width="50" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+<!-- Tall Potted Monstera Plant (Left Floor) -->
+<ellipse cx="144" cy="508" rx="44" ry="8" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<path d="M116 420 C102 382 76 364 68 336 C96 336 118 358 128 398 Z" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+<path d="M144 416 C140 364 148 318 168 290 C186 320 176 368 154 416 Z" class="c-success" fill="#10B981"/>
+<path d="M158 420 C178 378 206 356 222 330 C196 330 170 358 150 402 Z" class="c-accent" fill="#06B6D4" fill-opacity="0.75"/>
+<path d="M132 418 C114 384 96 376 80 374 C94 396 112 410 128 422 Z" class="c-success" fill="#10B981" fill-opacity="0.65"/>
+<path d="M114 418 H174 L166 502 C165 506 161 508 157 508 H131 C127 508 123 506 122 502 Z" class="c-surface" fill="#FFFFFF"/>
+<path d="M114 418 H174 L166 502 C165 506 161 508 157 508 H131 C127 508 123 506 122 502 Z" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="110" y="412" width="68" height="12" rx="6" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="110" y="412" width="68" height="12" rx="6" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Snake Plant in Fluted Planter (Right Floor) -->
+<ellipse cx="660" cy="508" rx="38" ry="7" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<path d="M642 434 L632 346 L652 372 L656 434 Z" class="c-success" fill="#10B981" fill-opacity="0.75"/>
+<path d="M654 434 L660 322 L672 362 L668 434 Z" class="c-success" fill="#10B981"/>
+<path d="M668 434 L686 352 L688 386 L678 434 Z" class="c-accent" fill="#06B6D4" fill-opacity="0.8"/>
+<rect x="634" y="432" width="52" height="76" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="634" y="432" width="52" height="76" rx="10" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5"/>
+<line x1="648" y1="440" x2="648" y2="500" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.35"/>
+<line x1="660" y1="440" x2="660" y2="500" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.35"/>
+<line x1="672" y1="440" x2="672" y2="500" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.2" stroke-opacity="0.35"/>
+
+<!-- Modern Standing Desk -->
+<rect x="218" y="376" width="12" height="132" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="218" y="376" width="12" height="132" rx="4" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="570" y="376" width="12" height="132" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="570" y="376" width="12" height="132" rx="4" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="184" y="362" width="432" height="18" rx="9" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="180" y="356" width="440" height="18" rx="9" class="c-surface" fill="#FFFFFF"/>
+<rect x="180" y="356" width="440" height="18" rx="9" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Articulated Desk Lamp (Left of Monitor) -->
+<path d="M214 356 L214 348 H246 V356 Z" class="c-ink" fill="#0F172A"/>
+<path d="M230 348 L216 286 L254 252" fill="none" class="c-ink-stroke" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M248 246 L276 266 L256 278 Z" class="c-primary" fill="#4F46E5"/>
+<polygon points="260,275 292,356 226,356" fill="url(#s101-lamp-glow)"/>
+
+<!-- Wide Studio UI Monitor on Desk -->
+<rect x="378" y="318" width="44" height="38" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="352" y="348" width="96" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="262" y="136" width="286" height="190" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+<rect x="256" y="128" width="288" height="192" rx="14" class="c-ink" fill="#0F172A"/>
+<rect x="266" y="138" width="268" height="172" rx="8" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Monitor Screen Skeleton Dashboard UI -->
+<rect x="266" y="138" width="52" height="172" rx="6" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="292" cy="158" r="9" class="c-primary" fill="#4F46E5"/>
+<rect x="278" y="182" width="28" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.6"/>
+<rect x="278" y="198" width="24" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+<rect x="278" y="214" width="26" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+<rect x="330" y="150" width="92" height="58" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="342" y="162" width="44" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="342" y="176" width="68" height="18" rx="5" class="c-surface" fill="#FFFFFF"/>
+
+<rect x="432" y="150" width="90" height="58" rx="8" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="444" y="162" width="40" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+<path d="M444 196 L462 184 L480 190 L508 170" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+<rect x="330" y="218" width="192" height="80" rx="8" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="344" y="256" width="18" height="30" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.5"/>
+<rect x="372" y="242" width="18" height="44" rx="4" class="c-primary" fill="#4F46E5"/>
+<rect x="400" y="248" width="18" height="38" rx="4" class="c-accent" fill="#06B6D4"/>
+<rect x="428" y="232" width="18" height="54" rx="4" class="c-success" fill="#10B981"/>
+<rect x="456" y="240" width="18" height="46" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.75"/>
+<rect x="484" y="228" width="18" height="58" rx="4" class="c-primary" fill="#4F46E5"/>
+
+<!-- Ceramic Mug & Keyboard on Desk -->
+<rect x="556" y="330" width="24" height="26" rx="5" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="556" y="330" width="24" height="26" rx="5" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.5"/>
+<rect x="348" y="344" width="104" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+
+<!-- Empty Ergonomic Task Chair Foreground (No Humans!) -->
+<rect x="342" y="388" width="116" height="84" rx="22" class="c-surface" fill="#FFFFFF"/>
+<rect x="342" y="388" width="116" height="84" rx="22" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="356" y="402" width="88" height="54" rx="14" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="394" y="472" width="12" height="36" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+<line x1="364" y1="508" x2="436" y2="508" class="c-ink-stroke" stroke="#0F172A" stroke-width="4" stroke-linecap="round"/>
+</svg>

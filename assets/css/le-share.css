@@ -1,0 +1,74 @@
+/* JustEdit sharing (le-share.js) and print-shop handoff (le-printshop.js). The sheets reuse le-pwa.css
+   (.lp-sheet, .lp-head, .lp-btn, .lp-actions); everything here is prefixed lsh- / lps- and reads app.css tokens. */
+.lsh-sheet .lp-sheet-in { padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+.lsh-files { list-style: none; margin: 4px 0 12px; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.lsh-file {
+  display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 52px; padding: 8px 12px;
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  background: var(--surface-2);
+}
+.lsh-file-ic { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: var(--r-sm); background: var(--surface); color: var(--muted); }
+.lsh-file-t { min-width: 0; flex: 1; }
+.lsh-file-t b, .lsh-file-t small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lsh-file-t b { font-size: 14px; font-weight: 600; color: var(--ink); }
+.lsh-file-t small { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.lsh-file.is-over { border-color: var(--warn); }
+.lsh-file.is-over small, .lsh-file.is-large small { color: var(--warn); }
+.lsh-more { font-size: 13px; color: var(--muted); padding: 2px 4px; }
+.lsh-hint {
+  display: flex; gap: 12px; align-items: flex-start; margin: 4px 0 6px; padding: 12px 14px;
+  border-radius: var(--r-md); background: var(--accent-softer); color: var(--ink);
+}
+.lsh-hint-ic { display: inline-grid; place-items: center; width: 34px; height: 34px; flex: none; border-radius: 50%; background: var(--surface); color: var(--ok); }
+.lsh-hint b { display: block; font-size: 14px; }
+.lsh-hint p { margin: 2px 0 6px; font-size: 13.5px; color: var(--muted); text-wrap: pretty; }
+.lsh-link { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 14px; color: var(--primary); text-decoration: none; }
+.lsh-link:hover { text-decoration: underline; }
+.lsh-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
+.lsh-note { display: flex; gap: 8px; align-items: flex-start; margin: 4px 0; font-size: 13px; color: var(--muted); }
+.lsh-note svg { color: var(--warn); margin-top: 1px; }
+.lsh-status { min-height: 1.4em; margin: 6px 0 0; font-size: 13.5px; color: var(--ink); }
+.lsh-status:empty { min-height: 0; margin: 0; }
+.lsh-acts { flex-wrap: wrap; }
+.lsh-acts .lp-btn { flex: 1 1 140px; }
+.lsh-live { position: fixed; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ---------- Print shop ---------- */
+dialog.lp-sheet.lps-sheet { width: 100%; }
+@media (min-width: 720px) { dialog.lp-sheet.lps-sheet { width: min(620px, calc(100% - 48px)); } }
+.lps-grid { display: grid; gap: 14px; margin: 6px 0 4px; }
+.lps-row { display: grid; gap: 6px; }
+.lps-row > span, .lps-label { font-size: 12px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.lps-row select, .lps-row input[type="number"] {
+  min-height: 44px; width: 100%; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: var(--r-sm);
+  background: var(--surface); color: var(--ink); font: inherit; font-size: 15px;
+}
+.lps-row select:focus-visible, .lps-row input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.lps-two { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 12px; }
+.lps-seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.lps-seg button {
+  flex: 1 1 0; min-width: 72px; min-height: 44px; padding: 0 12px;
+  border: 1px solid var(--border); border-radius: 999px;
+  background: var(--surface); color: var(--ink); font: 600 14px/1.2 inherit; cursor: pointer;
+}
+.lps-seg button[aria-pressed="true"] { border-color: var(--primary); background: var(--accent-soft); color: var(--primary); }
+.lps-seg button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.lps-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14.5px; cursor: pointer; }
+.lps-check input { width: 20px; height: 20px; margin: 0; accent-color: var(--primary); }
+.lps-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; margin: 2px 0 2px; }
+.lps-fact { padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--r-md); background: var(--surface-2); min-width: 0; }
+.lps-fact small { display: block; font-size: 11.5px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--faint); }
+.lps-fact b { display: block; margin-top: 2px; font-size: 14.5px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.lps-checks { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.lps-checks li { display: flex; gap: 10px; align-items: flex-start; font-size: 14px; line-height: 1.4; color: var(--ink); }
+.lps-checks li svg { margin-top: 1px; }
+.lps-checks li.is-ok svg { color: var(--ok); }
+.lps-checks li.is-warn svg { color: var(--warn); }
+.lps-swatches { display: inline-flex; gap: 4px; margin-left: 4px; vertical-align: middle; }
+.lps-swatches i { display: inline-block; width: 14px; height: 14px; border-radius: 4px; border: 1px solid var(--line); }
+.lps-note { margin: 0; font-size: 13px; color: var(--muted); text-wrap: pretty; }
+.lps-progress { height: 4px; border-radius: 4px; background: var(--surface-3); overflow: hidden; }
+.lps-progress i { display: block; height: 100%; width: 0; background: var(--primary); transition: width 0.2s ease; }
+@media (prefers-reduced-motion: reduce) { .lps-progress i { transition: none; } }
+@media (max-width: 520px) { .lps-two { grid-template-columns: minmax(0, 1fr); } }

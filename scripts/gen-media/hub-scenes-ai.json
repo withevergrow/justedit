@@ -1,0 +1,74 @@
+[
+ {
+  "id": "ai-meadow-day",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Wide landscape photograph-quality painting of gently rolling hills covered in a dense meadow of pastel wildflowers and soft grasses: lilac, blush pink, buttercream yellow, white and sage green, the flowers rendered with fine painterly detail that follows the curves of the land, fading softly into a hazy distance. Soft morning light, airy and dreamy, gentle film grain. The upper 45 percent of the image is an empty, very pale sky that fades from soft powder blue to almost white, with no clouds, no sun and no objects. The hills fill the lower part edge to edge. No people, no animals, no buildings, no fences, no text, no watermark.",
+  "model": "gpt-image-2",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "ai-meadow-dusk",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Wide landscape painting of gently rolling hills covered in a dense meadow of wildflowers and soft grasses at late blue dusk: muted violet, dusty rose, pale gold and deep sage, lit softly by fading twilight, painterly detail that follows the curves of the land, hazy distance. The upper 45 percent of the image is an empty, smooth, very dark navy blue sky, deepening to near black at the top, with no clouds, no moon and no stars. Quiet, calm, low contrast, gentle film grain. No people, no animals, no buildings, no text, no watermark.",
+  "model": "gpt-image-2",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "ai-riso-day",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "A flat risograph-style print illustration of a calm countryside: a clear mid-blue sky with a few cream paper-cut cumulus cloud shapes with soft rounded tops, one rounded blue tree on the left, a row of coral-orange hedges across the middle, and pale green ploughed fields with gentle curved furrow lines in the foreground. Limited palette of blue, cream, coral and sage, visible grain and slight misregistration like a real riso print, bold simple shapes, lots of open sky in the upper half. No people, no buildings, no text, no watermark.",
+  "model": "gpt-image-2",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "ai-riso-night",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "A flat risograph-style print illustration of a calm countryside at night: a deep navy sky with a few muted cream paper-cut cloud shapes with soft rounded tops, one rounded periwinkle-blue tree on the left, a row of dusky coral hedges across the middle, and dark green ploughed fields with gentle curved furrow lines in the foreground. Limited palette of navy, muted cream, dusky coral and deep green, visible grain and slight misregistration like a real riso print, bold simple shapes, lots of open dark sky in the upper half. No moon, no stars, no people, no buildings, no text, no watermark.",
+  "model": "gpt-image-2",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "ai-clouds-day",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Huge soft white cumulus clouds piled high above bright green rolling hills, painterly realism like a calm film still. Clear mid-blue sky, sunlit cloud tops with gentle grey-blue shadows underneath, soft light on the grass. The hills occupy only the bottom fifth of the image, the clouds fill the middle, open blue sky across the top. Peaceful, uplifting, high detail, natural colours. No people, no buildings, no roads, no birds, no text, no watermark.",
+  "model": "gpt-image-2",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "ai-clouds-dusk",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Huge soft cumulus clouds piled high above dark rolling hills at late dusk, painterly realism like a calm film still. Deep indigo sky fading to dusky violet near the horizon, the clouds lit faintly lavender and slate from the last light, the hills almost black-green. The hills occupy only the bottom fifth of the image, the clouds fill the middle. Quiet, calm, low contrast. No moon, no stars, no people, no buildings, no text, no watermark.",
+  "model": "gpt-image-2",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "ai-golden",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "A painterly sky of glowing golden, amber and apricot clouds at sunset rolling towards the viewer, with deep warm umber and plum shadows at the edges and corners, oil-painting texture with soft visible brushwork, cinematic and calm. Three small white doves gliding far away on the right side. No land, no people, no text, no watermark.",
+  "model": "gpt-image-2",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "ai-blossom-sky",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Cherry blossom branches with clusters of pink and white five-petal flowers and a few fresh leaves hanging into the frame from the top left and top right corners, framing a calm, clear, soft cornflower blue sky. The branches reach only about a third of the way down; the centre and the whole lower half are empty, smooth blue sky. Crisp detailed blossoms, soft daylight, gentle painterly finish. No people, no birds, no text, no watermark.",
+  "model": "gpt-image-2",
+  "date": "2026-11-26"
+ },
+ {
+  "id": "ai-blossom-night",
+  "size": "1536x1024",
+  "quality": "medium",
+  "prompt": "Cherry blossom branches with clusters of pale pink and white five-petal flowers hanging into the frame from the top left and top right corners, framing a calm, clear, deep navy night sky. The blossoms are softly lit as if by a warm lantern. The branches reach only about a third of the way down; the centre and the whole lower half are empty, smooth dark blue sky. Gentle painterly finish. No moon, no stars, no people, no text, no watermark.",
+  "model": "gpt-image-2",
+  "date": "2026-11-26"
+ }
+]

@@ -1,0 +1,105 @@
+{
+ "shell.menu": {
+  "title": "Menu",
+  "short": "Everything for the file and the app: open, save, versions, settings and help",
+  "long": "The logo opens one menu with five columns. File opens and imports designs. Save keeps a version, shows the version history and downloads a copy of the file. Edit has Undo, Redo, Swap colours & fonts, Resize, Pages and the Brand kit. View switches between Simple and Expert, light and dark, and opens Settings. Help has the keyboard shortcuts and the privacy proof.",
+  "where": [
+   "To start a new design or open one you made before",
+   "To go back to an earlier version",
+   "To change the theme or the speed settings"
+  ],
+  "tip": "Left and Right arrows jump between the columns."
+ },
+ "shell.title": {
+  "title": "Design options",
+  "short": "Rename, resize or duplicate this design",
+  "long": "Click the name to rename the design. The arrow beside it opens Rename, Resize, Duplicate design, Your designs and Download a copy of the file.",
+  "where": [
+   "To make the same design in another size",
+   "To try a variation without changing the original"
+  ]
+ },
+ "shell.status": {
+  "title": "Saved on this device",
+  "short": "Your design saves itself in this browser, and nothing is uploaded",
+  "long": "The dot turns grey while saving and green once saved. Every change is kept on this device only. Click the status to open the privacy proof: a live count of what this page has sent, which stays at zero for your photos and designs.",
+  "where": [
+   "To check that your work is saved",
+   "To see for yourself that nothing leaves the device"
+  ]
+ },
+ "shell.share": {
+  "title": "Share",
+  "short": "Send the finished picture to another app",
+  "long": "Share opens the Download panel with its Share button ready. On phones and in browsers that can, it opens the system share sheet with the file; elsewhere it downloads the file so you can attach it.",
+  "where": [
+   "To post straight to WhatsApp, Instagram or email from a phone"
+  ]
+ },
+ "rail.templates": {
+  "title": "Templates",
+  "short": "Ready-made designs for this size, and layouts that keep your photo",
+  "long": "Templates opens on designs made for the size you are working in, with search and seasonal picks. Pick one and every word, colour and photo stays editable. Resize and earlier sizes are in the title menu and in the toolbar when nothing is selected.",
+  "where": [
+   "To start from a finished design",
+   "To restyle a photo with a layout"
+  ]
+ },
+ "rail.photos": {
+  "title": "Photos",
+  "short": "Your photos on this device, and free photos to use",
+  "long": "On this device lists every photo you have added, the ones in this design first. Free photos are a library you can use without credit. Photos you add stay on this device.",
+  "where": [
+   "To add another photo to the design",
+   "To find a free photo for a background"
+  ]
+ },
+ "rail.photo": {
+  "title": "Edit photo",
+  "short": "Adjust, filters and looks for the selected photo",
+  "long": "Edit photo works on the photo you selected, or the main photo when nothing is selected. Adjust has light, colour and detail, plus crop, rotate and remove background. Filters shows your photo with each look. Looks are saved recipes of edits you can reuse and share.",
+  "where": [
+   "To brighten or warm up a photo",
+   "To give several photos the same look"
+  ]
+ },
+ "photo.tabs": {
+  "title": "Adjust, Filters, Looks",
+  "short": "Three ways to change the photo, in one place",
+  "long": "Adjust is for exact edits with sliders. Filters are one-tap styles shown on your photo. Looks are saved sets of edits, yours or shared ones. The tab you used last opens next time.",
+  "where": [
+   "Adjust for fixing light and colour",
+   "Filters for a quick style",
+   "Looks to repeat the same edit on other photos"
+  ]
+ },
+ "apps.fields": {
+  "title": "Fill from a list",
+  "short": "Make many designs from one, with a fill-in word for each name",
+  "long": "Turn words in the design into fill-in words like {name}, then paste or open a list. One design is made for every row: certificates for a class, badges for an event, cards for each guest.",
+  "where": [
+   "Certificates with each student's name",
+   "Name badges and place cards",
+   "Price cards from a product list"
+  ]
+ },
+ "apps.privacy": {
+  "title": "Privacy",
+  "short": "Hide faces, number plates and text before you post",
+  "long": "Box, pixelate or blur parts of the photo. Box is the safest for text: the hidden part cannot be recovered from the saved picture.",
+  "where": [
+   "Number plates and house numbers",
+   "Faces of people who did not agree to be posted",
+   "Names and numbers on documents"
+  ]
+ },
+ "apps.brand": {
+  "title": "Brand kit",
+  "short": "Your colours, fonts and logo, ready in every panel",
+  "long": "Save your brand colours, fonts and logo once. They appear first in colour pickers and fonts, and Swap colours & fonts can apply them to any design.",
+  "where": [
+   "Posts that always match your shop",
+   "A team that wants the same colours every time"
+  ]
+ }
+}

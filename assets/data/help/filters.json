@@ -1,0 +1,386 @@
+{
+  "looks.portrait": {
+    "title": "Portrait looks",
+    "short": "Studio-grade grades for people: skin, light and mood.",
+    "long": "Each portrait look combines gentle skin retouching that keeps pores, shaped light and a colour grade a retoucher would build by hand. They are made of ordinary effects, so they stay editable in Expert mode. Use the Strength slider to set how much of the look you want.",
+    "where": [
+      "Headshots and profile photos",
+      "Fashion and beauty",
+      "Family and lifestyle portraits"
+    ],
+    "demo": "luminous-skin"
+  },
+  "looks.scene": {
+    "title": "Scene looks",
+    "short": "Landscape, city and travel grades with real light and atmosphere.",
+    "long": "Scene looks shape light and atmosphere as well as colour: golden-hour glow, mist, blue hour, neon bloom and film print. Lengths follow the size of your photo, so a look reads the same on a post and on a print. Strength scales every part of the look together.",
+    "where": [
+      "Travel and holiday photos",
+      "Landscapes and cities",
+      "Posters and banners"
+    ],
+    "demo": "late-sun"
+  },
+  "looks.product": {
+    "title": "Product looks",
+    "short": "Commercial finishes for products, food and catalogues.",
+    "long": "Product looks are built the way a commercial retoucher works: clean neutral whites, controlled contrast, surface texture and output sharpening, or a dark luxury gloss. True Colour and Clean Commerce keep colours faithful for shops. Strength lets you dial each look in.",
+    "where": [
+      "Online shop listings",
+      "Catalogues and menus",
+      "Brand campaigns"
+    ],
+    "demo": "pure-white"
+  },
+  "looks.strength": {
+    "title": "Look strength",
+    "short": "How much of the look is applied, from 0 (the photo as it was) to 100.",
+    "long": "Each item has its own strength: 0 shows your photo without it, 100 the full look. The default is tuned for each look. A drag of the slider is one undo step.",
+    "where": [
+      "Soften a look on a bright photo",
+      "Strengthen it on a flat one"
+    ],
+    "demo": "editorial-matte"
+  },
+  "look.luminous-skin": {
+    "title": "Luminous Skin",
+    "short": "Beauty retouch: even, glowing skin that keeps its pores, softly lifted light and clean, flattering colour.",
+    "long": "Beauty retouch: even, glowing skin that keeps its pores, softly lifted light and clean, flattering colour. It is made of 8 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Beauty and skincare portraits",
+      "Headshots that need gentle retouching",
+      "Close-ups in soft light"
+    ],
+    "demo": "luminous-skin"
+  },
+  "look.editorial-matte": {
+    "title": "Editorial Matte",
+    "short": "Fashion-editorial print: lifted inky blacks, calm muted colour, cool shadows against warm skin, fine grain.",
+    "long": "Fashion-editorial print: lifted inky blacks, calm muted colour, cool shadows against warm skin, fine grain. It is made of 7 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 90; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Fashion editorials and lookbooks",
+      "Moody personal branding",
+      "Portraits for print layouts"
+    ],
+    "demo": "editorial-matte"
+  },
+  "look.window-light": {
+    "title": "Window Light",
+    "short": "Soft north-window light: a gentle fall-off across the face, open shadows, quiet daylight colour.",
+    "long": "Soft north-window light: a gentle fall-off across the face, open shadows, quiet daylight colour. It is made of 8 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Indoor portraits near a window",
+      "Lifestyle and home sessions",
+      "Calm, natural headshots"
+    ],
+    "demo": "window-light"
+  },
+  "look.chiaroscuro": {
+    "title": "Chiaroscuro",
+    "short": "Warm low-key portrait in the old-master manner: one pool of light on the face, deep amber shadows.",
+    "long": "Warm low-key portrait in the old-master manner: one pool of light on the face, deep amber shadows. It is made of 9 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 90; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Low-key studio portraits",
+      "Dramatic character or artist portraits",
+      "Evening light with dark backgrounds"
+    ],
+    "demo": "chiaroscuro"
+  },
+  "look.high-key-studio": {
+    "title": "High-Key Studio",
+    "short": "Bright fashion studio: clean near-white backdrop, luminous skin, airy shadows and crisp eyes and hair.",
+    "long": "Bright fashion studio: clean near-white backdrop, luminous skin, airy shadows and crisp eyes and hair. It is made of 8 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Bright studio portraits on white",
+      "Fashion and beauty campaigns",
+      "Clean team or profile photos"
+    ],
+    "demo": "high-key-studio"
+  },
+  "look.silver-gelatin": {
+    "title": "Silver Gelatin",
+    "short": "Fine-art black and white: luminous skin, a long rich tonal scale, deep blacks and a faint warm tone.",
+    "long": "Fine-art black and white: luminous skin, a long rich tonal scale, deep blacks and a faint warm tone. It is made of 6 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 100; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Fine-art black and white portraits",
+      "Timeless profile pictures",
+      "Editorial features and book covers"
+    ],
+    "demo": "silver-gelatin"
+  },
+  "look.golden-skin": {
+    "title": "Golden Skin Glow",
+    "short": "Late-sun warmth on skin: honeyed highlights, a soft halo of light, rich but believable colour.",
+    "long": "Late-sun warmth on skin: honeyed highlights, a soft halo of light, rich but believable colour. It is made of 7 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 80; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Outdoor portraits at sunset",
+      "Summer and holiday portraits",
+      "Warm lifestyle campaigns"
+    ],
+    "demo": "golden-skin"
+  },
+  "look.cover-crisp": {
+    "title": "Cover Crisp",
+    "short": "Magazine-cover finish: refined skin, sculpted mid-tone detail, clear eyes and print-ready sharpness.",
+    "long": "Magazine-cover finish: refined skin, sculpted mid-tone detail, clear eyes and print-ready sharpness. It is made of 8 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Magazine covers and posters",
+      "Beauty close-ups for print",
+      "Polished corporate portraits"
+    ],
+    "demo": "cover-crisp"
+  },
+  "look.cinematic-portrait": {
+    "title": "Cinematic Portrait",
+    "short": "A frame from a feature film: teal shadows against warm skin, soft filmic contrast, halation and grain.",
+    "long": "A frame from a feature film: teal shadows against warm skin, soft filmic contrast, halation and grain. It is made of 8 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Story-telling portraits",
+      "Music and film promotion",
+      "Street portraits at dusk"
+    ],
+    "demo": "cinematic-portrait"
+  },
+  "look.clamshell-drama": {
+    "title": "Clamshell Drama",
+    "short": "Butterfly beauty light with bite: a bright frontal key from above, sculpted cheekbones, a dark falling frame.",
+    "long": "Butterfly beauty light with bite: a bright frontal key from above, sculpted cheekbones, a dark falling frame. It is made of 9 effects (tone curves, colour grading and skin retouching) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Beauty shots with butterfly light",
+      "Make-up and hair portfolios",
+      "Bold headshots on dark grounds"
+    ],
+    "demo": "clamshell-drama"
+  },
+  "look.late-sun": {
+    "title": "Late Sun",
+    "short": "Golden hour, made right: low warm sun, glowing highlights, cool clean shadows and a soft veil of light.",
+    "long": "Golden hour, made right: low warm sun, glowing highlights, cool clean shadows and a soft veil of light. It is made of 7 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Landscapes at golden hour",
+      "Travel and beach scenes",
+      "Warm city streets"
+    ],
+    "demo": "late-sun"
+  },
+  "look.teal-amber": {
+    "title": "Teal & Amber",
+    "short": "The blockbuster grade, refined: steel-teal shadows, amber highlights, skin kept natural, filmic roll-off.",
+    "long": "The blockbuster grade, refined: steel-teal shadows, amber highlights, skin kept natural, filmic roll-off. It is made of 7 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Cinematic city and travel scenes",
+      "Night streets with warm lights",
+      "Thumbnails and posters"
+    ],
+    "demo": "teal-amber"
+  },
+  "look.nordic-muted": {
+    "title": "Nordic Muted",
+    "short": "Scandinavian calm: pale cool light, softened greens and blues, gentle matte and quiet contrast.",
+    "long": "Scandinavian calm: pale cool light, softened greens and blues, gentle matte and quiet contrast. It is made of 7 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 90; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Minimal landscapes and coastlines",
+      "Interiors and architecture",
+      "Calm brand imagery"
+    ],
+    "demo": "nordic-muted"
+  },
+  "look.moody-forest": {
+    "title": "Moody Forest",
+    "short": "Deep woodland mood: olive and pine greens, muted yellows, cool shadows and a soft inner glow.",
+    "long": "Deep woodland mood: olive and pine greens, muted yellows, cool shadows and a soft inner glow. It is made of 8 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Woods, parks and gardens",
+      "Autumn and rainy scenes",
+      "Outdoor brand stories"
+    ],
+    "demo": "moody-forest"
+  },
+  "look.blue-hour": {
+    "title": "Blue Hour City",
+    "short": "Dusk over the city: deep indigo sky, warm windows and street lights that bloom, crisp architecture.",
+    "long": "Dusk over the city: deep indigo sky, warm windows and street lights that bloom, crisp architecture. It is made of 8 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Cities at dusk",
+      "Architecture with lit windows",
+      "Waterfronts after sunset"
+    ],
+    "demo": "blue-hour"
+  },
+  "look.desert-warmth": {
+    "title": "Desert Warmth",
+    "short": "Sun-baked travel grade: warm terracotta and sand, a pale dusty sky, soft heat in the shadows.",
+    "long": "Sun-baked travel grade: warm terracotta and sand, a pale dusty sky, soft heat in the shadows. It is made of 7 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Desert, dunes and dry landscapes",
+      "Mediterranean travel",
+      "Warm stone architecture"
+    ],
+    "demo": "desert-warmth"
+  },
+  "look.morning-mist": {
+    "title": "Morning Mist",
+    "short": "A still, misty dawn: soft fog towards the horizon, pale warm light breaking through, hushed colour.",
+    "long": "A still, misty dawn: soft fog towards the horizon, pale warm light breaking through, hushed colour. It is made of 7 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Fields, lakes and hills at dawn",
+      "Quiet nature scenes",
+      "Soft backgrounds for text"
+    ],
+    "demo": "morning-mist"
+  },
+  "look.vivid-voyage": {
+    "title": "Vivid Voyage",
+    "short": "Travel-magazine colour: haze cut, deep clean skies, lush but natural greens and crisp, open detail.",
+    "long": "Travel-magazine colour: haze cut, deep clean skies, lush but natural greens and crisp, open detail. It is made of 9 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 80; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Travel and tourism photos",
+      "Hazy landscapes that need depth",
+      "Holiday albums"
+    ],
+    "demo": "vivid-voyage"
+  },
+  "look.neon-nocturne": {
+    "title": "Neon Nocturne",
+    "short": "Night city in neon: magenta and cyan signs that bloom and halate, inky blue shadows, cinematic grain.",
+    "long": "Night city in neon: magenta and cyan signs that bloom and halate, inky blue shadows, cinematic grain. It is made of 9 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Night streets and neon signs",
+      "Concerts and nightlife",
+      "Urban posters"
+    ],
+    "demo": "neon-nocturne"
+  },
+  "look.classic-print": {
+    "title": "Classic Print",
+    "short": "Colour negative on paper: warm creamy highlights, soft blue-green blacks, gentle saturation, real grain.",
+    "long": "Colour negative on paper: warm creamy highlights, soft blue-green blacks, gentle saturation, real grain. It is made of 7 effects (tone curves, colour grading and light and atmosphere) that stay editable in Expert mode. Default strength 90; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Everyday scenes with a film feel",
+      "Street photography",
+      "Nostalgic albums"
+    ],
+    "demo": "classic-print"
+  },
+  "look.pure-white": {
+    "title": "Pure White",
+    "short": "Commercial white-sweep finish: a true white ground without casts, clean neutral shadows, crisp edges.",
+    "long": "Commercial white-sweep finish: a true white ground without casts, clean neutral shadows, crisp edges. It is made of 7 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 90; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Products on white backgrounds",
+      "Marketplace listings",
+      "Catalogue cut-outs"
+    ],
+    "demo": "pure-white"
+  },
+  "look.noir-luxe": {
+    "title": "Noir Luxe",
+    "short": "Luxury dark gloss: deep velvet blacks, polished specular sheen, warm metal and a falling frame.",
+    "long": "Luxury dark gloss: deep velvet blacks, polished specular sheen, warm metal and a falling frame. It is made of 8 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 90; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Watches, perfume and spirits",
+      "Premium products on dark grounds",
+      "Luxury campaigns"
+    ],
+    "demo": "noir-luxe"
+  },
+  "look.clean-commerce": {
+    "title": "Clean Commerce",
+    "short": "Crisp e-commerce: accurate colour, balanced exposure, open shadows and surface detail that sells.",
+    "long": "Crisp e-commerce: accurate colour, balanced exposure, open shadows and surface detail that sells. It is made of 7 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Online shop product photos",
+      "Accurate colour for listings",
+      "Packaging and gadgets"
+    ],
+    "demo": "clean-commerce"
+  },
+  "look.harvest-table": {
+    "title": "Harvest Table",
+    "short": "Food editorial: warm appetising colour, glossy texture, rich reds and fresh greens, a soft dark edge.",
+    "long": "Food editorial: warm appetising colour, glossy texture, rich reds and fresh greens, a soft dark edge. It is made of 8 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Food and restaurant menus",
+      "Bakery and produce",
+      "Recipe blogs"
+    ],
+    "demo": "harvest-table"
+  },
+  "look.brilliant-facet": {
+    "title": "Brilliant Facet",
+    "short": "Jewellery sparkle: icy clean metal, facet contrast, pin-point highlights that glint, a dark velvet ground.",
+    "long": "Jewellery sparkle: icy clean metal, facet contrast, pin-point highlights that glint, a dark velvet ground. It is made of 9 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Jewellery and watches",
+      "Glass and crystal",
+      "Metallic accessories"
+    ],
+    "demo": "brilliant-facet"
+  },
+  "look.powder-pastel": {
+    "title": "Powder Pastel",
+    "short": "Cosmetics clean pastel: soft powdery light, gentle rose and lilac tones, creamy smooth surfaces.",
+    "long": "Cosmetics clean pastel: soft powdery light, gentle rose and lilac tones, creamy smooth surfaces. It is made of 7 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Cosmetics and skincare",
+      "Soft flat-lays",
+      "Beauty brand imagery"
+    ],
+    "demo": "powder-pastel"
+  },
+  "look.cool-steel": {
+    "title": "Cool Steel",
+    "short": "Tech product finish: cool brushed-metal neutrals, glassy deep blacks, precise edges and restrained colour.",
+    "long": "Tech product finish: cool brushed-metal neutrals, glassy deep blacks, precise edges and restrained colour. It is made of 9 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Phones, laptops and gadgets",
+      "Industrial products",
+      "Tech brand banners"
+    ],
+    "demo": "cool-steel"
+  },
+  "look.ice-fresh": {
+    "title": "Ice Fresh",
+    "short": "Beverage freshness: chilled clarity, sparkling droplets, juicy colour and a bright, cool sheen.",
+    "long": "Beverage freshness: chilled clarity, sparkling droplets, juicy colour and a bright, cool sheen. It is made of 9 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Drinks and beverages",
+      "Fruit and fresh produce",
+      "Summer product campaigns"
+    ],
+    "demo": "ice-fresh"
+  },
+  "look.true-colour": {
+    "title": "True Colour",
+    "short": "Fashion catalogue fidelity: faithful garment colour, even light, open shadows and clear fabric texture.",
+    "long": "Fashion catalogue fidelity: faithful garment colour, even light, open shadows and clear fabric texture. It is made of 6 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 100; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Fashion and apparel catalogues",
+      "Colour-critical product shots",
+      "Fabric and textile detail"
+    ],
+    "demo": "true-colour"
+  },
+  "look.airy-lifestyle": {
+    "title": "Airy Lifestyle",
+    "short": "Lifestyle brand light: bright, warm and open, soft shadows, natural creamy whites and calm greens.",
+    "long": "Lifestyle brand light: bright, warm and open, soft shadows, natural creamy whites and calm greens. It is made of 8 effects (tone curves, colour grading and detail and sharpening) that stay editable in Expert mode. Default strength 85; on devices without graphics acceleration only its tone and colour are drawn.",
+    "where": [
+      "Lifestyle brand photos",
+      "Home and interior products",
+      "Bright social posts"
+    ],
+    "demo": "airy-lifestyle"
+  },
+  "looks.stack": {
+    "title": "Applied looks",
+    "short": "Everything on this photo, in the order it is drawn: one row each.",
+    "long": "Looks and a classic filter stack on one photo. Each row shows the photo with only that item, its strength, a switch to hide it, arrows (or drag) to change the order, and × to remove it. Select a row, then tap another look to switch it in the same place. Every change is one undo step; Remove all clears the stack.",
+    "where": [
+      "Combine a retouch look with a colour grade",
+      "Compare two grades by hiding one",
+      "Swap a look without losing the order"
+    ],
+    "demo": "window-light"
+  }
+}

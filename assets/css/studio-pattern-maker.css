@@ -1,0 +1,150 @@
+/* JustEdit studio: the pattern maker 3.0 (le-pattern-maker.js) on the shared studio dialog shell (studio-lab.css,
+   docs/STUDIO-LAB.md), and the gallery of patterns made from the icon packs (Background -> Patterns). Only what is the
+   maker's own lives here, prefixed .sxpm-. Theme tokens only, so dark mode follows. */
+
+.sxpm-card [hidden], .sxp-gallery [hidden] { display: none !important; }
+
+/* ---------- Gallery tiles (Background -> Patterns) ---------- */
+.sxp-grid .sxp-tile i { background-size: cover; background-repeat: no-repeat; background-position: center; }
+.sxp-gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sxp-gallery .sxp-tile i { aspect-ratio: 4 / 3; background-color: var(--surface-2); opacity: 0.55; transition: opacity var(--dur-2, 0.25s) var(--ease, ease); }
+.sxp-gallery .sxp-tile i.is-in { opacity: 1; }
+.sxp-gallery .sxp-tile.is-busy i { opacity: 0.6; }
+.sxp-gallery .sxp-tile span { font-size: 12px; }
+.sxp-gallery .is-missing i { background: repeating-linear-gradient(135deg, var(--surface-2) 0 8px, var(--surface-3) 8px 16px); }
+.sxp-gal-sec .sx-note { margin: 0 0 10px; }
+
+/* ---------- Stage ---------- */
+.sxpm-cv { display: block; background: conic-gradient(var(--surface-3) 25%, var(--surface) 0 50%, var(--surface-3) 0 75%, var(--surface) 0) 0 0 / 16px 16px; }
+.sxpm-note { pointer-events: none; }
+.sxpm-libbtn, .sxpm-libclose { display: none; }
+.sxpm-zoom[aria-pressed="true"] { background: var(--surface-2); }
+
+/* ---------- Library ---------- */
+.sxpm-subtop { display: grid; gap: 10px; }
+.sxpm-subtop:empty { display: none; }
+.sxpm-lp { padding-bottom: 16px; }
+.sxpm-lead { margin: 12px 14px 0; font: 500 12.5px/1.45 var(--font); color: var(--muted); }
+.sxpm-pic { display: block; width: 100%; height: 100%; background: var(--surface-2) center / cover no-repeat; opacity: 0.5; transition: opacity 0.2s var(--ease-out, ease); }
+.sxpm-pic.is-in { opacity: 1; }
+.sxpm-pic.is-missing { background: repeating-linear-gradient(135deg, var(--surface-2) 0 8px, var(--surface-3) 8px 16px); }
+.sxpm-surprise { display: grid; gap: 10px; margin: 14px 14px 0; padding: 14px; border-radius: 16px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.sxpm-surprise h3 { margin: 0; font: 700 13.5px var(--font); color: var(--ink); }
+.sxpm-surprise .sx-lab-hint { margin: -6px 0 0; }
+.sxpm-surprise .sx-lab-row > .sx-lab-btn { flex: none; }
+.sxpm-surprise .sx-lab-select { height: 36px; padding: 0 10px; }
+.sxpm-cats { margin: 12px 0 0; padding: 0 14px; }
+.sxpm-picks { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; padding: 12px 14px 0; }
+.sxpm .sxpm-pick { position: relative; aspect-ratio: 1; padding: 9px; border: 0; border-radius: 12px; background: var(--surface-2); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); transition: background 0.15s, box-shadow 0.15s; }
+.sxpm-pick img { display: block; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
+.sxpm-pick img:not([src]) { visibility: hidden; }
+.sxpm-pick[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent); }
+.sxpm-pick[aria-pressed="true"]::after { content: ""; position: absolute; top: 4px; right: 4px; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); }
+.sxpm-pick.is-missing { opacity: 0.35; }
+.sxpm-pick:focus-visible, .sxpm-chip:focus-visible, .sxpm-layout:focus-visible, .sxpm-style:focus-visible, .sxpm-pal:focus-visible, .sxpm-stylecur:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.sxpm-up { display: grid; padding: 12px 0 0; }
+.sxpm-up .sxpm-picks { padding-top: 8px; }
+.sxpm-upload { display: grid; place-items: center; margin: 0 14px; padding: 20px 12px; border: 1.5px dashed var(--border); border-radius: 14px; background: var(--surface-2); color: var(--ink); cursor: pointer; text-align: center; }
+.sxpm-upload:hover, .sxpm-upload:focus-within { border-color: var(--accent); }
+.sxpm-upload span { display: grid; gap: 4px; justify-items: center; font-size: 13px; }
+.sxpm-upload .sx-ic { width: 22px; height: 22px; color: var(--accent); }
+.sxpm-upload small { color: var(--muted); font-size: 12px; }
+
+/* ---------- Settings: Your icons ---------- */
+.sxpm-tray { display: grid; gap: 8px; }
+.sxpm-tray-h { display: flex; justify-content: space-between; align-items: baseline; font: 600 12.5px var(--font); color: var(--ink); }
+.sxpm-tray-h output { font: 600 12px var(--font); color: var(--muted); font-variant-numeric: tabular-nums; }
+.sxpm-chips { display: flex; flex-wrap: wrap; gap: 8px; max-height: 160px; overflow: auto; padding: 4px 6px 2px 2px; }
+.sxpm .sxpm-chip { position: relative; width: 44px; height: 44px; padding: 7px; border: 0; border-radius: 12px; background: var(--surface); cursor: pointer; box-shadow: inset 0 0 0 1px var(--border); transition: box-shadow 0.15s; }
+.sxpm-chip img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sxpm-chip.is-wait { opacity: 0.45; }
+.sxpm-x { position: absolute; top: -5px; right: -5px; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--ink); color: var(--surface); box-shadow: 0 0 0 2px var(--surface); }
+.sxpm-x .sx-ic { width: 10px; height: 10px; }
+@media (hover: hover) { .sxpm-chip:hover { box-shadow: inset 0 0 0 1.5px var(--accent); } }
+.sxpm-empty { margin: 0; font: 500 12.5px/1.45 var(--font); color: var(--muted); }
+.sxpm-addicons { justify-self: start; }
+.sxpm-stylebox { display: grid; gap: 10px; }
+.sxpm .sxpm-stylecur { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 56px; padding: 6px 12px 6px 6px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+@media (hover: hover) { .sxpm-stylecur:hover { background: var(--surface-2); } }
+.sxpm-stylecur .sxpm-st-art { width: 76px; height: 42px; border-radius: 10px; background: var(--surface-2); flex: none; }
+.sxpm-st-txt { display: grid; gap: 2px; flex: 1 1 auto; min-width: 0; }
+.sxpm-st-txt b { font: 700 14px var(--font); }
+.sxpm-st-txt small { font: 500 12px var(--font); color: var(--muted); }
+.sxpm-st-go { flex: none; font: 600 12.5px var(--font); color: var(--accent); }
+.sxpm-st-art { display: flex; align-items: center; justify-content: center; gap: 4px; }
+.sxpm-st-art img { width: 32px; height: 32px; object-fit: contain; }
+.sxpm-st-art img:not([src]) { visibility: hidden; }
+.sxpm-styles { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sxpm-sgroup { grid-column: 1 / -1; margin: 8px 0 0; font: 700 11px var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.sxpm .sxpm-style { display: grid; gap: 4px; justify-items: center; padding: 8px 4px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); }
+.sxpm-style b { max-width: 100%; font: 600 11.5px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxpm-style.is-on { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent); }
+.sxpm-style.is-mix { grid-column: 1 / -1; grid-auto-flow: column; justify-content: start; gap: 12px; padding: 8px 12px; }
+.sxpm-style.is-mix img { width: 26px; height: 26px; }
+
+/* ---------- Settings: layout, colours, switches ---------- */
+.sxpm-layouts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+.sxpm .sxpm-layout { display: grid; justify-items: center; gap: 2px; min-height: 58px; padding: 7px 4px 6px; border: 0; border-radius: 12px; background: var(--surface-2); color: var(--ink); font: 600 11.5px var(--font); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); }
+.sxpm-layout svg { width: 24px; height: 24px; fill: currentColor; color: var(--muted); }
+.sxpm-layout[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); box-shadow: inset 0 0 0 2px var(--accent); }
+.sxpm-layout[aria-pressed="true"] svg { color: var(--accent); }
+.sxpm-arrange { justify-self: start; }
+.sxpm-arrange + .sx-lab-hint { margin-top: -8px; }
+.sxpm-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2px; padding: 3px; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.sxpm-modes > button { height: 32px; padding: 0 4px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 600 12px var(--font); cursor: pointer; white-space: nowrap; }
+.sxpm-modes > button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(20, 24, 40, 0.12), 0 0 0 1px var(--line); }
+.sxpm-pals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.sxpm .sxpm-pal { display: flex; align-items: center; gap: 8px; height: 36px; padding: 0 10px 0 6px; border: 0; border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 12.5px var(--font); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); text-align: left; }
+.sxpm-pal[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--accent); }
+.sxpm-bars { display: flex; flex: none; width: 40px; height: 22px; border-radius: 6px; overflow: hidden; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.1); }
+.sxpm-bars i { flex: 1; }
+.sx-lab-swatch.is-clear { background: conic-gradient(var(--surface-3) 25%, var(--surface) 0 50%, var(--surface-3) 0 75%, var(--surface) 0) 0 0 / 10px 10px; }
+.sxpm-pal-own, .sxpm-bgs { align-items: center; }
+.sxpm-switch { display: flex; gap: 10px; align-items: flex-start; cursor: pointer; }
+.sxpm-switch input { width: 18px; height: 18px; margin: 1px 0 0; flex: none; accent-color: var(--accent); }
+.sxpm-switch b { display: block; font: 600 12.5px var(--font); color: var(--ink); }
+.sxpm-switch small { display: block; margin-top: 2px; font: 500 12px/1.4 var(--font); color: var(--muted); }
+.sxpm .sx-slider + .sx-slider { margin-top: 0; }
+
+/* ---------- Footer ---------- */
+.sxpm-footl { position: relative; min-width: 0; }
+.sxpm-status { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sxpm-menu { position: absolute; left: 0; bottom: calc(100% + 8px); z-index: 10; display: grid; gap: 2px; min-width: 240px; padding: 6px; border-radius: 14px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -16px rgba(20, 24, 40, 0.45); }
+.sxpm-menu button { display: grid; gap: 2px; padding: 9px 12px; border: 0; border-radius: 9px; background: transparent; color: var(--ink); text-align: left; cursor: pointer; }
+.sxpm-menu button:hover, .sxpm-menu button:focus-visible { background: var(--surface-2); outline: none; }
+.sxpm-menu b { font: 600 13px var(--font); }
+.sxpm-menu small { font: 500 12px var(--font); color: var(--muted); }
+
+.sxpm .sx-lab-seg > button { padding: 0 4px; }
+@media (max-width: 1100px) {
+  .sxpm-card .sx-lab-stagebar .sx-lab-btn { padding: 0 8px; gap: 5px; }
+}
+
+/* ---------- 761 to 900 px: the library slides over ---------- */
+@media (max-width: 900px) and (min-width: 761px) {
+  .sxpm-libbtn, .sxpm-libclose { display: inline-flex; }
+  .sxpm-libclose { justify-self: end; }
+}
+
+/* ---------- Phone: stage on top, Library | Settings below; the actions in one row at the bottom ---------- */
+@media (max-width: 760px) {
+  .sxpm-card .sx-lab-head-actions { display: none; }
+  .sxpm-card .sx-modal-foot { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 8px; padding: 8px 10px calc(8px + env(safe-area-inset-bottom, 0px)); }
+  .sxpm-card .sx-lab-foot-right { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
+  .sxpm-card .sx-modal-foot .sx-lab-btn { height: 44px; padding: 0 10px; white-space: normal; line-height: 1.15; text-align: center; }
+  .sxpm-status, .sxpm-note, .sxpm-lp > .sxpm-lead { display: none; }
+  /* The sheet is short: the library's search and filters scroll away with it, so the pictures get the room. */
+  .sxpm-libtop { position: static; backdrop-filter: none; }
+  .sxpm-picks { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sxpm-styles, .sxpm-layouts { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sxpm-sgroup, .sxpm-style.is-mix { grid-column: 1 / -1; }
+  .sxpm-pal, .sxpm-modes > button { min-height: 40px; }
+  .sxpm .sx-lab-swatch { width: 40px; height: 40px; }
+}
+@media (max-width: 380px) {
+  .sxpm-styles, .sxpm-layouts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sxpm-picks { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sxpm-pic, .sxpm-pick, .sxpm-chip { transition: none; }
+}

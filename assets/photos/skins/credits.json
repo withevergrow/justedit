@@ -1,0 +1,621 @@
+{
+ "note": "Skin pictures and textures made by scripts/gen-media/ (skins.py). Loaded only behind :root[data-skin] selectors.",
+ "files": [
+  {
+   "file": "assets/photos/skins/clear/cut-1.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/cut-2.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/cut-3.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/cut-4.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/foot.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/hero-dark.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/show-agents.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/show-close.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/show-cutout.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/show-expert.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/show-makers.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/show-pdf.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/show-studio.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/clear/tex.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (seamless procedural tile)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/cut-1.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/cut-2.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/cut-3.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/cut-4.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/foot.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/show-agents.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/show-close.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/show-cutout.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/show-expert.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/show-makers.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/show-pdf.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/show-studio.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/tex-dark.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (seamless procedural tile)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/folio/tex.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (seamless procedural tile)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/cut-1.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/cut-2.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/cut-3.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/cut-4.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/foot.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/show-agents.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/show-close.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/show-cutout.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/show-expert.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/show-makers.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/show-pdf.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/show-studio.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "greyscale; top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/tex-dark.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (seamless procedural tile)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/graphite/tex.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (seamless procedural tile)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/cut-1.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/cut-2.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/cut-3.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/cut-4.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/foot.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/hero-dark.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/show-agents.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/show-close.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/show-cutout.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/show-expert.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/show-makers.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/show-pdf.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/show-studio.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/tex-dark.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (seamless procedural tile)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/lumen/tex.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (seamless procedural tile)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/cut-1.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/cut-2.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/cut-3.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/cut-4.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/edge.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (procedural torn edge)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/foot.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/hero.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/show-agents.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/show-close.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/show-cutout.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/show-expert.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/show-makers.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/show-pdf.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/show-studio.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "top-left wash for 4.5:1 text contrast; resized/cropped (scripts/gen-media/skins.py)",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/tex-dark.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (seamless procedural tile)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  },
+  {
+   "file": "assets/photos/skins/paper/tex.webp",
+   "source": "JustEdit (own)",
+   "origin": "drawn by scripts/gen-media/skins.py (seamless procedural tile)",
+   "license": "JustEdit's own",
+   "edited": "none",
+   "for": "Skins session (local_80eaa7db)"
+  }
+ ]
+}

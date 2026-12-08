@@ -1,0 +1,92 @@
+{
+ "family": "Hewnblock",
+ "slug": "hewnblock",
+ "source": "justedit",
+ "version": "1.000",
+ "set": "display-2",
+ "intent": "poster",
+ "collection": "JustEdit originals",
+ "genre": "Woodcut notched block display",
+ "ref": [
+  11
+ ],
+ "feel": [
+  "nostalgic",
+  "tense",
+  "bold"
+ ],
+ "tags": [
+  "woodcut",
+  "wood type",
+  "rough",
+  "blocky",
+  "western",
+  "print",
+  "grunge"
+ ],
+ "categories": [
+  "display",
+  "textured"
+ ],
+ "description": "Wide blocky letters with chipped, hand-cut edges like wood type.",
+ "sample": "GOOD EVENING",
+ "uses": [
+  "Film and gig posters",
+  "Craft beer and food",
+  "Western and folk"
+ ],
+ "concept": "Wide, heavy, squared letters treated like cut wood: seeded triangular bites along every edge and chipped corners, different on each letter, while the counters stay clean so words still read.",
+ "category": "display",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": [
+  {
+   "key": "400",
+   "style": "Regular",
+   "weight": 400,
+   "italic": false
+  },
+  {
+   "key": "700",
+   "style": "Bold",
+   "weight": 700,
+   "italic": false
+  }
+ ],
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/hewnblock/hewnblock-400.woff2",
+   "woff": "assets/fonts/originals/hewnblock/hewnblock-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/hewnblock/hewnblock-700.woff2",
+   "woff": "assets/fonts/originals/hewnblock/hewnblock-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 19776,
+   "woff": 25092
+  },
+  "700": {
+   "woff2": 19520,
+   "woff": 24900
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 560
+ },
+ "build": {
+  "engine": "geo",
+  "tool": "tools/typefoundry/build_set2.py"
+ }
+}

@@ -1,0 +1,1550 @@
+{
+ "$comment": "Mockup scenes (docs/MOCKUPS.md). Each prompt gets the white-surface clause for its surfaces and a no-logos tail added by mockup-process.py. size: 2304x1536 wide, 1536x2304 tall. aspect is width / height of the real surface.",
+ "collections": [
+  {
+   "id": "ember",
+   "name": "Ember concrete",
+   "note": "Dark concrete and warm strips of light",
+   "sample": [
+    "#1B1030",
+    "#F0603C",
+    "#FFBE5A",
+    "#5A3CDC",
+    "#FAF0E6"
+   ],
+   "relight": "hue"
+  },
+  {
+   "id": "dune",
+   "name": "Dune atelier",
+   "note": "Warm plaster, sand and low sun",
+   "sample": [
+    "#F4E3CF",
+    "#D98E5F",
+    "#B5542D",
+    "#F7C9A0",
+    "#FFF6EA"
+   ]
+  },
+  {
+   "id": "marble",
+   "name": "Marble studio",
+   "note": "Bright marble and soft daylight",
+   "sample": [
+    "#EEF2F6",
+    "#9DB4C9",
+    "#2D4A66",
+    "#C9D8E4",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "id": "oak",
+   "name": "Oak desk",
+   "note": "A warm desk at home",
+   "sample": [
+    "#F3EBDD",
+    "#3F7D5B",
+    "#E0A84E",
+    "#1F3B2D",
+    "#FFFDF6"
+   ]
+  },
+  {
+   "id": "pastel",
+   "name": "Pastel pop",
+   "note": "Coloured paper, podiums and crisp shadows",
+   "sample": [
+    "#FFD9E6",
+    "#B9A4F5",
+    "#9FE3C8",
+    "#FFC59E",
+    "#FFF7FB"
+   ],
+   "relight": "hue"
+  },
+  {
+   "id": "hand",
+   "name": "In hand",
+   "note": "Held and used by people",
+   "sample": [
+    "#6E56CF",
+    "#F4C6A8",
+    "#FFE8C9",
+    "#9B6BE0",
+    "#FFF4E8"
+   ]
+  },
+  {
+   "id": "night",
+   "name": "Neon night",
+   "note": "Dark rooms with coloured light",
+   "sample": [
+    "#0B0720",
+    "#FF2D95",
+    "#2D6BFF",
+    "#8A2BE2",
+    "#12D6DF"
+   ],
+   "relight": "hue"
+  },
+  {
+   "id": "clean",
+   "name": "Clean studio",
+   "note": "Plain backdrops and soft shadows",
+   "sample": [
+    "#EEF0F4",
+    "#5B6CFF",
+    "#111827",
+    "#C7CEDB",
+    "#FFFFFF"
+   ]
+  },
+  {
+   "id": "out",
+   "name": "Out and about",
+   "note": "Terraces, rooftops and streets",
+   "sample": [
+    "#F7E7CE",
+    "#2F7D6B",
+    "#F2994A",
+    "#1F3A5F",
+    "#FFF8EC"
+   ]
+  },
+  {
+   "id": "print",
+   "name": "Print room",
+   "note": "Posters and business cards",
+   "sample": [
+    "#F6F1E7",
+    "#E2483A",
+    "#1D1D1F",
+    "#F2B441",
+    "#FFFFFF"
+   ]
+  }
+ ],
+ "scenes": [
+  {
+   "id": "ember-ledge",
+   "name": "Ember ledge",
+   "collection": "ember",
+   "device": "laptop",
+   "tags": [
+    "dark",
+    "concrete",
+    "orange"
+   ],
+   "prompt": "Professional product photograph, three-quarter view from the front left, of a modern thin graphite aluminium laptop standing open on a rough dark concrete plinth. Behind it, tall dark concrete slabs with narrow vertical strips of glowing orange light. Moody and cinematic, soft rim light on the metal, shallow depth of field, 50mm lens, very sharp detail on the laptop.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "ember-pillar",
+   "name": "Ember pillar",
+   "collection": "ember",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "dark",
+    "concrete",
+    "orange"
+   ],
+   "prompt": "Professional product photograph of a modern smartphone standing upright on a rough dark concrete ledge, leaning very slightly back against a small dark concrete block, seen from the front and slightly from the right. Behind it, dark concrete slabs with one narrow vertical strip of glowing orange light. Moody and cinematic, soft rim light along the phone's metal edge, shallow depth of field, 85mm lens, very sharp detail on the phone.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "ember-slab",
+   "name": "Ember slab",
+   "collection": "ember",
+   "device": "tablet",
+   "tags": [
+    "dark",
+    "concrete",
+    "orange"
+   ],
+   "prompt": "Professional product photograph of a modern tablet in landscape orientation leaning back against a dark concrete slab on a dark concrete floor, three-quarter view from the front right. A narrow horizontal strip of glowing orange light runs along the base of the wall behind. Moody and cinematic, soft rim light on the tablet's edge, shallow depth of field, 50mm lens, very sharp detail on the tablet.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.3333
+    }
+   ]
+  },
+  {
+   "id": "ember-duet",
+   "name": "Ember duet",
+   "collection": "ember",
+   "device": "laptop",
+   "tags": [
+    "dark",
+    "concrete",
+    "orange",
+    "two devices"
+   ],
+   "prompt": "Professional product photograph of a modern graphite laptop standing open on a dark concrete step, and a smartphone standing upright beside it on the right, leaning against a small concrete cube. Both face the camera at a slight angle and are clearly separated from each other. Behind them, dark concrete walls with two narrow vertical strips of glowing orange light. Moody and cinematic, soft rim light, 50mm lens, both devices in sharp focus.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6,
+     "dev": "laptop"
+    },
+    {
+     "kind": "screen",
+     "aspect": 0.4615,
+     "dev": "smartphone"
+    }
+   ]
+  },
+  {
+   "id": "ember-desk",
+   "name": "Ember desk",
+   "collection": "ember",
+   "device": "monitor",
+   "tags": [
+    "dark",
+    "concrete",
+    "orange"
+   ],
+   "prompt": "Professional product photograph of a large desktop computer monitor on a slim black stand on a dark concrete desk, seen from the front and slightly from the left, with a slim dark keyboard in front of it. Behind it, a dark concrete wall washed with warm orange light from below. Moody and cinematic, 35mm lens, very sharp detail on the monitor.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.7778
+    }
+   ]
+  },
+  {
+   "id": "dune-crest",
+   "name": "Dune crest",
+   "collection": "dune",
+   "device": "laptop",
+   "tags": [
+    "warm",
+    "plaster",
+    "beige"
+   ],
+   "prompt": "Professional product photograph of a modern silver aluminium laptop standing open on a smooth sand-coloured plaster plinth, three-quarter view from the front right. Behind it a warm beige plaster wall with the soft shadow of an arch, and dry pampas grass in a clay vase to one side. Low golden sunlight with long soft shadows, calm and minimal, warm neutral tones, 50mm lens, very sharp detail on the laptop.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "dune-stone",
+   "name": "Dune stone",
+   "collection": "dune",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "warm",
+    "sand",
+    "beige"
+   ],
+   "prompt": "Professional product photograph of a modern smartphone standing upright on fine rippled sand, propped against a rounded sandstone rock, seen from the front at a slight angle. A warm beige plaster wall behind, low golden sunlight with long soft shadows, calm and minimal, 85mm lens, very sharp detail on the phone.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "dune-arch",
+   "name": "Dune arch",
+   "collection": "dune",
+   "device": "tablet",
+   "size": "1536x2304",
+   "tags": [
+    "warm",
+    "plaster",
+    "beige"
+   ],
+   "prompt": "Professional product photograph of a modern tablet in portrait orientation standing upright inside an arched niche of warm beige plaster, leaning slightly back against the wall, seen from the front at a slight angle. A small clay bowl beside it, low golden sunlight with soft shadows, calm and minimal, 50mm lens, very sharp detail on the tablet.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.75
+    }
+   ]
+  },
+  {
+   "id": "dune-duet",
+   "name": "Dune duet",
+   "collection": "dune",
+   "device": "tablet",
+   "tags": [
+    "warm",
+    "plaster",
+    "beige",
+    "two devices"
+   ],
+   "prompt": "Professional product photograph of a modern tablet in landscape orientation leaning against a sand-coloured plaster block, and a smartphone standing upright beside it on the left, leaning against a smaller plaster block. Both face the camera at a slight angle and are clearly separated from each other. Warm beige plaster wall behind, low golden sunlight with long soft shadows, 50mm lens, both devices in sharp focus.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.3333,
+     "dev": "tablet"
+    },
+    {
+     "kind": "screen",
+     "aspect": 0.4615,
+     "dev": "smartphone"
+    }
+   ]
+  },
+  {
+   "id": "dune-frame",
+   "name": "Dune frame",
+   "collection": "dune",
+   "device": "poster",
+   "size": "1536x2304",
+   "tags": [
+    "warm",
+    "plaster",
+    "frame",
+    "print"
+   ],
+   "prompt": "Interior photograph of a large portrait poster in a thin dark walnut frame without a mat, standing on a sand-coloured plaster bench and leaning against a warm beige plaster wall, seen from the front at a very slight angle. A clay vase with dry grass stands beside it. Soft, even, warm daylight on the poster with no shadows falling across it, 50mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster paper inside the frame",
+     "mask": "quad"
+    }
+   ]
+  },
+  {
+   "id": "marble-table",
+   "name": "Marble table",
+   "collection": "marble",
+   "device": "laptop",
+   "tags": [
+    "bright",
+    "marble",
+    "white"
+   ],
+   "prompt": "Professional product photograph of a modern silver aluminium laptop standing open on a white marble table with soft grey veins, three-quarter view from the front left. Bright, airy daylight from a large window, a pale wall behind, a small glass of water and a sprig of eucalyptus on the table. Clean, minimal and high-key, 50mm lens, very sharp detail on the laptop.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "marble-flat",
+   "name": "Marble flat lay",
+   "collection": "marble",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "bright",
+    "marble",
+    "flat lay"
+   ],
+   "prompt": "Top-down flat lay photograph of a modern smartphone lying flat on a white marble surface with soft grey veins, perfectly straight with its top towards the top of the picture. Around it, well away from the phone: gold-rimmed glasses, a ceramic cup of black coffee and a small sprig of eucalyptus. Soft daylight with gentle shadows, very sharp detail.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "marble-sketch",
+   "name": "Marble sketch",
+   "collection": "marble",
+   "device": "tablet",
+   "tags": [
+    "bright",
+    "marble",
+    "flat lay"
+   ],
+   "prompt": "Top-down flat lay photograph of a modern tablet in landscape orientation lying flat and perfectly straight on a white marble surface with soft grey veins. A white stylus pen lies beside it, with a small plant and a cup of tea nearby, all well away from the tablet. Soft daylight with gentle shadows, very sharp detail.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.3333
+    }
+   ]
+  },
+  {
+   "id": "marble-monitor",
+   "name": "Marble monitor",
+   "collection": "marble",
+   "device": "monitor",
+   "tags": [
+    "bright",
+    "marble",
+    "white"
+   ],
+   "prompt": "Professional product photograph of a large desktop computer monitor on a slim aluminium stand on a white marble desk, seen from the front and slightly from the right, with a slim wireless keyboard and mouse in front of it. A bright, minimal studio with a pale grey wall behind and soft daylight, 35mm lens, very sharp detail on the monitor.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.7778
+    }
+   ]
+  },
+  {
+   "id": "marble-cards",
+   "name": "Marble card",
+   "collection": "marble",
+   "device": "business card",
+   "tags": [
+    "marble",
+    "green",
+    "card",
+    "print"
+   ],
+   "prompt": "Close-up product photograph of one single business card in landscape format lying flat on a dark green marble surface with fine white veins, seen from above at a slight angle. A brass pen lies beside it, well away from the card. Soft daylight from the side with a gentle shadow under the card, very sharp detail.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 1.75,
+     "dev": "business card"
+    }
+   ]
+  },
+  {
+   "id": "oak-morning",
+   "name": "Oak morning",
+   "collection": "oak",
+   "device": "laptop",
+   "tags": [
+    "desk",
+    "wood",
+    "home"
+   ],
+   "prompt": "Lifestyle product photograph of a modern space-grey laptop standing open on a warm oak desk in a cosy home office, three-quarter view from the front right. A ceramic mug of coffee, a small potted plant and a notebook lie on the desk beside it, soft morning window light from the left, a softly blurred bookshelf behind. 50mm lens, very sharp detail on the laptop.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "oak-studio",
+   "name": "Oak studio",
+   "collection": "oak",
+   "device": "monitor",
+   "tags": [
+    "desk",
+    "wood",
+    "home"
+   ],
+   "prompt": "Lifestyle product photograph of a large desktop computer monitor on a slim stand on an oak desk, seen from the front, with a wireless keyboard, a mouse and a small desk lamp. Softly blurred shelves with plants and books behind, warm evening light, 35mm lens, very sharp detail on the monitor.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.7778
+    }
+   ]
+  },
+  {
+   "id": "oak-notes",
+   "name": "Oak notes",
+   "collection": "oak",
+   "device": "tablet",
+   "tags": [
+    "desk",
+    "wood",
+    "home"
+   ],
+   "prompt": "Lifestyle product photograph of a modern tablet in landscape orientation on a small stand on a warm oak desk, three-quarter view from the front left. An open notebook, a pen and a cup of tea beside it, soft window light, a softly blurred room behind. 50mm lens, very sharp detail on the tablet.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.3333
+    }
+   ]
+  },
+  {
+   "id": "oak-pocket",
+   "name": "Oak stand",
+   "collection": "oak",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "desk",
+    "wood",
+    "home"
+   ],
+   "prompt": "Lifestyle product photograph of a modern smartphone standing upright on a small wooden phone stand on a warm oak desk, seen from the front at a slight angle. A notebook, a pen and a small potted plant beside it, soft window light, a softly blurred room behind. 85mm lens, very sharp detail on the phone.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "oak-duo",
+   "name": "Oak duo",
+   "collection": "oak",
+   "device": "laptop",
+   "tags": [
+    "desk",
+    "wood",
+    "home",
+    "two devices"
+   ],
+   "prompt": "Lifestyle product photograph of a modern silver laptop standing open on a warm oak desk, and a smartphone standing upright on a small wooden stand beside it on the left. Both face the camera at a slight angle and are clearly separated from each other. A mug and a small plant on the desk, soft window light, a softly blurred room behind. 50mm lens, both devices in sharp focus.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6,
+     "dev": "laptop"
+    },
+    {
+     "kind": "screen",
+     "aspect": 0.4615,
+     "dev": "smartphone"
+    }
+   ]
+  },
+  {
+   "id": "pastel-float",
+   "name": "Pink podium",
+   "collection": "pastel",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "pastel",
+    "pink",
+    "studio"
+   ],
+   "prompt": "Studio product photograph of a modern smartphone standing upright on a pastel pink cylindrical podium against a seamless pastel pink paper backdrop, seen from the front at a slight angle. A pastel lilac sphere and a mint green arch block stand beside the podium as props. Hard sunlight with crisp, playful shadows, very sharp detail on the phone.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "pastel-podium",
+   "name": "Lilac podium",
+   "collection": "pastel",
+   "device": "laptop",
+   "tags": [
+    "pastel",
+    "lilac",
+    "studio"
+   ],
+   "prompt": "Studio product photograph of a modern silver laptop standing open on a wide pastel lilac podium against a seamless pastel lilac paper backdrop, three-quarter view from the front left. Peach and mint green geometric blocks stand beside the podium as props. Hard sunlight with crisp, playful shadows, very sharp detail on the laptop.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "pastel-mint",
+   "name": "Mint cube",
+   "collection": "pastel",
+   "device": "tablet",
+   "size": "1536x2304",
+   "tags": [
+    "pastel",
+    "mint",
+    "studio"
+   ],
+   "prompt": "Studio product photograph of a modern tablet in portrait orientation leaning back against a mint green cube on a seamless mint green paper backdrop, seen from the front at a slight angle. A pastel yellow sphere and a pink cone stand nearby as props. Hard sunlight with crisp, playful shadows, very sharp detail on the tablet.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.75
+    }
+   ]
+  },
+  {
+   "id": "pastel-pair",
+   "name": "Peach pair",
+   "collection": "pastel",
+   "device": "smartphone",
+   "tags": [
+    "pastel",
+    "peach",
+    "studio",
+    "two devices"
+   ],
+   "prompt": "Studio product photograph of two identical modern smartphones standing upright side by side on two low round podiums against a seamless pastel peach paper backdrop, each turned slightly towards the other, clearly separated with a gap between them. Hard sunlight with crisp, playful shadows, very sharp detail on both phones.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615,
+     "each": true
+    },
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "pastel-poster",
+   "name": "Sage wall",
+   "collection": "pastel",
+   "device": "poster",
+   "size": "1536x2304",
+   "tags": [
+    "pastel",
+    "green",
+    "frame",
+    "print"
+   ],
+   "prompt": "Interior photograph of a large portrait poster in a thin black frame without a mat, hanging on a pastel sage green wall above a small wooden stool with a vase of dried flowers, seen straight from the front. Soft, even daylight on the poster with no shadows falling across it, 50mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster paper inside the frame",
+     "mask": "quad"
+    }
+   ],
+   "relight": "wash"
+  },
+  {
+   "id": "hand-cafe",
+   "name": "Cafe hand",
+   "collection": "hand",
+   "device": "smartphone",
+   "size": "1024x1536",
+   "tags": [
+    "hand",
+    "cafe",
+    "lifestyle"
+   ],
+   "prompt": "Lifestyle photograph of a hand holding a modern smartphone upright in front of a soft, bright, out-of-focus cafe interior with warm daylight and gentle bokeh. The phone faces the camera at a slight angle and is the sharp focus of the picture, 85mm lens. The fingers hold the phone by its sides and back and do not cover any part of the screen.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "hand-street",
+   "name": "Street hand",
+   "collection": "hand",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "hand",
+    "city",
+    "lifestyle"
+   ],
+   "prompt": "Lifestyle photograph of a hand holding a modern smartphone upright on a city street at golden hour, with softly blurred buildings and warm bokeh lights behind. The phone faces the camera at a slight angle and is the sharp focus of the picture, 85mm lens. The fingers hold the phone by its sides and back and do not cover any part of the screen.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "hand-sofa",
+   "name": "Sofa tablet",
+   "collection": "hand",
+   "device": "tablet",
+   "tags": [
+    "hand",
+    "home",
+    "lifestyle"
+   ],
+   "prompt": "Over-the-shoulder lifestyle photograph of two hands holding a modern tablet in landscape orientation above a lap on a cosy sofa with a knitted blanket. The tablet faces the camera and is the sharp focus of the picture, warm living room softly blurred behind, 50mm lens. The hands hold the tablet by its outer edges only and do not cover any part of the screen.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.3333
+    }
+   ]
+  },
+  {
+   "id": "hand-work",
+   "name": "Cafe laptop",
+   "collection": "hand",
+   "device": "laptop",
+   "tags": [
+    "hand",
+    "cafe",
+    "lifestyle"
+   ],
+   "prompt": "Lifestyle photograph of a modern silver laptop standing open on a small round wooden cafe table, three-quarter view from the front right, with one hand resting on the keyboard and a cup of cappuccino beside it. A softly blurred cafe with warm lights behind, 50mm lens, very sharp detail on the laptop. The hand stays on the keyboard and does not cover any part of the screen.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "hand-desk",
+   "name": "Desk hand",
+   "collection": "hand",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "hand",
+    "desk",
+    "top down"
+   ],
+   "prompt": "Top-down photograph of a hand holding a modern smartphone upright above a tidy light wooden desk with a keyboard, a notebook and a cup of coffee softly out of focus below. The phone is straight with its top towards the top of the picture and is the sharp focus. The fingers hold the phone by its sides and back and do not cover any part of the screen.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "night-neon",
+   "name": "Neon desk",
+   "collection": "night",
+   "device": "laptop",
+   "tags": [
+    "dark",
+    "neon",
+    "magenta",
+    "blue"
+   ],
+   "prompt": "Cinematic product photograph of a modern black laptop standing open on a dark glossy desk in a dark room, three-quarter view from the front left. Magenta and blue neon tube lights glow softly out of focus in the background and reflect in the desk surface. 50mm lens, very sharp detail on the laptop.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "night-glow",
+   "name": "Neon glow",
+   "collection": "night",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "dark",
+    "neon",
+    "magenta",
+    "cyan"
+   ],
+   "prompt": "Cinematic product photograph of a modern smartphone standing upright on a matte black stone surface in a dark room, leaning very slightly back against a small black block, seen from the front at a slight angle. Magenta and cyan neon light strips glow softly out of focus behind it. The surface is matte and does not mirror the phone or its screen. 85mm lens, very sharp detail on the phone.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "night-setup",
+   "name": "Neon setup",
+   "collection": "night",
+   "device": "monitor",
+   "tags": [
+    "dark",
+    "neon",
+    "purple",
+    "desk"
+   ],
+   "prompt": "Cinematic product photograph of a large, very thin desktop computer monitor on a dark desk with a compact keyboard and a mouse, seen from the front and slightly from the right. Purple and blue ambient LED light washes the wall behind, dark room, 35mm lens, very sharp detail on the monitor.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.7778
+    }
+   ]
+  },
+  {
+   "id": "night-tablet",
+   "name": "Neon tablet",
+   "collection": "night",
+   "device": "tablet",
+   "tags": [
+    "dark",
+    "neon",
+    "magenta",
+    "blue"
+   ],
+   "prompt": "Cinematic product photograph of a modern tablet in landscape orientation on a slim black stand on a dark glossy table in a dark room, three-quarter view from the front right. Magenta and blue neon lights glow softly out of focus behind and reflect in the table. 50mm lens, very sharp detail on the tablet.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.3333
+    }
+   ]
+  },
+  {
+   "id": "night-duo",
+   "name": "Neon duo",
+   "collection": "night",
+   "device": "laptop",
+   "tags": [
+    "dark",
+    "neon",
+    "two devices"
+   ],
+   "prompt": "Cinematic product photograph of a modern black laptop standing open on a dark glossy desk, and a smartphone standing upright on a small black stand beside it on the right. Both face the camera at a slight angle and are clearly separated from each other. Magenta and blue neon lights glow softly out of focus behind and reflect in the desk, dark room, 50mm lens, both devices in sharp focus.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6,
+     "dev": "laptop"
+    },
+    {
+     "kind": "screen",
+     "aspect": 0.4615,
+     "dev": "smartphone"
+    }
+   ]
+  },
+  {
+   "id": "print-gallery",
+   "name": "Gallery wall",
+   "collection": "print",
+   "device": "poster",
+   "tags": [
+    "poster",
+    "frame",
+    "interior",
+    "print"
+   ],
+   "prompt": "Interior photograph of a large portrait poster in a thin black frame without a mat, hanging on a warm grey wall above a light oak sideboard with a ceramic vase and a stack of books, seen straight from the front. Soft, even daylight on the poster with no shadows falling across it, 35mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster paper inside the frame",
+     "mask": "quad"
+    }
+   ]
+  },
+  {
+   "id": "print-street",
+   "name": "Street wall",
+   "collection": "print",
+   "device": "poster",
+   "size": "1536x2304",
+   "tags": [
+    "poster",
+    "street",
+    "brick",
+    "print"
+   ],
+   "prompt": "Photograph of a large portrait paper poster pasted flat onto a dark charcoal painted brick wall on a city street, seen at a slight angle from the left, with a strip of pavement below. Soft, even overcast light on the poster with no shadows falling across it, 35mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster"
+    }
+   ]
+  },
+  {
+   "id": "print-lightbox",
+   "name": "Light box",
+   "collection": "print",
+   "device": "poster",
+   "size": "1536x2304",
+   "tags": [
+    "poster",
+    "street",
+    "night",
+    "print"
+   ],
+   "prompt": "Photograph of a bus stop advertising light box with a black metal frame holding one large portrait poster, standing on a city pavement at dusk, seen at a slight angle from the right. Softly blurred street lights and traffic bokeh behind, wet pavement with reflections, 35mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.6667,
+     "dev": "poster panel inside the light box",
+     "mask": "quad",
+     "key": "The poster panel inside the light box is lit from behind and is completely blank, pure white and perfectly uniform: no text, no picture, no pattern, no logo. All four corners of the panel are fully inside the frame and nothing overlaps it."
+    }
+   ]
+  },
+  {
+   "id": "print-slate",
+   "name": "Slate card",
+   "collection": "print",
+   "device": "business card",
+   "tags": [
+    "card",
+    "slate",
+    "dark",
+    "print"
+   ],
+   "prompt": "Close-up product photograph of one single business card in landscape format lying flat on a dark charcoal slate surface, seen from above at a slight angle. A small succulent plant and a black pen lie nearby, well away from the card. Soft light from the side with a gentle shadow under the card, very sharp detail.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 1.75,
+     "dev": "business card"
+    }
+   ]
+  },
+  {
+   "id": "print-hand",
+   "name": "Card in hand",
+   "collection": "print",
+   "device": "business card",
+   "tags": [
+    "card",
+    "hand",
+    "print"
+   ],
+   "prompt": "Close-up lifestyle photograph of a hand holding one single business card in landscape format by its lower right corner between thumb and forefinger, in front of softly blurred dark green foliage. The card faces the camera at a slight angle and is the sharp focus, soft daylight, 85mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 1.75,
+     "dev": "business card",
+     "key": "The business card is completely blank, pure white and unprinted: no text, no picture, no pattern, no logo. Only the tip of the thumb overlaps one corner of the card; the rest of the card is fully visible and fully inside the frame."
+    }
+   ]
+  },
+  {
+   "id": "clean-laptop",
+   "name": "Studio laptop",
+   "collection": "clean",
+   "device": "laptop",
+   "tags": [
+    "studio",
+    "grey",
+    "minimal"
+   ],
+   "prompt": "Studio product photograph of a modern silver aluminium laptop standing open on a seamless light grey surface with a seamless light grey backdrop, three-quarter view from the front left. Soft, even studio light with a gentle shadow under the laptop, minimal and clean, 50mm lens, very sharp detail on the laptop.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "clean-phone",
+   "name": "Studio phone",
+   "collection": "clean",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "studio",
+    "grey",
+    "minimal"
+   ],
+   "prompt": "Studio product photograph of a modern smartphone standing perfectly upright on a seamless light grey surface with a seamless light grey backdrop, seen straight from the front. Soft, even studio light with a gentle shadow behind the phone, minimal and clean, 85mm lens, very sharp detail on the phone.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "clean-float",
+   "name": "Studio tilt",
+   "collection": "clean",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "studio",
+    "blue",
+    "minimal",
+    "floating"
+   ],
+   "prompt": "Studio product photograph of a modern smartphone floating in mid-air in front of a seamless soft blue-grey backdrop, tilted about fifteen degrees clockwise and turned slightly to the left, with a soft shadow on the backdrop behind it. Soft, even studio light, minimal and clean, 85mm lens, very sharp detail on the phone.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ],
+   "relight": "hue"
+  },
+  {
+   "id": "clean-tablet",
+   "name": "Studio tablet",
+   "collection": "clean",
+   "device": "tablet",
+   "tags": [
+    "studio",
+    "cream",
+    "minimal"
+   ],
+   "prompt": "Studio product photograph of a modern tablet in landscape orientation standing on a seamless warm cream surface with a seamless warm cream backdrop, leaning back slightly on a slim stand, three-quarter view from the front right. Soft, even studio light with a gentle shadow, minimal and clean, 50mm lens, very sharp detail on the tablet.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.3333
+    }
+   ]
+  },
+  {
+   "id": "clean-monitor",
+   "name": "Studio monitor",
+   "collection": "clean",
+   "device": "monitor",
+   "tags": [
+    "studio",
+    "grey",
+    "minimal"
+   ],
+   "prompt": "Studio product photograph of a large desktop computer monitor on a slim aluminium stand on a seamless light grey surface with a seamless light grey backdrop, seen from the front and slightly from the left. Soft, even studio light with a gentle shadow, minimal and clean, 35mm lens, very sharp detail on the monitor.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.7778
+    }
+   ]
+  },
+  {
+   "id": "clean-trio",
+   "name": "Studio trio",
+   "collection": "clean",
+   "device": "laptop",
+   "tags": [
+    "studio",
+    "grey",
+    "three devices",
+    "responsive"
+   ],
+   "prompt": "Studio product photograph of three devices standing in a row on a seamless light grey surface with a seamless light grey backdrop: a modern laptop standing open in the middle, a tablet in portrait orientation standing upright on a slim stand to its left, and a smartphone standing upright on a small stand to its right. All three face the camera and are clearly separated from each other with gaps between them. Soft, even studio light with gentle shadows, 50mm lens, all three devices in sharp focus.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6,
+     "dev": "laptop"
+    },
+    {
+     "kind": "screen",
+     "aspect": 0.75,
+     "dev": "tablet"
+    },
+    {
+     "kind": "screen",
+     "aspect": 0.4615,
+     "dev": "smartphone"
+    }
+   ]
+  },
+  {
+   "id": "out-terrace",
+   "name": "Terrace laptop",
+   "collection": "out",
+   "device": "laptop",
+   "tags": [
+    "outdoor",
+    "cafe",
+    "sun"
+   ],
+   "prompt": "Lifestyle product photograph of a modern silver laptop standing open on a small round table on a sunny cafe terrace, three-quarter view from the front left, with an espresso cup beside it. Softly blurred plants, wicker chairs and a street behind, warm dappled sunlight, 50mm lens, very sharp detail on the laptop.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "out-table",
+   "name": "Garden table",
+   "collection": "out",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "outdoor",
+    "garden",
+    "golden hour"
+   ],
+   "prompt": "Lifestyle product photograph of a modern smartphone standing upright on a weathered wooden garden table, propped against a ceramic coffee mug, seen from the front at a slight angle. A softly blurred green garden behind, warm golden hour light, 85mm lens, very sharp detail on the phone.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "out-deck",
+   "name": "Sea deck",
+   "collection": "out",
+   "device": "tablet",
+   "tags": [
+    "outdoor",
+    "sea",
+    "summer"
+   ],
+   "prompt": "Lifestyle product photograph of a modern tablet in landscape orientation leaning back against a woven straw bag on a pale wooden deck, three-quarter view from the front right. A softly blurred turquoise sea and sky behind, bright summer light, 50mm lens, very sharp detail on the tablet.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.3333
+    }
+   ]
+  },
+  {
+   "id": "out-rooftop",
+   "name": "Rooftop dusk",
+   "collection": "out",
+   "device": "laptop",
+   "tags": [
+    "outdoor",
+    "city",
+    "dusk"
+   ],
+   "prompt": "Lifestyle product photograph of a modern dark grey laptop standing open on a wooden table on a rooftop terrace at dusk, three-quarter view from the front right. A softly blurred city skyline with warm lights behind, a string of small lights overhead, 50mm lens, very sharp detail on the laptop.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6
+    }
+   ]
+  },
+  {
+   "id": "out-billboard",
+   "name": "Billboard",
+   "collection": "out",
+   "device": "poster",
+   "tags": [
+    "outdoor",
+    "billboard",
+    "city",
+    "print"
+   ],
+   "prompt": "Photograph of a large landscape advertising billboard with a dark metal frame, mounted on top of a brick building, seen from the street below at a slight angle from the left against a clear blue sky. Bright, even daylight on the billboard with no shadows falling across it, 35mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 2.0,
+     "dev": "billboard",
+     "mask": "quad"
+    }
+   ]
+  },
+  {
+   "id": "out-sign",
+   "name": "Pavement sign",
+   "collection": "out",
+   "device": "poster",
+   "size": "1536x2304",
+   "tags": [
+    "outdoor",
+    "street",
+    "sign",
+    "print"
+   ],
+   "prompt": "Photograph of a wooden A-frame pavement sign standing outside a cafe on a sunny street, seen from the front at a slight angle from the right, holding one large portrait poster panel inside its dark wooden frame. Softly blurred shop fronts and plants behind, even daylight on the panel with no shadows falling across it, 50mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster panel in the sign",
+     "mask": "quad"
+    }
+   ]
+  },
+  {
+   "id": "print-flyer",
+   "name": "Flyer in hand",
+   "collection": "print",
+   "device": "paper",
+   "size": "1536x2304",
+   "tags": [
+    "flyer",
+    "hand",
+    "street",
+    "print"
+   ],
+   "prompt": "Lifestyle photograph of a hand holding one portrait paper flyer by its lower left corner between thumb and fingers, in front of a softly blurred city street at dusk with dark buildings and warm street lights. The background is dark everywhere behind the flyer. The flyer faces the camera at a slight angle and is the sharp focus, lit by soft even light, 85mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "flyer",
+     "key": "The flyer is completely blank, pure white and unprinted: no text, no picture, no pattern, no logo. Only the tip of the thumb overlaps one corner of the flyer; the rest of the flyer is fully visible and fully inside the frame."
+    }
+   ]
+  },
+  {
+   "id": "print-book",
+   "name": "Book cover",
+   "collection": "print",
+   "device": "paper",
+   "size": "1536x2304",
+   "tags": [
+    "book",
+    "cover",
+    "print"
+   ],
+   "prompt": "Product photograph of one hardcover book standing upright on a dark walnut table, seen from the front at a slight angle from the left so the front cover fills most of the view and a little of the spine shows. A softly blurred dark bookshelf behind, soft window light from the left, 85mm lens, very sharp detail on the book.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.6667,
+     "dev": "front cover of the book"
+    }
+   ]
+  },
+  {
+   "id": "print-magazine",
+   "name": "Magazine",
+   "collection": "print",
+   "device": "paper",
+   "tags": [
+    "magazine",
+    "cover",
+    "flat lay",
+    "print"
+   ],
+   "prompt": "Top-down flat lay photograph of one magazine lying closed and perfectly straight on a dark grey linen tablecloth, its front cover facing up with its top towards the top of the picture. A cup of coffee and a pair of glasses lie nearby, well away from the magazine. Soft daylight with gentle shadows, very sharp detail.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7727,
+     "dev": "magazine cover"
+    }
+   ]
+  },
+  {
+   "id": "print-letter",
+   "name": "Letterhead",
+   "collection": "print",
+   "device": "paper",
+   "size": "1536x2304",
+   "tags": [
+    "letter",
+    "stationery",
+    "desk",
+    "print"
+   ],
+   "prompt": "Top-down photograph of one single sheet of letter paper in portrait format lying flat and almost straight on a dark walnut desk, with a fountain pen and a closed dark envelope beside it, well away from the sheet. Soft daylight from the side with a gentle shadow under the paper, very sharp detail.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "sheet of paper"
+    }
+   ]
+  },
+  {
+   "id": "print-pair",
+   "name": "Two cards",
+   "collection": "print",
+   "device": "business card",
+   "tags": [
+    "card",
+    "concrete",
+    "two",
+    "print"
+   ],
+   "prompt": "Close-up product photograph of two business cards in landscape format lying flat side by side on a dark concrete surface, seen from above at a slight angle, the left one a little higher than the right one, with a clear gap between them and neither touching the other. Soft light from the side with gentle shadows under the cards, very sharp detail.",
+   "order": "x",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 1.75,
+     "dev": "business card",
+     "each": true
+    },
+    {
+     "kind": "print",
+     "aspect": 1.75,
+     "dev": "business card"
+    }
+   ]
+  },
+  {
+   "id": "print-trio",
+   "name": "Three frames",
+   "collection": "print",
+   "device": "poster",
+   "tags": [
+    "poster",
+    "frame",
+    "interior",
+    "three",
+    "print"
+   ],
+   "prompt": "Interior photograph of three portrait posters of the same size in thin black frames without mats, hanging in a level row with even gaps on a warm white wall above a dark green velvet sofa, seen straight from the front. Soft, even daylight on the posters with no shadows falling across them, 35mm lens.",
+   "order": "x",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster paper inside the frame",
+     "each": true,
+     "mask": "quad"
+    },
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster paper inside the frame",
+     "mask": "quad"
+    },
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster paper inside the frame",
+     "mask": "quad"
+    }
+   ]
+  },
+  {
+   "id": "print-easel",
+   "name": "Easel",
+   "collection": "print",
+   "device": "poster",
+   "size": "1536x2304",
+   "tags": [
+    "poster",
+    "easel",
+    "event",
+    "print"
+   ],
+   "prompt": "Interior photograph of one large portrait poster board standing on a slim black metal easel in a hotel lobby with dark wood panelled walls and a dark stone floor, seen from the front at a slight angle from the left. The background is dark everywhere behind the board, with softly blurred warm lamps and a plant. Soft, even light on the board with no shadows falling across it, 50mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster board on the easel",
+     "mask": "quad"
+    }
+   ]
+  },
+  {
+   "id": "ember-flat",
+   "name": "Ember flat lay",
+   "collection": "ember",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "dark",
+    "concrete",
+    "flat lay"
+   ],
+   "prompt": "Top-down flat lay photograph of a modern smartphone lying flat and perfectly straight on a rough dark concrete surface, its top towards the top of the picture. A narrow strip of warm orange light falls across the concrete beside it, with a small black notebook and a pen nearby, well away from the phone. Moody and cinematic, very sharp detail.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "ember-wall",
+   "name": "Ember poster",
+   "collection": "ember",
+   "device": "poster",
+   "size": "1536x2304",
+   "tags": [
+    "dark",
+    "concrete",
+    "orange",
+    "poster",
+    "print"
+   ],
+   "prompt": "Photograph of one large portrait poster in a thin black metal frame without a mat, hanging on a rough dark concrete wall, seen from the front at a slight angle from the right. A narrow vertical strip of glowing orange light runs down the wall beside it. Moody and cinematic, with soft, even light on the poster and no shadows falling across it, 50mm lens.",
+   "surfaces": [
+    {
+     "kind": "print",
+     "aspect": 0.7071,
+     "dev": "poster paper inside the frame",
+     "mask": "quad"
+    }
+   ]
+  },
+  {
+   "id": "dune-monitor",
+   "name": "Dune monitor",
+   "collection": "dune",
+   "device": "monitor",
+   "tags": [
+    "warm",
+    "plaster",
+    "beige"
+   ],
+   "prompt": "Professional product photograph of a large desktop computer monitor on a slim stand on a sand-coloured plaster desk, seen from the front and slightly from the right, with a slim keyboard in front of it and a clay vase with dry grass beside it. A warm beige plaster wall behind with soft shadows, low golden sunlight, calm and minimal, 35mm lens, very sharp detail on the monitor.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.7778
+    }
+   ]
+  },
+  {
+   "id": "marble-duo",
+   "name": "Marble duo",
+   "collection": "marble",
+   "device": "laptop",
+   "tags": [
+    "bright",
+    "marble",
+    "two devices"
+   ],
+   "prompt": "Professional product photograph of a modern silver laptop standing open on a white marble table with soft grey veins, and a smartphone standing upright on a small clear stand beside it on the right. Both face the camera at a slight angle and are clearly separated from each other. Bright, airy daylight, a pale wall behind, clean and high-key, 50mm lens, both devices in sharp focus.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.6,
+     "dev": "laptop"
+    },
+    {
+     "kind": "screen",
+     "aspect": 0.4615,
+     "dev": "smartphone"
+    }
+   ]
+  },
+  {
+   "id": "oak-flat",
+   "name": "Oak flat lay",
+   "collection": "oak",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "desk",
+    "wood",
+    "flat lay"
+   ],
+   "prompt": "Top-down flat lay photograph of a modern smartphone lying flat and perfectly straight on a warm oak desk, its top towards the top of the picture. An open notebook, a pen, a cup of coffee and a small plant are arranged around it, well away from the phone. Soft morning window light with gentle shadows, very sharp detail.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "oak-lounge",
+   "name": "Oak lounge",
+   "collection": "oak",
+   "device": "monitor",
+   "tags": [
+    "home",
+    "tv",
+    "living room"
+   ],
+   "prompt": "Interior photograph of a large flat-screen television mounted on a warm white wall above a low oak media console in a cosy living room, seen from the front at a slight angle from the left. Plants and books on the console, a soft armchair at the edge of the frame, warm evening light, 35mm lens, very sharp detail on the television.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.7778,
+     "dev": "television"
+    }
+   ]
+  },
+  {
+   "id": "pastel-screen",
+   "name": "Lemon screen",
+   "collection": "pastel",
+   "device": "monitor",
+   "tags": [
+    "pastel",
+    "yellow",
+    "studio"
+   ],
+   "prompt": "Studio product photograph of a large desktop computer monitor on a slim white stand on a pastel yellow podium against a seamless pastel yellow paper backdrop, seen from the front and slightly from the left. A pastel pink sphere and a lilac arch block stand beside it as props. Hard sunlight with crisp, playful shadows, very sharp detail on the monitor.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.7778
+    }
+   ]
+  },
+  {
+   "id": "hand-night",
+   "name": "Night hand",
+   "collection": "hand",
+   "device": "smartphone",
+   "size": "1536x2304",
+   "tags": [
+    "hand",
+    "night",
+    "city",
+    "neon"
+   ],
+   "prompt": "Lifestyle photograph of a hand holding a modern smartphone upright on a city street at night, with softly blurred neon signs and colourful bokeh lights behind. The phone faces the camera at a slight angle and is the sharp focus of the picture, 85mm lens. The fingers hold the phone by its sides and back and do not cover any part of the screen.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.4615
+    }
+   ]
+  },
+  {
+   "id": "hand-wide",
+   "name": "Two hands",
+   "collection": "hand",
+   "device": "smartphone",
+   "tags": [
+    "hand",
+    "landscape",
+    "video",
+    "game"
+   ],
+   "prompt": "Lifestyle photograph of two hands holding a modern smartphone sideways in landscape orientation, one hand at each short end, in front of a softly blurred cosy living room. The phone faces the camera and is the sharp focus of the picture, 50mm lens. The thumbs rest on the outer edges of the phone and do not cover any part of the screen.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 2.1667
+    }
+   ]
+  },
+  {
+   "id": "hand-pen",
+   "name": "Drawing hand",
+   "collection": "hand",
+   "device": "tablet",
+   "tags": [
+    "hand",
+    "stylus",
+    "drawing",
+    "desk"
+   ],
+   "prompt": "Top-down lifestyle photograph of a modern tablet in landscape orientation lying flat and straight on a light wooden desk, with a hand holding a white stylus pen at the lower right corner of the tablet. Colour swatches and a cup of tea lie nearby. Soft daylight, very sharp detail.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 1.3333,
+     "key": "The tablet screen is switched on and displays a completely blank, pure white, perfectly uniform flat white rectangle that fills the display edge to edge: no content, no text, no icons, no reflections, no glare, no gradient. A thin black bezel surrounds the screen, with no notch and no camera cut-out. Only the tip of the pen and the fingertips overlap the lower right corner of the screen; the rest of the screen is fully visible and fully inside the frame."
+    }
+   ]
+  },
+  {
+   "id": "night-hand",
+   "name": "Neon grip",
+   "collection": "night",
+   "device": "tablet",
+   "size": "1536x2304",
+   "tags": [
+    "dark",
+    "neon",
+    "hand"
+   ],
+   "prompt": "Cinematic lifestyle photograph of two hands holding a modern tablet in portrait orientation in a dark room, lit by magenta and blue neon light from the sides. The tablet faces the camera and is the sharp focus of the picture, softly blurred neon tubes behind, 50mm lens. The hands hold the tablet by its outer edges only and do not cover any part of the screen.",
+   "surfaces": [
+    {
+     "kind": "screen",
+     "aspect": 0.75
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,159 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s96-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.38"/>
+    </pattern>
+    <radialGradient id="s96-glow" cx="35%" cy="32%" r="55%">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.18"/>
+      <stop offset="65%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.06"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s96-log-grad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.22"/>
+      <stop offset="100%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.02"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s96-dots)"/>
+  <rect width="800" height="600" fill="url(#s96-glow)"/>
+
+  <!-- Main Cryo Vault Shadows -->
+  <rect x="58" y="64" width="644" height="474" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="52" y="56" width="644" height="474" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Freezer Bank Selector -->
+  <path d="M52 72 C52 63.16 59.16 56 68 56 H680 C688.84 56 696 63.16 696 72 V102 H52 V72 Z" class="c-surface-alt" fill="#F1F5F9"/>
+  <line x1="52" y1="102" x2="696" y2="102" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="74" y="68" width="96" height="22" rx="11" class="c-accent" fill="#06B6D4"/>
+  <rect x="90" y="76" width="64" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+  <rect x="180" y="68" width="88" height="22" rx="11" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="194" y="76" width="60" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+  <rect x="278" y="68" width="88" height="22" rx="11" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="292" y="76" width="60" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+  <!-- Center Multi-Probe 7-Day Log Chart -->
+  <rect x="74" y="120" width="424" height="226" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="92" y="136" width="124" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="414" y="133" width="68" height="14" rx="7" class="c-accent-soft" fill="#ECFEFF"/>
+  <rect x="424" y="138" width="48" height="4" rx="2" class="c-accent" fill="#06B6D4"/>
+
+  <rect x="92" y="160" width="388" height="168" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <!-- Ultra-Low -80C Target Corridor -->
+  <rect x="104" y="216" width="364" height="58" rx="4" class="c-accent-soft" fill="#ECFEFF" fill-opacity="0.7"/>
+  <line x1="104" y1="216" x2="468" y2="216" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.2" stroke-dasharray="4 4"/>
+  <line x1="104" y1="274" x2="468" y2="274" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+  <!-- Dual Probe Telemetry Lines -->
+  <path d="M104 316 L104 246 L146 244 L188 248 L230 242 L272 232 L314 246 L356 244 L398 248 L440 242 L468 245 L468 316 Z" fill="url(#s96-log-grad)"/>
+  <polyline points="104,246 146,244 188,248 230,242 272,232 314,246 356,244 398,248 440,242 468,245" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <polyline points="104,254 146,252 188,255 230,250 272,240 314,254 356,252 398,256 440,250 468,252" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="272" cy="232" r="5" class="c-warning" fill="#F59E0B"/>
+
+  <!-- Bottom Vaccine Cryo-Tray Matrix (8x3 Vial Grid) -->
+  <rect x="74" y="362" width="424" height="148" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="92" y="376" width="104" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+
+  <!-- Row 1 Vials -->
+  <circle cx="114" cy="414" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="152" cy="414" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="190" cy="414" r="11" class="c-primary" fill="#4F46E5"/>
+  <circle cx="228" cy="414" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="266" cy="414" r="11" class="c-success" fill="#10B981"/>
+  <circle cx="304" cy="414" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="342" cy="414" r="11" class="c-primary" fill="#4F46E5"/>
+  <circle cx="380" cy="414" r="11" class="c-success" fill="#10B981"/>
+  <circle cx="418" cy="414" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="456" cy="414" r="11" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+
+  <!-- Row 2 Vials -->
+  <circle cx="114" cy="448" r="11" class="c-primary" fill="#4F46E5"/>
+  <circle cx="152" cy="448" r="11" class="c-success" fill="#10B981"/>
+  <circle cx="190" cy="448" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="228" cy="448" r="11" class="c-primary" fill="#4F46E5"/>
+  <circle cx="266" cy="448" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="304" cy="448" r="11" class="c-success" fill="#10B981"/>
+  <circle cx="342" cy="448" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="380" cy="448" r="11" class="c-primary" fill="#4F46E5"/>
+  <circle cx="418" cy="448" r="11" class="c-success" fill="#10B981"/>
+  <circle cx="456" cy="448" r="11" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Row 3 Vials -->
+  <circle cx="114" cy="482" r="11" class="c-success" fill="#10B981"/>
+  <circle cx="152" cy="482" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="190" cy="482" r="11" class="c-success" fill="#10B981"/>
+  <circle cx="228" cy="482" r="11" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+  <circle cx="266" cy="482" r="11" class="c-primary" fill="#4F46E5"/>
+  <circle cx="304" cy="482" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="342" cy="482" r="11" class="c-success" fill="#10B981"/>
+  <circle cx="380" cy="482" r="11" class="c-accent" fill="#06B6D4"/>
+  <circle cx="418" cy="482" r="11" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+  <circle cx="456" cy="482" r="11" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+
+  <!-- Floating 2.5D Cryo Compliance & Audit Signature Card -->
+  <rect x="494" y="138" width="260" height="390" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+  <rect x="488" y="130" width="260" height="390" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="508" y="150" width="84" height="18" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="520" cy="159" r="3.5" class="c-success" fill="#10B981"/>
+  <rect x="530" y="156" width="48" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+  <!-- Cryo Core Probe Readout -->
+  <rect x="508" y="182" width="220" height="94" rx="12" class="c-accent-soft c-accent-stroke" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.4"/>
+  <rect x="526" y="202" width="84" height="14" rx="7" class="c-ink" fill="#0F172A"/>
+  <rect x="526" y="226" width="136" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+  <rect x="526" y="242" width="184" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+  <rect x="526" y="242" width="154" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+
+  <!-- 4 Audit Log Check Rows -->
+  <rect x="508" y="292" width="220" height="40" rx="9" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="528" cy="312" r="7" class="c-success-soft" fill="#ECFDF5"/>
+  <polyline points="524,312 527,315 532,309" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="546" y="308" width="110" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+
+  <rect x="508" y="342" width="220" height="40" rx="9" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="528" cy="362" r="7" class="c-success-soft" fill="#ECFDF5"/>
+  <polyline points="524,362 527,365 532,359" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="546" y="358" width="96" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+
+  <rect x="508" y="392" width="220" height="40" rx="9" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <circle cx="528" cy="412" r="7" class="c-success-soft" fill="#ECFDF5"/>
+  <polyline points="524,412 527,415 532,409" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="1.8" stroke-linecap="round"/>
+  <rect x="546" y="408" width="124" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.72"/>
+
+  <rect x="508" y="452" width="220" height="44" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="524" y="470" width="128" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+  <circle cx="704" cy="474" r="6" class="c-success" fill="#10B981"/>
+</svg>

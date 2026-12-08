@@ -1,0 +1,399 @@
+{
+ "id": "de-clean",
+ "lang": "de",
+ "langs": [
+  "deu"
+ ],
+ "kind": "clean",
+ "dpi": 200,
+ "width": 1654,
+ "height": 429,
+ "image": "de-clean.png",
+ "text": "Die Lieferung von zwölf Kartons Druckerpapier traf am Montagmorgen im Lager ein. Der Fahrer bat an der\nLaderampe um eine Unterschrift, und das Paket wurde vor dem Einlagern geprüft. Bitte überweisen Sie\nden Gesamtbetrag von 1.250,00 EUR innerhalb von dreißig Tagen.",
+ "lines": [
+  {
+   "text": "Die Lieferung von zwölf Kartons Druckerpapier traf am Montagmorgen im Lager ein. Der Fahrer bat an der",
+   "words": [
+    {
+     "text": "Die",
+     "box": [
+      120,
+      128,
+      165,
+      150
+     ]
+    },
+    {
+     "text": "Lieferung",
+     "box": [
+      173.3,
+      128,
+      298.4,
+      156
+     ]
+    },
+    {
+     "text": "von",
+     "box": [
+      306.8,
+      134,
+      355.2,
+      150
+     ]
+    },
+    {
+     "text": "zwölf",
+     "box": [
+      363.5,
+      128,
+      431.8,
+      150
+     ]
+    },
+    {
+     "text": "Kartons",
+     "box": [
+      440.2,
+      128,
+      543.6,
+      150
+     ]
+    },
+    {
+     "text": "Druckerpapier",
+     "box": [
+      551.9,
+      128,
+      740.3,
+      156
+     ]
+    },
+    {
+     "text": "traf",
+     "box": [
+      748.6,
+      128,
+      792,
+      150
+     ]
+    },
+    {
+     "text": "am",
+     "box": [
+      800.3,
+      134,
+      842,
+      150
+     ]
+    },
+    {
+     "text": "Montagmorgen",
+     "box": [
+      850.3,
+      128,
+      1052.1,
+      156
+     ]
+    },
+    {
+     "text": "im",
+     "box": [
+      1060.4,
+      128,
+      1092.1,
+      150
+     ]
+    },
+    {
+     "text": "Lager",
+     "box": [
+      1100.4,
+      128,
+      1177.2,
+      156
+     ]
+    },
+    {
+     "text": "ein.",
+     "box": [
+      1185.5,
+      128,
+      1233.9,
+      150
+     ]
+    },
+    {
+     "text": "Der",
+     "box": [
+      1242.2,
+      128,
+      1290.5,
+      150
+     ]
+    },
+    {
+     "text": "Fahrer",
+     "box": [
+      1298.9,
+      128,
+      1387.2,
+      150
+     ]
+    },
+    {
+     "text": "bat",
+     "box": [
+      1395.6,
+      128,
+      1437.3,
+      150
+     ]
+    },
+    {
+     "text": "an",
+     "box": [
+      1445.6,
+      134,
+      1479,
+      150
+     ]
+    },
+    {
+     "text": "der",
+     "box": [
+      1487.3,
+      128,
+      1530.7,
+      150
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Laderampe um eine Unterschrift, und das Paket wurde vor dem Einlagern geprüft. Bitte überweisen Sie",
+   "words": [
+    {
+     "text": "Laderampe",
+     "box": [
+      120,
+      173,
+      271.8,
+      201
+     ]
+    },
+    {
+     "text": "um",
+     "box": [
+      280.1,
+      179,
+      321.8,
+      195
+     ]
+    },
+    {
+     "text": "eine",
+     "box": [
+      330.1,
+      173,
+      386.8,
+      195
+     ]
+    },
+    {
+     "text": "Unterschrift,",
+     "box": [
+      395.2,
+      173,
+      556.9,
+      199
+     ]
+    },
+    {
+     "text": "und",
+     "box": [
+      565.2,
+      173,
+      615.3,
+      195
+     ]
+    },
+    {
+     "text": "das",
+     "box": [
+      623.6,
+      173,
+      672,
+      195
+     ]
+    },
+    {
+     "text": "Paket",
+     "box": [
+      680.3,
+      173,
+      757,
+      195
+     ]
+    },
+    {
+     "text": "wurde",
+     "box": [
+      765.4,
+      173,
+      847.1,
+      195
+     ]
+    },
+    {
+     "text": "vor",
+     "box": [
+      855.4,
+      179,
+      897.1,
+      195
+     ]
+    },
+    {
+     "text": "dem",
+     "box": [
+      905.4,
+      173,
+      963.8,
+      195
+     ]
+    },
+    {
+     "text": "Einlagern",
+     "box": [
+      972.1,
+      173,
+      1098.9,
+      201
+     ]
+    },
+    {
+     "text": "geprüft.",
+     "box": [
+      1107.2,
+      173,
+      1208.9,
+      201
+     ]
+    },
+    {
+     "text": "Bitte",
+     "box": [
+      1217.3,
+      173,
+      1277.3,
+      195
+     ]
+    },
+    {
+     "text": "überweisen",
+     "box": [
+      1285.6,
+      173,
+      1439,
+      195
+     ]
+    },
+    {
+     "text": "Sie",
+     "box": [
+      1447.4,
+      173,
+      1490.7,
+      195
+     ]
+    }
+   ]
+  },
+  {
+   "text": "den Gesamtbetrag von 1.250,00 EUR innerhalb von dreißig Tagen.",
+   "words": [
+    {
+     "text": "den",
+     "box": [
+      120,
+      218,
+      170.1,
+      240
+     ]
+    },
+    {
+     "text": "Gesamtbetrag",
+     "box": [
+      178.4,
+      218,
+      368.5,
+      246
+     ]
+    },
+    {
+     "text": "von",
+     "box": [
+      376.8,
+      224,
+      425.2,
+      240
+     ]
+    },
+    {
+     "text": "1.250,00",
+     "box": [
+      433.5,
+      218,
+      550.3,
+      244
+     ]
+    },
+    {
+     "text": "EUR",
+     "box": [
+      558.6,
+      218,
+      622,
+      240
+     ]
+    },
+    {
+     "text": "innerhalb",
+     "box": [
+      630.3,
+      218,
+      753.7,
+      240
+     ]
+    },
+    {
+     "text": "von",
+     "box": [
+      762.1,
+      224,
+      810.4,
+      240
+     ]
+    },
+    {
+     "text": "dreißig",
+     "box": [
+      818.8,
+      218,
+      910.5,
+      246
+     ]
+    },
+    {
+     "text": "Tagen.",
+     "box": [
+      918.8,
+      218,
+      1008.9,
+      246
+     ]
+    }
+   ]
+  }
+ ]
+}

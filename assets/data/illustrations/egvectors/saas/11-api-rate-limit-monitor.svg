@@ -1,0 +1,132 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <pattern id="s11-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.26"/>
+    </pattern>
+    <radialGradient id="s11-glow" cx="0.6" cy="0.3" r="0.55">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.16"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s11-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s11-grid)"/>
+  <rect width="800" height="600" fill="url(#s11-glow)"/>
+
+  <!-- Main API Telemetry Card -->
+  <rect x="68" y="74" width="650" height="444" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s11-blur)"/>
+  <rect x="62" y="66" width="650" height="444" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="88" y="90" width="34" height="34" rx="10" class="c-accent-soft" fill="#ECFEFF"/>
+  <path d="M98 110L103 102L108 112L113 100" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="134" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" class="c-ink" fill="#0F172A">API</text>
+  <rect x="134" y="113" width="90" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+
+  <rect x="530" y="94" width="68" height="26" rx="13" class="c-primary-soft" fill="#EEF2FF"/>
+  <text x="564" y="111" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">P95 24ms</text>
+  <rect x="606" y="94" width="76" height="26" rx="13" class="c-success-soft" fill="#ECFDF5"/>
+  <text x="644" y="111" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-success" fill="#10B981">200 OK</text>
+
+  <line x1="62" y1="140" x2="712" y2="140" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Request Throughput Histogram & Rate Limit Ceiling -->
+  <rect x="88" y="160" width="598" height="162" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="106" y1="198" x2="668" y2="198" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5" stroke-dasharray="5 4" stroke-opacity="0.65"/>
+  <rect x="604" y="182" width="58" height="18" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+  <text x="633" y="195" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-primary" fill="#4F46E5">10K/m</text>
+
+  <!-- 18 Crisp Throughput Bars -->
+  <rect x="114" y="254" width="18" height="48" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.45"/>
+  <rect x="144" y="242" width="18" height="60" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.65"/>
+  <rect x="174" y="232" width="18" height="70" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.8"/>
+  <rect x="204" y="248" width="18" height="54" rx="4" class="c-accent" fill="#06B6D4" fill-opacity="0.7"/>
+  <rect x="234" y="220" width="18" height="82" rx="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="264" y="236" width="18" height="66" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.7"/>
+  <rect x="294" y="250" width="18" height="52" rx="4" class="c-accent" fill="#06B6D4" fill-opacity="0.6"/>
+  <rect x="324" y="206" width="18" height="96" rx="4" class="c-warning" fill="#F59E0B"/>
+  <rect x="354" y="224" width="18" height="78" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.85"/>
+  <rect x="384" y="238" width="18" height="64" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.65"/>
+  <rect x="414" y="246" width="18" height="56" rx="4" class="c-accent" fill="#06B6D4" fill-opacity="0.75"/>
+  <rect x="444" y="228" width="18" height="74" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.9"/>
+  <rect x="474" y="240" width="18" height="62" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.65"/>
+  <rect x="504" y="218" width="18" height="84" rx="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="534" y="234" width="18" height="68" rx="4" class="c-accent" fill="#06B6D4"/>
+  <rect x="564" y="244" width="18" height="58" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.6"/>
+  <rect x="594" y="226" width="18" height="76" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.85"/>
+  <rect x="624" y="238" width="18" height="64" rx="4" class="c-success" fill="#10B981"/>
+
+  <!-- Endpoint Quota Rows -->
+  <rect x="88" y="340" width="400" height="44" rx="10" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="100" y="351" width="44" height="22" rx="6" class="c-success-soft" fill="#ECFDF5"/>
+  <text x="122" y="366" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-success" fill="#10B981">GET</text>
+  <rect x="156" y="358" width="96" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="276" y="358" width="144" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+  <rect x="276" y="358" width="112" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+  <text x="468" y="366" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-ink" fill="#0F172A">78%</text>
+
+  <rect x="88" y="394" width="400" height="44" rx="10" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="100" y="405" width="44" height="22" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+  <text x="122" y="420" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-primary" fill="#4F46E5">POST</text>
+  <rect x="156" y="412" width="106" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="276" y="412" width="144" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+  <rect x="276" y="412" width="64" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+  <text x="468" y="420" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-ink" fill="#0F172A">44%</text>
+
+  <rect x="88" y="448" width="400" height="44" rx="10" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="100" y="459" width="44" height="22" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+  <text x="122" y="474" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-accent" fill="#06B6D4">PUT</text>
+  <rect x="156" y="466" width="84" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="276" y="466" width="144" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+  <rect x="276" y="466" width="32" height="8" rx="4" class="c-success" fill="#10B981"/>
+  <text x="468" y="474" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-ink" fill="#0F172A">22%</text>
+
+  <!-- Floating 2.5D Quota Gauge Widget -->
+  <rect x="514" y="380" width="234" height="162" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.11" filter="url(#s11-blur)"/>
+  <rect x="508" y="372" width="234" height="162" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="528" y="392" width="58" height="22" rx="11" class="c-warning-soft" fill="#FFFBEB"/>
+  <text x="557" y="407" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-warning" fill="#F59E0B">BURST</text>
+  <text x="722" y="407" text-anchor="end" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-muted" fill="#94A3B8">42s</text>
+
+  <!-- Semi-Circle Speedometer Arc -->
+  <path d="M565 496 A 60 60 0 0 1 685 496" class="c-border" stroke="#E2E8F0" stroke-width="12" stroke-linecap="round"/>
+  <path d="M565 496 A 60 60 0 0 1 672 460" class="c-primary-stroke" stroke="#4F46E5" stroke-width="12" stroke-linecap="round"/>
+  <text x="625" y="486" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="22" font-weight="800" class="c-ink" fill="#0F172A">78%</text>
+  <rect x="595" y="504" width="60" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+</svg>

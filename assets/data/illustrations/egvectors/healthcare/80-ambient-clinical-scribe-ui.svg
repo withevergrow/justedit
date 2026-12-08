@@ -1,0 +1,152 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s80-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s80-glow" cx="0.32" cy="0.24" r="0.52">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s80-glow-2" cx="0.78" cy="0.78" r="0.45">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.15"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s80-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s80-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s80-glow-2)"/>
+
+<!-- Top Ambient Audio Capture & Spectrogram Bar -->
+<rect x="64" y="48" width="676" height="96" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="56" y="40" width="676" height="96" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="56" y="40" width="676" height="96" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Live Microphone Emblem -->
+<circle cx="102" cy="88" r="24" class="c-danger-soft" fill="#FEF2F2"/>
+<circle cx="102" cy="88" r="16" class="c-primary" fill="#4F46E5"/>
+<rect x="98" y="79" width="8" height="13" rx="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="100.5" y="94" width="3" height="5" rx="1.5" class="c-surface" fill="#FFFFFF"/>
+<rect x="96" y="98" width="12" height="2.4" rx="1.2" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Symmetric Audio Spectrogram Bars -->
+<rect x="148" y="80" width="5" height="16" rx="2.5" class="c-primary" fill="#4F46E5" fill-opacity="0.4"/>
+<rect x="160" y="72" width="5" height="32" rx="2.5" class="c-primary" fill="#4F46E5" fill-opacity="0.7"/>
+<rect x="172" y="64" width="5" height="48" rx="2.5" class="c-primary" fill="#4F46E5"/>
+<rect x="184" y="74" width="5" height="28" rx="2.5" class="c-accent" fill="#06B6D4"/>
+<rect x="196" y="60" width="5" height="56" rx="2.5" class="c-primary" fill="#4F46E5"/>
+<rect x="208" y="70" width="5" height="36" rx="2.5" class="c-accent" fill="#06B6D4"/>
+<rect x="220" y="76" width="5" height="24" rx="2.5" class="c-primary" fill="#4F46E5" fill-opacity="0.6"/>
+<rect x="232" y="66" width="5" height="44" rx="2.5" class="c-primary" fill="#4F46E5"/>
+<rect x="244" y="58" width="5" height="60" rx="2.5" class="c-accent" fill="#06B6D4"/>
+<rect x="256" y="72" width="5" height="32" rx="2.5" class="c-primary" fill="#4F46E5"/>
+<rect x="268" y="64" width="5" height="48" rx="2.5" class="c-primary" fill="#4F46E5" fill-opacity="0.8"/>
+<rect x="280" y="76" width="5" height="24" rx="2.5" class="c-accent" fill="#06B6D4" fill-opacity="0.7"/>
+<rect x="292" y="68" width="5" height="40" rx="2.5" class="c-primary" fill="#4F46E5"/>
+<rect x="304" y="78" width="5" height="20" rx="2.5" class="c-primary" fill="#4F46E5" fill-opacity="0.45"/>
+<rect x="316" y="70" width="5" height="36" rx="2.5" class="c-accent" fill="#06B6D4"/>
+<rect x="328" y="62" width="5" height="52" rx="2.5" class="c-primary" fill="#4F46E5"/>
+<rect x="340" y="74" width="5" height="28" rx="2.5" class="c-primary" fill="#4F46E5" fill-opacity="0.6"/>
+<rect x="352" y="80" width="5" height="16" rx="2.5" class="c-accent" fill="#06B6D4" fill-opacity="0.5"/>
+
+<!-- Ambient Status Pill -->
+<rect x="576" y="74" width="134" height="28" rx="14" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="592" cy="88" r="4.5" class="c-success" fill="#10B981"/>
+<rect x="604" y="85" width="88" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Connector Arrow from Audio Capture to Structured SOAP Note -->
+<line x1="394" y1="136" x2="394" y2="164" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-dasharray="4 4"/>
+
+<!-- Main Structured SOAP Note Card -->
+<rect x="64" y="172" width="582" height="364" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="56" y="164" width="582" height="364" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="56" y="164" width="582" height="364" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- S: Subjective -->
+<rect x="82" y="186" width="32" height="32" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="90" y="196" width="16" height="4" rx="2" class="c-primary" fill="#4F46E5"/>
+<rect x="90" y="203" width="11" height="4" rx="2" class="c-primary" fill="#4F46E5" fill-opacity="0.6"/>
+<rect x="128" y="190" width="180" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="128" y="206" width="376" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="128" y="220" width="268" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+
+<!-- O: Objective -->
+<line x1="82" y1="244" x2="612" y2="244" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="82" y="260" width="32" height="32" rx="9" class="c-accent-soft" fill="#ECFEFF"/>
+<path d="M88 276 H93 L96 269 L100 283 L103 276 H108" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="128" y="264" width="144" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="128" y="282" width="96" height="20" rx="10" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="140" y="289" width="72" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="234" y="282" width="112" height="20" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="246" y="289" width="88" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- A: Assessment -->
+<line x1="82" y1="322" x2="612" y2="322" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="82" y="338" width="32" height="32" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="98" cy="354" r="7" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2"/>
+<circle cx="98" cy="354" r="2.5" class="c-success" fill="#10B981"/>
+<rect x="128" y="342" width="212" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="128" y="358" width="336" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<!-- P: Plan -->
+<line x1="82" y1="396" x2="612" y2="396" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="82" y="412" width="32" height="32" rx="9" class="c-primary" fill="#4F46E5"/>
+<rect x="95" y="420" width="6" height="16" rx="2" class="c-surface" fill="#FFFFFF"/>
+<rect x="90" y="425" width="16" height="6" rx="2" class="c-surface" fill="#FFFFFF"/>
+<rect x="128" y="416" width="190" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="128" y="434" width="290" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="128" y="454" width="118" height="22" rx="11" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="142" y="462" width="90" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<!-- Floating 2.5D ICD-10 & Entity Coding Callout (Bottom-Right) -->
+<rect x="498" y="348" width="256" height="196" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.11"/>
+<rect x="490" y="340" width="256" height="196" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="490" y="340" width="256" height="196" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="510" y="360" width="128" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="510" y="376" width="86" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+<rect x="510" y="398" width="216" height="36" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="524" y="412" width="52" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+<rect x="588" y="413" width="118" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+<rect x="510" y="444" width="216" height="36" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="524" y="458" width="52" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+<rect x="588" y="459" width="102" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+<rect x="510" y="492" width="216" height="28" rx="14" class="c-success" fill="#10B981"/>
+<rect x="562" y="503" width="112" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+</svg>

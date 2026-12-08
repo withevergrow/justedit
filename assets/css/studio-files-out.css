@@ -1,0 +1,22 @@
+/* JustEdit studio: "What goes in this file" (le-files-out.js), in the design pack dialog and the design file dialog. Prefix: sxo-. */
+.sxo-save { display: grid; gap: 12px; min-width: 0; }
+.sxo-lead { margin: 0; font-size: 15px; line-height: 1.5; color: var(--ink); text-wrap: pretty; }
+.sxo { display: grid; gap: 8px; min-width: 0; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--r-sm, 10px); background: var(--surface-2); }
+.sxo[hidden], .sxo-rows[hidden] { display: none; }
+.sxo h3 { margin: 0; font-size: 14.5px; font-weight: 700; color: var(--ink); }
+.sxo-sum, .sxo-note { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); text-wrap: pretty; overflow-wrap: anywhere; }
+.sxo-more { justify-self: start; min-height: 32px; }
+.sxo-rows { display: grid; gap: 2px; }
+.sxo-row { display: flex; gap: 10px; align-items: flex-start; padding: 8px 0; min-height: 40px; box-sizing: border-box; font-size: 13.5px; line-height: 1.45; color: var(--ink); cursor: pointer; }
+.sxo-row input { flex: none; width: 20px; height: 20px; margin: 0; accent-color: var(--amethyst); }
+.sxo-all { justify-self: start; margin-top: 4px; }
+.sxo-note { padding-top: 8px; border-top: 1px solid var(--border); }
+.sxo-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.sxo-go { display: flex; justify-content: flex-end; }
+.sxo-go .btn { min-height: 44px; }
+@media (pointer: coarse) {
+  .sxo-more, .sxo-row, .sxo-all, .sxo-acts .btn { min-height: 44px; }
+}
+@media (max-width: 520px) {
+  .sxo-go .btn { width: 100%; }
+}

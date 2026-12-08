@@ -1,0 +1,240 @@
+/* The studio home (assets/js/le-studio-home.js; docs/research/UI-REDESIGN-SPEC-2026-11.md §9.1).
+   Tokens only: it follows all eight skins in light and dark. 4 px grid. */
+
+/* The editor's own chrome steps back while the home shows: no rail, no tool bar, no Download. */
+.sx.is-start { --rail-w: 0px; }
+.sx.is-start .sx-rail, .sx.is-start .sx-download { display: none; }
+
+.sx-start { background: var(--bg); }
+.sh { display: grid; grid-template-columns: 220px minmax(0, 1fr); height: 100%; min-height: 0; color: var(--ink); }
+.sh-ic { width: 18px; height: 18px; flex: none; }
+.sh-ic-lg { width: 36px; height: 36px; }
+
+/* ---------- Sidebar ---------- */
+.sh-side { display: grid; gap: 2px; align-content: start; padding: 12px 8px; background: var(--surface); border-right: 1px solid var(--line); overflow-y: auto; }
+.sh-nav-h { padding: 16px 12px 4px; font-size: 11px; font-weight: 650; color: var(--faint); }
+.sh .sh-nav-it {
+  display: flex; align-items: center; gap: 10px; width: 100%; height: 36px; padding: 0 12px; border: 0; border-radius: var(--r-sm, 8px);
+  background: transparent; color: var(--ink); font: 560 13.5px/1 var(--font); text-align: left; text-decoration: none; cursor: pointer;
+}
+.sh-nav-it:hover { background: var(--surface-2); text-decoration: none; }
+.sh-nav-it[aria-current="page"] { background: var(--selected-bg); color: var(--accent); }
+.sh-nav-it .sh-ic { color: currentColor; }
+.sh .sh-nav-quiet { color: var(--muted); font-weight: 500; }
+/* Powered by Evergrow: set apart at the foot of the list, Evergrow's gold mark on its deep green. */
+.sh .sh-nav-eg { margin-top: 12px; color: var(--muted); font-weight: 500; }
+.sh-nav-eg img.sh-ic { padding: 2px; border-radius: 5px; background: #14352A; box-sizing: border-box; }
+.sh-nav-it:focus-visible, .sh-start:focus-visible, .sh-card-art:focus-visible, .sh-chip:focus-visible, .sh-link:focus-visible, .sh-more:focus-visible, .sh-r:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+/* ---------- Main ---------- */
+.sh-main.sx-start-inner { max-width: none; margin: 0; padding: 40px 40px 64px; overflow-y: auto; overflow-x: hidden; min-width: 0; display: block; }
+.sh-main > * { max-width: 1120px; margin-left: auto; margin-right: auto; }
+.sh-main:focus { outline: none; }
+.sh-main h1 { margin: 0 0 16px; font-size: 30px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+.sh-sec { margin-top: 32px; }
+.sh-sec-head, .sh-main .sx-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
+.sh-sec-head h2, .sh-main .mk-start .sx-sec-head h2 { margin: 0; font-size: 15px; line-height: 1.3; font-weight: 700; letter-spacing: 0; text-transform: none; color: var(--ink); }
+.sh .sh-link, .sh-main .mk-start .sx-link { border: 0; background: none; padding: 4px 0; color: var(--accent); font: 600 12.5px var(--font); cursor: pointer; }
+.sh-link:hover, .sh-main .mk-start .sx-link:hover { text-decoration: underline; }
+.sh-main .mk-start { margin-top: 32px; }
+
+/* ---------- Continue your last design (a landing-page link opens a fresh start; the last design stays one click away) ---------- */
+.sh-resume { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 16px; margin-bottom: 16px; }
+.sh-resume[hidden] { display: none; }
+.sh-resume-btn { display: flex; align-items: center; gap: 12px; min-height: 48px; max-width: 100%; padding: 8px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color 160ms var(--ease-out, ease), background-color 160ms var(--ease-out, ease); }
+.sh-resume-btn:hover { border-color: var(--accent); }
+.sh-resume-btn > span { display: grid; min-width: 0; }
+.sh-resume-btn small { font-size: 12px; color: var(--muted); }
+.sh-resume-btn b { font-size: 14px; font-weight: 650; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sh-resume-btn .sh-ic { flex: none; width: 20px; height: 20px; color: var(--accent); }
+.sh-resume-btn .sh-resume-go { color: var(--muted); }
+
+/* ---------- Search or create ---------- */
+.sh-search { position: relative; z-index: 5; }
+.sh-search-box { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--faint); cursor: text; transition: border-color 160ms var(--ease-out, ease), box-shadow 160ms var(--ease-out, ease); }
+.sh-search-box:hover { border-color: var(--border-hover, var(--border)); }
+.sh-search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.sh-search-box input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: 450 15px var(--font); }
+.sh-search-box input::placeholder { color: var(--faint); }
+.sx .sh-search-box input:focus, .sx .sh-search-box input:focus-visible { outline: none; box-shadow: none; }   /* the box itself shows the focus ring */
+.sh .sh-kbd { flex: none; min-width: 24px; height: 22px; padding: 0 6px; border: 1px solid var(--line); border-radius: 5px; background: transparent; color: var(--muted); font: 500 12px var(--font); cursor: pointer; }
+@media (pointer: coarse), (max-width: 767px) { .sh-kbd { display: none; } }
+.sh-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+.sh-results {
+  position: absolute; left: 0; right: 0; top: calc(100% + 6px); margin: 0; padding: 6px; list-style: none; max-height: min(62vh, 480px); overflow-y: auto;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-shadow: var(--shadow-lg, var(--shadow));
+}
+.sh-results[hidden] { display: none; }
+.sh-group { padding: 10px 10px 4px; font-size: 11px; font-weight: 650; color: var(--faint); }
+.sh-none { padding: 14px 12px; font-size: 13.5px; color: var(--muted); }
+.sh-r { display: flex; align-items: center; gap: 12px; min-height: 44px; padding: 6px 10px; border-radius: 8px; cursor: pointer; }
+.sh-r[aria-selected="true"] { background: var(--selected-bg); }
+.sh-r-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 8px; background: var(--surface-2); color: var(--muted); flex: none; }
+.sh-r-art { width: 32px; height: 32px; border-radius: 6px; overflow: hidden; background: var(--surface-2); flex: none; display: grid; place-items: center; }
+.sh-r-art img { width: 100%; height: 100%; object-fit: cover; }
+.sh-r-t { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.sh-r-t b { font-size: 13.5px; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-r-t small { font-size: 11.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-r-go { color: var(--faint); opacity: 0; }
+.sh-r[aria-selected="true"] .sh-r-go { opacity: 1; }
+
+/* ---------- Starts ---------- */
+.sh-starts { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 12px; }
+.sh .sh-start {
+  position: relative; display: grid; align-content: start; gap: 2px; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px;
+  background: var(--surface); color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer;
+  transition: transform 160ms var(--ease-out, ease), box-shadow 160ms var(--ease-out, ease), border-color 160ms var(--ease-out, ease);
+}
+.sh-start:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--border-hover, var(--border)); text-decoration: none; }
+.sh-start:active { transform: scale(0.98); }
+.sh-start-ic { display: grid; place-items: center; width: 36px; height: 36px; margin-bottom: 10px; border-radius: 10px; background: var(--surface-2); color: var(--ink); }
+.sh-start-ic .sh-ic { width: 20px; height: 20px; }
+.sh-start.is-primary .sh-start-ic { background: var(--primary); color: var(--on-primary, #fff); }
+.sh-start b { font-size: 13px; font-weight: 600; line-height: 1.25; }
+.sh-start small { font-size: 11.5px; line-height: 1.35; color: var(--faint); }
+
+/* ---------- Rows and cards ---------- */
+.sh-row { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 5 * 14px) / 6); gap: 14px; overflow-x: auto; padding: 6px 6px 10px; margin: -6px -6px 0; scroll-snap-type: x proximity; scrollbar-width: none; }
+.sh-row::-webkit-scrollbar { display: none; }
+.sh-row > .skel { grid-column: 1 / -1; }
+.sh-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 18px 14px; }
+.sh .sh-card { position: relative; display: grid; align-content: start; gap: 2px; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; scroll-snap-align: start; }
+.sh-card b { padding: 6px 2px 0; font-size: 12.5px; font-weight: 600; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-card small { padding: 0 2px; font-size: 11.5px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sh-card-art {
+  position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--r-md, 12px); background: var(--surface-2);
+  overflow: hidden; padding: 0; color: var(--faint); cursor: pointer; text-decoration: none;
+  transition: transform 160ms var(--ease-out, ease), box-shadow 160ms var(--ease-out, ease);
+}
+.sh-card:hover .sh-card-art, .sh-card-art:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+.sh-card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
+.sh-tpl .sh-card-art { aspect-ratio: 4 / 5; padding: 8px; }
+.sh-tpl .sh-card-art img { position: static; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 4px; box-shadow: 0 1px 6px color-mix(in srgb, var(--ink) 18%, transparent); }
+.sh-tpl.is-busy .sh-card-art { opacity: 0.6; }
+/* The template row's skeleton (placeholder cards, below): the template cards' 4:5 boxes, and the chip row's height. */
+.sh .sh-tpl-skel .sh-card-art { aspect-ratio: 4 / 5; }
+.sh-chips:empty { min-height: 36px; }
+.sh-ph { display: block; width: 58%; max-height: 74%; border-radius: 4px; background: color-mix(in srgb, var(--ink) 9%, var(--surface)); box-shadow: 0 1px 4px color-mix(in srgb, var(--ink) 12%, transparent); }
+.sh-card-art.has-img { background: var(--surface-2); }
+.sh-more { position: absolute; top: 6px; right: 6px; display: grid; place-items: center; width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); cursor: pointer; opacity: 0; transition: opacity 160ms var(--ease-out, ease); }
+.sh-card:hover .sh-more, .sh-more:focus-visible, .sh-more[aria-expanded="true"] { opacity: 1; }
+@media (hover: none), (pointer: coarse) { .sh-more { opacity: 1; width: 44px; height: 44px; top: 2px; right: 2px; } }
+.sh-design { padding-bottom: 2px; }
+
+/* ---------- Chips ---------- */
+.sh-chips { display: flex; gap: 8px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
+.sh-chips::-webkit-scrollbar { display: none; }
+.sh .sh-chip { flex: none; height: 32px; padding: 0 14px; border: 1px solid transparent; border-radius: 999px; background: var(--surface-2); color: var(--ink); font: 560 12.5px var(--font); cursor: pointer; transition: background 160ms var(--ease-out, ease), color 160ms var(--ease-out, ease); }
+.sh-chip:hover { background: var(--surface-3, var(--surface-2)); }
+.sh-chip[aria-pressed="true"] { background: var(--selected-bg); border-color: var(--accent); color: var(--accent); }
+
+/* ---------- Views and empties ---------- */
+.sh-view-head { display: flex; align-items: center; gap: 12px; }
+.sh-empty { padding: 48px 16px; text-align: center; color: var(--muted); }
+.sh-empty b { display: block; margin-bottom: 4px; color: var(--ink); font-size: 15px; }
+.sh-sizes { display: grid; gap: 18px; }
+.sh-sizes-g h3 { margin: 0 0 10px; font-size: 12px; font-weight: 650; color: var(--faint); }
+.sh-sizes-g .sx-size-row { grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); }
+
+/* ---------- A panel over the home (a ?tool= or #d= link, a maker) ----------
+   The home's own navigation stays left-most and the panel opens beside it, in the same order as the editor (rail, panel,
+   canvas): the navigation takes the rail's column while a panel is open. */
+@media (min-width: 768px) {
+  .sx.is-start.has-panel { --rail-w: 220px; }
+  .sx.is-start.has-panel .sh { grid-template-columns: minmax(0, 1fr); }
+  .sx.is-start.has-panel .sh-side { position: fixed; left: 0; top: var(--head-h); bottom: 0; width: var(--rail-w); z-index: 10; }
+}
+@media (min-width: 768px) and (max-width: 1099px) {
+  .sx.is-start.has-panel { --rail-w: 72px; }
+}
+@media (min-width: 1100px) and (max-width: 1279px) {
+  /* Room for the home and the panel side by side: the navigation folds to icons. */
+  .sx.is-start.has-panel { --rail-w: 72px; }
+  .sx.is-start.has-panel .sh-side { padding: 12px 8px; justify-items: stretch; }
+  .sx.is-start.has-panel .sh .sh-nav-it { justify-content: center; padding: 0; height: 44px; }
+  .sx.is-start.has-panel .sh .sh-nav-it span, .sx.is-start.has-panel .sh-nav-h { display: none; }
+}
+
+/* ---------- Narrower ---------- */
+@media (max-width: 1199px) {
+  .sh-starts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sh-row { grid-auto-columns: calc((100% - 3 * 14px) / 4); }
+}
+@media (max-width: 1099px) {
+  .sh { grid-template-columns: 72px minmax(0, 1fr); }
+  .sh-side { padding: 12px 8px; justify-items: stretch; }
+  .sh .sh-nav-it { justify-content: center; padding: 0; height: 44px; }
+  .sh .sh-nav-it span, .sh-nav-h { display: none; }
+  .sh-main.sx-start-inner { padding: 32px 28px 56px; }
+}
+@media (max-width: 767px) {
+  .sx-start { overflow-y: auto; }
+  .sh { display: block; height: auto; min-height: 100%; }
+  .sh-side { display: flex; position: sticky; top: 0; z-index: 4; gap: 6px; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  .sh-side::-webkit-scrollbar { display: none; }
+  .sh .sh-nav-it { flex: none; width: auto; height: 44px; padding: 0 14px; gap: 8px; justify-content: flex-start; border-radius: 999px; background: var(--surface-2); }
+  .sh .sh-nav-it span { display: inline; }
+  .sh .sh-nav-it[aria-current="page"] { background: var(--selected-bg); }
+  .sh .sh-nav-h, .sh .sh-nav-quiet { display: none; }
+  .sh .sh-nav-eg { margin-top: 0; }
+  .sh-main.sx-start-inner { padding: 20px 16px 40px; overflow: visible; }
+  .sh-main h1 { font-size: 26px; margin-bottom: 12px; }
+  .sh-starts { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  .sh-start { min-height: 108px; }
+  .sh-sec { margin-top: 28px; }
+  .sh-row { grid-auto-columns: 148px; }
+  .sh-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sh-search-box { height: 48px; }
+  .sh-results { max-height: 52vh; }
+  .sh-main .mk-start .mk-row-cards { grid-auto-flow: column; grid-auto-columns: 148px; grid-template-columns: none; overflow-x: auto; }
+}
+@media (min-width: 1100px) { .sh-main .mk-start .mk-row-cards { gap: 14px; } }
+@media (prefers-reduced-motion: reduce) {
+  .sh-start, .sh-card-art, .sh-search-box, .sh-chip, .sh-more { transition: none; }
+  .sh-start:hover, .sh-card:hover .sh-card-art, .sh-card-art:hover { transform: none; }
+}
+
+/* ---------- Your designs: light lists ---------- */
+/* Cards are fixed boxes; a thumbnail decodes when it nears the screen and fades in over the placeholder. */
+.sh .sh-card[hidden], .sh-find[hidden] { display: none; }
+.sh-design .sh-card-art img { opacity: 0; transition: opacity 200ms var(--ease-out, ease); }
+.sh-design .sh-card-art.has-img img { opacity: 1; }
+.sh-find { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+.sh-find .sh-find-box { flex: 1; max-width: 420px; height: 44px; }
+.sh-find-n { min-width: 9em; font-size: 12.5px; color: var(--faint); white-space: nowrap; }
+.sh-find input:disabled { cursor: progress; }
+/* Placeholder cards: the same classes and text lines as a real card (so the same height), shimmering until it arrives. */
+.sh .sh-skel { pointer-events: none; cursor: default; }
+.sh-skel-more { position: absolute; top: 0; right: 0; }   /* stands in for the card's menu button (it takes part in the grid the same way) */
+.sh-skel .sh-card-art, .sh-skel b, .sh-skel small {
+  background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3, var(--surface-2)) 50%, var(--surface-2) 70%);
+  background-size: 300% 100%; animation: sh-shimmer 1.2s linear infinite;
+}
+.sh-skel .sh-card-art { border-color: transparent; }
+.sh-skel b, .sh-skel small { width: 70%; color: transparent; border-radius: 6px; background-clip: content-box; }
+.sh-skel small { width: 45%; }
+@keyframes sh-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+.sh-empty-act { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
+.sh-designs-sec > .sh-err { padding: 20px 16px; border: 1px dashed var(--line); border-radius: var(--r-md, 12px); }
+.sh-nomatch { padding-top: 24px; }
+/* A design picked in the home search: its row answers while the design is read. */
+.sh-r.is-opening { background: var(--selected-bg, var(--surface-2)); }
+.sh-r.is-opening .sh-r-art { position: relative; box-shadow: 0 0 0 2px var(--accent); }
+.sh-r.is-slow .sh-r-art::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 40%; border-radius: 3px; background: var(--accent); animation: sh-open-bar 0.9s var(--ease-out, ease) infinite; }
+/* Opening: the card answers on the tap; past 150 ms a bar runs along its foot until the editor is ready. */
+.sh-card.is-opening .sh-card-art { transform: none; box-shadow: 0 0 0 2px var(--accent); }
+.sh-card.is-opening .sh-card-art::after { content: ""; position: absolute; inset: 0; background: color-mix(in srgb, var(--surface) 35%, transparent); }
+.sh-card.is-slow .sh-card-art::before { content: ""; position: absolute; left: 0; bottom: 0; z-index: 1; height: 3px; width: 40%; border-radius: 3px; background: var(--accent); animation: sh-open-bar 0.9s var(--ease-out, ease) infinite; }
+@keyframes sh-open-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }
+@media (max-width: 767px) {
+  .sh-find { flex-wrap: wrap; gap: 6px; }
+  .sh-find .sh-find-box { max-width: none; flex-basis: 100%; height: 48px; }
+  .sh-find-n { min-height: 1.4em; }
+  /* 16 px text in the home fields: phones do not zoom in when they get the focus. */
+  .sh-search-box input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sh-design .sh-card-art img { transition: none; }
+  .sh-skel .sh-card-art, .sh-skel b, .sh-skel small { animation: none; }
+  .sh-card.is-slow .sh-card-art::before, .sh-r.is-slow .sh-r-art::after { animation: none; width: 100%; opacity: 0.6; }
+}

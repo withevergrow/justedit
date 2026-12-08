@@ -1,0 +1,283 @@
+{
+  "version": 1,
+  "_doc": [
+    "Which fields an editor shows for a business: LE.profile.needs(fieldKey, ctx) in assets/js/le-profile.js; docs/FORMAT-BRAND.md 'Business profiles'.",
+    "A field starts at its 'default' (else 'suggested'). Every rule whose 'if' conditions ALL match sets the answer; the last matching rule wins.",
+    "Conditions: country / kind / doc (a value or a list), notKind (a list), taxReg (true = registered, false = not, null = not answered).",
+    "Answers: 'required' (show open, ask for it), 'suggested' (show, optional), 'hidden' (keep out of the way; editors still show a field that already holds a value).",
+    "Keys: seller numbers gstin pan cin vat company abn acn trn license ein salesTaxId bn qst taxNo register siret rcs kvk jpReg cnpj uscc reg;",
+    "line columns hsn hours rate qty unit sku discount taxColumn; document fields placeOfSupply reverseCharge dueDate po project deposit lateFee tip serviceCharge table period;",
+    "payment upi iban bic bankCode; profile person role tagline signature social. Unknown keys answer 'suggested'.",
+    "Example: an unregistered Indian freelancer gets gstin/hsn/placeOfSupply 'hidden' and hours/rate 'required'; a GST-registered Indian shop gets gstin, hsn, placeOfSupply, qty and unit 'required'.",
+    "Documents (le-docs-studio.js need()) passes its own keys with { country, kind: <document kind>, doc: <document> }: seller.ids seller.state seller.moreIds seller.contact logo",
+    "buyer.address buyer.taxId buyer.state buyer.contact shipTo due valid deliveryDate supplyDate placeOfSupply province reference pattern currency fx irn items.code",
+    "items.discount discount shipping paid taxOptions payment payQr notes terms sign signature footer labels einvoice stamp watermark media; also taxSplit (CGST/SGST/IGST) and transport (e-way bill).",
+    "More conditions for documents: doc / notDoc may name a group from docGroups ('@sale'); both match only when a document is given, so rules without them give the profile-level answer.",
+    "supply: 'intra' | 'inter' (India: seller state vs place of supply). The business kind comes from the profile; a document's seller GSTIN / VAT number / TRN… or a tax invoice means registered.",
+    "Documents never hides a field its own rules call required (fallbackNeed); keep these rules at least as generous. aliases map another name to a key here."
+  ],
+  "docGroups": {
+    "sale": ["invoice", "tax-invoice", "quote", "estimate", "proforma", "receipt", "credit-note", "purchase-order"],
+    "bill": ["invoice", "tax-invoice", "proforma", "credit-note"],
+    "invoice": ["invoice", "tax-invoice"],
+    "payable": ["invoice", "tax-invoice", "proforma", "quote", "estimate"],
+    "offer": ["quote", "estimate", "proforma"],
+    "goods": ["delivery-note", "packing-list"],
+    "people": ["payslip", "rent-receipt", "expense-report", "timesheet", "letter"]
+  },
+  "aliases": {
+    "items.hsn": "items.code", "items.sac": "items.code", "items.hours": "hours", "items.rate": "rate", "items.qty": "qty", "items.unit": "unit", "items.sku": "sku",
+    "cgst": "taxSplit", "sgst": "taxSplit", "igst": "taxSplit", "eway": "transport", "ewayBill": "transport",
+    "terms_text": "terms", "dueDate.doc": "due", "poNumber": "reference", "buyer.gstin": "buyer.taxId", "buyer.vat": "buyer.taxId", "seller.gstin": "gstin", "seller.vat": "vat",
+    "seller.abn": "abn", "seller.trn": "trn", "seller.cnpj": "cnpj", "bank": "payment", "upiQr": "payQr"
+  },
+  "kinds": [
+    { "id": "freelancer", "label": "Freelancer or consultant", "short": "Freelance", "lines": "hours", "makes": ["invoice", "quote", "card"] },
+    { "id": "shop", "label": "Shop or retail", "short": "Shop", "lines": "items", "makes": ["receipt", "invoice", "pricelist", "poster"] },
+    { "id": "restaurant", "label": "Restaurant or café", "short": "Café", "lines": "items", "makes": ["menu", "receipt", "poster", "social"] },
+    { "id": "salon", "label": "Salon or spa", "short": "Salon", "lines": "services", "makes": ["pricelist", "voucher", "receipt", "social"] },
+    { "id": "agency", "label": "Agency or studio", "short": "Agency", "lines": "hours", "makes": ["invoice", "quote", "letterhead", "card"] },
+    { "id": "trade", "label": "Trade or contractor", "short": "Trade", "lines": "mixed", "makes": ["quote", "invoice", "receipt", "card"] },
+    { "id": "manufacturer", "label": "Manufacturer", "short": "Maker", "lines": "items", "makes": ["invoice", "quote", "pricelist", "letterhead"] },
+    { "id": "school", "label": "School or tutor", "short": "Tutor", "lines": "services", "makes": ["certificate", "receipt", "poster", "invoice"] },
+    { "id": "ngo", "label": "Non-profit or NGO", "short": "NGO", "lines": "services", "makes": ["receipt", "certificate", "poster", "letterhead"] },
+    { "id": "legal", "label": "Legal or accounting practice", "short": "Practice", "lines": "hours", "makes": ["invoice", "letterhead", "quote"] },
+    { "id": "landlord", "label": "Landlord or property", "short": "Property", "lines": "services", "makes": ["receipt", "invoice"] },
+    { "id": "photographer", "label": "Photographer or creative", "short": "Photo", "lines": "services", "makes": ["invoice", "quote", "social", "card"] },
+    { "id": "events", "label": "Events or weddings", "short": "Events", "lines": "services", "makes": ["quote", "invoice", "poster", "social"] },
+    { "id": "other", "label": "Something else", "short": "Other", "lines": "items", "makes": ["invoice", "receipt"] }
+  ],
+  "makes": [
+    { "id": "invoice", "label": "Invoices" },
+    { "id": "quote", "label": "Quotes and estimates" },
+    { "id": "receipt", "label": "Receipts" },
+    { "id": "menu", "label": "Menus" },
+    { "id": "pricelist", "label": "Price lists" },
+    { "id": "poster", "label": "Posters and flyers" },
+    { "id": "card", "label": "Business cards" },
+    { "id": "letterhead", "label": "Letterheads" },
+    { "id": "certificate", "label": "Certificates" },
+    { "id": "voucher", "label": "Gift vouchers" },
+    { "id": "social", "label": "Social posts" },
+    { "id": "payment", "label": "Payment QR displays" }
+  ],
+  "countries": {
+    "IN": { "name": "India", "tax": "GST", "long": "Goods and Services Tax", "currency": "INR", "ids": ["gstin", "pan"], "threshold": "Required once turnover passes ₹40 lakh a year for goods or ₹20 lakh for services (lower in a few states); some sellers, such as interstate or online, register from the first sale." },
+    "GB": { "name": "United Kingdom", "tax": "VAT", "long": "Value Added Tax", "currency": "GBP", "ids": ["vat", "company"], "threshold": "Required once VAT-taxable turnover passes £90,000 in any 12 months; you can register earlier by choice." },
+    "US": { "name": "United States", "tax": "sales tax", "ask": "Do you collect sales tax?", "long": "State sales tax", "currency": "USD", "ids": ["ein", "salesTaxId"], "threshold": "There is no national sales tax: each state sets its own rules, usually once you sell taxable goods or services there." },
+    "AU": { "name": "Australia", "tax": "GST", "long": "Goods and Services Tax", "currency": "AUD", "ids": ["abn", "acn"], "threshold": "Required once GST turnover reaches A$75,000 a year (A$150,000 for non-profits); every business still quotes its ABN." },
+    "AE": { "name": "United Arab Emirates", "tax": "VAT", "long": "Value Added Tax", "currency": "AED", "ids": ["trn", "license"], "threshold": "Required once taxable supplies pass AED 375,000 a year; you may register from AED 187,500." },
+    "DE": { "name": "Germany", "tax": "VAT (USt)", "long": "Umsatzsteuer", "currency": "EUR", "ids": ["vat", "taxNo", "register"], "threshold": "Small businesses (Kleinunternehmer) under €25,000 last year and €100,000 this year may choose not to charge VAT." },
+    "FR": { "name": "France", "tax": "VAT (TVA)", "long": "Taxe sur la valeur ajoutée", "currency": "EUR", "ids": ["vat", "siret", "rcs"], "threshold": "Under the franchise en base (about €85,000 for goods, €37,500 for services a year) you need not charge TVA." },
+    "NL": { "name": "Netherlands", "tax": "VAT (BTW)", "long": "Belasting over de toegevoegde waarde", "currency": "EUR", "ids": ["vat", "kvk"], "threshold": "Below €20,000 a year you can join the small-business scheme (KOR) and not charge BTW." },
+    "CA": { "name": "Canada", "tax": "GST/HST", "long": "Goods and Services Tax / Harmonized Sales Tax", "currency": "CAD", "ids": ["bn", "qst"], "threshold": "Required once taxable sales pass $30,000 over four calendar quarters (the small-supplier limit)." },
+    "JP": { "name": "Japan", "tax": "consumption tax", "long": "Consumption tax (qualified invoices)", "currency": "JPY", "ids": ["jpReg"], "threshold": "Businesses over ¥10 million a year charge consumption tax; qualified invoices carry a registration number (T and 13 digits)." },
+    "BR": { "name": "Brazil", "tax": "tax registration", "ask": "Is your business registered with a CNPJ?", "long": "CNPJ and your tax regime", "currency": "BRL", "ids": ["cnpj"], "threshold": "Most businesses register a CNPJ; the taxes you show depend on your regime (Simples Nacional or another)." },
+    "CN": { "name": "China", "tax": "VAT", "long": "Value Added Tax", "currency": "CNY", "ids": ["uscc"], "threshold": "Every business has a unified social credit code; small-scale and general taxpayers charge different VAT rates." },
+    "ZA": { "name": "South Africa", "tax": "VAT", "long": "Value Added Tax", "currency": "ZAR", "ids": ["vat", "reg"], "threshold": "Required once taxable supplies pass R1 million in 12 months; voluntary from R50,000." },
+    "IE": { "name": "Ireland", "tax": "VAT", "long": "Value Added Tax", "currency": "EUR", "ids": ["vat", "company"], "threshold": "Required once turnover passes €85,000 for goods or €42,500 for services in a year." },
+    "SG": { "name": "Singapore", "tax": "GST", "long": "Goods and Services Tax", "currency": "SGD", "ids": ["reg"], "threshold": "Required once taxable turnover passes S$1 million a year; voluntary below it." },
+    "NZ": { "name": "New Zealand", "tax": "GST", "long": "Goods and Services Tax", "currency": "NZD", "ids": ["reg"], "threshold": "Required once turnover passes NZ$60,000 in 12 months." },
+    "_": { "name": "Other country", "tax": "sales tax or VAT", "long": "Sales tax, VAT or GST", "currency": "", "ids": ["vat"], "threshold": "Most countries ask businesses to register above a yearly turnover limit; your tax office can tell you yours." }
+  },
+  "currencies": ["INR", "USD", "GBP", "EUR", "AUD", "CAD", "AED", "SGD", "NZD", "ZAR", "JPY", "CNY", "BRL", "CHF", "SEK", "NOK", "DKK", "HKD", "MYR", "IDR", "PHP", "THB", "MXN", "SAR", "QAR", "KES", "NGN"],
+  "fields": {
+    "gstin": { "label": "GSTIN", "default": "hidden", "rules": [
+      { "if": { "country": "IN", "taxReg": null }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": true }, "then": "required" } ] },
+    "pan": { "label": "PAN", "default": "hidden", "rules": [ { "if": { "country": "IN" }, "then": "suggested" } ] },
+    "cin": { "label": "CIN", "default": "hidden", "rules": [ { "if": { "country": "IN", "kind": ["manufacturer", "agency", "legal"] }, "then": "suggested" } ] },
+    "hsn": { "label": "HSN / SAC", "default": "hidden", "rules": [
+      { "if": { "country": "IN", "taxReg": null }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": true }, "then": "required" } ] },
+    "placeOfSupply": { "label": "Place of supply", "default": "hidden", "rules": [
+      { "if": { "country": "IN", "taxReg": null, "doc": "@bill" }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": true }, "then": "required" },
+      { "if": { "notDoc": ["invoice", "tax-invoice", "proforma", "credit-note", "delivery-note"] }, "then": "hidden" } ] },
+    "reverseCharge": { "label": "Reverse charge", "default": "hidden", "rules": [
+      { "if": { "country": "IN", "taxReg": true }, "then": "suggested" },
+      { "if": { "country": ["GB", "DE", "FR", "NL", "IE"], "taxReg": true, "kind": ["freelancer", "agency", "legal", "photographer"] }, "then": "suggested" } ] },
+    "vat": { "label": "VAT number", "default": "hidden", "rules": [
+      { "if": { "country": ["GB", "DE", "FR", "NL", "IE", "ZA"], "taxReg": null }, "then": "suggested" },
+      { "if": { "country": ["GB", "DE", "FR", "NL", "IE", "ZA"], "taxReg": true }, "then": "required" },
+      { "if": { "country": "_", "taxReg": true }, "then": "suggested" } ] },
+    "company": { "label": "Company number", "default": "hidden", "rules": [ { "if": { "country": ["GB", "IE"], "notKind": ["freelancer", "photographer", "landlord"] }, "then": "suggested" } ] },
+    "abn": { "label": "ABN", "default": "hidden", "rules": [ { "if": { "country": "AU" }, "then": "required" } ] },
+    "acn": { "label": "ACN", "default": "hidden", "rules": [ { "if": { "country": "AU", "kind": ["manufacturer", "agency", "shop"] }, "then": "suggested" } ] },
+    "trn": { "label": "TRN", "default": "hidden", "rules": [
+      { "if": { "country": "AE", "taxReg": null }, "then": "suggested" },
+      { "if": { "country": "AE", "taxReg": true }, "then": "required" } ] },
+    "license": { "label": "Trade licence no.", "default": "hidden", "rules": [ { "if": { "country": "AE" }, "then": "suggested" } ] },
+    "ein": { "label": "EIN", "default": "hidden", "rules": [ { "if": { "country": "US" }, "then": "suggested" } ] },
+    "salesTaxId": { "label": "Sales tax permit no.", "default": "hidden", "rules": [ { "if": { "country": "US", "taxReg": true }, "then": "suggested" } ] },
+    "bn": { "label": "BN (GST/HST)", "default": "hidden", "rules": [
+      { "if": { "country": "CA", "taxReg": null }, "then": "suggested" },
+      { "if": { "country": "CA", "taxReg": true }, "then": "required" } ] },
+    "qst": { "label": "QST no.", "default": "hidden", "rules": [ { "if": { "country": "CA", "taxReg": true }, "then": "suggested" } ] },
+    "taxNo": { "label": "Tax no.", "default": "hidden", "rules": [
+      { "if": { "country": "DE" }, "then": "suggested" },
+      { "if": { "country": "DE", "taxReg": false }, "then": "required" } ] },
+    "register": { "label": "Commercial register", "default": "hidden", "rules": [ { "if": { "country": "DE", "notKind": ["freelancer", "photographer", "landlord"] }, "then": "suggested" } ] },
+    "siret": { "label": "SIRET", "default": "hidden", "rules": [ { "if": { "country": "FR" }, "then": "required" } ] },
+    "rcs": { "label": "RCS", "default": "hidden", "rules": [ { "if": { "country": "FR", "notKind": ["freelancer", "photographer", "landlord"] }, "then": "suggested" } ] },
+    "kvk": { "label": "KvK no.", "default": "hidden", "rules": [ { "if": { "country": "NL" }, "then": "required" } ] },
+    "jpReg": { "label": "Registration no.", "default": "hidden", "rules": [
+      { "if": { "country": "JP", "taxReg": null }, "then": "suggested" },
+      { "if": { "country": "JP", "taxReg": true }, "then": "required" } ] },
+    "cnpj": { "label": "CNPJ", "default": "hidden", "rules": [ { "if": { "country": "BR" }, "then": "required" } ] },
+    "uscc": { "label": "USCC", "default": "hidden", "rules": [ { "if": { "country": "CN" }, "then": "required" } ] },
+    "reg": { "label": "Company reg. no.", "default": "hidden", "rules": [ { "if": { "country": ["ZA", "SG", "NZ"] }, "then": "suggested" } ] },
+
+    "taxColumn": { "label": "Tax on each line", "default": "suggested", "rules": [
+      { "if": { "taxReg": true }, "then": "required" },
+      { "if": { "taxReg": false }, "then": "hidden" },
+      { "if": { "country": "US", "taxReg": true }, "then": "suggested" } ] },
+    "hours": { "label": "Hours", "default": "hidden", "rules": [
+      { "if": { "kind": ["trade", "school", "photographer", "events"] }, "then": "suggested" },
+      { "if": { "kind": ["freelancer", "agency", "legal"] }, "then": "required" } ] },
+    "rate": { "label": "Rate", "default": "hidden", "rules": [
+      { "if": { "kind": ["trade", "school", "photographer", "events", "salon"] }, "then": "suggested" },
+      { "if": { "kind": ["freelancer", "agency", "legal"] }, "then": "required" } ] },
+    "qty": { "label": "Quantity", "default": "suggested", "rules": [
+      { "if": { "kind": ["freelancer", "legal"] }, "then": "hidden" },
+      { "if": { "kind": ["shop", "manufacturer", "restaurant"] }, "then": "required" } ] },
+    "unit": { "label": "Unit", "default": "hidden", "rules": [
+      { "if": { "kind": ["trade", "other"] }, "then": "suggested" },
+      { "if": { "kind": ["shop", "manufacturer"] }, "then": "required" } ] },
+    "sku": { "label": "Item code (SKU)", "default": "hidden", "rules": [ { "if": { "kind": ["shop", "manufacturer"] }, "then": "suggested" } ] },
+    "discount": { "label": "Discount", "default": "suggested", "rules": [
+      { "if": { "kind": ["legal", "landlord", "ngo"] }, "then": "hidden" },
+      { "if": { "notDoc": "@sale" }, "then": "hidden" } ] },
+
+    "dueDate": { "label": "Due date", "default": "suggested", "rules": [
+      { "if": { "kind": ["restaurant"] }, "then": "hidden" },
+      { "if": { "kind": ["freelancer", "agency", "legal", "trade", "manufacturer", "landlord"] }, "then": "required" } ] },
+    "po": { "label": "Purchase order no.", "default": "hidden", "rules": [ { "if": { "kind": ["manufacturer", "agency", "trade", "shop"] }, "then": "suggested" } ] },
+    "project": { "label": "Project", "default": "hidden", "rules": [ { "if": { "kind": ["freelancer", "agency", "photographer", "events", "trade"] }, "then": "suggested" } ] },
+    "deposit": { "label": "Deposit", "default": "hidden", "rules": [ { "if": { "kind": ["trade", "events", "photographer", "landlord", "agency"] }, "then": "suggested" } ] },
+    "lateFee": { "label": "Late fee", "default": "hidden", "rules": [ { "if": { "kind": ["freelancer", "agency", "landlord", "legal"] }, "then": "suggested" } ] },
+    "tip": { "label": "Tip", "default": "hidden", "rules": [ { "if": { "kind": ["restaurant", "salon"] }, "then": "suggested" } ] },
+    "serviceCharge": { "label": "Service charge", "default": "hidden", "rules": [ { "if": { "kind": ["restaurant", "events"] }, "then": "suggested" } ] },
+    "table": { "label": "Table", "default": "hidden", "rules": [ { "if": { "kind": "restaurant" }, "then": "suggested" } ] },
+    "period": { "label": "Period", "default": "hidden", "rules": [
+      { "if": { "kind": ["school", "agency"] }, "then": "suggested" },
+      { "if": { "kind": "landlord" }, "then": "required" } ] },
+
+    "upi": { "label": "UPI ID", "default": "hidden", "rules": [ { "if": { "country": "IN" }, "then": "suggested" } ] },
+    "iban": { "label": "IBAN", "default": "hidden", "rules": [
+      { "if": { "country": ["GB", "AE", "ZA", "_"] }, "then": "suggested" },
+      { "if": { "country": ["DE", "FR", "NL", "IE"] }, "then": "required" } ] },
+    "bic": { "label": "BIC / SWIFT", "default": "hidden", "rules": [ { "if": { "country": ["DE", "FR", "NL", "IE", "AE", "_"] }, "then": "suggested" } ] },
+    "bankCode": { "label": "Bank or branch code", "default": "suggested", "rules": [ { "if": { "country": ["DE", "FR", "NL", "IE"] }, "then": "hidden" } ] },
+
+    "person": { "label": "Your name", "default": "suggested" },
+    "role": { "label": "Your role", "default": "suggested", "rules": [ { "if": { "kind": ["restaurant", "shop"] }, "then": "hidden" } ] },
+    "tagline": { "label": "Tagline", "default": "suggested", "rules": [ { "if": { "kind": ["legal", "landlord"] }, "then": "hidden" } ] },
+    "signature": { "label": "Signature", "default": "hidden", "rules": [
+      { "if": { "kind": ["legal", "landlord", "trade", "manufacturer", "school", "ngo", "agency", "freelancer"] }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": true }, "then": "suggested" },
+      { "if": { "doc": ["letter", "rent-receipt", "payslip", "purchase-order"] }, "then": "suggested" } ] },
+    "social": { "label": "Social", "default": "hidden", "rules": [ { "if": { "kind": ["shop", "restaurant", "salon", "photographer", "events", "agency", "school", "ngo"] }, "then": "suggested" } ] },
+
+    "seller.ids": { "label": "Your tax and registration numbers", "default": "suggested", "rules": [
+      { "if": { "doc": "@sale" }, "then": "required" },
+      { "if": { "doc": "@sale", "taxReg": false, "country": ["GB", "IE", "ZA", "AE", "CA", "JP", "SG", "NZ", "_"] }, "then": "suggested" },
+      { "if": { "doc": "@people" }, "then": "suggested" } ] },
+    "seller.state": { "label": "Your state", "default": "hidden", "rules": [
+      { "if": { "country": "IN" }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": true, "doc": ["invoice", "tax-invoice", "proforma", "credit-note", "delivery-note"] }, "then": "required" } ] },
+    "seller.moreIds": { "label": "More registration numbers", "default": "suggested", "rules": [
+      { "if": { "kind": ["freelancer", "photographer", "salon", "restaurant", "landlord", "school"] }, "then": "hidden" },
+      { "if": { "taxReg": false }, "then": "hidden" },
+      { "if": { "country": ["FR", "DE"], "notKind": ["landlord"] }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": true, "kind": ["manufacturer", "shop", "trade", "agency"] }, "then": "suggested" } ] },
+    "seller.contact": { "label": "Your contact details", "default": "suggested" },
+    "logo": { "label": "Logo", "default": "suggested" },
+    "buyer.address": { "label": "Client address", "default": "suggested", "rules": [
+      { "if": { "doc": ["invoice", "tax-invoice", "proforma", "quote", "estimate", "credit-note", "purchase-order", "statement", "delivery-note", "packing-list"] }, "then": "required" },
+      { "if": { "doc": "receipt", "kind": ["restaurant", "shop", "salon"] }, "then": "hidden" } ] },
+    "buyer.taxId": { "label": "Client's GSTIN / VAT number / tax ID", "default": "hidden", "rules": [
+      { "if": { "doc": "@sale" }, "then": "suggested" },
+      { "if": { "doc": "statement" }, "then": "suggested" },
+      { "if": { "doc": "@sale", "kind": ["restaurant", "salon", "school", "landlord", "ngo"] }, "then": "hidden" },
+      { "if": { "country": "IN", "taxReg": true, "doc": ["tax-invoice", "credit-note"] }, "then": "required" },
+      { "if": { "country": "IN", "taxReg": true, "doc": ["invoice", "proforma"], "notKind": ["restaurant", "salon"] }, "then": "suggested" },
+      { "if": { "country": ["GB", "DE", "FR", "NL", "IE"], "taxReg": true, "doc": "@bill", "kind": ["agency", "freelancer", "legal", "manufacturer", "photographer"] }, "then": "suggested" },
+      { "if": { "country": "IN", "doc": "delivery-note" }, "then": "suggested" } ] },
+    "buyer.state": { "label": "Client's state", "default": "hidden", "rules": [
+      { "if": { "country": "IN", "doc": "@sale" }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": true, "doc": ["invoice", "tax-invoice", "proforma", "credit-note", "delivery-note"] }, "then": "required" } ] },
+    "buyer.contact": { "label": "Client contact and email", "default": "suggested", "rules": [
+      { "if": { "doc": "receipt", "kind": ["restaurant", "shop"] }, "then": "hidden" } ] },
+    "shipTo": { "label": "Delivery address", "default": "hidden", "rules": [
+      { "if": { "doc": "@sale", "kind": ["shop", "manufacturer", "trade", "other", ""] }, "then": "suggested" },
+      { "if": { "doc": "@goods" }, "then": "suggested" },
+      { "if": { "doc": "purchase-order" }, "then": "suggested" } ] },
+    "due": { "label": "Due date and payment terms", "default": "hidden", "rules": [
+      { "if": { "doc": "@invoice" }, "then": "required" },
+      { "if": { "doc": "statement" }, "then": "suggested" } ] },
+    "valid": { "label": "Valid until", "default": "hidden", "rules": [ { "if": { "doc": "@offer" }, "then": "required" } ] },
+    "deliveryDate": { "label": "Delivery date", "default": "hidden", "rules": [
+      { "if": { "doc": ["purchase-order", "delivery-note"] }, "then": "required" },
+      { "if": { "doc": ["packing-list", "invoice", "tax-invoice"], "kind": ["shop", "manufacturer", "trade"] }, "then": "suggested" } ] },
+    "supplyDate": { "label": "Date of supply (tax point)", "default": "hidden", "rules": [
+      { "if": { "doc": "@invoice" }, "then": "suggested" },
+      { "if": { "doc": "@invoice", "country": ["GB", "DE", "FR", "NL", "IE", "JP", "ZA"], "taxReg": true }, "then": "required" } ] },
+    "province": { "label": "Province (GST/HST/PST)", "default": "hidden", "rules": [ { "if": { "country": "CA", "doc": "@sale" }, "then": "required" } ] },
+    "reference": { "label": "Reference or PO number", "default": "suggested", "rules": [
+      { "if": { "kind": ["restaurant", "salon", "school", "landlord", "ngo"] }, "then": "hidden" },
+      { "if": { "doc": ["purchase-order", "credit-note"] }, "then": "required" } ] },
+    "pattern": { "label": "Numbering pattern", "default": "suggested" },
+    "currency": { "label": "Currency", "default": "hidden", "rules": [
+      { "if": { "doc": "@sale" }, "then": "suggested" },
+      { "if": { "doc": "statement" }, "then": "suggested" } ] },
+    "fx": { "label": "Exchange rate", "default": "hidden" },
+    "irn": { "label": "IRN and e-invoice QR (India)", "default": "hidden", "rules": [
+      { "if": { "country": "IN", "taxReg": true, "doc": ["tax-invoice", "credit-note"], "kind": ["manufacturer", "shop", "trade", "agency", "other", ""] }, "then": "suggested" } ] },
+    "items.code": { "label": "HSN / SAC or item code on each line", "default": "hidden", "rules": [
+      { "if": { "doc": "@sale", "kind": ["shop", "manufacturer"] }, "then": "suggested" },
+      { "if": { "doc": "@goods" }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": null, "doc": "@bill" }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": true, "doc": ["invoice", "tax-invoice", "credit-note", "delivery-note"] }, "then": "required" },
+      { "if": { "country": "IN", "taxReg": true, "doc": ["proforma", "quote", "estimate"] }, "then": "suggested" } ] },
+    "items.discount": { "label": "Discount on each line", "default": "suggested", "rules": [
+      { "if": { "kind": ["legal", "landlord", "ngo", "school"] }, "then": "hidden" } ] },
+    "shipping": { "label": "Shipping", "default": "hidden", "rules": [
+      { "if": { "doc": "@sale", "kind": ["shop", "manufacturer", "trade", "events", "other", ""] }, "then": "suggested" } ] },
+    "paid": { "label": "Already paid (deposit)", "default": "hidden", "rules": [
+      { "if": { "doc": "@invoice" }, "then": "suggested" } ] },
+    "taxOptions": { "label": "Tax options (inclusive prices, reverse charge)", "default": "hidden", "rules": [
+      { "if": { "doc": "@sale" }, "then": "suggested" },
+      { "if": { "doc": "@sale", "taxReg": false }, "then": "hidden" },
+      { "if": { "doc": "@sale", "taxReg": false, "country": ["US", "BR", "CN"] }, "then": "suggested" } ] },
+    "taxSplit": { "label": "CGST + SGST or IGST", "default": "hidden", "rules": [
+      { "if": { "country": "IN", "taxReg": true }, "then": "required" },
+      { "if": { "country": "IN", "notDoc": ["invoice", "tax-invoice", "proforma", "credit-note", "quote", "estimate", "receipt"] }, "then": "hidden" } ] },
+    "transport": { "label": "Transport and e-way bill", "default": "hidden", "rules": [
+      { "if": { "country": "IN", "taxReg": true, "kind": ["shop", "manufacturer", "trade", "other"], "doc": ["tax-invoice", "invoice", "delivery-note"] }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": true, "supply": "inter", "kind": ["shop", "manufacturer", "trade", "other"], "doc": ["tax-invoice", "delivery-note"] }, "then": "suggested" },
+      { "if": { "doc": "@goods" }, "then": "suggested" } ] },
+    "payment": { "label": "Payment details (bank, UPI, IBAN)", "default": "hidden", "rules": [
+      { "if": { "doc": ["invoice", "tax-invoice", "proforma", "quote", "estimate", "receipt", "statement"] }, "then": "required" },
+      { "if": { "doc": ["credit-note", "purchase-order"] }, "then": "suggested" } ] },
+    "payQr": { "label": "Payment QR code", "default": "hidden", "rules": [
+      { "if": { "doc": "@payable" }, "then": "suggested" },
+      { "if": { "doc": "@payable", "country": ["IN", "BR", "SG"] }, "then": "required" } ] },
+    "notes": { "label": "Notes", "default": "suggested", "rules": [ { "if": { "doc": "letter" }, "then": "hidden" } ] },
+    "terms": { "label": "Terms and conditions", "default": "hidden", "rules": [
+      { "if": { "doc": "@sale" }, "then": "suggested" } ] },
+    "sign": { "label": "Signed by", "default": "suggested", "rules": [
+      { "if": { "doc": ["letter", "rent-receipt", "payslip", "receipt"] }, "then": "required" },
+      { "if": { "country": "IN", "doc": "@sale" }, "then": "required" } ] },
+    "footer": { "label": "Footer line", "default": "suggested" },
+    "labels": { "label": "Labels in the local language", "default": "hidden", "rules": [
+      { "if": { "country": ["DE", "FR", "NL", "JP", "CN", "BR", "AE"] }, "then": "suggested" } ] },
+    "einvoice": { "label": "E-invoice file (XRechnung, Factur-X, UBL)", "default": "hidden", "rules": [
+      { "if": { "country": ["DE", "FR", "NL", "IN", "SG", "AU", "NZ", "BE", "IT", "ES"], "doc": "@bill", "notKind": ["restaurant", "salon", "landlord", "school"] }, "then": "suggested" },
+      { "if": { "country": "IN", "taxReg": false }, "then": "hidden" } ] },
+    "stamp": { "label": "Paid / received stamp", "default": "hidden", "rules": [
+      { "if": { "doc": ["invoice", "tax-invoice", "receipt", "quote", "estimate", "proforma", "credit-note", "rent-receipt"] }, "then": "suggested" } ] },
+    "watermark": { "label": "Watermark", "default": "suggested" },
+    "media": { "label": "Header photo or texture", "default": "suggested", "rules": [ { "if": { "designMedia": false }, "then": "hidden" } ] }
+  }
+}

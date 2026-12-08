@@ -1,0 +1,166 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <pattern id="s02-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" class="c-border" stroke="#E2E8F0" stroke-width="0.8" stroke-opacity="0.55"/>
+    </pattern>
+    <radialGradient id="s02-glow-1" cx="0.72" cy="0.25" r="0.55">
+      <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.14"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s02-glow-2" cx="0.25" cy="0.75" r="0.55">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s02-rev-fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.30"/>
+      <stop offset="65%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.10"/>
+      <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="s02-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s02-grid)"/>
+  <rect width="800" height="600" fill="url(#s02-glow-1)"/>
+  <rect width="800" height="600" fill="url(#s02-glow-2)"/>
+
+  <!-- Background Layered Card -->
+  <rect x="86" y="72" width="584" height="420" rx="16" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Main MRR Card Shadow & Frame -->
+  <rect x="114" y="100" width="584" height="426" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s02-blur)"/>
+  <rect x="108" y="92" width="584" height="426" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="134" y="118" width="38" height="38" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <path d="M145 144L151 136L156 140L163 130" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="163" cy="130" r="2.5" class="c-primary" fill="#4F46E5"/>
+
+  <rect x="184" y="122" width="48" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="184" y="136" width="84" height="16" rx="5" class="c-ink" fill="#0F172A"/>
+  <rect x="278" y="133" width="54" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+  <path d="M291 147L297 141L301 144L308 138" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="312" y="141" width="12" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+  <!-- Quarter Selector Pills -->
+  <rect x="492" y="122" width="174" height="30" rx="9" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="496" y="126" width="40" height="22" rx="6" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="506" y="134" width="20" height="6" rx="3" class="c-ink" fill="#0F172A"/>
+  <rect x="546" y="134" width="20" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="588" y="134" width="20" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="630" y="134" width="20" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+
+  <!-- Chart Horizontal Gridlines -->
+  <line x1="138" y1="204" x2="664" y2="204" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="138" y1="254" x2="664" y2="254" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="138" y1="304" x2="664" y2="304" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+  <line x1="138" y1="354" x2="664" y2="354" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Vertical Quarter Markers -->
+  <line x1="264" y1="186" x2="264" y2="354" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="396" y1="186" x2="396" y2="354" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+  <line x1="528" y1="186" x2="528" y2="354" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="3 3" stroke-opacity="0.5"/>
+
+  <!-- Smooth Growth Area & Curve -->
+  <path d="M138 338 C182 332, 224 316, 264 298 C306 280, 348 272, 396 244 C442 216, 486 210, 528 190 L528 354 L138 354 Z" fill="url(#s02-rev-fill)"/>
+  <path d="M138 338 C182 332, 224 316, 264 298 C306 280, 348 272, 396 244 C442 216, 486 210, 528 190" class="c-primary-stroke" stroke="#4F46E5" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Dashed Projection Curve -->
+  <path d="M528 190 C572 174, 616 172, 662 154" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round"/>
+
+  <!-- Milestone Nodes -->
+  <circle cx="264" cy="298" r="4.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+  <circle cx="396" cy="244" r="4.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+  <circle cx="528" cy="190" r="11" class="c-primary" fill="#4F46E5" fill-opacity="0.16"/>
+  <circle cx="528" cy="190" r="5.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="3"/>
+  <circle cx="662" cy="154" r="5" class="c-surface c-accent-stroke" fill="#FFFFFF" stroke="#06B6D4" stroke-width="2.5"/>
+
+  <!-- Quarter Axis Bars -->
+  <rect x="140" y="366" width="26" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="251" y="366" width="26" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="383" y="366" width="26" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="515" y="366" width="26" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="632" y="366" width="26" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Bottom 3 Revenue Breakdown Subcards -->
+  <rect x="138" y="396" width="164" height="96" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <circle cx="158" cy="418" r="5" class="c-primary" fill="#4F46E5"/>
+  <rect x="170" y="414" width="54" height="7" rx="3.5" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="152" y="436" width="84" height="12" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="152" y="462" width="134" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+  <rect x="152" y="462" width="96" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+
+  <rect x="318" y="396" width="164" height="96" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <circle cx="338" cy="418" r="5" class="c-success" fill="#10B981"/>
+  <rect x="350" y="414" width="64" height="7" rx="3.5" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="332" y="436" width="76" height="12" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="332" y="462" width="134" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+  <rect x="332" y="462" width="74" height="8" rx="4" class="c-success" fill="#10B981"/>
+
+  <rect x="498" y="396" width="164" height="96" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <circle cx="518" cy="418" r="5" class="c-accent" fill="#06B6D4"/>
+  <rect x="530" y="414" width="58" height="7" rx="3.5" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="512" y="436" width="66" height="12" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="512" y="462" width="134" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+  <rect x="512" y="462" width="44" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Floating Top-Right ARR Gauge Callout -->
+  <rect x="536" y="54" width="212" height="114" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09" filter="url(#s02-blur)"/>
+  <rect x="532" y="48" width="212" height="114" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="552" y="68" width="42" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+  <rect x="552" y="86" width="84" height="16" rx="5" class="c-ink" fill="#0F172A"/>
+  <rect x="552" y="122" width="76" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+  <rect x="552" y="134" width="52" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.5"/>
+  <circle cx="694" cy="105" r="28" class="c-border" stroke="#E2E8F0" stroke-width="7"/>
+  <circle cx="694" cy="105" r="28" class="c-success-stroke" stroke="#10B981" stroke-width="7" stroke-dasharray="142 176" stroke-linecap="round" transform="rotate(-90 694 105)"/>
+  <path d="M686 106L691 111L702 100" class="c-success-stroke" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Floating Bottom-Left NRR Callout -->
+  <rect x="52" y="408" width="218" height="132" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1" filter="url(#s02-blur)"/>
+  <rect x="48" y="400" width="218" height="132" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="68" y="419" width="48" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="192" y="412" width="54" height="20" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="204" y="419" width="30" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <!-- 6-bar waterfall -->
+  <rect x="68" y="492" width="18" height="22" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="94" y="480" width="18" height="34" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.45"/>
+  <rect x="120" y="468" width="18" height="46" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.7"/>
+  <rect x="146" y="458" width="18" height="56" rx="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="172" y="466" width="18" height="48" rx="4" class="c-accent" fill="#06B6D4" fill-opacity="0.8"/>
+  <rect x="198" y="444" width="18" height="70" rx="4" class="c-success" fill="#10B981"/>
+  <rect x="224" y="476" width="18" height="38" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.6"/>
+</svg>

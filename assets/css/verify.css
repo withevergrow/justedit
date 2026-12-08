@@ -1,0 +1,55 @@
+/* JustEdit: /verify/ page (fingerprint check), on the tool-page system (assets/css/tools.css). Tokens from app.css. */
+.vf-app { display: grid; gap: var(--s-4); }
+.vf-app > .tl-steps { margin-bottom: 0; }
+.vf-expected { display: grid; gap: 4px; padding: var(--s-4); border: var(--hair-w) solid var(--line); border-radius: var(--r-lg); background: var(--surface-2); }
+.vf-label { font-size: var(--text-xs, 12px); font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.vf-short { display: block; font: 760 22px/1.3 var(--font-mono, ui-monospace, monospace); letter-spacing: 0.02em; color: var(--ink); font-variant-numeric: tabular-nums; }
+.vf-full { display: block; font: 500 12.5px/1.6 var(--font-mono, ui-monospace, monospace); color: var(--muted); overflow-wrap: anywhere; background: none; padding: 0; }
+.vf-result { display: grid; gap: var(--s-4); }
+
+/* The answer: one big card that says match or different in words, colour and an icon. */
+.vf-verdict { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--s-4); align-items: center; padding: var(--s-5); border-radius: var(--r-lg); border: var(--hair-w) solid var(--line); background: var(--surface); animation: vf-in 320ms var(--tl-ease, ease-out) both; }
+@keyframes vf-in { from { opacity: 0; transform: translateY(6px) scale(0.99); } to { opacity: 1; transform: none; } }
+.vf-verdict strong { display: block; font-size: var(--text-xl, 22px); font-weight: 720; letter-spacing: -0.02em; line-height: 1.25; color: var(--ink); }
+.vf-verdict p { margin: 6px 0 0; font-size: var(--text-sm, 14px); line-height: 1.55; color: var(--muted); }
+.vf-verdict p:empty { display: none; }
+.vf-verdict-ic { position: relative; flex: none; width: 52px; height: 52px; border-radius: 16px; background: var(--surface-2); color: var(--muted); }
+.vf-verdict-ic::before, .vf-verdict-ic::after { content: ''; position: absolute; opacity: 0; }
+/* Working: a quiet spinning ring. */
+.vf-verdict.is-info .vf-verdict-ic::after { opacity: 1; left: 14px; top: 14px; width: 24px; height: 24px; border-radius: 50%; border: 3px solid var(--line); border-top-color: var(--accent, var(--primary)); animation: vf-spin 700ms linear infinite; }
+.vf-verdict.is-plain .vf-verdict-ic { background: var(--accent-soft, var(--surface-2)); }
+.vf-verdict.is-plain .vf-verdict-ic::after { opacity: 1; left: 16px; top: 16px; width: 20px; height: 20px; border-radius: 6px; border: 3px solid var(--accent, var(--primary)); }
+@keyframes vf-spin { to { transform: rotate(360deg); } }
+.vf-verdict.is-match { border-color: color-mix(in srgb, var(--ok) 45%, var(--line)); background: color-mix(in srgb, var(--ok) 8%, var(--surface)); }
+.vf-verdict.is-match .vf-verdict-ic { background: var(--ok); }
+.vf-verdict.is-match .vf-verdict-ic::after { opacity: 1; left: 20px; top: 11px; width: 11px; height: 22px; border-right: 4px solid #fff; border-bottom: 4px solid #fff; transform: rotate(45deg); }
+.vf-verdict.is-diff { border-color: color-mix(in srgb, var(--err) 45%, var(--line)); background: color-mix(in srgb, var(--err) 7%, var(--surface)); }
+.vf-verdict.is-diff .vf-verdict-ic { background: var(--err); }
+.vf-verdict.is-diff .vf-verdict-ic::before, .vf-verdict.is-diff .vf-verdict-ic::after { opacity: 1; left: 24px; top: 13px; width: 4px; height: 26px; border-radius: 2px; background: #fff; transform: rotate(45deg); }
+.vf-verdict.is-diff .vf-verdict-ic::before { transform: rotate(-45deg); }
+
+.vf-facts { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 8px 16px; margin: 0; padding: var(--s-4); border-radius: var(--r-lg); border: var(--hair-w) solid var(--line); font-size: var(--text-sm, 14px); }
+.vf-facts dt { color: var(--faint); }
+.vf-facts dd { margin: 0; overflow-wrap: anywhere; min-width: 0; color: var(--ink); }
+.vf-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.vf-actions .btn { min-height: var(--target); }
+.vf-manual { border-top: var(--hair-w) solid var(--line); padding-top: var(--s-2); }
+.vf-manual summary { cursor: pointer; min-height: var(--target); display: flex; align-items: center; font-weight: 640; color: var(--accent, var(--primary)); border-radius: var(--r-sm); }
+.vf-manual summary:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.vf-manual .tl-row { padding: var(--s-2) 0 var(--s-1); }
+.vf-manual label { font-size: var(--text-sm); font-weight: 600; color: var(--ink); }
+.vf-manual .input { width: 100%; min-height: var(--target); font-family: var(--font-mono, ui-monospace, monospace); }
+@media (max-width: 600px) {
+  .vf-verdict { padding: var(--s-4); gap: var(--s-3); }
+  .vf-verdict-ic { width: 44px; height: 44px; border-radius: 14px; }
+  .vf-verdict.is-match .vf-verdict-ic::after { left: 16px; top: 8px; }
+  .vf-verdict.is-diff .vf-verdict-ic::before, .vf-verdict.is-diff .vf-verdict-ic::after { left: 20px; top: 9px; }
+  .vf-verdict.is-info .vf-verdict-ic::after { left: 10px; top: 10px; }
+  .vf-verdict.is-plain .vf-verdict-ic::after { left: 12px; top: 12px; }
+  .vf-facts { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .vf-facts dd { margin-bottom: 8px; }
+  .vf-short { font-size: 19px; }
+  .vf-actions .btn { flex: 1; }
+  .vf-manual .input { font-size: 16px; }
+}
+@media (prefers-reduced-motion: reduce) { .vf-verdict { animation: none; } .vf-verdict.is-info .vf-verdict-ic::after { animation: none; } }

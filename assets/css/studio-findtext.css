@@ -1,0 +1,64 @@
+/* Find and replace text (le-studio-findtext.js): Replace all › Text. Tokens only (panel kit, docs/PANEL-UX.md), so every
+   theme and skin restyles it through the colour and --pk-* tokens. */
+.sx-ft-fields { display: grid; gap: 8px; margin-top: 8px; min-width: 0; }
+.sx-ft-fields .sx-ft-rep { width: 100%; min-width: 0; box-sizing: border-box; height: var(--pk-field-h, 36px); font-size: 14px; }
+/* The count sits with the fields (sticky), so it stays in view over the list and above a phone keyboard. */
+.sx-ft-sum { margin: 6px 0 0; min-height: 18px; font-size: 13px; line-height: 18px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx-ft-sum b { color: var(--ink); font-weight: 650; font-variant-numeric: tabular-nums; }
+/* One row of option chips (they wrap only when there is no room). */
+.sx-ft-opts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 10px 0 2px; min-width: 0; }
+.sx-ft-opts .pk-chips { flex: 1 1 auto; min-width: 0; flex-wrap: wrap; gap: 6px; }
+.sx-ft-opts .pk-chip[hidden] { display: none; }
+.sx-ft-note { margin: 8px 0 4px; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.sx-ft-note[hidden] { display: none; }
+.sx-ft-note p { margin: 0 0 2px; }
+.sx-ft-note b { color: var(--ink); font-weight: 650; }
+.sx-ft-aside { display: block; margin-top: 4px; color: var(--faint); font-size: 12px; }
+.sx-ft-list { display: grid; gap: 12px; padding: 4px 0 8px; min-width: 0; }
+.sx-ft-group { min-width: 0; content-visibility: auto; contain-intrinsic-size: auto 120px; }
+.sx-ft-more { justify-self: start; min-height: 40px; }
+.sx-ft-page { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin: 0 0 4px; font-size: 12px; font-weight: 650; color: var(--ink); }
+.sx-ft-page > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx-ft-page small { margin-left: 4px; font-weight: 500; color: var(--faint); }
+.sx-ft-rows { display: grid; gap: 2px; min-width: 0; }
+.sx-ft-row { display: flex; align-items: stretch; gap: 4px; min-width: 0; border-radius: var(--pk-tile-r, 10px); }
+.sx-ft-hit {
+  flex: 1 1 auto; min-width: 0; min-height: 40px; display: flex; align-items: center; gap: 8px;
+  padding: 6px 10px; margin: 0; border: 0; border-radius: var(--pk-tile-r, 10px); background: transparent; color: var(--ink);
+  font: inherit; font-size: 13px; text-align: left; cursor: pointer;
+  transition: background-color var(--pk-dur-fast, 120ms) var(--ease, ease);
+}
+.sx-ft-hit:active { background: var(--fill); }
+@media (hover: hover) { .sx-ft-hit:hover { background: var(--fill); } }
+.sx-ft-hit.is-on { background: var(--selected-bg); box-shadow: inset 0 0 0 1.5px var(--selected-edge); }
+.sx-ft-hit:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sx-ft-snip { flex: 1 1 auto; min-width: 0; display: flex; overflow: hidden; white-space: pre; }
+.sx-ft-snip > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: pre; }
+.sx-ft-pre { flex: 0 100 auto; direction: rtl; text-align: left; }
+.sx-ft-snip mark { flex: 0 0 auto; max-width: 100%; }
+.sx-ft-post { flex: 1 1 0; }
+.sx-ft-snip mark { background: var(--accent-soft); color: var(--ink); font-weight: 700; border-radius: 3px; padding: 0 1px; box-shadow: inset 0 -2px 0 var(--accent); }
+.sx-ft-meta { flex: none; display: inline-flex; gap: 4px; }
+.sx-ft-badge { display: inline-flex; align-items: center; gap: 3px; height: 20px; padding: 0 6px; border-radius: 999px; font-size: 11px; font-weight: 600; background: var(--fill); color: var(--muted); }
+.sx-ft-badge .sx-ic { width: 12px; height: 12px; }
+.sx-ft-badge.is-field { background: var(--warn-soft); color: var(--warn); }
+.sx-ft-one { flex: none; align-self: center; min-width: 72px; justify-content: center; }
+.sx-ft-one:disabled { opacity: .4; }
+/* The match on the canvas: a ring that pulses twice (a plain ring with reduced motion). */
+.sx-ft-flash {
+  position: absolute; z-index: 6; pointer-events: none; box-sizing: border-box;
+  border: 3px solid var(--focus-ring, #0369DA); border-radius: 8px; box-shadow: 0 0 0 6px var(--accent-soft), inset 0 0 0 999px var(--accent-softer);
+  animation: sx-ft-flash 1.1s var(--ease-out, ease-out) both;
+}
+@keyframes sx-ft-flash { 0% { opacity: 0; transform: scale(1.08); } 18% { opacity: 1; transform: scale(1); } 45% { opacity: .35; } 65% { opacity: 1; } 100% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .sx-ft-flash { animation: sx-ft-flash-still 1.1s linear both; } }
+@keyframes sx-ft-flash-still { 0%, 85% { opacity: 1; } 100% { opacity: 0; } }
+/* Touch and phones: 44 px targets. */
+@media (pointer: coarse), (max-width: 767px) {
+  .sx-ft-hit { min-height: 44px; font-size: 14px; }
+  .sx-ft-one { min-height: 44px; }
+  .sx-ft-opts .pk-chip { min-height: 44px; }
+  .sx-ft-more { min-height: 44px; }
+  .sx-ft-fields .sx-ft-rep { height: 44px; font-size: 16px; }
+  .sx-ft-fields .pk-search input { height: 44px; font-size: 16px; }
+}

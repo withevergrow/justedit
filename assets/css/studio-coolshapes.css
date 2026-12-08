@@ -1,0 +1,8 @@
+/* Cool shapes (le-coolshapes.js): reuses the Illustrations browser styles (studio-illustrations.css loads first as a dependency).
+   Shapes sit on a neutral paper tile; palette buttons show the shape painted in that palette. Theme tokens only. */
+.cg-tile { background: #f4f1ea; }
+.cg-colour-list { grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); }
+.cg-pal { min-width: 72px; justify-items: center; padding: 6px 6px 7px; }
+.cg-pal img { width: 48px; height: 48px; border-radius: 10px; background: #f4f1ea; object-fit: contain; display: block; }
+.cg-pal small { max-width: 72px; }
+.cg-from { margin: 4px 0 0; }

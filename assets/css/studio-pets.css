@@ -1,0 +1,251 @@
+/* Pet companion (le-studio-pets.js). Opt-in; one pet lives in the header's empty strip (.pt-home is fixed over
+   #sx-head .sx-grow), or at the canvas's top-left where the header is too narrow. Idle animations run only while the
+   pet is awake and on screen (.pt-home.is-live); asleep, only a slow breath and the z's move. */
+.pt-home, .pt-bubble, .pt-picker {
+  --pt-ink: #2B2230; --pt-shade: rgba(30, 20, 40, 0.18); --pt-bub: #fff; --pt-line: rgba(43, 34, 48, 0.12);
+  --pt-act: #FFE3EC; --pt-act-ink: #8A2350; --pt-field: #F6F3F8; --pt-accent: #D63A70;
+}
+:root[data-theme="dark"] :is(.pt-home, .pt-bubble, .pt-picker) { --pt-ink: #F3EEF8; --pt-shade: rgba(0, 0, 0, 0.45); --pt-bub: #2A2635; --pt-line: rgba(255, 255, 255, 0.12); --pt-act: #4A2B3D; --pt-act-ink: #FFD1E1; --pt-field: #34303F; --pt-accent: #FF7AA6; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) :is(.pt-home, .pt-bubble, .pt-picker) { --pt-ink: #F3EEF8; --pt-shade: rgba(0, 0, 0, 0.45); --pt-bub: #2A2635; --pt-line: rgba(255, 255, 255, 0.12); --pt-act: #4A2B3D; --pt-act-ink: #FFD1E1; --pt-field: #34303F; --pt-accent: #FF7AA6; } }
+
+.pt-home { position: fixed; z-index: 7; pointer-events: none; font: 500 13px/1.35 system-ui, sans-serif; color: var(--pt-ink); contain: layout style; }
+.pt-home > * { pointer-events: auto; }
+.pt-home.is-start, .pt-home:not(.has-pet) { display: none; }
+.pt-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* The pet: sits on the header's floor, positioned by translateX (set in JS), walks with a transition. */
+.pt-pet {
+  position: absolute; left: 0; bottom: 1px; width: 44px; height: 44px; padding: 0; border: 0; background: none; cursor: grab;
+  border-radius: 12px; color: inherit; touch-action: none; -webkit-tap-highlight-color: transparent;
+  transition: transform var(--pt-walk, 600ms) linear;
+}
+.pt-home.is-stage .pt-pet { bottom: 2px; }
+.pt-pet[hidden] { display: none; }
+.pt-pet.is-held { cursor: grabbing; transition: none; }
+/* The rim (--pt-rim from JS: the opposite tone of the bar behind) keeps a pale pet visible on a pale bar and a dark
+   one on a dark bar; stronger when the fur is under 1.6:1 against it. */
+.pt-pet svg { width: 100%; height: 100%; display: block; overflow: visible; transform-origin: 50% 100%; transition: transform .2s ease;
+  filter: drop-shadow(0 0 .6px var(--pt-rim, rgba(43, 34, 48, .25))) drop-shadow(0 1px 1.5px var(--pt-rim, rgba(43, 34, 48, .2))); }
+.pt-home.is-lowc .pt-pet svg { filter: drop-shadow(0 0 .8px var(--pt-rim)) drop-shadow(0 0 .8px var(--pt-rim)) drop-shadow(0 1px 2px var(--pt-rim)); }
+.pt-pet.is-left svg { scale: -1 1; }
+.pt-pet:hover svg { transform: scale(1.08); }
+.pt-pet:focus-visible, .pt-act:focus-visible, .pt-x:focus-visible, .pt-link:focus-visible, .pt-pick:focus-visible, .pt-go:focus-visible { outline: 2px solid var(--pt-accent); outline-offset: 2px; }
+
+/* Faces: open eyes by default; shut when asleep; happy arcs when stroked or hovered. */
+.pt-shadow { fill: rgba(0, 0, 0, .14); }
+.pt-look { transition: transform .12s ease-out; }
+.pt-shut, .pt-joy, .pt-chomp { display: none; }
+.pt-pet.is-happy .pt-eyes, .pt-pet.is-sleep .pt-eyes { display: none; }
+.pt-pet.is-happy:not(.is-sleep) .pt-joy { display: inline; }
+.pt-pet.is-sleep .pt-shut { display: inline; }
+.pt-pet.is-happy .pt-blush { opacity: .9; }
+.pt-blush { transition: opacity .2s ease; }
+
+/* Idle life: only while awake and visible. */
+.pt-eyes, .pt-body, .pt-tail, .pt-ear, .pt-foot, .pt-head { transform-box: fill-box; }
+.pt-eyes { transform-origin: center; }
+.pt-body { transform-origin: 50% 100%; }
+.pt-tail { transform-origin: 0% 100%; }
+.pt-ear { transform-origin: 50% 100%; }
+.pt-foot { transform-origin: 50% 0%; }
+.pt-head { transform-origin: 50% 100%; }
+.pt-home.is-live .pt-eyes { animation: pt-blink 4.6s infinite; }
+.pt-home.is-live .pt-body { animation: pt-breathe 3.2s ease-in-out infinite; }
+.pt-home.is-live .pt-tail { animation: pt-wag 1.6s ease-in-out infinite; }
+.pt-home.is-live .pt-ear { animation: pt-ear 5.5s ease-in-out infinite; }
+.pt-home.is-live .pt-ear-r { animation-delay: .4s; }
+.pt-pet.is-sleep .pt-body { animation: pt-breathe 5s ease-in-out infinite; }
+.pt-pet.is-walk .pt-foot { animation: pt-step .32s ease-in-out infinite; }
+.pt-pet.is-walk .pt-foot-r { animation-delay: .16s; }
+.pt-pet.is-walk .pt-body { animation: pt-bob .32s ease-in-out infinite; }
+.pt-pet.is-hop svg { animation: pt-hop .7s cubic-bezier(.3, 1.6, .5, 1); }
+.pt-pet.is-land svg { animation: pt-land .4s ease-out; }
+.pt-pet.is-stretch svg { animation: pt-stretch .8s ease-in-out; }
+.pt-pet.is-talk .pt-head { animation: pt-tilt .8s ease-in-out; }
+.pt-pet.is-wiggle svg { animation: pt-wiggle .5s ease-in-out; }
+.pt-pet.is-groom .pt-head { animation: pt-groom .9s ease-in-out; }
+.pt-pet.is-no .pt-head { animation: pt-no .6s ease-in-out; }
+.pt-pet.is-think .pt-head { animation: pt-think 1.2s ease-in-out infinite; }
+/* Stroked: a purr is a fine shiver; the tail goes fast. */
+.pt-pet.is-purr .pt-body { animation: pt-purr .12s linear infinite; }
+.pt-pet.is-purr .pt-tail { animation: pt-wag .5s ease-in-out infinite; }
+/* Tricks, one per kind */
+.pt-pet.is-trick-purr svg { animation: pt-knead .9s ease-in-out; }
+.pt-pet.is-trick-roll svg { animation: pt-roll .9s cubic-bezier(.4, 0, .3, 1); transform-origin: 50% 70%; }
+.pt-pet.is-trick-binky svg { animation: pt-binky .9s cubic-bezier(.3, 1.4, .5, 1); }
+.pt-pet.is-trick-flip svg { animation: pt-flip .9s cubic-bezier(.4, 0, .3, 1); transform-origin: 50% 60%; }
+.pt-pet.is-trick-pounce svg { animation: pt-pounce .9s cubic-bezier(.3, 1.3, .5, 1); }
+/* Eating: head dips, mouth chomps */
+.pt-pet.is-eat .pt-head { animation: pt-eat .52s ease-in-out infinite; }
+.pt-pet.is-eat .pt-mouth { display: none; }
+.pt-pet.is-eat .pt-chomp { display: inline; transform-box: fill-box; transform-origin: center; animation: pt-chomp .26s ease-in-out infinite; }
+.pt-pet.is-eat .pt-eyes { display: none; }
+.pt-pet.is-eat .pt-joy { display: inline; }
+
+.pt-zz, .pt-alert { position: absolute; pointer-events: none; font: 800 11px/1 system-ui, sans-serif; display: none; }
+.pt-zz { right: -6px; top: -2px; color: var(--pt-accent); }
+.pt-zz i { font-style: normal; position: absolute; }
+.pt-zz i:nth-child(1) { left: 6px; top: -7px; font-size: 9px; } .pt-zz i:nth-child(2) { left: 11px; top: -14px; font-size: 7px; }
+.pt-pet.is-sleep .pt-zz { display: block; animation: pt-zz 2.4s ease-in-out infinite; }
+.pt-alert { right: -2px; top: -4px; width: 15px; height: 15px; line-height: 15px; text-align: center; border-radius: 50%; background: #F5A524; color: #2B2230; font-size: 11px; }
+.pt-pet.is-worry .pt-alert { display: block; animation: pt-pop .28s cubic-bezier(.2, .8, .3, 1.3); }
+.pt-hearts { position: absolute; left: 50%; top: -6px; pointer-events: none; }
+.pt-hearts i { position: absolute; font-style: normal; color: #FF5C8A; font-size: 13px; animation: pt-heart 1.1s ease-out forwards; }
+.pt-hearts i:nth-child(2) { left: -12px; animation-delay: .12s; font-size: 10px; }
+.pt-hearts i:nth-child(3) { left: 10px; animation-delay: .24s; font-size: 11px; }
+.pt-word { position: absolute; left: 50%; top: -10px; padding: 1px 6px; border-radius: 8px; background: var(--pt-bub); color: var(--pt-accent); box-shadow: 0 2px 8px var(--pt-shade); font: 800 10.5px/1.4 system-ui, sans-serif; white-space: nowrap; pointer-events: none; animation: pt-word 1.25s ease-out forwards; }
+
+/* Food: drops in beside the pet, three bites, crumbs */
+.pt-food { position: absolute; bottom: 4px; width: 28px; height: 17px; pointer-events: none; animation: pt-drop-food .5s cubic-bezier(.3, 1.5, .6, 1); }
+.pt-food svg { width: 100%; height: 100%; display: block; filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); transition: clip-path .2s ease, transform .2s ease; }
+.pt-food[data-bite="1"] svg { clip-path: inset(0 0 0 22%); }
+.pt-food[data-bite="2"] svg { clip-path: inset(0 0 0 50%); transform: scale(.92); }
+.pt-food[data-bite="3"] svg { clip-path: inset(0 0 0 80%); transform: scale(.8); }
+.pt-crumbs i { position: absolute; left: 30%; bottom: 8px; width: 3px; height: 3px; border-radius: 50%; background: #C9A577; animation: pt-crumb .55s ease-out forwards; }
+.pt-crumbs i:nth-child(2) { left: 45%; animation-delay: .05s; --dx: -8px; }
+.pt-crumbs i:nth-child(3) { left: 60%; animation-delay: .1s; --dx: 6px; }
+
+/* Whisper: what the pet says by itself. One line beside the pet (data-side r / l), or just below it when neither side
+   has room (b). Text ellipsised; at most one action chip. Clicking the text opens the big bubble. */
+.pt-whisper, .pt-cloud { position: absolute; top: 50%; z-index: 2; display: flex; align-items: center; min-width: 0; transform: translateY(-50%); }
+.pt-whisper[hidden], .pt-cloud[hidden] { display: none; }
+.pt-whisper { gap: 2px; height: 30px; padding: 0 3px 0 2px; border-radius: 999px; background: var(--pt-bub); color: var(--pt-ink); box-shadow: 0 4px 14px var(--pt-shade), 0 0 0 1px var(--pt-line); font: 600 12.5px/1 system-ui, sans-serif; white-space: nowrap; }
+.pt-whisper::before { content: ''; position: absolute; top: 50%; width: 8px; height: 8px; margin-top: -4px; background: var(--pt-bub); transform: rotate(45deg); box-shadow: -1px 1px 0 var(--pt-line); }
+.pt-whisper[data-side="r"]::before { left: -3px; }
+.pt-whisper[data-side="l"]::before { right: -3px; box-shadow: 1px -1px 0 var(--pt-line); }
+:is(.pt-whisper, .pt-cloud)[data-side="b"] { top: calc(100% + 6px); transform: none; }
+.pt-whisper[data-side="b"]::before { top: -3px; left: 22px; margin: 0; box-shadow: -1px -1px 0 var(--pt-line); }
+.pt-whisper.is-worry { box-shadow: 0 4px 14px var(--pt-shade), 0 0 0 1.5px #F5A524; }
+.pt-w-t { flex: 0 1 auto; min-width: 0; max-width: 100%; height: 26px; padding: 0 9px; border: 0; border-radius: 999px; background: none; color: inherit; font: inherit; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }
+.pt-w-t:hover { background: var(--pt-field); }
+.pt-w-act { flex: none; height: 24px; padding: 0 10px; border: 0; border-radius: 999px; background: var(--pt-act); color: var(--pt-act-ink); font: 700 11.5px/1 system-ui, sans-serif; cursor: pointer; }
+.pt-w-act:hover { filter: brightness(.96); }
+.pt-w-t:focus-visible, .pt-w-act:focus-visible, .pt-name:focus-visible, .pt-ball:focus-visible { outline: 2px solid var(--pt-accent); outline-offset: 1px; }
+.pt-whisper.is-in { animation: pt-whisper-in .26s cubic-bezier(.2, .8, .3, 1.2); }
+.pt-whisper[data-side="l"].is-in { animation-name: pt-whisper-in-l; }
+
+/* Thought cloud: undo, a delete, "so full". Puffy, dotted trail toward the pet; never interactive. */
+.pt-cloud { height: 28px; padding: 0 12px; border-radius: 16px; background: var(--pt-bub); color: var(--pt-ink); box-shadow: 0 3px 10px var(--pt-shade), 0 0 0 1px var(--pt-line), 8px -5px 0 -3px var(--pt-bub), -6px -6px 0 -4px var(--pt-bub); font: italic 600 12.5px/1 system-ui, sans-serif; white-space: nowrap; pointer-events: none; }
+.pt-cloud span { overflow: hidden; text-overflow: ellipsis; }
+.pt-cloud i { position: absolute; bottom: -2px; width: 7px; height: 7px; border-radius: 50%; background: var(--pt-bub); box-shadow: 0 0 0 1px var(--pt-line); }
+.pt-cloud i + i { width: 4px; height: 4px; bottom: -5px; }
+.pt-cloud[data-side="r"] i { left: -6px; } .pt-cloud[data-side="r"] i + i { left: -12px; }
+.pt-cloud[data-side="l"] i { right: -6px; } .pt-cloud[data-side="l"] i + i { right: -12px; }
+.pt-cloud[data-side="b"] i { top: -6px; bottom: auto; left: 20px; } .pt-cloud[data-side="b"] i + i { top: -11px; left: 15px; }
+.pt-cloud.is-in { animation: pt-cloud-in .5s cubic-bezier(.2, .8, .3, 1.3); }
+.pt-cloud.is-in span { animation: pt-ponder 1.6s ease-in-out infinite; }
+/* Poses for the cloud: pondering tilts and looks up; shy blushes, squints and ducks. */
+.pt-pet.is-ponder .pt-head { animation: pt-think 1.4s ease-in-out infinite; }
+.pt-pet.is-ponder .pt-look { transform: translate(1.5px, -2px); }
+.pt-pet.is-shy .pt-eyes { display: none; }
+.pt-pet.is-shy .pt-joy { display: inline; }
+.pt-pet.is-shy .pt-blush { opacity: 1; transform-box: fill-box; transform-origin: center; transform: scale(1.35); }
+.pt-pet.is-shy .pt-head { animation: pt-shy .6s ease-out forwards; }
+
+/* Fun extras */
+.pt-pet.is-yawn .pt-mouth { display: none; }
+.pt-pet.is-yawn .pt-chomp { display: inline; transform-box: fill-box; transform-origin: center; animation: pt-yawn .9s ease-in-out; }
+.pt-pet.is-yawn .pt-eyes { animation: pt-blink .9s ease-in-out; }
+.pt-pet.is-spin svg { animation: pt-spin .9s ease-in-out; }
+.pt-pet.is-bat svg { animation: pt-bat .3s ease-out; }
+.pt-ball { position: absolute; bottom: 3px; width: 18px; height: 18px; padding: 0; border: 0; border-radius: 50%; background: none; cursor: pointer; transition: left .6s cubic-bezier(.25, .8, .35, 1); }
+.pt-ball svg { width: 100%; height: 100%; display: block; transition: transform .6s cubic-bezier(.25, .8, .35, 1); transform: rotate(var(--pt-roll, 0deg)); filter: drop-shadow(0 1px 1px rgba(0, 0, 0, .25)); }
+.pt-ball.is-drop { animation: pt-drop-food .5s cubic-bezier(.3, 1.5, .6, 1); }
+.pt-confetti { position: absolute; left: 50%; top: 40%; pointer-events: none; }
+.pt-confetti i { position: absolute; width: 5px; height: 7px; border-radius: 1px; animation: pt-confetti 1.1s cubic-bezier(.2, .7, .4, 1) forwards; }
+.pt-name { border: 0; padding: 0; background: none; color: inherit; font: inherit; cursor: text; border-radius: 4px; }
+.pt-name:hover { text-decoration: underline dotted; }
+.pt-love { margin-left: 6px; color: #FF5C8A; letter-spacing: 1px; }
+.pt-rename { width: 9em; height: 20px; padding: 0 6px; border: 1px solid var(--pt-accent); border-radius: 6px; background: var(--pt-field); color: var(--pt-ink); font: 700 12px/1 system-ui, sans-serif; }
+
+/* Bubble and picker: hang below the strip with a notch pointing at the pet (--pt-tip set in JS). */
+.pt-bubble, .pt-picker {
+  position: fixed; z-index: 1200; width: min(310px, calc(100vw - 16px)); padding: 12px 12px 8px; border-radius: 16px;
+  background: var(--pt-bub); color: var(--pt-ink); box-shadow: 0 12px 34px var(--pt-shade), 0 0 0 1px var(--pt-line);
+  font: 500 13px/1.4 system-ui, sans-serif; animation: pt-drop .24s cubic-bezier(.2, .8, .3, 1.2); transform-origin: var(--pt-tip, 50%) 0;
+}
+.pt-bubble::before, .pt-picker::before { content: ''; position: absolute; top: -6px; left: var(--pt-tip, 50%); width: 12px; height: 12px; margin-left: -6px; background: var(--pt-bub); transform: rotate(45deg); border-radius: 2px; box-shadow: -1px -1px 0 var(--pt-line); }
+.pt-bubble[hidden], .pt-picker[hidden] { display: none; }
+.pt-who { margin: 0 0 2px; font-size: 11px; font-weight: 700; letter-spacing: .02em; color: var(--pt-accent); }
+.pt-say { margin: 0 0 8px; text-wrap: pretty; }
+.pt-more { margin: -4px 0 8px; font-size: 12px; opacity: .75; max-height: 7.5em; overflow: auto; }
+.pt-prog { height: 6px; margin: 0 0 10px; border-radius: 3px; background: var(--pt-field); overflow: hidden; }
+.pt-prog i { display: block; width: 0; height: 100%; border-radius: inherit; background: var(--pt-accent); transition: width .2s ease; }
+.pt-acts { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.pt-act { border: 0; border-radius: 999px; padding: 6px 12px; min-height: 32px; font: 600 12px/1 system-ui, sans-serif; background: var(--pt-act); color: var(--pt-act-ink); cursor: pointer; }
+.pt-act:hover { filter: brightness(.96); }
+.pt-ask { display: flex; gap: 4px; align-items: center; padding: 3px 3px 3px 10px; border-radius: 999px; background: var(--pt-field); }
+.pt-ask:focus-within { box-shadow: 0 0 0 2px var(--pt-accent); }
+.pt-ask input { flex: 1; min-width: 0; height: 30px; border: 0; background: none; color: inherit; font: inherit; font-size: 13px; outline: 0; }
+.pt-go { flex: none; width: 30px; height: 30px; display: grid; place-items: center; border: 0; border-radius: 50%; background: var(--pt-accent); color: #fff; cursor: pointer; }
+.pt-go svg { width: 16px; height: 16px; }
+.pt-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 0 2px; margin-top: 6px; }
+.pt-link { border: 0; background: none; color: inherit; opacity: .72; font: 600 11.5px/1 system-ui, sans-serif; padding: 8px 6px; border-radius: 8px; cursor: pointer; }
+.pt-link:hover { opacity: 1; background: var(--pt-field); }
+.pt-x { margin-left: auto; border: 0; background: none; color: inherit; opacity: .6; font-size: 18px; width: 32px; height: 32px; border-radius: 50%; cursor: pointer; }
+.pt-x:hover { opacity: 1; }
+
+.pt-picker { padding: 14px; }
+.pt-pick-h { margin: 0 0 2px; font-weight: 700; font-size: 14px; }
+.pt-pick-sub { margin: 0 0 10px; font-size: 12px; opacity: .72; text-wrap: pretty; }
+.pt-pick-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 4px; }
+.pt-pick { display: grid; justify-items: center; gap: 2px; padding: 6px 2px 4px; border: 0; border-radius: 12px; background: var(--pt-field); color: inherit; cursor: pointer; font: 600 11px/1.2 system-ui, sans-serif; transition: background-color .15s ease, transform .2s cubic-bezier(.2, .8, .3, 1.3); }
+.pt-pick svg { width: 44px; height: 44px; overflow: visible; filter: drop-shadow(0 0 .6px rgba(43, 34, 48, .45)); }
+.pt-pick:hover { transform: translateY(-2px); filter: brightness(.97); }
+.pt-pick[aria-current="true"] { background: var(--pt-act); color: var(--pt-act-ink); }
+.pt-pick-foot { display: flex; gap: 4px; margin-top: 8px; }
+
+@keyframes pt-blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(.1); } }
+@keyframes pt-breathe { 0%, 100% { transform: scale(1, 1); } 50% { transform: scale(1.03, .97); } }
+@keyframes pt-bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.5px); } }
+@keyframes pt-step { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-2.5px); } }
+@keyframes pt-wag { 0%, 100% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
+@keyframes pt-ear { 0%, 88%, 100% { transform: rotate(0); } 93% { transform: rotate(-7deg); } }
+@keyframes pt-hop { 0% { transform: translateY(0); } 35% { transform: translateY(-10px) scale(.95, 1.06); } 70% { transform: translateY(0) scale(1.08, .92); } 100% { transform: none; } }
+@keyframes pt-land { 0% { transform: scale(1.1, .88); } 100% { transform: none; } }
+@keyframes pt-stretch { 0%, 100% { transform: none; } 40% { transform: scale(1.12, .86); } 70% { transform: scale(.94, 1.08); } }
+@keyframes pt-tilt { 0%, 100% { transform: rotate(0); } 40% { transform: rotate(-8deg); } 70% { transform: rotate(5deg); } }
+@keyframes pt-think { 0%, 100% { transform: rotate(-6deg); } 50% { transform: rotate(6deg); } }
+@keyframes pt-wiggle { 0%, 100% { transform: rotate(0); } 25% { transform: rotate(-6deg); } 75% { transform: rotate(6deg); } }
+@keyframes pt-groom { 0%, 100% { transform: rotate(0); } 30%, 60% { transform: rotate(14deg) translateY(2px); } 45% { transform: rotate(8deg) translateY(1px); } }
+@keyframes pt-no { 0%, 100% { transform: rotate(0); } 20% { transform: rotate(-9deg); } 50% { transform: rotate(9deg); } 80% { transform: rotate(-5deg); } }
+@keyframes pt-purr { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(.6px); } }
+@keyframes pt-knead { 0%, 100% { transform: none; } 20%, 60% { transform: scale(1.1, .9); } 40%, 80% { transform: scale(.96, 1.04); } }
+@keyframes pt-roll { 0% { transform: none; } 50% { transform: translateY(-4px) rotate(180deg); } 100% { transform: rotate(360deg); } }
+@keyframes pt-binky { 0% { transform: none; } 15% { transform: scale(1.1, .85); } 50% { transform: translateY(-20px) rotate(-18deg) scale(.95, 1.05); } 80% { transform: translateY(0) scale(1.1, .9); } 100% { transform: none; } }
+@keyframes pt-flip { 0% { transform: none; } 20% { transform: scale(1.08, .9); } 60% { transform: translateY(-16px) rotate(-300deg); } 100% { transform: rotate(-360deg); } }
+@keyframes pt-pounce { 0% { transform: none; } 30% { transform: translateY(3px) scale(1.12, .82); } 60% { transform: translate(10px, -14px) rotate(12deg); } 85% { transform: translate(14px, 0) scale(1.08, .92); } 100% { transform: none; } }
+@keyframes pt-eat { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(4px) rotate(-6deg); } }
+@keyframes pt-chomp { 0%, 100% { transform: scaleY(.35); } 50% { transform: scaleY(1); } }
+@keyframes pt-crumb { from { opacity: 1; transform: translate(0, 0); } to { opacity: 0; transform: translate(var(--dx, 4px), -10px); } }
+@keyframes pt-drop-food { from { opacity: 0; transform: translateY(-34px); } to { opacity: 1; transform: none; } }
+@keyframes pt-zz { 0%, 100% { opacity: .4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(-3px); } }
+@keyframes pt-heart { from { opacity: 1; transform: translate(-50%, 0) scale(.6); } to { opacity: 0; transform: translate(-50%, -30px) scale(1.2); } }
+@keyframes pt-word { 0% { opacity: 0; transform: translate(-50%, 4px) scale(.8); } 20% { opacity: 1; transform: translate(-50%, -6px) scale(1); } 80% { opacity: 1; } 100% { opacity: 0; transform: translate(-50%, -18px); } }
+@keyframes pt-whisper-in { from { opacity: 0; transform: translate(-6px, -50%) scale(.94); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes pt-whisper-in-l { from { opacity: 0; transform: translate(6px, -50%) scale(.94); } to { opacity: 1; transform: translateY(-50%); } }
+@keyframes pt-cloud-in { 0% { opacity: 0; transform: translateY(-30%) scale(.5); } 60% { opacity: 1; transform: translateY(-55%) scale(1.06); } 100% { transform: translateY(-50%); } }
+@keyframes pt-ponder { 0%, 100% { opacity: 1; } 50% { opacity: .55; } }
+@keyframes pt-shy { to { transform: rotate(-7deg) translateY(2px); } }
+@keyframes pt-yawn { 0%, 100% { transform: scale(.4, .3); } 40%, 70% { transform: scale(1.5, 2); } }
+@keyframes pt-spin { 0% { transform: none; } 50% { transform: rotateY(180deg) rotate(-8deg); } 100% { transform: rotateY(360deg); } }
+@keyframes pt-bat { 0% { transform: none; } 40% { transform: translateY(-4px) rotate(-10deg); } 100% { transform: none; } }
+@keyframes pt-confetti { from { opacity: 1; transform: translate(0, 0) rotate(0); } to { opacity: 0; transform: translate(var(--dx), calc(var(--dy) + 22px)) rotate(var(--rot)); } }
+@keyframes pt-pop { from { opacity: 0; transform: scale(.6); } to { opacity: 1; transform: none; } }
+@keyframes pt-drop { from { opacity: 0; transform: translateY(-6px) scale(.96); } to { opacity: 1; transform: none; } }
+
+@media (max-width: 640px) {
+  .pt-pet { width: 40px; height: 40px; }
+  .pt-ask input { font-size: 16px; }   /* no zoom-on-focus on iOS */
+  .pt-link, .pt-act { min-height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(.pt-home, .pt-bubble, .pt-picker) *, .pt-bubble, .pt-picker { animation: none !important; }
+  .pt-pet, .pt-pet svg, .pt-pick { transition: none !important; }
+  .pt-hearts, .pt-crumbs, .pt-word, .pt-confetti { display: none; }
+  .pt-ball, .pt-ball svg { transition: none !important; }
+}
+
+/* Section a tip jumped to: a brief soft ring so the eye lands on it. */
+.sx-sec.pt-flash { border-radius: 10px; box-shadow: 0 0 0 2px var(--sx-accent, #7c5cff); transition: box-shadow .3s ease; }
+@media (prefers-reduced-motion: reduce) { .sx-sec.pt-flash { transition: none; } }

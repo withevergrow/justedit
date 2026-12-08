@@ -1,0 +1,46 @@
+/* JustEdit mini apps: the page (docs/MINIAPPS.md). A .mp-page is one sheet of paper at its real size. Everything on it
+   is set in mm and pt, with its own colours, so it looks the same in every theme, in print and in a downloaded picture.
+   App styles live in assets/css/mini/<id>.css and are scoped under .mp-<id>. */
+.mp-page {
+  --mp-paper: #FFFFFF;
+  --mp-ink: #16131C;
+  --mp-muted: #5B5866;
+  --mp-line: #C9C6D0;
+  --mp-soft: #F1EFF5;
+  --mp-accent: #3D4DB7;
+  --mp-pad: 12mm;
+  --mp-font: "Inter", "LE Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+  --mp-serif: "Source Serif 4", "Noto Serif", Georgia, "Times New Roman", serif;
+  box-sizing: border-box;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  flex: none;
+  width: calc(var(--mp-w) * 1mm);
+  height: calc(var(--mp-h) * 1mm);
+  padding: var(--mp-pad);
+  overflow: hidden;
+  background: var(--mp-paper);
+  color: var(--mp-ink);
+  font: 400 11pt/1.35 var(--mp-font);
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  letter-spacing: 0;
+  text-transform: none;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+  overflow-wrap: anywhere;
+}
+.mp-page *, .mp-page *::before, .mp-page *::after { box-sizing: border-box; }
+.mp-page h1, .mp-page h2, .mp-page h3, .mp-page h4, .mp-page p, .mp-page ul, .mp-page ol, .mp-page figure, .mp-page table { margin: 0; padding: 0; }
+.mp-page table { border-collapse: collapse; border-spacing: 0; }
+.mp-page img, .mp-page svg, .mp-page canvas { display: block; max-width: 100%; }
+/* The flowing area: takes the room left on the page; LE.mini.flow() fills it block by block. */
+.mp-page .mp-body { flex: 1 1 0; min-height: 0; min-width: 0; overflow: hidden; }
+.mp-page .mp-body > * { break-inside: avoid; }
+/* A small line at the foot of a page (page number, name of the set). */
+/* Its height is fixed, so filling it in after LE.mini.flow() (when the page count is known) cannot push the body over. */
+.mp-page .mp-foot { flex: none; display: flex; justify-content: space-between; align-items: flex-end; gap: 4mm; height: 7mm; color: var(--mp-muted); font-size: 8pt; line-height: 1.2; white-space: nowrap; overflow: hidden; }
+.mp-page .mp-foot > * { min-width: 0; overflow: hidden; text-overflow: ellipsis; }

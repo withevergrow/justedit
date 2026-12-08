@@ -1,0 +1,233 @@
+/* Shared page parts for long reading pages (/about/, /licenses/, /tools/; the fan hero on /photo/ and /pdf/): a full-width photo hero and a numbered,
+   collapsible contents list. Reads only page-kit and theme tokens (le-kit.css), so it follows all eight themes in light
+   and dark. Behaviour: assets/js/le-page-nav.js. Markup and API: docs/SITE.md, "Full-width hero and contents list".
+
+   Hero (.le-fullhero) sits directly in <main>, outside .pg, so it spans the window; its copy lines up with the page grid.
+   The photo sits under a scrim made of the page colour (copy always on >= 91% page colour, AA in every theme); a blurred
+   copy of the photo (--le-hero-drift) sways in the bottom-right corner, and stops under reduced motion.
+
+   Contents (.le-toc): from 1000 px a sticky list beside the text that scrolls by itself; narrower, a sticky bar under the
+   header that names the current section and opens a menu. Groups fold; only the group holding the section in view is
+   open, unless the reader opened another by hand. Motion: transform, opacity and a short height fold; none when reduced. */
+
+:root {
+  --le-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --le-ease-io: cubic-bezier(0.45, 0, 0.55, 1);
+  --le-toc-bar-h: 0px;
+}
+
+/* ---------- Full-width hero ---------- */
+.le-fullhero {
+  --le-hero-drift: url("../photos/pages/hub/legal-hero-leaves-960.webp");
+  --le-hero-max: var(--page-max, 1200px);
+  --le-hero-pad: max(var(--gutter, 16px), calc((100% - var(--le-hero-max)) / 2));
+  --le-hero-copy-end: calc(var(--le-hero-pad) + 660px);
+  position: relative; isolation: isolate; overflow: hidden;
+  display: grid; grid-template-columns: minmax(0, 1fr);
+  background: var(--k-page);
+  border-bottom: var(--k-bw) solid var(--k-line);
+}
+.le-fullhero-media { position: relative; grid-area: 1 / 1; z-index: -1; overflow: hidden; min-width: 0; }
+.le-fullhero-media img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; object-position: 78% 42%; }
+.le-fullhero-media::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg,
+    var(--k-page) 0,
+    color-mix(in srgb, var(--k-page) 93%, transparent) var(--le-hero-copy-end),
+    color-mix(in srgb, var(--k-page) 45%, transparent) calc(var(--le-hero-copy-end) + 18%),
+    color-mix(in srgb, var(--k-page) 4%, transparent) 100%);
+}
+.le-fullhero-drift {
+  position: absolute; right: -6%; bottom: -16%; width: min(58%, 820px); aspect-ratio: 16 / 10;
+  background: var(--le-hero-drift) 60% 50% / cover no-repeat;
+  -webkit-mask-image: radial-gradient(closest-side at 62% 60%, #000 25%, transparent 100%);
+  mask-image: radial-gradient(closest-side at 62% 60%, #000 25%, transparent 100%);
+  opacity: 0.42; filter: blur(3px); mix-blend-mode: multiply;
+  transform: rotate(-4deg) scale(1.06); transform-origin: 85% 95%;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .le-fullhero-drift { will-change: transform; animation: le-sway 14s var(--le-ease-io) infinite alternate; }
+  .le-fullhero-drift::after { content: ""; position: absolute; inset: 0; background: inherit; opacity: 0.5; animation: le-sway-b 9s var(--le-ease-io) infinite alternate; }
+}
+@keyframes le-sway { from { transform: rotate(-4deg) scale(1.06) translate3d(0, 0, 0); } to { transform: rotate(-1.5deg) scale(1.1) translate3d(-2.5%, -2%, 0); } }
+@keyframes le-sway-b { from { transform: translate3d(1.5%, 1%, 0); } to { transform: translate3d(-1.5%, -1%, 0); } }
+
+.le-fullhero-inner {
+  grid-area: 1 / 1; min-width: 0;
+  display: grid; gap: var(--k-s-4, 16px); justify-items: start; align-content: center;
+  min-height: clamp(420px, 58vh, 600px);
+  padding: clamp(20px, 2.5vw, 36px) var(--le-hero-pad) clamp(40px, 5vw, 80px);
+}
+.le-fullhero-inner > * { max-width: 640px; min-width: 0; }
+.le-fullhero-inner > .pg-crumbs { max-width: none; align-self: start; margin: 0 0 clamp(16px, 4vw, 56px); padding: 0; }
+.le-fullhero-eyebrow { margin: 0; }
+.le-fullhero h1 { margin: 0; font-size: clamp(2.2rem, 1.2rem + 3.4vw, 4rem); line-height: 1.05; letter-spacing: var(--k-display-tracking); font-weight: var(--k-display-weight); font-family: var(--k-font-display); color: var(--k-ink); text-wrap: pretty; }
+.le-fullhero h1 em { font-size: 1em; line-height: inherit; letter-spacing: inherit; }
+.le-fullhero-answer { margin: 0; max-width: 54ch !important; font-size: var(--k-fs-lg); line-height: 1.55; color: var(--k-ink); text-wrap: pretty; }
+.le-fullhero-cta { margin: var(--k-s-1, 4px) 0 0; }
+/* A short line of facts under the buttons (ticks, a date): .le-fullhero-meta as a <ul> or <p>. */
+.le-fullhero-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; margin: 0; padding: 0; list-style: none; font-size: var(--k-fs-sm); color: var(--k-ink); }
+.le-fullhero-meta li { display: inline-flex; align-items: center; gap: 7px; }
+.le-fullhero-meta svg { width: 16px; height: 16px; flex: none; color: var(--k-accent); }
+p.le-fullhero-meta { gap: 7px; color: var(--k-muted); }
+.le-fullhero-meta time { font-variant-numeric: tabular-nums; color: var(--k-ink); }
+.le-fullhero-cta .btn svg { margin-left: 2px; }
+.le-fullhero .btn { transition: transform 140ms var(--le-ease-out), background-color 150ms ease, border-color 150ms ease, color 150ms ease, box-shadow 150ms ease; }
+.le-fullhero .btn:active { transform: scale(0.98); }
+
+/* Ruled facts band across the foot, on solid page colour, its columns on the page grid. */
+.le-fullhero-glance { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; padding: 0 var(--le-hero-pad); border-top: var(--k-bw) solid var(--k-line); background: var(--k-page); }
+.le-fullhero-glance > div { display: grid; gap: 4px; align-content: start; padding: 20px clamp(16px, 2.2vw, 28px); min-width: 0; }
+.le-fullhero-glance > div:first-child { padding-left: 0; }
+.le-fullhero-glance > div + div { border-left: var(--k-bw) solid var(--k-line); }
+.le-fullhero-glance dt { font: var(--k-title-weight) var(--k-fs-2xl)/1 var(--k-font-display); letter-spacing: var(--k-display-tracking); color: var(--k-ink); font-variant-numeric: tabular-nums; }
+.le-fullhero-glance dd { margin: 0; font-size: var(--k-fs-sm); line-height: 1.45; color: var(--k-muted); }
+.le-fullhero-glance .is-warn dt { display: flex; align-items: center; gap: 8px; }
+.le-fullhero-glance .is-warn dt::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--k-warn); }
+
+/* The credit shares the photo's cell, in its bottom-right corner (inside the copy's bottom padding). */
+.le-fullhero-credit { grid-area: 1 / 1; align-self: end; justify-self: end; z-index: 1; margin: 0 var(--le-hero-pad) 14px 0; padding: 3px 9px; border-radius: 6px; font-size: 11.5px; line-height: 1.4; color: var(--k-muted); background: color-mix(in srgb, var(--k-page) 88%, transparent); }
+.le-fullhero-credit a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+@media (hover: hover) and (pointer: fine) { .le-fullhero-credit a:hover { color: var(--k-ink); } }
+
+:root[data-theme="dark"] .le-fullhero-media img { filter: brightness(0.5) contrast(1.15) saturate(0.6); }
+:root[data-theme="dark"] .le-fullhero-drift { mix-blend-mode: screen; opacity: 0.16; filter: blur(3px) brightness(0.9) saturate(0.4); }
+:root[data-skin="contrast"] .le-fullhero-media, :root[data-skin="contrast"] .le-fullhero-credit { display: none; }
+
+@media (max-width: 899px) {
+  /* The copy fills the width: the scrim runs top to bottom; the leaves open up in the padding under the copy. */
+  .le-fullhero-media img { object-position: 60% 70%; }
+  .le-fullhero-media::after { background: linear-gradient(180deg, color-mix(in srgb, var(--k-page) 94%, transparent) 0%, color-mix(in srgb, var(--k-page) 91%, transparent) calc(100% - 72px), color-mix(in srgb, var(--k-page) 55%, transparent) 100%); }
+  .le-fullhero-inner { min-height: 0; padding-bottom: 84px; }
+  .le-fullhero-drift { width: 90%; right: -25%; bottom: -10%; opacity: 0.3; }
+  .le-fullhero-glance { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .le-fullhero-glance > div:nth-child(3) { border-left: 0; padding-left: 0; }
+  .le-fullhero-glance > div:nth-child(n + 3) { border-top: var(--k-bw) solid var(--k-line); }
+}
+@media (max-width: 559px) {
+  .le-fullhero-answer { font-size: var(--k-fs-md); }
+  .le-fullhero-cta { width: 100%; }
+  .le-fullhero-cta .btn { flex: 1 1 auto; justify-content: center; }
+  .le-fullhero-glance > div { padding: 14px 14px; }
+  .le-fullhero-glance dt { font-size: var(--k-fs-xl); }
+  .le-fullhero-glance dd { font-size: 13px; }
+}
+
+/* ---------- Fan modifier: a centred headline over a row of examples ----------
+   <section class="le-fullhero le-fullhero--fan"> media, inner, then the credit. Inside the inner: eyebrow, h1, a
+   .le-fullhero-stage (the row of examples; it may run wider than the copy), then the answer, buttons and facts, all centred.
+   The page gutter is measured on the hero itself (container units). The media layer has no scrim here: the page draws its
+   own quiet field behind it. Used by /photo/ and /pdf/ (assets/css/hub-hero.css draws their fans). */
+.le-fullhero--fan {
+  container-type: inline-size;
+  --le-hero-pad: max(var(--gutter, 16px), calc((100cqw - var(--le-hero-max)) / 2));
+}
+.le-fullhero--fan > .le-fullhero-media { grid-area: 1 / 1 / 3 / 2; }
+.le-fullhero--fan > .le-fullhero-media::after { content: none; }
+.le-fullhero--fan > .le-fullhero-inner {
+  grid-area: 1 / 1; min-height: 0; justify-items: center; text-align: center;
+  padding-top: clamp(36px, 6vw, 84px); padding-bottom: clamp(28px, 4vw, 56px);
+}
+.le-fullhero--fan > .le-fullhero-inner > * { max-width: 720px; }
+.le-fullhero--fan > .le-fullhero-inner > h1 { max-width: min(28ch, 100%); font-size: clamp(2.2rem, 1rem + 3.4vw, 4.1rem); text-wrap: balance; }
+.le-fullhero--fan .le-fullhero-answer { max-width: 52ch !important; }
+.le-fullhero--fan .le-fullhero-cta, .le-fullhero--fan .le-fullhero-meta { justify-content: center; }
+.le-fullhero--fan > .le-fullhero-inner > .le-fullhero-stage { position: relative; width: 100%; max-width: 1120px; min-width: 0; margin: clamp(4px, 1.5vw, 16px) 0; }
+.le-fullhero--fan > .le-fullhero-credit { grid-area: 2 / 1; align-self: end; justify-self: center; margin: 0 var(--le-hero-pad) 14px; text-align: center; background: var(--k-page); }
+
+/* ---------- Contents list ---------- */
+.le-toc { min-width: 0; z-index: 25; }
+.le-toc-box > summary { list-style: none; }
+.le-toc-box > summary::-webkit-details-marker { display: none; }
+.le-toc-label { font: 650 var(--k-fs-xs)/1 var(--k-font-body); letter-spacing: 0.07em; text-transform: uppercase; color: var(--k-muted); }
+.le-toc svg { flex: none; width: 15px; height: 15px; }
+
+/* Group heading: a button that folds its list. */
+.le-toc-group + .le-toc-group { margin-top: 2px; }
+.le-toc-g {
+  display: flex; align-items: center; gap: 9px; width: 100%; min-height: 36px; margin: 0; padding: 6px 10px 6px 12px;
+  border: 0; border-radius: 6px; background: none; cursor: pointer; text-align: left;
+  font: 650 11.5px/1.3 var(--k-font-body); letter-spacing: 0.06em; text-transform: uppercase; color: var(--k-muted);
+  transition: color 150ms ease, background-color 150ms ease, transform 120ms var(--le-ease-out);
+  -webkit-tap-highlight-color: transparent;
+}
+.le-toc-g::after { content: ""; flex: none; width: 6px; height: 6px; margin: -2px 2px 0 0; border-right: 1.6px solid currentColor; border-bottom: 1.6px solid currentColor; transform: rotate(-45deg); opacity: 0.7; transition: transform 200ms var(--le-ease-out); }
+.le-toc-g[aria-expanded="true"]::after { transform: translateY(-1px) rotate(45deg); }
+.le-toc-g:active { transform: scale(0.985); }
+.le-toc-g:focus-visible { outline: 2px solid var(--k-focus); outline-offset: -2px; }
+.le-toc-group.is-current > .le-toc-g { color: var(--k-ink); }
+.le-toc-group.is-current > .le-toc-g svg { color: var(--k-accent); }
+@media (hover: hover) and (pointer: fine) { .le-toc-g:hover { color: var(--k-ink); background: color-mix(in srgb, var(--k-ink) 5%, transparent); } }
+.le-toc-gt { min-width: 0; flex: 1 1 auto; }
+.le-toc-count { flex: none; margin-left: auto; padding-left: 8px; font: 500 12px/1 var(--k-font-body); letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums; color: var(--k-muted); }
+.le-toc-g .le-toc-count { font-size: 11px; }
+
+/* The fold: rows 0fr to 1fr, so it opens to its own height; a folded list is hidden from tab order and readers. */
+.le-toc-fold { display: grid; grid-template-rows: 0fr; visibility: hidden; transition: grid-template-rows 200ms var(--le-ease-out), visibility 0s linear 200ms; }
+.le-toc-fold > ol { min-height: 0; overflow: hidden; }
+.le-toc-group.is-open > .le-toc-fold { grid-template-rows: 1fr; visibility: visible; transition: grid-template-rows 200ms var(--le-ease-out), visibility 0s; }
+.le-toc:not(.is-ready) .le-toc-fold { grid-template-rows: 1fr; visibility: visible; }
+
+.le-toc-list { list-style: none; margin: 0; padding: 4px 0 8px; display: grid; gap: 0; }
+.le-toc-list a {
+  position: relative; display: flex; align-items: center; gap: 8px; min-height: 40px; padding: 8px 12px;
+  border-radius: 6px; color: var(--k-muted); font-size: var(--k-fs-sm); font-weight: 500; line-height: 1.3; text-decoration: none;
+  transition: background-color 150ms ease, color 150ms ease;
+}
+.le-toc-list a::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; border-radius: 2px; background: var(--k-accent); transform: scaleY(0); opacity: 0; transition: transform 200ms var(--le-ease-out), opacity 150ms ease; }
+.le-toc-num { flex: none; min-width: 1.6em; font: 600 11.5px/1 var(--k-font-body); font-variant-numeric: tabular-nums; color: var(--k-muted); opacity: 0.8; }
+.le-toc-list a svg { color: var(--k-muted); opacity: 0.85; }
+.le-toc-t { min-width: 0; flex: 1 1 auto; }
+.le-toc-list a.is-on { color: var(--k-ink); background: color-mix(in srgb, var(--k-accent) 9%, transparent); }
+.le-toc-list a.is-on::before { transform: scaleY(1); opacity: 1; }
+.le-toc-list a.is-on .le-toc-num, .le-toc-list a.is-on svg { color: var(--k-accent); opacity: 1; }
+@media (hover: hover) and (pointer: fine) { .le-toc-list a:hover { color: var(--k-ink); background: color-mix(in srgb, var(--k-ink) 5%, transparent); } .le-toc-list a.is-on:hover { background: color-mix(in srgb, var(--k-accent) 12%, transparent); } }
+.le-toc-list a:focus-visible { outline: 2px solid var(--k-focus); outline-offset: -2px; }
+.le-toc [data-le-toc-hide] { display: none !important; }
+
+@media (min-width: 1000px) {
+  .le-toc { position: sticky; top: calc(var(--header-h, 64px) + 24px); max-height: calc(100vh - var(--header-h, 64px) - 48px); overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--k-line) transparent; padding-right: 4px; }
+  .le-toc-bar { display: flex; align-items: center; min-height: 28px; margin-bottom: 4px; padding: 0 10px 0 12px; pointer-events: none; }
+  .le-toc-now { display: none; }
+  .le-toc-fold > ol { border-left: var(--k-bw) solid var(--k-line); margin-left: 19px; }
+  .le-toc-list a { padding-left: 12px; }
+  .le-toc-list a::before { left: calc(-1 * var(--k-bw)); }
+}
+
+@media (max-width: 999px) {
+  :root { --le-toc-bar-h: 64px; }
+  .le-toc { position: sticky; top: var(--header-h, 64px); margin: 0 calc(-1 * var(--gutter, 16px)); padding: 10px var(--gutter, 16px); background: var(--k-page); border-bottom: var(--k-bw) solid var(--k-line); }
+  .le-toc-box { position: relative; }
+  .le-toc-bar {
+    display: flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 14px; cursor: pointer;
+    border: var(--k-bw) solid var(--k-line); border-radius: 10px; background: var(--k-card-bg); color: var(--k-ink);
+    transition: transform 140ms var(--le-ease-out), border-color 150ms ease;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .le-toc-bar:active { transform: scale(0.985); }
+  .le-toc-bar:focus-visible { outline: 2px solid var(--k-focus); outline-offset: 2px; }
+  .le-toc-bar::after { content: ""; flex: none; width: 7px; height: 7px; margin: -3px 2px 0 auto; border-right: 1.75px solid var(--k-muted); border-bottom: 1.75px solid var(--k-muted); transform: rotate(45deg); transition: transform 200ms var(--le-ease-out); }
+  .le-toc-box[open] > .le-toc-bar::after { transform: translateY(3px) rotate(-135deg); }
+  .le-toc-now { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--k-fs-sm); font-weight: 600; color: var(--k-ink); }
+  .le-toc-now:empty { display: none; }
+  .le-toc-panel {
+    position: absolute; left: 0; right: 0; top: calc(100% + 6px);
+    max-height: min(68vh, 560px); overflow-y: auto; overscroll-behavior: contain;
+    padding: 6px; border: var(--k-bw) solid var(--k-line); border-radius: 12px;
+    background: var(--k-card-bg); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.28), 0 2px 6px rgb(0 0 0 / 0.06);
+    transform-origin: top center;
+  }
+  .le-toc-g, .le-toc-list a { min-height: 44px; }
+  .le-toc-list { padding-left: 8px; }
+  .le-toc-list a::before { left: 3px; }
+}
+@media (max-width: 999px) and (prefers-reduced-motion: no-preference) {
+  .le-toc-box[open] .le-toc-panel { animation: le-pop 180ms var(--le-ease-out); }
+}
+@keyframes le-pop { from { opacity: 0; transform: scale(0.96); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .le-toc-fold, .le-toc-group.is-open > .le-toc-fold, .le-toc-g, .le-toc-g::after, .le-toc-list a, .le-toc-list a::before, .le-toc-bar, .le-toc-bar::after { transition: none; }
+  .le-toc-g:active, .le-toc-bar:active, .le-fullhero .btn:active { transform: none; }
+}

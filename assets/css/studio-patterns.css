@@ -1,0 +1,53 @@
+/* JustEdit studio: icon and emoji patterns (Background → Patterns, the pattern maker, patterned shapes). Tokens only. */
+
+/* ---------- Patterns tab ---------- */
+.sxp-hero { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.sxp-hero > .btn { grid-column: 1 / -1; justify-content: center; min-height: 42px; color: var(--on-primary); }
+.sxp-hero-art { width: 64px; height: 64px; border-radius: var(--r-md); overflow: hidden; box-shadow: var(--thumb-shadow, var(--shadow-xs)); background: var(--surface-2); }
+.sxp-hero-art i, .sxp-cur-art i { display: block; width: 100%; height: 100%; background-size: cover; background-position: center; }
+.sxp-hero strong { display: block; font-size: 14.5px; font-weight: 720; color: var(--ink); }
+.sxp-hero p { margin: 3px 0 0; font-size: 12.5px; line-height: 1.45; color: var(--muted); }
+.sxp-cur-top { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: 12px; align-items: center; }
+.sxp-cur-art { width: 72px; height: 72px; border-radius: var(--r-sm); overflow: hidden; background: var(--surface-2); box-shadow: var(--thumb-shadow, var(--shadow-xs)); }
+.sxp-cur-txt { display: grid; gap: 2px; min-width: 0; }
+.sxp-cur-txt strong { font-size: 14px; font-weight: 720; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sxp-cur-txt small { font-size: 12px; color: var(--muted); }
+.sxp-grid .sxp-tile-wrap { position: relative; min-width: 0; }
+.sxp-tile { width: 100%; }
+.sxp-tile i { aspect-ratio: 4 / 3; }
+.sxp-del {
+  position: absolute; top: 4px; right: 4px; display: grid; place-items: center; width: 28px; height: 28px; padding: 0;
+  border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--surface); color: var(--ink); cursor: pointer;
+  opacity: 0; transition: opacity var(--dur-1) var(--ease);
+}
+.sxp-del .sx-ic { width: 14px; height: 14px; }
+.sxp-tile-wrap:hover .sxp-del, .sxp-del:focus-visible { opacity: 1; }
+@media (hover: none) { .sxp-del { opacity: 1; } }
+.sxp-shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.sxp-shape {
+  display: grid; justify-items: center; align-content: center; gap: 4px; min-height: 64px; padding: 8px 2px 6px; border: 1px solid var(--border);
+  border-radius: var(--r-sm); background: var(--surface); color: var(--ink); cursor: pointer; font-size: 11px; font-weight: 650;
+  transition: border-color var(--dur-1) var(--ease), transform var(--dur-1) var(--ease);
+}
+.sxp-shape:hover { border-color: var(--border-hover); }
+.sxp-shape:active { transform: scale(0.98); }
+.sxp-shape svg { width: 26px; height: 26px; color: var(--accent, var(--primary)); }
+.sxp-shape span { font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.sxp-glyph { font: 800 23px/26px "Plus Jakarta Sans", system-ui, sans-serif; color: var(--accent, var(--primary)); }
+.sxp-letter { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: end; margin-top: 10px; }
+.sxp-letter label { display: grid; gap: 4px; font-size: 12.5px; font-weight: 640; color: var(--muted); }
+.sxp-letter input {
+  height: 40px; box-sizing: border-box; padding: 0 12px; border: 1px solid var(--field-border, var(--border)); border-radius: var(--field-radius, var(--r-sm));
+  background: var(--field-bg, var(--surface)); color: var(--ink); font: inherit; font-size: 15px; min-width: 0; width: 100%;
+}
+.sxp-letter input:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.sxp-letter .btn { min-height: 40px; }
+
+.sx-tb.sxp-tb .sx-ic { color: var(--accent, var(--primary)); }
+
+@media (max-width: 767px) {
+  .sxp-shapes { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sxp-shape, .sxp-del { transition: none; }
+}

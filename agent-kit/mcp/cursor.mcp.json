@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "justedit": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "@withevergrow/justedit", "mcp", "--root", "${workspaceFolder}"]
+    }
+  }
+}

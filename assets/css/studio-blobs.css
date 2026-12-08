@@ -1,0 +1,111 @@
+/* JustEdit studio: Blurry blobs (le-studio-blobs.js). Preset tiles, the creator's preview and controls. Tokens only. */
+/* The Background panel's host also carries .sxb-panel (le-studio-background.js): it stays a block, or this grid's auto
+   column grows to its longest chip row once this file has loaded and the panel runs past its right edge. */
+.sxb-panel:not(.sx-bg-host) { display: grid; grid-template-columns: minmax(0, 1fr); gap: 4px; }
+.sxb-intro { display: grid; gap: 12px; }
+.sxb-intro-t { display: grid; gap: 2px; }
+.sxb-intro-t small, .sxb-head-t small, .sxb-cur-txt small { color: var(--muted); font-size: 12px; }
+.sxb-rand-new { justify-self: stretch; min-height: 40px; color: var(--on-primary); }
+.sxb-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+.sxb-results { margin-top: 10px; }
+.sxb-tile {
+  display: grid; gap: 4px; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); font: inherit; text-align: left;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+/* Light art sits on paper in every theme (the blobs are see-through); dark-mode presets on near-black. */
+.sxb-art {
+  display: block; width: 100%; aspect-ratio: 1 / 1; overflow: hidden; border-radius: var(--pk-tile-r, var(--r-md));
+  background: var(--illus-paper, #fff); box-shadow: inset 0 0 0 1px var(--line);
+  transition: transform var(--pk-dur-fast, .12s) var(--ease, ease), box-shadow var(--pk-dur-fast, .12s) var(--ease, ease);
+}
+.sxb-tile.is-dark .sxb-art, .sxb-prev.is-dark { background: #101018; }
+.sxb-art img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; }
+.sxb-name { padding: 0 2px; font-size: 12px; font-weight: 560; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sxb-tile:hover .sxb-art { background-color: var(--illus-paper, #fff); box-shadow: inset 0 0 0 1px var(--line), var(--shadow-xs); transform: translateY(-1px); }
+.sxb-tile.is-dark:hover .sxb-art { background-color: #101018; }
+.sxb-tile:active .sxb-art { transform: scale(0.98); }
+.sxb-tile:focus-visible { outline: none; }
+.sxb-tile:focus-visible .sxb-art { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sxb-none { margin: 12px 0; }
+.sxb-cur { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px; }
+.sxb-cur-art { display: grid; place-items: center; width: 52px; height: 52px; border-radius: var(--pk-thumb-r, var(--r-sm)); background: var(--illus-paper, #fff); box-shadow: inset 0 0 0 1px var(--line); overflow: hidden; }
+.sxb-cur-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sxb-cur-txt { display: grid; min-width: 0; }
+
+/* The creator */
+.sxb-ed-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 4px; }
+.sxb-back { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 8px 0 2px; border: 0; border-radius: var(--r-sm); background: none; color: var(--accent, var(--primary)); font: inherit; font-weight: 560; cursor: pointer; }
+.sxb-back:hover { background: var(--fill); }
+.sxb-back:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sxb-ed-what { color: var(--faint, var(--muted)); font-size: 12px; }
+.sxb-head { display: grid; gap: 10px; }
+.sxb-prev {
+  display: grid; place-items: center; width: 100%; max-height: 220px; aspect-ratio: 1; border-radius: var(--r-md); overflow: hidden;
+  background-color: var(--illus-paper, #fff);
+  background-image: linear-gradient(45deg, rgba(128,128,128,.08) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.08) 75%), linear-gradient(45deg, rgba(128,128,128,.08) 25%, transparent 25%, transparent 75%, rgba(128,128,128,.08) 75%);
+  background-size: 16px 16px; background-position: 0 0, 8px 8px; box-shadow: inset 0 0 0 1px var(--line);
+}
+.sxb-prev img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.sxb-head-t { display: grid; gap: 2px; min-width: 0; }
+.sxb-rand { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 8px; align-items: center; }
+.sxb-randomise { min-height: 44px; font-size: 15px; color: var(--on-primary); justify-content: center; }
+.sxb-rand .sx-iconbtn { width: 44px; height: 44px; }
+.sxb-keep { margin-top: 0; }
+.sxb-shapes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; margin-bottom: 12px; }
+.sxb-shape {
+  display: grid; gap: 3px; justify-items: center; min-width: 0; padding: 4px 2px 6px; border: 0; border-radius: var(--r-md); background: none;
+  color: var(--ink); font: inherit; font-size: 11.5px; font-weight: 560; cursor: pointer;
+}
+.sxb-shape:hover { background: var(--fill); }
+.sxb-shape:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sxb-shape[aria-checked="true"] { background: var(--selected-bg, var(--fill)); color: var(--accent, var(--ink)); box-shadow: inset 0 0 0 1.5px var(--selected-edge, var(--primary)); }
+.sxb-shape-art { display: block; width: 100%; min-width: 0; aspect-ratio: 1.3; }
+.sxb-shape-art img { display: block; width: 100%; height: 100%; min-width: 0; object-fit: contain; }
+.sxb-pals { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 12px 0; }
+.sxb-pal { height: 28px; padding: 3px; border: 0; border-radius: var(--r-sm); background: var(--fill); cursor: pointer; }
+.sxb-pal i { display: block; width: 100%; height: 100%; border-radius: calc(var(--r-sm) - 2px); }
+.sxb-pal:hover { background: var(--fill-2, var(--fill)); }
+.sxb-pal:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sxb-grad { margin: 0 0 10px; }
+.sxb-blend { margin-top: 8px; }
+.sxb-presets .sxb-browse .pk-search { margin-top: 4px; }
+.sxb-presets .pk-chips { margin-top: 8px; }
+.sxb-use { display: flex; flex-wrap: wrap; gap: 8px; }
+.sxb-use .btn[aria-disabled="true"] { opacity: .55; pointer-events: none; }
+.sxb-tb .sx-ic { color: var(--primary); }
+.sxb-cat-head { display: flex; flex-wrap: wrap; gap: 8px; margin: 2px 0 12px; }
+
+/* Round 5: family picker in two groups, keep toggles, document colours, noise type, layers */
+.sxb-shapes-wrap { display: grid; gap: 4px; }
+.sxb-shapes-h { margin: 2px 0 0; color: var(--muted); font-size: 11.5px; font-weight: 600; letter-spacing: .02em; text-transform: uppercase; }
+.sxb-keeps { display: grid; gap: 2px; }
+.sxb-pal-doc { display: inline-flex; align-items: center; gap: 4px; grid-column: span 2; padding: 3px 6px 3px 3px; color: var(--ink); font: inherit; font-size: 11.5px; font-weight: 560; }
+.sxb-pal-doc i { flex: 0 0 22px; width: 22px; }
+.sxb-pal-doc span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sxb-noise { margin: 0 0 10px; }
+.sxb-looks { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 10px; }
+.sxb-fx-note { margin: 0; }
+.sxb-lc { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-top: 8px; }
+.sxb-lc-l { margin-right: 4px; color: var(--muted); font-size: 12px; }
+.sxb-lc-sw { display: grid; place-items: center; width: 30px; height: 30px; padding: 3px; border: 0; border-radius: 50%; background: var(--fill); cursor: pointer; }
+.sxb-lc-sw i { display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--line); }
+.sxb-lc-sw[aria-checked="true"] { box-shadow: 0 0 0 2px var(--selected-edge, var(--primary)); }
+.sxb-lc-sw:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sxb-shelf .sxb-tile { min-width: 0; }
+.sxb-page { padding-top: 4px; }
+
+@media (max-width: 767px), (pointer: coarse) {
+  .sxb-pal { height: 36px; }
+  .sxb-back, .sxb-use .btn, .sxb-cat-head .btn { min-height: 44px; }
+  .sxb-shape { min-height: 44px; }
+  .sxb-lc-sw { width: 44px; height: 44px; padding: 7px; }
+  .sxb-look { min-height: 44px; }
+}
+@media (max-width: 380px) {
+  .sxb-pals { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@media (hover: none) { .sxb-tile:hover .sxb-art { transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .sxb-art { transition: none; }
+  .sxb-tile:hover .sxb-art, .sxb-tile:active .sxb-art { transform: none; }
+}

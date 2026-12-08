@@ -1,0 +1,134 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s102-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.55"/>
+  </pattern>
+  <radialGradient id="s102-glow" cx="0.6" cy="0.3" r="0.55">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s102-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s102-glow)"/>
+
+<!-- Floor Line -->
+<line x1="48" y1="528" x2="752" y2="528" class="c-border-strong" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+
+<!-- Upper Floating Shelf -->
+<rect x="118" y="138" width="380" height="14" rx="7" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="112" y="132" width="380" height="14" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="112" y="132" width="380" height="14" rx="7" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Shelf 1 Items: Cascading Pothos Plant -->
+<rect x="136" y="88" width="50" height="44" rx="10" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="136" y="88" width="50" height="44" rx="10" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.5"/>
+<path d="M146 88 C134 62 152 46 164 62 C176 44 194 64 178 88 Z" class="c-success" fill="#10B981"/>
+<path d="M142 102 C122 114 114 146 124 178 C132 162 136 138 144 120 Z" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+<ellipse cx="122" cy="184" rx="8" ry="12" class="c-success" fill="#10B981"/>
+<ellipse cx="136" cy="162" rx="7" ry="10" class="c-accent" fill="#06B6D4" fill-opacity="0.75"/>
+
+<!-- Shelf 1 Books & Minimalist Clock -->
+<rect x="228" y="68" width="18" height="64" rx="4" class="c-primary" fill="#4F46E5"/>
+<rect x="249" y="78" width="16" height="54" rx="4" class="c-accent" fill="#06B6D4"/>
+<rect x="268" y="62" width="20" height="70" rx="4" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="268" y="62" width="20" height="70" rx="4" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5"/>
+
+<circle cx="364" cy="96" r="32" class="c-surface" fill="#FFFFFF"/>
+<circle cx="364" cy="96" r="32" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+<line x1="364" y1="96" x2="364" y2="78" class="c-ink-stroke" stroke="#0F172A" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="364" y1="96" x2="378" y2="104" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="364" cy="96" r="3.5" class="c-primary" fill="#4F46E5"/>
+
+<!-- Small Succulent on Shelf 1 -->
+<rect x="424" y="102" width="42" height="30" rx="8" class="c-surface-alt" fill="#F1F5F9"/>
+<ellipse cx="445" cy="94" rx="14" ry="10" class="c-success" fill="#10B981" fill-opacity="0.75"/>
+<ellipse cx="445" cy="86" rx="8" ry="12" class="c-success" fill="#10B981"/>
+
+<!-- Lower Floating Shelf (Right) -->
+<rect x="336" y="232" width="248" height="12" rx="6" class="c-shadow" fill="#0F172A" fill-opacity="0.07"/>
+<rect x="330" y="226" width="248" height="12" rx="6" class="c-surface" fill="#FFFFFF"/>
+<rect x="330" y="226" width="248" height="12" rx="6" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="358" y="176" width="76" height="50" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+<circle cx="396" cy="201" r="14" class="c-primary" fill="#4F46E5" fill-opacity="0.45"/>
+<rect x="466" y="188" width="44" height="38" rx="8" class="c-warning-soft" fill="#FFFBEB"/>
+<circle cx="488" cy="180" r="14" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+
+<!-- Studio Desk -->
+<rect x="132" y="388" width="12" height="140" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="132" y="388" width="12" height="140" rx="4" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="526" y="388" width="12" height="140" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="526" y="388" width="12" height="140" rx="4" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="96" y="370" width="478" height="18" rx="9" class="c-surface" fill="#FFFFFF"/>
+<rect x="96" y="370" width="478" height="18" rx="9" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Laptop Mockup on Desk -->
+<rect x="216" y="254" width="224" height="108" rx="12" class="c-ink" fill="#0F172A"/>
+<rect x="224" y="262" width="208" height="92" rx="6" class="c-surface" fill="#FFFFFF"/>
+<rect x="196" y="362" width="264" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="196" y="362" width="264" height="8" rx="4" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.2"/>
+
+<!-- Laptop Screen Clean Cards -->
+<rect x="236" y="274" width="84" height="68" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="248" y="286" width="44" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="248" y="300" width="58" height="28" rx="5" class="c-surface" fill="#FFFFFF"/>
+<rect x="330" y="274" width="90" height="32" rx="8" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="342" y="287" width="60" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="330" y="312" width="90" height="30" rx="8" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="342" y="324" width="52" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Desk Accessories (Speaker, Notebook, Pen Cup) -->
+<rect x="128" y="326" width="38" height="44" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="147" cy="348" r="10" class="c-primary" fill="#4F46E5" fill-opacity="0.3"/>
+<rect x="482" y="336" width="30" height="34" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="488" y="318" width="5" height="18" rx="2.5" class="c-primary" fill="#4F46E5"/>
+<rect x="498" y="314" width="5" height="22" rx="2.5" class="c-accent" fill="#06B6D4"/>
+
+<!-- Tall Fiddle-Leaf Fig Plant in Ribbed Planter (Right Floor) -->
+<ellipse cx="648" cy="528" rx="52" ry="9" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<line x1="648" y1="420" x2="648" y2="220" class="c-ink-stroke" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-opacity="0.65"/>
+<ellipse cx="614" cy="336" rx="32" ry="22" transform="rotate(-24 614 336)" class="c-success" fill="#10B981" fill-opacity="0.85"/>
+<ellipse cx="684" cy="312" rx="34" ry="22" transform="rotate(22 684 312)" class="c-success" fill="#10B981"/>
+<ellipse cx="612" cy="264" rx="30" ry="20" transform="rotate(-28 612 264)" class="c-accent" fill="#06B6D4" fill-opacity="0.75"/>
+<ellipse cx="682" cy="242" rx="30" ry="20" transform="rotate(24 682 242)" class="c-success" fill="#10B981" fill-opacity="0.9"/>
+<ellipse cx="648" cy="196" rx="26" ry="34" class="c-success" fill="#10B981"/>
+
+<rect x="612" y="420" width="72" height="108" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="612" y="420" width="72" height="108" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<line x1="630" y1="432" x2="630" y2="516" class="c-border" stroke="#E2E8F0" stroke-width="2"/>
+<line x1="648" y1="432" x2="648" y2="516" class="c-border" stroke="#E2E8F0" stroke-width="2"/>
+<line x1="666" y1="432" x2="666" y2="516" class="c-border" stroke="#E2E8F0" stroke-width="2"/>
+</svg>

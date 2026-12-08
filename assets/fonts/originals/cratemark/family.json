@@ -1,0 +1,211 @@
+{
+ "family": "Cratemark",
+ "slug": "cratemark",
+ "source": "justedit",
+ "version": "1.000",
+ "intent": "display",
+ "collection": "display",
+ "genre": "Stencil",
+ "feel": [
+  "bold",
+  "technical"
+ ],
+ "tags": [
+  "stencil",
+  "military",
+  "industrial",
+  "crate"
+ ],
+ "categories": [
+  "Display",
+  "Poster"
+ ],
+ "refs": [
+  2,
+  4
+ ],
+ "description": "Heavy stencil with clean bridges. Crates, signage and expedition posters.",
+ "concept": "A sturdy squared sans cut with stencil bridges: one through every counter, and at the stem joins of letters with no counter, so each letter falls into parts that a sprayed stencil could hold.",
+ "sample": "FIELD DEPOT 07",
+ "category": "display",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": {
+  "400": "Regular",
+  "700": "Bold"
+ },
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/cratemark/cratemark-400.woff2",
+   "woff": "assets/fonts/originals/cratemark/cratemark-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/cratemark/cratemark-700.woff2",
+   "woff": "assets/fonts/originals/cratemark/cratemark-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 18704,
+   "woff": 23680
+  },
+  "700": {
+   "woff2": 19080,
+   "woff": 24308
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 530
+ },
+ "glyphs": 382,
+ "kerningPairs": {
+  "400": 1836,
+  "700": 1770
+ },
+ "built": "tools/typefoundry/build_display.py",
+ "parameters": {
+  "base": {
+   "st": 136,
+   "ratio": 0.84,
+   "wid": 1.04,
+   "xh": 530,
+   "sq": 0.7,
+   "aperture": 0.2,
+   "term": "h",
+   "spacing": 0.92,
+   "join": 0.7,
+   "fx": [
+    [
+     "stencil",
+     {
+      "extra": {
+       "H": [
+        0.31,
+        0.69
+       ],
+       "E": [
+        0.31
+       ],
+       "F": [
+        0.31
+       ],
+       "L": [
+        0.31
+       ],
+       "T": [],
+       "K": [
+        0.36
+       ],
+       "N": [
+        0.5
+       ],
+       "M": [
+        0.5
+       ],
+       "U": [
+        0.5
+       ],
+       "J": [
+        0.5
+       ],
+       "C": [
+        0.5
+       ],
+       "G": [
+        0.5
+       ],
+       "S": [
+        0.5
+       ],
+       "W": [
+        0.5
+       ],
+       "Z": [
+        0.5
+       ],
+       "X": [
+        0.5
+       ],
+       "h": [
+        0.5
+       ],
+       "n": [
+        0.5
+       ],
+       "m": [
+        0.32,
+        0.68
+       ],
+       "u": [
+        0.5
+       ],
+       "r": [
+        0.42
+       ],
+       "c": [
+        0.5
+       ],
+       "s": [
+        0.5
+       ],
+       "t": [
+        0.55
+       ],
+       "f": [
+        0.5
+       ],
+       "k": [
+        0.4
+       ],
+       "j": [
+        0.5
+       ],
+       "w": [
+        0.5
+       ],
+       "z": [
+        0.5
+       ],
+       "two": [
+        0.5
+       ],
+       "three": [
+        0.5
+       ],
+       "five": [
+        0.5
+       ],
+       "seven": [
+        0.5
+       ],
+       "one": [],
+       "dollar": [],
+       "ampersand": [
+        0.5
+       ],
+       "percent": []
+      },
+      "gap": 36
+     }
+    ]
+   ]
+  },
+  "instances": {
+   "400": {},
+   "700": {
+    "st": 176,
+    "wid": 1.08,
+    "join": 0.6
+   }
+  }
+ }
+}

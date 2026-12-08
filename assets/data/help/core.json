@@ -1,0 +1,3301 @@
+{
+ "adjust.blur": {
+  "title": "Blur",
+  "short": "Softens the whole photo.",
+  "long": "Blur is useful when a photo sits behind text: the softer background makes the words easier to read. To blur only the background behind a person, use Blur background in Effects.",
+  "where": [
+   "A photo behind a quote or headline",
+   "A soft background for a slide",
+   "Hiding detail you do not want to show"
+  ],
+  "demo": "blur:radius=6,type=gaussian"
+ },
+ "adjust.brightness": {
+  "title": "Brightness",
+  "short": "Lightens or darkens the whole photo evenly.",
+  "long": "Brightness lifts or lowers every tone by the same amount. For a photo that is only too dark in places, Shadows or Exposure usually look more natural. Drag back towards zero if whites start to look grey or washed out.",
+  "where": [
+   "An indoor photo that came out dim",
+   "Matching the brightness of several photos",
+   "A darker, moodier version of a shot"
+  ],
+  "demo": "adjust:brightness=45"
+ },
+ "adjust.compare": {
+  "title": "Compare",
+  "short": "Hold to see the original photo, release to see your edits.",
+  "long": "Comparing often shows when an edit has gone too far. You can also hold the Compare button at the bottom of the screen.",
+  "where": [
+   "Checking that skin tones still look natural",
+   "Seeing how much a filter changed the mood"
+  ]
+ },
+ "adjust.contrast": {
+  "title": "Contrast",
+  "short": "Increases or softens the difference between light and dark.",
+  "long": "More contrast makes a photo look crisp and punchy; less gives a soft, flat, film-like feel. Too much contrast can lose detail in the brightest and darkest parts.",
+  "where": [
+   "A hazy landscape that looks flat",
+   "Product photos that need to stand out",
+   "A soft, dreamy portrait (lower it)"
+  ],
+  "demo": "adjust:contrast=55"
+ },
+ "adjust.crop": {
+  "title": "Crop",
+  "short": "Trim the edges or change the shape of the photo.",
+  "long": "Drag the corners to choose what to keep, or pick a ratio such as square or 4:5. Cropping is non-destructive: the rest of the photo is kept and you can re-crop later.",
+  "where": [
+   "Making a photo square for a profile",
+   "Removing distractions at the edges",
+   "Fitting a photo to a story or banner size"
+  ]
+ },
+ "adjust.exposure": {
+  "title": "Exposure",
+  "short": "Corrects a photo that was taken too dark or too bright.",
+  "long": "Exposure works like opening or closing the camera's aperture. It keeps highlights and shadows in proportion, so it often looks more natural than Brightness.",
+  "where": [
+   "A backlit photo where the subject is too dark",
+   "A bright beach photo that looks washed out (lower it)"
+  ],
+  "demo": "adjust:exposure=0.6"
+ },
+ "adjust.flip": {
+  "title": "Flip",
+  "short": "Mirrors the photo from left to right.",
+  "long": "Flipping makes a subject face the other way, which can lead the eye into your design. Avoid it on photos with readable text or logos.",
+  "where": [
+   "Making a person look towards your headline",
+   "Fixing a mirrored selfie"
+  ],
+  "before": "adjust-flip-before.webp",
+  "after": "adjust-flip-after.webp"
+ },
+ "adjust.grain": {
+  "title": "Grain",
+  "short": "Adds fine film-like texture.",
+  "long": "Grain gives a photo the texture of film and can hide banding in smooth skies. Use a little for a natural, analogue feel.",
+  "where": [
+   "A film or vintage look",
+   "Making a very smooth digital photo feel more tactile"
+  ],
+  "demo": "adjust:grain=40"
+ },
+ "adjust.highlights": {
+  "title": "Highlights",
+  "short": "Recovers or brightens the lightest parts of the photo.",
+  "long": "Lower Highlights to bring back detail in a bright sky, a white dress or a window. Raise it to make the bright parts glow.",
+  "where": [
+   "Bringing back a blown-out sky",
+   "Detail in white products or wedding dresses"
+  ],
+  "demo": "adjust:highlights=-70"
+ },
+ "adjust.hue": {
+  "title": "Hue",
+  "short": "Rotates every colour around the colour wheel.",
+  "long": "Hue changes which colours appear: blues can become purples, greens can become yellows. It is a creative effect more than a correction.",
+  "where": [
+   "Surreal or playful edits",
+   "Trying a product in another colour for a mock-up"
+  ],
+  "demo": "adjust:hue=60"
+ },
+ "adjust.rotate": {
+  "title": "Rotate",
+  "short": "Turns the photo a quarter turn.",
+  "long": "Each press turns the photo 90 degrees clockwise. For a small tilt, use Rotation in Effects.",
+  "where": [
+   "A phone photo that came out sideways",
+   "Turning a portrait shot into landscape"
+  ]
+ },
+ "adjust.saturation": {
+  "title": "Saturation",
+  "short": "Makes every colour stronger or weaker.",
+  "long": "Raising saturation makes all colours more vivid; lowering it all the way gives black and white. For people, Vibrance usually looks more natural because it protects skin tones.",
+  "where": [
+   "A colourful food or travel photo",
+   "A muted, editorial look (lower it)",
+   "Black and white (all the way down)"
+  ],
+  "demo": "adjust:saturation=60"
+ },
+ "adjust.shadows": {
+  "title": "Shadows",
+  "short": "Brightens or deepens the darkest parts without touching the rest.",
+  "long": "Raise Shadows to see into dark areas, such as faces in shade, without making the sky brighter. Lower it for deeper, richer blacks.",
+  "where": [
+   "Faces in shade on a sunny day",
+   "Interiors with dark corners",
+   "A dramatic, high-contrast look (lower it)"
+  ],
+  "demo": "adjust:shadows=70"
+ },
+ "adjust.sharpness": {
+  "title": "Sharpness",
+  "short": "Makes edges and fine detail look crisper.",
+  "long": "Sharpening adds contrast along edges. A little helps photos that look slightly soft; too much creates halos and grain.",
+  "where": [
+   "Product photos for an online shop",
+   "Photos that will be shown small",
+   "Text in a photographed document"
+  ],
+  "demo": "sharpen:amount=90"
+ },
+ "adjust.tint": {
+  "title": "Tint",
+  "short": "Shifts colours towards green or towards magenta.",
+  "long": "Tint corrects colour casts that Warmth cannot fix, such as the green of fluorescent lights. Small changes go a long way.",
+  "where": [
+   "Photos taken under office lighting",
+   "Correcting a green cast from foliage"
+  ],
+  "demo": "adjust:tint=40"
+ },
+ "adjust.vibrance": {
+  "title": "Vibrance",
+  "short": "Boosts dull colours while leaving strong ones and skin alone.",
+  "long": "Vibrance is a gentler saturation. It strengthens the colours that need it most and protects skin tones, so portraits stay natural.",
+  "where": [
+   "Portraits that need a little more life",
+   "Landscapes with a pale sky"
+  ],
+  "demo": "adjust:vibrance=80"
+ },
+ "adjust.vignette": {
+  "title": "Vignette",
+  "short": "Darkens the edges to draw the eye to the centre.",
+  "long": "A gentle vignette frames your subject and gives a classic photographic feel. Keep it subtle for portraits and products.",
+  "where": [
+   "Portraits",
+   "Moody food photos",
+   "A vintage look"
+  ],
+  "demo": "adjust:vignette=0.7"
+ },
+ "adjust.wand": {
+  "title": "Auto",
+  "short": "Balances light, colour and detail in one tap.",
+  "long": "Auto looks at the photo's brightness and colour and sets a few sliders for you. It only moves the sliders, so you can fine-tune or reset any of them afterwards.",
+  "where": [
+   "A quick fix before you share",
+   "A starting point for your own adjustments",
+   "Evening out a batch of phone photos"
+  ]
+ },
+ "adjust.warmth": {
+  "title": "Warmth",
+  "short": "Shifts colours towards golden or towards blue.",
+  "long": "Warmer tones feel sunny and inviting; cooler tones feel calm, clean or wintry. Use small amounts to correct a photo taken under yellow or blue light.",
+  "where": [
+   "Indoor photos that look too yellow (cool them)",
+   "A golden-hour feel for a portrait",
+   "A crisp, cool look for tech products"
+  ],
+  "demo": "adjust:temperature=45"
+ },
+ "apps.batch": {
+  "title": "Batch",
+  "short": "Applies one look to many photos at once.",
+  "long": "Choose a recipe or your current edits, add photos and download them all. Everything is processed on this device.",
+  "where": [
+   "Editing a whole photo shoot consistently",
+   "Resizing product photos for a shop"
+  ]
+ },
+ "apps.batch.choose": {
+  "title": "Choose photos",
+  "short": "Pick up to 200 photos to edit with one recipe.",
+  "long": "Photos are processed one by one on this device and saved together as a zip. Nothing is uploaded, and you can cancel at any time.",
+  "where": [
+   "A full event or wedding set",
+   "A catalogue of product photos",
+   "Holiday photos with one consistent look"
+  ]
+ },
+ "apps.batch.look": {
+  "title": "Look",
+  "short": "Choose the recipe to apply, or this photo's current look.",
+  "long": "Pick any of your recipes, a built-in one, or the adjustments on the selected photo. Every photo in the batch gets exactly the same edits.",
+  "where": [
+   "Editing a whole event shoot alike",
+   "Giving a product range one look"
+  ]
+ },
+ "apps.batch.output": {
+  "title": "File type & size",
+  "short": "The format and longest edge of every edited photo.",
+  "long": "JPG at 2048 px suits most websites and shops. Choose PNG for graphics, WebP for small modern files, or a larger edge for print.",
+  "where": [
+   "Photos for an online shop's size limit",
+   "Print-ready files from a shoot"
+  ]
+ },
+ "apps.batch.strength": {
+  "title": "Strength",
+  "short": "How strongly the recipe is applied to every photo in the batch.",
+  "long": "Try the recipe on one photo first, find the strength you like, then use the same value here.",
+  "where": [
+   "A softer version of a look for a large set"
+  ]
+ },
+ "apps.chart": {
+  "title": "Chart",
+  "short": "Bars, lines and pies from your numbers.",
+  "long": "Type or paste your data, choose a chart type and a theme. The chart stays editable and is drawn on this device.",
+  "where": [
+   "Reports and slides",
+   "Fundraiser progress",
+   "Infographics"
+  ]
+ },
+ "apps.collage": {
+  "title": "Collage",
+  "short": "Arrange several photos in a ready layout.",
+  "long": "Pick a layout, add your photos and adjust spacing, corners and colours. Photos can be swapped or moved inside their cells.",
+  "where": [
+   "Holiday highlights in one post",
+   "A product range",
+   "Before and after sets"
+  ]
+ },
+ "apps.compare": {
+  "title": "Before / after",
+  "short": "Makes one image showing the original next to your edit.",
+  "long": "Creates a side-by-side image of the photo before and after your changes, ready to share.",
+  "where": [
+   "Showing a retouching result",
+   "Portfolio and tutorial posts"
+  ]
+ },
+ "apps.compare.download": {
+  "title": "Download before / after image",
+  "short": "Save the original and the edited version side by side in one picture.",
+  "long": "The two halves are labelled Original and Edited. It is made on this device and contains no camera details.",
+  "where": [
+   "Showing a client your retouching",
+   "A portfolio piece about editing",
+   "A social post about a restoration"
+  ]
+ },
+ "apps.compare.hold": {
+  "title": "Hold to compare",
+  "short": "Press and hold to flick between your edits and the original photo.",
+  "long": "Comparing often keeps edits natural. Hold the button, or the backslash key, and let go to return to your version.",
+  "where": [
+   "Checking that skin tones still look real",
+   "Seeing how much a filter changed",
+   "Deciding if an edit went too far"
+  ]
+ },
+ "apps.contact": {
+  "title": "Contact sheet",
+  "short": "Puts all your uploads on one page as small previews.",
+  "long": "Creates a grid of thumbnails with file names: an easy way to review or share a set of photos.",
+  "where": [
+   "Sending a client a choice of shots",
+   "Reviewing a shoot at a glance"
+  ]
+ },
+ "apps.contact.columns": {
+  "title": "Columns",
+  "short": "How many photos sit side by side on the contact sheet.",
+  "long": "More columns fit more photos on one page with smaller previews. Each photo is labelled with its file name.",
+  "where": [
+   "Picking favourites from a shoot",
+   "Sending a client a quick overview",
+   "Printing a reference sheet"
+  ]
+ },
+ "apps.make": {
+  "title": "Make",
+  "short": "Fill in a short form and get a finished design.",
+  "long": "Quick makers turn a few answers into a complete design, such as a certificate, invitation or business card. Everything stays editable afterwards.",
+  "where": [
+   "Certificates and vouchers",
+   "Business cards and badges",
+   "Invitations and greeting cards"
+  ]
+ },
+ "apps.meme": {
+  "title": "Meme",
+  "short": "Classic top and bottom captions in bold outlined type.",
+  "long": "Type your captions; they are sized and outlined automatically so they stay readable on any photo.",
+  "where": [
+   "Reaction images",
+   "Light-hearted team posts"
+  ]
+ },
+ "apps.meme.captions": {
+  "title": "Meme captions",
+  "short": "Classic top and bottom captions in bold outlined type.",
+  "long": "Type the two lines and add them. They become ordinary text layers in the familiar heavy font with a black outline, so you can edit, move or restyle them afterwards.",
+  "where": [
+   "A reaction picture for a group chat",
+   "A light-hearted team announcement"
+  ]
+ },
+ "apps.metadata": {
+  "title": "Metadata",
+  "short": "Shows and removes hidden details such as location.",
+  "long": "Photos can carry the camera, date and GPS location. See what is there and download a clean copy without it. Everything is checked on this device.",
+  "where": [
+   "Before posting photos taken at home",
+   "Selling items online",
+   "Sharing photos of children"
+  ]
+ },
+ "apps.metadata.read": {
+  "title": "Metadata",
+  "short": "What the photo file says about itself: camera, date and location.",
+  "long": "Many photos carry hidden details such as the phone model, the time and the GPS position where they were taken. Downloads from the studio never include them, so what you share is clean.",
+  "where": [
+   "Checking a photo before posting it publicly",
+   "Finding when and where a picture was taken",
+   "Making sure a home address is not in a photo"
+  ]
+ },
+ "apps.palette": {
+  "title": "Palette",
+  "short": "Picks out the main colours of a photo.",
+  "long": "Shows the strongest colours in your photo with their codes, so you can reuse them for text and shapes. Add them to your brand kit with one tap.",
+  "where": [
+   "Matching text colour to a photo",
+   "Building a brand palette from a mood photo"
+  ]
+ },
+ "apps.palette.colors": {
+  "title": "Palette",
+  "short": "The six main colours found in your design. Click one to copy it.",
+  "long": "The colours are measured from the page as it looks now. Copy them as hex codes, as CSS or JSON for a website, or as a swatch picture.",
+  "where": [
+   "Matching a website to a photo's mood",
+   "Building a brand palette from a product shot",
+   "Telling a printer the exact colours"
+  ]
+ },
+ "apps.palette.css": {
+  "title": "Copy CSS",
+  "short": "Copy the palette as CSS custom properties, ready for a stylesheet.",
+  "long": "You get a :root block with one variable per colour. Paste it into your site's stylesheet to use the colours by name.",
+  "where": [
+   "Theming a website from a hero photo",
+   "Sharing colours with a developer"
+  ]
+ },
+ "apps.palette.doc": {
+  "title": "Add to document colors",
+  "short": "Show these colours first in every colour picker for this design.",
+  "long": "The palette becomes the design's own colour row, so text, shapes and backgrounds can match the photo with one click.",
+  "where": [
+   "Keeping a flyer's colours consistent",
+   "Matching text to a product photo"
+  ]
+ },
+ "apps.thumbnail": {
+  "title": "Thumbnail",
+  "short": "A cut-out and a bold title, sized 1280 × 720.",
+  "long": "Pick a photo of a person or product, and the studio removes the background and adds a big title in a video-thumbnail layout. All on this device.",
+  "where": [
+   "Video thumbnails",
+   "Podcast episode covers",
+   "Course and webinar banners"
+  ]
+ },
+ "apps.thumbnail.headline": {
+  "title": "Headline",
+  "short": "Two to four big words that make people click.",
+  "long": "Short headlines stay readable on a phone screen. The text stays editable after the thumbnail is made.",
+  "where": [
+   "A YouTube thumbnail",
+   "A podcast episode cover"
+  ]
+ },
+ "apps.thumbnail.layout": {
+  "title": "Layout",
+  "short": "Where the subject and headline sit on the 1280 × 720 frame.",
+  "long": "Each layout balances the cut-out and the words for small screens. Try a few: everything stays editable.",
+  "where": [
+   "A face on the left with text on the right",
+   "A centred product with a bold title"
+  ]
+ },
+ "apps.thumbnail.photo": {
+  "title": "Photo",
+  "short": "Pick the photo with the person or object to feature.",
+  "long": "Choose a photo with one clear subject. It is cut out on this device and placed on a bold background.",
+  "where": [
+   "A face for a video thumbnail",
+   "A product for a review video"
+  ]
+ },
+ "apps.upscale": {
+  "title": "Upscale",
+  "short": "Exports your image larger than its original size.",
+  "long": "Upscaling makes the picture bigger while keeping edges smooth. It cannot add real detail that was never captured, so start with the best photo you have.",
+  "where": [
+   "Printing a small photo",
+   "Large banners from a phone photo"
+  ]
+ },
+ "apps.upscale.export": {
+  "title": "Export at 2×",
+  "short": "Download your design at twice its size with careful resampling.",
+  "long": "Text, shapes and stickers are drawn again sharply at the bigger size. Photos are enlarged smoothly but cannot gain detail that was never there, so start from the largest original you have.",
+  "where": [
+   "A sharper print from a social-media size design",
+   "A retina-ready image for a website"
+  ]
+ },
+ "apps.watermark": {
+  "title": "Watermark",
+  "short": "Puts your name or logo across a photo.",
+  "long": "Add text or a logo once, or tile it across the whole image. It helps show where a photo came from when it is shared.",
+  "where": [
+   "Photos you sell or license",
+   "Proofs sent to a client",
+   "Images you post publicly"
+  ]
+ },
+ "apps.watermark.logo": {
+  "title": "Logo",
+  "short": "Use one of this design's images as the watermark instead of text.",
+  "long": "Pick a logo you have uploaded to the design. A logo with a transparent background works best. The mark is added as a normal layer you can move or delete later.",
+  "where": [
+   "A studio logo on every client photo",
+   "A brand mark on product shots"
+  ]
+ },
+ "apps.watermark.opacity": {
+  "title": "Opacity",
+  "short": "How see-through the watermark is.",
+  "long": "Around 40 to 60% is visible without hiding the picture. Lower values look elegant; higher ones are harder to remove.",
+  "where": [
+   "A soft mark on wedding previews",
+   "A strong mark on stock-style proofs"
+  ]
+ },
+ "apps.watermark.position": {
+  "title": "Watermark position",
+  "short": "Put the mark in a corner, the centre, or repeat it across the picture.",
+  "long": "A corner mark is discreet and good for portfolios. Tiled repeats the mark diagonally across the whole picture, which makes it much harder to crop out.",
+  "where": [
+   "Proof photos sent to a client before payment",
+   "Portfolio images shared online",
+   "Property photos for a listing"
+  ]
+ },
+ "apps.watermark.size": {
+  "title": "Size",
+  "short": "How large the watermark text or logo is.",
+  "long": "Bigger marks protect better but draw the eye from the picture. Pair a small size with a corner and a larger size with Tiled.",
+  "where": [
+   "A subtle signature on fine-art prints",
+   "A bold mark on draft proofs"
+  ]
+ },
+ "brand.colors": {
+  "title": "Brand colours",
+  "short": "Your brand's colours, shown first in every colour picker.",
+  "long": "Click a colour to apply it to the selected item or the page. Right-click to remove it. The kit is stored on this device and appears in Replace all too.",
+  "where": [
+   "Keeping every post on brand",
+   "A shared look for a small business"
+  ]
+ },
+ "brand.file": {
+  "title": "Brand file",
+  "short": "Save or load your kit as one file for people, assistants and scripts.",
+  "long": "A brand file holds colours, fonts and logos as plain data. Import one to set up the kit in a moment, or export yours so others follow the same brand.",
+  "where": [
+   "Sharing a brand with a colleague",
+   "Moving your kit to another device",
+   "Giving an assistant your brand rules"
+  ]
+ },
+ "brand.fonts": {
+  "title": "Brand fonts",
+  "short": "Your heading, subheading and body fonts in one place.",
+  "long": "Set each role once and add text in the right font with one tap. Replace all lists these fonts first.",
+  "where": [
+   "Consistent type across all designs",
+   "Helping a team use the same fonts"
+  ]
+ },
+ "brand.fromdesign": {
+  "title": "Add all colours from this design",
+  "short": "Collect every colour this design uses into your brand kit.",
+  "long": "A quick way to build a kit from a design you already like. Up to 40 colours are kept.",
+  "where": [
+   "Starting a brand kit from a logo design"
+  ]
+ },
+ "brand.logos": {
+  "title": "Logos",
+  "short": "Up to 12 logos ready to place in any design.",
+  "long": "Upload logo files, or save a selected image as a logo. PNG or SVG with a transparent background works best. They are kept on this device.",
+  "where": [
+   "Adding a logo to every post",
+   "Light and dark versions of a mark"
+  ]
+ },
+ "bulk.cellw": {
+  "title": "Width on paper",
+  "short": "How wide each design is printed, in millimetres.",
+  "long": "The studio fits as many as possible on each sheet at that width and tells you how many per sheet.",
+  "where": [
+   "Standard 85 mm business cards",
+   "Labels that must match a label sheet"
+  ]
+ },
+ "bulk.example": {
+  "title": "Try the example list",
+  "short": "Fill in a sample list to see how Create many works.",
+  "long": "The example matches this design's fields, so you can walk through every step and see the result before using your own data.",
+  "where": [
+   "Learning the steps",
+   "Testing a new template"
+  ]
+ },
+ "bulk.kind.pages": {
+  "title": "Add as pages in this design",
+  "short": "Add a page to this design for every person, ready to edit.",
+  "long": "Each new page is filled from its row and stays fully editable, so you can adjust any one by hand.",
+  "where": [
+   "A small set you want to tweak individually",
+   "Place cards with a few special cases"
+  ]
+ },
+ "bulk.kind.pdf": {
+  "title": "One PDF with every certificate",
+  "short": "Everyone in a single PDF, one per page, ready to print.",
+  "long": "Easy to print or email in one go. Print designs keep their paper size.",
+  "where": [
+   "Certificates for a whole class",
+   "A set of personalised letters"
+  ]
+ },
+ "bulk.kind.pdfs": {
+  "title": "One PDF per person",
+  "short": "A zip with a separate PDF for each person.",
+  "long": "Each PDF is named after the person, using the pattern in What to call each file. Good for emailing each one their own.",
+  "where": [
+   "Certificates you email to each family",
+   "Letters kept as one file per person"
+  ]
+ },
+ "bulk.kind.sheet": {
+  "title": "Several per printed page",
+  "short": "Several designs per sheet of paper, with cut marks.",
+  "long": "Choose the paper and how wide each design should be. The studio works out how many fit and adds cut marks so trimming is quick.",
+  "where": [
+   "Business cards on A4",
+   "Labels and name tags to cut out",
+   "Tickets for an event"
+  ]
+ },
+ "bulk.kind.zip": {
+  "title": "One image per person (zip)",
+  "short": "One picture for each person, all in a zip.",
+  "long": "Choose PNG, JPG or WebP and a size. File names can include values from each row, such as the person's name.",
+  "where": [
+   "Social posts for each product",
+   "Badges to send to each attendee"
+  ]
+ },
+ "bulk.list": {
+  "title": "Your list",
+  "short": "Bring the list that fills your design: one row per design.",
+  "long": "Paste from a spreadsheet, choose a CSV or Excel file, or type rows here. The first row names the columns. The list is read on this device and never uploaded.",
+  "where": [
+   "A guest list exported from a form",
+   "A product sheet from your shop",
+   "A class list for certificates"
+  ]
+ },
+ "bulk.marks": {
+  "title": "Cut marks",
+  "short": "Thin lines at the corners that show where to trim.",
+  "long": "Cut marks sit outside the designs so they never print on them. Turn them off for perforated label paper.",
+  "where": [
+   "Cutting cards with a guillotine",
+   "Trimming tickets by hand"
+  ]
+ },
+ "bulk.match": {
+  "title": "Match",
+  "short": "Choose which column fills each field.",
+  "long": "Columns with the same name as a field are matched for you. You can leave a field empty or use the same text for every row.",
+  "where": [
+   "A spreadsheet with different column names",
+   "Adding the same event date to every badge"
+  ]
+ },
+ "bulk.names": {
+  "title": "File names",
+  "short": "How each file is named, using values from its row.",
+  "long": "Put field names in double braces, like {{name}}-badge, and each file is named from its row. The first few names are shown underneath.",
+  "where": [
+   "Badges named after each person",
+   "Product images named by code"
+  ]
+ },
+ "bulk.photos": {
+  "title": "Photos",
+  "short": "Choose the photos your list names, matched by file name.",
+  "long": "Case and extensions do not matter: ana.jpg, Ana.JPG and ana are the same. You can choose a whole folder. Photos stay on this device.",
+  "where": [
+   "Staff badges with headshots",
+   "Product cards with a photo per item"
+  ]
+ },
+ "bulk.preview": {
+  "title": "Preview",
+  "short": "See each row on the real page before you create anything.",
+  "long": "Step through rows or tap a thumbnail. Rows marked with ! need a look. Nothing is saved until you create.",
+  "where": [
+   "Checking the longest name fits",
+   "Spotting a wrong photo match"
+  ]
+ },
+ "bulk.skip": {
+  "title": "Leave out rows with problems",
+  "short": "Skip rows with missing or wrong values instead of making them.",
+  "long": "Rows that need attention are listed so you can fix them here. Long text is shrunk or cut rather than skipped.",
+  "where": [
+   "A list with a few empty names",
+   "Rows with a misspelt photo file"
+  ]
+ },
+ "bulk.type": {
+  "title": "Type it here",
+  "short": "Enter a few rows in a small table, no spreadsheet needed.",
+  "long": "Good for short lists. On a phone each row becomes a card. You can add and remove rows before you continue.",
+  "where": [
+   "Five place cards for a dinner",
+   "A handful of name badges"
+  ]
+ },
+ "chart.card": {
+  "title": "Card behind the chart",
+  "short": "A soft panel behind the chart that separates it from the page.",
+  "long": "The card keeps the chart readable on photos and patterned backgrounds. Turn it off on plain pages for a lighter look.",
+  "where": [
+   "A chart over a photo",
+   "An infographic on a coloured page"
+  ]
+ },
+ "chart.examples": {
+  "title": "Try one with example data",
+  "short": "Start from a sample chart and swap in your own numbers later.",
+  "long": "Each example is a real chart on the page. Edit its numbers, or use your own data, and the chart redraws as you type.",
+  "where": [
+   "Seeing which chart suits a report",
+   "A quick chart for a presentation"
+  ]
+ },
+ "chart.highlight": {
+  "title": "Highlight one",
+  "short": "Make one bar, line or slice stand out and let the rest recede.",
+  "long": "Highlighting is the quickest way to make a point. The chosen item gets the accent colour and the others turn quiet.",
+  "where": [
+   "Showing your product against competitors",
+   "Pointing to the best month",
+   "A single region in a sales chart"
+  ]
+ },
+ "chart.labels": {
+  "title": "Numbers on the chart",
+  "short": "Write each value on the chart itself.",
+  "long": "Labels make exact values easy to read without an axis. Turn them off when there are too many items and the numbers start to crowd.",
+  "where": [
+   "A short bar chart for social media",
+   "A slide that needs exact figures"
+  ]
+ },
+ "chart.map": {
+  "title": "What goes where",
+  "short": "Choose which columns become labels, numbers and series.",
+  "long": "The studio guesses sensibly, but you can choose the label column, which number columns to show, how repeated labels are combined, and whether to keep only the top items.",
+  "where": [
+   "A spreadsheet with extra columns",
+   "Showing totals by region",
+   "Keeping the top five and grouping the rest"
+  ]
+ },
+ "chart.options": {
+  "title": "Options",
+  "short": "Fine-tuning: order, labels, smooth lines, axis and text size.",
+  "long": "The defaults already follow good chart practice, so these wait in a fold. Open it when a chart needs one specific change.",
+  "where": [
+   "Sorting bars from largest to smallest",
+   "Hiding numbers on a busy chart"
+  ]
+ },
+ "chart.reference": {
+  "title": "Reference line",
+  "short": "A line across the chart at a target or average, with a label.",
+  "long": "Reference lines show at a glance which values are above or below a goal.",
+  "where": [
+   "A sales target",
+   "The average score of a class",
+   "A budget limit"
+  ]
+ },
+ "chart.rows": {
+  "title": "Rows shown",
+  "short": "Leave some rows out of the chart without deleting them.",
+  "long": "Untick a row to hide it. Your data stays intact, so you can bring it back at any time.",
+  "where": [
+   "Hiding an incomplete month",
+   "Focusing on four regions out of ten"
+  ]
+ },
+ "chart.smooth": {
+  "title": "Smooth lines",
+  "short": "Draw curves between points instead of straight segments.",
+  "long": "Smooth lines look softer but can suggest values between points that were never measured. Keep them straight for precise data.",
+  "where": [
+   "A friendly trend chart for a newsletter"
+  ]
+ },
+ "chart.suggest": {
+  "title": "Charts that fit this data",
+  "short": "Chart types chosen for the shape of your numbers, best first.",
+  "long": "The studio reads your columns, notices dates, categories and totals, and suggests charts that tell that story clearly. Each card says why it fits.",
+  "where": [
+   "Monthly sales over a year",
+   "Survey results by answer",
+   "Comparing two products"
+  ]
+ },
+ "chart.swap": {
+  "title": "Swap rows and columns",
+  "short": "Turn series into categories and categories into series.",
+  "long": "Useful when a chart groups the wrong way round, for example months as series when you wanted them along the bottom.",
+  "where": [
+   "Comparing products per month instead of months per product"
+  ]
+ },
+ "chart.theme": {
+  "title": "Theme",
+  "short": "Colours, type and background for the whole chart.",
+  "long": "Themes are designed to stay readable and to work for most kinds of colour vision. Pick one that suits where the chart will appear.",
+  "where": [
+   "A dark chart for a slide deck",
+   "A clean chart for a printed report"
+  ]
+ },
+ "chart.trend": {
+  "title": "Trend line",
+  "short": "A straight line showing the overall direction of the points.",
+  "long": "The line is fitted through all points so you can see whether one value tends to rise with the other.",
+  "where": [
+   "Price against size",
+   "Hours studied against scores"
+  ]
+ },
+ "chart.type": {
+  "title": "Chart type",
+  "short": "Switch the kind of chart. Your data and words stay.",
+  "long": "Every thumbnail is drawn with your real numbers, so you can see which type tells the story best before choosing.",
+  "where": [
+   "Trying a column chart instead of a line",
+   "Turning a pie into a bar for easier comparison"
+  ]
+ },
+ "chart.words": {
+  "title": "Words on the chart",
+  "short": "Title, subtitle, note, source and units.",
+  "long": "A good title says what the chart shows, not just what it measures. Adding a source builds trust; a unit makes every number clear.",
+  "where": [
+   "A chart for a report",
+   "A social graphic people will share"
+  ]
+ },
+ "chart.zero": {
+  "title": "Start the axis at zero",
+  "short": "Keep the bottom of the axis at zero so changes are not exaggerated.",
+  "long": "Starting at zero is the honest default. Turning it off zooms in on small changes; the chart then says so underneath.",
+  "where": [
+   "Temperature or price changes within a narrow range"
+  ]
+ },
+ "color.gradient": {
+  "title": "Gradient presets",
+  "short": "Ready-made blends you can apply in one tap and then adjust.",
+  "long": "Start from a preset, then change the stops and the angle. Gentle gradients feel modern; strong ones draw attention.",
+  "where": [
+   "A soft background for a quote",
+   "A vibrant button or badge"
+  ]
+ },
+ "color.picker": {
+  "title": "Colour picker",
+  "short": "Solid colours, gradients and palettes for the selected item.",
+  "long": "Solid offers a wheel, hex code and the colours already in your design. Gradient blends two or more colours. Palettes offers ready-made sets that look good together, including your brand kit.",
+  "where": [
+   "Matching a brand colour by hex code",
+   "A gradient behind a headline",
+   "Picking a harmonious set for a poster"
+  ]
+ },
+ "color.replace": {
+  "title": "Replace colours",
+  "short": "Change one colour everywhere in the design at once.",
+  "long": "Pick a colour used in the design and choose its replacement. Fills, text, icons, outlines, shadows, gradients and backgrounds all change together on every page, and one undo reverts it.",
+  "where": [
+   "Rebranding a template to your colours",
+   "Swapping a seasonal accent colour",
+   "Fixing a colour a client wants changed"
+  ]
+ },
+ "color.replace.fonts": {
+  "title": "Replace fonts",
+  "short": "Swap a font or weight everywhere it is used.",
+  "long": "Choose a replacement and preview it on the page before applying. Brand kit fonts are listed first.",
+  "where": [
+   "Putting a template in your brand font",
+   "Making all headlines bolder at once"
+  ]
+ },
+ "color.replace.weight": {
+  "title": "Only this weight",
+  "short": "Replace only text in this exact weight, not the whole font family.",
+  "long": "Useful when the same font is used for headlines and body text and you only want to change one of them.",
+  "where": [
+   "Changing headlines but not body text"
+  ]
+ },
+ "color.replace.text": {
+  "title": "Find and replace text",
+  "short": "Find a word, price or date on every page and change it in one go.",
+  "long": "Type in Find to list every match, grouped by page. Click a match to go to it on the canvas. Type the new text in Replace with: Replace changes one match, and Replace all changes every match on every page in one step that one undo brings back. Nothing changes until you press a button. Locked text is listed but left alone. Ctrl+F opens Find and Ctrl+H opens Replace.",
+  "where": [
+   "A new price on every page of a menu or catalogue",
+   "A changed date or name across a deck",
+   "Fixing the same typo on every slide"
+  ],
+  "tip": "Words in charts and QR codes are their data: change those in the chart or the QR code."
+ },
+ "color.replace.text.case": {
+  "title": "Match case",
+  "short": "Find only text with the same capital letters, so “Sale” does not find “sale”.",
+  "long": "Off, capitals do not matter. On, the letters must match exactly.",
+  "where": [
+   "Changing a name without touching the same word in a sentence"
+  ]
+ },
+ "color.replace.text.words": {
+  "title": "Whole words",
+  "short": "Find the word on its own, not inside longer words.",
+  "long": "With Whole words on, “art” finds “art” but not “start” or “party”.",
+  "where": [
+   "Short words that hide inside longer ones"
+  ]
+ },
+ "color.replace.text.fields": {
+  "title": "Include fields",
+  "short": "Also change matches inside template fields such as {{name}}.",
+  "long": "Fields are filled in from a list (Fill from a list). Replace all leaves them alone so a field keeps working; turn this on to change them too. A field match has a Field badge.",
+  "where": [
+   "Renaming a field in every place it is used"
+  ]
+ },
+ "color.replace.text.scope": {
+  "title": "This page only",
+  "short": "Look only at the open page instead of every page.",
+  "long": "Off (the default), Find looks at every page. The list follows the page you open, and Replace all changes only what the list shows.",
+  "where": [
+   "Changing one slide but not the rest of the deck"
+  ]
+ },
+ "cutout.backdrop": {
+  "title": "Put it on",
+  "short": "Place the cut-out on transparency, a blurred copy of the photo, or a colour.",
+  "long": "Transparent keeps only the subject for exporting as PNG. Blurred photo gives a portrait-mode look. Colour puts it on a solid backdrop you can change.",
+  "where": [
+   "A portrait-mode effect for a profile photo",
+   "A product on a brand colour",
+   "A transparent PNG for slides"
+  ]
+ },
+ "cutout.edges": {
+  "title": "Edges",
+  "short": "Soften the outline of the cut-out with a feather.",
+  "long": "A little feathering helps a cut-out blend naturally into a new background. Too much makes the subject look blurry around the edges.",
+  "where": [
+   "Placing a person on a new scene",
+   "A soft, dreamy collage"
+  ]
+ },
+ "cutout.manual": {
+  "title": "Cut out by hand",
+  "short": "Paint the parts to keep and remove with a brush.",
+  "long": "Use it when the automatic cut-out misses, or for unusual subjects. The brush can add and remove, with soft or hard edges.",
+  "where": [
+   "Objects the automatic tool does not recognise",
+   "Including a held item the tool left out"
+  ]
+ },
+ "cutout.model": {
+  "title": "Other quality options",
+  "short": "Choose a faster or more detailed cut-out.",
+  "long": "Quick is fast and light. Higher quality options catch hair and fine edges better but download a larger model once and take longer. Each option says what it needs from this device.",
+  "where": [
+   "Hair and fur that need fine detail",
+   "A slower device that needs the quick option"
+  ]
+ },
+ "cutout.outline": {
+  "title": "Outline & shadow",
+  "short": "A sticker border and a soft shadow that follow the subject's shape.",
+  "long": "An outline makes a cut-out pop like a sticker. The soft shadow grounds it on the page. Both follow the exact shape of the subject.",
+  "where": [
+   "YouTube thumbnails",
+   "Playful stickers for social posts",
+   "Product cut-outs on a coloured background"
+  ]
+ },
+ "cutout.refine": {
+  "title": "Refine edges",
+  "short": "Touch up the cut-out with a brush to add or remove areas.",
+  "long": "Paint over parts that were missed or kept by mistake. Undo and redo work while refining, and the original photo is never changed.",
+  "where": [
+   "A strand of hair that was cut off",
+   "A shadow left under a product"
+  ]
+ },
+ "cutout.remove": {
+  "title": "Remove background",
+  "short": "Cut the main subject out of its background, on this device.",
+  "long": "Works best with one clear subject such as a person, product or pet. The photo is never uploaded. Your original stays untouched, so you can switch back at any time.",
+  "where": [
+   "Product photos on a clean background",
+   "A portrait for a thumbnail or poster",
+   "A sticker of your pet"
+  ]
+ },
+ "draw.color": {
+  "title": "Colour",
+  "short": "The ink colour for new strokes.",
+  "long": "Pick a swatch or open more colours. Strokes you have already drawn keep their colour; select one and change it in Edit.",
+  "where": [
+   "Matching your brand colours",
+   "Using red for corrections and blue for notes"
+  ]
+ },
+ "draw.eraser": {
+  "title": "Eraser",
+  "short": "Removes whole strokes you have drawn.",
+  "long": "Touch a stroke to remove it. The eraser only affects drawings, never photos or text.",
+  "where": [
+   "Undoing one stroke without undoing everything after it",
+   "Cleaning up a sketch"
+  ]
+ },
+ "draw.highlighter": {
+  "title": "Highlighter",
+  "short": "A see-through stroke that tints what is underneath.",
+  "long": "Like a real highlighter, the colour lets the text or picture underneath show through. Use a light, bright colour for the classic look.",
+  "where": [
+   "Marking a line of text in a screenshot",
+   "Drawing attention to a price or date"
+  ]
+ },
+ "draw.marker": {
+  "title": "Marker",
+  "short": "A bold, slightly textured stroke like a felt-tip pen.",
+  "long": "The marker draws a thicker line with a softer edge. It reads well from a distance.",
+  "where": [
+   "Circling something on a screenshot",
+   "Bold handwritten labels",
+   "Playful doodles on a social post"
+  ]
+ },
+ "draw.pen": {
+  "title": "Pen",
+  "short": "A smooth, solid line for writing and drawing freehand.",
+  "long": "Draw with a mouse, finger or stylus. Each stroke becomes its own layer, so you can move, recolour or delete it later.",
+  "where": [
+   "Signing or initialling a page",
+   "Sketching an idea over a photo",
+   "Handwritten notes on a screenshot"
+  ]
+ },
+ "draw.size": {
+  "title": "Size",
+  "short": "How thick new strokes are.",
+  "long": "Larger sizes suit markers and highlighters; small sizes suit handwriting and fine lines.",
+  "where": [
+   "A thin pen for signatures",
+   "A thick marker for bold arrows"
+  ]
+ },
+ "draw.smoothing": {
+  "title": "Smoothing",
+  "short": "Evens out shaky hand movements as you draw.",
+  "long": "More smoothing gives calmer, rounder curves. Less keeps every small movement, which looks more natural for handwriting.",
+  "where": [
+   "Drawing with a mouse",
+   "Neat curves and circles",
+   "Keeping the character of a handwritten note (lower it)"
+  ]
+ },
+ "edit.adjust": {
+  "title": "Adjust",
+  "short": "Light, colour and detail sliders for this photo.",
+  "long": "Opens the Adjust panel for the selected photo. All edits are live and can be changed later.",
+  "where": [
+   "Brightening a dark photo",
+   "Warming up skin tones"
+  ]
+ },
+ "edit.background": {
+  "title": "As background",
+  "short": "Makes this photo fill the page behind everything else.",
+  "long": "The photo becomes the page background, so other items sit on top of it and it cannot be moved by accident.",
+  "where": [
+   "A full-bleed photo behind a quote",
+   "Posters with text over a picture"
+  ]
+ },
+ "edit.border": {
+  "title": "Border",
+  "short": "The line around the shape: thickness, colour and style.",
+  "long": "Set Weight to zero for no border. Dashed and dotted borders suit coupons and cut lines.",
+  "where": [
+   "Coupons and tickets",
+   "Outlined buttons in a mock-up",
+   "Lines and arrows"
+  ],
+  "before": "edit-border-before.webp",
+  "after": "edit-border-after.webp"
+ },
+ "edit.crop": {
+  "title": "Crop",
+  "short": "Trim the edges of this photo.",
+  "long": "The rest of the photo is kept, so you can re-crop at any time.",
+  "where": [
+   "Tightening the framing on a face",
+   "Removing distractions at the edges"
+  ]
+ },
+ "edit.fill": {
+  "title": "Fill",
+  "short": "What fills the shape: a colour, a gradient, a pattern or a photo.",
+  "long": "Solid is one colour (or No fill for an outline only). Gradient has simple blends and the grainy, mesh, aurora and conic looks of the gradient maker. Pattern has ready-made icon and emoji patterns and the pattern maker. Photo puts one of your photos inside the outline. The border stays on top of any fill.",
+  "where": [
+   "Brand-coloured bands and badges",
+   "Gradient backgrounds",
+   "Outline-only frames"
+  ],
+  "before": "edit-fill-before.webp",
+  "after": "edit-fill-after.webp"
+ },
+ "edit.filters": {
+  "title": "Filters",
+  "short": "One-tap looks for this photo.",
+  "long": "Opens Filters with live previews of your own photo. Filters stack with your adjustments.",
+  "where": [
+   "A consistent look across a set of posts",
+   "A quick mood change"
+  ]
+ },
+ "edit.replace": {
+  "title": "Replace",
+  "short": "Swap this photo for another and keep its size and effects.",
+  "long": "The new photo takes the old one's place, size, frame and effects. Ideal for templates.",
+  "where": [
+   "Filling a template with your own photo",
+   "Trying a different shot in the same layout"
+  ]
+ },
+ "edit.reset": {
+  "title": "Reset",
+  "short": "Removes every edit from this photo.",
+  "long": "Brings back the original photo: no crop, adjustments, filters or effects. You can undo it if you change your mind.",
+  "where": [
+   "Starting over on a photo",
+   "Comparing your edit with the original"
+  ]
+ },
+ "edit.shape": {
+  "title": "Shape details",
+  "short": "Fine-tunes this shape: corners, points and proportions.",
+  "long": "The settings depend on the shape, such as the number of points on a star or the roundness of a rectangle's corners.",
+  "where": [
+   "Rounded rectangles for cards",
+   "A starburst with more points"
+  ]
+ },
+ "edit.size": {
+  "title": "Size",
+  "short": "How large the text is.",
+  "long": "You can also resize text by dragging a corner on the canvas. Size is in pixels of the design.",
+  "where": [
+   "Making a headline larger than the body text",
+   "Fitting a long name on one line"
+  ]
+ },
+ "edit.spacing": {
+  "title": "Spacing",
+  "short": "Letter spacing and line height.",
+  "long": "Wide letter spacing gives small uppercase labels an elegant look. Tighter line height keeps big headlines compact; looser line height makes paragraphs easier to read.",
+  "where": [
+   "Spaced-out uppercase labels",
+   "Compact multi-line headlines",
+   "Readable paragraphs"
+  ]
+ },
+ "edit.wand": {
+  "title": "Remove background",
+  "short": "Cuts out the subject and removes what is behind it.",
+  "long": "Runs on this device: the photo is never uploaded. Works best when the subject is clear and in focus.",
+  "where": [
+   "Product photos on a clean colour",
+   "Cut-out people for thumbnails",
+   "Stickers from your own photos"
+  ]
+ },
+ "effects.blend": {
+  "title": "Blend",
+  "short": "Changes how the item mixes with what is underneath.",
+  "long": "Blend modes combine colours in different ways: Multiply darkens, Screen lightens, Overlay adds contrast. Try a few; the effect depends on both layers.",
+  "where": [
+   "A texture over a photo (Overlay or Multiply)",
+   "Colour toning with a solid shape (Color or Soft light)",
+   "Double-exposure effects (Screen)"
+  ]
+ },
+ "effects.border": {
+  "title": "Border",
+  "short": "Adds a solid frame around a photo.",
+  "long": "Choose a thickness and colour. A white border gives a classic printed-photo look.",
+  "where": [
+   "Polaroid-style photos",
+   "Separating photos in a collage"
+  ],
+  "before": "effects-border-before.webp",
+  "after": "effects-border-after.webp"
+ },
+ "effects.curve": {
+  "title": "Curve",
+  "short": "Bends text along an arc.",
+  "long": "Positive values curve the text upwards like a smile's opposite; negative values curve it downwards. Ideal for badges and round logos.",
+  "where": [
+   "Round badges and seals",
+   "Text around a circular photo",
+   "Playful titles"
+  ],
+  "before": "effects-curve-before.webp",
+  "after": "effects-curve-after.webp"
+ },
+ "effects.pieces": {
+  "title": "Pieces that show",
+  "short": "Choose which pieces of a puzzle or tile frame show the photo.",
+  "long": "Each square stands for one piece of the frame. Press a piece to hide it, so the page shows through, and press it again to bring it back. Shuffle moves the hidden pieces somewhere else. Show all brings every piece back. The choice is saved with the photo and one piece always stays.",
+  "where": [
+   "A reveal where the last pieces are still missing",
+   "Keeping a face clear while tiles fall away at the edge",
+   "Trying a few arrangements quickly with Shuffle"
+  ]
+ },
+ "effects.mask": {
+  "title": "Frame shape",
+  "short": "Shows the photo inside a shape, a puzzle or a set of tiles.",
+  "long": "The photo is not cut: change the shape or choose No frame to bring the full photo back. Move the photo inside the shape from the canvas. On tiles and strips, the Corners slider rounds every piece.",
+  "where": [
+   "Round team photos",
+   "Heart-shaped photos for cards",
+   "A puzzle with a piece missing for a reveal or a teaser"
+  ],
+  "before": "effects-mask-before.webp",
+  "after": "effects-mask-after.webp"
+ },
+ "effects.opacity": {
+  "title": "Transparency",
+  "short": "Makes the selected item more see-through.",
+  "long": "At 100% the item is solid; lower values let what is behind show through. Useful for overlays, watermarks and soft background shapes.",
+  "where": [
+   "A coloured overlay on a photo to make text readable",
+   "A faint logo as a watermark",
+   "Layered shapes in an abstract background"
+  ],
+  "before": "effects-opacity-before.webp",
+  "after": "effects-opacity-after.webp"
+ },
+ "effects.outline": {
+  "title": "Outline",
+  "short": "Draws a line around each letter.",
+  "long": "An outline helps text stay readable over busy photos. A thin dark outline is subtle; a thick one gives a bold, comic style.",
+  "where": [
+   "Meme captions",
+   "Text over a patterned background",
+   "Outlined display headlines"
+  ],
+  "before": "effects-outline-before.webp",
+  "after": "effects-outline-after.webp"
+ },
+ "effects.photo.blurbg": {
+  "title": "Blur background",
+  "short": "Keeps the centre sharp and softly blurs the rest.",
+  "long": "Choose how much blur and how big the sharp area is. It gives a portrait-mode feel to any photo. A copy is made; Reset restores the original.",
+  "where": [
+   "Portraits taken against a busy background",
+   "Product photos that need focus"
+  ]
+ },
+ "effects.photo.duotone": {
+  "title": "Duotone",
+  "short": "Turns a photo into two colours, from shadows to highlights.",
+  "long": "Duotone maps the dark parts of the photo to one colour and the light parts to another. It is a strong, graphic look that ties a photo to your brand colours. A copy is made; Reset brings back the original.",
+  "where": [
+   "Posters and covers in brand colours",
+   "Making mismatched photos look like a set"
+  ]
+ },
+ "effects.photo.outline": {
+  "title": "Sticker outline",
+  "short": "Adds a thick border around a cut-out, like a sticker.",
+  "long": "Works best on photos with a transparent background: remove the background first, then add the outline. A copy is made; Reset restores the original.",
+  "where": [
+   "Cut-out people in a thumbnail",
+   "Product cut-outs on a playful post"
+  ]
+ },
+ "effects.radius": {
+  "title": "Corner radius",
+  "short": "Rounds the corners of a photo.",
+  "long": "A little rounding looks modern and friendly; the maximum gives a pill or circle-like shape.",
+  "where": [
+   "Photos in an app-style layout",
+   "Soft, friendly social posts"
+  ],
+  "before": "effects-radius-before.webp",
+  "after": "effects-radius-after.webp"
+ },
+ "effects.rotation": {
+  "title": "Rotation",
+  "short": "Tilts the item to an exact angle.",
+  "long": "Drag to rotate, or tap the value to type an angle. You can also rotate on the canvas with the round handle.",
+  "where": [
+   "A playful tilt on a sticker or photo",
+   "Straightening a slightly crooked photo"
+  ],
+  "before": "effects-rotation-before.webp",
+  "after": "effects-rotation-after.webp"
+ },
+ "effects.shadow": {
+  "title": "Shadow",
+  "short": "Adds a shadow so things look lifted off the page.",
+  "long": "Shadows give depth and help text and photos stand out from busy backgrounds. Pick a preset, then fine-tune its colour, blur and offset.",
+  "where": [
+   "Text over a photo",
+   "A product cut-out on a plain background",
+   "Cards and photos in a layout"
+  ],
+  "before": "effects-shadow-before.webp",
+  "after": "effects-shadow-after.webp"
+ },
+ "effects.shadow.glow": {
+  "title": "Glow",
+  "short": "A warm light around the edges instead of a shadow.",
+  "long": "Glow surrounds the item with soft light, which helps it pop on dark backgrounds.",
+  "where": [
+   "Text on a dark photo",
+   "Festive and evening designs"
+  ],
+  "before": "effects-shadow-glow-before.webp",
+  "after": "effects-shadow-glow-after.webp"
+ },
+ "effects.shadow.hard": {
+  "title": "Hard shadow",
+  "short": "A crisp, offset shadow with a graphic, retro feel.",
+  "long": "No blur and a clear offset give a bold, printed look.",
+  "where": [
+   "Retro posters",
+   "Bold headlines and stickers"
+  ],
+  "before": "effects-shadow-hard-before.webp",
+  "after": "effects-shadow-hard-after.webp"
+ },
+ "effects.shadow.lift": {
+  "title": "Lift",
+  "short": "A larger, softer shadow that makes things float.",
+  "long": "Lift places the shadow lower and wider, as if the item is raised above the page.",
+  "where": [
+   "Product cut-outs",
+   "Cards and buttons in a mock-up"
+  ],
+  "before": "effects-shadow-lift-before.webp",
+  "after": "effects-shadow-lift-after.webp"
+ },
+ "effects.shadow.neon": {
+  "title": "Neon",
+  "short": "A bright coloured glow like a neon sign.",
+  "long": "Neon works best with light text on a dark background. Change its colour to match your design.",
+  "where": [
+   "Party and nightlife posters",
+   "Gaming and music thumbnails"
+  ],
+  "before": "effects-shadow-neon-before.webp",
+  "after": "effects-shadow-neon-after.webp"
+ },
+ "effects.shadow.none": {
+  "title": "No shadow",
+  "short": "Removes the shadow.",
+  "long": "The item sits flat on the page, with no depth.",
+  "where": [
+   "Clean, minimal layouts",
+   "Flat illustrations"
+  ]
+ },
+ "effects.shadow.soft": {
+  "title": "Soft shadow",
+  "short": "A gentle, close shadow for subtle depth.",
+  "long": "A light, diffuse shadow that separates an item from the background without drawing attention to itself.",
+  "where": [
+   "Photos in a collage",
+   "Headlines on a light background"
+  ],
+  "before": "effects-shadow-soft-before.webp",
+  "after": "effects-shadow-soft-after.webp"
+ },
+ "effects.textbg": {
+  "title": "Highlight behind text",
+  "short": "Puts a coloured box behind the text.",
+  "long": "The box grows with the text as you type. Adjust its colour, roundness and spread to make a label, a tag or a highlighted phrase.",
+  "where": [
+   "Labels such as New or Sale",
+   "Readable captions on photos",
+   "Pill-shaped tags"
+  ],
+  "before": "effects-textbg-before.webp",
+  "after": "effects-textbg-after.webp"
+ },
+ "el.chart": {
+  "title": "Chart from your numbers",
+  "short": "Bars, lines and pies drawn from numbers you type or paste.",
+  "long": "Type or paste your figures, choose a chart type and a theme, and the chart is added as editable layers. It is made on this device; your numbers are not sent anywhere.",
+  "where": [
+   "Quarterly results on a slide",
+   "A progress chart for a fundraiser",
+   "A simple infographic for social media"
+  ]
+ },
+ "el.emoji": {
+  "title": "Emoji",
+  "short": "Full-colour emoji that stay sharp at any size.",
+  "long": "These emoji are artwork, not text, so they look the same on every device and in every download. Search by name, for example party or coffee.",
+  "where": [
+   "Social posts and stories",
+   "Invitations with a friendly tone",
+   "Reaction images"
+  ]
+ },
+ "el.frames": {
+  "title": "Photo frames",
+  "short": "Show a photo in a circle, an arch, a puzzle, a grid of tiles or another shape.",
+  "long": "Select a photo, then pick a frame to show it inside that shape. Puzzles and tiles show one photo through many pieces, some with pieces missing so the page shows through. The photo is not cut: you can change or remove the frame at any time. With nothing selected, your latest upload goes into the frame.",
+  "where": [
+   "A round profile picture",
+   "A puzzle with a piece missing for a reveal",
+   "A photo in tiles or strips for a modern poster"
+  ],
+  "before": "el-frames-before.webp",
+  "after": "el-frames-after.webp"
+ },
+ "el.grid": {
+  "title": "Photo grid",
+  "short": "Adds ready cells you can drop photos into.",
+  "long": "A grid places neat, evenly spaced cells on the page. Drag photos onto the cells, or fill them with your uploads, then adjust each photo inside its cell.",
+  "where": [
+   "Before and after pairs",
+   "A product range in one post",
+   "A quick photo collage without a template"
+  ]
+ },
+ "el.icons": {
+  "title": "Icons",
+  "short": "Thousands of simple line icons that take any colour.",
+  "long": "Icons are vector graphics stored on this device, so they work offline and print crisply. Search by meaning, such as phone, star or leaf, and recolour them in Edit.",
+  "where": [
+   "Contact details on a flyer",
+   "Feature lists on a slide",
+   "Small markers on a menu or price list"
+  ]
+ },
+ "el.lines": {
+  "title": "Lines & arrows",
+  "short": "Straight lines, dashed lines and arrows to point things out.",
+  "long": "Lines and arrows draw attention to one part of a design. Change their weight, colour and dash style in Edit after you add them.",
+  "where": [
+   "Pointing to a feature in a product shot",
+   "Underlining a key phrase",
+   "Flow diagrams and step-by-step guides"
+  ]
+ },
+ "el.qr": {
+  "title": "QR code",
+  "short": "A scannable code for a link, Wi-Fi network, contact or text.",
+  "long": "QR codes are made on this device and stay editable: change the link or style later with Edit QR. Test the code with a phone camera before you print.",
+  "where": [
+   "A menu or table card that opens your website",
+   "Event posters with a sign-up link",
+   "Business cards that share your contact details"
+  ]
+ },
+ "el.recent": {
+  "title": "Recently used",
+  "short": "The shapes and graphics you added last, ready to add again.",
+  "long": "Everything you add from Elements is remembered here, on this device only. It saves you searching for the same arrow or icon twice when you build a series of designs.",
+  "where": [
+   "A set of slides that reuse the same icons",
+   "Keeping a consistent badge across several posts"
+  ]
+ },
+ "el.shapes": {
+  "title": "Shapes",
+  "short": "Rectangles, circles, stars and more, in any colour.",
+  "long": "Shapes are drawn by the studio, so they stay sharp at any size. Pick one to add it, then change its fill, border and corners in Edit. Drag a shape onto the canvas to place it exactly where you want.",
+  "where": [
+   "A coloured band behind a headline",
+   "A circle to frame a price or a date",
+   "Simple diagrams and dividers"
+  ]
+ },
+ "el.stickers": {
+  "title": "Stickers",
+  "short": "Ribbons, stamps, speech bubbles and hand-drawn marks.",
+  "long": "Stickers add a finished, playful touch. They keep their own colours; use Effects to add a shadow or make one see-through. They load the first time you open this group.",
+  "where": [
+   "A sale ribbon on a product post",
+   "A speech bubble on a meme",
+   "A hand-drawn circle around the important part"
+  ]
+ },
+ "expert.tool.brush": {
+  "title": "Brush and mask",
+  "short": "Paints where an effect applies, and erases where it should not.",
+  "long": "Paint over an area to limit an effect to it, such as brightening only a face. Use a soft edge for natural transitions and lower the flow to build up gradually.",
+  "where": [
+   "Brightening eyes or a face only",
+   "Warming the sky but not the people",
+   "Removing an effect from one corner"
+  ]
+ },
+ "expert.tool.crop": {
+  "title": "Crop and straighten",
+  "short": "Trims the photo and levels a tilted horizon. Shortcut C.",
+  "long": "Drag the edges to crop, or drag outside the frame to rotate. A grid helps line up horizons and buildings. Nothing is thrown away: you can re-crop later.",
+  "where": [
+   "Levelling a sea horizon",
+   "Cropping to 4:5 for a social post",
+   "Straightening architecture"
+  ]
+ },
+ "expert.tool.dodge": {
+  "title": "Dodge and burn",
+  "short": "Paints light and shadow by hand, like a darkroom printer.",
+  "long": "Dodge lightens, burn darkens, only where you paint. Use low strength and build up slowly for natural sculpting of faces and products.",
+  "where": [
+   "Shaping light on a portrait",
+   "Adding depth to a product photo",
+   "Bringing out texture in landscapes"
+  ]
+ },
+ "expert.tool.eyedropper": {
+  "title": "Colour sampler",
+  "short": "Reads the exact colour under the pointer.",
+  "long": "Click to read a colour and use it elsewhere, for example as a text colour or to correct white balance from something that should be neutral grey.",
+  "where": [
+   "Matching text to a colour in the photo",
+   "Checking a skin or product colour"
+  ]
+ },
+ "expert.tool.gradient": {
+  "title": "Gradient mask",
+  "short": "Fades an effect across the photo, from full to none.",
+  "long": "Drag a line: the effect is full at one end and fades out at the other. It is the digital version of a graduated filter.",
+  "where": [
+   "Darkening a bright sky",
+   "Fading a colour grade towards the bottom",
+   "A gentle vignette on one side"
+  ]
+ },
+ "expert.tool.hand": {
+  "title": "Hand",
+  "short": "Moves around a zoomed-in photo. Hold Space for it at any time.",
+  "long": "Drag to pan without moving any layer. Holding Space switches to the hand for as long as you hold it.",
+  "where": [
+   "Checking detail at 200%",
+   "Retouching across a large image"
+  ]
+ },
+ "expert.tool.liquify": {
+  "title": "Liquify",
+  "short": "Pushes and reshapes parts of the picture.",
+  "long": "Drag to move pixels like soft clay. Small brushes and gentle moves look natural; large moves quickly look edited.",
+  "where": [
+   "Smoothing a fold in clothing",
+   "Small shape corrections on products"
+  ]
+ },
+ "expert.tool.move": {
+  "title": "Move",
+  "short": "Selects and moves layers on the canvas. Shortcut V.",
+  "long": "Click a layer to select it, then drag to move it. Hold Shift to keep movement straight. This is the tool to return to after any other.",
+  "where": [
+   "Placing a photo or text precisely",
+   "Selecting a layer to edit its effects"
+  ]
+ },
+ "expert.tool.zoom": {
+  "title": "Zoom",
+  "short": "Zooms in where you click; hold Alt to zoom out.",
+  "long": "Zoom in to judge sharpness and retouching, then back out to judge the whole picture. Most edits are best judged at 100%.",
+  "where": [
+   "Checking focus and noise",
+   "Precise masking around hair or edges"
+  ]
+ },
+ "export.carousel": {
+  "title": "Carousel",
+  "short": "Cut one wide design into numbered slides for a swipeable post.",
+  "long": "Design across the whole strip so pictures and text flow from one slide to the next, then download the slides in order. Dashed lines on the canvas show where each slide ends.",
+  "where": [
+   "An Instagram carousel with a panorama",
+   "A step-by-step guide across slides",
+   "A product story that swipes"
+  ]
+ },
+ "export.format.jpeg": {
+  "title": "JPG",
+  "short": "Small files for photos. No transparency.",
+  "long": "JPG compresses photos very well and opens everywhere. It flattens the design onto its background, and very high compression can blur text edges, so keep quality above 80% for text-heavy designs.",
+  "where": [
+   "A photo for email or a website",
+   "Images for an online shop",
+   "Anything a form says must be JPG"
+  ]
+ },
+ "export.format.pdf": {
+  "title": "PDF",
+  "short": "One PDF page per design page, ready to print or share.",
+  "long": "Print designs come out at their real paper size and 100% scale. Text stays sharp at any zoom. Use it whenever someone will print the result.",
+  "where": [
+   "A flyer for the print shop",
+   "A multi-page menu or brochure",
+   "A certificate to email"
+  ]
+ },
+ "export.format.png": {
+  "title": "PNG",
+  "short": "Crisp and lossless, with transparency. Best for graphics and text.",
+  "long": "PNG keeps every pixel exactly, so text and flat colour stay sharp, and it can have a transparent background. Files are larger than JPG for photos.",
+  "where": [
+   "A logo with a transparent background",
+   "A social graphic with lots of text",
+   "A sticker to place on other designs"
+  ]
+ },
+ "export.format.webp": {
+  "title": "WebP",
+  "short": "Modern and small, with transparency.",
+  "long": "WebP files are usually smaller than both PNG and JPG at the same look, and support transparency. Most modern browsers and apps open them; a few older programs do not.",
+  "where": [
+   "Images for your own website",
+   "Keeping a large gallery light"
+  ]
+ },
+ "export.name": {
+  "title": "File name",
+  "short": "The name the downloaded file will have.",
+  "long": "Pick a name that says what it is and which version, so it is easy to find later. Characters that some systems reject are replaced automatically.",
+  "where": [
+   "Sending files to a client",
+   "Keeping drafts and finals apart"
+  ]
+ },
+ "export.options": {
+  "title": "More options",
+  "short": "Transparency and the file name.",
+  "long": "These have good defaults, so they wait here. Open the fold to drop the page background or to rename the file before it downloads.",
+  "where": [
+   "A logo that needs a transparent background",
+   "Naming files for a client"
+  ]
+ },
+ "export.pages": {
+  "title": "Pages",
+  "short": "Download only this page, or every page at once.",
+  "long": "With several pages, All makes one PDF or a zip of pictures named in page order.",
+  "where": [
+   "A carousel of slides",
+   "A multi-page menu",
+   "Just the cover of a booklet"
+  ]
+ },
+ "export.quality": {
+  "title": "Quality",
+  "short": "Balance file size against fine detail for JPG and WebP.",
+  "long": "Around 85 to 92% looks the same as the original to most eyes at a much smaller size. Lower values shrink the file further but can show blocky areas in skies and soft edges around text.",
+  "where": [
+   "A form that limits upload size",
+   "Fast-loading website images",
+   "Keeping full detail for print"
+  ]
+ },
+ "export.replay.endtag": {
+  "title": "Made with JustEdit end tag",
+  "short": "A small label on the last frame. Off unless you turn it on.",
+  "long": "It is entirely your choice and never added by default. Turn it on if you want viewers to know which app you used.",
+  "where": [
+   "Sharing a tutorial",
+   "Crediting the tool in a process video"
+  ]
+ },
+ "export.replay.length": {
+  "title": "Length",
+  "short": "How long the replay video lasts, and how long it rests on the result.",
+  "long": "Shorter videos hold attention on social feeds; holding the final frame gives people time to read it.",
+  "where": [
+   "A time-lapse of how a poster was made",
+   "A short reel showing an edit"
+  ]
+ },
+ "export.replay.pace": {
+  "title": "Pace",
+  "short": "How the replay moves through your edits.",
+  "long": "Even plays every step at the same speed. Gentle eases in and out. Quick start rushes the first steps and slows down for the finish. Build layer by layer ignores the recorded edits and adds items one by one.",
+  "where": [
+   "A calm process video",
+   "A punchy reel that gets to the result fast"
+  ]
+ },
+ "export.replay.video": {
+  "title": "Video",
+  "short": "The video file type and an optional end tag.",
+  "long": "The available types depend on your browser. MP4 plays almost everywhere; WebM is smaller in some browsers. The video is made on this device.",
+  "where": [
+   "Posting a process reel",
+   "Showing a client how a design came together"
+  ]
+ },
+ "export.scale": {
+  "title": "Size",
+  "short": "Download at a fraction or a multiple of the design size.",
+  "long": "1× is the design size. 2× and above make sharper files for print or high-resolution screens; text and shapes are redrawn crisply. Sizes your device cannot handle are switched off.",
+  "where": [
+   "A sharper print of a social post",
+   "A smaller preview to email",
+   "Retina images for a website"
+  ]
+ },
+ "export.share": {
+  "title": "Share",
+  "short": "Send the finished picture straight to another app on this device.",
+  "long": "Share opens your device's share sheet with the exported file, so you can post or message it without saving it first. Some desktop browsers cannot share files; Download works everywhere.",
+  "where": [
+   "Posting to Instagram from your phone",
+   "Sending a design in a chat",
+   "Saving straight to a cloud folder app"
+  ]
+ },
+ "export.sizes": {
+  "title": "Sizes",
+  "short": "Download the same design in several sizes at once.",
+  "long": "Tick every size you need, add your own, and get them all in one zip. Each size uses its own layout choice, so nothing is stretched.",
+  "where": [
+   "A campaign for Instagram, Facebook and X at once",
+   "Every icon size an app store asks for",
+   "Banner sets for an ad network"
+  ]
+ },
+ "export.sizes.format": {
+  "title": "File type",
+  "short": "The format for every file in the size set.",
+  "long": "JPG is smallest for photos, PNG keeps text crisp and supports transparency, WebP is small and modern.",
+  "where": [
+   "Social media sets in JPG",
+   "Logo sets in PNG"
+  ]
+ },
+ "export.sizes.preview": {
+  "title": "Preview",
+  "short": "See how the design sits in each size, and fine-tune it.",
+  "long": "Every size shows a live preview. Change how a size fits (fill, fit or stretch) and where it focuses before you download.",
+  "where": [
+   "Checking that a face is not cropped in a tall story",
+   "Making sure a logo fits a wide banner"
+  ]
+ },
+ "export.slides": {
+  "title": "Slides",
+  "short": "The slides this carousel is cut into, in order.",
+  "long": "Check each slide here before you download. Layers snap to the slide edges so text does not get cut in half.",
+  "where": [
+   "Making sure a headline is not split",
+   "Reordering a swipe story"
+  ]
+ },
+ "export.slides.pages": {
+  "title": "Pages as numbered slides",
+  "short": "Export every page as a slide, numbered 01, 02 and so on.",
+  "long": "Useful when each page is already one slide. The numbers keep them in order when you upload.",
+  "where": [
+   "A ten-slide tips post",
+   "A photo series in a fixed order"
+  ]
+ },
+ "export.transparent": {
+  "title": "Transparent background",
+  "short": "Leave the page background out so only your layers remain.",
+  "long": "Works with PNG and WebP. The checkerboard you may see in some apps means transparent. JPG cannot be transparent, so this switch is hidden for JPG and PDF.",
+  "where": [
+   "A logo to place on other designs",
+   "A sticker or cut-out for a presentation",
+   "A signature image for documents"
+  ]
+ },
+ "fields.bind.color": {
+  "title": "Colour from a field",
+  "short": "Let a field decide this layer's colour.",
+  "long": "Each row of your list can give a different colour, written as a hex code such as #1E6FD9. Useful for team colours or categories.",
+  "where": [
+   "Event badges coloured by ticket type",
+   "Labels coloured by product range"
+  ]
+ },
+ "fields.bind.content": {
+  "title": "Fill from a field",
+  "short": "Replace this photo or QR code with one named in each row.",
+  "long": "For photos, the list names a file and the frame, crop and look stay the same. For QR codes, each row gives the link or text to encode.",
+  "where": [
+   "Staff ID badges with each person's photo",
+   "Table cards with a QR code per table",
+   "Product sheets with a photo per item"
+  ]
+ },
+ "fields.bind.show": {
+  "title": "Show only when",
+  "short": "Show this layer only for rows that say yes.",
+  "long": "Connect a yes or no column. Rows marked yes show the layer; others hide it. Good for badges, ribbons and optional notes.",
+  "where": [
+   "A VIP ribbon on some badges",
+   "A Sale tag on some product cards"
+  ]
+ },
+ "fields.examples": {
+  "title": "Fill with examples",
+  "short": "Fill every field with sample values to check the layout.",
+  "long": "Examples show how real content looks before you bring your own list, so you can spot text that is too long or a photo that crops badly.",
+  "where": [
+   "Checking a template before sharing it",
+   "Previewing a badge layout"
+  ]
+ },
+ "fields.fill": {
+  "title": "Fill in once",
+  "short": "Type values for this design's fields and see them on the page.",
+  "long": "This fills the design one time, by hand. To make many versions from a list, use Create many. Reset to template shows the blanks again.",
+  "where": [
+   "A single certificate",
+   "One invitation with a guest's name"
+  ]
+ },
+ "fields.layer": {
+  "title": "This layer",
+  "short": "Connect the selected text, photo or shape to a field.",
+  "long": "A field is a blank you fill in later. Connect text, a photo, a colour or whether a layer is shown, then fill each one by hand or from a list.",
+  "where": [
+   "Name badges where only the name changes",
+   "Certificates with a different name and date",
+   "Product cards with a different photo each"
+  ]
+ },
+ "fields.make": {
+  "title": "Make this a field",
+  "short": "Turn the selected text into a blank you can fill in later.",
+  "long": "The text becomes a field with a name, like {{name}}. Select only some words while editing to make just those a field and keep the rest fixed.",
+  "where": [
+   "Turning a finished certificate into a template",
+   "A business card for a whole team"
+  ]
+ },
+ "fields.many": {
+  "title": "Create many",
+  "short": "Make one design for every row of a list.",
+  "long": "Bring a spreadsheet or paste a list, match its columns to your fields, check the rows, and create images, one PDF, print sheets or pages. Everything happens on this device.",
+  "where": [
+   "Certificates for a whole class",
+   "Name badges for an event",
+   "Price labels for a shop"
+  ]
+ },
+ "fields.overflow": {
+  "title": "When the filled-in text is longer",
+  "short": "Choose what happens when a value does not fit its box.",
+  "long": "Shrink to fit makes the text smaller so it stays on one line. Wrap lets it run onto more lines. Cut with … keeps the size and trims the end.",
+  "where": [
+   "Long names on name badges",
+   "Product titles of very different lengths"
+  ]
+ },
+ "fields.templates": {
+  "title": "Ready templates",
+  "short": "Designs that already have fields, ready to fill or use with a list.",
+  "long": "Each template comes with example values and, where useful, an example list, so you can try Create many straight away.",
+  "where": [
+   "Event badges in minutes",
+   "Certificates without starting from scratch"
+  ]
+ },
+ "fonts.filters": {
+  "title": "Style, feel and language",
+  "short": "Narrow the font list by look, mood or the languages it supports.",
+  "long": "Combine filters to find a font quickly, for example a friendly sans that supports Greek. Language matters: a font without your letters will fall back to another one.",
+  "where": [
+   "A font for a Polish or Vietnamese menu",
+   "Something elegant for a wedding",
+   "A strong display face for a poster"
+  ]
+ },
+ "fonts.offline": {
+  "title": "Save for offline",
+  "short": "Keep this font on the device so it works with no connection.",
+  "long": "Fonts download the first time you use them and are kept for your saved designs. Saving one explicitly guarantees it is there offline. Every font is free for commercial use.",
+  "where": [
+   "Before a flight",
+   "A brand font you use every day"
+  ]
+ },
+ "fonts.pairs": {
+  "title": "Goes well with",
+  "short": "Fonts that pair well with the current one.",
+  "long": "Pairings combine contrasting but compatible faces, such as a serif headline with a clean sans for body text. Tap one to use it on the selected text.",
+  "where": [
+   "Choosing a body font for a headline font",
+   "A menu with two complementary fonts"
+  ]
+ },
+ "fonts.saved": {
+  "title": "Saved on this device",
+  "short": "Fonts and collections kept for offline use, and their sizes.",
+  "long": "Save a whole collection, such as a language or a feel, or everything. Remove fonts here to free space; they download again when needed.",
+  "where": [
+   "Preparing a laptop for travel",
+   "Freeing space on a phone"
+  ]
+ },
+ "fonts.weight": {
+  "title": "Weight",
+  "short": "How thick the letters of the selected text are.",
+  "long": "Variable fonts offer any weight along a slider; others offer named steps such as Regular and Bold. Use heavier weights for headlines and lighter ones for body text.",
+  "where": [
+   "A bolder headline",
+   "A lighter, more elegant subtitle"
+  ]
+ },
+ "history.activity": {
+  "title": "Activity for this design",
+  "short": "Everything that happened to this design, newest first.",
+  "long": "Autosaves, versions, exports and resizes are listed with their times. The log stays on this device.",
+  "where": [
+   "Checking when you exported the final file",
+   "Finding the right version to restore"
+  ]
+ },
+ "history.save": {
+  "title": "Save version",
+  "short": "Name and keep this moment of your design.",
+  "long": "Give the version a name that says why it matters, like Approved or Before the new logo. Versions appear in the list below with a preview, and opening one shows it before you restore it.",
+  "where": [
+   "Before handing a draft for review",
+   "Marking the final artwork"
+  ]
+ },
+ "history.sizes": {
+  "title": "Size history",
+  "short": "Each resize of this design, with a way back.",
+  "long": "Every size you applied is listed in order. Revert any step to get the page back exactly as it was before it.",
+  "where": [
+   "Undoing a resize after more edits",
+   "Seeing which formats you have made"
+  ]
+ },
+ "layers.align": {
+  "title": "Align",
+  "short": "Line items up with the page or with each other.",
+  "long": "With one item selected, it aligns to the page. With several, they align to each other. Centre and Middle are the quickest way to get a perfectly centred title.",
+  "where": [
+   "Centring a headline on a poster",
+   "Lining up the left edges of three text boxes",
+   "Putting a logo exactly in a corner"
+  ]
+ },
+ "layers.distribute": {
+  "title": "Space evenly",
+  "short": "Spread three or more items so the gaps between them match.",
+  "long": "Select at least three items, then choose across or down. The first and last stay put and everything in between is spaced evenly.",
+  "where": [
+   "A row of icons with equal gaps",
+   "Menu items stacked down a page",
+   "Three photos on a collage strip"
+  ]
+ },
+ "layers.flip": {
+  "title": "Flip",
+  "short": "Mirror the item left to right or top to bottom.",
+  "long": "Flipping does not change the file, only how it is shown, so you can flip back at any time. Watch out for text in photos, which will read backwards.",
+  "where": [
+   "Making a person face into the page",
+   "A matching pair of arrows or decorations"
+  ]
+ },
+ "layers.group": {
+  "title": "Group",
+  "short": "Join selected items so they move and resize together.",
+  "long": "A group behaves like one item on the canvas, which keeps a logo and its tagline or a badge and its text together. Ungroup at any time to edit the parts.",
+  "where": [
+   "A price badge made of a shape and text",
+   "A logo lock-up you move around",
+   "A set of icons that should stay in line"
+  ]
+ },
+ "layers.order": {
+  "title": "Layer order",
+  "short": "Move the selection in front of or behind other items.",
+  "long": "Front and Back jump all the way; Forward and Backward move one step. Items in front cover the ones behind them, so this is how you put text over a photo or tuck a shape behind a cut-out.",
+  "where": [
+   "Text hidden behind a photo",
+   "A coloured block that should sit behind a headline",
+   "A sticker that should peek from behind a cut-out"
+  ]
+ },
+ "layers.position": {
+  "title": "Size & position",
+  "short": "Exact width, height, position and rotation in pixels.",
+  "long": "Type numbers when dragging is not precise enough. The lock keeps proportions while you change width or height. Photos and graphics always keep their proportions so they never look stretched.",
+  "where": [
+   "Placing a logo exactly 40 px from the edge",
+   "Making two boxes exactly the same size",
+   "Straightening an item to 0° rotation"
+  ]
+ },
+ "pdf.bulk.compress": {
+  "title": "Compress to a size",
+  "short": "Makes a PDF small enough to email, keeping text sharp.",
+  "long": "Set a target size and the studio finds the lightest compression that reaches it, turning only heavy pages into images.",
+  "where": [
+   "Email limits of 10 or 25 MB",
+   "Upload portals with a size cap"
+  ]
+ },
+ "pdf.bulk.merge": {
+  "title": "Mail-merge",
+  "short": "One template and a spreadsheet: one PDF per person.",
+  "long": "Choose a PDF template and a spreadsheet, match the columns to places on the page, and get a personalised PDF for every row, optionally each with its own password.",
+  "where": [
+   "Certificates for every attendee",
+   "Personalised letters",
+   "Payslips from a payroll export"
+  ]
+ },
+ "pdf.bulk.protect": {
+  "title": "Password-protect or unlock",
+  "short": "Lock a PDF with a password, or remove one you know.",
+  "long": "Protect encrypts the PDF with AES-256 so it opens only with the password. Unlock removes a password you already know. Use a long passphrase and send it separately from the file.",
+  "where": [
+   "Payslips and HR letters",
+   "Medical or financial records sent by email"
+  ]
+ },
+ "pdf.bulk.split": {
+  "title": "Split by text",
+  "short": "One long PDF into one file per employee, student or invoice.",
+  "long": "The studio reads each page and starts a new file wherever a name or number you choose changes. Check the suggested parts, adjust them, and save them all in one zip.",
+  "where": [
+   "A payroll run printed as one file",
+   "Report cards for a whole class",
+   "A batch of invoices from accounting software"
+  ]
+ },
+ "pdf.bulk.watermark": {
+  "title": "Watermark copies",
+  "short": "A copy for each recipient, with their name on every page.",
+  "long": "Enter the recipients and get one copy each, marked with their name. If a copy leaks, the name shows where it came from.",
+  "where": [
+   "Board papers",
+   "Pre-release documents shared with partners"
+  ]
+ },
+ "pdf.convert.add": {
+  "title": "Add any file",
+  "short": "Turns almost any file into pages of this PDF.",
+  "long": "Click or drop files here: PDF, Word, PowerPoint, Excel, images, HTML, Markdown, text and EPUB. Each one becomes pages in this document, converted on this device.",
+  "where": [
+   "Combining a Word letter with a PDF form",
+   "Adding photos of receipts to an expense claim",
+   "Building one file from several sources"
+  ]
+ },
+ "pdf.convert.blank": {
+  "title": "Blank page",
+  "short": "Adds an empty page the same size as the current one.",
+  "long": "Blank page adds an empty page after the current one. Write, draw or place images on it like any other page.",
+  "where": [
+   "Space for notes",
+   "A page for your signature"
+  ]
+ },
+ "pdf.convert.images": {
+  "title": "Images to pages",
+  "short": "Turns photos and pictures into PDF pages.",
+  "long": "Each image becomes its own page. Phone photos of documents work well; for straightened, cleaned-up scans use Scan with camera instead.",
+  "where": [
+   "Photos of receipts",
+   "Screenshots for a bug report",
+   "Pictures for a portfolio"
+  ]
+ },
+ "pdf.convert.merge": {
+  "title": "Merge PDFs",
+  "short": "Joins several PDFs into this document.",
+  "long": "Pick one or more PDFs and their pages are added in the order you choose. Reorder afterwards in the Pages panel or with Organize. Text stays selectable.",
+  "where": [
+   "Combining monthly statements",
+   "Putting a CV and a cover letter in one file"
+  ]
+ },
+ "pdf.convert.more": {
+  "title": "Need more control?",
+  "short": "Convert to PDF offers page size, margins, headers and a live preview.",
+  "long": "For conversions that need care, such as fitting a wide spreadsheet onto pages or choosing which sheets to include, open the Convert to PDF tool. It runs on this device too.",
+  "where": [
+   "Excel workbooks with several sheets",
+   "Word documents that need set margins"
+  ]
+ },
+ "pdf.convert.where": {
+  "title": "Where new pages go",
+  "short": "Add new pages at the end, or right after the page you are on.",
+  "long": "At the end is right for most merges. After this page is handy when you need to slot something into the middle.",
+  "where": [
+   "Appending attachments",
+   "Inserting a missing page in the middle"
+  ]
+ },
+ "pdf.edit.eraser": {
+  "title": "Eraser",
+  "short": "Removes ink strokes you drew, one stroke at a time.",
+  "long": "Click or drag over a pen or highlighter stroke to remove it. The eraser only removes what you added here; it cannot erase the original content of the page. To hide original content, use Whiteout or Redact.",
+  "where": [
+   "Fixing a slip of the pen",
+   "Cleaning up a sketch before you save"
+  ]
+ },
+ "pdf.edit.fill": {
+  "title": "Fill shapes",
+  "short": "Gives new shapes a solid colour inside.",
+  "long": "With Fill shapes on, rectangles, circles and other closed shapes are filled with the colour you pick. Leave it off for outlines only, which keeps the page readable underneath.",
+  "where": [
+   "A coloured label behind text",
+   "Solid blocks in a simple diagram"
+  ]
+ },
+ "pdf.edit.font": {
+  "title": "Font",
+  "short": "The typeface for new text boxes.",
+  "long": "Pick the font for the next text you add. All fonts live on this device and are embedded in the saved PDF, so the text looks the same everywhere.",
+  "where": [
+   "A plain font for official forms",
+   "A handwriting font for a personal note"
+  ]
+ },
+ "pdf.edit.graphics": {
+  "title": "Stamps, icons and images",
+  "short": "Opens the library of stamps, icons, stickers and your images.",
+  "long": "The graphics library has ready-made stamps such as Approved and Paid, thousands of icons in many styles, stickers, emoji and your own images. Pick one, then click the page to place it.",
+  "where": [
+   "Stamping an invoice as Paid",
+   "Adding your logo to a letter",
+   "Marking a page Draft"
+  ]
+ },
+ "pdf.edit.highlighter": {
+  "title": "Highlighter",
+  "short": "Draw a see-through highlight over text, like a marker pen.",
+  "long": "Drag across the page to highlight freehand. The colour and width come from the Highlighter settings in Style. It sits over the text without hiding it.",
+  "where": [
+   "Marking key figures in a report",
+   "Showing someone which line to read"
+  ]
+ },
+ "pdf.edit.hlbox": {
+  "title": "Highlight box",
+  "short": "Drag a neat rectangle of highlight over a block of text.",
+  "long": "Highlight box draws a straight-edged, see-through box as you drag. It is tidier than freehand when you want to mark a whole paragraph, a row of a table or a figure.",
+  "where": [
+   "Highlighting a clause in a contract",
+   "Marking a row in a bank statement"
+  ]
+ },
+ "pdf.edit.hlwidth": {
+  "title": "Highlighter width",
+  "short": "How tall the freehand highlight stroke is.",
+  "long": "Match the width to the size of the text: about the height of one line works best. Larger values cover more lines at once.",
+  "where": [
+   "Small print in a contract",
+   "Large headings in a brochure"
+  ]
+ },
+ "pdf.edit.marks": {
+  "title": "Form marks",
+  "short": "Ticks, crosses, dots and today's date for paper-style forms.",
+  "long": "Pick a mark, then tap the page where it goes. Use them on forms that were scanned or printed and have no fillable boxes. Each mark can be moved or deleted afterwards.",
+  "where": [
+   "Ticking boxes on a scanned school form",
+   "Crossing out an option on an application",
+   "Dating a page next to your signature"
+  ]
+ },
+ "pdf.edit.note": {
+  "title": "Comment",
+  "short": "Adds a visible sticky note on the page.",
+  "long": "Comment places a small note you can type into. It prints with the page, so remove comments meant only for you before you share the file. The Before you send checklist reminds you how many there are.",
+  "where": [
+   "Leaving feedback on a draft",
+   "Asking a question about one figure",
+   "Notes to yourself while reviewing"
+  ]
+ },
+ "pdf.edit.officestamps": {
+  "title": "Office stamps",
+  "short": "Approved, Paid and similar stamps with your name and the date.",
+  "long": "These stamps carry your name and today's date, the way an office rubber stamp would. Pick one, then click the page. More stamps opens the full stamp maker in the Office kit.",
+  "where": [
+   "Approving a purchase order",
+   "Marking an invoice as received",
+   "Signing off a timesheet"
+  ]
+ },
+ "pdf.edit.pen": {
+  "title": "Pen",
+  "short": "Draw or write freehand with a mouse, finger or stylus.",
+  "long": "Pen draws smooth ink lines in the colour and width from Style. On a tablet with a stylus it feels like writing on paper. Each stroke can be moved or deleted afterwards.",
+  "where": [
+   "Circling something on a plan",
+   "Handwritten corrections on a draft",
+   "Quick sketches on a worksheet"
+  ]
+ },
+ "pdf.edit.penwidth": {
+  "title": "Pen width",
+  "short": "How thick the pen line is, in points.",
+  "long": "A thin line suits writing and corrections; a thicker one suits circling and underlining. Double-click the slider to go back to the default.",
+  "where": [
+   "Fine handwriting on small form boxes",
+   "Bold arrows on a plan"
+  ]
+ },
+ "pdf.edit.redact": {
+  "title": "Redact",
+  "short": "Black boxes that remove what is underneath, for good.",
+  "long": "Drag a box over anything you want gone. When you save, each page with a redaction is saved as an image, so the text under the box can no longer be selected, searched or recovered. The rest of that page also stops being selectable text; check the result before you send it. Whiteout, by contrast, only covers content.",
+  "where": [
+   "Hiding account numbers in a bank statement",
+   "Removing names before sharing a document publicly",
+   "Blacking out ID numbers on a copy of a form"
+  ],
+  "tip": "For a verified redaction with a report, use Protect, then Hide information for good."
+ },
+ "pdf.edit.select": {
+  "title": "Select",
+  "short": "Click anything you added to move, resize or delete it.",
+  "long": "With Select on, click a text box, highlight, shape or image you placed to adjust it. Drag the corners to resize, use the quick tools bar for style, and press Delete to remove it. The original page content cannot be selected this way.",
+  "where": [
+   "Nudging a signature into place",
+   "Changing the colour of a highlight you already made"
+  ]
+ },
+ "pdf.edit.shapes": {
+  "title": "Shapes",
+  "short": "Rectangles, circles, arrows and lines you drag onto the page.",
+  "long": "Pick a shape, then drag on the page to draw it. Set the outline colour, and turn on Fill shapes for a solid inside. Shapes stay editable until you save.",
+  "where": [
+   "Pointing at a detail with an arrow",
+   "Boxing an area on a floor plan",
+   "Drawing a line to cross out a section"
+  ]
+ },
+ "pdf.edit.style": {
+  "title": "Style",
+  "short": "Colour, line width, font and size for what you add next.",
+  "long": "These settings apply to the next text, ink and highlight you add. To change something you already placed, select it and use the quick tools bar above the page.",
+  "where": [
+   "Blue ink to show where you signed",
+   "Larger text for handwritten-style answers"
+  ]
+ },
+ "pdf.edit.text": {
+  "title": "Text",
+  "short": "Click on a page and type, in the font and size you chose.",
+  "long": "Text adds a text box where you click. Type straight away; it uses the font, size and colour from Style below. You can move and edit it later with Select.",
+  "where": [
+   "Filling in a paper-style form",
+   "Adding a note to a scanned letter",
+   "Writing a date next to a signature"
+  ]
+ },
+ "pdf.edit.tools": {
+  "title": "Tools",
+  "short": "Pick a tool, then click or drag on the page to use it.",
+  "long": "Select moves and resizes what you added. The other tools add text, highlights, ink, comments, whiteout and redaction boxes. Everything you add stays editable until you save, and Undo steps back through each change.",
+  "where": [
+   "Marking up a draft before you send comments",
+   "Filling in a form that has no fillable fields",
+   "Hiding details before sharing a document"
+  ]
+ },
+ "pdf.edit.whiteout": {
+  "title": "Whiteout",
+  "short": "Covers part of the page with a white box.",
+  "long": "Whiteout hides content from view, like correction tape, so you can write over it. The original text is still inside the file underneath and can be copied or found by search. To remove information for good, use Redact.",
+  "where": [
+   "Covering a typo before typing the correction",
+   "Blanking a field to reuse a form"
+  ]
+ },
+ "pdf.export.checklist": {
+  "title": "Before you send",
+  "short": "A quick check of form fields, signatures, redactions and comments.",
+  "long": "The checklist looks for empty form fields, a missing signature, redactions, comments that will print, a missing title, empty blank pages and page numbers. Tap a suggestion to jump to the panel that fixes it.",
+  "where": [
+   "Sending a contract back",
+   "Submitting an application",
+   "Sharing a document outside your team"
+  ]
+ },
+ "pdf.export.close": {
+  "title": "Close document",
+  "short": "Clears this document and your edits from the studio.",
+  "long": "Close removes the document and everything you added from this device's working copy. Save first if you want to keep your changes. Saved signatures and settings are not affected.",
+  "where": [
+   "Finishing on a shared computer",
+   "Starting a new document from scratch"
+  ]
+ },
+ "pdf.export.extract": {
+  "title": "Extract selected pages",
+  "short": "Saves the pages you selected as a new PDF.",
+  "long": "Pick pages in the page list first. They are saved in order, with your changes, as a separate file. The full document stays as it is.",
+  "where": [
+   "Sharing only the relevant pages",
+   "Saving a signed page on its own"
+  ]
+ },
+ "pdf.export.images": {
+  "title": "Pages as images",
+  "short": "Saves every page as a PNG or JPG picture.",
+  "long": "Each page becomes an image, delivered together in a zip. PNG keeps text perfectly sharp; JPG makes smaller files for photos. Choose a higher resolution for printing.",
+  "where": [
+   "Posting a page on social media",
+   "Putting slides into a presentation",
+   "Systems that only accept images"
+  ]
+ },
+ "pdf.export.lastsave": {
+  "title": "Last save",
+  "short": "What happened the last time you saved.",
+  "long": "After saving, this shows the size of the file and anything worth knowing, such as pages turned into images by compression or redaction.",
+  "where": [
+   "Checking a redaction was applied",
+   "Seeing how much compression saved"
+  ]
+ },
+ "pdf.export.name": {
+  "title": "File name",
+  "short": "The name the saved PDF gets.",
+  "long": "Pick a name the person receiving it will recognise. The .pdf ending is added for you if you leave it out.",
+  "where": [
+   "Contract - signed - 12 Nov",
+   "Invoice 1042"
+  ]
+ },
+ "pdf.export.perpage": {
+  "title": "One PDF per page",
+  "short": "Every page becomes its own PDF, collected in a zip.",
+  "long": "Use it when each page is a separate document, such as payslips or certificates printed together. Big files take a moment; a progress bar keeps you posted.",
+  "where": [
+   "Payslips printed in one batch",
+   "One-page forms scanned together"
+  ]
+ },
+ "pdf.export.resolution": {
+  "title": "Resolution",
+  "short": "How detailed the page images are, in dots per inch.",
+  "long": "144 dpi is right for screens. 216 or 288 dpi suits printing and zooming, but the files are larger.",
+  "where": [
+   "Screen sharing: 144 dpi",
+   "Printing: 288 dpi"
+  ]
+ },
+ "pdf.export.save": {
+  "title": "Save PDF",
+  "short": "Saves a new PDF with every change you made.",
+  "long": "Save builds a fresh PDF on this device with your pages, marks, signatures, form answers and document tools. The summary above the button lists what will be included. Your original file is not changed.",
+  "where": [
+   "Sending a signed contract",
+   "Keeping a marked-up copy of a report"
+  ]
+ },
+ "pdf.export.saveas": {
+  "title": "Save as",
+  "short": "Choose where the PDF goes and what it is called.",
+  "long": "In browsers that support it, Save as opens your system's save window so you can pick a folder. Elsewhere it saves to your downloads like Save PDF.",
+  "where": [
+   "Saving straight into a project folder",
+   "Keeping several versions side by side"
+  ]
+ },
+ "pdf.export.split": {
+  "title": "Split and extract",
+  "short": "Save selected pages, or one PDF per page.",
+  "long": "Extract selected pages saves the pages picked in the page list as a new PDF. One PDF per page splits everything into single pages in a zip. For custom ranges, use Pages, then Split or extract.",
+  "where": [
+   "Sending one page of a long file",
+   "Splitting a batch of certificates"
+  ]
+ },
+ "pdf.forms.clear": {
+  "title": "Clear answers",
+  "short": "Empties every field you filled in.",
+  "long": "Clear answers resets all form fields to blank so you can start again. It does not remove text or marks you placed with the Edit tools.",
+  "where": [
+   "Reusing the same form for another person",
+   "Starting over after a mistake"
+  ]
+ },
+ "pdf.forms.fields": {
+  "title": "Form fields",
+  "short": "Every fillable box in this PDF, with how many you have filled.",
+  "long": "Each field is listed with the page it is on. Type here or straight into the box on the page; both stay in step. Clicking into a field takes you to its page and highlights it.",
+  "where": [
+   "Long application forms",
+   "Checking you have not missed a box before you send"
+  ]
+ },
+ "pdf.forms.flatten": {
+  "title": "Flatten form when saving",
+  "short": "Locks your answers into the page so they cannot be changed.",
+  "long": "Flattened answers become part of the page, like printed text, so nobody can edit them later. Leave it off if the person you send it to needs to keep filling in the form.",
+  "where": [
+   "Submitting a final, signed application",
+   "Sending a completed form to an office"
+  ]
+ },
+ "pdf.forms.nofields": {
+  "title": "Fill and sign",
+  "short": "This PDF has no fillable boxes, so you place answers yourself.",
+  "long": "Some forms are printed or scanned and have nothing to click into. Tap a tool, then tap the page where the answer goes: text, a tick, a cross, a dot, the date or your signature.",
+  "where": [
+   "Scanned school or medical forms",
+   "Forms someone printed and photographed"
+  ]
+ },
+ "pdf.gfx.images": {
+  "title": "Your images",
+  "short": "Place a logo, photo or scanned stamp on the page.",
+  "long": "Choose an image, then click the page to place it. You can also paste an image from the clipboard. It stays on this device and is embedded in the saved PDF.",
+  "where": [
+   "Adding your company logo",
+   "Placing a photo of a rubber stamp",
+   "Adding a QR code image"
+  ]
+ },
+ "pdf.gfx.offline": {
+  "title": "Use offline",
+  "short": "Keeps the graphics library on this device so it works without internet.",
+  "long": "Icons and stickers download the first time you use them. Keeping them on this device means the full library is there on a plane or when the connection drops. You can remove them in Storage.",
+  "where": [
+   "Working while travelling",
+   "Unreliable office Wi-Fi"
+  ]
+ },
+ "pdf.gfx.stamps": {
+  "title": "Stamps",
+  "short": "Ready-made stamps such as Approved, Draft, Confidential and Paid.",
+  "long": "Pick a stamp, then click the page to place it. Drag the corners to resize it and use the quick tools bar to change its colour.",
+  "where": [
+   "Marking invoices Paid",
+   "Labelling a draft before review"
+  ]
+ },
+ "pdf.office.bundle": {
+  "title": "Build a pack",
+  "short": "Several files into one, with a cover, contents and page numbers.",
+  "long": "Add files and section dividers, then build one PDF with an optional cover page, a contents page with links, bookmarks and page numbers.",
+  "where": [
+   "A client onboarding pack",
+   "Tender or grant submissions",
+   "Board papers"
+  ]
+ },
+ "pdf.office.compare": {
+  "title": "Compare two versions",
+  "short": "Every changed word, amount and date, with a picture view per page.",
+  "long": "Open two versions of a document to see what changed: text differences are listed, and a page-by-page picture view shows layout changes. Both files are read on this device.",
+  "where": [
+   "Reviewing a revised contract",
+   "Checking a quote against the final invoice"
+  ]
+ },
+ "pdf.office.details": {
+  "title": "Fill from my details",
+  "short": "Save your name, address and IDs once, then fill forms in seconds.",
+  "long": "Store one or more sets of details in this browser, on this device only. When a form opens, matching fields are filled for you; on forms without fields, you can stamp a detail where you tap. You can erase everything you saved at any time.",
+  "where": [
+   "Job and rental applications",
+   "School and medical forms",
+   "Supplier registration forms"
+  ]
+ },
+ "pdf.office.fingerprint": {
+  "title": "Fingerprint receipt",
+  "short": "A receipt with a code that proves a copy has not changed.",
+  "long": "The fingerprint is a code calculated from the exact contents of the file. Anyone can check a copy against the receipt later; if even one character changed, the code will not match.",
+  "where": [
+   "Proving which version you sent",
+   "Records for audits and disputes"
+  ]
+ },
+ "pdf.office.stamps": {
+  "title": "Stamps and comment summary",
+  "short": "Approved, Paid, Received and more, plus a list of every comment.",
+  "long": "Design a stamp with your name, the date and a colour, then place it. The comment summary collects every note in the document into one list you can save.",
+  "where": [
+   "Approving invoices",
+   "Collecting review comments for a team"
+  ]
+ },
+ "pdf.office.workflows": {
+  "title": "Saved workflows",
+  "short": "Number, watermark, compress and protect in one go.",
+  "long": "Save a sequence of steps once and run it on one file or many. Workflows never store passwords; you are asked for one each time it is needed.",
+  "where": [
+   "A weekly report that always gets the same treatment",
+   "Preparing many files for a client"
+  ]
+ },
+ "pdf.pages.arrange": {
+  "title": "Arrange",
+  "short": "Reverse the page order or fix a double-sided scan.",
+  "long": "Arrange changes the order of every page at once. Reverse order flips the document end to start. Interleave pages repairs a double-sided scan where all the fronts came first and then all the backs.",
+  "where": [
+   "A stack that was scanned last page first",
+   "Double-sided paperwork scanned on a single-sided scanner"
+  ]
+ },
+ "pdf.pages.blank": {
+  "title": "Blank page",
+  "short": "Adds an empty page in the size you chose.",
+  "long": "Blank page inserts an empty page after the current one. Same as current matches the page you are on; you can also pick A4, Letter, Legal, A5 or A3, and turn on Landscape. You can write, sign or place images on it like any other page.",
+  "where": [
+   "Space for extra answers on a form",
+   "A divider page between sections",
+   "A page to sign on when the document has none"
+  ]
+ },
+ "pdf.pages.blankcolour": {
+  "title": "Blank page colour",
+  "short": "Changes the background colour of pages you added as blank.",
+  "long": "Only pages you added as blank can be recoloured; pages from a file keep their own look. Pick a colour for the current blank page, or turn on Apply to every blank page. The colour is saved in the PDF.",
+  "where": [
+   "A soft cream divider page",
+   "A dark title page for a presentation handout"
+  ]
+ },
+ "pdf.pages.bookmarks": {
+  "title": "Bookmarks",
+  "short": "Jump straight to a chapter using the document's own outline.",
+  "long": "Many long PDFs carry a list of chapters and sections. They appear here so you can jump to any of them. For now they help you move around in the studio; the saved copy does not keep them yet.",
+  "where": [
+   "Finding a clause in a long agreement",
+   "Moving between chapters of a manual"
+  ]
+ },
+ "pdf.pages.copy": {
+  "title": "Duplicate",
+  "short": "Adds a copy of each selected page right after it.",
+  "long": "Duplicate places an exact copy of each selected page next to the original, including anything you have added to it. Use it when you need the same page twice, or want a clean copy to mark up.",
+  "where": [
+   "A form you need to fill in twice",
+   "Keeping an unmarked copy of a page before annotating it"
+  ]
+ },
+ "pdf.pages.down": {
+  "title": "Move down",
+  "short": "Moves the selected pages one place later.",
+  "long": "Move down shifts the selected pages one position towards the end. To move a page a long way, drag it in the page list or use Organize, which shows every page at once.",
+  "where": [
+   "Moving an appendix after the main text",
+   "Placing a signature page at the end"
+  ]
+ },
+ "pdf.pages.extractone": {
+  "title": "Extract as one PDF",
+  "short": "Puts every page you typed into a single new PDF.",
+  "long": "Extract as one PDF gathers the pages in your ranges, in the order you typed them, into one new file. The original document stays complete.",
+  "where": [
+   "Sending pages 2 and 7 together",
+   "Making a short version of a long report"
+  ]
+ },
+ "pdf.pages.fromfile": {
+  "title": "From file",
+  "short": "Adds the pages of another file after this page.",
+  "long": "From file lets you pick one or more files and adds their pages after the current page. PDFs keep their text; Word, PowerPoint, Excel, pictures and other formats are turned into pages first. Nothing is uploaded.",
+  "where": [
+   "Merging a signed page back into the full contract",
+   "Adding photos of documents to a PDF",
+   "Joining two parts of a report"
+  ]
+ },
+ "pdf.pages.grid": {
+  "title": "Organize",
+  "short": "Shows every page in a large grid you can drag to reorder.",
+  "long": "Organize opens a full view of all pages as large thumbnails. Drag pages into a new order, pick several to move them together, and close the view when the order looks right.",
+  "where": [
+   "Reordering a long scanned document",
+   "Combining pages from several files into one sequence"
+  ]
+ },
+ "pdf.pages.insert": {
+  "title": "Insert pages",
+  "short": "Adds a blank page or the pages of another file after this page.",
+  "long": "Insert adds pages right after the page you are on. Choose a blank page in a standard size, or bring in the pages of another file: another PDF, a Word document, a picture and more. Everything is converted on this device.",
+  "where": [
+   "A blank page for handwritten notes",
+   "Adding a scanned receipt to an expense report",
+   "Putting a new cover page in front of a report"
+  ]
+ },
+ "pdf.pages.interleave": {
+  "title": "Interleave pages",
+  "short": "Merges fronts and backs back into reading order.",
+  "long": "If you scanned all the front sides and then all the back sides, Interleave pages shuffles them so every sheet reads front, back, front, back. Pick the order your scanner used first; the most common one is fronts, then backs in reverse.",
+  "where": [
+   "Double-sided letters scanned on a single-sided scanner",
+   "Two-sided forms fed through an office copier"
+  ]
+ },
+ "pdf.pages.ranges": {
+  "title": "Page ranges",
+  "short": "Which pages to use, written like 1-3, 5, 8-.",
+  "long": "Separate ranges with commas. A dash joins a range, so 2-4 means pages 2, 3 and 4. A range that ends with a dash runs to the last page, so 8- means page 8 to the end.",
+  "where": [
+   "1-1, 2-2 to get single pages",
+   "1-10, 11- to cut a file in two"
+  ]
+ },
+ "pdf.pages.reverse": {
+  "title": "Reverse order",
+  "short": "Puts the last page first and the first page last.",
+  "long": "Reverse order flips the whole document. It is the quick fix when a stack of paper went through the scanner upside down or face up. Undo restores the original order.",
+  "where": [
+   "A scanner that feeds from the bottom of the stack",
+   "Printing a booklet in the opposite order"
+  ]
+ },
+ "pdf.pages.rotL": {
+  "title": "Rotate left",
+  "short": "Turns the selected pages a quarter turn counterclockwise.",
+  "long": "Rotate left turns each selected page 90 degrees counterclockwise. The page itself turns, so it opens the right way up in any PDF reader. Nothing is lost; rotate again to go back.",
+  "where": [
+   "A phone scan that came out on its side",
+   "A landscape table inside a portrait report"
+  ]
+ },
+ "pdf.pages.rotR": {
+  "title": "Rotate right",
+  "short": "Turns the selected pages a quarter turn clockwise.",
+  "long": "Rotate right turns each selected page 90 degrees clockwise. The rotation is saved in the PDF, so every reader shows the page the new way. Rotate again to keep turning.",
+  "where": [
+   "Receipts photographed in landscape",
+   "Spreadsheets printed sideways and scanned"
+  ]
+ },
+ "pdf.pages.scanorder": {
+  "title": "Scanned double-sided order",
+  "short": "Tells Interleave how your fronts and backs were scanned.",
+  "long": "When you turn the stack over to scan the backs, the last back usually comes first. Fronts then backs (backs reversed) handles that common case. Choose another option if your pages came out differently.",
+  "where": [
+   "Matching how your scanner feeds paper",
+   "Fixing a scan where every second page looks wrong"
+  ]
+ },
+ "pdf.pages.scissors": {
+  "title": "Extract",
+  "short": "Saves the selected pages as a new PDF and leaves this one as it is.",
+  "long": "Extract makes a separate PDF that holds only the selected pages, in their current order and with your changes. The document you are working on stays complete. The new file is made on this device.",
+  "where": [
+   "Sending only the pages someone asked for",
+   "Saving one chapter of a manual",
+   "Taking one invoice out of a monthly statement"
+  ]
+ },
+ "pdf.pages.selectall": {
+  "title": "Select all",
+  "short": "Picks every page, so the next action applies to the whole document.",
+  "long": "Select all marks every page in the document. Tap it again to go back to one page. With every page picked, Rotate turns them all and Extract makes a copy of the whole file.",
+  "where": [
+   "Rotating a whole scanned document at once",
+   "Duplicating every page before you annotate a copy"
+  ]
+ },
+ "pdf.pages.selected": {
+  "title": "Selected pages",
+  "short": "Rotate, copy, delete, move or pull out the pages you picked.",
+  "long": "Every tile here works on the pages selected in the page list. Click a thumbnail to pick one page, hold Shift or Ctrl (Cmd on a Mac) to pick several, or use Select all. Each change can be undone.",
+  "where": [
+   "Turning a sideways scan the right way up",
+   "Removing the blank back of a single-sided scan",
+   "Pulling the signature page out of a long contract"
+  ]
+ },
+ "pdf.pages.split": {
+  "title": "Split or extract",
+  "short": "Turns page ranges into separate PDFs, or one PDF of chosen pages.",
+  "long": "Type the pages you want, like 1-3, 5, 8-. Split into files makes one PDF for each range; Extract as one PDF puts them all into a single new file. The note under the box tells you how many files and pages you will get before you start.",
+  "where": [
+   "Separating a combined scan into individual documents",
+   "Sending chapters as separate files",
+   "Pulling selected pages out for a colleague"
+  ]
+ },
+ "pdf.pages.splitevery": {
+  "title": "Split every page",
+  "short": "Makes a separate PDF for every single page.",
+  "long": "Split every page saves each page as its own PDF and bundles them in a zip. Large documents can take a moment; a progress bar shows how far it has got.",
+  "where": [
+   "Certificates or payslips printed one per page",
+   "Uploading pages to a system that takes one page at a time"
+  ]
+ },
+ "pdf.pages.splitfiles": {
+  "title": "Split into files",
+  "short": "Makes one PDF for each range you typed.",
+  "long": "Split into files creates a separate PDF for every range. With more than one file, they arrive together in a single zip. Your working document is not changed.",
+  "where": [
+   "One file per invoice from a batch scan",
+   "Splitting a long contract into its schedules"
+  ]
+ },
+ "pdf.pages.trash": {
+  "title": "Delete",
+  "short": "Removes the selected pages from the document.",
+  "long": "Delete takes the selected pages out of the document. The original file on your device is not touched; the change applies to what you save from here. Undo brings the pages back.",
+  "where": [
+   "Blank pages from a duplex scan",
+   "Cover sheets and fax headers you do not need",
+   "Pages with personal details before you share a file"
+  ]
+ },
+ "pdf.pages.up": {
+  "title": "Move up",
+  "short": "Moves the selected pages one place earlier.",
+  "long": "Move up shifts the selected pages one position towards the start of the document. For bigger moves, drag thumbnails in the page list or open Organize.",
+  "where": [
+   "Putting a cover letter before the attachments",
+   "Fixing one page that was scanned out of order"
+  ]
+ },
+ "pdf.protect.redact": {
+  "title": "Hide information for good",
+  "short": "Black out text and pictures, remove them from the file, then verify.",
+  "long": "Draw boxes over what must go, or find it by search. On saving, the content under each box is removed from the file for good, and the studio checks that none of it can still be found.",
+  "where": [
+   "Court and HR documents",
+   "Freedom-of-information releases",
+   "Sharing statements with personal data removed"
+  ]
+ },
+ "pdf.protect.reveal": {
+  "title": "What does this PDF reveal?",
+  "short": "Shows the hidden details a file carries.",
+  "long": "Lists everything a reader could find inside: author, software, dates, comments, attachments, hidden text, hidden layers and earlier versions. Each item explains what it is and whether it can be removed.",
+  "where": [
+   "Before sharing a file you received from someone else",
+   "Checking a document before it goes public"
+  ]
+ },
+ "pdf.protect.safety": {
+  "title": "Is it safe to open?",
+  "short": "Checks for scripts, automatic actions and attached programs.",
+  "long": "The file is inspected without running anything inside it. You get a plain-language report of anything risky, such as scripts or actions that start when the file opens.",
+  "where": [
+   "An unexpected attachment",
+   "Files downloaded from unfamiliar sites"
+  ]
+ },
+ "pdf.protect.send": {
+  "title": "Make it safe to send",
+  "short": "A clean copy without scripts, hidden details or old versions.",
+  "long": "In one step this removes scripts, hidden details such as author names, attachments and earlier versions saved inside the file, then checks the result. Your working document is not changed.",
+  "where": [
+   "Sending documents to clients",
+   "Publishing a PDF on a website"
+  ]
+ },
+ "pdf.scan.camera": {
+  "title": "Scan with camera",
+  "short": "Paper to a clean, straight PDF with your camera.",
+  "long": "Point your camera at a page: the edges are found, the page is straightened and cleaned up, and the pages become a PDF. You can also use photos you already took.",
+  "where": [
+   "Receipts for expenses",
+   "Signed paper forms",
+   "Notes from a whiteboard"
+  ]
+ },
+ "pdf.scan.read": {
+  "title": "Read the text in scans",
+  "short": "Makes scanned pages searchable and lets you copy their text.",
+  "long": "Scans are pictures of text. Reading them adds an invisible text layer, so you can search, select and copy the words. Pick the language first (up to 3, or let it detect), then Quick, Balanced or Most accurate: Most accurate takes longer and downloads more. It all happens on this device; the first time, the text reader downloads once after one question.",
+  "where": [
+   "Searching old scanned letters",
+   "Copying figures from a scanned invoice",
+   "Making archives searchable"
+  ]
+ },
+ "pdf.sign.everypage": {
+  "title": "Every page",
+  "short": "Adds your initials, the date or your signature to every page at once.",
+  "long": "Choose what to add and where it goes, then Add to every page. Initials and signature use the ones you placed last, or your typed name in your chosen handwriting font. Undo removes them all in one step.",
+  "where": [
+   "Initialling every page of a lease",
+   "Dating every page of a statement",
+   "Signing each page of a long agreement"
+  ]
+ },
+ "pdf.sign.keep": {
+  "title": "Save to my signatures",
+  "short": "Keeps this signature on this device for next time.",
+  "long": "With this on, the signature is stored in this browser on this device, ready in the Saved tab. It is never uploaded. You can delete saved signatures at any time.",
+  "where": [
+   "Signing many documents a week",
+   "Keeping both a signature and initials ready"
+  ],
+  "tip": "Turn it off on a shared or public computer."
+ },
+ "pdf.sign.onlyselected": {
+  "title": "Only selected pages",
+  "short": "Adds the mark only to the pages you selected.",
+  "long": "Select pages in the Pages panel first, then turn this on. Pages you did not select are left untouched.",
+  "where": [
+   "Initialling only the pages with changes",
+   "Signing the schedules but not the cover"
+  ]
+ },
+ "pdf.sign.paper": {
+  "title": "Paper removal",
+  "short": "How much of the paper background is cleared away.",
+  "long": "Slide right if bits of paper or shadow still show; slide left if thin strokes start to break up. The note above tells you how much of the picture is ink.",
+  "where": [
+   "A photo taken in uneven light",
+   "Faint pencil or thin pen signatures"
+  ]
+ },
+ "pdf.sign.pen": {
+  "title": "Pen style",
+  "short": "Choose how your drawn signature looks: fine, bold, fountain and more.",
+  "long": "Each pen style sets a line weight and how much it varies with speed, like a real pen. Fountain gives a calligraphic stroke; Marker is bold and even. Changing the style redraws what you already drew.",
+  "where": [
+   "A fine pen for formal documents",
+   "A bold marker that stays clear when printed small"
+  ]
+ },
+ "pdf.sign.quick": {
+  "title": "Quick fields",
+  "short": "Your name, the date, a tick or a cross, placed with one tap.",
+  "long": "Tap a field, then tap the page where it goes. Name uses the name you typed in the Type tab. These fields sit alongside your signature on most forms.",
+  "where": [
+   "Printing your name under a signature",
+   "Dating a contract as you sign it"
+  ]
+ },
+ "pdf.sign.recolor": {
+  "title": "Recolour with the selected ink",
+  "short": "Gives an uploaded signature the ink colour you picked.",
+  "long": "With this on, the cleaned signature takes the ink colour chosen at the top, which helps when the photo looks grey. Turn it off to keep the colour of the pen you actually used.",
+  "where": [
+   "Making a grey photo look like crisp blue ink",
+   "Keeping a real fountain-pen colour"
+  ]
+ },
+ "pdf.sign.savedtint": {
+  "title": "Colour of saved signatures",
+  "short": "Place saved signatures in their own colours or in the selected ink.",
+  "long": "Original colours places each saved signature exactly as you made it. Selected ink recolours it to the ink chosen at the top, without changing what is saved.",
+  "where": [
+   "Blue ink for originals, black for copies",
+   "Matching a signature to a form's colour scheme"
+  ]
+ },
+ "pdf.sign.smoothing": {
+  "title": "Smoothing",
+  "short": "Evens out wobbles in your drawn strokes.",
+  "long": "Higher smoothing rounds off small shakes, which helps when you sign with a mouse or trackpad. Lower values keep more of your natural hand. It applies to strokes you already drew.",
+  "where": [
+   "Signing with a mouse",
+   "Keeping the character of a stylus signature"
+  ]
+ },
+ "pdf.sign.thickness": {
+  "title": "Thickness",
+  "short": "How thick your signature line is.",
+  "long": "Thickness changes the line weight of the whole signature, including strokes you already drew. Double-click the slider to go back to the pen's default.",
+  "where": [
+   "Making a signature readable at a small size",
+   "Matching the weight of a printed name"
+  ]
+ },
+ "pdf.sign.tune": {
+  "title": "Fine-tune the pen",
+  "short": "Exact thickness and smoothing for your drawn signature.",
+  "long": "The pen styles set sensible values for you. Open this if you want a thicker or thinner line, or a smoother or more natural stroke.",
+  "where": [
+   "A signature that looks too thin when printed",
+   "Smoothing a shaky line drawn with a mouse"
+  ]
+ },
+ "pdf.sign.type": {
+  "title": "Type your name",
+  "short": "Turns your typed name into a signature in a handwriting font.",
+  "long": "Type your name and pick one of the handwriting fonts below; each shows a live preview in your chosen ink. With Initials selected at the top, your initials are made for you.",
+  "where": [
+   "Signing quickly without a stylus",
+   "A consistent signature across many documents"
+  ]
+ },
+ "pdf.sign.upload": {
+  "title": "Upload a signature",
+  "short": "Use a photo of your signature on paper; the paper is removed.",
+  "long": "Sign on white paper, take a photo and choose it here. The paper background is removed so only the ink remains, and you see before and after side by side. Everything happens on this device.",
+  "where": [
+   "Using your real handwritten signature",
+   "Reusing a signature you already have on paper"
+  ]
+ },
+ "pdf.tools.bates": {
+  "title": "Bates numbering",
+  "short": "A unique reference number on every page, like ABC000001.",
+  "long": "Bates numbers give each page its own sequential code, made of a prefix, a starting number and a fixed number of digits. Legal and compliance teams use them to refer to exact pages across many documents.",
+  "where": [
+   "Disclosure documents in a legal case",
+   "Audit evidence packs",
+   "Large batches of records"
+  ]
+ },
+ "pdf.tools.compare": {
+  "title": "Compare two PDFs",
+  "short": "Shows which words changed between this file and another version.",
+  "long": "Choose the other version and the studio reads the text of both, page by page, and lists words added and removed. Layout, images and annotations are not compared. Nothing leaves your device.",
+  "where": [
+   "Checking a contract the other side sent back",
+   "Finding what changed in a new policy version"
+  ]
+ },
+ "pdf.tools.compress": {
+  "title": "Compress",
+  "short": "Makes the saved PDF smaller.",
+  "long": "Balanced and Smallest turn heavy pages, usually scans and photos, into JPEG images; pages that are already small stay as sharp vector text. Original changes nothing. Estimate size tells you the result before you save.",
+  "where": [
+   "Getting under an email attachment limit",
+   "Uploading to a portal with a size cap",
+   "Archiving large scans"
+  ]
+ },
+ "pdf.tools.estimate": {
+  "title": "Estimate size",
+  "short": "Shows how small the file will be before you save.",
+  "long": "Estimate size builds a compressed copy on this device and tells you the before and after size, and how many pages became images. You can download that copy straight away.",
+  "where": [
+   "Checking a file will fit a 10 MB limit",
+   "Comparing Balanced with Smallest"
+  ]
+ },
+ "pdf.tools.flatten": {
+  "title": "Flatten annotations and forms",
+  "short": "Merges your marks and answers into the page itself.",
+  "long": "Pages that carry annotations or form answers are saved as images, so nothing can be moved, edited or removed afterwards. Text on those pages can no longer be selected.",
+  "where": [
+   "Sending a final marked-up copy",
+   "Making sure stamps and signatures cannot be lifted off"
+  ]
+ },
+ "pdf.tools.headerFooter": {
+  "title": "Header and footer",
+  "short": "Text at the top and bottom of every page, such as the title or date.",
+  "long": "Fill in the left, centre and right of the header and footer. Tokens are replaced on each page: {page}, {pages}, {date} and {title}. You can skip the first page so a cover stays clean.",
+  "where": [
+   "A company name on every page of a proposal",
+   "Version and date on a policy document"
+  ]
+ },
+ "pdf.tools.metadata": {
+  "title": "Document properties",
+  "short": "Title, author, subject and keywords stored inside the PDF.",
+  "long": "Readers show the title in their window and tab instead of the file name, and search tools use the keywords. Leave a field empty to keep it out of the file.",
+  "where": [
+   "Giving a report a proper title",
+   "Removing an old author name before sharing"
+  ]
+ },
+ "pdf.tools.more": {
+  "title": "More document tools",
+  "short": "Header and footer, Bates numbering and document properties.",
+  "long": "These tools are for formal paperwork. They work like the cards above: turn one on to preview it on every page, and it is added when you save.",
+  "where": [
+   "Legal and compliance documents",
+   "Polished reports and proposals"
+  ]
+ },
+ "pdf.tools.pageNumbers": {
+  "title": "Page numbers",
+  "short": "Adds numbers to every page, in the corner and style you choose.",
+  "long": "Turn it on to preview numbers on every page right away. Choose the position, the format (such as Page 1 of 12), the starting number, size and colour, and whether to skip the cover. They are added when you save.",
+  "where": [
+   "Reports and theses",
+   "Printed handouts that might get shuffled",
+   "Contracts that refer to page numbers"
+  ]
+ },
+ "pdf.tools.tokens": {
+  "title": "Tokens",
+  "short": "Words in braces that are replaced on each page.",
+  "long": "{page} becomes the page number and {pages} the total. {date} is today's date and {title} the document title from Document properties, or the file name.",
+  "where": [
+   "Page {page} of {pages}",
+   "{title} · {date}"
+  ]
+ },
+ "pdf.tools.watermark": {
+  "title": "Watermark",
+  "short": "Text or a logo across every page, faint enough to read through.",
+  "long": "Type a word such as Confidential or choose an image. Set the size, opacity and angle, tile it across the page, or place it behind the content. The preview shows it on every page before you save.",
+  "where": [
+   "Marking drafts as Draft",
+   "Adding your logo to shared material",
+   "Labelling copies Confidential"
+  ]
+ },
+ "pdf.tools.wmbehind": {
+  "title": "Place behind content",
+  "short": "Puts the watermark under the text instead of over it.",
+  "long": "Behind content keeps text and lines crisp because the watermark sits underneath. On scanned pages, which are a single picture, a watermark behind the content may be hidden.",
+  "where": [
+   "A subtle logo on text documents",
+   "Background branding on a price list"
+  ]
+ },
+ "pdf.tools.wmtile": {
+  "title": "Tile across the page",
+  "short": "Repeats the watermark in a grid over the whole page.",
+  "long": "Tiling repeats the watermark many times, which makes it hard to crop out of a screenshot or photo. Lower the opacity so the page stays readable.",
+  "where": [
+   "Sensitive documents shared outside the company",
+   "Proofs you send before payment"
+  ]
+ },
+ "projects.activity": {
+  "title": "Activity",
+  "short": "A plain log of what happened to your designs on this device.",
+  "long": "Created, opened, exported, restored: each step is listed with its time. It never leaves this device and helps you find when something changed.",
+  "where": [
+   "Checking when a design was last exported",
+   "Finding the version from yesterday afternoon"
+  ]
+ },
+ "projects.export": {
+  "title": "Export this design",
+  "short": "Save the whole editable design as one file.",
+  "long": "The file keeps every page, layer and photo so it can be opened and edited again later or on another device. It is different from Download, which makes a finished picture or PDF. If the design holds photos you did not use, earlier sizes or photos with a place and camera in them, a list called What goes in this file lets you leave them out of a file you send.",
+  "where": [
+   "A backup of an important design",
+   "Handing an editable file to a colleague",
+   "Moving work to another computer"
+  ]
+ },
+ "projects.import": {
+  "title": "Open a design pack",
+  "short": "Open a design file someone shared with you, or one you saved before.",
+  "long": "A design pack (.jepack) holds the whole design: pages, layers and photos. It is checked, then opened on this device and added to Your designs. It never runs code and never loads anything from the internet by itself. Older packs ending in .leproject open too. Nothing is uploaded.",
+  "where": [
+   "A design a colleague sent you",
+   "Moving your work from another computer",
+   "Restoring a design you backed up"
+  ]
+ },
+ "projects.storage": {
+  "title": "Storage",
+  "short": "How much space your designs, photos and versions use on this device.",
+  "long": "Everything lives in this browser's storage. Clean up unused photos frees space from pictures no design uses any more. Manage all storage shows every part of the app and lets you clear what you no longer need.",
+  "where": [
+   "The browser warns that space is low",
+   "Tidying up after a big project"
+  ]
+ },
+ "projects.version": {
+  "title": "Save a version",
+  "short": "Keep a snapshot of this design that you can return to.",
+  "long": "The studio already autosaves as you work. A saved version is a named point you choose, so you can try bold changes and come back if you prefer the earlier look.",
+  "where": [
+   "Before trying a very different colour scheme",
+   "Approved artwork you must not lose",
+   "Before a client's round of changes"
+  ]
+ },
+ "recipes.import": {
+  "title": "Import",
+  "short": "Open a .jerecipe recipe file or link someone shared.",
+  "long": "The recipe is checked before it is used. Anything that is not a plain edit is refused, so a shared recipe is always safe.",
+  "where": [
+   "A look a photographer shared",
+   "Moving your recipes to a new device"
+  ]
+ },
+ "recipes.library": {
+  "title": "Library",
+  "short": "Browse every ready-made recipe with before and after previews.",
+  "long": "The library page shows each recipe on sample photos and lets you open it straight in the studio.",
+  "where": [
+   "Finding a film look",
+   "Looking for a warm portrait style"
+  ]
+ },
+ "recipes.more": {
+  "title": "Create or import",
+  "short": "Make a recipe from scratch, import one, or browse the library.",
+  "long": "Most people apply ready recipes, so these tools wait in a fold. Open it to build your own house style or bring in a recipe someone shared.",
+  "where": [
+   "Building a brand's photo style",
+   "Using a look from a colleague"
+  ]
+ },
+ "recipes.new": {
+  "title": "New recipe",
+  "short": "Build a recipe step by step from an empty list.",
+  "long": "Add edits such as exposure, contrast or a filter and set their strength. Recipes can never run code: they only describe edits.",
+  "where": [
+   "A precise house style",
+   "A recipe to share with your team"
+  ]
+ },
+ "recipes.save": {
+  "title": "Save this look as a recipe",
+  "short": "Turn the adjustments and filter on this photo into a reusable recipe.",
+  "long": "A recipe is a plain list of edits, saved on this device. Apply it to any other photo with one tap, or to hundreds at once with Batch.",
+  "where": [
+   "Keeping a consistent look across a shop's product photos",
+   "Your signature style for a photo series",
+   "Matching photos from different cameras"
+  ]
+ },
+ "recipes.strength": {
+  "title": "Strength",
+  "short": "How strongly the applied recipe changes the photo.",
+  "long": "100% is the recipe as designed. Lower it for a subtler version, or raise it for a bolder one. Your original photo is never changed.",
+  "where": [
+   "A film look that feels too heavy",
+   "Matching a look to a brighter photo"
+  ]
+ },
+ "redact.bake": {
+  "title": "Apply permanently",
+  "short": "Burn the redactions into the photo so they cannot be undone by anyone.",
+  "long": "Until you apply them, redactions are layers that could be moved in the design file. Applying replaces the photo's pixels, so the hidden parts are gone for good in anything you share.",
+  "where": [
+   "Before posting a screenshot publicly",
+   "Before sending a document photo to a stranger"
+  ],
+  "tip": "Downloads never include camera details or location, whether or not you apply redactions."
+ },
+ "redact.blur": {
+  "title": "Blur",
+  "short": "Soften part of a photo so it cannot be recognised.",
+  "long": "Blur looks natural for faces and backgrounds. For text and numbers a solid Box is safer. The strength is raised automatically to a safe minimum for the size of the area.",
+  "where": [
+   "Faces in a crowd",
+   "A screen in the background",
+   "A messy room behind you"
+  ],
+  "demo": "blur:radius=12,type=gaussian"
+ },
+ "redact.entry": {
+  "title": "Redact",
+  "short": "Hide faces, plates, names and numbers before you post.",
+  "long": "Pick Box, Pixelate or Blur, then drag over what to hide. Everything happens on this device, and downloads never carry the photo's location.",
+  "where": [
+   "A screenshot with personal details",
+   "A street photo with bystanders",
+   "A listing photo showing a house number"
+  ]
+ },
+ "redact.pixelate": {
+  "title": "Pixelate",
+  "short": "Turn part of a photo into large blocks.",
+  "long": "Good for faces and plates where a box would look harsh. Small text can sometimes be guessed from pixelation, so use Box for text. The studio raises the block size to a safe minimum automatically.",
+  "where": [
+   "Faces of bystanders in a street photo",
+   "A car's licence plate"
+  ]
+ },
+ "redact.solid": {
+  "title": "Box",
+  "short": "Cover part of a photo with a solid box. The safest choice for text.",
+  "long": "A solid box hides what is underneath completely. Use it for names, numbers, addresses and licence plates. Apply permanently before sharing so the hidden part cannot be recovered.",
+  "where": [
+   "An ID number in a screenshot",
+   "A home address on a parcel",
+   "A child's name on a school photo"
+  ]
+ },
+ "redact.strength": {
+  "title": "Strength",
+  "short": "How strong the blur or how large the pixel blocks are.",
+  "long": "Auto chooses a safe strength for the size of the area. You can go stronger, but never below the safe minimum.",
+  "where": [
+   "A large face close to the camera",
+   "Small text that needs extra hiding"
+  ]
+ },
+ "resize.adapt": {
+  "title": "How content adapts",
+  "short": "Decide what happens to your photo and layers when the page changes shape.",
+  "long": "Fill covers the new page and trims the edges. Fit keeps the whole photo and leaves space around it. Stretch pulls the photo to the new shape, which can distort faces, so use it only for textures and backgrounds.",
+  "where": [
+   "Turning a square post into a tall story",
+   "A banner that must show the whole product",
+   "Reusing one design across several social sizes"
+  ]
+ },
+ "resize.chain": {
+  "title": "Resize from current result",
+  "short": "Start each new size from the last one instead of your original photo.",
+  "long": "Off is the safe choice: every size is drawn fresh from the original, so quality never drops. Turn it on only when you have edited the resized version by hand and want to keep those edits.",
+  "where": [
+   "You moved layers by hand after a resize and want to keep that layout",
+   "A series of sizes that should build on each other"
+  ],
+  "tip": "Leaving it off avoids the slow softening that comes from resizing a resized picture."
+ },
+ "resize.custom": {
+  "title": "Custom size",
+  "short": "Type any width and height in pixels.",
+  "long": "Use this when a website, printer or form asks for an exact size. The lock keeps the shape of the page while you change one side.",
+  "where": [
+   "A web banner of a specific size",
+   "A photo a passport form says must be 600 × 600",
+   "A print shop's exact template size"
+  ]
+ },
+ "resize.copy": {
+  "title": "Copy to more sizes",
+  "short": "Adds an editable copy of this page at each size you pick.",
+  "long": "Your page stays as it is. Each size becomes a new page after it, laid out the same way Resize does it, so you can fix the details on each one and then download them all. One Undo removes the new pages again.",
+  "where": [
+   "One post for Instagram, a Story and LinkedIn",
+   "A poster and a matching social banner",
+   "Ads in every size a network asks for"
+  ]
+ },
+ "resize.history": {
+  "title": "Size history",
+  "short": "Every size you applied, with a way back to any of them.",
+  "long": "Each resize is recorded with where it started and how content adapted. Revert brings back the page exactly as it was before that step. Reset returns to the original size.",
+  "where": [
+   "You tried a story format and want the square back",
+   "Checking which size you exported last"
+  ]
+ },
+ "resize.scale": {
+  "title": "Scale content",
+  "short": "Text, shapes and stickers grow or shrink with the page.",
+  "long": "With this on, everything you added keeps its place and proportion on the new size. Turn it off when you want text to stay the same size and only the canvas to change.",
+  "where": [
+   "Making a smaller version of a poster",
+   "Keeping a logo the same size on every format"
+  ]
+ },
+ "resize.sizes": {
+  "title": "Sizes",
+  "short": "Ready-made sizes for social posts, print and screens. Hover to preview.",
+  "long": "Each card is the exact pixel size a platform or paper expects. Point at one to see your design on it, click to keep the preview, then apply it. Compare sizes shows several at once.",
+  "where": [
+   "An Instagram post, story and reel cover from one design",
+   "A flyer at A4 and US Letter",
+   "A YouTube thumbnail from a photo"
+  ]
+ },
+ "settings.mode": {
+  "title": "Mode",
+  "short": "Choose between best-quality previews and a lighter, battery-friendly studio.",
+  "long": "Auto picks what suits this device. Best quality shows the sharpest previews. Battery saver uses smaller previews and skips blur and shadows while you edit. Downloads are always full quality in every mode.",
+  "where": [
+   "Working on a laptop away from a charger",
+   "An older phone that feels slow",
+   "Checking fine detail before printing"
+  ]
+ },
+ "settings.offline": {
+  "title": "Offline",
+  "short": "Keep fonts and graphics on this device so the studio works with no connection.",
+  "long": "Fonts and graphics normally download the first time you use them. Saving them now means they are ready on a plane, a train or anywhere without signal.",
+  "where": [
+   "Before a flight",
+   "Working somewhere with poor signal",
+   "A classroom with unreliable Wi-Fi"
+  ]
+ },
+ "settings.storage": {
+  "title": "Storage",
+  "short": "See and free the space this studio uses on your device.",
+  "long": "Designs, photos and versions are counted separately. Clean up unused photos removes only pictures no design uses. Nothing here is sent anywhere.",
+  "where": [
+   "The browser says it is running out of space",
+   "Before handing the device to someone else"
+  ]
+ },
+ "uploads.add": {
+  "title": "Upload photos",
+  "short": "Adds photos from this device. They are never uploaded anywhere.",
+  "long": "Your photos stay in this browser's private storage on this device. Nothing is sent to a server, so it works offline and your pictures stay yours. You can also drag photos onto the canvas or paste them.",
+  "where": [
+   "Starting a design from your own photo",
+   "Adding a logo or product shot",
+   "Bringing in screenshots to annotate"
+  ]
+ },
+ "uploads.all": {
+  "title": "All uploads on this device",
+  "short": "Every photo you have added to any design, kept on this device.",
+  "long": "Photos from your other designs are kept here so you can reuse them without opening the file again. They live only in this browser; clearing site data removes them.",
+  "where": [
+   "A logo you use on every post",
+   "A product photo used across a campaign"
+  ]
+ },
+ "uploads.indesign": {
+  "title": "In this design",
+  "short": "Photos already used in the design you have open.",
+  "long": "Tap a photo to add another copy of it. This list only includes pictures that belong to this design.",
+  "where": [
+   "Reusing the same photo on another page",
+   "Finding a photo you deleted from the canvas"
+  ]
+ }
+}

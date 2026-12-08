@@ -1,0 +1,210 @@
+/* Studio dialogs ("labs"): one shell for every big maker dialog in the Design Studio (Word art, Mockup, Shape studio,
+   Pattern maker). The contract, the class names and how a dialog adopts them: docs/STUDIO-LAB.md.
+   Layout: library on the left, the live stage in the middle, the settings (inspector) on the right; on a phone the stage
+   sits on top and a two-tab sheet (Library | Settings) below it. Every colour comes from the studio tokens, so dark mode
+   follows by itself. */
+
+/* ---------- Dialog frame ---------- */
+.sx-modal-card.is-big.is-lab { width: min(1440px, 96vw); height: min(94dvh, calc(100dvh - 24px)); border-radius: 20px; }
+.sx-modal-card.is-lab .sx-modal-head { padding: 10px 12px 10px 20px; gap: 12px; min-height: 60px; }
+.sx-modal-card.is-lab .sx-modal-head h2 { font-size: 19px; white-space: nowrap; }
+.sx-modal-card.is-lab .sx-modal-body { padding: 0; overflow: hidden; display: flex; }
+.sx-lab-head-sub { flex: 1 1 auto; min-width: 0; font-size: 13px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx-lab-head-actions { display: flex; align-items: center; gap: 8px; flex: none; }
+
+/* ---------- Three panes ---------- */
+.sx-lab { --lab-lib: 288px; --lab-insp: 344px; flex: 1 1 auto; min-height: 0; width: 100%;
+  display: grid; grid-template-columns: var(--lab-lib) minmax(0, 1fr) var(--lab-insp); background: var(--surface); }
+.sx-lab.no-lib { grid-template-columns: minmax(0, 1fr) var(--lab-insp); }
+.sx-lab-lib, .sx-lab-insp { min-height: 0; overflow: auto; overscroll-behavior: contain; scrollbar-gutter: stable; background: var(--surface); }
+.sx-lab-lib { border-right: 1px solid var(--line); }
+.sx-lab-insp { border-left: 1px solid var(--line); }
+
+/* Sticky top of a pane: search and filter chips stay in reach while the list scrolls. */
+.sx-lab-pane-top { position: sticky; top: 0; z-index: 2; display: grid; gap: 10px; padding: 14px 14px 12px; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+.sx-lab-search { position: relative; }
+.sx-lab-search input { width: 100%; height: 40px; padding: 0 12px 0 38px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface-2); font: 500 14px var(--font); color: var(--ink); transition: border-color .15s var(--ease-out, ease), background .15s; }
+.sx-lab-search input:focus { outline: none; border-color: var(--accent); background: var(--surface); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.sx-lab-search svg { position: absolute; left: 12px; top: 50%; width: 16px; height: 16px; transform: translateY(-50%); color: var(--muted); pointer-events: none; }
+.sx-lab-chips { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; margin: 0 -14px; padding: 0 14px; }
+.sx-lab-chips::-webkit-scrollbar { display: none; }
+.sx-lab-chip { flex: none; height: 30px; padding: 0 12px; border-radius: 99px; border: 1px solid var(--border); background: var(--surface); font: 600 12.5px var(--font); color: var(--ink); cursor: pointer; transition: background .15s, border-color .15s, color .15s; }
+.sx-lab-chip:hover { border-color: var(--border-hover, var(--border)); background: var(--surface-2); }
+.sx-lab-chip[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface); }
+
+/* ---------- Library: groups of picture tiles ---------- */
+.sx-lab-group { padding: 14px 14px 4px; }
+.sx-lab-group > h3 { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; margin: 0 0 10px; font: 700 11.5px var(--font); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.sx-lab-group > h3 small { font: 500 12px var(--font); letter-spacing: 0; text-transform: none; color: var(--faint, var(--muted)); }
+.sx-lab-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.sx-lab-tiles.is-list { grid-template-columns: 1fr; gap: 4px; }
+.sx-lab-tile { position: relative; display: grid; gap: 6px; padding: 0; border: 0; background: none; text-align: left; cursor: pointer; color: var(--ink); font: 600 12.5px/1.3 var(--font); border-radius: 14px; }
+.sx-lab-tile-pic { position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .15s, transform .2s var(--ease-out, ease); }
+.sx-lab-tile-pic > img, .sx-lab-tile-pic > canvas, .sx-lab-tile-pic > svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.sx-lab-tile:hover .sx-lab-tile-pic { box-shadow: inset 0 0 0 1px var(--border-hover, var(--border)), 0 6px 16px -8px rgba(20, 24, 40, .35); transform: translateY(-1px); }
+.sx-lab-tile[aria-pressed="true"] .sx-lab-tile-pic, .sx-lab-tile[aria-current="true"] .sx-lab-tile-pic { box-shadow: 0 0 0 2px var(--accent), 0 0 0 5px color-mix(in srgb, var(--accent) 18%, transparent); }
+.sx-lab-tile-name { padding: 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx-lab-tile-sub { padding: 0 2px; margin-top: -4px; font: 500 11.5px/1.3 var(--font); color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx-lab-tile:focus-visible { outline: none; }
+.sx-lab-tile:focus-visible .sx-lab-tile-pic { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+/* A row tile (list mode): small picture, name and one line beside it. */
+.sx-lab-tiles.is-list .sx-lab-tile { grid-template-columns: 52px 1fr; align-items: center; gap: 10px; padding: 6px; }
+.sx-lab-tiles.is-list .sx-lab-tile:hover, .sx-lab-tiles.is-list .sx-lab-tile[aria-pressed="true"] { background: var(--surface-2); }
+.sx-lab-tiles.is-list .sx-lab-tile[aria-pressed="true"] { box-shadow: inset 0 0 0 1.5px var(--accent); }
+.sx-lab-tiles.is-list .sx-lab-tile-pic { aspect-ratio: 1; border-radius: 10px; }
+.sx-lab-tiles.is-list .sx-lab-tile[aria-pressed="true"] .sx-lab-tile-pic { box-shadow: inset 0 0 0 1px var(--line); }
+.sx-lab-tiles.is-list .sx-lab-tile-sub { margin-top: 2px; white-space: normal; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.sx-lab-empty { padding: 28px 18px; text-align: center; color: var(--muted); font: 500 13px/1.5 var(--font); }
+/* Loading placeholder for tiles whose picture is still drawing. */
+.sx-lab-tile-pic.is-loading::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, color-mix(in srgb, var(--surface) 60%, transparent) 50%, transparent 70%) 0 0 / 200% 100%; animation: sx-lab-shimmer 1.2s linear infinite; }
+@keyframes sx-lab-shimmer { to { background-position: -200% 0; } }
+
+/* ---------- Stage ---------- */
+.sx-lab-stage { position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; background: var(--stage, var(--surface-2)); }
+.sx-lab-stage-canvas { flex: 1 1 auto; min-height: 0; display: grid; place-items: center; padding: 28px 28px 84px; overflow: hidden; }
+.sx-lab-stage-canvas.is-checker { background: conic-gradient(var(--surface-3) 25%, var(--surface-2) 0 50%, var(--surface-3) 0 75%, var(--surface-2) 0) 0 0 / 20px 20px; }
+.sx-lab-art { max-width: 100%; max-height: 100%; border-radius: 6px; box-shadow: 0 1px 2px rgba(20, 24, 40, .08), 0 24px 60px -24px rgba(20, 24, 40, .45); transition: opacity .2s; }
+.sx-lab-art.is-busy { opacity: .55; }
+/* The floating bar over the bottom of the stage: Shuffle, Undo, Redo, compare, zoom. Always labelled. */
+.sx-lab-stagebar { position: absolute; left: 50%; bottom: 18px; transform: translateX(-50%); display: flex; align-items: center; gap: 4px; padding: 5px; border-radius: 16px; background: color-mix(in srgb, var(--surface) 94%, transparent); backdrop-filter: blur(12px); box-shadow: 0 0 0 1px var(--line), 0 12px 30px -12px rgba(20, 24, 40, .35); max-width: calc(100% - 24px); overflow-x: auto; scrollbar-width: none; }
+.sx-lab-stagebar .sx-lab-sep { width: 1px; height: 22px; background: var(--line); margin: 0 4px; flex: none; }
+.sx-lab-stage-note { position: absolute; left: 16px; top: 14px; font: 600 12px var(--font); color: var(--muted); }
+
+/* ---------- Buttons ---------- */
+.sx-lab-btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; height: 36px; padding: 0 14px; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: 600 13px var(--font); white-space: nowrap; cursor: pointer; flex: none; transition: background .15s, border-color .15s, color .15s, transform .1s; }
+.sx-lab-btn:hover { background: var(--surface-2); border-color: var(--border-hover, var(--border)); }
+.sx-lab-btn:active { transform: translateY(1px); }
+.sx-lab-btn:disabled { opacity: .45; cursor: default; transform: none; }
+.sx-lab-btn svg { width: 16px; height: 16px; flex: none; }
+.sx-lab-btn.is-ghost { border-color: transparent; background: transparent; }
+.sx-lab-btn.is-ghost:hover { background: var(--surface-2); }
+.sx-lab-btn.is-primary { background: var(--primary, var(--accent)); border-color: transparent; color: #fff; box-shadow: 0 1px 0 rgba(255, 255, 255, .2) inset, 0 6px 16px -8px color-mix(in srgb, var(--primary, var(--accent)) 80%, transparent); }
+.sx-lab-btn.is-primary:hover { background: color-mix(in srgb, var(--primary, var(--accent)) 88%, #000); }
+.sx-lab-btn.is-lg { height: 42px; padding: 0 18px; font-size: 14px; border-radius: 12px; }
+.sx-lab-btn.is-sm { height: 30px; padding: 0 10px; font-size: 12.5px; border-radius: 9px; }
+.sx-lab-btn:focus-visible, .sx-lab-chip:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* ---------- Inspector: sections and fields ---------- */
+.sx-lab-sec { border-bottom: 1px solid var(--line); }
+.sx-lab-sec > summary, .sx-lab-sec-h { display: flex; align-items: center; gap: 8px; padding: 14px 16px; list-style: none; cursor: pointer; font: 700 13.5px var(--font); color: var(--ink); user-select: none; }
+.sx-lab-sec > summary::-webkit-details-marker { display: none; }
+.sx-lab-sec > summary::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 1.75px solid var(--muted); border-bottom: 1.75px solid var(--muted); transform: rotate(45deg) translate(-2px, -2px); transition: transform .2s var(--ease-out, ease); }
+.sx-lab-sec:not([open]) > summary::after { transform: rotate(-45deg); }
+.sx-lab-sec > summary .sx-lab-reset, .sx-lab-sec-h .sx-lab-reset { margin-left: auto; font: 600 12px var(--font); color: var(--accent); background: none; border: 0; padding: 4px 6px; border-radius: 6px; cursor: pointer; }
+.sx-lab-sec > summary .sx-lab-reset + ::after { margin-left: 4px; }
+.sx-lab-sec-b { display: grid; gap: 14px; padding: 0 16px 18px; }
+.sx-lab-sec.is-key { background: color-mix(in srgb, var(--accent) 4%, var(--surface)); }
+.sx-lab-field { display: grid; gap: 7px; }
+.sx-lab-field > label, .sx-lab-label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font: 600 12.5px var(--font); color: var(--ink); }
+.sx-lab-field > label output, .sx-lab-label output { font: 600 12px var(--font); color: var(--muted); font-variant-numeric: tabular-nums; min-width: 3ch; text-align: right; }
+.sx-lab-hint { margin: -2px 0 0; font: 500 12px/1.45 var(--font); color: var(--muted); }
+.sx-lab-input, .sx-lab-textarea, .sx-lab-select { width: 100%; border-radius: 11px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); font: 500 14px var(--font); padding: 9px 12px; transition: border-color .15s, box-shadow .15s; }
+.sx-lab-textarea { min-height: 76px; resize: vertical; line-height: 1.4; }
+.sx-lab-textarea.is-hero { font-size: 17px; font-weight: 600; min-height: 88px; }
+.sx-lab-input:focus, .sx-lab-textarea:focus, .sx-lab-select:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
+.sx-lab-row { display: flex; gap: 8px; align-items: center; }
+.sx-lab-row > * { flex: 1 1 0; min-width: 0; }
+/* Segmented choice (2 to 5 options). */
+.sx-lab-seg { display: flex; padding: 3px; gap: 2px; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.sx-lab-seg > button { flex: 1 1 0; min-width: 0; height: 32px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: var(--muted); font: 600 12.5px var(--font); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; transition: background .15s, color .15s, box-shadow .15s; }
+.sx-lab-seg > button:hover { color: var(--ink); }
+.sx-lab-seg > button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(20, 24, 40, .12), 0 0 0 1px var(--line); }
+/* Colour swatches: a row of chosen colours, each opens the colour picker. */
+.sx-lab-swatches { display: flex; flex-wrap: wrap; gap: 8px; }
+.sx-lab-swatch { width: 34px; height: 34px; border-radius: 50%; border: 0; padding: 0; cursor: pointer; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), 0 0 0 0 var(--accent); transition: box-shadow .15s, transform .15s; }
+.sx-lab-swatch:hover { transform: scale(1.06); }
+.sx-lab-swatch[aria-pressed="true"] { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12), 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+/* Palette rows: several colours in one pill, picked as a set. */
+.sx-lab-palettes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+.sx-lab-palette { display: flex; height: 30px; border-radius: 9px; overflow: hidden; border: 0; padding: 0; cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); }
+.sx-lab-palette > i { flex: 1; }
+.sx-lab-palette[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
+
+/* ---------- Font picker: the current font shown in its own face; opens a searchable list ---------- */
+.sx-lab-font { display: flex; align-items: center; gap: 10px; width: 100%; height: 48px; padding: 0 12px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); color: var(--ink); cursor: pointer; text-align: left; transition: border-color .15s, background .15s; }
+.sx-lab-font:hover { background: var(--surface-2); }
+.sx-lab-font-name { flex: 1 1 auto; min-width: 0; font-size: 19px; line-height: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx-lab-font small { flex: none; font: 600 11.5px var(--font); color: var(--muted); }
+.sx-lab-fontlist { display: grid; gap: 10px; }
+.sx-lab-fontlist-items { max-height: 340px; overflow: auto; overscroll-behavior: contain; border-radius: 12px; box-shadow: inset 0 0 0 1px var(--line); }
+.sx-lab-fontitem { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 46px; padding: 6px 12px; border: 0; border-bottom: 1px solid var(--line); background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; }
+.sx-lab-fontitem:last-child { border-bottom: 0; }
+.sx-lab-fontitem:hover { background: var(--surface-2); }
+.sx-lab-fontitem[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 9%, var(--surface)); }
+.sx-lab-fontitem-sample { flex: 1 1 auto; min-width: 0; font-size: 20px; line-height: 1.15; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx-lab-fontitem small { flex: none; font: 500 11.5px var(--font); color: var(--muted); }
+
+/* ---------- Shape picker grid (silhouettes) ---------- */
+.sx-lab-shapes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
+.sx-lab-shape { display: grid; place-items: center; aspect-ratio: 1; border-radius: 11px; border: 0; background: var(--surface-2); color: var(--ink); cursor: pointer; box-shadow: inset 0 0 0 1px var(--line); transition: background .15s, box-shadow .15s; }
+.sx-lab-shape svg { width: 68%; height: 68%; }
+.sx-lab-shape:hover { background: var(--surface-3); }
+.sx-lab-shape[aria-pressed="true"] { background: color-mix(in srgb, var(--accent) 12%, var(--surface)); color: var(--accent); box-shadow: inset 0 0 0 2px var(--accent); }
+
+/* ---------- Footer (sx-modal-foot) ---------- */
+.sx-modal-card.is-lab .sx-modal-foot { justify-content: space-between; padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px)); }
+.sx-lab-foot-left, .sx-lab-foot-right { display: flex; align-items: center; gap: 8px; }
+.sx-lab-status { font: 500 12.5px var(--font); color: var(--muted); }
+
+/* ---------- Phone tabs (hidden on wide screens) ---------- */
+.sx-lab-tabs { display: none; }
+
+/* ---------- Narrower screens: inspector stays, library becomes a slide-over ---------- */
+@media (max-width: 1100px) {
+  .sx-lab { --lab-lib: 248px; --lab-insp: 312px; }
+}
+@media (max-width: 900px) and (min-width: 761px) {
+  .sx-lab { grid-template-columns: minmax(0, 1fr) var(--lab-insp); }
+  .sx-lab .sx-lab-lib { position: absolute; z-index: 5; top: 0; bottom: 0; left: 0; width: 280px; transform: translateX(-102%); transition: transform .25s var(--ease-out, ease); box-shadow: 12px 0 40px -20px rgba(20, 24, 40, .45); }
+  .sx-lab.lib-open .sx-lab-lib { transform: none; }
+  .sx-lab { position: relative; }
+}
+
+/* ---------- Phone: stage on top, a Library | Settings sheet below ---------- */
+@media (max-width: 760px) {
+  .sx-modal-card.is-big.is-lab { width: 100vw; height: 100dvh; border-radius: 0; }
+  .sx-modal-card.is-lab .sx-modal-head { min-height: 52px; padding: 6px 8px 6px 16px; }
+  .sx-lab-head-sub { display: none; }
+  .sx-lab-head-actions .sx-lab-btn:not(.is-primary) { display: none; }
+  .sx-lab { display: flex; flex-direction: column; }
+  .sx-lab-stage { flex: 0 0 auto; height: 42dvh; order: 0; }
+  .sx-lab-tabs { order: 1; }
+  .sx-lab-lib, .sx-lab-insp { order: 2; }   /* the library comes first in the markup: keep it under the stage and tabs */
+  .sx-lab-stage-canvas { padding: 14px 14px 64px; }
+  .sx-lab-stagebar { bottom: 10px; }
+  .sx-lab-tabs { display: flex; flex: none; padding: 6px 10px; gap: 6px; border-bottom: 1px solid var(--line); background: var(--surface); }
+  .sx-lab-tabs > button { flex: 1; height: 38px; border-radius: 10px; border: 0; background: transparent; font: 650 13.5px var(--font); color: var(--muted); cursor: pointer; }
+  .sx-lab-tabs > button[aria-selected="true"] { background: var(--surface-2); color: var(--ink); }
+  .sx-lab-lib, .sx-lab-insp { flex: 1 1 auto; border: 0; }
+  .sx-lab[data-tab="settings"] .sx-lab-lib, .sx-lab[data-tab="library"] .sx-lab-insp { display: none; }
+  .sx-lab:not([data-tab]) .sx-lab-insp { display: none; }
+  .sx-lab-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sx-lab-shapes { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .sx-lab-btn, .sx-lab-chip, .sx-lab-seg > button { min-height: 40px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-lab *, .sx-lab *::before, .sx-lab *::after { transition: none !important; animation: none !important; }
+}
+
+/* The studio's `.sx-modal button { font: inherit }` (studio.css) outranks a single class, so the shell's own button fonts
+   are restated here at dialog scope. */
+.sx-modal .sx-lab-btn { font: 600 13px var(--font); }
+.sx-modal .sx-lab-btn.is-lg { font-size: 14px; }
+.sx-modal .sx-lab-btn.is-sm { font-size: 12.5px; }
+.sx-modal .sx-lab-chip { font: 600 12.5px var(--font); }
+.sx-modal .sx-lab-tile { font: 600 12.5px/1.3 var(--font); }
+.sx-modal .sx-lab-seg > button { font: 600 12.5px var(--font); }
+.sx-modal .sx-lab-sec .sx-lab-reset { font: 600 12px var(--font); }
+.sx-modal .sx-lab-tabs > button { font: 650 13.5px var(--font); }
+.sx-modal .sx-lab-fontitem, .sx-modal .sx-lab-font, .sx-modal .sx-lab-shape { font-family: var(--font); }
+/* A section with a Reset: Reset sits beside the chevron, not halfway across the header. */
+.sx-lab-sec > summary:has(> .sx-lab-reset)::after { margin-left: 6px; }
+/* Phone: the library comes first in the markup, so the stage and the tabs are moved above it (the stage stays on top). */
+@media (max-width: 760px) {
+  .sx-lab > .sx-lab-stage { order: -2; }
+  .sx-lab > .sx-lab-tabs { order: -1; }
+  /* Nothing smaller than 40 px to tap (rule 9): the tabs and each section's Reset. */
+  .sx-lab-tabs > button { height: 40px; }
+  .sx-lab-sec .sx-lab-reset { min-height: 40px; padding: 0 10px; margin-top: -10px; margin-bottom: -10px; }
+}

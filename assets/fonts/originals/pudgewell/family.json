@@ -1,0 +1,108 @@
+{
+ "family": "Pudgewell",
+ "slug": "pudgewell",
+ "source": "justedit",
+ "version": "1.000",
+ "set": "display-2",
+ "intent": "poster",
+ "collection": "JustEdit originals",
+ "genre": "Friendly rounded bold sans",
+ "ref": [
+  11
+ ],
+ "feel": [
+  "friendly",
+  "playful",
+  "bold"
+ ],
+ "tags": [
+  "rounded",
+  "soft",
+  "friendly",
+  "bold",
+  "kids",
+  "food",
+  "sticker"
+ ],
+ "categories": [
+  "sans",
+  "rounded",
+  "display"
+ ],
+ "description": "Soft-cornered, chunky and warm. Made for stickers, snacks and kids.",
+ "sample": "Hello, sunshine!",
+ "uses": [
+  "Stickers and packaging",
+  "Kids and food",
+  "Social posts"
+ ],
+ "concept": "A plump grotesk with every corner rounded by a third of the stem: short ascenders, big x-height, horizontal terminals and slightly squared bowls. Pairs with the Puffy sticker and Chrome bubble text styles (outline plus hard offset shadow).",
+ "category": "sans",
+ "weights": [
+  400,
+  700,
+  900
+ ],
+ "italic": false,
+ "styles": [
+  {
+   "key": "400",
+   "style": "Regular",
+   "weight": 400,
+   "italic": false
+  },
+  {
+   "key": "700",
+   "style": "Bold",
+   "weight": 700,
+   "italic": false
+  },
+  {
+   "key": "900",
+   "style": "Black",
+   "weight": 900,
+   "italic": false
+  }
+ ],
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/pudgewell/pudgewell-400.woff2",
+   "woff": "assets/fonts/originals/pudgewell/pudgewell-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/pudgewell/pudgewell-700.woff2",
+   "woff": "assets/fonts/originals/pudgewell/pudgewell-700.woff"
+  },
+  "900": {
+   "woff2": "assets/fonts/originals/pudgewell/pudgewell-900.woff2",
+   "woff": "assets/fonts/originals/pudgewell/pudgewell-900.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 19084,
+   "woff": 24232
+  },
+  "700": {
+   "woff2": 18968,
+   "woff": 24140
+  },
+  "900": {
+   "woff2": 19760,
+   "woff": 25032
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 560
+ },
+ "build": {
+  "engine": "geo",
+  "tool": "tools/typefoundry/build_set2.py"
+ }
+}

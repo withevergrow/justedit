@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>i18n fixture</title>
+<script src="../../assets/js/le-i18n.js"></script>
+</head>
+<body>
+<main id="main">
+  <h1 data-i18n="home.title">The free photo and PDF editor that stays on your device.</h1>
+  <button type="button" id="dl"><span data-i18n="btn.download">Download</span></button>
+  <input id="q" type="search" placeholder="Search tools" data-i18n-attr="placeholder:header.search;aria-label:header.search">
+  <p id="done" data-i18n="done.saved" data-i18n-vars='{"name":"poster.png"}'>Saved to your Downloads folder as poster.png</p>
+  <p id="unknown" data-i18n="no.such.key">Kept as written</p>
+  <div id="slot"></div>
+</main>
+</body>
+</html>

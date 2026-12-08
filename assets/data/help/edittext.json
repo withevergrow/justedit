@@ -1,0 +1,254 @@
+{
+  "edittext-mode": {
+    "title": "Edit text",
+    "short": "Click any words already in the PDF and change them.",
+    "long": "Turn this on, then click a line or paragraph on the page. It opens in a small editor with the file's own font size and colour. Type your change and press Apply, or Ctrl+Enter. Each change is one step in Undo, and the Edit text panel lists every change with how it was made. Everything happens on this device.",
+    "where": ["Fixing a typo in a contract or letter", "Updating a date, a name or an amount", "Correcting a figure before you send a PDF on"],
+    "tip": "Press Esc to close the editor without changing anything."
+  },
+  "edittext-method": {
+    "title": "How the change is made",
+    "short": "In place when the file's font has every letter and no new face is needed; otherwise retyped, or covered.",
+    "long": "The best way is chosen for you and shown before you apply. In place keeps the original font, size and colour and takes the old words out of the file. If the font in the file lacks a letter you typed (fonts in PDFs often carry only the letters the document used), the old words are taken out and the text is typed again in the closest font we have. If the old words cannot be taken out safely, for example because they sit inside a drawing the page shares, they are covered with a box in the background colour and the new text is typed on top. A new font, bold or italic means the text is typed again; underline, strike, highlight, colour, size and spacing keep the file's font. How edits are made, in the panel, lets you prefer the original font or always use one you choose.",
+    "where": ["Checking before you apply whether the original font will be kept", "Understanding why a change looks slightly different"]
+  },
+  "edittext-inplace": {
+    "title": "Edited in place",
+    "short": "Same font, size and colour; the old words are gone from the file.",
+    "long": "The old letters are removed from the page's own drawing instructions and the new ones are written with the same embedded font, at the same position, size, spacing and colour. Lines you did not touch stay exactly as they were. Search, copy and screen readers see only the new words.",
+    "where": ["Typos and small corrections", "Names, dates and amounts in the same font"]
+  },
+  "edittext-retype": {
+    "title": "Retyped in a matching font",
+    "short": "The old words are removed; the font lacked a letter, so the closest font is used.",
+    "long": "PDF files often include only the letters a document used. When your change needs a letter the file does not have, the old words are still taken out, and the paragraph is typed again in the closest font that ships with JustEdit: serif, sans or monospaced, bold or italic to match. Fonts made to measure the same as Helvetica and Times are used where they fit.",
+    "where": ["Adding a letter or accent the original never used", "Files with heavily trimmed fonts"]
+  },
+  "edittext-cover": {
+    "title": "Covered and retyped",
+    "short": "A box in the background colour hides the old words; they stay in the file.",
+    "long": "Some text cannot be taken out of a file safely: text inside a drawing the page shares with others, text in drawn (Type 3) fonts, or text on a scanned picture. Then the old words are covered with a box in the colour around them and the new text is typed on top. It looks right, but the old words are still in the file and can be copied or found. Use Remove the old text completely before you share it.",
+    "where": ["Stamped headers and footers", "Scanned pages that were made searchable"],
+    "tip": "A covered change is marked in amber in the list of edits."
+  },
+  "edittext-remove-old": {
+    "title": "Remove the old text completely",
+    "short": "Runs the redaction tools on the old words, checks the result, then types the new text again.",
+    "long": "The redaction tools take the old words out of the file for good, using the background colour instead of a black box, and then read the file back to prove they are gone. If the words cannot be taken out of the page's drawing, the page is rebuilt as a picture to remove them; you are told when that happens, because the other text on that page can then no longer be selected or searched.",
+    "where": ["Before sending a changed contract or invoice", "When the old words were private"]
+  },
+  "edittext-find": {
+    "title": "Find and replace",
+    "short": "Change a word or phrase everywhere in the document at once.",
+    "long": "Type what to find and what to put instead. The count shows how many matches there are and on how many pages. Replace all makes every change with the same care as a single edit: in place where the font allows it, otherwise retyped or covered, and tells you how many of each. One Undo takes the whole replacement back.",
+    "where": ["A client or company name that changed", "Updating a year, a price or a reference number throughout"]
+  },
+  "edittext-case": {
+    "title": "Match case",
+    "short": "Only find words with the same capital letters.",
+    "long": "With Match case on, \"Invoice\" does not match \"invoice\". Leave it off to find every spelling.",
+    "where": ["Replacing a name but not the same word in lower case"]
+  },
+  "edittext-whole": {
+    "title": "Whole words",
+    "short": "Do not match inside longer words.",
+    "long": "With Whole words on, \"art\" does not match \"start\" or \"article\".",
+    "where": ["Short words that appear inside other words"]
+  },
+  "edittext-replace-all": {
+    "title": "Replace all",
+    "short": "Makes every replacement in one step you can undo.",
+    "long": "Every match in every open document is changed. The message afterwards says how many were edited in place, retyped or covered, and the list of edits keeps a before and after view.",
+    "where": ["Bulk corrections across a long document"]
+  },
+  "edittext-add": {
+    "title": "Add text",
+    "short": "New words styled like the text next to them.",
+    "long": "Click where the new text should start. It takes the font, size and colour of the nearest text on the page, using the file's own font when it has the letters, so an added line looks like it was always there.",
+    "where": ["Adding a missing line to a letter", "Filling in a blank on a flat form in the document's own style"]
+  },
+  "edittext-size": {
+    "title": "Text size",
+    "short": "Type a size from 4 to 400 points, or step it by half a point.",
+    "long": "With nothing selected the whole paragraph changes size, keeps its font and colour and reflows inside its box; if it no longer fits, you are told by how many lines it runs over. Select some words first to change only them.",
+    "where": ["Making a correction stand out", "Fitting longer text into the same space", "A larger first word or a small note in a line"]
+  },
+  "edittext-color": {
+    "title": "Text colour",
+    "short": "Change the colour of the selected words, or of the paragraph.",
+    "long": "Select words to colour only them, or pick a colour with nothing selected to change the whole paragraph. The file's own font is kept where possible.",
+    "where": ["Highlighting a changed amount", "Matching a brand colour"]
+  },
+  "edittext-delete": {
+    "title": "Delete this text",
+    "short": "Takes the paragraph off the page.",
+    "long": "The words are removed from the file where the font allows it. Where they cannot be taken out, they are covered in the background colour and marked so you can remove them completely.",
+    "where": ["Removing an outdated note", "Clearing a line before typing a new one elsewhere"]
+  },
+  "edittext-apply": {
+    "title": "Apply",
+    "short": "Make the change. Ctrl+Enter does the same.",
+    "long": "The change is made in the file and checked: the edited file is opened again before it replaces the old one. Undo takes it back.",
+    "where": ["Finishing an edit"]
+  },
+  "edittext-preview": {
+    "title": "Before and after",
+    "short": "Compare the area you changed, as it was and as it is now.",
+    "long": "Shows the edited part of the page drawn from the file before the change and after it, so you can check spacing and alignment closely without zooming the page.",
+    "where": ["Checking a change before you send the file", "Showing someone exactly what changed"]
+  },
+  "edittext-font": {
+    "title": "Font",
+    "short": "Match original keeps the look of the file; or pick any font that comes with JustEdit.",
+    "long": "Match original uses the file's own font where it has the letters, and otherwise the closest font we have. Pick another font to type the selected words, or the paragraph, in it. Only the letters you use are put in the file, so it stays small. Fonts are grouped by kind: sans, serif, display, handwriting and monospaced.",
+    "where": ["Replacing a font that looks out of place", "A heading in a different typeface"],
+    "tip": "Changing the font means the text is typed again, so the chip above the text says Retype."
+  },
+  "edittext-bold": {
+    "title": "Bold",
+    "short": "Bold the selected words, or the whole paragraph. Ctrl+B (Cmd+B on a Mac) does the same.",
+    "long": "Bold needs the bold face of a font, so bold words are typed again in the bold version of the closest font. The rest of the paragraph stays as it is when you choose Keep the original font where possible.",
+    "where": ["Making a name or a total stand out", "Fixing a heading that should be bold"]
+  },
+  "edittext-italic": {
+    "title": "Italic",
+    "short": "Slant the selected words, or the paragraph. Ctrl+I (Cmd+I on a Mac).",
+    "long": "Italic words are typed again in the italic face of the closest font.",
+    "where": ["Titles of books and films", "A word to stress"]
+  },
+  "edittext-underline": {
+    "title": "Underline",
+    "short": "Draw a line under the selected words, or the paragraph. Ctrl+U (Cmd+U on a Mac).",
+    "long": "The line is drawn in the colour of the text, under each line it covers. The file's own font is kept, because an underline needs no new letters.",
+    "where": ["Marking a word to check", "A heading in a form"]
+  },
+  "edittext-strike": {
+    "title": "Strikethrough",
+    "short": "Draw a line through the selected words. Ctrl+Shift+X (Cmd+Shift+X on a Mac).",
+    "long": "The words stay readable with a line through them, the usual way to show a correction. The file's own font is kept.",
+    "where": ["Showing an old price next to a new one", "Marking a clause as removed"]
+  },
+  "edittext-highlight": {
+    "title": "Highlight",
+    "short": "A colour behind the selected words, like a marker pen. Choose No highlight to take it off.",
+    "long": "The colour is filled behind the letters, so the words stay crisp on top of it. Select words to highlight only them, or leave nothing selected to highlight the paragraph.",
+    "where": ["Pointing a reader at a changed figure", "Marking the parts to sign"]
+  },
+  "edittext-script": {
+    "title": "Superscript and subscript",
+    "short": "Make the selected characters small and raised, or small and lowered.",
+    "long": "Superscript is for footnote marks, ordinals and powers; subscript for chemical formulas. The characters are drawn at about three fifths of the size.",
+    "where": ["1st, 2nd and footnote numbers", "m² and H₂O"]
+  },
+  "edittext-align": {
+    "title": "Alignment",
+    "short": "Line the paragraph up on the left, in the centre, on the right, or on both sides.",
+    "long": "As it is keeps the alignment the paragraph already has. Justify spreads the words so every line but the last reaches both edges of the box.",
+    "where": ["Centring a title", "Right-aligning a date or an amount"]
+  },
+  "edittext-line-height": {
+    "title": "Line height",
+    "short": "The space between lines, from 1 to 3 times the text size.",
+    "long": "Leave it empty to keep the spacing the paragraph already has. 1.2 is usual for body text; larger values open the paragraph up.",
+    "where": ["Fitting more lines in the same box", "Double spacing a draft"]
+  },
+  "edittext-letter-spacing": {
+    "title": "Letter spacing",
+    "short": "Space added between letters, from -0.1 to 0.5 of the text size.",
+    "long": "A small negative value tightens a line that is slightly too long; a positive value spreads out headings and capitals. The file's own font is kept.",
+    "where": ["Fitting a longer word in the same space", "Spaced-out capitals in a heading"]
+  },
+  "edittext-case-style": {
+    "title": "Letter case",
+    "short": "Show the paragraph as typed, in UPPER case, lower case or Title Case.",
+    "long": "The case is applied when the change is made, so you can keep typing normally. Title Case starts each word with a capital letter.",
+    "where": ["Headings in capitals", "Fixing text typed with Caps Lock on"]
+  },
+  "edittext-list": {
+    "title": "Bullets and numbering",
+    "short": "Start each line with a bullet or a number, or take the markers off.",
+    "long": "If the paragraph already starts with a marker, such as a bullet, a dash or 1., that marker is used again and numbers count up line by line. Lines that wrap line up under the text, not under the marker.",
+    "where": ["Turning lines into a list", "Removing numbers from a list"]
+  },
+  "edittext-clear": {
+    "title": "Clear formatting",
+    "short": "Take the styles off the selected words, or off the whole paragraph.",
+    "long": "With words selected, they go back to the paragraph's style. With nothing selected, the whole paragraph goes back to how it looked in the file: font, size, colour, alignment and spacing.",
+    "where": ["Starting the styling again", "Undoing a style before you apply"]
+  },
+  "edittext-method-choice": {
+    "title": "How edits are made",
+    "short": "Choose whether edits keep the file's own font or use a font you pick.",
+    "long": "Automatic is right for most files. Keep the original font where possible retypes only the words that need a new font, weight or slant. Always use a chosen font types every edit in one font, which helps when the file's font looks wrong or is hard to read. Every change is listed with how it was made.",
+    "where": ["Restyling a document in one font", "Keeping a contract looking exactly as it was"]
+  },
+  "edittext-method-auto": {
+    "title": "Automatic",
+    "short": "In place when the file's font allows it; mixed styles are typed again in matching fonts.",
+    "long": "A change in one style keeps the file's own font when it has every letter. A paragraph with several styles, such as one bold word, is typed again in the closest fonts so the styles sit together evenly.",
+    "where": ["Most edits"]
+  },
+  "edittext-method-original": {
+    "title": "Keep the original font where possible",
+    "short": "Only the words that need a new font, weight or slant are typed again.",
+    "long": "If you bold one word, only that word is typed in a bold font; the rest of the paragraph keeps the file's own font. Colours, sizes, underline, strike and highlight never need a new font.",
+    "where": ["Contracts and forms that must look unchanged", "Small style fixes"]
+  },
+  "edittext-method-chosen": {
+    "title": "Always use a chosen font",
+    "short": "Every edit is typed again in the font you pick.",
+    "long": "Pick the font under the choice. Closest to the original uses the font that best matches the file. The old words are still taken out of the file where that is possible.",
+    "where": ["Replacing a font that cannot be read well", "Making edits stand out in a review copy"]
+  },
+  "edittext-chosen-font": {
+    "title": "Font for edits",
+    "short": "The font every edit is typed in while Always use a chosen font is on.",
+    "long": "Any font that comes with JustEdit. Only the letters you use are put in the file.",
+    "where": ["A house font for every change"]
+  },
+  "edittext-replace-style": {
+    "title": "Replace with style",
+    "short": "The replacements get a style: bold, italic, underline, strike, a colour or a highlight.",
+    "long": "Turn it on and choose the style under it. It starts with the last style you used in the editor. Only the replaced words get the style; the rest of each line keeps its own.",
+    "where": ["Marking every changed name in bold", "Highlighting updated figures for a reviewer"]
+  },
+  "edittext-pages": {
+    "title": "Pages",
+    "short": "Find and replace on every page, on this page, or on the pages you list.",
+    "long": "For Choose pages, type page numbers and ranges such as 1-3, 5. The count shows the matches on those pages only.",
+    "where": ["Changing a footer on some pages only", "Fixing one page of a long file"]
+  },
+  "edittext-editable": {
+    "title": "Make text editable",
+    "short": "Reads the words on a page that is a picture of text, so you can change them like normal text.",
+    "long": "Scanned pages and photos of documents have no words in them, only pixels. This reads the words on this device, keeps their look (font, size, colour and spacing), and lets you click and change them. Nothing is uploaded. Words it was unsure of are underlined with dots so you can check them first. When you change a paragraph, its old words are taken out of the picture and the new ones are typed in the same look; the rest of the page stays searchable. Choose this page, all scanned pages or the pages you type, then the language and the reading option (Quick, Balanced or Most accurate). The first time, the text reader downloads once, after one question; Not now leaves the document as it was.",
+    "where": ["Fixing a typo on a scanned letter", "Updating a date on a photographed form"],
+    "tip": "The page only changes where you edit; the rest keeps its original pixels."
+  },
+  "edittext-editable-look": {
+    "title": "Match the look",
+    "short": "New words use the font, size, weight, slant and colour found on the page.",
+    "long": "The closest of the fonts on this device is chosen for each paragraph. Turn it off to type changes in a plain font instead."
+  },
+  "edittext-editable-clean": {
+    "title": "Clean background behind edits",
+    "short": "The old words are taken out of the picture, and the paper behind them is filled in.",
+    "long": "Off: the old words are covered with a box in the paper colour instead. They stay in the file under the box."
+  },
+  "edittext-editable-modern": {
+    "title": "Use the modern text reader",
+    "short": "For pages that already have text: paragraphs are rebuilt the way the Word export reads them.",
+    "long": "Columns stay apart, list items and headings are found, and each table cell becomes its own paragraph. Changes still keep the file's own fonts where they can.",
+    "where": ["Two-column reports", "Tables where each cell should change on its own"]
+  },
+  "edittext-editable-pictures": {
+    "title": "Also read text inside pictures",
+    "short": "Reads the words in logos, screenshots and photos on ordinary pages, so they can be changed too.",
+    "long": "Each picture with text is read on this device. Changing those words takes them out of that picture and types the new ones over it."
+  },
+  "edittext-editable-convert": {
+    "title": "Convert all now",
+    "short": "Types every paragraph on the pages again at once, as real text, in one undo step.",
+    "long": "Useful when you want to restyle a whole scan. Every word is typed in the closest matching font, so some fonts may be substituted. Off by default: normally only the paragraphs you change are typed again."
+  }
+}

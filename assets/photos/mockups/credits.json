@@ -1,0 +1,8 @@
+{
+  "note": "Scene photos of the Mockup generator (docs/MOCKUPS.md). Every scene was generated for JustEdit and then processed by scripts/gen-media/mockup-process.py (the blank surface found, masked and painted out). Devices are generic: no logos or brand marks.",
+  "source": "OpenAI gpt-image-2",
+  "date": "2026-11-27 and 2026-11-28",
+  "prompts": "scripts/gen-media/mockup-scenes.json",
+  "samples": "assets/photos/mockups/samples/*.webp are drawn from scripts/gen-media/scenes/mockup-samples.html (invented brands and people; fonts Fraunces and Inter, SIL Open Font License).",
+  "thumbnails": "<id>-t.webp and landing/*.webp are the scenes with the sample designs placed by the mockup engine (scripts/gen-media/mockup-art.js)."
+}

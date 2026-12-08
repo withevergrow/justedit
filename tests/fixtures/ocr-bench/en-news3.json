@@ -1,0 +1,3479 @@
+{
+ "id": "en-news3",
+ "lang": "en",
+ "langs": [
+  "eng"
+ ],
+ "kind": "news3",
+ "dpi": 150,
+ "width": 1241,
+ "height": 1123,
+ "image": "en-news3.png",
+ "text": "The Harbour Courier\nTuesday 12 March 2026\nNight ferry returns to the old quay after ten years\nThe restored ferry Marigold leaves the old quay on its first evening run, with forty\npassengers on board.\nThe night ferry between the old quay and\nSaltmarsh Point ran again on Monday for\nthe first time since 2016. About forty\npeople waited on the pier in the drizzle,\nsome of them holding tickets they had kept\nsince the service closed. \"I took this boat to\nwork every day in the 1990s,\" said Ada\nBrennan, who is now 71. \"It feels like the\ntown has its evening back.\"\nThe council bought the Marigold from a\nboatyard in Cork last spring and spent\neleven months on new engines, a heated\ncabin and a ramp for wheelchairs. The work\ncost 1.4 million pounds, a third of it raised\nby local businesses and a long series of quiz\nnights at the Anchor.\nCrews will run six crossings each evening\nfrom Thursday to Sunday, leaving the quay\nat half past six and returning shortly before\nmidnight. Was it worth the wait? Most of\nthe passengers seemed to think so. \"We\ngrew up with this boat in the '80s,\" said\nTom Ellery, a retired teacher. \"My children\nhave never seen the town from the water at\nnight.\"\nNot everyone is pleased. Residents of Quay\nLane say the late sailings will bring noise\nand parked cars to a street that has been\nquiet for years, and a petition asking for an\nearlier last crossing has 212 names. The\nharbour master, Priya Sandhu, said the\ntimetable would be reviewed after three\nmonths. \"We will listen to the neighbours,\"\nshe said, \"but the first week has gone better\nthan we hoped.\"\nThe captain, Owen Marsh, learned to sail\non the same stretch of water as a boy. He\nsays the hardest part of the job is the fog\nthat rolls in from the estuary in autumn.\n\"You trust the radar, the chart and your\nears,\" he said. \"In that order.\"\nFERRY TIMES\nThursday to Sunday\nFirst crossing 18:30\nLast return 23:40\nAdults 3.50, children 1.75\nBicycles travel free",
+ "lines": [
+  {
+   "text": "The Harbour Courier",
+   "words": [
+    {
+     "text": "The",
+     "box": [
+      90,
+      95,
+      122.7,
+      109
+     ]
+    },
+    {
+     "text": "Harbour",
+     "box": [
+      128,
+      95,
+      196.7,
+      109
+     ]
+    },
+    {
+     "text": "Courier",
+     "box": [
+      201.9,
+      95,
+      264.2,
+      109
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Tuesday 12 March 2026",
+   "words": [
+    {
+     "text": "Tuesday",
+     "box": [
+      946,
+      95,
+      1018.2,
+      113
+     ]
+    },
+    {
+     "text": "12",
+     "box": [
+      1023.4,
+      95,
+      1044.6,
+      109
+     ]
+    },
+    {
+     "text": "March",
+     "box": [
+      1049.9,
+      95,
+      1102.6,
+      109
+     ]
+    },
+    {
+     "text": "2026",
+     "box": [
+      1107.9,
+      95,
+      1150.2,
+      109
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Night ferry returns to the old quay after ten years",
+   "words": [
+    {
+     "text": "Night",
+     "box": [
+      90,
+      141,
+      182,
+      174
+     ]
+    },
+    {
+     "text": "ferry",
+     "box": [
+      192,
+      141,
+      272,
+      174
+     ]
+    },
+    {
+     "text": "returns",
+     "box": [
+      282,
+      141,
+      406.1,
+      167
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      416.1,
+      141,
+      450,
+      167
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      460,
+      141,
+      514,
+      167
+     ]
+    },
+    {
+     "text": "old",
+     "box": [
+      524,
+      141,
+      578,
+      167
+     ]
+    },
+    {
+     "text": "quay",
+     "box": [
+      588,
+      147,
+      672,
+      174
+     ]
+    },
+    {
+     "text": "after",
+     "box": [
+      682,
+      141,
+      760.1,
+      167
+     ]
+    },
+    {
+     "text": "ten",
+     "box": [
+      770.1,
+      141,
+      824.1,
+      167
+     ]
+    },
+    {
+     "text": "years",
+     "box": [
+      834.1,
+      147,
+      928.2,
+      174
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The restored ferry Marigold leaves the old quay on its first evening run, with forty",
+   "words": [
+    {
+     "text": "The",
+     "box": [
+      90,
+      497,
+      122.7,
+      511
+     ]
+    },
+    {
+     "text": "restored",
+     "box": [
+      128,
+      497,
+      197.7,
+      511
+     ]
+    },
+    {
+     "text": "ferry",
+     "box": [
+      203,
+      497,
+      241,
+      515
+     ]
+    },
+    {
+     "text": "Marigold",
+     "box": [
+      246.3,
+      497,
+      319.1,
+      515
+     ]
+    },
+    {
+     "text": "leaves",
+     "box": [
+      324.4,
+      497,
+      379.3,
+      511
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      384.6,
+      497,
+      411,
+      511
+     ]
+    },
+    {
+     "text": "old",
+     "box": [
+      416.3,
+      497,
+      441.7,
+      511
+     ]
+    },
+    {
+     "text": "quay",
+     "box": [
+      446.9,
+      501,
+      488.1,
+      515
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      493.4,
+      501,
+      514.6,
+      511
+     ]
+    },
+    {
+     "text": "its",
+     "box": [
+      519.8,
+      497,
+      538.8,
+      511
+     ]
+    },
+    {
+     "text": "first",
+     "box": [
+      544.1,
+      497,
+      574.7,
+      511
+     ]
+    },
+    {
+     "text": "evening",
+     "box": [
+      580,
+      497,
+      646.6,
+      515
+     ]
+    },
+    {
+     "text": "run,",
+     "box": [
+      651.8,
+      501,
+      684.6,
+      514
+     ]
+    },
+    {
+     "text": "with",
+     "box": [
+      689.9,
+      497,
+      723.6,
+      511
+     ]
+    },
+    {
+     "text": "forty",
+     "box": [
+      728.9,
+      497,
+      765.9,
+      515
+     ]
+    }
+   ]
+  },
+  {
+   "text": "passengers on board.",
+   "words": [
+    {
+     "text": "passengers",
+     "box": [
+      90,
+      530,
+      188.2,
+      544
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      193.5,
+      530,
+      214.6,
+      540
+     ]
+    },
+    {
+     "text": "board.",
+     "box": [
+      219.9,
+      526,
+      273.8,
+      540
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The night ferry between the old quay and",
+   "words": [
+    {
+     "text": "The",
+     "box": [
+      90,
+      585,
+      119.5,
+      598
+     ]
+    },
+    {
+     "text": "night",
+     "box": [
+      127.6,
+      585,
+      166.6,
+      602
+     ]
+    },
+    {
+     "text": "ferry",
+     "box": [
+      174.7,
+      585,
+      211.6,
+      602
+     ]
+    },
+    {
+     "text": "between",
+     "box": [
+      219.7,
+      585,
+      283,
+      598
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      291,
+      585,
+      314.2,
+      598
+     ]
+    },
+    {
+     "text": "old",
+     "box": [
+      322.3,
+      585,
+      346.5,
+      598
+     ]
+    },
+    {
+     "text": "quay",
+     "box": [
+      354.6,
+      589,
+      391.5,
+      602
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      399.6,
+      585,
+      427,
+      598
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Saltmarsh Point ran again on Monday for",
+   "words": [
+    {
+     "text": "Saltmarsh",
+     "box": [
+      90,
+      614,
+      166,
+      627
+     ]
+    },
+    {
+     "text": "Point",
+     "box": [
+      174.5,
+      614,
+      214.6,
+      627
+     ]
+    },
+    {
+     "text": "ran",
+     "box": [
+      223.1,
+      618,
+      247.4,
+      627
+     ]
+    },
+    {
+     "text": "again",
+     "box": [
+      255.9,
+      614,
+      297,
+      631
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      305.5,
+      618,
+      324.5,
+      627
+     ]
+    },
+    {
+     "text": "Monday",
+     "box": [
+      333,
+      614,
+      396.3,
+      631
+     ]
+    },
+    {
+     "text": "for",
+     "box": [
+      404.8,
+      614,
+      427,
+      627
+     ]
+    }
+   ]
+  },
+  {
+   "text": "the first time since 2016. About forty",
+   "words": [
+    {
+     "text": "the",
+     "box": [
+      90,
+      643,
+      113.2,
+      656
+     ]
+    },
+    {
+     "text": "first",
+     "box": [
+      127.1,
+      643,
+      157.7,
+      656
+     ]
+    },
+    {
+     "text": "time",
+     "box": [
+      171.5,
+      643,
+      205.3,
+      656
+     ]
+    },
+    {
+     "text": "since",
+     "box": [
+      219.2,
+      643,
+      258.2,
+      656
+     ]
+    },
+    {
+     "text": "2016.",
+     "box": [
+      272.1,
+      644,
+      314.8,
+      656
+     ]
+    },
+    {
+     "text": "About",
+     "box": [
+      328.7,
+      643,
+      376.2,
+      656
+     ]
+    },
+    {
+     "text": "forty",
+     "box": [
+      390.1,
+      643,
+      427,
+      660
+     ]
+    }
+   ]
+  },
+  {
+   "text": "people waited on the pier in the drizzle,",
+   "words": [
+    {
+     "text": "people",
+     "box": [
+      90,
+      672,
+      140.6,
+      689
+     ]
+    },
+    {
+     "text": "waited",
+     "box": [
+      150.6,
+      672,
+      201.2,
+      685
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      211.2,
+      676,
+      230.2,
+      685
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      240.1,
+      672,
+      263.3,
+      685
+     ]
+    },
+    {
+     "text": "pier",
+     "box": [
+      273.2,
+      672,
+      302.8,
+      689
+     ]
+    },
+    {
+     "text": "in",
+     "box": [
+      312.7,
+      672,
+      327.5,
+      685
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      337.4,
+      672,
+      360.6,
+      685
+     ]
+    },
+    {
+     "text": "drizzle,",
+     "box": [
+      370.6,
+      672,
+      427,
+      688
+     ]
+    }
+   ]
+  },
+  {
+   "text": "some of them holding tickets they had kept",
+   "words": [
+    {
+     "text": "some",
+     "box": [
+      90,
+      705,
+      130.1,
+      714
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      136.2,
+      701,
+      152,
+      714
+     ]
+    },
+    {
+     "text": "them",
+     "box": [
+      158.1,
+      701,
+      196.1,
+      714
+     ]
+    },
+    {
+     "text": "holding",
+     "box": [
+      202.2,
+      701,
+      260.2,
+      718
+     ]
+    },
+    {
+     "text": "tickets",
+     "box": [
+      266.3,
+      701,
+      315.9,
+      714
+     ]
+    },
+    {
+     "text": "they",
+     "box": [
+      322,
+      701,
+      354.7,
+      718
+     ]
+    },
+    {
+     "text": "had",
+     "box": [
+      360.8,
+      701,
+      388.2,
+      714
+     ]
+    },
+    {
+     "text": "kept",
+     "box": [
+      394.3,
+      701,
+      427,
+      718
+     ]
+    }
+   ]
+  },
+  {
+   "text": "since the service closed. \"I took this boat to",
+   "words": [
+    {
+     "text": "since",
+     "box": [
+      90,
+      730,
+      129,
+      743
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      134.6,
+      730,
+      157.9,
+      743
+     ]
+    },
+    {
+     "text": "service",
+     "box": [
+      163.5,
+      730,
+      217.3,
+      743
+     ]
+    },
+    {
+     "text": "closed.",
+     "box": [
+      222.9,
+      730,
+      276.2,
+      743
+     ]
+    },
+    {
+     "text": "\"I",
+     "box": [
+      281.8,
+      731,
+      295.9,
+      743
+     ]
+    },
+    {
+     "text": "took",
+     "box": [
+      301.5,
+      730,
+      335.2,
+      743
+     ]
+    },
+    {
+     "text": "this",
+     "box": [
+      340.8,
+      730,
+      368.3,
+      743
+     ]
+    },
+    {
+     "text": "boat",
+     "box": [
+      373.9,
+      730,
+      406.6,
+      743
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      412.2,
+      731,
+      427,
+      743
+     ]
+    }
+   ]
+  },
+  {
+   "text": "work every day in the 1990s,\" said Ada",
+   "words": [
+    {
+     "text": "work",
+     "box": [
+      90,
+      759,
+      129,
+      772
+     ]
+    },
+    {
+     "text": "every",
+     "box": [
+      139.1,
+      763,
+      181.3,
+      776
+     ]
+    },
+    {
+     "text": "day",
+     "box": [
+      191.3,
+      759,
+      218.7,
+      776
+     ]
+    },
+    {
+     "text": "in",
+     "box": [
+      228.7,
+      759,
+      243.5,
+      772
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      253.6,
+      759,
+      276.8,
+      772
+     ]
+    },
+    {
+     "text": "1990s,\"",
+     "box": [
+      286.8,
+      760,
+      344.7,
+      775
+     ]
+    },
+    {
+     "text": "said",
+     "box": [
+      354.7,
+      759,
+      385.3,
+      772
+     ]
+    },
+    {
+     "text": "Ada",
+     "box": [
+      395.3,
+      759,
+      427,
+      772
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Brennan, who is now 71. \"It feels like the",
+   "words": [
+    {
+     "text": "Brennan,",
+     "box": [
+      90,
+      789,
+      159.1,
+      804
+     ]
+    },
+    {
+     "text": "who",
+     "box": [
+      166.5,
+      788,
+      199.2,
+      801
+     ]
+    },
+    {
+     "text": "is",
+     "box": [
+      206.6,
+      788,
+      219.3,
+      801
+     ]
+    },
+    {
+     "text": "now",
+     "box": [
+      226.7,
+      792,
+      259.4,
+      801
+     ]
+    },
+    {
+     "text": "71.",
+     "box": [
+      266.8,
+      789,
+      290.5,
+      801
+     ]
+    },
+    {
+     "text": "\"It",
+     "box": [
+      297.9,
+      789,
+      317.3,
+      801
+     ]
+    },
+    {
+     "text": "feels",
+     "box": [
+      324.7,
+      788,
+      360.5,
+      801
+     ]
+    },
+    {
+     "text": "like",
+     "box": [
+      367.9,
+      788,
+      396.4,
+      801
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      403.8,
+      788,
+      427,
+      801
+     ]
+    }
+   ]
+  },
+  {
+   "text": "town has its evening back.\"",
+   "words": [
+    {
+     "text": "town",
+     "box": [
+      90,
+      818,
+      128,
+      830
+     ]
+    },
+    {
+     "text": "has",
+     "box": [
+      132.8,
+      817,
+      158.1,
+      830
+     ]
+    },
+    {
+     "text": "its",
+     "box": [
+      162.8,
+      817,
+      180.8,
+      830
+     ]
+    },
+    {
+     "text": "evening",
+     "box": [
+      185.5,
+      817,
+      245.7,
+      834
+     ]
+    },
+    {
+     "text": "back.\"",
+     "box": [
+      250.4,
+      817,
+      298.8,
+      830
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The council bought the Marigold from a",
+   "words": [
+    {
+     "text": "The",
+     "box": [
+      90,
+      875,
+      119.5,
+      888
+     ]
+    },
+    {
+     "text": "council",
+     "box": [
+      129.5,
+      875,
+      185.4,
+      888
+     ]
+    },
+    {
+     "text": "bought",
+     "box": [
+      195.3,
+      875,
+      248.1,
+      892
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      258,
+      875,
+      281.2,
+      888
+     ]
+    },
+    {
+     "text": "Marigold",
+     "box": [
+      291.1,
+      875,
+      361.8,
+      892
+     ]
+    },
+    {
+     "text": "from",
+     "box": [
+      371.7,
+      875,
+      408.7,
+      888
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      418.6,
+      879,
+      427,
+      888
+     ]
+    }
+   ]
+  },
+  {
+   "text": "boatyard in Cork last spring and spent",
+   "words": [
+    {
+     "text": "boatyard",
+     "box": [
+      90,
+      904,
+      156.5,
+      921
+     ]
+    },
+    {
+     "text": "in",
+     "box": [
+      169.2,
+      904,
+      184,
+      917
+     ]
+    },
+    {
+     "text": "Cork",
+     "box": [
+      196.7,
+      904,
+      234.7,
+      917
+     ]
+    },
+    {
+     "text": "last",
+     "box": [
+      247.4,
+      904,
+      273.8,
+      917
+     ]
+    },
+    {
+     "text": "spring",
+     "box": [
+      286.5,
+      904,
+      334,
+      921
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      346.7,
+      904,
+      374.2,
+      917
+     ]
+    },
+    {
+     "text": "spent",
+     "box": [
+      386.9,
+      905,
+      427,
+      921
+     ]
+    }
+   ]
+  },
+  {
+   "text": "eleven months on new engines, a heated",
+   "words": [
+    {
+     "text": "eleven",
+     "box": [
+      90,
+      933,
+      139.6,
+      946
+     ]
+    },
+    {
+     "text": "months",
+     "box": [
+      149.6,
+      933,
+      205.5,
+      946
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      215.5,
+      937,
+      234.5,
+      946
+     ]
+    },
+    {
+     "text": "new",
+     "box": [
+      244.5,
+      937,
+      276.2,
+      946
+     ]
+    },
+    {
+     "text": "engines,",
+     "box": [
+      286.2,
+      933,
+      349,
+      950
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      359,
+      937,
+      367.4,
+      946
+     ]
+    },
+    {
+     "text": "heated",
+     "box": [
+      377.4,
+      933,
+      427,
+      946
+     ]
+    }
+   ]
+  },
+  {
+   "text": "cabin and a ramp for wheelchairs. The work",
+   "words": [
+    {
+     "text": "cabin",
+     "box": [
+      90,
+      962,
+      131.1,
+      975
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      136.1,
+      962,
+      163.5,
+      975
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      168.5,
+      966,
+      176.9,
+      975
+     ]
+    },
+    {
+     "text": "ramp",
+     "box": [
+      181.9,
+      966,
+      220.9,
+      979
+     ]
+    },
+    {
+     "text": "for",
+     "box": [
+      225.9,
+      962,
+      248,
+      975
+     ]
+    },
+    {
+     "text": "wheelchairs.",
+     "box": [
+      253,
+      962,
+      348.5,
+      975
+     ]
+    },
+    {
+     "text": "The",
+     "box": [
+      353.5,
+      962,
+      383,
+      975
+     ]
+    },
+    {
+     "text": "work",
+     "box": [
+      388,
+      962,
+      427,
+      975
+     ]
+    }
+   ]
+  },
+  {
+   "text": "cost 1.4 million pounds, a third of it raised",
+   "words": [
+    {
+     "text": "cost",
+     "box": [
+      452,
+      586,
+      482.6,
+      598
+     ]
+    },
+    {
+     "text": "1.4",
+     "box": [
+      489.1,
+      586,
+      512.9,
+      598
+     ]
+    },
+    {
+     "text": "million",
+     "box": [
+      519.4,
+      585,
+      574.3,
+      598
+     ]
+    },
+    {
+     "text": "pounds,",
+     "box": [
+      580.8,
+      585,
+      640.4,
+      602
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      646.9,
+      589,
+      655.3,
+      598
+     ]
+    },
+    {
+     "text": "third",
+     "box": [
+      661.9,
+      585,
+      697.7,
+      598
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      704.2,
+      585,
+      720.1,
+      598
+     ]
+    },
+    {
+     "text": "it",
+     "box": [
+      726.6,
+      585,
+      737.1,
+      598
+     ]
+    },
+    {
+     "text": "raised",
+     "box": [
+      743.6,
+      585,
+      789,
+      598
+     ]
+    }
+   ]
+  },
+  {
+   "text": "by local businesses and a long series of quiz",
+   "words": [
+    {
+     "text": "by",
+     "box": [
+      452,
+      614,
+      471,
+      631
+     ]
+    },
+    {
+     "text": "local",
+     "box": [
+      475.9,
+      614,
+      512.9,
+      627
+     ]
+    },
+    {
+     "text": "businesses",
+     "box": [
+      517.8,
+      614,
+      598,
+      627
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      602.9,
+      614,
+      630.4,
+      627
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      635.3,
+      618,
+      643.7,
+      627
+     ]
+    },
+    {
+     "text": "long",
+     "box": [
+      648.6,
+      614,
+      682.4,
+      631
+     ]
+    },
+    {
+     "text": "series",
+     "box": [
+      687.3,
+      614,
+      730.6,
+      627
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      735.5,
+      614,
+      751.4,
+      627
+     ]
+    },
+    {
+     "text": "quiz",
+     "box": [
+      756.3,
+      614,
+      789,
+      631
+     ]
+    }
+   ]
+  },
+  {
+   "text": "nights at the Anchor.",
+   "words": [
+    {
+     "text": "nights",
+     "box": [
+      452,
+      643,
+      498.5,
+      660
+     ]
+    },
+    {
+     "text": "at",
+     "box": [
+      503.2,
+      644,
+      516.9,
+      656
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      521.7,
+      643,
+      544.9,
+      656
+     ]
+    },
+    {
+     "text": "Anchor.",
+     "box": [
+      549.6,
+      643,
+      610.3,
+      656
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Crews will run six crossings each evening",
+   "words": [
+    {
+     "text": "Crews",
+     "box": [
+      452,
+      702,
+      500.5,
+      714
+     ]
+    },
+    {
+     "text": "will",
+     "box": [
+      508.2,
+      701,
+      537.7,
+      714
+     ]
+    },
+    {
+     "text": "run",
+     "box": [
+      545.3,
+      705,
+      570.7,
+      714
+     ]
+    },
+    {
+     "text": "six",
+     "box": [
+      578.3,
+      701,
+      600.5,
+      714
+     ]
+    },
+    {
+     "text": "crossings",
+     "box": [
+      608.1,
+      701,
+      678.8,
+      718
+     ]
+    },
+    {
+     "text": "each",
+     "box": [
+      686.4,
+      701,
+      721.2,
+      714
+     ]
+    },
+    {
+     "text": "evening",
+     "box": [
+      728.9,
+      701,
+      789,
+      718
+     ]
+    }
+   ]
+  },
+  {
+   "text": "from Thursday to Sunday, leaving the quay",
+   "words": [
+    {
+     "text": "from",
+     "box": [
+      452,
+      730,
+      488.9,
+      743
+     ]
+    },
+    {
+     "text": "Thursday",
+     "box": [
+      495.1,
+      730,
+      566.9,
+      747
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      573,
+      731,
+      587.8,
+      743
+     ]
+    },
+    {
+     "text": "Sunday,",
+     "box": [
+      593.9,
+      730,
+      654.5,
+      747
+     ]
+    },
+    {
+     "text": "leaving",
+     "box": [
+      660.6,
+      730,
+      716.5,
+      747
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      722.7,
+      730,
+      745.9,
+      743
+     ]
+    },
+    {
+     "text": "quay",
+     "box": [
+      752.1,
+      734,
+      789,
+      747
+     ]
+    }
+   ]
+  },
+  {
+   "text": "at half past six and returning shortly before",
+   "words": [
+    {
+     "text": "at",
+     "box": [
+      452,
+      760,
+      465.7,
+      772
+     ]
+    },
+    {
+     "text": "half",
+     "box": [
+      471.8,
+      759,
+      501.3,
+      772
+     ]
+    },
+    {
+     "text": "past",
+     "box": [
+      507.4,
+      760,
+      538,
+      776
+     ]
+    },
+    {
+     "text": "six",
+     "box": [
+      544.1,
+      759,
+      566.3,
+      772
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      572.4,
+      759,
+      599.8,
+      772
+     ]
+    },
+    {
+     "text": "returning",
+     "box": [
+      605.9,
+      759,
+      675.5,
+      776
+     ]
+    },
+    {
+     "text": "shortly",
+     "box": [
+      681.6,
+      759,
+      734.4,
+      776
+     ]
+    },
+    {
+     "text": "before",
+     "box": [
+      740.5,
+      759,
+      789,
+      772
+     ]
+    }
+   ]
+  },
+  {
+   "text": "midnight. Was it worth the wait? Most of",
+   "words": [
+    {
+     "text": "midnight.",
+     "box": [
+      452,
+      788,
+      525.4,
+      805
+     ]
+    },
+    {
+     "text": "Was",
+     "box": [
+      533.5,
+      789,
+      565.8,
+      801
+     ]
+    },
+    {
+     "text": "it",
+     "box": [
+      574,
+      788,
+      584.5,
+      801
+     ]
+    },
+    {
+     "text": "worth",
+     "box": [
+      592.7,
+      788,
+      637,
+      801
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      645.2,
+      788,
+      668.4,
+      801
+     ]
+    },
+    {
+     "text": "wait?",
+     "box": [
+      676.6,
+      788,
+      717.7,
+      801
+     ]
+    },
+    {
+     "text": "Most",
+     "box": [
+      725.9,
+      789,
+      765,
+      801
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      773.2,
+      788,
+      789,
+      801
+     ]
+    }
+   ]
+  },
+  {
+   "text": "the passengers seemed to think so. \"We",
+   "words": [
+    {
+     "text": "the",
+     "box": [
+      452,
+      817,
+      475.2,
+      830
+     ]
+    },
+    {
+     "text": "passengers",
+     "box": [
+      486.3,
+      821,
+      568.6,
+      834
+     ]
+    },
+    {
+     "text": "seemed",
+     "box": [
+      579.7,
+      817,
+      636.6,
+      830
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      647.7,
+      818,
+      662.5,
+      830
+     ]
+    },
+    {
+     "text": "think",
+     "box": [
+      673.6,
+      817,
+      712.6,
+      830
+     ]
+    },
+    {
+     "text": "so.",
+     "box": [
+      723.7,
+      821,
+      745.3,
+      830
+     ]
+    },
+    {
+     "text": "\"We",
+     "box": [
+      756.4,
+      818,
+      789,
+      830
+     ]
+    }
+   ]
+  },
+  {
+   "text": "grew up with this boat in the '80s,\" said",
+   "words": [
+    {
+     "text": "grew",
+     "box": [
+      452,
+      850,
+      490,
+      863
+     ]
+    },
+    {
+     "text": "up",
+     "box": [
+      499.4,
+      850,
+      518.4,
+      863
+     ]
+    },
+    {
+     "text": "with",
+     "box": [
+      527.8,
+      846,
+      561.5,
+      859
+     ]
+    },
+    {
+     "text": "this",
+     "box": [
+      570.9,
+      846,
+      598.4,
+      859
+     ]
+    },
+    {
+     "text": "boat",
+     "box": [
+      607.8,
+      846,
+      640.5,
+      859
+     ]
+    },
+    {
+     "text": "in",
+     "box": [
+      649.9,
+      846,
+      664.7,
+      859
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      674.1,
+      846,
+      697.3,
+      859
+     ]
+    },
+    {
+     "text": "'80s,\"",
+     "box": [
+      706.7,
+      847,
+      749,
+      862
+     ]
+    },
+    {
+     "text": "said",
+     "box": [
+      758.4,
+      846,
+      789,
+      859
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Tom Ellery, a retired teacher. \"My children",
+   "words": [
+    {
+     "text": "Tom",
+     "box": [
+      452,
+      876,
+      486.6,
+      888
+     ]
+    },
+    {
+     "text": "Ellery,",
+     "box": [
+      493.1,
+      875,
+      543.1,
+      892
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      549.7,
+      879,
+      558.1,
+      888
+     ]
+    },
+    {
+     "text": "retired",
+     "box": [
+      564.7,
+      875,
+      614.3,
+      888
+     ]
+    },
+    {
+     "text": "teacher.",
+     "box": [
+      620.9,
+      875,
+      679.4,
+      888
+     ]
+    },
+    {
+     "text": "\"My",
+     "box": [
+      686,
+      876,
+      720.2,
+      892
+     ]
+    },
+    {
+     "text": "children",
+     "box": [
+      726.7,
+      875,
+      789,
+      888
+     ]
+    }
+   ]
+  },
+  {
+   "text": "have never seen the town from the water at",
+   "words": [
+    {
+     "text": "have",
+     "box": [
+      452,
+      904,
+      487.9,
+      917
+     ]
+    },
+    {
+     "text": "never",
+     "box": [
+      493.9,
+      908,
+      536,
+      917
+     ]
+    },
+    {
+     "text": "seen",
+     "box": [
+      542,
+      908,
+      575.8,
+      917
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      581.8,
+      904,
+      605,
+      917
+     ]
+    },
+    {
+     "text": "town",
+     "box": [
+      611,
+      905,
+      649,
+      917
+     ]
+    },
+    {
+     "text": "from",
+     "box": [
+      655,
+      904,
+      691.9,
+      917
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      697.9,
+      904,
+      721.1,
+      917
+     ]
+    },
+    {
+     "text": "water",
+     "box": [
+      727.1,
+      905,
+      769.3,
+      917
+     ]
+    },
+    {
+     "text": "at",
+     "box": [
+      775.3,
+      905,
+      789,
+      917
+     ]
+    }
+   ]
+  },
+  {
+   "text": "night.\"",
+   "words": [
+    {
+     "text": "night.\"",
+     "box": [
+      452,
+      933,
+      503.6,
+      950
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Not everyone is pleased. Residents of Quay",
+   "words": [
+    {
+     "text": "Not",
+     "box": [
+      814,
+      238,
+      842.5,
+      250
+     ]
+    },
+    {
+     "text": "everyone",
+     "box": [
+      848.1,
+      241,
+      917.7,
+      254
+     ]
+    },
+    {
+     "text": "is",
+     "box": [
+      923.3,
+      237,
+      936,
+      250
+     ]
+    },
+    {
+     "text": "pleased.",
+     "box": [
+      941.6,
+      237,
+      1003.3,
+      254
+     ]
+    },
+    {
+     "text": "Residents",
+     "box": [
+      1008.9,
+      237,
+      1082.8,
+      250
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      1088.4,
+      237,
+      1104.2,
+      250
+     ]
+    },
+    {
+     "text": "Quay",
+     "box": [
+      1109.8,
+      238,
+      1151,
+      254
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Lane say the late sailings will bring noise",
+   "words": [
+    {
+     "text": "Lane",
+     "box": [
+      814,
+      267,
+      852,
+      279
+     ]
+    },
+    {
+     "text": "say",
+     "box": [
+      859.9,
+      270,
+      885.2,
+      283
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      893.1,
+      266,
+      916.3,
+      279
+     ]
+    },
+    {
+     "text": "late",
+     "box": [
+      924.2,
+      266,
+      951.6,
+      279
+     ]
+    },
+    {
+     "text": "sailings",
+     "box": [
+      959.5,
+      266,
+      1017.6,
+      283
+     ]
+    },
+    {
+     "text": "will",
+     "box": [
+      1025.4,
+      266,
+      1055,
+      279
+     ]
+    },
+    {
+     "text": "bring",
+     "box": [
+      1062.9,
+      266,
+      1103,
+      283
+     ]
+    },
+    {
+     "text": "noise",
+     "box": [
+      1110.9,
+      266,
+      1151,
+      279
+     ]
+    }
+   ]
+  },
+  {
+   "text": "and parked cars to a street that has been",
+   "words": [
+    {
+     "text": "and",
+     "box": [
+      814,
+      295,
+      841.4,
+      308
+     ]
+    },
+    {
+     "text": "parked",
+     "box": [
+      850.6,
+      295,
+      902.3,
+      312
+     ]
+    },
+    {
+     "text": "cars",
+     "box": [
+      911.4,
+      299,
+      942,
+      308
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      951.2,
+      296,
+      966,
+      308
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      975.1,
+      299,
+      983.5,
+      308
+     ]
+    },
+    {
+     "text": "street",
+     "box": [
+      992.7,
+      296,
+      1033.8,
+      308
+     ]
+    },
+    {
+     "text": "that",
+     "box": [
+      1043,
+      295,
+      1071.5,
+      308
+     ]
+    },
+    {
+     "text": "has",
+     "box": [
+      1080.7,
+      295,
+      1106,
+      308
+     ]
+    },
+    {
+     "text": "been",
+     "box": [
+      1115.1,
+      295,
+      1151,
+      308
+     ]
+    }
+   ]
+  },
+  {
+   "text": "quiet for years, and a petition asking for an",
+   "words": [
+    {
+     "text": "quiet",
+     "box": [
+      814,
+      324,
+      852,
+      341
+     ]
+    },
+    {
+     "text": "for",
+     "box": [
+      858,
+      324,
+      880.2,
+      337
+     ]
+    },
+    {
+     "text": "years,",
+     "box": [
+      886.2,
+      328,
+      931.1,
+      341
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      937.1,
+      324,
+      964.6,
+      337
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      970.6,
+      328,
+      979.1,
+      337
+     ]
+    },
+    {
+     "text": "petition",
+     "box": [
+      985.1,
+      324,
+      1043.2,
+      341
+     ]
+    },
+    {
+     "text": "asking",
+     "box": [
+      1049.2,
+      324,
+      1098.8,
+      341
+     ]
+    },
+    {
+     "text": "for",
+     "box": [
+      1104.9,
+      324,
+      1127,
+      337
+     ]
+    },
+    {
+     "text": "an",
+     "box": [
+      1133.1,
+      328,
+      1151,
+      337
+     ]
+    }
+   ]
+  },
+  {
+   "text": "earlier last crossing has 212 names. The",
+   "words": [
+    {
+     "text": "earlier",
+     "box": [
+      814,
+      353,
+      862.5,
+      366
+     ]
+    },
+    {
+     "text": "last",
+     "box": [
+      872.9,
+      353,
+      899.2,
+      366
+     ]
+    },
+    {
+     "text": "crossing",
+     "box": [
+      909.6,
+      353,
+      972.9,
+      370
+     ]
+    },
+    {
+     "text": "has",
+     "box": [
+      983.3,
+      353,
+      1008.6,
+      366
+     ]
+    },
+    {
+     "text": "212",
+     "box": [
+      1019,
+      354,
+      1047.5,
+      366
+     ]
+    },
+    {
+     "text": "names.",
+     "box": [
+      1057.8,
+      357,
+      1111.1,
+      366
+     ]
+    },
+    {
+     "text": "The",
+     "box": [
+      1121.5,
+      353,
+      1151,
+      366
+     ]
+    }
+   ]
+  },
+  {
+   "text": "harbour master, Priya Sandhu, said the",
+   "words": [
+    {
+     "text": "harbour",
+     "box": [
+      814,
+      382,
+      873.1,
+      395
+     ]
+    },
+    {
+     "text": "master,",
+     "box": [
+      886.6,
+      383,
+      941.2,
+      398
+     ]
+    },
+    {
+     "text": "Priya",
+     "box": [
+      954.8,
+      382,
+      994.9,
+      399
+     ]
+    },
+    {
+     "text": "Sandhu,",
+     "box": [
+      1008.4,
+      382,
+      1070.1,
+      398
+     ]
+    },
+    {
+     "text": "said",
+     "box": [
+      1083.7,
+      382,
+      1114.3,
+      395
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      1127.8,
+      382,
+      1151,
+      395
+     ]
+    }
+   ]
+  },
+  {
+   "text": "timetable would be reviewed after three",
+   "words": [
+    {
+     "text": "timetable",
+     "box": [
+      814,
+      411,
+      884.7,
+      424
+     ]
+    },
+    {
+     "text": "would",
+     "box": [
+      896.4,
+      411,
+      943.9,
+      424
+     ]
+    },
+    {
+     "text": "be",
+     "box": [
+      955.6,
+      411,
+      973.5,
+      424
+     ]
+    },
+    {
+     "text": "reviewed",
+     "box": [
+      985.2,
+      411,
+      1054.8,
+      424
+     ]
+    },
+    {
+     "text": "after",
+     "box": [
+      1066.5,
+      411,
+      1101.3,
+      424
+     ]
+    },
+    {
+     "text": "three",
+     "box": [
+      1113,
+      411,
+      1151,
+      424
+     ]
+    }
+   ]
+  },
+  {
+   "text": "months. \"We will listen to the neighbours,\"",
+   "words": [
+    {
+     "text": "months.",
+     "box": [
+      814,
+      440,
+      874.7,
+      453
+     ]
+    },
+    {
+     "text": "\"We",
+     "box": [
+      881,
+      441,
+      913.6,
+      453
+     ]
+    },
+    {
+     "text": "will",
+     "box": [
+      920,
+      440,
+      949.5,
+      453
+     ]
+    },
+    {
+     "text": "listen",
+     "box": [
+      955.9,
+      440,
+      997,
+      453
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      1003.4,
+      441,
+      1018.2,
+      453
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      1024.5,
+      440,
+      1047.7,
+      453
+     ]
+    },
+    {
+     "text": "neighbours,\"",
+     "box": [
+      1054.1,
+      440,
+      1151,
+      457
+     ]
+    }
+   ]
+  },
+  {
+   "text": "she said, \"but the first week has gone better",
+   "words": [
+    {
+     "text": "she",
+     "box": [
+      814,
+      469,
+      839.3,
+      482
+     ]
+    },
+    {
+     "text": "said,",
+     "box": [
+      844.9,
+      469,
+      880.3,
+      485
+     ]
+    },
+    {
+     "text": "\"but",
+     "box": [
+      885.9,
+      469,
+      917.9,
+      482
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      923.5,
+      469,
+      946.8,
+      482
+     ]
+    },
+    {
+     "text": "first",
+     "box": [
+      952.4,
+      469,
+      983,
+      482
+     ]
+    },
+    {
+     "text": "week",
+     "box": [
+      988.6,
+      469,
+      1028.7,
+      482
+     ]
+    },
+    {
+     "text": "has",
+     "box": [
+      1034.3,
+      469,
+      1059.6,
+      482
+     ]
+    },
+    {
+     "text": "gone",
+     "box": [
+      1065.2,
+      473,
+      1102.1,
+      486
+     ]
+    },
+    {
+     "text": "better",
+     "box": [
+      1107.7,
+      469,
+      1151,
+      482
+     ]
+    }
+   ]
+  },
+  {
+   "text": "than we hoped.\"",
+   "words": [
+    {
+     "text": "than",
+     "box": [
+      814,
+      498,
+      846.7,
+      511
+     ]
+    },
+    {
+     "text": "we",
+     "box": [
+      851.5,
+      502,
+      873.6,
+      511
+     ]
+    },
+    {
+     "text": "hoped.\"",
+     "box": [
+      878.4,
+      498,
+      937.3,
+      515
+     ]
+    }
+   ]
+  },
+  {
+   "text": "The captain, Owen Marsh, learned to sail",
+   "words": [
+    {
+     "text": "The",
+     "box": [
+      814,
+      556,
+      843.5,
+      569
+     ]
+    },
+    {
+     "text": "captain,",
+     "box": [
+      852.2,
+      556,
+      911.8,
+      573
+     ]
+    },
+    {
+     "text": "Owen",
+     "box": [
+      920.5,
+      557,
+      965.9,
+      569
+     ]
+    },
+    {
+     "text": "Marsh,",
+     "box": [
+      974.6,
+      556,
+      1027.9,
+      572
+     ]
+    },
+    {
+     "text": "learned",
+     "box": [
+      1036.6,
+      556,
+      1092.5,
+      569
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      1101.2,
+      557,
+      1115.9,
+      569
+     ]
+    },
+    {
+     "text": "sail",
+     "box": [
+      1124.6,
+      556,
+      1151,
+      569
+     ]
+    }
+   ]
+  },
+  {
+   "text": "on the same stretch of water as a boy. He",
+   "words": [
+    {
+     "text": "on",
+     "box": [
+      814,
+      589,
+      833,
+      598
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      840.6,
+      585,
+      863.8,
+      598
+     ]
+    },
+    {
+     "text": "same",
+     "box": [
+      871.5,
+      589,
+      910.5,
+      598
+     ]
+    },
+    {
+     "text": "stretch",
+     "box": [
+      918.1,
+      585,
+      968.8,
+      598
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      976.4,
+      585,
+      992.2,
+      598
+     ]
+    },
+    {
+     "text": "water",
+     "box": [
+      999.9,
+      586,
+      1042.1,
+      598
+     ]
+    },
+    {
+     "text": "as",
+     "box": [
+      1049.7,
+      589,
+      1065.5,
+      598
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      1073.1,
+      589,
+      1081.6,
+      598
+     ]
+    },
+    {
+     "text": "boy.",
+     "box": [
+      1089.2,
+      585,
+      1121.2,
+      602
+     ]
+    },
+    {
+     "text": "He",
+     "box": [
+      1128.8,
+      586,
+      1151,
+      598
+     ]
+    }
+   ]
+  },
+  {
+   "text": "says the hardest part of the job is the fog",
+   "words": [
+    {
+     "text": "says",
+     "box": [
+      814,
+      618,
+      846.7,
+      631
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      854.7,
+      614,
+      877.9,
+      627
+     ]
+    },
+    {
+     "text": "hardest",
+     "box": [
+      886,
+      614,
+      940.8,
+      627
+     ]
+    },
+    {
+     "text": "part",
+     "box": [
+      948.8,
+      615,
+      978.4,
+      631
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      986.4,
+      614,
+      1002.2,
+      627
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      1010.2,
+      614,
+      1033.5,
+      627
+     ]
+    },
+    {
+     "text": "job",
+     "box": [
+      1041.5,
+      614,
+      1065.7,
+      631
+     ]
+    },
+    {
+     "text": "is",
+     "box": [
+      1073.8,
+      614,
+      1086.4,
+      627
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      1094.4,
+      614,
+      1117.7,
+      627
+     ]
+    },
+    {
+     "text": "fog",
+     "box": [
+      1125.7,
+      614,
+      1151,
+      631
+     ]
+    }
+   ]
+  },
+  {
+   "text": "that rolls in from the estuary in autumn.",
+   "words": [
+    {
+     "text": "that",
+     "box": [
+      814,
+      643,
+      842.5,
+      656
+     ]
+    },
+    {
+     "text": "rolls",
+     "box": [
+      852.3,
+      643,
+      886,
+      656
+     ]
+    },
+    {
+     "text": "in",
+     "box": [
+      895.8,
+      643,
+      910.6,
+      656
+     ]
+    },
+    {
+     "text": "from",
+     "box": [
+      920.4,
+      643,
+      957.3,
+      656
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      967.1,
+      643,
+      990.3,
+      656
+     ]
+    },
+    {
+     "text": "estuary",
+     "box": [
+      1000.1,
+      644,
+      1054.9,
+      660
+     ]
+    },
+    {
+     "text": "in",
+     "box": [
+      1064.7,
+      643,
+      1079.5,
+      656
+     ]
+    },
+    {
+     "text": "autumn.",
+     "box": [
+      1089.3,
+      644,
+      1151,
+      656
+     ]
+    }
+   ]
+  },
+  {
+   "text": "\"You trust the radar, the chart and your",
+   "words": [
+    {
+     "text": "\"You",
+     "box": [
+      814,
+      673,
+      852.6,
+      685
+     ]
+    },
+    {
+     "text": "trust",
+     "box": [
+      863.3,
+      673,
+      897.1,
+      685
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      907.8,
+      672,
+      931,
+      685
+     ]
+    },
+    {
+     "text": "radar,",
+     "box": [
+      941.7,
+      672,
+      984.7,
+      688
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      995.4,
+      672,
+      1018.6,
+      685
+     ]
+    },
+    {
+     "text": "chart",
+     "box": [
+      1029.3,
+      672,
+      1067.3,
+      685
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      1078,
+      672,
+      1105.5,
+      685
+     ]
+    },
+    {
+     "text": "your",
+     "box": [
+      1116.2,
+      676,
+      1151,
+      689
+     ]
+    }
+   ]
+  },
+  {
+   "text": "ears,\" he said. \"In that order.\"",
+   "words": [
+    {
+     "text": "ears,\"",
+     "box": [
+      814,
+      702,
+      857.1,
+      717
+     ]
+    },
+    {
+     "text": "he",
+     "box": [
+      861.8,
+      701,
+      879.8,
+      714
+     ]
+    },
+    {
+     "text": "said.",
+     "box": [
+      884.5,
+      701,
+      919.9,
+      714
+     ]
+    },
+    {
+     "text": "\"In",
+     "box": [
+      924.6,
+      702,
+      948.2,
+      714
+     ]
+    },
+    {
+     "text": "that",
+     "box": [
+      953,
+      701,
+      981.5,
+      714
+     ]
+    },
+    {
+     "text": "order.\"",
+     "box": [
+      986.2,
+      701,
+      1037.8,
+      714
+     ]
+    }
+   ]
+  },
+  {
+   "text": "FERRY TIMES",
+   "words": [
+    {
+     "text": "FERRY",
+     "box": [
+      827,
+      787,
+      890.7,
+      801
+     ]
+    },
+    {
+     "text": "TIMES",
+     "box": [
+      896,
+      787,
+      954,
+      801
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Thursday to Sunday",
+   "words": [
+    {
+     "text": "Thursday",
+     "box": [
+      827,
+      816,
+      906.2,
+      834
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      911.5,
+      817,
+      927.3,
+      830
+     ]
+    },
+    {
+     "text": "Sunday",
+     "box": [
+      932.6,
+      816,
+      997,
+      834
+     ]
+    }
+   ]
+  },
+  {
+   "text": "First crossing 18:30",
+   "words": [
+    {
+     "text": "First",
+     "box": [
+      827,
+      845,
+      863.9,
+      859
+     ]
+    },
+    {
+     "text": "crossing",
+     "box": [
+      869.2,
+      845,
+      940,
+      863
+     ]
+    },
+    {
+     "text": "18:30",
+     "box": [
+      945.2,
+      845,
+      992.8,
+      859
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Last return 23:40",
+   "words": [
+    {
+     "text": "Last",
+     "box": [
+      827,
+      874,
+      862.9,
+      888
+     ]
+    },
+    {
+     "text": "return",
+     "box": [
+      868.2,
+      875,
+      917.8,
+      888
+     ]
+    },
+    {
+     "text": "23:40",
+     "box": [
+      923.1,
+      874,
+      970.7,
+      888
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Adults 3.50, children 1.75",
+   "words": [
+    {
+     "text": "Adults",
+     "box": [
+      827,
+      903,
+      879.8,
+      917
+     ]
+    },
+    {
+     "text": "3.50,",
+     "box": [
+      885.1,
+      903,
+      927.3,
+      920
+     ]
+    },
+    {
+     "text": "children",
+     "box": [
+      932.6,
+      903,
+      999.2,
+      917
+     ]
+    },
+    {
+     "text": "1.75",
+     "box": [
+      1004.4,
+      903,
+      1041.4,
+      917
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Bicycles travel free",
+   "words": [
+    {
+     "text": "Bicycles",
+     "box": [
+      827,
+      932,
+      896.7,
+      950
+     ]
+    },
+    {
+     "text": "travel",
+     "box": [
+      902,
+      932,
+      948.4,
+      946
+     ]
+    },
+    {
+     "text": "free",
+     "box": [
+      953.7,
+      932,
+      986.4,
+      946
+     ]
+    }
+   ]
+  }
+ ]
+}

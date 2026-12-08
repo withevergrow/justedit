@@ -1,0 +1,102 @@
+{
+ "family": "Gatecode",
+ "slug": "gatecode",
+ "source": "justedit",
+ "version": "1.000",
+ "intent": "display",
+ "collection": "display",
+ "genre": "Soft-corner monospace",
+ "feel": [
+  "technical",
+  "calm"
+ ],
+ "tags": [
+  "mono",
+  "monospace",
+  "labels",
+  "techno"
+ ],
+ "categories": [
+  "Display",
+  "Poster"
+ ],
+ "refs": [
+  1,
+  3
+ ],
+ "description": "Monospaced with softened corners. Labels, tickets and tech captions.",
+ "concept": "Monospace on a 600-unit cell: squared superelliptic curves with every corner softened, slashed zero, square dots; wide letters are narrowed to the cell, narrow ones get serifs-free centring.",
+ "sample": "GATE 12 / BOARDING 06:45",
+ "category": "mono",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": {
+  "400": "Regular",
+  "700": "Bold"
+ },
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/gatecode/gatecode-400.woff2",
+   "woff": "assets/fonts/originals/gatecode/gatecode-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/gatecode/gatecode-700.woff2",
+   "woff": "assets/fonts/originals/gatecode/gatecode-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 21304,
+   "woff": 25348
+  },
+  "700": {
+   "woff2": 20852,
+   "woff": 25284
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 540
+ },
+ "glyphs": 382,
+ "kerningPairs": {
+  "400": 0,
+  "700": 0
+ },
+ "built": "tools/typefoundry/build_display.py",
+ "parameters": {
+  "base": {
+   "st": 90,
+   "ratio": 0.92,
+   "wid": 1.0,
+   "sq": 0.8,
+   "aperture": 0.28,
+   "term": "h",
+   "mono": 600,
+   "kern": 0,
+   "corner": 14,
+   "softin": 4,
+   "dot": "square",
+   "xh": 540,
+   "join": 0.84,
+   "v": {
+    "zero": "slash"
+   }
+  },
+  "instances": {
+   "400": {},
+   "700": {
+    "st": 132,
+    "join": 0.74
+   }
+  }
+ }
+}

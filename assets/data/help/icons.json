@@ -1,0 +1,583 @@
+{
+  "icons.styles": {
+    "title": "34 icon styles",
+    "short": "Every icon comes in 34 styles, from clean line to 3D clay and festive looks.",
+    "long": "Each of the 1,000 icons is drawn in 34 styles that match each other, so a whole design stays consistent. Pick a style here and the icons below, search results and new icons all come in it at once. To change icons already on the page, select them: the same strip appears with your icon in every style, and pointing at a style previews it on the page.",
+    "where": [
+      "Give a whole design one consistent icon look",
+      "Try a playful or premium look without redrawing anything",
+      "Match icons to a brand or a season"
+    ]
+  },
+  "icons.popular": {
+    "title": "Popular icons",
+    "short": "The icons people use most, in the style you picked.",
+    "long": "Click an icon to add it to the middle of the page, or drag it to where you want it. It comes in the chosen style and colour. Search above or open All categories for the other 1,000.",
+    "where": [
+      "Start a design quickly",
+      "Add a familiar symbol next to a heading"
+    ]
+  },
+  "icons.categories": {
+    "title": "All categories",
+    "short": "33 groups of icons, from arrows and weather to festivals and avatars.",
+    "long": "Choose a category to see all of its icons in the current style. Icons appear as you scroll and stay on this device after the first time.",
+    "where": [
+      "Browse when you are not sure of the word to search",
+      "Find related icons for a set (travel, food, money)"
+    ]
+  },
+  "icons.color": {
+    "title": "Colour for new icons",
+    "short": "The colour or palette new icons come in.",
+    "long": "Single-colour styles (Line, Solid, Sketch, Pixel and others) take one ink colour. Colourful styles take a palette: the style's own, one of the eight JustEdit palettes, or your brand kit. This only changes icons you add next; to recolour an icon on the page, select it and choose Colours on the toolbar.",
+    "where": [
+      "Match new icons to your brand colours",
+      "Keep a set of icons in one palette"
+    ]
+  },
+  "icons.color.swatch": {
+    "title": "Ink colour",
+    "short": "New icons in single-colour styles come in this colour.",
+    "long": "Pick a colour and the icons in the panel redraw in it. Icons already on the page keep their colour.",
+    "where": [
+      "Dark icons on light designs",
+      "White icons on photos or dark backgrounds"
+    ]
+  },
+  "icons.color.custom": {
+    "title": "Any colour",
+    "short": "Choose any ink colour for new icons.",
+    "long": "Opens the colour picker. The colour you choose is kept for next time.",
+    "where": [
+      "Match an exact brand colour"
+    ]
+  },
+  "icons.palette": {
+    "title": "Icon palette",
+    "short": "The colours a colourful style is drawn in.",
+    "long": "A palette sets every colour in an icon together: main colour, highlights, shadow and shine. The style's own palette is first; the JustEdit palettes work in every colourful style, so icons in different styles still match.",
+    "where": [
+      "Keep icons in different styles in one family of colours",
+      "Turn a playful style more premium (Champagne Gold, Obsidian)"
+    ]
+  },
+  "icons.palette.brand": {
+    "title": "My brand palette",
+    "short": "Draw colourful icons in your brand kit colours.",
+    "long": "Uses the first colours of your brand kit for the icon's colour roles. Set up the kit in Brand kit.",
+    "where": [
+      "Company materials",
+      "A consistent look across a campaign"
+    ]
+  },
+  "icons.offline": {
+    "title": "Use offline",
+    "short": "Keep icon styles on this device so they work without a connection.",
+    "long": "A style downloads the first time you use it and is kept on this device. The icons you look at in every style are small files that are kept too. Manage offline styles to save all 34 at once or free space style by style.",
+    "where": [
+      "Working on a plane or with a weak connection",
+      "Freeing space on a phone"
+    ]
+  },
+  "icons.lucide": {
+    "title": "Lucide icons",
+    "short": "2,100 open-source line icons that take any colour.",
+    "long": "A large, consistent line icon set. Select a Lucide icon on the page and choose Styles: when our styles have the same icon, you can switch it to any of the 34 styles.",
+    "where": [
+      "Technical and interface icons our styles do not have",
+      "Very thin, precise line work"
+    ]
+  },
+  "icons.phosphor": {
+    "title": "Phosphor icons",
+    "short": "1,800 icons in six weights.",
+    "long": "A flexible icon family in thin, light, regular, bold, fill and duotone weights. Many Phosphor icons have a twin in our styles, so they can switch into the 34 styles too.",
+    "where": [
+      "Icons in a heavier or lighter weight",
+      "Duotone icons"
+    ]
+  },
+  "icons.switch.tabs": {
+    "title": "Style or icon",
+    "short": "Change the look of the selected icons, or swap them for another icon in the same look.",
+    "long": "Style shows your icon in all 34 styles. Swap icon shows other icons in the style it has now, starting with its own category; search to find any icon. Both preview on the page as you point at them and apply when you click.",
+    "where": [
+      "Try a new look without losing colours or position",
+      "Replace an icon but keep its size, place and style"
+    ]
+  },
+  "icons.switch.scope": {
+    "title": "Apply to",
+    "short": "Change only the selected icons, or every icon on this page at once.",
+    "long": "Whole page changes every icon on the current page in one step, including Lucide and Phosphor icons that have a twin in our styles. One undo puts them all back.",
+    "where": [
+      "Give a finished design a new icon style in one go",
+      "Make icons from different sources match"
+    ]
+  },
+  "icons.switch.grid": {
+    "title": "This icon in every style",
+    "short": "Point at a style to see it on the page; click to apply.",
+    "long": "Each tile is the selected icon drawn in that style, in its colours. Pointing at a tile (or moving to it with the arrow keys) shows it on the page straight away without changing anything yet. Click or press Enter to apply it, as one step you can undo. Esc, or moving away, puts the icon back as it was. On a phone, tap a style to apply it.",
+    "where": [
+      "Compare looks on the real design before you choose",
+      "Restyle several icons, or the whole page, at once"
+    ]
+  },
+  "icons.switch.done": {
+    "title": "Done",
+    "short": "Back to adding icons.",
+    "long": "Closes the style switcher and shows the icon grid again. The selected icons stay as they are now.",
+    "where": [
+      "When you are happy with the style"
+    ]
+  },
+  "icons.switch.original": {
+    "title": "Original",
+    "short": "The icon as it was before it changed style.",
+    "long": "A Lucide or Phosphor icon switched to another style can go back to its original drawing and colour from here, as long as this design stays open. Undo works too.",
+    "where": [
+      "Compare a new style with the original"
+    ]
+  },
+  "icons.switch.find": {
+    "title": "Find a similar icon",
+    "short": "Search our icons for an icon like this one.",
+    "long": "Not every Lucide or Phosphor icon has a twin in our styles. This searches our icons for its name; pick a result to swap the icon for it in any of the 34 styles.",
+    "where": [
+      "A Lucide or Phosphor icon that cannot change style"
+    ]
+  },
+  "icons.switch.search": {
+    "title": "Search icons to swap",
+    "short": "Find another icon in the same style.",
+    "long": "Results are drawn in the style and colours of the selected icon. Point at one to try it on the page; click to swap. Size, position, rotation and effects stay the same.",
+    "where": [
+      "Replace a placeholder icon",
+      "Try a few icons in the same spot"
+    ]
+  },
+  "icons.style.line": {
+    "title": "Line style",
+    "short": "A precise 1.75px outline with round caps and joins. The default for any interface.",
+    "long": "A precise 1.75px outline with round caps and joins. The default for any interface. A single-colour style: it takes one ink colour, kept when you switch to it. Part of the Essentials group.",
+    "where": [
+      "Interfaces, menus and forms",
+      "Clean business documents",
+      "Anywhere the icon should stay quiet"
+    ]
+  },
+  "icons.style.solid": {
+    "title": "Solid style",
+    "short": "The filled companion to Line: bold mass, crisp knockouts, solid arrowheads, and parts, badges and slashes set apart by a precise gap.",
+    "long": "The filled companion to Line: bold mass, crisp knockouts, solid arrowheads, and parts, badges and slashes set apart by a precise gap. A single-colour style: it takes one ink colour, kept when you switch to it. Part of the Essentials group.",
+    "where": [
+      "Interfaces, menus and forms",
+      "Clean business documents",
+      "Anywhere the icon should stay quiet"
+    ]
+  },
+  "icons.style.duo": {
+    "title": "Duo style",
+    "short": "The line drawing over a soft tonal fill of the object's mass. Recolour the tone with --with-duo and the accent detail with --with-duo-accent.",
+    "long": "The line drawing over a soft tonal fill of the object's mass. Recolour the tone with --with-duo and the accent detail with --with-duo-accent. A single-colour style: it takes one ink colour, kept when you switch to it. Part of the Essentials group.",
+    "where": [
+      "Interfaces, menus and forms",
+      "Clean business documents",
+      "Anywhere the icon should stay quiet"
+    ]
+  },
+  "icons.style.gloss": {
+    "title": "Gloss style",
+    "short": "Inflated, glossy and pillowy: soft-vinyl forms with carved specular highlights, in one flat colour.",
+    "long": "Inflated, glossy and pillowy: soft-vinyl forms with carved specular highlights, in one flat colour. A single-colour style: it takes one ink colour, kept when you switch to it. Part of the Playful group.",
+    "where": [
+      "Kids, parties and invitations",
+      "Friendly social posts",
+      "Stickers and badges"
+    ]
+  },
+  "icons.style.engrave": {
+    "title": "Engrave style",
+    "short": "Banknote intaglio: a crisp contour that swells on its shadow side, swelling burin hatching that models light and shade, and a hatched cast shadow.",
+    "long": "Banknote intaglio: a crisp contour that swells on its shadow side, swelling burin hatching that models light and shade, and a hatched cast shadow. A single-colour style: it takes one ink colour, kept when you switch to it. Part of the Artistic group.",
+    "where": [
+      "Editorial layouts and zines",
+      "Craft, vintage and hand-made looks",
+      "Menus and labels with character"
+    ]
+  },
+  "icons.style.blueprint": {
+    "title": "Blueprint style",
+    "short": "A drafting-table drawing that shows its work: chain-dash centre lines, fillet construction, a dimension line and open control nodes around a precise 1.25px line. Set --with-accent for a two-tone blueprint.",
+    "long": "A drafting-table drawing that shows its work: chain-dash centre lines, fillet construction, a dimension line and open control nodes around a precise 1.25px line. Set --with-accent for a two-tone blueprint. A single-colour style: it takes one ink colour, kept when you switch to it. Part of the Artistic group.",
+    "where": [
+      "Editorial layouts and zines",
+      "Craft, vintage and hand-made looks",
+      "Menus and labels with character"
+    ]
+  },
+  "icons.style.sketch": {
+    "title": "Sketch style",
+    "short": "Marker ink over pencil: loose hand-drawn strokes that cross at corners and overshoot their loops, with light shadow-side hatching.",
+    "long": "Marker ink over pencil: loose hand-drawn strokes that cross at corners and overshoot their loops, with light shadow-side hatching. A single-colour style: it takes one ink colour, kept when you switch to it. Part of the Artistic group.",
+    "where": [
+      "Editorial layouts and zines",
+      "Craft, vintage and hand-made looks",
+      "Menus and labels with character"
+    ]
+  },
+  "icons.style.glass": {
+    "title": "Glass style",
+    "short": "Soft frosted glass: a calm colour glows through a translucent pane with a fine light rim and a gentle shadow.",
+    "long": "Soft frosted glass: a calm colour glows through a translucent pane with a fine light rim and a gentle shadow. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the 3D & glass group.",
+    "where": [
+      "Hero images and posters",
+      "Social posts that need depth",
+      "Premium launch graphics"
+    ]
+  },
+  "icons.style.kawaii": {
+    "title": "Kawaii style",
+    "short": "Chubby pastel shapes with a soft thick outline and a tiny blushing face: the cutest icons on the web.",
+    "long": "Chubby pastel shapes with a soft thick outline and a tiny blushing face: the cutest icons on the web. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Playful group.",
+    "where": [
+      "Kids, parties and invitations",
+      "Friendly social posts",
+      "Stickers and badges"
+    ]
+  },
+  "icons.style.sticker": {
+    "title": "Sticker style",
+    "short": "Die-cut vinyl stickers in candy colours: bold ink outlines, a puffy white border, a soft drop shadow, a glossy shine and a sparkle or two.",
+    "long": "Die-cut vinyl stickers in candy colours: bold ink outlines, a puffy white border, a soft drop shadow, a glossy shine and a sparkle or two. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Playful group.",
+    "where": [
+      "Kids, parties and invitations",
+      "Friendly social posts",
+      "Stickers and badges"
+    ]
+  },
+  "icons.style.pixel": {
+    "title": "Pixel style",
+    "short": "Hand-tuned 16-bit pixel art on a 24 grid: crisp one-pixel outlines, a shaded sprite body and a highlight pixel. Pixel-perfect at 24, 48 and 72 px.",
+    "long": "Hand-tuned 16-bit pixel art on a 24 grid: crisp one-pixel outlines, a shaded sprite body and a highlight pixel. Pixel-perfect at 24, 48 and 72 px. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Playful group.",
+    "where": [
+      "Kids, parties and invitations",
+      "Friendly social posts",
+      "Stickers and badges"
+    ]
+  },
+  "icons.style.retro": {
+    "title": "Retro style",
+    "short": "Warm 70s vibes: chunky outlines, sunset-striped fills and a hard offset shadow, like a vintage patch.",
+    "long": "Warm 70s vibes: chunky outlines, sunset-striped fills and a hard offset shadow, like a vintage patch. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Playful group.",
+    "where": [
+      "Kids, parties and invitations",
+      "Friendly social posts",
+      "Stickers and badges"
+    ]
+  },
+  "icons.style.luxe": {
+    "title": "Luxe style",
+    "short": "Premium multi-layered 3D: jewel enamel, polished gold and ruby set in deep extruded slabs, with soft shadows, lit chamfers and crisp highlights.",
+    "long": "Premium multi-layered 3D: jewel enamel, polished gold and ruby set in deep extruded slabs, with soft shadows, lit chamfers and crisp highlights. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the 3D & glass group.",
+    "where": [
+      "Hero images and posters",
+      "Social posts that need depth",
+      "Premium launch graphics"
+    ]
+  },
+  "icons.style.bauhaus": {
+    "title": "Bauhaus style",
+    "short": "Bauhaus compositions in miniature: circles, arches, half and quarter discs and pills in red, yellow, blue and black.",
+    "long": "Bauhaus compositions in miniature: circles, arches, half and quarter discs and pills in red, yellow, blue and black. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Product group.",
+    "where": [
+      "App and product marketing",
+      "Feature lists and pricing tables",
+      "Presentations with a modern feel"
+    ]
+  },
+  "icons.style.skeuo": {
+    "title": "Skeuo style",
+    "short": "Skeuomorphic: every icon is a tactile object in a real material (paper, leather, metal, brass, wood, glass), lit from above with soft shadows, inner walls and debossed detail.",
+    "long": "Skeuomorphic: every icon is a tactile object in a real material (paper, leather, metal, brass, wood, glass), lit from above with soft shadows, inner walls and debossed detail. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the 3D & glass group.",
+    "where": [
+      "Hero images and posters",
+      "Social posts that need depth",
+      "Premium launch graphics"
+    ]
+  },
+  "icons.style.anime": {
+    "title": "Anime style",
+    "short": "Anime cel style: crisp tapered ink line art, flat cel colour with one hard shadow tone, bright specular shine and the odd sparkle, in sky blue, sakura pink and warm gold.",
+    "long": "Anime cel style: crisp tapered ink line art, flat cel colour with one hard shadow tone, bright specular shine and the odd sparkle, in sky blue, sakura pink and warm gold. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Artistic group.",
+    "where": [
+      "Editorial layouts and zines",
+      "Craft, vintage and hand-made looks",
+      "Menus and labels with character"
+    ]
+  },
+  "icons.style.gothic": {
+    "title": "Gothic style",
+    "short": "Cathedral craft: carved limestone, stained glass in ruby, sapphire, gold and emerald set in dark lead, pointed arches, tracery and rose windows.",
+    "long": "Cathedral craft: carved limestone, stained glass in ruby, sapphire, gold and emerald set in dark lead, pointed arches, tracery and rose windows. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Artistic group.",
+    "where": [
+      "Editorial layouts and zines",
+      "Craft, vintage and hand-made looks",
+      "Menus and labels with character"
+    ]
+  },
+  "icons.style.pastel": {
+    "title": "Pastel style",
+    "short": "Soft pastel colour fields in lavender, peach, mint, baby blue, butter and blush, with gentle tonal depth.",
+    "long": "Soft pastel colour fields in lavender, peach, mint, baby blue, butter and blush, with gentle tonal depth. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Playful group.",
+    "where": [
+      "Kids, parties and invitations",
+      "Friendly social posts",
+      "Stickers and badges"
+    ]
+  },
+  "icons.style.coquette": {
+    "title": "Coquette style",
+    "short": "Ballet-pink romance: blush satin objects tied with ribbon-red bows, pearls, lace and delicate gold.",
+    "long": "Ballet-pink romance: blush satin objects tied with ribbon-red bows, pearls, lace and delicate gold. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Artistic group.",
+    "where": [
+      "Editorial layouts and zines",
+      "Craft, vintage and hand-made looks",
+      "Menus and labels with character"
+    ]
+  },
+  "icons.style.plush": {
+    "title": "Plush style",
+    "short": "Stuffed-toy icons sewn from felt: puffy panels, dark piping, running stitches, buttons and embroidered details.",
+    "long": "Stuffed-toy icons sewn from felt: puffy panels, dark piping, running stitches, buttons and embroidered details. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Playful group.",
+    "where": [
+      "Kids, parties and invitations",
+      "Friendly social posts",
+      "Stickers and badges"
+    ]
+  },
+  "icons.style.clay": {
+    "title": "Clay style",
+    "short": "Soft faux-3D clay: plump, inflated objects of matte clay and soft vinyl, lit from above with a visible thickness, a soft ground shadow and glossy candy badges.",
+    "long": "Soft faux-3D clay: plump, inflated objects of matte clay and soft vinyl, lit from above with a visible thickness, a soft ground shadow and glossy candy badges. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the 3D & glass group.",
+    "where": [
+      "Hero images and posters",
+      "Social posts that need depth",
+      "Premium launch graphics"
+    ]
+  },
+  "icons.style.bento": {
+    "title": "Bento style",
+    "short": "Feature-grid tiles: each glyph sits on a soft gradient squircle with a hairline highlight, in a crisp duotone with a gentle lift.",
+    "long": "Feature-grid tiles: each glyph sits on a soft gradient squircle with a hairline highlight, in a crisp duotone with a gentle lift. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Product group.",
+    "where": [
+      "App and product marketing",
+      "Feature lists and pricing tables",
+      "Presentations with a modern feel"
+    ]
+  },
+  "icons.style.suite": {
+    "title": "Suite style",
+    "short": "Office-suite colour icons: layered flat planes in calm blues and violets with gentle gradients, folded corners and bright badges.",
+    "long": "Office-suite colour icons: layered flat planes in calm blues and violets with gentle gradients, folded corners and bright badges. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Essentials group.",
+    "where": [
+      "Interfaces, menus and forms",
+      "Clean business documents",
+      "Anywhere the icon should stay quiet"
+    ]
+  },
+  "icons.style.dock": {
+    "title": "Dock style",
+    "short": "App-icon tiles: a glossy continuous-corner squircle in a rich two-tone colour carrying a raised, softly shaded glyph, so a set of icons looks like a colourful dock.",
+    "long": "App-icon tiles: a glossy continuous-corner squircle in a rich two-tone colour carrying a raised, softly shaded glyph, so a set of icons looks like a colourful dock. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Product group.",
+    "where": [
+      "App and product marketing",
+      "Feature lists and pricing tables",
+      "Presentations with a modern feel"
+    ]
+  },
+  "icons.style.liquid": {
+    "title": "Liquid style",
+    "short": "Clear, thick, refractive glass: a faintly tinted body with a crisp specular rim, a deep refraction edge, a soft lens highlight and a coloured caustic glow.",
+    "long": "Clear, thick, refractive glass: a faintly tinted body with a crisp specular rim, a deep refraction edge, a soft lens highlight and a coloured caustic glow. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the 3D & glass group.",
+    "where": [
+      "Hero images and posters",
+      "Social posts that need depth",
+      "Premium launch graphics"
+    ]
+  },
+  "icons.style.chrome": {
+    "title": "Chrome style",
+    "short": "Liquid metal Y2K chrome: every icon an inflated, polished object with a mirror horizon, bevelled rim, crisp glint and soft shadow.",
+    "long": "Liquid metal Y2K chrome: every icon an inflated, polished object with a mirror horizon, bevelled rim, crisp glint and soft shadow. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the 3D & glass group.",
+    "where": [
+      "Hero images and posters",
+      "Social posts that need depth",
+      "Premium launch graphics"
+    ]
+  },
+  "icons.style.soft-3d": {
+    "title": "Soft 3D style",
+    "short": "Soft studio-lit 3D: real objects in a gentle 3/4 view with volume, rounded bevels and natural materials, symbols as rounded front-facing forms, people as soft 3D busts.",
+    "long": "Soft studio-lit 3D: real objects in a gentle 3/4 view with volume, rounded bevels and natural materials, symbols as rounded front-facing forms, people as soft 3D busts. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the 3D & glass group.",
+    "where": [
+      "Hero images and posters",
+      "Social posts that need depth",
+      "Premium launch graphics"
+    ]
+  },
+  "icons.style.brutal": {
+    "title": "Brutal style",
+    "short": "Neo-brutalism: thick black outlines, flat loud colours and a hard offset shadow, like the boldest startup sites.",
+    "long": "Neo-brutalism: thick black outlines, flat loud colours and a hard offset shadow, like the boldest startup sites. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Product group.",
+    "where": [
+      "App and product marketing",
+      "Feature lists and pricing tables",
+      "Presentations with a modern feel"
+    ]
+  },
+  "icons.style.utsav": {
+    "title": "Utsav style",
+    "short": "Indian festive craft: warm marigold forms with a plum outline, a fine gold inner line, rangoli dot-work, rosette badges and a tiny diya flame.",
+    "long": "Indian festive craft: warm marigold forms with a plum outline, a fine gold inner line, rangoli dot-work, rosette badges and a tiny diya flame. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Holidays group.",
+    "where": [
+      "Seasonal sales and greetings",
+      "Festival posters and cards",
+      "Event invitations"
+    ]
+  },
+  "icons.style.rangoli": {
+    "title": "Rangoli style",
+    "short": "Indian festival icons for Diwali, Durga Puja and Holi: clean objects in a warm festive glow, each with one motif of its own (rangoli petals, lotus, toran, marigold, diya flame or gulal).",
+    "long": "Indian festival icons for Diwali, Durga Puja and Holi: clean objects in a warm festive glow, each with one motif of its own (rangoli petals, lotus, toran, marigold, diya flame or gulal). A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Holidays group.",
+    "where": [
+      "Seasonal sales and greetings",
+      "Festival posters and cards",
+      "Event invitations"
+    ]
+  },
+  "icons.style.halloween": {
+    "title": "Halloween style",
+    "short": "Spooky-cute Halloween: chunky pumpkin, witch-purple, midnight and bone-white forms with a dark outline, carved details glowing with candlelight, slime goo dripping from broad edges, peeking eyes, and a tiny bat, spider or moon.",
+    "long": "Spooky-cute Halloween: chunky pumpkin, witch-purple, midnight and bone-white forms with a dark outline, carved details glowing with candlelight, slime goo dripping from broad edges, peeking eyes, and a tiny bat, spider or moon. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Holidays group.",
+    "where": [
+      "Seasonal sales and greetings",
+      "Festival posters and cards",
+      "Event invitations"
+    ]
+  },
+  "icons.style.christmas": {
+    "title": "Christmas style",
+    "short": "Cosy holiday icons: cranberry, pine and gold forms with a soft warm light, a snow cap resting on every top edge, candy-cane stripes and a sprig of holly.",
+    "long": "Cosy holiday icons: cranberry, pine and gold forms with a soft warm light, a snow cap resting on every top edge, candy-cane stripes and a sprig of holly. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Holidays group.",
+    "where": [
+      "Seasonal sales and greetings",
+      "Festival posters and cards",
+      "Event invitations"
+    ]
+  },
+  "icons.style.lunar-new-year": {
+    "title": "Lunar New Year style",
+    "short": "Lunar New Year: lucky red lacquer with a gold-foil rim, gold and jade parts, paper-cut cloud scrolls, silk tassels and plum blossoms.",
+    "long": "Lunar New Year: lucky red lacquer with a gold-foil rim, gold and jade parts, paper-cut cloud scrolls, silk tassels and plum blossoms. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Holidays group.",
+    "where": [
+      "Seasonal sales and greetings",
+      "Festival posters and cards",
+      "Event invitations"
+    ]
+  },
+  "icons.style.valentine": {
+    "title": "Valentine style",
+    "short": "Cute Valentine's stickers: pink-to-red cartoon shapes in a warm berry outline, a soft shine, polka dots and sprinkles, tiny blushing faces and little floating hearts.",
+    "long": "Cute Valentine's stickers: pink-to-red cartoon shapes in a warm berry outline, a soft shine, polka dots and sprinkles, tiny blushing faces and little floating hearts. A colourful style: it takes a palette, and keeps its colours when you switch between colourful styles with a JustEdit palette. Part of the Holidays group.",
+    "where": [
+      "Seasonal sales and greetings",
+      "Festival posters and cards",
+      "Event invitations"
+    ]
+  },
+  "icons.picker": {
+    "title": "All icon styles",
+    "short": "Every style side by side, grouped, each with the same four icons.",
+    "long": "Opens a page with all 34 styles in groups (line and solid, hand-drawn, flat colour, 3D and glass, app tiles, cute, holidays). Each card shows the same heart, star, camera and coffee cup, so you can compare them. Pick one and new icons come in it; the choice is remembered on this device.",
+    "where": [
+      "Choosing a look for a whole set of icons",
+      "Matching icons to a brand or a season"
+    ]
+  },
+  "icons.recent": {
+    "title": "Recently used icons",
+    "short": "The icons you added lately, in the style you used.",
+    "long": "Add one again with a click, or drag it onto the page. The list stays on this device.",
+    "where": [
+      "Using the same icons across several designs"
+    ]
+  },
+  "icons.search.style": {
+    "title": "Results in your style",
+    "short": "Icons that match your search, in the style you picked.",
+    "long": "The search understands near spellings and everyday words (house finds home, love finds heart). See all opens every result on its own page.",
+    "where": [
+      "Finding an icon by name or by what it shows"
+    ]
+  },
+  "icons.search.others": {
+    "title": "Same icons in other styles",
+    "short": "Your top results drawn in other styles.",
+    "long": "Styles you used lately come first. Click an icon to add it in that style, or choose Use to make that style the one for new icons. See all shows every other style.",
+    "where": [
+      "Comparing styles for the icon you need"
+    ]
+  },
+  "icons.search.lucide": {
+    "title": "Lucide results",
+    "short": "Line icons from Lucide that match your search.",
+    "long": "Lucide icons take any colour and line weight. Select one on the page to restyle it in one of the 34 styles when it has a twin.",
+    "where": [
+      "Interface and diagram icons"
+    ]
+  },
+  "icons.search.phosphor": {
+    "title": "Phosphor results",
+    "short": "Icons from Phosphor in six weights that match your search.",
+    "long": "Phosphor has thin, light, regular, bold, fill and duotone versions of most icons.",
+    "where": [
+      "Icons that need a heavier or a filled weight"
+    ]
+  },
+  "icons.search.emoji": {
+    "title": "Emoji results",
+    "short": "Full-colour emoji that match your search.",
+    "long": "Emoji keep their own colours. Tint one from the toolbar to turn it into a single brand colour.",
+    "where": [
+      "Friendly, expressive accents on social posts"
+    ]
+  },
+  "icons.search.page": {
+    "title": "Search this category",
+    "short": "Search only the icons on this page.",
+    "long": "Type a word to narrow the category. Near spellings work too.",
+    "where": [
+      "Finding one icon in a long category"
+    ]
+  },
+  "icons.look.color": {
+    "title": "Icon colour",
+    "short": "Recolour the selected icons in one step.",
+    "long": "Pick a swatch or the colour picker. One-colour styles, Lucide and Phosphor take any colour; Undo brings the last colour back.",
+    "where": [
+      "Matching icons to text or a brand colour"
+    ]
+  },
+  "icons.look.weight": {
+    "title": "Line weight",
+    "short": "Make the lines of the selected icons thinner or bolder.",
+    "long": "Works for Lucide and for the line styles (Line, Duo, Sketch, Engrave). Double-click the label to go back to the default weight.",
+    "where": [
+      "Matching icons to the weight of a font",
+      "Bolder icons that read at small sizes"
+    ]
+  }
+}

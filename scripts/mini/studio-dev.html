@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Mini app studio (development page)</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../../assets/css/app.css">
+<link rel="stylesheet" href="../../assets/css/le-skins.css">
+<link rel="stylesheet" href="../../assets/css/mini-pages.css">
+<link rel="stylesheet" href="../../assets/css/mini-studio.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}</script>
+</head>
+<body class="ms-body">
+<a class="skip" href="#ms-stage">Skip to the pages</a>
+<h1 class="ms-sr">Fixture maker</h1>
+<!-- Development and test page for the studio (docs/MINIAPPS.md). Not shipped. ?app=<id> mounts a real app instead of the fixture. -->
+<div class="ms" id="ms" data-app="fixture" data-state="loading"></div>
+<script>(function(){var a=new URLSearchParams(location.search).get('app');if(a&&/^[a-z]{2,20}$/.test(a))document.getElementById('ms').setAttribute('data-app',a);})();</script>
+<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/le-fonts.js" defer></script>
+<script src="../../assets/js/le-fonts-originals.js" defer></script>
+<script src="../../assets/js/le-mini.js" defer></script>
+<script src="fixture.js" defer></script>
+<script src="../../assets/js/le-mini-studio.js" defer></script>
+</body>
+</html>

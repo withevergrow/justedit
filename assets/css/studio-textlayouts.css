@@ -1,0 +1,62 @@
+/* JustEdit: text layout library in the Text panel (assets/js/le-studio-textlayouts.js). Tokens from app.css; see docs/DESIGN.md.
+   The card art is a miniature of the page, so it is painted in the page's own colour by the script, not by a theme token. */
+.tl-lib { margin-top: var(--pk-section-gap, 20px); }
+.tl-lib [hidden] { display: none !important; }
+.tl-lib .sx-sec-head { margin-bottom: 8px; }
+.tl-n { font-size: 12px; font-weight: 650; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tl-host { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.tl-search input { font-size: 16px; }
+
+/* The search and the mood chips are the panel's sticky region (LE.pk.search, LE.pk.chips); the chips keep the .tl-mood name. */
+.tl-opts { display: grid; gap: 2px; }
+.tl-opts:empty { display: none; }
+
+.tl-h { margin: 6px 0 0; font-size: 12.5px; font-weight: 720; color: var(--ink); }
+.tl-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 2px 0 6px; }
+
+.tl-card {
+  display: flex; flex-direction: column; min-width: 0; padding: 0; overflow: hidden; cursor: pointer; text-align: left;
+  border: 1px solid var(--border); border-radius: var(--r-md, 12px); background: var(--surface); color: var(--ink); font: inherit;
+  transition: transform var(--dur-2, 0.18s) var(--ease), box-shadow var(--dur-2, 0.18s) var(--ease), border-color var(--dur-1, 0.12s) var(--ease);
+}
+.tl-card:hover { border-color: var(--border-hover); box-shadow: var(--shadow-sm); transform: translateY(-1px); }
+.tl-card:active { transform: scale(0.985); }
+.tl-card[aria-busy="true"] { opacity: 0.6; cursor: progress; }
+.tl-art { position: relative; display: block; aspect-ratio: 4 / 3; border-bottom: 1px solid var(--border); }
+.tl-art canvas { display: block; width: 100%; height: 100%; }
+.tl-card small {
+  display: block; padding: 7px 10px 8px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+  font-size: 11.5px; font-weight: 650; color: var(--muted);
+}
+
+/* Group folds are the shared fold cards (le-panelkit.css, le-panelux.js); the panel adds a live example strip. */
+.tl-browse > .tl-fold:first-of-type { margin-top: 14px; }
+.tl-fold-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.tl-fold-n { font-size: 12px; font-weight: 600; color: var(--faint); font-variant-numeric: tabular-nums; }
+.tl-fold > .tl-grid { padding: 2px 0 0; }
+.tl-fold .le-fold-pv .tl-art { position: absolute; inset: 0; aspect-ratio: auto; border: 0; }
+.tl-fold .le-fold-pv .tl-art canvas { width: 100%; height: 100%; }
+
+/* Fonts: one row under the "Add a…" buttons, three live samples and a chevron. */
+.sx-fonts-row {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-top: 8px; padding: 8px 12px; text-align: left;
+  border: 1px solid var(--line, var(--border)); border-radius: var(--pk-tile-r, 12px); background: transparent; color: var(--ink); cursor: pointer;
+  transition: background var(--pk-dur-fast, 0.12s) var(--ease), transform var(--pk-dur-fast, 0.12s) var(--ease);
+}
+.sx-fonts-row:hover { background: var(--fill); }
+.sx-fonts-row:active { transform: scale(0.98); }
+.sx-fonts-row:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sx-fonts-pv { display: flex; align-items: baseline; gap: 8px; flex: none; }
+.sx-fonts-pv i { font-style: normal; font-size: 24px; line-height: 1; }
+.sx-fonts-l { display: grid; gap: 1px; min-width: 0; flex: 1; }
+.sx-fonts-l b { font-size: 13px; font-weight: 650; }
+.sx-fonts-l small { font-size: 12px; color: var(--faint); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.sx-fonts-go { flex: none; display: grid; place-items: center; color: var(--muted); }
+.sx-fonts-go svg { width: 16px; height: 16px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .sx-fonts-row { transition: none; }
+  .sx-fonts-row:active { transform: none; }
+  .tl-card, .tl-mood { transition: none; }
+  .tl-card:hover, .tl-card:active { transform: none; }
+}

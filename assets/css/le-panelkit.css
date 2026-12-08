@@ -1,0 +1,901 @@
+/* JustEdit panel kit: the shared panel primitives of both studios (Design Studio #sx-panel, PDF Studio .ps-panel).
+   Loaded with the first paint after studio.css / pdf-studio.css, so it settles the look before any panel draws.
+   Tokens only (docs/DESIGN.md); the rules, the class names and the JS API (le-panelkit.js, LE.pk) are in
+   docs/PANEL-UX.md. The component spec is docs/research/UI-REDESIGN-SPEC-2026-11.md section 6.
+
+   Layering: the new components are .pk-*. Older class names (.sx-sticky, .sx-search, .sx-seg, .sx-chip, .sx-empty,
+   .sx-toast, .sx-menu, .sx-sheet-actions …) are aliased to the same spec at panel specificity (.sx-panel …), which beats
+   studio.css and the modules' own files but not a theme's deliberate override in le-skins.css (themes keep their
+   character: Graphite's square ink edges, Lapis's serif titles and so on).
+
+   0. Tokens       --pk-* with fallbacks to the theme tokens
+   1. Containers   every panel body is an inline-size container ("lepanel")
+   2. Header       52 px: [Back] · Title · [Pin] · Close; no eyebrow line
+   3. Sticky       the search / chips / tabs region: opaque, full-bleed, hairline only once scrolled; drill-in pages
+   4. Search       36 px, clear button, no help "i" inside
+   5. Segments     2 to 4 equal segments with a sliding selection
+   6. Chips        filters only; wrap, or scroll with edge fades
+   7. Sections     one line: title, flexible space, "All 19"
+   8. Tiles, grids category tiles with three real previews; asset cells; card grids
+   9. Folds        <details class="le-fold"> for secondary groups
+   10. Rows        list rows (layers, designs, settings)
+   11. Sliders     label, editable value, track
+   12. Colours     swatch row, at most 16 visible
+   13. Empty       empty states and "no results"
+   14. Toast       one line, one action
+   15. Popovers    popovers and menus
+   16. Footer      the sticky action footer
+   17. Sheets      phone bottom sheets
+   18. Resizing    the side panel's drag handle
+   19. Chrome      quieter header, rail, focus; photo actions */
+
+/* ---------- 0. Tokens ---------- */
+:root {
+  --pk-pad: 16px;                    /* panel gutter */
+  --pk-pad-b: 24px;                  /* space under the last row */
+  --pk-gap: 8px;                     /* grid gap */
+  --pk-head-h: 52px;                 /* panel header */
+  --pk-head-h-sheet: 44px;           /* phone sheet header */
+  --pk-btn: 32px;                    /* icon buttons in a header */
+  --pk-field-h: 36px;                /* search field */
+  --pk-seg-h: 30px;                  /* a segment */
+  --pk-chip-h: 28px;                 /* a chip */
+  --pk-row-h: 44px;                  /* a list row */
+  --pk-sw: 28px;                     /* a colour swatch */
+  --pk-sw-r: 50%;                    /* its corners (square in the square themes) */
+  --pk-dur-fast: var(--dur-1, 120ms);/* hover, press */
+  --pk-dur: var(--dur-2, 220ms);     /* fades, toggles, the scrolled edge */
+  --pk-dur-slow: var(--dur-3, 320ms);/* drill-in, sheet snaps, popovers */
+  --pk-ease: var(--ease, cubic-bezier(0.25, 0.1, 0.25, 1));
+  --pk-ease-out: var(--ease-out, cubic-bezier(0.22, 1, 0.36, 1));
+  --pk-press: 0.97;
+  --pk-panel-bg: var(--surface);
+  --pk-sticky-bg: var(--pk-panel-bg);/* the sticky region's colour: the panel's own, never translucent */
+  --pk-sticky-layer: none;           /* a layer over it (a theme's tint or grain), so it reads as the same sheet */
+  --pk-scrolled-edge: var(--line);
+  --pk-scrolled-shadow: inset 0 -1px 0 var(--pk-scrolled-edge), 0 6px 12px -10px rgba(0, 0, 0, 0.35);
+  --pk-tile-r: var(--r-md, 12px);
+  --pk-thumb-r: var(--r-sm, 8px);
+  --pk-section-gap: 20px;
+  --pk-on-ink: var(--accent);        /* text on a selected chip or segment */
+  --pk-toast-action: #9ECBFF;        /* the toast's action, on the dark toast in every theme */
+  /* Chips: the selected chip is the selection tint in every theme (spec 6.11). */
+  --chip-on-bg: var(--selected-bg);
+  --chip-on-edge: var(--selected-edge);
+  --chip-on-ink: var(--pk-on-ink);
+  --chip-on-sub: var(--muted);
+}
+:root[data-theme="dark"] { --pk-on-ink: var(--ink); --pk-scrolled-shadow: inset 0 -1px 0 var(--pk-scrolled-edge), 0 6px 12px -10px rgba(0, 0, 0, 0.7); }
+/* Glass themes: the panel is a translucent sheet over the window's background. The sticky region is that same sheet
+   made solid: the sheet's tint laid over the colour behind it. */
+:root[data-skin="aqua"] { --pk-sticky-bg: var(--bg); --pk-sticky-layer: linear-gradient(var(--aq-sheet), var(--aq-sheet)); }
+:root[data-skin="lumen"] { --pk-sticky-bg: var(--bg); --pk-sticky-layer: linear-gradient(var(--lm-glass), var(--lm-glass)); }
+:root[data-skin="paper"] { --pk-sticky-layer: var(--grain, none); }
+:root[data-skin="graphite"] { --pk-sw-r: 0; }
+/* Airier themes keep a wider gutter; everything that bleeds to the edge follows --pk-pad. */
+:root:not([data-skin]), :root[data-skin="lumen"], :root[data-skin="folio"] { --pk-pad: 20px; }
+@media (max-width: 767px) { :root, :root:not([data-skin]), :root[data-skin] { --pk-pad: 16px; --pk-pad-b: 20px; } }
+@media (pointer: coarse) { :root { --pk-btn: 44px; --pk-field-h: 40px; --pk-seg-h: 44px; --pk-chip-h: 36px; --pk-sw: 32px; } }
+
+/* ---------- 1. Containers ---------- */
+#sx-panel-body, .ps-panel-body, .pk-body { container: lepanel / inline-size; }
+/* Grids whose single column is "auto" grow to their widest child (a canvas, a long chip row) and push the panel wider
+   than itself: every stacking grid in a panel gets a column that can shrink. */
+.tl-host, .sx-sec-body, .sx-stack, .tpg-host, .lsg-host, .sxb-panel { grid-template-columns: minmax(0, 1fr); }
+#sx-panel-body > *, .ps-pane > *, .pk-page > * { min-width: 0; max-width: 100%; }
+/* The same for the grid and flex items one level down (sections, cards, section bodies): their automatic minimum width is
+   their widest content, which lets one long line or chip row widen the whole column. */
+#sx-panel-body :is(.sx-sec, .sx-sec-body, .sx-card, .pk-sec, .pk-sec-b, .pk-page > *) { min-width: 0; }
+/* Rows that scroll sideways never ask their parent for their full length: their intrinsic width is zero, so a grid or flex
+   parent sizes them to the room it has (the strip itself scrolls). */
+#sx-panel-body :is(.sx-chips.is-scroll, .pk-chips.is-scroll, .tpg-chips, .sx-tabs-row) { contain: inline-size; }
+/* One gutter for every theme: the body's sides are --pk-pad, so full-bleed rows (sticky region, chip rows, footer) meet
+   the panel's edges exactly. */
+#sx-panel-body { padding-left: var(--pk-pad); padding-right: var(--pk-pad); padding-top: 0; padding-bottom: calc(var(--pk-pad-b) + env(safe-area-inset-bottom, 0px)); scroll-padding-top: var(--pk-sticky-h, 0px); }
+#ps-panel-body { padding-left: var(--pk-pad); padding-right: var(--pk-pad); scroll-padding-top: var(--pk-sticky-h, 0px); }
+.sx-panel-body > * + * { margin-top: 16px; }
+
+/* ---------- 2. Panel header ---------- */
+#sx-panel-head, .ps-panel-head, .pk-head {
+  display: flex; align-items: center; gap: 4px; box-sizing: border-box;
+  min-height: var(--pk-head-h); padding: 0 8px 0 var(--pk-pad); margin-bottom: 0;
+  transition: box-shadow var(--pk-dur) var(--pk-ease);
+}
+/* No eyebrow or subtitle under the title: the panel's purpose is in its empty state and its help. */
+#sx-panel-head .sx-eyebrow { display: none; }
+.sx-panel-title { display: flex; flex-direction: column; gap: 0; min-width: 0; }
+.sx-panel-title h2, .pk-title { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-title { flex: 1 1 auto; min-width: 0; }
+:root[data-skin="aqua"] .sx-panel-title h2, :root[data-skin="aqua"] .ps-panel-title { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+.ps-panel-title { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+.ps-panel-title > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-panel-title .ic svg { stroke: currentColor; }
+#sx-panel-head .sx-iconbtn, .ps-panel-head .ps-ib, .pk-head .pk-iconbtn { width: var(--pk-btn); height: var(--pk-btn); flex: none; margin: 0; }
+/* Back, Keep open and Close carry their word (docs/UI-CRAFT.md, audience override 1). */
+#sx-panel-head .sx-iconbtn.has-label, .ps-panel-head .ps-ib.has-label, .pk-head .pk-iconbtn.has-label, .ps-panel-title .ps-ib.has-label {
+  width: auto; min-width: var(--pk-btn); grid-auto-flow: column; align-items: center; justify-content: center; gap: 4px; padding: 0 8px;
+  font: 600 12.5px var(--font); color: var(--muted); white-space: nowrap; -webkit-user-select: none; user-select: none;
+}
+:is(#sx-panel-head, .ps-panel-head, .pk-head, .ps-panel-title) .has-label :is(.sx-ic, svg) { width: 16px; height: 16px; flex: none; }
+#sx-panel-head .sx-iconbtn.has-label[aria-pressed="true"] { color: var(--ink); }
+/* The Back chevron of a drilled page sits where the title starts. */
+#sx-panel-head .pk-back, .ps-panel-head .pk-back, .pk-head .pk-back { margin-left: -8px; color: var(--ink); }
+/* The header's hairline: only once the body has scrolled and no sticky region carries it (glass and quiet themes; the
+   themes that rule their header keep the rule). */
+:root:is([data-skin="aqua"], [data-skin="lumen"], :not([data-skin])) #sx-panel-head,
+:root:is([data-skin="aqua"], [data-skin="lumen"], :not([data-skin])) .ps-panel-head { box-shadow: none; border-bottom: 0; }
+#sx-panel-head.is-scrolled, .ps-panel-head.is-scrolled, .pk-head.is-scrolled { box-shadow: var(--pk-scrolled-shadow) !important; position: relative; z-index: 6; }
+@media (max-width: 767px) {
+  #sx-panel-head { min-height: var(--pk-head-h-sheet); padding: 0 4px 0 var(--pk-pad); }
+  #sx-panel-head .sx-iconbtn, .ps-panel-head .ps-ib { width: 44px; height: 44px; }
+}
+
+/* ---------- 3. Sticky region ---------- */
+/* Search, chips and segmented tabs sit in one sticky region straight under the header. It spans the panel's whole inner
+   width (its padding carries the gutter), is the panel's own solid colour, and shows a hairline and a soft shadow only
+   once something has scrolled under it (le-panelkit.js sets .is-scrolled). Nothing can show beside or through it. */
+#sx-panel-body > .sx-sticky, #sx-panel-body > .pk-page > .sx-sticky, .pk-sticky, #ps-panel-body .ps-gfx-head {
+  position: sticky; top: 0; z-index: 5; box-sizing: border-box;
+  margin-left: calc(-1 * var(--pk-pad)); margin-right: calc(-1 * var(--pk-pad)); max-width: none;
+  width: auto; padding: 0 var(--pk-pad) 12px;
+  background: var(--pk-sticky-layer), var(--pk-sticky-bg);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: none; border-bottom: 0;
+  transition: box-shadow var(--pk-dur) var(--pk-ease);
+}
+#sx-panel-body > .pk-sticky, #sx-panel-body > .pk-page > .pk-sticky, #sx-panel-body > .pk-footer { max-width: none; }
+#sx-panel-body > .sx-sticky > * + *, .pk-sticky > * + * { margin-top: 10px; }
+#sx-panel-body > .sx-sticky.is-scrolled, #sx-panel-body > .pk-page > .sx-sticky.is-scrolled, .pk-sticky.is-scrolled, #ps-panel-body .ps-gfx-head.is-scrolled { box-shadow: var(--pk-scrolled-shadow); }
+/* Sticky insets count from the body's padding edge: the PDF body's 4 px top padding is taken back. */
+#ps-panel-body .ps-gfx-head { top: -4px; padding-top: 12px; }
+/* A body with no sticky region: the first row sits clear of the header. */
+#sx-panel-body > :first-child:not(.sx-sticky):not(.pk-sticky):not(.pk-page) { margin-top: 4px; }
+/* The first content row starts 4 px below the region, never under it. */
+#sx-panel-body > .sx-sticky + *, .pk-sticky + * { margin-top: 4px; }
+/* Rows inside it that scroll sideways bleed to its edges. */
+#sx-panel-body .sx-sticky > .sx-chips.is-scroll, #sx-panel-body .sx-sticky > .sx-tabs-row, .pk-sticky > .pk-chips {
+  margin-left: calc(-1 * var(--pk-pad)); margin-right: calc(-1 * var(--pk-pad)); padding-left: var(--pk-pad); padding-right: var(--pk-pad); scroll-padding-inline: var(--pk-pad);
+}
+/* Older full-bleed rows follow the gutter rather than a fixed 18 px. */
+#sx-panel-body .sx-chips.is-scroll, #sx-panel-body .sx-tabs-row, #sx-panel-body .tpg-chips, #sx-panel-body .sxr-cover-row {
+  margin-left: calc(-1 * var(--pk-pad)); margin-right: calc(-1 * var(--pk-pad)); padding-left: var(--pk-pad); padding-right: var(--pk-pad); scroll-padding-inline: var(--pk-pad);
+}
+#sx-panel-body .sxp-sets { margin-left: calc(-1 * var(--pk-pad)); margin-right: calc(-1 * var(--pk-pad)); }
+
+/* Drill-in pages (LE.pk.drill): the page replaces the panel's content; the parent stays in place, hidden, with its
+   scroll position kept. */
+.pk-drilled > :not(.pk-page.is-top):not(.pk-live) { display: none !important; }
+.pk-page { display: block; min-width: 0; }
+#sx-panel-body > .pk-page, #ps-panel-body > .pk-page { margin-top: 0; }
+.pk-page > * + * { margin-top: 16px; }
+.pk-page > .pk-sticky + *, .pk-page > .sx-sticky + * { margin-top: 4px; }
+.pk-page.is-in { animation: pk-page-in var(--pk-dur-slow) var(--pk-ease-out) both; }
+.pk-back-in > :not(.pk-page):not(.pk-live) { animation: pk-page-back var(--pk-dur-slow) var(--pk-ease-out) both; }
+@keyframes pk-page-in { from { opacity: 0; transform: translateX(24px); } }
+@keyframes pk-page-back { from { opacity: 0; transform: translateX(-24px); } }
+.pk-live { position: absolute !important; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- 4. Search ---------- */
+.sx-search, .pk-search { position: relative; display: block; width: 100%; min-width: 0; box-sizing: border-box; }
+.sx-panel .sx-search input, .pk-search input, .ps-panel input.ps-search, .ps-panel .ps-search input {
+  width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; height: var(--pk-field-h); min-height: 0;
+  padding: 0 34px 0 34px; border-radius: var(--field-radius, 10px);
+  border: var(--hair-w, 1px) solid var(--line); background-color: var(--surface-2); box-shadow: none;
+  font: 500 14px/1.2 var(--font); color: var(--ink);
+  transition: border-color var(--pk-dur-fast) var(--pk-ease), box-shadow var(--pk-dur-fast) var(--pk-ease), background-color var(--pk-dur-fast) var(--pk-ease);
+}
+.sx-panel .sx-search input::placeholder, .pk-search input::placeholder, .ps-panel input.ps-search::placeholder { color: var(--faint); opacity: 1; }
+.ps-panel input.ps-search { background-position: 10px 50%; background-size: 16px; }
+.sx-panel .sx-search input:hover, .pk-search input:hover { border-color: var(--border-hover, var(--line)); }
+.sx-panel .sx-search input:focus, .pk-search input:focus, .ps-panel input.ps-search:focus {
+  outline: none; border-color: var(--focus-ring); background-color: var(--surface-2); box-shadow: 0 0 0 3px var(--accent-soft);
+}
+.sx-search .sx-ic, .pk-search > .pk-search-ic { position: absolute; left: 10px; top: 50%; transform: translateY(-50%); width: 16px; height: 16px; color: var(--faint); pointer-events: none; }
+/* The clear button (le-panelkit.js adds it): shown while there is text. The browser's own one goes. */
+.sx-search input::-webkit-search-cancel-button, .pk-search input::-webkit-search-cancel-button { -webkit-appearance: none; appearance: none; display: none; }
+.pk-search-x {
+  position: absolute; right: 6px; top: 50%; transform: translateY(-50%); display: none; place-items: center;
+  width: 24px; height: 24px; padding: 0; border: 0; border-radius: 50%; background: transparent; color: var(--faint); cursor: pointer;
+}
+.pk-search-x::before { content: ""; position: absolute; inset: -6px; }
+.pk-search-x svg { width: 14px; height: 14px; }
+.pk-search-x:hover { color: var(--ink); background: var(--fill); }
+.pk-search-x:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.has-value > .pk-search-x { display: grid; }
+/* No help "i" inside a search field: its help id stays on the field (a pause shows the card; ? or F1 the dialog). */
+.le-help-field > .le-help-i.is-field { display: none; }
+@media (max-width: 767px) { .sx-panel .sx-search input, .pk-search input, .ps-panel input.ps-search { font-size: 16px; } }
+/* Icons' own taller search is the same field now. */
+#sx-panel-body .sx-sticky.is-icons .sx-search input { height: var(--pk-field-h); border-radius: var(--field-radius, 10px); font-size: 14px; }
+
+/* ---------- 5. Segmented tabs ---------- */
+/* For 2 to 4 peers (Adjust · Filters · Looks). Five or more are tiles or chips. */
+.pk-seg, .sx-panel .sx-seg, .ps-panel .ps-seg {
+  position: relative; display: flex; gap: 0; padding: 2px; box-sizing: border-box; min-width: 0;
+  border-radius: var(--seg-radius, 9px); background: var(--seg-track, var(--fill)); border: 0; box-shadow: none; isolation: isolate;
+}
+.pk-seg > button, .sx-panel .sx-seg > button, .ps-panel .ps-seg > button {
+  position: relative; z-index: 1; flex: 1 1 0; min-width: 0; min-height: var(--pk-seg-h); margin: 0; padding: 0 8px;
+  display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+  border: 0; border-radius: var(--seg-inner-radius, calc(var(--seg-radius, 9px) - 2px)); background: transparent; cursor: pointer;
+  font: 560 12.5px/1 var(--font); letter-spacing: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  transition: color var(--pk-dur-fast) var(--pk-ease), background-color var(--pk-dur) var(--pk-ease-out), box-shadow var(--pk-dur) var(--pk-ease-out);
+}
+.pk-seg > button:hover, .sx-panel .sx-seg > button:hover, .ps-panel .ps-seg > button:hover { color: var(--ink); }
+.pk-seg > button[aria-selected="true"], .sx-panel .sx-seg > button[aria-pressed="true"], .ps-panel .ps-seg > button[aria-pressed="true"] {
+  background: var(--seg-on, var(--surface)); color: var(--seg-on-ink, var(--ink)); box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.12));
+}
+.pk-seg.has-thumb > button[aria-selected="true"] { color: var(--seg-on-ink, var(--ink)); }
+.pk-seg > button:focus-visible, .sx-panel .sx-seg > button:focus-visible, .ps-panel .ps-seg > button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; }
+.pk-seg > button:disabled { opacity: 0.4; cursor: default; }
+/* The sliding selection: one thumb moves between equal segments (le-panelkit.js sets --i and --n). */
+.pk-seg-thumb {
+  position: absolute; z-index: 0; top: 2px; bottom: 2px; left: 2px; width: calc((100% - 4px) / var(--n, 2));
+  border-radius: var(--seg-inner-radius, calc(var(--seg-radius, 9px) - 2px)); background: var(--seg-on, var(--surface));
+  box-shadow: var(--shadow-xs, 0 1px 2px rgba(0, 0, 0, 0.12)); transform: translateX(calc(var(--i, 0) * 100%));
+  transition: transform var(--pk-dur) var(--pk-ease-out); pointer-events: none;
+}
+.pk-seg.has-thumb > button[aria-selected="true"] { background: transparent; box-shadow: none; }
+.pk-seg.is-still .pk-seg-thumb { transition: none; }
+
+/* ---------- 6. Chips ---------- */
+.pk-chips { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.pk-chips.is-scroll { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; overscroll-behavior-x: contain; scroll-snap-type: x proximity; padding-top: 2px; padding-bottom: 2px; }
+.pk-chips.is-scroll::-webkit-scrollbar { display: none; }
+.pk-chips.is-scroll > * { scroll-snap-align: start; flex: none; }
+.pk-chip, .sx-panel .sx-chip, .sx-panel .tl-mood, .sx-panel .tpg-chip {
+  display: inline-flex; align-items: center; gap: 6px; flex: none; box-sizing: border-box;
+  min-height: var(--pk-chip-h); height: auto; padding: 0 10px; margin: 0;
+  border: 0; border-radius: var(--chip-radius, 999px); background: var(--fill); color: var(--ink); cursor: pointer;
+  font: 560 12px/1.2 var(--font); letter-spacing: 0; white-space: nowrap; box-shadow: none;
+  transition: background-color var(--pk-dur-fast) var(--pk-ease), color var(--pk-dur-fast) var(--pk-ease), transform var(--pk-dur-fast) var(--pk-ease);
+}
+.pk-chip small, .sx-panel .sx-chip small { font-size: 11px; font-weight: 500; color: var(--faint); }
+.pk-chip:hover:not(:disabled), .sx-panel .sx-chip:hover:not(:disabled), .sx-panel .tl-mood:hover, .sx-panel .tpg-chip:hover { background: var(--fill-2); border-color: transparent; }
+.pk-chip[aria-pressed="true"], .sx-panel .sx-chip[aria-pressed="true"], .sx-panel .tl-mood[aria-pressed="true"], .sx-panel .tpg-chip[aria-pressed="true"], .sx-panel .tpg-chip.is-on {
+  background: var(--chip-on-bg); color: var(--chip-on-ink); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--chip-on-edge) 35%, transparent);
+}
+.pk-chip[aria-pressed="true"] small, .sx-panel .sx-chip[aria-pressed="true"] small { color: var(--chip-on-sub); }
+.pk-chip:active:not(:disabled), .sx-panel .sx-chip:active:not(:disabled) { transform: scale(var(--pk-press)); }
+.pk-chip:focus-visible, .sx-panel .sx-chip:focus-visible, .sx-panel .tl-mood:focus-visible, .sx-panel .tpg-chip:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.pk-chip:disabled, .sx-panel .sx-chip:disabled { opacity: 0.4; cursor: default; }
+.tl-moods { display: flex; flex-wrap: wrap; gap: 6px; }
+/* Rows that scroll: snap chip by chip, fade at the edge that has more (sx-fade-l / sx-fade-r). */
+.tpg-chips, .sx-chips.is-scroll, .sx-tabs-row, .ps-chips-scroll { scroll-snap-type: x proximity; scroll-padding-inline: var(--pk-pad); overscroll-behavior-x: contain; }
+.tpg-chips > *, .sx-chips.is-scroll > *, .ps-chips-scroll > * { scroll-snap-align: start; flex: none; }
+.pk-chips.sx-fade-r, .tpg-chips.sx-fade-r, .ps-chips-scroll.sx-fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 24px), transparent); }
+.pk-chips.sx-fade-l, .tpg-chips.sx-fade-l, .ps-chips-scroll.sx-fade-l { -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px); mask-image: linear-gradient(90deg, transparent, #000 24px); }
+.pk-chips.sx-fade-l.sx-fade-r, .tpg-chips.sx-fade-l.sx-fade-r, .ps-chips-scroll.sx-fade-l.sx-fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); mask-image: linear-gradient(90deg, transparent, #000 24px, #000 calc(100% - 24px), transparent); }
+
+/* ---------- 7. Sections ---------- */
+.pk-sec + .pk-sec, .pk-sec + * { margin-top: var(--pk-section-gap); }
+.pk-sec-h, .sx-panel .sx-sec-head { display: flex; align-items: center; gap: 8px; min-height: 24px; margin: 0 0 8px; }
+.pk-sec-h > h3, .pk-sec-t { flex: 1 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 650; letter-spacing: -0.005em; line-height: 1.3; text-transform: none; color: var(--ink); }
+.sx-panel .sx-sec-head h3, .ps-sec-title { font-size: 13px; font-weight: 650; letter-spacing: -0.005em; text-transform: none; color: var(--ink); }
+:root[data-skin="aqua"] .sx-panel .sx-sec-head h3, :root[data-skin="aqua"] .sx-panel .sx-sec-head h2 { font-size: 13px; font-weight: 650; letter-spacing: -0.005em; color: var(--ink); }
+/* 20 px between sections; 8 px from a section's title to its content. */
+#sx-panel-body > * + .sx-sec, .pk-page > * + .sx-sec, .sx-panel * + .sx-sec-head { margin-top: var(--pk-section-gap); }
+#sx-panel-body > .sx-sticky + .sx-sec { margin-top: 4px; }
+/* The trailing link: "See all" or "All 19" (the count lives inside the link, never a separate badge). */
+.pk-more, .sx-panel .sx-sec-head > .sx-link {
+  flex: none; border: 0; background: none; margin: 0 -6px 0 0; padding: 4px 6px; border-radius: var(--r-xs, 6px); cursor: pointer;
+  font: 560 12px/1.2 var(--font); letter-spacing: 0; color: var(--accent); text-decoration: none; white-space: nowrap;
+}
+.pk-more:hover, .sx-panel .sx-sec-head > .sx-link:hover { background: var(--fill); text-decoration: none; }
+.pk-more:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
+.sx-sec-head > :last-child:not(h3):not(:first-child):not(.sx-link):not(button) { font-size: 12px; font-weight: 500; color: var(--faint); }
+.pk-sec-b > * + * { margin-top: 12px; }
+.pk-sec-d { margin: -4px 0 8px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+/* Shelves (LE.pk.shelf): a category row, a few real items and "See all ›". */
+.pk-shelf + .pk-shelf { margin-top: 18px; }
+.pk-shelf-h { display: flex; align-items: center; gap: 6px; min-height: 28px; margin: 0 0 8px; }
+.pk-shelf-t { flex: 0 1 auto; min-width: 0; margin: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 650; letter-spacing: -0.005em; line-height: 1.3; color: var(--ink); }
+.pk-shelf-n { flex: none; font-size: 12px; font-weight: 500; color: var(--faint); font-variant-numeric: tabular-nums; }
+.pk-shelf-more { margin-left: auto; display: inline-flex; align-items: center; gap: 2px; min-height: 28px; }
+.pk-shelf-chev { width: 14px; height: 14px; flex: none; }
+.pk-shelf.is-open .pk-shelf-chev { transform: rotate(90deg); }
+.pk-shelf-d { margin: -4px 0 8px; font-size: 12px; line-height: 1.45; color: var(--muted); }
+.pk-shelf-b { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--pk-gap, 8px); min-width: 0; }
+@container lepanel (min-width: 380px) { .pk-shelf-b { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.pk-shelf-b > * { min-width: 0; }
+.pk-shelf-skel { display: block; aspect-ratio: 1; border-radius: var(--pk-tile-r, 10px); }
+.pk-shelf.is-empty .pk-shelf-b { display: none; }
+.pk-shelf-all { margin-top: 8px; }
+@media (pointer: coarse) { .pk-shelf-more { min-height: 44px; padding: 0 8px; } }
+/* A page being swiped back follows the finger (le-panelkit.js swipe()). */
+.pk-page.is-swiping { transition: none !important; animation: none !important; will-change: transform; }
+.pk-page:not(.is-swiping) { transition: transform var(--pk-dur, 220ms) var(--ease-out, ease-out), opacity var(--pk-dur, 220ms) linear; }
+
+/* ---------- 8. Tiles and grids ---------- */
+/* Category tiles: two columns at the default width, three from 440 px of panel, four from 540. */
+.pk-tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--pk-gap); }
+.pk-tile {
+  position: relative; display: grid; grid-template-rows: 64px auto; gap: 6px; min-width: 0; box-sizing: border-box; margin: 0;
+  padding: 10px 10px 8px; border: var(--hair-w, 1px) solid transparent; border-radius: var(--pk-tile-r);
+  background-color: var(--surface-2); color: var(--ink); text-align: left; cursor: pointer; font: inherit;
+  transition: background-color var(--pk-dur-fast) var(--pk-ease), border-color var(--pk-dur-fast) var(--pk-ease), transform var(--pk-dur-fast) var(--pk-ease);
+}
+.pk-tile:hover { background-image: linear-gradient(var(--fill-2), var(--fill-2)); border-color: var(--border-hover, var(--line)); }
+.pk-tile:active { transform: scale(var(--pk-press)); }
+.pk-tile:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.pk-tile[aria-pressed="true"], .pk-tile.is-on { background: var(--selected-bg); box-shadow: inset 0 0 0 1.5px var(--selected-edge); border-color: transparent; }
+.pk-tile:disabled { opacity: 0.4; cursor: default; transform: none; }
+.pk-tile-pv { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; align-items: center; justify-items: center; height: 64px; min-width: 0; overflow: hidden; pointer-events: none; }
+.pk-tile-pv > * { max-width: 100%; max-height: 56px; min-width: 0; }
+.pk-tile-pv > img, .pk-tile-pv > canvas { width: 100%; height: 56px; object-fit: contain; display: block; }
+.pk-tile-pv > svg { width: 30px; height: 30px; color: var(--ink); }
+.pk-tile-pv > .skel { width: 100%; height: 48px; border-radius: var(--r-xs, 6px); }
+.pk-tile-pv.is-one { grid-template-columns: minmax(0, 1fr); }
+.pk-tile-pv.is-one > * { width: 100%; height: 64px; max-height: none; object-fit: cover; border-radius: var(--r-xs, 6px); }
+.pk-tile-l { display: flex; align-items: baseline; gap: 4px; min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.3; letter-spacing: -0.005em; color: var(--ink); }
+.pk-tile-l > span:first-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-tile-n { flex: none; font-size: 11px; font-weight: 400; color: var(--faint); font-variant-numeric: tabular-nums; }
+/* A featured or seasonal tile spans both columns, its pictures on the right. */
+.pk-tile.is-feature { grid-column: 1 / -1; grid-template-rows: none; grid-template-columns: minmax(0, 1fr) 120px; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; }
+.pk-tile.is-feature .pk-tile-pv { order: 2; height: 56px; }
+.pk-tile.is-feature .pk-tile-l { flex-direction: column; align-items: flex-start; gap: 2px; font-size: 13px; }
+.pk-tile.is-feature .pk-tile-n { font-size: 11.5px; }
+@container lepanel (min-width: 440px) { .pk-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@container lepanel (min-width: 540px) { .pk-tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Asset grid cells: square (shapes, icons, emoji), .is-port 4:5 (portrait templates), or --r for the design's ratio. */
+.pk-grid { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: var(--pk-gap); }
+@container lepanel (min-width: 440px) { .pk-grid { grid-template-columns: repeat(calc(var(--cols, 3) + 1), minmax(0, 1fr)); } }
+.pk-cell {
+  position: relative; display: grid; gap: 6px; min-width: 0; margin: 0; padding: 0; border: 0; background: none; color: var(--ink);
+  font: inherit; text-align: left; cursor: pointer;
+}
+.pk-cell-art {
+  position: relative; display: grid; place-items: center; aspect-ratio: var(--r, 1); overflow: hidden; border-radius: var(--pk-thumb-r);
+  background: var(--surface-2); box-shadow: inset 0 0 0 var(--hair-w, 1px) transparent;
+  transition: box-shadow var(--pk-dur-fast) var(--pk-ease), transform var(--pk-dur-fast) var(--pk-ease);
+}
+.pk-cell.is-port .pk-cell-art { aspect-ratio: 4 / 5; }
+.pk-cell-art > img, .pk-cell-art > canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pk-cell.is-contain .pk-cell-art > img, .pk-cell.is-contain .pk-cell-art > canvas { object-fit: contain; padding: 14%; box-sizing: border-box; }
+.pk-cell-art > svg { width: 55%; height: 55%; }
+.pk-cell-art > .skel { position: absolute; inset: 0; border-radius: inherit; }
+.pk-cell:hover .pk-cell-art { box-shadow: inset 0 0 0 var(--hair-w, 1px) var(--border-hover, var(--line)); transform: translateY(-1px); }
+.pk-cell:active .pk-cell-art { transform: scale(var(--pk-press)); }
+.pk-cell:focus-visible { outline: none; }
+.pk-cell:focus-visible .pk-cell-art { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.pk-cell[aria-pressed="true"] .pk-cell-art { box-shadow: inset 0 0 0 1.5px var(--selected-edge); }
+.pk-cell-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--ink); }
+
+/* Older card grids follow the panel's width. */
+.tl-grid { grid-template-columns: repeat(auto-fill, minmax(min(132px, 100%), 1fr)); gap: 8px; }
+.tl-card { border-color: var(--line); border-radius: var(--r-sm, 10px); }
+.tl-card small { padding: 7px 10px 8px; font-size: 12px; font-weight: 600; color: var(--text, var(--ink)); }
+.tl-art { border-bottom-color: var(--line); }
+.tl-h { margin: 10px 0 0; font-size: 13px; font-weight: 650; letter-spacing: -0.005em; color: var(--ink); }
+.tl-n { font-size: 12px; font-weight: 500; color: var(--faint); }
+.tl-fold-n, .tpg-fold > summary small, .mk-style-fold > summary small, .lk-count { font-variant-numeric: tabular-nums; }
+@container lepanel (min-width: 440px) {
+  .sx-grid-3 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .sx-grid-4 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .sx-grid-6 { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+  .ps-tiles-tools { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .ps-stamps { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+@container lepanel (min-width: 540px) {
+  .sx-grid-2 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sx-grid-3 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ps-tiles { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+}
+@container lepanel (max-width: 300px) {
+  .sx-grid-4 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .sx-grid-6 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  .ps-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Equal tool tiles: a long label ("Highlighter") shortens instead of widening its column. */
+.sx-draw-modes { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.sx-draw-mode { min-width: 0; border-radius: var(--r-md, 14px); border-color: var(--line); font-weight: 600; }
+.sx-draw-mode > span, .sx-draw-mode { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.sx-draw-mode[aria-pressed="true"] { border-color: var(--selected-edge); background: var(--selected-bg); box-shadow: inset 0 0 0 1px var(--selected-edge); }
+/* The sticky primary's cover strips follow the gutter (a fixed 24 px made the panel scroll sideways). */
+.sx-panel-body > .btn-gold.sx-block::after, .sx-panel-body > .btn-gold.sx-block::before { left: calc(-1 * var(--pk-pad)); right: calc(-1 * var(--pk-pad)); background: var(--pk-sticky-layer), var(--pk-sticky-bg); }
+/* Template rows bleed to the gutter. */
+#sx-panel-body .tpg-sec:not(.tpg-season):not(.tpg-invites) > .tpg-rail { margin-left: calc(-1 * var(--pk-pad)); margin-right: calc(-1 * var(--pk-pad)); padding-left: var(--pk-pad); padding-right: var(--pk-pad); scroll-padding-inline: var(--pk-pad); }
+/* PDF tool cards: the title takes the row, the switch only its own width (the title was squeezed to 115 px). */
+.ps-card-head > strong { flex: 1 1 auto; min-width: 0; }
+.ps-card-head > .ps-toggle-head { flex: none; width: auto; }
+.tpg-group { font-size: 13px; font-weight: 650; letter-spacing: -0.005em; text-transform: none; color: var(--ink); }
+/* Button rows in panels wrap rather than push a button past the edge; buttons never exceed the row. */
+.pfb-row, .ps-row, .sx-row { flex-wrap: wrap; min-width: 0; }
+#ps-panel-body .btn, #sx-panel-body .btn { max-width: 100%; min-width: 0; }
+#ps-panel-body .btn > span, #sx-panel-body .btn > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+/* Swatch rows wrap instead of running off the edge. */
+.sx-swatches, .ps-swatches, .ps-inks { flex-wrap: wrap; min-width: 0; }
+.sx-tile { border-radius: var(--r-sm, 10px); }
+.sx-tile:hover, .sx-grad:hover, .sx-pat:hover, .sx-wi-style:hover, .sx-ipal:hover { box-shadow: var(--shadow-sm); }
+
+/* ---------- 9. Folds ---------- */
+/* Secondary groups only (more looks, the outline, storage); primary content is never in a fold. A fold reads as one
+   more section of the panel, not as a box: a hairline above and below, a title row like every section title, and a
+   chevron at the end of that row. The whole row opens it. Pictures (when the fold has them) show what is inside while
+   it is closed. A fold with one or two controls is not a fold at all (le-panelux.js shows it open, as .le-fold--flat).
+   Resting look (before le-panelux.js enhances a fold): the same row with a CSS chevron. */
+.le-fold, .le-fold.ps-sec {
+  border: 0; border-top: var(--hair-w, 1px) solid var(--line); border-bottom: var(--hair-w, 1px) solid var(--line);
+  border-radius: 0; background: none; padding: 0; margin: 0; box-sizing: border-box; min-width: 0;
+}
+.le-fold.ps-sec:last-child { border-bottom: var(--hair-w, 1px) solid var(--line); }
+.le-fold + .le-fold, .le-fold.ps-sec + .le-fold { border-top: 0; margin-top: 0; }
+#sx-panel-body > * + .le-fold, .pk-page > * + .le-fold { margin-top: var(--pk-section-gap); }
+#sx-panel-body > .le-fold + .le-fold, .pk-page > .le-fold + .le-fold { margin-top: 0; }
+#sx-panel-body > .le-fold + :not(.le-fold), .pk-page > .le-fold + :not(.le-fold) { margin-top: var(--pk-section-gap); }
+.le-fold[open], .le-fold.ps-sec[open] { padding-bottom: 14px; }
+.le-fold > summary {
+  display: flex; align-items: center; gap: 8px; min-height: 48px; margin: 0; padding: 0;
+  list-style: none; cursor: pointer; user-select: none; -webkit-user-select: none; border-radius: var(--r-sm, 10px);
+  font-size: 13px; font-weight: 650; letter-spacing: -0.005em; text-transform: none; color: var(--ink); line-height: 1.3;
+}
+.le-fold > summary::-webkit-details-marker { display: none; }
+.le-fold > summary::after {
+  content: ""; flex: 0 0 auto; width: 7px; height: 7px; margin: -3px 10px 0 auto; border: solid var(--muted); border-width: 0 1.6px 1.6px 0;
+  transform: rotate(45deg); transition: transform var(--pk-dur) var(--pk-ease-out);
+}
+.le-fold[open] > summary::after { transform: rotate(-135deg); margin-top: 3px; }
+.le-fold > summary:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: -2px; box-shadow: none; }
+.le-fold > .sx-sec-body { padding: 0; }
+.le-fold.ps-sec > summary + * { margin-top: 2px; }
+/* Panels' own count tags in a summary, before the enhancement adopts them. */
+.le-fold > summary small, .le-fold > summary .lk-count, .le-fold > summary .tl-fold-n, .le-fold > summary .bp-count, .le-fold > summary .xp-more-n {
+  margin-left: 2px; font-size: 12px; font-weight: 500; color: var(--faint); letter-spacing: 0;
+}
+/* Opening grows the section where the browser can animate to "auto"; le-panelux.js animates it elsewhere. */
+@supports (interpolate-size: allow-keywords) { .le-fold { interpolate-size: allow-keywords; } }
+
+/* Enhanced (le-panelux.js): title row, description, pictures. The same section look, no card. */
+details.le-fold.is-card { overflow: clip; overflow-clip-margin: 2px; padding: 0; margin-left: 0; margin-right: 0; background: none; box-shadow: none; }
+details.le-fold.is-card[open] { padding-bottom: 14px; }
+details.le-fold.is-card > summary.le-fold-sum {
+  margin: 0; cursor: pointer; font-size: 13px; font-weight: 650; letter-spacing: -0.005em; text-transform: none; color: var(--ink); line-height: 1.3;
+  display: grid; grid-template-columns: minmax(0, 1fr); align-items: start; gap: 4px; min-height: 0; padding: 12px 0;
+}
+details.le-fold.is-card > summary.le-fold-sum::after, details.le-fold.is-card > summary.le-fold-sum::before { display: none; }
+.le-fold-head { display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 28px; }
+.le-fold-tw { flex: 1 1 auto; min-width: 0; display: flex; align-items: center; gap: 4px; }
+.le-fold-tw > * { flex: none; }
+.le-fold-tw > .le-fold-t, .le-fold-tw > .tl-fold-t, .le-fold-tw > span:first-child:not(.le-help-i) { flex: 0 1 auto; min-width: 0; overflow-wrap: anywhere; }
+.le-fold-tw .le-fold-t > .le-help-i { margin-left: 4px; }
+.le-fold-own-n, .le-fold-tw > .le-fold-own-n { display: none !important; }
+/* The count: quiet, beside the chevron. Only for folds of pictures ("13 layouts"); a count of sliders means nothing. */
+.le-fold.is-card .le-fold-n {
+  margin-left: auto; min-width: 0; height: auto; padding: 0; font-size: 12px; font-weight: 500;
+  background: none; color: var(--faint); opacity: 1;
+}
+.le-fold.is-card:not(.has-preview) .le-fold-n { display: none; }
+/* The chevron: a round target at the end of the row that turns as the fold opens. */
+.le-fold.is-enhanced > summary .le-fold-chev {
+  display: inline-grid; place-items: center; flex: 0 0 auto; width: 28px; height: 28px; margin: 0 -4px 0 0; border-radius: 50%;
+  color: var(--muted); transition: background-color var(--pk-dur-fast) var(--pk-ease), color var(--pk-dur-fast) var(--pk-ease);
+}
+.le-fold.is-enhanced > summary .le-fold-chev svg { width: 16px; height: 16px; transform: rotate(90deg); transition: transform var(--pk-dur) var(--pk-ease-out); }
+.le-fold.is-enhanced[open]:not(.is-closing) > summary .le-fold-chev svg { transform: rotate(-90deg); }
+.le-fold.is-card .le-fold-head > .le-fold-tw + .le-fold-chev { margin-left: auto; }
+.le-fold.is-enhanced > summary::after { display: none; }
+.le-fold.is-row.is-enhanced > summary > .le-fold-chev { margin-left: auto; }
+.le-fold.is-row.is-enhanced > summary .le-fold-n + .le-fold-chev { margin-left: 0; }
+@media (hover: hover) and (pointer: fine) {
+  .le-fold.is-enhanced > summary:hover .le-fold-chev { background: var(--fill, var(--surface-2)); color: var(--ink); }
+}
+.le-fold.is-enhanced > summary:active .le-fold-chev { background: var(--surface-3, var(--surface-2)); }
+.le-fold-d {
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+  padding-right: 32px; font-size: 12.5px; font-weight: 450; line-height: 1.4; letter-spacing: 0; color: var(--muted);
+}
+.le-fold-d[hidden], .le-fold-d:empty { display: none; }
+.le-fold.is-card[open]:not(.is-closing) .le-fold-d { display: none; }
+/* The example strip: equal cells that fit the row exactly. Pictures only, never a row of option names. */
+.le-fold-strip { display: none; }
+.le-fold-strip.is-pics { display: grid; grid-template-columns: repeat(var(--pv-n, 4), minmax(0, 1fr)); gap: 6px; margin-top: 6px; pointer-events: none; }
+.le-fold-pv {
+  position: relative; display: block; aspect-ratio: 4 / 3; overflow: hidden; border-radius: var(--r-xs, 6px);
+  background: var(--surface-2); box-shadow: inset 0 0 0 var(--hair-w, 1px) var(--line);
+}
+.le-fold-pv > * {
+  position: absolute !important; inset: 0 !important; width: 100% !important; height: 100% !important; min-width: 0 !important; min-height: 0 !important;
+  margin: 0 !important; transform: none !important; box-shadow: none !important; border: 0 !important; border-radius: 0 !important;
+  box-sizing: border-box; animation: none !important; transition: none !important;
+}
+.le-fold-pv::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 var(--hair-w, 1px) var(--line); pointer-events: none; z-index: 1; }
+.le-fold-pv > img, .le-fold-pv > canvas { object-fit: cover; object-position: 50% 20%; display: block; }
+.le-fold-pv > * > :is(.tl-art, [class*="-art"], [class*="-thumb"], [class*="-img"], figure) { flex: 1 1 auto; height: 100%; min-height: 0; aspect-ratio: auto; border: 0; margin: 0; }
+.le-fold-pv canvas, .le-fold-pv img { max-width: 100%; }
+.le-fold-pv small, .le-fold-pv figcaption, .le-fold-pv [class*="-label"], .le-fold-pv [class*="-name"], .le-fold-pv b, .le-fold-pv strong, .le-fold-pv .le-help-i { display: none !important; }
+.le-fold-pv > * > img, .le-fold-pv > * > canvas, .le-fold-pv .tl-art canvas { width: 100%; height: 100%; object-fit: cover; }
+.le-fold.is-card[open]:not(.is-closing) > summary .le-fold-strip { display: none; }
+/* "Show less" closes a long open fold from its bottom, so nobody scrolls back up to find the title. */
+.le-fold-less {
+  display: none; align-items: center; justify-content: center; gap: 4px; width: 100%; height: 36px; box-sizing: border-box;
+  margin: 10px 0 -6px; padding: 0 12px; border: 0; border-radius: var(--r-sm, 10px); background: none;
+  font: inherit; font-size: 12.5px; font-weight: 600; letter-spacing: 0; color: var(--muted); cursor: pointer;
+  transition: background-color var(--pk-dur-fast) var(--pk-ease), color var(--pk-dur-fast) var(--pk-ease), transform var(--pk-dur-fast) var(--pk-ease-out);
+}
+.le-fold-less svg { width: 15px; height: 15px; flex: none; }
+/* A full 44 px target on touch screens (docs/UI-CRAFT.md; the phone checks in makers, profile and recap). */
+@media (pointer: coarse) { .le-fold-less { height: 44px; } }
+@media (hover: hover) and (pointer: fine) { .le-fold-less:hover { background: var(--fill, var(--surface-2)); color: var(--ink); } }
+.le-fold-less:active { transform: scale(0.98); }
+.le-fold-less:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: -2px; box-shadow: none; }
+.le-fold.is-card.is-long[open]:not(.is-closing) > .le-fold-less { display: flex; }
+/* A fold inside a fold stays a quiet row. */
+.le-fold .le-fold, .le-fold.is-row { border-bottom: 0; padding: 0; background: none; box-shadow: none; }
+.le-fold .le-fold { border-top: var(--hair-w, 1px) solid var(--line); }
+.le-fold .le-fold > summary, .le-fold.is-row > summary { margin: 0; padding: 0 2px; min-height: 44px; font-size: 13px; }
+.le-fold .le-fold + .le-fold { margin-top: 0; }
+.le-fold.is-row + .le-fold.is-row { border-top: var(--hair-w, 1px) solid var(--line); }
+/* A short fold shown as a plain section: the same title as every section; no row, no chevron, no count. */
+details.le-fold.le-fold--flat { border: 0; padding: 0; background: none; box-shadow: none; }
+details.le-fold.le-fold--flat > summary {
+  display: flex; min-height: 24px; margin: 0 0 8px; padding: 0; cursor: default; pointer-events: none; border-radius: 0;
+}
+details.le-fold.le-fold--flat > summary :is(.le-help-i, a, button) { pointer-events: auto; }
+details.le-fold.le-fold--flat > summary::after,
+details.le-fold.le-fold--flat :is(.le-fold-chev, .le-fold-n, .le-fold-strip, .le-fold-less, .le-fold-d) { display: none !important; }
+details.le-fold.le-fold--flat.is-card > summary.le-fold-sum { padding: 0; }
+#sx-panel-body > .le-fold + .le-fold--flat, .pk-page > .le-fold + .le-fold--flat { margin-top: var(--pk-section-gap); }
+#sx-panel-body > .le-fold--flat + .le-fold:not(.le-fold--flat), .pk-page > .le-fold--flat + .le-fold:not(.le-fold--flat) { margin-top: var(--pk-section-gap); border-top: var(--hair-w, 1px) solid var(--line); }
+/* Expert: the same sections, denser. People who chose Expert know the words; descriptions give way to the controls. */
+.sx.is-expert .le-fold-d { display: none; }
+.sx.is-expert .le-fold > summary { min-height: 40px; }
+.sx.is-expert details.le-fold.is-card > summary.le-fold-sum { padding: 8px 0; }
+/* Folds on the dark Expert chrome keep their own colours. */
+.sx.is-expert .xp-more.le-fold { background: transparent; }
+
+/* ---------- 10. List rows ---------- */
+.pk-list { display: grid; min-width: 0; }
+.pk-row { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0; min-height: var(--pk-row-h); border-radius: var(--r-sm, 8px); }
+.pk-row + .pk-row { box-shadow: inset 0 1px 0 var(--line); }
+.pk-row-main {
+  flex: 1 1 auto; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: var(--pk-row-h); margin: 0; padding: 0 6px; box-sizing: border-box;
+  border: 0; border-radius: inherit; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer;
+}
+.pk-row-th { flex: none; width: 32px; height: 32px; border-radius: 6px; overflow: hidden; display: grid; place-items: center; background: var(--surface-2); color: var(--muted); box-shadow: inset 0 0 0 var(--hair-w, 1px) var(--line); }
+.pk-row-th > img, .pk-row-th > canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pk-row-th > svg { width: 16px; height: 16px; }
+.pk-row-name { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 560; letter-spacing: -0.005em; }
+.pk-row-meta { flex: none; font-size: 12px; font-weight: 400; color: var(--faint); white-space: nowrap; }
+.pk-row:hover { background: var(--fill); }
+.pk-row.is-on, .pk-row[aria-selected="true"] { background: var(--selected-bg); }
+.pk-row-main:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.pk-row-acts { flex: none; display: flex; align-items: center; gap: 0; padding-right: 2px; opacity: 0; transition: opacity var(--pk-dur-fast) var(--pk-ease); }
+.pk-row:hover .pk-row-acts, .pk-row:focus-within .pk-row-acts, .pk-row-acts > [aria-pressed="true"] { opacity: 1; }
+@media (hover: none) { .pk-row-acts { opacity: 1; } }
+.pk-row-acts > button { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; border: 0; border-radius: var(--r-xs, 6px); background: none; color: var(--muted); cursor: pointer; }
+.pk-row-acts > button:hover { background: var(--fill-2); color: var(--ink); }
+.pk-row-acts > button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
+.pk-row-acts > button svg { width: 16px; height: 16px; }
+@media (pointer: coarse) { .pk-row-acts > button { width: 44px; height: 44px; } }
+/* Drag to reorder: a 2 px drop line in the primary colour. */
+.pk-row.is-drag { opacity: 0.5; }
+.pk-row.is-drop-before::before, .pk-row.is-drop-after::after { content: ""; position: absolute; left: 4px; right: 4px; height: 2px; border-radius: 2px; background: var(--primary); z-index: 1; pointer-events: none; }
+.pk-row.is-drop-before::before { top: -1px; }
+.pk-row.is-drop-after::after { bottom: -1px; }
+
+/* ---------- 11. Sliders ---------- */
+/* Label left, an editable value right, the track under them. Two-sided sliders fill from a centre detent.
+   (The track rules carry "html:root" because the themes style every range input in the studio at higher specificity.) */
+.pk-slider { display: grid; grid-template-columns: minmax(0, 1fr) 52px; align-items: center; gap: 2px 8px; min-width: 0; }
+.pk-slider + .pk-slider { margin-top: 12px; }
+.pk-slider > label { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 13px; font-weight: 560; color: var(--ink); cursor: default; user-select: none; }
+.pk-slider-v {
+  width: 52px; height: 28px; box-sizing: border-box; margin: 0; padding: 0 6px; border: var(--hair-w, 1px) solid var(--line);
+  border-radius: var(--r-sm, 8px); background: var(--surface-2); color: var(--ink); text-align: center;
+  font: 600 12.5px/1 var(--font); font-variant-numeric: tabular-nums;
+}
+.pk-slider-v:hover { border-color: var(--border-hover, var(--line)); }
+.pk-slider-v:focus { outline: none; border-color: var(--focus-ring); box-shadow: 0 0 0 3px var(--accent-soft); background: var(--surface); }
+.pk-slider > input[type="range"] {
+  grid-column: 1 / -1; width: 100%; height: 24px; margin: 0; background: transparent; cursor: pointer;
+  -webkit-appearance: none; appearance: none; --v: 50%; --z: 0%;
+}
+html:root .pk-slider.pk-slider > input[type="range"]::-webkit-slider-runnable-track {
+  height: 4px; border-radius: 2px;
+  background:
+    linear-gradient(90deg, transparent 0 min(var(--v), var(--z)), var(--primary) min(var(--v), var(--z)) max(var(--v), var(--z)), transparent max(var(--v), var(--z))),
+    var(--surface-3);
+}
+html:root .pk-slider.pk-slider.is-center > input[type="range"]::-webkit-slider-runnable-track {
+  background:
+    linear-gradient(90deg, transparent 0 min(var(--v), var(--z)), var(--primary) min(var(--v), var(--z)) max(var(--v), var(--z)), transparent max(var(--v), var(--z))),
+    linear-gradient(var(--border-strong, var(--muted)), var(--border-strong, var(--muted))) calc(var(--z) - 1px) 50% / 2px 10px no-repeat,
+    var(--surface-3);
+}
+html:root .pk-slider.pk-slider > input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 20px; height: 20px; margin-top: -8px; border: 0; border-radius: var(--pk-sw-r); background: #FFFFFF;
+  box-shadow: var(--thumb-shadow, 0 0 0 1px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.25)); transition: transform var(--pk-dur-fast) var(--pk-ease);
+}
+.pk-slider > input[type="range"]:active::-webkit-slider-thumb { transform: scale(1.1); }
+.pk-slider > input[type="range"]::-moz-range-track { height: 4px; border-radius: 2px; background: var(--surface-3); }
+.pk-slider > input[type="range"]::-moz-range-progress { height: 4px; border-radius: 2px; background: var(--primary); }
+.pk-slider.is-center > input[type="range"]::-moz-range-progress { background: transparent; }
+.pk-slider > input[type="range"]::-moz-range-thumb { width: 20px; height: 20px; border: 0; border-radius: var(--pk-sw-r); background: #FFFFFF; box-shadow: var(--thumb-shadow, 0 0 0 1px rgba(0, 0, 0, 0.2), 0 2px 6px rgba(0, 0, 0, 0.25)); }
+.pk-slider > input[type="range"]:focus { outline: none; }
+.pk-slider > input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-ring); }
+.pk-slider > input[type="range"]:focus-visible::-moz-range-thumb { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-ring); }
+.pk-slider.is-off { opacity: 0.4; pointer-events: none; }
+/* The older slider rows: the same label and value type. */
+.sx-panel .sx-slider label { font-weight: 560; }
+.sx-panel .sx-slider output { font-size: 12.5px; font-weight: 600; color: var(--ink); }
+
+/* ---------- 12. Colours ---------- */
+/* Document colours, then the brand kit, then neutrals and brights; the last swatch opens the picker. At most 16 show. */
+/* Eight columns that give up a few pixels each rather than run past the edge (8 x 28 px and the gaps need 266 px; the
+   narrowest panel beside a scrollbar has about 255). */
+.pk-swatches { display: grid; grid-template-columns: repeat(8, minmax(0, var(--pk-sw))); justify-content: space-between; gap: 6px; min-width: 0; }
+.pk-swatches > .pk-sw { width: 100%; max-width: var(--pk-sw); height: auto; aspect-ratio: 1; }
+.pk-sw {
+  position: relative; width: var(--pk-sw); height: var(--pk-sw); margin: 0; padding: 0; border: 0; border-radius: var(--pk-sw-r); cursor: pointer;
+  background: var(--c, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
+  transition: transform var(--pk-dur-fast) var(--pk-ease), box-shadow var(--pk-dur-fast) var(--pk-ease);
+}
+.pk-sw:hover { transform: scale(1.08); }
+.pk-sw:active { transform: scale(var(--pk-press)); }
+.pk-sw[aria-pressed="true"], .pk-sw[aria-checked="true"] { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent), 0 0 0 2px var(--surface), 0 0 0 4px var(--selected-edge); }
+.pk-sw:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
+.pk-sw.is-picker { background: conic-gradient(from 0deg, #FF3B30, #FFCC00, #34C759, #00C7BE, #007AFF, #AF52DE, #FF3B30); }
+.pk-sw.is-picker::after { content: ""; position: absolute; inset: 7px; border-radius: var(--pk-sw-r); background: var(--surface); box-shadow: 0 0 0 1px color-mix(in srgb, var(--ink) 10%, transparent); }
+.pk-sw.is-clear { background: linear-gradient(135deg, transparent calc(50% - 1px), var(--err) calc(50% - 1px) calc(50% + 1px), transparent calc(50% + 1px)), var(--surface); }
+.pk-sw[hidden] { display: none; }
+.pk-sw-more { grid-column: 1 / -1; justify-self: start; margin: 2px 0 0 -6px; }
+
+/* ---------- 13. Empty states ---------- */
+.pk-empty, .sx-panel .sx-empty { display: grid; justify-items: center; gap: 6px; padding: 28px 12px; text-align: center; }
+.pk-empty-art, .sx-panel .sx-empty-art { width: 64px; height: 64px; margin-bottom: 6px; display: grid; place-items: center; border-radius: 16px; background: var(--surface-2); color: var(--muted); }
+.pk-empty-art svg, .pk-empty-art .sx-ic, .sx-panel .sx-empty-art .sx-ic { width: 28px; height: 28px; }
+.pk-empty > strong, .sx-panel .sx-empty strong { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.pk-empty > p, .sx-panel .sx-empty p { margin: 0; max-width: 280px; font-size: 13px; font-weight: 400; line-height: 1.5; color: var(--muted); text-wrap: pretty; }
+.pk-empty-acts { margin-top: 8px; }
+.pk-link { display: inline; margin: 0; padding: 0; border: 0; background: none; font: inherit; color: var(--accent); cursor: pointer; text-decoration: none; border-radius: 2px; }
+.pk-link:hover { text-decoration: underline; text-underline-offset: 2px; }
+.pk-link:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.sx-empty { padding: 28px 12px; gap: 6px; }
+.sx-empty-art { width: 64px; height: 64px; border-radius: 16px; background: var(--surface-2); color: var(--muted); }
+.sx-empty strong { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
+.sx-empty p { font-size: 13px; line-height: 1.5; color: var(--muted); max-width: 280px; text-wrap: pretty; }
+
+/* ---------- 14. Toast ---------- */
+/* One line and at most one action. Placed over the free canvas (le-studio.js placeToast); it never covers a panel. */
+.sx-toast, .pk-toast {
+  gap: 14px; padding: 10px 12px 10px 14px; border-radius: 10px; background: var(--toast-bg); color: var(--inverse-text, #FFFFFF);
+  font: 560 13px/1.35 var(--font); letter-spacing: 0; box-shadow: var(--shadow-lg);
+}
+.sx-toast-act, .pk-toast-act {
+  margin: -4px -2px -4px 0; padding: 4px 6px; border: 0; border-radius: var(--r-xs, 6px); background: none; cursor: pointer;
+  font: 650 13px/1.2 var(--font); color: var(--pk-toast-action); white-space: nowrap;
+}
+.sx-toast-act:hover, .pk-toast-act:hover { background: rgba(255, 255, 255, 0.1); }
+.sx-toast-act:focus-visible, .pk-toast-act:focus-visible { outline: 2px solid var(--pk-toast-action); outline-offset: 1px; }
+.pk-toast {
+  position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom, 0px)); z-index: 1200; display: flex; align-items: center;
+  max-width: calc(100vw - 32px); box-sizing: border-box; transform: translate(-50%, 12px); opacity: 0; pointer-events: auto; touch-action: pan-y;
+  transition: opacity var(--pk-dur) var(--pk-ease-out), transform var(--pk-dur) var(--pk-ease-out);
+}
+.pk-toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+.pk-toast > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-toast.is-done::before { content: ""; flex: none; width: 18px; height: 18px; border-radius: 50%; background: var(--ok-fill, var(--ok)) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 12 4 4 8-8'/%3E%3C/svg%3E") center / 12px no-repeat; }
+
+/* ---------- 15. Popovers and menus ---------- */
+.pk-pop {
+  position: fixed; z-index: 1100; min-width: 200px; max-width: min(340px, calc(100vw - 16px)); max-height: min(560px, calc(100vh - 24px));
+  overflow: auto; box-sizing: border-box; padding: 4px; color: var(--ink); font: 500 13px/1.3 var(--font);
+  background: var(--pop-bg, var(--surface)); border: var(--hair-w, 1px) solid var(--pop-border, var(--line)); border-radius: var(--pop-radius, 12px);
+  box-shadow: var(--shadow-lg); -webkit-backdrop-filter: var(--sheet-filter, none); backdrop-filter: var(--sheet-filter, none);
+  opacity: 0; transform: scale(0.96); transform-origin: var(--pk-origin, top left);
+  transition: opacity 120ms var(--pk-ease), transform 120ms var(--pk-ease);
+}
+.pk-pop.is-on { opacity: 1; transform: none; transition-duration: 160ms; transition-timing-function: var(--pk-ease-out); }
+.pk-pop[hidden] { display: none; }
+.pk-pop-h { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 4px 0 10px; font-size: 13px; font-weight: 650; }
+.pk-pop-h > span { flex: 1 1 auto; min-width: 0; }
+.pk-menu { display: grid; gap: 0; min-width: 0; }
+.pk-menu-row, .sx-pop .sx-menu > button, .sx-pop .sx-menu > a {
+  display: flex; align-items: center; gap: 10px; min-height: 32px; margin: 0; padding: 0 10px; box-sizing: border-box; width: 100%;
+  border: 0; border-radius: calc(var(--pop-radius, 12px) - 4px); background: transparent; color: var(--ink); cursor: pointer;
+  font: 500 13px/1.25 var(--font); text-align: left; text-decoration: none;
+}
+.pk-menu-row:hover:not(:disabled), .pk-menu-row:focus-visible, .sx-pop .sx-menu > button:hover:not(:disabled) { background: var(--fill); outline: none; }
+.pk-menu-row[aria-checked="true"], .pk-menu-row.is-on { background: var(--selected-bg); color: var(--ink); }
+.pk-menu-row:disabled { opacity: 0.4; cursor: default; }
+.pk-menu-row > svg, .pk-menu-row > .sx-ic { flex: none; width: 16px; height: 16px; color: var(--muted); }
+.pk-menu-row > span { flex: 1 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.pk-menu-row > kbd, .sx-pop .sx-menu kbd { flex: none; margin-left: auto; padding: 0; border: 0; background: none; font: 400 12px var(--font); color: var(--faint); }
+.pk-menu-row.is-danger, .pk-menu-row.is-danger > svg { color: var(--err); }
+.pk-menu-sep { height: 1px; margin: 4px 6px; background: var(--line); border: 0; }
+@media (pointer: coarse) {
+  .pk-menu-row, .sx-pop .sx-menu > button, .sx-pop .sx-menu > a { min-height: 44px; }
+  .pk-menu-row > kbd, .sx-pop .sx-menu kbd, .sx-menu kbd { display: none; }
+}
+
+/* ---------- 16. Sticky action footer ---------- */
+/* Full-bleed like the sticky region; the primary takes two thirds, the secondary one third. Help text goes above it. */
+.pk-footer, #sx-panel-body > .sx-sheet-actions {
+  /* Sticky insets count from the body's padding edge, so the offset is minus the bottom padding: flush with the edge. */
+  position: sticky; bottom: calc(-1 * var(--pk-pad-b) - env(safe-area-inset-bottom, 0px)); z-index: 5; display: flex; align-items: center; gap: 8px; box-sizing: border-box;
+  margin: 16px calc(-1 * var(--pk-pad)) calc(-1 * var(--pk-pad-b) - env(safe-area-inset-bottom, 0px)); padding: 12px var(--pk-pad) calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--pk-sticky-layer), var(--pk-sticky-bg); border-top: 0; box-shadow: inset 0 1px 0 var(--line); max-width: none;
+}
+.pk-footer > *, #sx-panel-body > .sx-sheet-actions > .btn { flex: 1 1 0; min-width: 0; justify-content: center; }
+.pk-footer > .btn-primary, .pk-footer > .btn-gold, .pk-footer > .is-primary, #sx-panel-body > .sx-sheet-actions > .btn-gold, #sx-panel-body > .sx-sheet-actions > .btn-primary { flex: 2 1 0; }
+.pk-footer > .btn { min-height: 40px; }
+.pk-footer-note { margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
+
+/* ---------- 17. Bottom sheets (phone) ---------- */
+/* The panel on a phone and LE.pk.sheet(): a sheet with a 36 x 5 grip, a 44 px header and detents peek / half / full.
+   It snaps over --pk-dur-slow; while dragged it follows the finger with no easing. */
+.sx-sheet-grip i { width: 36px; height: 5px; border-radius: 3px; }
+.pk-sheet-wrap { position: fixed; inset: 0; z-index: 1150; pointer-events: none; }
+.pk-sheet-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, 0.32); opacity: 0; pointer-events: auto; transition: opacity var(--pk-dur-slow) var(--pk-ease-out); }
+.pk-sheet-wrap.is-on .pk-sheet-scrim { opacity: 1; }
+.pk-sheet {
+  position: absolute; left: 0; right: 0; bottom: 0; margin: 0 auto; max-width: 640px; height: var(--pk-sheet-h, 56vh); max-height: calc(100% - 8px);
+  display: flex; flex-direction: column; box-sizing: border-box; pointer-events: auto; outline: none; overflow: hidden;
+  border-radius: var(--sheet-radius, 16px) var(--sheet-radius, 16px) 0 0; background: var(--pk-panel-bg); color: var(--ink);
+  box-shadow: 0 -0.5px 0 var(--line), 0 -16px 40px rgba(0, 0, 0, 0.18);
+  transform: translateY(100%); transition: transform var(--pk-dur-slow) var(--pk-ease-out), height var(--pk-dur-slow) var(--pk-ease-out);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.pk-sheet-wrap.is-on .pk-sheet { transform: none; }
+.pk-sheet.is-drag { transition: none; }
+.pk-sheet-grip { flex: none; width: 36px; height: 5px; margin: 6px auto 0; border-radius: 3px; background: var(--border-hover, var(--line)); }
+.pk-sheet > .pk-head { min-height: var(--pk-head-h-sheet); touch-action: none; cursor: grab; padding-right: 4px; }
+.pk-sheet > .pk-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--pk-pad) calc(var(--pk-pad-b) + env(safe-area-inset-bottom, 0px)); }
+.pk-iconbtn {
+  display: grid; place-items: center; width: var(--pk-btn); height: var(--pk-btn); flex: none; margin: 0; padding: 0;
+  border: 0; border-radius: var(--r-sm, 8px); background: transparent; color: var(--muted); cursor: pointer;
+  transition: background-color var(--pk-dur-fast) var(--pk-ease), color var(--pk-dur-fast) var(--pk-ease), transform var(--pk-dur-fast) var(--pk-ease);
+}
+.pk-iconbtn svg { width: 18px; height: 18px; }
+@media (hover: hover) { .pk-iconbtn:hover { background: var(--fill); color: var(--ink); } }
+.pk-iconbtn:active { transform: scale(0.98); }
+.pk-iconbtn:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 0; }
+html.pk-sheet-open, html.pk-sheet-open body { overflow: hidden; }
+
+/* ---------- 18. Resizing the side panel ---------- */
+@media (min-width: 1024px) { .sx-panel { position: relative; } }
+.le-resize {
+  position: absolute; top: 0; bottom: 0; right: -6px; width: 12px; z-index: 6; cursor: col-resize; touch-action: none;
+  display: grid; place-items: center; outline: none; background: none; border: 0; padding: 0;
+}
+.le-resize::before {
+  content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--focus-ring);
+  opacity: 0; transition: opacity var(--pk-dur) var(--pk-ease) .08s;
+}
+.le-resize > i {
+  position: relative; width: 4px; height: 36px; border-radius: 4px; background: var(--border-strong, var(--muted));
+  opacity: 0; transform: scaleY(.7); transition: opacity var(--pk-dur) var(--pk-ease), transform var(--pk-dur) var(--pk-ease-out);
+}
+.le-resize:hover::before, .le-resize.is-drag::before { opacity: .55; }
+.le-resize:hover > i, .le-resize.is-drag > i, .le-resize:focus-visible > i { opacity: 1; transform: none; }
+.le-resize:focus-visible::before { opacity: 1; }
+.le-resize:focus-visible > i { background: var(--focus-ring); }
+.le-resizing, .le-resizing * { cursor: col-resize !important; user-select: none !important; -webkit-user-select: none !important; }
+.le-resizing .sx-panel, .le-resizing .ps-panel, .le-resizing .sx-panel-body > * { animation: none !important; transition: none !important; }
+.le-resizing iframe, .le-resizing canvas { pointer-events: none; }
+.le-will-close > :not(.le-resize) { opacity: .45; transition: opacity var(--pk-dur-fast) var(--pk-ease); }
+@media (min-width: 1024px) { .ps-panel { position: relative; } }
+@media (max-width: 1023px) { .ps-panel > .le-resize { display: none; } }
+@media (max-width: 767px) { .le-resize { display: none; } }
+@media (min-width: 1024px) { body[data-panel]:not([data-panel=""]) .ps-app { --pw: var(--ps-panel-w, 320px); } }
+
+/* Selecting on the canvas opened this panel (le-studio.js autoPanel): its content settles in calmly. */
+.sx-panel.is-auto .sx-panel-body > * { animation: le-auto-in var(--pk-dur-slow) var(--pk-ease-out) both; }
+.sx-panel.is-auto .sx-panel-title h2 { animation: le-auto-in var(--pk-dur) var(--pk-ease-out) both; }
+@keyframes le-auto-in { from { opacity: 0; transform: translateY(6px); } }
+/* Opened by a selection with no panel open: it floats over the canvas edge (the canvas keeps its place and zoom). */
+@media (min-width: 1024px) {
+  .sx.panel-float { grid-template-columns: var(--rail-w) 0 minmax(0, 1fr); }
+  .sx.panel-float .sx-panel {
+    position: absolute; left: var(--rail-w); top: var(--head-h); bottom: 0; z-index: 9;
+    box-shadow: var(--shadow-lg); border-right: var(--hair-w, 1px) solid var(--line);
+  }
+}
+/* The pin in the panel header: quiet until pressed, then tinted. */
+.sx-panel-head .sx-pin { color: var(--faint); }
+.sx-panel-head .sx-pin .sx-ic { width: 17px; height: 17px; }
+.sx-panel-head .sx-pin[aria-pressed="true"] { color: var(--accent); background: var(--selected-bg); }
+
+/* ---------- 19. Chrome ---------- */
+/* Header: a plain hairline, no coloured glow under it or behind the mark. */
+.sx-head::after { background: color-mix(in srgb, var(--side-strong) 7%, transparent); }
+.sx-mark { filter: none; }
+.sx-brand-txt em { color: var(--side-dim); }
+.sx-save i { background: var(--ok-fill, var(--ok)); box-shadow: none; }
+.sx-save[data-state="dirty"] i { background: var(--warm); box-shadow: none; }
+.sx-save[data-state="error"] i { background: var(--err); }
+.sx-name input:focus { border-color: var(--focus-ring); }
+/* Rail: one quiet selected tile, no glow; labels never truncate mid-word on the PDF inspector rail. */
+.sx-rail-btn[aria-pressed="true"] .sx-rail-ic { box-shadow: none; }
+.sx-rail-btn { font-weight: 560; }
+.sx-rail-btn:focus-visible { box-shadow: none; }
+.sx-rail-btn:focus-visible .sx-rail-ic { box-shadow: 0 0 0 2px var(--side), 0 0 0 4px var(--focus-ring); }
+/* PDF inspector rail: two-word labels ("Page marks", "Text & scan") wrap to two lines instead of "Page ma…". */
+.pi-rail .pi-cat-lb { max-width: 60px; white-space: normal; text-align: center; line-height: 1.15; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: normal; }
+/* Expert inspector: its resize edge shows the same grip as the side panel's. */
+.xp-resizer::after { content: ""; position: absolute; top: 50%; left: 2px; width: 4px; height: 36px; margin-top: -18px; border-radius: 4px; background: var(--border-strong, var(--muted)); opacity: 0; transition: opacity var(--pk-dur) var(--pk-ease); }
+.xp-resizer:hover::after, .xp-resizer:focus-visible::after { opacity: 1; }
+.xp-resizer:focus-visible { outline: none; box-shadow: inset 2px 0 0 var(--focus-ring); }
+/* Popovers and the colour picker: header surface follows the material. */
+.sx-pop-head { background: var(--pop-bg, var(--surface)); }
+.sx-menu button, .sx-menu a { font-weight: 500; }
+/* Progress and loading use the tint, not a hard-coded violet. */
+.sx-progress i { background: var(--primary); }
+.sx-loading .sx-ic { color: var(--muted); }
+/* Touch screens: the corner "i" stays on option cards in the panels (it is the only way to the explanation there), small and
+   quiet; on toolbar chips and header buttons it covered the label or the icon, so it goes. */
+@media (hover: none) {
+  .le-help-i.is-corner { opacity: .55; }
+  .sx-head .le-help-i.is-corner, .sx-tool .le-help-i.is-corner, .sx-tabs .le-help-i.is-corner, .sx-rail .le-help-i.is-corner,
+  .ps-top .le-help-i.is-corner, .ps-tools .le-help-i.is-corner, .ps-toolbar .le-help-i.is-corner, .ps-rail .le-help-i.is-corner,
+  .ps-ctx .le-help-i.is-corner, header .le-help-i.is-corner,
+  .sx-chip > .le-help-i.is-corner, .tl-mood > .le-help-i.is-corner, .ps-chip > .le-help-i.is-corner, [role="tab"] > .le-help-i.is-corner,
+  .sx-tabs-row .le-help-i.is-corner, .ps-seg .le-help-i.is-corner, .sx-seg .le-help-i.is-corner, .pk-seg .le-help-i.is-corner, .pk-chip > .le-help-i.is-corner { display: none; }
+}
+/* Help "i" inside a wrapped chip row or list never floats on its own line (le-panelux.js keeps those quiet). */
+.tl-moods > .le-help-i, .tpg-chips > .le-help-i, .pk-chips > .le-help-i { display: none; }
+/* No "i" inside a filled button: it read as a stray white dot. The help id stays on the button (pause, ? and F1). */
+.btn-primary > .le-help-i, .btn-gold > .le-help-i { display: none; }
+
+/* Photo actions (the Edit panel of a photo): two groups that share the fold cards' edges, corners, hairline and surface.
+   Edit is three equal tiles (icon over a one-word label), Photo is a 2 x 2 list of rows (icon, then label). */
+.sx-acts { min-width: 0; }
+.sx-panel-body > .sx-acts + .sx-acts { margin-top: 18px; }
+.sx-panel-body > .sx-acts + * { margin-top: 20px; }
+.sx-acts-h { margin: 0 0 8px; font-size: 12px; font-weight: 600; line-height: 1.2; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.sx-quick.sx-acts-tiles, .sx-quick.sx-acts-rows { gap: 8px; }
+.sx-quick.sx-acts-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sx-quick.sx-acts-rows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sx-acts .sx-quick-btn {
+  min-width: 0; margin: 0; box-sizing: border-box; cursor: pointer;
+  border: var(--hair-w, 1px) solid var(--line); border-radius: var(--r-md, 14px); background: var(--surface); color: var(--ink);
+  font: 600 12.5px/1.2 var(--font); letter-spacing: -0.005em;
+  transition: background-color var(--pk-dur-fast) var(--pk-ease), border-color var(--pk-dur-fast) var(--pk-ease), transform var(--pk-dur-fast) var(--pk-ease);
+}
+.sx-acts-tiles .sx-quick-btn { display: grid; justify-items: center; align-content: center; gap: 6px; min-height: 68px; padding: 10px 6px; }
+.sx-acts-rows .sx-quick-btn { display: flex; align-items: center; justify-content: flex-start; gap: 10px; min-height: 44px; padding: 0 12px; text-align: left; font-size: 13px; }
+.sx-acts .sx-quick-btn > span { display: block; min-width: 0; max-width: 100%; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.sx-acts .sx-quick-btn .sx-ic { width: 20px; height: 20px; flex: none; color: var(--accent); }
+.sx-acts-rows .sx-quick-btn .sx-ic { width: 18px; height: 18px; }
+.sx-acts .sx-quick-btn:hover { background: var(--surface-2); border-color: var(--border-hover, var(--line)); }
+.sx-acts .sx-quick-btn:active { transform: scale(0.98); }
+
+/* ---------- Labels are never cut short ---------- */
+/* A word the app wrote that ends in "…" reads as a bug and hides what the control does: nobody can guess "Refi…".
+   In a panel the app's own labels and one-line hints wrap to a second line instead, at the narrowest panel too
+   (tests/studio-panel-clarity.test.js). Names people give (files, layers, templates, fonts) may still end in "…". */
+.pk-seg > button, .sx-panel .sx-seg > button, .ps-panel .ps-seg > button {
+  white-space: normal; text-overflow: clip; line-height: 1.15; text-align: center; padding-top: 3px; padding-bottom: 3px; overflow-wrap: normal;
+}
+.pk-footer > .btn > span, #sx-panel-body > .sx-sheet-actions > .btn > span { white-space: normal; text-align: center; line-height: 1.2; }
+.pk-footer > .btn { padding-left: 10px; padding-right: 10px; }
+.pk-row-name { min-width: 5.5em; }
+.pk-row-meta { flex: 0 1 auto; min-width: 0; white-space: normal; text-align: right; line-height: 1.3; }
+#sx-panel-body :is(.ph-card-t small, .sxev-tile small, .sxm-row .sxm-d, .sx-fonts-row small) { white-space: normal; text-overflow: clip; }
+#sx-panel-body .sxe-act { padding-left: 10px; padding-right: 10px; gap: 6px; }
+/* Four or five blend tiles in a row left 49 px for "Luminosity": tiles keep a readable width and the row wraps instead. */
+#sx-panel-body :is(.sxev-grid-4, .sxev-grid-5) { grid-template-columns: repeat(auto-fill, minmax(62px, 1fr)); }
+#sx-panel-body .sxr-meta { white-space: normal; text-overflow: clip; }
+#sx-panel-body .sxr-name { white-space: normal; text-overflow: clip; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+
+/* ---------- Motion and comfort ---------- */
+/* Reduced motion: no slides or scales; drill-in and sheets cross-fade in 120 ms. */
+@media (prefers-reduced-motion: reduce) {
+  .pk-page.is-in, .pk-back-in > :not(.pk-page):not(.pk-live) { animation: pk-fade 120ms linear both; }
+  .pk-seg-thumb, .pk-tile, .pk-chip, .pk-cell-art, .pk-sw, .pk-iconbtn, .le-fold, .le-fold > summary::after, .le-fold-less,
+  .le-fold-chev, .le-fold-chev svg, .le-resize::before, .le-resize > i, .sx-acts .sx-quick-btn { transition: none; }
+  .pk-tile:active, .pk-chip:active, .le-fold-less:active, .pk-cell:active .pk-cell-art, .pk-sw:hover, .pk-sw:active, .pk-cell:hover .pk-cell-art, .sx-acts .sx-quick-btn:active, .sx-panel .sx-chip:active { transform: none; }
+  .pk-pop { transform: none; transition: opacity 120ms linear; }
+  .pk-sheet { transition: opacity 120ms linear; transform: none; opacity: 0; }
+  .pk-sheet-wrap.is-on .pk-sheet { opacity: 1; }
+  .pk-toast { transform: translate(-50%, 0); transition: opacity 120ms linear; }
+  .sx-panel.is-auto .sx-panel-body > *, .sx-panel.is-auto .sx-panel-title h2 { animation: none; }
+}
+@keyframes pk-fade { from { opacity: 0; } }
+@media (forced-colors: active) {
+  .le-fold, .pk-tile, .pk-sw { border: 1px solid CanvasText; }
+  .le-resize > i { background: CanvasText; }
+  .pk-sticky.is-scrolled, #sx-panel-body > .sx-sticky.is-scrolled { border-bottom: 1px solid CanvasText; }
+  .pk-seg > button[aria-selected="true"], .pk-chip[aria-pressed="true"] { outline: 2px solid Highlight; }
+}

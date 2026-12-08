@@ -1,0 +1,630 @@
+{
+  "area": "design-elements",
+  "title": "Text, photos, shapes and layers",
+  "blurb": "Everything you put on a design: text, photos, shapes, icons, stickers, illustrations, frames, backgrounds, drawings and layers.",
+  "icon": "layers",
+  "hue": "photo",
+  "order": 4,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "add-and-style-text",
+      "title": "Add and style text",
+      "summary": "Add a heading, type your words, then change the colour, size, spacing and effects. Curved text, outlines, shadows and ready-made text layouts are all here.",
+      "time": "3 min",
+      "featured": true,
+      "keywords": ["text", "heading", "font", "type", "curved text", "text effects", "outline text", "shadow", "caption", "text layout", "wordart"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "video": {
+        "name": "add-text",
+        "alt": "Screen recording: a heading is added to a photo of a chocolate cake, the words Maple Street Bakery are typed, the colour is changed to a pale gold, the text is made bigger, the Neon effect is applied and the heading is dragged to the top of the photo.",
+        "caption": "Add a heading, type, pick a colour, make it bigger, add an effect and drag it into place."
+      },
+      "steps": [
+        {
+          "title": "Open the Text panel and add a heading",
+          "text": "In the Design Studio, choose **Text** on the left. Click **Add a heading**, **Add a subheading** or **Add a little bit of body text**. The text appears on your design with its words selected.",
+          "shot": { "name": "text-panel", "alt": "The Text panel with the Add a heading button ringed, above the Fonts shelf and a list of text layouts. A photo of a chocolate cake is on the canvas.", "caption": "Three buttons add plain text. Below them are fonts and text layouts." }
+        },
+        {
+          "title": "Type your words",
+          "text": "Type straight away: your words replace the sample ones. Press `Esc` or click an empty part of the canvas when you are done. To change the words later, double-click the text."
+        },
+        {
+          "title": "Set the colour and size",
+          "text": "While the text is selected, a bar appears above the canvas. Click the colour square to open **Text color** and pick a colour. Click **+** or **-** next to the number to change the size, or type a number.",
+          "shot": { "name": "text-toolbar", "alt": "The text bar above the canvas, showing the font name, the size box with minus and plus, the colour square, bold, italic, underline, alignment, Spacing, Effects, Position and More. The plus button, the colour square and the alignment button are ringed.", "caption": "The text bar: font, size, colour, style, alignment, spacing and effects." }
+        },
+        {
+          "title": "Move and place it",
+          "text": "Drag the text to move it. Drag a corner handle to resize it, or the round arrow above it to rotate it. For exact placement use **Position** in the bar, which can centre the text on the page."
+        },
+        {
+          "title": "Try an effect",
+          "text": "Click **Effects** in the bar. The panel on the left offers text effects such as Shadow, Lift, Hollow, Outline, Background, Neon and Glitch. Click one to apply it, and click **None** to take it off.",
+          "shot": { "name": "text-effects", "alt": "The Effects panel with the Neon text effect chosen, an Intensity slider, an Effect colour button and the Shadow choices None, Soft, Lift, Hard, Glow and Neon.", "caption": "Choose an effect, then adjust it with the controls that appear." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a font",
+          "text": "Click the font name at the left of the text bar. The **Fonts** panel opens. Use the **Weight** slider to make the letters lighter or heavier, and look under **Goes well with** for fonts that pair nicely with this one. Search by name, or narrow the list with **Style**, **Feel** and **Language**. The tabs **All**, **Recent**, **Favourites**, **In this design** and **Saved on this device** help you find a font again.",
+          "shot": { "name": "text-font", "alt": "The Fonts panel showing the current font, a Weight slider, fonts that go well with it, a search box, Style, Feel and Language filters and a list of fonts.", "caption": "The Fonts panel." },
+          "tip": "The full font guide is [Browse and use fonts](help:font-library)."
+        },
+        {
+          "title": "Bold, italic, underline and alignment",
+          "text": "The **B**, **I** and **U** buttons switch bold, italic and underline on and off. The alignment button changes where lines sit inside the text box: each click moves to the next setting, such as left, centre or right."
+        },
+        {
+          "title": "Letter spacing and line height",
+          "text": "Click **Spacing** in the bar. Drag **Letter spacing** to push the letters apart or pull them together, and **Line height** to change the gap between lines.",
+          "shot": { "name": "text-spacing", "alt": "The Spacing box under the Spacing button, with Letter spacing and Line height sliders.", "caption": "Letter spacing and line height." }
+        },
+        {
+          "title": "Strikethrough, lists, uppercase and more",
+          "text": "Click **More** at the right of the bar for **Strikethrough**, **Bulleted list**, **Suggestions for this text**, **Make it fillable**, **Transparency** and **Uppercase**.",
+          "shot": { "name": "text-more", "alt": "The More menu open under the text bar, listing Strikethrough, Bulleted list, Suggestions for this text, Make it fillable, Transparency and Uppercase.", "caption": "The More menu for text." }
+        },
+        {
+          "title": "Curved text",
+          "text": "In the **Effects** panel, scroll to **Curve**. Pick **Gentle**, **Arch**, **Round** or **Dip**, then drag the **Curve** slider for the exact bend. **None** makes the text straight again. The words stay editable after you curve them.",
+          "shot": { "name": "text-curve", "alt": "The Effects panel scrolled to Highlight behind text and Curve, with the Gentle curve chosen. The heading on the photo follows a gentle arc.", "caption": "A gentle curve applied to the heading." }
+        },
+        {
+          "title": "Outline, shadow and highlight",
+          "text": "In **Effects**, **Shadow** offers None, Soft, Lift, Hard, Glow and Neon. **Outline** draws a line around each letter: choose Thin, Bold, Heavy, White or Pop, change the **Thickness**, and pick the **Outline color**. **Highlight behind text** puts a coloured band behind the words: **Each line**, **One box**, **Marker**, **Soft glow** or **Tilted**."
+        },
+        {
+          "title": "Poster type",
+          "text": "Under **Poster type** in the Effects panel, **Bend** shapes the whole headline: Flag, Wave, Arch, Valley, Bulge or Rise. **Looks** add finishing touches and can be combined: Fit to width, Circle, Worn print, Repeat band, Echo copies and Lean. The text stays editable.",
+          "shot": { "name": "text-poster-type", "alt": "The Effects panel scrolled to Poster type, showing Bend choices None, Flag, Wave, Arch, Valley, Bulge and Rise, and Looks such as Fit to width, Circle and Worn print.", "caption": "Poster type: Bend and Looks." }
+        },
+        {
+          "title": "Transparency, blend and rotation",
+          "text": "At the bottom of the Effects panel, **Transparency** fades the text, **Blend & rotation** mixes it with what is behind it (Multiply, Screen, Overlay and others), and **Rotation** turns it by an exact angle. [Effects on layers](help:effects-on-layers) explains these."
+        },
+        {
+          "title": "Text layouts: finished designs for type",
+          "text": "Below the three Add buttons, the **Text layouts** list holds ready-made arrangements of text. Search them, use the small chips such as **Luxury**, **Minimal**, **Bold**, **Script**, **Sale** and **Wedding**, or scroll the groups. Click a layout to place it on the page. It arrives as a group, so use **Ungroup** to edit the pieces one by one, or just double-click a line to change its words.",
+          "shot": { "name": "text-layouts", "alt": "The Text panel scrolled to the layouts, with a search box, style chips and cards such as Classic hierarchy, Maison wordmark, Mega sale and Names in script.", "caption": "Text layouts." }
+        },
+        {
+          "title": "A layout placed on the page",
+          "text": "This is the Classic hierarchy layout after one click. Change the words, then use the text bar on each line to restyle it.",
+          "shot": { "name": "text-layout-applied", "alt": "A blank square design with a three-part text layout: a small kicker line, a large bold headline and a small paragraph below. The Ungroup button is shown above the canvas.", "caption": "A layout as it lands on a blank page." }
+        },
+        {
+          "title": "Colour: solid, gradient and palettes",
+          "text": "The colour square opens **Text color** with three tabs: **Solid**, **Gradient** and **Palettes**. You can use the colour field, type a **HEX** code, or use the eyedropper to pick a colour from the screen. **Document colours** lists the colours already in your design, and your **Brand kit** colours appear below.",
+          "shot": { "name": "text-colour", "alt": "The Text color box open, with a gold colour chosen. It has Solid, Gradient and Palettes tabs, a colour field, a HEX box, Document colours, Brand kit and the JustEdit palette. The gold swatch is ringed.", "caption": "Pick any colour, or one from the palette." }
+        }
+      ],
+      "tips": [
+        "Select several lines at once (hold `Shift` while you click) to change their font or colour together.",
+        "Use **Undo** at the top if an effect is not what you wanted.",
+        "Light text on a dark photo reads best. If a photo is busy, try the **Highlight behind text** band or a **Shadow**."
+      ],
+      "shortcuts": [
+        ["Ctrl+B", "Bold"],
+        ["Ctrl+I", "Italic"],
+        ["Ctrl+U", "Underline"],
+        ["Ctrl+Z", "Undo"]
+      ],
+      "faq": [
+        { "q": "How do I change the words after I have placed the text?", "a": "Double-click the text and type. Press Esc to finish." },
+        { "q": "Can I make text follow a curve?", "a": "Yes. Open Effects, scroll to Curve and choose Gentle, Arch, Round or Dip, then adjust the Curve slider." },
+        { "q": "Why does my text layout move as one piece?", "a": "Layouts arrive as a group. Choose Ungroup above the canvas to move or restyle the parts on their own." }
+      ],
+      "related": ["layers-and-arranging", "effects-on-layers", "font-library", "shapes-and-elements"]
+    },
+    {
+      "slug": "add-photos-to-a-design",
+      "title": "Add, replace and crop photos in a design",
+      "summary": "Add your own photos or free ones, swap a photo for another without losing its place, and crop it right on the canvas.",
+      "time": "3 min",
+      "keywords": ["add photo", "insert image", "upload photo", "replace photo", "swap image", "crop", "stock photos", "drag photo"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "steps": [
+        {
+          "title": "Open the Photos panel",
+          "text": "In the Design Studio, choose **Photos** on the left. Choose **Add photos** to pick files from your computer, or **Add folder** to add a whole folder. You can also drop photos onto the panel or the canvas, or paste one with `Ctrl+V`. Your photos are not uploaded anywhere.",
+          "shot": { "name": "photos-panel", "alt": "The Photos panel with the Add photos button ringed, a Your photos shelf and a grid of free photos with the first one ringed.", "caption": "Your photos are listed first, then free photos." }
+        },
+        {
+          "title": "Click a photo to add it",
+          "text": "Click any photo in the panel. It lands on your design as its own layer, and the bar above the canvas shows what you can do with it. Drag it to move it and drag a corner to resize it. If the design is empty, the photo opens as a new design at the photo's own size instead.",
+          "shot": { "name": "photos-added", "alt": "A photo of a sofa and a plant added on top of a sunset beach photo, with its handles showing and the photo bar above the canvas.", "caption": "The new photo sits on top, ready to move or resize." }
+        },
+        {
+          "title": "Replace a photo",
+          "text": "Select the photo and choose **Replace** in the bar. A box opens with three tabs: **Uploads** (photos you have already added), **This device** (pick a file) and **Stock photos**. Choose a photo and it takes the old one's place and size.",
+          "shot": { "name": "photos-replace-dialog", "alt": "The Replace photo box with the tabs Uploads, This device and Stock photos, showing two photos you have already added.", "caption": "Replace photo: Uploads, This device or Stock photos." }
+        },
+        {
+          "title": "Pick a free stock photo",
+          "text": "On the **Stock photos** tab you can search, filter by collection and click a photo, or choose the small **+** on a photo to use it.",
+          "shot": { "name": "photos-replace-stock", "alt": "The Replace photo box on the Stock photos tab, with a search box, collection buttons and a grid of photos.", "caption": "Stock photos inside the Replace box." }
+        },
+        {
+          "title": "The photo is swapped in place",
+          "text": "The new photo keeps the position and size of the old one, so the rest of your design does not move.",
+          "shot": { "name": "photos-replaced", "alt": "A mountain lake photo now fills the place of the sofa photo on the beach design. The Replace button in the bar is ringed.", "caption": "Replace keeps the layout." }
+        },
+        {
+          "title": "Crop on the canvas",
+          "text": "With the photo selected, choose **Crop**. Pick a shape: **Free**, **1:1**, **4:5**, **3:2**, **16:9** or **9:16**. Drag the handles and the photo to choose what stays, then choose **Done**. **Reset crop** undoes it, and **Cancel** leaves without changing anything.",
+          "shot": { "name": "photos-crop", "alt": "Crop mode on a photo: the ratio buttons Free, 1:1, 4:5, 3:2, 16:9 and 9:16 above the canvas, with 1:1 and the Done button ringed, and the area outside the crop darkened.", "caption": "Crop mode." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The cropped result",
+          "text": "The photo now fills a square. The crop only hides the rest: you can open **Crop** again to bring it back.",
+          "shot": { "name": "photos-cropped", "alt": "The mountain lake photo cropped to a square on top of the beach photo.", "caption": "A 1:1 crop." }
+        },
+        {
+          "title": "Search your photos and free photos",
+          "text": "The box at the top of the panel searches your own photos and the free collection together. The round buttons under it, such as **Nature**, **People** and **Food**, jump straight to a collection. Photos from the free collection are included with the app. If you search for something new, results from online libraries can appear too, and those need an internet connection."
+        },
+        {
+          "title": "Other photo tools in the bar",
+          "text": "The bar also holds **Edit photo**, **Remove background**, **Filters**, **Position** and **Hide parts**. See [Adjust a photo](help:adjust-a-photo), [Remove a background](help:remove-a-background) and [Crop and rotate](help:crop-and-rotate) for those."
+        },
+        {
+          "title": "Put a photo inside a shape",
+          "text": "Select a photo, then open **Elements** and choose **Frames** to trim it to a circle, rounded square and many other shapes. See [Frames and borders](help:frames-and-borders)."
+        }
+      ],
+      "tips": [
+        "Free photos are listed under **Stock photos** too, so you can find them from **Replace**.",
+        "A photo is an ordinary layer: you can reorder, hide or lock it in [Layers](help:layers-and-arranging)."
+      ],
+      "faq": [
+        { "q": "Are my photos uploaded?", "a": "No. Photos you add stay on this device." },
+        { "q": "Why did my first photo open as a new design?", "a": "When a design is empty, the first photo you add becomes the design, sized to the photo. Add a second photo and it lands on top as a layer." }
+      ],
+      "related": ["stock-photos", "frames-and-borders", "layers-and-arranging", "crop-and-rotate"]
+    },
+    {
+      "slug": "shapes-and-elements",
+      "title": "Add shapes and lines",
+      "summary": "Add circles, squares, stars and arrows from the Elements panel, change their colour, and draw your own lines and arrows.",
+      "time": "3 min",
+      "featured": false,
+      "keywords": ["shapes", "circle", "rectangle", "arrow", "line", "elements", "fill colour", "border", "connector"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "video": {
+        "name": "shapes",
+        "alt": "Screen recording: a circle and a triangle are added from the Shapes list, the triangle's fill colour is changed to pink, then Draw an arrow is chosen from Lines and arrows and an arrow is drawn under the shapes.",
+        "caption": "Add two shapes, recolour one, then draw an arrow."
+      },
+      "steps": [
+        {
+          "title": "Open Elements and choose Shapes",
+          "text": "Choose **Elements** on the left. The home of the panel has a search box and a set of category tiles. Click **Shapes**.",
+          "shot": { "name": "elements-home", "alt": "The Elements panel home with a search box, a Christmas and winter shelf, a row of photos and category tiles, with the Shapes tile ringed.", "caption": "The Elements home: pick a category." }
+        },
+        {
+          "title": "Click a shape",
+          "text": "Click a shape to add it to the page. Shapes are grouped as Basic, Rectangles and tickets, Stars, Badges and banners, Symbols, Frames and brackets and more. Use the chips at the top, or search, to jump to a group.",
+          "shot": { "name": "shapes-panel", "alt": "The Shapes panel with a search box, group chips and the Basic shapes grid. The Circle is ringed.", "caption": "Click the Circle to add it." }
+        },
+        {
+          "title": "Change the fill and the border",
+          "text": "A bar appears above the canvas. Click the colour square (**Fill color**) to pick a colour, **Border** to add an outline, and the half-filled circle for **Transparency**. Drag the handles to resize the shape.",
+          "shot": { "name": "shapes-toolbar", "alt": "A purple circle selected on the canvas. In the bar above, the Fill colour square and the Border button are ringed.", "caption": "Fill color and Border sit at the left of the bar." }
+        },
+        {
+          "title": "Draw lines and arrows",
+          "text": "Go back to Elements and choose **Lines and arrows**. Under **Draw your own**, pick **Draw a line**, **Draw an arrow**, **Curved arrow**, **Elbow connector**, **Polyline** or **Freehand line**, then drag on the canvas. Choose **Done** when you finish.",
+          "shot": { "name": "lines-panel", "alt": "The Lines and arrows panel with the Draw your own buttons and a Ready-made list of lines and arrows.", "caption": "Draw your own, or use a ready-made line." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Ready-made lines and arrows",
+          "text": "Below **Draw your own**, the **Ready-made** list holds lines, dashed lines, zig-zags and many arrows. Click one to add it, then resize it like any other shape."
+        },
+        {
+          "title": "Change one colour everywhere",
+          "text": "When you recolour something that shares its colour with other items, a small message offers to **Change all** items of that colour. Choose **Dismiss** to change only the one you selected."
+        },
+        {
+          "title": "Edit shape and Edit points",
+          "text": "With a shape selected, **Edit shape** adjusts its settings and **Edit points** lets you move the corners and curves of the outline."
+        },
+        {
+          "title": "Shapes from maths",
+          "text": "At the top of the Shapes panel, **Shapes from maths** opens the shape studio, which makes colourful patterns and shapes in your browser. See [SVG shape generator](help:svg-shape-generator)."
+        },
+        {
+          "title": "Drag instead of click",
+          "text": "You can also drag a shape from the panel onto the exact spot on the canvas."
+        }
+      ],
+      "tips": [
+        "Hold `Shift` while drawing a line to snap it to a neat angle.",
+        "Use **Duplicate** in the small bar under the shape to make an exact copy."
+      ],
+      "faq": [
+        { "q": "How do I make a perfect circle or square?", "a": "Add the Circle or Square from the Basic shapes. They start with equal sides, and the W and H boxes on the Arrange tab in Layers let you keep them equal." }
+      ],
+      "related": ["icons-stickers-and-emoji", "illustrations", "frames-and-borders", "layers-and-arranging", "draw-on-a-design"]
+    },
+    {
+      "slug": "icons-stickers-and-emoji",
+      "title": "Add icons, stickers and emoji",
+      "summary": "Drop line icons, bold stickers and colourful emoji onto your design, then recolour or resize them.",
+      "time": "2 min",
+      "keywords": ["icons", "stickers", "emoji", "badges", "symbols", "sale sticker", "heart icon"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "steps": [
+        {
+          "title": "Open Elements and pick Icons",
+          "text": "Choose **Elements** on the left, then the **Icons** tile. Search by name, or use the buttons **Line**, **Solid** and **Duo** to change the drawing style of every icon in the list.",
+          "shot": { "name": "icons-panel", "alt": "The Icons panel with a search box, the style buttons Line, Solid and Duo, and rows of icons such as a heart, star, house, camera, gift and sun.", "caption": "Icons come in Line, Solid and Duo styles." }
+        },
+        {
+          "title": "Click an icon to add it",
+          "text": "Click an icon. It lands on the page. The bar above the canvas offers **Colours**, **Icon style**, **Edit** and **Effects**.",
+          "shot": { "name": "icons-added", "alt": "A heart icon added on top of a purple circle, with its handles showing and the bar offering Colours, Icon style, Edit, Effects and Position.", "caption": "An icon on a circle." }
+        },
+        {
+          "title": "Add stickers",
+          "text": "Choose **Stickers** in Elements. Stickers are finished pictures such as sale badges, speech bubbles, doodles and arrows. Use the chips (**Sale and badges**, **Speech and comic**, **Doodles and arrows** and others) or the search box.",
+          "shot": { "name": "stickers-panel", "alt": "The Stickers panel with group chips and a grid of badges such as New, Sale, 50% off and Hot deal.", "caption": "Stickers are grouped by theme." }
+        },
+        {
+          "title": "Add emoji",
+          "text": "Choose **Emoji** in Elements. Tabs such as **Smileys**, **Hearts**, **Hands** and **Party** group them, and the search box finds an emoji by name. Click one to add it. It is a picture, so it looks the same on every device.",
+          "shot": { "name": "emoji-panel", "alt": "The Emoji panel with the tabs Smileys, Hearts, Hands and Party and a grid of smiley faces.", "caption": "Emoji, grouped in tabs." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Recolour an icon",
+          "text": "Select the icon and choose **Colours** in the bar to pick a new colour. **Icon style** switches between the Line, Solid and Duo versions of the same icon."
+        },
+        {
+          "title": "Dozens of icon styles",
+          "text": "The extra button next to Duo in the Icons panel lists the other icon sets. Pick a set to change the look of the whole list."
+        },
+        {
+          "title": "Effects and position",
+          "text": "Every element can have a shadow or a blend mode from **Effects** (see [Effects on layers](help:effects-on-layers)) and an exact place from **Position** (see [Layers and arranging](help:layers-and-arranging))."
+        }
+      ],
+      "tips": [
+        "Search from the **Elements** home to look through shapes, icons, stickers and more in one go.",
+        "Recently used elements appear on the Elements home so you can add them again quickly."
+      ],
+      "faq": [
+        { "q": "Can I change the colour of a sticker?", "a": "Many stickers are finished pictures with their own colours. Icons and many illustrations can be recoloured: select them and use the colour or Tint control in the bar." }
+      ],
+      "related": ["shapes-and-elements", "illustrations", "effects-on-layers"]
+    },
+    {
+      "slug": "illustrations",
+      "title": "Add illustrations",
+      "summary": "Browse banners, badges, borders, party garlands and drawn pictures, add one with a click, and tint it to match your colours.",
+      "time": "2 min",
+      "keywords": ["illustrations", "graphics", "clipart", "banner", "ribbon", "garland", "flowers", "doodles"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "steps": [
+        {
+          "title": "Open the illustrations",
+          "text": "Choose **Elements**, then the tile for illustrations. The panel is called **Graphics**. It says that every picture takes your colours: select it, then pick a palette. Rows such as **Banners and ribbons**, **Badges and seals**, **Frames and borders** and **Garlands and party** each show a few pictures, with a **See all** link.",
+          "shot": { "name": "illustrations-panel", "alt": "The Graphics panel with rows Banners and ribbons, Badges and seals, Frames and borders and Garlands and party. The first red ribbon is ringed.", "caption": "Each row shows a few pictures. Choose See all for more." }
+        },
+        {
+          "title": "Click one to add it",
+          "text": "Click a picture to add it to the page, then drag and resize it.",
+          "shot": { "name": "illustrations-added", "alt": "A red ribbon banner added to a white page, with handles showing and the bar above offering Tint, Edit, Effects and Position.", "caption": "The bar offers Tint, Edit, Effects and Position." }
+        },
+        {
+          "title": "Tint it to your colours",
+          "text": "With the picture selected, choose **Tint** in the bar and pick a palette. The whole picture takes those colours, so it matches the rest of your design."
+        }
+      ],
+      "sections": [
+        {
+          "title": "More collections",
+          "text": "Scroll down for more rows: shop and sale, school and teacher, food and café, festivals and occasions, business and services, callouts and doodles, and several families of drawn pictures and flowers."
+        },
+        {
+          "title": "Search",
+          "text": "Type in the search box at the top of the panel to find a picture by name."
+        }
+      ],
+      "tips": [
+        "A ribbon or badge works well behind text. Use **Position** to send it behind the words."
+      ],
+      "faq": [
+        { "q": "Why is the panel called Graphics?", "a": "The tile in Elements and the panel title use different names for the same collection. Both open the illustrations." }
+      ],
+      "related": ["icons-stickers-and-emoji", "frames-and-borders", "layers-and-arranging"]
+    },
+    {
+      "slug": "frames-and-borders",
+      "title": "Frames and borders for photos",
+      "summary": "Trim a photo to a circle, rounded square, puzzle piece and many other shapes, or add a decorative border.",
+      "time": "2 min",
+      "keywords": ["frame", "border", "photo frame", "circle crop", "mask", "puzzle", "photo grid", "rounded corners"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "steps": [
+        {
+          "title": "Select your photo",
+          "text": "Click the photo on the canvas. If nothing is selected, the most recent photo you added goes into the frame you pick."
+        },
+        {
+          "title": "Open Elements and choose Frames",
+          "text": "Choose **Elements**, then **Frames**. The panel says: select a photo, then pick a frame. Groups include **Basic shapes**, **Puzzles**, **Tiles and strips**, **Fun shapes** and **Photo grids**.",
+          "shot": { "name": "frames-panel", "alt": "The Frames panel with a search box, group chips, a line saying Select a photo then pick a frame, and Basic shapes and Puzzles grids in orange.", "caption": "Frames, grouped by kind." }
+        },
+        {
+          "title": "Click a frame",
+          "text": "Click a frame. The photo is trimmed to that shape. A circle on a wide photo makes an oval, because the frame fits the photo's box.",
+          "shot": { "name": "frames-applied", "alt": "A family photo trimmed to an oval by the Circle frame, with the photo bar above the canvas.", "caption": "The Circle frame on a wide photo." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Change what shows inside the frame",
+          "text": "Choose **Crop** in the bar to slide the photo inside its frame, or **Replace** to swap the picture and keep the frame. See [Add, replace and crop photos](help:add-photos-to-a-design)."
+        },
+        {
+          "title": "Decorative borders",
+          "text": "For a printed-looking border around the whole page, use the **Frames and borders** row in the illustrations (see [Illustrations](help:illustrations)). Shapes also have a **Border** button for an outline."
+        },
+        {
+          "title": "Photo grids",
+          "text": "The **Photo grids** group places several frames at once. For a full collage with its own controls, see [Make a photo collage](help:collage-maker)."
+        }
+      ],
+      "faq": [
+        { "q": "How do I take a frame off?", "a": "Use Undo straight away, or select the photo and replace it with a fresh copy from the Photos panel." }
+      ],
+      "related": ["add-photos-to-a-design", "illustrations", "collage-maker"]
+    },
+    {
+      "slug": "layers-and-arranging",
+      "title": "Layers: order, align, group, lock and hide",
+      "summary": "Everything on your design is a layer. Reorder them, line them up, group them, lock them so they do not move and hide the ones you do not need.",
+      "time": "4 min",
+      "keywords": ["layers", "arrange", "align", "group", "lock", "hide", "send to back", "bring to front", "order", "duplicate", "delete", "rename layer"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "steps": [
+        {
+          "title": "Open Layers",
+          "text": "Choose **Layers** at the bottom of the left strip, or **Layers** at the bottom right of the canvas. The top layer is listed first. Click a name to select that layer on the canvas. Drag a row up or down to change the order.",
+          "shot": { "name": "layers-panel", "alt": "The Layers panel listing Circle, Heading and Photo, with the hide (eye) and lock buttons on the top row ringed. A cake photo with a heading and a purple circle is on the canvas.", "caption": "The Layers panel. The eye hides a layer and the padlock locks it." }
+        },
+        {
+          "title": "Hide a layer",
+          "text": "Click the eye on a row to hide the layer. It stays in the design and is not included when you download. Click the eye again to show it.",
+          "shot": { "name": "layers-hidden", "alt": "The Circle row greyed out with a crossed eye ringed, and the circle gone from the photo.", "caption": "A hidden layer disappears from the canvas." }
+        },
+        {
+          "title": "Lock a layer",
+          "text": "Click the padlock on a row to lock the layer, so that you cannot move or change it by accident. Click it again to unlock it.",
+          "shot": { "name": "layers-locked", "alt": "The Heading row with its padlock ringed and shown closed.", "caption": "A locked layer stays where it is." }
+        },
+        {
+          "title": "Group layers",
+          "text": "Click one layer, hold `Shift` and click another to select both. Choose **Group** (above the canvas or in the panel) or press `Ctrl+G`. The layers now move and resize together. Choose **Ungroup** to separate them.",
+          "shot": { "name": "layers-multi", "alt": "Two layers selected in the Layers panel, with Group and Align buttons above the canvas and a Group button in the panel.", "caption": "Two layers selected." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Grouped layers",
+          "text": "A group appears as one row with its layers listed underneath. Text layouts arrive as groups too.",
+          "shot": { "name": "layers-grouped", "alt": "The Layers panel showing a Group row containing Circle and Heading, above Photo. The Ungroup button is shown.", "caption": "A group with two layers inside." }
+        },
+        {
+          "title": "Order: front and back",
+          "text": "Open the **Arrange** tab at the top of the Layers panel. Under **Layer order** use **Bring to front**, **Forward**, **Backward** and **Send to back**. The keys `]` and `[` move the selected layer forward and backward.",
+          "shot": { "name": "layers-arrange", "alt": "The Arrange tab with Layer order buttons, Align to page buttons, Size and position boxes W, H, X and Y, a rotation box and the Flip horizontal and Flip vertical buttons.", "caption": "The Arrange tab." }
+        },
+        {
+          "title": "Align to the page",
+          "text": "Under **Align to page** choose **Left**, **Center**, **Right**, **Top**, **Middle** or **Bottom** to snap the selected layer to that edge or to the centre. The **Align** button above the canvas does the same for several layers."
+        },
+        {
+          "title": "Exact size and place",
+          "text": "Under **Size and position** type values for **W**, **H**, **X** and **Y** (width, height and where the layer sits), and a rotation angle. **Flip horizontal** and **Flip vertical** mirror the layer."
+        },
+        {
+          "title": "The More menu",
+          "text": "The small bar under a selected layer has **Duplicate**, **Delete**, **Lock** and **More**. **More** lists the order choices, **Align**, **Group** (`Ctrl+G`), **Link** (`Ctrl+K`) and **Animate**.",
+          "shot": { "name": "layers-more", "alt": "The More menu open under the small bar, listing Bring to front, Bring forward, Send backward, Send to back, Align, Group, Link and Animate.", "caption": "The More menu." }
+        },
+        {
+          "title": "Rename a layer",
+          "text": "Double-click a layer's name in the panel and type a new one. Clear names make a busy design easier to manage."
+        }
+      ],
+      "tips": [
+        "Lock your background photo so that you never drag it by mistake while you work on the text.",
+        "Open **Position** from the bar of any selected layer for the same order and align buttons without leaving the canvas."
+      ],
+      "shortcuts": [
+        ["Ctrl+G", "Group the selected layers"],
+        ["]", "Bring forward"],
+        ["[", "Send backward"],
+        ["Shift+click", "Select several layers"],
+        ["Ctrl+Z", "Undo"]
+      ],
+      "faq": [
+        { "q": "A layer will not move. Why?", "a": "It may be locked. Open Layers and click its padlock to unlock it." },
+        { "q": "Does a hidden layer download?", "a": "No. Hidden layers are left out of the downloaded file but stay in your design." }
+      ],
+      "related": ["add-and-style-text", "effects-on-layers", "download-a-design", "undo-and-history"]
+    },
+    {
+      "slug": "backgrounds-and-colours",
+      "title": "Change the background",
+      "summary": "Fill the page with a colour, gradient, photo, pattern, texture or glass effect.",
+      "time": "3 min",
+      "keywords": ["background", "page colour", "gradient", "pattern", "texture", "background photo", "glass", "colour palette"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "steps": [
+        {
+          "title": "Open the Background panel",
+          "text": "Choose **Background** on the left. **On the page now** shows what is behind your design at the moment. Below it, **Choose a type** offers **Colour**, **Gradient**, **Photo**, **Pattern**, **Texture** and **Glass and light**. A tap on a choice lands on the page at once, and Undo is one tap away.",
+          "shot": { "name": "background-panel", "alt": "The Background panel with On the page now showing a white colour, and the type tiles Colour, Gradient, Photo, Pattern, Texture and Glass and light.", "caption": "Pick a type of background." }
+        },
+        {
+          "title": "Colour",
+          "text": "Choose **Colour** for a plain background. Use the colour field and **HEX** box, or pick from **Document colours**, your **Brand kit** or the palettes grouped by brand, neutral, mood, place and occasion. **Transparent** removes the colour, and **Add to brand kit** saves it.",
+          "shot": { "name": "background-colour", "alt": "The Colour view with a colour picker, a HEX box set to FFFFFF, a Transparent button, Add to brand kit, Document colours and palettes.", "caption": "Colour." }
+        },
+        {
+          "title": "Gradient",
+          "text": "Choose **Gradient** for soft blends. Filter with **All**, **Mesh**, **Blobs**, **Aurora**, **Swirl**, **Stripes** and **Glow**, or simple **Linear**, **Radial** and **Conic** gradients. Tap one for the page. Tap it again to fine-tune it with **Edit**.",
+          "shot": { "name": "background-gradient", "alt": "The Gradient view with filter chips and cards such as Iris haze, Chroma, Blush, Forest glow and Midnight swirl.", "caption": "Grainy gradients." }
+        },
+        {
+          "title": "See the result",
+          "text": "The gradient fills the whole page and the swatch at the left of the bar above the canvas changes to match.",
+          "shot": { "name": "background-applied", "alt": "The Iris haze gradient filling a square page, with the Iris haze card selected and an Edit button on it.", "caption": "A gradient background." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Photo",
+          "text": "**Photo** fills the page with a photo. Pick from the **JustEdit collection** (Luxury, Paper and marble, Abstract, Botanical, Landscapes and more), **Upload** your own, or **Search stock photos**. You can frame, blur or tint it right on the canvas. **Remove flat background** clears a plain studio or sky background from a selected photo.",
+          "shot": { "name": "background-photo", "alt": "The Photo view with the heading Fill the page with a photo, collection buttons and a grid of photos.", "caption": "Photo backgrounds." }
+        },
+        {
+          "title": "Pattern",
+          "text": "**Pattern** repeats a design across the page. **Create a pattern** opens the pattern maker. Choose whether a tap adds it **As the background** or **As an element**, then pick a ready-made pattern made from icons.",
+          "shot": { "name": "background-pattern", "alt": "The Pattern view with a Create a pattern button, the As the background and As an element switch and pattern cards such as Sunday brunch and Night shift.", "caption": "Patterns." }
+        },
+        {
+          "title": "Texture",
+          "text": "**Texture** offers paper and material looks: **Grain**, **Paper**, **Canvas**, **Concrete** and **Linen**, in **Ink** or **Paper** tones.",
+          "shot": { "name": "background-texture", "alt": "The Texture view titled Paper and textures, with Ink and Paper buttons and five textures.", "caption": "Textures." }
+        },
+        {
+          "title": "Glass and light",
+          "text": "**Glass and light** makes backgrounds from colours and maths, or from your photo, such as **Reeded glass**, **Fluted glass**, **Sliced glow** and **Pixel stretch**. **Randomise a background** tries a new look each time. These are made on your device.",
+          "shot": { "name": "background-glass-and-light", "alt": "The Glass and light view with a Randomise a background button and cards Reeded glass, Fluted glass, Sliced glow and Pixel stretch.", "caption": "Glass and light." }
+        },
+        {
+          "title": "What sits on the page",
+          "text": "If your design has a photo covering the page, the Background panel lists it under **On the page now**, with the colour listed as underneath your photo."
+        }
+      ],
+      "tips": [
+        "Pick a colour from your logo for the background and your design will match your brand. See [Brand kit](help:brand-kit).",
+        "The small colour square in the bar above an empty canvas is a quick way to change the page colour."
+      ],
+      "faq": [
+        { "q": "Can I undo a background?", "a": "Yes. Use Undo at the top, or press Ctrl+Z." }
+      ],
+      "related": ["add-photos-to-a-design", "brand-kit", "start-a-design"]
+    },
+    {
+      "slug": "draw-on-a-design",
+      "title": "Draw on a design",
+      "summary": "Draw freehand with a pen, mark up a photo, or draw straight lines and arrows. Change the colour, thickness and smoothing.",
+      "time": "2 min",
+      "keywords": ["draw", "pen", "freehand", "sketch", "annotate", "markup", "arrow", "highlighter", "brush"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "steps": [
+        {
+          "title": "Open the Draw panel",
+          "text": "Choose **Draw** on the left. The panel lists **Lines and arrows**, **Pens and brushes**, the **Colour** swatches, and **Stroke** settings. The pen is chosen to start with, and a **Draw** and **Done** bar appears above the canvas.",
+          "shot": { "name": "draw-panel", "alt": "The Draw panel with Lines and arrows, Pens and brushes with the pen chosen, colour swatches, and Stroke size and opacity sliders. A Draw and Done bar is above the canvas.", "caption": "The Draw panel." }
+        },
+        {
+          "title": "Pick a colour and thickness",
+          "text": "Click a colour. Drag the **Size** slider under **Stroke** to make the line thicker, and **Opacity** to make it see-through. **More colours** opens the full colour picker."
+        },
+        {
+          "title": "Draw on the canvas",
+          "text": "Press and drag on the canvas, then let go. Each stroke is added at once. **Smoothing** under **Feel** evens out a shaky hand.",
+          "shot": { "name": "draw-stroke", "alt": "A thick pink loop drawn around a family in a photo, with the Pen colour set to pink and Size set to 14.", "caption": "A pink loop drawn with the pen." }
+        },
+        {
+          "title": "Choose Done",
+          "text": "Choose **Done** above the canvas. Your drawing becomes a layer with **Edit drawing** and **Position** in the bar, so you can move it, resize it or change it later.",
+          "shot": { "name": "draw-done", "alt": "The drawing selected as a layer after Done, with its handles showing and Edit drawing in the bar.", "caption": "The drawing is a layer you can move." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Lines and arrows",
+          "text": "At the top of the panel, the first row draws straight lines and arrows, curved arrows, elbow connectors, polylines and freehand lines. Drag from the start to the end. Hold `Shift` to snap to a neat angle. For the same tools reached from Elements, see [Add shapes and lines](help:shapes-and-elements)."
+        },
+        {
+          "title": "Pens and brushes",
+          "text": "The **Pens and brushes** row has several pens. Click one to read its description in the panel. The **Draw a shape with the pen** button lets you click to place points and drag to curve the line between them."
+        },
+        {
+          "title": "Dashes and line ends",
+          "text": "Scroll down in the panel for **Dash** styles (solid, dashed, dotted) and **Line caps**."
+        }
+      ],
+      "tips": [
+        "Draw on a separate layer by opening Draw while nothing is selected, so you can hide or delete the markup later in [Layers](help:layers-and-arranging).",
+        "Use **Undo** to remove the last stroke."
+      ],
+      "shortcuts": [
+        ["Ctrl+Z", "Undo the last stroke"]
+      ],
+      "faq": [
+        { "q": "Does drawing change my photo?", "a": "No. The drawing is its own layer on top. Hide or delete it and the photo is as it was." }
+      ],
+      "related": ["shapes-and-elements", "layers-and-arranging", "undo-and-history"]
+    },
+    {
+      "slug": "effects-on-layers",
+      "title": "Shadows, blend modes and transparency",
+      "summary": "Give a shape, photo, sticker or text a shadow, make it see-through, blend it with what is behind it, or turn it to an exact angle.",
+      "time": "2 min",
+      "keywords": ["effects", "shadow", "blend mode", "multiply", "transparency", "opacity", "rotation", "glow", "neon"],
+      "launch": { "href": "studio/", "label": "Open the Design Studio" },
+      "steps": [
+        {
+          "title": "Select something and choose Effects",
+          "text": "Click the layer you want to change, then choose **Effects** in the bar above the canvas. The panel on the left shows the effects for that layer. If nothing is selected the panel says so: effects apply to the selected text, photo, shape or sticker.",
+          "shot": { "name": "effects-panel", "alt": "The Effects panel for a purple circle on a beach photo, with Shadow choices, a Transparency slider and Blend and rotation choices. The Effects button in the bar is ringed.", "caption": "The Effects panel for a shape." }
+        },
+        {
+          "title": "Choose a shadow",
+          "text": "Under **Shadow** pick **None**, **Soft**, **Lift**, **Hard**, **Glow** or **Neon**. Once a shadow is on, extra controls appear: **Shadow color**, **Blur**, **Offset X** and **Offset Y**."
+        },
+        {
+          "title": "Fade it or blend it",
+          "text": "Drag **Transparency** to make the layer more see-through. Under **Blend and rotation**, pick how it mixes with what is behind: **Normal**, **Multiply**, **Screen**, **Overlay**, **Darken**, **Lighten**, **Color dodge**, **Color burn**, **Hard light**, **Soft light**, **Difference**, **Exclusion**, **Hue**, **Saturation**, **Color** or **Luminosity**. Drag **Rotation** to turn the layer by an exact number of degrees.",
+          "shot": { "name": "effects-panel-more", "alt": "The Effects panel scrolled to the Layer transparency slider, the grid of blend modes and a Rotation slider.", "caption": "Blend modes and rotation." }
+        },
+        {
+          "title": "See the result",
+          "text": "Here a Lift shadow and the Multiply blend are on, so the circle darkens the sunset behind it.",
+          "shot": { "name": "effects-applied", "alt": "A circle on a sunset beach photo with a soft shadow below it and a darker blue colour from the Multiply blend. The Effects panel shows Multiply chosen.", "caption": "A shadow and a Multiply blend." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Text has more effects",
+          "text": "Text also gets outline, curve, highlight and poster looks in the same panel. See [Add and style text](help:add-and-style-text)."
+        },
+        {
+          "title": "Photo looks and filters",
+          "text": "To change the colours or mood of a photo itself, use **Filters** or **Edit photo** in the photo's bar. See [Adjust a photo](help:adjust-a-photo)."
+        }
+      ],
+      "tips": [
+        "Multiply darkens and works well for shadows and for tinting a photo with a colour. Screen lightens and suits glows."
+      ],
+      "faq": [
+        { "q": "Why does the Effects panel say Select something?", "a": "Effects belong to a layer. Click a layer on the canvas first." }
+      ],
+      "related": ["add-and-style-text", "layers-and-arranging", "icons-stickers-and-emoji"]
+    }
+  ]
+}

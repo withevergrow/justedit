@@ -1,0 +1,55 @@
+/* Design Studio: the right-click menu and the "change all" pill (le-studio-ctxmenu.js). Built on the panel kit's popover and
+   menu (.pk-pop, .pk-menu-row in le-panelkit.css), so every theme's tokens apply; only what a context menu adds is here. */
+
+/* ---------- Menu ---------- */
+.sx-ctx { min-width: 232px; max-width: min(300px, calc(100vw - 16px)); z-index: 1150; }
+.sx-ctx.is-sub { min-width: 196px; z-index: 1151; }
+.sx-ctx .pk-menu-row:focus { outline: none; }
+.sx-ctx .pk-menu-row:focus-visible { box-shadow: inset 0 0 0 2px var(--focus-ring, var(--accent)); }
+.sx-ctx .pk-menu-row:focus:not(:disabled) { background: var(--fill); }
+.sx-ctx .pk-menu-row.has-sub[aria-expanded="true"] { background: var(--fill); }
+.sx-ctx .pk-menu-row > .sx-ctx-chev { flex: none; width: 14px; height: 14px; margin-left: auto; color: var(--faint); }
+.sx-ctx .pk-menu-row > kbd { font-variant-numeric: tabular-nums; }
+.sx-ctx .pk-menu-row[aria-checked="true"] { background: transparent; }
+.sx-ctx .pk-menu-row[aria-checked="true"]:hover, .sx-ctx .pk-menu-row[aria-checked="true"]:focus { background: var(--fill); }
+.sx-ctx.is-touch .pk-menu-row { min-height: 44px; }
+.sx-ctx-anchor { position: absolute; width: 1px; height: 1px; pointer-events: none; opacity: 0; }
+
+/* ---------- Phone: the same actions in a bottom sheet ---------- */
+.sx-ctx-sheet { display: grid; padding-bottom: 8px; }
+.sx-ctx-sheet .pk-menu-row { min-height: 44px; }
+.sx-ctx-sheet .pk-menu-row > kbd { display: none; }
+.sx-ctx-h { padding: 10px 10px 2px; font-size: 12px; font-weight: 560; color: var(--faint); }
+.sx-ctx-run { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 0 4px; }
+
+/* ---------- "Change all" pill: the toast's look, at the top of the canvas, never over a panel ---------- */
+.sx-ra {
+  position: absolute; z-index: 30; top: 12px; left: 0; right: 0; margin: 0 auto; width: max-content; transform: translateY(-6px);
+  display: flex; align-items: center; gap: 4px; max-width: calc(100% - 24px); box-sizing: border-box;
+  padding: 4px 4px 4px 14px; border-radius: 999px; background: var(--toast-bg, rgba(29, 29, 31, .92)); color: var(--inverse-text, #fff);
+  box-shadow: var(--shadow-lg); font: 560 13px/1.3 var(--font); opacity: 0;
+  transition: opacity var(--pk-dur, 220ms) var(--ease-out, ease-out), transform var(--pk-dur, 220ms) var(--ease-out, ease-out);
+}
+.sx-ra.is-on { opacity: 1; transform: none; }
+.sx-ra[hidden] { display: none; }
+.sx-ra-msg { min-width: 0; overflow: hidden; text-overflow: ellipsis; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+.sx-ra-sw { display: inline-block; width: 11px; height: 11px; margin: 0 4px -1px 0; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, .55); }
+.sx-ra button { flex: none; display: inline-flex; align-items: center; justify-content: center; height: 32px; border: 0; border-radius: 999px; background: transparent; color: inherit; cursor: pointer; font: inherit; }
+.sx-ra-go { padding: 0 12px; color: var(--pk-toast-action, #9ECBFF) !important; font-weight: 650 !important; white-space: nowrap; }
+.sx-ra-x { width: 32px; }
+.sx-ra-x.has-label { width: auto; display: inline-flex; align-items: center; gap: 4px; padding: 0 8px; font-weight: 600; font-size: 12.5px; }
+.sx-ra-x .sx-ic { width: 16px; height: 16px; }
+.sx-ra button:hover { background: rgba(255, 255, 255, .12); }
+.sx-ra button:focus-visible { outline: 2px solid var(--pk-toast-action, #9ECBFF); outline-offset: 1px; }
+@media (pointer: coarse) {
+  .sx-ra button { height: 44px; }
+  .sx-ra-x { width: 44px; }
+  .sx-ra-x.has-label { width: auto; min-width: 44px; }
+}
+@media (max-width: 767px) {
+  .sx-ra { top: 8px; padding-left: 12px; font-size: 12.5px; max-width: calc(100% - 16px); border-radius: 18px; }
+  .sx-ra-msg { -webkit-line-clamp: 3; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sx-ra, .sx-ra.is-on { transform: none; transition: opacity 120ms linear; }
+}

@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Text Compare (Diff Checker): Free &amp; Offline | JustEdit</title>
+<meta name="description" content="Compare two texts and highlight differences by line or word. Side-by-side or inline view, ignore case and whitespace, jump between changes. Free, private and works offline.">
+<meta name="keywords" content="text compare, diff checker, compare text online, text diff, compare two files, find differences between texts, side by side diff, word diff, online diff tool">
+<link rel="canonical" href="https://justedit.io/text-diff/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F5F5F7">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JustEdit">
+<meta property="og:title" content="Text Compare (Diff): Free &amp; Private">
+<meta property="og:description" content="Compare two texts by line or word, side by side or inline, and jump from change to change, private, free and offline.">
+<meta property="og:url" content="https://justedit.io/text-diff/">
+<meta property="og:image" content="https://justedit.io/assets/photos/tools/text-diff/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/le-skins.css">
+<link rel="stylesheet" href="../assets/css/le-kit.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="stylesheet" href="../assets/css/le-footer.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Text Compare (Diff)","url":"https://justedit.io/text-diff/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Compare two texts and highlight differences by line or word. Side-by-side or inline view, ignore case and whitespace, jump between changes. Free, private and works offline.","featureList":["Compare by line or by word","Side-by-side or inline view","Word-level highlights inside changed lines","Ignore case and whitespace","Show only changes with 3 lines of context","Jump to the previous or next change","Similarity percentage","Drop a text file onto either box","Copy the diff as a unified patch","Works offline","No upload: text stays on your device"]},{"@type":"HowTo","name":"How do I compare two texts?","totalTime":"PT1M","step":[{"@type":"HowToStep","position":1,"name":"Paste both versions","text":"Paste the original text in the first box and the changed text in the second, or drop a text file onto either box."},{"@type":"HowToStep","position":2,"name":"Pick how to compare","text":"Choose Lines for code and lists or Words for prose, and Side by side or Inline. Ignore case, spaces, or everything that did not change."},{"@type":"HowToStep","position":3,"name":"Review and copy","text":"Read the counts and the similarity, step through each change with the arrows, and copy the diff if you need it."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How does this text compare tool find differences?","acceptedAnswer":{"@type":"Answer","text":"It uses the Myers O(ND) diff algorithm, the same approach used by Git, to find the shortest set of insertions and deletions that turns the original text into the changed text."}},{"@type":"Question","name":"What is the difference between line and word comparison?","acceptedAnswer":{"@type":"Answer","text":"Line mode compares whole lines and is best for code, lists and configuration files. Word mode compares individual words and punctuation and is best for prose, contracts and articles."}},{"@type":"Question","name":"Can I ignore case or whitespace differences?","acceptedAnswer":{"@type":"Answer","text":"Yes. Turn on Ignore case to treat uppercase and lowercase letters as equal, and Ignore spaces to ignore extra spaces, tabs and indentation when matching."}},{"@type":"Question","name":"Can I compare two files?","acceptedAnswer":{"@type":"Answer","text":"Yes. Drop a text file such as .txt, .md, .csv, .json or code onto either box and its text is loaded there. For PDF documents, use Compare PDFs."}},{"@type":"Question","name":"Is my text uploaded to a server?","acceptedAnswer":{"@type":"Answer","text":"No. The comparison runs entirely in JavaScript in your browser, so confidential text never leaves your device and the tool works offline."}},{"@type":"Question","name":"How large can the texts be?","acceptedAnswer":{"@type":"Answer","text":"There is no fixed limit. Typical documents of tens of thousands of lines compare in well under a second; extremely large and very different texts may take longer because diff time grows with the number of changes."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JustEdit","item":"https://justedit.io/"},{"@type":"ListItem","position":2,"name":"Text tools","item":"https://justedit.io/#text"},{"@type":"ListItem","position":3,"name":"Text Compare (Diff)","item":"https://justedit.io/text-diff/"}]}]}
+</script>
+<style>
+/* Text compare only. Shared parts are in tools.css. */
+:root { --add-bg: color-mix(in srgb, var(--ok) 16%, transparent); --add-hi: color-mix(in srgb, var(--ok) 38%, transparent); --del-bg: color-mix(in srgb, var(--err) 14%, transparent); --del-hi: color-mix(in srgb, var(--err) 36%, transparent); }
+.td-in { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: var(--s-3); align-items: stretch; }
+.td-box { display: grid; gap: 6px; min-width: 0; grid-template-rows: auto 1fr; }
+.td-box label { font-weight: 680; font-size: var(--text-sm); display: flex; justify-content: space-between; gap: 8px; }
+.td-box label small { color: var(--muted); font-weight: 400; font-variant-numeric: tabular-nums; }
+.td-box textarea { width: 100%; min-height: 220px; padding: var(--s-3) var(--s-4); border-radius: var(--r-lg); font: 400 0.95rem/1.55 var(--mono); resize: vertical; }
+.td-box textarea.is-over { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.td-mid { display: flex; align-items: center; }
+.td-opts { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-5); align-items: center; margin-top: var(--s-4); }
+.td-opts .tl-label { font-size: var(--text-sm); color: var(--muted); margin-right: 4px; }
+.td-grp { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.td-sum { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-4); min-height: 48px; }
+.td-pill { display: inline-flex; align-items: baseline; gap: 6px; font-size: var(--text-sm); color: var(--muted); }
+.td-pill b { font-size: 1.5rem; font-weight: 800; color: var(--ink); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.td-pill.add b { color: var(--ok); } .td-pill.del b { color: var(--err); }
+.td-sim { display: grid; gap: 4px; min-width: 140px; }
+.td-sum .tl-sp { flex: 1; }
+.td-nav { display: flex; align-items: center; gap: 6px; }
+.td-nav span { font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; min-width: 7ch; text-align: center; }
+.td-res { margin-top: var(--s-3); border: var(--hair-w) solid var(--line); border-radius: var(--r-lg); overflow: auto; max-height: 70vh; background: var(--surface); scroll-padding: 40px 0; }
+.td-empty { padding: 28px 20px; margin: 0; color: var(--muted); text-align: center; }
+.td-t { width: 100%; border-collapse: collapse; font-family: var(--mono); font-size: .84rem; line-height: 1.55; table-layout: fixed; }
+.td-t td { padding: 1px 8px; vertical-align: top; white-space: pre-wrap; word-break: break-word; }
+.td-t td.n { width: 3.4em; text-align: right; color: var(--muted); user-select: none; background: var(--surface-2); font-size: .75rem; padding-top: 3px; }
+.td-t td.s { width: 1.4em; text-align: center; user-select: none; color: var(--muted); }
+.td-t tr.ins td:not(.n) { background: var(--add-bg); } .td-t tr.del td:not(.n) { background: var(--del-bg); }
+.td-t td.L.del, .td-t td.R.del { background: var(--del-bg); } .td-t td.L.ins, .td-t td.R.ins { background: var(--add-bg); }
+.td-t td.emp { background: var(--surface-2); }
+.td-t tr.skip td { background: var(--surface-2); color: var(--muted); text-align: center; font-style: italic; }
+.td-t tr.is-cur td.n { box-shadow: inset 3px 0 0 var(--accent); }
+.td-res ins, .td-res del { text-decoration: none; border-radius: 3px; }
+.td-res ins { background: var(--add-hi); } .td-res del { background: var(--del-hi); }
+.td-res .is-cur { outline: 2px solid var(--accent); outline-offset: 1px; }
+.td-words { padding: 14px; font-family: var(--mono); font-size: .88rem; line-height: 1.7; white-space: pre-wrap; word-break: break-word; }
+.td-split { display: grid; grid-template-columns: 1fr 1fr; }
+.td-split > div + div { border-left: var(--hair-w) solid var(--line); }
+.td-cap { font: 600 .8rem var(--font); color: var(--muted); padding: 8px 14px; border-bottom: var(--hair-w) solid var(--line); background: var(--surface-2); }
+.td-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-3); align-items: center; }
+@media (max-width: 720px) {
+  .td-in { grid-template-columns: minmax(0, 1fr); }
+  .td-mid { justify-content: center; }
+  .td-mid .tl-ibtn svg { transform: rotate(90deg); }
+  .td-box textarea { min-height: 150px; }
+  .td-split { grid-template-columns: 1fr; } .td-split > div + div { border-left: 0; border-top: var(--hair-w) solid var(--line); }
+  .td-t td.n { width: 2.4em; }
+}
+</style>
+</head>
+<body class="tl-page" data-tl-cat="text">
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site-header"><div class="container">
+  <a class="logo" href="../"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>JustEdit</a>
+  <span class="nav-spacer"></span>
+  <button class="btn btn-sm install-btn" type="button"> Install app</button>
+  <a class="btn btn-sm" href="../#all-tools">All tools</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../#text">Text tools</a> › Text Compare (Diff)</nav>
+
+  <section class="tl-hero" aria-labelledby="tl-title">
+    <div class="tl-hero-copy">
+      <p class="tl-kicker"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v18M5 8h4M7 6v4M15 16h4"/></svg></i>Text Compare (Diff)</p>
+      <h1 id="tl-title">Compare two texts, <em>see every change.</em></h1>
+      <p class="tl-promise">Paste two versions and see <strong>what was added, removed and kept</strong>, line by line or word by word, with a similarity score. Nothing is uploaded.</p>
+      <ul class="tl-trust" aria-label="Why it is safe">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free, no account</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No upload</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works offline</li>
+      </ul>
+    </div>
+    <figure class="tl-art" aria-hidden="true">
+      <span class="tl-blob"></span>
+      <span class="tl-art-fb"><svg viewBox="0 0 400 400">
+        <g transform="rotate(-7 130 210)"><rect x="40" y="90" width="170" height="230" rx="18" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/>
+        <rect x="62" y="122" width="120" height="10" rx="5" style="fill:var(--fill-2)"/><rect x="62" y="146" width="126" height="16" rx="5" fill="#E5484D" opacity=".28"/><rect x="62" y="150" width="100" height="8" rx="4" style="fill:var(--fill-2)"/><rect x="62" y="176" width="110" height="10" rx="5" style="fill:var(--fill-2)"/><rect x="62" y="200" width="90" height="10" rx="5" style="fill:var(--fill-2)"/><rect x="62" y="224" width="120" height="10" rx="5" style="fill:var(--fill-2)"/></g>
+        <g transform="rotate(6 270 210)"><rect x="190" y="80" width="170" height="230" rx="18" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/>
+        <rect x="212" y="112" width="120" height="10" rx="5" style="fill:var(--fill-2)"/><rect x="212" y="136" width="126" height="16" rx="5" fill="#30A46C" opacity=".3"/><rect x="212" y="140" width="110" height="8" rx="4" style="fill:var(--fill-2)"/><rect x="212" y="166" width="110" height="10" rx="5" style="fill:var(--fill-2)"/><rect x="212" y="190" width="126" height="16" rx="5" fill="#30A46C" opacity=".3"/><rect x="212" y="194" width="80" height="8" rx="4" style="fill:var(--fill-2)"/><rect x="212" y="220" width="120" height="10" rx="5" style="fill:var(--fill-2)"/></g>
+        <rect x="140" y="300" width="130" height="54" rx="27" style="fill:var(--tl-a)"/><text x="205" y="335" text-anchor="middle" font-size="22" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">+3 −2</text></svg></span>
+      <img data-tl-src="text-diff/hero.webp" alt="" width="720" height="720" decoding="async">
+    </figure>
+  </section>
+
+<section class="tl-app" id="tool" aria-label="Text Compare" data-state="empty">
+    <div class="tl-work" style="margin-top:0">
+      <div class="td-in">
+        <div class="td-box"><label for="a">Original <small id="aInfo"></small></label><textarea class="textarea" id="a" spellcheck="false" placeholder="Paste the original text here, or drop a text file"></textarea></div>
+        <div class="td-mid"><button type="button" class="tl-ibtn" id="swap" aria-label="Swap original and changed"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4 3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></svg></button></div>
+        <div class="td-box"><label for="b">Changed <small id="bInfo"></small></label><textarea class="textarea" id="b" spellcheck="false" placeholder="Paste the changed text here, or drop a text file"></textarea></div>
+      </div>
+      <div class="td-opts">
+        <div class="td-grp"><span class="tl-label" id="by-l">Compare by</span><div class="tl-chips" role="radiogroup" aria-labelledby="by-l" id="byG"><button type="button" class="tl-chip" role="radio" aria-checked="true" data-mode="line" data-v="line">Lines</button><button type="button" class="tl-chip" role="radio" aria-checked="false" data-mode="word" data-v="word">Words</button></div></div>
+        <div class="td-grp"><span class="tl-label" id="vw-l">View</span><div class="tl-chips" role="radiogroup" aria-labelledby="vw-l" id="vwG"><button type="button" class="tl-chip" role="radio" aria-checked="true" data-view="split" data-v="split">Side by side</button><button type="button" class="tl-chip" role="radio" aria-checked="false" data-view="unified" data-v="unified">Inline</button></div></div>
+        <div class="tl-chips" role="group" aria-label="Options">
+          <label class="tl-chip"><input type="checkbox" id="ic">Ignore case</label>
+          <label class="tl-chip"><input type="checkbox" id="iw">Ignore spaces</label>
+          <label class="tl-chip"><input type="checkbox" id="oc">Only changes</label>
+        </div>
+      </div>
+      <div class="td-sum" id="stats"></div>
+      <div id="res" class="td-res" aria-label="Differences" tabindex="0"><p class="td-empty">Paste two versions above. Differences appear here as you type: additions in green, deletions in red.</p></div>
+      <div class="td-acts">
+        <button class="btn" id="copy" type="button" disabled><span class="tl-morph">Copy diff</span></button>
+        <button class="btn btn-quiet" id="sample" type="button">Try a sample</button>
+        <button class="btn btn-quiet" id="clear" type="button">Clear</button>
+        <span class="tl-sp" style="flex:1"></span>
+        <p class="tl-private">Compared on this device. Nothing is uploaded.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="how">
+    <p class="k-label">Three steps</p>
+    <h2 id="how">How do I compare two texts?</h2>
+    <p class="tl-answer"><strong>Paste the original on the left and the changed text on the right: the differences show at once.</strong> Additions are green, deletions are red, and the arrows jump from change to change.</p>
+    <ol class="tl-howto">
+      <li><h3>Paste both versions</h3><p>Paste the original text in the first box and the changed text in the second, or drop a text file onto either box.</p></li>
+      <li><h3>Pick how to compare</h3><p>Choose Lines for code and lists or Words for prose, and Side by side or Inline. Ignore case, spaces, or everything that did not change.</p></li>
+      <li><h3>Review and copy</h3><p>Read the counts and the similarity, step through each change with the arrows, and copy the diff if you need it.</p></li>
+    </ol>
+    <figure class="tl-clip" data-tl-clip="text-diff/clip" hidden>
+      <div class="tl-clip-frame"><video muted playsinline loop preload="none" aria-label="Screen recording: a sample pair of texts is compared, shown side by side and then inline, with additions in green and removals in red."></video>
+        <button type="button" class="btn btn-sm tl-clip-btn" hidden><span>Play</span></button></div>
+      <figcaption>Paste two versions, see what changed.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="what">
+    <p class="k-label">How it works</p>
+    <h2 id="what">How does this text compare tool find differences?</h2>
+    <div class="tl-duo">
+    <div class="tl-prose">
+<p><strong>A text diff shows exactly what changed between two versions of a text: which lines or words were added, removed or kept.</strong> Additions are green with a plus sign and deletions are red with a minus sign.</p>
+      <p>This tool uses the Myers O(ND) algorithm, the same approach Git uses. It first sets aside the common start and end of both texts, then finds the shortest list of edits for the rest. In line mode, a changed pair of lines is also compared word by word, so you see the exact edit inside the line. The summary counts added, removed and unchanged lines or words and gives a similarity percentage.</p>
+      <p>The comparison runs in your browser. Nothing is uploaded or stored, and the page works offline once loaded. On a phone the inline view is chosen for you, because two columns are too narrow to read.</p>
+    </div>
+    <div class="tl-statgrid">
+      <div class="k-card k-stat"><span class="k-stat__label">Uploaded</span><b class="k-stat__value">0 bytes</b><span class="tl-help">everything runs in this browser tab</span></div>
+      <div class="k-card k-stat"><span class="k-stat__label">Method</span><b class="k-stat__value">Myers diff</b><span class="tl-help">the line-by-line approach Git uses</span></div>
+      <div class="k-card k-stat"><span class="k-stat__label">Offline</span><b class="k-stat__value">Yes</b><span class="tl-help">works with no connection after the first visit</span></div>
+    </div>
+    </div>
+  </section>
+
+  <section class="tl-sec tl-faq" aria-labelledby="faq">
+    <p class="k-label">FAQ</p>
+    <h2 id="faq">Questions people ask</h2>
+    <div class="faq">
+      <details><summary>How does this text compare tool find differences?</summary><p>It uses the Myers O(ND) diff algorithm, the same approach used by Git, to find the shortest set of insertions and deletions that turns the original text into the changed text.</p></details>
+      <details><summary>What is the difference between line and word comparison?</summary><p>Line mode compares whole lines and is best for code, lists and configuration files. Word mode compares individual words and punctuation and is best for prose, contracts and articles.</p></details>
+      <details><summary>Can I ignore case or whitespace differences?</summary><p>Yes. Turn on Ignore case to treat uppercase and lowercase letters as equal, and Ignore spaces to ignore extra spaces, tabs and indentation when matching.</p></details>
+      <details><summary>Can I compare two files?</summary><p>Yes. Drop a text file such as .txt, .md, .csv, .json or code onto either box and its text is loaded there. For PDF documents, use Compare PDFs.</p></details>
+      <details><summary>Is my text uploaded to a server?</summary><p>No. The comparison runs entirely in JavaScript in your browser, so confidential text never leaves your device and the tool works offline.</p></details>
+      <details><summary>How large can the texts be?</summary><p>There is no fixed limit. Typical documents of tens of thousands of lines compare in well under a second; extremely large and very different texts may take longer because diff time grows with the number of changes.</p></details>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="rel">
+    <p class="k-label">Keep going</p>
+    <h2 id="rel">What else can I do with text?</h2>
+    <ul class="tl-more">
+      <li class="tl-more-hub"><a class="tl-hub" href="../office/">
+        <img class="tl-hub-bg" src="../assets/photos/jobs/office-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <img class="tl-hub-art" src="../assets/photos/jobs/art/office.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+        <span class="tl-hub-body"><span class="k-label">Office work</span><b>PDF tools for confidential office work</b><small>Merge, sign, fill and redact documents in your browser. Nothing is uploaded.</small></span>
+      </a></li>
+      <li><a class="tl-rel" href="../word-counter/""><span class="tl-rel-pic"><img data-tl-src="word-counter/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6h16M4 10h16M4 14h10M4 18h7"/></svg></span><span class="tl-rel-body"><b>Word &amp; Character Counter</b><small>Words, characters and reading time.</small></span></a></li>
+      <li><a class="tl-rel" href="../case-converter/""><span class="tl-rel-pic"><img data-tl-src="case-converter/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18 7 6l4 12M4.5 14h5M15 10.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM17.5 9v9"/></svg></span><span class="tl-rel-body"><b>Case Converter</b><small>UPPER, lower, Title Case, camelCase and more.</small></span></a></li>
+      <li><a class="tl-rel" href="../compare-pdfs/""><span class="tl-rel-pic"><img data-tl-src="compare-pdfs/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h3"/></svg></span><span class="tl-rel-body"><b>Compare PDFs</b><small>What changed between two PDF versions.</small></span></a></li>
+      <li><a class="tl-rel" href="../json-formatter/""><span class="tl-rel-pic"><img data-tl-src="json-formatter/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3H7a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1M16 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/></svg></span><span class="tl-rel-body"><b>JSON Formatter</b><small>Beautify, minify and check JSON.</small></span></a></li>
+    </ul>
+  </section>
+
+  <aside class="k-cta tl-cta" aria-labelledby="cta-t">
+    <div>
+      <h2 class="k-title" id="cta-t">Thirty tools, all on your device</h2>
+      <p>Images, PDFs, text and everyday utilities. Free, no account, and they keep working offline.</p>
+    </div>
+    <div class="k-actions"><a class="btn btn-lg k-btn-on-deep" href="../tools/">Browse every tool</a></div>
+    <img class="tl-cta-art" src="../assets/photos/jobs/art/tools.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+  </aside>
+</main>
+
+<!-- BEGIN site footer -->
+        <footer class="hp-foot lh-mega">
+          <div class="lh-sky lh-deco" aria-hidden="true"></div>
+          <div class="lh-foot-lead">
+            <a class="le-brand lh-brand26" href="../"><span class="lh-mark26"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><clipPath id="lefa-tile"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z"/></clipPath><radialGradient id="lefa-gb" cx=".96" cy=".98" r=".66"><stop offset="0" stop-color="#B0114F" stop-opacity=".55"/><stop offset="1" stop-color="#B0114F" stop-opacity="0"/></radialGradient><linearGradient id="lefa-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lefa-cream" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#F1E3CF"/></linearGradient><radialGradient id="lefa-warm" cx=".96" cy=".98" r=".7"><stop offset="0" stop-color="#EF7A45" stop-opacity=".16"/><stop offset="1" stop-color="#EF7A45" stop-opacity="0"/></radialGradient><linearGradient id="lefa-drop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B0114F"/><stop offset=".45" stop-color="#EF8C57"/><stop offset="1" stop-color="#FEB38C"/></linearGradient></defs><g clip-path="url(#lefa-tile)"><g class="je-ink"><rect width="512" height="512" fill="#14162B"/><rect width="512" height="512" fill="url(#lefa-gb)"/><rect width="512" height="512" fill="url(#lefa-sheen)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(255,255,255,.34)"/></g><g class="je-cream" display="none"><rect width="512" height="512" fill="url(#lefa-cream)"/><rect width="512" height="512" fill="url(#lefa-warm)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(20,22,43,.28)"/></g></g><g class="je-glyph"><path class="je-j" d="M175.6 429.5 177.3 422.6Q191.1 422.6 202.9 412.8Q214.6 402.9 220.5 379.1L266.4 214.7Q268.5 206.7 267.8 203.5Q267.1 200.2 263 200.2Q257.8 200.2 253.3 205.2Q248.8 210.2 244.3 221.9L236.4 243H229.8L239.5 216.1Q246.7 196 261.4 188.3Q276.1 180.5 291.6 180.5Q309.2 180.5 317 187.9Q324.8 195.3 325.5 206.6Q326.2 217.8 323.1 228.8L293.4 336.9Q288.5 357.3 282.6 371.1Q276.8 384.9 269 394.6Q261.2 404.3 250.2 412.2Q239.5 419.8 221.9 424.7Q204.3 429.5 175.6 429.5Z" fill="#fff"/><path d="M279.5 131.1Q279.5 112.5 291.6 103.5Q303.7 94.5 321.7 94.5Q336.9 94.5 344.6 100.4Q352.4 106.2 352.4 118Q352.4 134.2 340.2 144.1Q327.9 153.9 309.9 153.9Q295.1 153.9 287.3 148Q279.5 142.2 279.5 131.1Z" fill="url(#lefa-drop)"/></g></svg></span><span class="lh-word26 le-wordmark">justedit<span></span></span></a>
+            <p class="lh-foot-title lh-rebus">Built for <span class="lh-rb lh-rb-a" aria-hidden="true"><img src="../assets/img/home/people-08.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></span> people who believe their <span class="lh-rb lh-rb-b" aria-hidden="true"><img src="../assets/img/home/travel-08.webp" width="560" height="374" alt="" loading="lazy" decoding="async"></span> photos and <span class="lh-rb lh-rb-c" aria-hidden="true"><img src="../assets/photos/jobs/pdf-card.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span> papers are <em>their own.<svg class="lh-rb-loop" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 60 14, 150 10, 292 18 M 284 9 C 250 30, 120 38, 18 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em><span class="lh-rb-pet" aria-hidden="true"><img src="../assets/photos/landing/corgi.webp" width="322" height="520" alt="" loading="lazy" decoding="async"></span></p>
+            <div class="lh-foot-cta"><a class="btn btn-gold btn-lg" href="../studio/"><span data-i18n="home.cta">Edit a photo or design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn btn-lg lh-foot-install" data-le-install>Install the app</button></div>
+          </div>
+          <div class="lh-lcards"><div class="lh-lcard lc-a"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><div><h3>Studios</h3><p>Make anything, start to finish</p></div></div><ul><li><a href="../studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><span>Design Studio <em class="lh-badge">Popular</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span>PDF Studio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../quick-makers/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Quick makers <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?mode=expert"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Expert mode</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../design-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Templates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../social-media-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="18" rx="1.5"/></svg></span><span>Social media templates <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?tool=collage"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></span><span>Collage maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-b"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><h3>Photo tools</h3><p>One job, one tap</p></div></div><ul><li><a href="../studio/?tool=cutout"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span>Remove a background</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-compressor/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span>Compress images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-resizer/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span>Resize images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-converter/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span>Convert images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-cropper/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span>Crop images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../photo-privacy/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Photo privacy check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-c"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div><h3>PDF tools</h3><p>Paperwork, without the paper</p></div></div><ul><li><a href="../merge-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h10a2 2 0 0 1 2 2v12"/><rect x="2" y="2" width="12" height="16" rx="2"/></svg></span><span>Merge PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../split-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M12 22v-8"/></svg></span><span>Split PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../jpg-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><span>JPG to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-to-jpg/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>PDF to JPG</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/?panel=sign"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2.5-2 4-8 6.5-8 2.8 0-.8 8 2.2 8 2 0 2.6-3.5 4.6-3.5 1.6 0 1.7 2.5 4.7 2.5"/><path d="M3 21h18"/></svg></span><span>Sign a PDF <em class="lh-badge">Free</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../convert-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></span><span>Convert to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-d"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/></svg></span><div><h3>Make and learn</h3><p>Recipes, agents and more</p></div></div><ul><li><a href="../recipes/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg></span><span>Recipes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../ai-agents/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>For AI agents</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../open-design-format/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>Open design format</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../device-check/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span>Device check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../tools/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Every tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../llms.txt"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>llms.txt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div>
+<section class="lh-stage" data-lh-stage aria-label="The studio pets">
+            <div class="lh-stage-word" aria-hidden="true">justedit</div>
+            <div class="lh-stage-mid">
+              <div class="lh-stage-head"><p class="lh-stage-name" aria-live="polite" data-lh-pet-name>Miso the cat</p></div>
+              <button type="button" class="lh-stage-nav lh-stage-prev" data-lh-pet-prev aria-label="Previous pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="lh-stage-pet" data-lh-pet role="img" aria-label="Miso the cat, the studio pet. It watches your pointer."></div>
+              <button type="button" class="lh-stage-nav lh-stage-next" data-lh-pet-next aria-label="Next pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            </div>
+          </section>
+          <div class="lh-foot-base">
+            <div class="lh-fb-brand"><div class="lh-fb-id"><span class="lh-fb-mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><linearGradient id="lefb-sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D2040"/><stop offset="1" stop-color="#121427"/></linearGradient><linearGradient id="lefb-sc" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EFE0C9"/></linearGradient><linearGradient id="lefb-sd" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C21E58"/><stop offset="1" stop-color="#FF9A5E"/></linearGradient></defs><g class="je-ink"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sb)"/></g><g class="je-cream" display="none"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sc)"/></g><g class="je-glyph"><path class="je-j" d="M152.5 473 154.7 464.1Q172.5 464.1 187.5 451.5Q202.6 438.9 210.1 408.3L269.1 197.3Q271.8 187.1 270.9 182.9Q270 178.6 264.7 178.6Q258 178.6 252.3 185.1Q246.5 191.5 240.7 206.6L230.5 233.6H222.1L234.5 199Q243.8 173.3 262.7 163.4Q281.5 153.4 301.5 153.4Q324.1 153.4 334 162.9Q344 172.4 344.9 186.9Q345.8 201.3 341.8 215.4L303.7 354.2Q297.5 380.4 289.9 398.1Q282.4 415.8 272.4 428.2Q262.5 440.6 248.3 450.8Q234.5 460.6 211.9 466.8Q189.3 473 152.5 473Z" fill="#fff"/><path d="M285.9 90Q285.9 66.1 301.5 54.5Q317 43 340 43Q359.5 43 369.5 50.5Q379.5 58.1 379.5 73.1Q379.5 94 363.7 106.6Q348 119.2 325 119.2Q305.9 119.2 295.9 111.7Q285.9 104.2 285.9 90Z" fill="url(#lefb-sd)"/></g></svg></span><p><b>&copy; 2026 <span class="le-wordmark">justedit<span></span></span></b><span>Made for people who keep their files to themselves.</span></p></div>
+            <p class="lh-fb-safe"><span class="lh-fb-dot" aria-hidden="true"></span><span data-i18n="footer.privacy">Works offline. Your bills, IDs, and photos never leave your device.</span></p><a class="lh-fb-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Evergrow gets businesses recommended on ChatGPT and AI search"><img src="../assets/img/evergrow/evergrow-mark-64.webp" width="20" height="20" alt="" decoding="async" loading="lazy"><span>Powered by <b>Evergrow</b></span></a></div>
+            <nav class="lh-fb-links" aria-label="Legal and more"><a href="../about/" data-i18n="footer.privacyPolicy">Privacy policy</a><a href="../terms/" data-i18n="footer.terms">Terms of Use</a><a href="../licenses/" data-i18n="footer.licences">Licences</a><a href="../privacy-proof/" data-i18n="footer.checkIt">Check it yourself</a><a href="../help/" data-i18n="drawer.help">Help and guides</a><a href="../llms.txt">llms.txt</a></nav>
+            <div class="lh-fb-lang" data-le-lang-slot></div>
+            <details class="lh-credits"><summary data-i18n="footer.credits">Image credits</summary><p class="hp-credits">Photos via Openverse: <a href="https://stocksnap.io/photo/friends-fun-TK55STNQN8" rel="noopener">Matt Moloney</a> (CC0), <a href="https://www.flickr.com/photos/135396164@N05/29183443693" rel="noopener">freestocks.org</a> (CC0), <a href="https://www.flickr.com/photos/92082510@N04/49728296203" rel="noopener">*rboed*</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), <a href="https://www.flickr.com/photos/59383938@N04/52540347293" rel="noopener">Robin Mulligan</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), resized and cropped. The homepage cut-outs and all screen recordings were made with JustEdit itself; some backgrounds and illustrations were generated for JustEdit. Flowers, leaves, people, objects and backgrounds on this site are from <a href="https://pixabay.com/" rel="noopener">Pixabay</a> (<a href="https://pixabay.com/service/license-summary/" rel="noopener license">Pixabay Content License</a>), cut out with JustEdit; sources in <a href="../assets/photos/landing/credits.json">credits.json</a>.</p></details>
+          </div>
+        </footer>
+        <!-- END site footer -->
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/le-tool-ui.js"></script>
+<script>
+(function(){
+'use strict';
+var $=function(id){return document.getElementById(id)};
+var prefs=LETool.prefs('text-diff',{mode:'line',view:'',ic:false,iw:false,oc:false}),P=prefs.get();
+var mode=P.mode==='word'?'word':'line',view=P.view||(matchMedia('(max-width: 720px)').matches?'unified':'split'),lastOps=null,marks=[],curMark=-1;
+['ic','iw','oc'].forEach(function(id){$(id).checked=!!P[id]});
+function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')}
+function myers(a,b){
+  var n=a.length,m=b.length,s=0,ops=[],i;
+  while(s<n&&s<m&&a[s]===b[s])s++;
+  var e=0;while(e<n-s&&e<m-s&&a[n-1-e]===b[m-1-e])e++;
+  for(i=0;i<s;i++)ops.push(['eq',i,i]);
+  var A=a.slice(s,n-e),B=b.slice(s,m-e),N=A.length,M=B.length,mid=[];
+  if(N===0){for(i=0;i<M;i++)mid.push(['ins',-1,i])}
+  else if(M===0){for(i=0;i<N;i++)mid.push(['del',i,-1])}
+  else{
+    var max=N+M,off=max+1,v=new Int32Array(2*max+3),trace=[],d,k,x,y,found=false;
+    for(d=0;d<=max&&!found;d++){
+      trace.push(v.slice(off-d-1,off+d+2));
+      for(k=-d;k<=d;k+=2){
+        if(k===-d||(k!==d&&v[off+k-1]<v[off+k+1]))x=v[off+k+1];else x=v[off+k-1]+1;
+        y=x-k;while(x<N&&y<M&&A[x]===B[y]){x++;y++}
+        v[off+k]=x;if(x>=N&&y>=M){found=true;break}
+      }
+    }
+    x=N;y=M;
+    for(d=trace.length-1;d>=0;d--){
+      var t=trace[d],o=d+1;k=x-y;
+      var pk=(k===-d||(k!==d&&t[o+k-1]<t[o+k+1]))?k+1:k-1,px=t[o+pk],py=px-pk;
+      while(x>px&&y>py){mid.push(['eq',x-1,y-1]);x--;y--}
+      if(d>0){if(x===px){mid.push(['ins',-1,y-1]);y--}else{mid.push(['del',x-1,-1]);x--}}
+    }
+    mid.reverse();
+  }
+  mid.forEach(function(op){ops.push([op[0],op[1]<0?-1:op[1]+s,op[2]<0?-1:op[2]+s])});
+  for(i=0;i<e;i++)ops.push(['eq',n-e+i,m-e+i]);
+  return ops;
+}
+function keyer(isWord){var ic=$('ic').checked,iw=$('iw').checked;return function(t){if(ic)t=t.toLowerCase();if(iw)t=isWord?(/^\s+$/.test(t)?' ':t):t.replace(/\s+/g,' ').trim();return t}}
+function words(s){return s.match(/\s+|[A-Za-z0-9_À-￿]+|[^\sA-Za-z0-9_À-￿]/g)||[]}
+function diffTok(ta,tb,isWord){var k=keyer(isWord);return myers(ta.map(k),tb.map(k))}
+function inline(la,lb){
+  var ta=words(la),tb=words(lb),ops=diffTok(ta,tb,true),L='',R='';
+  ops.forEach(function(o){if(o[0]==='eq'){L+=esc(ta[o[1]]);R+=esc(tb[o[2]])}else if(o[0]==='del')L+='<del>'+esc(ta[o[1]])+'</del>';else R+='<ins>'+esc(tb[o[2]])+'</ins>'});
+  return [L,R];
+}
+function lines(s){return s.replace(/\r\n?/g,'\n').split('\n')}
+function info(id,t){var n=t?lines(t).length:0;$(id).textContent=t?n.toLocaleString()+' line'+(n===1?'':'s'):''}
+var EMPTY='<p class="td-empty">Paste two versions above. Differences appear here as you type: additions in green, deletions in red.</p>';
+function run(){
+  var A=$('a').value,B=$('b').value;
+  info('aInfo',A);info('bInfo',B);
+  $('copy').disabled=!(A||B);
+  if(!A&&!B){$('res').innerHTML=EMPTY;$('stats').innerHTML='';lastOps=null;marks=[];$('tool').setAttribute('data-state','empty');return}
+  if(mode==='line')renderLines(lines(A),lines(B));else renderWords(words(A),words(B));
+  collect();
+  $('tool').setAttribute('data-state','ready');
+}
+function stats(add,del,same,unit){
+  var tot=add+del+same*2,sim=tot?Math.round(same*2/tot*100):100,lvl='ok';
+  $('stats').innerHTML='<span class="td-pill add"><b>+'+add.toLocaleString()+'</b>added</span><span class="td-pill del"><b>−'+del.toLocaleString()+'</b>removed</span><span class="td-pill"><b>'+same.toLocaleString()+'</b>'+unit+' unchanged</span>'+
+    '<span class="td-sim"><span class="td-pill"><b>'+sim+'%</b>similar</span><span class="tl-meter" data-level="'+lvl+'" style="--p:'+(sim/100)+'"><i></i></span></span><span class="tl-sp"></span>'+
+    '<span class="td-nav" id="nav"><button type="button" class="tl-ibtn" id="prev" aria-label="Previous change"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg></button><span id="navN"></span><button type="button" class="tl-ibtn" id="next" aria-label="Next change"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></span>';
+  $('prev').addEventListener('click',function(){go(-1)});$('next').addEventListener('click',function(){go(1)});
+}
+function renderLines(la,lb){
+  var ops=diffTok(la,lb,false),add=0,del=0,same=0;
+  ops.forEach(function(o){if(o[0]==='eq')same++;else if(o[0]==='ins')add++;else del++});
+  stats(add,del,same,'lines');
+  lastOps={ops:ops,a:la,b:lb};
+  var only=$('oc').checked,ctx=3,show=ops.map(function(){return !only});
+  if(only)ops.forEach(function(o,i){if(o[0]!=='eq')for(var j=Math.max(0,i-ctx);j<=Math.min(ops.length-1,i+ctx);j++)show[j]=true});
+  var h='<table class="td-t"><tbody>',i=0,hidden=0,prevEq=true;
+  function flushSkip(){if(hidden){h+='<tr class="skip"><td colspan="'+(view==='split'?6:4)+'">⋯ '+hidden+' unchanged line'+(hidden>1?'s':'')+' hidden</td></tr>';hidden=0}}
+  if(add+del===0)h+='<tr class="skip"><td colspan="6">No differences: the texts are the same'+($('ic').checked||$('iw').checked?' (with the ignore options on)':'')+'.</td></tr>';
+  if(view==='unified'){
+    ops.forEach(function(o,i){var t=o[0],start=t!=='eq'&&prevEq;prevEq=t==='eq';if(!show[i]){hidden++;return}flushSkip();
+      var txt=t==='ins'?lb[o[2]]:la[o[1]];
+      h+='<tr class="'+t+'"'+(start?' data-c':'')+'><td class="n">'+(o[1]>=0?o[1]+1:'')+'</td><td class="n">'+(o[2]>=0?o[2]+1:'')+'</td><td class="s">'+(t==='ins'?'+':t==='del'?'−':'')+'</td><td>'+esc(txt)+'</td></tr>'});
+  }else{
+    while(i<ops.length){
+      if(ops[i][0]==='eq'){if(!show[i]){hidden++;i++;continue}flushSkip();var o=ops[i];h+='<tr><td class="n">'+(o[1]+1)+'</td><td class="s"></td><td class="L">'+esc(la[o[1]])+'</td><td class="n">'+(o[2]+1)+'</td><td class="s"></td><td class="R">'+esc(lb[o[2]])+'</td></tr>';i++;continue}
+      flushSkip();var ds=[],is=[];
+      while(i<ops.length&&ops[i][0]!=='eq'){if(ops[i][0]==='del')ds.push(ops[i][1]);else is.push(ops[i][2]);i++}
+      for(var r=0;r<Math.max(ds.length,is.length);r++){
+        var a=ds[r],b=is[r],L,R;
+        if(a!=null&&b!=null){var p=inline(la[a],lb[b]);L=p[0];R=p[1]}else{L=a!=null?esc(la[a]):'';R=b!=null?esc(lb[b]):''}
+        h+='<tr'+(r===0?' data-c':'')+'><td class="n">'+(a!=null?a+1:'')+'</td><td class="s'+(a!=null?' L del':' emp')+'">'+(a!=null?'−':'')+'</td><td class="L '+(a!=null?'del':'emp')+'">'+L+'</td><td class="n">'+(b!=null?b+1:'')+'</td><td class="s'+(b!=null?' R ins':' emp')+'">'+(b!=null?'+':'')+'</td><td class="R '+(b!=null?'ins':'emp')+'">'+R+'</td></tr>';
+      }
+    }
+  }
+  flushSkip();
+  $('res').innerHTML=h+'</tbody></table>';
+}
+function renderWords(ta,tb){
+  var ops=diffTok(ta,tb,true),add=0,del=0,same=0,U='',L='',R='';
+  function isW(t){return !/^\s+$/.test(t)}
+  ops.forEach(function(o){
+    if(o[0]==='eq'){var t=ta[o[1]];if(isW(t))same++;U+=esc(t);L+=esc(t);R+=esc(tb[o[2]])}
+    else if(o[0]==='del'){var d=ta[o[1]];if(isW(d))del++;U+='<del>'+esc(d)+'</del>';L+='<del>'+esc(d)+'</del>'}
+    else{var n=tb[o[2]];if(isW(n))add++;U+='<ins>'+esc(n)+'</ins>';R+='<ins>'+esc(n)+'</ins>'}
+  });
+  stats(add,del,same,'words');
+  lastOps={words:true,U:ops.map(function(o){return o[0]==='eq'?ta[o[1]]:o[0]==='del'?'[-'+ta[o[1]]+'-]':'{+'+tb[o[2]]+'+}'}).join('')};
+  var none=add+del===0?'<p class="td-empty">No differences: the texts are the same.</p>':'';
+  $('res').innerHTML=none+(view==='unified'?'<div class="td-words">'+U+'</div>':'<div class="td-split"><div><div class="td-cap">Original</div><div class="td-words">'+L+'</div></div><div><div class="td-cap">Changed</div><div class="td-words">'+R+'</div></div></div>');
+  /* One mark per run of changes in the first column that has them. */
+  var host=$('res').querySelector('.td-words');
+  [].forEach.call(host.querySelectorAll('ins,del'),function(el){var p=el.previousSibling;while(p&&p.nodeType===3&&/^\s*$/.test(p.textContent))p=p.previousSibling;if(!p||p.nodeType===3||!/^(INS|DEL)$/.test(p.nodeName))el.setAttribute('data-c','')});
+}
+function collect(){
+  marks=[].slice.call($('res').querySelectorAll('[data-c]'));curMark=-1;
+  var nav=$('nav');if(!nav)return;
+  nav.hidden=!marks.length;$('navN').textContent=marks.length?marks.length+' change'+(marks.length>1?'s':''):'';
+}
+function go(d){
+  if(!marks.length)return;
+  if(marks[curMark])marks[curMark].classList.remove('is-cur');
+  curMark=(curMark+d+marks.length)%marks.length;
+  var el=marks[curMark],box=$('res');el.classList.add('is-cur');
+  box.scrollTop+=el.getBoundingClientRect().top-box.getBoundingClientRect().top-40;
+  if(box.getBoundingClientRect().top<0||box.getBoundingClientRect().top>innerHeight*0.6)box.scrollIntoView({block:'start'});
+  $('navN').textContent=(curMark+1)+' of '+marks.length;
+  LETool.announce('Change '+(curMark+1)+' of '+marks.length);
+}
+function unifiedText(){
+  if(!lastOps)return '';if(lastOps.words)return lastOps.U;
+  return '--- original\n+++ changed\n'+lastOps.ops.map(function(o){return o[0]==='eq'?' '+lastOps.a[o[1]]:o[0]==='del'?'-'+lastOps.a[o[1]]:'+'+lastOps.b[o[2]]}).join('\n');
+}
+var timer;function sched(){clearTimeout(timer);timer=setTimeout(run,($('a').value.length+$('b').value.length)>200000?600:150)}
+$('a').addEventListener('input',sched);$('b').addEventListener('input',sched);
+['ic','iw','oc'].forEach(function(id){$(id).addEventListener('change',function(){var p={};p[id]=this.checked;prefs.set(p);run()})});
+var byC=LETool.chips($('byG'),function(v){mode=v;prefs.set({mode:v});run()});byC.set(mode,true);
+var vwC=LETool.chips($('vwG'),function(v){view=v;prefs.set({view:v});run()});vwC.set(view,true);
+$('swap').addEventListener('click',function(){var t=$('a').value;$('a').value=$('b').value;$('b').value=t;run();LETool.announce('Swapped original and changed')});
+$('copy').addEventListener('click',function(){LETool.copy(this,unifiedText())});
+/* Drop a text file onto either box. */
+['a','b'].forEach(function(id){
+  var ta=$(id);
+  ta.addEventListener('dragover',function(e){if(e.dataTransfer&&[].indexOf.call(e.dataTransfer.types,'Files')>=0){e.preventDefault();ta.classList.add('is-over')}});
+  ta.addEventListener('dragleave',function(){ta.classList.remove('is-over')});
+  ta.addEventListener('drop',function(e){
+    ta.classList.remove('is-over');var f=e.dataTransfer&&e.dataTransfer.files[0];if(!f)return;e.preventDefault();e.stopPropagation();
+    if(f.size>20*1024*1024){IT.say('That file is over 20 MB. Paste the part you need instead.');return}
+    if(/pdf$/i.test(f.type)||/\.pdf$/i.test(f.name)){IT.say('For PDFs, use Compare PDFs.');return}
+    f.text().then(function(t){if(/\u0000/.test(t.slice(0,4000))){IT.say(f.name+' is not a text file.');return}ta.value=t;run();IT.say('Loaded '+f.name)});
+  });
+});
+/* Clear asks nothing: for 6 seconds the same button brings both texts back. */
+var undo=null,undoT=0;
+$('clear').addEventListener('click',function(){
+  var b=this;
+  if(undo){$('a').value=undo[0];$('b').value=undo[1];undo=null;clearTimeout(undoT);b.textContent='Clear';run();IT.say('Texts restored');return}
+  if(!$('a').value&&!$('b').value)return;
+  undo=[$('a').value,$('b').value];$('a').value='';$('b').value='';run();b.textContent='Undo clear';IT.say('Cleared');$('a').focus();
+  clearTimeout(undoT);undoT=setTimeout(function(){undo=null;b.textContent='Clear'},6000);
+});
+$('sample').addEventListener('click',function(){
+  $('a').value='The quick brown fox jumps over the lazy dog.\nJustEdit runs in your browser.\nFiles are never uploaded.\nIt works offline.\nLine five stays the same.';
+  $('b').value='The quick red fox jumped over the lazy dog.\nJustEdit runs in your browser.\nIt works offline, even on mobile.\nLine five stays the same.\nA brand new line was added.';run();LETool.announce('Sample texts added')});
+run();
+})();
+</script>
+<script src="../assets/js/le-footer.js" defer></script>
+</body>
+</html>

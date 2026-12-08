@@ -1,0 +1,140 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <pattern id="s12-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.26"/>
+    </pattern>
+    <radialGradient id="s12-glow" cx="0.72" cy="0.45" r="0.55">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s12-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s12-grid)"/>
+  <rect width="800" height="600" fill="url(#s12-glow)"/>
+
+  <!-- Main Webhook Stream Card -->
+  <rect x="64" y="74" width="584" height="448" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s12-blur)"/>
+  <rect x="58" y="66" width="584" height="448" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="86" y="90" width="34" height="34" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="98" cy="107" r="3" class="c-primary" fill="#4F46E5"/>
+  <circle cx="109" cy="101" r="3" class="c-accent" fill="#06B6D4"/>
+  <circle cx="109" cy="113" r="3" class="c-success" fill="#10B981"/>
+  <path d="M100 106L107 102M100 108L107 112" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.6"/>
+  <text x="132" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" class="c-ink" fill="#0F172A">HOOKS</text>
+  <rect x="132" y="113" width="84" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+
+  <rect x="540" y="94" width="74" height="26" rx="13" class="c-success-soft" fill="#ECFDF5"/>
+  <text x="577" y="111" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-success" fill="#10B981">99.8%</text>
+
+  <line x1="58" y1="140" x2="642" y2="140" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Event Timeline Spine -->
+  <line x1="106" y1="184" x2="106" y2="462" class="c-border-strong" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Event 1 -->
+  <circle cx="106" cy="196" r="7" class="c-success" fill="#10B981"/>
+  <rect x="130" y="166" width="380" height="62" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="146" y="185" width="44" height="22" rx="7" class="c-success-soft" fill="#ECFDF5"/>
+  <text x="168" y="200" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-success" fill="#10B981">200</text>
+  <rect x="204" y="186" width="124" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="204" y="202" width="82" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+  <!-- Event 2 (Selected & Routed to Inspector) -->
+  <circle cx="106" cy="276" r="10" class="c-primary" fill="#4F46E5" fill-opacity="0.2"/>
+  <circle cx="106" cy="276" r="5.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="130" y="244" width="380" height="64" rx="12" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <rect x="146" y="264" width="44" height="22" rx="7" class="c-surface" fill="#FFFFFF"/>
+  <text x="168" y="279" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">200</text>
+  <rect x="204" y="265" width="142" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="204" y="281" width="96" height="5" rx="2.5" class="c-primary" fill="#4F46E5" fill-opacity="0.55"/>
+
+  <!-- Event 3 -->
+  <circle cx="106" cy="356" r="7" class="c-accent" fill="#06B6D4"/>
+  <rect x="130" y="324" width="380" height="62" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="146" y="343" width="44" height="22" rx="7" class="c-accent-soft" fill="#ECFEFF"/>
+  <text x="168" y="358" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-accent" fill="#06B6D4">202</text>
+  <rect x="204" y="344" width="112" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="204" y="360" width="76" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+  <!-- Event 4 (Retry) -->
+  <circle cx="106" cy="434" r="7" class="c-danger" fill="#EF4444"/>
+  <rect x="130" y="402" width="380" height="62" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="146" y="421" width="44" height="22" rx="7" class="c-danger-soft" fill="#FEF2F2"/>
+  <text x="168" y="436" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-danger" fill="#EF4444">502</text>
+  <rect x="204" y="422" width="128" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="204" y="438" width="66" height="5" rx="2.5" class="c-danger" fill="#EF4444" fill-opacity="0.55"/>
+
+  <!-- Bezier Delivery Connector from Event 2 to Floating Payload Inspector -->
+  <path d="M510 276 C532 276, 532 276, 550 276" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Floating 2.5D JSON Payload Inspector Card -->
+  <rect x="466" y="198" width="284" height="304" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.12" filter="url(#s12-blur)"/>
+  <rect x="460" y="190" width="284" height="304" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="482" y="212" width="54" height="22" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <text x="509" y="227" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">JSON</text>
+  <rect x="652" y="212" width="70" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+  <text x="687" y="227" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-success" fill="#10B981">HMAC</text>
+
+  <!-- Code Skeleton Block -->
+  <rect x="482" y="250" width="240" height="220" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <text x="498" y="276" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" class="c-muted" fill="#94A3B8">{</text>
+
+  <rect x="514" y="290" width="46" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="568" y="290" width="94" height="7" rx="3.5" class="c-success" fill="#10B981"/>
+
+  <rect x="514" y="314" width="58" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="580" y="314" width="52" height="7" rx="3.5" class="c-accent" fill="#06B6D4"/>
+
+  <rect x="514" y="338" width="40" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="562" y="338" width="112" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+
+  <rect x="530" y="362" width="52" height="7" rx="3.5" class="c-primary" fill="#4F46E5" fill-opacity="0.75"/>
+  <rect x="590" y="362" width="74" height="7" rx="3.5" class="c-success" fill="#10B981"/>
+
+  <rect x="530" y="386" width="44" height="7" rx="3.5" class="c-primary" fill="#4F46E5" fill-opacity="0.75"/>
+  <rect x="582" y="386" width="60" height="7" rx="3.5" class="c-warning" fill="#F59E0B"/>
+
+  <rect x="514" y="410" width="64" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+  <rect x="586" y="410" width="42" height="7" rx="3.5" class="c-accent" fill="#06B6D4"/>
+
+  <text x="498" y="450" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700" class="c-muted" fill="#94A3B8">}</text>
+</svg>

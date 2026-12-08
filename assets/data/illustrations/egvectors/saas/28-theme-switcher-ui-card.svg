@@ -1,0 +1,125 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <radialGradient id="s28-glow-primary" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(400 290) rotate(90) scale(320 380)">
+      <stop class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+      <stop offset="1" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="s28-glow-accent" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(580 170) rotate(90) scale(240 280)">
+      <stop class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.12"/>
+      <stop offset="1" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="s28-bg-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.28"/>
+    </pattern>
+    <filter id="s28-shadow-blur" x="-15%" y="-15%" width="130%" height="140%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+    <linearGradient id="s28-grad-1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" class="c-stop-primary" stop-color="#4F46E5"/>
+      <stop offset="1" class="c-stop-accent" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s28-bg-grid)"/>
+  <rect width="800" height="600" fill="url(#s28-glow-primary)"/>
+  <rect width="800" height="600" fill="url(#s28-glow-accent)"/>
+  <path d="M44 44v12M38 50h12M756 544v12M750 550h12" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5" stroke-linecap="round"/>
+  <rect x="104" y="86" width="592" height="446" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s28-shadow-blur)"/>
+  <rect x="102" y="76" width="596" height="446" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.04"/>
+  <rect x="102" y="72" width="596" height="446" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="130" y="98" width="128" height="10" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.85"/>
+  <rect x="130" y="114" width="88" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="444" y="88" width="224" height="38" rx="11" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <circle cx="480" cy="107" r="6" class="c-muted-stroke" stroke="#94A3B8" stroke-width="1.6"/>
+  <rect x="520" y="92" width="72" height="30" rx="8" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.4"/>
+  <path d="M559 101a6 6 0 1 0 5 8 4.8 4.8 0 0 1-5-8Z" class="c-primary" fill="#4F46E5"/>
+  <circle cx="632" cy="107" r="6.5" class="c-muted-stroke" stroke="#94A3B8" stroke-width="1.5"/>
+  <path d="M632 100.5 A6.5 6.5 0 0 1 632 113.5 Z" class="c-muted" fill="#94A3B8"/>
+  <line x1="102" y1="142" x2="698" y2="142" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="128" y="168" width="166" height="176" rx="14" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="140" y="180" width="142" height="106" rx="10" class="c-bg c-border" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="148" y="190" width="34" height="86" rx="6" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="190" y="190" width="84" height="34" rx="6" class="c-surface" fill="#FFFFFF"/>
+  <rect x="198" y="200" width="48" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.8"/>
+  <rect x="190" y="232" width="84" height="44" rx="6" class="c-surface" fill="#FFFFFF"/>
+  <rect x="144" y="304" width="62" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="232" y="298" width="48" height="20" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="242.6" y="305.0" width="26.9" height="6.0" rx="3.0" class="c-muted" fill="#94A3B8" fill-opacity="0.8"/>
+  <rect x="317" y="164" width="166" height="184" rx="14" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2.2"/>
+  <rect x="329" y="176" width="142" height="110" rx="10" fill="url(#s28-grad-1)"/>
+  <rect x="339" y="188" width="32" height="86" rx="6" class="c-surface" fill="#FFFFFF" fill-opacity="0.22"/>
+  <rect x="379" y="188" width="82" height="36" rx="6" class="c-surface" fill="#FFFFFF" fill-opacity="0.92"/>
+  <rect x="389" y="200" width="46" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.9"/>
+  <rect x="379" y="232" width="82" height="42" rx="6" class="c-surface" fill="#FFFFFF" fill-opacity="0.2"/>
+  <circle cx="464" cy="178" r="11" class="c-primary" fill="#4F46E5"/>
+  <path d="M459.38 178.22 L462.57 181.41 L468.84 174.92 L467.52 173.6 L462.57 178.88 L460.7 176.9 Z" class="c-surface" fill="#FFFFFF"/>
+  <rect x="333" y="304" width="66" height="8" rx="4" class="c-primary" fill="#4F46E5" fill-opacity="0.9"/>
+  <rect x="420" y="298" width="50" height="20" rx="10" class="c-primary" fill="#4F46E5"/>
+  <rect x="431.0" y="305.0" width="28.0" height="6.0" rx="3.0" class="c-surface" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="506" y="168" width="166" height="176" rx="14" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="518" y="180" width="142" height="106" rx="10" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <path d="M518 190a10 10 0 0 1 10-10h61v106h-61a10 10 0 0 1-10-10V190Z" class="c-surface" fill="#FFFFFF"/>
+  <rect x="530" y="196" width="118" height="28" rx="6" class="c-primary" fill="#4F46E5" fill-opacity="0.18"/>
+  <rect x="530" y="232" width="118" height="40" rx="6" class="c-accent" fill="#06B6D4" fill-opacity="0.22"/>
+  <rect x="522" y="304" width="58" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="610" y="298" width="50" height="20" rx="10" class="c-accent-soft" fill="#ECFEFF"/>
+  <rect x="621.0" y="305.0" width="28.0" height="6.0" rx="3.0" class="c-accent" fill="#06B6D4" fill-opacity="0.8"/>
+  <rect x="128" y="370" width="544" height="120" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="150" y="392" width="108" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="582" y="386" width="68" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+  <rect x="597.0" y="393.7" width="38.1" height="6.6" rx="3.3" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+  <circle cx="166" cy="442" r="18" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <circle cx="166" cy="442" r="13" class="c-primary" fill="#4F46E5"/>
+  <circle cx="218" cy="442" r="13" class="c-accent" fill="#06B6D4"/>
+  <circle cx="270" cy="442" r="13" class="c-success" fill="#10B981"/>
+  <circle cx="322" cy="442" r="13" class="c-warning" fill="#F59E0B"/>
+  <circle cx="374" cy="442" r="13" class="c-danger" fill="#EF4444"/>
+  <rect x="444" y="424" width="206" height="40" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="462" y="440" width="104" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+  <rect x="584" y="434" width="52" height="20" rx="10" class="c-primary" fill="#4F46E5"/>
+  <rect x="595.4" y="441.0" width="29.1" height="6.0" rx="3.0" class="c-surface" fill="#FFFFFF" fill-opacity="0.95"/>
+  <rect x="62" y="406" width="172" height="114" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s28-shadow-blur)"/>
+  <rect x="60" y="396" width="176" height="114" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.04"/>
+  <rect x="60" y="392" width="176" height="114" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="78" y="410" width="68" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="78" y="436" width="140" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="78" y="436" width="80" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <circle cx="158" cy="439" r="7" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+  <rect x="78" y="460" width="140" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="78" y="460" width="50" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+  <circle cx="128" cy="463" r="7" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="78" y="484" width="140" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="78" y="484" width="104" height="6" rx="3" class="c-success" fill="#10B981"/>
+  <circle cx="182" cy="487" r="7" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+</svg>

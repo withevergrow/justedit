@@ -1,0 +1,68 @@
+{
+  "el.3d": {
+    "title": "3D objects",
+    "short": "Over a hundred soft, glossy 3D objects you can turn to any angle.",
+    "long": "Hearts, stars, faces, coins, food, tech, travel and more, drawn in 3D on this device. Add one, then drag it to turn it, pick a ready view, change its colours, light and finish. It stays editable in your saved design and downloads sharp at any size.",
+    "where": ["Social posts and thumbnails that need a pop of depth", "Presentations and app or product mock-ups", "Party invitations, sale banners and badges", "Stickers and icons for a brand kit"]
+  },
+  "td.browse": {
+    "title": "Find a 3D object",
+    "short": "Search by name or pick a category; a tap adds it to your design.",
+    "long": "Type a word such as heart, coin, rocket or face, or choose a category. Tap an object to add it in the middle of the page, or drag it to where you want it. Change object swaps the model of the selected one and keeps its view and finish.",
+    "where": ["Finding a matching object quickly", "Swapping an object without redoing its angle"]
+  },
+  "td.rotate": {
+    "title": "Rotate in 3D",
+    "short": "Drag the object to turn it in place, like holding it in your hand.",
+    "long": "Press Rotate in 3D (or double-click the object, or drag the round 3D handle beside it). Dragging left and right turns it; up and down tilts it. Hold Shift to keep to one direction. Arrow keys turn it in 5° steps (Shift for 15°). Each drag is one undo step. Press Done or Escape to go back to moving and resizing.",
+    "where": ["Showing the side or top of an object", "Matching the angle of other objects in the design"]
+  },
+  "td.views": {
+    "title": "Views",
+    "short": "Ready-made angles: front, sides, top, isometric, a hero three-quarter view and a playful tilt.",
+    "long": "Each tile shows this object from that angle, in its current colours and light. Pick one to jump there, then fine-tune with Tilt, Turn and Roll.",
+    "where": ["Consistent angles across several objects", "A clean front view for icons", "Isometric scenes and diagrams"]
+  },
+  "td.angles": {
+    "title": "Tilt, turn and roll",
+    "short": "Exact angles in degrees: tilt towards you, turn left or right, roll around the front.",
+    "long": "Drag a slider, or click its value to type a number. Double-click a slider to set it back to 0°. The object turns around its own centre, so it stays where you placed it.",
+    "where": ["Matching two objects exactly", "Small corrections after dragging"]
+  },
+  "td.camera": {
+    "title": "Camera",
+    "short": "Perspective from flat to wide angle, and how much of the frame the object fills.",
+    "long": "Low perspective looks flat and graphic, like a product shot from far away; high perspective exaggerates depth, like a close-up phone photo. Size in frame zooms the object inside its box without changing the box.",
+    "where": ["Flat, icon-like looks", "Dramatic close-ups", "Making room for the shadow"]
+  },
+  "td.light": {
+    "title": "Light",
+    "short": "Studio, Soft, Dramatic or Flat lighting.",
+    "long": "Studio is a balanced three-light setup with gentle highlights. Soft wraps the object in even light with a faint shadow. Dramatic uses a strong side light and a bright rim for contrast. Flat lights it evenly, for a graphic, sticker-like look.",
+    "where": ["Studio: most designs", "Soft: pastel and calm designs", "Dramatic: dark backgrounds and posters", "Flat: icons and illustrations"]
+  },
+  "td.finish": {
+    "title": "Finish",
+    "short": "Glossy, Matte, Clay or Glass surfaces.",
+    "long": "Glossy has a clear-coat shine. Matte softens the highlights. Clay is a velvety, soft-touch look. Glass makes the main parts see-through with tinted depth. Small details such as eyes keep their own finish.",
+    "where": ["Glossy: playful and bright designs", "Matte and Clay: calm, premium designs", "Glass: tech and futuristic looks"]
+  },
+  "td.colours": {
+    "title": "Colours",
+    "short": "Recolour the main part and the accent; Original brings back its own colours.",
+    "long": "Main colour changes the body of the object; Accent changes its second colour (a ribbon, a nose cone, a filling). The quick colours apply to the main part. Fixed details such as eyes, metal and glass keep their colour.",
+    "where": ["Matching your brand colours", "Making a set of objects in one palette"]
+  },
+  "td.shadow": {
+    "title": "Shadow",
+    "short": "A soft shadow under the object, so it sits on the page.",
+    "long": "The shadow follows the light and the angle. Turn it off for objects that float, overlap something else, or will be cut out.",
+    "where": ["On: objects resting on a background", "Off: stickers and floating objects"]
+  },
+  "td.reset": {
+    "title": "Reset view",
+    "short": "Back to the object's first angle, camera, light and finish. Colours stay.",
+    "long": "Use it after experimenting. One undo brings your last view back.",
+    "where": ["Starting over on the angle", "Lining several objects up the same way"]
+  }
+}

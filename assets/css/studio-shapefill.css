@@ -1,0 +1,54 @@
+/* JustEdit studio: a shape's Fill control (Edit shape → Fill, le-studio-shapefill.js). Panel-kit tokens only. */
+.sxf-fill .pk-seg { margin-bottom: 12px; }
+.sxf-pane { display: grid; gap: 12px; min-width: 0; }
+.sxf-pane[hidden] { display: none; }
+.sxf-solid-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.sxf-solid-row .sx-swatch-btn { flex: 1 1 140px; }
+.sxf-none { display: inline-flex; align-items: center; gap: 6px; min-height: var(--pk-btn, 32px); }
+.sxf-none[aria-pressed="true"] { background: var(--selected-bg); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--selected-edge); }
+:root[data-theme="dark"] .sxf-none[aria-pressed="true"] { color: var(--ink); }
+.sxf-none .sx-ic { width: 16px; height: 16px; }
+
+.sxf-sub { display: grid; gap: 8px; min-width: 0; }
+.sxf-sub-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 650; color: var(--ink); }
+.sxf-sub-h small { font-size: 12px; font-weight: 400; color: var(--faint, var(--muted)); font-variant-numeric: tabular-nums; }
+.sxf-chips { display: grid; grid-template-columns: repeat(auto-fill, minmax(36px, 1fr)); gap: 8px; }
+.sxf-chip {
+  aspect-ratio: 1; min-height: 32px; padding: 0; border: 0; border-radius: var(--pk-sw-r, 50%); cursor: pointer;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .12); transition: transform var(--pk-dur-fast, 120ms) var(--ease);
+}
+.sxf-chip:hover { transform: scale(1.06); }
+.sxf-chip:active { transform: scale(0.98); }
+.sxf-chip[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--surface, #fff), 0 0 0 4px var(--selected-edge); }
+.sxf-chip:focus-visible, .sxf-tile:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+
+.sxf-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.sxf-tile {
+  display: grid; gap: 4px; min-width: 0; padding: 4px; border: 0; border-radius: var(--pk-tile-r, var(--r-md)); background: transparent;
+  color: var(--ink); cursor: pointer; text-align: left; transition: background var(--pk-dur-fast, 120ms) var(--ease), transform var(--pk-dur-fast, 120ms) var(--ease);
+}
+.sxf-tile:hover { background: var(--fill); }
+.sxf-tile:active { transform: scale(0.98); background: var(--fill-2, var(--fill)); }
+.sxf-tile[aria-pressed="true"] { background: var(--selected-bg); box-shadow: inset 0 0 0 1.5px var(--selected-edge); }
+.sxf-art {
+  display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: var(--pk-thumb-r, var(--r-sm)); background: var(--surface-2) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px var(--line, rgba(0, 0, 0, .08));
+}
+.sxf-art.is-wait { background-image: linear-gradient(90deg, var(--fill), var(--surface-2), var(--fill)); background-size: 200% 100%; }
+.sxf-name { overflow: hidden; font-size: 12px; font-weight: 560; line-height: 1.25; text-overflow: ellipsis; white-space: nowrap; }
+.sxf-grid.is-photos .sxf-name { display: none; }
+.sxf-grid.is-photos .sxf-art { aspect-ratio: 1; }
+.sxf-more { justify-self: start; }
+.sxf-pat-top { display: flex; flex-wrap: wrap; gap: 8px; }
+.sxf-make, .sxf-upload { min-height: var(--pk-btn, 32px); }
+.sxf-simple { display: grid; gap: 10px; }
+
+@media (pointer: coarse) {
+  .sxf-chip { min-height: 44px; }
+  .sxf-tile { min-height: 44px; }
+  .sxf-none, .sxf-make, .sxf-upload { min-height: 44px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sxf-chip, .sxf-tile { transition: none; }
+  .sxf-chip:hover { transform: none; }
+}

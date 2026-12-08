@@ -1,0 +1,32 @@
+{
+  "upscale-app": {
+    "title": "Upscale",
+    "short": "Make a photo 2× or 4× bigger, on this device.",
+    "long": "Upscale enlarges the selected photo so it stays sharp when you print it or download the design at a bigger size. Choose AI detail to rebuild fine texture, or Standard for a quick, smooth enlargement. Your photo never leaves this device.",
+    "where": ["A small photo you want to print", "An old or compressed picture that looks soft", "A design you will download at 2× or 4×"]
+  },
+  "upscale-ai": {
+    "title": "AI detail (Real-ESRGAN)",
+    "short": "Rebuilds texture and cleans up blur and JPEG blocks.",
+    "long": "An on-device AI model (Real-ESRGAN, open licence) predicts the missing detail. It downloads about 5 MB the first time and then works offline. It runs on the graphics card when your browser offers one (fast), otherwise on the processor (slower; a large photo can take a few minutes).",
+    "where": ["Photos of people, products and places", "Low-resolution pictures from the web or old phones", "JPEGs with visible blocks"]
+  },
+  "upscale-classic": {
+    "title": "Standard (Lanczos)",
+    "short": "Smooth enlargement with a light sharpen. Nothing to download.",
+    "long": "Each new pixel is computed from its neighbours with Lanczos resampling, then gently sharpened. It is quick and predictable, but it cannot add detail that was not there.",
+    "where": ["Graphics, screenshots and logos", "When you are offline and the AI model is not downloaded yet", "Very large photos"]
+  },
+  "upscale-run": {
+    "title": "Upscale",
+    "short": "Starts the enlargement. You can cancel at any time.",
+    "long": "Progress shows the download (first time only) and then each part of the photo as it is enlarged. Cancel leaves your design exactly as it was.",
+    "where": ["After choosing the size and the method"]
+  },
+  "upscale-use": {
+    "title": "Use in design",
+    "short": "Puts the enlarged pixels into your design, with one undo.",
+    "long": "The photo keeps its place, crop and edits; only its pixels change. Downloads are set to the same scale so the new detail reaches the file. Undo brings the original back.",
+    "where": ["When the before / after comparison looks right"]
+  }
+}

@@ -1,0 +1,105 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s114-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.35"/>
+    </pattern>
+    <radialGradient id="s114-glow" cx="50%" cy="48%" r="55%">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.2"/>
+      <stop offset="60%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.12"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s114-card-grad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5"/>
+      <stop offset="100%" class="c-stop-accent" stop-color="#06B6D4"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s114-dots)"/>
+  <rect width="800" height="600" fill="url(#s114-glow)"/>
+
+  <!-- Back Physical/Virtual Card (Tilted) -->
+  <g transform="rotate(-8 370 280)">
+    <rect x="148" y="138" width="408" height="252" rx="22" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+    <rect x="140" y="128" width="408" height="252" rx="20" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+    <rect x="172" y="160" width="94" height="12" rx="6" class="c-accent" fill="#06B6D4"/>
+    <rect x="172" y="216" width="52" height="38" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+    <rect x="172" y="286" width="144" height="10" rx="5" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+    <circle cx="496" cy="172" r="14" class="c-accent-soft" fill="#ECFEFF"/>
+  </g>
+
+  <!-- Front Hero Contactless EMV Card -->
+  <rect x="214" y="218" width="430" height="266" rx="24" class="c-shadow" fill="#0F172A" fill-opacity="0.14"/>
+  <rect x="204" y="206" width="430" height="266" rx="22" fill="url(#s114-card-grad)"/>
+  <!-- Subtle Geometric Card Sheen -->
+  <circle cx="576" cy="264" r="92" class="c-surface" fill="#FFFFFF" fill-opacity="0.1"/>
+  <circle cx="604" cy="396" r="120" class="c-surface" fill="#FFFFFF" fill-opacity="0.08"/>
+
+  <!-- EMV Gold/Soft Chip + Contact Pads -->
+  <rect x="242" y="284" width="56" height="42" rx="8" class="c-warning-soft" fill="#FFFBEB"/>
+  <line x1="260" y1="284" x2="260" y2="326" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.4"/>
+  <line x1="280" y1="284" x2="280" y2="326" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.4"/>
+  <line x1="242" y1="305" x2="298" y2="305" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.4"/>
+
+  <!-- Contactless NFC Wave Glyph -->
+  <path d="M322 296 C328 302 328 310 322 316" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M331 290 C340 299 340 313 331 322" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M340 284 C352 296 352 316 340 328" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="2.4" stroke-linecap="round"/>
+
+  <!-- Top Card Issuer Pill -->
+  <rect x="242" y="240" width="96" height="12" rx="6" class="c-surface" fill="#FFFFFF" fill-opacity="0.88"/>
+
+  <!-- Masked Pan Skeleton Bars (4 groups) -->
+  <rect x="242" y="362" width="54" height="10" rx="5" class="c-surface" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="312" y="362" width="54" height="10" rx="5" class="c-surface" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="382" y="362" width="54" height="10" rx="5" class="c-surface" fill="#FFFFFF" fill-opacity="0.85"/>
+  <rect x="452" y="362" width="54" height="10" rx="5" class="c-surface" fill="#FFFFFF" fill-opacity="0.95"/>
+
+  <!-- Cardholder / Expiry Skeleton Bars -->
+  <rect x="242" y="408" width="128" height="9" rx="4.5" class="c-surface" fill="#FFFFFF" fill-opacity="0.72"/>
+  <rect x="242" y="426" width="68" height="7" rx="3.5" class="c-surface" fill="#FFFFFF" fill-opacity="0.45"/>
+
+  <!-- Dual-Circle Card Network Emblem -->
+  <circle cx="556" cy="422" r="18" class="c-danger" fill="#EF4444" fill-opacity="0.92"/>
+  <circle cx="578" cy="422" r="18" class="c-warning" fill="#F59E0B" fill-opacity="0.9"/>
+
+  <!-- Floating 2.5D NFC Tap Verified Pill (Top-Right) -->
+  <rect x="500" y="96" width="210" height="74" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+  <rect x="492" y="88" width="210" height="74" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="530" cy="125" r="18" class="c-success-soft" fill="#ECFDF5"/>
+  <polyline points="522,125 528,131 539,119" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="562" y="114" width="106" height="9" rx="4.5" class="c-ink" fill="#0F172A" fill-opacity="0.82"/>
+  <rect x="562" y="131" width="74" height="7" rx="3.5" class="c-success" fill="#10B981"/>
+</svg>

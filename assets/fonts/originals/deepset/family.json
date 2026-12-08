@@ -1,0 +1,118 @@
+{
+ "family": "Deepset",
+ "slug": "deepset",
+ "source": "justedit",
+ "version": "1.000",
+ "intent": "display",
+ "collection": "display",
+ "genre": "3D block display",
+ "feel": [
+  "bold",
+  "playful"
+ ],
+ "tags": [
+  "3d",
+  "extruded",
+  "shadow",
+  "retro"
+ ],
+ "categories": [
+  "Display",
+  "Poster"
+ ],
+ "refs": [
+  1,
+  2
+ ],
+ "description": "Letters with a built-in 3D block. One colour, real depth.",
+ "concept": "Each letter is swept down and to the right into a solid block, separated from the face by a white cut line; Bold keeps the block and leaves the face hollow (outline over solid).",
+ "sample": "BLOCK PARTY",
+ "category": "display",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": {
+  "400": "Regular",
+  "700": "Bold"
+ },
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/deepset/deepset-400.woff2",
+   "woff": "assets/fonts/originals/deepset/deepset-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/deepset/deepset-700.woff2",
+   "woff": "assets/fonts/originals/deepset/deepset-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 31884,
+   "woff": 39696
+  },
+  "700": {
+   "woff2": 43448,
+   "woff": 53240
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 530
+ },
+ "glyphs": 382,
+ "kerningPairs": {
+  "400": 1872,
+  "700": 1919
+ },
+ "built": "tools/typefoundry/build_display.py",
+ "parameters": {
+  "base": {
+   "st": 124,
+   "ratio": 0.84,
+   "wid": 1.06,
+   "xh": 530,
+   "sq": 0.64,
+   "aperture": 0.28,
+   "term": "h",
+   "spacing": 1.0,
+   "join": 0.7,
+   "fx": [
+    [
+     "extrude",
+     {
+      "dx": 78,
+      "dy": -78,
+      "gap": 16,
+      "steps": 22
+     }
+    ]
+   ]
+  },
+  "instances": {
+   "400": {},
+   "700": {
+    "st": 150,
+    "fx": [
+     [
+      "extrude",
+      {
+       "dx": 84,
+       "dy": -84,
+       "gap": 16,
+       "steps": 22,
+       "face": "outline",
+       "t": 32
+      }
+     ]
+    ]
+   }
+  }
+ }
+}

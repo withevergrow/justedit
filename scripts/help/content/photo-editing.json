@@ -1,0 +1,1463 @@
+{
+  "area": "photo-editing",
+  "title": "Edit and fix photos",
+  "blurb": "Remove or replace a background, fix light and colour, crop, upscale, hide faces and clean hidden details from photos.",
+  "icon": "wand",
+  "hue": "photo",
+  "order": 6,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "remove-a-background",
+      "title": "Remove the background from a photo",
+      "summary": "Cut a person or an object out of a photo with one click, then fix the edges and put a colour or a blurred copy of the photo behind it. It runs on your device.",
+      "time": "3 min",
+      "featured": true,
+      "keywords": [
+        "remove background",
+        "cut out",
+        "cutout",
+        "transparent background",
+        "erase background",
+        "background remover",
+        "sticker",
+        "hair edges"
+      ],
+      "launch": {
+        "href": "studio/?tool=cutout",
+        "label": "Open Remove background"
+      },
+      "video": {
+        "name": "remove-a-background",
+        "alt": "Screen recording: a family photo is open, Remove background is clicked, the family is cut out onto a white page, then the Background panel is opened and a peach colour is picked to go behind them.",
+        "caption": "One click cuts out the people. Then pick a colour to go behind them."
+      },
+      "steps": [
+        {
+          "title": "Open a photo and choose Remove background",
+          "text": "In the Design Studio, open your photo and click it so it is selected. Then click **Remove background** in the bar above the canvas. The panel on the left asks **Remove the background?** and says it works best with one clear subject.",
+          "shot": {
+            "name": "cutout-start",
+            "alt": "The Remove background panel with a family photo selected. The blue Remove background button is ringed.",
+            "caption": "The blue **Remove background** button starts the cut-out."
+          }
+        },
+        {
+          "title": "Click Remove background",
+          "text": "The panel shows **Finding the subject...** with a progress bar. You can press **Cancel** and your design stays as it was. The first time can take a little longer because the tool has to load. When it finishes, the background is gone and your photo sits on the page."
+        },
+        {
+          "title": "Check the result",
+          "text": "Use the **Cut-out** and **Original** switch at the top of the panel to flick between the cut-out and your untouched photo. Your original photo is never changed.",
+          "shot": {
+            "name": "cutout-result",
+            "alt": "The panel after the cut-out with the Cut-out and Original switch ringed. The three people stand on a white page.",
+            "caption": "Switch between **Cut-out** and **Original** at any time."
+          }
+        },
+        {
+          "title": "Put something behind the subject",
+          "text": "Scroll down the panel to **Put it on** and choose **Transparent**, **Blurred photo** or **Colour**. With **Colour** you also get a row of colour dots. For any other page background, open the **Background** panel on the left and pick a colour, gradient or photo.",
+          "shot": {
+            "name": "cutout-finish",
+            "alt": "The lower part of the Remove background panel showing Edges, Outline and shadow, and the Put it on choices Transparent, Blurred photo and Colour.",
+            "caption": "**Put it on** is near the bottom of the panel."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Click **Download** at the top right when you are happy. Choose a format that keeps transparency if you want the subject on a clear background."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Other quality options",
+          "text": [
+            "Under the main button, open **Other quality options** to choose a faster or a more detailed cut-out. **Quick** is fast and light. The higher options catch hair and fine edges better, but they download a larger model once and take longer. Each card says how big the download is and whether it will work well on this device, and one is marked **Recommended for this device**.",
+            "Once a model has been downloaded it stays on your device and works offline. If a card says it is not available on this copy of the app, the other options still work as usual."
+          ],
+          "shot": {
+            "name": "cutout-quality",
+            "alt": "Other quality options opened. Quick is described as best for products and objects with clean edges. Better is marked Recommended for this device.",
+            "caption": "Each option says what it is best for and what it needs from your device."
+          }
+        },
+        {
+          "title": "Soft edges for hair",
+          "text": "The tick box **Soft edges for hair** is on by default. It gives hair and other soft edges a gentle see-through edge instead of a hard cut. It is also in the **Not quite right?** box after a cut-out, next to the buttons that run the cut-out again."
+        },
+        {
+          "title": "Not quite right? Run it again",
+          "text": "After a cut-out, the panel shows **Not quite right?** with a button for each other quality, such as **Quick** and **People and portraits**. Click one to run the cut-out again with that quality."
+        },
+        {
+          "title": "Fix the edges by hand",
+          "text": [
+            "Under **Fix the edges** there are four rows. **Touch up by hand** lets you paint to keep or erase parts. **Box the subject** lets you draw a box round what to keep. **Precise tools** gives you an outline or lasso, click hints, or a colour pick. **Open the large editor** shows a bigger view.",
+            "In **Touch up by hand** the tools along the top are **Brush**, **Pen** and **Lasso**, with a size slider and a hardness slider. Paint over what to keep, or switch to the eraser to remove parts. Click **Done** to keep your changes, or **Cancel** to throw them away."
+          ],
+          "shot": {
+            "name": "cutout-touch-up",
+            "alt": "Touch up by hand is on. The photo is covered with a pink wash showing what is removed, the Brush tool is selected, and Cancel and Done buttons float above the photo.",
+            "caption": "Paint to keep or erase. **Done** applies, **Cancel** leaves things as they were."
+          },
+          "tip": "Click **Touch up by hand** again, or press **Done**, to leave the brush."
+        },
+        {
+          "title": "The large editor",
+          "text": "**Open the large editor** shows the cut-out big on a checkerboard, with colour dots underneath to preview a background and **Compare**, **Fit**, **100%** and **400%** to zoom. On the right are **Soft hair edges**, **Clean colour fringes**, **Edge shift** (shrink or grow), **Smooth edge**, a **Model** choice and the **Precise tools** (**Outline**, **Hints**, **Colour**, **Brush**, **Box**, **Crop**). Press **Apply** to keep your changes or **Cancel** to leave.",
+          "shot": {
+            "name": "cutout-editor",
+            "alt": "The Remove background large editor: the cut-out family on a checkerboard, background colour dots at the bottom, edge controls and precise tools on the right, and Cancel and Apply at the top.",
+            "caption": "The large editor."
+          }
+        },
+        {
+          "title": "Edges, outline and shadow",
+          "text": "In the panel, **Edges** has a **Soften the edge** slider. **Outline & shadow** adds a coloured sticker-style border (**Thickness** and a colour) and a **Soft shadow** that follows the shape of the subject. **Remove cut-out** at the bottom puts the full photo back.",
+          "shot": {
+            "name": "cutout-fix-edges",
+            "alt": "The Remove background panel after a cut-out, with the Fix the edges rows ringed.",
+            "caption": "The **Fix the edges** rows."
+          }
+        },
+        {
+          "title": "A flat colour behind the subject",
+          "text": "If the photo has one plain colour behind the subject, the **Edit photo** page also has a **Plain colour** shortcut under **Remove background**."
+        }
+      ],
+      "tips": [
+        "It works best when there is one clear subject. For crowded photos, use **Touch up by hand** afterwards.",
+        "Undo with `Ctrl+Z` if you do not like a result. Your original photo is kept, so you can always switch back with **Original**."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Z",
+          "Undo"
+        ],
+        [
+          "Ctrl+Shift+Z",
+          "Redo"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. The cut-out runs on your device and your photo is never uploaded. A quality option you choose downloads its model once and then works offline."
+        },
+        {
+          "q": "Can I get the original back?",
+          "a": "Yes. Use the **Original** switch, or **Remove cut-out** at the bottom of the panel."
+        }
+      ],
+      "related": [
+        "photo-backgrounds",
+        "crop-and-rotate",
+        "adjust-a-photo"
+      ]
+    },
+    {
+      "slug": "adjust-a-photo",
+      "title": "Fix the light and colour of a photo",
+      "summary": "Make a photo brighter, warmer or more vivid with sliders. Edits are live and can be reset, and you can hold a button to compare with the original.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": [
+        "brightness",
+        "contrast",
+        "saturation",
+        "warmth",
+        "exposure",
+        "shadows",
+        "highlights",
+        "vibrance",
+        "tint",
+        "hue",
+        "auto enhance",
+        "colour correction"
+      ],
+      "launch": {
+        "href": "studio/?tool=adjust",
+        "label": "Open Edit photo"
+      },
+      "video": {
+        "name": "adjust-a-photo",
+        "alt": "Screen recording: Brightness, Warmth and Saturation sliders are dragged on a photo of two friends, the Light group is opened and Shadows is raised, then Compare is held to flick back to the original.",
+        "caption": "Drag a slider and the photo changes straight away. Hold **Compare** to see the original."
+      },
+      "steps": [
+        {
+          "title": "Select your photo and open Edit photo",
+          "text": "Open a photo in the studio, click it, then choose **Edit photo** on the left. The panel opens on the **Adjust** tab. Next to it are the **Filters** and **Looks** tabs.",
+          "shot": {
+            "name": "adjust-edit-photo",
+            "alt": "A photo of two friends selected in the studio. The Edit photo button in the left rail is ringed.",
+            "caption": "**Edit photo** is on the left."
+          }
+        },
+        {
+          "title": "Try Auto first",
+          "text": "At the top of the panel are four buttons: **Auto**, **Crop**, **Rotate** and **Flip**. **Auto** improves the photo in one click. If you do not like it, press `Ctrl+Z`.",
+          "shot": {
+            "name": "adjust-panel",
+            "alt": "The Adjust tab with the Auto, Crop, Rotate and Flip buttons ringed above the Basics sliders.",
+            "caption": "Quick fixes sit at the top."
+          }
+        },
+        {
+          "title": "Drag the Basics sliders",
+          "text": "Under **Basics** you have **Brightness**, **Contrast**, **Saturation** and **Warmth**. Drag a slider to the right to raise it or to the left to lower it. The number beside it shows the value, and you can type a number there instead.",
+          "shot": {
+            "name": "adjust-basics",
+            "alt": "The Brightness slider at plus 18 and the Warmth slider at plus 30, both ringed, with the photo looking warmer.",
+            "caption": "Brightness and Warmth raised."
+          }
+        },
+        {
+          "title": "Compare with the original",
+          "text": "Press and hold **Compare** at the top of the panel to see the original. Let go to see your edit again."
+        },
+        {
+          "title": "Undo a slider or start over",
+          "text": "Double-click a slider, or its number, to put just that slider back to zero. **Reset adjustments** at the bottom puts them all back.",
+          "shot": {
+            "name": "adjust-reset",
+            "alt": "The bottom of the Adjust panel with Reset adjustments ringed.",
+            "caption": "**Reset adjustments**."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Light: Exposure, Highlights and Shadows",
+          "text": "Open **Light** below the Basics. **Exposure** makes the whole photo lighter or darker. **Highlights** changes the brightest parts and **Shadows** changes the darkest parts, so you can bring back detail in a dark corner.",
+          "shot": {
+            "name": "adjust-folds",
+            "alt": "The Adjust panel with the Light group showing Exposure, Highlights and Shadows, and the Colour group showing Vibrance, Tint and Hue.",
+            "caption": "**Light** and **Colour** opened."
+          }
+        },
+        {
+          "title": "Colour: Vibrance, Tint and Hue",
+          "text": "Open **Colour**. **Vibrance** boosts the colours that are dull without over-boosting the ones that are strong. **Tint** moves the colour between green and pink. **Hue** shifts every colour around the colour wheel."
+        },
+        {
+          "title": "Quick fixes: Auto, Crop, Rotate, Flip",
+          "text": "These four buttons are also on the main **Edit photo** page. For turning and cutting a photo see [Crop and rotate](help:crop-and-rotate)."
+        },
+        {
+          "title": "Detail and texture",
+          "text": "The **Detail & texture** group has **Sharpness**, **Blur**, **Grain** and **Vignette**. See [Blur and sharpen](help:blur-and-sharpen)."
+        },
+        {
+          "title": "One-tap filters and looks",
+          "text": "Instead of sliders you can apply a ready-made style. See [Filters and looks](help:photo-filters-and-looks)."
+        }
+      ],
+      "tips": [
+        "Edits are live and non-destructive: your original photo is kept.",
+        "Small moves look best. Many photos only need a little Brightness and Warmth."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Z",
+          "Undo"
+        ],
+        [
+          "Ctrl+Shift+Z",
+          "Redo"
+        ],
+        [
+          "\\",
+          "Hold to compare with the original"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Does this change my original file?",
+          "a": "No. The sliders are applied in the studio and your original photo is kept underneath."
+        },
+        {
+          "q": "What does double-clicking a slider do?",
+          "a": "It puts that one slider back to zero."
+        }
+      ],
+      "related": [
+        "photo-filters-and-looks",
+        "blur-and-sharpen",
+        "crop-and-rotate",
+        "before-and-after"
+      ]
+    },
+    {
+      "slug": "photo-filters-and-looks",
+      "title": "Apply a filter or a look to a photo",
+      "summary": "One-click colour styles for a photo. Filters are quick presets with a strength slider; Looks are ready-made recipes you can search, tune and save.",
+      "time": "2 min",
+      "keywords": [
+        "filter",
+        "filters",
+        "look",
+        "looks",
+        "preset",
+        "vintage",
+        "film",
+        "black and white",
+        "portrait",
+        "golden hour"
+      ],
+      "launch": {
+        "href": "studio/?tool=filters",
+        "label": "Open Filters"
+      },
+      "steps": [
+        {
+          "title": "Open the Filters tab",
+          "text": "Select your photo, choose **Edit photo** on the left, then the **Filters** tab. You can also click **Filters** in the bar above the canvas.",
+          "shot": {
+            "name": "filters-tab",
+            "alt": "The Filters tab in Edit photo, listing Portrait, Scene and Product filters as small previews of the photo. The Filters tab is ringed.",
+            "caption": "Filters are grouped as **Portrait**, **Scene**, **Product** and more."
+          }
+        },
+        {
+          "title": "Click a filter",
+          "text": "Each filter is a small preview of your own photo. Click one, for example **Window Light**, and it is applied. A box at the top shows its name and a strength slider.",
+          "shot": {
+            "name": "filters-applied",
+            "alt": "Window Light applied at 85 percent. An Applied list shows Window Light, with a Remove all button ringed.",
+            "caption": "The strength slider and the **Applied** list."
+          }
+        },
+        {
+          "title": "Set the strength",
+          "text": "Drag the slider at the top to make the filter stronger or gentler. The round arrow beside the number puts it back to the default."
+        },
+        {
+          "title": "Remove it if you change your mind",
+          "text": "Press the cross next to a filter in the **Applied** list to remove that one, or **Remove all** to take them all off. The eye turns a filter off and on."
+        }
+      ],
+      "sections": [
+        {
+          "title": "More looks inside each group",
+          "text": "Each group has a **More portrait looks** or **More scene looks** row. Open it to see the rest, such as **Chiaroscuro**, **High-Key Studio** and **Silver Gelatin**.",
+          "shot": {
+            "name": "filters-more",
+            "alt": "The Filters panel with More portrait looks opened, showing Chiaroscuro, High-Key Studio and Silver Gelatin.",
+            "caption": "Open a **More ... looks** row to see the rest of a group."
+          }
+        },
+        {
+          "title": "Several filters at once",
+          "text": "Filters can be stacked. The **Applied** list shows them in the order they are drawn, top to bottom. Use the up and down arrows to change the order, and click one to tune it."
+        },
+        {
+          "title": "The Looks tab",
+          "text": "**Looks** are ready-made recipes made of several steps. Open the **Looks** tab to see cards with a before and after preview, a name, a category and the number of steps, such as **Cinematic Portrait**, **Soft Wedding** and **Golden Hour**. Use the chips under the search box (**All**, **Expert**, **Portrait**, **Product**, **Food** and more) to narrow the list.",
+          "shot": {
+            "name": "looks-tab",
+            "alt": "The Looks tab with a search box, category chips and a grid of look cards such as Cinematic Portrait, Soft Wedding, Golden Hour and Soft Skin.",
+            "caption": "The **Looks** tab."
+          }
+        },
+        {
+          "title": "Search the looks",
+          "text": "Type in **Search looks** to find one by name or kind, for example \"wedding\".",
+          "shot": {
+            "name": "looks-search",
+            "alt": "The Looks tab with wedding typed into the search box, showing Soft Wedding, Ivory Vows, Garden Film and Candlelit Vows.",
+            "caption": "Searching for \"wedding\"."
+          }
+        },
+        {
+          "title": "Apply a look and set its strength",
+          "text": "Click a card to apply it. A box above the list shows **Applied** and the look's name, a **Strength** slider, **Remove** and **Share**. Further down is **Save this look**, which keeps your own recipe.",
+          "shot": {
+            "name": "looks-applied",
+            "alt": "Golden Hour applied. The Strength slider at 78 percent is ringed above Remove and Share buttons.",
+            "caption": "Tune the **Strength** of a look."
+          }
+        },
+        {
+          "title": "Edited in Expert",
+          "text": "After you apply a filter or look, a button called **Edited in Expert** may appear above the photo. For the colour and effects tools behind these styles see [Expert mode](help:expert-mode-tour)."
+        }
+      ],
+      "tips": [
+        "Try a filter first, then fine-tune the light and colour with the sliders in [Adjust](help:adjust-a-photo).",
+        "Hold **Compare** at any time to see the original."
+      ],
+      "faq": [
+        {
+          "q": "Does a filter change my original photo?",
+          "a": "No. The photo underneath is kept, and you can remove a filter at any time."
+        },
+        {
+          "q": "What is the difference between a filter and a look?",
+          "a": "A filter is a single colour style. A look is a recipe of several steps that you can search, tune with one **Strength** slider and save."
+        }
+      ],
+      "related": [
+        "adjust-a-photo",
+        "before-and-after",
+        "blur-and-sharpen"
+      ]
+    },
+    {
+      "slug": "blur-and-sharpen",
+      "title": "Blur, sharpen and add grain or a vignette",
+      "summary": "Soften a photo, make it crisper, add film grain or darken the corners with four sliders in Edit photo.",
+      "time": "1 min",
+      "keywords": [
+        "blur",
+        "sharpen",
+        "sharpness",
+        "grain",
+        "vignette",
+        "soften",
+        "film grain",
+        "dark corners"
+      ],
+      "launch": {
+        "href": "studio/?tool=blur",
+        "label": "Open Edit photo"
+      },
+      "steps": [
+        {
+          "title": "Open Edit photo and find Detail & texture",
+          "text": "Select your photo, choose **Edit photo**, stay on the **Adjust** tab, scroll down and open **Detail & texture**. It holds four sliders: **Sharpness**, **Blur**, **Grain** and **Vignette**.",
+          "shot": {
+            "name": "blur-fold",
+            "alt": "The Adjust panel with Detail and texture opened, ringed, showing Sharpness, Blur, Grain and Vignette sliders.",
+            "caption": "**Detail & texture** holds four sliders."
+          }
+        },
+        {
+          "title": "Drag Sharpness for a crisper photo",
+          "text": "Drag **Sharpness** to the right to bring out edges and fine detail. A little goes a long way.",
+          "shot": {
+            "name": "blur-sharpness",
+            "alt": "The Sharpness slider ringed and raised, with the photo of a cottage by the water looking crisper.",
+            "caption": "**Sharpness**."
+          }
+        },
+        {
+          "title": "Drag Blur to soften",
+          "text": "Drag **Blur** to the right to soften the whole photo. At a high value the photo is a soft haze, which is useful as a backdrop behind text.",
+          "shot": {
+            "name": "blur-blurred",
+            "alt": "The Blur slider at 35 is ringed and the whole cottage photo is heavily blurred.",
+            "caption": "**Blur** at 35."
+          }
+        },
+        {
+          "title": "Add Grain or a Vignette",
+          "text": "**Grain** adds a film-like texture. **Vignette** darkens the edges of the photo to draw the eye in.",
+          "shot": {
+            "name": "blur-grain-vignette",
+            "alt": "The Grain and Vignette sliders ringed and the photo with dark corners and grain.",
+            "caption": "**Grain** and **Vignette**."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Blur only the background",
+          "text": "These sliders blur the whole photo. To keep a subject sharp and blur only what is behind it, see [Replace or blur the background](help:photo-backgrounds)."
+        },
+        {
+          "title": "Put a slider back",
+          "text": "Double-click a slider or its number to set it back to zero. **Reset adjustments** at the bottom clears every slider on the tab."
+        }
+      ],
+      "tips": [
+        "Use a small amount of sharpening on photos that will be printed or shown small.",
+        "Hold **Compare** to check your edit against the original."
+      ],
+      "faq": [
+        {
+          "q": "Can I sharpen a very blurry photo?",
+          "a": "Sharpness brings out edges that are already there. It cannot add detail that is missing. For a small photo, [Upscale](help:upscale-a-photo) can help."
+        }
+      ],
+      "related": [
+        "adjust-a-photo",
+        "photo-backgrounds",
+        "upscale-a-photo"
+      ]
+    },
+    {
+      "slug": "crop-and-rotate",
+      "title": "Crop, rotate and flip a photo",
+      "summary": "Crop a photo to a shape you choose, or turn and flip it, right inside the studio.",
+      "time": "1 min",
+      "keywords": [
+        "crop",
+        "rotate",
+        "flip",
+        "mirror",
+        "aspect ratio",
+        "square crop",
+        "straighten",
+        "turn photo"
+      ],
+      "launch": {
+        "href": "studio/?tool=crop",
+        "label": "Open Crop"
+      },
+      "video": {
+        "name": "crop-and-rotate",
+        "alt": "Screen recording: Crop is clicked, the 1:1 ratio is chosen and Done is pressed, then Rotate and Flip are clicked.",
+        "caption": "Crop to a square, then rotate and flip."
+      },
+      "steps": [
+        {
+          "title": "Select the photo and click Crop",
+          "text": "Click your photo, then click **Crop** in the bar above the canvas. You can also open **Edit photo** and use the **Crop** button at the top of the panel.",
+          "shot": {
+            "name": "crop-toolbar",
+            "alt": "A selected photo with the Crop button in the bar above the canvas ringed.",
+            "caption": "**Crop** is in the bar above the canvas."
+          }
+        },
+        {
+          "title": "Choose a shape",
+          "text": "A bar appears with **Free**, **1:1**, **4:5**, **3:2**, **16:9** and **9:16**. **Free** lets you drag the handles to any shape. The others keep that shape while you drag.",
+          "shot": {
+            "name": "crop-start",
+            "alt": "The crop bar above the photo with Free, 1:1, 4:5, 3:2, 16:9 and 9:16 buttons, Free ringed, and Cancel and Done above the photo.",
+            "caption": "The crop bar."
+          }
+        },
+        {
+          "title": "Move the handles",
+          "text": "Drag the square handles on the corners and edges, or drag inside the box to move it. The part outside the box is dimmed.",
+          "shot": {
+            "name": "crop-square",
+            "alt": "The 1:1 button and the Done button ringed while a square crop box sits on the photo.",
+            "caption": "A square crop with **1:1**."
+          }
+        },
+        {
+          "title": "Press Done",
+          "text": "Press **Done** to keep the crop, or **Cancel** to leave the photo as it was. **Reset crop** in the bar starts again. If you started the design from this photo, the page becomes the size of your crop: **1:1** on a wide photo gives a square page, and **Free** gives a page the size of the box you drew.",
+          "shot": {
+            "name": "crop-done",
+            "alt": "The page after pressing Done on a 1:1 crop: the photo now fills a square page.",
+            "caption": "After **Done** the page is the shape of the crop."
+          }
+        },
+        {
+          "title": "Rotate and flip",
+          "text": "In **Edit photo**, press **Rotate** to turn the photo a quarter turn each time, and **Flip** to mirror it left to right.",
+          "shot": {
+            "name": "crop-rotated",
+            "alt": "The photo turned on its side after Rotate was pressed. The Rotate button is ringed.",
+            "caption": "**Rotate** turns the photo a quarter turn."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "A photo in a bigger design keeps the page size",
+          "text": "When the photo is one layer of a bigger design, a crop only trims that photo. The page keeps its size. When you rotate a wide photo a quarter turn, it turns around its centre and can reach past the edge of the page. Drag the photo or its corner handles to make it fit again."
+        },
+        {
+          "title": "Turn by any angle",
+          "text": "Drag the round handle above a selected photo to turn it by any angle."
+        }
+      ],
+      "tips": [
+        "Choose the shape first. If the picture is for Instagram, try **4:5** or **1:1**. For a story, **9:16**.",
+        "Undo with `Ctrl+Z`."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Z",
+          "Undo"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Can I undo a crop later?",
+          "a": "Yes. Use `Ctrl+Z` straight away, or press **Crop** again and **Reset crop**."
+        }
+      ],
+      "related": [
+        "adjust-a-photo",
+        "upscale-a-photo"
+      ]
+    },
+    {
+      "slug": "photo-backgrounds",
+      "title": "Replace or blur the background of a photo",
+      "summary": "Put a colour, a gradient, a photo or a blurred copy behind a cut-out subject, or keep the subject sharp and blur only what is behind it.",
+      "time": "3 min",
+      "keywords": [
+        "change background",
+        "replace background",
+        "blur background",
+        "background colour",
+        "portrait blur",
+        "background panel",
+        "gradient background",
+        "photo background"
+      ],
+      "launch": {
+        "href": "studio/?tool=background",
+        "label": "Open Background"
+      },
+      "steps": [
+        {
+          "title": "Cut the subject out first",
+          "text": "To put something new behind a person or object, first remove the old background. Select the photo and use **Remove background**. See [Remove the background from a photo](help:remove-a-background).",
+          "shot": {
+            "name": "bg-put-on",
+            "alt": "The bottom of the Remove background panel. The Put it on choices Transparent, Blurred photo and Colour are ringed.",
+            "caption": "After a cut-out, **Put it on** offers three quick choices."
+          }
+        },
+        {
+          "title": "Choose Blurred photo for a soft backdrop",
+          "text": "Click **Blurred photo** under **Put it on**. The subject stays sharp and a blurred copy of your own photo goes behind it.",
+          "shot": {
+            "name": "bg-blurred",
+            "alt": "The three people stay sharp while the green park behind them is a soft blur.",
+            "caption": "**Blurred photo** behind a cut-out."
+          }
+        },
+        {
+          "title": "Or choose Colour",
+          "text": "Click **Colour** and a row of colour dots appears. Click a dot to put that colour behind the subject.",
+          "shot": {
+            "name": "bg-colour-chips",
+            "alt": "The row of backdrop colour dots under Put it on is ringed, and the people stand on a coloured page.",
+            "caption": "Pick a colour dot."
+          }
+        },
+        {
+          "title": "Open the Background panel for more",
+          "text": "Click **Background** in the left rail. **On the page now** lists what is on the page. Under **Choose a type** pick **Colour**, **Gradient**, **Photo**, **Pattern**, **Texture** or **Glass and light**. The choice lands on the page at once, and `Ctrl+Z` undoes it.",
+          "shot": {
+            "name": "bg-panel",
+            "alt": "The Background panel with Choose a type ringed above the tiles Colour, Gradient, Photo, Pattern, Texture and Glass and light. The people stand on a yellow page.",
+            "caption": "The **Background** panel."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Gradient backgrounds",
+          "text": "Choose **Gradient** to put a blend of two or more colours behind the subject.",
+          "shot": {
+            "name": "bg-gradient",
+            "alt": "The people on a page with a gradient background and the Gradient choices in the panel.",
+            "caption": "A gradient behind the subject."
+          }
+        },
+        {
+          "title": "A photo as the background",
+          "text": "Choose **Photo** to fill the page with a picture. The panel offers a JustEdit collection grouped by theme, such as **Luxury**, **Paper & marble**, **Abstract** and **Botanical**. You can also use a photo of your own.",
+          "shot": {
+            "name": "bg-photo",
+            "alt": "The Photo background choices: Fill the page with a photo, and a grid of backdrop pictures under the Luxury theme.",
+            "caption": "Choose a photo for the page."
+          }
+        },
+        {
+          "title": "Patterns, textures and glass effects",
+          "text": "**Pattern**, **Texture** and **Glass and light** are described in their own guides. See [Backgrounds and patterns](help:backgrounds-and-colours)."
+        },
+        {
+          "title": "Blur only the background of a photo",
+          "text": [
+            "If you only want the background soft and the subject sharp, you do not have to cut anything out. Select the photo and open **Edit photo**, then **Effects**, and pick **Blur background** under **Photo effects**.",
+            "Two sliders control it: **Blur** sets how soft the background gets and **Focus size** sets how large the sharp area is. Press **Apply background blur** to apply it. The button then reads **Update background blur**, so you can change the sliders and apply again."
+          ],
+          "shot": {
+            "name": "bg-blur-panel",
+            "alt": "The Effects panel with Photo effects ringed, showing Duotone, Sticker outline and Blur background, with the Blur and Focus size sliders below.",
+            "caption": "**Blur background** in **Photo effects**."
+          }
+        },
+        {
+          "title": "The blurred result",
+          "text": "The people in the middle stay sharp and the edges of the photo are soft.",
+          "shot": {
+            "name": "bg-blur-result",
+            "alt": "The family photo after Update background blur: the faces in the middle are sharp, the grass and trees around them are blurred.",
+            "caption": "The sharp area is set by **Focus size**."
+          }
+        }
+      ],
+      "tips": [
+        "Choose a quiet colour or a blur. A busy background pulls attention away from the subject.",
+        "A blur this way does not need a cut-out, but a cut-out gives cleaner edges."
+      ],
+      "faq": [
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. Cutting out and blurring both run on your device."
+        },
+        {
+          "q": "How do I undo a background?",
+          "a": "Press `Ctrl+Z`."
+        }
+      ],
+      "related": [
+        "remove-a-background",
+        "blur-and-sharpen",
+        "adjust-a-photo"
+      ]
+    },
+    {
+      "slug": "upscale-a-photo",
+      "title": "Make a small photo bigger and sharper",
+      "summary": "Enlarge a photo to twice or four times its size, either with a fast standard method or with AI that rebuilds fine detail.",
+      "time": "2 min",
+      "keywords": [
+        "upscale",
+        "enlarge",
+        "bigger photo",
+        "increase resolution",
+        "ai upscale",
+        "real-esrgan",
+        "print size",
+        "low resolution"
+      ],
+      "launch": {
+        "href": "studio/?tool=upscale",
+        "label": "Open Upscale"
+      },
+      "steps": [
+        {
+          "title": "Select a photo and open Upscale",
+          "text": "Click the photo, choose **Apps** on the left, then **Upscale**. It is listed under **For this photo**, with the line \"Make a photo bigger and sharper\".",
+          "shot": {
+            "name": "upscale-apps",
+            "alt": "The Apps panel with the Upscale row ringed under For this photo.",
+            "caption": "**Upscale** is in **Apps**."
+          }
+        },
+        {
+          "title": "Choose how much bigger",
+          "text": "Under **Make it**, choose **2× bigger** or **4× bigger**. The new size in pixels is shown under the switch.",
+          "shot": {
+            "name": "upscale-panel",
+            "alt": "The Upscale panel showing the photo, 480 by 640 px now, the 2x bigger switch ringed, and the Method choices.",
+            "caption": "The panel shows the new size before you start."
+          }
+        },
+        {
+          "title": "Choose a method",
+          "text": "**AI detail** (Real-ESRGAN) rebuilds fine texture and cleans up blur and JPEG blocks. It is best for photos, but it downloads a model once the first time, and the panel says how big the download is and roughly how long your photo will take. **Standard** (Lanczos) is a smooth enlargement with a light sharpen. It adds no new detail, it is instant and there is nothing to download.",
+          "shot": {
+            "name": "upscale-standard",
+            "alt": "The two methods, AI detail and Standard, with the description of Standard ringed: Smooth enlargement with a light sharpen. Adds no new detail. Instant, nothing to download.",
+            "caption": "The two methods."
+          }
+        },
+        {
+          "title": "Press Upscale",
+          "text": "Press the blue **Upscale 2×** button (for the AI method it also says the size of the download). When it finishes you see a **Before** and **After** preview, the new size and the method and time used.",
+          "shot": {
+            "name": "upscale-result",
+            "alt": "The result of a Standard 2x upscale of a statue photo: Before and After previews, 960 by 1,280 px, and buttons Use in design, Download the enlarged photo and Start over.",
+            "caption": "A finished Standard 2× upscale took 0.4 seconds."
+          }
+        },
+        {
+          "title": "Use it or download it",
+          "text": "Press **Use in design** to put the bigger photo in your design, **Download the enlarged photo** to save it as a file, or **Start over** to try another setting."
+        }
+      ],
+      "sections": [
+        {
+          "title": "4× bigger",
+          "text": "**4× bigger** makes a photo four times as wide and tall. The panel shows the new size, for example 1,920 by 2,560 px for a 480 by 640 px photo. Bigger sizes take longer with the AI method.",
+          "shot": {
+            "name": "upscale-4x",
+            "alt": "The Upscale panel with 4x bigger selected, showing 1,920 by 2,560 px and AI detail selected, with the button Upscale 4x.",
+            "caption": "**4× bigger**."
+          }
+        },
+        {
+          "title": "The AI download",
+          "text": "The first time you use **AI detail**, the panel says it downloads the model once from Hugging Face (with a small AI engine from this site), checks it, and then works offline. It runs on your processor. If you do not want to wait or download, choose **Standard**."
+        },
+        {
+          "title": "Text and shapes need no upscaling",
+          "text": "Only photos are enlarged. Text, shapes and stickers are redrawn sharp at any download size."
+        }
+      ],
+      "tips": [
+        "Enlarge before you print a small photo.",
+        "Upscaling cannot invent a face that is not there. Start with the best photo you have."
+      ],
+      "faq": [
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. It runs on this device. Your photo is not uploaded."
+        },
+        {
+          "q": "Why does the AI option mention a download?",
+          "a": "It needs a model file, which is fetched once and then kept on your device so it works offline."
+        }
+      ],
+      "related": [
+        "blur-and-sharpen",
+        "crop-and-rotate",
+        "adjust-a-photo"
+      ]
+    },
+    {
+      "slug": "watermark-in-the-studio",
+      "title": "Add a watermark to a photo",
+      "summary": "Put your name or a logo on a photo, in one corner or tiled across it, with the size and see-through level you choose.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": [
+        "watermark",
+        "copyright",
+        "protect photo",
+        "logo on photo",
+        "tiled watermark",
+        "text on photo"
+      ],
+      "launch": {
+        "href": "studio/?tool=watermark",
+        "label": "Open Watermark"
+      },
+      "video": {
+        "name": "watermark-in-the-studio",
+        "alt": "Screen recording: a name is typed into the Watermark panel, the Size slider is raised and Add watermark is pressed, and the name appears at the bottom right of a photo of a cottage.",
+        "caption": "Type your name, set the size, and add it."
+      },
+      "steps": [
+        {
+          "title": "Open the Watermark app",
+          "text": "Open your photo in the studio, choose **Apps** on the left, then **Watermark**. The row says \"Text or a logo, once or tiled\".",
+          "shot": {
+            "name": "watermark-apps",
+            "alt": "The Apps panel with the Watermark row ringed under For this photo.",
+            "caption": "**Watermark** is in **Apps**."
+          }
+        },
+        {
+          "title": "Type the text",
+          "text": "The **Text** box starts with the copyright sign, the year and \"Your name\". Replace it with your own text, for example the name of your business.",
+          "shot": {
+            "name": "watermark-panel",
+            "alt": "The Watermark panel with the position row ringed: five corner and centre arrows and a Tiled button.",
+            "caption": "The row of positions."
+          }
+        },
+        {
+          "title": "Choose where it goes",
+          "text": "The row of buttons picks the position: the four corners, the centre (the dot), or **Tiled** to repeat the text across the whole photo."
+        },
+        {
+          "title": "Set the size and how see-through it is",
+          "text": "Drag **Size** and **Opacity**. A lower opacity is more see-through. **Color** changes the colour of the text.",
+          "shot": {
+            "name": "watermark-options",
+            "alt": "The Watermark panel with the Size slider at 48 and the Opacity slider at 70 percent, both ringed.",
+            "caption": "**Size** and **Opacity**."
+          }
+        },
+        {
+          "title": "Press Add watermark",
+          "text": "Press **Add watermark**. It lands on the photo as a normal layer, so you can move it, resize it or delete it afterwards.",
+          "shot": {
+            "name": "watermark-corner",
+            "alt": "A cottage photo with the words Maple Street Bakery in white at the bottom right.",
+            "caption": "A watermark in the bottom right corner."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Tiled watermark",
+          "text": "Choose **Tiled** and press **Add watermark** to repeat the text diagonally across the photo, which is harder to crop out.",
+          "shot": {
+            "name": "watermark-tiled",
+            "alt": "The cottage photo with a tilted, repeated watermark across the whole picture, and Tiled selected in the panel.",
+            "caption": "A tiled watermark."
+          }
+        },
+        {
+          "title": "Use a logo instead of text",
+          "text": "Under **Logo (optional)** the panel shows the pictures in your design. Click one to use it as the watermark instead of the text. Click it again to go back to text. A logo is added at a size set by the **Size** slider.",
+          "shot": {
+            "name": "watermark-logo",
+            "alt": "The Watermark panel with the Logo (optional) section showing a thumbnail of the photo in the design.",
+            "caption": "Pick a picture to use as a logo."
+          }
+        }
+      ],
+      "tips": [
+        "Put a name on a photo before you post it, so people know where it came from.",
+        "A watermark is a normal layer. To move it later, click it and drag."
+      ],
+      "faq": [
+        {
+          "q": "Can I add one to many photos at once?",
+          "a": "Yes, the **Batch** app in the studio applies one look to many photos. See [Batch edit](help:recipes-and-batch-editing)."
+        }
+      ],
+      "related": [
+        "redact-a-photo",
+        "photo-privacy-check"
+      ]
+    },
+    {
+      "slug": "colour-palette-from-a-photo",
+      "title": "Get a colour palette from a photo",
+      "summary": "Pull the six main colours out of a photo, copy them as CSS or JSON, save a picture of the swatches, or add them to your design's colours.",
+      "time": "1 min",
+      "keywords": [
+        "palette",
+        "colour palette",
+        "extract colours",
+        "colour from photo",
+        "hex codes",
+        "swatches",
+        "eyedropper"
+      ],
+      "launch": {
+        "href": "studio/?tool=palette",
+        "label": "Open Palette"
+      },
+      "steps": [
+        {
+          "title": "Open Palette",
+          "text": "Open a photo in the studio, choose **Apps** on the left, then **Palette**. The row says \"Pull the colours out of a photo\".",
+          "shot": {
+            "name": "palette-apps",
+            "alt": "The Apps panel with the Palette row ringed.",
+            "caption": "**Palette** is in **Apps**."
+          }
+        },
+        {
+          "title": "Read the six colours",
+          "text": "The panel shows six swatches from the photo. Under each is its hex code, for example `#976C4F`, and its colour in HSL numbers. Click a swatch to copy its hex code.",
+          "shot": {
+            "name": "palette-colours",
+            "alt": "Six colour swatches from a cottage photo with hex codes and hsl values, ringed.",
+            "caption": "Six colours from the photo."
+          }
+        },
+        {
+          "title": "Copy or save them",
+          "text": "**Copy CSS** copies the colours as CSS variables. **Copy JSON** copies them as a list. **Swatch PNG** downloads a picture of the swatches.",
+          "shot": {
+            "name": "palette-copy",
+            "alt": "The Palette panel with the buttons Copy CSS, Copy JSON and Swatch PNG ringed.",
+            "caption": "Copy or save the palette."
+          }
+        },
+        {
+          "title": "Add them to your design's colours",
+          "text": "Press **Add to document colors** to keep the six colours with this design. They then appear under **Document colours** in any colour picker, next to your text and shapes.",
+          "shot": {
+            "name": "palette-in-use",
+            "alt": "The Colour picker in the Background panel with a row of Document colours containing the colours taken from the photo.",
+            "caption": "The colours now show up under **Document colours**."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Use it to match your design to a photo",
+          "text": "Pick text, shape and background colours from the palette so everything on the page goes with the photo."
+        }
+      ],
+      "tips": [
+        "Use the darkest swatch for text and the lightest for a background."
+      ],
+      "faq": [
+        {
+          "q": "Does the palette leave my device?",
+          "a": "No. The colours are worked out in your browser."
+        }
+      ],
+      "related": [
+        "adjust-a-photo",
+        "photo-backgrounds"
+      ]
+    },
+    {
+      "slug": "meme-maker",
+      "title": "Make a meme from a photo",
+      "summary": "Add a top and a bottom caption in bold white letters with a black outline. The captions are ordinary text layers you can still edit.",
+      "time": "1 min",
+      "keywords": [
+        "meme",
+        "caption",
+        "top text",
+        "bottom text",
+        "funny photo",
+        "impact font"
+      ],
+      "launch": {
+        "href": "studio/?tool=meme",
+        "label": "Open the meme maker"
+      },
+      "video": {
+        "name": "meme-maker",
+        "alt": "Screen recording: a top and a bottom caption are typed into the Meme panel and Add meme captions is pressed. White outlined captions appear at the top and bottom of the photo.",
+        "caption": "Type two lines and press **Add meme captions**."
+      },
+      "steps": [
+        {
+          "title": "Open Meme",
+          "text": "Start a design from a photo, choose **Apps** on the left, then scroll to **Meme** (\"Top and bottom captions\").",
+          "shot": {
+            "name": "meme-apps",
+            "alt": "The Apps panel scrolled to the Meme row, ringed.",
+            "caption": "**Meme** is in **Apps**."
+          }
+        },
+        {
+          "title": "Type your two lines",
+          "text": "Type in **Top text** and **Bottom text**. The boxes start with sample words. Leave one box empty if you only want one caption.",
+          "shot": {
+            "name": "meme-panel",
+            "alt": "The Meme panel with the Top text and Bottom text boxes ringed, containing WHEN THE PHOTO SHOOT and FINALLY STARTS.",
+            "caption": "Two caption boxes."
+          }
+        },
+        {
+          "title": "Press Add meme captions",
+          "text": "Press **Add meme captions**. The words appear in capital letters, in white with a black outline, near the top and bottom of the photo.",
+          "shot": {
+            "name": "meme-added",
+            "alt": "The cottage photo with a white outlined caption at the top and another at the bottom, both selected.",
+            "caption": "The captions are added and selected."
+          }
+        },
+        {
+          "title": "Finish and download",
+          "text": "Click away to deselect and check the result, then choose **Download**.",
+          "shot": {
+            "name": "meme-result",
+            "alt": "The finished meme: WHEN THE PHOTO SHOOT at the top and FINALLY STARTS at the bottom of the cottage photo.",
+            "caption": "The finished meme."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Change a caption afterwards",
+          "text": "Captions are normal text layers. Double-click one to edit the words, or use the **Text** panel to change the font, size or colour, or drag it to move it."
+        }
+      ],
+      "tips": [
+        "Short captions fit best. Long ones shrink or wrap.",
+        "The panel says each box takes up to 120 letters."
+      ],
+      "faq": [
+        {
+          "q": "Can I use my own font?",
+          "a": "Yes. The captions are text layers, so you can change the font in the text controls."
+        }
+      ],
+      "related": [
+        "watermark-in-the-studio",
+        "crop-and-rotate"
+      ]
+    },
+    {
+      "slug": "redact-a-photo",
+      "title": "Hide faces and details in a photo",
+      "summary": "Cover a face, a plate, a name or a number with a solid box, blocks or a blur before you share a photo, and remove the original underneath for good.",
+      "time": "2 min",
+      "keywords": [
+        "redact",
+        "blur face",
+        "pixelate",
+        "hide face",
+        "cover licence plate",
+        "privacy",
+        "censor",
+        "black out"
+      ],
+      "launch": {
+        "href": "studio/?tool=redact",
+        "label": "Open Hide parts"
+      },
+      "video": {
+        "name": "redact-a-photo",
+        "alt": "Screen recording: Blur is chosen and dragged over the man's face, then Box is chosen and dragged over the woman's face, so each face is hidden.",
+        "caption": "Pick a kind, then drag over what to hide."
+      },
+      "steps": [
+        {
+          "title": "Open Hide parts",
+          "text": "Select the photo and click **Hide parts** in the bar above the canvas. You can also choose **Apps** on the left, then **Privacy** (\"Blur or hide faces and details\").",
+          "shot": {
+            "name": "redact-toolbar",
+            "alt": "A photo selected with the Hide parts button in the bar above the canvas ringed.",
+            "caption": "**Hide parts**."
+          }
+        },
+        {
+          "title": "Pick Box, Pixelate or Blur",
+          "text": "Under **Hide something**, **Box** is a solid cover and the safest choice for text and numbers. **Pixelate** makes big blocks and suits faces and plates. **Blur** softens the area and suits faces and backgrounds.",
+          "shot": {
+            "name": "redact-panel",
+            "alt": "The Hide parts panel with the three choices Box, Pixelate and Blur ringed.",
+            "caption": "Three ways to hide."
+          }
+        },
+        {
+          "title": "Drag over what to hide",
+          "text": "Drag over the face, the plate, the name or the number. A short tap, without dragging, drops a box of a standard size. A small note at the top says what you are drawing, with a **Cancel** button.",
+          "shot": {
+            "name": "redact-drawn",
+            "alt": "A blurred square over a man's face and a solid dark box over a woman's face. The bar above the canvas shows Box, Pixelate and Blur and Apply permanently.",
+            "caption": "Two parts hidden."
+          }
+        },
+        {
+          "title": "Check how it looks",
+          "text": "Click a hidden area and the panel shows **This redaction**, where you can switch between **Box**, **Pixelate** and **Blur**, change the box colour, or choose **Rectangle** or **Oval**.",
+          "shot": {
+            "name": "redact-done",
+            "alt": "The Hide parts panel for a selected box: the Box, Pixelate and Blur switch is ringed, with colours and Rectangle and Oval below.",
+            "caption": "Change a redaction after you draw it."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Click **Download**. PNG, JPG and PDF downloads are flat pictures, so what is under a hidden area is gone from them for good."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Apply permanently",
+          "text": [
+            "Your saved design keeps the original photo underneath. If you will share the project file itself, press **Apply permanently**. It replaces the photo under your redactions with redacted copies and removes the original from the project, so the file can be shared safely too.",
+            "A box asks **Apply permanently?** first. You can undo it until you leave the studio, and earlier versions in version history may still hold the original; delete them there if you need to."
+          ],
+          "shot": {
+            "name": "redact-bake",
+            "alt": "The bottom of the Hide parts panel with Apply permanently ringed and the note 2 redactions on this page, over 1 photo.",
+            "caption": "**Apply permanently**."
+          },
+          "note": "This works on your device. Nothing is uploaded."
+        },
+        {
+          "title": "The confirmation box",
+          "text": "Read the box and press **Apply permanently** to go ahead or **Cancel** to stop.",
+          "shot": {
+            "name": "redact-confirm",
+            "alt": "A dialog titled Apply permanently, explaining that the photo under the redactions is replaced with redacted copies, with Cancel and Apply permanently buttons.",
+            "caption": "The check before it is permanent."
+          }
+        },
+        {
+          "title": "Strength and colour",
+          "text": "For **Pixelate** the slider is **Block size**, and for **Blur** it is **Blur strength**. Values below the safe minimum for the size of the photo are raised automatically. A **Box** has a choice of colours instead."
+        }
+      ],
+      "tips": [
+        "For text, numbers and plates use **Box**. Blur and pixelate are better for faces.",
+        "Do not share the project file unless you have pressed **Apply permanently**."
+      ],
+      "faq": [
+        {
+          "q": "Can someone undo a blur in my downloaded photo?",
+          "a": "No. Downloads are flat pictures, so the hidden part is not in the file."
+        }
+      ],
+      "related": [
+        "photo-metadata",
+        "photo-privacy-check",
+        "watermark-in-the-studio"
+      ]
+    },
+    {
+      "slug": "photo-metadata",
+      "title": "See the hidden details in a photo",
+      "summary": "Find out what camera took a photo, when, and where, and learn that downloads from the studio never carry that data.",
+      "time": "1 min",
+      "keywords": [
+        "metadata",
+        "exif",
+        "gps",
+        "location in photo",
+        "camera details",
+        "photo details",
+        "hidden data"
+      ],
+      "launch": {
+        "href": "studio/?tool=metadata",
+        "label": "Open Photo details"
+      },
+      "steps": [
+        {
+          "title": "Open Photo details",
+          "text": "Select a photo in the studio, choose **Apps**, then **Photo details** (\"See and clear hidden data\"). The panel itself is titled **Metadata**.",
+          "shot": {
+            "name": "metadata-apps",
+            "alt": "The Apps panel with the Photo details row ringed.",
+            "caption": "**Photo details** is in **Apps**."
+          }
+        },
+        {
+          "title": "Read the list",
+          "text": "The panel lists what the photo file says about itself. It can show the **Camera**, when it was **Taken**, the **ISO**, **Aperture**, **Focal length**, the **Location**, the **Orientation**, the **File** type and size, and the **Pixels**. Only rows the photo has are shown.",
+          "shot": {
+            "name": "metadata-details",
+            "alt": "The Metadata panel for a sample photo listing Camera Pixelfone PF-7 Pro, a date, ISO 100, aperture f/1.8, a location, orientation, file size and pixels. A red note says the photo contains GPS location.",
+            "caption": "A sample photo that carries a location."
+          }
+        },
+        {
+          "title": "Read the warning",
+          "text": "If the photo has a location, a red note says so and that every download from the studio strips it. Below it a line sums up what else the photo reveals, with counts such as **Where**, **When**, **What took it** and **Hidden extras**.",
+          "shot": {
+            "name": "metadata-panel",
+            "alt": "The Metadata panel showing the summary line and counts, and the Open the photo privacy check button.",
+            "caption": "A summary of what the photo reveals."
+          }
+        },
+        {
+          "title": "Open the privacy check to clean it",
+          "text": "Press **Open the photo privacy check** to clean a copy of the original file. See [Photo privacy check](help:photo-privacy-check)."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A photo with no details",
+          "text": "For a photo with nothing hidden the panel shows only **Orientation**, **File** and **Pixels**, and says \"Nothing sensitive found.\"",
+          "shot": {
+            "name": "metadata-clean",
+            "alt": "The Metadata panel for a photo without details, showing Orientation, File and Pixels and the line Nothing sensitive found.",
+            "caption": "A clean photo."
+          }
+        },
+        {
+          "title": "Pictures that came with a design",
+          "text": "A picture that came with a template or from stock is not a photo file, so it has no camera details. The panel says so."
+        },
+        {
+          "title": "Downloads are always clean",
+          "text": "Downloads from the studio never include EXIF or location data. The details in the panel belong to the photo you added, not to what you download."
+        }
+      ],
+      "tips": [
+        "Phones usually record the place a photo was taken. Check before you send an original file."
+      ],
+      "faq": [
+        {
+          "q": "Is my photo uploaded to read it?",
+          "a": "No. It is read on this device."
+        }
+      ],
+      "related": [
+        "photo-privacy-check",
+        "redact-a-photo"
+      ]
+    },
+    {
+      "slug": "before-and-after",
+      "title": "Compare a photo before and after editing",
+      "summary": "Hold a button to flick between your edits and the original photo, or download both side by side in one picture.",
+      "time": "1 min",
+      "keywords": [
+        "before and after",
+        "compare",
+        "side by side",
+        "original",
+        "hold to compare"
+      ],
+      "launch": {
+        "href": "studio/?tool=compare",
+        "label": "Open Before and after"
+      },
+      "video": {
+        "name": "before-and-after",
+        "alt": "Screen recording: Hold to compare is pressed and held, the photo flicks from a warm orange edit back to the original, and then again.",
+        "caption": "Press and hold to see the original."
+      },
+      "steps": [
+        {
+          "title": "Edit the photo",
+          "text": "Make some changes, for example with [Adjust](help:adjust-a-photo). **Hold to compare** also sits at the bottom of the screen all the time.",
+          "shot": {
+            "name": "compare-toolbar",
+            "alt": "A warm-edited photo with the Hold to compare button at the bottom of the studio ringed.",
+            "caption": "**Hold to compare** is always at the bottom."
+          }
+        },
+        {
+          "title": "Open Before and after",
+          "text": "Choose **Apps**, then **Before and after** (\"Two photos side by side\"). The panel is titled **Before / a...** because its title is shortened.",
+          "shot": {
+            "name": "compare-panel",
+            "alt": "The Before and after panel with an explanation and the buttons Hold to compare and Download before / after image.",
+            "caption": "The panel."
+          }
+        },
+        {
+          "title": "Press and hold",
+          "text": "Press and hold **Hold to compare** (or the `\\` key). The canvas shows the original, with an **Original** label. Let go and your edits are back.",
+          "shot": {
+            "name": "compare-held",
+            "alt": "The photo shows the original colours with an Original label at the top left and a note saying Release to see your edits.",
+            "caption": "While you hold, the original shows."
+          }
+        },
+        {
+          "title": "Download both side by side",
+          "text": "Press **Download before / after image** to save one picture with **Original** on the left and **Edited** on the right.",
+          "shot": {
+            "name": "compare-download",
+            "alt": "A single picture with the original photo on the left, labelled Original, and the edited photo on the right, labelled Edited.",
+            "caption": "The side-by-side picture, as it is saved."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The edited view",
+          "text": "Without holding anything, the canvas shows your edited version.",
+          "shot": {
+            "name": "compare-edited",
+            "alt": "The edited photo in warm orange tones on the canvas.",
+            "caption": "The edited photo."
+          }
+        },
+        {
+          "title": "In the Edit photo panel",
+          "text": "The **Compare** button next to the **Adjust**, **Filters** and **Looks** tabs works the same way."
+        }
+      ],
+      "shortcuts": [
+        [
+          "\\",
+          "Hold to compare with the original"
+        ]
+      ],
+      "tips": [
+        "Use the side-by-side picture to show a client what you changed."
+      ],
+      "faq": [
+        {
+          "q": "Does comparing change my photo?",
+          "a": "No. It only shows the original while you hold."
+        }
+      ],
+      "related": [
+        "adjust-a-photo",
+        "photo-filters-and-looks"
+      ]
+    },
+    {
+      "slug": "photo-privacy-check",
+      "title": "Check a photo for hidden location and device details",
+      "summary": "Drop in a photo, see where and when it was taken and by what phone, then save a clean copy in one click. Nothing is uploaded.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": [
+        "photo privacy",
+        "remove location",
+        "remove exif",
+        "strip metadata",
+        "gps",
+        "clean photo",
+        "what does my photo reveal"
+      ],
+      "launch": {
+        "href": "photo-privacy/",
+        "label": "Open the Photo Privacy Check"
+      },
+      "video": {
+        "name": "photo-privacy-check",
+        "alt": "Screen recording: a photo that reveals where it was taken is added to the Photo Privacy Check page, its hidden details are listed, and Clean and download is pressed.",
+        "caption": "Add a photo, see what it reveals, clean and download."
+      },
+      "steps": [
+        {
+          "title": "Open the page",
+          "text": "Open the Photo Privacy Check. The page asks \"What does this photo know about you?\" and says the picture stays byte for byte the same and nothing is uploaded.",
+          "shot": {
+            "name": "privacy-page",
+            "alt": "The top of the Photo Privacy Check page with the heading What does this photo know about you, and the notes Nothing is uploaded, No quality loss and Works offline.",
+            "caption": "The Photo Privacy Check page."
+          }
+        },
+        {
+          "title": "Add photos",
+          "text": "Press **Choose photos**, or drop one or more photos on the box. JPG, PNG and WebP work, and you can paste one with `Ctrl+V`. HEIC photos are read only.",
+          "shot": {
+            "name": "privacy-choose",
+            "alt": "The Choose photos button ringed in the Add photos step.",
+            "caption": "**Choose photos**."
+          }
+        },
+        {
+          "title": "See what each photo shows",
+          "text": "Each photo gets a card. It gives a short summary, a warning label such as **Reveals location**, and the kinds of details found: **Location**, **Date and time** and **Phone or camera**, plus an **Also** line for extras like captions, edit history, names, tracking IDs, a hidden preview and extra images. Below are lists under **Where** (with a small map and coordinates) and **When**.",
+          "shot": {
+            "name": "privacy-findings",
+            "alt": "A photo card for full.jpg labelled Reveals location, with Found on Location, Date and time and Phone or camera, the Also line, a world map and times.",
+            "caption": "What the photo reveals."
+          }
+        },
+        {
+          "title": "Choose what to remove",
+          "text": "On the right, **What to remove** has three choices: **Remove everything** (the safest), **Keep the date**, and **Remove location only**. **Keep the colour profile** is on by default. It only describes the colours, so the photo keeps looking right, and it says nothing about you.",
+          "shot": {
+            "name": "privacy-options",
+            "alt": "The What to remove choices and the Keep the colour profile switch, ringed.",
+            "caption": "Choose what to remove."
+          }
+        },
+        {
+          "title": "Clean and download",
+          "text": "Press **Clean and download**. One photo saves as a clean copy. Several photos save as one zip (the button reads **Clean and download all**). The page then says what was removed and the picture is unchanged.",
+          "shot": {
+            "name": "privacy-cleaned",
+            "alt": "A green message: Saved 2 clean photos as one zip, listing what was removed, with Download again and Check more photos buttons.",
+            "caption": "Two photos cleaned into one zip."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "No loss of quality",
+          "text": "For JPG, PNG and WebP the clean copy keeps the picture data exactly as it was. Only the hidden details are left out, and the photo keeps its rotation."
+        },
+        {
+          "title": "Check more photos or start over",
+          "text": "**Check more photos** and **Start over** clear the list. Your choices are remembered on this device."
+        },
+        {
+          "title": "Inside the studio",
+          "text": "In the Design Studio the same information is in **Apps**, **Photo details**. See [See the hidden details in a photo](help:photo-metadata)."
+        }
+      ],
+      "tips": [
+        "Messaging apps sent as files, email and cloud links often keep location. Clean photos before you send an original."
+      ],
+      "faq": [
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. It is read and cleaned inside your browser, and the page keeps working with no connection once it has loaded."
+        },
+        {
+          "q": "Can it clean iPhone HEIC photos?",
+          "a": "It reads HEIC details as far as it can, but it cannot remove them without converting the photo."
+        }
+      ],
+      "related": [
+        "photo-metadata",
+        "redact-a-photo"
+      ]
+    }
+  ]
+}

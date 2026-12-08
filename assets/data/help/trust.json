@@ -1,0 +1,108 @@
+{
+ "start.button": {
+  "title": "Start",
+  "short": "Choose what you are making and the right tool opens",
+  "long": "Eight common jobs, from a GST invoice to wedding invitations. Each opens a short checklist with the tool, maker or templates for that job. Nothing is set up behind your back: it only opens things.",
+  "where": ["When you are not sure where a job lives", "To come back to the first screen you skipped"]
+ },
+ "start.skip": {
+  "title": "Skip",
+  "short": "Hide the job tiles and go straight to the studio",
+  "long": "The tiles stay hidden on this device from now on. The Start button in the header brings them back whenever you want them.",
+  "where": ["You already know where your tools are"]
+ },
+ "start.pdf": {
+  "title": "Edit or sign a PDF",
+  "short": "Open a PDF, change it, save a copy",
+  "long": "Opens the PDF Studio with a checklist: choose your PDF, then edit text, sign, fill a form or merge files. The PDF is opened by your browser and never uploaded.",
+  "where": ["A contract to sign", "A form to fill", "A typo to fix before sending"]
+ },
+ "start.gst": {
+  "title": "GST invoice or quote",
+  "short": "Tax invoice, quotation, proforma or delivery challan for India",
+  "long": "Opens Documents set to India with CGST and SGST or IGST per line, the HSN summary and the amount in words. Your business details and customers are kept on this device for the next one.",
+  "where": ["Billing a customer", "Sending a price before work starts"]
+ },
+ "start.hra": {
+  "title": "Rent receipts for HRA",
+  "short": "Monthly receipts, merged with your proofs, under the portal limit",
+  "long": "Makes one rent receipt a month with the amount in words and your landlord's PAN where needed, then helps you merge your other proofs and compress the file to the size your HR portal accepts.",
+  "where": ["Tax-proof season, January to March", "A landlord asked to sign receipts"]
+ },
+ "start.shop": {
+  "title": "Shop poster, menu or offer",
+  "short": "Menus, price lists, offers and counter signs",
+  "long": "Opens the menu maker (or the menu and price list maker), food and offer templates, and the small things a counter needs: a Wi-Fi sign, loyalty cards and gift vouchers, all print-ready.",
+  "where": ["A new menu or price list", "This week's offer", "Cards for regular customers"]
+ },
+ "start.party": {
+  "title": "Party invitation",
+  "short": "An invitation with a code guests scan to reply",
+  "long": "Opens the invitation maker with a scan-to-reply code, party templates, and the event kit for matching name tags, a story post and a banner.",
+  "where": ["Birthdays and showers", "Housewarmings and office parties"]
+ },
+ "start.wedding": {
+  "title": "Wedding invitations",
+  "short": "A matching card for every function",
+  "long": "Opens the wedding set maker when this copy has it, otherwise the wedding templates: save the dates, invitations, welcome signs and menus in one style. After the day, a collage of the best photos.",
+  "where": ["Function-wise e-invites", "A welcome board", "Same-day photos after the wedding"]
+ },
+ "start.legal": {
+  "title": "Legal PDF jobs",
+  "short": "Redact for good, number pages, compare versions",
+  "long": "Redaction that removes the text underneath and checks the result, Bates numbers with your prefix, and a compare of two versions that lists every changed word, amount and date. All on this computer.",
+  "where": ["A production set", "A filing with personal data", "A counterparty's markup"]
+ },
+ "start.class": {
+  "title": "Certificates for a class",
+  "short": "One certificate for every name on your list",
+  "long": "Opens the certificate maker. Choose Make one for each row and paste names from a spreadsheet to get a certificate per student as one PDF, a zip or print sheets. No student data leaves this device.",
+  "where": ["Sports day", "End of term", "Student of the month"]
+ },
+ "start.pdf.1": { "title": "Choose a PDF", "short": "Open the file you want to change", "long": "Opens the file picker. The PDF is read by your browser on this device; nothing is uploaded.", "where": ["Any PDF you need to change"] },
+ "start.pdf.edittext": { "title": "Edit text", "short": "Change words already in the PDF", "long": "Opens text editing for the PDF you choose. If this copy has no text editor yet, the Edit panel opens instead, where you can add text and cover old text.", "where": ["A typo", "A changed date or amount"] },
+ "start.pdf.sign": { "title": "Sign", "short": "Draw, type or upload a signature", "long": "Opens Sign with your PDF. A signature you save stays on this device for next time.", "where": ["Contracts", "Consent forms"] },
+ "start.pdf.forms": { "title": "Fill a form", "short": "Type into the form's fields", "long": "Opens Forms with your PDF so you can fill its fields, tick boxes and save a filled copy.", "where": ["Applications", "Claim forms"] },
+ "start.pdf.merge": { "title": "Merge files", "short": "Combine several files into one PDF", "long": "Opens the merge flow from the PDF Studio's start screen: pick the files, order them, save one PDF.", "where": ["Scanned pages with a signed contract"] },
+ "start.gst.invoice": { "title": "Tax invoice", "short": "A GST tax invoice with the HSN summary", "long": "Opens a new tax invoice for India with the fields the tax rules expect, amount in words and numbering that restarts each financial year.", "where": ["Billing a GST-registered customer"] },
+ "start.gst.quote": { "title": "Quotation", "short": "A price before the work starts", "long": "Opens a new quotation for India with a validity date and a place to accept.", "where": ["A price for a customer to approve"] },
+ "start.gst.proforma": { "title": "Proforma invoice", "short": "A bill before the sale is final", "long": "Opens a new proforma invoice for India, for an advance payment or customs.", "where": ["Advance payments"] },
+ "start.gst.challan": { "title": "Delivery challan", "short": "Goods sent without a sale invoice", "long": "Opens the delivery document for India, for goods that move before or without a tax invoice.", "where": ["Sending goods for approval or job work"] },
+ "start.hra.1": { "title": "Make rent receipts", "short": "One page a month for an HRA claim", "long": "Opens a rent receipt for India: the months, rent, landlord and PAN once, then one page per month in one PDF, with a ruled box for a real revenue stamp.", "where": ["HRA proof submission"] },
+ "start.hra.2": { "title": "Build the proof pack", "short": "Receipts and other proofs in one file", "long": "Opens the saved HRA proof pack workflow when this copy has it; otherwise the merge job, where you add your receipts and other proofs and save one PDF.", "where": ["An HR portal that takes one file"] },
+ "start.hra.3": { "title": "Compress to a size", "short": "Fit the portal's upload limit", "long": "Opens Compress to a size: set the limit your portal accepts and it finds the best quality under it.", "where": ["Portals with a 1 MB or 2 MB limit"] },
+ "start.shop.1": { "title": "Menu maker", "short": "Items and prices laid out for you", "long": "Opens the menu maker, or the menu and price list maker on copies without it. Type your items once; the layout keeps prices lined up and prints with bleed.", "where": ["A café menu", "A salon price list"] },
+ "start.shop.2": { "title": "Food and offer templates", "short": "Posters and posts ready to change", "long": "Opens the template gallery filtered to food (or sale) designs.", "where": ["This week's special", "A festive offer"] },
+ "start.shop.wifi": { "title": "Wi-Fi sign", "short": "A sign with a code that joins your Wi-Fi", "long": "Opens the Wi-Fi sign maker: network name, password and a code guests scan to join.", "where": ["The counter", "Tables"] },
+ "start.shop.loyalty": { "title": "Loyalty card", "short": "Stamp cards for regular customers", "long": "Opens the loyalty card maker with 5, 8 or 10 stamps, ready to print on card.", "where": ["Cafés", "Salons"] },
+ "start.shop.voucher": { "title": "Gift voucher", "short": "Numbered vouchers to print", "long": "Opens the gift voucher maker with numbered runs for printing.", "where": ["Festive gifts", "Promotions"] },
+ "start.party.1": { "title": "Invitation maker", "short": "Date, place and a scan-to-reply code", "long": "Opens the invitation maker, which puts an RSVP link or address in a code guests scan.", "where": ["A group-chat invite", "Printed invites"] },
+ "start.party.2": { "title": "Party templates", "short": "Birthdays, showers and more", "long": "Opens the template gallery filtered to party designs.", "where": ["When you want to start from a design"] },
+ "start.party.3": { "title": "Event kit", "short": "Matching extras in the same style", "long": "Opens the event kit: invitation, story post, banner and name tags that match.", "where": ["A themed party"] },
+ "start.wedding.1": { "title": "Wedding set", "short": "One form, a card per function", "long": "Opens the wedding set maker when this copy has it. Otherwise the wedding templates open, with save the dates, invitations, welcome signs and menus.", "where": ["Haldi, mehndi, sangeet, wedding, reception"] },
+ "start.wedding.2": { "title": "Wedding templates", "short": "Invitations, signs and menus", "long": "Opens the template gallery filtered to wedding designs.", "where": ["Picking a style for the set"] },
+ "start.wedding.3": { "title": "After the day", "short": "Sneak peeks and a collage", "long": "Opens the sneak-peek kit when this copy has it, otherwise the collage maker for the best photos of the day.", "where": ["Same-day posts", "A thank-you collage"] },
+ "start.legal.1": { "title": "Redact a PDF", "short": "Remove text for good, then check", "long": "Opens Hide information for good: the text under each box is removed, and a check pass confirms nothing can be copied or searched.", "where": ["Personal data in a filing"] },
+ "start.legal.2": { "title": "Bates numbers", "short": "Your prefix on every page", "long": "Opens Bates numbering when this copy has it as a job of its own; otherwise the bundle builder, which adds Bates numbers with a cover and contents.", "where": ["A production set"] },
+ "start.legal.3": { "title": "Compare two PDFs", "short": "Every changed word, amount and date", "long": "Opens Compare in the Office kit: choose two versions and see what changed.", "where": ["A counterparty's markup"] },
+ "start.class.1": { "title": "Certificate maker", "short": "A style, the event, then the names", "long": "Opens the certificate maker. Make one for each row turns a pasted class list into a certificate per student.", "where": ["Sports day", "Awards"] },
+ "trust.badge": {
+  "title": "Private by design",
+  "short": "See every request this page has made",
+  "long": "Opens a live count of the requests this page has made since it opened: the app's own files from this site, and requests to other sites, which only a stock photo search or a first model download can start. It counts and never blocks.",
+  "where": ["Before you open a confidential file", "To show someone what the app sends"]
+ },
+ "trust.when": { "title": "When can it contact another site?", "short": "Only stock search and model downloads you start", "long": "A stock photo search in a library you connected sends your search words to that library. The first use of some AI tools downloads a model, checked by its hash, then kept on the device. Neither sends your files.", "where": ["When IT asks which domains to allow"] },
+ "trust.airplane": { "title": "Try airplane mode", "short": "Turn the connection off and keep working", "long": "Once the page is open (or the app is installed), editing, saving and downloading work without a connection. Only stock search and first-time model downloads need one.", "where": ["To check for yourself that nothing needs a server"] },
+ "trust.log": { "title": "Every request", "short": "The list behind the count", "long": "Each request since the page opened: the address, whether it came from this site, this device's offline copy or another site, and when.", "where": ["Checking a specific file or host"] },
+ "trust.brief": { "title": "Brief for IT (PDF)", "short": "One page for whoever approves software", "long": "Made in your browser: what the app is, where it runs, which domains it contacts and when, its headers and Content Security Policy, what it stores, and how to self-host or block features. It is not a certification.", "where": ["Asking IT to allow the app at work"] },
+ "trust.proof": { "title": "See the live proof", "short": "Edit a sample while the counter runs", "long": "Opens a page that edits a sample photo in your browser while it counts every request, so you can watch the count of other sites stay at zero.", "where": ["Showing a colleague"] },
+ "trust.kit": { "title": "Kit for IT teams", "short": "Domains, headers, policies, self-hosting", "long": "A page and a zip with the domain allow and deny list, the security headers, a Chrome and Edge force-install guide and an intranet self-host guide.", "where": ["Approving the app for a whole organisation"] },
+ "trust.proof.bright": { "title": "Brightness", "short": "Lighter or darker", "long": "Changes the sample photo in your browser. The counter shows that moving it makes no request.", "where": ["Trying the counter"] },
+ "trust.proof.warm": { "title": "Warmth", "short": "Warmer or cooler tones", "long": "A quick warm or cool tint, drawn on this device.", "where": ["Trying the counter"] },
+ "trust.proof.contrast": { "title": "Contrast", "short": "More or less punch", "long": "Changes contrast on this device.", "where": ["Trying the counter"] },
+ "trust.proof.caption": { "title": "Caption", "short": "Text drawn on the photo", "long": "Type a caption; it is drawn onto the photo in your browser and goes nowhere.", "where": ["Trying the counter"] },
+ "trust.proof.save": { "title": "Download the edited copy", "short": "Saves a JPEG to this device", "long": "The edited photo is made in your browser and saved straight to your downloads. Nothing is sent to make it.", "where": ["Checking that saving needs no server"] },
+ "trust.proof.own": { "title": "Use my own photo", "short": "Try it with a photo of yours", "long": "Opens the photo from your device in this page only. It is never uploaded; close the page and it is gone.", "where": ["When you want to see it with your own file"] },
+ "trust.proof.test": { "title": "Check the counter", "short": "Fetch one file from this site on purpose", "long": "Requests a small file from this site so you can see the count of app files rise by one, proof that the counter is live.", "where": ["Making sure the counter really counts"] }
+}

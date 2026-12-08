@@ -1,0 +1,93 @@
+{
+ "family": "Kerfline",
+ "slug": "kerfline",
+ "source": "justedit",
+ "version": "1.000",
+ "set": "display-2",
+ "intent": "poster",
+ "collection": "JustEdit originals",
+ "genre": "Retro wide display with notched joins",
+ "ref": [
+  9
+ ],
+ "feel": [
+  "nostalgic",
+  "bold",
+  "urgent"
+ ],
+ "tags": [
+  "retro",
+  "ink traps",
+  "notched",
+  "wide",
+  "heavy",
+  "70s",
+  "poster"
+ ],
+ "categories": [
+  "display",
+  "sans",
+  "retro"
+ ],
+ "description": "Heavy, squarish and wide, with narrow notches cut into its joins.",
+ "sample": "SUPER RETRO",
+ "uses": [
+  "Retro posters",
+  "Merch and apparel",
+  "Event titles"
+ ],
+ "concept": "A heavy squared grotesk with deep, narrow V-notches cut into every inside corner (the crotch of A, V, N, M, K and the joins of bowls), the way retro display type keeps its joins open at big sizes.",
+ "category": "display",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": [
+  {
+   "key": "400",
+   "style": "Regular",
+   "weight": 400,
+   "italic": false
+  },
+  {
+   "key": "700",
+   "style": "Bold",
+   "weight": 700,
+   "italic": false
+  }
+ ],
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/kerfline/kerfline-400.woff2",
+   "woff": "assets/fonts/originals/kerfline/kerfline-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/kerfline/kerfline-700.woff2",
+   "woff": "assets/fonts/originals/kerfline/kerfline-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 15460,
+   "woff": 20156
+  },
+  "700": {
+   "woff2": 15620,
+   "woff": 20408
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 560
+ },
+ "build": {
+  "engine": "geo",
+  "tool": "tools/typefoundry/build_set2.py"
+ }
+}

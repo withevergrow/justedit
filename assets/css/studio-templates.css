@@ -1,0 +1,160 @@
+/* JustEdit studio: the template gallery (Design → Templates). Built on the panel kit (le-panelkit.css): sticky region, search,
+   chips, sections. Only the template cards and the choice dialog are drawn here. Tokens only (docs/DESIGN.md). Phone first. */
+.tpg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0; min-width: 0; max-width: 100%; }
+.tpg-out { display: grid; grid-template-columns: minmax(0, 1fr); min-width: 0; }
+.tpg-top { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; min-width: 0; }
+/* the chip row: the size chip stays put, the categories scroll beside it */
+.tpg-chiprow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+#sx-panel-body .tpg-chiprow > .pk-chips { flex: 1 1 auto; min-width: 0; margin: 0; padding-left: 0; padding-right: 0; scroll-padding-inline: 0; }
+.tpg-chiprow > .pk-chips { flex: 1 1 auto; min-width: 0; }
+.tpg-size { flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.tpg-size-x { font-size: 13px; line-height: 1; opacity: 0.75; }
+.tpg-size-x::before { content: attr(data-x); }
+.tpg-size[aria-pressed="true"] .tpg-size-x { opacity: 1; font-size: 15px; }
+/* A catalog publish that arrived while the gallery is open (le-template-catalog.js): one pill, opens the New chip. */
+.tpg-top { position: relative; }
+.tpg-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.tpg-new {
+  justify-self: start; display: inline-flex; align-items: center; gap: 8px; min-height: 32px; padding: 0 14px; border-radius: 999px;
+  border: 1px solid var(--line, var(--border)); background: var(--surface-2); color: var(--ink); font: inherit; font-size: 13px; font-weight: 650; cursor: pointer;
+}
+.tpg-new::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+.tpg-new:hover { background: var(--surface-3, var(--surface-2)); }
+.tpg-new:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+.tpg-count { margin: 6px 0 2px; font-size: 12.5px; font-weight: 650; color: var(--muted); }
+.tpg-sec .pk-sec-h h3 small { margin-left: 8px; font-size: 11.5px; font-weight: 500; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+.tpg-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px 10px; align-items: start; }
+.tpg-card {
+  display: grid; gap: 6px; min-width: 0; padding: 0; border: 0; background: none; color: var(--ink); cursor: pointer; text-align: left;
+  border-radius: var(--pk-tile-r, 12px);
+}
+.tpg-card.is-wide { grid-column: 1 / -1; }
+/* Low-memory devices only (le-studio-templates.js sets html.le-lowmem): skip drawing cards far out of view. */
+.le-lowmem .tpg-card { content-visibility: auto; contain-intrinsic-size: auto 240px; }
+.tpg-grid.is-mixed { display: block; column-count: 2; column-gap: 10px; }
+.tpg-grid.is-mixed > .tpg-card { break-inside: avoid; margin: 0 0 12px; width: 100%; }
+.tpg-grid.is-mixed > .tpg-card.is-wide { column-span: all; }
+.tpg-art {
+  position: relative; display: block; overflow: hidden; border-radius: var(--pk-tile-r, 10px); aspect-ratio: var(--ar, 1);
+  background: var(--surface-2); box-shadow: 0 0 0 1px var(--line, var(--border));
+  transition: transform var(--pk-dur, 0.22s) var(--ease-out, ease), box-shadow var(--pk-dur, 0.22s) var(--ease-out, ease);
+}
+.tpg-art > .skel { position: absolute; inset: 0; border-radius: inherit; }
+.tpg-art img { display: block; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity var(--pk-dur, 0.22s) var(--ease-out, ease); }
+.tpg-art img[src] { opacity: 1; }
+.tpg-art::after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; }
+.tpg-art.is-broken::before { content: "Preview unavailable"; position: absolute; inset: 0; display: grid; place-items: center; font-size: 11px; color: var(--muted); }
+.tpg-card:hover .tpg-art { transform: translateY(-2px); box-shadow: 0 0 0 1px var(--border-hover, var(--border)), var(--shadow-sm, none); }
+.tpg-card:focus-visible { outline: none; }
+.tpg-card:focus-visible .tpg-art { box-shadow: 0 0 0 2px var(--focus-ring, var(--primary)); }
+.tpg-card:active .tpg-art { transform: scale(0.98); transition-duration: var(--pk-dur-fast, 0.12s); }
+.tpg-card.is-busy { cursor: progress; }
+.tpg-card.is-busy .tpg-art { opacity: 0.6; }
+.tpg-name { font-size: 12px; font-weight: 560; line-height: 1.25; color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding: 0 2px; }
+.tpg-badge {
+  position: absolute; left: 6px; bottom: 6px; padding: 2px 7px; border-radius: var(--r-pill, 99px); font: 700 9px/1.2 var(--font); font-style: normal;
+  letter-spacing: 0.08em; text-transform: uppercase; background: var(--inverse-bg); color: var(--inverse-strong, var(--inverse-text));
+}
+.tpg-shelf .tpg-badge { display: none; }
+/* the season's shelf: a soft tint behind it so it reads as a highlight, the one decoration the gallery allows */
+.tpg-sec.tpg-season { background: var(--accent-softer, var(--surface-2)); border-radius: var(--r-lg, 16px); padding: 12px 12px 14px; margin-top: 4px; }
+.tpg-season .pk-sec-h { margin-bottom: 10px; }
+
+/* the "choose a size" page: a 28 px picture of the shape beside each name */
+.tpg-size-art { display: grid; place-items: center; width: 28px; height: 28px; }
+.tpg-size-art .sx-size-art { display: grid; place-items: center; width: 28px; height: 28px; }
+.tpg-size-art i { display: block; border: 1.5px solid currentColor; border-radius: 3px; opacity: 0.6; }
+
+.tpg-blank {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 12px; border-radius: var(--pk-tile-r, 12px); cursor: pointer;
+  border: 1px dashed var(--border-strong, var(--border)); background: transparent; color: var(--ink); text-align: left; margin: 0 0 var(--pk-section-gap, 20px);
+}
+.tpg-blank i { flex: none; display: block; border: 1.5px solid currentColor; border-radius: 3px; opacity: 0.55; margin: 0 4px; }
+.tpg-blank span { display: grid; gap: 2px; min-width: 0; }
+.tpg-blank b { font-size: 13px; font-weight: 650; }
+.tpg-blank small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+.tpg-blank:hover { background: var(--fill); }
+.tpg-blank:active { transform: scale(0.98); }
+.tpg-blank:focus-visible { outline: 2px solid var(--focus-ring, var(--primary)); outline-offset: 2px; }
+
+.tpg-empty .tpg-clear { margin-top: 4px; }
+.sx-earlier { display: block; margin: var(--pk-section-gap, 20px) 0 0; min-height: 36px; }
+
+/* The "Use this template" choice */
+.tpg-ask { display: grid; gap: 14px; }
+.tpg-ask-art { justify-self: center; width: min(100%, 300px); max-height: 300px; aspect-ratio: var(--ar, 1); border-radius: 10px; overflow: hidden; background: var(--surface-2); box-shadow: 0 0 0 1px var(--line, var(--border)), var(--shadow-sm, none); }
+.tpg-ask-art img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.tpg-ask-lead { margin: 0; font-size: 14px; line-height: 1.45; color: var(--text, var(--ink)); }
+.tpg-ask-acts { display: grid; gap: 8px; }
+.tpg-ask-acts .btn { justify-content: center; width: 100%; }
+
+/* The search and the button that opens the full-screen gallery */
+.tpg-searchrow { display: flex; align-items: center; gap: 6px; min-width: 0; }
+.tpg-searchrow > .tpg-search { flex: 1 1 auto; min-width: 0; }
+.tpg-full { flex: none; width: auto; height: 38px; grid-auto-flow: column; align-items: center; gap: 6px; padding: 0 10px; border-radius: var(--field-radius, 11px); color: var(--muted); font: 600 12.5px var(--font); white-space: nowrap; -webkit-user-select: none; user-select: none; }
+@media (hover: hover) { .tpg-full:hover { color: var(--ink); background: var(--fill, var(--surface-2)); } }
+.tpg-full:focus-visible { outline: 2px solid var(--focus-ring, var(--primary)); outline-offset: 2px; }
+.tpg-full .sx-ic { width: 18px; height: 18px; }
+
+/* The next batch: a row of placeholders after the list (le-studio-templates.js pager) */
+.tpg-more { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin: 4px 0 12px; }
+.tpg-more > .skel { aspect-ratio: 1; border-radius: var(--pk-tile-r, 10px); }
+.tpg-empty-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 14px; margin-top: 4px; }
+
+/* ---------- The full-screen gallery (.tpgx) ---------- */
+html.tpgx-locked, html.tpgx-locked body { overflow: hidden; }
+.tpgx { z-index: 90; }
+.tpgx-sheet {
+  position: relative; display: flex; flex-direction: column; width: min(1400px, 100%); height: min(940px, calc(100dvh - 40px)); min-height: 0;
+  background: var(--surface); color: var(--ink); border: 1px solid var(--border); border-radius: var(--sheet-radius, 24px); box-shadow: var(--shadow-lg);
+  overflow: hidden; transform: translateY(14px) scale(0.985); transition: transform var(--dur-3, 0.3s) var(--ease-out, ease);
+}
+.tpgx.is-on .tpgx-sheet { transform: none; }
+.tpgx-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 10px 24px; flex: none; }
+.tpgx-title { display: grid; flex: none; min-width: 130px; }
+.tpgx-title h2 { margin: 0; font-size: 22px; font-weight: var(--h2-weight, 720); letter-spacing: -0.02em; }
+.tpgx-count { font-size: 12px; color: var(--muted); font-weight: 600; min-height: 15px; font-variant-numeric: tabular-nums; }
+.tpgx-search-slot { flex: 1 1 auto; max-width: 640px; margin: 0 auto; min-width: 0; }
+.tpgx-search input { height: 44px; border-radius: var(--field-radius, 12px); font-size: 15px; }
+.tpgx-filters { display: grid; gap: 8px; padding: 0 24px 12px; border-bottom: 1px solid var(--line, var(--border)); flex: none; min-width: 0; }
+.tpgx-chiprow > .pk-chips { flex: 1 1 auto; min-width: 0; margin: 0; }
+.tpgx-size { flex: none; display: inline-flex; align-items: center; gap: 6px; font-size: 12.5px; font-weight: 650; color: var(--muted); }
+.tpgx-size select {
+  height: 32px; max-width: 220px; padding: 0 28px 0 10px; border-radius: 999px; border: 1px solid var(--border); background-color: var(--surface-2);
+  color: var(--ink); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer;
+}
+.tpgx-size select:focus-visible { outline: 2px solid var(--focus-ring, var(--primary)); outline-offset: 2px; }
+.tpgx-body { flex: 1 1 auto; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px 24px 28px; }
+/* One grid of even cells: a template sits whole inside its square, so batches append without reflowing columns. */
+.tpgx-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 18px 14px; align-items: start; }
+.tpgx-grid.is-empty { display: block; padding-top: 24px; }
+.tpgx-grid .tpg-art { aspect-ratio: 1; background: var(--surface-2); }
+.tpgx-grid .tpg-art img { object-fit: contain; }
+.tpgx-grid .tpg-card.is-wide { grid-column: span 2; }
+.tpgx-grid .tpg-card.is-wide .tpg-art { aspect-ratio: 2 / 1; }
+.tpgx-grid .tpg-name { font-size: 12.5px; }
+.tpgx-ph { display: block; }
+.tpgx-ph > .skel { aspect-ratio: 1; border-radius: var(--pk-tile-r, 10px); }
+.tpgx-body .tpg-more { grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 14px; margin-top: 18px; }
+.tpgx-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 760px) {
+  .tpgx { padding: 0; align-items: end; }
+  .tpgx-sheet { width: 100%; height: calc(100dvh - 8px); border-radius: var(--sheet-radius, 24px) var(--sheet-radius, 24px) 0 0; border-bottom: 0; transform: translateY(24px); }
+  .tpgx-head { flex-wrap: wrap; gap: 8px 10px; padding: 12px 12px 8px 16px; }
+  .tpgx-title { min-width: 0; flex: 1 1 auto; }
+  .tpgx-title h2 { font-size: 20px; }
+  .tpgx-search-slot { order: 3; flex: 1 1 100%; max-width: none; }
+  .tpgx-filters { padding: 0 16px 10px; }
+  .tpgx-body { padding: 12px 16px 24px; }
+  .tpgx-grid, .tpgx-body .tpg-more { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 10px; }
+  .tpgx-size-l { display: none; }
+  .tpgx-size select { max-width: 132px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tpg-art, .tpg-art img, .tpgx-sheet { transition: none; }
+  .tpg-card:hover .tpg-art, .tpg-card:active .tpg-art, .tpg-blank:active { transform: none; }
+  .tpgx-sheet { transform: none; }
+  .tpg-art > .skel, .tpg-more > .skel, .tpgx-ph > .skel { animation: none; }
+}

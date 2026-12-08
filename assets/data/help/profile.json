@@ -1,0 +1,732 @@
+{
+  "profile-open": {
+    "title": "Business profile",
+    "short": "One set of business details for every maker and document.",
+    "long": "Your business name, logo, colours, address, tax numbers and bank details, saved once on this device. Business cards, letterheads, vouchers, loyalty cards, payment displays, certificates, badges, and invoices and quotes in the PDF Studio fill themselves from it. Nothing is uploaded; you can export it as a small .json file to use on another device.",
+    "where": [
+      "Before your first business card or invoice",
+      "When your address, logo or tax number changes",
+      "To carry your details to another device"
+    ]
+  },
+  "profile-first-run": {
+    "title": "Save your details once",
+    "short": "Set up the business profile so you never type your details twice.",
+    "long": "This card appears once, the first time you open a business maker or Documents while the profile is empty. Set it up now, or later from Settings or the makers gallery.",
+    "where": [
+      "The first business card, letterhead or invoice you make"
+    ]
+  },
+  "profile-name": {
+    "title": "Business name",
+    "short": "The name customers know you by.",
+    "long": "Printed as the company or shop name on business cards, letterheads, vouchers, loyalty cards, payment displays and certificates, and as your trading name on documents.",
+    "where": [
+      "Your shop, studio or company name"
+    ]
+  },
+  "profile-legal": {
+    "title": "Legal name",
+    "short": "The registered name, if it differs from the trading name.",
+    "long": "Tax invoices and payment displays use the registered (legal) name where the law or the bank expects it; everything else uses the business name. Leave it empty when they are the same.",
+    "where": [
+      "A private limited company trading under another name",
+      "Sole traders registered under their own name"
+    ]
+  },
+  "profile-tagline": {
+    "title": "Tagline",
+    "short": "A short line under your name.",
+    "long": "Shown on business cards, letterheads and loyalty cards that have room for it. Keep it under about 40 characters so it fits small cards.",
+    "where": [
+      "“Fresh bread since 1998”",
+      "“Interior design, Mumbai”"
+    ]
+  },
+  "profile-logo": {
+    "title": "Logo",
+    "short": "Your logo, kept small on this device.",
+    "long": "Any PNG, JPEG, WebP or SVG picture is redrawn as a small PNG (or JPEG) under about 290 KB. A PNG with a clear background sits best on coloured cards. Makers place it in their logo slot; documents print it in the header.",
+    "where": [
+      "A wide logo for letterheads and invoices",
+      "A square mark for cards and stickers"
+    ]
+  },
+  "profile-colors": {
+    "title": "Brand colours",
+    "short": "Your main colour and an accent.",
+    "long": "The makers’ “Your brand” style uses these when you have no Brand kit, and Documents can use the main colour as the accent. The preview shows whether text on the main colour passes WCAG AA; makers always pick a readable shade for text.",
+    "where": [
+      "Your logo’s main colour",
+      "A second colour for rules and marks"
+    ]
+  },
+  "profile-use-kit": {
+    "title": "Use my Brand kit colours",
+    "short": "Copies the Brand kit’s first two strong colours here.",
+    "long": "The studio’s Brand kit holds colours and fonts. This takes its two most colourful swatches as the profile’s main and accent colours, so Documents use them too.",
+    "where": [
+      "After setting up the Brand kit"
+    ]
+  },
+  "profile-open-kit": {
+    "title": "Open Brand kit",
+    "short": "Edit colours, fonts and logos for designs.",
+    "long": "The Brand kit is the studio’s palette and type. Makers use it for the “Your brand” style; the profile keeps the business details.",
+    "where": [
+      "To add brand fonts for the makers"
+    ]
+  },
+  "profile-person": {
+    "title": "Your name",
+    "short": "The person on business cards.",
+    "long": "Fills the name on business cards. Certificates, badges and tickets ask for names per person, so they do not use it.",
+    "where": [
+      "Your own business card"
+    ]
+  },
+  "profile-role": {
+    "title": "Your role",
+    "short": "Your title on business cards.",
+    "long": "Fills the role line under your name on business cards.",
+    "where": [
+      "Owner",
+      "Head baker",
+      "Director"
+    ]
+  },
+  "profile-email": {
+    "title": "Email",
+    "short": "Where customers reach you.",
+    "long": "Printed on business cards, letterheads and documents. Checked only for a plausible shape.",
+    "where": [
+      "hello@yourshop.com"
+    ]
+  },
+  "profile-phone": {
+    "title": "Phone",
+    "short": "Your business phone number.",
+    "long": "Printed on cards, letterheads, loyalty cards, catalogues and documents. Write it the way you want it printed, with the country code if customers call from abroad.",
+    "where": [
+      "+91 98765 43210",
+      "020 7946 0000"
+    ]
+  },
+  "profile-website": {
+    "title": "Website",
+    "short": "Your site or booking page.",
+    "long": "Shown without “https://” on cards and letterheads; links in makers keep the full address.",
+    "where": [
+      "yourshop.com",
+      "A booking or menu page"
+    ]
+  },
+  "profile-address": {
+    "title": "Address",
+    "short": "Where your business is.",
+    "long": "Lines, city, region and postcode are kept separately and joined as one line on cards and as several lines on letterheads and documents.",
+    "where": [
+      "Your shop or registered office"
+    ]
+  },
+  "profile-country": {
+    "title": "Country",
+    "short": "Sets which tax numbers and bank fields are asked for.",
+    "long": "India asks for GSTIN, PAN and CIN; the UK for VAT and company number; the US for EIN; Australia for ABN, and so on. It also labels the postcode and bank code fields the local way.",
+    "where": [
+      "Choose it before the tax numbers"
+    ]
+  },
+  "profile-id-gstin": {
+    "title": "GSTIN",
+    "short": "India’s 15-character GST number.",
+    "long": "Checked with its check digit (the same check Documents uses). Printed on tax invoices and, where a maker has a registration line, on letterheads. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-pan": {
+    "title": "PAN",
+    "short": "India’s permanent account number.",
+    "long": "10 characters, like ABCDE1234F. Needed on some invoices and on rent receipts above the limit. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-cin": {
+    "title": "CIN",
+    "short": "India’s company identification number.",
+    "long": "For companies registered under the Companies Act; printed on letterheads and invoices of companies. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-vat": {
+    "title": "VAT number",
+    "short": "Your VAT registration number.",
+    "long": "Checked for the country’s format where one is known (UK, Germany, France, Netherlands, Ireland, South Africa). Printed on VAT invoices and letterheads. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-company": {
+    "title": "Company number",
+    "short": "Your company registration number.",
+    "long": "UK and Irish companies print it on letterheads and invoices. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-abn": {
+    "title": "ABN",
+    "short": "Australia’s 11-digit business number.",
+    "long": "Checked with its check digits. Needed on tax invoices in Australia. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-acn": {
+    "title": "ACN",
+    "short": "Australia’s company number.",
+    "long": "For companies; 9 digits. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-trn": {
+    "title": "TRN",
+    "short": "The UAE’s 15-digit tax registration number.",
+    "long": "Needed on UAE tax invoices. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-license": {
+    "title": "Trade licence",
+    "short": "Your UAE trade licence number.",
+    "long": "Printed on UAE invoices when you choose. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-ein": {
+    "title": "EIN",
+    "short": "The US employer identification number.",
+    "long": "9 digits, like 12-3456789. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-salesTaxId": {
+    "title": "Sales tax permit",
+    "short": "Your US state sales tax permit number.",
+    "long": "Printed on US invoices when you charge sales tax. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-taxNo": {
+    "title": "Tax number",
+    "short": "Germany’s Steuernummer.",
+    "long": "Used when you have no VAT ID. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-register": {
+    "title": "Commercial register",
+    "short": "Germany’s HRB entry.",
+    "long": "For registered companies. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-siret": {
+    "title": "SIRET",
+    "short": "France’s 14-digit establishment number.",
+    "long": "Printed on French invoices. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-rcs": {
+    "title": "RCS",
+    "short": "France’s trade register entry.",
+    "long": "For registered companies. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-kvk": {
+    "title": "KvK number",
+    "short": "The Netherlands’ chamber of commerce number.",
+    "long": "Printed on Dutch invoices. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-bn": {
+    "title": "BN",
+    "short": "Canada’s GST/HST number.",
+    "long": "9 digits, RT and 4 digits. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-qst": {
+    "title": "QST number",
+    "short": "Québec sales tax number.",
+    "long": "10 digits, TQ and 4 digits. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-jpReg": {
+    "title": "Registration number",
+    "short": "Japan’s qualified invoice number.",
+    "long": "T followed by 13 digits. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-cnpj": {
+    "title": "CNPJ",
+    "short": "Brazil’s company number.",
+    "long": "14 digits with check digits. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-uscc": {
+    "title": "USCC",
+    "short": "China’s unified social credit code.",
+    "long": "18 characters. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-reg": {
+    "title": "Company registration",
+    "short": "Your company registration number.",
+    "long": "Printed on letterheads and invoices where it is expected. A format check only: a number that passes is well formed, not necessarily registered.",
+    "where": [
+      "Tax invoices",
+      "Letterheads"
+    ]
+  },
+  "profile-id-more": {
+    "title": "Add another number",
+    "short": "Numbers from another country or less common ones.",
+    "long": "Adds a field for any number Documents knows. Numbers you fill stay visible even if you change the country.",
+    "where": [
+      "A business registered in two countries"
+    ]
+  },
+  "profile-upi": {
+    "title": "UPI ID",
+    "short": "Your UPI address for payments in India.",
+    "long": "Fills the shop payment display and payment posters, and lets invoices carry a UPI payment code. It looks like name@bank; use the ID from your own bank or payment app.",
+    "where": [
+      "Counter displays",
+      "A pay-by-UPI code on invoices"
+    ]
+  },
+  "profile-iban": {
+    "title": "IBAN",
+    "short": "Your international bank account number.",
+    "long": "Checked with its two check digits (mod 97), so a typo is caught before it is printed on an invoice.",
+    "where": [
+      "Invoices to customers in Europe, the UK and the Gulf"
+    ]
+  },
+  "profile-bic": {
+    "title": "BIC / SWIFT",
+    "short": "Your bank’s identifier.",
+    "long": "8 or 11 letters and digits. Printed with the IBAN for international transfers.",
+    "where": [
+      "International invoices"
+    ]
+  },
+  "profile-bank": {
+    "title": "Bank details",
+    "short": "Bank, account name, number and code.",
+    "long": "Printed in the payment box of invoices and quotes. The code field is labelled for your country (IFSC, sort code, routing number, BSB).",
+    "where": [
+      "Customers who pay by bank transfer"
+    ]
+  },
+  "profile-social": {
+    "title": "Social handles",
+    "short": "Where customers follow you.",
+    "long": "Kept for flyers, menus and cards that show social handles. Write them as you want them printed.",
+    "where": [
+      "@yourshop"
+    ]
+  },
+  "profile-signature": {
+    "title": "Signature or stamp",
+    "short": "Your own signature or company stamp.",
+    "long": "A picture of your real signature on white or clear, used on documents that ask for one. It is never generated or copied from anyone else.",
+    "where": [
+      "Tax invoices",
+      "Rent receipts",
+      "Certificates"
+    ]
+  },
+  "profile-export": {
+    "title": "Export .json",
+    "short": "Saves the profile as a small file.",
+    "long": "The file holds only these details and the two pictures. Keep it as a backup or import it on another device.",
+    "where": [
+      "Moving to a new phone or browser"
+    ]
+  },
+  "profile-import": {
+    "title": "Import .json",
+    "short": "Loads a profile file.",
+    "long": "Replaces this device’s profile with the file’s. Files with unexpected keys (such as __proto__) are refused, and every field is checked and trimmed.",
+    "where": [
+      "A profile exported on another device"
+    ]
+  },
+  "profile-from-docs": {
+    "title": "Bring in from Documents",
+    "short": "Copies your saved seller details from Documents.",
+    "long": "Fills only the empty fields here from the details Documents remembered for you. Nothing you typed in the profile is replaced.",
+    "where": [
+      "You already saved your details in Documents"
+    ]
+  },
+  "profile-clear": {
+    "title": "Clear profile",
+    "short": "Removes every detail from this device.",
+    "long": "Tap twice to confirm. Designs and documents you already made keep their details.",
+    "where": [
+      "Handing a device to someone else"
+    ]
+  },
+  "profile-done": {
+    "title": "Done",
+    "short": "Closes the profile; it saves as you type.",
+    "long": "Every change is saved on this device a moment after you type it.",
+    "where": []
+  },
+  "profile-from": {
+    "title": "From your business profile",
+    "short": "This field was filled from your profile.",
+    "long": "Type over it to use different words for this design; the profile will not fill this field again in this form.",
+    "where": []
+  },
+  "profile-maker-bar": {
+    "title": "Business details in this maker",
+    "short": "What the profile filled in, and how to refill.",
+    "long": "Empty fields, and fields still showing the example, are filled from your profile. Fields you typed are never replaced.",
+    "where": []
+  },
+  "profile-use": {
+    "title": "Use profile",
+    "short": "Fill again from your business profile.",
+    "long": "Refills every field the profile knows, except the ones you typed yourself in this form.",
+    "where": [
+      "After editing the profile",
+      "After trying other words"
+    ]
+  },
+  "maker-style-brand": {
+    "title": "Your brand",
+    "short": "This design in your brand kit’s colours and fonts.",
+    "long": "The maker’s own first style with your brand: your colours take the style’s colour roles (background, text, main and accent) and your heading and body fonts take its type roles. Text is kept at WCAG AA contrast. Uses the studio’s Brand kit, or your business profile’s two colours.",
+    "where": [
+      "Everything for your business",
+      "Matching a set of cards, vouchers and signs"
+    ]
+  },
+  "maker-looks-brand": {
+    "title": "Your brand",
+    "short": "Your brand kit on this maker’s styles.",
+    "long": "Shows the colours the makers will use. Set them in the Brand kit (Design → Brand kit) or in your business profile.",
+    "where": []
+  },
+  "maker-brand-all": {
+    "title": "Apply my brand to every style",
+    "short": "Recolours every style thumbnail in your brand.",
+    "long": "Each look keeps its layout, ornaments and type scale and takes your colours and fonts, so you can choose a layout knowing it will be in your brand. Remembered on this device.",
+    "where": [
+      "Choosing between layouts for a branded set"
+    ]
+  },
+  "profile-switcher": {
+    "title": "Business profile switcher",
+    "short": "Which business you are working for right now.",
+    "long": "Shows the active business profile with its logo or initials. Tap it to switch to another profile, start a new one or edit this one. Documents and makers that are open fill themselves again from the profile you choose.",
+    "where": [
+      "You run more than one business",
+      "You make documents for clients or family businesses",
+      "Checking which details an invoice will use"
+    ]
+  },
+  "profile-switch-to": {
+    "title": "Switch profile",
+    "short": "Make this business the one everything fills from.",
+    "long": "Every business maker and new document now uses this profile: name, logo, colours, address, tax numbers and bank details. Fields you typed yourself are kept.",
+    "where": [
+      "Moving between your shop and your consultancy",
+      "An accountant preparing invoices for several clients"
+    ]
+  },
+  "profile-new": {
+    "title": "New business profile",
+    "short": "Add another business, starting with six quick questions.",
+    "long": "Creates a separate profile on this device and asks what kind of business it is, where it is based, whether it is registered for tax, its currency and what it makes most. Every question can be skipped.",
+    "where": [
+      "A second business or side project",
+      "Keeping a client’s details apart from yours"
+    ]
+  },
+  "profile-edit": {
+    "title": "Edit this profile",
+    "short": "Open the full profile: address, tax numbers, bank details and more.",
+    "long": "The full editor shows the fields that matter for this business first and folds the rest away. Everything saves as you type, on this device only.",
+    "where": [
+      "Adding your address or bank details",
+      "Changing your logo"
+    ]
+  },
+  "profile-duplicate": {
+    "title": "Duplicate profile",
+    "short": "A copy of this profile to edit into a related business.",
+    "long": "Copies every detail, including the logo and colours, into a new profile named “… copy”, then opens it. Useful for a second branch or a sister company that shares most details.",
+    "where": [
+      "A second shop location",
+      "A sister company with the same address"
+    ]
+  },
+  "profile-remove": {
+    "title": "Delete this profile",
+    "short": "Removes this business profile from this device.",
+    "long": "Tap twice to confirm. Designs and documents you already made keep their details. Your other profiles stay as they are; export a backup first if you might need it again.",
+    "where": [
+      "A business you no longer run",
+      "Tidying up test profiles"
+    ]
+  },
+  "profile-export-all": {
+    "title": "Export all profiles",
+    "short": "Every business profile in one small .json file.",
+    "long": "One file with all your profiles, their logos and signatures. Import it on another device or browser to carry them all over at once. Nothing is uploaded.",
+    "where": [
+      "Moving to a new computer or phone",
+      "Keeping a backup"
+    ]
+  },
+  "profile-profiles": {
+    "title": "Your business profiles",
+    "short": "The profile you are editing and what we know about the business.",
+    "long": "The chip switches between profiles. The tags show the business type, country, tax registration and currency; these decide which fields the editor and Documents show you. Change them any time.",
+    "where": [
+      "Checking which profile you are editing",
+      "Answering the setup questions later"
+    ]
+  },
+  "profile-setup": {
+    "title": "Quick questions",
+    "short": "Six questions so we only ask for what your business needs.",
+    "long": "Kind of business, country, tax registration, currency, what you make most, and your name and logo. Each one can be skipped. The answers decide which fields Documents and the makers show, for example no GSTIN for an unregistered freelancer.",
+    "where": [
+      "Setting up a new profile",
+      "After registering for GST or VAT"
+    ]
+  },
+  "profile-kind": {
+    "title": "Type of business",
+    "short": "Freelancer, shop, restaurant, salon, agency, trade and more.",
+    "long": "Decides the shape of your documents: hours and rate for consultants, quantity and unit for shops, tips and tables for restaurants, deposits for trades and events. Fields that do not fit stay folded away, never deleted.",
+    "where": [
+      "Your invoices show columns you never use",
+      "Starting a new kind of business"
+    ]
+  },
+  "profile-taxreg": {
+    "title": "Tax registration",
+    "short": "Whether you are registered for GST, VAT or sales tax.",
+    "long": "Registered businesses get their tax number, tax columns and (in India) HSN/SAC and place of supply on invoices. If you are not registered we keep those out of the way. “Not sure” keeps them visible but optional. This app does not give tax advice: check with your tax office or accountant.",
+    "where": [
+      "You just registered for GST or VAT",
+      "Your turnover crossed the threshold"
+    ]
+  },
+  "profile-currency": {
+    "title": "Currency",
+    "short": "The currency your prices and totals use by default.",
+    "long": "New invoices, quotes, receipts and price lists start in this currency. You can still change it on any single document.",
+    "where": [
+      "Billing clients abroad",
+      "A business in another country"
+    ]
+  },
+  "profile-more-fields": {
+    "title": "More fields",
+    "short": "Fields this business rarely needs, folded away.",
+    "long": "Based on your business type, country and tax registration. Open the fold to fill any of them; a field that holds a value always shows.",
+    "where": [
+      "You need an unusual detail just once"
+    ]
+  },
+  "profile-setup-kind": {
+    "title": "What kind of business",
+    "short": "Pick the closest match; it shapes your documents.",
+    "long": "Consultants get hours and rate, shops get quantity and unit, restaurants get tables and tips, trades get deposits. Choose “Something else” if none fits; you can change it later.",
+    "where": [
+      "The first question of the setup"
+    ]
+  },
+  "profile-setup-country": {
+    "title": "Country",
+    "short": "Where the business is based.",
+    "long": "Decides the tax numbers, the name of the tax (GST, VAT, sales tax) and the currency we suggest. We guess from this device’s language settings; nothing is looked up online.",
+    "where": [
+      "A business based abroad"
+    ]
+  },
+  "profile-setup-tax": {
+    "title": "Registered for tax",
+    "short": "GST, VAT or sales tax, with your country’s threshold in one line.",
+    "long": "Answer yes if you have a GSTIN, VAT number or similar. Not registered keeps tax fields away; not sure shows them as optional. The threshold line is a summary, not advice.",
+    "where": [
+      "Unsure whether tax fields apply to you"
+    ]
+  },
+  "profile-setup-currency": {
+    "title": "Currency",
+    "short": "What you charge in.",
+    "long": "Prefilled from your country. Documents can still use another currency one at a time.",
+    "where": [
+      "Billing in a different currency to your country’s"
+    ]
+  },
+  "profile-setup-makes": {
+    "title": "What you make most",
+    "short": "Choose any; these come first.",
+    "long": "Invoices, quotes, receipts, menus, posters, business cards and more. The ones you choose are suggested first in the makers and Documents.",
+    "where": [
+      "Getting to your usual documents faster"
+    ]
+  },
+  "profile-setup-name": {
+    "title": "Business name",
+    "short": "The name customers know you by.",
+    "long": "Printed on business cards, letterheads, vouchers and documents. Add the registered legal name later in the full profile if it is different.",
+    "where": [
+      "The last setup step"
+    ]
+  },
+  "profile-setup-logo": {
+    "title": "Logo",
+    "short": "A PNG with a clear background works best.",
+    "long": "Kept small, on this device. Without a logo we show your initials. You can replace it any time.",
+    "where": [
+      "Business cards, letterheads and invoices"
+    ]
+  },
+  "profile-setup-email": {
+    "title": "Email",
+    "short": "Where clients reach you.",
+    "long": "Shown on documents and business cards.",
+    "where": [
+      "Invoices and quotes"
+    ]
+  },
+  "profile-setup-phone": {
+    "title": "Phone",
+    "short": "A number for clients.",
+    "long": "Shown on documents, cards and flyers.",
+    "where": [
+      "Business cards and receipts"
+    ]
+  },
+  "profile-setup-website": {
+    "title": "Website",
+    "short": "Your site, without https.",
+    "long": "Shown on cards, flyers and documents, and used for link QR codes.",
+    "where": [
+      "Business cards and posters"
+    ]
+  },
+  "profile-setup-skip": {
+    "title": "Skip setup",
+    "short": "Close the questions and use sensible defaults.",
+    "long": "We use your device’s country and its currency, and keep every field visible. Answer the questions any time from the business profile.",
+    "where": [
+      "You are in a hurry"
+    ]
+  },
+  "profile-setup-skip-one": {
+    "title": "Skip this question",
+    "short": "Leave this one unanswered.",
+    "long": "Nothing is hidden because of a question you skipped. You can answer it later in the business profile.",
+    "where": [
+      "A question you are unsure about"
+    ]
+  },
+  "profile-setup-continue": {
+    "title": "Continue",
+    "short": "Save this answer and go on.",
+    "long": "Answers save on this device as you go, so closing early keeps what you chose.",
+    "where": [
+      "Every question"
+    ]
+  },
+  "profile-setup-back": {
+    "title": "Previous question",
+    "short": "Go back and change an answer.",
+    "long": "Your answers are kept; change any of them.",
+    "where": [
+      "Every question after the first"
+    ]
+  },
+  "profile-setup-done": {
+    "title": "Done",
+    "short": "Finish setup.",
+    "long": "Your documents and makers now fill themselves from this profile. Open the full profile any time to add an address, tax numbers or bank details.",
+    "where": [
+      "The last screen"
+    ]
+  },
+  "profile-setup-more": {
+    "title": "Add address and bank details",
+    "short": "Open the full profile at the address.",
+    "long": "Add your address, tax numbers, bank and payment details, social handles and signature. Only what matters for your business is shown open.",
+    "where": [
+      "Before your first invoice"
+    ]
+  },
+  "profile-setup-needs": {
+    "title": "What your invoices will ask for",
+    "short": "The fields that matter for this business.",
+    "long": "Worked out from your business type, country and tax registration (assets/data/profile-rules.json). Fields kept out of the way are still available in a fold.",
+    "where": [
+      "Checking the setup made sense"
+    ]
+  }
+}

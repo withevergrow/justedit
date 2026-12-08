@@ -1,0 +1,127 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <pattern id="s15-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.26"/>
+    </pattern>
+    <radialGradient id="s15-glow" cx="0.55" cy="0.35" r="0.55">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="s15-bell-b" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.28"/>
+      <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="s15-bell-a" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.18"/>
+      <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+    </linearGradient>
+    <filter id="s15-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s15-grid)"/>
+  <rect width="800" height="600" fill="url(#s15-glow)"/>
+
+  <!-- Main A/B Experiment Card -->
+  <rect x="68" y="72" width="656" height="450" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s15-blur)"/>
+  <rect x="62" y="64" width="656" height="450" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="90" y="88" width="34" height="34" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <path d="M100 112C105 112 105 98 110 98M100 112H116M110 98L116 105" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="136" y="104" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" class="c-ink" fill="#0F172A">A/B</text>
+  <rect x="136" y="111" width="96" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+
+  <rect x="598" y="92" width="90" height="26" rx="13" class="c-primary-soft" fill="#EEF2FF"/>
+  <text x="643" y="109" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">50 / 50</text>
+
+  <line x1="62" y1="138" x2="718" y2="138" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Variant A Card (Control) -->
+  <rect x="88" y="160" width="286" height="164" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="108" y="178" width="28" height="28" rx="8" class="c-surface" fill="#FFFFFF"/>
+  <text x="122" y="196" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" class="c-muted" fill="#94A3B8">A</text>
+  <rect x="148" y="182" width="84" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="148" y="195" width="52" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+  <text x="108" y="246" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" class="c-ink" fill="#0F172A">3.4%</text>
+  <rect x="108" y="266" width="246" height="10" rx="5" class="c-surface" fill="#FFFFFF"/>
+  <rect x="108" y="266" width="126" height="10" rx="5" class="c-primary" fill="#4F46E5" fill-opacity="0.55"/>
+  <rect x="108" y="290" width="160" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+
+  <!-- Variant B Card (Winner) -->
+  <rect x="394" y="160" width="296" height="164" rx="14" class="c-success-soft c-success-stroke" fill="#ECFDF5" fill-opacity="0.6" stroke="#10B981" stroke-width="2"/>
+  <rect x="414" y="178" width="28" height="28" rx="8" class="c-success" fill="#10B981"/>
+  <text x="428" y="196" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="800" class="c-surface" fill="#FFFFFF">B</text>
+  <rect x="454" y="182" width="90" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="454" y="195" width="58" height="5" rx="2.5" class="c-success" fill="#10B981" fill-opacity="0.7"/>
+  <rect x="616" y="180" width="54" height="22" rx="11" class="c-success" fill="#10B981"/>
+  <text x="643" y="195" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-surface" fill="#FFFFFF">WIN</text>
+
+  <text x="414" y="246" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" class="c-ink" fill="#0F172A">4.9%</text>
+  <rect x="492" y="226" width="56" height="22" rx="11" class="c-surface" fill="#FFFFFF"/>
+  <text x="520" y="241" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="800" class="c-success" fill="#10B981">+44%</text>
+
+  <rect x="414" y="266" width="256" height="10" rx="5" class="c-surface" fill="#FFFFFF"/>
+  <rect x="414" y="266" width="208" height="10" rx="5" class="c-success" fill="#10B981"/>
+  <rect x="414" y="290" width="184" height="6" rx="3" class="c-success" fill="#10B981" fill-opacity="0.4"/>
+
+  <!-- Bottom Distribution Bell Curves Chart -->
+  <rect x="88" y="342" width="420" height="148" rx="14" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <line x1="108" y1="464" x2="488" y2="464" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.2"/>
+
+  <!-- Curve A (Left) -->
+  <path d="M116 464 C166 464, 192 384, 240 384 C288 384, 314 464, 364 464 Z" fill="url(#s15-bell-a)"/>
+  <path d="M116 464 C166 464, 192 384, 240 384 C288 384, 314 464, 364 464" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round"/>
+
+  <!-- Curve B (Right-Shifted Lift) -->
+  <path d="M236 464 C286 464, 312 368, 360 368 C408 368, 434 464, 484 464 Z" fill="url(#s15-bell-b)"/>
+  <path d="M236 464 C286 464, 312 368, 360 368 C408 368, 434 464, 484 464" class="c-success-stroke" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+  <line x1="360" y1="368" x2="360" y2="464" class="c-success-stroke" stroke="#10B981" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+  <!-- Floating 2.5D Confidence Badge -->
+  <rect x="526" y="424" width="224" height="114" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.11" filter="url(#s15-blur)"/>
+  <rect x="520" y="416" width="224" height="114" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <circle cx="572" cy="473" r="30" class="c-border" stroke="#E2E8F0" stroke-width="7"/>
+  <circle cx="572" cy="473" r="30" class="c-success-stroke" stroke="#10B981" stroke-width="7" stroke-dasharray="178 188" stroke-linecap="round" transform="rotate(-90 572 473)"/>
+  <text x="572" y="478" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" class="c-ink" fill="#0F172A">99%</text>
+
+  <rect x="618" y="446" width="52" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+  <text x="644" y="461" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-success" fill="#10B981">SIG</text>
+  <rect x="618" y="478" width="96" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="618" y="494" width="68" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+</svg>

@@ -1,0 +1,93 @@
+{
+ "family": "Billbox",
+ "slug": "billbox",
+ "source": "justedit",
+ "version": "1.000",
+ "set": "display-2",
+ "intent": "poster",
+ "collection": "JustEdit originals",
+ "genre": "Boxy semi-condensed poster caps",
+ "ref": [
+  9
+ ],
+ "feel": [
+  "bold",
+  "urgent",
+  "technical"
+ ],
+ "tags": [
+  "boxy",
+  "square",
+  "poster",
+  "condensed",
+  "blocky",
+  "sport",
+  "caps"
+ ],
+ "categories": [
+  "display",
+  "sans",
+  "condensed"
+ ],
+ "description": "Square-cut, heavy and semi-condensed. Shouts from a billboard.",
+ "sample": "BIG STAGE NIGHT",
+ "uses": [
+  "Sport and events",
+  "Sale posters",
+  "Streetwear"
+ ],
+ "concept": "Letters cut from near-rectangles: superellipse bowls so square they read as boxes with small inner radii, slot-like counters, flat apexes and horizontal cuts. The lowercase follows the same boxes.",
+ "category": "display",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": [
+  {
+   "key": "400",
+   "style": "Regular",
+   "weight": 400,
+   "italic": false
+  },
+  {
+   "key": "700",
+   "style": "Bold",
+   "weight": 700,
+   "italic": false
+  }
+ ],
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/billbox/billbox-400.woff2",
+   "woff": "assets/fonts/originals/billbox/billbox-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/billbox/billbox-700.woff2",
+   "woff": "assets/fonts/originals/billbox/billbox-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 16580,
+   "woff": 21652
+  },
+  "700": {
+   "woff2": 16304,
+   "woff": 21392
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 560
+ },
+ "build": {
+  "engine": "geo",
+  "tool": "tools/typefoundry/build_set2.py"
+ }
+}

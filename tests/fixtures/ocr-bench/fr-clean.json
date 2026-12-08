@@ -1,0 +1,471 @@
+{
+ "id": "fr-clean",
+ "lang": "fr",
+ "langs": [
+  "fra"
+ ],
+ "kind": "clean",
+ "dpi": 200,
+ "width": 1654,
+ "height": 429,
+ "image": "fr-clean.png",
+ "text": "La livraison de douze cartons de papier est arrivée à l'entrepôt lundi matin. Le chauffeur a demandé une\nsignature au quai de chargement, et le colis a été vérifié avant d'être rangé. Merci de régler le total de 1\n250,00 EUR sous trente jours en indiquant la référence 88213.",
+ "lines": [
+  {
+   "text": "La livraison de douze cartons de papier est arrivée à l'entrepôt lundi matin. Le chauffeur a demandé une",
+   "words": [
+    {
+     "text": "La",
+     "box": [
+      120,
+      128,
+      153.4,
+      150
+     ]
+    },
+    {
+     "text": "livraison",
+     "box": [
+      161.7,
+      128,
+      271.7,
+      150
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      280.1,
+      128,
+      313.4,
+      150
+     ]
+    },
+    {
+     "text": "douze",
+     "box": [
+      321.8,
+      128,
+      403.5,
+      150
+     ]
+    },
+    {
+     "text": "cartons",
+     "box": [
+      411.9,
+      129,
+      510.2,
+      150
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      518.6,
+      128,
+      551.9,
+      150
+     ]
+    },
+    {
+     "text": "papier",
+     "box": [
+      560.3,
+      128,
+      643.7,
+      156
+     ]
+    },
+    {
+     "text": "est",
+     "box": [
+      652,
+      129,
+      692,
+      150
+     ]
+    },
+    {
+     "text": "arrivée",
+     "box": [
+      700.4,
+      128,
+      792.1,
+      150
+     ]
+    },
+    {
+     "text": "à",
+     "box": [
+      800.4,
+      129,
+      817.1,
+      150
+     ]
+    },
+    {
+     "text": "l'entrepôt",
+     "box": [
+      825.4,
+      128,
+      947.9,
+      156
+     ]
+    },
+    {
+     "text": "lundi",
+     "box": [
+      956.2,
+      128,
+      1019.6,
+      150
+     ]
+    },
+    {
+     "text": "matin.",
+     "box": [
+      1027.9,
+      128,
+      1109.6,
+      150
+     ]
+    },
+    {
+     "text": "Le",
+     "box": [
+      1118,
+      128,
+      1151.3,
+      150
+     ]
+    },
+    {
+     "text": "chauffeur",
+     "box": [
+      1159.7,
+      128,
+      1284.2,
+      150
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      1292.5,
+      134,
+      1309.2,
+      150
+     ]
+    },
+    {
+     "text": "demandé",
+     "box": [
+      1317.6,
+      128,
+      1442.7,
+      150
+     ]
+    },
+    {
+     "text": "une",
+     "box": [
+      1451,
+      134,
+      1501.1,
+      150
+     ]
+    }
+   ]
+  },
+  {
+   "text": "signature au quai de chargement, et le colis a été vérifié avant d'être rangé. Merci de régler le total de 1",
+   "words": [
+    {
+     "text": "signature",
+     "box": [
+      120,
+      173,
+      243.4,
+      201
+     ]
+    },
+    {
+     "text": "au",
+     "box": [
+      251.7,
+      179,
+      285.1,
+      195
+     ]
+    },
+    {
+     "text": "quai",
+     "box": [
+      293.5,
+      173,
+      350.2,
+      201
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      358.5,
+      173,
+      391.9,
+      195
+     ]
+    },
+    {
+     "text": "chargement,",
+     "box": [
+      400.2,
+      173,
+      567,
+      201
+     ]
+    },
+    {
+     "text": "et",
+     "box": [
+      575.3,
+      174,
+      600.3,
+      195
+     ]
+    },
+    {
+     "text": "le",
+     "box": [
+      608.7,
+      173,
+      632,
+      195
+     ]
+    },
+    {
+     "text": "colis",
+     "box": [
+      640.3,
+      173,
+      700.4,
+      195
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      708.7,
+      179,
+      725.4,
+      195
+     ]
+    },
+    {
+     "text": "été",
+     "box": [
+      733.7,
+      174,
+      775.4,
+      195
+     ]
+    },
+    {
+     "text": "vérifié",
+     "box": [
+      783.8,
+      173,
+      863.8,
+      195
+     ]
+    },
+    {
+     "text": "avant",
+     "box": [
+      872.1,
+      174,
+      945.5,
+      195
+     ]
+    },
+    {
+     "text": "d'être",
+     "box": [
+      953.8,
+      173,
+      1027.9,
+      195
+     ]
+    },
+    {
+     "text": "rangé.",
+     "box": [
+      1036.3,
+      174,
+      1121.3,
+      201
+     ]
+    },
+    {
+     "text": "Merci",
+     "box": [
+      1129.7,
+      173,
+      1203,
+      195
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      1211.3,
+      173,
+      1244.7,
+      195
+     ]
+    },
+    {
+     "text": "régler",
+     "box": [
+      1253,
+      173,
+      1329.7,
+      201
+     ]
+    },
+    {
+     "text": "le",
+     "box": [
+      1338.1,
+      173,
+      1361.4,
+      195
+     ]
+    },
+    {
+     "text": "total",
+     "box": [
+      1369.8,
+      173,
+      1426.5,
+      195
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      1434.8,
+      173,
+      1468.2,
+      195
+     ]
+    },
+    {
+     "text": "1",
+     "box": [
+      1476.5,
+      173,
+      1493.2,
+      195
+     ]
+    }
+   ]
+  },
+  {
+   "text": "250,00 EUR sous trente jours en indiquant la référence 88213.",
+   "words": [
+    {
+     "text": "250,00",
+     "box": [
+      120,
+      218,
+      211.8,
+      244
+     ]
+    },
+    {
+     "text": "EUR",
+     "box": [
+      220.1,
+      218,
+      283.4,
+      240
+     ]
+    },
+    {
+     "text": "sous",
+     "box": [
+      291.8,
+      224,
+      355.1,
+      240
+     ]
+    },
+    {
+     "text": "trente",
+     "box": [
+      363.5,
+      219,
+      440.2,
+      240
+     ]
+    },
+    {
+     "text": "jours",
+     "box": [
+      448.5,
+      218,
+      513.5,
+      246
+     ]
+    },
+    {
+     "text": "en",
+     "box": [
+      521.9,
+      224,
+      555.2,
+      240
+     ]
+    },
+    {
+     "text": "indiquant",
+     "box": [
+      563.6,
+      218,
+      685.4,
+      246
+     ]
+    },
+    {
+     "text": "la",
+     "box": [
+      693.7,
+      218,
+      717,
+      240
+     ]
+    },
+    {
+     "text": "référence",
+     "box": [
+      725.4,
+      218,
+      852.1,
+      240
+     ]
+    },
+    {
+     "text": "88213.",
+     "box": [
+      860.4,
+      218,
+      952.2,
+      240
+     ]
+    }
+   ]
+  }
+ ]
+}

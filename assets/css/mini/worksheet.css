@@ -1,0 +1,136 @@
+/* JustEdit mini app: Worksheet maker pages (docs/MINIAPPS.md). Scoped under .mp-worksheet, class prefix ws-.
+   Lengths in mm, pt and em of a pt size. Mostly white paper: thin lines, dark text, one accent for small details. */
+
+/* ---------- header ---------- */
+.mp-worksheet .ws-head { flex: none; margin-bottom: 5mm; padding-bottom: 4mm; border-bottom: 0.5mm solid var(--mp-accent); }
+.mp-worksheet .ws-title { font-size: 21pt; font-weight: 700; line-height: 1.16; letter-spacing: -0.01em; max-height: 18mm; overflow: hidden; }
+.mp-worksheet.ws-small .ws-title { font-size: 16pt; max-height: 14mm; }
+.mp-worksheet .ws-fields { display: flex; flex-wrap: wrap; gap: 1.5mm 7mm; margin-top: 3.5mm; font-size: 10pt; line-height: 1.2; }
+.mp-worksheet .ws-field { display: flex; align-items: flex-end; gap: 2mm; flex: 1 1 30mm; min-width: 0; height: 7.5mm; }
+.mp-worksheet .ws-field.ws-f-name { flex: 3 1 62mm; }
+.mp-worksheet .ws-field.ws-f-score { flex: 0 1 auto; }
+.mp-worksheet .ws-field b { flex: none; font-weight: 700; white-space: nowrap; }
+.mp-worksheet .ws-field i { flex: 1 1 auto; min-width: 12mm; height: 0; border-bottom: 0.25mm solid var(--mp-ink); margin-bottom: 0.6mm; }
+.mp-worksheet .ws-field.ws-f-score i { flex: 0 0 14mm; }
+.mp-worksheet .ws-field .ws-of { font-weight: 400; }
+.mp-worksheet .ws-instr { margin-top: 3.5mm; font-size: 11pt; line-height: 1.4; max-height: 4.3em; overflow: hidden; color: var(--mp-ink); }
+.mp-worksheet.ws-small .ws-instr { font-size: 10pt; }
+.mp-worksheet .ws-title + .ws-instr { margin-top: 2mm; }
+.mp-worksheet .ws-head > :first-child { margin-top: 0; }
+
+/* the colour band look: the title sits on a filled strip */
+.mp-worksheet.ws-look-band .ws-title { background: var(--mp-accent); padding: 3.2mm 5mm; border-radius: 2.5mm; max-height: 24mm; }
+.mp-worksheet.ws-look-band.ws-small .ws-title { max-height: 20mm; }
+.mp-worksheet.ws-look-band .ws-head { border-bottom-width: 0.3mm; border-bottom-color: var(--mp-line); }
+/* the border look: a thin rounded frame inside the print margin */
+.mp-worksheet .ws-frame { position: absolute; left: 7mm; top: 7mm; right: 7mm; bottom: 7mm; border: 0.5mm solid var(--mp-accent); border-radius: 3.5mm; pointer-events: none; }
+.mp-worksheet.ws-small .ws-frame { left: 5mm; top: 5mm; right: 5mm; bottom: 5mm; }
+.mp-worksheet.ws-look-frame .ws-head { border-bottom-width: 0.3mm; }
+
+/* answer pages are compact */
+.mp-worksheet.ws-keypage .ws-title { font-size: 15pt; max-height: 13mm; }
+.mp-worksheet.ws-keypage.ws-look-band .ws-title { padding: 2.2mm 4mm; max-height: 16mm; }
+.mp-worksheet.ws-keypage .ws-head { margin-bottom: 4mm; padding-bottom: 3mm; }
+
+.mp-worksheet .mp-foot { font-size: 7.5pt; }
+.mp-worksheet .ws-note { margin-top: 10mm; padding: 6mm; border: 0.3mm dashed var(--mp-line); border-radius: 2mm; color: var(--mp-muted); font-size: 11pt; text-align: center; }
+
+/* ---------- the grid of questions ---------- */
+.mp-worksheet .ws-row { display: grid; align-items: center; }
+.mp-worksheet .ws-row.ws-top { align-items: start; }
+.mp-worksheet .ws-cell { display: flex; align-items: baseline; gap: 0.5em; min-width: 0; overflow: hidden; padding: 0.12em 0; }
+.mp-worksheet .ws-top .ws-cell { align-items: flex-start; }
+.mp-worksheet .ws-cell.ws-cell-mid { align-items: center; }
+.mp-worksheet .ws-row.ws-row-st { padding-top: 2mm; }
+.mp-worksheet .ws-n { flex: none; min-width: 2.1em; font-size: 0.56em; font-weight: 700; color: var(--mp-accent); text-align: right; white-space: nowrap; }
+.mp-worksheet .ws-top .ws-n { padding-top: 0.55em; }
+.mp-worksheet .ws-q { display: inline-flex; align-items: baseline; gap: 0.32em; white-space: nowrap; line-height: 1.3; }
+.mp-worksheet .ws-q.ws-q-mid { align-items: center; }
+.mp-worksheet .ws-blank { display: inline-block; flex: none; height: 1em; border-bottom: 0.3mm solid var(--mp-ink); }
+.mp-worksheet .ws-gap { display: inline-block; width: 0.9em; }
+.mp-worksheet .ws-ul { font-weight: 700; text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.16em; }
+
+/* sums set out in columns */
+.mp-worksheet .ws-st { display: inline-block; flex: none; text-align: right; line-height: 1.28; letter-spacing: 0.14em; white-space: nowrap; }
+.mp-worksheet .ws-st-b { display: flex; justify-content: space-between; gap: 0.4em; padding-bottom: 0.08em; border-bottom: 0.4mm solid var(--mp-ink); }
+.mp-worksheet .ws-st-op { letter-spacing: 0; }
+.mp-worksheet .ws-ld { display: inline-block; flex: none; padding-top: 1.35em; line-height: 1.28; letter-spacing: 0.14em; white-space: nowrap; }
+.mp-worksheet .ws-ld-row { display: flex; align-items: flex-end; }
+.mp-worksheet .ws-ld-d { padding-right: 0.3em; }
+.mp-worksheet .ws-ld-n { padding: 0.06em 0.2em 0 0.4em; border-top: 0.4mm solid var(--mp-ink); border-left: 0.4mm solid var(--mp-ink); border-top-left-radius: 0.08em; }
+
+/* times tables in order: a heading over each column */
+.mp-worksheet .ws-thead { padding-bottom: 1mm; }
+.mp-worksheet .ws-thead.ws-thead-next { padding-top: 6mm; }
+.mp-worksheet .ws-th { font-weight: 700; color: var(--mp-accent); font-size: 0.85em; padding-bottom: 0.8mm; border-bottom: 0.3mm solid var(--mp-line); }
+.mp-worksheet .ws-th.ws-th-n { padding-left: 1.9em; }
+
+/* fractions, circles and boxes */
+.mp-worksheet .ws-frac { display: inline-flex; flex-direction: column; align-items: stretch; text-align: center; line-height: 1.12; min-width: 1.2em; }
+.mp-worksheet .ws-frac > span { padding: 0 0.28em; }
+.mp-worksheet .ws-frac > span:first-child { border-bottom: 0.35mm solid var(--mp-ink); padding-bottom: 0.05em; }
+.mp-worksheet .ws-frac > span:last-child { padding-top: 0.05em; }
+.mp-worksheet .ws-frac.ws-fblank { min-width: 2.2em; }
+.mp-worksheet .ws-frac.ws-fblank > span { height: 1.25em; }
+.mp-worksheet .ws-circle { display: inline-block; flex: none; width: 1.55em; height: 1.55em; margin: 0 0.1em; border: 0.3mm solid var(--mp-ink); border-radius: 50%; }
+.mp-worksheet .ws-seq { gap: 0.3em; }
+.mp-worksheet .ws-box { display: inline-flex; flex: none; align-items: center; justify-content: center; height: 1.75em; padding: 0 0.3em; border: 0.3mm solid var(--mp-ink); border-radius: 0.28em; }
+.mp-worksheet .ws-box.ws-box-b { border-style: dashed; border-color: var(--mp-muted); }
+
+/* clocks */
+.mp-worksheet .ws-cell.ws-cell-clock { gap: 0; }
+.mp-worksheet .ws-cell-clock .ws-n { min-width: 1.6em; margin-right: -1.6em; padding-top: 0; text-align: left; font-size: 9pt; }
+.mp-worksheet .ws-clock { flex: 1 1 auto; min-width: 0; display: flex; flex-direction: column; align-items: center; }
+.mp-worksheet .ws-clock-l { display: flex; align-items: baseline; justify-content: center; gap: 0.25em; margin-top: 2.2mm; line-height: 1.25; text-align: center; max-width: 100%; }
+.mp-worksheet .ws-clock-l .ws-time { font-weight: 700; }
+.mp-worksheet .ws-colon { font-weight: 700; }
+
+/* handwriting lines */
+.mp-worksheet .ws-hw { line-height: 0; }
+
+/* words */
+.mp-worksheet .ws-cell.ws-cell-wide > .ws-uq { flex: 1 1 auto; }
+.mp-worksheet .ws-uq { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.2em 0.8em; min-width: 0; line-height: 1.3; }
+.mp-worksheet .ws-scr { letter-spacing: 0.16em; min-width: 0; }
+.mp-worksheet .ws-fill { flex: 1 1 5em; min-width: 3em; max-width: 12em; height: 1em; border-bottom: 0.3mm solid var(--mp-ink); }
+.mp-worksheet .ws-ml { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25em 0.14em; min-width: 0; line-height: 1.3; }
+.mp-worksheet .ws-ch { flex: none; min-width: 0.86em; text-align: center; }
+.mp-worksheet .ws-ch.ws-ch-b { height: 1.15em; border-bottom: 0.3mm solid var(--mp-ink); }
+.mp-worksheet .ws-ch.ws-ch-s { min-width: 0.5em; }
+
+.mp-worksheet .ws-match { display: grid; grid-template-columns: minmax(0, 1fr) 2.4mm minmax(16mm, 0.7fr) 2.4mm minmax(0, 1fr); align-items: center; column-gap: 2.5mm; line-height: 1.3; }
+.mp-worksheet .ws-m-l, .mp-worksheet .ws-m-r { display: flex; align-items: baseline; gap: 0.5em; min-width: 0; padding: 0.15em 0; }
+.mp-worksheet .ws-m-t { min-width: 0; }
+.mp-worksheet .ws-n.ws-n-l { min-width: 1.7em; text-align: left; }
+.mp-worksheet .ws-dot { width: 2.4mm; height: 2.4mm; border-radius: 50%; background: var(--mp-ink); }
+
+.mp-worksheet .ws-sent { display: flex; align-items: baseline; gap: 0.5em; line-height: 1.75; }
+.mp-worksheet .ws-sent-t { flex: 1 1 auto; min-width: 0; }
+.mp-worksheet .ws-blank.ws-blank-in { margin: 0 0.25em; max-width: 100%; }
+.mp-worksheet .ws-bank { margin-bottom: 5mm; padding: 3mm 4.5mm 3.5mm; border: 0.35mm solid var(--mp-accent); border-radius: 2.5mm; }
+.mp-worksheet .ws-bank-h { font-size: 0.6em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--mp-accent); margin-bottom: 1mm; }
+.mp-worksheet .ws-bank-w { display: flex; flex-wrap: wrap; gap: 0.2em 1.5em; line-height: 1.4; }
+.mp-worksheet .ws-bank-w > span { min-width: 0; }
+
+.mp-worksheet .ws-lcw { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr) minmax(0, 1.15fr) 16mm; border: 0.25mm solid var(--mp-ink); border-top: 0; line-height: 1.3; }
+.mp-worksheet .ws-lcw > div { min-width: 0; padding: 0.35em 0.6em; border-left: 0.25mm solid var(--mp-ink); display: flex; align-items: center; }
+.mp-worksheet .ws-lcw > div:first-child { border-left: 0; }
+.mp-worksheet .ws-lcw.ws-lcw-h { border-top: 0.25mm solid var(--mp-ink); border-bottom-width: 0.5mm; font-size: 9.5pt !important; font-weight: 700; color: var(--mp-accent); }
+.mp-worksheet .ws-lcw.ws-lcw-h > div { padding: 1.6mm 2mm; }
+
+/* ---------- answer key ---------- */
+.mp-worksheet .ws-key-h { margin: 3mm 0 1.2mm; font-size: 9.5pt; font-weight: 700; color: var(--mp-accent); letter-spacing: 0.02em; }
+.mp-worksheet .ws-key-h:first-child { margin-top: 0; }
+.mp-worksheet .ws-key-row { display: grid; column-gap: 4mm; align-items: center; border-bottom: 0.2mm solid var(--mp-soft); }
+.mp-worksheet .ws-key-c { display: flex; align-items: center; gap: 0.45em; min-width: 0; padding: 0.28em 0; line-height: 1.25; }
+.mp-worksheet .ws-key-n { flex: none; min-width: 1.9em; color: var(--mp-muted); font-size: 0.85em; text-align: right; }
+.mp-worksheet .ws-key-a { min-width: 0; font-weight: 700; }
+.mp-worksheet .ws-key-c svg { flex: none; }
+
+/* ---------- blank helpers ---------- */
+.mp-worksheet .ws-helper { display: flex; flex-direction: column; align-items: center; }
+.mp-worksheet .ws-sq { display: grid; border-top: 0.3mm solid var(--mp-ink); border-left: 0.3mm solid var(--mp-ink); }
+.mp-worksheet .ws-sq > div { display: flex; align-items: center; justify-content: center; border-right: 0.3mm solid var(--mp-ink); border-bottom: 0.3mm solid var(--mp-ink); line-height: 1; white-space: nowrap; overflow: hidden; }
+.mp-worksheet .ws-sq > .ws-sq-h { font-weight: 700; }
+
+.mp-worksheet .ws-key-n.ws-key-q { min-width: 0; text-align: left; white-space: nowrap; }

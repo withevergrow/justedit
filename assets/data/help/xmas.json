@@ -1,0 +1,74 @@
+{
+  "el.xmas": {
+    "title": "Christmas & winter",
+    "short": "Original holiday elements in six art styles, plus ready-made patterns.",
+    "long": "A seasonal collection of trees, ornaments, snowflakes, botanicals, gifts, treats, winter scenes, borders, frames and ribbon banners. Each piece is drawn in one of six styles so a whole design can stay consistent. The shelf appears at the top of Elements from mid-November to early January; the full collection is always here and in search.",
+    "where": ["Holiday cards, invitations and gift tags", "Seasonal social posts and shop banners", "Menus, flyers and newsletters for December", "New Year and winter designs"]
+  },
+  "el.xmas.hide": {
+    "title": "Hide the seasonal shelf",
+    "short": "Moves the holiday shelf out of the way until next season.",
+    "long": "The shelf goes away for the rest of this season on this device. Christmas & winter stays reachable from the entry at the end of Elements and from search.",
+    "where": ["When you are working on a design that has nothing to do with the holidays"]
+  },
+  "el.xmas.line": {
+    "title": "Line art",
+    "short": "Elegant single-weight line drawings in two colours.",
+    "long": "Every line has the same weight, so pieces sit together calmly. There are two colours, the line and an accent, and both change in Colours. Line art suits stationery, menus and minimal cards, on light or dark paper.",
+    "where": ["Wedding-style and minimal cards", "Menus and place cards", "Outlines over photos"]
+  },
+  "el.xmas.gold": {
+    "title": "Gold foil",
+    "short": "Foil-look gradients for luxury cards and invitations.",
+    "long": "The metallic look is a gradient of three colours: shine, foil and depth. Change the foil colour and the shine and depth follow, so rose gold, silver, copper and champagne are one tap away in Colours. It reads best on deep green, navy, black or cream.",
+    "where": ["Luxury invitations and gala menus", "Premium product and gift-card designs", "New Year party posters"]
+  },
+  "el.xmas.flat": {
+    "title": "Flat colour",
+    "short": "Crisp modern shapes with a quiet shade side.",
+    "long": "Bold, clean shapes with one shade per colour. Each colour keeps its shade when you change it, and Replace all changes it across every page. Use a palette or your brand kit to match a campaign.",
+    "where": ["Social posts and stories", "Shop banners and sale graphics", "Presentations and newsletters"]
+  },
+  "el.xmas.wash": {
+    "title": "Watercolour",
+    "short": "Soft painted layers that pool where they overlap.",
+    "long": "Each shape is painted in two translucent coats with a soft, uneven edge, like watercolour on paper. Because they are vector shapes, they stay sharp at any size and still take any colour.",
+    "where": ["Handmade-feel cards and wrapping labels", "Wedding and family designs", "Gentle backgrounds behind text"]
+  },
+  "el.xmas.folk": {
+    "title": "Nordic folk",
+    "short": "Symmetric Scandinavian motifs with cut-out details.",
+    "long": "Hearts, stars, birds, reindeer and trees in a folk-art manner: one main colour with cut-outs in the light colour. Set the light colour to your background so the cut-outs look like holes.",
+    "where": ["Cosy cafe and bakery posts", "Knitwear and craft shops", "Repeating patterns and borders"]
+  },
+  "el.xmas.doodle": {
+    "title": "Hand-drawn",
+    "short": "Playful wobbly ink over off-register colour.",
+    "long": "A friendly marker outline drawn over colour that is printed slightly off, like a risograph. The ink and every fill colour can be changed.",
+    "where": ["Kids' parties and school events", "Cafe menus and chalkboard-style posts", "Stickers and gift tags"]
+  },
+  "el.xmas.patterns": {
+    "title": "Holiday patterns",
+    "short": "Seamless patterns made from the elements, for the page background.",
+    "long": "Tap a pattern to fill the page background with it. You can change its size, spacing, layout and colours later in Background, Patterns, and save your own version.",
+    "where": ["Wrapping paper and gift box designs", "Backgrounds for social posts", "Card backs and envelope liners"]
+  },
+  "el.xmas.colours": {
+    "title": "Colours by role",
+    "short": "Change the main, second, accent, light and ink colours of a holiday element.",
+    "long": "Each holiday element is painted with a few named colours. Changing one updates every part that uses it, and its lighter and darker shades follow, so the drawing keeps its depth. The colours are ordinary colours in your design, so Replace all and brand checks see them too.",
+    "where": ["Matching a brand or a campaign palette", "Making one element feel right on a dark background"]
+  },
+  "el.xmas.palette": {
+    "title": "Holiday palettes",
+    "short": "Recolour the element in one tap: Nordic, Frost blue, Sage & blush and more.",
+    "long": "Palettes change every colour role at once while keeping the shades. Gold foil has metal palettes (rose gold, silver, copper, champagne); line art has ink colours. Classic brings back the original colours.",
+    "where": ["Trying a different mood quickly", "Keeping several elements in the same palette"]
+  },
+  "el.xmas.brand": {
+    "title": "My brand",
+    "short": "Recolour the element with your brand kit.",
+    "long": "Your brand kit's colours are matched to the element's roles: a mid colour becomes the main colour, the next ones second and accent, the darkest becomes the ink and the lightest the light colour. Add colours in Brand kit first.",
+    "where": ["Company holiday cards", "Seasonal campaigns that must stay on brand"]
+  }
+}

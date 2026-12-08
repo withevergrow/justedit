@@ -1,0 +1,931 @@
+{
+  "area": "pdf-tools",
+  "title": "Small PDF tools",
+  "blurb": "Merge, split, rotate and reorder PDFs, turn pictures into PDFs and back, add page numbers or a watermark, and check a file.",
+  "icon": "wrench",
+  "hue": "pdf",
+  "order": 22,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "merge-pdfs",
+      "title": "Merge PDFs into one file",
+      "summary": "Add two or more PDFs, put them in the order you want and press Merge. Pages are copied as they are, and nothing is uploaded.",
+      "time": "2 min",
+      "featured": true,
+      "keywords": [
+        "merge pdf",
+        "combine pdf",
+        "join pdf files",
+        "put pdfs together",
+        "pdf merger"
+      ],
+      "launch": {
+        "href": "merge-pdf/",
+        "label": "Open Merge PDF"
+      },
+      "video": {
+        "name": "merge",
+        "alt": "Screen recording: three PDFs are added to Merge PDF, the terms file is moved one place earlier with its arrow, and Merge 3 PDFs makes one file.",
+        "caption": "Add, reorder, merge."
+      },
+      "steps": [
+        {
+          "title": "Add your PDFs",
+          "text": "Choose **Choose PDFs**, or drop two or more PDF files onto the page. You can add more later in the same way.",
+          "shot": {
+            "name": "merge-open",
+            "alt": "The Merge PDF page with the Choose PDFs button ringed.",
+            "caption": "The page before any file is added."
+          }
+        },
+        {
+          "title": "Check the order",
+          "text": "Each file is a card with a number. The line above the cards says how many files and pages you have. The merged file follows the order of the numbers.",
+          "shot": {
+            "name": "merge-list",
+            "alt": "Three PDF cards numbered 1 to 3, with the Merge 3 PDFs button ringed.",
+            "caption": "Three files, ready to merge."
+          }
+        },
+        {
+          "title": "Move or remove files",
+          "text": "Use the arrow buttons on a card to move it earlier or later, or drag the card by its handle. The cross removes a file you do not need.",
+          "shot": {
+            "name": "merge-order",
+            "alt": "The left arrow and the cross on the third card are ringed.",
+            "caption": "Move earlier, move later, remove."
+          }
+        },
+        {
+          "title": "Merge",
+          "text": "Choose **Merge 3 PDFs** (the number matches your files). The combined PDF downloads at once. A card at the bottom right says **Saved to your Downloads folder as** the file name, with its size, and offers **Download again** and **Share** if you need the file a second time. It goes away by itself after a few seconds."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Name the new file",
+          "text": "Under **Options**, type a name in **File name**. Until you type one, the file is saved as `merged.pdf`. The `.pdf` ending is added for you.",
+          "shot": {
+            "name": "merge-name",
+            "alt": "The File name box in the Options panel is ringed.",
+            "caption": "The name is filled in for you."
+          }
+        },
+        {
+          "title": "Start again",
+          "text": "**Clear all** empties the list so you can begin with a different set of files."
+        },
+        {
+          "title": "Files that need a password",
+          "text": "A PDF that is locked with a password is marked and left out of the merge. Unlock it first, then add it again."
+        }
+      ],
+      "tips": [
+        "Pages are copied as they are, so text stays selectable and quality does not drop.",
+        "To sign, fill or edit the merged file next, open it in the [PDF Studio](help:pdf-studio-tour)."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The files are read and merged on this device."
+        },
+        {
+          "q": "How many files can I merge?",
+          "a": "The page does not set a limit. The only limit is the memory on your device."
+        },
+        {
+          "q": "Can I change the order after I add the files?",
+          "a": "Yes. Use the arrows on a card, or drag the card, at any time before you press Merge."
+        }
+      ],
+      "related": [
+        "split-a-pdf",
+        "organise-a-pdf",
+        "compress-a-pdf",
+        "images-to-pdf"
+      ]
+    },
+    {
+      "slug": "split-a-pdf",
+      "title": "Split a PDF or take pages out",
+      "summary": "Tap the pages you want, type ranges such as 1-3, 5, or cut a PDF into single pages or parts of equal size. The original is not changed.",
+      "time": "3 min",
+      "keywords": [
+        "split pdf",
+        "extract pages",
+        "take pages out of pdf",
+        "separate pdf pages",
+        "cut pdf into parts"
+      ],
+      "launch": {
+        "href": "split-pdf/",
+        "label": "Open Split PDF"
+      },
+      "video": {
+        "name": "split",
+        "alt": "Screen recording: a three-page PDF is added to Split PDF, pages 1 and 3 are ticked, Every page is chosen, and the PDF is split into three files.",
+        "caption": "Pick pages, choose how to split, then split."
+      },
+      "steps": [
+        {
+          "title": "Add a PDF",
+          "text": "Choose **Choose a PDF**, or drop a PDF onto the page. Every page appears as a small picture.",
+          "shot": {
+            "name": "split-open",
+            "alt": "The Split PDF page with the Choose a PDF button ringed.",
+            "caption": "The page before a PDF is added."
+          }
+        },
+        {
+          "title": "Tap the pages you want",
+          "text": "Under **How to split**, **Pick pages** is chosen to begin with. Tap a page to tick it. The button above the pages tells you what will happen, for example **Extract 2 pages**.",
+          "shot": {
+            "name": "split-pick",
+            "alt": "Pages 1 and 3 are ticked. The page grid and the Extract 2 pages button are ringed.",
+            "caption": "Two of three pages ticked."
+          }
+        },
+        {
+          "title": "Press the button",
+          "text": "Press the large button, for example **Extract 2 pages**. The new PDF downloads at once."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Type page numbers or ranges",
+          "text": "Instead of tapping, type in the **Pages** box: `1-3, 5` means pages 1 to 3 and page 5. The ticks on the pictures follow what you type. The small buttons **All**, **Odd**, **Even**, **First**, **Last** and **None** choose groups of pages in one tap.",
+          "shot": {
+            "name": "split-ranges",
+            "alt": "The Pages box shows 1-2, 3 and the One PDF per range switch is ringed.",
+            "caption": "Typing ranges, and the One PDF per range switch."
+          }
+        },
+        {
+          "title": "One PDF for each range",
+          "text": "Switch on **One PDF per range** to get a separate file for each range you typed. With it off, all the chosen pages go into one PDF."
+        },
+        {
+          "title": "Every page in its own file",
+          "text": "Choose **Every page** to cut the whole PDF into single-page files. A line under the buttons says how many files you will get. The page pictures are marked File 1, File 2 and so on. The button reads, for example, **Split into 3 PDFs**.",
+          "shot": {
+            "name": "split-each",
+            "alt": "Every page is chosen. The plan line says it makes 3 PDFs with 3 pages in total.",
+            "caption": "Every page in its own file."
+          }
+        },
+        {
+          "title": "Parts of equal size",
+          "text": "Choose **Every N**, then type how many pages each file should hold in **Pages per file**. A 3-page PDF with 2 pages per file makes 2 PDFs. The last file holds whatever pages are left.",
+          "shot": {
+            "name": "split-every-n",
+            "alt": "Every N is chosen with 2 pages per file. Pages 1 and 2 are marked File 1 and page 3 is marked File 2.",
+            "caption": "Two pages per file."
+          }
+        },
+        {
+          "title": "Download several files",
+          "text": "When more than one file is made, a green card says how many are ready and the total size. Choose **Download ZIP** for one ZIP file, or **Download each file** to save them one by one. Every new file also has a small download button under its picture.",
+          "shot": {
+            "name": "split-done",
+            "alt": "Three new PDFs are shown with a Download ZIP button and a Download each file button.",
+            "caption": "Three PDFs ready."
+          }
+        }
+      ],
+      "tips": [
+        "The original PDF is not changed. You get new files.",
+        "To split by words in the text, such as one file per customer, see [Split a PDF by text](help:split-a-pdf-by-text)."
+      ],
+      "faq": [
+        {
+          "q": "Does splitting lower the quality?",
+          "a": "The pages are copied as they are, so text, links and pictures stay the same."
+        },
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is read and split on this device."
+        }
+      ],
+      "related": [
+        "merge-pdfs",
+        "organise-a-pdf",
+        "split-a-pdf-by-text",
+        "pdf-to-images"
+      ]
+    },
+    {
+      "slug": "images-to-pdf",
+      "title": "Turn photos and scans into a PDF",
+      "summary": "Add pictures, put them in order, choose the page size and margin, and get one PDF with a page for each picture.",
+      "time": "2 min",
+      "keywords": [
+        "jpg to pdf",
+        "image to pdf",
+        "photo to pdf",
+        "png to pdf",
+        "pictures to pdf",
+        "scans to pdf"
+      ],
+      "launch": {
+        "href": "jpg-to-pdf/",
+        "label": "Open JPG to PDF"
+      },
+      "video": {
+        "name": "images-to-pdf",
+        "alt": "Screen recording: three photos are added to JPG to PDF, two of them are moved with the arrow buttons, and Make PDF creates a three-page PDF.",
+        "caption": "Add photos, reorder, make the PDF."
+      },
+      "steps": [
+        {
+          "title": "Add your pictures",
+          "text": "Choose **Choose images**, or drop the pictures onto the page. The page names JPG, PNG, WebP, GIF and BMP files. You can also paste a copied picture with `Ctrl+V`.",
+          "shot": {
+            "name": "images-to-pdf-open",
+            "alt": "The JPG to PDF page with the Choose images button ringed.",
+            "caption": "The page before pictures are added."
+          }
+        },
+        {
+          "title": "Put them in order",
+          "text": "Each picture is a card with a number, and each card becomes one page. Use the arrow buttons on a card to move it earlier or later. The cross removes it.",
+          "shot": {
+            "name": "images-to-pdf-list",
+            "alt": "Three photo cards numbered 1 to 3. The Make PDF (3 pages) button and one move arrow are ringed.",
+            "caption": "The order of the cards is the order of the pages."
+          }
+        },
+        {
+          "title": "Choose the page layout",
+          "text": "Use the **Pages** panel on the right: **Page size**, **Orientation** and **Margin**. The line above the cards, for example 3 images, 3 pages, A4, always shows the current choice.",
+          "shot": {
+            "name": "images-to-pdf-settings",
+            "alt": "The Page size, Orientation, Margin and File name controls are ringed.",
+            "caption": "The Pages panel."
+          }
+        },
+        {
+          "title": "Make the PDF",
+          "text": "Choose **Make PDF** (it shows the page count). The PDF downloads at once.",
+          "shot": {
+            "name": "images-to-pdf-done",
+            "alt": "A green card says travel-07.pdf, 3 pages, with Download again. The picture cards are reordered below.",
+            "caption": "The finished PDF."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Page size",
+          "text": "**A4** and **Letter** give every page that size. **Fit image** makes each page the size of its picture, with no extra space."
+        },
+        {
+          "title": "Orientation",
+          "text": "**Auto** turns each page to match its picture, so a wide photo gets a landscape page. **Portrait** and **Landscape** force every page one way."
+        },
+        {
+          "title": "Margin",
+          "text": "**None** lets the picture fill the page. **Small** and **Wide** leave white space around it."
+        },
+        {
+          "title": "Name the file",
+          "text": "Type a name in **File name**. Until you do, the file is named after your first picture. Your choices for size, orientation and margin are remembered on this device."
+        }
+      ],
+      "tips": [
+        "To shrink a PDF made from large photos, use [Compress a PDF](help:compress-a-pdf) afterwards.",
+        "Other file types, such as Word documents, are in [Convert to PDF](help:convert-to-pdf)."
+      ],
+      "faq": [
+        {
+          "q": "Are my pictures uploaded?",
+          "a": "No. The PDF is made on this device."
+        },
+        {
+          "q": "Can I mix JPG and PNG files?",
+          "a": "Yes. The page accepts several picture types together."
+        }
+      ],
+      "related": [
+        "pdf-to-images",
+        "merge-pdfs",
+        "convert-to-pdf",
+        "compress-a-pdf"
+      ]
+    },
+    {
+      "slug": "pdf-to-images",
+      "title": "Save PDF pages as pictures",
+      "summary": "Turn every page of a PDF, or only the pages you pick, into JPG or PNG pictures. Choose the sharpness, and download one ZIP or single pages.",
+      "time": "2 min",
+      "keywords": [
+        "pdf to jpg",
+        "pdf to png",
+        "pdf to image",
+        "save pdf page as picture",
+        "convert pdf page to jpeg"
+      ],
+      "launch": {
+        "href": "pdf-to-jpg/",
+        "label": "Open PDF to JPG"
+      },
+      "video": {
+        "name": "pdf-to-images",
+        "alt": "Screen recording: a three-page PDF is added to PDF to JPG, the 150 resolution is chosen, and the three pages are downloaded as a ZIP of pictures.",
+        "caption": "Add a PDF, choose the resolution, download."
+      },
+      "steps": [
+        {
+          "title": "Add a PDF",
+          "text": "Choose **Choose a PDF**, or drop a PDF onto the page. Every page appears with a tick.",
+          "shot": {
+            "name": "pdf-to-images-open",
+            "alt": "The PDF to JPG page with the Choose a PDF button ringed.",
+            "caption": "The page before a PDF is added."
+          }
+        },
+        {
+          "title": "Pick the pages",
+          "text": "All pages are ticked to begin with. Tap a page to untick it. The line above the pages says, for example, 2 of 3 pages, and the button shows how many pictures you will get. **Pick all** ticks everything again.",
+          "shot": {
+            "name": "pdf-to-images-some",
+            "alt": "Page 2 is unticked. The Pick all and Download 2 images (ZIP) buttons are ringed.",
+            "caption": "Two of three pages chosen."
+          }
+        },
+        {
+          "title": "Choose the picture type and size",
+          "text": "In the **Images** panel, choose **Format** and **Resolution**. The panel shows the size in pixels of the first page.",
+          "shot": {
+            "name": "pdf-to-images-settings",
+            "alt": "The Format, Resolution and JPG quality controls are ringed.",
+            "caption": "Format, resolution and quality."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Choose the large download button. With several pages and **One ZIP for several pages** on, you get one ZIP file. A green card confirms what was saved and has **Download again**.",
+          "shot": {
+            "name": "pdf-to-images-done",
+            "alt": "A green card says contract-v1-png.zip, 3 images, with Download again.",
+            "caption": "A finished download."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "JPG or PNG",
+          "text": "**JPG** makes small files and suits photos and scans. **PNG** is sharp for text and diagrams but the files are larger.",
+          "shot": {
+            "name": "pdf-to-images-png",
+            "alt": "The PNG format is chosen and its description is ringed.",
+            "caption": "PNG chosen."
+          }
+        },
+        {
+          "title": "Resolution",
+          "text": "**96 Screen** is for looking at on a screen, **150 Docs** is a good everyday choice and **300 Print** is for printing. A higher number gives a sharper picture and a bigger file."
+        },
+        {
+          "title": "JPG quality",
+          "text": "When **JPG** is chosen, a **JPG quality** slider appears. Lower quality means a smaller file."
+        },
+        {
+          "title": "One page only",
+          "text": "Each page has a small download button for that page alone. Switch **One ZIP for several pages** off to get the pages as separate pictures instead of a ZIP."
+        },
+        {
+          "title": "Password-protected PDFs",
+          "text": "If the PDF is locked, a password box with an **Open** button appears. Type the password there. It stays on this device."
+        }
+      ],
+      "tips": [
+        "To pull pages out as a smaller PDF instead of pictures, use [Split a PDF](help:split-a-pdf)."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The pages are drawn on this device."
+        },
+        {
+          "q": "Which resolution should I pick?",
+          "a": "150 is a good start. Use 300 if you will print the picture."
+        }
+      ],
+      "related": [
+        "images-to-pdf",
+        "split-a-pdf",
+        "convert-pdf-to-anything",
+        "compress-an-image"
+      ]
+    },
+    {
+      "slug": "rotate-a-pdf",
+      "title": "Rotate pages in a PDF",
+      "summary": "Tap a page to turn it right, use the arrows to turn it either way, or turn all pages at once. Fixes scans that came out sideways.",
+      "time": "2 min",
+      "keywords": [
+        "rotate pdf",
+        "turn pdf page",
+        "pdf sideways",
+        "flip pdf page",
+        "landscape to portrait pdf"
+      ],
+      "launch": {
+        "href": "rotate-pdf/",
+        "label": "Open Rotate PDF"
+      },
+      "video": {
+        "name": "rotate",
+        "alt": "Screen recording: a three-page PDF is added to Rotate PDF, page 2 is tapped twice so it turns right and then upside down, and the rotated PDF is saved.",
+        "caption": "Tap a page to turn it, then save."
+      },
+      "steps": [
+        {
+          "title": "Add a PDF",
+          "text": "Choose **Choose a PDF**, or drop a PDF onto the page.",
+          "shot": {
+            "name": "rotate-open",
+            "alt": "The Rotate PDF page with the Choose a PDF button ringed.",
+            "caption": "The page before a PDF is added."
+          }
+        },
+        {
+          "title": "Tap a page to turn it",
+          "text": "Tap a page to turn it a quarter turn to the right. Tap again to turn it further. A badge such as 90 shows the turn, and the line above says how many pages are turned, for example 1 of 3.",
+          "shot": {
+            "name": "rotate-one",
+            "alt": "Page 2 is turned right with a 90 badge. The page grid and the Save rotated PDF button are ringed.",
+            "caption": "Page 2 turned right."
+          }
+        },
+        {
+          "title": "Save",
+          "text": "Choose **Save rotated PDF**. The file downloads at once and is named after your PDF with `-rotated` added.",
+          "shot": {
+            "name": "rotate-done",
+            "alt": "A green card says contract-v1-rotated.pdf, 1 page turned, with Download again.",
+            "caption": "The saved file."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Turn a page either way",
+          "text": "Under each page are two arrow buttons: one turns it left and one turns it right.",
+          "shot": {
+            "name": "rotate-arrows",
+            "alt": "The left and right arrow buttons under page 3 are ringed.",
+            "caption": "Left and right arrows on a page."
+          }
+        },
+        {
+          "title": "Turn all pages",
+          "text": "In the **All pages** panel, **Left**, **Right** and **180\u00b0** turn every page at once.",
+          "shot": {
+            "name": "rotate-all",
+            "alt": "The Left, Right and 180 buttons and the Undo all button are ringed.",
+            "caption": "Turn every page."
+          }
+        },
+        {
+          "title": "Landscape to portrait",
+          "text": "**Landscape to portrait** turns only the pages that are wider than tall, such as scans that came out sideways. It is greyed out when there are no such pages."
+        },
+        {
+          "title": "Start over",
+          "text": "**Undo all** puts every page back the way it was."
+        }
+      ],
+      "tips": [
+        "To move or delete pages as well, use [Organise a PDF](help:organise-a-pdf)."
+      ],
+      "faq": [
+        {
+          "q": "Does turning a page change its quality?",
+          "a": "No. The page is turned, not redrawn."
+        },
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is read and saved on this device."
+        }
+      ],
+      "related": [
+        "organise-a-pdf",
+        "split-a-pdf",
+        "merge-pdfs",
+        "organise-pdf-pages"
+      ]
+    },
+    {
+      "slug": "organise-a-pdf",
+      "title": "Reorder, delete and add pages in a PDF",
+      "summary": "Drag pages into a new order, delete, duplicate or rotate them, add blank pages, reverse the whole document, then save a new PDF.",
+      "time": "3 min",
+      "keywords": [
+        "organize pdf",
+        "reorder pdf pages",
+        "delete pdf pages",
+        "rearrange pdf",
+        "add blank page to pdf",
+        "duplicate pdf page"
+      ],
+      "launch": {
+        "href": "organize-pdf/",
+        "label": "Open Organize PDF"
+      },
+      "video": {
+        "name": "organise",
+        "alt": "Screen recording: a three-page PDF is added to Organize PDF, page 3 is moved to the front with the arrows, page 2 is deleted, and the two-page PDF is saved.",
+        "caption": "Move a page, delete a page, save."
+      },
+      "steps": [
+        {
+          "title": "Add a PDF",
+          "text": "Choose **Choose a PDF**, or drop a PDF onto the page. Each page becomes a card.",
+          "shot": {
+            "name": "organise-open",
+            "alt": "The Organize PDF page with the Choose a PDF button ringed.",
+            "caption": "The page before a PDF is added."
+          }
+        },
+        {
+          "title": "Rearrange the pages",
+          "text": "Drag a card by its handle (the six dots), or use the arrows under it to move it earlier or later. The card keeps its own page label, such as Page 3, so you can see where it came from.",
+          "shot": {
+            "name": "organise-pages",
+            "alt": "Three page cards with the Save PDF button ringed.",
+            "caption": "One card for each page."
+          }
+        },
+        {
+          "title": "Use the buttons on a card",
+          "text": "Under each card are buttons to rotate it, duplicate it, insert a blank page after it, or delete it.",
+          "shot": {
+            "name": "organise-card",
+            "alt": "The rotate, duplicate, insert blank page and delete buttons on page 2 are ringed.",
+            "caption": "The buttons on one card."
+          }
+        },
+        {
+          "title": "Save",
+          "text": "Choose **Save PDF**. The line above the cards shows the new count, for example 2 pages, was 3. A green card confirms the file, which is named after yours with `-organized` added.",
+          "shot": {
+            "name": "organise-done",
+            "alt": "A green card says contract-v1-organized.pdf, 3 to 2 pages, with Download again.",
+            "caption": "The saved file."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Whole document",
+          "text": "The **Whole document** panel has **Rotate all** (turn every page), **Reverse order** (last page first), **Blank page at end** and **Start over** (put everything back as it was).",
+          "shot": {
+            "name": "organise-whole",
+            "alt": "The Rotate all, Reverse order, Blank page at end and Start over buttons are ringed.",
+            "caption": "Buttons for the whole document."
+          }
+        },
+        {
+          "title": "Undo a mistake",
+          "text": "**Undo** steps back one change at a time.",
+          "shot": {
+            "name": "organise-edited",
+            "alt": "The pages were reversed and one was deleted. The Undo and Save PDF buttons are ringed.",
+            "caption": "Undo takes back the last change."
+          }
+        },
+        {
+          "title": "With a keyboard",
+          "text": "Focus a page's handle and press the arrow keys to move it."
+        }
+      ],
+      "tips": [
+        "To only turn pages, [Rotate a PDF](help:rotate-a-pdf) is quicker.",
+        "For longer jobs, such as inserting pages from another PDF, use [Organise PDF pages in the studio](help:organise-pdf-pages)."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is read and saved on this device."
+        },
+        {
+          "q": "Is the original file changed?",
+          "a": "No. You save a new PDF."
+        }
+      ],
+      "related": [
+        "rotate-a-pdf",
+        "split-a-pdf",
+        "merge-pdfs",
+        "organise-pdf-pages"
+      ]
+    },
+    {
+      "slug": "add-page-numbers",
+      "title": "Add page numbers to a PDF",
+      "summary": "Choose where the number goes and how it reads, see it on the preview, and save a numbered copy. You can start at any number and leave the cover plain.",
+      "time": "2 min",
+      "keywords": [
+        "page numbers pdf",
+        "number pdf pages",
+        "add page number to pdf",
+        "footer page number",
+        "page x of y"
+      ],
+      "launch": {
+        "href": "add-page-numbers/",
+        "label": "Open Add Page Numbers"
+      },
+      "video": {
+        "name": "page-numbers",
+        "alt": "Screen recording: a three-page PDF is added to Add Page Numbers, the bottom right position and Page 3 of 12 format are chosen, the preview shows the number, and the numbered PDF is saved.",
+        "caption": "Pick a position and a format, then add."
+      },
+      "steps": [
+        {
+          "title": "Add a PDF",
+          "text": "Choose **Choose a PDF**, or drop a PDF onto the page.",
+          "shot": {
+            "name": "page-numbers-open",
+            "alt": "The Add Page Numbers page with the Choose a PDF button ringed.",
+            "caption": "The page before a PDF is added."
+          }
+        },
+        {
+          "title": "Look at the preview",
+          "text": "A picture of the page shows exactly where the number will go. Use the arrows under it to look at other pages. The line above says, for example, 3 pages numbered 1 to 3.",
+          "shot": {
+            "name": "page-numbers-preview",
+            "alt": "The preview of page 1 and the Add page numbers button are ringed.",
+            "caption": "The preview."
+          }
+        },
+        {
+          "title": "Choose position and format",
+          "text": "Under **Numbers**, pick a **Position** (top or bottom, left, centre or right) and a **Format**: **3**, **Page 3**, **Page 3 of 12** or **3 / 12**. The 12 in those examples is only a sample. Your own page total is used.",
+          "shot": {
+            "name": "page-numbers-style",
+            "alt": "The six position buttons and the four format buttons are ringed. Bottom right and Page 3 of 12 are chosen.",
+            "caption": "Bottom right, Page 3 of 12."
+          }
+        },
+        {
+          "title": "Add the numbers",
+          "text": "Choose **Add page numbers**. The numbered PDF downloads at once, named after yours with `-numbered` added.",
+          "shot": {
+            "name": "page-numbers-done",
+            "alt": "A green card says contract-v1-numbered.pdf, 3 pages numbered, with Download again. The preview shows the blue number at the bottom right.",
+            "caption": "The saved file."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Start at another number",
+          "text": "Type a number in **Start at**, for example 5 if this PDF continues another one. Switch on **Leave the cover without a number** to keep page 1 plain. The numbering then starts on page 2.",
+          "shot": {
+            "name": "page-numbers-start",
+            "alt": "The Start at box shows 5 and the Leave the cover without a number switch is on and ringed.",
+            "caption": "Start at 5, with a plain cover."
+          }
+        },
+        {
+          "title": "Size, distance and colour",
+          "text": "**Size** sets the type size in points, **Distance from edge** moves the number in from the page edge, and **Colour** offers dark grey, light grey, blue or any colour you pick.",
+          "shot": {
+            "name": "page-numbers-size",
+            "alt": "The Size and Distance from edge sliders and the Colour choices are ringed.",
+            "caption": "Size, distance and colour."
+          }
+        }
+      ],
+      "tips": [
+        "For legal-style numbers such as ABC-000123, see [Bates numbering](help:bates-numbering).",
+        "Your choices are remembered on this device for next time."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is edited on this device."
+        },
+        {
+          "q": "Is the original changed?",
+          "a": "No. You save a new PDF."
+        }
+      ],
+      "related": [
+        "bates-numbering",
+        "watermark-a-pdf",
+        "merge-pdfs",
+        "organise-a-pdf"
+      ]
+    },
+    {
+      "slug": "watermark-a-pdf",
+      "title": "Add a text watermark to a PDF",
+      "summary": "Stamp words such as DRAFT or CONFIDENTIAL across the pages. Choose centred or tiled, size, opacity, angle, font and colour, and check it on the preview first.",
+      "time": "2 min",
+      "keywords": [
+        "watermark pdf",
+        "stamp pdf",
+        "draft watermark",
+        "confidential pdf",
+        "add text over pdf pages"
+      ],
+      "launch": {
+        "href": "watermark-pdf/",
+        "label": "Open Watermark PDF"
+      },
+      "video": {
+        "name": "watermark",
+        "alt": "Screen recording: a three-page PDF is added to Watermark PDF, the word DRAFT is chosen and tiled across the page in the preview, and the watermarked PDF is saved.",
+        "caption": "Pick a word, tile it, add it."
+      },
+      "steps": [
+        {
+          "title": "Add a PDF",
+          "text": "Choose **Choose a PDF**, or drop a PDF onto the page.",
+          "shot": {
+            "name": "watermark-open",
+            "alt": "The Watermark PDF page with the Choose a PDF button ringed.",
+            "caption": "The page before a PDF is added."
+          }
+        },
+        {
+          "title": "See the preview",
+          "text": "A picture of the page shows the watermark as it will look. It starts with the word CONFIDENTIAL, centred. Use the arrows under the picture to look at other pages.",
+          "shot": {
+            "name": "watermark-preview",
+            "alt": "The page preview with a faint diagonal CONFIDENTIAL and the Add watermark button ringed.",
+            "caption": "The preview."
+          }
+        },
+        {
+          "title": "Choose the words",
+          "text": "Type your own words in **Text**, or tap one of the ready-made words: **CONFIDENTIAL**, **DRAFT**, **COPY**, **SAMPLE**, **DO NOT COPY**. Use Latin letters, numbers and common accents.",
+          "shot": {
+            "name": "watermark-words",
+            "alt": "The Text box shows DRAFT and the DRAFT button is ringed.",
+            "caption": "Words for the watermark."
+          }
+        },
+        {
+          "title": "Add the watermark",
+          "text": "Choose **Add watermark**. The PDF downloads at once, named after yours with `-watermarked` added.",
+          "shot": {
+            "name": "watermark-done",
+            "alt": "A green card says contract-v1-watermarked.pdf, 3 pages watermarked, with Download again. The preview shows DRAFT tiled.",
+            "caption": "The saved file."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Centred or tiled",
+          "text": "**Centred** puts one watermark in the middle of the page. **Tiled** repeats it across the whole page. **Pages** lets you mark **All pages** or **First only**.",
+          "shot": {
+            "name": "watermark-layout",
+            "alt": "The Centred and Tiled buttons and the All pages and First only buttons are ringed. Tiled is chosen.",
+            "caption": "Layout and pages."
+          }
+        },
+        {
+          "title": "Size, opacity, angle, font and colour",
+          "text": "**Size** sets the type size in points. **Opacity** sets how faint it is. **Angle** turns the words. **Font** offers Helvetica Bold, Helvetica, Times Bold, Times and Courier Bold. **Colour** offers red, grey, blue or any colour you pick.",
+          "shot": {
+            "name": "watermark-look",
+            "alt": "The Size, Opacity and Angle sliders, the Font list and the Colour choices are ringed.",
+            "caption": "How the watermark looks."
+          }
+        }
+      ],
+      "tips": [
+        "Style choices are remembered on this device. The words you typed are not.",
+        "To give each person their own watermark, see [Per-recipient watermarks](help:per-recipient-watermarks)."
+      ],
+      "faq": [
+        {
+          "q": "Can the watermark be removed afterwards?",
+          "a": "It is added on top of the pages, so keep your original file if you may need it clean."
+        },
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. It is edited on this device."
+        }
+      ],
+      "related": [
+        "per-recipient-watermarks",
+        "add-page-numbers",
+        "password-protect-a-pdf",
+        "safe-to-send"
+      ]
+    },
+    {
+      "slug": "verify-a-file",
+      "title": "Check that a file is the same one",
+      "summary": "Drop a file to see its fingerprint, and compare it with the fingerprint from a receipt. A green answer means the file is exactly the one the receipt was made from.",
+      "time": "2 min",
+      "keywords": [
+        "verify file",
+        "check file fingerprint",
+        "sha-256",
+        "file hash check",
+        "is this the same file",
+        "fingerprint receipt check"
+      ],
+      "launch": {
+        "href": "verify/",
+        "label": "Open the check page"
+      },
+      "video": {
+        "name": "verify",
+        "alt": "Screen recording: the check page is opened from a receipt link with the expected fingerprint at the top, the same PDF is added, and the page answers that the file matches.",
+        "caption": "From a receipt link to a green answer."
+      },
+      "steps": [
+        {
+          "title": "Open the receipt's link",
+          "text": "A fingerprint receipt has a QR code and a link. Scan it or open it. The page opens with the fingerprint you expect shown at the top.",
+          "shot": {
+            "name": "verify-link",
+            "alt": "The check page opened from a link, with the fingerprint from the receipt ringed above the drop area.",
+            "caption": "The fingerprint from the receipt."
+          }
+        },
+        {
+          "title": "Add your copy of the file",
+          "text": "Choose **Choose a file**, or drop the file onto the page. It can be any kind of file. It is checked on this device and is not uploaded.",
+          "shot": {
+            "name": "verify-open",
+            "alt": "The check page with the Choose a file button ringed.",
+            "caption": "The page with no file yet."
+          }
+        },
+        {
+          "title": "Read the answer",
+          "text": "A green box saying **This file matches the fingerprint** means it is byte for byte the file the receipt was made from. A red box saying **This file is different** means at least one byte has changed.",
+          "shot": {
+            "name": "verify-match",
+            "alt": "The green answer: This file matches the fingerprint.",
+            "caption": "A match."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "A file that is different",
+          "text": "The red answer also shows the fingerprint of the file you added, so you can see it is not the one on the receipt. Re-saving, re-printing to PDF or signing a file changes it, even when it looks the same.",
+          "shot": {
+            "name": "verify-different",
+            "alt": "The red answer: This file is different, with the fingerprint of the file that was added.",
+            "caption": "A different file."
+          }
+        },
+        {
+          "title": "No receipt link? See the fingerprint",
+          "text": "Open the page by itself, add a file, and it shows the file name, size and fingerprint. **Copy fingerprint** copies the long code. **Check another file** starts again.",
+          "shot": {
+            "name": "verify-fingerprint",
+            "alt": "The short and long fingerprint of a PDF, with the Copy fingerprint button ringed.",
+            "caption": "A file's fingerprint."
+          }
+        },
+        {
+          "title": "Paste a fingerprint",
+          "text": "Open **Compare with a fingerprint you were sent**, then paste the 64 letters and numbers into the box. The page then compares your file with that fingerprint.",
+          "shot": {
+            "name": "verify-paste",
+            "alt": "The paste box under Compare with a fingerprint you were sent is ringed and holds a 64 character fingerprint.",
+            "caption": "Comparing with a pasted fingerprint."
+          }
+        },
+        {
+          "title": "What a match does not prove",
+          "text": "A match does not show who made the file, when it was first made, or that what it says is true."
+        }
+      ],
+      "tips": [
+        "Receipts are made with the Fingerprint receipt tool or in the PDF Studio. See [Fingerprint receipt](help:fingerprint-receipt).",
+        "The fingerprint in the link, after the # sign, is never sent to a server."
+      ],
+      "faq": [
+        {
+          "q": "What is a fingerprint?",
+          "a": "A code of 64 letters and numbers worked out from every byte of the file. Change one byte and the code changes completely."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The fingerprint is worked out in your browser."
+        }
+      ],
+      "related": [
+        "fingerprint-receipt",
+        "safe-to-send",
+        "what-a-pdf-reveals",
+        "password-protect-a-pdf"
+      ]
+    }
+  ]
+}

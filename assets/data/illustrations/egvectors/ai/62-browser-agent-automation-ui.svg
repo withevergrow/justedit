@@ -1,0 +1,135 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s62-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.3"/>
+  </pattern>
+  <radialGradient id="s62-glow" cx="35%" cy="50%" r="48%">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.16"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" fill="url(#s62-dots)"/>
+<rect width="800" height="600" fill="url(#s62-glow)"/>
+
+<!-- Card Shadow & Browser Window Frame -->
+<rect x="70" y="70" width="676" height="470" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="62" y="60" width="676" height="470" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Browser Chrome Bar -->
+<rect x="62" y="60" width="676" height="52" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="62" y="96" width="676" height="16" class="c-surface-alt" fill="#F1F5F9"/>
+<line x1="62" y1="112" x2="738" y2="112" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<circle cx="88" cy="86" r="5" class="c-danger" fill="#EF4444" fill-opacity="0.8"/>
+<circle cx="106" cy="86" r="5" class="c-warning" fill="#F59E0B" fill-opacity="0.8"/>
+<circle cx="124" cy="86" r="5" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+<rect x="148" y="74" width="320" height="24" rx="12" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="164" cy="86" r="4" class="c-success" fill="#10B981"/>
+<text x="178" y="90" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500" class="c-muted" fill="#94A3B8">app.ai/export</text>
+<rect x="624" y="74" width="96" height="24" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+<text x="672" y="90" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">HEADLESS</text>
+
+<!-- Left DOM Viewport Pane -->
+<rect x="84" y="132" width="406" height="376" rx="12" class="c-bg c-border" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1.2"/>
+<!-- Wireframe Page Header -->
+<rect x="102" y="148" width="370" height="36" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="116" y="160" width="94" height="12" rx="6" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="382" y="158" width="76" height="16" rx="8" class="c-surface-alt" fill="#F1F5F9"/>
+
+<!-- DOM Element #1 (Form Field Filled) -->
+<rect x="102" y="206" width="370" height="64" rx="10" class="c-surface c-success-stroke" fill="#FFFFFF" stroke="#10B981" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="102" y="196" width="54" height="16" rx="6" class="c-success" fill="#10B981"/>
+<text x="129" y="208" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="700" class="c-surface" fill="#FFFFFF">#1 INPUT</text>
+<rect x="120" y="226" width="210" height="10" rx="5" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="120" y="244" width="150" height="8" rx="4" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="446" cy="238" r="10" class="c-success-soft" fill="#ECFDF5"/>
+<polyline points="441,238 444,241 451,234" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+<!-- DOM Element #2 (Dropdown Selected) -->
+<rect x="102" y="290" width="370" height="64" rx="10" class="c-surface c-accent-stroke" fill="#FFFFFF" stroke="#06B6D4" stroke-width="1.5" stroke-dasharray="5 3"/>
+<rect x="102" y="280" width="62" height="16" rx="6" class="c-accent" fill="#06B6D4"/>
+<text x="133" y="292" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="700" class="c-surface" fill="#FFFFFF">#2 SELECT</text>
+<rect x="120" y="314" width="176" height="16" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="128" y="319" width="110" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+<!-- DOM Element #3 (Target Submit Button with Reticle) -->
+<rect x="102" y="382" width="184" height="52" rx="10" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="2" stroke-dasharray="5 3"/>
+<rect x="102" y="370" width="60" height="16" rx="6" class="c-primary" fill="#4F46E5"/>
+<text x="132" y="382" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9" font-weight="700" class="c-surface" fill="#FFFFFF">#3 CLICK</text>
+<rect x="118" y="394" width="152" height="28" rx="8" class="c-primary" fill="#4F46E5"/>
+<rect x="148" y="405" width="92" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Geometric Bot Pointer Reticle -->
+<circle cx="242" cy="408" r="14" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.8" stroke-dasharray="3 3"/>
+<polygon points="244,410 250,432 256,423 266,421" class="c-surface c-ink-stroke" fill="#FFFFFF" stroke="#0F172A" stroke-width="2" stroke-linejoin="round"/>
+
+<!-- Right Action Trace Log -->
+<rect x="504" y="132" width="214" height="376" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="522" y="156" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="700" class="c-ink" fill="#0F172A">ACTION TRACE</text>
+
+<rect x="518" y="170" width="186" height="56" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="534" cy="188" r="4" class="c-success" fill="#10B981"/>
+<text x="546" y="192" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-ink" fill="#0F172A">goto(url)</text>
+<text x="692" y="192" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" class="c-muted" fill="#94A3B8">112ms</text>
+<rect x="530" y="204" width="144" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+
+<rect x="518" y="236" width="186" height="56" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="534" cy="254" r="4" class="c-success" fill="#10B981"/>
+<text x="546" y="258" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-ink" fill="#0F172A">fill(#query)</text>
+<text x="692" y="258" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" class="c-muted" fill="#94A3B8">24ms</text>
+<rect x="530" y="270" width="120" height="6" rx="3" class="c-success-soft" fill="#ECFDF5"/>
+
+<rect x="518" y="302" width="186" height="56" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<circle cx="534" cy="320" r="4" class="c-accent" fill="#06B6D4"/>
+<text x="546" y="324" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-ink" fill="#0F172A">select(csv)</text>
+<text x="692" y="324" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" class="c-muted" fill="#94A3B8">19ms</text>
+<rect x="530" y="336" width="132" height="6" rx="3" class="c-accent-soft" fill="#ECFEFF"/>
+
+<rect x="518" y="368" width="186" height="60" rx="10" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<circle cx="534" cy="386" r="4" class="c-primary" fill="#4F46E5"/>
+<text x="546" y="390" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-primary" fill="#4F46E5">click(#export)</text>
+<text x="692" y="390" text-anchor="end" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">LIVE</text>
+<rect x="530" y="404" width="154" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.4"/>
+
+<!-- Floating Callout Bottom-Left: Viewport Status -->
+<rect x="44" y="450" width="234" height="104" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="40" y="444" width="234" height="104" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="56" y="460" width="84" height="20" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="68" cy="470" r="3.5" class="c-success" fill="#10B981"/>
+<text x="102" y="474" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-success" fill="#10B981">DOM READY</text>
+<text x="56" y="506" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" class="c-ink" fill="#0F172A">1280 × 800</text>
+<text x="56" y="528" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="600" class="c-muted" fill="#94A3B8">Stealth • 0 err</text>
+</svg>

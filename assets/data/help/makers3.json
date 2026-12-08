@@ -1,0 +1,2312 @@
+{
+ "mk-style-catalogue-clean": {
+  "title": "Clean (product pages)",
+  "short": "White cards with a thin border",
+  "long": "White cards with a thin border. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=clean"
+ },
+ "mk-style-catalogue-warm": {
+  "title": "Warm (product pages)",
+  "short": "Cream paper and a serif",
+  "long": "Cream paper and a serif. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=warm"
+ },
+ "mk-style-catalogue-dark": {
+  "title": "Dark (product pages)",
+  "short": "Dark pages, gold prices",
+  "long": "Dark pages, gold prices. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=dark"
+ },
+ "mk-style-catalogue-bold": {
+  "title": "Bold (product pages)",
+  "short": "Black rules and heavy type",
+  "long": "Black rules and heavy type. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=bold"
+ },
+ "mk-style-catalogue-ink": {
+  "title": "Ink saver (product pages)",
+  "short": "No filled areas, saves ink",
+  "long": "No filled areas, saves ink. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=ink"
+ },
+ "mk-style-catalogue-maison": {
+  "title": "Maison (product pages)",
+  "short": "Ivory, tall photographs, tracked capitals, a gold rule",
+  "long": "Ivory, tall photographs, tracked capitals, a gold rule. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=maison"
+ },
+ "mk-style-catalogue-noir": {
+  "title": "Noir (product pages)",
+  "short": "Black lacquer, Didone type, gold prices",
+  "long": "Black lacquer, Didone type, gold prices. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=noir"
+ },
+ "mk-style-catalogue-joaillerie": {
+  "title": "Fine jewellery (product pages)",
+  "short": "White, pearl tiles, a midnight blue serif",
+  "long": "White, pearl tiles, a midnight blue serif. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=joaillerie"
+ },
+ "mk-style-catalogue-couture": {
+  "title": "Couture (product pages)",
+  "short": "Spaced Didone capitals, white, no ornament",
+  "long": "Spaced Didone capitals, white, no ornament. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=couture"
+ },
+ "mk-style-catalogue-atelier": {
+  "title": "Atelier (product pages)",
+  "short": "Warm stone, Caslon, terracotta prices",
+  "long": "Warm stone, Caslon, terracotta prices. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=atelier"
+ },
+ "mk-style-catalogue-emerald": {
+  "title": "Emerald (product pages)",
+  "short": "Deep green pages, cream type, gold rules",
+  "long": "Deep green pages, cream type, gold rules. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=emerald"
+ },
+ "mk-style-catalogue-champagne": {
+  "title": "Champagne (product pages)",
+  "short": "Champagne paper, Prata, soft gold",
+  "long": "Champagne paper, Prata, soft gold. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=champagne"
+ },
+ "mk-style-catalogue-gallery": {
+  "title": "Gallery (product pages)",
+  "short": "Pale grey walls, matted photographs, captions",
+  "long": "Pale grey walls, matted photographs, captions. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=gallery"
+ },
+ "mk-style-catalogue-private": {
+  "title": "Private salon (product pages)",
+  "short": "Navy pages, Garamond, a gold hairline",
+  "long": "Navy pages, Garamond, a gold hairline. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=private"
+ },
+ "mk-style-catalogue-riviera": {
+  "title": "Riviera (product pages)",
+  "short": "Sand, sea blue, arched photographs",
+  "long": "Sand, sea blue, arched photographs. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:catalogue?style=riviera"
+ },
+ "mk-style-catalogue-retail": {
+  "title": "Online shop (product pages)",
+  "short": "Photos on grey tiles, plain names, bold prices",
+  "long": "Photos on grey tiles, plain names, bold prices. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=retail"
+ },
+ "mk-style-catalogue-marketplace": {
+  "title": "Marketplace (product pages)",
+  "short": "Bordered rounded cards, big orange prices",
+  "long": "Bordered rounded cards, big orange prices. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=marketplace"
+ },
+ "mk-style-catalogue-sale": {
+  "title": "Bold sale (product pages)",
+  "short": "Red prices, yellow section bands, heavy type",
+  "long": "Red prices, yellow section bands, heavy type. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=sale"
+ },
+ "mk-style-catalogue-minimal": {
+  "title": "Minimal (product pages)",
+  "short": "White, hairlines, small grotesque type",
+  "long": "White, hairlines, small grotesque type. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=minimal"
+ },
+ "mk-style-catalogue-tech": {
+  "title": "Tech dark (product pages)",
+  "short": "Graphite cards, rounded photos, blue prices",
+  "long": "Graphite cards, rounded photos, blue prices. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=tech"
+ },
+ "mk-style-catalogue-organic": {
+  "title": "Organic (product pages)",
+  "short": "Sage paper, soft serif, round photos",
+  "long": "Sage paper, soft serif, round photos. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=organic"
+ },
+ "mk-style-catalogue-playful": {
+  "title": "Playful (product pages)",
+  "short": "A colour tile for every product, rounded type",
+  "long": "A colour tile for every product, rounded type. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=playful"
+ },
+ "mk-style-catalogue-editorial": {
+  "title": "Editorial (product pages)",
+  "short": "Magazine pages, Instrument Serif, red numbers",
+  "long": "Magazine pages, Instrument Serif, red numbers. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=editorial"
+ },
+ "mk-style-catalogue-swiss": {
+  "title": "Swiss grid (product pages)",
+  "short": "A strict grid, index numbers, red accents",
+  "long": "A strict grid, index numbers, red accents. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=swiss"
+ },
+ "mk-style-catalogue-retro": {
+  "title": "Retro (product pages)",
+  "short": "Seventies cream, orange and brown, a fat serif",
+  "long": "Seventies cream, orange and brown, a fat serif. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=retro"
+ },
+ "mk-style-catalogue-scandi": {
+  "title": "Scandi home (product pages)",
+  "short": "Oat tiles, quiet sans, lots of air",
+  "long": "Oat tiles, quiet sans, lots of air. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=scandi"
+ },
+ "mk-style-catalogue-beauty": {
+  "title": "Beauty counter (product pages)",
+  "short": "Blush tiles, Playfair, centred cards",
+  "long": "Blush tiles, Playfair, centred cards. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=beauty"
+ },
+ "mk-style-catalogue-grocery": {
+  "title": "Fresh market (product pages)",
+  "short": "White cards, big green prices, rounded type",
+  "long": "White cards, big green prices, rounded type. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=grocery"
+ },
+ "mk-style-catalogue-outdoor": {
+  "title": "Outdoor gear (product pages)",
+  "short": "Olive and sand, condensed capitals",
+  "long": "Olive and sand, condensed capitals. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=outdoor"
+ },
+ "mk-style-catalogue-stationer": {
+  "title": "Stationer (product pages)",
+  "short": "Cream cards with a fine border, Baskerville",
+  "long": "Cream cards with a fine border, Baskerville. One of the well-known everyday looks people recognise at a glance. It makes a product catalogue, line sheet, price list or menu from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A seasonal collection or lookbook",
+   "A wholesale line sheet",
+   "A printed price list for a shop or stall"
+  ],
+  "demo": "maker:catalogue?style=stationer"
+ },
+ "mk-style-review-card": {
+  "title": "Card (review card)",
+  "short": "A white card on a soft tint",
+  "long": "A white card on a soft tint. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=card"
+ },
+ "mk-style-review-dark": {
+  "title": "Dark (review card)",
+  "short": "Centred serif words on near-black",
+  "long": "Centred serif words on near-black. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=dark"
+ },
+ "mk-style-review-chat": {
+  "title": "Chat bubble (review card)",
+  "short": "A speech bubble and the reviewer",
+  "long": "A speech bubble and the reviewer. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=chat"
+ },
+ "mk-style-review-product": {
+  "title": "Product (review card)",
+  "short": "Product photo above the words",
+  "long": "Product photo above the words. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=product"
+ },
+ "mk-style-review-statement": {
+  "title": "Statement (review card)",
+  "short": "Big words on the brand colour",
+  "long": "Big words on the brand colour. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=statement"
+ },
+ "mk-style-review-concierge": {
+  "title": "Concierge ivory (review card)",
+  "short": "Ivory, a double hairline frame, gold fine stars",
+  "long": "Ivory, a double hairline frame, gold fine stars. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=concierge"
+ },
+ "mk-style-review-noir": {
+  "title": "Noir and gold (review card)",
+  "short": "Black lacquer, Bodoni, gold stars",
+  "long": "Black lacquer, Bodoni, gold stars. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=noir"
+ },
+ "mk-style-review-emerald": {
+  "title": "Emerald salon (review card)",
+  "short": "Deep green, gold corners, engraved capitals",
+  "long": "Deep green, gold corners, engraved capitals. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=emerald"
+ },
+ "mk-style-review-bordeaux": {
+  "title": "Bordeaux suite (review card)",
+  "short": "A photograph beside a wine-red panel",
+  "long": "A photograph beside a wine-red panel. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=bordeaux"
+ },
+ "mk-style-review-private": {
+  "title": "Private client (review card)",
+  "short": "Navy, a fine rule, Garamond flush left",
+  "long": "Navy, a fine rule, Garamond flush left. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=private"
+ },
+ "mk-style-review-champagne": {
+  "title": "Champagne (review card)",
+  "short": "A warm champagne gradient and a display serif",
+  "long": "A warm champagne gradient and a display serif. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=champagne"
+ },
+ "mk-style-review-suite": {
+  "title": "Grand hotel (review card)",
+  "short": "A full photograph inside a white hairline frame",
+  "long": "A full photograph inside a white hairline frame. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=suite"
+ },
+ "mk-style-review-seal": {
+  "title": "Monogram seal (review card)",
+  "short": "The reviewer’s initials in a gold seal",
+  "long": "The reviewer’s initials in a gold seal. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=seal"
+ },
+ "mk-style-review-gallery": {
+  "title": "Gallery label (review card)",
+  "short": "A matted product photo and a museum caption",
+  "long": "A matted product photo and a museum caption. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=gallery"
+ },
+ "mk-style-review-riviera": {
+  "title": "Riviera arch (review card)",
+  "short": "Sea blue on sand inside a fine arch",
+  "long": "Sea blue on sand inside a fine arch. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A testimonial post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:review?style=riviera"
+ },
+ "mk-style-review-clean": {
+  "title": "Clean testimonial (review card)",
+  "short": "White, avatar, the house style of most product sites",
+  "long": "White, avatar, the house style of most product sites. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=clean"
+ },
+ "mk-style-review-score": {
+  "title": "Big score (review card)",
+  "short": "The rating as a big number",
+  "long": "The rating as a big number. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=score"
+ },
+ "mk-style-review-swiss": {
+  "title": "Swiss grid (review card)",
+  "short": "Rules, a red square, grotesque type",
+  "long": "Rules, a red square, grotesque type. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=swiss"
+ },
+ "mk-style-review-magazine": {
+  "title": "Press quote (review card)",
+  "short": "Red quotation marks, Instrument Serif",
+  "long": "Red quotation marks, Instrument Serif. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=magazine"
+ },
+ "mk-style-review-poster": {
+  "title": "Loud statement (review card)",
+  "short": "Huge condensed capitals",
+  "long": "Huge condensed capitals. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=poster"
+ },
+ "mk-style-review-softcard": {
+  "title": "Soft card (review card)",
+  "short": "A rounded white card on a pastel",
+  "long": "A rounded white card on a pastel. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=softcard"
+ },
+ "mk-style-review-gradient": {
+  "title": "Vivid gradient (review card)",
+  "short": "Bright gradient, bold white words",
+  "long": "Bright gradient, bold white words. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=gradient"
+ },
+ "mk-style-review-split": {
+  "title": "Product split (review card)",
+  "short": "Product photo on one side, words on white",
+  "long": "Product photo on one side, words on white. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=split"
+ },
+ "mk-style-review-serene": {
+  "title": "Serene (review card)",
+  "short": "Small words, a lot of white space",
+  "long": "Small words, a lot of white space. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=serene"
+ },
+ "mk-style-review-bubble": {
+  "title": "Message bubble (review card)",
+  "short": "The review as a sent message",
+  "long": "The review as a sent message. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=bubble"
+ },
+ "mk-style-review-midnight": {
+  "title": "Midnight glow (review card)",
+  "short": "Dark with a soft colour glow",
+  "long": "Dark with a soft colour glow. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=midnight"
+ },
+ "mk-style-review-botanical": {
+  "title": "Botanical (review card)",
+  "short": "Sage and cream, a gentle serif",
+  "long": "Sage and cream, a gentle serif. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=botanical"
+ },
+ "mk-style-review-newsprint": {
+  "title": "Newsprint (review card)",
+  "short": "Thick and thin rules, an old-style serif",
+  "long": "Thick and thin rules, an old-style serif. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=newsprint"
+ },
+ "mk-style-review-brutal": {
+  "title": "Brutalist (review card)",
+  "short": "Thick black borders, a hard shadow",
+  "long": "Thick black borders, a hard shadow. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=brutal"
+ },
+ "mk-style-review-playful": {
+  "title": "Playful (review card)",
+  "short": "Bright blobs and a rounded face",
+  "long": "Bright blobs and a rounded face. One of the well-known everyday looks people recognise at a glance. It makes a customer review or testimonial with stars from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A testimonial post for social media",
+   "Social proof on a shop window or counter",
+   "A press or guest quote"
+  ],
+  "demo": "maker:review?style=playful"
+ },
+ "mk-style-quote-editorial": {
+  "title": "Editorial (quote card)",
+  "short": "Cream paper, italic Playfair",
+  "long": "Cream paper, italic Playfair. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=editorial"
+ },
+ "mk-style-quote-bold": {
+  "title": "Bold (quote card)",
+  "short": "Heavy words on one bright colour",
+  "long": "Heavy words on one bright colour. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=bold"
+ },
+ "mk-style-quote-handwritten": {
+  "title": "Handwritten (quote card)",
+  "short": "Ruled paper, a taped snapshot",
+  "long": "Ruled paper, a taped snapshot. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=handwritten"
+ },
+ "mk-style-quote-minimal": {
+  "title": "Minimal (quote card)",
+  "short": "White, a dot, plain type",
+  "long": "White, a dot, plain type. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=minimal"
+ },
+ "mk-style-quote-photo": {
+  "title": "Over a photo (quote card)",
+  "short": "Full photo, words on a shade",
+  "long": "Full photo, words on a shade. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=photo"
+ },
+ "mk-style-quote-maison": {
+  "title": "Maison ivory (quote card)",
+  "short": "Ivory, a double hairline frame, italic Garamond",
+  "long": "Ivory, a double hairline frame, italic Garamond. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=maison"
+ },
+ "mk-style-quote-noir": {
+  "title": "Noir and gold (quote card)",
+  "short": "Black lacquer, gold hairlines, Bodoni",
+  "long": "Black lacquer, gold hairlines, Bodoni. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=noir"
+ },
+ "mk-style-quote-emerald": {
+  "title": "Emerald salon (quote card)",
+  "short": "Deep green, gold corners, engraved capitals",
+  "long": "Deep green, gold corners, engraved capitals. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=emerald"
+ },
+ "mk-style-quote-bordeaux": {
+  "title": "Bordeaux atelier (quote card)",
+  "short": "A photo beside a wine-red panel",
+  "long": "A photo beside a wine-red panel. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=bordeaux"
+ },
+ "mk-style-quote-private": {
+  "title": "Private bank (quote card)",
+  "short": "Navy, a fine rule, Garamond set flush left",
+  "long": "Navy, a fine rule, Garamond set flush left. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=private"
+ },
+ "mk-style-quote-champagne": {
+  "title": "Champagne (quote card)",
+  "short": "Warm champagne gradient, a display serif",
+  "long": "Warm champagne gradient, a display serif. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=champagne"
+ },
+ "mk-style-quote-atelier": {
+  "title": "Atelier photograph (quote card)",
+  "short": "Full photograph, a white hairline frame",
+  "long": "Full photograph, a white hairline frame. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=atelier"
+ },
+ "mk-style-quote-monogram": {
+  "title": "Monogram (quote card)",
+  "short": "A large initial behind the words, Didone type",
+  "long": "A large initial behind the words, Didone type. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=monogram"
+ },
+ "mk-style-quote-gallery": {
+  "title": "Gallery label (quote card)",
+  "short": "A matted photograph and a museum caption",
+  "long": "A matted photograph and a museum caption. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=gallery"
+ },
+ "mk-style-quote-riviera": {
+  "title": "Riviera arch (quote card)",
+  "short": "Sea blue on sand inside a fine arch",
+  "long": "Sea blue on sand inside a fine arch. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A post for social media",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:quote?style=riviera"
+ },
+ "mk-style-quote-swiss": {
+  "title": "Swiss grid (quote card)",
+  "short": "Rules, a red square, grotesque type",
+  "long": "Rules, a red square, grotesque type. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=swiss"
+ },
+ "mk-style-quote-magazine": {
+  "title": "Magazine pull quote (quote card)",
+  "short": "Big red quotation marks, Instrument Serif",
+  "long": "Big red quotation marks, Instrument Serif. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=magazine"
+ },
+ "mk-style-quote-poster": {
+  "title": "Type poster (quote card)",
+  "short": "Huge condensed capitals",
+  "long": "Huge condensed capitals. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=poster"
+ },
+ "mk-style-quote-card": {
+  "title": "White card (quote card)",
+  "short": "A rounded white card on colour",
+  "long": "A rounded white card on colour. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=card"
+ },
+ "mk-style-quote-gradient": {
+  "title": "Vivid gradient (quote card)",
+  "short": "A bright gradient, bold white words",
+  "long": "A bright gradient, bold white words. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=gradient"
+ },
+ "mk-style-quote-split": {
+  "title": "Photo split (quote card)",
+  "short": "Photo on one side, words on white",
+  "long": "Photo on one side, words on white. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=split"
+ },
+ "mk-style-quote-serene": {
+  "title": "Serene (quote card)",
+  "short": "Small words, a lot of white space",
+  "long": "Small words, a lot of white space. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=serene"
+ },
+ "mk-style-quote-retro": {
+  "title": "Seventies (quote card)",
+  "short": "A striped sun and a soft fat serif",
+  "long": "A striped sun and a soft fat serif. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=retro"
+ },
+ "mk-style-quote-midnight": {
+  "title": "Midnight glow (quote card)",
+  "short": "Dark with a soft colour glow",
+  "long": "Dark with a soft colour glow. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=midnight"
+ },
+ "mk-style-quote-botanical": {
+  "title": "Botanical (quote card)",
+  "short": "Sage and cream, an arched photo",
+  "long": "Sage and cream, an arched photo. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=botanical"
+ },
+ "mk-style-quote-newsprint": {
+  "title": "Newsprint (quote card)",
+  "short": "Thick and thin rules, an old-style serif",
+  "long": "Thick and thin rules, an old-style serif. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=newsprint"
+ },
+ "mk-style-quote-chalk": {
+  "title": "Chalkboard (quote card)",
+  "short": "Handwriting on a green board",
+  "long": "Handwriting on a green board. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=chalk"
+ },
+ "mk-style-quote-brutal": {
+  "title": "Brutalist (quote card)",
+  "short": "Thick black borders, a loud box",
+  "long": "Thick black borders, a loud box. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=brutal"
+ },
+ "mk-style-quote-typewriter": {
+  "title": "Typewriter (quote card)",
+  "short": "A typed note on paper",
+  "long": "A typed note on paper. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=typewriter"
+ },
+ "mk-style-quote-playful": {
+  "title": "Playful (quote card)",
+  "short": "Bright blobs and a rounded face",
+  "long": "Bright blobs and a rounded face. One of the well-known everyday looks people recognise at a glance. It makes a quote with who said it from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A post for social media",
+   "A slide or print with a saying",
+   "A guest book or event quote"
+  ],
+  "demo": "maker:quote?style=playful"
+ },
+ "mk-style-linkcard-dark": {
+  "title": "Minimal dark (link card)",
+  "short": "Near-black with a colour edge",
+  "long": "Near-black with a colour edge. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=dark"
+ },
+ "mk-style-linkcard-mesh": {
+  "title": "Gradient mesh (link card)",
+  "short": "Soft colour blobs on violet",
+  "long": "Soft colour blobs on violet. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=mesh"
+ },
+ "mk-style-linkcard-grid": {
+  "title": "Grid paper (link card)",
+  "short": "Graph paper and outlined chips",
+  "long": "Graph paper and outlined chips. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=grid"
+ },
+ "mk-style-linkcard-terminal": {
+  "title": "Terminal (link card)",
+  "short": "A shell window",
+  "long": "A shell window. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=terminal"
+ },
+ "mk-style-linkcard-editorial": {
+  "title": "Big type (link card)",
+  "short": "A huge serif title on paper",
+  "long": "A huge serif title on paper. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=editorial"
+ },
+ "mk-style-linkcard-maison": {
+  "title": "Maison ivory (link card)",
+  "short": "Ivory, a double hairline frame, Garamond",
+  "long": "Ivory, a double hairline frame, Garamond. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=maison"
+ },
+ "mk-style-linkcard-noir": {
+  "title": "Noir and gold (link card)",
+  "short": "Black lacquer, Bodoni, a gold emblem",
+  "long": "Black lacquer, Bodoni, a gold emblem. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=noir"
+ },
+ "mk-style-linkcard-emerald": {
+  "title": "Emerald salon (link card)",
+  "short": "Deep green, gold corners, engraved capitals",
+  "long": "Deep green, gold corners, engraved capitals. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=emerald"
+ },
+ "mk-style-linkcard-bordeaux": {
+  "title": "Bordeaux (link card)",
+  "short": "A photograph beside a wine-red panel",
+  "long": "A photograph beside a wine-red panel. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=bordeaux"
+ },
+ "mk-style-linkcard-private": {
+  "title": "Private bank (link card)",
+  "short": "Navy, a fine rule, Garamond",
+  "long": "Navy, a fine rule, Garamond. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=private"
+ },
+ "mk-style-linkcard-champagne": {
+  "title": "Champagne (link card)",
+  "short": "A champagne gradient and a display serif",
+  "long": "A champagne gradient and a display serif. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=champagne"
+ },
+ "mk-style-linkcard-atelier": {
+  "title": "Atelier photograph (link card)",
+  "short": "A full photograph inside a hairline frame",
+  "long": "A full photograph inside a hairline frame. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=atelier"
+ },
+ "mk-style-linkcard-marble": {
+  "title": "Marble and ink (link card)",
+  "short": "A pale stone wash, a black serif and a fine rule",
+  "long": "A pale stone wash, a black serif and a fine rule. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=marble"
+ },
+ "mk-style-linkcard-gallery": {
+  "title": "Gallery (link card)",
+  "short": "A matted photograph and a museum caption",
+  "long": "A matted photograph and a museum caption. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=gallery"
+ },
+ "mk-style-linkcard-riviera": {
+  "title": "Riviera (link card)",
+  "short": "Sea blue on sand, Caslon italic",
+  "long": "Sea blue on sand, Caslon italic. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:linkcard?style=riviera"
+ },
+ "mk-style-linkcard-saas": {
+  "title": "Product launch (link card)",
+  "short": "White, a soft colour glow, chips",
+  "long": "White, a soft colour glow, chips. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=saas"
+ },
+ "mk-style-linkcard-docs": {
+  "title": "Documentation (link card)",
+  "short": "A side rule and a page path",
+  "long": "A side rule and a page path. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=docs"
+ },
+ "mk-style-linkcard-swiss": {
+  "title": "Swiss grid (link card)",
+  "short": "Rules, a red square, grotesque type",
+  "long": "Rules, a red square, grotesque type. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=swiss"
+ },
+ "mk-style-linkcard-blueprint": {
+  "title": "Blueprint (link card)",
+  "short": "White lines on blueprint blue",
+  "long": "White lines on blueprint blue. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=blueprint"
+ },
+ "mk-style-linkcard-glass": {
+  "title": "Frosted glass (link card)",
+  "short": "A frosted card on a bright gradient",
+  "long": "A frosted card on a bright gradient. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=glass"
+ },
+ "mk-style-linkcard-gradient": {
+  "title": "Vivid gradient (link card)",
+  "short": "A bright gradient and bold white type",
+  "long": "A bright gradient and bold white type. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=gradient"
+ },
+ "mk-style-linkcard-block": {
+  "title": "Colour block (link card)",
+  "short": "A bold colour panel holding the icon",
+  "long": "A bold colour panel holding the icon. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=block"
+ },
+ "mk-style-linkcard-brutal": {
+  "title": "Brutalist (link card)",
+  "short": "Thick borders, a hard shadow, mono",
+  "long": "Thick borders, a hard shadow, mono. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=brutal"
+ },
+ "mk-style-linkcard-retro": {
+  "title": "Retro stripes (link card)",
+  "short": "Seventies stripes and a soft fat serif",
+  "long": "Seventies stripes and a soft fat serif. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=retro"
+ },
+ "mk-style-linkcard-magazine": {
+  "title": "Magazine (link card)",
+  "short": "A huge serif headline and a red kicker",
+  "long": "A huge serif headline and a red kicker. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=magazine"
+ },
+ "mk-style-linkcard-midnight": {
+  "title": "Midnight glow (link card)",
+  "short": "Dark, soft glows, a glowing icon",
+  "long": "Dark, soft glows, a glowing icon. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=midnight"
+ },
+ "mk-style-linkcard-pastel": {
+  "title": "Pastel (link card)",
+  "short": "Soft pastel with a dotted grid",
+  "long": "Soft pastel with a dotted grid. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=pastel"
+ },
+ "mk-style-linkcard-newsprint": {
+  "title": "Newsprint (link card)",
+  "short": "Thick and thin rules, an old-style serif",
+  "long": "Thick and thin rules, an old-style serif. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=newsprint"
+ },
+ "mk-style-linkcard-neon": {
+  "title": "Neon terminal (link card)",
+  "short": "Black, mono type, an electric accent",
+  "long": "Black, mono type, an electric accent. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=neon"
+ },
+ "mk-style-linkcard-playful": {
+  "title": "Playful (link card)",
+  "short": "Bright blobs and a rounded face",
+  "long": "Bright blobs and a rounded face. One of the well-known everyday looks people recognise at a glance. It makes a social preview card or a README and profile banner from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "The preview image a link shows when shared",
+   "A repository or documentation banner",
+   "A profile or newsletter header"
+  ],
+  "demo": "maker:linkcard?style=playful"
+ },
+ "mk-style-receipt-receipt": {
+  "title": "Receipt (receipt list)",
+  "short": "A torn till receipt on charcoal",
+  "long": "A torn till receipt on charcoal. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=receipt"
+ },
+ "mk-style-receipt-bright": {
+  "title": "Receipt, bright (receipt list)",
+  "short": "A torn receipt on a bright gradient",
+  "long": "A torn receipt on a bright gradient. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=bright"
+ },
+ "mk-style-receipt-ticket": {
+  "title": "Ticket (receipt list)",
+  "short": "A cream ticket with a stub",
+  "long": "A cream ticket with a stub. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=ticket"
+ },
+ "mk-style-receipt-ledger": {
+  "title": "Ledger (receipt list)",
+  "short": "Ruled paper and handwritten entries",
+  "long": "Ruled paper and handwritten entries. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=ledger"
+ },
+ "mk-style-receipt-folio": {
+  "title": "Hotel folio (receipt list)",
+  "short": "An ivory folio on forest green, gold monogram",
+  "long": "An ivory folio on forest green, gold monogram. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=folio"
+ },
+ "mk-style-receipt-noir": {
+  "title": "Noir bill (receipt list)",
+  "short": "Black lacquer, gold rules, Bodoni",
+  "long": "Black lacquer, gold rules, Bodoni. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=noir"
+ },
+ "mk-style-receipt-tasting": {
+  "title": "Tasting menu (receipt list)",
+  "short": "Centred courses on cream, italic notes",
+  "long": "Centred courses on cream, italic notes. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=tasting"
+ },
+ "mk-style-receipt-statement": {
+  "title": "Private statement (receipt list)",
+  "short": "A navy band and a quiet ledger in Garamond",
+  "long": "A navy band and a quiet ledger in Garamond. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=statement"
+ },
+ "mk-style-receipt-couture": {
+  "title": "Couture invoice (receipt list)",
+  "short": "Spaced Didone capitals and hairlines on white",
+  "long": "Spaced Didone capitals and hairlines on white. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=couture"
+ },
+ "mk-style-receipt-champagne": {
+  "title": "Champagne (receipt list)",
+  "short": "A champagne card on a warm gradient",
+  "long": "A champagne card on a warm gradient. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=champagne"
+ },
+ "mk-style-receipt-emerald": {
+  "title": "Emerald card (receipt list)",
+  "short": "Deep green, gold corners, Cinzel",
+  "long": "Deep green, gold corners, Cinzel. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=emerald"
+ },
+ "mk-style-receipt-cellar": {
+  "title": "Wine list (receipt list)",
+  "short": "Bordeaux, cream type, dotted leaders",
+  "long": "Bordeaux, cream type, dotted leaders. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=cellar"
+ },
+ "mk-style-receipt-firstclass": {
+  "title": "First class pass (receipt list)",
+  "short": "A midnight pass with a gold stub",
+  "long": "A midnight pass with a gold stub. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=firstclass"
+ },
+ "mk-style-receipt-letterpress": {
+  "title": "Letterpress (receipt list)",
+  "short": "Cotton card on grey, a pressed Caslon",
+  "long": "Cotton card on grey, a pressed Caslon. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A year or trip in review",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:receipt?style=letterpress"
+ },
+ "mk-style-receipt-thermal": {
+  "title": "Thermal till roll (receipt list)",
+  "short": "A long white roll, mono type, a tear",
+  "long": "A long white roll, mono type, a tear. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=thermal"
+ },
+ "mk-style-receipt-cafe": {
+  "title": "Café slip (receipt list)",
+  "short": "Kraft paper, a script heading",
+  "long": "Kraft paper, a script heading. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=cafe"
+ },
+ "mk-style-receipt-diner": {
+  "title": "Guest check (receipt list)",
+  "short": "A green diner pad with red ruling",
+  "long": "A green diner pad with red ruling. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=diner"
+ },
+ "mk-style-receipt-swiss": {
+  "title": "Swiss table (receipt list)",
+  "short": "Rules, a red total, grotesque type",
+  "long": "Rules, a red total, grotesque type. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=swiss"
+ },
+ "mk-style-receipt-invoice": {
+  "title": "Modern invoice (receipt list)",
+  "short": "A colour header and a rounded card",
+  "long": "A colour header and a rounded card. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=invoice"
+ },
+ "mk-style-receipt-minimal": {
+  "title": "Minimal list (receipt list)",
+  "short": "White, hairlines, plain type",
+  "long": "White, hairlines, plain type. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=minimal"
+ },
+ "mk-style-receipt-poster": {
+  "title": "Bold list (receipt list)",
+  "short": "Big black capitals on a bright colour",
+  "long": "Big black capitals on a bright colour. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=poster"
+ },
+ "mk-style-receipt-neon": {
+  "title": "Neon terminal (receipt list)",
+  "short": "Black, green mono, a blinking feel",
+  "long": "Black, green mono, a blinking feel. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=neon"
+ },
+ "mk-style-receipt-pastel": {
+  "title": "Pastel card (receipt list)",
+  "short": "A rounded white card on lilac",
+  "long": "A rounded white card on lilac. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=pastel"
+ },
+ "mk-style-receipt-gradient": {
+  "title": "Glass on gradient (receipt list)",
+  "short": "A frosted card on a bright gradient",
+  "long": "A frosted card on a bright gradient. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=gradient"
+ },
+ "mk-style-receipt-newsprint": {
+  "title": "Newsprint (receipt list)",
+  "short": "Classified columns and heavy rules",
+  "long": "Classified columns and heavy rules. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=newsprint"
+ },
+ "mk-style-receipt-chalk": {
+  "title": "Chalkboard (receipt list)",
+  "short": "A café board in chalk",
+  "long": "A café board in chalk. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=chalk"
+ },
+ "mk-style-receipt-sheet": {
+  "title": "Spreadsheet (receipt list)",
+  "short": "Cells, a header row, a total row",
+  "long": "Cells, a header row, a total row. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=sheet"
+ },
+ "mk-style-receipt-arcade": {
+  "title": "Arcade score (receipt list)",
+  "short": "A dark screen with pixel type",
+  "long": "A dark screen with pixel type. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=arcade"
+ },
+ "mk-style-receipt-pass": {
+  "title": "Boarding pass (receipt list)",
+  "short": "A white pass with a perforated stub",
+  "long": "A white pass with a perforated stub. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=pass"
+ },
+ "mk-style-receipt-playful": {
+  "title": "Playful (receipt list)",
+  "short": "Bright blobs and a rounded card",
+  "long": "Bright blobs and a rounded card. One of the well-known everyday looks people recognise at a glance. It makes a list itemised like a receipt, bill or folio from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A year or trip in review",
+   "A menu-style list of moments",
+   "A playful tally or score sheet"
+  ],
+  "demo": "maker:receipt?style=playful"
+ },
+ "mk-style-payposter-counter": {
+  "title": "Counter card (payment poster)",
+  "short": "A white card on teal",
+  "long": "A white card on teal. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=counter"
+ },
+ "mk-style-payposter-bold": {
+  "title": "Bold (payment poster)",
+  "short": "Yellow, black bands, heavy type",
+  "long": "Yellow, black bands, heavy type. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=bold"
+ },
+ "mk-style-payposter-minimal": {
+  "title": "Print-friendly (payment poster)",
+  "short": "White with a thin border, saves ink",
+  "long": "White with a thin border, saves ink. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=minimal"
+ },
+ "mk-style-payposter-kraft": {
+  "title": "Café (payment poster)",
+  "short": "Kraft paper and a script heading",
+  "long": "Kraft paper and a script heading. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=kraft"
+ },
+ "mk-style-payposter-dark": {
+  "title": "Dark (payment poster)",
+  "short": "Near-black with a colour edge",
+  "long": "Near-black with a colour edge. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=dark"
+ },
+ "mk-style-payposter-maison": {
+  "title": "Maison ivory (payment poster)",
+  "short": "Ivory, a double frame, a gold-edged code",
+  "long": "Ivory, a double frame, a gold-edged code. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=maison"
+ },
+ "mk-style-payposter-noir": {
+  "title": "Noir and gold (payment poster)",
+  "short": "Black lacquer, Bodoni, a gold hairline",
+  "long": "Black lacquer, Bodoni, a gold hairline. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=noir"
+ },
+ "mk-style-payposter-emerald": {
+  "title": "Emerald salon (payment poster)",
+  "short": "Deep green, gold corners, Cinzel",
+  "long": "Deep green, gold corners, Cinzel. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=emerald"
+ },
+ "mk-style-payposter-bordeaux": {
+  "title": "Bordeaux (payment poster)",
+  "short": "Wine red, Playfair italic, cream card",
+  "long": "Wine red, Playfair italic, cream card. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=bordeaux"
+ },
+ "mk-style-payposter-private": {
+  "title": "Private bank (payment poster)",
+  "short": "Navy, Garamond, a fine gold rule",
+  "long": "Navy, Garamond, a fine gold rule. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=private"
+ },
+ "mk-style-payposter-champagne": {
+  "title": "Champagne (payment poster)",
+  "short": "A champagne gradient and Prata",
+  "long": "A champagne gradient and Prata. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=champagne"
+ },
+ "mk-style-payposter-marble": {
+  "title": "Marble (payment poster)",
+  "short": "Pale stone, a black serif",
+  "long": "Pale stone, a black serif. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=marble"
+ },
+ "mk-style-payposter-concierge": {
+  "title": "Concierge (payment poster)",
+  "short": "An ivory card on forest green with a monogram",
+  "long": "An ivory card on forest green with a monogram. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=concierge"
+ },
+ "mk-style-payposter-riviera": {
+  "title": "Riviera arch (payment poster)",
+  "short": "Sea blue on sand inside a fine arch",
+  "long": "Sea blue on sand inside a fine arch. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=riviera"
+ },
+ "mk-style-payposter-pearl": {
+  "title": "Pearl and blush (payment poster)",
+  "short": "Blush tones, a script heading",
+  "long": "Blush tones, a script heading. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A shop or café counter",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:payposter?style=pearl"
+ },
+ "mk-style-payposter-scan": {
+  "title": "Scan corners (payment poster)",
+  "short": "White, blue scan brackets, a clean sans",
+  "long": "White, blue scan brackets, a clean sans. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=scan"
+ },
+ "mk-style-payposter-band": {
+  "title": "Colour band (payment poster)",
+  "short": "The heading on a colour band",
+  "long": "The heading on a colour band. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=band"
+ },
+ "mk-style-payposter-saffron": {
+  "title": "Saffron (payment poster)",
+  "short": "A warm saffron card with marigold edges",
+  "long": "A warm saffron card with marigold edges. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=saffron"
+ },
+ "mk-style-payposter-market": {
+  "title": "Market stall (payment poster)",
+  "short": "A striped awning above the code",
+  "long": "A striped awning above the code. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=market"
+ },
+ "mk-style-payposter-neon": {
+  "title": "Neon (payment poster)",
+  "short": "Black, a glowing code tile, mono",
+  "long": "Black, a glowing code tile, mono. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=neon"
+ },
+ "mk-style-payposter-pastel": {
+  "title": "Pastel card (payment poster)",
+  "short": "A rounded white card on lilac",
+  "long": "A rounded white card on lilac. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=pastel"
+ },
+ "mk-style-payposter-gradient": {
+  "title": "Vivid gradient (payment poster)",
+  "short": "A bright gradient around a white card",
+  "long": "A bright gradient around a white card. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=gradient"
+ },
+ "mk-style-payposter-swiss": {
+  "title": "Swiss (payment poster)",
+  "short": "Rules, a red square, grotesque type",
+  "long": "Rules, a red square, grotesque type. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=swiss"
+ },
+ "mk-style-payposter-brutal": {
+  "title": "Brutalist (payment poster)",
+  "short": "Thick borders and a hard shadow",
+  "long": "Thick borders and a hard shadow. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=brutal"
+ },
+ "mk-style-payposter-chalk": {
+  "title": "Café board (payment poster)",
+  "short": "A chalkboard with a white code card",
+  "long": "A chalkboard with a white code card. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=chalk"
+ },
+ "mk-style-payposter-retro": {
+  "title": "Retro sunset (payment poster)",
+  "short": "Seventies stripes and a soft fat serif",
+  "long": "Seventies stripes and a soft fat serif. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=retro"
+ },
+ "mk-style-payposter-midnight": {
+  "title": "Midnight glow (payment poster)",
+  "short": "Dark with soft colour glows",
+  "long": "Dark with soft colour glows. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=midnight"
+ },
+ "mk-style-payposter-newsprint": {
+  "title": "Newsprint (payment poster)",
+  "short": "Heavy rules and an old-style serif",
+  "long": "Heavy rules and an old-style serif. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=newsprint"
+ },
+ "mk-style-payposter-sticker": {
+  "title": "Sticker (payment poster)",
+  "short": "A die-cut sticker with a dashed cut line",
+  "long": "A die-cut sticker with a dashed cut line. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=sticker"
+ },
+ "mk-style-payposter-playful": {
+  "title": "Playful (payment poster)",
+  "short": "Bright blobs and rounded type",
+  "long": "Bright blobs and rounded type. One of the well-known everyday looks people recognise at a glance. It makes a counter poster with a UPI or payment-link QR code from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A shop or café counter",
+   "A market stall or event table",
+   "A donation or tip jar"
+  ],
+  "demo": "maker:payposter?style=playful"
+ },
+ "mk-style-milestone-soft": {
+  "title": "Soft arch (milestone card)",
+  "short": "An arched photo on a soft tint",
+  "long": "An arched photo on a soft tint. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=soft"
+ },
+ "mk-style-milestone-bold": {
+  "title": "Big number (milestone card)",
+  "short": "Photo above a big yellow number",
+  "long": "Photo above a big yellow number. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=bold"
+ },
+ "mk-style-milestone-polaroid": {
+  "title": "Snapshot (milestone card)",
+  "short": "A tilted instant print",
+  "long": "A tilted instant print. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=polaroid"
+ },
+ "mk-style-milestone-badge": {
+  "title": "Badge (milestone card)",
+  "short": "The count in a round badge",
+  "long": "The count in a round badge. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=badge"
+ },
+ "mk-style-milestone-minimal": {
+  "title": "Full photo (milestone card)",
+  "short": "Full photo, words on a shade",
+  "long": "Full photo, words on a shade. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=minimal"
+ },
+ "mk-style-milestone-heirloom": {
+  "title": "Heirloom (milestone card)",
+  "short": "Ivory, a double frame, an oval portrait",
+  "long": "Ivory, a double frame, an oval portrait. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=heirloom"
+ },
+ "mk-style-milestone-noir": {
+  "title": "Noir and gold (milestone card)",
+  "short": "Black lacquer and a gold Didone numeral",
+  "long": "Black lacquer and a gold Didone numeral. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=noir"
+ },
+ "mk-style-milestone-emerald": {
+  "title": "Emerald jubilee (milestone card)",
+  "short": "Deep green, gold corners, engraved capitals",
+  "long": "Deep green, gold corners, engraved capitals. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=emerald"
+ },
+ "mk-style-milestone-bordeaux": {
+  "title": "Bordeaux (milestone card)",
+  "short": "A portrait beside a wine-red panel",
+  "long": "A portrait beside a wine-red panel. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=bordeaux"
+ },
+ "mk-style-milestone-grand": {
+  "title": "Grand hotel (milestone card)",
+  "short": "A full photograph in a white hairline frame",
+  "long": "A full photograph in a white hairline frame. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=grand"
+ },
+ "mk-style-milestone-champagne": {
+  "title": "Champagne (milestone card)",
+  "short": "A champagne gradient and a display serif",
+  "long": "A champagne gradient and a display serif. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=champagne"
+ },
+ "mk-style-milestone-seal": {
+  "title": "Gold seal (milestone card)",
+  "short": "The count inside a gold rosette seal",
+  "long": "The count inside a gold rosette seal. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=seal"
+ },
+ "mk-style-milestone-gallery": {
+  "title": "Gallery print (milestone card)",
+  "short": "A matted photograph and a museum caption",
+  "long": "A matted photograph and a museum caption. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=gallery"
+ },
+ "mk-style-milestone-riviera": {
+  "title": "Riviera arch (milestone card)",
+  "short": "Sea blue on sand, an arched photograph",
+  "long": "Sea blue on sand, an arched photograph. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=riviera"
+ },
+ "mk-style-milestone-pearl": {
+  "title": "Pearl and blush (milestone card)",
+  "short": "Blush silk tones, a script flourish",
+  "long": "Blush silk tones, a script flourish. One of the ten luxury looks: refined serif type, fine rules and deep or ivory tones, in the manner of a couture house, a fine jeweller, a private bank or a five-star hotel. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, takes over the fine rules and ornaments.",
+  "where": [
+   "A baby or pet milestone",
+   "A premium brand that wants quiet, expensive-looking print or posts",
+   "Gifts, invitations to private events, VIP clients"
+  ],
+  "demo": "maker:milestone?style=pearl"
+ },
+ "mk-style-milestone-swiss": {
+  "title": "Swiss grid (milestone card)",
+  "short": "Rules, a red square, a huge numeral",
+  "long": "Rules, a red square, a huge numeral. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=swiss"
+ },
+ "mk-style-milestone-poster": {
+  "title": "Big poster (milestone card)",
+  "short": "A giant condensed number",
+  "long": "A giant condensed number. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=poster"
+ },
+ "mk-style-milestone-calendar": {
+  "title": "Calendar page (milestone card)",
+  "short": "A tear-off calendar page",
+  "long": "A tear-off calendar page. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=calendar"
+ },
+ "mk-style-milestone-softcard": {
+  "title": "Soft card (milestone card)",
+  "short": "A rounded photo card on a pastel",
+  "long": "A rounded photo card on a pastel. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=softcard"
+ },
+ "mk-style-milestone-gradient": {
+  "title": "Vivid gradient (milestone card)",
+  "short": "A bright gradient and bold white type",
+  "long": "A bright gradient and bold white type. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=gradient"
+ },
+ "mk-style-milestone-split": {
+  "title": "Photo split (milestone card)",
+  "short": "Photo on one side, the count on white",
+  "long": "Photo on one side, the count on white. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=split"
+ },
+ "mk-style-milestone-serene": {
+  "title": "Serene (milestone card)",
+  "short": "Small type, a lot of white space",
+  "long": "Small type, a lot of white space. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=serene"
+ },
+ "mk-style-milestone-retro": {
+  "title": "Seventies (milestone card)",
+  "short": "A striped sun and a soft fat serif",
+  "long": "A striped sun and a soft fat serif. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=retro"
+ },
+ "mk-style-milestone-midnight": {
+  "title": "Midnight glow (milestone card)",
+  "short": "Dark with a soft colour glow",
+  "long": "Dark with a soft colour glow. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=midnight"
+ },
+ "mk-style-milestone-botanical": {
+  "title": "Botanical (milestone card)",
+  "short": "Sage and cream, an arched photo",
+  "long": "Sage and cream, an arched photo. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=botanical"
+ },
+ "mk-style-milestone-nursery": {
+  "title": "Nursery (milestone card)",
+  "short": "Pastel stars and rounded type",
+  "long": "Pastel stars and rounded type. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=nursery"
+ },
+ "mk-style-milestone-scrapbook": {
+  "title": "Scrapbook (milestone card)",
+  "short": "A taped snapshot with handwriting",
+  "long": "A taped snapshot with handwriting. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=scrapbook"
+ },
+ "mk-style-milestone-newsprint": {
+  "title": "Newsprint (milestone card)",
+  "short": "A front-page headline",
+  "long": "A front-page headline. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=newsprint"
+ },
+ "mk-style-milestone-brutal": {
+  "title": "Brutalist (milestone card)",
+  "short": "Thick borders, a hard shadow",
+  "long": "Thick borders, a hard shadow. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=brutal"
+ },
+ "mk-style-milestone-playful": {
+  "title": "Playful (milestone card)",
+  "short": "Bright blobs and a rounded face",
+  "long": "Bright blobs and a rounded face. One of the well-known everyday looks people recognise at a glance. It makes a “6 months today” style count from a start date from your words and photos as ordinary layers you can still edit. Your colour, when you pick one, replaces the accent or the background.",
+  "where": [
+   "A baby or pet milestone",
+   "An anniversary or sobriety count",
+   "A work anniversary post"
+  ],
+  "demo": "maker:milestone?style=playful"
+ }
+}

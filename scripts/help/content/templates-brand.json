@@ -1,0 +1,1253 @@
+{
+  "area": "templates-brand",
+  "title": "Templates, fonts and brand",
+  "blurb": "Ready-made templates for posts, invitations and weddings, swapping colours and fonts, the font library, your brand kit and free stock photos.",
+  "icon": "sparkles",
+  "hue": "photo",
+  "order": 7,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "design-templates",
+      "title": "Start from a design template",
+      "summary": "Browse ready-made designs, search by word, size or category, pick one and change the words and photos. It opens as an ordinary design you can edit freely.",
+      "time": "3 min",
+      "featured": true,
+      "keywords": [
+        "templates",
+        "design templates",
+        "template gallery",
+        "ready made designs",
+        "poster templates",
+        "instagram templates",
+        "flyer templates",
+        "start from a template"
+      ],
+      "launch": {
+        "href": "studio/?tool=templates",
+        "label": "Open the templates"
+      },
+      "video": {
+        "name": "design-templates",
+        "alt": "Screen recording: on a blank square page the Templates panel is opened, the list is scrolled, the word birthday is typed into the search box, a birthday template is clicked and fills the page, and one line of text is changed by double-clicking it.",
+        "caption": "Open Templates, search, pick one and change a line of text."
+      },
+      "steps": [
+        {
+          "title": "Open Templates",
+          "text": "In the Design Studio, choose **Templates** at the top of the left-hand column. The panel opens with three tabs: **Templates**, **Layouts** and **Resize**. You are on the first one. The **Open the templates** button above does the same.",
+          "shot": {
+            "name": "templates-open",
+            "alt": "The Design Studio with a blank square page. The Templates button in the left-hand column is ringed.",
+            "caption": "The Templates button on the left."
+          }
+        },
+        {
+          "title": "Look around",
+          "text": "The list starts with a shelf of featured designs. Scroll down for more shelves. Under the search box, a row of chips narrows the list: **All sizes**, **For you**, **New**, **Featured**, **Signature** and a chip for each kind of design.",
+          "shot": {
+            "name": "templates-browse",
+            "alt": "The Templates panel with the row of filter chips ringed and a shelf of featured designs below it.",
+            "caption": "The chips under the search box."
+          }
+        },
+        {
+          "title": "Search for what you need",
+          "text": "Type a word into the search box, such as **birthday**, **menu** or **sale**. The list shows only matching designs, grouped by size, and says how many it found.",
+          "shot": {
+            "name": "templates-search",
+            "alt": "The word birthday typed in the search box, which is ringed. Twelve templates are listed, grouped under Instagram post and Instagram portrait.",
+            "caption": "Twelve templates for birthday."
+          }
+        },
+        {
+          "title": "Click a template",
+          "text": "Click the one you like. On a blank page it fills the page at once and a message at the bottom says the page was replaced, with an **Undo** button. The page takes the size of the template.",
+          "shot": {
+            "name": "templates-applied",
+            "alt": "A pink birthday template now fills the square page. A message at the bottom reads Page replaced with Fortieth birthday post, with an Undo button, and it is ringed.",
+            "caption": "The page is filled. Undo is one click away."
+          }
+        },
+        {
+          "title": "Change the words",
+          "text": "Click a line of text once to select it. The panel switches to **Edit text**, with the font, size, alignment and colour. Double-click the line on the page to type over it. Click an empty part of the page when you are done.",
+          "shot": {
+            "name": "templates-edit",
+            "alt": "One line of text on the template is selected. The panel on the left shows Edit text with the font, size and colour, and a small bar above the text offers Duplicate, Delete, Lock and More.",
+            "caption": "A selected line and the Edit text panel."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "When it looks right, choose **Download** at the top right. See [Download a design](help:download-a-design) for every format."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Narrow the list by size",
+          "text": "Choose the **All sizes** chip to open a list of sizes: Instagram post, Instagram portrait, Story / Reel, Facebook, YouTube, LinkedIn, X, Pinterest and more, each with its pixel size and how many templates it has. Pick one to see only that size. The chip then shows the size with a small **x**: click it to clear the choice. **Back** leaves the size list without choosing.",
+          "shot": {
+            "name": "templates-sizes",
+            "alt": "The list of sizes under Social media, each with its size in pixels and the number of templates. Instagram portrait is highlighted.",
+            "caption": "Sizes, with a count for each."
+          }
+        },
+        {
+          "title": "Narrow the list by kind",
+          "text": "The other chips are kinds of design, such as **Christmas**, **Invitations**, **Wedding**, **Party**, **Sale**, **Food**, **Beauty**, **Corporate** and **Quote**. Click one to see only those. **New** shows designs added recently. **Featured** and **Signature** show the most considered ones. Near a season, a shelf for it (for example Christmas) appears in the list."
+        },
+        {
+          "title": "The full-screen gallery",
+          "text": "Choose **Gallery**, next to the search box, to see the templates in a large window with its own search box, a size menu and the same chips. It is easier for browsing a lot at once. Click a template to use it, or the **x** at the top right to close the window.",
+          "shot": {
+            "name": "templates-gallery-btn",
+            "alt": "The Gallery button next to the search box in the Templates panel is ringed.",
+            "caption": "The Gallery button."
+          }
+        },
+        {
+          "title": "What the gallery looks like",
+          "text": "The gallery fills most of the window. The name and the number of templates are at the top left, the search box in the middle and a size menu below.",
+          "shot": {
+            "name": "templates-gallery",
+            "alt": "The full-screen template gallery: a search box and size menu at the top, the filter chips, and a grid of templates.",
+            "caption": "The gallery is a large version of the same list."
+          }
+        },
+        {
+          "title": "When the page already has something on it",
+          "text": "If your page is not empty, clicking a template opens **Use this template** with a preview and three choices.",
+          "bullets": [
+            "**Add as a new page** puts the template on a new page after the current one.",
+            "**Replace this page** swaps the current page for the template.",
+            "**Open as a new design** starts a separate design and keeps the current one in Your designs."
+          ],
+          "shot": {
+            "name": "templates-ask",
+            "alt": "The Use this template window with a preview of a birthday drinks template and three buttons: Add as a new page, Replace this page and Open as a new design.",
+            "caption": "Choose how to use it."
+          },
+          "note": "Adding or replacing is a single step, so one **Undo** takes it back."
+        },
+        {
+          "title": "Start with a blank page of a size",
+          "text": "Each size group in the list has a **Blank** link at its right. Choose it to start an empty page of exactly that size. When you have picked a size, a **Blank** tile at the top of the list does the same.",
+          "shot": {
+            "name": "templates-blank-link",
+            "alt": "The Blank link at the right of the Instagram post heading is ringed.",
+            "caption": "Blank gives an empty page at that size."
+          }
+        },
+        {
+          "title": "Photos in templates",
+          "text": "The pictures in templates come from the free photo library built into JustEdit. To use your own photo instead, click the photo on the page and choose **Replace** in the bar above the page. See [Add photos to a design](help:add-photos-to-a-design)."
+        },
+        {
+          "title": "Make it match your brand",
+          "text": "After you have chosen a template, [Swap colours, fonts and text](help:swap-colours-fonts-and-text) changes a colour or font everywhere at once, and the [brand kit](help:brand-kit) keeps your own colours, fonts and logo ready."
+        }
+      ],
+      "tips": [
+        "Searching a platform name such as **linkedin** or **youtube** finds the sizes made for it.",
+        "If a search finds nothing, the panel suggests words that do find templates and offers to show matches in every size.",
+        "**Undo** (`Ctrl+Z`) goes back one step, including a template."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Z",
+          "Undo the last change, including a template"
+        ],
+        [
+          "Ctrl+Shift+Z",
+          "Redo"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Do I have to keep the template's size?",
+          "a": "No. Change it any time with Resize. See Resize a design."
+        },
+        {
+          "q": "Can I use a template for another page of the same design?",
+          "a": "Yes. When the page has content, choose Add as a new page in the Use this template window."
+        }
+      ],
+      "related": [
+        "social-media-templates",
+        "invitation-maker",
+        "swap-colours-fonts-and-text",
+        "brand-kit",
+        "start-a-design",
+        "download-a-design",
+        "resize-a-design"
+      ]
+    },
+    {
+      "slug": "social-media-templates",
+      "title": "Find a social media template for any platform",
+      "summary": "Pick a size for Instagram, Stories, YouTube, LinkedIn, X, Facebook or Pinterest and see only templates made for it, then fill in your words and photo.",
+      "time": "2 min",
+      "keywords": [
+        "social media templates",
+        "instagram template",
+        "linkedin banner",
+        "youtube thumbnail template",
+        "story template",
+        "facebook cover",
+        "x header",
+        "pinterest pin template"
+      ],
+      "launch": {
+        "href": "studio/?tool=templates&size=li-banner",
+        "label": "Open the LinkedIn banner templates"
+      },
+      "steps": [
+        {
+          "title": "Open the templates for a size",
+          "text": "Choose **Open the LinkedIn banner templates** above. The Templates panel opens already filtered to LinkedIn banners, shown as a chip with a small **x**. Under it are a **Blank LinkedIn banner** tile (1584 by 396 px) and the templates for that size.",
+          "shot": {
+            "name": "social-banners",
+            "alt": "The Templates panel filtered to LinkedIn banner. The LinkedIn banner chip is ringed and the first banner designs are listed below it.",
+            "caption": "The size chip says which size you are looking at."
+          }
+        },
+        {
+          "title": "Pick a different platform",
+          "text": "Click the size chip once to clear it, and again to open the list of sizes. The Social media group lists Instagram post, Instagram portrait, Story / Reel, Facebook post, Facebook cover, YouTube thumbnail, YouTube banner, LinkedIn post, LinkedIn banner, X post, X header and Pinterest pin, each with its size and a count.",
+          "shot": {
+            "name": "social-size-list",
+            "alt": "The list of sizes under Social media with their pixel sizes and the number of templates for each.",
+            "caption": "Every platform size, with a count."
+          }
+        },
+        {
+          "title": "Browse the templates for that size",
+          "text": "Choose a size to see only its templates. Stories, for example, are tall (1080 by 1920).",
+          "shot": {
+            "name": "social-stories",
+            "alt": "The Templates panel filtered to Story / Reel. A Blank Story / Reel tile is at the top and tall templates are listed below.",
+            "caption": "Tall story templates."
+          }
+        },
+        {
+          "title": "Use a template",
+          "text": "Click a template. From the home screen it opens as a new design at the right size. On a blank page it fills the page. The design takes the name of the template.",
+          "shot": {
+            "name": "social-applied",
+            "alt": "A YouTube thumbnail template is open on the page, 1280 by 720 px. The panel on the left still shows the YouTube thumbnail templates.",
+            "caption": "A thumbnail template, ready to edit."
+          }
+        },
+        {
+          "title": "Change the words and the photo",
+          "text": "Click each line of text to edit it. Click the photo and choose **Replace** to use your own. Then choose **Download**."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Sizes that are not in the list",
+          "text": "If the size you need is not there, choose **Custom size** on the studio home screen, or use [Resize a design](help:resize-a-design) to change a finished design to another size."
+        },
+        {
+          "title": "One design in every size",
+          "text": "Once you have a design you like, [Sizes for every platform](help:sizes-for-every-platform) and [Export for every size](help:export-every-size) turn it into the other sizes."
+        },
+        {
+          "title": "Search by platform name",
+          "text": "Searching for **linkedin**, **youtube**, **status** or **reel** also finds the sizes made for those places."
+        }
+      ],
+      "tips": [
+        "Check the size shown under the page (for example 1080 x 1080 px) before you download."
+      ],
+      "faq": [
+        {
+          "q": "Which size is best for WhatsApp Status?",
+          "a": "Story / Reel (1080 by 1920) is the same shape as a Status. Search the templates for status to see them."
+        }
+      ],
+      "related": [
+        "design-templates",
+        "sizes-for-every-platform",
+        "carousel-maker",
+        "thumbnail-maker",
+        "resize-a-design"
+      ]
+    },
+    {
+      "slug": "invitation-maker",
+      "title": "Make an invitation from a template",
+      "summary": "Choose an invitation design for a party, shower, graduation or dinner, change the names, date and place, and download a picture to send or a PDF to print.",
+      "time": "4 min",
+      "keywords": [
+        "invitation maker",
+        "party invitation",
+        "baby shower invitation",
+        "graduation invitation",
+        "invite template",
+        "rsvp card",
+        "5x7 invitation",
+        "engagement party"
+      ],
+      "launch": {
+        "href": "studio/?tool=templates&cat=invitations",
+        "label": "Open the invitation templates"
+      },
+      "steps": [
+        {
+          "title": "Open the invitation templates",
+          "text": "Choose **Open the invitation templates** above. The Templates panel opens with the **Invitations** chip already chosen and every invitation design listed, grouped by size.",
+          "shot": {
+            "name": "invitation-open",
+            "alt": "The Templates panel with the Invitations chip ringed and highlighted. Square invitation designs are listed below.",
+            "caption": "The Invitations chip is chosen."
+          }
+        },
+        {
+          "title": "Choose a size",
+          "text": "Scroll to the group you want. **Invitation & card 5 x 7** (1500 by 2100 px) is an upright card for print. Other groups include Instagram post, Instagram portrait, Story / Reel for chats and stories, A4 and Postcard.",
+          "shot": {
+            "name": "invitation-cards",
+            "alt": "The Invitation and card 5 by 7 group at the top of the list with designs for a fiftieth birthday, a kids birthday, a baby shower and a graduation party.",
+            "caption": "Upright 5 by 7 cards."
+          }
+        },
+        {
+          "title": "Click the design you like",
+          "text": "The design fills the page at its own size. The names, date and place are ordinary text, so click a line and type your own.",
+          "shot": {
+            "name": "invitation-applied",
+            "alt": "A black and gold fiftieth birthday invitation fills the page. The panel on the left still lists the 5 by 7 designs.",
+            "caption": "A 5 by 7 invitation, ready for your details."
+          }
+        },
+        {
+          "title": "Put in your details",
+          "text": "Change each line: the names, date, time and place. Click the photo and choose **Replace** if the design has one. [Swap colours, fonts and text](help:swap-colours-fonts-and-text) changes a name or a colour everywhere at once."
+        },
+        {
+          "title": "Download or print",
+          "text": "Choose **Download** at the top right. For chats, a picture is simplest. To print, save a PDF. See [Download a design](help:download-a-design)."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Ask guests to reply with a QR code",
+          "text": "Some templates are reply cards with a QR code, for example **Party RSVP card with WhatsApp code**. Search the templates for **rsvp** to find them. Click the code on the page and choose **Edit QR** in the bar above the page.",
+          "shot": {
+            "name": "invitation-qr",
+            "alt": "A reply card with a QR code selected. The Edit QR button in the bar above the page is ringed.",
+            "caption": "Select the code, then Edit QR."
+          },
+          "tip": "Check the code by scanning it with your phone before you send the card."
+        },
+        {
+          "title": "What a QR code can hold",
+          "text": "The **Edit QR code** window asks what the code holds: a link, text, Wi-Fi, a contact, an email, a phone number, an SMS, a chat link, a location, an event, a UPI payment, a WhatsApp message, a social profile or an app store link. Pick one, fill in the details and choose **Update QR code**. The window says whether the code scans, and that it is made on this device.",
+          "shot": {
+            "name": "invitation-qr-edit",
+            "alt": "The Edit QR code window. On the right are the choices for what the code holds, then a row of looks. Update QR code is at the bottom right.",
+            "caption": "What the code holds, and its look."
+          }
+        },
+        {
+          "title": "Other kinds of invitation",
+          "text": "The same list holds engagement, house-warming, baby shower, graduation and dinner designs. See [Birthday invitations](help:birthday-invitation-maker) and [Wedding invitations](help:wedding-invitation-maker) for those collections, and [Invitation with a QR code](help:invitation-with-qr-code) for the quick maker."
+        },
+        {
+          "title": "Make a matching set",
+          "text": "Add pages for a save the date, a details card or a story in the same style. See [Pages in a design](help:design-pages)."
+        }
+      ],
+      "tips": [
+        "Check the spelling of names and the date twice. Everything stays editable from Your designs.",
+        "Print the 5 by 7 size at actual size, or take the PDF to a print shop."
+      ],
+      "faq": [
+        {
+          "q": "Are my guests' names uploaded anywhere?",
+          "a": "No. Names, places and photos you type or add stay on this device until you send the picture yourself."
+        }
+      ],
+      "related": [
+        "design-templates",
+        "birthday-invitation-maker",
+        "wedding-invitation-maker",
+        "invitation-with-qr-code",
+        "qr-code-maker",
+        "event-kit"
+      ]
+    },
+    {
+      "slug": "wedding-invitation-maker",
+      "title": "Make a wedding invitation and matching cards",
+      "summary": "Pick a wedding design, narrow it by tradition, change the names and details, then add pages for the save the date, reply card and details in the same style.",
+      "time": "5 min",
+      "keywords": [
+        "wedding invitation",
+        "save the date",
+        "rsvp card",
+        "mehndi invitation",
+        "sangeet",
+        "anand karaj",
+        "nikah",
+        "wedding templates",
+        "indian wedding invitation"
+      ],
+      "launch": {
+        "href": "studio/?tool=templates&cat=wedding",
+        "label": "Open the wedding templates"
+      },
+      "steps": [
+        {
+          "title": "Open the wedding templates",
+          "text": "Choose **Open the wedding templates** above. The **Wedding** chip is chosen and the list shows wedding designs grouped by size: Instagram post, Story / Reel, Pinterest pin, Postcard, Invitation & card 5 x 7, Invitation 7 x 5 and RSVP & details card.",
+          "shot": {
+            "name": "wedding-open",
+            "alt": "The Templates panel with the Wedding chip ringed. Below it a row of tradition chips starts with All traditions, and the wedding designs are listed.",
+            "caption": "Wedding chosen, with a row of traditions below."
+          }
+        },
+        {
+          "title": "Choose a tradition",
+          "text": "A second row of chips lists traditions: **Christian**, **Catholic**, **Hindu, North**, **Hindu, South**, **Sikh**, **Jewish**, **Muslim**, **Chinese**, **Buddhist**, **Jain**, **Parsi**, **Nigerian**, **Greek Orthodox**, **Civil** and **Interfaith**. Each shows how many designs it has. Scroll the row sideways to see them all. **All traditions** clears the choice.",
+          "shot": {
+            "name": "wedding-traditions",
+            "alt": "The row of tradition chips under the Wedding chip is ringed: All traditions, Christian, Catholic and Hindu North are visible.",
+            "caption": "Scroll the row sideways for more."
+          }
+        },
+        {
+          "title": "See only that tradition",
+          "text": "Only the designs for that tradition stay in the list. Choosing Sikh, for example, leaves two designs.",
+          "shot": {
+            "name": "wedding-sikh",
+            "alt": "The list after choosing Sikh: two invitation designs in the 5 by 7 group. The tradition chip row is ringed.",
+            "caption": "Two designs for one tradition."
+          }
+        },
+        {
+          "title": "Open one and put in your details",
+          "text": "Click a design. It opens as a new design at its size. Click each line to change the names, date and place. Click the photo and choose **Replace** to use your own.",
+          "shot": {
+            "name": "wedding-applied",
+            "alt": "A Sikh wedding invitation with names, date and venue fills the page.",
+            "caption": "Every line is editable text."
+          }
+        },
+        {
+          "title": "Make the rest of the set",
+          "text": "Choose **Pages** above the page, then **Duplicate** to copy the card. Change the words on the copy for the next event. **Download all as PDF** or **PNGs (ZIP)** in the same panel saves every page.",
+          "shot": {
+            "name": "wedding-pages",
+            "alt": "The Pages panel with the Pages button and the Duplicate button ringed. It shows one page and the buttons Download all as PDF and PNGs (ZIP).",
+            "caption": "Duplicate a page for each card."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "One card for each function",
+          "text": "For haldi, mehndi and sangeet, make the first card, then use **Duplicate** in Pages and change the function, date and venue so the cards match."
+        },
+        {
+          "title": "Writing in other scripts",
+          "text": "Type or paste the text and open the font list. Its **Language** menu narrows the fonts to those that cover a script, such as Hindi. See [Find and use fonts](help:font-library)."
+        },
+        {
+          "title": "Save the date, reply cards and signs",
+          "text": "Search for **save the date** or **rsvp** to find matching sizes. For a ready-made set, see [Wedding suite](help:wedding-suite)."
+        },
+        {
+          "title": "A QR code for the venue or your replies",
+          "text": "Some reply cards carry a QR code. Select it and choose **Edit QR** to point it at a map or your reply link. See [Make an invitation](help:invitation-maker)."
+        }
+      ],
+      "tips": [
+        "Use [Swap colours, fonts and text](help:swap-colours-fonts-and-text) to change both names everywhere at once."
+      ],
+      "faq": [
+        {
+          "q": "What size is best for WhatsApp?",
+          "a": "Story / Reel (1080 by 1920) fills a phone screen. For print, use Invitation & card 5 x 7."
+        }
+      ],
+      "related": [
+        "invitation-maker",
+        "birthday-invitation-maker",
+        "wedding-suite",
+        "design-pages",
+        "font-library",
+        "qr-code-maker"
+      ]
+    },
+    {
+      "slug": "birthday-invitation-maker",
+      "title": "Make a birthday invitation",
+      "summary": "Search the party templates for a birthday design, change the name, age, date and place, and share the picture in the group chat or print it.",
+      "time": "3 min",
+      "keywords": [
+        "birthday invitation",
+        "party invitation",
+        "kids birthday",
+        "40th birthday",
+        "birthday template",
+        "birthday card"
+      ],
+      "launch": {
+        "href": "studio/?tool=templates&cat=party&q=birthday",
+        "label": "Open the birthday templates"
+      },
+      "steps": [
+        {
+          "title": "Open the birthday templates",
+          "text": "Choose **Open the birthday templates** above. The **Party** chip is chosen and the word **birthday** is already in the search box. The list shows the birthday designs, grouped by size.",
+          "shot": {
+            "name": "birthday-open",
+            "alt": "The Templates panel with the search box and the Party chip ringed. The word birthday is typed in the box and ten templates are listed.",
+            "caption": "Party chip and birthday search."
+          }
+        },
+        {
+          "title": "Pick a design",
+          "text": "There are designs for children, for milestone birthdays and for drinks with friends. Click one to open it as a new design.",
+          "shot": {
+            "name": "birthday-applied",
+            "alt": "A pink Forty and Fabulous birthday invitation fills the square page.",
+            "caption": "The design opens at its own size."
+          }
+        },
+        {
+          "title": "Change the name, age and place",
+          "text": "Click a line, such as the line with the name and age, to select it. Double-click to type over it. Do the same for the date, time and place.",
+          "shot": {
+            "name": "birthday-edit",
+            "alt": "One line of text is being edited: Asha turns 50 is typed in place of the original line. The panel on the left shows Edit text.",
+            "caption": "Double-click a line to type."
+          }
+        },
+        {
+          "title": "Use your own photo",
+          "text": "If the design has a photo, click it and choose **Replace** in the bar above the page. Photos you choose stay on this device."
+        },
+        {
+          "title": "Share or print",
+          "text": "Choose **Download** at the top right. A picture is best for a group chat. Choose a PDF to print.",
+          "shot": {
+            "name": "birthday-download",
+            "alt": "The blue Download button at the top right of the studio is ringed.",
+            "caption": "Download is at the top right."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Pick the right size",
+          "text": "Square posts suit feeds. Instagram portrait is taller. **Story / Reel** is the full phone-screen shape for chats and stories. For print, use the **Invitations** chip to find the 5 x 7 cards. See [Make an invitation](help:invitation-maker)."
+        },
+        {
+          "title": "Add a reply link",
+          "text": "Put your phone number or reply link in a QR code. See [Make an invitation](help:invitation-maker) and [QR code maker](help:qr-code-maker)."
+        },
+        {
+          "title": "Matching extras",
+          "text": "After the party, try the [photobooth strip](help:photobooth-strip) or a [recap collage](help:recap-collage)."
+        }
+      ],
+      "tips": [
+        "Search for the age as a number or a word, for example **fiftieth** or **kids**, to find a closer match."
+      ],
+      "faq": [
+        {
+          "q": "Is the child's name or photo uploaded?",
+          "a": "No. Names, addresses and photos stay on this device until you send the picture yourself."
+        }
+      ],
+      "related": [
+        "invitation-maker",
+        "wedding-invitation-maker",
+        "design-templates",
+        "photobooth-strip",
+        "recap-collage",
+        "qr-code-maker"
+      ]
+    },
+    {
+      "slug": "swap-colours-fonts-and-text",
+      "title": "Swap colours, fonts and text everywhere at once",
+      "summary": "Change one colour, one font or one word across the whole design, on every page, in one go. Also copy the look of one text onto others.",
+      "time": "4 min",
+      "keywords": [
+        "replace colour",
+        "change colour everywhere",
+        "find and replace text",
+        "replace font",
+        "swap fonts",
+        "replace all",
+        "format painter",
+        "copy style",
+        "recolour template"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open the swap panel",
+          "text": "With a design open, choose **Swap colours, fonts & text** in the bar above the page. A panel called **Replace all** opens with four tabs: **Colours**, **Text**, **Fonts** and **Styles**.",
+          "shot": {
+            "name": "swap-open",
+            "alt": "A green quote design on the page. The Swap colours, fonts and text button above the page is ringed.",
+            "caption": "The button above the page."
+          }
+        },
+        {
+          "title": "Look at the tabs",
+          "text": "Each tab works on the whole design, on every page. The first tab, **Colours**, lists every colour the design uses.",
+          "shot": {
+            "name": "swap-tabs",
+            "alt": "The Replace all panel with its four tabs ringed: Colours, Text, Fonts and Styles. Three colours are listed below.",
+            "caption": "Four tabs, one job each."
+          }
+        },
+        {
+          "title": "Change a colour",
+          "text": "On **Colours**, click the colour you want to change. Each colour shows how many times it is used and where, for example **2 uses, text, fill**. A picker opens with the old colour on the left and the new one on the right. Type a new value in the box, or drag in the picker. The page shows the new colour right away.",
+          "shot": {
+            "name": "swap-colour",
+            "alt": "The Colours tab with one colour chosen. The picker shows the old colour changing to a new red one, the quote mark on the page is already red, and the Change all button is ringed.",
+            "caption": "Pick the colour, then Change all."
+          }
+        },
+        {
+          "title": "Choose Change all",
+          "text": "Choose **Change all** to keep it. Every fill, text, icon, outline, shadow, gradient and background that used that colour changes. **Cancel** leaves things as they were.",
+          "shot": {
+            "name": "swap-colour-done",
+            "alt": "The design after the change: the gold quote mark and small line are now red.",
+            "caption": "The change is made everywhere."
+          }
+        },
+        {
+          "title": "Change a word or name",
+          "text": "Open the **Text** tab. Type the word in **Find text** and its replacement in **Replace with**. The panel lists each match by page. Choose **Replace** beside one match, or **Replace all** to change them all.",
+          "shot": {
+            "name": "swap-text",
+            "alt": "The Text tab with Mara Okonkwo in the Find text box and Asha Rao in the Replace with box, both ringed. One match is listed on Page 1 with a Replace button, and Replace all (1) is at the bottom.",
+            "caption": "Find, replace with, then Replace all."
+          }
+        },
+        {
+          "title": "See the result",
+          "text": "The page updates and a message says how many matches were replaced, with an **Undo** button.",
+          "shot": {
+            "name": "swap-text-done",
+            "alt": "The name on the page now reads Asha Rao, FOUNDER. A message at the bottom says Replaced 1 match, with Undo.",
+            "caption": "Replaced, with Undo."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Fonts tab: change a font everywhere",
+          "text": "The **Fonts** tab shows one card for each font and weight the design uses, with a sample and how many texts use it. Pick a replacement font and weight in the two menus and the page previews it. Tick **Only** the weight (for example **Only Semibold**) to change just that weight. Then choose **Replace everywhere**.",
+          "shot": {
+            "name": "swap-fonts",
+            "alt": "The Fonts tab. The first card, ringed, shows a sample line in Inter Semibold used by 2 texts, two menus for font and weight, a tick box Only Semibold and a Replace everywhere button.",
+            "caption": "One card for each font in the design."
+          }
+        },
+        {
+          "title": "Styles tab: copy a look",
+          "text": "The **Styles** tab has a **Format painter**: select a text and choose **Copy style**, select other items and choose **Paste to selection** to give them the same font, colours, effects, border, shadow and corners. Under **Text styles in this design** each style has **Apply to all** and **Select on page**.",
+          "shot": {
+            "name": "swap-styles",
+            "alt": "The Styles tab. It shows Copy style and Paste to selection under Format painter, then a list of text styles in this design, each with Apply to all and Select on page buttons.",
+            "caption": "Copy a style and paste it onto others."
+          }
+        },
+        {
+          "title": "Text options",
+          "text": "On the **Text** tab, **Match case** finds only the same capital letters and **Whole words** skips matches inside longer words."
+        },
+        {
+          "title": "Many pages, one undo",
+          "text": "On a design with several pages, a change reaches every page and one **Undo** takes it back."
+        },
+        {
+          "title": "Your brand colours in the picker",
+          "text": "The colour picker shows a **Brand kit** row. Colours you saved in the [brand kit](help:brand-kit) are one click away."
+        }
+      ],
+      "tips": [
+        "Swap a template's colours first, then its fonts. Three or four changes make a template look like your own.",
+        "A colour that is nearly the same, such as a slightly lighter green, is listed as a separate colour."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Z",
+          "Undo a swap"
+        ],
+        [
+          "Ctrl+H",
+          "Open Find and replace text"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Does it change my photos?",
+          "a": "No. It changes colours, text and fonts. Photos are left alone."
+        },
+        {
+          "q": "Can I undo a swap?",
+          "a": "Yes. Choose Undo in the message, or press Ctrl+Z."
+        }
+      ],
+      "related": [
+        "design-templates",
+        "brand-kit",
+        "font-library",
+        "add-and-style-text",
+        "backgrounds-and-colours"
+      ]
+    },
+    {
+      "slug": "font-library",
+      "title": "Find and use fonts",
+      "summary": "Search hundreds of fonts, narrow them by style, feel or language, try them on your text, keep favourites and save fonts to use offline.",
+      "time": "4 min",
+      "keywords": [
+        "fonts",
+        "font library",
+        "choose a font",
+        "google fonts",
+        "font pairing",
+        "hindi fonts",
+        "offline fonts",
+        "favourite fonts",
+        "handwriting font"
+      ],
+      "launch": {
+        "href": "studio/?tool=fonts",
+        "label": "Open the font library"
+      },
+      "video": {
+        "name": "font-library",
+        "alt": "Screen recording: a line of quote text is selected, the font name in the bar above the page is clicked, the word serif is typed in the search box, three fonts are pointed at in turn and one is clicked, and the quote changes to that font.",
+        "caption": "Select text, open the font list, search and pick a font."
+      },
+      "steps": [
+        {
+          "title": "Select some text",
+          "text": "Click a line of text on your design. A bar appears above the page with the name of its font at the left.",
+          "shot": {
+            "name": "font-open",
+            "alt": "A quote on a green design is selected. The font name Cormorant Garamond at the left of the bar above the page is ringed.",
+            "caption": "The font name is a button."
+          }
+        },
+        {
+          "title": "Open the font list",
+          "text": "Click the font name. The panel changes to **Fonts**. At the top is a card for the current font: its name, whether it has several weights, a **Weight** slider, fonts that go well with it, and **Save for offline**.",
+          "shot": {
+            "name": "font-current",
+            "alt": "The Fonts panel. The card for the current font is ringed: Cormorant Garamond, a Weight slider at 500, a Goes well with row and a Save for offline button.",
+            "caption": "The card for the font you are using."
+          }
+        },
+        {
+          "title": "Search or filter",
+          "text": "Type a name or a word in **Search**. Use the **Style**, **Feel** and **Language** menus to narrow the list, for example Feel set to Elegant. A count under the chips says how many fonts match.",
+          "shot": {
+            "name": "font-filters",
+            "alt": "The Style, Feel and Language menus are ringed. Feel is set to Elegant and 66 fonts are listed, starting with Playfair Display.",
+            "caption": "Narrow by style, feel or language."
+          }
+        },
+        {
+          "title": "Pick a font",
+          "text": "Click a font in the list. Your selected text changes to it at once and the card at the top shows it. Click another to try it. **Undo** goes back."
+        },
+        {
+          "title": "Keep the ones you like",
+          "text": "Click the star beside a font to add it to your favourites. The **Favourites** chip lists them.",
+          "shot": {
+            "name": "font-favourite",
+            "alt": "A filled star beside Playfair Display in the list is ringed.",
+            "caption": "The star keeps a font as a favourite."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Views: All, Recent, Favourites and more",
+          "text": "Under the menus, a row of chips changes what the list shows: **All**, **Recent** (fonts you used lately), **Favourites**, **In this design** (the fonts this design already uses), **Saved on this device** and **JustEdit originals**. Scroll the row sideways to see them all.",
+          "shot": {
+            "name": "font-views",
+            "alt": "The row of view chips is ringed, with Favourites chosen. One font, Playfair Display with a filled star, is listed.",
+            "caption": "Favourites shows the starred fonts."
+          }
+        },
+        {
+          "title": "JustEdit originals",
+          "text": "The **JustEdit originals** chip shows the typefaces made for JustEdit. A second row of chips sorts them by the job they do: **All**, **Attention**, **Trust**, **Positive feeling**, **Tension**, **Display & poster** and **Brand & retro**. See [JustEdit original fonts](help:justedit-original-fonts).",
+          "shot": {
+            "name": "font-originals",
+            "alt": "The JustEdit originals view. The row of job chips is ringed: All, Attention, Trust, Positive feeling and Tension. Spotlit, Hearthbook and Spikemark are listed.",
+            "caption": "Originals, sorted by job."
+          }
+        },
+        {
+          "title": "Fonts that go well together",
+          "text": "The card at the top shows **Goes well with** fonts. Click one to use it for the text you have selected, which is an easy way to pick a second font for a heading and body text."
+        },
+        {
+          "title": "Weight",
+          "text": "A font with a **Weight** slider can be made lighter or bolder. Drag the slider. Fonts with only a few weights show fewer steps."
+        },
+        {
+          "title": "Fonts for other languages",
+          "text": "Choose a script in the **Language** menu, such as Hindi (Devanagari), to see only fonts that cover it. If a font lacks a letter you typed, JustEdit draws that letter with a matching font and tells you once."
+        },
+        {
+          "title": "Save fonts for offline use",
+          "text": "A font downloads the first time you use it, and the fonts of a saved design are kept on this device. To keep more, open the **Saved on this device** chip. It offers **Save** for **This design**, **JustEdit originals**, **Essentials** (popular fonts), a menu of languages, and **Everything**, each with its size.",
+          "shot": {
+            "name": "font-save",
+            "alt": "The Saved on this device view with the save list ringed: This design, JustEdit originals, Essentials, a language menu and Everything, each with a Save button and its size.",
+            "caption": "Save a set of fonts for no connection."
+          },
+          "note": "Fonts are stored on this device. Nothing about your text is sent anywhere."
+        }
+      ],
+      "tips": [
+        "Two fonts are usually enough: one for headings and one for body text.",
+        "On a touch screen, the first tap on a font previews it on your text and says Previewing. Tap again to use it.",
+        "A font's licence is shown on its card. The fonts in the library are free to use in your designs."
+      ],
+      "faq": [
+        {
+          "q": "Can I use my own font file?",
+          "a": "Not from the font list. It lists the fonts that come with JustEdit."
+        },
+        {
+          "q": "Do I need a connection?",
+          "a": "A font downloads when you first use it. Saved fonts work without a connection."
+        }
+      ],
+      "related": [
+        "justedit-original-fonts",
+        "add-and-style-text",
+        "swap-colours-fonts-and-text",
+        "brand-kit",
+        "storage-manager"
+      ]
+    },
+    {
+      "slug": "justedit-original-fonts",
+      "title": "Try the JustEdit original fonts",
+      "summary": "Type your own words in the original typefaces made for JustEdit, see which job each is good for, and open one in the studio with a single click.",
+      "time": "2 min",
+      "keywords": [
+        "justedit original fonts",
+        "original typefaces",
+        "poster fonts",
+        "display fonts",
+        "free fonts",
+        "stencil font",
+        "pixel font",
+        "blackletter"
+      ],
+      "launch": {
+        "href": "fonts/",
+        "label": "Open the original fonts page"
+      },
+      "steps": [
+        {
+          "title": "Open the fonts page",
+          "text": "Choose **Open the original fonts page** above. At the top is a box labelled **Try your own text** and a row of groups: **Attention**, **Trust**, **Positive feeling**, **Tension** and **Display and poster**.",
+          "shot": {
+            "name": "originals-top",
+            "alt": "The JustEdit originals page with a heading, a Try your own text box, and the group buttons Attention, Trust, Positive feeling, Tension and Display and poster.",
+            "caption": "The page at the top."
+          }
+        },
+        {
+          "title": "Type your own text",
+          "text": "Click the box and type a word or a name, such as the name of your shop. Every sample on the page changes to your words.",
+          "shot": {
+            "name": "originals-type",
+            "alt": "The Try your own text box is ringed and holds Maple Street Bakery. The Regular and Bold buttons are to its right.",
+            "caption": "Your words in every font."
+          }
+        },
+        {
+          "title": "Choose Regular or Bold",
+          "text": "Use **Regular** and **Bold**, next to the box, to see the samples in either weight."
+        },
+        {
+          "title": "Jump to a group",
+          "text": "Choose a group button to scroll to it. Each group says what its fonts are for: Attention for one loud line, Trust for prices, notices and menus, Positive feeling for invitations and treats, Tension for warnings and sport, and Display and poster for big headlines.",
+          "shot": {
+            "name": "originals-groups",
+            "alt": "The Trust button is ringed in the row of groups under the text box.",
+            "caption": "Pick a group."
+          }
+        },
+        {
+          "title": "Read about each font",
+          "text": "Each font has a name, a one-line description, tags such as bold or calm, and a line on what it suits.",
+          "shot": {
+            "name": "originals-group",
+            "alt": "The Trust group showing two fonts, Anchorline and Northwall, with samples of Maple Street Bakery, descriptions and Use in the studio buttons.",
+            "caption": "A sample, a note and a button for each font."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Open a font in the studio",
+          "text": "Choose **Use in the studio** under a font. The studio opens with a window, **Shared template**, showing a square design with your sample text in that font. Choose **Use this template** to open it as a new design and edit it.",
+          "shot": {
+            "name": "originals-use",
+            "alt": "A Use in the studio button under a font is ringed.",
+            "caption": "Use in the studio."
+          }
+        },
+        {
+          "title": "The window in the studio",
+          "text": "The window names the design after the font, says it is one page of 1080 by 1080 and that opening it adds a new design to Your designs.",
+          "shot": {
+            "name": "originals-dialog",
+            "alt": "The Shared template window in the studio with a dark square preview showing Maple Street Bakery in a heavy condensed font, and the Use this template button ringed.",
+            "caption": "Use this template opens the design."
+          }
+        },
+        {
+          "title": "Edit it like any design",
+          "text": "The text is a normal text layer, so you can change the words, size and colour, or pick another font from the [font library](help:font-library).",
+          "shot": {
+            "name": "originals-studio",
+            "alt": "The design open in the studio: Maple Street Bakery in cream on a dark square page.",
+            "caption": "Ready to edit."
+          }
+        },
+        {
+          "title": "Use the fonts in everything",
+          "text": "The originals are in the studio's font list under the **JustEdit originals** chip, so you can use them on any design, in a template or a PDF."
+        }
+      ],
+      "tips": [
+        "The page heading says twenty typefaces, but the page also has a group for display and poster fonts and the studio lists more originals."
+      ],
+      "faq": [
+        {
+          "q": "Are the fonts free?",
+          "a": "Yes. They are made for JustEdit and free to use in your designs."
+        },
+        {
+          "q": "Does my text leave my device?",
+          "a": "No. The words you type on this page stay in your browser."
+        }
+      ],
+      "related": [
+        "font-library",
+        "add-and-style-text",
+        "design-templates"
+      ]
+    },
+    {
+      "slug": "brand-kit",
+      "title": "Save your brand colours, fonts and logo",
+      "summary": "Keep your colours, headline and body fonts and logos in one place on this device, then use them on any design with one click.",
+      "time": "4 min",
+      "keywords": [
+        "brand kit",
+        "brand colours",
+        "brand fonts",
+        "logo",
+        "company colours",
+        "brand file",
+        "save logo",
+        "colour palette"
+      ],
+      "launch": {
+        "href": "studio/?tool=brand",
+        "label": "Open the brand kit"
+      },
+      "video": {
+        "name": "brand-kit",
+        "alt": "Screen recording: Menu, then the Edit tab, then Brand kit is opened, colours from the quote design are added, a heading and body font are chosen, a logo is added from a file and clicked to place it on the design.",
+        "caption": "Menu, Edit, Brand kit: colours, fonts and a logo."
+      },
+      "steps": [
+        {
+          "title": "Open the brand kit",
+          "text": "Choose **Menu** at the top left of the studio, open the **Edit** tab and choose **Brand kit**. On the studio home screen you can also choose **Brand kit** in the left-hand list. The panel has four parts: **Brand colours**, **Brand fonts**, **Logos** and **Brand file**.",
+          "shot": {
+            "name": "brand-menu",
+            "alt": "The Menu is open on its Edit tab. The Brand kit card is ringed.",
+            "caption": "Menu, Edit, Brand kit."
+          }
+        },
+        {
+          "title": "Add your colours",
+          "text": "Choose **Add all colours from this design** to save every colour the design uses, or the **+** box to pick one yourself. The picker opens with a **Add to brand kit** button at the bottom.",
+          "shot": {
+            "name": "brand-add-colour",
+            "alt": "The Add a brand colour picker, scrolled to the bottom, with a purple colour chosen. The Add to brand kit button is ringed.",
+            "caption": "Pick a colour, then Add to brand kit."
+          }
+        },
+        {
+          "title": "See your colours",
+          "text": "Your colours appear as squares. The number at the top right of the section counts them. Click a square to use it; right-click one to remove it.",
+          "shot": {
+            "name": "brand-colours",
+            "alt": "The Brand colours section with four squares ringed and the Add all colours from this design button ringed.",
+            "caption": "Four colours saved."
+          }
+        },
+        {
+          "title": "Choose your fonts",
+          "text": "Under **Brand fonts**, choose a font for **heading**, **subheading** and **body** from the menus. **Add** next to a font puts a sample text in that font on the design.",
+          "shot": {
+            "name": "brand-fonts",
+            "alt": "The Brand fonts section. The heading row is ringed with Fraunces chosen, and the body row has Inter chosen.",
+            "caption": "A font for each job."
+          }
+        },
+        {
+          "title": "Add your logo",
+          "text": "Choose **Add logo** and pick an image file. PNG, SVG, WebP and JPG work, and you can keep up to 12. Click a logo in the panel to place it on the design.",
+          "shot": {
+            "name": "brand-logos",
+            "alt": "The Logos section. A round red logo with a star is ringed, with the Add logo box beside it and the count 1 of 12.",
+            "caption": "Click a logo to place it."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Use a brand colour",
+          "text": "Select a text, shape or the page and click a square under **Brand colours**. It takes that colour. A bar may offer **Change all** to swap the old colour on everything else too.",
+          "shot": {
+            "name": "brand-apply",
+            "alt": "A quote text is selected and its colour has turned purple. The first Brand colours square is ringed and a bar asks whether to change all 3 other items to the new colour.",
+            "caption": "One click colours the selection."
+          }
+        },
+        {
+          "title": "Brand colours in every colour picker",
+          "text": "Your brand colours appear under **Brand kit** in every colour picker, including the one in [Swap colours, fonts and text](help:swap-colours-fonts-and-text).",
+          "shot": {
+            "name": "brand-in-picker",
+            "alt": "The colour picker in the Replace all panel with the Brand kit row ringed, showing four saved colours.",
+            "caption": "Brand kit colours inside a picker."
+          }
+        },
+        {
+          "title": "Save an image as a logo",
+          "text": "Click a picture on your design. The Logos section then offers **Save selected image as a logo**."
+        },
+        {
+          "title": "The brand file",
+          "text": "**Export brand file** saves your colours, fonts and logos as one file, brand.jebrand.json. **Import brand file** loads one. People, assistants and scripts can read it. See [The brand file](help:brand-file).",
+          "shot": {
+            "name": "brand-file",
+            "alt": "The Brand file section with the Import brand file and Export brand file buttons ringed.",
+            "caption": "Import and export."
+          },
+          "note": "Your brand kit is stored in this browser on this device. It is not uploaded. A different browser or device starts empty until you import a brand file."
+        },
+        {
+          "title": "Start with an empty kit",
+          "text": "A new kit shows zero colours, **Not set** for each font and an empty Logos box.",
+          "shot": {
+            "name": "brand-empty",
+            "alt": "The brand kit when it is empty: zero colours, Not set for heading, subheading and body fonts, and an empty Logos box.",
+            "caption": "A new, empty brand kit."
+          }
+        }
+      ],
+      "tips": [
+        "Add your colours from a design you already like. It is quicker than typing codes.",
+        "Logos with a transparent background, such as PNG or SVG, sit best on any colour."
+      ],
+      "faq": [
+        {
+          "q": "Can I move my brand kit to another computer?",
+          "a": "Yes. Export brand file on one, then Import brand file on the other."
+        },
+        {
+          "q": "Is my logo uploaded?",
+          "a": "No. It is stored on this device."
+        }
+      ],
+      "related": [
+        "swap-colours-fonts-and-text",
+        "font-library",
+        "brand-file",
+        "design-templates",
+        "backgrounds-and-colours"
+      ]
+    },
+    {
+      "slug": "stock-photos",
+      "title": "Find free stock photos and add them to a design",
+      "summary": "Search the free photo collection built into JustEdit, look at a photo's licence and size, and add it to your page. You can also connect other free libraries with a key of your own.",
+      "time": "4 min",
+      "keywords": [
+        "stock photos",
+        "free photos",
+        "free images",
+        "pexels",
+        "pixabay",
+        "unsplash",
+        "openverse",
+        "search photos",
+        "photo library"
+      ],
+      "launch": {
+        "href": "studio/?tool=stock",
+        "label": "Open the free photos"
+      },
+      "steps": [
+        {
+          "title": "Open Photos",
+          "text": "In the Design Studio, choose **Photos** in the left-hand column. The panel has a search box, a row of topics such as Nature, People and Food, **Add photos** for your own files, and a **Free photos** list.",
+          "shot": {
+            "name": "stock-open",
+            "alt": "The Design Studio with a blank page. The Photos button in the left-hand column is ringed.",
+            "caption": "The Photos button."
+          }
+        },
+        {
+          "title": "See the free photos",
+          "text": "The **Free photos** list shows the built-in collection. Choose its count (for example **All 500**) to open the full **Free photos** panel.",
+          "shot": {
+            "name": "stock-photos-panel",
+            "alt": "The Photos panel with the search box ringed and the Free photos list of mountains, a dress in a desert, a necklace and more.",
+            "caption": "Search your photos and free photos."
+          }
+        },
+        {
+          "title": "Look at the sources and topics",
+          "text": "The full panel has a search box, **Open media gallery**, a row of sources (**All**, **JustEdit**, **Openverse**, and ones you can add) and a row of topics.",
+          "shot": {
+            "name": "stock-panel",
+            "alt": "The Free photos panel. The JustEdit and Openverse source buttons are ringed. Topic buttons Featured and Business portraits are below.",
+            "caption": "Sources, then topics."
+          }
+        },
+        {
+          "title": "Search",
+          "text": "Type a word, such as **coffee**, and press `Enter`. The panel says how many photos matched, here **18 photos in the JustEdit collection for coffee**.",
+          "shot": {
+            "name": "stock-search",
+            "alt": "The word coffee in the search box, which is ringed. Below, a line says 18 photos in the JustEdit collection for coffee, and photos of coffee are listed.",
+            "caption": "Eighteen coffee photos."
+          }
+        },
+        {
+          "title": "Add one to your page",
+          "text": "Click a photo to look at it larger. Choose **Add to page** to place it on your design. A message says Added to the design.",
+          "shot": {
+            "name": "stock-added",
+            "alt": "A coffee photo is on the page, selected, with a bar above the page offering Edit photo, Remove background, Crop, Filters and Replace. A message says Added to the design.",
+            "caption": "The photo on the page."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Add straight from the list",
+          "text": "Rest the pointer on a photo and a small **+** appears at its corner, next to a heart. Click it to add the photo without opening it.",
+          "shot": {
+            "name": "stock-quick-add",
+            "alt": "The pointer rests on a coffee photo. The small plus button at its corner is ringed, beside a heart.",
+            "caption": "The plus adds it at once."
+          }
+        },
+        {
+          "title": "The photo viewer",
+          "text": "Clicking a photo opens a viewer with its description, where it comes from, its **Licence**, its size and shape, and tags. The side panel has **Add to page**, **Add and edit**, **Replace selected**, **Set as background** and **Download standard**. **Replace selected** needs a photo already selected on the page. The arrows step through the results.",
+          "shot": {
+            "name": "stock-viewer",
+            "alt": "The photo viewer with a large coffee photo on the left. The right side lists the description, Source, Licence, Size and Shape, and buttons including Add to page, which is ringed.",
+            "caption": "Details and choices for one photo."
+          }
+        },
+        {
+          "title": "Standard or full size",
+          "text": "Choose **Standard** (1400 px, fast) for screens or **Full size** for print, big edits and strong filters. Full size shows its size in kilobytes.",
+          "shot": {
+            "name": "stock-viewer-size",
+            "alt": "The Standard and Full size choices are ringed above the Add to page button.",
+            "caption": "Standard is quick. Full size is for print."
+          }
+        },
+        {
+          "title": "Narrow the results",
+          "text": "Open **Filters** to choose a shape (**Any**, **Landscape**, **Portrait** or **Square**), whether people are in it (**Anyone**, **With people** or **No people**) and a main colour.",
+          "shot": {
+            "name": "stock-filters",
+            "alt": "The Filters section open. Rows show shape choices, people choices and a row of colour dots.",
+            "caption": "Shape, people and colour."
+          }
+        },
+        {
+          "title": "Find more photos online",
+          "text": "Choose **Set up** under the results to see the online libraries. Openverse is offered without an account, and only the words you search for are sent. Photos you choose are downloaded from their library with their credit.",
+          "shot": {
+            "name": "stock-setup-link",
+            "alt": "The Set up button in the Find more free photos online line is ringed.",
+            "caption": "Set up is under the search box."
+          }
+        },
+        {
+          "title": "Choose your online libraries",
+          "text": "The first window explains what is sent. **Continue** opens the list of libraries: the built-in JustEdit collection, Openverse, Pixabay, Pexels and Unsplash. Each card says how many photos it has, how fast it is and what licence applies.",
+          "shot": {
+            "name": "stock-setup",
+            "alt": "The Find more free photos online window with an Openverse switch and Not now and Continue buttons.",
+            "caption": "What is sent, in plain words."
+          }
+        },
+        {
+          "title": "Add a key for Pixabay, Pexels or Unsplash",
+          "text": "Pixabay, Pexels and Unsplash need a free personal key that you create on their own site. Choose a library, then **What do I get?** and follow the steps in the window: it links to the right page and tells you which line to copy. Paste the key in the box and choose **Check key**. The key is stored only on this device.",
+          "shot": {
+            "name": "stock-libraries",
+            "alt": "The Add more libraries window listing JustEdit collection, Openverse and Pixabay with what each offers. Skip for now is at the bottom.",
+            "caption": "Each library says what it gives you."
+          },
+          "note": "Keep your keys private. Do not share them or paste them anywhere except this box."
+        }
+      ],
+      "tips": [
+        "Try the suggestion words under the search box, such as **coffee**, **office** and **wedding**.",
+        "The JustEdit collection works without a connection and needs no credit.",
+        "A photo you add stays in your design. It is saved with it on this device."
+      ],
+      "faq": [
+        {
+          "q": "Do I need to credit the photographer?",
+          "a": "Not for the JustEdit collection. Other libraries show their licence in the viewer, and some ask for a credit."
+        },
+        {
+          "q": "Does searching send my design anywhere?",
+          "a": "No. Only the words you search for are sent to an online library, and only if you turn that library on."
+        }
+      ],
+      "related": [
+        "add-photos-to-a-design",
+        "design-templates",
+        "photo-backgrounds",
+        "remove-a-background"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,166 @@
+{
+ "note": "Design-kit backgrounds drawn by scripts/gen-media/kit.py (no photos, no AI).",
+ "files": [
+  {
+   "file": "assets/photos/kit/aqua/hue-soft.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "light abstract colour field for dark ink text (every pixel >= 4.5:1 with #121017)"
+  },
+  {
+   "file": "assets/photos/kit/aqua/hue-deep.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "deep colour field for white text (every pixel >= 4.5:1 with white)"
+  },
+  {
+   "file": "assets/photos/kit/aqua/hue-soft-dark.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "dark-mode colour field for light text (every pixel >= 4.5:1 with #F2F2F5)"
+  },
+  {
+   "file": "assets/photos/kit/aqua/tex.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "seamless 512 surface texture"
+  },
+  {
+   "file": "assets/photos/kit/lapis/hue-soft.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "light abstract colour field for dark ink text (every pixel >= 4.5:1 with #121017)"
+  },
+  {
+   "file": "assets/photos/kit/lapis/hue-deep.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "deep colour field for white text (every pixel >= 4.5:1 with white)"
+  },
+  {
+   "file": "assets/photos/kit/lapis/hue-soft-dark.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "dark-mode colour field for light text (every pixel >= 4.5:1 with #F2F2F5)"
+  },
+  {
+   "file": "assets/photos/kit/lapis/tex.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "seamless 512 surface texture"
+  },
+  {
+   "file": "assets/photos/kit/clear/hue-soft.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "light abstract colour field for dark ink text (every pixel >= 4.5:1 with #121017)"
+  },
+  {
+   "file": "assets/photos/kit/clear/hue-deep.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "deep colour field for white text (every pixel >= 4.5:1 with white)"
+  },
+  {
+   "file": "assets/photos/kit/clear/hue-soft-dark.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "dark-mode colour field for light text (every pixel >= 4.5:1 with #F2F2F5)"
+  },
+  {
+   "file": "assets/photos/kit/graphite/hue-soft.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "light abstract colour field for dark ink text (every pixel >= 4.5:1 with #121017)"
+  },
+  {
+   "file": "assets/photos/kit/graphite/hue-deep.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "deep colour field for white text (every pixel >= 4.5:1 with white)"
+  },
+  {
+   "file": "assets/photos/kit/graphite/hue-soft-dark.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "dark-mode colour field for light text (every pixel >= 4.5:1 with #F2F2F5)"
+  },
+  {
+   "file": "assets/photos/kit/lumen/hue-soft.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "light abstract colour field for dark ink text (every pixel >= 4.5:1 with #121017)"
+  },
+  {
+   "file": "assets/photos/kit/lumen/hue-deep.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "deep colour field for white text (every pixel >= 4.5:1 with white)"
+  },
+  {
+   "file": "assets/photos/kit/lumen/hue-soft-dark.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "dark-mode colour field for light text (every pixel >= 4.5:1 with #F2F2F5)"
+  },
+  {
+   "file": "assets/photos/kit/folio/hue-soft.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "light abstract colour field for dark ink text (every pixel >= 4.5:1 with #121017)"
+  },
+  {
+   "file": "assets/photos/kit/folio/hue-deep.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "deep colour field for white text (every pixel >= 4.5:1 with white)"
+  },
+  {
+   "file": "assets/photos/kit/folio/hue-soft-dark.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "dark-mode colour field for light text (every pixel >= 4.5:1 with #F2F2F5)"
+  },
+  {
+   "file": "assets/photos/kit/paper/hue-soft.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "light abstract colour field for dark ink text (every pixel >= 4.5:1 with #121017)"
+  },
+  {
+   "file": "assets/photos/kit/paper/hue-deep.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "deep colour field for white text (every pixel >= 4.5:1 with white)"
+  },
+  {
+   "file": "assets/photos/kit/paper/hue-soft-dark.webp",
+   "source": "procedural",
+   "origin": "scripts/gen-media/kit.py",
+   "license": "Made for JustEdit; no third-party rights",
+   "edited": "dark-mode colour field for light text (every pixel >= 4.5:1 with #F2F2F5)"
+  }
+ ]
+}

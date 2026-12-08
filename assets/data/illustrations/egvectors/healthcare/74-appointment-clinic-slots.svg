@@ -1,0 +1,173 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s74-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s74-glow" cx="0.25" cy="0.28" r="0.5">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s74-glow-2" cx="0.8" cy="0.75" r="0.45">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s74-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s74-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s74-glow-2)"/>
+
+<!-- Main Clinic Scheduling Window -->
+<rect x="60" y="70" width="632" height="448" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="52" y="62" width="632" height="448" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="52" y="62" width="632" height="448" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Top Header & Visit Mode Switch -->
+<rect x="76" y="84" width="36" height="36" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="85" y="94" width="18" height="16" rx="3" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8"/>
+<line x1="85" y1="100" x2="103" y2="100" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8"/>
+<rect x="124" y="90" width="142" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="124" y="106" width="92" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+<!-- Visit Type Segmented Toggle -->
+<rect x="444" y="84" width="216" height="36" rx="18" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="448" y="88" width="106" height="28" rx="14" class="c-primary" fill="#4F46E5"/>
+<rect x="468" y="99" width="66" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+<rect x="572" y="99" width="66" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<line x1="52" y1="138" x2="684" y2="138" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Left Mini Calendar Grid -->
+<rect x="76" y="158" width="234" height="324" rx="14" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.7"/>
+<rect x="76" y="158" width="234" height="324" rx="14" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="94" y="178" width="94" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<circle cx="264" cy="182" r="10" class="c-surface" fill="#FFFFFF"/>
+<circle cx="288" cy="182" r="10" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Calendar Day Cells (4x5 grid) -->
+<rect x="96" y="212" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="130" y="212" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="164" y="212" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="198" y="212" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="232" y="212" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="266" y="212" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+
+<rect x="96" y="246" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="130" y="246" width="24" height="24" rx="7" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="164" y="246" width="24" height="24" rx="7" class="c-primary" fill="#4F46E5"/>
+<rect x="198" y="246" width="24" height="24" rx="7" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="232" y="246" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="266" y="246" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+
+<rect x="96" y="280" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="130" y="280" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="164" y="280" width="24" height="24" rx="7" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="198" y="280" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="232" y="280" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+<rect x="266" y="280" width="24" height="24" rx="7" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Clinic Location Pill at Bottom of Calendar -->
+<rect x="94" y="394" width="198" height="68" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="94" y="394" width="198" height="68" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="108" y="408" width="24" height="24" rx="7" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="118" y="414" width="4" height="12" rx="1" class="c-accent" fill="#06B6D4"/>
+<rect x="114" y="418" width="12" height="4" rx="1" class="c-accent" fill="#06B6D4"/>
+<rect x="142" y="412" width="110" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="142" y="425" width="76" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="108" y="442" width="166" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+
+<!-- Right Time Slots Grid -->
+<rect x="330" y="160" width="122" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="330" y="176" width="80" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+<!-- Slot Pills Row 1 -->
+<rect x="330" y="200" width="102" height="40" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="352" y="217" width="58" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<rect x="444" y="200" width="102" height="40" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="444" y="200" width="102" height="40" rx="10" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="466" y="217" width="58" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<rect x="558" y="200" width="102" height="40" rx="10" class="c-surface" fill="#FFFFFF"/>
+<rect x="558" y="200" width="102" height="40" rx="10" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="580" y="217" width="58" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+<!-- Slot Pills Row 2 (Selected Slot) -->
+<rect x="330" y="254" width="102" height="40" rx="10" class="c-primary" fill="#4F46E5"/>
+<rect x="352" y="271" width="58" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+
+<rect x="444" y="254" width="102" height="40" rx="10" class="c-surface" fill="#FFFFFF"/>
+<rect x="444" y="254" width="102" height="40" rx="10" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="466" y="271" width="58" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+<rect x="558" y="254" width="102" height="40" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="580" y="271" width="58" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<!-- Slot Pills Row 3 -->
+<rect x="330" y="308" width="102" height="40" rx="10" class="c-surface" fill="#FFFFFF"/>
+<rect x="330" y="308" width="102" height="40" rx="10" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="352" y="325" width="58" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+<rect x="444" y="308" width="102" height="40" rx="10" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="444" y="308" width="102" height="40" rx="10" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.5"/>
+<rect x="466" y="325" width="58" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+<rect x="558" y="308" width="102" height="40" rx="10" class="c-surface" fill="#FFFFFF"/>
+<rect x="558" y="308" width="102" height="40" rx="10" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="580" y="325" width="58" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+<!-- Floating 2.5D Confirmed Appointment Summary Card (Bottom-Right) -->
+<rect x="438" y="378" width="322" height="172" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="430" y="370" width="322" height="172" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="430" y="370" width="322" height="172" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<circle cx="468" cy="408" r="18" class="c-success-soft" fill="#ECFDF5"/>
+<path d="M460 408 L465 413 L476 402" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+
+<rect x="498" y="396" width="144" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="498" y="414" width="96" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<rect x="450" y="442" width="282" height="42" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="466" y="454" width="112" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="466" y="468" width="84" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="652" y="453" width="66" height="20" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="664" y="460" width="42" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<rect x="450" y="498" width="134" height="28" rx="14" class="c-primary" fill="#4F46E5"/>
+<rect x="478" y="509" width="78" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+<rect x="594" y="498" width="138" height="28" rx="14" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="622" y="509" width="82" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+</svg>

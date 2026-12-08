@@ -1,0 +1,152 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s55-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.3"/>
+  </pattern>
+  <radialGradient id="s55-glow" cx="35%" cy="52%" r="45%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" fill="url(#s55-dots)"/>
+<rect width="800" height="600" fill="url(#s55-glow)"/>
+
+<!-- Card Shadow & Main Container -->
+<rect x="74" y="74" width="664" height="468" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="66" y="64" width="664" height="468" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Card Header -->
+<rect x="66" y="64" width="664" height="52" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="66" y="100" width="664" height="16" class="c-surface-alt" fill="#F1F5F9"/>
+<line x1="66" y1="116" x2="730" y2="116" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="94" y="85" width="92" height="10" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="196" y="86" width="90" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+<rect x="306" y="79" width="90" height="22" rx="11" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="324" y="87" width="54" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<!-- Radar Center: (278, 326), Radius: 148 -->
+<!-- Hexagonal Concentric Rings (100%, 75%, 50%, 25%) -->
+<polygon points="278,178 406,252 406,400 278,474 150,400 150,252" class="c-surface-alt c-border-strong" fill="#F1F5F9" fill-opacity="0.45" stroke="#CBD5E1" stroke-width="1.2"/>
+<polygon points="278,215 374,270.5 374,381.5 278,437 182,381.5 182,270.5" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<polygon points="278,252 342,289 342,363 278,400 214,363 214,289" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<polygon points="278,289 310,307.5 310,344.5 278,363 246,344.5 246,307.5" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+
+<!-- Radial Axes -->
+<line x1="278" y1="326" x2="278" y2="178" class="c-border-strong" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="278" y1="326" x2="406" y2="252" class="c-border-strong" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="278" y1="326" x2="406" y2="400" class="c-border-strong" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="278" y1="326" x2="278" y2="474" class="c-border-strong" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="278" y1="326" x2="150" y2="400" class="c-border-strong" stroke="#CBD5E1" stroke-width="1"/>
+<line x1="278" y1="326" x2="150" y2="252" class="c-border-strong" stroke="#CBD5E1" stroke-width="1"/>
+
+<!-- Axis Endpoint Pill Badges -->
+<rect x="252" y="154" width="52" height="14" rx="7" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="262" y="158" width="32" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="416" y="238" width="48" height="14" rx="7" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="424" y="242" width="32" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+<rect x="416" y="398" width="48" height="14" rx="7" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="424" y="402" width="32" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+<rect x="252" y="484" width="52" height="14" rx="7" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="262" y="488" width="32" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+<rect x="92" y="398" width="48" height="14" rx="7" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="100" y="402" width="32" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+<rect x="92" y="238" width="48" height="14" rx="7" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="100" y="242" width="32" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+
+<!-- Baseline Model Polygon -->
+<polygon points="278,238 354,282 342,363 278,412 204,369 212,288" class="c-muted c-muted-stroke" fill="#94A3B8" fill-opacity="0.12" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="4 3"/>
+
+<!-- Challenger Model Polygon (Accent) -->
+<polygon points="278,210 382,266 368,378 278,434 188,378 166,261" class="c-accent c-accent-stroke" fill="#06B6D4" fill-opacity="0.16" stroke="#06B6D4" stroke-width="2"/>
+
+<!-- Frontier Model Polygon (Primary) -->
+<polygon points="278,190 398,257 392,392 278,456 172,387 196,279" class="c-primary c-primary-stroke" fill="#4F46E5" fill-opacity="0.2" stroke="#4F46E5" stroke-width="2.5"/>
+
+<!-- Primary Vertex Dots -->
+<circle cx="278" cy="190" r="4.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="398" cy="257" r="4.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="392" cy="392" r="4.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="278" cy="456" r="4.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="172" cy="387" r="4.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="196" cy="279" r="4.5" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+
+<!-- Right Leaderboard Panel inside Main Card -->
+<line x1="484" y1="138" x2="484" y2="506" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="506" y="148" width="96" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+<!-- Row 1 (#1 Frontier) -->
+<rect x="504" y="170" width="204" height="92" rx="12" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="518" y="184" width="24" height="20" rx="6" class="c-primary" fill="#4F46E5"/>
+<circle cx="530" cy="194" r="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="550" y="190" width="84" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="660" y="190" width="34" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+<rect x="518" y="216" width="176" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="518" y="216" width="164" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+<rect x="518" y="234" width="120" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.35"/>
+
+<!-- Row 2 (#2 Flash) -->
+<rect x="504" y="276" width="204" height="86" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="518" y="290" width="24" height="20" rx="6" class="c-accent" fill="#06B6D4"/>
+<circle cx="526" cy="300" r="2.5" class="c-surface" fill="#FFFFFF"/>
+<circle cx="534" cy="300" r="2.5" class="c-surface" fill="#FFFFFF"/>
+<rect x="550" y="296" width="76" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+<rect x="660" y="296" width="34" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+<rect x="518" y="322" width="176" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="518" y="322" width="146" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+<rect x="518" y="340" width="96" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.45"/>
+
+<!-- Row 3 (#3 Baseline) -->
+<rect x="504" y="376" width="204" height="86" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="518" y="390" width="24" height="20" rx="6" class="c-muted" fill="#94A3B8"/>
+<rect x="524" y="398" width="12" height="4" rx="2" class="c-surface" fill="#FFFFFF"/>
+<rect x="550" y="396" width="66" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+<rect x="660" y="396" width="34" height="8" rx="4" class="c-muted" fill="#94A3B8"/>
+<rect x="518" y="422" width="176" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="518" y="422" width="118" height="8" rx="4" class="c-muted" fill="#94A3B8"/>
+<rect x="518" y="440" width="84" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+
+<!-- Floating Callout Top-Right -->
+<rect x="546" y="42" width="216" height="90" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="542" y="36" width="216" height="90" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="558" y="52" width="76" height="20" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+<polyline points="569,64 574,59 579,63 585,57" class="c-success-stroke" stroke="#10B981" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="592" y="59" width="30" height="6" rx="3" class="c-success" fill="#10B981"/>
+<rect x="558" y="82" width="64" height="12" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.85"/>
+<rect x="630" y="84" width="84" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+<rect x="558" y="106" width="184" height="6" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="558" y="106" width="154" height="6" rx="3" class="c-success" fill="#10B981"/>
+</svg>

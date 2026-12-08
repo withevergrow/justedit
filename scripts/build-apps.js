@@ -1,0 +1,332 @@
+#!/usr/bin/env node
+/* The Apps catalogue: every app, maker and tool page, sorted into the drawer's categories (assets/data/apps.json).
+   Run from the repo root:  node scripts/build-apps.js   (node scripts/build.js runs it too)
+   Sources, so a new page is listed without anyone remembering to add it:
+     - every <folder>/index.html in the repo (titles from assets/data/site.json, scripts/build.js TOOLS, or the page's <title>)
+     - studio deep links: the tool entries in site.json and the quick makers in assets/data/makers-index.json
+   The drawer (assets/js/app.js) draws the categories with a count pill; the header search and the drawer's own search use the
+   same data and the word list below (assets/js/le-find.js). tests/apps-menu.test.js checks that nothing is left out.
+   The output depends only on the inputs, so running it twice changes nothing. */
+'use strict';
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..');
+const OUT = 'assets/data/apps.json';
+/* Folders that hold pages but are not apps for people (or are the home page's helpers). */
+const NOT_APPS = /^(help|assets|docs|tests|scripts|labs|examples|infra|agent-kit|node_modules|dist|tools\/le-cli|schema|template-links\/.+)(\/|$)/;
+/* Listed on their own at the top of the drawer, never inside a category. */
+const STUDIOS = ['studio/', 'pdf-studio/', 'convert-to-pdf/', 'convert-pdf/', 'recipes/'];
+
+/* The drawer's categories, in order. icon: a key in app.js ICONS. href: the category's own page, if it has one. */
+const CATS = [
+  { id: 'makers', name: 'Quick makers', icon: 'spark', href: 'quick-makers/', desc: 'A form in, a finished design out', k: 'maker makers create generate design card poster template wizard quick' },
+  { id: 'documents', name: 'Business documents', icon: 'briefcase', href: null, desc: 'Invoices, quotes, payslips, receipts and formats', k: 'business document documents office paperwork format formats' },
+  { id: 'design', name: 'Design and social', icon: 'collage', href: 'photo/', desc: 'Photo editor, collages, posts, brand and shapes', k: 'design social post instagram graphic editor create' },
+  { id: 'photo-tools', name: 'Photo tools', icon: 'image', href: 'tools/', desc: 'Compress, resize, crop, convert and edit photos', k: 'image photo picture pic tool edit' },
+  { id: 'convert', name: 'Convert files', icon: 'convert', href: 'convert-to-pdf/', desc: 'Change a file from one format to another', k: 'convert converter change format export turn into' },
+  { id: 'pdf', name: 'PDF tools', icon: 'pdf', href: 'pdf/', desc: 'Sign, edit, merge, split and compress PDFs', k: 'pdf document documents doc paper' },
+  { id: 'expert', name: 'Expert mode', icon: 'sliders', href: 'expert/', desc: 'RAW, HDR, grading, retouching and relighting', k: 'expert pro professional advanced photographer' },
+  { id: 'recipes', name: 'Recipes', icon: 'recipes', href: 'recipes/', desc: 'Photo looks and edits you apply in one go', k: 'recipe recipes preset look batch' },
+  { id: 'privacy', name: 'Privacy and safety', icon: 'shield', href: 'privacy-tools/', desc: 'Check photos and PDFs before you share them', k: 'privacy private safe safety secure hide hidden' },
+  { id: 'text', name: 'Text and developer', icon: 'code', href: null, desc: 'Words, codes, passwords, JSON and units', k: 'text developer dev code utility utilities' },
+  { id: 'agents', name: 'For AI agents', icon: 'code', href: 'ai-agents/', desc: 'Agent mode, command line and file formats', k: 'ai agent agents automation llm robot' },
+  { id: 'more', name: 'Settings and help', icon: 'info', href: null, desc: 'Install, storage, themes, licences and about', k: 'help about settings app' }
+];
+
+/* A page or link that belongs somewhere the rules below would not put it. */
+const PLACE = {
+  'svg-shape-generator/': 'design', 'svg-shape-generator/studio/': 'design', 'mockup-generator/': 'design', 'mockup-generator/studio/': 'design', 'chart-maker/': 'design', 'qr-code-maker/': 'design',
+  'qr-code-generator/': 'design', 'favicon-generator/': 'design', 'color-picker/': 'design', 'fonts/': 'design', 'font-library/': 'design',
+  'brand-kit/': 'design', 'brand-file/': 'agents', 'design-templates/': 'design', 'template-links/': 'design', 'embed-a-design/': 'design', 'embed/': 'design',
+  'background-remover/': 'photo-tools', 'upscale-image/': 'photo-tools', 'photo-backgrounds/': 'photo-tools', 'add-text-to-photo/': 'design',
+  'recipes/studio/': 'recipes', 'batch-edit/': 'recipes', 'process-replay/': 'recipes', 'bulk-create/': 'makers', 'bulk-certificates/': 'makers',
+  'verify/': 'privacy', 'fingerprint-receipt/': 'privacy', 'image-converter/': 'convert', 'jpg-to-pdf/': 'convert', 'pdf-to-jpg/': 'convert',
+  'word-to-pdf/': 'convert', 'scan-to-pdf/': 'pdf', 'pdf-tables-to-excel/': 'convert', 'compare-pdfs/': 'pdf', 'device-check/': 'more',
+  'color-converter/': 'text', 'image-to-base64/': 'text', 'about/': 'more', 'licenses/': 'more', 'install/': 'more', 'storage-manager/': 'more',
+  'themes/': 'more', 'privacy-proof/': 'privacy', 'it-teams/': 'more', 'open-design-format/': 'agents', 'design-as-code/': 'agents',
+  'quick-makers/': 'makers', 'passport-size-photo-maker/': 'photo-tools', 'collage-maker/': 'design', 'carousel-maker/': 'design', 'thumbnail-maker/': 'design',
+  'screenshot-beautifier/': 'design', 'photo-editor/': 'design', 'photo-privacy/': 'privacy', 'watermark-image/': 'photo-tools', 'watermark-pdf/': 'pdf',
+  'password-generator/': 'text', 'hash-generator/': 'text', 'resume-builder/': 'makers', 'wedding-sneak-peek/': 'design', 'hra-proof-pack/': 'documents',
+  'invoice-maker/': 'documents', 'quotation-format/': 'documents', 'gst-bill-format/': 'documents', 'gst-invoice-format/': 'documents', 'credit-note-format/': 'documents',
+  'delivery-challan-format/': 'documents', 'salary-slip-format/': 'documents', 'payslip-maker/': 'documents', 'rent-receipt-generator/': 'documents',
+  'purchase-order-maker/': 'documents', 'proforma-invoice/': 'documents', 'vat-invoice-uk/': 'documents', 'packing-list-maker/': 'documents', 'printables/': 'makers', 'social-media-templates/': 'design', 'social-media-sizes/': 'design', 'export-every-size/': 'design'
+};
+const FORMAT = 'jpg|jpeg|png|webp|avif|heic|pdf|word|excel|ppt|powerpoint|csv|text|image|images|html';
+const CONVERT_RE = new RegExp('^(' + FORMAT + ')-to-(' + FORMAT + ')/$');
+
+function read(rel) { return fs.readFileSync(path.join(ROOT, rel), 'utf8'); }
+function clean(s) { return String(s || '').replace(/&amp;/g, '&').replace(/&#39;|&rsquo;|’/g, "'").replace(/&quot;/g, '"').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim(); }
+
+/* Every folder with an index.html, as "folder/" or "folder/sub/". */
+function pageFolders() {
+  const out = [];
+  (function walk(dir, depth) {
+    for (const d of fs.readdirSync(path.join(ROOT, dir), { withFileTypes: true })) {
+      if (!d.isDirectory() || d.name.startsWith('.')) continue;
+      const rel = (dir ? dir + '/' : '') + d.name;
+      if (NOT_APPS.test(rel + '/')) continue;
+      if (fs.existsSync(path.join(ROOT, rel, 'index.html'))) out.push(rel + '/');
+      if (depth < 2) walk(rel, depth + 1);
+    }
+  })('', 0);
+  return out.sort();
+}
+
+/* Title and description from the page itself, for pages site.json and build.js do not describe. */
+function fromPage(url) {
+  const t = read(url + 'index.html');
+  const title = clean((/<title>([^<]*)<\/title>/.exec(t) || [])[1]).replace(/\s*[|·—-]\s*JustEdit\s*$/i, '');
+  const h1 = clean((/<h1[^>]*>([\s\S]*?)<\/h1>/.exec(t) || [])[1]);
+  const desc = clean((/<meta name="description" content="([^"]*)"/.exec(t) || [])[1]);
+  const name = title.split(/:\s| — | – /)[0] || h1 || url;
+  return { name, desc: desc.replace(/^(.{0,90}[^ ]*).*$/, '$1').replace(/[,.;:]?$/, ''), note: title };
+}
+
+function build() {
+  const site = require('./build-pages.js').load();
+  const B = require('./build.js');
+  const makers = JSON.parse(read('assets/data/makers-index.json'));
+  const search = JSON.parse(read('assets/data/search.json'));
+  const picOf = new Map(search.filter((p) => p[4]).map((p) => [p[1], p[4]]));
+
+  /* Which category hub lists an entry (site.json sections), by entry id. */
+  const inHub = new Map();
+  for (const hub of ['expert', 'privacy-tools', 'ai-agents', 'pdf', 'tools', 'photo']) {
+    const h = site.byId.get(hub);
+    (h && h.sections || []).forEach((s) => (s.items || []).forEach((id) => { if (!inHub.has(id)) inHub.set(id, hub); }));
+  }
+  const byUrl = new Map();
+  for (const e of site.byId.values()) {
+    if (!site.visible(e)) continue;
+    const u = e.url || (e.kind === 'tool' && e.launch && /^[a-z0-9-]+\/$/.test(e.launch) ? e.launch : '');
+    if (u && !byUrl.has(u)) byUrl.set(u, e);
+  }
+  const hubUrls = new Set(site.hubs.map((h) => h.url));
+  const comparisons = new Set(site.comparisons.map((c) => c.url));
+  const toolCat = new Map(B.TOOLS.map((t) => [t.slug + '/', t.cat]));
+
+  const apps = new Map();   /* href -> app */
+  function add(href, name, desc, keys, extra) {
+    if (apps.has(href)) return apps.get(href);
+    const a = Object.assign({ href, name: clean(name), desc: clean(desc), k: Array.from(new Set(clean(keys).toLowerCase().split(/\s+/).filter(Boolean))).join(' ') }, extra || {});
+    apps.set(href, a);
+    return a;
+  }
+
+  /* 1. Every page in the repo. */
+  for (const url of pageFolders()) {
+    if (hubUrls.has(url) || comparisons.has(url)) continue;   /* hubs: "Browse by need"; comparisons: guides in search */
+    const e = byUrl.get(url);
+    const tool = B.TOOLS.find((t) => t.slug + '/' === url);
+    const own = !e && !tool ? fromPage(url) : null;
+    const name = e ? e.title : tool ? tool.name : own.name;
+    const desc = e ? e.tagline : tool ? tool.desc : own.desc;
+    const keys = [url.replace(/[/-]+/g, ' '), e && (e.keywords || []).join(' '), e && e.eyebrow, own && own.note, EXTRA_KEYS[url]].filter(Boolean).join(' ');
+    add(url, name, desc, keys, { entry: e, launch: e && e.launch, tcat: toolCat.get(url) });
+  }
+  /* 2. Studio deep links: the studio tools and every quick maker, unless a page already opens it. */
+  /* Pages that gather several makers or tools open one of them, but do not stand in for it. */
+  const COLLECTIONS = new Set(['printables/', 'quick-makers/', 'photo-editor/', 'pdf-editor/', 'design-templates/', 'social-media-templates/']);
+  const launched = new Set([...apps.values()].filter((a) => !COLLECTIONS.has(a.href)).map((a) => a.launch).filter(Boolean));
+  for (const e of site.byId.values()) {
+    if (e.kind !== 'tool' || !site.visible(e) || !e.launch || !/^(studio|pdf-studio)\/\?/.test(e.launch)) continue;
+    if (launched.has(e.launch)) continue;
+    add(e.launch, e.title, e.tagline, (e.keywords || []).join(' ') + ' ' + (e.eyebrow || ''), { entry: e, launch: e.launch });
+    launched.add(e.launch);
+  }
+  /* The studio tools the header search always listed (assets/js/app.js TOOLS): blur, collage, text and the rest. */
+  const appjs = read('assets/js/app.js');
+  const list = appjs.slice(appjs.indexOf('var TOOLS = ['), appjs.indexOf('];', appjs.indexOf('var TOOLS = [')));
+  for (const m of list.matchAll(/\['([^']+)', '((?:studio|pdf-studio)\/\?[^']+)', '([^']*)'\]/g)) {
+    if (launched.has(m[2])) continue;
+    add(m[2], m[1], m[3], m[1] + ' ' + m[2].replace(/^.*=/, ''), { launch: m[2] });
+    launched.add(m[2]);
+  }
+  for (const m of makers) {
+    const launch = 'studio/?make=' + m.id;
+    const page = [...apps.values()].find((a) => a.launch === launch && !COLLECTIONS.has(a.href));
+    const keys = (m.keywords || []).join(' ') + ' ' + m.name + ' ' + (m.category || '') + ' maker';
+    if (page) { page.k = Array.from(new Set((page.k + ' ' + clean(keys).toLowerCase()).split(/\s+/))).join(' '); page.maker = m.id; continue; }
+    add(launch, m.name, m.summary, keys, { maker: m.id, launch });
+  }
+
+  /* 3. One category each. */
+  function catOf(a) {
+    if (STUDIOS.includes(a.href)) return null;
+    if (PLACE[a.href]) return PLACE[a.href];
+    const id = a.entry && a.entry.id, hub = inHub.get(id) || inHub.get('tool:' + a.href.replace(/\/$/, ''));
+    if (a.maker || /^studio\/\?make=/.test(a.launch || '') || /-(maker|generator|format)\/$/.test(a.href) && !a.tcat && !/pdf/.test(a.href)) return 'makers';
+    if (CONVERT_RE.test(a.href)) return 'convert';
+    if (hub === 'expert') return 'expert';
+    if (hub === 'privacy-tools') return 'privacy';
+    if (hub === 'ai-agents') return 'agents';
+    if (/^recipes\//.test(a.href)) return 'recipes';
+    if (a.tcat === 'pdf' || hub === 'pdf' || /pdf/.test(a.href)) return 'pdf';
+    if (a.tcat === 'image' || hub === 'tools' || /^studio\/\?tool=/.test(a.href)) return 'photo-tools';
+    if (a.tcat === 'text' || a.tcat === 'dev') return 'text';
+    if (hub === 'photo') return 'design';
+    return 'more';
+  }
+  const cats = CATS.map((c) => ({ id: c.id, name: c.name, icon: c.icon, href: c.href, desc: c.desc, k: c.k, items: [] }));
+  const solo = [];
+  /* A picture for every card: the page list's own, else a quick maker's sample, else a card drawn for that address
+     (assets/photos/pages/card/<address with / as ->.webp, scripts/gen-media/card-pics.js). */
+  const ownPic = (href) => {
+    const mk = /[?&]make=([\w-]+)/.exec(href); if (mk && fs.existsSync(path.join(ROOT, 'assets/img/makers/' + mk[1] + '.webp'))) return 'assets/img/makers/' + mk[1] + '.webp';
+    const card = 'assets/photos/pages/card/' + href.replace(/[?#].*$/, '').replace(/\/$/, '').replace(/\//g, '-') + '.webp';
+    return !/[?#]/.test(href) && fs.existsSync(path.join(ROOT, card)) ? card : '';
+  };
+  const tuple = (a) => { const t = [a.name, a.href, a.desc, a.k]; const pic = picOf.get(a.href) || ownPic(a.href); if (pic) t.push(pic); return t; };
+  for (const a of apps.values()) {
+    const c = catOf(a);
+    if (c === null) { solo.push(tuple(a)); continue; }
+    const cat = cats.find((x) => x.id === c);
+    if (!cat) throw new Error('build-apps: unknown category ' + c + ' for ' + a.href);
+    if (cat.href === a.href) { cat.k += ' ' + a.k; continue; }   /* the category's own page is its header link, not a row */
+    cat.items.push(tuple(a));
+  }
+  cats.forEach((c) => {
+    c.items.sort((x, y) => x[0].localeCompare(y[0]));
+    c.k = Array.from(new Set(c.k.split(/\s+/))).join(' ');
+  });
+  solo.sort((x, y) => STUDIOS.indexOf(x[1]) - STUDIOS.indexOf(y[1]));
+  const hubs = site.hubs.map((h) => [h.title, h.url, h.tagline, (h.keywords || []).join(' ') + ' ' + h.id.replace(/-/g, ' ')]);
+  const guides = site.comparisons.map((c) => [c.title, c.url, c.tagline, (c.keywords || []).join(' ')]);
+  /* The help guides (scripts/help/content): their own group in search, never mixed into the app categories. The sixth
+     field is the guide's area, shown as its label. */
+  for (const g of require('./build-help.js').load().articles) {
+    guides.push([g.title, 'help/' + g.slug + '/', g.summary.replace(/\s+/g, ' '), (g.keywords || []).join(' ') + ' ' + g.area.title + ' ' + g.slug.replace(/-/g, ' '), '', g.area.title]);
+  }
+  /* "Compress PDF to 100 KB" and its sisters: search shows the main tool once and names the sizes beside it. */
+  const fold = {}, have = new Set(cats.flatMap((c) => c.items.map((t) => t[1])));
+  for (const h of have) {
+    const m = /^(.+)-to-\d+(?:kb|mb)\/$/.exec(h);
+    if (!m) continue;
+    const parent = have.has(m[1] + '/') ? m[1] + '/' : FOLD_PARENT[m[1] + '/'];
+    if (parent && have.has(parent)) fold[h] = parent;
+  }
+  return { $comment: 'Generated by scripts/build-apps.js. Do not edit by hand.', v: 1, solo, cats: cats.filter((c) => c.items.length), hubs, guides, fold, words: WORDS };
+}
+
+/* Size pages whose main tool has another name. */
+const FOLD_PARENT = { 'compress-image/': 'image-compressor/' };
+
+/* Search words a page's own text does not hold: what people type for the job the page does. */
+const EXTRA_KEYS = { 'image-converter/': 'heic heif iphone photo apple photo heic to jpg convert heic' };
+
+/* ---------- Everyday words → what the app is called (the search's synonym table) ----------
+   Each row is a group of phrases that mean the same job. When a query holds one of them, any phrase of the group may match.
+   Keep phrases lowercase, singular where it matters little (the search strips plurals), and plain. */
+const WORDS = [
+  ['remove background', 'background remover', 'cut out', 'cutout', 'erase background', 'delete background', 'transparent background', 'no background', 'bg remover', 'remove bg', 'clear background', 'white background', 'isolate subject'],
+  ['compress', 'shrink', 'make smaller', 'smaller', 'reduce size', 'reduce file size', 'file size', 'reduce', 'lighter', 'squash', 'minimize', 'optimise', 'optimize', 'decrease size', 'less mb', 'kb'],
+  ['resize', 'change size', 'scale', 'dimensions', 'pixel size', 'enlarge', 'make bigger', 'bigger', 'smaller dimensions'],
+  ['upscale', 'enlarge', 'make bigger', 'increase resolution', 'higher resolution', 'enhance', 'improve quality', 'hd', 'sharpen'],
+  ['merge', 'join', 'combine', 'put together', 'append', 'stitch', 'one file', 'concatenate'],
+  ['split', 'separate', 'extract pages', 'break apart', 'cut pdf', 'divide', 'take pages out'],
+  ['organize', 'reorder', 'rearrange', 'sort pages', 'move pages', 'delete pages', 'remove pages', 'page order'],
+  ['rotate', 'turn', 'flip', 'mirror', 'upside down', 'sideways', 'straighten'],
+  ['crop', 'trim', 'cut edges', 'cut photo', 'frame photo'],
+  ['watermark', 'stamp', 'mark as confidential', 'draft stamp', 'logo on photo'],
+  ['sign', 'signature', 'e sign', 'esign', 'autograph', 'initial'],
+  ['edit pdf', 'pdf editor', 'change pdf', 'write on pdf', 'type on pdf', 'annotate', 'fill in pdf', 'add text to pdf'],
+  ['fill form', 'fillable', 'form filler', 'fill pdf', 'application form', 'saved details', 'autofill'],
+  ['redact', 'blur face', 'hide face', 'pixelate', 'black out', 'censor', 'blur text', 'hide text', 'cover up', 'anonymise', 'anonymize'],
+  ['blur', 'soften', 'blurry', 'bokeh', 'out of focus'],
+  ['metadata', 'exif', 'location data', 'gps', 'camera info', 'hidden data'],
+  ['photo privacy', 'remove location', 'strip exif', 'remove metadata', 'privacy check'],
+  ['convert', 'converter', 'change format', 'turn into', 'save as', 'export as', 'transform'],
+  ['jpg', 'jpeg', 'jfif'],
+  ['png', 'transparent png'],
+  ['word', 'docx', 'doc', 'ms word', 'microsoft word'],
+  ['excel', 'xlsx', 'xls', 'spreadsheet', 'sheet', 'csv'],
+  ['powerpoint', 'ppt', 'pptx', 'slides', 'presentation', 'deck'],
+  ['image', 'photo', 'picture', 'pic', 'img', 'pics', 'selfie', 'snapshot'],
+  ['pdf', 'pdfs', 'acrobat', 'document'],
+  ['scan', 'scanner', 'camera scan', 'photograph document', 'scan document', 'cam scanner'],
+  ['ocr', 'searchable', 'text recognition', 'read text', 'copy text from image', 'extract text'],
+  ['collage', 'photo grid', 'grid', 'moodboard', 'mood board', 'scrapbook', 'photo montage', 'combine photos'],
+  ['meme', 'funny caption', 'caption', 'joke picture'],
+  ['text on photo', 'add text', 'write on photo', 'type on photo', 'caption photo', 'words on picture', 'quote on photo'],
+  ['greeting card', 'birthday card', 'card', 'anniversary card', 'thank you card', 'christmas card', 'diwali card', 'eid card', 'get well card', 'wishes'],
+  ['invitation', 'invite', 'invitations', 'party invite', 'birthday invitation', 'wedding invitation', 'shadi card', 'save the date', 'rsvp'],
+  ['resume', 'cv', 'curriculum vitae', 'biodata', 'job application', 'resume builder', 'resume maker'],
+  ['certificate', 'award', 'diploma', 'certificate of completion', 'achievement'],
+  ['business card', 'visiting card', 'contact card', 'name card'],
+  ['logo', 'brand', 'branding', 'brand kit', 'shapes', 'icon', 'emblem', 'monogram', 'favicon', 'logo maker'],
+  ['shapes', 'svg', 'shape maker', 'shape generator', 'vector', 'blob', 'pattern', 'geometric', 'squircle', 'spiral', 'bauhaus'],
+  ['chart', 'graph', 'bar chart', 'pie chart', 'infographic', 'diagram', 'plot', 'data visualisation'],
+  ['qr', 'qr code', 'barcode', 'scan code', 'qrcode'],
+  ['invoice', 'bill', 'receipt', 'gst', 'tax invoice', 'billing', 'quotation', 'estimate'],
+  ['payslip', 'salary slip', 'pay slip', 'salary', 'wage slip'],
+  ['passport photo', 'passport size', 'id photo', 'visa photo', 'passport picture', 'pan card photo', 'id picture'],
+  ['flyer', 'poster', 'leaflet', 'pamphlet', 'notice', 'banner', 'brochure'],
+  ['menu', 'restaurant menu', 'cafe menu', 'food menu', 'price list'],
+  ['thumbnail', 'youtube thumbnail', 'video cover'],
+  ['social media', 'instagram', 'insta', 'facebook', 'whatsapp', 'linkedin', 'twitter', 'tiktok', 'youtube', 'pinterest', 'story', 'post', 'reel'],
+  ['filter', 'filters', 'effect', 'effects', 'look', 'preset', 'vintage', 'black and white', 'grayscale', 'sepia', 'brightness', 'contrast'],
+  ['retouch', 'remove spots', 'remove pimples', 'smooth skin', 'beauty', 'portrait', 'blemish', 'face edit', 'airbrush'],
+  ['colour', 'color', 'palette', 'hex', 'rgb', 'colour picker', 'color picker', 'eyedropper', 'pick colour'],
+  ['font', 'fonts', 'typeface', 'typography', 'lettering'],
+  ['password', 'passcode', 'strong password', 'random password', 'secure password'],
+  ['protect', 'lock', 'encrypt', 'password protect', 'secure pdf'],
+  ['word count', 'count words', 'character count', 'letters count', 'how many words'],
+  ['compare', 'difference', 'diff', 'what changed', 'spot changes', 'before and after'],
+  ['page numbers', 'number pages', 'numbering', 'bates'],
+  ['template', 'templates', 'design', 'layout', 'ready made'],
+  ['ticket', 'event ticket', 'pass', 'entry pass', 'raffle'],
+  ['voucher', 'gift card', 'coupon', 'gift certificate'],
+  ['badge', 'id card', 'id badge', 'lanyard', 'name tag', 'employee card'],
+  ['letterhead', 'letter head', 'company letter', 'stationery'],
+  ['calendar', 'planner', 'schedule', 'timetable'],
+  ['label', 'labels', 'tag', 'tags', 'sticker', 'stickers', 'gift tag'],
+  ['photo booth', 'photobooth', 'photo strip'],
+  ['mockup', 'mock up', 'mock-up', 'device mockup', 'laptop mockup', 'phone mockup', 'screenshot in a phone', 'device frame', 'poster mockup', 'show on a laptop'],
+  ['edit photo', 'photo editor', 'image editor', 'edit picture', 'edit image', 'fix photo', 'enhance photo'],
+  ['many photos', 'batch', 'bulk', 'all at once', 'multiple photos', 'many files'],
+  ['raw', 'dng', 'cr2', 'nef', 'arw', 'develop'],
+  ['units', 'unit converter', 'convert units', 'cm to inch', 'kg to lb', 'celsius', 'measurement'],
+  ['json', 'format json', 'pretty print', 'beautify json'],
+  ['install', 'offline', 'app', 'download app', 'add to home screen'],
+  ['dark mode', 'theme', 'themes', 'night mode', 'appearance'],
+  ['storage', 'space', 'clear data', 'free space', 'disk']
+];
+
+/* Spelling the search treats as the same word. */
+/* The app a phrase of the table usually means: it ranks first when it matches the rest of the query too. */
+WORDS.prefer = {
+  'logo': ['brand-kit/', 'svg-shape-generator/'], 'remove background': ['background-remover/'], 'compress': ['image-compressor/', 'compress-pdf/'],
+  'merge': ['merge-pdf/'], 'split': ['split-pdf/'], 'resume': ['resume-maker/', 'resume-builder/'], 'passport photo': ['passport-size-photo-maker/'],
+  'redact': ['studio/?tool=redact', 'redact-pdf/'], 'greeting card': ['greeting-card-maker/'], 'edit pdf': ['pdf-editor/', 'pdf-studio/'], 'sign': ['pdf-editor/'],
+  'edit photo': ['photo-editor/', 'studio/'], 'flyer': ['flyer-maker/'], 'collage': ['collage-maker/'], 'shapes': ['svg-shape-generator/'], 'mockup': ['mockup-generator/', 'mockup-generator/studio/'], 'chart': ['chart-maker/'],
+  'qr': ['qr-code-maker/', 'qr-code-generator/'], 'resize': ['image-resizer/'], 'crop': ['image-cropper/'], 'rotate': ['rotate-flip-image/', 'rotate-pdf/'],
+  'watermark': ['watermark-image/', 'watermark-pdf/'], 'invoice': ['invoice-maker/'], 'certificate': ['certificate-maker/'], 'business card': ['business-card-maker/'],
+  'invitation': ['invitation-maker/'], 'upscale': ['upscale-image/'], 'photo privacy': ['photo-privacy/'], 'metadata': ['photo-privacy/', 'studio/?tool=metadata'],
+  'convert': ['convert-to-pdf/', 'convert-pdf/', 'image-converter/'], 'word count': ['word-counter/'], 'password': ['password-generator/'], 'protect': ['password-protect-pdf/'],
+  'dark mode': ['themes/'], 'install': ['install/'], 'scan': ['scan-to-pdf/'], 'ocr': ['searchable-pdf/'], 'font': ['font-library/'], 'colour': ['color-picker/'],
+  'filter': ['image-filters/'], 'retouch': ['portrait-retouching/'], 'menu': ['menu-maker/'], 'thumbnail': ['thumbnail-maker/'], 'meme': ['studio/?tool=meme'],
+  'text on photo': ['add-text-to-photo/'], 'many photos': ['batch-edit/'], 'blur': ['photo-backgrounds/', 'studio/?tool=blur'], 'payslip': ['payslip-maker/'],
+  'badge': ['id-badge-maker/'], 'ticket': ['ticket-maker/'], 'voucher': ['gift-voucher-maker/'], 'letterhead': ['letterhead-maker/'], 'organize': ['organize-pdf/'],
+  'page numbers': ['add-page-numbers/'], 'compare': ['compare-pdfs/', 'text-diff/'], 'units': ['unit-converter/'], 'json': ['json-formatter/']
+};
+WORDS.same = { jpeg: 'jpg', colour: 'color', grey: 'gray', organise: 'organize', optimise: 'optimize', favourite: 'favorite', licence: 'license', licences: 'licenses', centre: 'center', photograph: 'photo', photos: 'photo', pics: 'pic', pdfs: 'pdf',
+  compressor: 'compress', compression: 'compress', converter: 'convert', conversion: 'convert', resizer: 'resize', cropper: 'crop', remover: 'remove', rotator: 'rotate', merger: 'merge', splitter: 'split', joiner: 'join', organiser: 'organize', organizer: 'organize' };
+
+function write() {
+  const j = build();
+  j.same = WORDS.same;
+  j.prefer = WORDS.prefer;
+  const text = JSON.stringify(j) + '\n';
+  const file = path.join(ROOT, OUT);
+  const old = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : '';
+  if (old !== text) fs.writeFileSync(file, text);
+  return { changed: old !== text, cats: j.cats.length, items: j.cats.reduce((n, c) => n + c.items.length, 0) + j.solo.length };
+}
+
+module.exports = { build, write, OUT, CATS, WORDS, pageFolders };
+
+if (require.main === module) {
+  const r = write();
+  console.log('Apps: ' + r.items + ' apps in ' + r.cats + ' categories (' + OUT + (r.changed ? ', updated' : ', unchanged') + ')');
+}

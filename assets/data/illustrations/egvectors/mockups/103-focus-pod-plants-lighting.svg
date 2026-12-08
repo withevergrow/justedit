@@ -1,0 +1,118 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s103-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.55"/>
+  </pattern>
+  <radialGradient id="s103-glow" cx="0.5" cy="0.3" r="0.5">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <linearGradient id="s103-pendant-light" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.22"/>
+    <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s103-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s103-glow)"/>
+
+<!-- Floor Line -->
+<line x1="48" y1="530" x2="752" y2="530" class="c-border-strong" stroke="#CBD5E1" stroke-width="2" stroke-linecap="round"/>
+
+<!-- Acoustic Office Focus Pod Outer Frame -->
+<rect x="174" y="88" width="460" height="442" rx="28" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="166" y="80" width="460" height="450" rx="26" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="166" y="80" width="460" height="450" rx="26" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+
+<!-- Pod Interior Glass & Acoustic Slats -->
+<rect x="190" y="104" width="412" height="402" rx="18" class="c-surface" fill="#FFFFFF"/>
+<rect x="190" y="104" width="412" height="402" rx="18" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Acoustic Wall Slats Left -->
+<rect x="206" y="122" width="12" height="366" rx="4" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="226" y="122" width="12" height="366" rx="4" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="246" y="122" width="12" height="366" rx="4" class="c-primary-soft" fill="#EEF2FF"/>
+
+<!-- Pendant Light Hanging Inside Pod -->
+<line x1="396" y1="104" x2="396" y2="162" class="c-ink-stroke" stroke="#0F172A" stroke-width="2.5"/>
+<path d="M356 190 C356 168 374 158 396 158 C418 158 436 168 436 190 Z" class="c-primary" fill="#4F46E5"/>
+<polygon points="362,190 430,190 472,330 320,330" fill="url(#s103-pendant-light)"/>
+
+<!-- Built-in Desk & Tablet Dock Inside Pod -->
+<rect x="284" y="348" width="286" height="16" rx="8" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="284" y="348" width="286" height="16" rx="8" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Tablet Dock UI -->
+<rect x="336" y="238" width="136" height="102" rx="12" class="c-ink" fill="#0F172A"/>
+<rect x="344" y="246" width="120" height="86" rx="6" class="c-surface" fill="#FFFFFF"/>
+<rect x="354" y="256" width="100" height="24" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="364" y="265" width="54" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="354" y="288" width="46" height="34" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="408" y="288" width="46" height="34" rx="6" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="384" y="340" width="40" height="8" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<!-- Pod Acoustic Bench Seat (Empty, Zero Humans) -->
+<rect x="332" y="400" width="144" height="24" rx="10" class="c-primary" fill="#4F46E5"/>
+<rect x="356" y="424" width="14" height="82" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="438" y="424" width="14" height="82" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+
+<!-- Left Indoor Palm Planter -->
+<ellipse cx="102" cy="530" rx="44" ry="8" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<path d="M100 430 C76 376 52 344 36 322 C66 328 90 364 104 420 Z" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+<path d="M104 430 C98 358 106 300 120 264 C132 308 124 366 112 430 Z" class="c-success" fill="#10B981"/>
+<path d="M112 430 C134 382 154 352 170 330 C144 334 122 368 106 420 Z" class="c-accent" fill="#06B6D4" fill-opacity="0.75"/>
+<rect x="74" y="428" width="60" height="102" rx="14" class="c-surface" fill="#FFFFFF"/>
+<rect x="74" y="428" width="60" height="102" rx="14" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Right Succulent Pedestal Planter -->
+<ellipse cx="700" cy="530" rx="42" ry="8" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="676" y="416" width="48" height="114" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="676" y="416" width="48" height="114" rx="12" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="668" y="366" width="64" height="50" rx="14" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="668" y="366" width="64" height="50" rx="14" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5"/>
+<ellipse cx="684" cy="354" rx="16" ry="12" transform="rotate(-20 684 354)" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+<ellipse cx="716" cy="354" rx="16" ry="12" transform="rotate(20 716 354)" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+<ellipse cx="700" cy="342" rx="14" ry="18" class="c-success" fill="#10B981"/>
+
+<!-- Floating Acoustic Quiet Status Pill -->
+<rect x="528" y="48" width="194" height="56" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+<rect x="522" y="42" width="194" height="56" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="522" y="42" width="194" height="56" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<circle cx="550" cy="70" r="12" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="550" cy="70" r="5" class="c-success" fill="#10B981"/>
+<rect x="572" y="62" width="110" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="572" y="75" width="76" height="5" rx="2.5" class="c-success" fill="#10B981"/>
+</svg>

@@ -1,0 +1,98 @@
+{
+  "maker-mode": {
+    "title": "Guided or all fields",
+    "short": "Answer a few questions, or see every field on one page.",
+    "long": "Guided asks one question a screen and ends with the look and the size. All fields shows everything at once, with the parts most people need open and the rest folded away. Switch any time: nothing you typed is lost. Each maker remembers the way you chose.",
+    "where": ["Guided for a first design", "All fields when you know exactly what to change"]
+  },
+  "maker-mode-guided": {
+    "title": "Guide me",
+    "short": "A few quick questions, then pick a look.",
+    "long": "Each screen asks one thing, with big fields and the design updating beside it. Skip any question to keep what is there; Skip to the look jumps to the styles. Everything you skip stays as the sample, ready to change later with Edit details.",
+    "where": ["Your first certificate, card or flyer", "On a phone"]
+  },
+  "maker-mode-full": {
+    "title": "Show all fields",
+    "short": "Every field on one page, the rarely used ones folded.",
+    "long": "The essentials stay open, then the look and the size. More details holds the fields many people use; More options holds the rest. Fields your business usually skips are hidden behind one button.",
+    "where": ["Changing a design you made before", "When you want to see everything at once"]
+  },
+  "maker-wizard-progress": {
+    "title": "Steps",
+    "short": "Where you are in the guided form.",
+    "long": "The guided form has at most six screens: up to five questions, then the look. The bar fills as you go. Back returns to the previous question; going back from the first one shows the start again.",
+    "where": ["Seeing how much is left"]
+  },
+  "maker-wizard-skip-all": {
+    "title": "Skip to the look",
+    "short": "Go straight to the styles with the design as it is.",
+    "long": "Every answer you skip keeps what the preview shows: your business profile, your last values or the sample. Pick a look and make it; every word stays editable on the page and in Edit details.",
+    "where": ["Trying the styles first", "When the sample is close to what you need"]
+  },
+  "maker-wizard-back": {
+    "title": "Back",
+    "short": "The previous question.",
+    "long": "Your answers are kept when you go back and forward.",
+    "where": ["Changing an earlier answer"]
+  },
+  "maker-wizard-skip": {
+    "title": "Skip",
+    "short": "Keep what is there and go on.",
+    "long": "Skipping keeps the value the preview shows (the sample, your profile or last time's words). You can change it later in All fields or with Edit details.",
+    "where": ["A question that does not apply", "When the sample already fits"]
+  },
+  "maker-wizard-next": {
+    "title": "Next",
+    "short": "Check this answer and go to the next question.",
+    "long": "Next checks the answer first: a required field left empty or a value the design cannot use (a UPI ID or a link in the wrong shape) is pointed out under the field. Enter does the same.",
+    "where": ["After answering a question"]
+  },
+  "maker-wizard-look": {
+    "title": "Pick a look",
+    "short": "Every style drawn with your words, Your brand first.",
+    "long": "Each card is the real design in that style with what you typed. Your brand puts your colours and fonts on the maker's first style; the switch puts them on every style. Then choose the size and make it.",
+    "where": ["The last step of the guided form"]
+  },
+  "maker-sample-clear": {
+    "title": "Clear the sample",
+    "short": "Empty every field that still holds sample words.",
+    "long": "A new form starts as a finished design with sample words and photos, so you can see what you will get. One tap empties every field still showing the sample (or your last values), and the design shows its placeholders until you type. Fields from your business profile and words you typed stay.",
+    "where": ["Starting from a blank form", "Before typing many fields of your own"]
+  },
+  "maker-sample-tag": {
+    "title": "Sample",
+    "short": "This field still holds the maker's sample.",
+    "long": "Sample words are selected when you click into the field, so typing replaces them. The tag goes away as soon as the field is yours.",
+    "where": ["Spotting what still needs your words"]
+  },
+  "maker-last-values": {
+    "title": "From last time",
+    "short": "Your words from the last time you made this.",
+    "long": "When you make a design, the words you typed (not photos, not sample words, not profile details) are kept on this device for the next one of the same kind, per business when you have several. Change any of them, or tap Start empty.",
+    "where": ["Making a second badge, voucher or ticket", "Updating a flyer for next month"]
+  },
+  "maker-fold-common": {
+    "title": "More details",
+    "short": "Fields many people use, folded so the form stays short.",
+    "long": "Photos, colours, second lines and extra contact details live here. Open it when the design needs them; the preview already shows what they hold.",
+    "where": ["Adding a logo or a photo", "A second line or a colour of your own"]
+  },
+  "maker-fold-advanced": {
+    "title": "More options",
+    "short": "Print settings, codes and rarely used parts.",
+    "long": "Print sheets, trim guides, QR styles, wording choices and other fine settings. Most designs never need them.",
+    "where": ["Printing at home on sheets", "Changing the QR code or the wording"]
+  },
+  "maker-hidden-fields": {
+    "title": "Fields your business usually skips",
+    "short": "Shows the fields hidden for your kind of business.",
+    "long": "Your business profile says which details a business like yours needs; the others are hidden so the form stays short. Show them to fill any in; they appear under More options.",
+    "where": ["A detail you need this once"]
+  },
+  "maker-profile-switch": {
+    "title": "Which business",
+    "short": "Choose the business profile this design is for.",
+    "long": "With more than one business profile, pick the one this design belongs to. Its name, logo, contact details and colours fill the form at once; anything you typed yourself stays.",
+    "where": ["Running two businesses", "Making something for a client"]
+  }
+}

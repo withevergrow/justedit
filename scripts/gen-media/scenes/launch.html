@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>launch stills</title>
+<!-- Launch media composer (docs/launch/): window.build(spec) lays out absolutely positioned elements, render-stills.js screenshots #stage.
+     spec = { w, h, bg, els: [ { tag, cls, style:{}, text, html, src } ] }. "win" elements are screenshot windows:
+     { win: true, src, x, y, w, h, crop: { x, y, w } (source pixels shown, scaled to the window), rot, r (radius), shadow }. -->
+<style>
+  @font-face { font-family: "Plus Jakarta Sans"; src: url("/assets/fonts/jakarta-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: "LE Wordmark"; src: url("/assets/fonts/landing/playfair-wordmark.woff2") format("woff2"); font-weight: 400 900; font-stretch: 75% 100%; }
+  html,body{margin:0;background:#fff}
+  #stage{position:relative;overflow:hidden;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
+  #stage *{box-sizing:border-box}
+  .abs{position:absolute}
+  .win{position:absolute;overflow:hidden;background:#fff}
+  .win img{position:absolute;display:block;max-width:none}
+</style></head><body>
+<div id="stage"></div>
+<script>
+  var PXK = /^(left|top|right|bottom|width|height|fontSize|letterSpacing|borderRadius|padding|margin|gap|maxWidth|minWidth)$/;
+  function px(k, v) { return typeof v === 'number' && PXK.test(k) ? v + 'px' : v; }
+  window.build = async function (spec) {
+    var st = document.getElementById('stage'); st.innerHTML = '';
+    st.style.width = spec.w + 'px'; st.style.height = spec.h + 'px'; st.style.background = spec.bg || '#fff';
+    var imgs = [];
+    spec.els.forEach(function (e) {
+      var d;
+      if (e.win) {
+        d = document.createElement('div'); d.className = 'win';
+        var im = document.createElement('img'); im.src = e.src; imgs.push(im);
+        var scale = e.w / e.crop.w;                    /* window px per source px */
+        im.style.width = Math.round(e.imgW * scale) + 'px'; im.style.left = Math.round(-e.crop.x * scale) + 'px'; im.style.top = Math.round(-(e.crop.y || 0) * scale) + 'px';
+        d.appendChild(im);
+        d.style.cssText += ';left:' + e.x + 'px;top:' + e.y + 'px;width:' + e.w + 'px;height:' + e.h + 'px;border-radius:' + (e.r == null ? 14 : e.r) + 'px;transform:rotate(' + (e.rot || 0) + 'deg);box-shadow:' + (e.shadow || '0 30px 60px -20px rgba(8,10,30,.55), 0 0 0 1px rgba(255,255,255,.18)');
+      } else {
+        d = document.createElement(e.tag || 'div'); d.className = 'abs ' + (e.cls || '');
+        if (e.src) { d.src = e.src; imgs.push(d); }
+        if (e.text != null) d.textContent = e.text; if (e.html != null) d.innerHTML = e.html;
+        Object.keys(e.style || {}).forEach(function (k) { d.style[k] = px(k, e.style[k]); });
+      }
+      st.appendChild(d);
+    });
+    await Promise.all(imgs.map(function (i) { return i.complete ? 0 : new Promise(function (r) { i.onload = i.onerror = r; }); }));
+    await document.fonts.ready; await new Promise(function (r) { setTimeout(r, 150); });
+    return true;
+  };
+  document.body.setAttribute('data-ready', '1');
+</script>
+</body></html>

@@ -1,0 +1,94 @@
+/* JustEdit studio: Christmas & winter elements (le-studio-xmas.js). Tokens only (docs/DESIGN.md). */
+
+/* The seasonal shelf at the top of Elements */
+.xm-shelf {
+  margin: 4px 0 14px; padding: 14px 14px 12px; border-radius: var(--card-radius, 16px);
+  background: linear-gradient(160deg, var(--accent-softer, var(--surface-2)), var(--surface-2) 70%);
+  border: 1px solid var(--border); box-shadow: var(--shadow-xs, none);
+}
+.xm-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; margin-bottom: 10px; }
+.xm-title { min-width: 0; }
+.xm-title h3 { margin: 2px 0 2px; font-size: 17px; font-weight: 760; letter-spacing: -0.01em; color: var(--ink); }
+.xm-title small, .xm-sblurb, .xm-blurb { display: block; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
+.xm-title .sx-eyebrow { color: var(--accent, var(--primary)); }
+.xm-acts { display: flex; align-items: center; gap: 2px; flex: none; }
+.xm-acts .sx-iconbtn { width: auto; height: 36px; grid-auto-flow: column; align-items: center; gap: 4px; padding: 0 10px; font: 600 12.5px var(--font); color: var(--muted); -webkit-user-select: none; user-select: none; }
+.xm-acts .sx-iconbtn .sx-ic { width: 16px; height: 16px; }
+.xm-shelf .xm-chips { margin-bottom: 10px; }
+.xm-shelf .xm-chips.is-scroll { margin-left: -14px; margin-right: -14px; padding-left: 14px; padding-right: 14px; }
+
+/* Large preview tiles. The tile is the artwork's paper, not interface chrome: each art style sits on the paper it was
+   drawn for, the same in light and dark themes (like a design thumbnail). */
+/* One paper for pictures drawn for light paper (holiday art and illustrations): white in light themes, a softened light in dark, so
+   it sits beside one-ink icons (which take the theme's ink and have no paper) without glaring. */
+:root { --illus-paper: #FFFFFF; }
+:root[data-theme="dark"] { --illus-paper: color-mix(in srgb, var(--ink) 92%, var(--surface)); }
+.el-panel .el-item.is-xmas, .el-panel .el-item.is-illus { background: var(--illus-paper); box-shadow: inset 0 0 0 1px var(--line); }
+.xm-grid { gap: 8px; }
+.xm-tile { --xm-paper: var(--illus-paper); padding: 9px; border-radius: 14px; background: var(--xm-paper); border: 1px solid var(--border); }
+.xm-tile.is-paper { --xm-paper: #F6F0E6; }
+.xm-tile.is-dark { --xm-paper: #14261F; }
+.xm-tile:hover { background: var(--xm-paper); border-color: var(--border-hover); }
+.xm-tile:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.xm-tile.is-off { opacity: 0.45; }
+/* A "More …" card shows its first pictures whole, on white paper, not cropped like photos. */
+.xm-fold .le-fold-pv { background: var(--illus-paper); }
+.xm-fold .le-fold-pv > img { object-fit: contain; object-position: 50% 50%; padding: 10%; box-sizing: border-box; width: 100%; height: 100%; }
+
+/* The collection view */
+.xm-col-head { padding: 4px 0 6px; }
+.xm-col-head h3 { margin: 6px 0 4px; font-size: 18px; font-weight: 760; color: var(--ink); letter-spacing: -0.01em; }
+.xm-back { display: inline-flex; align-items: center; gap: 4px; min-height: 36px; }
+.xm-back .sx-ic { width: 16px; height: 16px; }
+.xm-col .xm-chips { margin: 4px 0 6px; }
+.xm-sec .sx-sec-body > .xm-sblurb { margin: -4px 0 8px; }
+.xm-fold { margin-top: 8px; }
+.xm-fold > .sx-sec-body { padding-top: 8px; }
+
+/* Pattern tiles */
+.xm-pats { gap: 10px; }
+.xm-pat {
+  display: grid; gap: 6px; padding: 0 0 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface);
+  cursor: pointer; text-align: left; color: var(--ink); overflow: hidden; min-width: 0;
+  transition: transform 0.15s var(--ease), border-color 0.15s;
+}
+.xm-pat:hover { border-color: var(--border-hover); transform: translateY(-1px); }
+.xm-pat:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.xm-pat i { display: block; aspect-ratio: 11 / 7; background-size: cover; background-position: center; }
+.xm-pat small { padding: 0 10px; font-size: 12.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* Out of season: one entry at the end of the All tab */
+.xm-entry { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-top: 16px; padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); color: var(--ink); text-align: left; cursor: pointer; }
+.xm-entry:hover { border-color: var(--border-hover); }
+.xm-entry > span:nth-child(2) { flex: 1; min-width: 0; display: grid; }
+.xm-entry b { font-size: 14px; }
+.xm-entry small { font-size: 12px; color: var(--muted); }
+.xm-entry-art { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: var(--accent-soft, var(--surface-3)); color: var(--accent, var(--primary)); flex: none; }
+.xm-entry .sx-ic { width: 18px; height: 18px; }
+
+/* Colours: role swatches and palettes (toolbar popover and the Edit panel) */
+.xm-pop { display: grid; gap: 12px; width: min(300px, calc(100vw - 48px)); }
+.xm-roles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+.xm-roles .sx-swatch-btn { min-height: 40px; }
+.xm-pals { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.xm-pal {
+  display: grid; justify-items: center; gap: 4px; min-height: 52px; padding: 7px 4px; border-radius: 12px; border: 1px solid var(--border);
+  background: var(--surface); color: var(--ink); cursor: pointer; min-width: 0;
+}
+.xm-pal:hover { border-color: var(--border-hover); }
+.xm-pal:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.xm-pal small { font-size: 11.5px; font-weight: 650; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+.xm-dots { display: flex; align-items: center; height: 18px; }
+.xm-dots i { width: 16px; height: 16px; border-radius: 50%; margin-left: -4px; box-shadow: 0 0 0 1.5px var(--surface), inset 0 0 0 1px var(--border); }
+.xm-dots i:first-child { margin-left: 0; }
+.xm-dots .sx-ic { width: 16px; height: 16px; }
+.xm-edit { display: grid; gap: 4px; }
+
+@media (max-width: 400px) {
+  .xm-shelf { padding: 12px 12px 10px; }
+  .xm-shelf .xm-chips.is-scroll { margin-left: -12px; margin-right: -12px; padding-left: 12px; padding-right: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .xm-pat, .xm-tile { transition: none; }
+  .xm-pat:hover, .xm-tile:hover { transform: none; }
+}

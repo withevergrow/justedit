@@ -1,0 +1,163 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s67-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M24 0 L0 0 0 24" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.5"/>
+  </pattern>
+  <radialGradient id="s67-npu-glow" cx="50%" cy="52%" r="48%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.22"/>
+    <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" fill="url(#s67-grid)"/>
+
+<!-- Main Card Shadow & Frame -->
+<rect x="78" y="74" width="656" height="464" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="70" y="64" width="656" height="464" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Header -->
+<rect x="70" y="64" width="656" height="52" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="70" y="100" width="656" height="16" class="c-surface-alt" fill="#F1F5F9"/>
+<line x1="70" y1="116" x2="726" y2="116" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<circle cx="96" cy="90" r="5" class="c-success" fill="#10B981"/>
+<text x="112" y="94" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" class="c-ink" fill="#0F172A">EDGE NPU CHIP</text>
+<rect x="232" y="85" width="114" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+<rect x="572" y="78" width="134" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+<text x="639" y="94" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-success" fill="#10B981">OFFLINE READY</text>
+
+<!-- Center Silicon Aura & PCB Traces -->
+<circle cx="398" cy="316" r="164" fill="url(#s67-npu-glow)"/>
+
+<!-- PCB Traces Radiating Outward -->
+<path d="M294 264 L240 264 L220 244" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="220" cy="244" r="4" class="c-primary" fill="#4F46E5"/>
+<path d="M294 316 L224 316" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+<circle cx="224" cy="316" r="4" class="c-accent" fill="#06B6D4"/>
+<path d="M294 368 L240 368 L220 388" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+<circle cx="220" cy="388" r="4" class="c-success" fill="#10B981"/>
+
+<path d="M502 264 L556 264 L576 244" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+<circle cx="576" cy="244" r="4" class="c-accent" fill="#06B6D4"/>
+<path d="M502 316 L572 316" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-linecap="round"/>
+<circle cx="572" cy="316" r="4" class="c-primary" fill="#4F46E5"/>
+<path d="M502 368 L556 368 L576 388" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round"/>
+<circle cx="576" cy="388" r="4" class="c-success" fill="#10B981"/>
+
+<!-- Top & Bottom Chip Solder Pins -->
+<rect x="328" y="196" width="10" height="18" rx="3" class="c-border-strong c-surface-alt" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="350" y="196" width="10" height="18" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="372" y="196" width="10" height="18" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="394" y="196" width="10" height="18" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="416" y="196" width="10" height="18" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="438" y="196" width="10" height="18" rx="3" class="c-success" fill="#10B981"/>
+<rect x="460" y="196" width="10" height="18" rx="3" class="c-border-strong c-surface-alt" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+
+<rect x="328" y="418" width="10" height="18" rx="3" class="c-border-strong c-surface-alt" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="350" y="418" width="10" height="18" rx="3" class="c-success" fill="#10B981"/>
+<rect x="372" y="418" width="10" height="18" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="394" y="418" width="10" height="18" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="416" y="418" width="10" height="18" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="438" y="418" width="10" height="18" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="460" y="418" width="10" height="18" rx="3" class="c-border-strong c-surface-alt" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+
+<!-- Left & Right Chip Solder Pins -->
+<rect x="278" y="246" width="18" height="10" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="278" y="268" width="18" height="10" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="278" y="290" width="18" height="10" rx="3" class="c-border-strong c-surface-alt" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="278" y="312" width="18" height="10" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="278" y="334" width="18" height="10" rx="3" class="c-success" fill="#10B981"/>
+<rect x="278" y="356" width="18" height="10" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="278" y="378" width="18" height="10" rx="3" class="c-border-strong c-surface-alt" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+
+<rect x="500" y="246" width="18" height="10" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="500" y="268" width="18" height="10" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="500" y="290" width="18" height="10" rx="3" class="c-border-strong c-surface-alt" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+<rect x="500" y="312" width="18" height="10" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="500" y="334" width="18" height="10" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="500" y="356" width="18" height="10" rx="3" class="c-success" fill="#10B981"/>
+<rect x="500" y="378" width="18" height="10" rx="3" class="c-border-strong c-surface-alt" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1"/>
+
+<!-- NPU Package Frame & Inner Systolic Array -->
+<rect x="294" y="212" width="208" height="208" rx="22" class="c-surface-alt c-ink-stroke" fill="#F1F5F9" stroke="#0F172A" stroke-width="2.5"/>
+<rect x="314" y="232" width="168" height="168" rx="14" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2"/>
+
+<!-- 4x4 Systolic Tensor Matrix Tiles (16) -->
+<rect x="330" y="248" width="30" height="30" rx="6" class="c-primary" fill="#4F46E5"/>
+<rect x="366" y="248" width="30" height="30" rx="6" class="c-primary" fill="#4F46E5" fill-opacity="0.75"/>
+<rect x="402" y="248" width="30" height="30" rx="6" class="c-accent" fill="#06B6D4"/>
+<rect x="438" y="248" width="30" height="30" rx="6" class="c-primary" fill="#4F46E5" fill-opacity="0.5"/>
+
+<rect x="330" y="284" width="30" height="30" rx="6" class="c-accent" fill="#06B6D4" fill-opacity="0.8"/>
+<rect x="366" y="284" width="30" height="30" rx="6" class="c-primary" fill="#4F46E5"/>
+<rect x="402" y="284" width="30" height="30" rx="6" class="c-success" fill="#10B981"/>
+<rect x="438" y="284" width="30" height="30" rx="6" class="c-accent" fill="#06B6D4"/>
+
+<rect x="330" y="320" width="30" height="30" rx="6" class="c-primary" fill="#4F46E5" fill-opacity="0.6"/>
+<rect x="366" y="320" width="30" height="30" rx="6" class="c-success" fill="#10B981" fill-opacity="0.85"/>
+<rect x="402" y="320" width="30" height="30" rx="6" class="c-primary" fill="#4F46E5"/>
+<rect x="438" y="320" width="30" height="30" rx="6" class="c-primary" fill="#4F46E5" fill-opacity="0.75"/>
+
+<rect x="330" y="356" width="30" height="30" rx="6" class="c-accent" fill="#06B6D4"/>
+<rect x="366" y="356" width="30" height="30" rx="6" class="c-primary" fill="#4F46E5" fill-opacity="0.5"/>
+<rect x="402" y="356" width="30" height="30" rx="6" class="c-accent" fill="#06B6D4" fill-opacity="0.8"/>
+<rect x="438" y="356" width="30" height="30" rx="6" class="c-success" fill="#10B981"/>
+
+<!-- Flanking Telemetry Cards -->
+<rect x="92" y="170" width="128" height="106" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="108" y="194" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" class="c-muted" fill="#94A3B8">QUANTIZATION</text>
+<text x="108" y="220" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" class="c-primary" fill="#4F46E5">INT4-AWQ</text>
+<rect x="108" y="234" width="96" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="108" y="234" width="76" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+<text x="108" y="260" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" class="c-ink" fill="#0F172A">3.8 GB VRAM</text>
+
+<rect x="576" y="170" width="128" height="106" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<text x="592" y="194" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="700" class="c-muted" fill="#94A3B8">DECODE SPEED</text>
+<text x="592" y="220" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" class="c-accent" fill="#06B6D4">68 tok/s</text>
+<rect x="592" y="234" width="96" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="592" y="234" width="84" height="8" rx="4" class="c-accent" fill="#06B6D4"/>
+<text x="592" y="260" font-family="Inter, system-ui, sans-serif" font-size="10" font-weight="600" class="c-ink" fill="#0F172A">WebGPU / NPU</text>
+
+<!-- Floating Callout Bottom-Right: Power Efficiency -->
+<rect x="524" y="452" width="236" height="106" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="520" y="446" width="236" height="106" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<text x="538" y="470" font-family="Inter, system-ui, sans-serif" font-size="10.5" font-weight="700" class="c-muted" fill="#94A3B8">NPU POWER</text>
+<rect x="668" y="456" width="72" height="18" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+<text x="704" y="469" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="9.5" font-weight="700" class="c-success" fill="#10B981">0 EGRESS</text>
+<text x="538" y="504" font-family="Inter, system-ui, sans-serif" font-size="22" font-weight="700" class="c-ink" fill="#0F172A">4.2 W</text>
+<text x="606" y="503" font-family="Inter, system-ui, sans-serif" font-size="11" font-weight="500" class="c-muted" fill="#94A3B8">38 TOPS NPU</text>
+<rect x="538" y="520" width="200" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="538" y="520" width="140" height="8" rx="4" class="c-success" fill="#10B981"/>
+</svg>

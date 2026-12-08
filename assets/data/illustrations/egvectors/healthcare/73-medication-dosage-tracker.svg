@@ -1,0 +1,165 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s73-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s73-glow" cx="0.28" cy="0.32" r="0.52">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.13"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s73-glow-2" cx="0.78" cy="0.72" r="0.45">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s73-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s73-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s73-glow-2)"/>
+
+<!-- Main Dosage Tracker Card -->
+<rect x="66" y="72" width="560" height="460" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="56" y="64" width="560" height="460" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="56" y="64" width="560" height="460" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Header & 7-Day Adherence Matrix -->
+<rect x="82" y="88" width="166" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="82" y="106" width="108" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<rect x="82" y="128" width="508" height="68" rx="14" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="82" y="128" width="508" height="68" rx="14" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+
+<!-- 7 Day Pills (Mon-Sun) -->
+<rect x="100" y="140" width="54" height="44" rx="10" class="c-surface" fill="#FFFFFF"/>
+<circle cx="127" cy="156" r="8" class="c-success" fill="#10B981"/>
+<path d="M123.2 155.8 L126 158.6 L130.8 153.2 L132.2 154.6 L126 161.2 L121.8 157.2 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="115" y="172" width="24" height="4" rx="2" class="c-muted" fill="#94A3B8"/>
+
+<rect x="168" y="140" width="54" height="44" rx="10" class="c-surface" fill="#FFFFFF"/>
+<circle cx="195" cy="156" r="8" class="c-success" fill="#10B981"/>
+<path d="M191.2 155.8 L194 158.6 L198.8 153.2 L200.2 154.6 L194 161.2 L189.8 157.2 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="183" y="172" width="24" height="4" rx="2" class="c-muted" fill="#94A3B8"/>
+
+<rect x="236" y="140" width="54" height="44" rx="10" class="c-surface" fill="#FFFFFF"/>
+<circle cx="263" cy="156" r="8" class="c-success" fill="#10B981"/>
+<path d="M259.2 155.8 L262 158.6 L266.8 153.2 L268.2 154.6 L262 161.2 L257.8 157.2 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="251" y="172" width="24" height="4" rx="2" class="c-muted" fill="#94A3B8"/>
+
+<rect x="304" y="140" width="54" height="44" rx="10" class="c-primary" fill="#4F46E5"/>
+<circle cx="331" cy="156" r="8" class="c-surface" fill="#FFFFFF"/>
+<circle cx="331" cy="156" r="4" class="c-primary" fill="#4F46E5"/>
+<rect x="319" y="172" width="24" height="4" rx="2" class="c-surface" fill="#FFFFFF"/>
+
+<rect x="372" y="140" width="54" height="44" rx="10" class="c-surface" fill="#FFFFFF"/>
+<circle cx="399" cy="156" r="8" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="387" y="172" width="24" height="4" rx="2" class="c-muted" fill="#94A3B8"/>
+
+<rect x="440" y="140" width="54" height="44" rx="10" class="c-surface" fill="#FFFFFF"/>
+<circle cx="467" cy="156" r="8" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="455" y="172" width="24" height="4" rx="2" class="c-muted" fill="#94A3B8"/>
+
+<rect x="508" y="140" width="54" height="44" rx="10" class="c-surface" fill="#FFFFFF"/>
+<circle cx="535" cy="156" r="8" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="523" y="172" width="24" height="4" rx="2" class="c-muted" fill="#94A3B8"/>
+
+<!-- Schedule Rows -->
+<!-- Morning Dose (Taken) -->
+<rect x="82" y="214" width="508" height="86" rx="14" class="c-success-soft" fill="#ECFDF5" fill-opacity="0.7"/>
+<rect x="82" y="214" width="508" height="86" rx="14" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="1.5"/>
+<rect x="100" y="232" width="50" height="50" rx="12" class="c-surface" fill="#FFFFFF"/>
+<g transform="rotate(-30 125 257)">
+  <rect x="111" y="249" width="28" height="16" rx="8" class="c-primary" fill="#4F46E5"/>
+  <path d="M125 249 H131 A8 8 0 0 1 139 257 A8 8 0 0 1 131 265 H125 Z" class="c-accent" fill="#06B6D4"/>
+</g>
+<rect x="166" y="238" width="144" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="166" y="256" width="96" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="166" y="270" width="66" height="12" rx="6" class="c-surface" fill="#FFFFFF"/>
+<rect x="176" y="274" width="46" height="4" rx="2" class="c-success" fill="#10B981"/>
+<circle cx="554" cy="257" r="14" class="c-success" fill="#10B981"/>
+<path d="M548.5 256.5 L552 260 L559.5 252.5 L561 254 L552 263 L547 258 Z" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Midday Dose (Active / Due Now) -->
+<rect x="82" y="314" width="508" height="86" rx="14" class="c-surface" fill="#FFFFFF"/>
+<rect x="82" y="314" width="508" height="86" rx="14" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5"/>
+<rect x="100" y="332" width="50" height="50" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+<!-- Scored Tablet Vector Icon -->
+<circle cx="125" cy="357" r="13" class="c-primary" fill="#4F46E5"/>
+<rect x="115" y="356" width="20" height="2.2" rx="1.1" class="c-surface" fill="#FFFFFF"/>
+<rect x="166" y="338" width="160" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="166" y="356" width="112" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="166" y="370" width="76" height="12" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="176" y="374" width="56" height="4" rx="2" class="c-primary" fill="#4F46E5"/>
+<rect x="498" y="343" width="74" height="28" rx="14" class="c-primary" fill="#4F46E5"/>
+<rect x="514" y="354" width="42" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Evening Dose (Upcoming) -->
+<rect x="82" y="414" width="508" height="86" rx="14" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.7"/>
+<rect x="82" y="414" width="508" height="86" rx="14" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="100" y="432" width="50" height="50" rx="12" class="c-surface" fill="#FFFFFF"/>
+<!-- Dropper Bottle Vector Icon -->
+<rect x="116" y="448" width="18" height="22" rx="4" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="116" y="448" width="18" height="22" rx="4" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.8"/>
+<rect x="121" y="442" width="8" height="6" rx="2" class="c-accent" fill="#06B6D4"/>
+<rect x="166" y="438" width="132" height="9" rx="4.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+<rect x="166" y="456" width="100" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<circle cx="554" cy="457" r="14" class="c-surface" fill="#FFFFFF"/>
+<circle cx="554" cy="457" r="14" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+
+<!-- Floating 2.5D Adherence Donut Ring Card (Top-Right) -->
+<rect x="526" y="48" width="234" height="190" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="518" y="40" width="234" height="190" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="518" y="40" width="234" height="190" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="538" y="58" width="102" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<circle cx="635" cy="128" r="42" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="10"/>
+<path d="M635 86 A42 42 0 1 1 597 110" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="10" stroke-linecap="round"/>
+<circle cx="635" cy="128" r="20" class="c-success-soft" fill="#ECFDF5"/>
+<path d="M626 128 L632 134 L644 121 L646 123 L632 137 L624 130 Z" class="c-success" fill="#10B981"/>
+<rect x="562" y="192" width="146" height="18" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="580" y="198" width="110" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Floating 2.5D Refill Countdown Alert (Bottom-Right) -->
+<rect x="526" y="438" width="234" height="108" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="518" y="430" width="234" height="108" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="518" y="430" width="234" height="108" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="536" y="448" width="34" height="34" rx="10" class="c-warning-soft" fill="#FFFBEB"/>
+<circle cx="553" cy="465" r="7" class="c-warning" fill="#F59E0B"/>
+<rect x="582" y="452" width="118" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="582" y="468" width="84" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="536" y="498" width="198" height="18" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="546" y="504" width="128" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+</svg>

@@ -1,0 +1,710 @@
+{
+  "area": "pdf-office",
+  "title": "PDF jobs for the office",
+  "blurb": "Compare two versions, make one PDF per person, split a long file, build a pack with a cover and contents, stamp, repeat steps, make HRA proofs, legal tools and filling forms from saved details.",
+  "icon": "layers",
+  "hue": "pdf",
+  "order": 19,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "compare-two-pdfs",
+      "title": "Compare two versions of a PDF",
+      "summary": "See every changed word, amount and date between an older and a newer file, then check layout and pictures page by page. Both files stay on your device.",
+      "time": "3 min",
+      "featured": true,
+      "keywords": ["compare pdf", "pdf diff", "what changed", "compare contracts", "redline", "difference between two pdfs", "version compare"],
+      "launch": { "href": "pdf-studio/?panel=office&job=compare", "label": "Compare two PDFs" },
+      "video": {
+        "name": "compare-two-pdfs",
+        "alt": "Screen recording: the older and newer contract are chosen, Compare is pressed, the list of changes appears, the changed amount is opened and the page view is switched to Difference and then Overlay.",
+        "caption": "Choose two files, press Compare, then open a change."
+      },
+      "steps": [
+        {
+          "title": "Open Compare two versions",
+          "text": "Open the PDF Studio, press **Tools** on the left, then **Compare two versions**. The page opens with two boxes: **Original (older)** and **New version**. If a PDF is already open in the studio, it is offered as the older file and you can press **Open document** to use it.",
+          "shot": { "name": "compare-open", "alt": "The Compare two versions page with two empty boxes, Original (older) and New version. The Choose a PDF button in each box is ringed.", "caption": "Two boxes, one for each version." }
+        },
+        {
+          "title": "Choose the two files",
+          "text": "Press **Choose a PDF** in each box and pick the older file, then the newer file. The names and sizes appear in the boxes. **Compare** at the bottom right turns blue when both are chosen.",
+          "shot": { "name": "compare-picked", "alt": "Both boxes filled in with contract-v1.pdf and contract-v2.pdf. The blue Compare button at the bottom right is ringed.", "caption": "Both files chosen. Press Compare." }
+        },
+        {
+          "title": "Read what changed",
+          "text": "The top of the list says how many changes there are and on how many pages. Numbers, amounts and dates that changed are pulled out in their own box, with the old value crossed out and the new one in green. Below them every change is listed with its page.",
+          "shot": { "name": "compare-result", "alt": "The result: six changes on three pages. A box titled Numbers, amounts and dates that changed is ringed and shows a date and an amount, each with the old value crossed out. The list of changes continues below.", "caption": "Amounts and dates are called out first." }
+        },
+        {
+          "title": "Open a change on the page",
+          "text": "Click any change. The pictures on the right jump to that page and mark the change on it. Use the arrows above the pictures to move between pages.",
+          "shot": { "name": "compare-sidebyside", "alt": "The page view in Side by side mode with the old page on the left and the new page on the right. The row of four view buttons is ringed.", "caption": "Side by side: old page on the left, new page on the right." }
+        },
+        {
+          "title": "Save a report",
+          "text": "Press **Download report** to save a PDF of the changes. **Start again** goes back to the two boxes so you can compare another pair.",
+          "shot": { "name": "compare-report", "alt": "The bottom bar of the result page with the Start again and Download report buttons. Download report is ringed.", "caption": "Download report saves a PDF." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Filter the list of changes",
+          "text": "Above the list, the buttons **All**, **Numbers**, **Changed**, **Added**, **Removed** and **Moved** show one kind of change at a time. **Numbers** shows only changed numbers, amounts and dates. **Moved** shows paragraphs that now sit on another page; the entry says which old page the text came from.",
+          "shot": { "name": "compare-filters", "alt": "The filter buttons All, Numbers, Changed, Added, Removed and Moved, with Moved selected and ringed. One moved paragraph is listed below, marked Moved from old page 2.", "caption": "Moved selected: one paragraph moved from page 2 to page 1." }
+        },
+        {
+          "title": "The four picture views",
+          "text": "The buttons above the page pictures change how the two pages are shown.",
+          "bullets": [
+            "**Side by side** shows the old page and the new page next to each other, with changes marked.",
+            "**Overlay** puts the new page over the old one in one picture.",
+            "**Blink** flips between the old and the new page about every second, so anything that moved seems to jump.",
+            "**Difference** draws red marks wherever the two pages differ and says what share of the page is different."
+          ],
+          "shot": { "name": "compare-difference", "alt": "The page picture in Difference mode. Text that differs between the two versions is drawn in red and the Difference button is selected.", "caption": "Difference mode: red marks show where the pages differ." },
+          "tip": "The picture views are the way to check layout, pictures and signatures, which a list of words cannot show."
+        },
+        {
+          "title": "Overlay",
+          "text": "Overlay is useful when a page has been shifted or resized, because both versions appear in one picture.",
+          "shot": { "name": "compare-overlay", "alt": "The page picture in Overlay mode with the Overlay button selected and ringed.", "caption": "Overlay mode." }
+        },
+        {
+          "title": "Scanned files",
+          "text": "A scan is a picture with no text, so there are no words to compare. The page says **Neither file has text to compare** and the picture views do the work. Make the scans searchable first if you want their words compared.",
+          "shot": { "name": "compare-scans", "alt": "Two scanned pages compared. The summary says Neither file has text to compare, and the side by side picture shows a red block that appears only on the new version.", "caption": "A scan can only be compared as a picture." }
+        }
+      ],
+      "tips": [
+        "Words are compared in reading order. Text that only moved on the same page is not listed as a change, so use the picture views as well.",
+        "Check anything important against the documents themselves. Compare is a review aid, not a legal comparison.",
+        "The older file goes in the first box. Swap them and additions become removals."
+      ],
+      "faq": [
+        { "q": "Are my files uploaded?", "a": "No. Both files are compared by your browser on this device." },
+        { "q": "Does it tell me who made the changes?", "a": "No. It compares the two files you give it, not their history." },
+        { "q": "Can it compare a Word file?", "a": "Compare takes PDF files. Save the Word documents as PDF first, or open them in the PDF Studio, which turns them into pages." }
+      ],
+      "related": ["build-a-pdf-pack", "pdf-tools-for-legal-work", "stamps-and-comment-summary"]
+    },
+    {
+      "slug": "pdf-mail-merge",
+      "title": "Make one PDF per person from a spreadsheet",
+      "summary": "Use a PDF with form fields or {{placeholders}} as a template, add a spreadsheet, and get one named PDF per row in a zip. Add a password or a name watermark for each person if you want.",
+      "time": "5 min",
+      "featured": false,
+      "keywords": ["mail merge", "bulk pdf", "payslips", "certificates", "personalised pdf", "one pdf per person", "spreadsheet to pdf", "placeholders"],
+      "launch": { "href": "pdf-studio/?panel=bulk&job=merge", "label": "Start a mail-merge" },
+      "video": {
+        "name": "pdf-mail-merge",
+        "alt": "Screen recording: a payslip template and a spreadsheet of twelve rows are chosen, the columns match by themselves, a password pattern is chosen, the preview moves to the second row and Create 12 PDFs is pressed.",
+        "caption": "Template, spreadsheet, options, create."
+      },
+      "steps": [
+        {
+          "title": "Choose the template",
+          "text": "Open the PDF Studio, press **Tools**, then **Bulk and mail-merge**, then **Mail-merge**. Under **Template** press **Choose a PDF**. A template is a PDF with form fields, or with words in double curly brackets such as `{{name}}` where each person's value should go.",
+          "shot": { "name": "merge-open", "alt": "The Mail-merge page. Section 1, Template, has the Choose a PDF button ringed. Sections 2 to 5 are below it.", "caption": "Start with the template." }
+        },
+        {
+          "title": "See what was found",
+          "text": "The studio lists what it found in the template, for example four placeholders. A preview of the page appears on the right once there is data.",
+          "shot": { "name": "merge-template", "alt": "The template chosen. A line under it reads 4 placeholders and lists {{name}}, {{employee_id}}, {{month}} and {{net_pay}}. The line is ringed.", "caption": "The placeholders the template contains." }
+        },
+        {
+          "title": "Add the people",
+          "text": "Under **People** press **Choose a spreadsheet** and pick a CSV, TSV or Excel file. The first row must hold the column names. A table shows the first rows so you can check the file was read properly.",
+          "shot": { "name": "merge-people", "alt": "The People section after choosing a spreadsheet: 12 rows and 6 columns from data.csv, with a table of the first three people. The payslip preview is on the right.", "caption": "The spreadsheet is read and its first rows are shown." }
+        },
+        {
+          "title": "Check the matched columns",
+          "text": "**Match columns** pairs each placeholder with a column. Names that look alike are matched for you, and a line says how many matched automatically. Change any pair that is wrong with its drop-down list.",
+          "shot": { "name": "merge-match", "alt": "The Match columns section with four rows, each a placeholder on the left and a drop-down list of spreadsheet columns on the right. The four rows are ringed.", "caption": "Each placeholder is paired with a column." }
+        },
+        {
+          "title": "Name the files",
+          "text": "Under **File names and options**, type a **File name pattern** such as `Payslip-{{Name}}`. The buttons below the box insert column names. A line shows what row 1 will be called.",
+          "shot": { "name": "merge-names", "alt": "The File name pattern box containing Payslip-{{Name}}, ringed, with buttons for each column below it and a line that reads Row 1 to Payslip-Priya Sharma.pdf.", "caption": "Row 1 shows the name each file will get." }
+        },
+        {
+          "title": "Create and download",
+          "text": "Press **Create** at the bottom right. A message says how many PDFs were created and the size of the zip, and the button becomes **Download zip**. The zip holds one PDF per row and a `summary.csv` that lists which file belongs to which row.",
+          "shot": { "name": "merge-done", "alt": "The result message 12 PDFs created, ringed, at the top of the page. It says each has its own password, are watermarked and shows the zip size. The Download zip button is at the bottom right.", "caption": "The result message, and Download zip at the bottom right." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Paste rows instead of choosing a file",
+          "text": "Press **Paste rows** next to **Choose a spreadsheet**, paste rows copied from a spreadsheet (the first row holds the column names) and press **Use these rows**.",
+          "shot": { "name": "merge-paste", "alt": "The Paste rows box open with an example of three column names and one row. The box is ringed.", "caption": "Paste rows from a spreadsheet." }
+        },
+        {
+          "title": "A template with form fields",
+          "text": "A PDF form works as a template too. The studio lists the form fields it found, and each field is matched with a column in the same way.",
+          "shot": { "name": "merge-form-template", "alt": "A form template chosen. A line reads 5 form fields and lists name, employee_id, month, net_pay and paid. It is ringed.", "caption": "A form template lists its fields." }
+        },
+        {
+          "title": "Use the open document as the template",
+          "text": "If you have typed placeholders such as `{{Name}}` into text boxes in the studio, open the mail-merge with that document open. The studio says how many placeholders it found in your text boxes and uses them. The document open in the studio is not changed.",
+          "note": "Where a template comes from does not change the other steps. Press **How do I make a template?** on the page for a short explanation."
+        },
+        {
+          "title": "A different password for each person",
+          "text": "Under **Password for each person** choose **None**, **From a column** or **From a pattern**. **From a column** uses a column you pick as each person's password. **From a pattern** builds it from columns, for example `{{Date of birth|DDMMYYYY}}`. Dates can be reshaped, and `|last4`, `|upper` and `|lower` are also available. A line shows row 1's password hidden, with **Show** beside it. Files are protected with AES-256.",
+          "shot": { "name": "merge-passwords", "alt": "From a pattern selected under Password for each person, ringed, with a Password pattern box containing {{Date of birth|DDMMYYYY}}, a choice of day/month/year, and a note that each file opens only with its own password.", "caption": "A password built from each person's date of birth." },
+          "note": "Passwords are never saved, logged or written to summary.csv. A date of birth or an ID is easy to guess for anyone who knows the person, so it stops casual opening only. Keep your own list of passwords: a lost one cannot be recovered."
+        },
+        {
+          "title": "Add each person's name as a watermark",
+          "text": "Switch on **Add the person's name as a watermark**. The **Watermark text** can use the name and the date. Choose **Footer**, **Diagonal** or **Tiled**. The preview shows it straight away.",
+          "shot": { "name": "merge-watermark", "alt": "The watermark switch turned on, with the Watermark text Confidential. Issued to {{name}}, {{date}} and the styles Footer, Diagonal and Tiled. The preview on the right shows the line in red at the foot of the page.", "caption": "A footer watermark in the preview." }
+        },
+        {
+          "title": "Step through the rows",
+          "text": "The preview on the right shows one row at a time. Use the arrows beside **Row 1 of 12** to look at the next people before you create anything.",
+          "shot": { "name": "merge-preview", "alt": "The preview panel, ringed, showing Row 2 of 12 and the payslip filled in for Daniel Okafor.", "caption": "Row 2 of 12." }
+        },
+        {
+          "title": "The Check step",
+          "text": "Before anything is made, the **Check** step lists things to look at. It says when a cell is empty and when two rows would get the same file name (the second becomes `(2)`). Nothing is written until you press **Create**.",
+          "shot": { "name": "merge-check", "alt": "The Check section lists 2 things to look at: Row 3, Net pay is empty, and Row 2, a file name is already used so it becomes a copy with (2).", "caption": "Problems are listed before anything is created." }
+        }
+      ],
+      "tips": [
+        "Always open one or two of the created files before you send them out.",
+        "Use a column of ID numbers or names in the file name so each file can be told apart in the zip.",
+        "Keep the original spreadsheet. The zip does not contain it."
+      ],
+      "faq": [
+        { "q": "Is the spreadsheet uploaded?", "a": "No. The template, the spreadsheet and every PDF made are handled by your browser on this device." },
+        { "q": "How many rows can I use?", "a": "Up to 2,000 rows at a time." },
+        { "q": "Which spreadsheets work?", "a": "CSV, TSV, Excel (.xlsx, .xlsm, .xls) and OpenDocument (.ods) files, or rows you paste in. The first row holds the column names." },
+        { "q": "Can I send the files by email from here?", "a": "No. You get a zip to download. Sending is up to you." }
+      ],
+      "related": ["split-a-pdf-by-text", "password-protect-a-pdf", "per-recipient-watermarks", "saved-pdf-workflows"]
+    },
+    {
+      "slug": "split-a-pdf-by-text",
+      "title": "Split one long PDF into one file per person",
+      "summary": "Cut a long PDF into separate files wherever a name or ID changes, or every few pages, by bookmarks, at blank pages or by file size. Download the parts as a zip.",
+      "time": "4 min",
+      "featured": false,
+      "keywords": ["split pdf by text", "split payslips", "one file per employee", "split by bookmarks", "split by size", "split at blank pages", "separate pdf per student"],
+      "launch": { "href": "pdf-studio/?panel=bulk&job=split", "label": "Split a PDF by text" },
+      "video": {
+        "name": "split-a-pdf-by-text",
+        "alt": "Screen recording: a 30 page payslip file is chosen, the employee ID on the preview is clicked, Find the parts lists twelve files, and Split into 12 files makes a zip.",
+        "caption": "Click the value that changes, find the parts, split."
+      },
+      "steps": [
+        {
+          "title": "Choose the long PDF",
+          "text": "Open the PDF Studio, press **Tools**, then **Bulk and mail-merge**, then **Split by text**. Under **The long PDF** press **Choose a PDF**.",
+          "shot": { "name": "split-open", "alt": "The Split by text page with The long PDF section at the top. The Choose a PDF button is ringed.", "caption": "Choose the long file." }
+        },
+        {
+          "title": "Click the value that changes",
+          "text": "Under **Where does a new file start?**, **Text on the page** is selected. On the page preview on the right, click the value that is different for each person, for example the employee ID. The label before it fills in the box for you and a line says what the value is on this page.",
+          "shot": { "name": "split-click-value", "alt": "The preview of page 1 with the line Employee ID: 10001 ringed. On the left the Text just before the value box reads Employee ID: and says On this page the value is 10001.", "caption": "Click the value on the page preview." }
+        },
+        {
+          "title": "Find the parts",
+          "text": "Under **File names**, the **Name pattern** `{{value}}` names each file after the value found. Under **Parts**, press **Find the parts**. The list shows each file to be made with its pages.",
+          "shot": { "name": "split-parts", "alt": "The list of parts, ringed: files named 10001.pdf, 10002.pdf and so on, each with its page range and buttons Join with previous and Split.", "caption": "One entry for each file that will be made." }
+        },
+        {
+          "title": "Fix any part",
+          "text": "Type in a part's name box to rename it. **Join with previous** joins it to the part above, and **Split…** divides it. A page with no text is marked, for example no text on 9.",
+          "shot": { "name": "split-fixed", "alt": "The first part renamed Asha and Daniel.pdf, now covering pages 1 to 5, ringed. Below it the next parts are still named 10003.pdf and so on. The button at the bottom right now says Split into 11 files.", "caption": "A part renamed and two parts joined." }
+        },
+        {
+          "title": "Split and download",
+          "text": "Press **Split into** at the bottom right. A message says how many files are ready and the size of the zip, and the button becomes **Download zip**. The zip has `summary.csv` listing each file, its value and its pages. Your original PDF is not changed.",
+          "shot": { "name": "split-done", "alt": "The result message 11 files ready, ringed, saying a zip of 76.4 KB with summary.csv. The Download zip button is at the bottom right.", "caption": "The files are ready to download." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The five ways to split",
+          "text": "The row of buttons under **Where does a new file start?** chooses how to cut the file.",
+          "bullets": [
+            "**Text on the page** starts a new file when the value after (or below) a label changes.",
+            "**Every N pages** cuts after a fixed number of pages.",
+            "**Bookmarks** starts a new file at each bookmark, and names it after the bookmark.",
+            "**Blank pages** starts a new file after each blank page.",
+            "**File size** keeps each file under a size you set in megabytes."
+          ],
+          "shot": { "name": "split-modes", "alt": "The row of five buttons Text on the page, Every N pages, Bookmarks, Blank pages and File size, ringed, with Text on the page selected.", "caption": "Five ways to decide where a file starts." }
+        },
+        {
+          "title": "Every N pages",
+          "text": "Type the **Pages in each file**. The **Name pattern** becomes `{{file}}-{{n}}`, which uses the original name and a part number.",
+          "shot": { "name": "split-every", "alt": "Every N pages selected and ringed. The box Pages in each file shows 1 and the name pattern is {{file}}-{{n}}.", "caption": "Pages in each file." }
+        },
+        {
+          "title": "Bookmarks",
+          "text": "Bookmarks uses the bookmarks that are already in the PDF. Each part is named after its bookmark.",
+          "shot": { "name": "split-bookmarks", "alt": "Bookmarks selected and ringed in the row of split choices.", "caption": "Bookmarks selected." }
+        },
+        {
+          "title": "Blank pages",
+          "text": "Blank pages looks for empty pages that separate the documents. If the file has none, the page says so.",
+          "shot": { "name": "split-blank", "alt": "Blank pages selected and ringed in the row of split choices.", "caption": "Blank pages selected." }
+        },
+        {
+          "title": "File size",
+          "text": "File size cuts the PDF into parts that are each smaller than the **Largest file (MB)** you type. It is useful when an upload form has a size limit.",
+          "shot": { "name": "split-size", "alt": "File size selected and ringed. The box Largest file (MB) shows 5.", "caption": "Largest file in megabytes." }
+        },
+        {
+          "title": "Name patterns",
+          "text": "Under the **Name pattern** box the page lists what you can use: `{{value}}` is the text found after the label (or the bookmark title), `{{n}}` the part number, `{{file}}` the original name, and `{{first}}` and `{{last}}` the first and last page numbers of the part."
+        },
+        {
+          "title": "Pages with no text",
+          "text": "A scanned page has no text to read. The page warns you, for example that page 9 has no text layer, and keeps it with the pages before it. Check the parts it lists before you split.",
+          "tip": "Make a scanned file searchable first if you want to split it by text."
+        }
+      ],
+      "tips": [
+        "Click the value on the page preview rather than typing the label: it picks the right wording for you.",
+        "Use **Value is below it** when the value sits under its label instead of beside it."
+      ],
+      "faq": [
+        { "q": "Is the PDF uploaded?", "a": "No. It is read and split by your browser on this device." },
+        { "q": "Is my original changed?", "a": "No. The parts are new files in a zip." },
+        { "q": "How do I send each person only their own file?", "a": "The zip holds one file per person. Share each file yourself. To lock each file with its own password, use the mail-merge guide or the saved workflows guide." }
+      ],
+      "related": ["pdf-mail-merge", "split-a-pdf", "saved-pdf-workflows"]
+    },
+    {
+      "slug": "build-a-pdf-pack",
+      "title": "Build a PDF pack with a cover, contents and page numbers",
+      "summary": "Put several PDFs and pictures into one file with a cover page, a clickable contents page, bookmarks and page numbers, with an optional header, footer and Bates numbers.",
+      "time": "5 min",
+      "featured": false,
+      "keywords": ["merge pdf with cover", "table of contents", "document pack", "client pack", "court bundle", "board pack", "combine pdfs", "page numbers", "bookmarks"],
+      "launch": { "href": "pdf-studio/?panel=office&job=bundle", "label": "Build a pack" },
+      "video": {
+        "name": "build-a-pdf-pack",
+        "alt": "Screen recording: three PDFs are added, a cover title is typed, one file is moved up and Build the pack is pressed. A message says the pack is built and offers to open it in the studio.",
+        "caption": "Add files, type a title, put them in order, build."
+      },
+      "steps": [
+        {
+          "title": "Add the files",
+          "text": "Open the PDF Studio, press **Tools**, then **Build a pack**. Under **Files, in order** press **Add PDFs or images** and choose everything that belongs in the pack. Pictures are made into pages.",
+          "shot": { "name": "pack-open", "alt": "The Build a pack page with no files yet. The Add PDFs or images button is ringed. On the right the plan already shows a Cover and Contents.", "caption": "Start with Add PDFs or images." }
+        },
+        {
+          "title": "Put them in order",
+          "text": "Each file is a card with its page count. Drag a card, or use the up and down arrows, to change its place. The cross removes it from the pack.",
+          "shot": { "name": "pack-files", "alt": "Three file cards: bundle-letter, bundle-invoice and bundle-terms, each with its page count and arrow buttons. The middle card is ringed.", "caption": "Move a file with the arrows." }
+        },
+        {
+          "title": "Check the plan",
+          "text": "The panel on the right shows how many pages the finished pack has and the page each file will start on. These are the numbers that will be printed on the pages and in the contents.",
+          "shot": { "name": "pack-plan", "alt": "The plan panel, ringed: 8 pages in the finished pack with Cover, Contents, and the three files with their page ranges.", "caption": "The plan lists each file and its pages." }
+        },
+        {
+          "title": "Fill in the cover",
+          "text": "Under **Cover page** type a **Title**. You can also add a **Subtitle**, **Prepared for**, **Prepared by**, a **Date** and a logo with **Add a logo**. The title becomes the name of the file.",
+          "shot": { "name": "pack-cover", "alt": "The Cover page section with the Title box holding Maple Street Bakery pack and empty boxes for Subtitle, Prepared for, Prepared by and Date.", "caption": "The cover details." }
+        },
+        {
+          "title": "Build the pack",
+          "text": "Press **Build the pack** at the bottom right. When it has finished a message says the pack is built and the file is downloaded. **Open the pack in the studio** shows it straight away.",
+          "shot": { "name": "pack-result", "alt": "The finished pack open in the PDF Studio, called Maple Street Bakery pack.pdf, nine pages long. The cover page shows the title and the second page is the contents.", "caption": "The pack opened in the studio: cover first, contents second." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Section pages",
+          "text": "Press **Add a section** to add a divider page with a name, for example Exhibits or Appendix. Type the name on its card and move it to where it belongs. It gets a line in the contents and a bookmark.",
+          "shot": { "name": "pack-section", "alt": "A section card named Section 1, marked Section page, at the end of the list of files. It is ringed. The plan on the right shows it on page 7.", "caption": "A section card." }
+        },
+        {
+          "title": "Contents and bookmarks",
+          "text": "Under **Contents and bookmarks**, **Contents page with clickable page numbers** adds a contents page you can click through, and **Bookmarks for each file and section** adds them to the side panel of a PDF reader. Files that already have bookmarks keep them inside.",
+          "shot": { "name": "pack-numbers", "alt": "The Contents and bookmarks section with two switches on, and the Page numbers section below with the Number the pages switch, a grid of nine positions and a Format list.", "caption": "Contents, bookmarks and page numbers." }
+        },
+        {
+          "title": "Page numbers",
+          "text": "Under **Page numbers** switch on **Number the pages**. Pick a **Position** on the grid and a **Format**: `Page 3 of 12`, `Page 3`, `3`, `3 of 12`, `3 / 12` or `- 3 -`. **Start at** sets the first number. **Skip the cover** and **Skip the contents** leave those pages unnumbered."
+        },
+        {
+          "title": "Header, footer and Bates numbers",
+          "text": "Open **Header, footer and Bates numbers** (optional). Type a **Header (centre)** or **Footer (left)**. The words `{title}`, `{file}`, `{section}`, `{date}`, `{page}` and `{pages}` are filled in on each page. **Bates numbers (bottom right)** adds a running reference number. **Paper for the cover, contents and image pages** can be **A4**, **Letter** or **Legal**.",
+          "shot": { "name": "pack-header-footer", "alt": "The Header, footer and Bates numbers section open: boxes for Header (centre) and Footer (left), a Bates numbers switch and the paper sizes A4, Letter and Legal.", "caption": "Optional header, footer and Bates numbers." }
+        }
+      ],
+      "tips": [
+        "A pack can have up to 3,000 pages.",
+        "Your original files are not changed. The pack is a new file.",
+        "A file with a password must be unlocked first with the password tool, then added.",
+        "For a more detailed Bates number layout, see the Bates numbering guide."
+      ],
+      "faq": [
+        { "q": "Are the files uploaded?", "a": "No. They are read and written by your browser on this device." },
+        { "q": "Can I add a photo?", "a": "Yes. Photos and other pictures chosen with Add PDFs or images become pages in the pack." },
+        { "q": "What are Bates numbers?", "a": "A running reference number on every page, often used for legal papers, that continues across files." }
+      ],
+      "related": ["bates-numbering", "pdf-tools-for-legal-work", "merge-pdfs", "saved-pdf-workflows", "password-protect-a-pdf"]
+    },
+    {
+      "slug": "stamps-and-comment-summary",
+      "title": "Stamp a PDF Approved or Paid and list its comments",
+      "summary": "Place Approved, Paid, Received or your own stamp with your name and the date, stamp every page at once, and make a list of every comment in a file.",
+      "time": "3 min",
+      "featured": false,
+      "keywords": ["pdf stamp", "approved stamp", "paid stamp", "received stamp", "draft stamp", "stamp every page", "comment summary", "list comments", "export comments"],
+      "launch": { "href": "pdf-studio/?panel=office&job=stamps", "label": "Stamp a PDF" },
+      "steps": [
+        {
+          "title": "Open the stamps",
+          "text": "Open your PDF in the PDF Studio, press **Tools** on the left and then **Stamps and comment summary**.",
+          "shot": { "name": "stamps-entry", "alt": "The Tools panel scrolled to Stamps and comment summary, which is ringed, with the invoice open behind it.", "caption": "Stamps and comment summary is in the Tools panel." }
+        },
+        {
+          "title": "Choose a stamp",
+          "text": "Under **Choose a stamp** pick **Approved**, **Paid**, **Received**, **Reviewed**, **Draft**, **Copy**, **Confidential** or **Void**. A large preview on the right shows the stamp as it will look.",
+          "shot": { "name": "stamps-choose", "alt": "The nine stamps to choose from. Approved is selected and ringed. The preview on the right shows a green APPROVED stamp with a date.", "caption": "Nine stamps. The preview shows the one you picked." }
+        },
+        {
+          "title": "Add your name and the date",
+          "text": "Under **Name, date and time** type the **Name on the stamp**. **Add today's date** is on by default and **Add the time** is off. The preview changes as you type.",
+          "shot": { "name": "stamps-name", "alt": "The Name on the stamp box holding Asha Rao, ringed. The preview shows the stamp with Asha Rao and the date on it.", "caption": "The name and date appear on the stamp." }
+        },
+        {
+          "title": "Place it on a page",
+          "text": "Press **Place on a page** at the bottom right. The workbench closes and a message says to click where the stamp goes. Click the page. The stamp can be moved and resized like any object.",
+          "shot": { "name": "stamps-placed", "alt": "An invoice page with two PAID stamps on it, one at the top right and one lower down carrying the name Asha Rao.", "caption": "Stamps placed on the page." }
+        },
+        {
+          "title": "Save the PDF",
+          "text": "Stamps become part of the page when you save, so they print. Press **Save PDF** at the top right."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A stamp of your own",
+          "text": "Choose **Your own** to write the **Stamp text** yourself, for example a word that fits your office. Pick a **Colour** and a **Shape**: **Rounded**, **Box**, **Oval** or **Text only**.",
+          "shot": { "name": "stamps-own", "alt": "Your own selected. Boxes for Stamp text, a row of colours and the shapes Rounded, Box, Oval and Text only. The preview shows a green STAMP stamp with a name and date.", "caption": "Your own stamp: text, colour and shape." }
+        },
+        {
+          "title": "Stamp every page",
+          "text": "Under **Place it**, choose a place on the grid under **Position on every page** and press **Stamp every page**. A message says how many pages got a stamp. One press of **Undo** removes all of them.",
+          "shot": { "name": "stamps-every-options", "alt": "The Place it section with a grid of six positions, the top right one selected, and the Stamp every page button, ringed.", "caption": "Pick a position, then Stamp every page." }
+        },
+        {
+          "title": "All the pages stamped",
+          "text": "Each page now carries the stamp and shows a small mark in the page strip.",
+          "shot": { "name": "stamps-every", "alt": "An invoice page with a green PAID stamp in the top right corner. A message at the bottom says Stamp added to 3 pages. Undo removes them all at once.", "caption": "The stamp is on all three pages." }
+        },
+        {
+          "title": "Summary of comments",
+          "text": "At the bottom of the page, **Summary of comments** lists every comment, note and highlight in the open file with its page, author and text. Use **Document with the summary added** to get the file with a summary page, **Summary only (PDF)** for the list on its own, or **Spreadsheet (CSV)**.",
+          "shot": { "name": "stamps-summary", "alt": "Summary of comments for a file with 5 comments by 3 people. Each comment is listed with its page and author, and the three download buttons below are ringed.", "caption": "Every comment, with three ways to save the list." }
+        }
+      ],
+      "tips": [
+        "A stamp is a picture of words with your name and date. It is not a signature. For signing use the Sign tool.",
+        "If the file has no comments, the summary says so."
+      ],
+      "faq": [
+        { "q": "Do stamps print?", "a": "Yes. They are drawn into the page when you save." },
+        { "q": "Does the summary include highlights?", "a": "Yes. It lists comments, notes, highlights and text boxes from other PDF readers." }
+      ],
+      "related": ["sign-a-pdf", "stamps-and-icons-on-a-pdf", "saved-pdf-workflows", "annotate-a-pdf"]
+    },
+    {
+      "slug": "saved-pdf-workflows",
+      "title": "Repeat the same PDF steps with saved workflows",
+      "summary": "Chain steps such as numbering, a stamp, a watermark, making smaller and a password, run them on one file or many, and save your own for next time.",
+      "time": "4 min",
+      "featured": false,
+      "keywords": ["pdf workflow", "batch pdf", "automate pdf", "repeat pdf steps", "number and watermark pdf", "jeflow", "lepdfworkflow", "client pack", "email friendly pdf"],
+      "launch": { "href": "pdf-studio/?panel=office&job=workflows", "label": "Build a workflow" },
+      "video": {
+        "name": "saved-pdf-workflows",
+        "alt": "Screen recording: a contract is open, Tools then Saved workflows is opened, the Numbered and watermarked draft workflow is chosen, its three steps are shown and Run is pressed. A list of what ran appears.",
+        "caption": "Pick a workflow, look at its steps, press Run."
+      },
+      "steps": [
+        {
+          "title": "Open Saved workflows",
+          "text": "Open the PDF Studio, press **Tools**, then **Saved workflows**. A file open in the studio can be used right away.",
+          "shot": { "name": "workflows-entry", "alt": "The Tools panel scrolled to Saved workflows, ringed, with a contract open in the studio behind it.", "caption": "Saved workflows is in the Tools panel." }
+        },
+        {
+          "title": "Pick a workflow",
+          "text": "Under **Pick a workflow** the built-in ones are **Safe to send**, **Email-friendly**, **Numbered and watermarked draft** and **Client pack**. Each shows its steps. Click one.",
+          "shot": { "name": "workflows-list", "alt": "The four built-in workflows. Numbered and watermarked draft is ringed and lists Number the pages, Stamp and Watermark.", "caption": "Click a workflow to see its steps." }
+        },
+        {
+          "title": "Look at the steps",
+          "text": "Under **Steps** each step has a tick box to run it or not, and arrows to move it up or down. The cross removes it. Nothing runs until you press **Run**.",
+          "shot": { "name": "workflows-steps", "alt": "The Steps list of the Numbered and watermarked draft workflow: Number the pages, Stamp and Watermark, each with a tick box, a settings arrow, up and down arrows and a cross. The list is ringed.", "caption": "Each step can be switched off, moved or removed." }
+        },
+        {
+          "title": "Run it",
+          "text": "Under **Run it**, the open document is already listed. Add more with **Add PDFs**. Press **Run** at the bottom right. The result is downloaded, and a box on the right lists **What ran**.",
+          "shot": { "name": "workflows-ran", "alt": "The What ran box, ringed, with three ticks: Number the pages, numbered from 1, then Stamp, then Watermark.", "caption": "The list of steps that ran." }
+        },
+        {
+          "title": "Check the result",
+          "text": "Open the downloaded file. Here the contract has page numbers at the bottom, a DRAFT stamp with the date on the first page and a light DRAFT watermark across every page.",
+          "shot": { "name": "workflows-result", "alt": "The contract after the workflow, open in the PDF Studio with the name contract-v1-numbered-draft.pdf: a DRAFT stamp with the date at the top right and a pale DRAFT watermark across the page.", "caption": "The finished file." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Change a step's settings",
+          "text": "Click a step's name (or the small arrow) to open its settings. The Watermark step, for example, has **Text**, **Style**, **Opacity**, **Colour** and **Text size**. Changes apply to this workflow.",
+          "shot": { "name": "workflows-step-settings", "alt": "The Watermark step open, ringed, with Text DRAFT, Style diagonal, Opacity 0.08, Colour and Text size.", "caption": "The Watermark step's settings." }
+        },
+        {
+          "title": "Add your own steps",
+          "text": "Press **New workflow** to start an empty list, or add to a built-in one. The **Add a step…** list includes Combine files, Make a pack, Rotate pages, Remove pages, Keep only some pages, Reverse page order, Number the pages, Header and footer, Bates numbers, Watermark, Stamp, Title and author, Add a summary of comments, Make smaller, Remove hidden details, Remove scripts and actions, Safe to send, Password-protect, Make rent receipts and Make smaller than a size.",
+          "shot": { "name": "workflows-add-step", "alt": "The Add a step list under the steps, ringed.", "caption": "Add a step from the list." }
+        },
+        {
+          "title": "Save and share a workflow",
+          "text": "Open **Name and file**. Type a **Name** and press **Save** to keep the workflow on this device, or **Download workflow** to save it as a `.jeflow` file you can send to a colleague. A `.lepdfworkflow` file from before opens too. **Import** (beside **New workflow**) opens one you were sent, and you see every step before running it.",
+          "shot": { "name": "workflows-name-file", "alt": "The Name and file box open, ringed, with the workflow name and the Save and Download workflow buttons. Below it is the Run it section with the open contract listed.", "caption": "Name, Save and Export." }
+        },
+        {
+          "title": "A workflow that sets a password",
+          "text": "The **Client pack** workflow ends with **Password-protect**. When you press **Run** a box asks you to choose a password and type it again. The password is used for this run only and is never stored in the workflow.",
+          "shot": { "name": "workflows-password", "alt": "A box titled Choose a password with two boxes, Password to open the finished file and Type it again, and the note Used for this run only. Workflows never store passwords.", "caption": "The password is asked for each time." }
+        },
+        {
+          "title": "Import a workflow file",
+          "text": "Press **Import** and choose a `.jeflow` file. A workflow file is only a list of steps from a fixed set. A file with anything else, such as a stored password, is refused with a reason.",
+          "shot": { "name": "workflows-import", "alt": "Client pack selected in the list of workflows. The Import button, beside New workflow, is ringed.", "caption": "Import is beside New workflow." }
+        },
+        {
+          "title": "Several files at once",
+          "text": "Add more than one file under **Run it**. Files run one by one unless a step, such as Combine files or Make a pack, joins them. Several results are downloaded as one zip."
+        }
+      ],
+      "tips": [
+        "Try a workflow on a copy first. Your original file is never changed, but check the result.",
+        "Workflows are kept in this browser. Download one if you want a copy on another device."
+      ],
+      "faq": [
+        { "q": "Can a workflow file run code?", "a": "No. It is data: a named list of steps from a fixed set." },
+        { "q": "Where are my workflows kept?", "a": "In this browser on this device. Download one to keep a copy or to send it to someone." },
+        { "q": "Are my files uploaded?", "a": "No. Files are read and written by your browser on this device." }
+      ],
+      "related": ["build-a-pdf-pack", "hra-proof-pack", "safe-to-send", "password-protect-a-pdf", "recipe-and-workflow-formats"]
+    },
+    {
+      "slug": "hra-proof-pack",
+      "title": "Make an HRA proof pack of rent receipts and proofs",
+      "summary": "Make a year of rent receipts, add your other proofs and get one PDF under the size your HR portal accepts. Receipts, PAN and address stay on your device.",
+      "time": "5 min",
+      "featured": false,
+      "keywords": ["hra proof", "rent receipts", "house rent allowance", "tax proof pdf", "hr portal upload", "landlord pan", "compress rent receipts"],
+      "launch": { "href": "pdf-studio/?panel=office&job=workflows&workflow=hra-proof-pack", "label": "Make an HRA pack" },
+      "steps": [
+        {
+          "title": "Open the HRA proof pack",
+          "text": "Open the link above, or open the PDF Studio, press **Tools** and then **HRA proof pack**. A window opens with three parts: **Rent receipts**, **Other proofs** and **Size for the HR portal**. A sample receipt on the right updates as you type.",
+          "shot": { "name": "hra-open", "alt": "The HRA proof pack window with the Rent receipts section: Financial year, Monthly rent, tenant and landlord names, address, Landlord's PAN and Paid by. A sample rent receipt is on the right.", "caption": "The HRA proof pack window." }
+        },
+        {
+          "title": "Fill in the rent details",
+          "text": "Choose the **Financial year**, type the **Monthly rent (₹)**, your name as **tenant**, the **Landlord's name** and the **Address of the rented home**. If the year's rent is over ₹1,00,000, the page says the landlord's PAN is needed. Type it into **Landlord's PAN**.",
+          "shot": { "name": "hra-details", "alt": "Rent 15000, tenant Asha Rao, landlord Ben Ortiz and an address filled in. The Monthly rent and Landlord's PAN boxes are ringed. A line says Rent this year 1,80,000, over 1,00,000, so HR needs the PAN.", "caption": "The PAN note appears when the rent is over the limit." }
+        },
+        {
+          "title": "Add your other proofs",
+          "text": "Under **Other proofs** (optional) press the box for each proof you have: **Rent agreement**, **Landlord's PAN card**, **Rent payment proof** or **Other proof**. Choose PDFs or photos. Photos become A4 pages.",
+          "shot": { "name": "hra-proofs", "alt": "The Other proofs section with the Rent agreement and Rent payment proof boxes each holding a file. Landlord's PAN card and Other proof are empty. The section is ringed.", "caption": "Add a file for each proof you have." }
+        },
+        {
+          "title": "Set the size for your HR portal",
+          "text": "Under **Size for the HR portal** pick the largest size your portal accepts: **100 KB**, **200 KB**, **500 KB**, **1 MB** or **2 MB**. The panel on the right shows the pack order and the limit.",
+          "shot": { "name": "hra-size", "alt": "The Size for the HR portal buttons, ringed, with 500 KB selected. The In this order list on the right shows the cover, the rent receipts and two proofs, and Smaller than 500 KB.", "caption": "Choose the portal's limit." }
+        },
+        {
+          "title": "Make your pack",
+          "text": "Press **Make my pack**. When it is ready the window says how many pages and rent receipts it holds and its size. Use **Download PDF**, **Open in the studio** or **Workflow file**. **Change something** goes back to the form.",
+          "shot": { "name": "hra-ready", "alt": "The Your pack is ready message: 14 pages, 12 rent receipts, 49 KB under 200 KB. The buttons Download PDF, Open in the studio and Workflow file are below it.", "caption": "The finished pack and its size." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Receipt design, part of the year and signature",
+          "text": "Open **Receipt design, part of the year, payment day and signature** for more choices: the **Receipt design**, the **First month** and **Months of rent** (for a part year), **Rent paid on day**, and **Landlord's signature** with **Add a picture**. The signature picture is used for this pack only and is never saved. **Monthly** makes 12 receipts and **Quarterly** makes 4. **Paid by** can be **Bank**, **UPI**, **Cheque** or **Cash**.",
+          "shot": { "name": "hra-options", "alt": "The opened section with Receipt design Ledger, First month April, Months of rent 12, Rent paid on day 1 and Landlord's signature with an Add a picture button. The Other proofs boxes start below.", "caption": "The extra choices." }
+        },
+        {
+          "title": "The pack in the studio",
+          "text": "**Open in the studio** shows the pack with a cover, a contents page, the twelve receipts and your proofs, so you can check it or edit it further.",
+          "shot": { "name": "hra-in-studio", "alt": "The pack open in the PDF Studio, called HRA-proof-pack-FY-2026-27.pdf, 18 pages long. The cover reads HRA proof pack with the financial year.", "caption": "The pack opened in the studio." }
+        },
+        {
+          "title": "Next year",
+          "text": "**Remember these details for next year (on this device)** is ticked by default. The pack is saved as a workflow in this browser, and next time the form is already filled in. Untick it if you do not want them kept. Details and the PAN are stored as plain text in this browser, so use a device you control."
+        }
+      ],
+      "tips": [
+        "The pack is only assembled. Your employer decides what it accepts, so check its list of proofs.",
+        "If a limit is hard to reach, tick **If it is still too big, turn pages into pictures**. The text then stops being selectable.",
+        "Scan paper proofs with a phone camera first, then add them as proofs."
+      ],
+      "faq": [
+        { "q": "Is my PAN uploaded?", "a": "No. Receipts are made, merged and made smaller by your browser on this device." },
+        { "q": "What size should I choose?", "a": "Use the limit your HR portal states. The result tells you the final size." },
+        { "q": "Does it check that I have enough proofs?", "a": "No. It assembles the file only." }
+      ],
+      "related": ["saved-pdf-workflows", "compress-a-pdf", "build-a-pdf-pack", "rent-receipt", "scan-with-a-camera"]
+    },
+    {
+      "slug": "pdf-tools-for-legal-work",
+      "title": "PDF tools for legal work",
+      "summary": "Bates numbers, exhibit stamps and slip-sheets, a redaction log, a PDF/A check and version comparison, all in one panel. Files stay on your computer.",
+      "time": "5 min",
+      "featured": false,
+      "keywords": ["legal pdf", "exhibits", "bates", "court bundle", "pdf/a check", "redaction log", "paralegal", "privilege log", "e-filing"],
+      "launch": { "href": "pdf-studio/?panel=office&job=bundle", "label": "Build a bundle" },
+      "steps": [
+        {
+          "title": "Open Legal tools",
+          "text": "Open the PDF Studio and a document, press **Tools**, then **Legal tools**. A row of five buttons at the top of the panel moves between the tools: **Bates**, **Exhibits**, **Redaction log**, **PDF/A** and **Compare**.",
+          "shot": { "name": "legal-entry", "alt": "The Tools panel scrolled to Legal tools, which is ringed, with a contract open in the studio.", "caption": "Legal tools is in the Tools panel." }
+        },
+        {
+          "title": "Number a production with Bates",
+          "text": "**Bates** numbers every page of one or many PDFs in sequence. Add the files (or **Use the open document**), set the **Prefix**, **First number**, **Digits** and **Suffix**, choose where the number goes, and press **Number the pages**. The panel shows the range, for example ABC000001 to ABC000003. See the [Bates numbering guide](help:bates-numbering) for every option.",
+          "shot": { "name": "legal-bates", "alt": "The Legal tools panel on the Bates tab. The Bates button is ringed. The file contract-v1.pdf is listed with its Bates range and boxes for prefix, first number, digits and suffix are below.", "caption": "The Bates tab." }
+        },
+        {
+          "title": "Stamp and bundle exhibits",
+          "text": "**Exhibits** stamps each exhibit, puts a slip-sheet in front of it and merges them in order. Add the exhibits, choose the labels (**A, B, C** or **1, 2, 3**), the party, and the stamp, then press **Build the bundle**. The **Preview** shows a stamped page and a slip-sheet.",
+          "shot": { "name": "legal-exhibits", "alt": "The Exhibits tab with two exhibits listed, A and B, each with its page count, and the Add exhibits and Use the open document buttons.", "caption": "The exhibits in order." }
+        },
+        {
+          "title": "See the stamp before you build",
+          "text": "Scroll to the **Preview** and switch between **Stamped page** and **Slip-sheet**. The bundle can have an index page with links, bookmarks and Bates numbers.",
+          "shot": { "name": "legal-exhibits-build", "alt": "The Preview of a stamped page with a yellow Plaintiff's exhibit A sticker in the bottom corner. The Build the bundle button below is ringed.", "caption": "A stamped exhibit page and Build the bundle." }
+        },
+        {
+          "title": "Log redactions",
+          "text": "**Redaction log** lists each redaction with its page, where it is, the reason and a note, ready for a privilege log. Mark what to hide first in **Protect** (see the [redact guide](help:redact-a-pdf)). Export the log as **CSV (Excel)** or **PDF table**. It never contains the removed text.",
+          "shot": { "name": "legal-redaction-log", "alt": "The Redaction log tab: Who and when boxes for Document, Prepared by and Date, an empty Redactions list that says No redactions yet, and the Reason codes list.", "caption": "The log is empty until you redact something." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Check a file for PDF/A",
+          "text": "Court e-filing systems and archives often ask for PDF/A. **PDF/A** looks at the open file (or one you choose) and lists what blocks PDF/A-2b, for example fonts that are not embedded, no XMP metadata, no output intent or no file identifier. Items marked **Fixable here** can be fixed. Press **Fix and download** to get a repaired copy. Your original is not changed.",
+          "shot": { "name": "legal-pdfa", "alt": "The PDF/A check tab: a note that it is a best-effort check, not a certified validator, then the file, and 4 problems block PDF/A-2b, all fixable here.", "caption": "The PDF/A check." },
+          "note": "This is a best-effort check, not a certified validator. Before you file, confirm with a validator such as veraPDF or your court's own checker."
+        },
+        {
+          "title": "What can be fixed",
+          "text": "Each found problem is listed with a tick or a warning. If fonts are missing, **Redraw pages with missing fonts** is offered. It turns those pages into pictures, so their text can no longer be selected or searched. XMP metadata, an sRGB colour profile, a file identifier and removal of scripts are also added.",
+          "shot": { "name": "legal-pdfa-fix", "alt": "The list of PDF/A findings: Fonts not embedded, No XMP metadata, No output intent and No file identifier, each marked Fixable here. No JavaScript, No forbidden actions and No transparency are ticked. The Fix what can be fixed section begins below.", "caption": "Each problem and whether it can be fixed." }
+        },
+        {
+          "title": "Compare versions",
+          "text": "The **Compare** tab has **Compare two versions**, which opens the same comparison as in the [compare guide](help:compare-two-pdfs): every changed word, amount and date, a picture view and a report.",
+          "shot": { "name": "legal-compare", "alt": "The Compare tab of Legal tools, ringed, with the Compare two versions button.", "caption": "Compare two versions." }
+        },
+        {
+          "title": "Build a bundle with a cover and contents",
+          "text": "For a bundle with a cover page, a contents page, bookmarks and Bates numbers, use [Build a PDF pack](help:build-a-pdf-pack). To prove a filed copy is unchanged, make a fingerprint receipt: see [Fingerprint receipt](help:fingerprint-receipt)."
+        }
+      ],
+      "tips": [
+        "Every step runs in your browser on this computer. Whether that meets your professional duties is for you and your firm to decide.",
+        "Make scanned exhibits searchable first so they can be redacted and compared."
+      ],
+      "faq": [
+        { "q": "Is anything uploaded?", "a": "No. Files are read and written by your browser on this computer." },
+        { "q": "How is redaction checked?", "a": "See the redact guide. After redacting, the result is searched again so a black box over live text is caught." }
+      ],
+      "related": ["bates-numbering", "redact-a-pdf", "compare-two-pdfs", "build-a-pdf-pack", "fingerprint-receipt"]
+    },
+    {
+      "slug": "fill-forms-from-saved-details",
+      "title": "Fill PDF forms from details saved on your device",
+      "summary": "Save your name, address, contact and work details once in this browser, then fill any PDF form from them, or place a detail anywhere on a flat PDF.",
+      "time": "4 min",
+      "featured": false,
+      "keywords": ["autofill pdf", "fill pdf form", "saved details", "my details", "repeat form filling", "address on forms", "stamp my details"],
+      "launch": { "href": "pdf-studio/?panel=office&job=details", "label": "Set up my details" },
+      "steps": [
+        {
+          "title": "Open Fill from my details",
+          "text": "Open the link above, or open the PDF Studio, press **Tools** and then **Fill from my details**. Section 1, **Your details**, is where you type what you want to keep. The notes on the right explain that they stay in this browser.",
+          "shot": { "name": "details-open", "alt": "The Fill from my details page with a Name of this set box, then the groups Name, Address, Contact, Personal, Work and tax, Bank, IDs you choose to add and Signature. A box on the right says Your details stay here.", "caption": "Section 1 is where you type your details." }
+        },
+        {
+          "title": "Type your details",
+          "text": "Give the set a name, such as Me or Company. Then fill in the groups you need, for example **First name**, **Last name**, **Town or city**, **Email** under **Contact** and **Company or organisation** under **Work and tax**. Open a group by clicking its name. You only need to fill in what you want to keep.",
+          "shot": { "name": "details-typed", "alt": "A set named Me with First name Asha, Last name Rao and Town or city Sample Town typed in. The Name and Address groups are open.", "caption": "Type only what you want to keep." }
+        },
+        {
+          "title": "Save the details",
+          "text": "Press **Save details**. The set appears as a card at the top with the details you saved, and a message says they were saved on this device. Use **Edit these details** to change them and **New set** to keep another set, such as a company.",
+          "shot": { "name": "details-saved", "alt": "A set button Me and a card showing Asha Rao, Sample Town, asha.rao@example.com and Maple Street Bakery, with 5 details saved and an Edit these details button.", "caption": "The saved set." }
+        },
+        {
+          "title": "Open the form and press Fill from my details",
+          "text": "Open the form in the PDF Studio and press **Fill** on the left. Above the list of fields, press **Fill from my details**.",
+          "shot": { "name": "details-fill-panel", "alt": "A membership form open in the PDF Studio with the Fill panel showing. The Fill from my details button is ringed.", "caption": "Fill from my details, in the Fill panel." }
+        },
+        {
+          "title": "Check every field",
+          "text": "Each form field is shown with the detail the studio chose for it and the value it would put in. Change the detail with the drop-down list, or untick **Fill** to leave a field alone. The button at the bottom says how many fields will be filled.",
+          "shot": { "name": "details-review", "alt": "The review list: First name matched to First name Asha, Surname to Last name Rao, Email to asha.rao@example.com, and unmatched fields left empty with the Fill box unticked. The list is ringed. The button reads Fill 6 fields.", "caption": "The studio shows its choice for each field." }
+        },
+        {
+          "title": "Fill and save",
+          "text": "Press the **Fill** button. The values go into the form fields in the studio and a message says how many were filled. Nothing is saved until you press **Save PDF**.",
+          "shot": { "name": "details-filled", "alt": "The membership form with First name Asha, Surname Rao, Email asha.rao@example.com, Town Sample Town and Company Maple Street Bakery filled in. A message says 6 fields filled from Me. Check them, then Save PDF.", "caption": "The form filled from the saved details." }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Signature and password fields are never filled",
+          "text": "Fields for a signature or a password are shown locked and are never filled for you. Add a signature with the Sign tool.",
+          "shot": { "name": "details-locked", "alt": "A row in the review list that is locked, ringed, for a signature or password field.", "caption": "A locked row is left alone." }
+        },
+        {
+          "title": "A correction is remembered for that form",
+          "text": "If you change which detail goes in a field, the choice is remembered for that same form, so next time it is already right. Choose **Erase all** to forget everything."
+        },
+        {
+          "title": "Place a detail on a flat PDF",
+          "text": "If a PDF has no form fields, the button says **Stamp my details**. Click a detail chip, such as the company name, then click the page. The detail is placed as a text box that you can move, resize and edit.",
+          "shot": { "name": "details-stamped", "alt": "An invoice page with a text box Maple Street Bakery placed on it and its font controls shown above the page.", "caption": "A detail placed on a page." }
+        },
+        {
+          "title": "Keep, move or delete your details",
+          "text": "At the bottom of section 1, **Export** saves your details to a .jedetails.json file (older my-details.json files open too), **Import** loads a file, and **Erase all** removes every set and every remembered form. The export file is not protected, so keep it private.",
+          "shot": { "name": "details-privacy", "alt": "The buttons Export and Erase all, ringed, under the saved set, with a line saying details are stored only in this browser and never uploaded.", "caption": "Export, Import and Erase all." }
+        },
+        {
+          "title": "Add the IDs you choose",
+          "text": "Open **IDs you choose to add** to keep things such as a passport, licence or staff number as your own labelled lines. The **Bank** group holds account details and **Work and tax** holds company and tax numbers. Add only what you are happy to store."
+        }
+      ],
+      "tips": [
+        "Your details are kept as plain text in this browser. Anyone who can open this browser profile could read them. Use it on a device you control and delete them when you no longer need them.",
+        "It can pick the wrong field, so check every field before you save."
+      ],
+      "faq": [
+        { "q": "Are my details uploaded?", "a": "No. They are never uploaded or logged." },
+        { "q": "Can I keep details for more than one person?", "a": "Yes. Press **New set** and name it, then choose which to use." },
+        { "q": "How do I delete them?", "a": "Press **Erase all** on this page, or clear saved work in the storage manager." }
+      ],
+      "related": ["fill-a-pdf-form", "sign-a-pdf", "stamps-and-comment-summary", "storage-manager"]
+    }
+  ]
+}

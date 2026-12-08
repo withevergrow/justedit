@@ -1,0 +1,137 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <style>
+    .c-bg { fill: var(--svg-bg, #F8FAFC); }
+    .c-surface { fill: var(--svg-surface, #FFFFFF); }
+    .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+    .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+    .c-border { stroke: var(--svg-border, #E2E8F0); }
+    .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+    .c-ink { fill: var(--svg-ink, #0F172A); }
+    .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+    .c-muted { fill: var(--svg-muted, #94A3B8); }
+    .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+    .c-primary { fill: var(--svg-primary, #4F46E5); }
+    .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+    .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+    .c-accent { fill: var(--svg-accent, #06B6D4); }
+    .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+    .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+    .c-success { fill: var(--svg-success, #10B981); }
+    .c-success-stroke { stroke: var(--svg-success, #10B981); }
+    .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+    .c-warning { fill: var(--svg-warning, #F59E0B); }
+    .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+    .c-danger { fill: var(--svg-danger, #EF4444); }
+    .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+    .c-shadow { fill: var(--svg-shadow, #0F172A); }
+    .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+    .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+    .c-stop-success { stop-color: var(--svg-success, #10B981); }
+    .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+    .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+  </style>
+  <defs>
+    <pattern id="s13-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.1" class="c-muted" fill="#94A3B8" fill-opacity="0.26"/>
+    </pattern>
+    <radialGradient id="s13-glow" cx="0.25" cy="0.3" r="0.55">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.15"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="s13-blur" x="-15%" y="-15%" width="130%" height="130%">
+      <feGaussianBlur stdDeviation="12"/>
+    </filter>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s13-grid)"/>
+  <rect width="800" height="600" fill="url(#s13-glow)"/>
+
+  <!-- Main Audit Log Card -->
+  <rect x="74" y="74" width="644" height="448" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s13-blur)"/>
+  <rect x="68" y="66" width="644" height="448" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <rect x="96" y="90" width="34" height="34" rx="10" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="105" y="99" width="16" height="16" rx="4" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.8"/>
+  <line x1="109" y1="105" x2="117" y2="105" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round"/>
+  <line x1="109" y1="109" x2="115" y2="109" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.6" stroke-linecap="round"/>
+
+  <text x="142" y="106" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="800" class="c-ink" fill="#0F172A">AUDIT</text>
+  <rect x="142" y="113" width="88" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+
+  <rect x="606" y="94" width="76" height="26" rx="8" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <text x="644" y="111" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-primary" fill="#4F46E5">SHA256</text>
+
+  <line x1="68" y1="140" x2="712" y2="140" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Chronological Chain Spine -->
+  <line x1="114" y1="184" x2="114" y2="468" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-opacity="0.3"/>
+
+  <!-- Row 1 -->
+  <circle cx="114" cy="190" r="8" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+  <rect x="138" y="164" width="544" height="54" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <!-- Geometric Actor Badge (Diamond) -->
+  <rect x="154" y="177" width="28" height="28" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <polygon points="168,183 175,191 168,199 161,191" class="c-primary" fill="#4F46E5"/>
+  <rect x="194" y="180" width="50" height="22" rx="7" class="c-surface" fill="#FFFFFF"/>
+  <text x="219" y="195" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-primary" fill="#4F46E5">KEY</text>
+  <rect x="258" y="187" width="144" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="596" y="181" width="68" height="20" rx="6" class="c-surface" fill="#FFFFFF"/>
+  <text x="630" y="195" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-muted" fill="#94A3B8">9f2a</text>
+
+  <!-- Row 2 -->
+  <circle cx="114" cy="260" r="8" class="c-surface c-accent-stroke" fill="#FFFFFF" stroke="#06B6D4" stroke-width="2.5"/>
+  <rect x="138" y="234" width="544" height="54" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="154" y="247" width="28" height="28" rx="8" class="c-accent-soft" fill="#ECFEFF"/>
+  <circle cx="168" cy="261" r="6" class="c-accent" fill="#06B6D4"/>
+  <rect x="194" y="250" width="50" height="22" rx="7" class="c-surface" fill="#FFFFFF"/>
+  <text x="219" y="265" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-accent" fill="#06B6D4">ROLE</text>
+  <rect x="258" y="257" width="166" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="596" y="251" width="68" height="20" rx="6" class="c-surface" fill="#FFFFFF"/>
+  <text x="630" y="265" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-muted" fill="#94A3B8">4c81</text>
+
+  <!-- Row 3 -->
+  <circle cx="114" cy="330" r="8" class="c-surface c-success-stroke" fill="#FFFFFF" stroke="#10B981" stroke-width="2.5"/>
+  <rect x="138" y="304" width="544" height="54" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="154" y="317" width="28" height="28" rx="8" class="c-success-soft" fill="#ECFDF5"/>
+  <polygon points="168,324 174,335 162,335" class="c-success" fill="#10B981"/>
+  <rect x="194" y="320" width="50" height="22" rx="7" class="c-surface" fill="#FFFFFF"/>
+  <text x="219" y="335" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-success" fill="#10B981">RULE</text>
+  <rect x="258" y="327" width="128" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+  <rect x="596" y="321" width="68" height="20" rx="6" class="c-surface" fill="#FFFFFF"/>
+  <text x="630" y="335" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-muted" fill="#94A3B8">7d03</text>
+
+  <!-- Row 4 -->
+  <circle cx="114" cy="400" r="8" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+  <rect x="138" y="374" width="544" height="54" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="154" y="387" width="28" height="28" rx="8" class="c-warning-soft" fill="#FFFBEB"/>
+  <rect x="163" y="396" width="10" height="10" rx="2" class="c-warning" fill="#F59E0B"/>
+  <rect x="194" y="390" width="50" height="22" rx="7" class="c-surface" fill="#FFFFFF"/>
+  <text x="219" y="405" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-warning" fill="#F59E0B">AUTH</text>
+  <rect x="258" y="397" width="152" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+
+  <!-- Row 5 -->
+  <circle cx="114" cy="470" r="8" class="c-surface c-muted-stroke" fill="#FFFFFF" stroke="#94A3B8" stroke-width="2.5"/>
+  <rect x="138" y="444" width="350" height="54" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="154" y="457" width="28" height="28" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="163" y="466" width="10" height="10" rx="5" class="c-primary" fill="#4F46E5"/>
+  <rect x="194" y="460" width="50" height="22" rx="7" class="c-surface" fill="#FFFFFF"/>
+  <text x="219" y="475" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9" font-weight="700" class="c-primary" fill="#4F46E5">SYNC</text>
+  <rect x="258" y="467" width="112" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+
+  <!-- Floating 2.5D Immutable Compliance Seal Card -->
+  <rect x="514" y="398" width="238" height="142" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.11" filter="url(#s13-blur)"/>
+  <rect x="508" y="390" width="238" height="142" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="530" y="412" width="44" height="44" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+  <path d="M552 422L564 427V435C564 442.5 558.8 448.8 552 451C545.2 448.8 540 442.5 540 435V427L552 422Z" class="c-success-stroke c-surface" fill="#FFFFFF" stroke="#10B981" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M547 435L550.5 438.5L557 432" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <text x="588" y="430" font-family="system-ui, -apple-system, sans-serif" font-size="11" font-weight="800" class="c-ink" fill="#0F172A">CHAIN OK</text>
+  <rect x="588" y="440" width="96" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+  <rect x="530" y="478" width="194" height="8" rx="4" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="530" y="478" width="194" height="8" rx="4" class="c-success" fill="#10B981"/>
+  <text x="530" y="508" font-family="system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-success" fill="#10B981">100% VERIFIED</text>
+</svg>

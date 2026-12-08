@@ -1,0 +1,1694 @@
+{
+  "area": "shop-makers",
+  "title": "Quick makers for shops and events",
+  "blurb": "Flyers, menus, catalogues, vouchers, tickets, loyalty cards, signs, payment displays and invitations, made from a short form.",
+  "icon": "bolt",
+  "hue": "photo",
+  "order": 11,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "steps": [
+        {
+          "title": "Find the flyer maker",
+          "text": "Choose **Open the flyer maker** above. Or, in the Design Studio, choose **Apps** on the left and then **Quick makers**. Type `flyer` in the search box and click the **Flyer** card.",
+          "shot": {
+            "name": "flyer-find",
+            "alt": "The Quick makers list with flyer typed in the search box. The search box and the Flyer card are ringed.",
+            "caption": "Search for flyer, then click its card."
+          }
+        },
+        {
+          "title": "Open the form",
+          "text": [
+            "The form opens with a sample flyer already drawn on the left. The words in the fields are samples, marked **Sample**. **Guided** and **All fields** at the top choose how the form is laid out, and **Clear the sample** empties the sample words.",
+            "Click in a field and type over the sample."
+          ],
+          "shot": {
+            "name": "flyer-form",
+            "alt": "The Flyer form. The Guided and All fields buttons and the Clear the sample bar are ringed.",
+            "caption": "The form, with a sample flyer on the left."
+          }
+        },
+        {
+          "title": "Type your headline, when and where",
+          "text": "Fill **Headline**, **Line under it**, **When** and **Where**. The preview changes a moment after you stop typing. Only **Headline** is required.",
+          "shot": {
+            "name": "flyer-words",
+            "alt": "The four main fields, Headline, Line under it, When and Where, ringed and filled with a bakery example. The preview shows the same words.",
+            "caption": "The four main fields."
+          }
+        },
+        {
+          "title": "Add points, a button line, contact and a QR link",
+          "text": [
+            "Open **More details**. Under **Up to three points**, type one short line per row (**Add a line** adds a row, the cross removes one). Fill **Call to action** (the words on the button), **Contact line** and **Link for a QR code**.",
+            "The QR code opens exactly the link you type. Leave it empty and the flyer has no code."
+          ],
+          "shot": {
+            "name": "flyer-details",
+            "alt": "More details open with three points, Call to action, Contact line and a Link for a QR code filled in. The points list and the link field are ringed.",
+            "caption": "Points, button, contact and QR link."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Under **Style**, click a look. Under **Size** choose **A5**, **A4**, **Letter** or **Social 4:5** (the last one is the shape for an online post).",
+          "shot": {
+            "name": "flyer-size",
+            "alt": "The Size buttons A5, A4, Letter and Social 4:5 ringed. The preview shows the dark Grand hotel look.",
+            "caption": "A5 is the first size."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. The Design Studio opens with the flyer on a page. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "flyer-result",
+            "alt": "The Design Studio showing a dark navy flyer in the Grand hotel look with the headline Fresh bread every morning, when and where in two columns, a button and a QR code.",
+            "caption": "The made flyer in the studio."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Photo and colour",
+          "text": "**Photo** is a replaceable picture: choose **Use my photo** to add your own, or **Change photo** to swap it. **Colour** sets the accent colour the look uses, and **Use the style’s colour** goes back to the look’s own.",
+          "shot": {
+            "name": "flyer-photo-colour",
+            "alt": "The Photo and Colour fields ringed in the Flyer form.",
+            "caption": "Photo and Colour."
+          }
+        },
+        {
+          "title": "Choose a look",
+          "text": [
+            "There are 35 looks. A **Luxury** group of ten (Maison, Grand hotel, Members’ club and others) comes first, then everyday looks in folds such as **More styles**. Each look changes the type, colours and photo shape, not your words.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "flyer-styles",
+            "alt": "The Style section with the Luxury group open and its looks drawn as small flyers: Maison, Grand hotel, Members’ club and Horloger in the first row.",
+            "caption": "The Luxury looks, drawn with your words."
+          }
+        },
+        {
+          "title": "QR style",
+          "text": "**QR style** swaps the plain black code for another look: Rounded, Dots, a colour, or a sticker such as Speech bubble or Die-cut sticker. The form says every one is test-scanned. The code always keeps a light tile around it so it stays readable. For more about codes, see [QR code maker](help:qr-code-maker).",
+          "shot": {
+            "name": "flyer-qr",
+            "alt": "The QR style row showing Standard, Rounded, Dots, Deep blue, Forest and Plum.",
+            "caption": "Pick a code look."
+          }
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text.",
+          "shot": {
+            "name": "flyer-edit",
+            "alt": "The Flyer form reopened after Make it. The small label above the title reads Edit details and is ringed.",
+            "caption": "The same form, now labelled Edit details."
+          }
+        }
+      ],
+      "tips": [
+        "Short headlines read best from across a room. If a headline is long, the maker makes the type smaller so it still fits.",
+        "A5 suits hand-outs and A4 suits notice boards.",
+        "Scan the QR code with your own phone before you print a hundred copies."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        },
+        {
+          "q": "Can I have more than three points?",
+          "a": "The form holds up to three. After you make the flyer, add more text with the **Text** panel in the studio."
+        },
+        {
+          "q": "Does the QR code look anything up?",
+          "a": "No. The code holds the link you type, exactly as typed. Nothing is looked up."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "event-kit",
+        "invitation-with-qr-code",
+        "download-a-design",
+        "qr-code-maker"
+      ],
+      "slug": "flyer-maker",
+      "title": "Make a flyer",
+      "time": "4 min",
+      "featured": true,
+      "summary": "Type a headline, three points, when and where, and get a print-ready flyer with a QR code. Choose from 35 looks and four sizes.",
+      "keywords": [
+        "flyer",
+        "poster",
+        "leaflet",
+        "event flyer",
+        "shop flyer",
+        "handbill",
+        "a5 flyer",
+        "qr code flyer",
+        "promotion"
+      ],
+      "launch": {
+        "href": "studio/?make=flyer",
+        "label": "Open the flyer maker"
+      },
+      "video": {
+        "name": "flyer",
+        "alt": "Screen recording: Apps, then Quick makers is opened and the word flyer is typed in the search box. The Flyer card is clicked, a new headline and a place are typed into the form, the Grand hotel look is chosen, and Make it puts a dark navy flyer on the page.",
+        "caption": "From Apps to a finished flyer: find the maker, type your words, pick a look, make it."
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the menu maker",
+          "text": [
+            "Choose **Open the menu maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Menu and price list** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "menu-form",
+            "alt": "The Menu and price list form. The Guided and All fields buttons and the Clear the sample bar are ringed.",
+            "caption": "The form, with a sample menu on the left."
+          }
+        },
+        {
+          "title": "Name your menu",
+          "text": [
+            "Under **This is a**, choose **Menu** or **Price list**. A price list (for a salon, barber or spa) shows times and says Book here. Then fill **Business name**, **Title** and **Tagline**."
+          ],
+          "shot": {
+            "name": "menu-words",
+            "alt": "The Business name and Title fields ringed in the Menu form, filled with Maple Street Bakery and Today’s menu. The menu on the left shows the same name.",
+            "caption": "Business name and title."
+          }
+        },
+        {
+          "title": "Paste your items",
+          "text": [
+            "The **Menu** area is a list of sections and items. Choose **Paste rows**, then paste cells from a spreadsheet. Use a header row such as Item, Price, Description, Section, Tags. A line on its own becomes a section heading.",
+            "Choose **Replace the menu** to use what you pasted instead of the sample, or **Add to the menu** to keep what is already there."
+          ],
+          "shot": {
+            "name": "menu-paste",
+            "alt": "The Paste rows box open under the menu list, with pasted dishes in it. Add a section, Paste rows and CSV or Excel file buttons and the text box are ringed.",
+            "caption": "Paste rows, then Replace the menu."
+          }
+        },
+        {
+          "title": "Check and tidy the items",
+          "text": [
+            "Each section has a name, items with a price, and **Add an item**. Drag the handle on the left of a row to reorder (or hold `Alt` and press the arrow keys). The arrow beside a price opens more for that item: a description, a photo and dietary marks."
+          ],
+          "shot": {
+            "name": "menu-items",
+            "alt": "The menu editor showing the sections Breads and Cakes with their items, prices and Add an item buttons. The list is ringed.",
+            "caption": "Sections and items you can edit and drag."
+          }
+        },
+        {
+          "title": "Add the code, Wi-Fi and opening hours",
+          "text": "Further down, fill **Order or menu link (for the QR code)**, **Wi-Fi name** and **Wi-Fi password**, **Opening hours**, **Address** and **Phone**. The QR code opens exactly the link you type. Leave it empty for no code.",
+          "shot": {
+            "name": "menu-footer",
+            "alt": "The Order or menu link, Wi-Fi name and Opening hours fields ringed and filled in the Menu form.",
+            "caption": "Link, Wi-Fi and opening hours go in the footer."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": [
+            "Under **Style**, choose from 34 looks. Under **Size** choose the paper or screen shape (see below)."
+          ],
+          "shot": {
+            "name": "menu-size",
+            "alt": "The Size choice ringed in the Menu form.",
+            "caption": "The size list."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "menu-result",
+            "alt": "The Design Studio showing an A4 menu for Maple Street Bakery in two columns, Breads, Cakes and Drinks, with prices in pounds and a QR code at the bottom.",
+            "caption": "The made menu."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Sizes: print, fold, table tent and screen",
+          "text": "The size list has twelve choices:",
+          "bullets": [
+            "**A4**, **US Letter** and **A3 poster**: one page.",
+            "**DL long menu**: a narrow one-column menu.",
+            "**Bi-fold A4** and **Tri-fold A4**: two pages, outside and inside, with fold lines.",
+            "**A5 table tent** and **A6 table tent**: both faces on one sheet, to fold into a tent.",
+            "**Board 16:9** and **Board 9:16**: for a screen behind a counter.",
+            "**Post 4:5** and **Story 9:16**: for social media."
+          ]
+        },
+        {
+          "title": "Prices and currency",
+          "text": [
+            "**Prices** sets the symbol and the way numbers are written: pounds, dollars, euros, rupees, dirhams and more. Numbers you type are shown with that symbol. Words like Market price stay as typed.",
+            "**Pence and cents** chooses **Auto**, **12.00** or **12 · 12.50**. Auto shows whole prices when every price on the menu is whole."
+          ],
+          "shot": {
+            "name": "menu-currency",
+            "alt": "The Prices and Pence and cents choices ringed in the Menu form.",
+            "caption": "Currency and decimals."
+          }
+        },
+        {
+          "title": "Specials, photos, logo and small print",
+          "text": "Optional fields: **Specials heading** and **Specials** (up to four, shown in a box), **Dish photos**, **Header or cover photo**, **Logo**, **About us** for folded menus, **Small print**, and **Explain the marks** to add a key to the dietary marks you used. For a table tent, **Table tent back** chooses **Split**, **Same** or **Info**: split a long menu over both faces, repeat the front, or show the code, specials and Wi-Fi on the back."
+        },
+        {
+          "title": "Many items",
+          "text": "The menu takes up to 120 items. When the text would get too small to read, a note appears under the menu and the menu continues on more pages instead of shrinking further."
+        },
+        {
+          "title": "A menu for each branch",
+          "text": "Choose **Make one for each row of a list** (next to **Make it**) to make one menu per row of a list, such as one per branch with its own address, phone, Wi-Fi and order link. It opens **Create many** with an example list loaded. See [Fill from a list](help:bulk-create)."
+        },
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "menu-styles",
+            "alt": "The Style section of the Menu form with its looks drawn from the pasted items.",
+            "caption": "Looks drawn with your own items."
+          }
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "You can also bring a spreadsheet in: choose **CSV or Excel file** beside **Paste rows**.",
+        "Tags such as `veg`, `vegan` or `spicy` in a Tags column become small marks next to the dish.",
+        "A short line alone on its own row is read as a section heading when you paste text without a header row."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        },
+        {
+          "q": "Can I make a price list for a salon?",
+          "a": "Yes. Choose **Price list** under **This is a**, and use the Time column for how long each service takes."
+        },
+        {
+          "q": "Can I show it on a screen?",
+          "a": "Yes. Choose **Board 16:9** or **Board 9:16** as the size, then download the picture."
+        }
+      ],
+      "related": [
+        "catalogue-maker",
+        "wifi-sign",
+        "scan-to-pay-poster",
+        "bulk-create",
+        "download-a-design"
+      ],
+      "slug": "menu-maker",
+      "title": "Make a menu or price list",
+      "time": "5 min",
+      "summary": "Paste your dishes or services and prices, pick a look and a size, and get a menu to print, fold, stand on a table or show on a screen.",
+      "keywords": [
+        "menu",
+        "cafe menu",
+        "restaurant menu",
+        "price list",
+        "salon price list",
+        "table tent",
+        "bakery menu",
+        "menu board",
+        "qr menu"
+      ],
+      "launch": {
+        "href": "studio/?make=menu",
+        "label": "Open the menu maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the catalogue maker",
+          "text": [
+            "Choose **Open the catalogue maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Catalogue, price list or menu** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "catalogue-form",
+            "alt": "The Catalogue, price list or menu form with the Guided and All fields buttons ringed.",
+            "caption": "The form, with a sample catalogue on the left."
+          }
+        },
+        {
+          "title": "Choose what to make and name it",
+          "text": "Under **Make**, choose **Catalogue**, **Price list** or **Menu**. Fill **Business name**, **Title** and **Contact line**.",
+          "shot": {
+            "name": "catalogue-words",
+            "alt": "The Make choice and the Business name and Title fields ringed. Price list is chosen.",
+            "caption": "Make, business name and title."
+          }
+        },
+        {
+          "title": "Paste your rows",
+          "text": [
+            "In **Rows**, paste cells copied from a spreadsheet, with a header row. The form reads the columns (name, price, and optionally description, category, photo file name and code) and shows which column went where. Fix a mismatch with the drop-downs under the box. The count beside **CSV or Excel file** says how many rows it read.",
+            "Or choose **CSV or Excel file** to open a file from your computer."
+          ],
+          "shot": {
+            "name": "catalogue-rows",
+            "alt": "The Rows box with four pasted rows and the column drop-downs Name, Price, Description, Category, Photo and Code below it. The whole Rows area is ringed. The preview shows two pages.",
+            "caption": "Pasted rows, matched to columns."
+          }
+        },
+        {
+          "title": "Currency, photos and cover",
+          "text": "Choose **Prices** (**As typed**, or a currency format). **Photo on each card** and **Cover page** are switches: turn them on for a catalogue with pictures and a front cover, off for compact text cards and a single page.",
+          "shot": {
+            "name": "catalogue-more",
+            "alt": "The Prices choice and the Photo on each card and Cover page switches ringed.",
+            "caption": "Currency, photos and cover."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Under **Style**, choose from 30 looks. Under **Size** choose **A4**, **US Letter** or **A5**.",
+          "shot": {
+            "name": "catalogue-size",
+            "alt": "The Size buttons A4, US Letter and A5 ringed.",
+            "caption": "Three paper sizes."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. A catalogue with a cover and many rows becomes several pages, shown in the page strip at the bottom. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "catalogue-result",
+            "alt": "The Design Studio showing an A4 price list for Maple Street Bakery with the sections Bread and Cakes, each item with a short description, a code and a price.",
+            "caption": "The made price list."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Photos for products",
+          "text": "**Product photos** takes up to 40 pictures. They are matched to rows by the file name in the photo column, or used in row order. If you have no photos, switch **Photo on each card** off."
+        },
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "catalogue-styles",
+            "alt": "The Style section of the Catalogue form with the Luxury looks drawn from the pasted rows.",
+            "caption": "Looks drawn with your own rows."
+          }
+        },
+        {
+          "title": "Catalogue, price list or menu?",
+          "text": [
+            "**Catalogue** gives each product a card, with a photo when you have one. **Price list** and **Menu** are compact lists with sections. For a full restaurant menu with dietary marks, specials and table tents, use the [menu maker](help:menu-maker)."
+          ]
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "A **Category** column makes section headings. Rows without a category sit together.",
+        "The most it takes is 300 rows."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        },
+        {
+          "q": "Can I use an Excel file?",
+          "a": "Yes. Choose **CSV or Excel file** under **Rows** and pick the file. It is read on your device."
+        }
+      ],
+      "related": [
+        "menu-maker",
+        "quick-makers",
+        "download-a-design",
+        "brand-kit"
+      ],
+      "slug": "catalogue-maker",
+      "title": "Make a catalogue or price list",
+      "time": "5 min",
+      "summary": "Paste rows from a spreadsheet and get print-ready product pages, a price list or a menu, with a cover and a photo for each item.",
+      "keywords": [
+        "catalogue",
+        "catalog",
+        "product catalogue",
+        "price list",
+        "product list",
+        "wholesale",
+        "lookbook",
+        "spreadsheet to pdf"
+      ],
+      "launch": {
+        "href": "studio/?make=catalogue",
+        "label": "Open the catalogue maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the voucher maker",
+          "text": [
+            "Choose **Open the voucher maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Gift voucher** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "voucher-form",
+            "alt": "The Gift voucher form. The Guided and All fields buttons are ringed.",
+            "caption": "The form, with a sample voucher on the left."
+          }
+        },
+        {
+          "title": "Fill in the value and the names",
+          "text": "Fill **Value or offer** (this is the only required field, for example the amount), **Line under it**, **Business**, **To** and **From**. Leave **To** empty to print a line to write on. **Title** says Gift voucher unless you change it.",
+          "shot": {
+            "name": "voucher-words",
+            "alt": "The Value or offer, To and From fields ringed and filled with 25 pounds, Asha Rao and Daniel. The voucher preview shows the same.",
+            "caption": "Value, to and from."
+          }
+        },
+        {
+          "title": "Add a code, an expiry date and terms",
+          "text": "Fill **Code** and **Valid until**. **Terms** holds the small print. **Logo** adds your logo.",
+          "shot": {
+            "name": "voucher-code",
+            "alt": "The Code and Valid until fields ringed.",
+            "caption": "Code and expiry."
+          }
+        },
+        {
+          "title": "Add a QR code and a print sheet",
+          "text": [
+            "Turn on **Code as a QR code too** to print the code as a scannable square beside the voucher code. Under **Print sheet**, choose **A4** or **US Letter** to get a sheet with several vouchers and cut marks. **None** makes one voucher."
+          ],
+          "shot": {
+            "name": "voucher-qr",
+            "alt": "The Code as a QR code too switch and the Print sheet choice, None, A4 and US Letter, ringed.",
+            "caption": "QR switch and print sheet."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Under **Style**, choose from 35 looks, then under **Size** choose **DL**, **A6** or **Share** (a screen shape for sending).",
+          "shot": {
+            "name": "voucher-size",
+            "alt": "The Size buttons DL, A6 and Share ringed.",
+            "caption": "DL, A6 or Share."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "voucher-result",
+            "alt": "The Design Studio showing a wide dark gold voucher for Maple Street Bakery with the value 25 pounds, towards any loaf or cake, To Asha Rao, From Daniel and a QR code with the code GV-0001.",
+            "caption": "The made voucher."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "voucher-styles",
+            "alt": "The Style section of the Voucher form with the Luxury looks drawn from the voucher words.",
+            "caption": "Looks drawn with your own words."
+          }
+        },
+        {
+          "title": "A voucher for every row of a list",
+          "text": [
+            "Next to **Make it** is **Make one for each row of a list**. It makes the voucher, then opens **Create many** with an example list loaded (To, From, Value and Code). Replace it with your own list to make one voucher per row, each with its own code and QR code.",
+            "The sample list is `assets/samples/voucher-list.csv`. [Fill from a list](help:bulk-create) explains the steps."
+          ],
+          "shot": {
+            "name": "voucher-many-button",
+            "alt": "The Make one for each row of a list button beside Make it, ringed.",
+            "caption": "The button for many vouchers."
+          }
+        },
+        {
+          "title": "What Create many shows",
+          "text": "Create many matches the list columns to the voucher fields (To, From, Value, Code). Check that each field has a column, then choose **Next: check**.",
+          "shot": {
+            "name": "voucher-many",
+            "alt": "The Create many panel on step 2, Which column is which, with To, From, Value and Code each matched to a column of the example list, and the voucher on the page.",
+            "caption": "Columns matched to voucher fields."
+          }
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "Give each voucher its own code if you want to keep track of them. A QR code of the code lets you scan it at the till.",
+        "Use **Valid until** for a date or a few words, such as `31 December 2027`."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        },
+        {
+          "q": "Does the QR code do anything?",
+          "a": "It holds the code text. It is a way to scan the voucher code, nothing more. Nothing is stored or checked by JustEdit."
+        }
+      ],
+      "related": [
+        "loyalty-card-maker",
+        "ticket-maker",
+        "bulk-create",
+        "download-a-design"
+      ],
+      "slug": "gift-voucher-maker",
+      "title": "Make a gift voucher",
+      "time": "3 min",
+      "summary": "Type a value, who it is for and a code, and get a printable gift voucher with an optional QR code. Make one, or one for every row of a list.",
+      "keywords": [
+        "gift voucher",
+        "gift certificate",
+        "coupon",
+        "voucher",
+        "gift card",
+        "discount voucher",
+        "qr voucher"
+      ],
+      "launch": {
+        "href": "studio/?make=voucher",
+        "label": "Open the voucher maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the ticket maker",
+          "text": [
+            "Choose **Open the ticket maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Event ticket** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "ticket-form",
+            "alt": "The Event ticket form. The Guided and All fields buttons are ringed.",
+            "caption": "The form, with a sample ticket on the left."
+          }
+        },
+        {
+          "title": "Describe the event",
+          "text": "Fill **Event** (required), **Line under it**, **Date**, **Time**, **Venue**, **Seat or zone** and **Price**. Pick the **Date** from the date field.",
+          "shot": {
+            "name": "ticket-words",
+            "alt": "The Event, Date and Venue fields ringed and filled for Maple Street Spring Fair. The ticket preview shows Sat 17 April 2027.",
+            "caption": "The event, date and venue."
+          }
+        },
+        {
+          "title": "Number the ticket",
+          "text": "Type a **Ticket number**, such as `A-0001`. Turn on **Number as a QR code** to print the number as a scannable code on the stub. **Print sheet** (**None**, **A4**, **US Letter**) lays several tickets on a sheet with cut marks.",
+          "shot": {
+            "name": "ticket-number",
+            "alt": "The Ticket number field and the Number as a QR code switch ringed.",
+            "caption": "Number and QR code."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Under **Style**, choose from 34 looks. Under **Size** choose **140×55**, **5.5×2 in** or **180×70** (millimetres, except the middle one).",
+          "shot": {
+            "name": "ticket-size",
+            "alt": "The Size buttons ringed under the Style section of the Ticket form.",
+            "caption": "Three ticket sizes."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "ticket-result",
+            "alt": "The Design Studio showing a wide cream ticket for the Maple Street Spring Fair with the date, venue, seat, price and a QR code on a tear-off stub numbered A-0001.",
+            "caption": "The made ticket."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "ticket-styles",
+            "alt": "The Style section of the Ticket form with the Luxury looks drawn from the event.",
+            "caption": "Looks drawn with your own event."
+          }
+        },
+        {
+          "title": "A numbered run",
+          "text": "Choose **Make one for each row of a list** (beside **Make it**) to make a ticket for every row of a list, such as numbers and seats. It opens **Create many** with an example list (number and seat) loaded. [Fill from a list](help:bulk-create) explains the steps. The example is `assets/samples/ticket-list.csv`."
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "Check that the QR code scans before you print a run."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        },
+        {
+          "q": "Can the QR code check tickets in?",
+          "a": "The code only holds the number you gave it. JustEdit does not run a ticket check-in, so the scanning is up to you."
+        }
+      ],
+      "related": [
+        "gift-voucher-maker",
+        "loyalty-card-maker",
+        "event-kit",
+        "bulk-create"
+      ],
+      "slug": "ticket-maker",
+      "title": "Make event tickets",
+      "time": "3 min",
+      "summary": "Make a ticket with a tear-off stub, a number and a QR code, then print a numbered run from a list.",
+      "keywords": [
+        "ticket",
+        "event ticket",
+        "raffle ticket",
+        "entry ticket",
+        "tear off stub",
+        "numbered tickets",
+        "admission",
+        "concert ticket"
+      ],
+      "launch": {
+        "href": "studio/?make=ticket",
+        "label": "Open the ticket maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the loyalty card maker",
+          "text": [
+            "Choose **Open the loyalty card maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Loyalty card** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "loyalty-form",
+            "alt": "The Loyalty card form. The Guided and All fields buttons are ringed.",
+            "caption": "The form, with a sample card on the left."
+          }
+        },
+        {
+          "title": "Name the shop and set the reward",
+          "text": [
+            "Fill **Business** (required) and **Line under it**. Under **Stamps** choose **5**, **8** or **10**, and type the **Reward**. Under **Stamp slots show**, choose what fills each slot: **Numbers**, **Cup**, **Star**, **Heart**, **Scissors**, **Paw** or **Pizza**. Add an **Address or website**."
+          ],
+          "shot": {
+            "name": "loyalty-words",
+            "alt": "The Business field, the Stamps choice, the Reward field and the Stamp slots show choice ringed. The card preview shows an eight stamp card.",
+            "caption": "Business, stamps, reward and icon."
+          }
+        },
+        {
+          "title": "Holder, number, logo and print sheets",
+          "text": [
+            "**Holder’s name** is empty by default, which prints a line to write on. **Card number** adds a number. **Logo** adds your logo. **Print sheets** (**None**, **A4**, **US Letter**) adds sheets with several cards and cut marks."
+          ],
+          "shot": {
+            "name": "loyalty-holder",
+            "alt": "The Holder’s name, Card number and Print sheets fields ringed.",
+            "caption": "Holder, number and print sheets."
+          }
+        },
+        {
+          "title": "Pick a look",
+          "text": "Under **Style**, choose from 34 looks. The sizes are **85×55** (millimetres) and **3.5×2 in**.",
+          "shot": {
+            "name": "loyalty-styles",
+            "alt": "The Style section of the Loyalty card form with the Luxury looks drawn from your card.",
+            "caption": "Looks drawn with your card."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. The card is made as two pages, the front and the back with the stamp slots, shown in the page strip at the bottom. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "loyalty-result",
+            "alt": "The Design Studio showing the front of a white loyalty card for Maple Street Bakery with a green strip at the bottom. A page strip below shows the front and the green back with eight heart stamp slots.",
+            "caption": "The front of the card. The back is page 2."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ]
+        },
+        {
+          "title": "Named cards from a list",
+          "text": "Choose **Make one for each row of a list** (beside **Make it**) to make a card per person. It opens **Create many** with an example list (name and card number). The example is `assets/samples/loyaltycard-list.csv`. [Fill from a list](help:bulk-create) explains the steps."
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "Eight stamps with a free item on the eighth is easy to count at a glance. Choose what suits your shop.",
+        "Print on card stock and trim along the marks."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        }
+      ],
+      "related": [
+        "gift-voucher-maker",
+        "business-card-maker",
+        "bulk-create",
+        "download-a-design"
+      ],
+      "slug": "loyalty-card-maker",
+      "title": "Make a loyalty card",
+      "time": "3 min",
+      "summary": "Make a stamp card with 5, 8 or 10 stamps and a reward, front and back, with a sheet to print many at once.",
+      "keywords": [
+        "loyalty card",
+        "stamp card",
+        "punch card",
+        "coffee card",
+        "reward card",
+        "customer card",
+        "business card size"
+      ],
+      "launch": {
+        "href": "studio/?make=loyaltycard",
+        "label": "Open the loyalty card maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the greeting card maker",
+          "text": [
+            "Choose **Open the greeting card maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Greeting card** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "greeting-form",
+            "alt": "The Greeting card form. The Guided and All fields buttons are ringed.",
+            "caption": "The form, with a sample card on the left."
+          }
+        },
+        {
+          "title": "Choose the occasion and write your words",
+          "text": [
+            "Under **Card for**, choose **Thank you**, **Birthday**, **Congrats** or **Season**. Add **Your own words on the front** if you want to change the front line. Fill **Dear**, **Message inside** and **From**."
+          ],
+          "shot": {
+            "name": "greeting-words",
+            "alt": "The Card for choice, Dear, Message inside and From fields ringed and filled. The preview shows the front and the inside of the card.",
+            "caption": "Occasion, name, message and sender."
+          }
+        },
+        {
+          "title": "Pick a look",
+          "text": "Under **Style**, choose from 35 looks. The **Photo** look uses a picture; add yours under **Photo** in More details.",
+          "shot": {
+            "name": "greeting-styles",
+            "alt": "The Style section of the Greeting card form with the Luxury looks.",
+            "caption": "Looks drawn with your card."
+          }
+        },
+        {
+          "title": "Choose how it folds",
+          "text": "Under **Size** choose **Fold to A5**, **Fold to A6** or **Flat 5×7**. A folded card has a dashed fold line unless you turn **Fold line** off.",
+          "shot": {
+            "name": "greeting-size",
+            "alt": "The Size choice ringed.",
+            "caption": "Folded or flat."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. A card is made as two pages, the outside and the inside, shown in the page strip at the bottom. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "greeting-result",
+            "alt": "The Design Studio showing the front of a confetti greeting card with the words Thank you so much. A page strip below holds the inside page.",
+            "caption": "The front of the card. The inside is page 2."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ]
+        },
+        {
+          "title": "A card for each name",
+          "text": "Choose **Make one for each row of a list** (beside **Make it**) to put a different name and note on the inside of each card. It opens **Create many** with an example list (name and note). The example is `assets/samples/greetingcard-list.csv`. [Fill from a list](help:bulk-create) explains the steps."
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "The message holds up to 320 characters."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        }
+      ],
+      "related": [
+        "invitation-with-qr-code",
+        "gift-voucher-maker",
+        "bulk-create",
+        "download-a-design"
+      ],
+      "slug": "greeting-card-maker",
+      "title": "Make a greeting card",
+      "time": "3 min",
+      "summary": "Make a folded or flat card for thanks, birthdays and congratulations with your message inside. Print it, or make one for each name on a list.",
+      "keywords": [
+        "greeting card",
+        "thank you card",
+        "birthday card",
+        "congratulations card",
+        "folded card",
+        "card maker",
+        "seasonal card"
+      ],
+      "launch": {
+        "href": "studio/?make=greetingcard",
+        "label": "Open the greeting card maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the Wi-Fi sign maker",
+          "text": [
+            "Choose **Open the Wi-Fi sign maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Wi-Fi sign** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "wifi-form",
+            "alt": "The Wi-Fi sign form. The Guided and All fields buttons are ringed.",
+            "caption": "The form, with a sample sign on the left."
+          }
+        },
+        {
+          "title": "Enter the network name and password",
+          "text": [
+            "Type **Network name** exactly as a phone lists it, with the same capitals and spaces. Type the **Password**. Under **Security** choose the kind your router uses: **WPA**, **WPA2**, **WPA3**, **WEP (old)** or **None (open)**.",
+            "The QR code holds all of this. A phone that scans it can join without typing."
+          ],
+          "shot": {
+            "name": "wifi-words",
+            "alt": "The Network name, Password and Security fields ringed. The sign preview shows a QR code, the network Maple Guest and the sample password.",
+            "caption": "Network, password and security."
+          }
+        },
+        {
+          "title": "Heading, small print and hidden networks",
+          "text": "**Heading** changes the title (the default is a guest Wi-Fi line). **Small print** adds a short line at the bottom. Turn on **Hidden network** if your network does not show up in a phone’s list.",
+          "shot": {
+            "name": "wifi-more",
+            "alt": "The Hidden network switch, the Heading field and the Small print field ringed.",
+            "caption": "Heading, small print and hidden network."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Under **Style**, choose from 35 looks. Under **Size** choose **Tent 4×6**, **A5** or **Square**.",
+          "shot": {
+            "name": "wifi-size",
+            "alt": "The Size choice ringed in the Wi-Fi sign form.",
+            "caption": "Tent, A5 or square."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "wifi-result",
+            "alt": "The Design Studio showing a cream portrait Wi-Fi sign headed Guest Wi-Fi with a large QR code, the network name Maple Guest and the sample password below it.",
+            "caption": "The made sign."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "wifi-styles",
+            "alt": "The Style section of the Wi-Fi sign form with the Luxury looks.",
+            "caption": "Looks drawn with your network."
+          }
+        },
+        {
+          "title": "QR style",
+          "text": "**QR style** (near **Size**) changes how the code looks: Rounded, Dots, colours or a sticker such as Wi-Fi. See [QR code maker](help:qr-code-maker)."
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "Scan the code with your own phone and join before you print. If it does not join, check the capitals and spaces in the network name.",
+        "Use a guest network with its own password if your router offers one."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "Is my password sent anywhere?",
+          "a": "No. The password is only drawn on the sign and written into the QR code on this device."
+        },
+        {
+          "q": "The sample password in the pictures is real?",
+          "a": "No. The pictures use made-up sample names and passwords. Use your own."
+        }
+      ],
+      "related": [
+        "scan-to-pay-poster",
+        "menu-maker",
+        "qr-code-maker",
+        "download-a-design"
+      ],
+      "slug": "wifi-sign",
+      "title": "Make a Wi-Fi sign with a QR code",
+      "time": "2 min",
+      "summary": "Print a sign with a QR code that joins your Wi-Fi in one scan, with the network name and password printed beside it.",
+      "keywords": [
+        "wifi sign",
+        "wi-fi qr code",
+        "guest wifi",
+        "wifi password sign",
+        "table tent",
+        "cafe wifi",
+        "airbnb wifi"
+      ],
+      "launch": {
+        "href": "studio/?make=wifisign",
+        "label": "Open the Wi-Fi sign maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the scan to pay maker",
+          "text": [
+            "Choose **Open the scan to pay maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Scan to pay** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "payposter-form",
+            "alt": "The Scan to pay form. The Guided and All fields buttons are ringed.",
+            "caption": "The form, with a sample poster on the left."
+          }
+        },
+        {
+          "title": "Choose UPI or a payment link",
+          "text": "Under **Code for**, choose **UPI (India)** to make a code from your UPI ID, or **Payment link** to use a link from your payment provider. The form says to check the code with your own payment app before printing.",
+          "shot": {
+            "name": "payposter-words",
+            "alt": "The Code for choice, the Payee name and the UPI ID fields ringed. The poster shows the shop name, a QR code and the sample UPI ID.",
+            "caption": "UPI is the first choice."
+          }
+        },
+        {
+          "title": "Type the payee name and the UPI ID",
+          "text": [
+            "Fill **Payee name** (for UPI, the name on your account, which people see in their app before they pay) and **UPI ID**. **Payment note** shows in the payer’s app. **Fixed amount (₹)** is optional: leave it empty so the person types the amount.",
+            "The sample ID in the pictures is made up. Use your own."
+          ]
+        },
+        {
+          "title": "Or paste a payment link",
+          "text": "With **Payment link** chosen, paste the link into **Payment link**. The form shows only the fields that go with the choice you made.",
+          "shot": {
+            "name": "payposter-link",
+            "alt": "The Code for choice set to Payment link and the Payment link field ringed and filled.",
+            "caption": "The link choice."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Under **Style**, choose from 30 looks. Under **Size** choose **A5**, **Tent 4×6** or **Square**.",
+          "shot": {
+            "name": "payposter-size",
+            "alt": "The Size choice ringed in the Scan to pay form.",
+            "caption": "A5, tent or square."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "payposter-result",
+            "alt": "The Design Studio showing a green counter card with the shop name, the heading Scan to pay, a QR code and the UPI ID.",
+            "caption": "The made poster."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "payposter-styles",
+            "alt": "The Style section of the Scan to pay form with the Luxury looks drawn from the poster.",
+            "caption": "Looks drawn with your own details."
+          }
+        },
+        {
+          "title": "Other fields",
+          "text": "**Heading** changes the big words. **Accepted apps** is plain text, such as the names of the apps you accept. **Colour** sets the accent. **QR style** changes how the code looks. See [QR code maker](help:qr-code-maker)."
+        },
+        {
+          "title": "What the code holds",
+          "text": "A UPI code holds your UPI ID, the payee name, the optional amount and the note, in the standard UPI format. A payment link code holds the link you pasted. Nothing is looked up or sent. For a full counter display with table tents and stickers, see [UPI shop payment display](help:upi-shop-payment-display)."
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "Always scan the printed code with your own payment app and check the name it shows.",
+        "Your bank or payment provider can give you an official standee for free. This is a quick poster you design yourself."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        },
+        {
+          "q": "Is this an official UPI standee?",
+          "a": "No. It is your own poster with a code made from your UPI ID. It carries no UPI or payment app logo."
+        }
+      ],
+      "related": [
+        "upi-shop-payment-display",
+        "wifi-sign",
+        "qr-code-maker",
+        "download-a-design"
+      ],
+      "slug": "scan-to-pay-poster",
+      "title": "Make a scan to pay poster",
+      "time": "3 min",
+      "summary": "Print a counter poster with a UPI QR code made from your own UPI ID, or from any payment link, with your shop name above it.",
+      "keywords": [
+        "scan to pay",
+        "upi qr",
+        "payment poster",
+        "counter poster",
+        "donation",
+        "tip jar",
+        "payment link qr",
+        "pay poster"
+      ],
+      "launch": {
+        "href": "studio/?make=payposter",
+        "label": "Open the scan to pay maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the payment display maker",
+          "text": [
+            "Choose **Open the payment display maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Shop payment display** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "paycounter-form",
+            "alt": "The Shop payment display form. The Guided and All fields buttons are ringed.",
+            "caption": "The form, with a sample display on the left."
+          }
+        },
+        {
+          "title": "Add your shop and UPI ID",
+          "text": [
+            "Fill **Shop name** (required), **UPI ID** and **Payment note**. **Name on the account** is what payers see in their app before they pay. Leave it empty to use the shop name. **Fixed amount (₹)** is optional: leave it empty so customers type the amount.",
+            "The code holds exactly the UPI ID you type. Check it with your own app before printing."
+          ],
+          "shot": {
+            "name": "paycounter-words",
+            "alt": "The Shop name, UPI ID and Payment note fields ringed and filled with a bakery and a sample UPI ID. The display preview shows a tent with two faces.",
+            "caption": "Shop, UPI ID and note."
+          }
+        },
+        {
+          "title": "Add a second language",
+          "text": [
+            "Under **Also in**, choose a language: Hindi, Marathi, Bengali, Tamil, Telugu, Kannada, Malayalam, Gujarati or Punjabi. The words Scan and pay with any UPI app appear in that language too, in a font made for its script. **Your own line in any language** replaces that line with your own words. **Black and white** makes a printer-friendly version with no colour."
+          ],
+          "shot": {
+            "name": "paycounter-lang",
+            "alt": "The Also in choice set to Hindi and the Black and white switch ringed. The preview shows a Hindi line under the English words.",
+            "caption": "A Hindi line is added."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Under **Style**, choose from 15 looks. Under **Size** choose **A6 tent**, **A5 tent**, **A4 poster**, **Standee 4×6** or **6 stickers**.",
+          "shot": {
+            "name": "paycounter-size",
+            "alt": "The Size choice ringed in the payment display form.",
+            "caption": "Five sizes."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "paycounter-result",
+            "alt": "The Design Studio showing the made payment display for Maple Street Bakery with a QR code and the words Scan and pay.",
+            "caption": "The made display."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "paycounter-styles",
+            "alt": "The Style section of the payment display form with the Luxury looks.",
+            "caption": "Looks drawn with your own shop."
+          }
+        },
+        {
+          "title": "The five sizes",
+          "text": "A tent prints both faces on one sheet, with a fold line, the top face turned upside down so both read the right way once folded.",
+          "bullets": [
+            "**A6 tent** and **A5 tent**: fold to stand on a counter.",
+            "**A4 poster**: for a wall.",
+            "**Standee 4×6**: for an acrylic or card standee.",
+            "**6 stickers**: six square stickers on A4 with crop marks."
+          ]
+        },
+        {
+          "title": "Logos",
+          "text": "**Shop logo** adds yours. **Acceptance logos (from your bank or app)** takes up to four logos. Payment app and UPI logos are trademarks, so none are built in. Add the official ones your bank or payment provider gave you, if their terms allow it."
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "Check the printed code with your own UPI app and read the name it shows.",
+        "For a quick single poster, use [Scan to pay poster](help:scan-to-pay-poster) instead."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        },
+        {
+          "q": "Is this an official UPI standee?",
+          "a": "No. It says Scan and pay with any UPI app in plain words and carries no UPI or payment app logo."
+        }
+      ],
+      "related": [
+        "scan-to-pay-poster",
+        "qr-code-maker",
+        "wifi-sign",
+        "download-a-design"
+      ],
+      "slug": "upi-shop-payment-display",
+      "title": "Make a UPI shop payment display",
+      "time": "4 min",
+      "summary": "Print your own UPI QR counter display as a table tent, a poster, a standee or a sheet of stickers, with a second language line if you want one.",
+      "keywords": [
+        "upi qr",
+        "shop payment display",
+        "standee",
+        "counter qr",
+        "kirana",
+        "scan and pay",
+        "hindi payment poster",
+        "upi stickers"
+      ],
+      "launch": {
+        "href": "studio/?make=paycounter",
+        "label": "Open the payment display maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the invitation maker",
+          "text": [
+            "Choose **Open the invitation maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Invitation with QR** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "qrinvite-form",
+            "alt": "The Invitation with QR form. The Guided and All fields buttons and the RSVP and calendar block above the form are ringed.",
+            "caption": "The form, with a sample invitation on the left."
+          }
+        },
+        {
+          "title": "Say who, when and where",
+          "text": "Fill **Who or what** (required), **Date**, **Time** and **Venue**. Add **Address**, **Line above**, **Line below**, **Message** and **RSVP line** if you want them.",
+          "shot": {
+            "name": "qrinvite-words",
+            "alt": "The Who or what, Date and Venue fields ringed and filled. The invitation preview shows the names, the date and the venue.",
+            "caption": "Names, date and venue."
+          }
+        },
+        {
+          "title": "Choose what the code opens",
+          "text": [
+            "Paste an address into **Link for the code**, such as your reply form or a map link. Under **The code opens**, choose **RSVP**, **Map**, **Address**, **Details**, **WhatsApp reply**, **Text reply** or **Add to calendar**. WhatsApp and text replies need a number in **Number for replies**. The calendar code needs the date. A map code with no link is made from the venue and address.",
+            "Nothing is looked up. Shorter links make codes that scan more easily."
+          ],
+          "shot": {
+            "name": "qrinvite-link",
+            "alt": "The Link for the code field and The code opens choice ringed.",
+            "caption": "Link and what the code opens."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Under **Style**, choose from 35 looks such as Wedding, Birthday, Baby shower and Housewarming. Under **Size** choose **Portrait 4:5**, **Story 9:16** or **Print 5×7**.",
+          "shot": {
+            "name": "qrinvite-size",
+            "alt": "The Size choice ringed in the invitation form.",
+            "caption": "Portrait, story or print."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "qrinvite-result",
+            "alt": "The Design Studio showing a made invitation for Asha and Dev with the date, the venue and a QR code.",
+            "caption": "The made invitation."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "qrinvite-styles",
+            "alt": "The Style section of the invitation form with the Luxury looks.",
+            "caption": "Looks drawn with your own details."
+          }
+        },
+        {
+          "title": "A matching RSVP card",
+          "text": "Turn on **RSVP card** (under more options) to add a matching RSVP card page."
+        },
+        {
+          "title": "RSVP and calendar extras",
+          "text": [
+            "Above the form, in the same column, an **RSVP and calendar** block has two buttons. **Download calendar file (.ics)** saves an event guests can add to their calendar; it needs a date, and a message tells you if it is missing. **Copy reply link** copies the link that opens a reply already written, ready to paste under the invitation in your message.",
+            "The preview keeps the whole left side, so you can see the design while you use them."
+          ]
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "Scan the code with your own phone before you print.",
+        "For a whole set of invitation, story, banner and name tags, use the [event kit](help:event-kit). For a wedding, use the [wedding suite](help:wedding-suite)."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        }
+      ],
+      "related": [
+        "event-kit",
+        "wedding-suite",
+        "invitation-maker",
+        "qr-code-maker"
+      ],
+      "slug": "invitation-with-qr-code",
+      "title": "Make an invitation with a QR code",
+      "time": "4 min",
+      "summary": "An invitation for a party, a wedding or a work event, with a scannable code for the RSVP form, the map or the address.",
+      "keywords": [
+        "invitation",
+        "rsvp qr code",
+        "party invitation",
+        "birthday invitation",
+        "qr invite",
+        "map qr code",
+        "add to calendar"
+      ],
+      "launch": {
+        "href": "studio/?make=qrinvite",
+        "label": "Open the invitation maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the event kit maker",
+          "text": [
+            "Choose **Open the event kit maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Event kit** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "eventkit-form",
+            "alt": "The Event kit form. The Guided and All fields buttons and the RSVP and calendar block above the form are ringed.",
+            "caption": "The form, with a sample kit on the left."
+          }
+        },
+        {
+          "title": "Give the event details",
+          "text": "Fill **Event name** (required), **Date**, **Time**, **Place**, **Hosted by** and **One line of details**.",
+          "shot": {
+            "name": "eventkit-words",
+            "alt": "The Event name, Date and Place fields ringed and filled for a block party.",
+            "caption": "Event, date and place."
+          }
+        },
+        {
+          "title": "List names for the tags",
+          "text": "Under **Names for tags**, type one name per row. Tags print eight to a sheet. Leave the list empty to print blank tags to write on.",
+          "shot": {
+            "name": "eventkit-names",
+            "alt": "The Names for tags list with four names, ringed.",
+            "caption": "Names for name tags."
+          }
+        },
+        {
+          "title": "Pick a look and a sheet size",
+          "text": "Under **Style**, choose from 34 looks. Under **Size** choose **Tags on A4** or **Tags on Letter**.",
+          "shot": {
+            "name": "eventkit-size",
+            "alt": "The Size choice ringed in the Event kit form.",
+            "caption": "Tags on A4 or Letter."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. The kit is made as several pages, shown in the page strip at the bottom: the invitation, a story, a banner and the name tag sheet. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "eventkit-result",
+            "alt": "The Design Studio showing a purple party invitation for the Maple Street Block Party. A page strip below holds a story, a banner and a name tag sheet.",
+            "caption": "The invitation page. The other pages are below it."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a look",
+          "text": [
+            "Every card under **Style** is your own words drawn in that look. A **Luxury** group is always open at the top. Other looks sit in folds named after their group, and **Show less** closes a fold.",
+            "**Use your brand colours** puts your brand kit colours and fonts on any look. See [Brand kit](help:brand-kit)."
+          ],
+          "shot": {
+            "name": "eventkit-styles",
+            "alt": "The Style section of the Event kit form with the Luxury looks.",
+            "caption": "Looks drawn with your event."
+          }
+        },
+        {
+          "title": "Photo, colour and banner shape",
+          "text": "**Photo** and **Colour** are optional. **Banner shape** (under more options) chooses **16:9** or **3:1**. **RSVP card** adds an RSVP card page with a code that opens a reply already written, plus calendar and map codes. Choose **No RSVP card**, **WhatsApp reply**, **Text reply** or **Add to calendar**, and type a **Number for replies**."
+        },
+        {
+          "title": "RSVP and calendar extras",
+          "text": "Above the form, an **RSVP and calendar** block has **Download calendar file (.ics)**, which saves the event for guests to add to their calendar (it needs a date), and **Copy reply link**, which copies a reply link to paste into your message. The preview stays on the left while you use them."
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "Print the name tag sheet on sticky labels or card."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        }
+      ],
+      "related": [
+        "invitation-with-qr-code",
+        "flyer-maker",
+        "wedding-suite",
+        "download-a-design"
+      ],
+      "slug": "event-kit",
+      "title": "Make an event kit",
+      "time": "4 min",
+      "summary": "One set of details makes an invitation, a story, a banner and printable name tags that match.",
+      "keywords": [
+        "event kit",
+        "event invitation",
+        "name tags",
+        "banner",
+        "story",
+        "party kit",
+        "conference badges"
+      ],
+      "launch": {
+        "href": "studio/?make=eventkit",
+        "label": "Open the event kit maker"
+      }
+    },
+    {
+      "steps": [
+        {
+          "title": "Open the wedding suite maker",
+          "text": [
+            "Choose **Open the wedding suite maker** above. Or, in the Design Studio, choose **Apps** on the left, then **Quick makers**, and pick **Wedding suite** (type its name in the search box to find it fast).",
+            "A form opens with a finished design already showing on the left. The words in it are samples, marked **Sample**, so you can see what the result will look like. **All fields** at the top shows everything on one page; **Guided** asks one question at a time. [How the quick makers work](help:quick-makers) explains both."
+          ],
+          "shot": {
+            "name": "wedding-form",
+            "alt": "The Wedding suite form. The Guided and All fields buttons and the RSVP and calendar block above the form are ringed.",
+            "caption": "The form, with a sample suite on the left."
+          }
+        },
+        {
+          "title": "Choose a tradition and the couple",
+          "text": [
+            "**Tradition** sets the events, the wording and the motifs. Choose from Christian, Catholic, Hindu (North Indian or South Indian), Sikh, Jewish, Muslim, Chinese, Buddhist, Jain, Parsi, Nigerian and Greek. You can change every word afterwards.",
+            "Fill **Partner 1** and **Partner 2** (required), the lines under each name, the **Wedding day**, **Ceremony time**, **Venue** and **Town or address**."
+          ],
+          "shot": {
+            "name": "wedding-words",
+            "alt": "The Tradition choice and the Partner 1 and Partner 2 fields ringed and filled with Asha Rao and Dev Menon.",
+            "caption": "Tradition and the couple."
+          }
+        },
+        {
+          "title": "Check the events",
+          "text": "Each tradition has its usual events, shown as a list under **Events**. Leave it empty to use them. A blank date, time or venue in a row uses the wedding day’s. Choose **Edit this tradition’s events** to fill the list with the usual events and dates so you can change them.",
+          "shot": {
+            "name": "wedding-events",
+            "alt": "The Events list with the button Edit this tradition’s events, ringed.",
+            "caption": "The events list."
+          }
+        },
+        {
+          "title": "Choose the extra pieces",
+          "text": "Switch on the extras you want: **Add a save the date**, **Add an RSVP card**, **Add a menu**, **Add a welcome sign** and **Add a thank-you card**. **Menu items** is empty for a sample menu in the tradition’s kitchen.",
+          "shot": {
+            "name": "wedding-pieces",
+            "alt": "The Save the date, RSVP card and Menu switches ringed.",
+            "caption": "Pick the extras."
+          }
+        },
+        {
+          "title": "Pick a look",
+          "text": "Under **Style**, choose from ten looks, in groups: **Luxury** (Gilded ivory, Noir and foil, Jewel tone), **Classic** and **Modern**.",
+          "shot": {
+            "name": "wedding-styles",
+            "alt": "The Style section of the Wedding suite form with the looks drawn from the invitation.",
+            "caption": "Ten looks."
+          }
+        },
+        {
+          "title": "Choose Make it",
+          "text": "Choose **Make it** at the bottom right. The design lands in the Design Studio as ordinary layers, so you can click any word or picture and change it. The suite is made as several pages, shown in the page strip at the bottom, with the main ceremony first. Choose **Download** at the top right when it is ready. [Download a design](help:download-a-design) lists every format.",
+          "shot": {
+            "name": "wedding-result",
+            "alt": "The Design Studio showing the first page of a made wedding suite in cream and gold, with the names Asha Rao and Dev Menon, a date, a venue and nine small pages in the strip below.",
+            "caption": "The main invitation. Nine pages in this suite."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "RSVP and replies",
+          "text": "Under **Guests reply by**, choose **WhatsApp**, **Text message**, **A link**, **Calendar only** or **Card to write on**. Type a **Number for replies** (with the country code) or a **Reply link**, and a **Reply by** date. **Calendar code** adds an Add to calendar code to the RSVP card. **Directions code** chooses **None**, **Any phone (web map)**, **OpenStreetMap** or **Map app (geo:)**. Above the form, an **RSVP and calendar** block has **Download calendar file (.ics)**, which saves your events as a calendar file (it needs a date), and **Copy reply link**, which copies the reply link to paste into your message."
+        },
+        {
+          "title": "Wording and languages",
+          "text": "**Wording** chooses **Traditional**, **Warm** or **Modern**. **Second language line** adds a line in the tradition’s own language or another, such as Hindi, Punjabi, Tamil, Gujarati, Hebrew, Arabic, Urdu, Chinese or Greek. **Names in another script** shows the names in that script. **Invocation** adds the tradition’s opening line. **Dress code**, **Sponsors or witnesses** and **Note** are optional lines."
+        },
+        {
+          "title": "Change it later with Edit details",
+          "text": "After **Make it**, a message at the bottom of the studio says **Made. Tap any part to edit it.** with an **Edit details** button. Choose it to reopen the same form with your answers in place, change a word or a look, and make it again. You can also click any word on the page and edit it like any other text."
+        }
+      ],
+      "tips": [
+        "Make the suite once, then use **Edit details** whenever a time or a venue changes.",
+        "For a single wedding invitation, see [Wedding invitation maker](help:wedding-invitation-maker)."
+      ],
+      "faq": [
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The form, the preview and the finished design all stay in your browser on this device."
+        },
+        {
+          "q": "How do I remove the sample words?",
+          "a": "Type over a field and the sample goes. **Clear the sample** at the top of the form empties every sample field at once, so you start with a blank form."
+        },
+        {
+          "q": "Can I use only some events?",
+          "a": "Yes. Under **Events**, list only the events you want, with a date, time and venue for each."
+        }
+      ],
+      "related": [
+        "wedding-invitation-maker",
+        "invitation-with-qr-code",
+        "event-kit",
+        "download-a-design"
+      ],
+      "slug": "wedding-suite",
+      "title": "Make a wedding suite",
+      "time": "6 min",
+      "summary": "Every event of your wedding as a matching set in your tradition: invitations for each event, a save the date, RSVP card, menu and signs.",
+      "keywords": [
+        "wedding suite",
+        "wedding invitation set",
+        "save the date",
+        "rsvp card",
+        "wedding menu",
+        "welcome sign",
+        "hindu wedding",
+        "sikh wedding",
+        "multi event wedding"
+      ],
+      "launch": {
+        "href": "studio/?make=weddingsuite",
+        "label": "Open the wedding suite maker"
+      }
+    }
+  ]
+}

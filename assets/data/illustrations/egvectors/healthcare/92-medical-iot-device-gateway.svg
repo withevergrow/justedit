@@ -1,0 +1,151 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s92-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.38"/>
+    </pattern>
+    <radialGradient id="s92-glow" cx="52%" cy="46%" r="52%">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.16"/>
+      <stop offset="60%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.08"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s92-dots)"/>
+  <rect width="800" height="600" fill="url(#s92-glow)"/>
+
+  <!-- Main Gateway Console Shadows -->
+  <rect x="58" y="64" width="654" height="476" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="52" y="56" width="654" height="476" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Header Bar -->
+  <path d="M52 72 C52 63.16 59.16 56 68 56 H690 C698.84 56 706 63.16 706 72 V102 H52 V72 Z" class="c-surface-alt" fill="#F1F5F9"/>
+  <line x1="52" y1="102" x2="706" y2="102" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="74" y="72" width="112" height="16" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="86" cy="80" r="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="96" y="77" width="76" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="198" y="72" width="84" height="16" rx="8" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="210" cy="80" r="3.5" class="c-success" fill="#10B981"/>
+  <rect x="220" y="77" width="48" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+  <!-- Device Stream Lines to Central Edge Gateway -->
+  <path d="M236 154 C282 154 294 248 342 248" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-opacity="0.7"/>
+  <path d="M236 248 L342 248" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.2"/>
+  <path d="M236 342 C282 342 294 248 342 248" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2" stroke-opacity="0.75"/>
+  <path d="M236 436 C286 436 294 248 342 248" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2" stroke-dasharray="4 4"/>
+
+  <!-- Left Column: 4 Connected Medical IoT Devices -->
+  <!-- Device 1: Infusion Pump -->
+  <rect x="74" y="122" width="162" height="68" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="88" y="136" width="28" height="38" rx="6" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+  <rect x="94" y="142" width="16" height="10" rx="2" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="102" cy="162" r="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="128" y="140" width="76" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="128" y="154" width="54" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+  <circle cx="218" cy="144" r="4" class="c-success" fill="#10B981"/>
+
+  <!-- Device 2: Pulse Ox Sensor -->
+  <rect x="74" y="214" width="162" height="68" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="88" y="228" width="28" height="38" rx="6" class="c-surface c-accent-stroke" fill="#FFFFFF" stroke="#06B6D4" stroke-width="1.6"/>
+  <polyline points="92,248 97,248 100,240 104,254 108,246 112,246" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.6" stroke-linecap="round"/>
+  <rect x="128" y="232" width="84" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="128" y="246" width="60" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+  <circle cx="218" cy="236" r="4" class="c-success" fill="#10B981"/>
+
+  <!-- Device 3: Ventilator Telemetry -->
+  <rect x="74" y="306" width="162" height="68" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="88" y="320" width="28" height="38" rx="6" class="c-surface c-success-stroke" fill="#FFFFFF" stroke="#10B981" stroke-width="1.6"/>
+  <rect x="94" y="328" width="6" height="22" rx="2" class="c-success" fill="#10B981"/>
+  <rect x="104" y="334" width="6" height="16" rx="2" class="c-accent" fill="#06B6D4"/>
+  <rect x="128" y="324" width="72" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="128" y="338" width="52" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+  <circle cx="218" cy="328" r="4" class="c-success" fill="#10B981"/>
+
+  <!-- Device 4: Multi-Lead Telemetry Pod -->
+  <rect x="74" y="398" width="162" height="68" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="88" y="412" width="28" height="38" rx="6" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <circle cx="102" cy="431" r="7" class="c-warning-soft" fill="#FFFBEB"/>
+  <circle cx="102" cy="431" r="3" class="c-warning" fill="#F59E0B"/>
+  <rect x="128" y="416" width="80" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="128" y="430" width="58" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+  <circle cx="218" cy="420" r="4" class="c-warning" fill="#F59E0B"/>
+
+  <!-- Center: Edge Medical Gateway Router Hub -->
+  <circle cx="384" cy="248" r="56" class="c-accent-soft" fill="#ECFEFF" fill-opacity="0.7"/>
+  <circle cx="384" cy="248" r="42" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.2"/>
+  <rect x="366" y="232" width="36" height="32" rx="8" class="c-primary" fill="#4F46E5"/>
+  <circle cx="376" cy="248" r="3" class="c-surface" fill="#FFFFFF"/>
+  <circle cx="384" cy="248" r="3" class="c-accent" fill="#06B6D4"/>
+  <circle cx="392" cy="248" r="3" class="c-surface" fill="#FFFFFF"/>
+  <line x1="426" y1="248" x2="472" y2="248" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.5"/>
+  <circle cx="450" cy="248" r="4.5" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Right Live Multi-Channel Vitals Waveform Monitor -->
+  <rect x="472" y="182" width="214" height="316" rx="14" class="c-surface-alt c-border-strong" fill="#F1F5F9" stroke="#CBD5E1" stroke-width="1.3"/>
+  <rect x="488" y="198" width="96" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.78"/>
+  <!-- Channel 1: Signal Trace -->
+  <rect x="488" y="218" width="182" height="76" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <polyline points="500,260 524,260 532,252 540,262 546,232 552,276 558,256 570,260 600,260 608,252 616,262 622,232 628,276 634,256 658,260" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Channel 2: Pleth Wave -->
+  <rect x="488" y="306" width="182" height="76" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <path d="M500 358 C514 358 518 326 530 326 C542 326 544 348 556 346 C566 344 570 358 584 358 C598 358 602 326 614 326 C626 326 628 348 640 346 C650 344 654 358 660 358" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round"/>
+  <!-- Channel 3: Packet Metrics -->
+  <rect x="488" y="394" width="182" height="86" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="502" y="410" width="84" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+  <rect x="502" y="426" width="154" height="8" rx="4" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="502" y="426" width="126" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="502" y="446" width="154" height="8" rx="4" class="c-success-soft" fill="#ECFDF5"/>
+  <rect x="502" y="446" width="142" height="8" rx="4" class="c-success" fill="#10B981"/>
+
+  <!-- Floating 2.5D TLS Gateway Security & Packet Rate Callout (Top-Right) -->
+  <rect x="496" y="54" width="256" height="122" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+  <rect x="490" y="46" width="256" height="122" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="510" y="64" width="82" height="18" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="522" cy="73" r="3.5" class="c-success" fill="#10B981"/>
+  <rect x="532" y="70" width="48" height="6" rx="3" class="c-success" fill="#10B981"/>
+  <rect x="656" y="64" width="70" height="18" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="668" y="70" width="46" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+  <rect x="510" y="96" width="216" height="52" rx="10" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1"/>
+  <rect x="524" y="128" width="12" height="12" rx="3" class="c-accent" fill="#06B6D4" fill-opacity="0.5"/>
+  <rect x="544" y="118" width="12" height="22" rx="3" class="c-accent" fill="#06B6D4" fill-opacity="0.75"/>
+  <rect x="564" y="112" width="12" height="28" rx="3" class="c-primary" fill="#4F46E5"/>
+  <rect x="584" y="120" width="12" height="20" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.7"/>
+  <rect x="604" y="108" width="12" height="32" rx="3" class="c-success" fill="#10B981"/>
+  <rect x="624" y="116" width="12" height="24" rx="3" class="c-accent" fill="#06B6D4"/>
+  <rect x="652" y="114" width="60" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <rect x="652" y="127" width="44" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+</svg>

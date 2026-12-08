@@ -1,0 +1,6 @@
+/* The Mockup studio inside the Design Studio (le-studio-mockuplab.js). The frame, panes, head and footer come from the
+   shared studio-dialog shell (studio-lab.css); the mockup's own parts from mockup-studio.css. Only the dialog's extras
+   live here. Tokens only. */
+.sx-modal-card.sxml-card .sx-lab-foot-right { flex: none; }
+/* A phone: Close is as easy to tap as everything else (40 px) */
+@media (max-width: 760px) { .sxml-card .sx-modal-head [data-close] { min-height: 40px; } }

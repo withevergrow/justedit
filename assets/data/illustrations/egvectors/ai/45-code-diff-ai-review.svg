@@ -1,0 +1,132 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s45-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+    <path d="M 32 0 L 0 0 0 32" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-opacity="0.45"/>
+  </pattern>
+  <pattern id="s45-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="12" cy="12" r="1.3" class="c-muted" fill="#94A3B8" fill-opacity="0.3"/>
+  </pattern>
+  <filter id="s45-blur-soft" x="-25%" y="-25%" width="150%" height="150%">
+    <feGaussianBlur stdDeviation="16"/>
+  </filter>
+  <filter id="s45-blur-float" x="-30%" y="-30%" width="160%" height="160%">
+    <feGaussianBlur stdDeviation="11"/>
+  </filter>
+  <filter id="s45-blur-glow" x="-40%" y="-40%" width="180%" height="180%">
+    <feGaussianBlur stdDeviation="40"/>
+  </filter>
+  <linearGradient id="s45-grad-pa" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5"/>
+    <stop offset="100%" class="c-stop-accent" stop-color="#06B6D4"/>
+  </linearGradient>
+  <linearGradient id="s45-grad-ps" x1="0%" y1="0%" x2="100%" y2="100%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5"/>
+    <stop offset="100%" class="c-stop-success" stop-color="#10B981"/>
+  </linearGradient>
+  <linearGradient id="s45-grad-fade-p" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.24"/>
+    <stop offset="100%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="s45-grad-fade-a" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.26"/>
+    <stop offset="100%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0"/>
+  </linearGradient>
+
+</defs>
+<g id="s45-backdrop">
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s45-dots)"/>
+  <circle cx="180" cy="170" r="185" class="c-primary" fill="#4F46E5" fill-opacity="0.13" filter="url(#s45-blur-glow)"/>
+  <circle cx="620" cy="420" r="190" class="c-accent" fill="#06B6D4" fill-opacity="0.12" filter="url(#s45-blur-glow)"/>
+</g>
+<rect x="68" y="74" width="574" height="456" rx="18" transform="rotate(-1.5 355.0 302.0)" class="c-success-soft c-border" fill="#ECFDF5" stroke="#E2E8F0" fill-opacity="0.7" stroke-width="1.2"/>
+<rect x="66" y="78" width="578" height="468" rx="16" class="c-shadow" fill="#0F172A" fill-opacity="0.08" filter="url(#s45-blur-soft)"/>
+<rect x="64" y="66" width="582" height="468" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<circle cx="96" cy="94" r="5.5" class="c-primary" fill="#4F46E5"/>
+<circle cx="96" cy="112" r="5.5" class="c-accent" fill="#06B6D4"/>
+<path d="M 96 100 L 96 106 M 114 99 C 114 106, 96 104, 96 106" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2"/>
+<circle cx="114" cy="94" r="5.5" class="c-primary" fill="#4F46E5"/>
+<rect x="134" y="96" width="174" height="10" rx="5.0" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="442" y="85" width="56" height="26" rx="13.0" class="c-success-soft" fill="#ECFDF5"/>
+<text x="470.0" y="101.85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" class="c-success" fill="#10B981">+42</text>
+<rect x="506" y="85" width="56" height="26" rx="13.0" class="c-danger-soft" fill="#FEF2F2"/>
+<text x="534.0" y="101.85" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="700" class="c-danger" fill="#EF4444">-18</text>
+<rect x="570" y="85" width="58" height="26" rx="13.0" class="c-primary-soft" fill="#EEF2FF"/>
+<text x="599.0" y="101.675" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" class="c-primary" fill="#4F46E5">PR #84</text>
+<line x1="64" y1="128" x2="646" y2="128" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="86" y="146" width="538" height="366" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.3"/>
+<rect x="112" y="168" width="170" height="8" rx="4.0" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+<rect x="86" y="188" width="538" height="30" class="c-danger-soft" fill="#FEF2F2"/>
+<text x="102" y="208" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" class="c-danger" fill="#EF4444">-</text>
+<rect x="124" y="199" width="212" height="9" rx="4.5" class="c-danger" fill="#EF4444" fill-opacity="0.65"/>
+<rect x="86" y="218" width="538" height="30" class="c-danger-soft" fill="#FEF2F2"/>
+<text x="102" y="238" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" class="c-danger" fill="#EF4444">-</text>
+<rect x="124" y="229" width="152" height="9" rx="4.5" class="c-danger" fill="#EF4444" fill-opacity="0.55"/>
+<rect x="86" y="250" width="538" height="30" class="c-success-soft" fill="#ECFDF5"/>
+<text x="102" y="270" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" class="c-success" fill="#10B981">+</text>
+<rect x="124" y="261" width="248" height="9" rx="4.5" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+<rect x="86" y="280" width="538" height="30" class="c-success-soft" fill="#ECFDF5"/>
+<text x="102" y="300" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" font-weight="700" class="c-success" fill="#10B981">+</text>
+<rect x="124" y="291" width="186" height="9" rx="4.5" class="c-success" fill="#10B981" fill-opacity="0.7"/>
+<rect x="106" y="322" width="498" height="122" rx="12" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="1.6"/>
+<circle cx="132" cy="348" r="13" fill="url(#s45-grad-pa)"/>
+<path d="M 132 341.5 Q 133.56 346.44 138.5 348 Q 133.56 349.56 132 354.5 Q 130.44 349.56 125.5 348 Q 130.44 346.44 132 341.5 Z" class="c-surface" fill="#FFFFFF"/>
+<text x="154" y="353" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" class="c-ink" fill="#0F172A">AI Code Review</text>
+<rect x="282" y="337" width="82" height="22" rx="11.0" class="c-warning-soft" fill="#FFFBEB"/>
+<text x="323.0" y="351.5" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="10" font-weight="700" class="c-warning" fill="#F59E0B">Perf Fix</text>
+<rect x="122" y="374" width="434" height="8" rx="4.0" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+<rect x="122" y="390" width="354" height="8" rx="4.0" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+<rect x="122" y="410" width="92" height="26" rx="13.0" class="c-primary" fill="#4F46E5"/>
+<text x="168.0" y="426.675" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" class="c-surface" fill="#FFFFFF">Apply Fix</text>
+<rect x="224" y="410" width="70" height="26" rx="13.0" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.3"/>
+<text x="259.0" y="426.675" text-anchor="middle" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="10.5" font-weight="700" class="c-muted" fill="#94A3B8">Ignore</text>
+<rect x="112" y="466" width="224" height="8" rx="4.0" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+<rect x="552" y="158" width="198" height="236" rx="15" class="c-shadow" fill="#0F172A" fill-opacity="0.12" filter="url(#s45-blur-float)"/>
+<rect x="550" y="148" width="202" height="236" rx="15" class="c-surface-elevated c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+<text x="570" y="178" text-anchor="start" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10" font-weight="700" class="c-muted" fill="#94A3B8">CHECKS</text>
+<rect x="690" y="162" width="44" height="24" rx="12.0" class="c-success-soft" fill="#ECFDF5"/>
+<text x="712.0" y="178.2" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" font-weight="700" class="c-success" fill="#10B981">A+</text>
+<circle cx="584" cy="214" r="12" class="c-success-soft" fill="#ECFDF5"/>
+<path d="M 578.6 214.5 L 582.65 218.05 L 589.4 210.49" class="c-success-stroke" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="604" y="219" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" class="c-ink" fill="#0F172A">Security</text>
+<circle cx="584" cy="252" r="12" class="c-success-soft" fill="#ECFDF5"/>
+<path d="M 578.6 252.5 L 582.65 256.05 L 589.4 248.49" class="c-success-stroke" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="604" y="257" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" class="c-ink" fill="#0F172A">Type Safety</text>
+<circle cx="584" cy="290" r="12" class="c-success-soft" fill="#ECFDF5"/>
+<path d="M 578.6 290.5 L 582.65 294.05 L 589.4 286.49" class="c-success-stroke" stroke="#10B981" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="604" y="295" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="600" class="c-ink" fill="#0F172A">Tests Pass</text>
+<rect x="570" y="318" width="162" height="50" rx="10" class="c-warning-soft" fill="#FFFBEB"/>
+<text x="586" y="341" text-anchor="start" font-family="ui-sans-serif, system-ui, -apple-system, sans-serif" font-size="11.5" font-weight="700" class="c-warning" fill="#F59E0B">1 Memoize Tip</text>
+<rect x="586" y="352" width="110" height="6" rx="3.0" class="c-warning" fill="#F59E0B" fill-opacity="0.45"/>
+</svg>

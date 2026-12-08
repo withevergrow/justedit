@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Image Resizer: Resize Photos in px or % | JustEdit</title>
+<meta name="description" content="Resize images to exact pixels or a percentage, with aspect ratio lock and presets like 1080×1080 and 1920×1080. Resize many photos at once. Free, private, no upload, works offline.">
+<meta name="keywords" content="image resizer, resize image, resize photo, resize image to 1080x1080, resize jpg, resize png, change image dimensions, resize image online free, picture resizer, bulk image resizer, resize image offline">
+<link rel="canonical" href="https://justedit.io/image-resizer/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F5F5F7">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JustEdit">
+<meta property="og:title" content="Image Resizer: Free &amp; Private">
+<meta property="og:description" content="Resize JPG, PNG and WebP photos to exact pixels, a percentage or a preset such as 1080×1080. One photo or many. Nothing is uploaded.">
+<meta property="og:url" content="https://justedit.io/image-resizer/">
+<meta property="og:image" content="https://justedit.io/assets/photos/tools/image-resizer/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/le-skins.css">
+<link rel="stylesheet" href="../assets/css/le-kit.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="stylesheet" href="../assets/css/le-footer.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Image Resizer","url":"https://justedit.io/image-resizer/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (browser-based)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Resize images to exact pixels or a percentage, with aspect ratio lock and presets like 1080×1080 and 1920×1080. Resize many photos at once. Free, private, no upload, works offline.","featureList":["Resize by pixels or percentage","Lock aspect ratio","Presets for Instagram, WhatsApp, YouTube, Full HD and more","Cover, contain or stretch when the shape changes","Resize many photos at once with the same settings","JPG, PNG or WebP output with a quality setting","Settings remembered on this device","Works offline","No upload: files stay on your device"]},{"@type":"HowTo","name":"How do I resize an image?","totalTime":"PT1M","step":[{"@type":"HowToStep","position":1,"name":"Add your photos","text":"Drop JPG, PNG, WebP, GIF or BMP images onto the page, paste them, or press Choose photos. One photo or a whole batch."},{"@type":"HowToStep","position":2,"name":"Pick a size","text":"Type a width or height with the ratio locked, choose a percentage, or pick a preset such as Instagram square 1080 × 1080. When the shape changes, choose Cover, Contain or Stretch."},{"@type":"HowToStep","position":3,"name":"Download","text":"Check the new size and file size on each photo, then download one photo or all of them as JPG, PNG or WebP."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How do I resize an image without stretching it?","acceptedAnswer":{"@type":"Answer","text":"Keep Lock ratio switched on. When you type a new width, the height is worked out from the original proportions, so the picture is never distorted. For a fixed shape such as a square, pick Cover to crop or Contain to add padding."}},{"@type":"Question","name":"How do I resize a photo to 1080×1080 for Instagram?","acceptedAnswer":{"@type":"Answer","text":"Pick Instagram square 1080 × 1080 from the presets. If your photo is not square, choose Cover to crop it to fill the square or Contain to fit the whole photo with padding, then download."}},{"@type":"Question","name":"Can I resize many images at once?","acceptedAnswer":{"@type":"Answer","text":"Yes. Add as many photos as you like and they all get the same settings. With the ratio locked, each photo keeps its own shape at the width you type; a preset or a percentage applies to every photo. Then press Download all."}},{"@type":"Question","name":"Does resizing reduce file size?","acceptedAnswer":{"@type":"Answer","text":"Yes. Halving the width and height leaves a quarter of the pixels, so the file is usually much smaller. Each photo shows its new file size before you download. For even smaller files, save as JPG or WebP at a lower quality."}},{"@type":"Question","name":"Can I make an image bigger?","acceptedAnswer":{"@type":"Answer","text":"Yes, up to 400% or 16,384 pixels per side. Enlarging cannot add detail that was not in the original, so big enlargements look soft. For a sharper result try the AI upscaler."}},{"@type":"Question","name":"Are my images uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Resizing happens in your browser with the canvas API. Your images never leave your device and the tool keeps working offline."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JustEdit","item":"https://justedit.io/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://justedit.io/#image"},{"@type":"ListItem","position":3,"name":"Image Resizer","item":"https://justedit.io/image-resizer/"}]}]}
+</script>
+<style>
+.rs-pair { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); gap: 8px; align-items: end; }
+.rs-pair .rs-x { padding-bottom: 12px; color: var(--muted); }
+.rs-pair label { display: block; margin-bottom: 6px; font-weight: 600; font-size: var(--text-sm); color: var(--ink); }
+.rs-pair .input { width: 100%; min-height: var(--target); }
+.rs-meta-new { color: var(--ink); font-weight: 680; }
+</style>
+</head>
+<body class="tl-page" data-tl-cat="image">
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site-header"><div class="container">
+  <a class="logo" href="../"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>JustEdit</a>
+  <span class="nav-spacer"></span>
+  <button class="btn btn-sm install-btn" type="button"> Install app</button>
+  <a class="btn btn-sm" href="../#all-tools">All tools</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../#image">Image tools</a> › Image Resizer</nav>
+
+  <section class="tl-hero" aria-labelledby="tl-title">
+    <div class="tl-hero-copy">
+      <p class="tl-kicker"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></i>Image Resizer</p>
+      <h1 id="tl-title">Resize photos, <em>exactly to size.</em></h1>
+      <p class="tl-promise">Set <strong>exact pixels, a percentage or a preset</strong> such as 1080 × 1080, and the ratio stays locked so nothing stretches. Resize one photo or a whole batch. Nothing is uploaded.</p>
+      <ul class="tl-trust" aria-label="Why it is safe">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free, no account</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No upload</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works offline</li>
+      </ul>
+    </div>
+    <figure class="tl-art" aria-hidden="true">
+      <span class="tl-blob"></span>
+      <span class="tl-art-fb"><svg viewBox="0 0 400 400">
+        <g transform="rotate(-5 200 200)"><rect x="60" y="80" width="250" height="220" rx="18" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/><rect x="76" y="96" width="218" height="160" rx="10" style="fill:var(--tl-c)"/><circle cx="244" cy="132" r="17" style="fill:var(--tl-b)"/><path d="m76 238 62-62 46 42 32-28 78 60v6H76z" style="fill:var(--tl-a)" opacity=".85"/><rect x="76" y="268" width="120" height="10" rx="5" style="fill:var(--fill-2)"/></g>
+        <rect x="150" y="150" width="200" height="180" rx="6" fill="none" style="stroke:var(--ink)" stroke-width="4" stroke-dasharray="10 8"/>
+        <g style="fill:var(--surface);stroke:var(--ink)" stroke-width="4"><rect x="140" y="140" width="20" height="20" rx="5"/><rect x="340" y="140" width="20" height="20" rx="5"/><rect x="140" y="320" width="20" height="20" rx="5"/><rect x="340" y="320" width="20" height="20" rx="5"/></g>
+        <rect x="232" y="344" width="120" height="34" rx="17" style="fill:var(--ok-fill,var(--ok))"/><text x="292" y="367" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">1080 px</text>
+      </svg></span>
+      <img data-tl-src="image-resizer/hero.webp" alt="" width="720" height="720" decoding="async">
+    </figure>
+  </section>
+
+  <section class="tl-app" id="tool" aria-label="Image Resizer" data-state="empty">
+    <ol class="tl-steps" aria-label="Steps">
+      <li aria-current="step">Add photos</li>
+      <li>Pick a size</li>
+      <li>Download</li>
+    </ol>
+
+    <div class="tl-drop" id="drop" aria-describedby="drop-hint">
+      <span class="tl-stack" aria-hidden="true"><i></i><i></i><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V5M7 10l5-5 5 5M5 19h14"/></svg></i></span>
+      <h2 class="tl-drop-title">Drop photos here</h2>
+      <button type="button" class="btn btn-primary btn-lg" data-tl-choose>Choose photos</button>
+      <span class="tl-drop-more">or drop more photos here</span>
+      <p class="tl-drop-hint" id="drop-hint">JPG, PNG, WebP, GIF or BMP · one or many · paste with <kbd>Ctrl</kbd> <kbd>V</kbd></p>
+      <input type="file" aria-label="Choose image files">
+    </div>
+
+    <div class="tl-work tl-split" id="app" hidden>
+      <div style="display:grid;gap:var(--s-4);min-width:0">
+        <div class="tl-bar">
+          <p class="tl-bar-sum" id="sum" role="status"></p>
+          <button type="button" class="btn btn-quiet" id="clear">Clear</button>
+          <button type="button" class="btn btn-primary" id="dl" disabled>Download</button>
+        </div>
+        <div class="tl-progress" id="prog" hidden><i></i></div>
+        <div id="note" hidden></div>
+        <ul class="tl-results rs-list" id="list" aria-label="Resized photos"></ul>
+      </div>
+      <div class="tl-side">
+        <fieldset class="tl-set">
+          <legend>Size</legend>
+          <div class="tl-row">
+            <div class="tl-row-head"><label for="preset">Preset</label></div>
+            <select class="select" id="preset">
+              <option value="">Custom size</option>
+              <optgroup label="Social">
+                <option value="1080x1080">Instagram square: 1080 × 1080</option>
+                <option value="1080x1350">Instagram portrait: 1080 × 1350</option>
+                <option value="1080x1440">Instagram grid 3:4: 1080 × 1440</option>
+                <option value="1080x1920">Story, Reels, WhatsApp Status: 1080 × 1920</option>
+                <option value="640x640">WhatsApp profile photo: 640 × 640</option>
+                <option value="1200x630">Open Graph, Facebook link: 1200 × 630</option>
+                <option value="1920x1005">Facebook event cover: 1920 × 1005</option>
+                <option value="1500x500">X (Twitter) header: 1500 × 500</option>
+                <option value="1200x900">Google Business post: 1200 × 900</option>
+              </optgroup>
+              <optgroup label="Screens">
+                <option value="1280x720">HD, YouTube thumbnail: 1280 × 720</option>
+                <option value="1920x1080">Full HD: 1920 × 1080</option>
+                <option value="3840x2160">4K UHD: 3840 × 2160</option>
+              </optgroup>
+              <optgroup label="Icons">
+                <option value="512x512">App icon: 512 × 512</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="tl-row">
+            <div class="tl-row-head"><span class="tl-label" id="mode-l">Resize by</span></div>
+            <div class="tl-chips tl-fill" id="mode" role="radiogroup" aria-labelledby="mode-l">
+              <button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="px">Pixels</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="pct">Percent</button>
+            </div>
+          </div>
+          <div id="px-f" class="tl-row">
+            <div class="rs-pair">
+              <div><label for="w">Width</label><input class="input" id="w" type="number" min="1" max="16384" inputmode="numeric" aria-describedby="wh-h"></div>
+              <span class="rs-x" aria-hidden="true">×</span>
+              <div><label for="h">Height</label><input class="input" id="h" type="number" min="1" max="16384" inputmode="numeric" aria-describedby="wh-h"></div>
+            </div>
+            <p class="tl-help" id="wh-h">Pixels, up to 16,384 per side.</p>
+            <label class="check"><input type="checkbox" id="lock" checked> Lock ratio</label>
+          </div>
+          <div class="tl-row" id="fit-f" hidden>
+            <div class="tl-row-head"><span class="tl-label" id="fit-l">When the shape changes</span></div>
+            <div class="tl-chips tl-fill" id="fit" role="radiogroup" aria-labelledby="fit-l" aria-describedby="fit-h">
+              <button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="cover">Cover</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="contain">Contain</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="stretch">Stretch</button>
+            </div>
+            <p class="tl-help" id="fit-h">Cover crops to fill. Contain fits the whole photo with padding.</p>
+          </div>
+          <div class="tl-row" id="pct-f" hidden>
+            <div class="tl-chips tl-fill" id="pctq" role="radiogroup" aria-label="Quick percentages">
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="25">25%</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="50">50%</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="75">75%</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="200">200%</button>
+            </div>
+            <div class="tl-row-head"><label for="pct">Scale</label><output id="pctv" for="pct">50%</output></div>
+            <input type="range" id="pct" min="1" max="400" value="50">
+          </div>
+        </fieldset>
+        <fieldset class="tl-set">
+          <legend>File</legend>
+          <div class="tl-row">
+            <div class="tl-row-head"><span class="tl-label" id="fmt-l">Format</span></div>
+            <div class="tl-chips tl-fill" id="fmt" role="radiogroup" aria-labelledby="fmt-l">
+              <button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="same">Same</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="image/jpeg">JPG</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="image/png">PNG</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="image/webp">WebP</button>
+            </div>
+          </div>
+          <div class="tl-row" id="q-f">
+            <div class="tl-row-head"><label for="q">Quality</label><output id="qv" for="q">92%</output></div>
+            <input type="range" id="q" min="10" max="100" value="92">
+          </div>
+        </fieldset>
+        <p class="tl-private">Resized on this device. Settings are remembered here too.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="how">
+    <p class="k-label">Three steps</p>
+    <h2 id="how">How do I resize an image?</h2>
+    <p class="tl-answer"><strong>Drop your photos above, type a width or pick a preset, and download.</strong> The height follows the width so nothing stretches, and every photo shows its new size and file size before you save it.</p>
+    <ol class="tl-howto">
+      <li><h3>Add your photos</h3><p>Drop JPG, PNG, WebP, GIF or BMP images onto the page, paste them, or press Choose photos. One photo or a whole batch.</p></li>
+      <li><h3>Pick a size</h3><p>Type a width or height with the ratio locked, choose a percentage, or pick a preset such as Instagram square 1080 × 1080. When the shape changes, choose Cover, Contain or Stretch.</p></li>
+      <li><h3>Download</h3><p>Check the new size and file size on each photo, then download one photo or all of them as JPG, PNG or WebP.</p></li>
+    </ol>
+    <figure class="tl-clip" data-tl-clip="image-resizer/clip" hidden>
+      <div class="tl-clip-frame"><video muted playsinline loop preload="none" aria-label="Screen recording: a photo is added, scaled to 50 percent with one tap, and downloaded."></video>
+        <button type="button" class="btn btn-sm tl-clip-btn" hidden><span>Play</span></button></div>
+      <figcaption>One photo: 50% with one tap, then download.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="what">
+    <p class="k-label">Why it is different</p>
+    <h2 id="what">What does an image resizer do?</h2>
+    <div class="tl-duo">
+    <div class="tl-prose">
+      <p><strong>An image resizer changes the width and height of a picture in pixels.</strong> This one draws each photo onto a canvas with high-quality smoothing and steps down in halves for big reductions, so a 4000-pixel photo shrunk to 1080 stays sharp instead of jagged.</p>
+      <p>Resize by exact pixels (up to 16,384 per side) or by percentage (1–400%). With the ratio locked, the height follows the width. When a preset has a different shape from your photo, Cover crops to fill, Contain adds padding (white for JPG, clear for PNG and WebP) and Stretch squeezes. Save as JPG, PNG or WebP.</p>
+      <p>Your photos never leave your device: there is no upload, no account and no limit beyond your device’s memory, and the page keeps working offline once it has loaded.</p>
+    </div>
+    <div class="k-scroll">
+      <table class="k-versus">
+        <caption class="tl-sr">JustEdit compared with upload resizers</caption>
+        <thead><tr><th scope="col"></th><th scope="col" class="is-us">JustEdit</th><th scope="col">Upload resizers</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Photos leave your device</th><td class="is-us"><span class="k-yes">No</span></td><td><span class="k-no">Yes</span></td></tr>
+          <tr><th scope="row">Account or email</th><td class="is-us"><span class="k-yes">None</span></td><td>Often</td></tr>
+          <tr><th scope="row">Batch to one width</th><td class="is-us"><span class="k-yes">Yes, any number</span></td><td>Sometimes limited</td></tr>
+          <tr><th scope="row">Sizes shown before saving</th><td class="is-us"><span class="k-yes">Yes, per photo</span></td><td>Sometimes</td></tr>
+          <tr><th scope="row">Works offline</th><td class="is-us"><span class="k-yes">Yes</span></td><td><span class="k-no">No</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </section>
+
+  <section class="tl-sec tl-faq" aria-labelledby="faq">
+    <p class="k-label">FAQ</p>
+    <h2 id="faq">Questions people ask</h2>
+    <div class="faq">
+      <details><summary>How do I resize an image without stretching it?</summary><p>Keep Lock ratio switched on. When you type a new width, the height is worked out from the original proportions, so the picture is never distorted. For a fixed shape such as a square, pick Cover to crop or Contain to add padding.</p></details>
+      <details><summary>How do I resize a photo to 1080×1080 for Instagram?</summary><p>Pick Instagram square 1080 × 1080 from the presets. If your photo is not square, choose Cover to crop it to fill the square or Contain to fit the whole photo with padding, then download.</p></details>
+      <details><summary>Can I resize many images at once?</summary><p>Yes. Add as many photos as you like and they all get the same settings. With the ratio locked, each photo keeps its own shape at the width you type; a preset or a percentage applies to every photo. Then press Download all.</p></details>
+      <details><summary>Does resizing reduce file size?</summary><p>Yes. Halving the width and height leaves a quarter of the pixels, so the file is usually much smaller. Each photo shows its new file size before you download. For even smaller files, save as JPG or WebP at a lower quality.</p></details>
+      <details><summary>Can I make an image bigger?</summary><p>Yes, up to 400% or 16,384 pixels per side. Enlarging cannot add detail that was not in the original, so big enlargements look soft. For a sharper result try the AI upscaler.</p></details>
+      <details><summary>Are my images uploaded?</summary><p>No. Resizing happens in your browser with the canvas API. Your images never leave your device and the tool keeps working offline.</p></details>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="rel">
+    <p class="k-label">Keep going</p>
+    <h2 id="rel">What else can I do with my photos?</h2>
+    <ul class="tl-more">
+      <li class="tl-more-hub"><a class="tl-hub" href="../photo/">
+        <img class="tl-hub-bg" src="../assets/photos/jobs/photo-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <img class="tl-hub-art" src="../assets/photos/jobs/art/photo.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+        <span class="tl-hub-body"><span class="k-label">Design Studio</span><b>Edit, design and collage, all on this device</b><small>Layers, text, background removal, filters and every social size, in one free editor.</small></span>
+      </a></li>
+      <li><a class="tl-rel" href="../image-compressor/"><span class="tl-rel-pic"><img data-tl-src="image-compressor/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span class="tl-rel-body"><b>Image Compressor</b><small>Shrink photos before you convert.</small></span></a></li>
+      <li><a class="tl-rel" href="../image-cropper/"><span class="tl-rel-pic"><img data-tl-src="image-cropper/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span class="tl-rel-body"><b>Image Cropper</b><small>Crop out a street sign or a face.</small></span></a></li>
+      <li><a class="tl-rel" href="../image-converter/"><span class="tl-rel-pic"><img data-tl-src="image-converter/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><span class="tl-rel-body"><b>Image Converter</b><small>Convert between JPG, PNG, WebP and BMP.</small></span></a></li>
+      <li><a class="tl-rel" href="../rotate-flip-image/"><span class="tl-rel-pic"><img data-tl-src="rotate-flip-image/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><span class="tl-rel-body"><b>Rotate &amp; Flip Image</b><small>Turn, mirror or straighten photos.</small></span></a></li>
+    </ul>
+  </section>
+  <aside class="k-cta tl-cta" aria-labelledby="cta-t">
+    <div>
+      <h2 class="k-title" id="cta-t">Resized. Now make it look right.</h2>
+      <p>Crop, retouch, add text or remove the background in the Design Studio. Free, no account, and it keeps working offline.</p>
+    </div>
+    <div class="k-actions"><a class="btn btn-lg k-btn-on-deep" href="../studio/">Edit your photo</a></div>
+    <img class="tl-cta-art" src="../assets/photos/jobs/art/photo.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+  </aside>
+</main>
+
+<!-- BEGIN site footer -->
+        <footer class="hp-foot lh-mega">
+          <div class="lh-sky lh-deco" aria-hidden="true"></div>
+          <div class="lh-foot-lead">
+            <a class="le-brand lh-brand26" href="../"><span class="lh-mark26"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><clipPath id="lefa-tile"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z"/></clipPath><radialGradient id="lefa-gb" cx=".96" cy=".98" r=".66"><stop offset="0" stop-color="#B0114F" stop-opacity=".55"/><stop offset="1" stop-color="#B0114F" stop-opacity="0"/></radialGradient><linearGradient id="lefa-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lefa-cream" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#F1E3CF"/></linearGradient><radialGradient id="lefa-warm" cx=".96" cy=".98" r=".7"><stop offset="0" stop-color="#EF7A45" stop-opacity=".16"/><stop offset="1" stop-color="#EF7A45" stop-opacity="0"/></radialGradient><linearGradient id="lefa-drop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B0114F"/><stop offset=".45" stop-color="#EF8C57"/><stop offset="1" stop-color="#FEB38C"/></linearGradient></defs><g clip-path="url(#lefa-tile)"><g class="je-ink"><rect width="512" height="512" fill="#14162B"/><rect width="512" height="512" fill="url(#lefa-gb)"/><rect width="512" height="512" fill="url(#lefa-sheen)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(255,255,255,.34)"/></g><g class="je-cream" display="none"><rect width="512" height="512" fill="url(#lefa-cream)"/><rect width="512" height="512" fill="url(#lefa-warm)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(20,22,43,.28)"/></g></g><g class="je-glyph"><path class="je-j" d="M175.6 429.5 177.3 422.6Q191.1 422.6 202.9 412.8Q214.6 402.9 220.5 379.1L266.4 214.7Q268.5 206.7 267.8 203.5Q267.1 200.2 263 200.2Q257.8 200.2 253.3 205.2Q248.8 210.2 244.3 221.9L236.4 243H229.8L239.5 216.1Q246.7 196 261.4 188.3Q276.1 180.5 291.6 180.5Q309.2 180.5 317 187.9Q324.8 195.3 325.5 206.6Q326.2 217.8 323.1 228.8L293.4 336.9Q288.5 357.3 282.6 371.1Q276.8 384.9 269 394.6Q261.2 404.3 250.2 412.2Q239.5 419.8 221.9 424.7Q204.3 429.5 175.6 429.5Z" fill="#fff"/><path d="M279.5 131.1Q279.5 112.5 291.6 103.5Q303.7 94.5 321.7 94.5Q336.9 94.5 344.6 100.4Q352.4 106.2 352.4 118Q352.4 134.2 340.2 144.1Q327.9 153.9 309.9 153.9Q295.1 153.9 287.3 148Q279.5 142.2 279.5 131.1Z" fill="url(#lefa-drop)"/></g></svg></span><span class="lh-word26 le-wordmark">justedit<span></span></span></a>
+            <p class="lh-foot-title lh-rebus">Built for <span class="lh-rb lh-rb-a" aria-hidden="true"><img src="../assets/img/home/people-08.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></span> people who believe their <span class="lh-rb lh-rb-b" aria-hidden="true"><img src="../assets/img/home/travel-08.webp" width="560" height="374" alt="" loading="lazy" decoding="async"></span> photos and <span class="lh-rb lh-rb-c" aria-hidden="true"><img src="../assets/photos/jobs/pdf-card.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span> papers are <em>their own.<svg class="lh-rb-loop" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 60 14, 150 10, 292 18 M 284 9 C 250 30, 120 38, 18 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em><span class="lh-rb-pet" aria-hidden="true"><img src="../assets/photos/landing/corgi.webp" width="322" height="520" alt="" loading="lazy" decoding="async"></span></p>
+            <div class="lh-foot-cta"><a class="btn btn-gold btn-lg" href="../studio/"><span data-i18n="home.cta">Edit a photo or design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn btn-lg lh-foot-install" data-le-install>Install the app</button></div>
+          </div>
+          <div class="lh-lcards"><div class="lh-lcard lc-a"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><div><h3>Studios</h3><p>Make anything, start to finish</p></div></div><ul><li><a href="../studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><span>Design Studio <em class="lh-badge">Popular</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span>PDF Studio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../quick-makers/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Quick makers <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?mode=expert"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Expert mode</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../design-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Templates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../social-media-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="18" rx="1.5"/></svg></span><span>Social media templates <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?tool=collage"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></span><span>Collage maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-b"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><h3>Photo tools</h3><p>One job, one tap</p></div></div><ul><li><a href="../studio/?tool=cutout"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span>Remove a background</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-compressor/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span>Compress images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-resizer/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span>Resize images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-converter/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span>Convert images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-cropper/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span>Crop images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../photo-privacy/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Photo privacy check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-c"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div><h3>PDF tools</h3><p>Paperwork, without the paper</p></div></div><ul><li><a href="../merge-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h10a2 2 0 0 1 2 2v12"/><rect x="2" y="2" width="12" height="16" rx="2"/></svg></span><span>Merge PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../split-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M12 22v-8"/></svg></span><span>Split PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../jpg-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><span>JPG to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-to-jpg/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>PDF to JPG</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/?panel=sign"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2.5-2 4-8 6.5-8 2.8 0-.8 8 2.2 8 2 0 2.6-3.5 4.6-3.5 1.6 0 1.7 2.5 4.7 2.5"/><path d="M3 21h18"/></svg></span><span>Sign a PDF <em class="lh-badge">Free</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../convert-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></span><span>Convert to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-d"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/></svg></span><div><h3>Make and learn</h3><p>Recipes, agents and more</p></div></div><ul><li><a href="../recipes/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg></span><span>Recipes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../ai-agents/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>For AI agents</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../open-design-format/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>Open design format</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../device-check/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span>Device check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../tools/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Every tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../llms.txt"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>llms.txt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div>
+<section class="lh-stage" data-lh-stage aria-label="The studio pets">
+            <div class="lh-stage-word" aria-hidden="true">justedit</div>
+            <div class="lh-stage-mid">
+              <div class="lh-stage-head"><p class="lh-stage-name" aria-live="polite" data-lh-pet-name>Miso the cat</p></div>
+              <button type="button" class="lh-stage-nav lh-stage-prev" data-lh-pet-prev aria-label="Previous pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="lh-stage-pet" data-lh-pet role="img" aria-label="Miso the cat, the studio pet. It watches your pointer."></div>
+              <button type="button" class="lh-stage-nav lh-stage-next" data-lh-pet-next aria-label="Next pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            </div>
+          </section>
+          <div class="lh-foot-base">
+            <div class="lh-fb-brand"><div class="lh-fb-id"><span class="lh-fb-mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><linearGradient id="lefb-sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D2040"/><stop offset="1" stop-color="#121427"/></linearGradient><linearGradient id="lefb-sc" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EFE0C9"/></linearGradient><linearGradient id="lefb-sd" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C21E58"/><stop offset="1" stop-color="#FF9A5E"/></linearGradient></defs><g class="je-ink"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sb)"/></g><g class="je-cream" display="none"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sc)"/></g><g class="je-glyph"><path class="je-j" d="M152.5 473 154.7 464.1Q172.5 464.1 187.5 451.5Q202.6 438.9 210.1 408.3L269.1 197.3Q271.8 187.1 270.9 182.9Q270 178.6 264.7 178.6Q258 178.6 252.3 185.1Q246.5 191.5 240.7 206.6L230.5 233.6H222.1L234.5 199Q243.8 173.3 262.7 163.4Q281.5 153.4 301.5 153.4Q324.1 153.4 334 162.9Q344 172.4 344.9 186.9Q345.8 201.3 341.8 215.4L303.7 354.2Q297.5 380.4 289.9 398.1Q282.4 415.8 272.4 428.2Q262.5 440.6 248.3 450.8Q234.5 460.6 211.9 466.8Q189.3 473 152.5 473Z" fill="#fff"/><path d="M285.9 90Q285.9 66.1 301.5 54.5Q317 43 340 43Q359.5 43 369.5 50.5Q379.5 58.1 379.5 73.1Q379.5 94 363.7 106.6Q348 119.2 325 119.2Q305.9 119.2 295.9 111.7Q285.9 104.2 285.9 90Z" fill="url(#lefb-sd)"/></g></svg></span><p><b>&copy; 2026 <span class="le-wordmark">justedit<span></span></span></b><span>Made for people who keep their files to themselves.</span></p></div>
+            <p class="lh-fb-safe"><span class="lh-fb-dot" aria-hidden="true"></span><span data-i18n="footer.privacy">Works offline. Your bills, IDs, and photos never leave your device.</span></p><a class="lh-fb-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Evergrow gets businesses recommended on ChatGPT and AI search"><img src="../assets/img/evergrow/evergrow-mark-64.webp" width="20" height="20" alt="" decoding="async" loading="lazy"><span>Powered by <b>Evergrow</b></span></a></div>
+            <nav class="lh-fb-links" aria-label="Legal and more"><a href="../about/" data-i18n="footer.privacyPolicy">Privacy policy</a><a href="../terms/" data-i18n="footer.terms">Terms of Use</a><a href="../licenses/" data-i18n="footer.licences">Licences</a><a href="../privacy-proof/" data-i18n="footer.checkIt">Check it yourself</a><a href="../help/" data-i18n="drawer.help">Help and guides</a><a href="../llms.txt">llms.txt</a></nav>
+            <div class="lh-fb-lang" data-le-lang-slot></div>
+            <details class="lh-credits"><summary data-i18n="footer.credits">Image credits</summary><p class="hp-credits">Photos via Openverse: <a href="https://stocksnap.io/photo/friends-fun-TK55STNQN8" rel="noopener">Matt Moloney</a> (CC0), <a href="https://www.flickr.com/photos/135396164@N05/29183443693" rel="noopener">freestocks.org</a> (CC0), <a href="https://www.flickr.com/photos/92082510@N04/49728296203" rel="noopener">*rboed*</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), <a href="https://www.flickr.com/photos/59383938@N04/52540347293" rel="noopener">Robin Mulligan</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), resized and cropped. The homepage cut-outs and all screen recordings were made with JustEdit itself; some backgrounds and illustrations were generated for JustEdit. Flowers, leaves, people, objects and backgrounds on this site are from <a href="https://pixabay.com/" rel="noopener">Pixabay</a> (<a href="https://pixabay.com/service/license-summary/" rel="noopener license">Pixabay Content License</a>), cut out with JustEdit; sources in <a href="../assets/photos/landing/credits.json">credits.json</a>.</p></details>
+          </div>
+        </footer>
+        <!-- END site footer -->
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/le-tool-ui.js"></script>
+<script>
+(function () {
+'use strict';
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
+var WEBP_OK = (function () { try { var c = document.createElement('canvas'); c.width = c.height = 1; return c.toDataURL('image/webp').indexOf('data:image/webp') === 0; } catch (e) { return false; } })();
+var ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+var MAX = 16384;
+
+var ui = LETool.app($('#tool'));
+var prefs = LETool.prefs('image-resizer', { mode: 'px', pct: 50, lock: true, fit: 'cover', fmt: 'same', q: 92 });
+var P = prefs.get();
+var drop = $('#drop'), app = $('#app'), list = $('#list');
+var W = $('#w'), H = $('#h'), lock = $('#lock'), pct = $('#pct'), q = $('#q'), preset = $('#preset');
+var items = [], ver = 0, running = false, pending = false, timer = 0;
+var mode = P.mode === 'pct' ? 'pct' : 'px', fit = P.fit, fmt = P.fmt;
+
+if (!WEBP_OK) { var wb = $('#fmt [data-v="image/webp"]'); wb.disabled = true; wb.title = 'This browser cannot save WebP'; if (fmt === 'image/webp') fmt = 'same'; }
+pct.value = P.pct; $('#pctv').textContent = P.pct + '%'; lock.checked = P.lock; q.value = P.q; $('#qv').textContent = P.q + '%';
+var modeChips = LETool.chips($('#mode'), function (v) { mode = v; prefs.set({ mode: v }); sync(); schedule(); });
+modeChips.set(mode, true);
+var fitChips = LETool.chips($('#fit'), function (v) { fit = v; prefs.set({ fit: v }); schedule(); });
+fitChips.set(fit, true);
+var fmtChips = LETool.chips($('#fmt'), function (v) { fmt = v; prefs.set({ fmt: v }); sync(); schedule(); });
+fmtChips.set(fmt, true);
+var pctChips = LETool.chips($('#pctq'), function (v) { pct.value = v; $('#pctv').textContent = v + '%'; prefs.set({ pct: +v }); schedule(); });
+function syncPct() { pctChips.set(['25', '50', '75', '200'].indexOf(pct.value) >= 0 ? pct.value : '', true); }
+syncPct();
+
+var input = LETool.drop(drop, { accept: 'image/*', multiple: true, paste: true, onFiles: add });
+
+function clampInt(v) { v = Math.round(+v || 0); return Math.min(MAX, Math.max(1, v)); }
+function first() { return items[0]; }
+/* The size one photo gets: with the ratio locked, each photo keeps its own shape at the typed width. */
+function target(it) {
+  if (mode === 'pct') { var p = +pct.value / 100; return { w: clampInt(it.ow * p), h: clampInt(it.oh * p), fit: 'stretch' }; }
+  var w = clampInt(W.value), h = clampInt(H.value);
+  if (lock.checked && it !== first()) h = clampInt(w * it.oh / it.ow);
+  var differs = Math.abs(w / h - it.ow / it.oh) > 0.01;
+  return { w: w, h: h, fit: differs ? fit : 'stretch' };
+}
+function outType(it) {
+  var t = fmt === 'same' ? it.file.type : fmt;
+  if (!/^image\/(jpeg|png|webp)$/.test(t)) t = 'image/png';
+  if (t === 'image/webp' && !WEBP_OK) t = 'image/png';
+  return t;
+}
+function sync() {
+  $('#px-f').hidden = mode !== 'px';
+  $('#pct-f').hidden = mode !== 'pct';
+  var f = first();
+  var shapeChanges = f && mode === 'px' && items.some(function (it) { var t = target(it); return t.fit !== 'stretch' || Math.abs(t.w / t.h - it.ow / it.oh) > 0.01; });
+  $('#fit-f').hidden = !shapeChanges;
+  var anyLossy = !items.length ? fmt !== 'image/png' : items.some(function (it) { return outType(it) !== 'image/png'; });
+  $('#q-f').hidden = !anyLossy;
+}
+
+W.addEventListener('input', function () { preset.value = ''; var f = first(); if (f && lock.checked && +W.value > 0) H.value = clampInt(W.value * f.oh / f.ow); sync(); schedule(); });
+H.addEventListener('input', function () { preset.value = ''; var f = first(); if (f && lock.checked && +H.value > 0) W.value = clampInt(H.value * f.ow / f.oh); sync(); schedule(); });
+lock.addEventListener('change', function () { var f = first(); prefs.set({ lock: lock.checked }); if (f && lock.checked) H.value = clampInt(W.value * f.oh / f.ow); sync(); schedule(); });
+pct.addEventListener('input', function () { $('#pctv').textContent = pct.value + '%'; syncPct(); schedule(); });
+pct.addEventListener('change', function () { prefs.set({ pct: +pct.value }); });
+q.addEventListener('input', function () { $('#qv').textContent = q.value + '%'; schedule(); });
+q.addEventListener('change', function () { prefs.set({ q: +q.value }); });
+preset.addEventListener('change', function () {
+  if (!preset.value) return;
+  var p = preset.value.split('x');
+  mode = 'px'; modeChips.set('px', true);
+  lock.checked = false; W.value = p[0]; H.value = p[1];
+  if (fit === 'stretch') { fit = 'cover'; fitChips.set('cover', true); }
+  sync(); schedule();
+});
+
+/* A setting changed: the cards still hold the old size until the re-run finishes, so block downloads meanwhile. */
+function schedule() {
+  if (!items.length) return;
+  pending = true; $('#dl').disabled = true;
+  items.forEach(function (it) { it.dl.disabled = true; it.li.classList.add('is-busy'); });
+  clearTimeout(timer);
+  timer = setTimeout(function () { timer = 0; runAll(true); }, 200);
+}
+async function add(files) {
+  var imgs = files.filter(function (f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name); });
+  var skipped = files.length - imgs.length;
+  if (!imgs.length) { IT.say(skipped === 1 ? 'That file is not an image' : 'None of those files are images'); return; }
+  if (skipped) IT.say('Skipped ' + skipped + ' file' + (skipped > 1 ? 's that are not images' : ' that is not an image'));
+  var wasEmpty = !items.length;
+  drop.classList.add('is-compact'); app.hidden = false;
+  ui.state('working').step(2); $('#note').hidden = true;
+  for (var i = 0; i < imgs.length; i++) {
+    var it = makeItem(imgs[i]); items.push(it); list.appendChild(it.li);
+    try { it.img = await IT.loadImage(it.file); it.ow = it.img.naturalWidth || it.img.width || 1024; it.oh = it.img.naturalHeight || it.img.height || 1024; }
+    catch (e) { it.bad = true; }
+  }
+  var f = items.filter(function (x) { return !x.bad; });
+  items.filter(function (x) { return x.bad; }).forEach(markBad);
+  items = f.concat(items.filter(function (x) { return x.bad; }));
+  if (wasEmpty && f.length) {
+    var o = f[0];
+    if (mode === 'px') {
+      W.value = o.ow; H.value = o.oh; preset.value = '';
+      if (o.ow > 1600) { W.value = 1600; H.value = Math.round(1600 * o.oh / o.ow); }
+    }
+  }
+  sync(); runAll(true);
+}
+function makeItem(file) {
+  var it = { file: file, blob: null, url: '', ver: -1 };
+  var li = document.createElement('li'); li.className = 'tl-card is-busy'; li.style.setProperty('--i', String(items.length % 12));
+  li.innerHTML = '<div class="tl-card-media"><img alt=""></div>' +
+    '<div class="tl-card-body"><div class="tl-card-top"><p class="tl-card-name"></p><div class="tl-card-actions"><button type="button" class="tl-ibtn" data-a="dl" disabled>' + ICON_DL + '</button><button type="button" class="tl-ibtn tl-danger" data-a="rm">' + ICON_X + '</button></div></div><p class="tl-card-meta">' + IT.formatBytes(file.size) + ' · opening…</p></div>';
+  it.li = li;
+  $('.tl-card-name', li).textContent = file.name; $('.tl-card-name', li).title = file.name;
+  it.meta = $('.tl-card-meta', li); it.pic = $('img', li);
+  it.dl = $('[data-a="dl"]', li); it.rm = $('[data-a="rm"]', li);
+  it.dl.setAttribute('aria-label', 'Download ' + file.name); it.rm.setAttribute('aria-label', 'Remove ' + file.name);
+  it.dl.addEventListener('click', function () { if (it.blob && !pending) { IT.download(it.blob, outName(it), { quiet: true }); IT.say('Saved ' + outName(it)); } });
+  it.rm.addEventListener('click', function () { remove(it); });
+  return it;
+}
+function why(file) {
+  if (/\.(heic|heif)$/i.test(file.name) || /hei[cf]/i.test(file.type)) return 'HEIC photos do not open in this browser. Try Safari, or export the photo as JPEG first.';
+  return 'This file could not be opened. It may be damaged or in a format this browser cannot read.';
+}
+function markBad(it) { it.li.classList.remove('is-busy'); it.li.classList.add('is-error'); it.meta.textContent = why(it.file); it.ver = Infinity; }
+function outName(it) { return IT.baseName(it.file.name) + '-' + it.w + 'x' + it.h + '.' + EXT[it.type]; }
+function remove(it) {
+  var i = items.indexOf(it);
+  if (it.url) URL.revokeObjectURL(it.url);
+  it.li.remove(); items.splice(i, 1);
+  if (!items.length) { reset(); return; }
+  if (i === 0 && items[0] && !items[0].bad && mode === 'px' && lock.checked) H.value = clampInt(W.value * items[0].oh / items[0].ow);
+  var next = items[Math.min(i, items.length - 1)]; if (next) next.rm.focus();
+  sync(); stats();
+}
+function reset() {
+  items.forEach(function (it) { if (it.url) URL.revokeObjectURL(it.url); });
+  items = []; list.innerHTML = '';
+  app.hidden = true; drop.classList.remove('is-compact');
+  ui.state('empty').step(1).progress(false);
+  $('#note').hidden = true; stats();
+  var b = drop.querySelector('[data-tl-choose]'); if (b) b.focus();
+}
+
+function drawHQ(ctx, src, sx, sy, sw, sh, dx, dy, dw, dh) {
+  ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = 'high';
+  var cur = src, cx = sx, cy = sy, cw = sw, ch = sh;
+  while (cw / 2 > dw && ch / 2 > dh) {
+    var t = document.createElement('canvas'); t.width = Math.max(1, Math.round(cw / 2)); t.height = Math.max(1, Math.round(ch / 2));
+    var tc = t.getContext('2d'); tc.imageSmoothingQuality = 'high'; tc.drawImage(cur, cx, cy, cw, ch, 0, 0, t.width, t.height);
+    cur = t; cx = 0; cy = 0; cw = t.width; ch = t.height;
+  }
+  ctx.drawImage(cur, cx, cy, cw, ch, dx, dy, dw, dh);
+}
+async function render(it, my) {
+  var t = target(it), w = t.w, h = t.h, ty = outType(it);
+  it.li.classList.add('is-busy'); it.li.classList.remove('is-error');
+  if (w * h > 268000000) throw new Error('big');
+  var cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+  var ctx = cv.getContext('2d');
+  if (ty === 'image/jpeg') { ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, w, h); }
+  var ow = it.ow, oh = it.oh;
+  if (t.fit === 'cover') { var s = Math.max(w / ow, h / oh), sw = w / s, sh = h / s; drawHQ(ctx, it.img, (ow - sw) / 2, (oh - sh) / 2, sw, sh, 0, 0, w, h); }
+  else if (t.fit === 'contain') { var s2 = Math.min(w / ow, h / oh), dw = ow * s2, dh = oh * s2; drawHQ(ctx, it.img, 0, 0, ow, oh, (w - dw) / 2, (h - dh) / 2, dw, dh); }
+  else drawHQ(ctx, it.img, 0, 0, ow, oh, 0, 0, w, h);
+  var b = await IT.canvasToBlob(cv, ty, q.value / 100);
+  if (!b) throw new Error('encode');
+  if (items.indexOf(it) < 0) return;
+  it.blob = b; it.type = b.type && EXT[b.type] ? b.type : ty; it.w = w; it.h = h; it.ver = my;
+  if (it.url) URL.revokeObjectURL(it.url);
+  it.url = URL.createObjectURL(b); it.pic.src = it.url; it.pic.alt = 'Resized preview of ' + it.file.name;
+  it.meta.innerHTML = '';
+  var a = document.createElement('s'); a.textContent = ow + '×' + oh;
+  var n = document.createElement('b'); n.textContent = w + '×' + h;
+  it.meta.append(a, ' → ', n, ' · ' + IT.formatBytes(it.file.size) + ' → ', Object.assign(document.createElement('span'), { className: 'rs-meta-new', textContent: IT.formatBytes(b.size) + ' ' + EXT[it.type].toUpperCase() }));
+  if (w > ow * 1.01 && h > oh * 1.01) it.meta.append(document.createElement('br'), 'Enlarged, so it may look soft.');
+  it.dl.disabled = false;
+}
+async function runAll(bump) {
+  if (bump) ver++;
+  var my; if (running) return; running = true;
+  try {
+    for (;;) {
+      my = ver;
+      var todo = items.filter(function (it) { return !it.bad && it.ver !== my; });
+      for (var i = 0; i < todo.length; i++) {
+        if (ver !== my) break;
+        ui.progress(i, todo.length);
+        try { await render(todo[i], my); }
+        catch (e) {
+          var it = todo[i]; it.blob = null; it.ver = my; it.dl.disabled = true; it.li.classList.add('is-error');
+          it.meta.textContent = e.message === 'big' ? 'That size is too large for this browser. Try a smaller width.' : 'This photo could not be saved at that size. Try a smaller width.';
+        }
+        todo[i].li.classList.remove('is-busy');
+        stats();
+      }
+      if (ver === my) break;
+    }
+  } finally { running = false; if (!timer) pending = false; stats(); }
+}
+function ready() { return items.filter(function (it) { return it.blob && it.ver === ver; }); }
+function stats() {
+  var n = items.length, sum = $('#sum'), dl = $('#dl');
+  var busy = pending || (running && items.some(function (it) { return !it.bad && it.ver !== ver; }));
+  var done = ready();
+  dl.disabled = busy || !done.length;
+  dl.textContent = done.length > 1 ? 'Download all ' + done.length : 'Download';
+  if (!n) { sum.textContent = ''; return; }
+  if (busy) { sum.innerHTML = 'Resizing <b>' + n + ' photo' + (n > 1 ? 's' : '') + '</b>…'; ui.state('working'); return; }
+  ui.progress(false);
+  var bad = items.filter(function (it) { return it.bad || !it.blob; }).length;
+  if (done.length === 1) sum.innerHTML = '<b>' + done[0].w + ' × ' + done[0].h + '</b> · ' + IT.formatBytes(done[0].blob.size);
+  else if (done.length) {
+    var total = done.reduce(function (s, it) { return s + it.blob.size; }, 0);
+    sum.innerHTML = '<b>' + done.length + ' photos</b> · ' + IT.formatBytes(total) + ' in all';
+  } else sum.textContent = 'No photo could be resized';
+  if (bad && done.length) sum.innerHTML += ' · ' + bad + ' left out';
+  if ($('#tool').getAttribute('data-state') === 'working') { ui.state(done.length ? 'ready' : 'error'); LETool.announce(done.length + ' photo' + (done.length === 1 ? '' : 's') + ' ready'); }
+}
+$('#dl').addEventListener('click', function () {
+  if (pending) return;
+  var r = ready(); if (!r.length) return;
+  if (r.length === 1) IT.download(r[0].blob, outName(r[0]), { quiet: true });
+  else r.forEach(function (it, i) { setTimeout(function () { IT.download(it.blob, outName(it), { quiet: true }); }, i * 350); });
+  ui.state('done').step(3);
+  LETool.notice($('#note'), { kind: 'done', title: r.length > 1 ? 'Saved ' + r.length + ' photos' : 'Saved ' + outName(r[0]), text: 'Check your Downloads folder.', actions: [
+    { label: 'Download again', onClick: function () { r.forEach(function (it, i) { setTimeout(function () { IT.download(it.blob, outName(it), { quiet: true }); }, i * 350); }); } },
+    { label: 'Resize more', onClick: function () { input.click(); } }
+  ] });
+  IT.celebrate(r.length > 1 ? 'Downloading ' + r.length + ' photos' : 'Downloaded');
+});
+$('#clear').addEventListener('click', reset);
+sync();
+})();
+</script>
+<script src="../assets/js/le-footer.js" defer></script>
+</body>
+</html>

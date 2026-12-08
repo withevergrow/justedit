@@ -1,0 +1,2773 @@
+{
+ "note": "Pictures and clips made for the redesigned pages and tool pages (scripts/gen-media/).",
+ "files": [
+  {
+   "file": "assets/media/pages/clip-certificates-m.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit certificate maker, Create many (made-up names)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-certificates-m.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit certificate maker, Create many (made-up names)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-certificates.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit certificate maker, Create many (made-up names)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-certificates.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit certificate maker, Create many (made-up names)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-collage-m.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-collage-m.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-collage.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-collage.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-cutout-m.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-cutout-m.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-cutout.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-cutout.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-edit-m.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photo assets/photos/collage/people-08.jpg from the app's pool)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-edit-m.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photo assets/photos/collage/people-08.jpg from the app's pool)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-edit.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photo assets/photos/collage/people-08.jpg from the app's pool)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-edit.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photo assets/photos/collage/people-08.jpg from the app's pool)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-invoice-m.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit tax invoice maker (app's sample seller, made-up buyer)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-invoice-m.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit tax invoice maker (app's sample seller, made-up buyer)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-invoice.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit tax invoice maker (app's sample seller, made-up buyer)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-invoice.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit tax invoice maker (app's sample seller, made-up buyer)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-redact-m.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit PDF Studio (made-up tenancy reference built in the page)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-redact-m.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit PDF Studio (made-up tenancy reference built in the page)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-redact.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit PDF Studio (made-up tenancy reference built in the page)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-redact.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit PDF Studio (made-up tenancy reference built in the page)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-shadow-m.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (mug: OpenAI gpt-image-1.5 render, baked shadow removed)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-shadow-m.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (mug: OpenAI gpt-image-1.5 render, baked shadow removed)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-shadow.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (mug: OpenAI gpt-image-1.5 render, baked shadow removed)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-shadow.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (mug: OpenAI gpt-image-1.5 render, baked shadow removed)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-sizes-m.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-sizes-m.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-sizes.mp4",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/clip-sizes.webm",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/media/pages/recipes-hero-m.mp4",
+   "source": "Pexels (Maksim Goncharenok)",
+   "origin": "https://www.pexels.com/video/a-woman-walking-in-the-field-of-flowers-5642529/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "phone cut: 8 s from 0:01.5, centre crop to 4:5, 576x720, 24 fps, light denoise, muted; H.264",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/media/pages/recipes-hero-m.webm",
+   "source": "Pexels (Maksim Goncharenok)",
+   "origin": "https://www.pexels.com/video/a-woman-walking-in-the-field-of-flowers-5642529/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "phone cut: 8 s from 0:01.5, centre crop to 4:5, 576x720, 24 fps, light denoise, muted; VP9",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/media/pages/recipes-hero.mp4",
+   "source": "Pexels (Maksim Goncharenok)",
+   "origin": "https://www.pexels.com/video/a-woman-walking-in-the-field-of-flowers-5642529/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "8 s cut from 0:01.5, 1280x720, 24 fps, light denoise, muted; H.264",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/media/pages/recipes-hero.webm",
+   "source": "Pexels (Maksim Goncharenok)",
+   "origin": "https://www.pexels.com/video/a-woman-walking-in-the-field-of-flowers-5642529/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "8 s cut from 0:01.5, 1280x720, 24 fps, light denoise, muted; VP9",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/card/",
+   "source": "JustEdit (own)",
+   "origin": "Composed by scripts/gen-media/card-pics.js: photos from JustEdit's stock library (assets/photos/stock, see its README for terms), maker designs and drawings of each tool",
+   "license": "JustEdit's own; stock photos under the stock library's terms",
+   "edited": "rendered at 2x in Chromium, WebP q80, 960 x 600; one card per tool or feature, no photo used twice",
+   "for": "Hub pages: one picture per tool"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-certificates-m.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit certificate maker, Create many (made-up names)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-certificates.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit certificate maker, Create many (made-up names)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-collage-m.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-collage.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-cutout-m.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-cutout.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-edit-m.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photo assets/photos/collage/people-08.jpg from the app's pool)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-edit.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photo assets/photos/collage/people-08.jpg from the app's pool)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-invoice-m.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit tax invoice maker (app's sample seller, made-up buyer)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-invoice.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit tax invoice maker (app's sample seller, made-up buyer)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-redact-m.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit PDF Studio (made-up tenancy reference built in the page)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-redact.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit PDF Studio (made-up tenancy reference built in the page)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-shadow-m.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (mug: OpenAI gpt-image-1.5 render, baked shadow removed)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-shadow.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (mug: OpenAI gpt-image-1.5 render, baked shadow removed)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-sizes-m.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/clips/clip-sizes.webp",
+   "source": "JustEdit (own)",
+   "origin": "Screen recording of the JustEdit studio (photos from the app's pool in assets/photos/collage; sizes uses the ig-retro-diner template)",
+   "license": "JustEdit's own",
+   "edited": "recorded with scripts/gen-media/record-page-clips.js; VP9/H.264, 24 fps, muted",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-background.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot; photos from assets/photos/collage (Pixabay/pool, see assets/data/collages credits)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-brand.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-class.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-code.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit /embed/ render of examples/designs/summer-sale-post.jedesign.json beside its JSON (scripts/gen-media/scenes/code.html)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-collage.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot; photos from assets/photos/collage (Pixabay/pool, see assets/data/collages credits)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-convert.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-doc.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-edit.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot; photos from assets/photos/collage (Pixabay/pool, see assets/data/collages credits)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-install.webp",
+   "source": "JustEdit (own)",
+   "origin": "Scene: phone home screen with the real JustEdit icon (scripts/gen-media/scenes/install.html)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-invoice.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-office.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-privacy.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-recipe.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-shop.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot; mug is an OpenAI gpt-image-1.5 render",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-sizes.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-storage.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/fam-text.webp",
+   "source": "JustEdit (own)",
+   "origin": "JustEdit screenshot (scripts/gen-media/shoot-screens.js)",
+   "license": "JustEdit's own; backdrop is the homepage mesh (assets/photos/landing)",
+   "edited": "screen cropped, rounded card on mesh gradient with grain (compose-stills.py)",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-background.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-brand.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-class.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-code.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-collage.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-convert.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-doc.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-edit.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-install.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-invoice.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-office.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-privacy.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-recipe.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-shop.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-sizes.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-storage.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/fam/peek-text.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "trimmed, resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/card-family.webp",
+   "source": "Pexels (Seljan Salimova)",
+   "origin": "https://www.pexels.com/photo/happy-family-enjoying-time-outdoors-at-sunset-33769499/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe cover (rcp-family-02-after.webp), cropped to 4:5, resized to 400 px wide",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/card-lake.webp",
+   "source": "Pexels (Kilian M)",
+   "origin": "https://www.pexels.com/photo/back-view-of-a-woman-standing-on-brown-wooden-planks-1232594/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe cover (rcp-travel-02-after.webp), cropped to 4:5, resized to 400 px wide",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/card-party.webp",
+   "source": "Pexels (cottonbro studio)",
+   "origin": "https://www.pexels.com/photo/people-holding-wine-glasses-3171811/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe cover (rcp-party-02-after.webp), cropped to 4:5, resized to 400 px wide",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/card-wedding.webp",
+   "source": "Pexels (POI)",
+   "origin": "https://www.pexels.com/photo/portrait-of-a-wedding-couple-18398510/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe cover (rcp-wedding-03-after.webp), cropped to 4:5, resized to 400 px wide",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/pdf-blob.svg",
+   "source": "JustEdit SVG Shape Generator (assets/js/le-shapes.js), scripts/gen-media/hub-hero-bg.js",
+   "origin": "generated",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "none",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/pdf-field.svg",
+   "source": "JustEdit SVG Shape Generator (assets/js/le-shapes.js), scripts/gen-media/hub-hero-bg.js",
+   "origin": "generated",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "none",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/pdf-person.webp",
+   "source": "Pexels (Zoe Galarza)",
+   "origin": "https://www.pexels.com/photo/professional-portrait-of-smiling-businesswoman-34381970/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "cut out with JustEdit (u2net_human_seg-int8, scripts/gen-media/cut.js), trimmed and cropped at the waist, resized to 520 px wide",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-before.avif",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized to 880x587 (scripts/gen-media/hub-hero-media.py)",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-before.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized to 880x587 (scripts/gen-media/hub-hero-media.py)",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-blob.svg",
+   "source": "JustEdit SVG Shape Generator (assets/js/le-shapes.js), scripts/gen-media/hub-hero-bg.js",
+   "origin": "generated",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "none",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-couple-cut.webp",
+   "source": "Pexels (Eugenia Remark)",
+   "origin": "https://www.pexels.com/photo/married-couple-standing-together-15283313/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "cut out with JustEdit (u2net_human_seg-int8, scripts/gen-media/cut.js), edges cleaned (defringe.py), cropped 3:4, resized to 480x640",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-couple.webp",
+   "source": "Pexels (Eugenia Remark)",
+   "origin": "https://www.pexels.com/photo/married-couple-standing-together-15283313/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "cropped 3:4, resized to 480x640",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-field.svg",
+   "source": "JustEdit SVG Shape Generator (assets/js/le-shapes.js), scripts/gen-media/hub-hero-bg.js",
+   "origin": "generated",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "none",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-look-airy.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Pastel Dream recipe applied by JustEdit (assets/photos/pages/recipes/mood-airy-after.webp), resized to 880x587",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-look-cool.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Frost Light recipe applied by JustEdit (assets/photos/pages/recipes/mood-cool-after.webp), resized to 880x587",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-look-film.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Vintage Film recipe applied by JustEdit (assets/photos/pages/recipes/mood-film-after.webp), resized to 880x587",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-look-mono.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Noir recipe applied by JustEdit (assets/photos/pages/recipes/mood-mono-after.webp), resized to 880x587",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-look-moody.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Velvet Night recipe applied by JustEdit (assets/photos/pages/recipes/mood-moody-after.webp), resized to 880x587",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-look-warm.avif",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Golden Hour recipe applied by JustEdit, resized to 880x587, AVIF",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hero/photo-look-warm.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Golden Hour recipe applied by JustEdit (assets/photos/pages/recipes/mood-warm-after.webp), resized to 880x587",
+   "for": "photo and PDF hub heroes"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-ai-agents.webp",
+   "source": "Pixabay",
+   "origin": "https://pixabay.com/photos/id-7720851/",
+   "license": "Pixabay Content License",
+   "edited": "cut out with JustEdit; edges cleaned; stray shadow at the base removed",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-business.webp",
+   "source": "Pixabay",
+   "origin": "https://pixabay.com/photos/id-3527225/",
+   "license": "Pixabay Content License",
+   "edited": "cut out with JustEdit; edges cleaned (scripts/gen-media/defringe.py); resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-expert.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background): a fanned paper colour swatch guide",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized; replaces a Pixabay cut-out that did not hold up at 760 px",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-office.webp",
+   "source": "OpenAI gpt-image-1.5 (transparent background)",
+   "origin": "Generated for JustEdit: an oak work desk with a laptop, papers, coffee, a plant and a brass lamp",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "cropped to the object; resized to 1000 px",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-pdf.webp",
+   "source": "Pixabay",
+   "origin": "https://pixabay.com/photos/id-655112/",
+   "license": "Pixabay Content License",
+   "edited": "cut out with JustEdit; edges cleaned (scripts/gen-media/defringe.py); resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-photo.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background): six white bowls of poster paint and a jar of brushes",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized; replaces a Pixabay cut-out that did not hold up at 760 px",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-photographers.webp",
+   "source": "Pixabay",
+   "origin": "https://pixabay.com/photos/id-790251/",
+   "license": "Pixabay Content License",
+   "edited": "cut out with JustEdit; edges cleaned (scripts/gen-media/defringe.py); resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-privacy-tools.webp",
+   "source": "AI generated",
+   "origin": "OpenAI gpt-image-1.5 (transparent background): a brass padlock with two keys",
+   "license": "Generated for JustEdit; no third-party rights",
+   "edited": "resized; replaces a Pixabay cut-out that did not hold up at 760 px",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-sellers.webp",
+   "source": "Pixabay",
+   "origin": "https://pixabay.com/photos/id-5144920/",
+   "license": "Pixabay Content License",
+   "edited": "cut out with JustEdit; edges cleaned (scripts/gen-media/defringe.py); resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-social.webp",
+   "source": "Pixabay",
+   "origin": "https://pixabay.com/photos/id-18377/",
+   "license": "Pixabay Content License",
+   "edited": "cut out with JustEdit (u2net_human_seg); edges cleaned; phone screen filled dark (it had been cut away); ghost by shoulder removed",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-teachers.webp",
+   "source": "Pixabay",
+   "origin": "https://pixabay.com/photos/id-1834639/",
+   "license": "Pixabay Content License",
+   "edited": "cut out with JustEdit; edges cleaned (scripts/gen-media/defringe.py); resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/hub-tools.webp",
+   "source": "Pixabay",
+   "origin": "https://pixabay.com/photos/id-5025175/",
+   "license": "Pixabay Content License",
+   "edited": "cut out with JustEdit; edges cleaned (scripts/gen-media/defringe.py); resized",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/hub/legal-hero-leaves-1920.avif",
+   "source": "Pexels (Bruno Casttro)",
+   "origin": "https://www.pexels.com/photo/shadow-of-leaves-on-a-cream-wall-nature-s-art-33351396/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized to 1920 px wide, cropped to 16:9, avif",
+   "for": "About and licences hero"
+  },
+  {
+   "file": "assets/photos/pages/hub/legal-hero-leaves-1920.webp",
+   "source": "Pexels (Bruno Casttro)",
+   "origin": "https://www.pexels.com/photo/shadow-of-leaves-on-a-cream-wall-nature-s-art-33351396/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized to 1920 px wide, cropped to 16:9, webp",
+   "for": "About and licences hero"
+  },
+  {
+   "file": "assets/photos/pages/hub/legal-hero-leaves-960.avif",
+   "source": "Pexels (Bruno Casttro)",
+   "origin": "https://www.pexels.com/photo/shadow-of-leaves-on-a-cream-wall-nature-s-art-33351396/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized to 960 px wide, cropped to 16:9, avif",
+   "for": "About and licences hero"
+  },
+  {
+   "file": "assets/photos/pages/hub/legal-hero-leaves-960.webp",
+   "source": "Pexels (Bruno Casttro)",
+   "origin": "https://www.pexels.com/photo/shadow-of-leaves-on-a-cream-wall-nature-s-art-33351396/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized to 960 px wide, cropped to 16:9, webp",
+   "for": "About and licences hero"
+  },
+  {
+   "file": "assets/photos/pages/og/add-text-to-photo.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/agent-cli.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/agent-mode.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/ai-agents.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/background-remover.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/batch-edit.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/bates-numbering.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/birthday-invitation-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/brand-file.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/brand-kit.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/bulk-certificates.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/bulk-create.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/bulk-pdf-watermarks.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/business-card-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/business.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/carousel-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/catalogue-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/certificate-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/chart-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/collage-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/colour-grading.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/compare-pdfs.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/compositing.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/compress-pdf-to-100kb.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/compress-pdf-to-1mb.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/compress-pdf-to-200kb.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/compress-pdf-to-2mb.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/compress-pdf-to-500kb.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/compress-pdf.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/creative-effects.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/delivery-challan-format.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/design-as-code.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/design-templates.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/edit-pdf-text.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/embed-a-design.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/expert.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/export-every-size.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-background.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-brand.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-class.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-code.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-collage.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-convert.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-doc.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-edit.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-install.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-invoice.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-office.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-privacy.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-recipe.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-shop.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-sizes.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-storage.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fam-text.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fill-forms-from-saved-details.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fillable-pdf-form.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/find-sensitive-data.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/fingerprint-receipt.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/flyer-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/font-library.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/gift-voucher-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/greeting-card-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/gst-invoice-format.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/hdr-merge.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/hra-proof-pack.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/id-badge-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/install.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/invitation-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/invoice-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/it-teams.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/legal-pdf-tools.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/letterhead-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/liquify.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/loyalty-card-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/menu-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/office.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/open-design-format.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/packing-list-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/password-protect-pdf.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/payslip-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/pdf-bundle.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/pdf-editor.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/pdf-mail-merge.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/pdf-reveal.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/pdf-safety-check.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/pdf-stamps.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/pdf-tables-to-excel.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/pdf-workflows.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/pdf.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/photo-backgrounds.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/photo-editor.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/photo.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/photobooth-strip.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/photographers.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/portrait-retouching.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/printables.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/privacy-proof.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/privacy-tools.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/process-replay.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/product-shadows.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/proforma-invoice.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/purchase-order-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/qr-code-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/qr-posters.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/quick-makers.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/quotation-format.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/raw-develop.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/recap-collage.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/recipes.jpg",
+   "source": "Pexels (Jonathan Borba)",
+   "origin": "https://www.pexels.com/photo/bride-and-groom-embracing-outdoors-7945026/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "social card: the photo before and after the Ivory Vows recipe, side by side, 1200x630 JPEG",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/og/redact-pdf.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/relight.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/rent-receipt-generator.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/resume-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/safe-to-send.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/scan-to-pdf.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/screenshot-beautifier.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/searchable-pdf.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/sellers.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/social-media-sizes.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/social.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/split-pdf-by-text.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/storage-manager.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/teachers.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/template-links.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/themes.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/thumbnail-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/ticket-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/tools.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/upi-qr-standee.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/upscale-image.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/vat-invoice-uk.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/wedding-invitation-maker.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/wedding-sneak-peek.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/og/word-to-pdf.jpg",
+   "source": "JustEdit (own)",
+   "origin": "scripts/gen-media/render-og.js + scenes/og.html: page title and line, the hub cut-out or the family still and peek (see their entries), homepage mesh",
+   "license": "JustEdit's own; inherits the credits of the pictures it shows",
+   "edited": "composed social card, 1200x630 JPEG",
+   "for": "Redesign generated pages, SEO and GEO (local_79e577fe)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/mood-airy-after.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Pastel Dream recipe applied by LE.recipes.apply at its default strength to the 1200 px photo (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/mood-cool-after.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Frost Light recipe applied by LE.recipes.apply at its default strength to the 1200 px photo (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/mood-film-after.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Vintage Film recipe applied by LE.recipes.apply at its default strength to the 1200 px photo (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/mood-mono-after.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Noir recipe applied by LE.recipes.apply at its default strength to the 1200 px photo (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/mood-moody-after.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Velvet Night recipe applied by LE.recipes.apply at its default strength to the 1200 px photo (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/mood-warm-after.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the Golden Hour recipe applied by LE.recipes.apply at its default strength to the 1200 px photo (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-corporate-01-after.webp",
+   "source": "Pexels (Vitaly Gariev)",
+   "origin": "https://www.pexels.com/photo/business-team-meeting-in-modern-office-36733293/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-corporate-01.webp",
+   "source": "Pexels (Vitaly Gariev)",
+   "origin": "https://www.pexels.com/photo/business-team-meeting-in-modern-office-36733293/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-corporate-02-after.webp",
+   "source": "Pexels (Zoe Galarza)",
+   "origin": "https://www.pexels.com/photo/professional-portrait-of-smiling-businesswoman-34381970/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-corporate-02.webp",
+   "source": "Pexels (Zoe Galarza)",
+   "origin": "https://www.pexels.com/photo/professional-portrait-of-smiling-businesswoman-34381970/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-corporate-03-after.webp",
+   "source": "Pexels (Helena Lopes)",
+   "origin": "https://www.pexels.com/photo/professional-woman-in-a-business-setting-27086758/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-corporate-03.webp",
+   "source": "Pexels (Helena Lopes)",
+   "origin": "https://www.pexels.com/photo/professional-woman-in-a-business-setting-27086758/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-family-01-after.webp",
+   "source": "Pexels (Seljan Salimova)",
+   "origin": "https://www.pexels.com/photo/family-enjoying-leisure-time-in-sunlit-park-33769350/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-family-01.webp",
+   "source": "Pexels (Seljan Salimova)",
+   "origin": "https://www.pexels.com/photo/family-enjoying-leisure-time-in-sunlit-park-33769350/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-family-02-after.webp",
+   "source": "Pexels (Seljan Salimova)",
+   "origin": "https://www.pexels.com/photo/happy-family-enjoying-time-outdoors-at-sunset-33769499/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-family-02.webp",
+   "source": "Pexels (Seljan Salimova)",
+   "origin": "https://www.pexels.com/photo/happy-family-enjoying-time-outdoors-at-sunset-33769499/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-family-03-after.webp",
+   "source": "Pexels (Luis Quintero)",
+   "origin": "https://www.pexels.com/photo/family-posing-in-park-13938328/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-family-03.webp",
+   "source": "Pexels (Luis Quintero)",
+   "origin": "https://www.pexels.com/photo/family-posing-in-park-13938328/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-holidays-01-after.webp",
+   "source": "Pexels (Nicole Michalou)",
+   "origin": "https://www.pexels.com/photo/family-celebrating-christmas-while-holding-burning-sparklers-5778892/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-holidays-01.webp",
+   "source": "Pexels (Nicole Michalou)",
+   "origin": "https://www.pexels.com/photo/family-celebrating-christmas-while-holding-burning-sparklers-5778892/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-holidays-02-after.webp",
+   "source": "Pexels (cottonbro studio)",
+   "origin": "https://www.pexels.com/photo/family-sitting-at-the-table-having-dinner-6185373/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-holidays-02.webp",
+   "source": "Pexels (cottonbro studio)",
+   "origin": "https://www.pexels.com/photo/family-sitting-at-the-table-having-dinner-6185373/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-holidays-03-after.webp",
+   "source": "Pexels (Nicole Michalou)",
+   "origin": "https://www.pexels.com/photo/family-celebrating-christmas-dinner-5775062/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-holidays-03.webp",
+   "source": "Pexels (Nicole Michalou)",
+   "origin": "https://www.pexels.com/photo/family-celebrating-christmas-dinner-5775062/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-party-01-after.webp",
+   "source": "Pexels (Pavel Danilyuk)",
+   "origin": "https://www.pexels.com/photo/people-celebrating-new-year-6405773/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-party-01.webp",
+   "source": "Pexels (Pavel Danilyuk)",
+   "origin": "https://www.pexels.com/photo/people-celebrating-new-year-6405773/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-party-02-after.webp",
+   "source": "Pexels (cottonbro studio)",
+   "origin": "https://www.pexels.com/photo/people-holding-wine-glasses-3171811/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-party-02.webp",
+   "source": "Pexels (cottonbro studio)",
+   "origin": "https://www.pexels.com/photo/people-holding-wine-glasses-3171811/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-party-03-after.webp",
+   "source": "Pexels (cottonbro studio)",
+   "origin": "https://www.pexels.com/photo/selective-focus-photography-of-smiling-women-standing-behind-string-lights-3171830/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-party-03.webp",
+   "source": "Pexels (cottonbro studio)",
+   "origin": "https://www.pexels.com/photo/selective-focus-photography-of-smiling-women-standing-behind-string-lights-3171830/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-travel-01-after.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-travel-01.webp",
+   "source": "Pexels (Andre Furtado)",
+   "origin": "https://www.pexels.com/photo/a-woman-sits-on-a-rock-beside-the-lake-2916820/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-travel-02-after.webp",
+   "source": "Pexels (Kilian M)",
+   "origin": "https://www.pexels.com/photo/back-view-of-a-woman-standing-on-brown-wooden-planks-1232594/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-travel-02.webp",
+   "source": "Pexels (Kilian M)",
+   "origin": "https://www.pexels.com/photo/back-view-of-a-woman-standing-on-brown-wooden-planks-1232594/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-travel-03-after.webp",
+   "source": "Pexels (Casia Charlie)",
+   "origin": "https://www.pexels.com/photo/woman-taking-picture-near-lake-with-view-of-mount-fuji-2451040/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-travel-03.webp",
+   "source": "Pexels (Casia Charlie)",
+   "origin": "https://www.pexels.com/photo/woman-taking-picture-near-lake-with-view-of-mount-fuji-2451040/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-wedding-01-after.webp",
+   "source": "Pexels (Jonathan Borba)",
+   "origin": "https://www.pexels.com/photo/bride-and-groom-embracing-outdoors-7945026/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-wedding-01.webp",
+   "source": "Pexels (Jonathan Borba)",
+   "origin": "https://www.pexels.com/photo/bride-and-groom-embracing-outdoors-7945026/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-wedding-02-after.webp",
+   "source": "Pexels (Eugenia Remark)",
+   "origin": "https://www.pexels.com/photo/married-couple-standing-together-15283313/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-wedding-02.webp",
+   "source": "Pexels (Eugenia Remark)",
+   "origin": "https://www.pexels.com/photo/married-couple-standing-together-15283313/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-wedding-03-after.webp",
+   "source": "Pexels (POI)",
+   "origin": "https://www.pexels.com/photo/portrait-of-a-wedding-couple-18398510/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "the JustEdit recipe for this cover applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/rcp-wedding-03.webp",
+   "source": "Pexels (POI)",
+   "origin": "https://www.pexels.com/photo/portrait-of-a-wedding-couple-18398510/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "resized (long side 1400 or 1000 px), WebP",
+   "for": "Recipes landing and recipe studio (worktree-agent-ae9b5ab1d4fdb6969)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/recipes-hero-poster-m.webp",
+   "source": "Pexels (Maksim Goncharenok)",
+   "origin": "https://www.pexels.com/video/a-woman-walking-in-the-field-of-flowers-5642529/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "first frame of the phone cut, 576x720 WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/recipes-hero-poster.webp",
+   "source": "Pexels (Maksim Goncharenok)",
+   "origin": "https://www.pexels.com/video/a-woman-walking-in-the-field-of-flowers-5642529/",
+   "license": "Pexels License (https://www.pexels.com/license/)",
+   "edited": "first frame of the hero cut, 1280x720 WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-amber-glow-after.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/portrait-lifestyle/portrait-lifestyle-001.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the Amber Glow recipe applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-amber-glow.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/portrait-lifestyle/portrait-lifestyle-001.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the stock photo portrait-lifestyle-001 resized to 1000 px, WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-autumn-ember-after.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/fashion/fashion-011.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the Autumn Ember recipe applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-autumn-ember.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/fashion/fashion-011.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the stock photo fashion-011 resized to 1000 px, WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-bleach-steel-after.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/architecture/architecture-002.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the Bleach Steel recipe applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-bleach-steel.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/architecture/architecture-002.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the stock photo architecture-002 resized to 1000 px, WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-colour-fix-after.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/food/food-028.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the Colour Fix recipe applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-colour-fix.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/food/food-028.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the stock photo food-028 resized to 1000 px, WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-frost-light-after.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/travel-landscape/travel-landscape-011.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the Frost Light recipe applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-frost-light.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/travel-landscape/travel-landscape-011.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the stock photo travel-landscape-011 resized to 1000 px, WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-noir-after.webp",
+   "source": "Pixabay (u_qqmd019aw0)",
+   "origin": "https://pixabay.com/photos/man-limes-holding-limes-smiling-10558294/",
+   "license": "Pixabay Content License (https://pixabay.com/service/license-summary/)",
+   "edited": "the Noir recipe applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-noir.webp",
+   "source": "Pixabay (u_qqmd019aw0)",
+   "origin": "https://pixabay.com/photos/man-limes-holding-limes-smiling-10558294/",
+   "license": "Pixabay Content License (https://pixabay.com/service/license-summary/)",
+   "edited": "the stock photo people-photo-29 resized to 1000 px, WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-teal-dream-after.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/nature-botanical/nature-botanical-003.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the Teal Dream recipe applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-teal-dream.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/nature-botanical/nature-botanical-003.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the stock photo nature-botanical-003 resized to 1000 px, WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-vintage-film-after.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/portrait-lifestyle/portrait-lifestyle-005.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the Vintage Film recipe applied by LE.recipes.apply at its default strength (scripts/gen-media/recipe-afters.js), WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/recipes/sig-vintage-film.webp",
+   "source": "JustEdit stock library (recraft/recraft-v4.1-flash-v2)",
+   "origin": "assets/photos/stock/portrait-lifestyle/portrait-lifestyle-005.webp",
+   "license": "Made for JustEdit; see assets/photos/stock/README.md",
+   "edited": "the stock photo portrait-lifestyle-005 resized to 1000 px, WebP",
+   "for": "Recipes landing rework (worktree-agent-a9690f4997345c95a)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/quilt.svg",
+   "source": "JustEdit (own)",
+   "origin": "Drawn by scripts/gen-media/hub-scenes.js: a patchwork strip",
+   "license": "JustEdit's own",
+   "edited": "SVG",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/clouds-day-1536.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-clouds-day in scripts/gen-media/hub-scenes-ai.json: Huge soft white cumulus clouds piled high above bright green rolling hills, painterly realism like a calm film still. Clear mid-blue sky, su…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/clouds-day-960.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-clouds-day in scripts/gen-media/hub-scenes-ai.json: Huge soft white cumulus clouds piled high above bright green rolling hills, painterly realism like a calm film still. Clear mid-blue sky, su…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/clouds-dusk-1536.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-clouds-dusk in scripts/gen-media/hub-scenes-ai.json: Huge soft cumulus clouds piled high above dark rolling hills at late dusk, painterly realism like a calm film still. Deep indigo sky fading…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/clouds-dusk-960.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-clouds-dusk in scripts/gen-media/hub-scenes-ai.json: Huge soft cumulus clouds piled high above dark rolling hills at late dusk, painterly realism like a calm film still. Deep indigo sky fading…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/dreamy-1536.webp",
+   "source": "Pixabay: Pix-Off, https://pixabay.com/photos/flower-petals-wildflowers-7578488/ (photo 7578488)",
+   "origin": "Photo of a pale cosmos flower against a blue sky",
+   "license": "Pixabay Content License (free to use, no attribution required)",
+   "edited": "resized, WebP; fetched with scripts/gen-media/px-fetch.py, converted by hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/dreamy-960.webp",
+   "source": "Pixabay: Pix-Off, https://pixabay.com/photos/flower-petals-wildflowers-7578488/ (photo 7578488)",
+   "origin": "Photo of a pale cosmos flower against a blue sky",
+   "license": "Pixabay Content License (free to use, no attribution required)",
+   "edited": "resized, WebP; fetched with scripts/gen-media/px-fetch.py, converted by hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/golden-1536.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-golden in scripts/gen-media/hub-scenes-ai.json: A painterly sky of glowing golden, amber and apricot clouds at sunset rolling towards the viewer, with deep warm umber and plum shadows at t…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/golden-960.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-golden in scripts/gen-media/hub-scenes-ai.json: A painterly sky of glowing golden, amber and apricot clouds at sunset rolling towards the viewer, with deep warm umber and plum shadows at t…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/meadow-day-1536.avif",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-meadow-day in scripts/gen-media/hub-scenes-ai.json: Wide landscape photograph-quality painting of gently rolling hills covered in a dense meadow of pastel wildflowers and soft grasses: lilac,…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "AVIF, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/meadow-day-1536.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-meadow-day in scripts/gen-media/hub-scenes-ai.json: Wide landscape photograph-quality painting of gently rolling hills covered in a dense meadow of pastel wildflowers and soft grasses: lilac,…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/meadow-day-960.avif",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-meadow-day in scripts/gen-media/hub-scenes-ai.json: Wide landscape photograph-quality painting of gently rolling hills covered in a dense meadow of pastel wildflowers and soft grasses: lilac,…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "AVIF, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/meadow-day-960.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-meadow-day in scripts/gen-media/hub-scenes-ai.json: Wide landscape photograph-quality painting of gently rolling hills covered in a dense meadow of pastel wildflowers and soft grasses: lilac,…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/meadow-dusk-1536.avif",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-meadow-dusk in scripts/gen-media/hub-scenes-ai.json: Wide landscape painting of gently rolling hills covered in a dense meadow of wildflowers and soft grasses at late blue dusk: muted violet, d…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "AVIF, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/meadow-dusk-1536.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-meadow-dusk in scripts/gen-media/hub-scenes-ai.json: Wide landscape painting of gently rolling hills covered in a dense meadow of wildflowers and soft grasses at late blue dusk: muted violet, d…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/meadow-dusk-960.avif",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-meadow-dusk in scripts/gen-media/hub-scenes-ai.json: Wide landscape painting of gently rolling hills covered in a dense meadow of wildflowers and soft grasses at late blue dusk: muted violet, d…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "AVIF, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/meadow-dusk-960.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-meadow-dusk in scripts/gen-media/hub-scenes-ai.json: Wide landscape painting of gently rolling hills covered in a dense meadow of wildflowers and soft grasses at late blue dusk: muted violet, d…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/riso-day-1536.avif",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-riso-day in scripts/gen-media/hub-scenes-ai.json: A flat risograph-style print illustration of a calm countryside: a clear mid-blue sky with a few cream paper-cut cumulus cloud shapes with s…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "AVIF, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/riso-day-1536.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-riso-day in scripts/gen-media/hub-scenes-ai.json: A flat risograph-style print illustration of a calm countryside: a clear mid-blue sky with a few cream paper-cut cumulus cloud shapes with s…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/riso-day-960.avif",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-riso-day in scripts/gen-media/hub-scenes-ai.json: A flat risograph-style print illustration of a calm countryside: a clear mid-blue sky with a few cream paper-cut cumulus cloud shapes with s…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "AVIF, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/riso-day-960.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-riso-day in scripts/gen-media/hub-scenes-ai.json: A flat risograph-style print illustration of a calm countryside: a clear mid-blue sky with a few cream paper-cut cumulus cloud shapes with s…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/riso-night-1536.avif",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-riso-night in scripts/gen-media/hub-scenes-ai.json: A flat risograph-style print illustration of a calm countryside at night: a deep navy sky with a few muted cream paper-cut cloud shapes with…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "AVIF, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/riso-night-1536.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-riso-night in scripts/gen-media/hub-scenes-ai.json: A flat risograph-style print illustration of a calm countryside at night: a deep navy sky with a few muted cream paper-cut cloud shapes with…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/riso-night-960.avif",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-riso-night in scripts/gen-media/hub-scenes-ai.json: A flat risograph-style print illustration of a calm countryside at night: a deep navy sky with a few muted cream paper-cut cloud shapes with…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "AVIF, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/riso-night-960.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-riso-night in scripts/gen-media/hub-scenes-ai.json: A flat risograph-style print illustration of a calm countryside at night: a deep navy sky with a few muted cream paper-cut cloud shapes with…",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "WEBP, converted by scripts/gen-media/hub-scenes-ai.py",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/blossom-cut-day-1536.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-blossom-sky in scripts/gen-media/hub-scenes-ai.json; branches cut out with JustEdit's own Plain colour remover (engine step \"background\"), then touched up by hand in scripts/gen-media/blossom-touchup.py (specks and islands erased, sky pockets keyed, soft eraser below, despill)",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "1536 px, WebP with transparency",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/blossom-cut-day-960.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-blossom-sky in scripts/gen-media/hub-scenes-ai.json; branches cut out with JustEdit's own Plain colour remover (engine step \"background\"), then touched up by hand in scripts/gen-media/blossom-touchup.py (specks and islands erased, sky pockets keyed, soft eraser below, despill)",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "960 px, WebP with transparency",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/blossom-cut-night-1536.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-blossom-sky in scripts/gen-media/hub-scenes-ai.json; branches cut out with JustEdit's own Plain colour remover (engine step \"background\"), then touched up by hand in scripts/gen-media/blossom-touchup.py (specks and islands erased, sky pockets keyed, soft eraser below, despill); the night version is the same cut-out with a night grade",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "1536 px, WebP with transparency",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  },
+  {
+   "file": "assets/photos/pages/hub/scenes/blossom-cut-night-960.webp",
+   "source": "OpenAI gpt-image-2, generated for JustEdit on 2026-11-26",
+   "origin": "Prompt ai-blossom-sky in scripts/gen-media/hub-scenes-ai.json; branches cut out with JustEdit's own Plain colour remover (engine step \"background\"), then touched up by hand in scripts/gen-media/blossom-touchup.py (specks and islands erased, sky pockets keyed, soft eraser below, despill); the night version is the same cut-out with a night grade",
+   "license": "Made for JustEdit (image model output)",
+   "edited": "960 px, WebP with transparency",
+   "for": "Hub tops section scenes (hub-heroes-v2)"
+  }
+ ]
+}

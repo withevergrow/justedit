@@ -1,0 +1,116 @@
+[
+  {
+    "id": "shp-bauhaus-talks",
+    "title": "Bauhaus week talks poster",
+    "kind": "Event poster",
+    "w": 1080,
+    "h": 1350,
+    "img": "assets/photos/shapes/posters/shp-bauhaus-talks.webp",
+    "img540": "assets/photos/shapes/posters/shp-bauhaus-talks-540.webp",
+    "families": [
+      "tiles",
+      "squircle"
+    ],
+    "template": "shp-bauhaus-talks"
+  },
+  {
+    "id": "shp-paint-unwind",
+    "title": "Paint and unwind art class",
+    "kind": "Workshop poster",
+    "w": 1080,
+    "h": 1350,
+    "img": "assets/photos/shapes/posters/shp-paint-unwind.webp",
+    "img540": "assets/photos/shapes/posters/shp-paint-unwind-540.webp",
+    "families": [
+      "phyllotaxis",
+      "flower"
+    ],
+    "template": "shp-paint-unwind"
+  },
+  {
+    "id": "shp-squircle-launch",
+    "title": "Squircle app launch post",
+    "kind": "Product launch",
+    "w": 1080,
+    "h": 1080,
+    "img": "assets/photos/shapes/posters/shp-squircle-launch.webp",
+    "img540": "assets/photos/shapes/posters/shp-squircle-launch-540.webp",
+    "families": [
+      "squircle",
+      "flower",
+      "star"
+    ],
+    "template": "shp-squircle-launch"
+  },
+  {
+    "id": "shp-contour-travel",
+    "title": "Contour field notes travel story",
+    "kind": "Travel story",
+    "w": 1080,
+    "h": 1920,
+    "img": "assets/photos/shapes/posters/shp-contour-travel.webp",
+    "img540": "assets/photos/shapes/posters/shp-contour-travel-540.webp",
+    "families": [
+      "topo",
+      "rose"
+    ],
+    "template": "shp-contour-travel"
+  },
+  {
+    "id": "shp-pendulum-night",
+    "title": "Pendulum music night flyer",
+    "kind": "Music flyer",
+    "w": 1080,
+    "h": 1350,
+    "img": "assets/photos/shapes/posters/shp-pendulum-night.webp",
+    "img540": "assets/photos/shapes/posters/shp-pendulum-night-540.webp",
+    "families": [
+      "harmonograph",
+      "spiro"
+    ],
+    "template": "shp-pendulum-night"
+  },
+  {
+    "id": "shp-pebble-supper",
+    "title": "Pebble supper club menu post",
+    "kind": "Menu promo",
+    "w": 1080,
+    "h": 1080,
+    "img": "assets/photos/shapes/posters/shp-pebble-supper.webp",
+    "img540": "assets/photos/shapes/posters/shp-pebble-supper-540.webp",
+    "families": [
+      "voronoi",
+      "blob"
+    ],
+    "template": "shp-pebble-supper"
+  },
+  {
+    "id": "shp-wave-app",
+    "title": "Wave interference app promo",
+    "kind": "App promo",
+    "w": 1080,
+    "h": 1350,
+    "img": "assets/photos/shapes/posters/shp-wave-app.webp",
+    "img540": "assets/photos/shapes/posters/shp-wave-app-540.webp",
+    "families": [
+      "interference",
+      "metaballs"
+    ],
+    "template": "shp-wave-app"
+  },
+  {
+    "id": "shp-arches-sale",
+    "title": "Arches spring sale poster",
+    "kind": "Sale poster",
+    "w": 1080,
+    "h": 1350,
+    "img": "assets/photos/shapes/posters/shp-arches-sale.webp",
+    "img540": "assets/photos/shapes/posters/shp-arches-sale-540.webp",
+    "families": [
+      "tiles",
+      "flower",
+      "squircle"
+    ],
+    "template": "shp-arches-sale"
+  }
+]

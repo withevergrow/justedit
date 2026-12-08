@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
+<title>Design Studio · JustEdit</title>
+<meta name="description" content="JustEdit Design Studio runs on your device: layers, text, shapes, filters and every size. Works offline. Your bills, IDs, and photos never leave your device.">
+<link rel="canonical" href="https://justedit.io/studio/">
+<meta name="robots" content="index,follow">
+<meta name="theme-color" content="#161616">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/le-skins.css">
+<link rel="stylesheet" href="../assets/css/le-objects.css">
+<link rel="stylesheet" href="../assets/css/studio.css">
+<link rel="stylesheet" href="../assets/css/le-panelkit.css">
+<link rel="stylesheet" href="../assets/css/studio-change.css"> <!-- WP4: Draw tiles (first paint); the other change panels load with their modules -->
+<link rel="stylesheet" href="../assets/css/studio-shell.css"> <!-- WP1 shell: header, rail, toolbars, phone (after the skins: one skeleton for all) -->
+<link rel="stylesheet" href="../assets/css/le-studio-home.css">
+<link rel="stylesheet" href="../assets/css/studio-effects-visual.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}</script>
+</head>
+<body class="le-built sx-body">
+<a class="skip" href="#sx-scene">Skip to the canvas</a>
+<div class="sx is-start sx-no-design" id="sx" data-panel="">
+<!-- The first paint uses the start screen's layout (no rail, no editing actions) unless a design is about to open: the last
+     design (le-studio-last) or a photo handed over by a tool page (le-handoff-at, set by LE.handoff.put). Then it starts in
+     the editor's layout, so nothing moves when the design arrives. -->
+<script>try{var sx=document.getElementById('sx'),ho=+localStorage.getItem('le-handoff-at')||0;if(localStorage.getItem('le-studio-last')||Date.now()-ho<6e5)sx.classList.remove('is-start','sx-no-design')}catch(e){}</script>
+  <header class="sx-head" id="sx-head"></header>
+  <nav class="sx-rail" id="sx-rail" aria-label="Studio tools"></nav>
+  <aside class="sx-panel" id="sx-panel" aria-label="Tool panel" hidden>
+    <div class="sx-sheet-grip" id="sx-grip" aria-hidden="true"><i></i></div>
+    <div class="sx-panel-head" id="sx-panel-head"></div>
+    <div class="sx-panel-body" id="sx-panel-body"></div>
+  </aside>
+  <main class="sx-main" id="sx-main">
+    <div class="sx-tool" id="sx-tool" role="toolbar" aria-label="Selection tools"></div>
+    <section class="sx-stage" id="sx-stage" aria-label="Design canvas">
+      <div class="sx-scene" id="sx-scene"></div>
+      <div class="sx-mini" id="sx-mini" role="toolbar" aria-label="Quick actions" hidden></div>
+      <div class="sx-bar" id="sx-bar" hidden></div>
+      <div class="sx-pick" id="sx-pick" hidden></div>
+      <div class="sx-drop" id="sx-drop" hidden><div><strong>Drop to add</strong><span>Photos become layers. A design pack (.jepack) opens as a design.</span></div></div>
+    </section>
+    <footer class="sx-foot" id="sx-foot"></footer>
+    <div class="sx-start" id="sx-start" hidden></div>
+  </main>
+  <nav class="sx-tabs" id="sx-tabs" aria-label="Studio tools"></nav>
+</div>
+<div class="sx-pop" id="sx-pop" hidden></div>
+<div class="sx-modal" id="sx-modal" hidden></div>
+<div class="sx-toast" id="sx-toast" role="status" aria-live="polite" hidden></div>
+<input id="sx-file" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<input id="sx-file-project" type="file" accept=".jepack,.leproject,application/zip" hidden>
+<input id="sx-file-recipe" type="file" accept=".jerecipe,.leworkflow,.json,application/json" hidden>
+<input id="sx-file-batch" type="file" accept="image/*,.heic,.heif" multiple hidden>
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/le-engine.js"></script>
+<script src="../assets/js/le-load.js"></script>
+<script src="../assets/js/le-objects.js"></script>
+<script src="../assets/js/le-files.js"></script> <!-- the file gate: every file from outside is read through it -->
+<script src="../assets/js/le-project.js"></script>
+<script src="../assets/js/le-fx-boot.js"></script>
+<script src="../assets/js/le-panelkit.js"></script> <!-- panel kit (LE.pk): docs/PANEL-UX.md -->
+<script src="../assets/js/le-studio-panels.js"></script>
+<script src="../assets/js/le-studio-lazy.js"></script> <!-- the loader map: docs/LOADING.md -->
+<script src="../assets/js/le-studio-home.js"></script> <!-- the studio home (WP5): replaces P._start, so it follows the loader map -->
+<script src="../assets/js/le-studio.js"></script>
+<script src="../assets/js/raw/le-raw-studio.js"></script>
+</body>
+</html>

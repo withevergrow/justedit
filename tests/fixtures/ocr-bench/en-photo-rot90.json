@@ -1,0 +1,851 @@
+{
+ "id": "en-photo-rot90",
+ "lang": "en",
+ "langs": [
+  "eng"
+ ],
+ "kind": "photo",
+ "dpi": 200,
+ "width": 762,
+ "height": 1786,
+ "image": "en-photo-rot90.jpg",
+ "text": "Northwind Traders, 14 Harbour Street, Leeds LS1 4AB\nInvoice number 4471, issued on 12 March 2026.\nTwelve boxes of printer paper and three toner cartridges were delivered to the warehouse on Monday\nmorning. The driver asked for a signature at the loading bay, and the parcel was checked against the order\nbefore it was stored. Please pay the total of 1,250.00 EUR within thirty days, quoting the reference 88213\non your transfer. Questions about this invoice can be sent to accounts@example.com or by phone on +44\n20 7946 0958.",
+ "lines": [
+  {
+   "text": "Northwind Traders, 14 Harbour Street, Leeds LS1 4AB",
+   "words": [
+    {
+     "text": "Northwind",
+     "box": [
+      602.6,
+      235,
+      634.5,
+      379.6
+     ]
+    },
+    {
+     "text": "Traders,",
+     "box": [
+      588.6,
+      384.5,
+      622.8,
+      499
+     ]
+    },
+    {
+     "text": "14",
+     "box": [
+      590.3,
+      504.7,
+      613.6,
+      538.8
+     ]
+    },
+    {
+     "text": "Harbour",
+     "box": [
+      581,
+      544.5,
+      610.5,
+      657.8
+     ]
+    },
+    {
+     "text": "Street,",
+     "box": [
+      568.8,
+      663.4,
+      601.2,
+      754.5
+     ]
+    },
+    {
+     "text": "Leeds",
+     "box": [
+      566.5,
+      760.7,
+      593.7,
+      844.8
+     ]
+    },
+    {
+     "text": "LS1",
+     "box": [
+      561.8,
+      851.1,
+      586.7,
+      904.9
+     ]
+    },
+    {
+     "text": "4AB",
+     "box": [
+      556.8,
+      911.4,
+      582.1,
+      969.7
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Invoice number 4471, issued on 12 March 2026.",
+   "words": [
+    {
+     "text": "Invoice",
+     "box": [
+      540.6,
+      226,
+      568.8,
+      320.4
+     ]
+    },
+    {
+     "text": "number",
+     "box": [
+      532.5,
+      325.8,
+      561.1,
+      426.2
+     ]
+    },
+    {
+     "text": "4471,",
+     "box": [
+      522.5,
+      431.4,
+      553,
+      506.3
+     ]
+    },
+    {
+     "text": "issued",
+     "box": [
+      519.3,
+      512.1,
+      546.8,
+      597.5
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      516.2,
+      603.4,
+      534,
+      636.9
+     ]
+    },
+    {
+     "text": "12",
+     "box": [
+      513.1,
+      643.4,
+      536.7,
+      677.4
+     ]
+    },
+    {
+     "text": "March",
+     "box": [
+      506.3,
+      683.5,
+      533.6,
+      765.1
+     ]
+    },
+    {
+     "text": "2026.",
+     "box": [
+      500.2,
+      771.4,
+      526.8,
+      844.8
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Twelve boxes of printer paper and three toner cartridges were delivered to the warehouse on Monday",
+   "words": [
+    {
+     "text": "Twelve",
+     "box": [
+      474,
+      217,
+      502.3,
+      310.4
+     ]
+    },
+    {
+     "text": "boxes",
+     "box": [
+      467.4,
+      315.8,
+      494.8,
+      395.9
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      465,
+      401.5,
+      488.2,
+      428.2
+     ]
+    },
+    {
+     "text": "printer",
+     "box": [
+      452.2,
+      433.1,
+      485.7,
+      518.4
+     ]
+    },
+    {
+     "text": "paper",
+     "box": [
+      445.9,
+      523.6,
+      473,
+      599.9
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      447.4,
+      606.5,
+      472.5,
+      656.8
+     ]
+    },
+    {
+     "text": "three",
+     "box": [
+      441.8,
+      662.9,
+      468.2,
+      730.7
+     ]
+    },
+    {
+     "text": "toner",
+     "box": [
+      436.1,
+      736.9,
+      461.6,
+      804.5
+     ]
+    },
+    {
+     "text": "cartridges",
+     "box": [
+      419.9,
+      810.4,
+      456.9,
+      939.1
+     ]
+    },
+    {
+     "text": "were",
+     "box": [
+      420.4,
+      945.7,
+      440.7,
+      1009.2
+     ]
+    },
+    {
+     "text": "delivered",
+     "box": [
+      410.8,
+      1016.3,
+      441.2,
+      1134.2
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      408.4,
+      1141.2,
+      430.6,
+      1166.1
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      404.7,
+      1173.2,
+      429.2,
+      1214
+     ]
+    },
+    {
+     "text": "warehouse",
+     "box": [
+      393.3,
+      1221.1,
+      425.5,
+      1362.2
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      390.3,
+      1369.6,
+      408.3,
+      1401.8
+     ]
+    },
+    {
+     "text": "Monday",
+     "box": [
+      376,
+      1409.4,
+      411.1,
+      1511.6
+     ]
+    }
+   ]
+  },
+  {
+   "text": "morning. The driver asked for a signature at the loading bay, and the parcel was checked against the order",
+   "words": [
+    {
+     "text": "morning.",
+     "box": [
+      422.3,
+      210.2,
+      458.5,
+      327.5
+     ]
+    },
+    {
+     "text": "The",
+     "box": [
+      423.8,
+      333,
+      449.2,
+      385.9
+     ]
+    },
+    {
+     "text": "driver",
+     "box": [
+      417.6,
+      391.4,
+      444.7,
+      466.8
+     ]
+    },
+    {
+     "text": "asked",
+     "box": [
+      411.1,
+      472.5,
+      438.6,
+      552.5
+     ]
+    },
+    {
+     "text": "for",
+     "box": [
+      407.9,
+      558.4,
+      432,
+      594.5
+     ]
+    },
+    {
+     "text": "a",
+     "box": [
+      406,
+      600.5,
+      422.9,
+      618.2
+     ]
+    },
+    {
+     "text": "signature",
+     "box": [
+      390.4,
+      624.2,
+      427,
+      746.2
+     ]
+    },
+    {
+     "text": "at",
+     "box": [
+      393.8,
+      752.5,
+      416.2,
+      778.4
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      390.1,
+      784.8,
+      414.8,
+      826.8
+     ]
+    },
+    {
+     "text": "loading",
+     "box": [
+      376.5,
+      832.8,
+      411.1,
+      928.2
+     ]
+    },
+    {
+     "text": "bay,",
+     "box": [
+      371.8,
+      934.5,
+      403.3,
+      988.8
+     ]
+    },
+    {
+     "text": "and",
+     "box": [
+      373.5,
+      995.5,
+      398.7,
+      1045
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      369.8,
+      1051.8,
+      394.4,
+      1093.1
+     ]
+    },
+    {
+     "text": "parcel",
+     "box": [
+      357.3,
+      1099.8,
+      390.7,
+      1179.7
+     ]
+    },
+    {
+     "text": "was",
+     "box": [
+      358.6,
+      1186.8,
+      378.3,
+      1238.8
+     ]
+    },
+    {
+     "text": "checked",
+     "box": [
+      349.8,
+      1246.2,
+      379.6,
+      1354.2
+     ]
+    },
+    {
+     "text": "against",
+     "box": [
+      336.3,
+      1361.5,
+      370.8,
+      1454.8
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      338.5,
+      1462.5,
+      363.1,
+      1502.7
+     ]
+    },
+    {
+     "text": "order",
+     "box": [
+      332.8,
+      1510.4,
+      359.5,
+      1577.6
+     ]
+    }
+   ]
+  },
+  {
+   "text": "before it was stored. Please pay the total of 1,250.00 EUR within thirty days, quoting the reference 88213",
+   "words": [
+    {
+     "text": "before",
+     "box": [
+      386.2,
+      205,
+      414.3,
+      291.1
+     ]
+    },
+    {
+     "text": "it",
+     "box": [
+      384.5,
+      296.5,
+      407.3,
+      313.9
+     ]
+    },
+    {
+     "text": "was",
+     "box": [
+      379.9,
+      319.3,
+      399.7,
+      373.4
+     ]
+    },
+    {
+     "text": "stored.",
+     "box": [
+      372.5,
+      379.7,
+      401,
+      471.7
+     ]
+    },
+    {
+     "text": "Please",
+     "box": [
+      365.1,
+      477.4,
+      393.6,
+      569.1
+     ]
+    },
+    {
+     "text": "pay",
+     "box": [
+      354.9,
+      574.5,
+      380.3,
+      623.7
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      357.2,
+      630.3,
+      382,
+      672.9
+     ]
+    },
+    {
+     "text": "total",
+     "box": [
+      352.4,
+      679.1,
+      378.3,
+      736.1
+     ]
+    },
+    {
+     "text": "of",
+     "box": [
+      349.9,
+      742.4,
+      373.5,
+      768.5
+     ]
+    },
+    {
+     "text": "1,250.00",
+     "box": [
+      336.7,
+      774.5,
+      371,
+      889.8
+     ]
+    },
+    {
+     "text": "EUR",
+     "box": [
+      335.4,
+      896.4,
+      361.8,
+      959.2
+     ]
+    },
+    {
+     "text": "within",
+     "box": [
+      329.1,
+      965.9,
+      356.5,
+      1041.5
+     ]
+    },
+    {
+     "text": "thirty",
+     "box": [
+      317.8,
+      1048,
+      350.3,
+      1112.3
+     ]
+    },
+    {
+     "text": "days,",
+     "box": [
+      311.9,
+      1119.1,
+      344.9,
+      1189.6
+     ]
+    },
+    {
+     "text": "quoting",
+     "box": [
+      304.1,
+      1196.5,
+      339,
+      1292.5
+     ]
+    },
+    {
+     "text": "the",
+     "box": [
+      306.4,
+      1299.9,
+      331.2,
+      1340.7
+     ]
+    },
+    {
+     "text": "reference",
+     "box": [
+      296.5,
+      1348.2,
+      327.5,
+      1470.7
+     ]
+    },
+    {
+     "text": "88213",
+     "box": [
+      289.8,
+      1478.4,
+      317.6,
+      1558.8
+     ]
+    }
+   ]
+  },
+  {
+   "text": "on your transfer. Questions about this invoice can be sent to accounts@example.com or by phone on +44",
+   "words": [
+    {
+     "text": "on",
+     "box": [
+      345.3,
+      198.9,
+      363.7,
+      233.9
+     ]
+    },
+    {
+     "text": "your",
+     "box": [
+      334.3,
+      239.2,
+      360.6,
+      299.4
+     ]
+    },
+    {
+     "text": "transfer.",
+     "box": [
+      331.7,
+      305.6,
+      361.6,
+      414.5
+     ]
+    },
+    {
+     "text": "Questions",
+     "box": [
+      320,
+      420.1,
+      353,
+      554.9
+     ]
+    },
+    {
+     "text": "about",
+     "box": [
+      314.9,
+      560.8,
+      342.3,
+      636.3
+     ]
+    },
+    {
+     "text": "this",
+     "box": [
+      310.8,
+      642.4,
+      336.2,
+      690
+     ]
+    },
+    {
+     "text": "invoice",
+     "box": [
+      303.3,
+      696.3,
+      332.1,
+      789.2
+     ]
+    },
+    {
+     "text": "can",
+     "box": [
+      299.1,
+      795.6,
+      318.6,
+      844
+     ]
+    },
+    {
+     "text": "be",
+     "box": [
+      296,
+      851,
+      320.4,
+      885
+     ]
+    },
+    {
+     "text": "sent",
+     "box": [
+      291.2,
+      891.6,
+      316.3,
+      948.2
+     ]
+    },
+    {
+     "text": "to",
+     "box": [
+      288.8,
+      955,
+      311.6,
+      980.7
+     ]
+    },
+    {
+     "text": "accounts@example.com",
+     "box": [
+      258,
+      987.1,
+      310.1,
+      1307.7
+     ]
+    },
+    {
+     "text": "or",
+     "box": [
+      261.4,
+      1315.1,
+      279.4,
+      1341.4
+     ]
+    },
+    {
+     "text": "by",
+     "box": [
+      252.5,
+      1348.9,
+      282.8,
+      1380.3
+     ]
+    },
+    {
+     "text": "phone",
+     "box": [
+      245.8,
+      1387.7,
+      279.8,
+      1468.9
+     ]
+    },
+    {
+     "text": "on",
+     "box": [
+      248.7,
+      1476.6,
+      267.1,
+      1509
+     ]
+    },
+    {
+     "text": "+44",
+     "box": [
+      244.4,
+      1516.9,
+      270.1,
+      1566.2
+     ]
+    }
+   ]
+  },
+  {
+   "text": "20 7946 0958.",
+   "words": [
+    {
+     "text": "20",
+     "box": [
+      300.1,
+      192.8,
+      324.7,
+      228.7
+     ]
+    },
+    {
+     "text": "7946",
+     "box": [
+      294.5,
+      234,
+      321.6,
+      302.7
+     ]
+    },
+    {
+     "text": "0958.",
+     "box": [
+      288.3,
+      308.2,
+      316,
+      384.8
+     ]
+    }
+   ]
+  }
+ ]
+}

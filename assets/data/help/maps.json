@@ -1,0 +1,27 @@
+{
+  "maps": {
+    "title": "Maps",
+    "short": "Real maps from OpenStreetMap in 25 themes, cut to any shape.",
+    "long": "Search a place, move and zoom the preview, then pick a theme (from Original and Street to Anime, Christmas, Pastel kawaii and Gothic Halloween), a shape and pins. Add to design draws the view sharply at twice its size. Select the map later and press Edit map to change any of it. Maps need the internet: they ask once before anything is downloaded.",
+    "where": ["Wedding and party invitations: the venue with a heart pin", "Shop flyers: where to find you", "Travel posters and journals with a trip line between places"],
+    "tip": "Map data is © OpenStreetMap contributors. Keep the credit line under the map, or credit it next to your post."
+  },
+  "maps.theme": {
+    "title": "Map theme",
+    "short": "The colours, patterns and label font of the map.",
+    "long": "Every theme recolours the same map data: land, water, parks, buildings, roads and labels. Your colours makes a theme from the colours already in your design. The label font can be changed under Show.",
+    "where": ["Matching a map to the rest of a design"]
+  },
+  "maps.shape": {
+    "title": "Map shape",
+    "short": "Cut the map to a circle, heart, star, arch, blob or another shape.",
+    "long": "The shape is the picture's frame shape, so it can be changed later in Edit photo or in Edit map, without drawing the map again.",
+    "where": ["A round map on an invitation", "A heart-shaped map of where you met"]
+  },
+  "maps.credit": {
+    "title": "Map credit",
+    "short": "OpenStreetMap's licence asks for “© OpenStreetMap contributors” where the map is shown.",
+    "long": "The credit line is an ordinary text layer under the map: move it, restyle it or make it smaller. The credit is also kept with the picture, so Credits lists it.",
+    "where": ["Anything you share or print with a map in it"]
+  }
+}

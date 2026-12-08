@@ -1,0 +1,101 @@
+{
+ "family": "Slabhouse",
+ "slug": "slabhouse",
+ "source": "justedit",
+ "version": "1.000",
+ "intent": "display",
+ "collection": "display",
+ "genre": "Wide brutalist caps",
+ "feel": [
+  "bold",
+  "technical"
+ ],
+ "tags": [
+  "wide",
+  "brutalist",
+  "techno",
+  "square"
+ ],
+ "categories": [
+  "Display",
+  "Poster"
+ ],
+ "refs": [
+  1,
+  2,
+  6
+ ],
+ "description": "Extra-wide, square and blunt. Brutalist and techno headlines.",
+ "concept": "Extended square sans: superelliptic near-square bowls, flat horizontal cuts, closed apertures and a very wide stance; made for short all-caps words.",
+ "sample": "CONCRETE",
+ "category": "display",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": {
+  "400": "Regular",
+  "700": "Bold"
+ },
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/slabhouse/slabhouse-400.woff2",
+   "woff": "assets/fonts/originals/slabhouse/slabhouse-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/slabhouse/slabhouse-700.woff2",
+   "woff": "assets/fonts/originals/slabhouse/slabhouse-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 20912,
+   "woff": 26040
+  },
+  "700": {
+   "woff2": 20184,
+   "woff": 25196
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 520
+ },
+ "glyphs": 382,
+ "kerningPairs": {
+  "400": 1480,
+  "700": 1491
+ },
+ "built": "tools/typefoundry/build_display.py",
+ "parameters": {
+  "base": {
+   "st": 212,
+   "wid": 1.62,
+   "xh": 520,
+   "ratio": 0.8,
+   "sq": 0.84,
+   "aperture": 0.12,
+   "term": "h",
+   "spacing": 0.92,
+   "join": 0.7,
+   "dot": "square",
+   "v": {
+    "R": "straight"
+   }
+  },
+  "instances": {
+   "400": {},
+   "700": {
+    "st": 262,
+    "wid": 1.72,
+    "join": 0.56
+   }
+  }
+ }
+}

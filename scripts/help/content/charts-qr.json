@@ -1,0 +1,1601 @@
+{
+  "area": "charts-qr",
+  "title": "Charts, QR codes, shapes and motion",
+  "blurb": "Charts from your numbers, styled QR codes, shape and mockup generators, animation, maps and 3D objects.",
+  "icon": "chart",
+  "hue": "util",
+  "order": 8,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "chart-maker",
+      "title": "Make a chart from your numbers",
+      "summary": "Bring a spreadsheet or type a few numbers, pick one of the charts the maker suggests, and put it on your page. Highlight the bar that matters, change the look, and edit the numbers any time.",
+      "time": "4 min",
+      "featured": true,
+      "keywords": [
+        "chart",
+        "graph",
+        "bar chart",
+        "pie chart",
+        "line chart",
+        "csv to chart",
+        "excel to chart",
+        "infographic",
+        "data",
+        "statistics",
+        "spreadsheet"
+      ],
+      "launch": {
+        "href": "studio/?tool=chart",
+        "label": "Open the chart maker"
+      },
+      "video": {
+        "name": "chart-maker",
+        "alt": "Screen recording: Apps, then Charts. A sales file is chosen, the one cell that is not a number is fixed, the Line chart is put on the page, then the Dark theme, the Returns highlight and the Column type are chosen.",
+        "caption": "From a sales file to a finished chart: fix one cell, pick a chart, then change the theme, highlight and type."
+      },
+      "steps": [
+        {
+          "title": "Open the chart maker",
+          "text": "Choose **Open the chart maker** above. Or, in the Design Studio, choose **Apps** on the left and then **Charts**. The **Chart** panel opens.",
+          "shot": {
+            "name": "chart-open",
+            "alt": "The Apps list in the Design Studio. The Apps button on the left and the Charts row, which reads Bars, lines and pies from your numbers, are ringed.",
+            "caption": "Apps, then Charts."
+          }
+        },
+        {
+          "title": "Bring your numbers",
+          "text": [
+            "There are three ways in. Paste cells you copied from a spreadsheet into the box under **Paste from a spreadsheet**. Or choose **Choose a file** and pick a CSV, TSV or Excel file. Or choose **Type it here** and fill in a small table.",
+            "The first row names the columns. The file is read on your device and is not uploaded."
+          ],
+          "shot": {
+            "name": "chart-ways",
+            "alt": "The Chart panel before any data. The paste box, the Choose a file button and the Type it here button are ringed.",
+            "caption": "Paste, choose a file, or type it."
+          }
+        },
+        {
+          "title": "Read what the maker found",
+          "text": [
+            "The panel says what it read, for example \"6 rows · 3 columns\", and names each column as dates, numbers or labels. Under **Charts that fit this data** it shows live previews of the charts that suit your numbers, each with a one-line reason. The best fit is first.",
+            "If a cell is not a number, a box says **1 cell to check**, tells you which row and column, and says the cell is left out."
+          ],
+          "shot": {
+            "name": "chart-suggest",
+            "alt": "The Chart panel after choosing the sales file. The summary line and the four suggested charts (Line, Area stacked, Column and Table) are ringed.",
+            "caption": "What was read, and the charts that fit."
+          }
+        },
+        {
+          "title": "Fix a cell that is not a number",
+          "text": "Choose **Fix here**. The table opens with the cell already marked. Type the right number, then choose **Done**. You come back to the suggestions.",
+          "shot": {
+            "name": "chart-fix",
+            "alt": "The table of the sales numbers. The cell that holds n/a is ringed, and so is the Done button.",
+            "caption": "Type the number, then Done."
+          }
+        },
+        {
+          "title": "Put a chart on the page",
+          "text": "Click one of the suggested charts. It lands on the page as a chart you can move and resize, and the panel changes to the chart controls with three tabs: **Chart**, **Data** and **Words**. When the chart is selected, an **Edit chart** button also appears in the bar above the page. Use it to come back here later.",
+          "shot": {
+            "name": "chart-onpage",
+            "alt": "A line chart of sales and returns on the page. The Edit chart button above the page and the Chart, Data and Words tabs are ringed.",
+            "caption": "The chart is on the page. Edit chart brings the panel back."
+          }
+        },
+        {
+          "title": "Highlight one thing and pick a theme",
+          "text": "On the **Chart** tab, under **Highlight one**, choose a series or a row name to show it in the accent colour while everything else turns grey. Under **Theme**, choose a look. The chart redraws at once.",
+          "shot": {
+            "name": "chart-highlight",
+            "alt": "The Highlight one chips and the Theme tiles are ringed. Sales is highlighted in orange on a warm Paper theme chart.",
+            "caption": "Sales highlighted, Paper theme."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Pick another chart type",
+          "text": [
+            "The **Chart type** list at the bottom of the **Chart** tab shows your own numbers drawn as every type. Click one to switch. Your theme, highlight and numbers stay.",
+            "The types are Bar, Column, Line, Area, Pie, Donut, Scatter, Bubble, Histogram, Columns + line, Waterfall, Funnel, Radar, Gauge, Lollipop, Slope, Bullet bar, Heatmap, Treemap, Pictogram, Stat tiles, Sparklines and Table. Some need a particular kind of data. For example Scatter needs two number columns, and Pie needs one column of positive numbers."
+          ],
+          "shot": {
+            "name": "chart-types",
+            "alt": "The Chart type list is ringed. Column is selected and the page shows the sales as orange columns.",
+            "caption": "Every type, drawn from your numbers."
+          },
+          "tip": "Bars and columns are always drawn to scale from zero, so the chart cannot exaggerate a small difference."
+        },
+        {
+          "title": "Options for the chart",
+          "text": "Open **Options** on the **Chart** tab for fine-tuning. What you see depends on the type. A column chart offers **Side by side**, **Stacked** and **100%**, switches for **Numbers on the chart** and **Card behind the chart**, and a **Text size** menu. A line chart also has **Smooth lines** and **Start the axis at zero**.",
+          "shot": {
+            "name": "chart-options",
+            "alt": "The Options section of a column chart is ringed: Side by side, Stacked and 100%, the Numbers on the chart and Card behind the chart switches, and Text size.",
+            "caption": "Options for a column chart."
+          }
+        },
+        {
+          "title": "Change the numbers and what goes where",
+          "text": [
+            "Open the **Data** tab. **Edit the numbers** opens the table again. **Use other data** goes back to the start so you can bring a different file.",
+            "Under **What goes where** you choose which column holds the **Labels** and which columns are the **Numbers**. Under **Rows with the same label** you can **Add up**, **Average**, **Count** or take the **Smallest** or **Largest**. **Keep** shows every row, or only the top 3, 5, 8 or 10 with the rest grouped as Other. **Swap rows and columns** turns the table on its side. **Rows shown** lets you leave rows out of the chart without deleting them."
+          ],
+          "shot": {
+            "name": "chart-data",
+            "alt": "The Data tab. The Edit the numbers and Use other data buttons are ringed.",
+            "caption": "The Data tab."
+          },
+          "tip": "The type, theme and highlight are kept when you change the numbers."
+        },
+        {
+          "title": "Choose the labels and the numbers",
+          "text": "The mapping controls are under **What goes where**. The columns you chose as numbers are the blue chips. Click a chip to leave that column out.",
+          "shot": {
+            "name": "chart-mapping",
+            "alt": "The Data tab scrolled to What goes where, which is ringed. Labels is set to Month and the Sales and Returns chips are on.",
+            "caption": "Labels and numbers."
+          }
+        },
+        {
+          "title": "Add a title, a source and a reference line",
+          "text": [
+            "Open the **Words** tab. Fill in **Title**, **Line under the title**, **Note**, **Source** and **Unit after numbers** (for example kg or %). Under **Reference line**, type a value in **At the value** and a name in **Its label** to draw a line such as a target or an average.",
+            "At the bottom, **In a sentence** describes the chart in words. Choose **Copy** to use it as the picture description (alt text) on a website."
+          ],
+          "shot": {
+            "name": "chart-words",
+            "alt": "The Words tab with the Title ringed. The title Sales and returns, first half and the line Maple Street Bakery, 2026 appear above the chart on the page.",
+            "caption": "Words appear on the chart as you type."
+          }
+        },
+        {
+          "title": "Use an Excel file with several sheets",
+          "text": "Choose **Choose a file** and pick an .xlsx file. If the workbook has more than one sheet, a **Sheet** menu appears. Pick the sheet you want and the suggestions update. Formulas in a cell are never run. They are treated as text.",
+          "shot": {
+            "name": "chart-excel",
+            "alt": "An Excel workbook has been read. The summary and the Sheet menu, set to Growth, are ringed above the suggested charts.",
+            "caption": "Pick the sheet."
+          }
+        },
+        {
+          "title": "The chart from the Growth sheet",
+          "text": "With the **Growth** sheet chosen, the years run across the page, so the maker puts a line first. The chart is on the page like any other.",
+          "shot": {
+            "name": "chart-excel-result",
+            "alt": "A line chart of Visitors and Members by year on the page, with the Chart panel open on the left.",
+            "caption": "A line from the Growth sheet."
+          }
+        },
+        {
+          "title": "Paste cells from a spreadsheet",
+          "text": "Copy cells in your spreadsheet and paste them into the box under **Paste from a spreadsheet**. The maker reads them at once and suggests charts. Numbers can carry what a spreadsheet shows, such as 1,200, $1,234.50, 45% or 1.2K.",
+          "shot": {
+            "name": "chart-paste",
+            "alt": "Four fruit and kilo rows have been pasted. The summary line and the first suggested chart are ringed.",
+            "caption": "Pasted cells, read at once."
+          }
+        },
+        {
+          "title": "Type the numbers in",
+          "text": "Choose **Type it here**. A small table opens with a **Label** and a **Value** column. Fill it in, use **Add a row** or **Add a column** for more, then choose **Done**. **Cancel** goes back without changes.",
+          "shot": {
+            "name": "chart-typeit",
+            "alt": "An empty table with Label and Value columns and three rows is ringed. The Done button is ringed too.",
+            "caption": "A small table to fill in."
+          }
+        },
+        {
+          "title": "Try a chart with example data",
+          "text": "Under **Try one with example data** every type is shown with sample numbers. Click one to put it on the page, then use **Edit the numbers** on the **Data** tab to replace them with yours.",
+          "shot": {
+            "name": "chart-examples",
+            "alt": "The example data list of chart types is ringed in the Chart panel.",
+            "caption": "One click puts an example chart on the page."
+          }
+        },
+        {
+          "title": "Edit, move and download",
+          "text": "A chart is a group of ordinary shapes and text on the page. Move and resize it like any layer, or choose **Ungroup** to edit one bar or label by hand. If you edit a part by hand and then change the chart, that part is redrawn. To save it, choose **Download** at the top right. For a poster with a headline and a note around the chart, use the [chart poster](help:chart-poster) maker."
+        }
+      ],
+      "tips": [
+        "Highlight one bar or line to make your point. Everything else turns grey.",
+        "A chart is drawn again to fit whatever size its box has, so you can make it wide or tall.",
+        "Choose the Print grey theme for a chart that prints well on a black and white printer.",
+        "The My brand theme uses the colours and fonts from your brand kit."
+      ],
+      "faq": [
+        {
+          "q": "Is my spreadsheet uploaded anywhere?",
+          "a": "No. The file is read in your browser on this device."
+        },
+        {
+          "q": "Why was a cell left out?",
+          "a": "It was not a number. The panel lists it under 1 cell to check. Choose Fix here to correct it."
+        },
+        {
+          "q": "Can I use formulas?",
+          "a": "No. Cells are read as text and numbers and never calculated. Paste the results instead."
+        },
+        {
+          "q": "How many rows can I use?",
+          "a": "A chart holds up to 60 columns and 5,000 cells. If you bring more, rows with the same label are added up or rows are sampled, and a note says so."
+        }
+      ],
+      "related": [
+        "chart-poster",
+        "download-a-design",
+        "shapes-and-elements",
+        "brand-kit"
+      ]
+    },
+    {
+      "slug": "qr-code-maker",
+      "title": "Make a QR code with your colours, logo and frame",
+      "summary": "Pick what the code holds, tap a look, then change the dots, colours, centre logo and frame. Every change is test-scanned, and you can download one code or make one for every row of a list.",
+      "time": "4 min",
+      "featured": false,
+      "keywords": [
+        "qr code",
+        "qr code generator",
+        "wifi qr code",
+        "qr with logo",
+        "qr code frame",
+        "scan me",
+        "vcard qr",
+        "bulk qr codes",
+        "make many qr codes",
+        "upi qr"
+      ],
+      "launch": {
+        "href": "qr-code-generator/",
+        "label": "Open the QR code maker"
+      },
+      "video": {
+        "name": "qr-code-maker",
+        "alt": "Screen recording of the QR code page: a web address is typed, the Berry look is chosen, the dot shape is changed to Dots, a Label below frame reading Scan for the menu is added, and the code is downloaded as a PNG.",
+        "caption": "Type the address, pick a look, change the dots, add a frame, download."
+      },
+      "steps": [
+        {
+          "title": "Pick what the code holds",
+          "text": [
+            "Open the QR code maker. Under **What the code holds**, choose the kind of code: **Link**, **Text**, **Wi-Fi**, **Contact**, **Email**, **Phone**, **SMS**, **Chat link**, **Location**, **Event**, **UPI payment**, **WhatsApp**, **Social profile** or **App store link**.",
+            "The form under the buttons changes to fit. The code on the left updates as you type."
+          ],
+          "shot": {
+            "name": "qr-open",
+            "alt": "The QR code maker. The row of content kinds and the code on the left are ringed.",
+            "caption": "Content kinds on the right, your code on the left."
+          }
+        },
+        {
+          "title": "Fill in the details",
+          "text": "Type the details. For a **Wi-Fi** code that is the **Network name** and the **Password**, with **Security** and **Hidden network** below. Each kind has its own fields. A line under the form shows how many of the 1200 allowed characters you have used.",
+          "shot": {
+            "name": "qr-wifi",
+            "alt": "The Wi-Fi kind is chosen. The Wi-Fi button, the Network name field with Maple Street Guest and the Password field are ringed.",
+            "caption": "A Wi-Fi code asks for the network name and password."
+          }
+        },
+        {
+          "title": "Tap a look",
+          "text": "Under **Looks** every tile is your own code drawn in that style, for example Deep blue, Forest, Plum, Sunset, Mono dots or Mint ticket. Click one to apply it. Your content stays.",
+          "shot": {
+            "name": "qr-looks",
+            "alt": "The Looks gallery is ringed. Berry is selected and the code above is drawn in purple and pink dots.",
+            "caption": "Berry applied."
+          }
+        },
+        {
+          "title": "Check that it scans",
+          "text": "Above the download buttons a badge says **Scans** with the contrast and the size, and a line says that a test scan read the code back at two sizes. If the badge says **Will not scan**, read the line under it and use the fix button.",
+          "shot": {
+            "name": "qr-check-fixed",
+            "alt": "The badge above the download buttons reads Scans with the contrast, size and test-scanned. It is ringed.",
+            "caption": "The badge says Scans."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download PNG** for a picture. **SVG** stays sharp at any size for print, **PDF** makes a printable page, **Copy** puts the code on the clipboard and **Open in the editor** puts it on a page in the Design Studio.",
+          "shot": {
+            "name": "qr-export",
+            "alt": "The Download PNG, SVG, PDF, Copy and Open in the editor buttons are ringed, with the size options below them.",
+            "caption": "Five ways to take the code with you."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Dots and corners",
+          "text": "Open **Dots and corners**. Pick a **Dot shape** (Squares, Rounded, Dots, Soft diamonds, Tall bars, Wide bars or Connected), then the **Corner frames** (Square, Rounded, Circle or Leaf) and the **Corner centres**. Only corner centres that still scan inside the chosen frame are offered.",
+          "shot": {
+            "name": "qr-dots",
+            "alt": "The Dots and corners section. The Dot shape, Corner frames and Corner centres rows are ringed. Dots and Rounded are chosen.",
+            "caption": "Dot shape, corner frames and corner centres."
+          }
+        },
+        {
+          "title": "Colours and gradients",
+          "text": [
+            "Open **Colours**. **Colour pairs** sets the dots and the background together. Under **Your own colours** you can pick the **Dots** and **Background** colours yourself, and a see-through background is available under **More options**.",
+            "**Gradient** colours the dots with a blend, for example Sunset, Ocean, Midnight or Lagoon. **Corner colour** gives the three corners their own colour."
+          ],
+          "shot": {
+            "name": "qr-colours",
+            "alt": "The Colours section. The Colour pairs gallery is ringed and Midnight is chosen under Gradient.",
+            "caption": "Colour pairs, then gradients."
+          },
+          "tip": "Keep the dots much darker than the background. A pale code on a pale background is the most common reason a code will not scan."
+        },
+        {
+          "title": "Gradient colours",
+          "text": "A gradient blends two or three colours across the dots. Midnight is chosen here, so the dots run from deep blue to violet. **One colour** goes back to a single colour.",
+          "shot": {
+            "name": "qr-gradient",
+            "alt": "The Gradient gallery is ringed. Midnight is chosen and the dots of the code above are blue to violet.",
+            "caption": "Gradient: Midnight."
+          }
+        },
+        {
+          "title": "A logo in the middle",
+          "text": [
+            "Open **Logo or picture**. **Centre logo** offers simple icons such as Wi-Fi, Phone, Coffee, Shopping bag, Heart and Star, drawn in the dot colour. **Choose a centre picture** uses your own logo. A logo stays on your device. With a centre picture the code switches to its strongest repair setting so it still scans.",
+            "Use the size slider to keep the picture small enough for the code to scan."
+          ],
+          "shot": {
+            "name": "qr-logo",
+            "alt": "The Logo or picture section. The Centre logo icons and the Choose a centre picture button are ringed.",
+            "caption": "Built-in icons, or your own picture."
+          },
+          "tip": "Add the logo first, then check the badge. If it says the code will not scan, make the picture smaller."
+        },
+        {
+          "title": "See the logo on the code",
+          "text": "The Coffee icon in the middle of a Forest code. The code stays readable because the dots around the icon are cleared for it.",
+          "shot": {
+            "name": "qr-logo-result",
+            "alt": "A green code with a coffee cup icon in the middle, ringed. The badge below it says Scans.",
+            "caption": "A coffee cup in the middle."
+          }
+        },
+        {
+          "title": "A photo behind the code",
+          "text": "Under **Or a photo behind the code**, choose **Choose a background picture**. The photo is dimmed and the code is drawn as dots on top, so cameras can still read it. The **Dimming** slider sets how pale the photo is. **Remove background picture** takes it away again.",
+          "shot": {
+            "name": "qr-photo",
+            "alt": "The background picture controls. The Choose a background picture button and the Dimming slider are ringed.",
+            "caption": "Choose a picture, then set the dimming."
+          }
+        },
+        {
+          "title": "The code on a photo",
+          "text": "The result, with the corner markers on light plates so the code still scans.",
+          "shot": {
+            "name": "qr-photo-result",
+            "alt": "A green dotted code drawn over a dimmed photo of a statue, ringed. The badge below says Scans.",
+            "caption": "A dimmed photo behind the dots."
+          }
+        },
+        {
+          "title": "Frames with a call to action",
+          "text": "Open **Frame or sticker**. Under **Frame**, choose **Label below**, **Speech tab**, **Badge** or **Ticket**, then type your words in the box (for example Scan for the menu). There is a second line, a colour and an icon too.",
+          "shot": {
+            "name": "qr-frame",
+            "alt": "The Frame or sticker section. The five frame choices and the words box are ringed. Label below is chosen.",
+            "caption": "Pick a frame and type the words."
+          }
+        },
+        {
+          "title": "See the frame on the code",
+          "text": "The code with a Label below frame and the words you typed.",
+          "shot": {
+            "name": "qr-frame-result",
+            "alt": "A green code with a black label under it reading Scan for the menu, ringed.",
+            "caption": "Label below, Scan for the menu."
+          }
+        },
+        {
+          "title": "Stickers",
+          "text": "Under **Stickers** are 24 designed call-outs around your code, in groups: Scan me, Shop and pay, Café, menu and Wi-Fi, Events and Playful. Each one is test-scanned as a whole. Choose one, then change its words and colour. A chosen sticker goes into every download.",
+          "shot": {
+            "name": "qr-sticker",
+            "alt": "The Stickers gallery is ringed with Speech bubble chosen, and further groups such as Shop and pay below it.",
+            "caption": "Twenty-four stickers."
+          }
+        },
+        {
+          "title": "See a sticker on the code",
+          "text": "A sticker is test-scanned as a whole, so the line under the badge says the code was read back sticker and all.",
+          "shot": {
+            "name": "qr-sticker-result",
+            "alt": "A green code in a blue speech bubble sticker reading Scan me. The badge below says Scans.",
+            "caption": "The Speech bubble sticker."
+          }
+        },
+        {
+          "title": "Margin and strength",
+          "text": "Open **Margin and strength**. **Margin** is the empty border round the code (2, 3, 4 or 6, with 4 as standard). **Damage it survives** sets how much of the code can be scratched or dirty and still read: Light, Standard, Strong or Strongest. Stronger repair adds squares, so Light or Standard prints smallest. **Rounded tile** rounds the corners of the whole code.",
+          "shot": {
+            "name": "qr-margin",
+            "alt": "The Margin and strength section. The Margin row, the Damage it survives row and the Rounded tile slider are ringed.",
+            "caption": "Margin, repair strength and rounded corners."
+          }
+        },
+        {
+          "title": "When a code will not scan",
+          "text": "If the colours are too close, the badge says **Will not scan** and a plain sentence says why. Choose the fix button, such as **Make the dots darker**, and the code is corrected.",
+          "shot": {
+            "name": "qr-check-fail",
+            "alt": "A pale yellow code. The red badge Will not scan, and the sentence about the dots being too close to the background colour, are ringed.",
+            "caption": "A pale code is caught before you print it."
+          }
+        },
+        {
+          "title": "Download anyway",
+          "text": "While a code fails the test, the download buttons do not go ahead. A box asks if you want to use the fix, or choose **Download anyway** to take it knowing it may not work. **Cancel** closes the box.",
+          "shot": {
+            "name": "qr-anyway",
+            "alt": "The message This code did not pass the test scan, with the Download anyway and Cancel buttons, is ringed.",
+            "caption": "You decide, with the warning in front of you."
+          }
+        },
+        {
+          "title": "Sizes, PDF and a see-through background",
+          "text": [
+            "Under **Size, paper and background**, **PNG size** offers 512, 1024 and 2048 px, print widths of 3, 5 and 10 cm, an A6 or A4 width, or a custom size. **PDF** can be one code or a sheet of codes, on A4 or Letter paper. **See-through background** removes the background colour in a PNG or SVG.",
+            "The files are named from what the code holds, for example wifi-guest.png."
+          ]
+        },
+        {
+          "title": "Make many from a list",
+          "text": [
+            "Choose **Make many from a list** under the code. Paste rows copied from a spreadsheet into **Paste your rows**, or choose **Open a list file** for a CSV, TSV or Excel file. The first row holds the column names.",
+            "Tell it what **Each row is a** (Link, for example) and which column holds the web address. You can print **Words under each code** from another column and choose where the **File names from** come from. Under **Make**, choose **PNG files (zip)**, **SVG files (zip)** or **PDF sheet to print**, then choose the **Make** button, such as **Make 3 codes**. Every code uses the look you set above, and every one is test-scanned. Rows that cannot be made are listed with **Fix here**."
+          ],
+          "shot": {
+            "name": "qr-many",
+            "alt": "The Make many from a list section. The pasted rows with Table 1, Table 2 and Table 3, and the row of column choices, are ringed.",
+            "caption": "One code per row."
+          }
+        },
+        {
+          "title": "In the Design Studio",
+          "text": [
+            "To put a code on a design, open the Design Studio and choose **Apps**, then **QR code**. The panel offers **QR code** and **QR sticker**. Choose **QR code** and the same editor opens in a window titled **Add a QR code**. Fill it in, then choose **Add to design**. **Make many** is in the window too.",
+            "**QR sticker** opens the same editor on the stickers. The sticker goes in as one group with its words as ordinary text."
+          ],
+          "shot": {
+            "name": "qr-studio-apps",
+            "alt": "The Apps list in the Design Studio. The Apps button and the QR code row, which reads A code for a link, Wi-Fi or contact, are ringed.",
+            "caption": "Apps, then QR code."
+          }
+        },
+        {
+          "title": "Choose a code or a sticker",
+          "text": "After **QR code** the panel offers two cards. **QR code** opens the editor for a plain styled code. **QR sticker** opens it on the stickers.",
+          "shot": {
+            "name": "qr-studio-choice",
+            "alt": "The QR codes panel in the Design Studio. The QR code and QR sticker cards are ringed.",
+            "caption": "Two cards: QR code and QR sticker."
+          }
+        },
+        {
+          "title": "The window in the studio",
+          "text": "The window has the same content kinds, looks and folds as the page. When a code does not pass the test scan the button reads **Add anyway** instead of **Add to design**.",
+          "shot": {
+            "name": "qr-studio-dialog",
+            "alt": "The Add a QR code window with the web address https://example.com/menu and the Forest look. The address field, Make many and Add to design are ringed.",
+            "caption": "The same editor, inside the studio."
+          }
+        },
+        {
+          "title": "Edit the code later",
+          "text": "The code is an ordinary layer. Select it and choose **Edit QR** in the bar above the page to open the editor on the same look. You can move and resize it like any picture.",
+          "shot": {
+            "name": "qr-studio-result",
+            "alt": "A green code on a square white page. The Edit QR button above the page is ringed.",
+            "caption": "Edit QR brings the editor back."
+          }
+        }
+      ],
+      "tips": [
+        "A shorter web address makes a simpler code that scans from further away.",
+        "Print a test copy and scan it with your own phone before you print a hundred.",
+        "Codes made here have no expiry and no redirect. They hold exactly what you typed.",
+        "Use the same look for the whole sheet when you make many, so the codes match."
+      ],
+      "faq": [
+        {
+          "q": "Will my code stop working?",
+          "a": "No. The code holds exactly what you typed, with no redirect and no account, so it never expires."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The code, your logo and your list are handled in your browser on this device."
+        },
+        {
+          "q": "Why does the maker not let me download?",
+          "a": "The test scan failed, usually because the colours are too close. Use the fix button, or choose Download anyway."
+        },
+        {
+          "q": "How much can a code hold?",
+          "a": "Up to 1200 characters. Longer content is refused and the form says how long it is. A very full code is dense and harder to scan, so a note appears."
+        }
+      ],
+      "related": [
+        "wifi-sign",
+        "scan-to-pay-poster",
+        "invitation-with-qr-code",
+        "bulk-create",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "svg-shape-generator",
+      "title": "Make shapes for posters and put them on a design",
+      "summary": "Pick a style such as a flower, a star or a blob, change it with sliders, and add it to your design as a vector shape that stays sharp at any size. Or start from a ready poster template.",
+      "time": "3 min",
+      "featured": false,
+      "keywords": [
+        "shape generator",
+        "svg shapes",
+        "blob maker",
+        "squircle",
+        "bauhaus",
+        "geometric shapes",
+        "vector shapes",
+        "poster shapes",
+        "star maker",
+        "flower shape"
+      ],
+      "launch": {
+        "href": "svg-shape-generator/",
+        "label": "Open the shape generator page"
+      },
+      "video": {
+        "name": "svg-shape-generator",
+        "alt": "Screen recording: Apps, then Shape generator. The family list opens and Flowers and petals is chosen, the Petals slider is dragged, the Night palette is picked, and Add to design puts the flower on a blank poster.",
+        "caption": "Pick a family, change the petals and colours, then Add to design."
+      },
+      "steps": [
+        {
+          "title": "Open the shape generator",
+          "text": "In the Design Studio, choose **Apps** on the left and then **Shape generator** (it reads **Shapes from maths, as editable vectors**). The **Shape studio** window opens over your design.",
+          "shot": {
+            "name": "shapegen-apps",
+            "alt": "The Apps list in the Design Studio. The Apps button and the Shape generator row are ringed.",
+            "caption": "Apps, then Shape generator."
+          }
+        },
+        {
+          "title": "Pick a look to start from",
+          "text": "The left column lists ready looks under **Presets**. Click one, such as **Pinwheel** or **Daisy**, and it appears in the middle. Use **Search shapes** or the buttons **All**, **Geometry**, **Nature**, **Curves**, **Physics**, **Organic** and **Fractals** to find one.",
+          "shot": {
+            "name": "shapegen-dialog",
+            "alt": "The Shape studio window with the Pinwheel look chosen. The Download SVG and Add to design buttons are ringed.",
+            "caption": "A look is chosen. Add to design is at the top right and bottom right."
+          }
+        },
+        {
+          "title": "Change it",
+          "text": "On the right, **Shape family** shows which family the look belongs to, and **Change** lets you pick another from pictures. Under **Shape**, drag the sliders to change it. A flower has **Petals**, **Petal depth**, **Softness**, **Layers** and **Centre**. Under **Colours** choose a palette and a fill. The shape redraws as you go.",
+          "shot": {
+            "name": "shapes-sliders",
+            "alt": "The Shape sliders for a flower are ringed: Petals, Petal depth, Softness, Layers and Centre.",
+            "caption": "Sliders for a flower."
+          }
+        },
+        {
+          "title": "Add it to your design",
+          "text": "Choose **Add to design**. The window closes and the shape lands on your page as one vector layer, selected, with a short message such as \"Daisy added as a vector layer\". Move it, resize it or recolour it like any shape. Select it and choose **Edit shape** in the bar above the page to come back and change it.",
+          "shot": {
+            "name": "shapegen-result",
+            "alt": "A teal pinwheel star on a white portrait page, selected. The Edit shape button is in the bar above the page.",
+            "caption": "The shape is on the page."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Start from the shape generator page",
+          "text": [
+            "The page at **svg-shape-generator** explains the tool and links to the studio. Choose **Open the shape studio** to use it on its own, or **See poster ideas**.",
+            "The same Shape studio opens in the Design Studio (Apps, then Shape generator) and on its own page. On its own page, **Add to design** opens the Design Studio with the shape. The details of every control are in [the Shape studio guide](help:shape-studio)."
+          ],
+          "shot": {
+            "name": "shapegen-landing",
+            "alt": "The shape generator page. The headline Make shapes for your posters in a few taps, with the Open the shape studio and See poster ideas buttons ringed.",
+            "caption": "The shape generator page."
+          }
+        },
+        {
+          "title": "Poster ideas",
+          "text": "Under **What can I make with these shapes?** the page shows eight ready templates, such as an event poster, a workshop poster, an app launch post and a menu promo. Choose **Use this template** under one to open it in the Design Studio, then change the words and photos and download it.",
+          "shot": {
+            "name": "shapegen-posters",
+            "alt": "Four of the poster templates on the shape generator page: Bauhaus week talks poster, Paint and unwind art class, Squircle app launch post and Contour field notes travel story.",
+            "caption": "Ready templates that use the shapes."
+          }
+        },
+        {
+          "title": "The shape styles",
+          "text": "The page lists the 24 shape styles with a line on what each is good for, for example Geometric tiles for patterns and backgrounds, Superellipse for app icons and cards, and Stars and polygons for badges and sale stickers. Each style has its own sliders.",
+          "shot": {
+            "name": "shapegen-styles",
+            "alt": "The Shape styles section of the page, a grid of style cards, each with a Good for line.",
+            "caption": "Twenty-four styles."
+          }
+        },
+        {
+          "title": "Download a shape instead",
+          "text": "You do not have to put the shape on a design. Choose **Copy SVG** to copy it as code, or **Download SVG** to save a file. The menu beside them can switch the download to **PNG, 1024 px**, **PNG, 2048 px** or **PNG, 4096 px**. An SVG stays sharp at any size."
+        }
+      ],
+      "tips": [
+        "Choose **Randomise** in the shape studio to get a new designed look of the same family in one click.",
+        "A shape added to a design is a vector, so you can scale it up for a poster without it going soft.",
+        "Nothing you make is uploaded. The shapes are drawn on your device."
+      ],
+      "faq": [
+        {
+          "q": "Is the shape a picture or a vector?",
+          "a": "A vector. The studio draws it from a formula each time, so it stays sharp at any size."
+        },
+        {
+          "q": "Where do my saved shapes go?",
+          "a": "They stay on this device, in the Saved tab of the studio."
+        },
+        {
+          "q": "Where do the shapes come from?",
+          "a": "Every family except Cool shapes is drawn from its own equation. Cool shapes are a bundled flat set under the MIT licence, and the credit is kept in the family note."
+        }
+      ],
+      "related": [
+        "shape-studio",
+        "shapes-and-elements",
+        "mockup-studio",
+        "pattern-maker"
+      ]
+    },
+    {
+      "slug": "shape-studio",
+      "title": "Use the Shape studio",
+      "summary": "A full tour of the Shape studio: presets, the 24 families, sliders, colours, backdrop and outline, style mixes with layers, saved favourites, and every way to download or send a shape to a design.",
+      "time": "6 min",
+      "featured": false,
+      "keywords": [
+        "shape studio",
+        "svg editor",
+        "style mix",
+        "layers of shapes",
+        "randomise shape",
+        "export svg",
+        "download png shape",
+        "blob",
+        "superformula",
+        "spirograph"
+      ],
+      "launch": {
+        "href": "svg-shape-generator/studio/",
+        "label": "Open the Shape studio"
+      },
+      "steps": [
+        {
+          "title": "Open the Shape studio",
+          "text": "Choose **Open the Shape studio** above. It opens on its own page. The left column is the library, the middle is the shape, and the right column holds the controls. The same studio opens inside the Design Studio from **Apps**, then **Shape generator**.",
+          "shot": {
+            "name": "shapes-tour",
+            "alt": "The Shape studio page. The Presets tab, the shape in the middle, the Shape family card on the right and the Download SVG button are ringed.",
+            "caption": "Library on the left, shape in the middle, controls on the right."
+          }
+        },
+        {
+          "title": "Find a look in the library",
+          "text": "The tabs at the top of the left column are **Presets**, **Style mixes** and **Saved**. Under **Presets**, type in **Search shapes** or choose one of the buttons **All**, **Geometry**, **Nature**, **Curves**, **Physics**, **Organic** and **Fractals**. Click a tile to see it.",
+          "shot": {
+            "name": "shapes-library",
+            "alt": "The library with the word flower typed into Search shapes. The Presets tab, the search box and the category buttons are ringed.",
+            "caption": "Search, or pick a group."
+          }
+        },
+        {
+          "title": "See the look in the middle",
+          "text": "The look appears in the middle with its name, the size of the SVG, and the formula it is drawn from, with a plain sentence about how it works.",
+          "shot": {
+            "name": "shapes-daisy",
+            "alt": "The Daisy preset is selected in the library and the flower fills the middle. Both are ringed.",
+            "caption": "Daisy, with its formula above."
+          }
+        },
+        {
+          "title": "Change the family",
+          "text": "On the right, **Shape family** names the family. Choose **Change** to open **Pick a shape family**. It shows all 24 families as pictures in groups (Geometry, Nature and so on). Click one and the studio opens on its first look, in your colours. Use **Search families** to find one by name, and **Close** to go back.",
+          "shot": {
+            "name": "shapes-family",
+            "alt": "The Pick a shape family sheet with its search box. Pictures of Geometric tiles, Tile pieces, Cool shapes, Superellipse, Superformula, Stars and polygons and Gears are shown.",
+            "caption": "All 24 families, drawn."
+          }
+        },
+        {
+          "title": "Drag the sliders",
+          "text": "Under **Shape**, each family has its own sliders and pictures to pick from. A flower has **Petals**, **Petal depth**, **Softness**, **Layers** and **Centre**. You can drag a slider or type a number in its box. **Reset** next to **Shape** puts them back.",
+          "shot": {
+            "name": "shapes-sliders",
+            "alt": "The Shape sliders for the Flowers and petals family are ringed.",
+            "caption": "Each family has its own sliders."
+          }
+        },
+        {
+          "title": "Choose colours and a fill",
+          "text": "Under **Colours**, **Palette** offers ten sets: Cobalt, Clay, Mint, Ink, Night, Sorbet, Harbour, Moss, Ultraviolet and Dusk. Under **Your colours** you can change **Colour 1** to **Colour 4**. **Fill** offers **Solid**, **Gradient**, **Glow**, **Mixed** and **No fill**.",
+          "shot": {
+            "name": "shapes-colour",
+            "alt": "The Palette tiles and the Fill choices are ringed. Sorbet and Mixed are selected.",
+            "caption": "Palette, then fill."
+          }
+        },
+        {
+          "title": "Download or add it to a design",
+          "text": "At the bottom, **Copy SVG** copies the shape as code. The menu beside it picks the format: **SVG, any size**, **PNG, 1024 px**, **PNG, 2048 px** or **PNG, 4096 px**. **Download SVG** (or the PNG) saves the file. **Add to design** sends the shape to the Design Studio. It is at the top right too.",
+          "shot": {
+            "name": "shapes-downloads",
+            "alt": "The Copy SVG button, the format menu, the Download SVG button and the Add to design button are ringed.",
+            "caption": "Copy, format, download, or add to a design."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The bar under the shape",
+          "text": "A bar floats under the shape. **Randomise** draws a new designed look in the same family (the key `R` does the same). **Undo** and **Redo** step through your changes. **Save to favourites** keeps the shape on this device. **Zoom in** enlarges the view, and the corner button fits it to the window.",
+          "shot": {
+            "name": "shapes-stagebar",
+            "alt": "The bar under the shape with Randomise, Undo, Redo, Save to favourites and Zoom in ringed.",
+            "caption": "Randomise, undo, save and zoom."
+          }
+        },
+        {
+          "title": "Randomise",
+          "text": "**Randomise** is a good way to explore. Each draw is checked so that it is not blank, not a muddle and not one flat colour. If you like one, choose **Save to favourites**. If you do not, choose **Undo**.",
+          "shot": {
+            "name": "shapes-random",
+            "alt": "The Randomise button and the shape, both ringed. The flower has new petals and colours.",
+            "caption": "A new look in the same family."
+          }
+        },
+        {
+          "title": "Backdrop",
+          "text": "Under **Backdrop**, the switch **Show a backdrop behind the shape** adds a flat colour behind it, and **Backdrop colour** sets it. Turn it off for a clear background. PNG downloads keep it clear too.",
+          "shot": {
+            "name": "shapes-backdrop",
+            "alt": "The Backdrop switch is ringed in the inspector. The flower sits on a pale pink backdrop.",
+            "caption": "Backdrop on."
+          }
+        },
+        {
+          "title": "Outline",
+          "text": "Open **Outline** and turn on **Draw an outline**. Then set the **Line width**, the **Line style** (**Solid**, **Dashed** or **Dotted**) and the **Line colour**.",
+          "shot": {
+            "name": "shapes-line",
+            "alt": "The outline controls are ringed: Line width, Line style with Solid, Dashed and Dotted, and Line colour.",
+            "caption": "Outline controls."
+          }
+        },
+        {
+          "title": "Style mixes",
+          "text": "Choose **Style mixes** in the library. Each mix is several shapes layered into one picture, such as **Bauhaus burst** and **Topo bloom**, with a sentence on why the pairing works. Click a mix to open it. You can also choose **Mix with another style** on any shape to turn it into a mix of two layers.",
+          "shot": {
+            "name": "shapes-mixes-list",
+            "alt": "The Style mixes tab and the list of mixes are ringed. Bauhaus burst and Topo bloom are shown with a sentence each.",
+            "caption": "Ready-made mixes."
+          }
+        },
+        {
+          "title": "Layers of a mix",
+          "text": "A mix shows **Layers** on the right. The top of the list is drawn last, on top. Click a layer to change it. **Move up**, **Move down** and **Remove** change the order or take a layer away, and **Add a layer** adds another, up to six. **Frame size** sets the shape of the whole picture: Square, Portrait 4:5, Story 9:16 and more. Each layer has its own family, shape sliders and colours.",
+          "shot": {
+            "name": "shapes-layers",
+            "alt": "The Layers list of the Topo bloom mix with Organic blobs on top and Contour rings below, and the Add a layer button, are ringed.",
+            "caption": "Two layers in Topo bloom."
+          }
+        },
+        {
+          "title": "Place and blend a layer",
+          "text": "Under **Layer position**, set a layer's **Left**, **Top**, **Width** and **Height** as a percentage of the frame, its **Opacity** and its **Turn** in degrees. **Blend** can be Normal, Multiply, Screen and more, and **Fit** chooses **Inside the box** or **Fill the box**.",
+          "shot": {
+            "name": "shapes-place",
+            "alt": "The Layer position controls for the selected layer are ringed: Left, Top, Width, Height, Opacity, Turn, Blend and Fit.",
+            "caption": "Position, opacity and blend."
+          }
+        },
+        {
+          "title": "Saved shapes",
+          "text": "**Save to favourites** keeps a shape or a mix on this device, up to 200. They are listed under **Saved**, with a **Remove** button on each. Saved shapes are not uploaded and are not shared with other devices.",
+          "shot": {
+            "name": "shapes-saved",
+            "alt": "The Saved tab, showing 1 saved on this device with the Topo bloom mix and its Remove button. The tab and the list are ringed.",
+            "caption": "Your saved shapes."
+          }
+        }
+      ],
+      "shortcuts": [
+        [
+          "R",
+          "Randomise"
+        ]
+      ],
+      "tips": [
+        "Pick a palette first, then change any single colour.",
+        "A mix of a line shape and a solid shape tends to look best. One shape carries the colour and the other stays quiet.",
+        "Everything stays in your browser. Favourites are stored on this device only."
+      ],
+      "faq": [
+        {
+          "q": "What does Add to design do on the stand-alone page?",
+          "a": "It opens the Design Studio with your shape on a page, ready to design around."
+        },
+        {
+          "q": "Why can some shapes not be added?",
+          "a": "A shape added to a design is limited in size, so a very detailed one may be refused. The studio says why."
+        },
+        {
+          "q": "Can I make the same shape again?",
+          "a": "Yes. The shape comes from its settings, so the same settings draw the same shape. Save it to favourites to keep it."
+        }
+      ],
+      "related": [
+        "svg-shape-generator",
+        "shapes-and-elements",
+        "pattern-maker",
+        "mockup-studio"
+      ]
+    },
+    {
+      "slug": "mockup-generator",
+      "title": "Put your design on a laptop, phone or poster",
+      "summary": "The mockup generator page shows 70 photo scenes and takes you into the Mockup studio, where your screenshot or design is placed on the screen of a laptop, phone, tablet, monitor, poster or card.",
+      "time": "2 min",
+      "featured": false,
+      "keywords": [
+        "mockup generator",
+        "device mockup",
+        "laptop mockup",
+        "phone mockup",
+        "poster mockup",
+        "business card mockup",
+        "screenshot on laptop",
+        "app screenshot",
+        "free mockup"
+      ],
+      "launch": {
+        "href": "mockup-generator/",
+        "label": "Open the mockup generator"
+      },
+      "steps": [
+        {
+          "title": "Open the mockup generator page",
+          "text": "Choose **Open the mockup generator** above. The page explains the tool and shows the scenes. Choose **Open the mockup studio** to start, or **See the scenes** to look first.",
+          "shot": {
+            "name": "mockupgen-landing",
+            "alt": "The mockup generator page. The headline Show your design on a real screen, with the Open the mockup studio and See the scenes buttons ringed.",
+            "caption": "Open the studio, or look at the scenes first."
+          }
+        },
+        {
+          "title": "Look at the scenes",
+          "text": "Under **Which mockup scenes can I use?** the page lists 70 photo scenes in 10 styles, for example Ember concrete, Dune atelier, Marble studio, Oak desk, Pastel pop, In hand, Neon night, Clean studio, Out and about and Print room. Each card says how many scenes the style has. Each scene opens in the studio, ready for your picture.",
+          "shot": {
+            "name": "mockupgen-scenes",
+            "alt": "The Which mockup scenes can I use section with style cards such as Ember concrete, Dune atelier and Marble studio, each with a scene count.",
+            "caption": "Ten styles, 70 scenes."
+          }
+        },
+        {
+          "title": "See the four steps",
+          "text": "The page sums it up in four steps: pick a scene, add your design, set the light and the mood, then download the mockup. The next guide, [the Mockup studio](help:mockup-studio), walks through each control.",
+          "shot": {
+            "name": "mockupgen-steps",
+            "alt": "The How do I make a mockup section with four numbered steps: Pick a scene, Add your design, Set the light and the mood, and Download the mockup.",
+            "caption": "Four steps, about a minute."
+          }
+        },
+        {
+          "title": "Choose what to put your design on",
+          "text": "Under **What can I put my design on?** the page groups scenes by device: laptops, phones, tablets, monitors, posters, cards and paper such as flyers and book covers. Each card says what it is good for and how many scenes it has.",
+          "shot": {
+            "name": "mockupgen-devices",
+            "alt": "The What can I put my design on section with cards for Laptops, Phones and Tablets, each with a Good for line and a scene count.",
+            "caption": "Scenes grouped by device."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What you need",
+          "text": "A picture of your design, such as a screenshot of a website or app, a poster or a logo on a card. A PNG or JPG works. You can also try the studio first with its sample design. Nothing is uploaded, and the page says the result has no watermark."
+        },
+        {
+          "title": "Free and private",
+          "text": "The mockup generator is free, needs no account and runs in your browser. Your picture stays on your device."
+        }
+      ],
+      "tips": [
+        "Use a screenshot that has the same shape as the screen. A wide screenshot suits a laptop, and a tall one suits a phone.",
+        "A scene marked with 2 or 3 surfaces can show different pictures on each screen."
+      ],
+      "faq": [
+        {
+          "q": "Is there a watermark?",
+          "a": "No. The page says free, no account and no watermark."
+        },
+        {
+          "q": "How large is the download?",
+          "a": "Up to twice the size of the scene photo. The studio's More settings choose Standard or Large."
+        },
+        {
+          "q": "Can I use the mockup inside a design?",
+          "a": "Yes. In the Design Studio, open Apps, then Mockup studio, and choose Add to design."
+        }
+      ],
+      "related": [
+        "mockup-studio",
+        "app-store-screenshots",
+        "screenshot-beautifier",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "mockup-studio",
+      "title": "Use the Mockup studio",
+      "summary": "Pick a scene, drop in your picture, set the light and mood, choose a shape, then download the finished image or add it to a design in the Design Studio.",
+      "time": "5 min",
+      "featured": false,
+      "keywords": [
+        "mockup studio",
+        "device mockup",
+        "put screenshot on laptop",
+        "scene",
+        "mood",
+        "film grain",
+        "add mockup to design",
+        "mockup download"
+      ],
+      "launch": {
+        "href": "mockup-generator/studio/",
+        "label": "Open the Mockup studio"
+      },
+      "steps": [
+        {
+          "title": "Open the Mockup studio",
+          "text": "Choose **Open the Mockup studio** above. In the Design Studio, choose **Apps** and then **Mockup studio** (**Your design on a laptop, phone or poster**). The left column lists scenes, the middle shows the picture, and the right holds the controls.",
+          "shot": {
+            "name": "mockup-tour",
+            "alt": "The Mockup studio. The Search scenes box, the picture in the middle and the controls on the right are ringed.",
+            "caption": "Scenes, picture and controls."
+          }
+        },
+        {
+          "title": "Choose a scene",
+          "text": "Use **Search scenes** or the buttons **All**, **Laptops**, **Phones**, **Tablets**, **Monitors**, **Posters**, **Cards** and **Paper** to narrow the list. Scenes are grouped by style. Click a scene to see it. **Shuffle scene** in the bar under the picture jumps to another one.",
+          "shot": {
+            "name": "mockup-scenes",
+            "alt": "The Phones button and the Search scenes box are ringed. The list shows only phone scenes.",
+            "caption": "Filter by device."
+          }
+        },
+        {
+          "title": "Put your picture on it",
+          "text": [
+            "Under **Your design**, choose **Choose a picture** and pick a file, or choose **Paste** to paste one from the clipboard. You can also drop a picture anywhere on the studio. The picture bends to the screen and takes the light of the scene.",
+            "**Sample** shows a ready-made design so you can try a scene before you have your own picture."
+          ],
+          "shot": {
+            "name": "mockup-picture",
+            "alt": "A beach sunset photo is on a laptop screen in the Studio laptop scene. The Your design section, with travel-07.jpg chosen, is ringed.",
+            "caption": "Your picture is on the screen."
+          }
+        },
+        {
+          "title": "Move and fit it",
+          "text": "Under **Placement**, **How it fills the surface** offers **Fill**, **Fit inside** and **Stretch**. **Zoom**, **Left and right** and **Up and down** move the picture, and **Turn a quarter** turns it. You can also drag the picture on the scene.",
+          "shot": {
+            "name": "mockup-placement",
+            "alt": "The How it fills the surface choices Fill, Fit inside and Stretch are ringed, with the Zoom and position sliders below.",
+            "caption": "Fill, fit or stretch."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download** at the top right. The picture is saved at once, the button reads **Saved**, and a line at the bottom says where and how big it is, for example \"Saved to Downloads, 2304 × 1536 pixels.\" **Copy picture** puts the image on the clipboard instead.",
+          "shot": {
+            "name": "mockup-saved",
+            "alt": "After Download is chosen the button reads Saved. The Saved button, Copy picture and Open in the Design Studio are ringed.",
+            "caption": "Saved, with copy and Design Studio next to it."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Scenes with two or three screens",
+          "text": "Some scenes have two or three surfaces, such as Ember duet (a laptop and a phone). Under **Your design**, **Put it on** offers **All**, **Screen 1** and **Screen 2** so you can show a different picture on each. Choose one, then choose a picture.",
+          "shot": {
+            "name": "mockup-surfaces",
+            "alt": "The Ember duet scene. The Put it on choices All, Screen 1 and Screen 2 are ringed.",
+            "caption": "Choose the screen first."
+          }
+        },
+        {
+          "title": "A different picture on each screen",
+          "text": "With **Screen 2** chosen, the beach photo went onto the phone while the laptop kept the sample.",
+          "shot": {
+            "name": "mockup-surfaces-result",
+            "alt": "The laptop shows the sample design and the phone shows a beach photo. Screen 2 is ringed.",
+            "caption": "Two screens, two pictures."
+          }
+        },
+        {
+          "title": "Scene lighting",
+          "text": "Under **Scene lighting**, **Original** keeps the light of the photo and **Match design** takes its colour from your picture. Some scenes have coloured light of their own, and a colour pick appears so you can change it.",
+          "shot": {
+            "name": "mockup-lighting",
+            "alt": "The Scene lighting section with the Original and Match design choices ringed, in a neon scene.",
+            "caption": "Original or match your design."
+          }
+        },
+        {
+          "title": "Mood and light and colour",
+          "text": "Under **Mood**, choose **Natural**, **Bright**, **Moody**, **Warm**, **Cool**, **Film** or **Black and white**. The sliders move to match, and you can fine-tune them under **Light and colour**: **Exposure**, **Contrast**, **Saturation**, **Warmth**, **Tint**, **Highlights** and **Shadows**.",
+          "shot": {
+            "name": "mockup-mood",
+            "alt": "Mood is ringed with Moody chosen. The scene is darker, and the Exposure, Contrast and Saturation sliders have moved.",
+            "caption": "Moody lowers exposure and shadows."
+          }
+        },
+        {
+          "title": "Light on your design",
+          "text": "**Light on your design** sets how much the picture looks part of the scene: **Reflection**, **Screen glow**, **Scene light** and **Brightness**.",
+          "shot": {
+            "name": "mockup-light-on-design",
+            "alt": "The Light on your design section with sliders for Reflection, Screen glow, Scene light and Brightness.",
+            "caption": "Reflection and glow."
+          }
+        },
+        {
+          "title": "Effects",
+          "text": "Open **Effects** for **Film grain**, **Vignette**, **Colour fringe**, **Pixelate**, **Halftone dots**, **Dither** and **Glitch**. **Reset the whole look** puts every look setting back to how the scene was shot.",
+          "shot": {
+            "name": "mockup-effects",
+            "alt": "The Effects section is open with sliders from Film grain down to Glitch.",
+            "caption": "Seven effects."
+          }
+        },
+        {
+          "title": "Choose a shape",
+          "text": "Under **Shape**, choose **Original**, **Square**, **4:5**, **4:3**, **3:4**, **16:9** or **9:16**. A line under it says the size of the picture in pixels.",
+          "shot": {
+            "name": "mockup-shape",
+            "alt": "The Shape choices with 16:9 selected and ringed, and a line saying Wide 16:9, 2304 × 1296 pixels.",
+            "caption": "Pick the shape of the picture."
+          }
+        },
+        {
+          "title": "File type and size",
+          "text": "Open **More settings**. **File type** is **PNG**, **JPG** or **WebP**. PNG keeps every detail, and JPG and WebP make smaller files. **Size** is **Standard** or **Large**. Large is twice as wide and high, for print.",
+          "shot": {
+            "name": "mockup-file",
+            "alt": "More settings. The File type heading and the line about Standard and Large sizes are ringed.",
+            "caption": "File type and size."
+          }
+        },
+        {
+          "title": "Add the mockup to a design",
+          "text": "In the Design Studio, the Mockup studio window has **Add to design** instead of the page's **Open in the Design Studio** button. Choose it and the finished picture is placed on your page as an ordinary photo layer that you can move, crop and style.",
+          "shot": {
+            "name": "mockup-dialog",
+            "alt": "The Mockup studio window in the Design Studio with the Ember pillar scene. The top Add to design button and the Copy picture button are ringed.",
+            "caption": "Add to design is next to Download."
+          }
+        },
+        {
+          "title": "The mockup on the page",
+          "text": "The mockup appears as a picture on the page, with the usual photo tools in the bar above it.",
+          "shot": {
+            "name": "mockup-added",
+            "alt": "A phone in the Ember pillar scene is on a square white page, selected, with the photo tools in the bar above.",
+            "caption": "A mockup placed on a design."
+          }
+        },
+        {
+          "title": "Open in the Design Studio from the page",
+          "text": "On the stand-alone page, choose **Open in the Design Studio** at the bottom to carry the mockup into a design.",
+          "shot": {
+            "name": "mockup-apps",
+            "alt": "The Apps list in the Design Studio. The Apps button and the Mockup studio row are ringed.",
+            "caption": "Or start from Apps, then Mockup studio."
+          }
+        }
+      ],
+      "tips": [
+        "Choose **Light or dark** at the top to switch the page's own colours. It does not change your picture.",
+        "Use **Undo** and **Redo** in the bar under the picture if you do not like a change.",
+        "Your pictures stay on your device."
+      ],
+      "faq": [
+        {
+          "q": "What file types can I use?",
+          "a": "Pictures, including HEIC and HEIF from phones."
+        },
+        {
+          "q": "How do I make the download larger?",
+          "a": "Open More settings and set Size to Large."
+        },
+        {
+          "q": "Where did my download go?",
+          "a": "After a download the button reads Saved for a moment, and a line at the bottom says where it was saved and how large it is."
+        }
+      ],
+      "related": [
+        "mockup-generator",
+        "screenshot-beautifier",
+        "app-store-screenshots",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "animate-a-design",
+      "title": "Animate a design and save it as a video or GIF",
+      "summary": "Make the words and pictures on your page come in one after another, play it on the page, then save it as an MP4 video or a GIF. It is made on your device.",
+      "time": "4 min",
+      "featured": true,
+      "keywords": [
+        "animate",
+        "animation",
+        "gif maker",
+        "video from design",
+        "mp4",
+        "instagram reel",
+        "story animation",
+        "text animation",
+        "typewriter",
+        "entrance animation"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "video": {
+        "name": "animate-a-design",
+        "alt": "Screen recording: Apps, then Animate. The Rise in turn style is chosen and played, so the title and the line under it rise into place. Download video or GIF is chosen and the GIF file type is picked.",
+        "caption": "Pick a style, play it, then choose a video or a GIF."
+      },
+      "steps": [
+        {
+          "title": "Open Animate",
+          "text": "Open a design in the Design Studio, then choose **Apps** on the left and **Animate** (**Make it move: a video or a GIF**). The **Animate** panel opens with two tabs, **Whole page** and **Selected**.",
+          "shot": {
+            "name": "animate-open",
+            "alt": "The Apps list in the Design Studio. The Apps button and the Animate row are ringed. A photo with the title Summer sale is on the page.",
+            "caption": "Apps, then Animate."
+          }
+        },
+        {
+          "title": "Pick a style for the whole page",
+          "text": "On the **Whole page** tab the styles are **Rise in turn**, **Fade in turn**, **Pop**, **Typewriter titles**, **Slide**, **Gentle zoom on photos** and **None**. Each makes every element come in after the one behind it. A small picture on each tile shows the movement.",
+          "shot": {
+            "name": "animate-page",
+            "alt": "The Whole page tab. The six style tiles starting with Rise in turn, and the Whole page tab, are ringed.",
+            "caption": "Seven choices, including None."
+          }
+        },
+        {
+          "title": "Play it",
+          "text": "Choose a style, then choose **Play**. The page plays the animation. A button under the page reads **Stop** while it runs, and a tap on the page, `Esc` or any change also stops it. When nothing is playing the button reads **Animated** with the length, for example 5 s.",
+          "shot": {
+            "name": "animate-chosen",
+            "alt": "Rise in turn is chosen. The Play button and the Animated button under the page are ringed.",
+            "caption": "Play, and the Animated chip."
+          }
+        },
+        {
+          "title": "Watch it come in",
+          "text": "While it plays you see the words rise into place on top of the photo.",
+          "shot": {
+            "name": "animate-playing",
+            "alt": "The animation is playing. The Stop button under the page, with the time 1.5 s, is ringed.",
+            "caption": "Playing, with Stop under the page."
+          }
+        },
+        {
+          "title": "Set how long it lasts",
+          "text": "Drag **Length** to make the whole animation shorter or longer. The panel shows the length in seconds, for example 5.0 s.",
+          "shot": {
+            "name": "animate-length",
+            "alt": "The Length slider is ringed under the style tiles, set to 5.0 s.",
+            "caption": "Length of the whole animation."
+          }
+        },
+        {
+          "title": "Save it as a video or a GIF",
+          "text": "Choose **Download video or GIF**. The **Download** panel opens on the **Video** tab. Under **File type**, **MP4** is for Instagram, WhatsApp status, TikTok and YouTube Shorts, and **GIF** plays everywhere, even in email, with no sound. Pick a **Size**, check the line that says the size and about how many kilobytes or megabytes the file will be, then choose **Download**.",
+          "shot": {
+            "name": "animate-video",
+            "alt": "The Video tab of the Download panel, showing File type MP4 and GIF, and Size Small, Medium and Full. MP4 and Small are ringed.",
+            "caption": "File type and size."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Animate one thing",
+          "text": "Select a text or a picture on the page and open the **Selected** tab. Pick how it comes in: **Fade**, **Rise**, **Drop**, **Slide left**, **Slide right**, **Pop**, **Zoom**, **Wipe**, **Typewriter** or **Blur in**. **None** turns it off for that element.",
+          "shot": {
+            "name": "animate-selected",
+            "alt": "The Selected tab with entrance tiles None, Fade, Rise, Drop and more. The Selected tab and a tile are ringed.",
+            "caption": "Pick an entrance for the selected element."
+          }
+        },
+        {
+          "title": "Delay, Speed and Feel",
+          "text": "On the **Selected** tab, **Delay** sets how long the element waits before it comes in. **Speed** sets how long the movement takes. **Feel** is **Smooth**, **Gentle** or **Bouncy**. **Apply to all text** gives every text on the page the same entrance, delay, speed and feel.",
+          "shot": {
+            "name": "animate-timing",
+            "alt": "The Delay slider, the Feel choices and the Apply to all text button are ringed. Pop is chosen and Bouncy is selected.",
+            "caption": "Delay, speed, feel and apply to all text."
+          }
+        },
+        {
+          "title": "GIF options",
+          "text": [
+            "With **GIF** chosen the panel adds **Plays**: **Over and over**, **Once** or **3 times**. **Size** is **Small**, **Medium** or **Large**, and **Length** sets the seconds. The line under **Estimated** gives the pixel size, the length and about how big the file will be.",
+            "A GIF has no sound and is best short and small."
+          ],
+          "shot": {
+            "name": "animate-gif",
+            "alt": "The GIF settings. The note about GIFs and the Estimated size line, 480 × 318, 5 s, about 1.2 MB, are ringed.",
+            "caption": "GIF choices and the estimate."
+          }
+        },
+        {
+          "title": "Share and privacy",
+          "text": "**Share** hands the file to another app where your browser allows it. Where it does not, **Share** downloads the file and shows how to send it. The panel says the file is made on this device and nothing is uploaded."
+        },
+        {
+          "title": "Turn the animation off",
+          "text": "Choose **None** on the **Whole page** tab to take the animation off every element. The **Animated** button under the page goes away."
+        }
+      ],
+      "tips": [
+        "Choose Typewriter titles for headlines, and Gentle zoom on photos for a slow push in on a picture.",
+        "Keep the GIF short. A shorter length and Small size make a much smaller file.",
+        "The animation is saved with the design, so it is there when you open the design again."
+      ],
+      "faq": [
+        {
+          "q": "Does a GIF have sound?",
+          "a": "No. A GIF never has sound."
+        },
+        {
+          "q": "Is my design uploaded to make the video?",
+          "a": "No. The video or GIF is made on your device."
+        },
+        {
+          "q": "How do I stop it playing?",
+          "a": "Choose Stop under the page, tap the page, or press Esc."
+        }
+      ],
+      "related": [
+        "add-and-style-text",
+        "download-a-design",
+        "carousel-maker",
+        "quote-cards"
+      ]
+    },
+    {
+      "slug": "maps-in-a-design",
+      "title": "Put a styled map in a design",
+      "summary": "Search for a place, pick one of 25 map themes, add pins, and place the map on your page as a picture. It needs an internet connection and one yes from you before it fetches any map.",
+      "time": "4 min",
+      "featured": false,
+      "keywords": [
+        "map",
+        "map maker",
+        "location map",
+        "invitation map",
+        "wedding map",
+        "styled map",
+        "openstreetmap",
+        "pin on map",
+        "map poster"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Map",
+          "text": "In the Design Studio, choose **Apps** on the left and then **Map** (**A styled map of any place**). The **Maps** panel opens.",
+          "shot": {
+            "name": "maps-open",
+            "alt": "The Apps list in the Design Studio. The Apps button and the Map row, which reads A styled map of any place, are ringed.",
+            "caption": "Apps, then Map."
+          }
+        },
+        {
+          "title": "Say yes to online maps, once",
+          "text": [
+            "Real maps are not stored in the app. The first time, a card asks **Show real maps?** It says that the area you look at is downloaded as map tiles from OpenFreeMap (OpenStreetMap data), and that a place you search for is sent to OpenStreetMap's place search (Nominatim). Nothing else leaves your device.",
+            "Choose **Allow** to continue, or **Not now** to keep maps off. You can change this later in Settings. Without an internet connection and without **Allow**, no map can be drawn."
+          ],
+          "shot": {
+            "name": "maps-consent",
+            "alt": "The Show real maps? card, with the Allow and Not now buttons ringed.",
+            "caption": "The one question, before any map is fetched."
+          }
+        },
+        {
+          "title": "Search for a place",
+          "text": "Type a place in **Search a place** and choose **Search** (or press `Enter`). A short list of matching places appears. Click the one you want.",
+          "shot": {
+            "name": "maps-results",
+            "alt": "Colosseum, Rome has been typed into Search a place. Two Colosseum results are listed below, and the search box and the Search button are ringed.",
+            "caption": "Pick a result from the list."
+          }
+        },
+        {
+          "title": "Move and zoom the map",
+          "text": "The map jumps to the place and shows it in the preview, with a pin in the middle. Drag the map to move it. The plus and minus buttons under the preview zoom in and out.",
+          "shot": {
+            "name": "maps-search",
+            "alt": "A round map preview of the area around the Colosseum with a red pin in the middle. The preview is ringed.",
+            "caption": "Drag and zoom the preview."
+          }
+        },
+        {
+          "title": "Choose a theme",
+          "text": "Under **Theme**, click a look. There are 25, such as **Original**, **Clean light**, **Clean dark**, **Street**, **Minimal mono**, **Sepia**, **Blueprint**, **Navy & gold**, **Watercolour**, **Ocean** and **Forest**, plus **Your colours** to use your own. Each tile is a small drawing of the theme.",
+          "shot": {
+            "name": "maps-themes",
+            "alt": "The Theme heading and the tiles Original, Clean light, Clean dark, Street, Minimal mono and Sepia.",
+            "caption": "25 themes."
+          }
+        },
+        {
+          "title": "See the theme on your place",
+          "text": "The preview redraws in the theme you picked.",
+          "shot": {
+            "name": "maps-blueprint",
+            "alt": "A round blue map of the Colosseum area in the Blueprint theme. The preview is ringed.",
+            "caption": "The Blueprint theme."
+          }
+        },
+        {
+          "title": "Add it to your design",
+          "text": "Choose **Add to design**. The map is drawn at twice its placed size and lands on your page as a picture, with a small credit line under it. Select the map and choose **Edit map** in the bar above the page to reopen the same view, theme and pins.",
+          "shot": {
+            "name": "maps-added",
+            "alt": "A blue wide map of the Colosseum is on the page with the credit line © OpenStreetMap contributors under it. The Edit map button above the page is ringed.",
+            "caption": "The map is on the page. Edit map brings the panel back."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Shape of the map",
+          "text": "Under **Shape**, choose the proportions of the picture: **Square**, **Wide**, **Tall** or **Banner**.",
+          "shot": {
+            "name": "maps-shape",
+            "alt": "The Shape heading with the choices Square, Wide, Tall and Banner.",
+            "caption": "Proportions."
+          }
+        },
+        {
+          "title": "Pins",
+          "text": [
+            "Choose **Pin centre** to drop a pin in the middle of the preview, or search for a place to pin it. Under **Pins**, pick the look: a pin, a heart, a star, a dot, a flag or a paw, or the cross to remove them. A line says how many pins there are.",
+            "**Join the pins with a line** draws a dotted trip line from pin to pin. **Remove the pins** takes them all away."
+          ],
+          "shot": {
+            "name": "maps-pins",
+            "alt": "The Pins section with pin styles and the Join the pins with a line switch, and Show switches below.",
+            "caption": "Pin styles and the trip line."
+          }
+        },
+        {
+          "title": "Pin centre and My location",
+          "text": "**My location** centres the map on where you are. It only works where your browser and the site allow it, and your browser asks you first.",
+          "shot": {
+            "name": "maps-pin",
+            "alt": "The Pin centre and My location buttons under the map preview are ringed.",
+            "caption": "Pin centre and My location."
+          }
+        },
+        {
+          "title": "What to show",
+          "text": "Under **Show**, switch **Labels**, **Roads**, **Buildings**, **Water**, **Parks and green** and **Places of interest** on or off to make the map as quiet or as busy as you like. **Label font** changes the lettering. It defaults to the theme's own font.",
+          "shot": {
+            "name": "maps-show",
+            "alt": "The Show heading with switches for Labels, Roads, Buildings, Water, Parks and green and Places of interest, and the Label font menu.",
+            "caption": "Switches and label font."
+          }
+        },
+        {
+          "title": "The credit line",
+          "text": "**Add the credit line under the map** adds the line \"© OpenStreetMap contributors\" as ordinary text under the map. OpenStreetMap's licence asks for it wherever the map is shown, so leave it on. It is also kept in Credits.",
+          "shot": {
+            "name": "maps-credit",
+            "alt": "The Credit heading and the Add the credit line under the map switch, which is ringed.",
+            "caption": "Leave the credit on."
+          }
+        }
+      ],
+      "tips": [
+        "Drag the preview until the place sits where you want it before you choose Add to design.",
+        "The map is a picture, so it keeps the look you chose. Use Edit map to change it later.",
+        "Use a quiet theme such as Clean light under text, and a bold one such as Blueprint when the map is the main thing."
+      ],
+      "faq": [
+        {
+          "q": "Does the map work offline?",
+          "a": "No. The map tiles and the place search come from the internet, and only after you choose Allow."
+        },
+        {
+          "q": "What leaves my device?",
+          "a": "The map area you look at is requested as tiles, and a place you search for is sent to the place search. Nothing else leaves your device."
+        },
+        {
+          "q": "Can I use the map in my own designs and products?",
+          "a": "The panel says map data comes from OpenStreetMap volunteers and that you can use your map in anything you make, as long as the small © OpenStreetMap credit stays visible."
+        }
+      ],
+      "related": [
+        "invitation-with-qr-code",
+        "wedding-invitation-maker",
+        "invitation-maker"
+      ]
+    },
+    {
+      "slug": "three-d-objects",
+      "title": "Add a 3D object and turn it to any angle",
+      "summary": "Add a soft, glossy 3D object, such as a heart, a sphere or an emoji face, and turn it to any angle. Change the light, the finish and the colour. It stays sharp when you download.",
+      "time": "3 min",
+      "featured": false,
+      "keywords": [
+        "3d objects",
+        "3d elements",
+        "3d heart",
+        "3d icons",
+        "rotate 3d",
+        "glossy object",
+        "3d shapes",
+        "3d emoji"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open 3D objects",
+          "text": "In the Design Studio, choose **Elements** on the left. In the list of categories, choose **3D**. The panel is called **3D** and has a **Search 102 3D objects** box.",
+          "shot": {
+            "name": "threed-open",
+            "alt": "The Elements panel. The Elements button on the left and the 3D category in the list are ringed.",
+            "caption": "Elements, then 3D."
+          }
+        },
+        {
+          "title": "Pick an object",
+          "text": "The objects are in groups such as **Shapes**, **Faces** and **Hearts & stars**. Use **See all** next to a group to see every object in it, or type in the search box. Click an object to add it to your page.",
+          "shot": {
+            "name": "threed-catalogue",
+            "alt": "The 3D panel with the Search 102 3D objects box ringed, and a sphere, a cube, a torus, a cone, a cylinder and a capsule under Shapes.",
+            "caption": "102 objects in groups."
+          }
+        },
+        {
+          "title": "It is on the page",
+          "text": "The object appears on the page, selected. The panel changes to **3D object** with **Rotate in 3D** and **Change** at the top, and a round **3D** handle appears beside the object. A short tip explains **Rotate in 3D**.",
+          "shot": {
+            "name": "threed-added",
+            "alt": "A glossy red 3D heart on a white page, selected, with the 3D object panel open on the left.",
+            "caption": "A 3D heart on the page."
+          }
+        },
+        {
+          "title": "Pick a view",
+          "text": "Under **Views**, each tile shows your object from a different side: **Hero ¾**, **Front**, **Left**, **Right**, **Top**, **Isometric** and **Playful tilt**. Click one to turn the object there.",
+          "shot": {
+            "name": "threed-views",
+            "alt": "The Views tiles Hero, Front, Left, Right, Top, Isometric and Playful tilt. Isometric is ringed and chosen.",
+            "caption": "Seven ready-made views."
+          }
+        },
+        {
+          "title": "Turn it by hand",
+          "text": "Choose **Rotate in 3D**, then drag the object on the page to turn it. The button changes to **Done turning**, and a **Done** button appears over the page. Choose either to finish. You can also drag the round **3D** handle beside the object, or use the arrow keys.",
+          "shot": {
+            "name": "threed-rotate",
+            "alt": "The heart has been turned onto its side by dragging. The Done turning button and the Done button over the page show that turning is on.",
+            "caption": "Drag to turn, then Done."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Angle: tilt, turn and roll",
+          "text": "Under **Angle**, **Tilt** leans the object towards you or away, **Turn** spins it round, and **Roll** rolls it like a wheel. Each shows its value in degrees. Under **Camera**, **Perspective** sets how strong the depth looks and **Size in frame** sets how large it is.",
+          "shot": {
+            "name": "threed-angle",
+            "alt": "The Angle heading with the Tilt, Turn and Roll sliders. Turn has been moved.",
+            "caption": "Tilt, turn and roll."
+          }
+        },
+        {
+          "title": "Light",
+          "text": "**Light** is **Studio**, **Soft**, **Dramatic** or **Flat**. Try each one and watch the shading and shadow change.",
+          "shot": {
+            "name": "threed-light",
+            "alt": "The Light heading with the choices Studio, Soft, Dramatic and Flat.",
+            "caption": "Four lighting setups."
+          }
+        },
+        {
+          "title": "Finish",
+          "text": "**Finish** is **Glossy**, **Matte**, **Clay** or **Glass**. Each changes how the surface catches the light.",
+          "shot": {
+            "name": "threed-finish",
+            "alt": "The Finish heading with Glossy, Matte, Clay and Glass. Glass is chosen and the heart looks like red glass.",
+            "caption": "A glass finish."
+          }
+        },
+        {
+          "title": "Colours and shadow",
+          "text": "Under **Colours**, choose **Main colour** or one of the quick colours to recolour the object. **Original** puts the colours back. **Shadow** turns the soft shadow under the object on or off. **Reset view** puts the angle back to how it started.",
+          "shot": {
+            "name": "threed-colour",
+            "alt": "The Colours section with the Main colour button ringed, a row of quick colours, the Shadow switch and the Reset view button.",
+            "caption": "Recolour the object."
+          }
+        },
+        {
+          "title": "Change the object, and the usual tools",
+          "text": "Choose **Change** at the top of the panel to swap to a different object and keep your angle and colours. The 3D object is an ordinary layer, so you can move, resize, duplicate, lock and delete it. **Effects** and the opacity control in the bar above the page work on it like on a photo."
+        }
+      ],
+      "tips": [
+        "Try the Isometric view for icons and the Playful tilt for stickers.",
+        "Use the Shadow switch to match the object to a flat design.",
+        "If your browser cannot draw 3D, the panel says so and the object shows as a flat picture."
+      ],
+      "faq": [
+        {
+          "q": "Is the 3D object sharp when I download?",
+          "a": "Yes. It is drawn again at the download size, so PNG, JPG, WebP and PDF stay sharp."
+        },
+        {
+          "q": "Where do the objects come from?",
+          "a": "They are JustEdit's own, built from code and released under CC0."
+        },
+        {
+          "q": "Are the objects fetched from another website?",
+          "a": "No. They are files that come with JustEdit."
+        }
+      ],
+      "related": [
+        "shapes-and-elements",
+        "icons-stickers-and-emoji",
+        "illustrations",
+        "effects-on-layers"
+      ]
+    }
+  ]
+}

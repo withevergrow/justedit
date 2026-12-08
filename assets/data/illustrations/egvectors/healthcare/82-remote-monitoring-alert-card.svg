@@ -1,0 +1,125 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s82-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s82-glow" cx="0.32" cy="0.32" r="0.52">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s82-glow-2" cx="0.78" cy="0.72" r="0.45">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s82-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s82-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s82-glow-2)"/>
+
+<!-- Main RPM Threshold Alert Console -->
+<rect x="66" y="76" width="596" height="444" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="58" y="68" width="596" height="444" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="58" y="68" width="596" height="444" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Header -->
+<rect x="84" y="92" width="184" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="84" y="110" width="114" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="520" y="92" width="110" height="26" rx="13" class="c-danger-soft" fill="#FEF2F2"/>
+<circle cx="536" cy="105" r="4.5" class="c-danger" fill="#EF4444"/>
+<rect x="548" y="102" width="66" height="6" rx="3" class="c-danger" fill="#EF4444"/>
+<line x1="58" y1="140" x2="654" y2="140" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Priority Breach Card (Top) -->
+<rect x="84" y="160" width="546" height="198" rx="14" class="c-danger-soft" fill="#FEF2F2" fill-opacity="0.65"/>
+<rect x="84" y="160" width="546" height="198" rx="14" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="84" y="160" width="7" height="198" rx="3.5" class="c-danger" fill="#EF4444"/>
+
+<!-- Alert Icon & Metric -->
+<rect x="108" y="178" width="38" height="38" rx="10" class="c-danger" fill="#EF4444"/>
+<rect x="125" y="187" width="4" height="13" rx="2" class="c-surface" fill="#FFFFFF"/>
+<circle cx="127" cy="205" r="2.2" class="c-surface" fill="#FFFFFF"/>
+<rect x="160" y="182" width="166" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="160" y="200" width="110" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<!-- Threshold Trend Chart Crossing Dashed Limit -->
+<rect x="108" y="232" width="498" height="74" rx="10" class="c-surface" fill="#FFFFFF"/>
+<line x1="120" y1="256" x2="592" y2="256" class="c-muted-stroke" stroke="#94A3B8" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M122 292 L196 286 L270 288 L344 274 L418 264 L492 246 L576 242" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="492" cy="246" r="5" class="c-danger" fill="#EF4444"/>
+<circle cx="576" cy="242" r="6" class="c-danger" fill="#EF4444"/>
+<circle cx="576" cy="242" r="10" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Action Buttons inside Alert Card -->
+<rect x="108" y="318" width="112" height="26" rx="13" class="c-danger" fill="#EF4444"/>
+<rect x="128" y="328" width="72" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+<rect x="230" y="318" width="108" height="26" rx="13" class="c-surface" fill="#FFFFFF"/>
+<rect x="250" y="328" width="68" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+<!-- Secondary Alert Rows -->
+<rect x="84" y="376" width="546" height="54" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="110" cy="403" r="6" class="c-warning" fill="#F59E0B"/>
+<rect x="128" y="394" width="148" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="128" y="408" width="96" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="536" y="392" width="74" height="22" rx="11" class="c-warning-soft" fill="#FFFBEB"/>
+<rect x="548" y="400" width="50" height="6" rx="3" class="c-warning" fill="#F59E0B"/>
+
+<rect x="84" y="442" width="546" height="54" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="110" cy="469" r="6" class="c-success" fill="#10B981"/>
+<rect x="128" y="460" width="136" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="128" y="474" width="88" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="536" y="458" width="74" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="548" y="466" width="50" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Floating 2.5D Cellular RPM Gateway Status Widget (Right) -->
+<rect x="518" y="330" width="244" height="196" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="510" y="322" width="244" height="196" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="510" y="322" width="244" height="196" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="530" y="342" width="40" height="40" rx="12" class="c-accent-soft" fill="#ECFEFF"/>
+<path d="M540 368 A14 14 0 0 1 560 368 M544 364 A9 9 0 0 1 556 364" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+<circle cx="550" cy="370" r="2.5" class="c-accent" fill="#06B6D4"/>
+
+<rect x="582" y="348" width="112" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="582" y="364" width="76" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<rect x="530" y="400" width="204" height="48" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="546" y="414" width="102" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.78"/>
+<rect x="546" y="428" width="152" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+<rect x="530" y="464" width="204" height="32" rx="16" class="c-primary" fill="#4F46E5"/>
+<rect x="580" y="477" width="104" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+</svg>

@@ -1,0 +1,214 @@
+/* JustEdit panel UX (le-panelux.js): folds, the "i" on options, the hover card and the explainer dialog.
+   Both studios. Tokens only (docs/DESIGN.md). The fold's resting look (title row and chevron) is in studio.css and
+   pdf-studio.css, so a fold drawn before this file arrives already looks right. */
+
+.le-sr, .le-help-sr {
+  position: absolute !important; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; border: 0;
+}
+
+/* ---------- Folds ---------- */
+.le-fold > summary.le-fold-sum { -webkit-tap-highlight-color: transparent; }
+.le-fold-n {
+  flex: 0 0 auto; min-width: 20px; height: 20px; padding: 0 7px; box-sizing: border-box;
+  display: inline-grid; place-items: center; border-radius: var(--r-pill);
+  background: var(--fill, var(--surface-2)); color: var(--muted);
+  font-size: 11px; font-weight: 650; letter-spacing: 0; text-transform: none; font-variant-numeric: tabular-nums;
+  transition: opacity var(--dur-2, .25s) var(--ease-out, ease);
+}
+.le-fold-n[hidden] { display: none; }
+.le-fold[open]:not(.is-closing) > summary .le-fold-n { opacity: .72; }
+/* The chevron from the resting styles turns with the fold; the enhanced fold animates it. */
+.le-fold.is-enhanced > summary::after { transition: transform var(--dur-2, .25s) var(--ease-out, ease); }
+.le-fold.is-closing > summary::after { transform: rotate(-45deg); }
+.le-fold-chev { display: none; }
+.le-fold > summary:hover { color: var(--ink); }
+.le-fold > summary:hover::after { border-color: var(--ink); }
+.le-fold > summary:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.le-fold[open] > :not(summary) { animation: le-fold-in var(--dur-2, .25s) var(--ease-out, ease) both; }
+@keyframes le-fold-in { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+
+/* ---------- The "i" ---------- */
+.le-help-rel { position: relative; }
+.le-help-i {
+  -webkit-appearance: none; appearance: none; border: 0; margin: 0; padding: 0; background: none; font: inherit;
+  display: inline-grid; place-items: center; flex: 0 0 auto; position: relative;
+  width: 18px; height: 18px; border-radius: 50%; color: var(--faint); cursor: help;
+  vertical-align: -3px; line-height: 0; letter-spacing: 0; text-transform: none;
+  transition: color var(--dur-1, .15s) var(--ease-out, ease), background-color var(--dur-1, .15s) var(--ease-out, ease), opacity var(--dur-1, .15s) var(--ease-out, ease);
+}
+.le-help-i svg { width: 15px; height: 15px; display: block; }
+/* A finger-sized target around the small glyph. */
+.le-help-i::before { content: ""; position: absolute; inset: -9px; border-radius: 50%; }
+.le-help-i:hover, .le-help-i:focus-visible { color: var(--accent); background: var(--accent-softer, var(--accent-soft)); }
+button.le-help-i:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 1px; }
+.le-help-i.is-inline { margin-left: 6px; }
+.le-help-nb { white-space: nowrap; }
+.le-help-i.is-corner {
+  position: absolute; top: 4px; right: 4px; z-index: 2; width: 20px; height: 20px;
+  background: var(--surface); color: var(--muted); box-shadow: var(--shadow-xs, 0 0 0 1px var(--line));
+  opacity: 0; transform: scale(.85);
+  transition: opacity var(--dur-1, .15s) var(--ease-out, ease), transform var(--dur-1, .15s) var(--ease-out, ease), color var(--dur-1, .15s) var(--ease-out, ease);
+}
+.le-help-i.is-corner::before { inset: -6px; }
+.le-help-host:hover > .le-help-i.is-corner, .le-help-host:focus-visible > .le-help-i.is-corner, .le-help-i.is-corner:hover { opacity: 1; transform: none; }
+/* Info tips off (the studio's app menu or Settings): one attribute on <html> hides every "i" and the card, so panels
+   drawn later follow on their own. The "i" is absolute in a corner or the last thing on a line, so nothing shifts. */
+:root[data-le-tips="off"] .le-help-i, :root[data-le-tips="off"] .le-help-card { display: none !important; }
+/* Touch screens have no hover: the "i" stays visible, quietly. */
+@media (hover: none) {
+  .le-help-i.is-corner { opacity: .75; transform: none; width: 16px; height: 16px; top: 3px; right: 3px; background: none; box-shadow: none; color: var(--muted); }
+  .le-help-i.is-corner svg { width: 14px; height: 14px; }
+  .le-help-i.is-corner::before { inset: -10px; }
+}
+/* Touch: the "i" button itself is a 44 px target (WCAG 2.5.5), drawn exactly as before. Padding keeps the glyph and
+   the hover/focus circle at 18 px (background clipped to the content box), negative margins give the extra 26 px
+   back to the layout, so nothing around it moves. */
+@media (hover: none), (pointer: coarse) {
+  button.le-help-i { box-sizing: border-box; width: 44px; height: 44px; padding: 13px; margin: -13px; background-clip: content-box; }
+  button.le-help-i.is-inline { margin-left: -7px; }
+  .sx-sec-head h3 > button.le-help-i { margin-right: -13px; }
+  summary button.le-help-i { margin-left: -9px; }
+  button.le-help-i::before { inset: 0; }
+  button.le-help-i:focus-visible { outline-offset: -12px; }
+}
+/* Section titles that spread their content: keep the "i" beside the words. */
+.ps-sec-title > .le-help-i, .sx-sec-head h3 > .le-help-i { margin-right: auto; }
+/* The title's last word is wrapped with its "i" (attachInline); in a spreading (space-between) title it became its own
+   flex item and was pushed to the far edge ("Selected ........ pages"). Keep it beside the words, a space apart. */
+.ps-sec-title > .le-help-nb { margin-left: -4px; margin-right: auto; }
+/* The studio's section title is a plain block: the word keeps its space before it. */
+.sx-sec-head h3 > .le-help-nb { margin-left: 0; margin-right: 0; }
+/* No "i" on a filled primary button (le-panelux.js leaves it quiet; this hides one drawn before that rule). */
+.btn-primary > .le-help-i, .btn-gold > .le-help-i { display: none; }
+/* In a summary the "i" must not look like part of the title's capitals. */
+summary .le-help-i { margin-left: 4px; }
+
+/* ---------- Chips: no "i"; right-click, a long press, Shift+F10 or the menu key opens this popover (le-panelux.js openInfo) ---------- */
+.le-help-chip { -webkit-touch-callout: none; }
+.le-help-chip > .le-help-i { display: none; }
+.pk-pop.le-help-info-pop { width: 280px; padding: 4px 4px 4px; }
+.le-help-info { display: grid; gap: 2px; }
+.le-help-info-tx { margin: 0 10px 6px; color: var(--muted); font: 400 13px/1.45 var(--font); }
+.le-help-info .pk-menu-row { color: var(--accent); font-weight: 600; }
+.le-help-info .pk-menu-row > svg { width: 16px; height: 16px; color: currentColor; }
+.le-help-info .pk-menu-row:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: -2px; }
+.le-help-info .pk-menu-row > kbd { min-width: 18px; padding: 0 4px; border: 1px solid var(--line); border-radius: 4px; text-align: center; color: var(--muted); }
+@media (pointer: coarse) { .le-help-info .pk-menu-row > kbd { display: none; } }
+
+/* ---------- Hover card ---------- */
+.le-help-card {
+  position: fixed; z-index: 1240; left: 0; top: 0; width: 288px; max-width: calc(100vw - 16px); box-sizing: border-box;
+  border-radius: var(--pop-radius, 14px); background: var(--pop-bg, var(--surface)); border: var(--hair-w, 1px) solid var(--pop-border, var(--line));
+  -webkit-backdrop-filter: var(--sheet-filter, none); backdrop-filter: var(--sheet-filter, none);
+  box-shadow: var(--shadow-lg); color: var(--ink); overflow: hidden; pointer-events: auto;
+  opacity: 0; transform: scale(.97); transform-origin: left center;
+  transition: opacity var(--dur-1, .15s) var(--ease-out, ease), transform var(--dur-2, .25s) var(--ease-out, ease);
+}
+.le-help-card[data-side="left"] { transform-origin: right center; }
+.le-help-card[data-side="below"] { transform-origin: top center; }
+.le-help-card[data-side="above"] { transform-origin: bottom center; }
+.le-help-card.is-in { opacity: 1; transform: none; }
+.le-help-card[hidden] { display: none; }
+.le-help-card .le-help-media { border-radius: 0; }
+.le-help-text { padding: 12px 14px 13px; display: grid; gap: 4px; }
+.le-help-text strong { font-size: 14px; font-weight: 650; letter-spacing: -0.01em; color: var(--ink); }
+.le-help-text p { margin: 0; font-size: 13px; line-height: 1.45; color: var(--muted); }
+.le-help-text small { margin-top: 4px; font-size: 11.5px; color: var(--faint); }
+
+/* ---------- Before / after ---------- */
+.le-help-media { position: relative; display: block; background: var(--surface-2); overflow: hidden; }
+.le-help-media.is-wait { aspect-ratio: 16 / 9; }
+.le-help-media.is-wait .skel { position: absolute; inset: 0; border-radius: 0; }
+.le-help-media.is-split { aspect-ratio: 16 / 9; }
+.le-help-media.is-split img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+.le-help-media.is-split .le-help-a { clip-path: inset(0 0 0 var(--split, 50%)); }
+.le-help-rule { position: absolute; top: 0; bottom: 0; left: var(--split, 50%); width: 2px; margin-left: -1px; background: var(--on-primary, #fff); box-shadow: 0 0 0 .5px rgba(0, 0, 0, .25); pointer-events: none; }
+.le-help-tag {
+  position: absolute; bottom: 8px; padding: 2px 8px; border-radius: var(--r-pill); font-size: 11px; font-weight: 650; letter-spacing: .01em;
+  background: var(--toast-bg, rgba(0, 0, 0, .6)); color: var(--inverse-text, #fff); pointer-events: none;
+}
+.le-help-tag.is-b { left: 8px; }
+.le-help-tag.is-a { right: 8px; }
+.le-help-range {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize;
+  -webkit-appearance: none; appearance: none; background: none;
+}
+.le-help-range:focus-visible + * , .le-help-media:focus-within .le-help-rule { width: 3px; background: var(--focus-ring); }
+.le-help-media.is-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); }
+.le-help-media.is-pair:has(> figure:only-child) { grid-template-columns: 1fr; }
+.le-help-media.is-pair figure { margin: 0; position: relative; aspect-ratio: 4 / 3; background: var(--surface-2); }
+.le-help-media.is-pair img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.le-help-media.is-pair figcaption {
+  position: absolute; left: 8px; bottom: 8px; padding: 2px 8px; border-radius: var(--r-pill); font-size: 11px; font-weight: 650;
+  background: var(--toast-bg, rgba(0, 0, 0, .6)); color: var(--inverse-text, #fff);
+}
+
+/* ---------- Dialog ---------- */
+.le-help-modal { position: fixed; inset: 0; z-index: 1250; display: grid; place-items: center; padding: 24px; }
+.le-help-scrim { position: absolute; inset: 0; background: rgba(0, 0, 0, .32); opacity: 0; transition: opacity var(--dur-2, .25s) var(--ease-out, ease); }
+.le-help-sheet {
+  position: relative; width: min(560px, 100%); max-height: min(720px, calc(100vh - 48px)); max-height: min(720px, calc(100dvh - 48px));
+  display: flex; flex-direction: column; box-sizing: border-box; overflow: hidden; outline: none;
+  border-radius: var(--sheet-radius, 22px); background: var(--surface); color: var(--ink);
+  border: var(--hair-w, 1px) solid var(--pop-border, var(--line)); box-shadow: var(--shadow-lg);
+  opacity: 0; transform: translateY(8px) scale(.98);
+  transition: opacity var(--dur-2, .25s) var(--ease-out, ease), transform var(--dur-3, .35s) var(--ease-out, ease);
+}
+.le-help-modal.is-in .le-help-scrim { opacity: 1; }
+.le-help-modal.is-in .le-help-sheet { opacity: 1; transform: none; }
+.le-help-modal.is-out .le-help-sheet { opacity: 0; transform: translateY(6px) scale(.99); transition-duration: .18s; }
+.le-help-grab { display: none; }
+.le-help-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 18px 14px 10px 22px; }
+.le-help-head h2 { margin: 0; font-size: 20px; line-height: 1.25; font-weight: 680; letter-spacing: -0.015em; color: var(--ink); }
+.le-help-x {
+  -webkit-appearance: none; appearance: none; border: 0; cursor: pointer; flex: 0 0 auto;
+  width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%;
+  background: var(--fill, var(--surface-2)); color: var(--muted);
+}
+.le-help-x svg { width: 18px; height: 18px; }
+.le-help-x:hover { color: var(--ink); background: var(--fill-2, var(--surface-3)); }
+.le-help-x:focus-visible, .le-help-foot .btn:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.le-help-body { overflow-y: auto; overscroll-behavior: contain; padding: 4px 22px 8px; }
+.le-help-body .le-help-media { border-radius: var(--card-radius, 14px); margin: 0 0 16px; }
+.le-help-body .le-help-media.is-split, .le-help-body .le-help-media.is-wait { aspect-ratio: 16 / 9; }
+.le-help-body p { margin: 0 0 10px; font-size: 15px; line-height: 1.55; color: var(--text); }
+.le-help-body .le-help-lead { font-size: 16px; font-weight: 560; color: var(--ink); }
+.le-help-body h3 { margin: 18px 0 8px; font-size: 12px; font-weight: 720; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.le-help-where { list-style: none; margin: 0 0 8px; padding: 0; display: grid; gap: 8px; }
+.le-help-where li { display: grid; grid-template-columns: 18px 1fr; gap: 10px; align-items: start; font-size: 14.5px; line-height: 1.45; color: var(--text); }
+.le-help-where svg { width: 16px; height: 16px; margin-top: 2px; color: var(--private, var(--ok)); }
+.le-help-tip { margin-top: 14px !important; padding: 10px 12px; border-radius: var(--r-md, 12px); background: var(--surface-2); font-size: 14px !important; }
+.le-help-tip b { color: var(--ink); margin-right: 4px; }
+.le-help-foot {
+  display: flex; justify-content: flex-end; gap: 10px; padding: 12px 22px 18px;
+  padding-bottom: max(18px, env(safe-area-inset-bottom)); border-top: var(--hair-w, 1px) solid var(--line);
+}
+.le-help-foot .btn { min-height: var(--target, 44px); min-width: 96px; }
+
+/* Phones: a bottom sheet. */
+@media (max-width: 640px) {
+  .le-help-modal { place-items: end stretch; padding: 0; }
+  .le-help-sheet {
+    width: 100%; max-height: 88vh; max-height: 88dvh; border-radius: var(--sheet-radius, 22px) var(--sheet-radius, 22px) 0 0;
+    border-left: 0; border-right: 0; border-bottom: 0; transform: translateY(24px);
+  }
+  .le-help-modal.is-out .le-help-sheet { transform: translateY(24px); }
+  .le-help-grab { display: block; width: 36px; height: 5px; border-radius: 3px; background: var(--border-hover, var(--line)); margin: 8px auto 0; }
+  .le-help-head { padding: 10px 12px 8px 18px; }
+  .le-help-head h2 { font-size: 19px; }
+  .le-help-body { padding: 2px 18px 8px; }
+  .le-help-foot { padding: 10px 18px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }
+  .le-help-foot .btn { flex: 1 1 0; }
+}
+html.le-help-open, html.le-help-open body { overflow: hidden; }
+
+@media (prefers-reduced-motion: reduce) {
+  .le-fold[open] > :not(summary) { animation: none; }
+  .le-help-card, .le-help-sheet, .le-help-scrim, .le-help-i, .le-fold.is-enhanced > summary::after { transition: none; }
+  .le-help-card { transform: none; }
+  .le-help-sheet { transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .le-help-card { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
+}

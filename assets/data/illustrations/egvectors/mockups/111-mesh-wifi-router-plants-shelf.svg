@@ -1,0 +1,110 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s111-dots" width="28" height="28" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.32"/>
+    </pattern>
+    <radialGradient id="s111-glow" cx="56%" cy="44%" r="54%">
+      <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.18"/>
+      <stop offset="60%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.08"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s111-dots)"/>
+  <rect width="800" height="600" fill="url(#s111-glow)"/>
+
+  <!-- Minimalist Wall Frame Art Backdrop -->
+  <rect x="116" y="76" width="124" height="148" rx="12" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <rect x="130" y="90" width="96" height="120" rx="6" class="c-surface-alt" fill="#F1F5F9"/>
+  <circle cx="196" cy="120" r="14" class="c-accent-soft" fill="#ECFEFF"/>
+  <polygon points="130,210 170,152 206,210" class="c-primary" fill="#4F46E5" fill-opacity="0.22"/>
+  <polygon points="164,210 198,166 226,210" class="c-accent" fill="#06B6D4" fill-opacity="0.25"/>
+
+  <!-- Mesh Signal Rings Around Primary & Satellite Routers -->
+  <circle cx="432" cy="284" r="126" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.8" stroke-opacity="0.32" stroke-dasharray="6 5"/>
+  <circle cx="432" cy="284" r="176" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.5" stroke-opacity="0.2"/>
+  <circle cx="614" cy="316" r="96" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.6" stroke-opacity="0.3" stroke-dasharray="6 5"/>
+
+  <!-- Minimalist Floating Shelf -->
+  <rect x="88" y="424" width="624" height="22" rx="11" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+  <rect x="84" y="416" width="624" height="22" rx="11" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.8"/>
+  <rect x="156" y="438" width="22" height="34" rx="5" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="614" y="438" width="22" height="34" rx="5" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+
+  <!-- Potted Botanical Plant on Left of Shelf -->
+  <!-- Stems -->
+  <path d="M188 338 C178 286 154 252 132 232" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+  <path d="M196 338 C196 276 206 238 228 212" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+  <path d="M204 338 C222 296 248 278 272 268" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+  <!-- Organic Leaves -->
+  <path d="M132 232 C108 214 114 176 146 184 C166 190 162 224 132 232 Z" class="c-success" fill="#10B981"/>
+  <path d="M228 212 C222 174 260 164 270 194 C276 214 248 228 228 212 Z" class="c-success" fill="#10B981" fill-opacity="0.88"/>
+  <path d="M272 268 C294 246 322 268 306 292 C294 310 270 294 272 268 Z" class="c-accent" fill="#06B6D4" fill-opacity="0.8"/>
+  <path d="M172 296 C140 278 144 244 172 252 C192 258 192 288 172 296 Z" class="c-success" fill="#10B981" fill-opacity="0.75"/>
+  <!-- Ribbed Ceramic Planter Pot -->
+  <path d="M148 336 H244 L234 416 H158 Z" class="c-primary-soft c-border-strong" fill="#EEF2FF" stroke="#CBD5E1" stroke-width="1.6"/>
+  <rect x="144" y="330" width="104" height="14" rx="7" class="c-surface c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="176" y1="344" x2="180" y2="416" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="196" y1="344" x2="196" y2="416" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+  <line x1="216" y1="344" x2="212" y2="416" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Primary Sculptural Mesh WiFi Router Tower -->
+  <rect x="382" y="218" width="100" height="198" rx="28" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="392" y="228" width="80" height="18" rx="9" class="c-accent-soft" fill="#ECFEFF"/>
+  <ellipse cx="432" cy="237" rx="28" ry="5" class="c-accent" fill="#06B6D4"/>
+  <rect x="429" y="264" width="6" height="118" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+  <circle cx="432" cy="396" r="4" class="c-success" fill="#10B981"/>
+
+  <!-- Satellite Mesh Node -->
+  <rect x="572" y="274" width="84" height="142" rx="24" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="582" y="284" width="64" height="14" rx="7" class="c-primary-soft" fill="#EEF2FF"/>
+  <ellipse cx="614" cy="291" rx="20" ry="4" class="c-primary" fill="#4F46E5"/>
+  <rect x="611" y="314" width="6" height="72" rx="3" class="c-surface-alt" fill="#F1F5F9"/>
+  <circle cx="614" cy="398" r="3.5" class="c-success" fill="#10B981"/>
+
+  <!-- Mesh Link Arc -->
+  <path d="M482 260 C520 228 548 232 572 288" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.4" stroke-dasharray="5 4"/>
+
+  <!-- Floating 2.5D Network Health Callout Card (Top-Right) -->
+  <rect x="506" y="72" width="224" height="116" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+  <rect x="498" y="64" width="224" height="116" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+  <circle cx="534" cy="102" r="18" class="c-success-soft" fill="#ECFDF5"/>
+  <circle cx="534" cy="102" r="7" class="c-success" fill="#10B981"/>
+  <rect x="564" y="92" width="124" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+  <rect x="564" y="108" width="86" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+  <rect x="520" y="138" width="178" height="22" rx="8" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="520" y="138" width="146" height="22" rx="8" class="c-accent" fill="#06B6D4"/>
+</svg>

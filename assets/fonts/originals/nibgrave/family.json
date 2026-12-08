@@ -1,0 +1,117 @@
+{
+ "family": "Nibgrave",
+ "slug": "nibgrave",
+ "source": "justedit",
+ "version": "1.000",
+ "intent": "display",
+ "collection": "display",
+ "genre": "Blackletter-inspired display",
+ "feel": [
+  "nostalgic",
+  "tense"
+ ],
+ "tags": [
+  "blackletter",
+  "gothic",
+  "broad nib",
+  "beer"
+ ],
+ "categories": [
+  "Display",
+  "Poster"
+ ],
+ "refs": [
+  1,
+  3
+ ],
+ "description": "Broken, broad-nib gothic forms that still read like a modern sans.",
+ "concept": "A broad-nib pen at 40 degrees drawn on a chamfered skeleton: curves broken into straight facets, diamond dots, pointed apexes and wedge feet, condensed like a textura.",
+ "sample": "Old Town Brewery",
+ "category": "display",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": {
+  "400": "Regular",
+  "700": "Bold"
+ },
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/nibgrave/nibgrave-400.woff2",
+   "woff": "assets/fonts/originals/nibgrave/nibgrave-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/nibgrave/nibgrave-700.woff2",
+   "woff": "assets/fonts/originals/nibgrave/nibgrave-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 27348,
+   "woff": 34116
+  },
+  "700": {
+   "woff2": 27292,
+   "woff": 34144
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 710,
+  "xHeight": 530
+ },
+ "glyphs": 382,
+ "kerningPairs": {
+  "400": 2340,
+  "700": 2429
+ },
+ "built": "tools/typefoundry/build_display.py",
+ "parameters": {
+  "base": {
+   "st": 126,
+   "ratio": 0.22,
+   "stress": 40,
+   "chamfer": 0.86,
+   "wid": 0.72,
+   "xh": 530,
+   "cap": 710,
+   "serif": "wedge",
+   "wedgefill": true,
+   "sl": 22,
+   "sth": 18,
+   "apex": "point",
+   "term": [
+    "cut",
+    45
+   ],
+   "dot": "diamond",
+   "aperture": 0.2,
+   "spacing": 0.88,
+   "join": 0.7,
+   "sq": 0.62,
+   "fx": [
+    [
+     "softcorner",
+     {
+      "r": 5,
+      "rin": 9
+     }
+    ]
+   ]
+  },
+  "instances": {
+   "400": {},
+   "700": {
+    "st": 160,
+    "ratio": 0.2,
+    "join": 0.62
+   }
+  }
+ }
+}

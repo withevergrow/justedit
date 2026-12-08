@@ -1,0 +1,20 @@
+{
+  "fonts-set2.chip": {
+    "title": "Brand & retro fonts",
+    "short": "Ten more JustEdit originals for brands, posters and screens.",
+    "long": "A second set of display typefaces made by JustEdit: Orbitline (geometric, hairline to black, with italics), Kantgrid (tight Swiss grotesk), Pudgewell (soft rounded bold), Stiltline (ultra-tall condensed), Buttonhead (black with dot counters), Kerfline (retro with notched joins), Billbox (boxy poster caps), Hewnblock (woodcut) and the pixel faces Tessbit Mono and Tessbit Dot. Each downloads only when you use it, works offline once saved and embeds in PDFs.",
+    "where": ["Brand wordmarks and business posts", "Retro, sport and gaming posters", "Stickers, packaging and kids"]
+  },
+  "fonts-set2.puffy": {
+    "title": "Puffy sticker",
+    "short": "Chunky rounded word with a thick white outline and a hard offset shadow.",
+    "long": "Two text layers in Pudgewell Black: the front one has a coloured fill and a wide white outline, the back one is the same word in a dark colour, nudged down and right, so the whole outlined word casts a crisp sticker shadow. Change the text on both layers, or ungroup and recolour them.",
+    "where": ["Stickers and labels", "Food and kids posts", "Sale bursts"]
+  },
+  "fonts-set2.chrome": {
+    "title": "Chrome bubble",
+    "short": "Rounded word with a silver gradient, a dark rim and a drop shadow.",
+    "long": "Pudgewell Black filled with a banded silver gradient and a thin dark outline, over a dark copy offset as a shadow. It reads as polished chrome without any image effects, so it stays sharp at any size and in PDFs.",
+    "where": ["Music and party posters", "Y2K and retro looks", "Thumbnails"]
+  }
+}

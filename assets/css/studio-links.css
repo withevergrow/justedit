@@ -1,0 +1,41 @@
+/* Links on layers (assets/js/le-studio-links.js): the Link popover, the toolbar chip of a linked layer and the badge on its
+   selection box. Theme tokens only, so every skin and dark mode follow. */
+.sx-pop.sx-pop-link { width: 340px; }
+.sx-pop.sx-pop-link.is-sheet { width: auto; }
+.sxl { gap: 10px; }
+.sxl-field > span { color: var(--ink); }
+.sxl .sx-input { font-size: 14px; }
+.sxl-msg { margin: 0; min-height: 1.5em; overflow-wrap: anywhere; }
+.sxl-msg:empty { min-height: 0; }
+.sxl-mixed { margin: 0; }
+.sxl-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }
+.sxl-actions .btn { min-height: 36px; }
+.sxl-actions .sxl-remove { margin-right: auto; }
+.sxl-actions .btn .sx-ic { width: 16px; height: 16px; }
+
+/* The toolbar chip: the link's address, cut short with an ellipsis */
+.sx-tb.sxl-chip { gap: 6px; }
+.sx-tb.sxl-chip .sxl-chip-t { max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* The selection box of a linked layer: a small link badge at its top-left corner (decoration; the chip carries the name) */
+.le-sel.sxl-linked::after {
+  content: ''; position: absolute; left: 14px; top: -30px; width: 22px; height: 22px; border-radius: 999px;
+  background-color: var(--primary, var(--amethyst));
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 14a4.2 4.2 0 0 0 6 0l3-3a4.2 4.2 0 0 0-6-6l-1.3 1.3'/%3E%3Cpath d='M14 10a4.2 4.2 0 0 0-6 0l-3 3a4.2 4.2 0 0 0 6 6l1.3-1.3'/%3E%3C/svg%3E");
+  background-size: 14px 14px; background-repeat: no-repeat; background-position: center;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+@media (forced-colors: active) {
+  .le-sel.sxl-linked::after { forced-color-adjust: none; background-color: Highlight; }
+}
+
+/* Phone: the popover is a bottom sheet; every control is at least 44 px tall and the buttons share the row */
+@media (max-width: 767px) {
+  .sxl .sx-input { min-height: 44px; font-size: 16px; }   /* 16 px: no zoom on focus */
+  .sxl-actions .btn { min-height: 44px; flex: 1 1 auto; justify-content: center; }
+  .sxl-actions .sxl-remove { margin-right: 0; }
+  .sx-tb.sxl-chip .sxl-chip-t { max-width: 8em; }
+}
+@media (pointer: coarse) {
+  .sxl .sx-input, .sxl-actions .btn { min-height: 44px; }
+}

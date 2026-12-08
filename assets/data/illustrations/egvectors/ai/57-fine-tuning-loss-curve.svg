@@ -1,0 +1,149 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s57-dots" width="24" height="24" patternUnits="userSpaceOnUse">
+    <circle cx="2" cy="2" r="1.2" class="c-muted" fill="#94A3B8" fill-opacity="0.3"/>
+  </pattern>
+  <linearGradient id="s57-area" x1="0%" y1="0%" x2="0%" y2="100%">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.22"/>
+    <stop offset="100%" class="c-stop-surface" stop-color="#FFFFFF" stop-opacity="0"/>
+  </linearGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" fill="url(#s57-dots)"/>
+
+<!-- Card Shadows -->
+<rect x="72" y="74" width="670" height="462" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="64" y="64" width="670" height="462" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Header -->
+<rect x="64" y="64" width="670" height="52" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="64" y="100" width="670" height="16" class="c-surface-alt" fill="#F1F5F9"/>
+<line x1="64" y1="116" x2="734" y2="116" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<circle cx="90" cy="90" r="5" class="c-primary" fill="#4F46E5"/>
+<rect x="106" y="85" width="104" height="10" rx="5" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="220" y="85" width="96" height="8" rx="4" class="c-muted" fill="#94A3B8" fill-opacity="0.4"/>
+<rect x="492" y="78" width="96" height="24" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="508" y="87" width="64" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="598" y="78" width="114" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="613" cy="90" r="3.5" class="c-success" fill="#10B981"/>
+<rect x="624" y="87" width="72" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Chart Plot Area (x=114..544, y=144..428) -->
+<rect x="114" y="144" width="430" height="284" rx="10" class="c-bg c-border" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="1"/>
+<line x1="114" y1="200" x2="544" y2="200" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="114" y1="258" x2="544" y2="258" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="114" y1="316" x2="544" y2="316" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="114" y1="374" x2="544" y2="374" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="200" y1="144" x2="200" y2="428" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="286" y1="144" x2="286" y2="428" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="372" y1="144" x2="372" y2="428" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+<line x1="458" y1="144" x2="458" y2="428" class="c-border" stroke="#E2E8F0" stroke-width="1" stroke-dasharray="4 4"/>
+
+<!-- Y Axis Ticks -->
+<rect x="84" y="148" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="84" y="198" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="84" y="256" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="84" y="314" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="84" y="372" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="84" y="420" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+<!-- X Axis Ticks -->
+<rect x="114" y="438" width="20" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="274" y="438" width="24" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="446" y="438" width="24" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+<rect x="520" y="438" width="24" height="5" rx="2.5" class="c-muted" fill="#94A3B8" fill-opacity="0.55"/>
+
+<!-- Shaded Confidence Area Under Train Loss -->
+<path d="M114 166 C168 188, 198 258, 250 302 C304 346, 366 376, 444 388 C488 394, 518 396, 544 397 L544 428 L114 428 Z" fill="url(#s57-area)"/>
+
+<!-- Train Loss Curve -->
+<path d="M114 166 C168 188, 198 258, 250 302 C304 346, 366 376, 444 388 C488 394, 518 396, 544 397" class="c-primary-stroke" stroke="#4F46E5" stroke-width="3" stroke-linecap="round"/>
+
+<!-- Validation Loss Curve -->
+<path d="M114 176 C174 202, 204 274, 258 318 C312 362, 372 384, 444 394 C488 399, 518 402, 544 404" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.4" stroke-dasharray="6 4" stroke-linecap="round"/>
+
+<!-- Checkpoint Dots Along Curve -->
+<circle cx="152" cy="192" r="4" class="c-primary" fill="#4F46E5"/>
+<circle cx="206" cy="258" r="4" class="c-primary" fill="#4F46E5"/>
+<circle cx="268" cy="316" r="4" class="c-primary" fill="#4F46E5"/>
+<circle cx="340" cy="358" r="4" class="c-primary" fill="#4F46E5"/>
+<circle cx="512" cy="395" r="4" class="c-primary" fill="#4F46E5"/>
+<circle cx="206" cy="274" r="3.5" class="c-accent" fill="#06B6D4"/>
+<circle cx="268" cy="328" r="3.5" class="c-accent" fill="#06B6D4"/>
+<circle cx="340" cy="368" r="3.5" class="c-accent" fill="#06B6D4"/>
+
+<!-- Best Checkpoint Crosshair (x=444) -->
+<line x1="444" y1="144" x2="444" y2="428" class="c-success-stroke" stroke="#10B981" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="444" cy="388" r="6" class="c-surface c-primary-stroke" fill="#FFFFFF" stroke="#4F46E5" stroke-width="2.5"/>
+<circle cx="444" cy="394" r="5" class="c-surface c-accent-stroke" fill="#FFFFFF" stroke="#06B6D4" stroke-width="2.5"/>
+
+<!-- Checkpoint Tooltip Badge -->
+<rect x="358" y="324" width="122" height="44" rx="10" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.2"/>
+<rect x="370" y="335" width="74" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="370" y="349" width="92" height="7" rx="3.5" class="c-success" fill="#10B981"/>
+
+<!-- Right Hyperparameter Panel -->
+<rect x="562" y="144" width="150" height="284" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+<rect x="578" y="159" width="84" height="7" rx="3.5" class="c-muted" fill="#94A3B8" fill-opacity="0.6"/>
+
+<rect x="576" y="182" width="122" height="46" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="588" y="194" width="66" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+<rect x="588" y="208" width="54" height="9" rx="4.5" class="c-primary" fill="#4F46E5"/>
+
+<rect x="576" y="238" width="122" height="46" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="588" y="250" width="56" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+<rect x="588" y="264" width="76" height="9" rx="4.5" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+
+<rect x="576" y="294" width="122" height="46" rx="8" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="588" y="306" width="64" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.5"/>
+<rect x="588" y="320" width="72" height="9" rx="4.5" class="c-accent" fill="#06B6D4"/>
+
+<rect x="576" y="350" width="122" height="60" rx="8" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="588" y="363" width="46" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<line x1="588" y1="384" x2="608" y2="384" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.5"/>
+<rect x="616" y="381" width="58" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+<line x1="588" y1="400" x2="608" y2="400" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-dasharray="4 3"/>
+<rect x="616" y="397" width="48" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+
+<!-- Floating Callout Bottom-Left: Cosine LR Schedule -->
+<rect x="44" y="446" width="234" height="110" rx="14" class="c-shadow" fill="#0F172A" fill-opacity="0.08"/>
+<rect x="40" y="440" width="234" height="110" rx="14" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+<rect x="56" y="456" width="102" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.8"/>
+<rect x="200" y="450" width="58" height="18" rx="9" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="213" y="456" width="32" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+<path d="M56 530 L84 482 C122 482, 168 506, 256 530" class="c-success-stroke" stroke="#10B981" stroke-width="2.5" stroke-linecap="round"/>
+<circle cx="196" cy="511" r="4.5" class="c-success" fill="#10B981"/>
+</svg>

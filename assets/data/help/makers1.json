@@ -1,0 +1,2623 @@
+{
+ "maker-style-picker": {
+  "title": "Styles",
+  "short": "Each card is your own design drawn in that style.",
+  "long": "Every thumbnail is the maker drawing your current words and photos in that style, so what you see is what you get. Luxury looks come first: foil-like gradients, engraved borders and refined type. The maker’s everyday styles and the well-known looks (Swiss grid, Art Deco, editorial and more) sit in the folds below. Changing a style keeps everything you typed.",
+  "where": [
+   "Trying looks before you make the design",
+   "Matching a style to an occasion or a brand"
+  ]
+ },
+ "maker-looks-luxury": {
+  "title": "Luxury looks",
+  "short": "Ten looks in the manner of private banks, couture houses and grand hotels.",
+  "long": "Noir and gilt, Private bank, Engraved ivory, Emerald salon, Bordeaux reserve, Champagne, Marble atelier, Midnight sapphire, Atelier blanc and Heritage crest. Foil effects are metallic gradients, borders are engraved-style line work (guilloché, scrolls, Art Deco fans, laurels), and type pairs refined serifs with spaced capitals. Everything stays editable; names and marks are your own.",
+  "where": [
+   "Awards, invitations and stationery that should feel engraved",
+   "Hotels, restaurants, salons, jewellers and private clients"
+  ]
+ },
+ "maker-certificate": {
+  "title": "Certificate",
+  "short": "An award or completion certificate with signature lines and a seal, ready to print.",
+  "long": "An award or completion certificate with signature lines and a seal, ready to print. 36 styles, ten of them luxury looks; every part of the result stays an editable layer, and Edit details reopens this form.",
+  "where": [
+   "Print at home or send the PDF to a printer",
+   "Make one for each row of a list with Create many"
+  ]
+ },
+ "mk-style-certificate-classic": {
+  "title": "Classic certificate",
+  "short": "Cream paper, a gold double border with corner rosettes and a script name.",
+  "long": "Cream paper, a gold double border with corner rosettes and a script name. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:certificate?style=classic"
+ },
+ "mk-style-certificate-noir-gilt": {
+  "title": "Noir and gilt certificate",
+  "short": "Black stock, gold foil, a fine double frame and wide-spaced capitals.",
+  "long": "Black stock, gold foil, a fine double frame and wide-spaced capitals. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=noir-gilt"
+ },
+ "mk-style-certificate-private-bank": {
+  "title": "Private bank certificate",
+  "short": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate.",
+  "long": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=private-bank"
+ },
+ "mk-style-certificate-engraved-ivory": {
+  "title": "Engraved ivory certificate",
+  "short": "Ivory laid paper, an engraver’s border with corner scrolls, a script name.",
+  "long": "Ivory laid paper, an engraver’s border with corner scrolls, a script name. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=engraved-ivory"
+ },
+ "mk-style-certificate-emerald-salon": {
+  "title": "Emerald salon certificate",
+  "short": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays.",
+  "long": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=emerald-salon"
+ },
+ "mk-style-certificate-bordeaux-reserve": {
+  "title": "Bordeaux reserve certificate",
+  "short": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table.",
+  "long": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=bordeaux-reserve"
+ },
+ "mk-style-certificate-champagne": {
+  "title": "Champagne certificate",
+  "short": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card.",
+  "long": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=champagne"
+ },
+ "mk-style-certificate-marble-atelier": {
+  "title": "Marble atelier certificate",
+  "short": "White marble with soft grey veins, black type and a gold hairline.",
+  "long": "White marble with soft grey veins, black type and a gold hairline. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=marble-atelier"
+ },
+ "mk-style-certificate-midnight-sapphire": {
+  "title": "Midnight sapphire certificate",
+  "short": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty.",
+  "long": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=midnight-sapphire"
+ },
+ "mk-style-certificate-atelier-blanc": {
+  "title": "Atelier blanc certificate",
+  "short": "Pure white, a single hairline and a great deal of air: the restraint of a couture house.",
+  "long": "Pure white, a single hairline and a great deal of air: the restraint of a couture house. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=atelier-blanc"
+ },
+ "mk-style-certificate-heritage-crest": {
+  "title": "Heritage crest certificate",
+  "short": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club.",
+  "long": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:certificate?style=heritage-crest"
+ },
+ "mk-style-certificate-modern": {
+  "title": "Modern certificate",
+  "short": "White, a colour bar on the left and a clean sans.",
+  "long": "White, a colour bar on the left and a clean sans. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:certificate?style=modern"
+ },
+ "mk-style-certificate-bold": {
+  "title": "Bold certificate",
+  "short": "A big colour block across the top and heavy capitals.",
+  "long": "A big colour block across the top and heavy capitals. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:certificate?style=bold"
+ },
+ "mk-style-certificate-academic": {
+  "title": "Academic certificate",
+  "short": "Navy ink, a ruled border and a university serif.",
+  "long": "Navy ink, a ruled border and a university serif. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:certificate?style=academic"
+ },
+ "mk-style-certificate-playful": {
+  "title": "Playful certificate",
+  "short": "Confetti, a dashed border and round friendly type.",
+  "long": "Confetti, a dashed border and round friendly type. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:certificate?style=playful"
+ },
+ "mk-style-certificate-dark": {
+  "title": "Elegant dark certificate",
+  "short": "Charcoal with fine gold lines and an italic name.",
+  "long": "Charcoal with fine gold lines and an italic name. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:certificate?style=dark"
+ },
+ "mk-style-certificate-corporate": {
+  "title": "Corporate certificate",
+  "short": "Navy and clear blue, a firm sans and a strong left edge.",
+  "long": "Navy and clear blue, a firm sans and a strong left edge. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=corporate"
+ },
+ "mk-style-certificate-scandi": {
+  "title": "Scandinavian certificate",
+  "short": "Soft oat paper, muted sage, round sans and quiet space.",
+  "long": "Soft oat paper, muted sage, round sans and quiet space. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=scandi"
+ },
+ "mk-style-certificate-deco": {
+  "title": "Art Deco certificate",
+  "short": "Black and gold geometry: stepped corners, fans and tall capitals.",
+  "long": "Black and gold geometry: stepped corners, fans and tall capitals. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=deco"
+ },
+ "mk-style-certificate-swiss": {
+  "title": "Swiss grid certificate",
+  "short": "Red, black and white on a printed grid, flush left, big grotesque type.",
+  "long": "Red, black and white on a printed grid, flush left, big grotesque type. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=swiss"
+ },
+ "mk-style-certificate-editorial": {
+  "title": "Editorial certificate",
+  "short": "Magazine contrast: a Didone headline, rules, and a narrow column of text.",
+  "long": "Magazine contrast: a Didone headline, rules, and a narrow column of text. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=editorial"
+ },
+ "mk-style-certificate-eco": {
+  "title": "Eco natural certificate",
+  "short": "Recycled-paper tones, leaves and a friendly serif.",
+  "long": "Recycled-paper tones, leaves and a friendly serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=eco"
+ },
+ "mk-style-certificate-retro": {
+  "title": "Retro certificate",
+  "short": "Seventies warmth: mustard, rust and a round heavy face.",
+  "long": "Seventies warmth: mustard, rust and a round heavy face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=retro"
+ },
+ "mk-style-certificate-tech": {
+  "title": "Tech gradient certificate",
+  "short": "Midnight blue to violet with a clean geometric sans.",
+  "long": "Midnight blue to violet with a clean geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=tech"
+ },
+ "mk-style-certificate-pastel": {
+  "title": "Pastel certificate",
+  "short": "Soft blush, lilac and mint shapes with a gentle rounded face.",
+  "long": "Soft blush, lilac and mint shapes with a gentle rounded face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=pastel"
+ },
+ "mk-style-certificate-mono": {
+  "title": "Monochrome certificate",
+  "short": "Black on white, heavy rules and a condensed grotesque: brutally plain.",
+  "long": "Black on white, heavy rules and a condensed grotesque: brutally plain. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=mono"
+ },
+ "mk-style-certificate-botanical": {
+  "title": "Botanical certificate",
+  "short": "Cream with hand-drawn sprigs in olive, a soft italic serif.",
+  "long": "Cream with hand-drawn sprigs in olive, a soft italic serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=botanical"
+ },
+ "mk-style-certificate-zen": {
+  "title": "Zen certificate",
+  "short": "Rice paper, an ink ring and one red seal mark; nothing more.",
+  "long": "Rice paper, an ink ring and one red seal mark; nothing more. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=zen"
+ },
+ "mk-style-certificate-geometric": {
+  "title": "Bauhaus certificate",
+  "short": "Primary circle, half disc and bar, with a geometric sans.",
+  "long": "Primary circle, half disc and bar, with a geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=geometric"
+ },
+ "mk-style-certificate-navy": {
+  "title": "Navy classic certificate",
+  "short": "White, navy and a red rule: dependable and formal.",
+  "long": "White, navy and a red rule: dependable and formal. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=navy"
+ },
+ "mk-style-certificate-letterpress": {
+  "title": "Letterpress certificate",
+  "short": "Cotton paper, a single deep ink, wood-type capitals and a slab.",
+  "long": "Cotton paper, a single deep ink, wood-type capitals and a slab. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=letterpress"
+ },
+ "mk-style-certificate-coastal": {
+  "title": "Coastal certificate",
+  "short": "Sea blue, sand and a gentle wave line.",
+  "long": "Sea blue, sand and a gentle wave line. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=coastal"
+ },
+ "mk-style-certificate-terracotta": {
+  "title": "Terracotta certificate",
+  "short": "Baked clay and cream, an arch and a warm serif.",
+  "long": "Baked clay and cream, an arch and a warm serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=terracotta"
+ },
+ "mk-style-certificate-varsity": {
+  "title": "Varsity certificate",
+  "short": "College green and cream, slab capitals and a double stripe.",
+  "long": "College green and cream, slab capitals and a double stripe. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=varsity"
+ },
+ "mk-style-certificate-kraft": {
+  "title": "Kraft certificate",
+  "short": "Brown kraft board, black and white ink, a hand-stamped feel.",
+  "long": "Brown kraft board, black and white ink, a hand-stamped feel. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=kraft"
+ },
+ "mk-style-certificate-neon": {
+  "title": "Neon night certificate",
+  "short": "Near-black, electric pink and cyan, a bold wide face.",
+  "long": "Near-black, electric pink and cyan, a bold wide face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:certificate?style=neon"
+ },
+ "maker-businesscard": {
+  "title": "Business card",
+  "short": "Front and back with bleed and crop marks, a QR contact card, and a print sheet.",
+  "long": "Front and back with bleed and crop marks, a QR contact card, and a print sheet. 38 styles, ten of them luxury looks; every part of the result stays an editable layer, and Edit details reopens this form.",
+  "where": [
+   "Print at home or send the PDF to a printer",
+   "Make one for each row of a list with Create many"
+  ]
+ },
+ "mk-style-businesscard-minimal": {
+  "title": "Minimal business card",
+  "short": "White, a short colour rule, the logo on the right.",
+  "long": "White, a short colour rule, the logo on the right. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:businesscard?style=minimal"
+ },
+ "mk-style-businesscard-noir-gilt": {
+  "title": "Noir and gilt business card",
+  "short": "Black stock, gold foil, a fine double frame and wide-spaced capitals.",
+  "long": "Black stock, gold foil, a fine double frame and wide-spaced capitals. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=noir-gilt"
+ },
+ "mk-style-businesscard-private-bank": {
+  "title": "Private bank business card",
+  "short": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate.",
+  "long": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=private-bank"
+ },
+ "mk-style-businesscard-engraved-ivory": {
+  "title": "Engraved ivory business card",
+  "short": "Ivory laid paper, an engraver’s border with corner scrolls, a script name.",
+  "long": "Ivory laid paper, an engraver’s border with corner scrolls, a script name. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=engraved-ivory"
+ },
+ "mk-style-businesscard-emerald-salon": {
+  "title": "Emerald salon business card",
+  "short": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays.",
+  "long": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=emerald-salon"
+ },
+ "mk-style-businesscard-bordeaux-reserve": {
+  "title": "Bordeaux reserve business card",
+  "short": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table.",
+  "long": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=bordeaux-reserve"
+ },
+ "mk-style-businesscard-champagne": {
+  "title": "Champagne business card",
+  "short": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card.",
+  "long": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=champagne"
+ },
+ "mk-style-businesscard-marble-atelier": {
+  "title": "Marble atelier business card",
+  "short": "White marble with soft grey veins, black type and a gold hairline.",
+  "long": "White marble with soft grey veins, black type and a gold hairline. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=marble-atelier"
+ },
+ "mk-style-businesscard-midnight-sapphire": {
+  "title": "Midnight sapphire business card",
+  "short": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty.",
+  "long": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=midnight-sapphire"
+ },
+ "mk-style-businesscard-atelier-blanc": {
+  "title": "Atelier blanc business card",
+  "short": "Pure white, a single hairline and a great deal of air: the restraint of a couture house.",
+  "long": "Pure white, a single hairline and a great deal of air: the restraint of a couture house. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=atelier-blanc"
+ },
+ "mk-style-businesscard-heritage-crest": {
+  "title": "Heritage crest business card",
+  "short": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club.",
+  "long": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:businesscard?style=heritage-crest"
+ },
+ "mk-style-businesscard-split": {
+  "title": "Split colour business card",
+  "short": "A colour panel with initials or the logo beside the details.",
+  "long": "A colour panel with initials or the logo beside the details. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:businesscard?style=split"
+ },
+ "mk-style-businesscard-monogram": {
+  "title": "Monogram business card",
+  "short": "Initials in a double ring on warm paper.",
+  "long": "Initials in a double ring on warm paper. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:businesscard?style=monogram"
+ },
+ "mk-style-businesscard-photo": {
+  "title": "Photo business card",
+  "short": "Your photo fills one side of the card.",
+  "long": "Your photo fills one side of the card. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:businesscard?style=photo"
+ },
+ "mk-style-businesscard-centred": {
+  "title": "Centred business card",
+  "short": "Everything centred under the logo, a quiet serif name.",
+  "long": "Everything centred under the logo, a quiet serif name. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:businesscard?style=centred"
+ },
+ "mk-style-businesscard-dark": {
+  "title": "Dark business card",
+  "short": "Charcoal card with a gold accent.",
+  "long": "Charcoal card with a gold accent. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:businesscard?style=dark"
+ },
+ "mk-style-businesscard-stripe": {
+  "title": "Side stripe business card",
+  "short": "A bright stripe along one edge.",
+  "long": "A bright stripe along one edge. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:businesscard?style=stripe"
+ },
+ "mk-style-businesscard-qr": {
+  "title": "Large QR business card",
+  "short": "A big contact code on the front.",
+  "long": "A big contact code on the front. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:businesscard?style=qr"
+ },
+ "mk-style-businesscard-corporate": {
+  "title": "Corporate business card",
+  "short": "Navy and clear blue, a firm sans and a strong left edge.",
+  "long": "Navy and clear blue, a firm sans and a strong left edge. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=corporate"
+ },
+ "mk-style-businesscard-scandi": {
+  "title": "Scandinavian business card",
+  "short": "Soft oat paper, muted sage, round sans and quiet space.",
+  "long": "Soft oat paper, muted sage, round sans and quiet space. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=scandi"
+ },
+ "mk-style-businesscard-deco": {
+  "title": "Art Deco business card",
+  "short": "Black and gold geometry: stepped corners, fans and tall capitals.",
+  "long": "Black and gold geometry: stepped corners, fans and tall capitals. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=deco"
+ },
+ "mk-style-businesscard-swiss": {
+  "title": "Swiss grid business card",
+  "short": "Red, black and white on a printed grid, flush left, big grotesque type.",
+  "long": "Red, black and white on a printed grid, flush left, big grotesque type. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=swiss"
+ },
+ "mk-style-businesscard-editorial": {
+  "title": "Editorial business card",
+  "short": "Magazine contrast: a Didone headline, rules, and a narrow column of text.",
+  "long": "Magazine contrast: a Didone headline, rules, and a narrow column of text. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=editorial"
+ },
+ "mk-style-businesscard-eco": {
+  "title": "Eco natural business card",
+  "short": "Recycled-paper tones, leaves and a friendly serif.",
+  "long": "Recycled-paper tones, leaves and a friendly serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=eco"
+ },
+ "mk-style-businesscard-retro": {
+  "title": "Retro business card",
+  "short": "Seventies warmth: mustard, rust and a round heavy face.",
+  "long": "Seventies warmth: mustard, rust and a round heavy face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=retro"
+ },
+ "mk-style-businesscard-tech": {
+  "title": "Tech gradient business card",
+  "short": "Midnight blue to violet with a clean geometric sans.",
+  "long": "Midnight blue to violet with a clean geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=tech"
+ },
+ "mk-style-businesscard-pastel": {
+  "title": "Pastel business card",
+  "short": "Soft blush, lilac and mint shapes with a gentle rounded face.",
+  "long": "Soft blush, lilac and mint shapes with a gentle rounded face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=pastel"
+ },
+ "mk-style-businesscard-mono": {
+  "title": "Monochrome business card",
+  "short": "Black on white, heavy rules and a condensed grotesque: brutally plain.",
+  "long": "Black on white, heavy rules and a condensed grotesque: brutally plain. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=mono"
+ },
+ "mk-style-businesscard-botanical": {
+  "title": "Botanical business card",
+  "short": "Cream with hand-drawn sprigs in olive, a soft italic serif.",
+  "long": "Cream with hand-drawn sprigs in olive, a soft italic serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=botanical"
+ },
+ "mk-style-businesscard-zen": {
+  "title": "Zen business card",
+  "short": "Rice paper, an ink ring and one red seal mark; nothing more.",
+  "long": "Rice paper, an ink ring and one red seal mark; nothing more. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=zen"
+ },
+ "mk-style-businesscard-geometric": {
+  "title": "Bauhaus business card",
+  "short": "Primary circle, half disc and bar, with a geometric sans.",
+  "long": "Primary circle, half disc and bar, with a geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=geometric"
+ },
+ "mk-style-businesscard-navy": {
+  "title": "Navy classic business card",
+  "short": "White, navy and a red rule: dependable and formal.",
+  "long": "White, navy and a red rule: dependable and formal. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=navy"
+ },
+ "mk-style-businesscard-letterpress": {
+  "title": "Letterpress business card",
+  "short": "Cotton paper, a single deep ink, wood-type capitals and a slab.",
+  "long": "Cotton paper, a single deep ink, wood-type capitals and a slab. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=letterpress"
+ },
+ "mk-style-businesscard-coastal": {
+  "title": "Coastal business card",
+  "short": "Sea blue, sand and a gentle wave line.",
+  "long": "Sea blue, sand and a gentle wave line. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=coastal"
+ },
+ "mk-style-businesscard-terracotta": {
+  "title": "Terracotta business card",
+  "short": "Baked clay and cream, an arch and a warm serif.",
+  "long": "Baked clay and cream, an arch and a warm serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=terracotta"
+ },
+ "mk-style-businesscard-varsity": {
+  "title": "Varsity business card",
+  "short": "College green and cream, slab capitals and a double stripe.",
+  "long": "College green and cream, slab capitals and a double stripe. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=varsity"
+ },
+ "mk-style-businesscard-kraft": {
+  "title": "Kraft business card",
+  "short": "Brown kraft board, black and white ink, a hand-stamped feel.",
+  "long": "Brown kraft board, black and white ink, a hand-stamped feel. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=kraft"
+ },
+ "mk-style-businesscard-neon": {
+  "title": "Neon night business card",
+  "short": "Near-black, electric pink and cyan, a bold wide face.",
+  "long": "Near-black, electric pink and cyan, a bold wide face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:businesscard?style=neon"
+ },
+ "maker-idbadge": {
+  "title": "ID badge",
+  "short": "Staff, visitor, student and event badges with a photo, an ID code and a print sheet.",
+  "long": "Staff, visitor, student and event badges with a photo, an ID code and a print sheet. 35 styles, ten of them luxury looks; every part of the result stays an editable layer, and Edit details reopens this form.",
+  "where": [
+   "Print at home or send the PDF to a printer",
+   "Make one for each row of a list with Create many"
+  ]
+ },
+ "mk-style-idbadge-clean": {
+  "title": "Clean ID badge",
+  "short": "White badge, a colour strip that says who the holder is.",
+  "long": "White badge, a colour strip that says who the holder is. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:idbadge?style=clean"
+ },
+ "mk-style-idbadge-noir-gilt": {
+  "title": "Noir and gilt ID badge",
+  "short": "Black stock, gold foil, a fine double frame and wide-spaced capitals.",
+  "long": "Black stock, gold foil, a fine double frame and wide-spaced capitals. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=noir-gilt"
+ },
+ "mk-style-idbadge-private-bank": {
+  "title": "Private bank ID badge",
+  "short": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate.",
+  "long": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=private-bank"
+ },
+ "mk-style-idbadge-engraved-ivory": {
+  "title": "Engraved ivory ID badge",
+  "short": "Ivory laid paper, an engraver’s border with corner scrolls, a script name.",
+  "long": "Ivory laid paper, an engraver’s border with corner scrolls, a script name. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=engraved-ivory"
+ },
+ "mk-style-idbadge-emerald-salon": {
+  "title": "Emerald salon ID badge",
+  "short": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays.",
+  "long": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=emerald-salon"
+ },
+ "mk-style-idbadge-bordeaux-reserve": {
+  "title": "Bordeaux reserve ID badge",
+  "short": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table.",
+  "long": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=bordeaux-reserve"
+ },
+ "mk-style-idbadge-champagne": {
+  "title": "Champagne ID badge",
+  "short": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card.",
+  "long": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=champagne"
+ },
+ "mk-style-idbadge-marble-atelier": {
+  "title": "Marble atelier ID badge",
+  "short": "White marble with soft grey veins, black type and a gold hairline.",
+  "long": "White marble with soft grey veins, black type and a gold hairline. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=marble-atelier"
+ },
+ "mk-style-idbadge-midnight-sapphire": {
+  "title": "Midnight sapphire ID badge",
+  "short": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty.",
+  "long": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=midnight-sapphire"
+ },
+ "mk-style-idbadge-atelier-blanc": {
+  "title": "Atelier blanc ID badge",
+  "short": "Pure white, a single hairline and a great deal of air: the restraint of a couture house.",
+  "long": "Pure white, a single hairline and a great deal of air: the restraint of a couture house. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=atelier-blanc"
+ },
+ "mk-style-idbadge-heritage-crest": {
+  "title": "Heritage crest ID badge",
+  "short": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club.",
+  "long": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:idbadge?style=heritage-crest"
+ },
+ "mk-style-idbadge-band": {
+  "title": "Colour band ID badge",
+  "short": "A colour band across the top with the photo over it.",
+  "long": "A colour band across the top with the photo over it. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:idbadge?style=band"
+ },
+ "mk-style-idbadge-dark": {
+  "title": "Dark ID badge",
+  "short": "A dark badge with a thin accent line.",
+  "long": "A dark badge with a thin accent line. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:idbadge?style=dark"
+ },
+ "mk-style-idbadge-soft": {
+  "title": "Soft ID badge",
+  "short": "A tinted badge with a round photo.",
+  "long": "A tinted badge with a round photo. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:idbadge?style=soft"
+ },
+ "mk-style-idbadge-bold": {
+  "title": "Bold ID badge",
+  "short": "A big colour block and heavy type.",
+  "long": "A big colour block and heavy type. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:idbadge?style=bold"
+ },
+ "mk-style-idbadge-corporate": {
+  "title": "Corporate ID badge",
+  "short": "Navy and clear blue, a firm sans and a strong left edge.",
+  "long": "Navy and clear blue, a firm sans and a strong left edge. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=corporate"
+ },
+ "mk-style-idbadge-scandi": {
+  "title": "Scandinavian ID badge",
+  "short": "Soft oat paper, muted sage, round sans and quiet space.",
+  "long": "Soft oat paper, muted sage, round sans and quiet space. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=scandi"
+ },
+ "mk-style-idbadge-deco": {
+  "title": "Art Deco ID badge",
+  "short": "Black and gold geometry: stepped corners, fans and tall capitals.",
+  "long": "Black and gold geometry: stepped corners, fans and tall capitals. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=deco"
+ },
+ "mk-style-idbadge-swiss": {
+  "title": "Swiss grid ID badge",
+  "short": "Red, black and white on a printed grid, flush left, big grotesque type.",
+  "long": "Red, black and white on a printed grid, flush left, big grotesque type. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=swiss"
+ },
+ "mk-style-idbadge-editorial": {
+  "title": "Editorial ID badge",
+  "short": "Magazine contrast: a Didone headline, rules, and a narrow column of text.",
+  "long": "Magazine contrast: a Didone headline, rules, and a narrow column of text. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=editorial"
+ },
+ "mk-style-idbadge-eco": {
+  "title": "Eco natural ID badge",
+  "short": "Recycled-paper tones, leaves and a friendly serif.",
+  "long": "Recycled-paper tones, leaves and a friendly serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=eco"
+ },
+ "mk-style-idbadge-retro": {
+  "title": "Retro ID badge",
+  "short": "Seventies warmth: mustard, rust and a round heavy face.",
+  "long": "Seventies warmth: mustard, rust and a round heavy face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=retro"
+ },
+ "mk-style-idbadge-tech": {
+  "title": "Tech gradient ID badge",
+  "short": "Midnight blue to violet with a clean geometric sans.",
+  "long": "Midnight blue to violet with a clean geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=tech"
+ },
+ "mk-style-idbadge-pastel": {
+  "title": "Pastel ID badge",
+  "short": "Soft blush, lilac and mint shapes with a gentle rounded face.",
+  "long": "Soft blush, lilac and mint shapes with a gentle rounded face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=pastel"
+ },
+ "mk-style-idbadge-mono": {
+  "title": "Monochrome ID badge",
+  "short": "Black on white, heavy rules and a condensed grotesque: brutally plain.",
+  "long": "Black on white, heavy rules and a condensed grotesque: brutally plain. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=mono"
+ },
+ "mk-style-idbadge-botanical": {
+  "title": "Botanical ID badge",
+  "short": "Cream with hand-drawn sprigs in olive, a soft italic serif.",
+  "long": "Cream with hand-drawn sprigs in olive, a soft italic serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=botanical"
+ },
+ "mk-style-idbadge-zen": {
+  "title": "Zen ID badge",
+  "short": "Rice paper, an ink ring and one red seal mark; nothing more.",
+  "long": "Rice paper, an ink ring and one red seal mark; nothing more. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=zen"
+ },
+ "mk-style-idbadge-geometric": {
+  "title": "Bauhaus ID badge",
+  "short": "Primary circle, half disc and bar, with a geometric sans.",
+  "long": "Primary circle, half disc and bar, with a geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=geometric"
+ },
+ "mk-style-idbadge-navy": {
+  "title": "Navy classic ID badge",
+  "short": "White, navy and a red rule: dependable and formal.",
+  "long": "White, navy and a red rule: dependable and formal. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=navy"
+ },
+ "mk-style-idbadge-letterpress": {
+  "title": "Letterpress ID badge",
+  "short": "Cotton paper, a single deep ink, wood-type capitals and a slab.",
+  "long": "Cotton paper, a single deep ink, wood-type capitals and a slab. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=letterpress"
+ },
+ "mk-style-idbadge-coastal": {
+  "title": "Coastal ID badge",
+  "short": "Sea blue, sand and a gentle wave line.",
+  "long": "Sea blue, sand and a gentle wave line. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=coastal"
+ },
+ "mk-style-idbadge-terracotta": {
+  "title": "Terracotta ID badge",
+  "short": "Baked clay and cream, an arch and a warm serif.",
+  "long": "Baked clay and cream, an arch and a warm serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=terracotta"
+ },
+ "mk-style-idbadge-varsity": {
+  "title": "Varsity ID badge",
+  "short": "College green and cream, slab capitals and a double stripe.",
+  "long": "College green and cream, slab capitals and a double stripe. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=varsity"
+ },
+ "mk-style-idbadge-kraft": {
+  "title": "Kraft ID badge",
+  "short": "Brown kraft board, black and white ink, a hand-stamped feel.",
+  "long": "Brown kraft board, black and white ink, a hand-stamped feel. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=kraft"
+ },
+ "mk-style-idbadge-neon": {
+  "title": "Neon night ID badge",
+  "short": "Near-black, electric pink and cyan, a bold wide face.",
+  "long": "Near-black, electric pink and cyan, a bold wide face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:idbadge?style=neon"
+ },
+ "maker-letterhead": {
+  "title": "Letterhead",
+  "short": "A letterhead with your details, plus a matching compliment slip and envelope front.",
+  "long": "A letterhead with your details, plus a matching compliment slip and envelope front. 35 styles, ten of them luxury looks; every part of the result stays an editable layer, and Edit details reopens this form.",
+  "where": [
+   "Print at home or send the PDF to a printer",
+   "Make one for each row of a list with Create many"
+  ]
+ },
+ "mk-style-letterhead-classic": {
+  "title": "Classic letterhead",
+  "short": "A centred serif name between fine double rules.",
+  "long": "A centred serif name between fine double rules. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:letterhead?style=classic"
+ },
+ "mk-style-letterhead-noir-gilt": {
+  "title": "Noir and gilt letterhead",
+  "short": "Black stock, gold foil, a fine double frame and wide-spaced capitals.",
+  "long": "Black stock, gold foil, a fine double frame and wide-spaced capitals. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=noir-gilt"
+ },
+ "mk-style-letterhead-private-bank": {
+  "title": "Private bank letterhead",
+  "short": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate.",
+  "long": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=private-bank"
+ },
+ "mk-style-letterhead-engraved-ivory": {
+  "title": "Engraved ivory letterhead",
+  "short": "Ivory laid paper, an engraver’s border with corner scrolls, a script name.",
+  "long": "Ivory laid paper, an engraver’s border with corner scrolls, a script name. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=engraved-ivory"
+ },
+ "mk-style-letterhead-emerald-salon": {
+  "title": "Emerald salon letterhead",
+  "short": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays.",
+  "long": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=emerald-salon"
+ },
+ "mk-style-letterhead-bordeaux-reserve": {
+  "title": "Bordeaux reserve letterhead",
+  "short": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table.",
+  "long": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=bordeaux-reserve"
+ },
+ "mk-style-letterhead-champagne": {
+  "title": "Champagne letterhead",
+  "short": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card.",
+  "long": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=champagne"
+ },
+ "mk-style-letterhead-marble-atelier": {
+  "title": "Marble atelier letterhead",
+  "short": "White marble with soft grey veins, black type and a gold hairline.",
+  "long": "White marble with soft grey veins, black type and a gold hairline. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=marble-atelier"
+ },
+ "mk-style-letterhead-midnight-sapphire": {
+  "title": "Midnight sapphire letterhead",
+  "short": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty.",
+  "long": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=midnight-sapphire"
+ },
+ "mk-style-letterhead-atelier-blanc": {
+  "title": "Atelier blanc letterhead",
+  "short": "Pure white, a single hairline and a great deal of air: the restraint of a couture house.",
+  "long": "Pure white, a single hairline and a great deal of air: the restraint of a couture house. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=atelier-blanc"
+ },
+ "mk-style-letterhead-heritage-crest": {
+  "title": "Heritage crest letterhead",
+  "short": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club.",
+  "long": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:letterhead?style=heritage-crest"
+ },
+ "mk-style-letterhead-modern": {
+  "title": "Modern letterhead",
+  "short": "Name on the left, contacts on the right, a short colour rule.",
+  "long": "Name on the left, contacts on the right, a short colour rule. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:letterhead?style=modern"
+ },
+ "mk-style-letterhead-bold": {
+  "title": "Bold band letterhead",
+  "short": "A full-width colour band across the head and foot.",
+  "long": "A full-width colour band across the head and foot. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:letterhead?style=bold"
+ },
+ "mk-style-letterhead-minimal": {
+  "title": "Minimal letterhead",
+  "short": "A small accent mark and plenty of white.",
+  "long": "A small accent mark and plenty of white. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:letterhead?style=minimal"
+ },
+ "mk-style-letterhead-side": {
+  "title": "Side bar letterhead",
+  "short": "A colour bar down the left edge.",
+  "long": "A colour bar down the left edge. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:letterhead?style=side"
+ },
+ "mk-style-letterhead-corporate": {
+  "title": "Corporate letterhead",
+  "short": "Navy and clear blue, a firm sans and a strong left edge.",
+  "long": "Navy and clear blue, a firm sans and a strong left edge. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=corporate"
+ },
+ "mk-style-letterhead-scandi": {
+  "title": "Scandinavian letterhead",
+  "short": "Soft oat paper, muted sage, round sans and quiet space.",
+  "long": "Soft oat paper, muted sage, round sans and quiet space. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=scandi"
+ },
+ "mk-style-letterhead-deco": {
+  "title": "Art Deco letterhead",
+  "short": "Black and gold geometry: stepped corners, fans and tall capitals.",
+  "long": "Black and gold geometry: stepped corners, fans and tall capitals. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=deco"
+ },
+ "mk-style-letterhead-swiss": {
+  "title": "Swiss grid letterhead",
+  "short": "Red, black and white on a printed grid, flush left, big grotesque type.",
+  "long": "Red, black and white on a printed grid, flush left, big grotesque type. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=swiss"
+ },
+ "mk-style-letterhead-editorial": {
+  "title": "Editorial letterhead",
+  "short": "Magazine contrast: a Didone headline, rules, and a narrow column of text.",
+  "long": "Magazine contrast: a Didone headline, rules, and a narrow column of text. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=editorial"
+ },
+ "mk-style-letterhead-eco": {
+  "title": "Eco natural letterhead",
+  "short": "Recycled-paper tones, leaves and a friendly serif.",
+  "long": "Recycled-paper tones, leaves and a friendly serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=eco"
+ },
+ "mk-style-letterhead-retro": {
+  "title": "Retro letterhead",
+  "short": "Seventies warmth: mustard, rust and a round heavy face.",
+  "long": "Seventies warmth: mustard, rust and a round heavy face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=retro"
+ },
+ "mk-style-letterhead-tech": {
+  "title": "Tech gradient letterhead",
+  "short": "Midnight blue to violet with a clean geometric sans.",
+  "long": "Midnight blue to violet with a clean geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=tech"
+ },
+ "mk-style-letterhead-pastel": {
+  "title": "Pastel letterhead",
+  "short": "Soft blush, lilac and mint shapes with a gentle rounded face.",
+  "long": "Soft blush, lilac and mint shapes with a gentle rounded face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=pastel"
+ },
+ "mk-style-letterhead-mono": {
+  "title": "Monochrome letterhead",
+  "short": "Black on white, heavy rules and a condensed grotesque: brutally plain.",
+  "long": "Black on white, heavy rules and a condensed grotesque: brutally plain. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=mono"
+ },
+ "mk-style-letterhead-botanical": {
+  "title": "Botanical letterhead",
+  "short": "Cream with hand-drawn sprigs in olive, a soft italic serif.",
+  "long": "Cream with hand-drawn sprigs in olive, a soft italic serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=botanical"
+ },
+ "mk-style-letterhead-zen": {
+  "title": "Zen letterhead",
+  "short": "Rice paper, an ink ring and one red seal mark; nothing more.",
+  "long": "Rice paper, an ink ring and one red seal mark; nothing more. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=zen"
+ },
+ "mk-style-letterhead-geometric": {
+  "title": "Bauhaus letterhead",
+  "short": "Primary circle, half disc and bar, with a geometric sans.",
+  "long": "Primary circle, half disc and bar, with a geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=geometric"
+ },
+ "mk-style-letterhead-navy": {
+  "title": "Navy classic letterhead",
+  "short": "White, navy and a red rule: dependable and formal.",
+  "long": "White, navy and a red rule: dependable and formal. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=navy"
+ },
+ "mk-style-letterhead-letterpress": {
+  "title": "Letterpress letterhead",
+  "short": "Cotton paper, a single deep ink, wood-type capitals and a slab.",
+  "long": "Cotton paper, a single deep ink, wood-type capitals and a slab. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=letterpress"
+ },
+ "mk-style-letterhead-coastal": {
+  "title": "Coastal letterhead",
+  "short": "Sea blue, sand and a gentle wave line.",
+  "long": "Sea blue, sand and a gentle wave line. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=coastal"
+ },
+ "mk-style-letterhead-terracotta": {
+  "title": "Terracotta letterhead",
+  "short": "Baked clay and cream, an arch and a warm serif.",
+  "long": "Baked clay and cream, an arch and a warm serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=terracotta"
+ },
+ "mk-style-letterhead-varsity": {
+  "title": "Varsity letterhead",
+  "short": "College green and cream, slab capitals and a double stripe.",
+  "long": "College green and cream, slab capitals and a double stripe. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=varsity"
+ },
+ "mk-style-letterhead-kraft": {
+  "title": "Kraft letterhead",
+  "short": "Brown kraft board, black and white ink, a hand-stamped feel.",
+  "long": "Brown kraft board, black and white ink, a hand-stamped feel. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=kraft"
+ },
+ "mk-style-letterhead-neon": {
+  "title": "Neon night letterhead",
+  "short": "Near-black, electric pink and cyan, a bold wide face.",
+  "long": "Near-black, electric pink and cyan, a bold wide face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:letterhead?style=neon"
+ },
+ "maker-loyaltycard": {
+  "title": "Loyalty card",
+  "short": "A stamp card with 5, 8 or 10 stamps and a reward, front and back, with a print sheet.",
+  "long": "A stamp card with 5, 8 or 10 stamps and a reward, front and back, with a print sheet. 34 styles, ten of them luxury looks; every part of the result stays an editable layer, and Edit details reopens this form.",
+  "where": [
+   "Print at home or send the PDF to a printer",
+   "Make one for each row of a list with Create many"
+  ]
+ },
+ "mk-style-loyaltycard-cafe": {
+  "title": "Café loyalty card",
+  "short": "Warm paper, a serif name and terracotta stamps.",
+  "long": "Warm paper, a serif name and terracotta stamps. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:loyaltycard?style=cafe"
+ },
+ "mk-style-loyaltycard-noir-gilt": {
+  "title": "Noir and gilt loyalty card",
+  "short": "Black stock, gold foil, a fine double frame and wide-spaced capitals.",
+  "long": "Black stock, gold foil, a fine double frame and wide-spaced capitals. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=noir-gilt"
+ },
+ "mk-style-loyaltycard-private-bank": {
+  "title": "Private bank loyalty card",
+  "short": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate.",
+  "long": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=private-bank"
+ },
+ "mk-style-loyaltycard-engraved-ivory": {
+  "title": "Engraved ivory loyalty card",
+  "short": "Ivory laid paper, an engraver’s border with corner scrolls, a script name.",
+  "long": "Ivory laid paper, an engraver’s border with corner scrolls, a script name. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=engraved-ivory"
+ },
+ "mk-style-loyaltycard-emerald-salon": {
+  "title": "Emerald salon loyalty card",
+  "short": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays.",
+  "long": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=emerald-salon"
+ },
+ "mk-style-loyaltycard-bordeaux-reserve": {
+  "title": "Bordeaux reserve loyalty card",
+  "short": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table.",
+  "long": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=bordeaux-reserve"
+ },
+ "mk-style-loyaltycard-champagne": {
+  "title": "Champagne loyalty card",
+  "short": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card.",
+  "long": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=champagne"
+ },
+ "mk-style-loyaltycard-marble-atelier": {
+  "title": "Marble atelier loyalty card",
+  "short": "White marble with soft grey veins, black type and a gold hairline.",
+  "long": "White marble with soft grey veins, black type and a gold hairline. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=marble-atelier"
+ },
+ "mk-style-loyaltycard-midnight-sapphire": {
+  "title": "Midnight sapphire loyalty card",
+  "short": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty.",
+  "long": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=midnight-sapphire"
+ },
+ "mk-style-loyaltycard-atelier-blanc": {
+  "title": "Atelier blanc loyalty card",
+  "short": "Pure white, a single hairline and a great deal of air: the restraint of a couture house.",
+  "long": "Pure white, a single hairline and a great deal of air: the restraint of a couture house. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=atelier-blanc"
+ },
+ "mk-style-loyaltycard-heritage-crest": {
+  "title": "Heritage crest loyalty card",
+  "short": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club.",
+  "long": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:loyaltycard?style=heritage-crest"
+ },
+ "mk-style-loyaltycard-fresh": {
+  "title": "Fresh loyalty card",
+  "short": "White and green with a colour band.",
+  "long": "White and green with a colour band. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:loyaltycard?style=fresh"
+ },
+ "mk-style-loyaltycard-bold": {
+  "title": "Bold loyalty card",
+  "short": "Black card, yellow stamps, heavy capitals.",
+  "long": "Black card, yellow stamps, heavy capitals. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:loyaltycard?style=bold"
+ },
+ "mk-style-loyaltycard-soft": {
+  "title": "Soft loyalty card",
+  "short": "Blush pink with a gentle serif.",
+  "long": "Blush pink with a gentle serif. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:loyaltycard?style=soft"
+ },
+ "mk-style-loyaltycard-corporate": {
+  "title": "Corporate loyalty card",
+  "short": "Navy and clear blue, a firm sans and a strong left edge.",
+  "long": "Navy and clear blue, a firm sans and a strong left edge. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=corporate"
+ },
+ "mk-style-loyaltycard-scandi": {
+  "title": "Scandinavian loyalty card",
+  "short": "Soft oat paper, muted sage, round sans and quiet space.",
+  "long": "Soft oat paper, muted sage, round sans and quiet space. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=scandi"
+ },
+ "mk-style-loyaltycard-deco": {
+  "title": "Art Deco loyalty card",
+  "short": "Black and gold geometry: stepped corners, fans and tall capitals.",
+  "long": "Black and gold geometry: stepped corners, fans and tall capitals. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=deco"
+ },
+ "mk-style-loyaltycard-swiss": {
+  "title": "Swiss grid loyalty card",
+  "short": "Red, black and white on a printed grid, flush left, big grotesque type.",
+  "long": "Red, black and white on a printed grid, flush left, big grotesque type. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=swiss"
+ },
+ "mk-style-loyaltycard-editorial": {
+  "title": "Editorial loyalty card",
+  "short": "Magazine contrast: a Didone headline, rules, and a narrow column of text.",
+  "long": "Magazine contrast: a Didone headline, rules, and a narrow column of text. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=editorial"
+ },
+ "mk-style-loyaltycard-eco": {
+  "title": "Eco natural loyalty card",
+  "short": "Recycled-paper tones, leaves and a friendly serif.",
+  "long": "Recycled-paper tones, leaves and a friendly serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=eco"
+ },
+ "mk-style-loyaltycard-retro": {
+  "title": "Retro loyalty card",
+  "short": "Seventies warmth: mustard, rust and a round heavy face.",
+  "long": "Seventies warmth: mustard, rust and a round heavy face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=retro"
+ },
+ "mk-style-loyaltycard-tech": {
+  "title": "Tech gradient loyalty card",
+  "short": "Midnight blue to violet with a clean geometric sans.",
+  "long": "Midnight blue to violet with a clean geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=tech"
+ },
+ "mk-style-loyaltycard-pastel": {
+  "title": "Pastel loyalty card",
+  "short": "Soft blush, lilac and mint shapes with a gentle rounded face.",
+  "long": "Soft blush, lilac and mint shapes with a gentle rounded face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=pastel"
+ },
+ "mk-style-loyaltycard-mono": {
+  "title": "Monochrome loyalty card",
+  "short": "Black on white, heavy rules and a condensed grotesque: brutally plain.",
+  "long": "Black on white, heavy rules and a condensed grotesque: brutally plain. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=mono"
+ },
+ "mk-style-loyaltycard-botanical": {
+  "title": "Botanical loyalty card",
+  "short": "Cream with hand-drawn sprigs in olive, a soft italic serif.",
+  "long": "Cream with hand-drawn sprigs in olive, a soft italic serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=botanical"
+ },
+ "mk-style-loyaltycard-zen": {
+  "title": "Zen loyalty card",
+  "short": "Rice paper, an ink ring and one red seal mark; nothing more.",
+  "long": "Rice paper, an ink ring and one red seal mark; nothing more. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=zen"
+ },
+ "mk-style-loyaltycard-geometric": {
+  "title": "Bauhaus loyalty card",
+  "short": "Primary circle, half disc and bar, with a geometric sans.",
+  "long": "Primary circle, half disc and bar, with a geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=geometric"
+ },
+ "mk-style-loyaltycard-navy": {
+  "title": "Navy classic loyalty card",
+  "short": "White, navy and a red rule: dependable and formal.",
+  "long": "White, navy and a red rule: dependable and formal. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=navy"
+ },
+ "mk-style-loyaltycard-letterpress": {
+  "title": "Letterpress loyalty card",
+  "short": "Cotton paper, a single deep ink, wood-type capitals and a slab.",
+  "long": "Cotton paper, a single deep ink, wood-type capitals and a slab. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=letterpress"
+ },
+ "mk-style-loyaltycard-coastal": {
+  "title": "Coastal loyalty card",
+  "short": "Sea blue, sand and a gentle wave line.",
+  "long": "Sea blue, sand and a gentle wave line. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=coastal"
+ },
+ "mk-style-loyaltycard-terracotta": {
+  "title": "Terracotta loyalty card",
+  "short": "Baked clay and cream, an arch and a warm serif.",
+  "long": "Baked clay and cream, an arch and a warm serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=terracotta"
+ },
+ "mk-style-loyaltycard-varsity": {
+  "title": "Varsity loyalty card",
+  "short": "College green and cream, slab capitals and a double stripe.",
+  "long": "College green and cream, slab capitals and a double stripe. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=varsity"
+ },
+ "mk-style-loyaltycard-kraft": {
+  "title": "Kraft loyalty card",
+  "short": "Brown kraft board, black and white ink, a hand-stamped feel.",
+  "long": "Brown kraft board, black and white ink, a hand-stamped feel. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=kraft"
+ },
+ "mk-style-loyaltycard-neon": {
+  "title": "Neon night loyalty card",
+  "short": "Near-black, electric pink and cyan, a bold wide face.",
+  "long": "Near-black, electric pink and cyan, a bold wide face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:loyaltycard?style=neon"
+ },
+ "maker-voucher": {
+  "title": "Gift voucher",
+  "short": "A gift voucher or coupon with a value, a code and terms, ready to print or send.",
+  "long": "A gift voucher or coupon with a value, a code and terms, ready to print or send. 35 styles, ten of them luxury looks; every part of the result stays an editable layer, and Edit details reopens this form.",
+  "where": [
+   "Print at home or send the PDF to a printer",
+   "Make one for each row of a list with Create many"
+  ]
+ },
+ "mk-style-voucher-classic": {
+  "title": "Classic gift voucher",
+  "short": "Cream with a gold border and a serif value.",
+  "long": "Cream with a gold border and a serif value. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:voucher?style=classic"
+ },
+ "mk-style-voucher-noir-gilt": {
+  "title": "Noir and gilt gift voucher",
+  "short": "Black stock, gold foil, a fine double frame and wide-spaced capitals.",
+  "long": "Black stock, gold foil, a fine double frame and wide-spaced capitals. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=noir-gilt"
+ },
+ "mk-style-voucher-private-bank": {
+  "title": "Private bank gift voucher",
+  "short": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate.",
+  "long": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=private-bank"
+ },
+ "mk-style-voucher-engraved-ivory": {
+  "title": "Engraved ivory gift voucher",
+  "short": "Ivory laid paper, an engraver’s border with corner scrolls, a script name.",
+  "long": "Ivory laid paper, an engraver’s border with corner scrolls, a script name. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=engraved-ivory"
+ },
+ "mk-style-voucher-emerald-salon": {
+  "title": "Emerald salon gift voucher",
+  "short": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays.",
+  "long": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=emerald-salon"
+ },
+ "mk-style-voucher-bordeaux-reserve": {
+  "title": "Bordeaux reserve gift voucher",
+  "short": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table.",
+  "long": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=bordeaux-reserve"
+ },
+ "mk-style-voucher-champagne": {
+  "title": "Champagne gift voucher",
+  "short": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card.",
+  "long": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=champagne"
+ },
+ "mk-style-voucher-marble-atelier": {
+  "title": "Marble atelier gift voucher",
+  "short": "White marble with soft grey veins, black type and a gold hairline.",
+  "long": "White marble with soft grey veins, black type and a gold hairline. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=marble-atelier"
+ },
+ "mk-style-voucher-midnight-sapphire": {
+  "title": "Midnight sapphire gift voucher",
+  "short": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty.",
+  "long": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=midnight-sapphire"
+ },
+ "mk-style-voucher-atelier-blanc": {
+  "title": "Atelier blanc gift voucher",
+  "short": "Pure white, a single hairline and a great deal of air: the restraint of a couture house.",
+  "long": "Pure white, a single hairline and a great deal of air: the restraint of a couture house. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=atelier-blanc"
+ },
+ "mk-style-voucher-heritage-crest": {
+  "title": "Heritage crest gift voucher",
+  "short": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club.",
+  "long": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:voucher?style=heritage-crest"
+ },
+ "mk-style-voucher-modern": {
+  "title": "Modern gift voucher",
+  "short": "White with a colour panel for the code.",
+  "long": "White with a colour panel for the code. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:voucher?style=modern"
+ },
+ "mk-style-voucher-festive": {
+  "title": "Festive gift voucher",
+  "short": "Deep red with confetti, for the holidays.",
+  "long": "Deep red with confetti, for the holidays. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:voucher?style=festive"
+ },
+ "mk-style-voucher-minimal": {
+  "title": "Minimal gift voucher",
+  "short": "Black on white, nothing extra.",
+  "long": "Black on white, nothing extra. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:voucher?style=minimal"
+ },
+ "mk-style-voucher-dark": {
+  "title": "Dark gift voucher",
+  "short": "Charcoal with a gold border.",
+  "long": "Charcoal with a gold border. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:voucher?style=dark"
+ },
+ "mk-style-voucher-corporate": {
+  "title": "Corporate gift voucher",
+  "short": "Navy and clear blue, a firm sans and a strong left edge.",
+  "long": "Navy and clear blue, a firm sans and a strong left edge. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=corporate"
+ },
+ "mk-style-voucher-scandi": {
+  "title": "Scandinavian gift voucher",
+  "short": "Soft oat paper, muted sage, round sans and quiet space.",
+  "long": "Soft oat paper, muted sage, round sans and quiet space. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=scandi"
+ },
+ "mk-style-voucher-deco": {
+  "title": "Art Deco gift voucher",
+  "short": "Black and gold geometry: stepped corners, fans and tall capitals.",
+  "long": "Black and gold geometry: stepped corners, fans and tall capitals. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=deco"
+ },
+ "mk-style-voucher-swiss": {
+  "title": "Swiss grid gift voucher",
+  "short": "Red, black and white on a printed grid, flush left, big grotesque type.",
+  "long": "Red, black and white on a printed grid, flush left, big grotesque type. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=swiss"
+ },
+ "mk-style-voucher-editorial": {
+  "title": "Editorial gift voucher",
+  "short": "Magazine contrast: a Didone headline, rules, and a narrow column of text.",
+  "long": "Magazine contrast: a Didone headline, rules, and a narrow column of text. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=editorial"
+ },
+ "mk-style-voucher-eco": {
+  "title": "Eco natural gift voucher",
+  "short": "Recycled-paper tones, leaves and a friendly serif.",
+  "long": "Recycled-paper tones, leaves and a friendly serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=eco"
+ },
+ "mk-style-voucher-retro": {
+  "title": "Retro gift voucher",
+  "short": "Seventies warmth: mustard, rust and a round heavy face.",
+  "long": "Seventies warmth: mustard, rust and a round heavy face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=retro"
+ },
+ "mk-style-voucher-tech": {
+  "title": "Tech gradient gift voucher",
+  "short": "Midnight blue to violet with a clean geometric sans.",
+  "long": "Midnight blue to violet with a clean geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=tech"
+ },
+ "mk-style-voucher-pastel": {
+  "title": "Pastel gift voucher",
+  "short": "Soft blush, lilac and mint shapes with a gentle rounded face.",
+  "long": "Soft blush, lilac and mint shapes with a gentle rounded face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=pastel"
+ },
+ "mk-style-voucher-mono": {
+  "title": "Monochrome gift voucher",
+  "short": "Black on white, heavy rules and a condensed grotesque: brutally plain.",
+  "long": "Black on white, heavy rules and a condensed grotesque: brutally plain. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=mono"
+ },
+ "mk-style-voucher-botanical": {
+  "title": "Botanical gift voucher",
+  "short": "Cream with hand-drawn sprigs in olive, a soft italic serif.",
+  "long": "Cream with hand-drawn sprigs in olive, a soft italic serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=botanical"
+ },
+ "mk-style-voucher-zen": {
+  "title": "Zen gift voucher",
+  "short": "Rice paper, an ink ring and one red seal mark; nothing more.",
+  "long": "Rice paper, an ink ring and one red seal mark; nothing more. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=zen"
+ },
+ "mk-style-voucher-geometric": {
+  "title": "Bauhaus gift voucher",
+  "short": "Primary circle, half disc and bar, with a geometric sans.",
+  "long": "Primary circle, half disc and bar, with a geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=geometric"
+ },
+ "mk-style-voucher-navy": {
+  "title": "Navy classic gift voucher",
+  "short": "White, navy and a red rule: dependable and formal.",
+  "long": "White, navy and a red rule: dependable and formal. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=navy"
+ },
+ "mk-style-voucher-letterpress": {
+  "title": "Letterpress gift voucher",
+  "short": "Cotton paper, a single deep ink, wood-type capitals and a slab.",
+  "long": "Cotton paper, a single deep ink, wood-type capitals and a slab. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=letterpress"
+ },
+ "mk-style-voucher-coastal": {
+  "title": "Coastal gift voucher",
+  "short": "Sea blue, sand and a gentle wave line.",
+  "long": "Sea blue, sand and a gentle wave line. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=coastal"
+ },
+ "mk-style-voucher-terracotta": {
+  "title": "Terracotta gift voucher",
+  "short": "Baked clay and cream, an arch and a warm serif.",
+  "long": "Baked clay and cream, an arch and a warm serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=terracotta"
+ },
+ "mk-style-voucher-varsity": {
+  "title": "Varsity gift voucher",
+  "short": "College green and cream, slab capitals and a double stripe.",
+  "long": "College green and cream, slab capitals and a double stripe. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=varsity"
+ },
+ "mk-style-voucher-kraft": {
+  "title": "Kraft gift voucher",
+  "short": "Brown kraft board, black and white ink, a hand-stamped feel.",
+  "long": "Brown kraft board, black and white ink, a hand-stamped feel. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=kraft"
+ },
+ "mk-style-voucher-neon": {
+  "title": "Neon night gift voucher",
+  "short": "Near-black, electric pink and cyan, a bold wide face.",
+  "long": "Near-black, electric pink and cyan, a bold wide face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:voucher?style=neon"
+ },
+ "maker-ticket": {
+  "title": "Event ticket",
+  "short": "A ticket with a tear-off stub, a number and a QR code, ready for a numbered run.",
+  "long": "A ticket with a tear-off stub, a number and a QR code, ready for a numbered run. 34 styles, ten of them luxury looks; every part of the result stays an editable layer, and Edit details reopens this form.",
+  "where": [
+   "Print at home or send the PDF to a printer",
+   "Make one for each row of a list with Create many"
+  ]
+ },
+ "mk-style-ticket-classic": {
+  "title": "Classic ticket",
+  "short": "Cream with a red border and a serif title.",
+  "long": "Cream with a red border and a serif title. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:ticket?style=classic"
+ },
+ "mk-style-ticket-noir-gilt": {
+  "title": "Noir and gilt ticket",
+  "short": "Black stock, gold foil, a fine double frame and wide-spaced capitals.",
+  "long": "Black stock, gold foil, a fine double frame and wide-spaced capitals. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=noir-gilt"
+ },
+ "mk-style-ticket-private-bank": {
+  "title": "Private bank ticket",
+  "short": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate.",
+  "long": "Deep navy with an engraved guilloché border and a silver rosette, like a share certificate. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=private-bank"
+ },
+ "mk-style-ticket-engraved-ivory": {
+  "title": "Engraved ivory ticket",
+  "short": "Ivory laid paper, an engraver’s border with corner scrolls, a script name.",
+  "long": "Ivory laid paper, an engraver’s border with corner scrolls, a script name. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=engraved-ivory"
+ },
+ "mk-style-ticket-emerald-salon": {
+  "title": "Emerald salon ticket",
+  "short": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays.",
+  "long": "Deep emerald and gold in the manner of a 1920s grand salon: fans, steps and rays. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=emerald-salon"
+ },
+ "mk-style-ticket-bordeaux-reserve": {
+  "title": "Bordeaux reserve ticket",
+  "short": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table.",
+  "long": "Claret and old gold with a laurel and a crest, for a cellar, a club or a starred table. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=bordeaux-reserve"
+ },
+ "mk-style-ticket-champagne": {
+  "title": "Champagne ticket",
+  "short": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card.",
+  "long": "Warm champagne paper, rose-gold foil hairlines and a flowing script: a grand hotel’s welcome card. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=champagne"
+ },
+ "mk-style-ticket-marble-atelier": {
+  "title": "Marble atelier ticket",
+  "short": "White marble with soft grey veins, black type and a gold hairline.",
+  "long": "White marble with soft grey veins, black type and a gold hairline. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=marble-atelier"
+ },
+ "mk-style-ticket-midnight-sapphire": {
+  "title": "Midnight sapphire ticket",
+  "short": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty.",
+  "long": "Sapphire fading to black with platinum foil and an engine-turned dial, like a watchmaker’s warranty. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=midnight-sapphire"
+ },
+ "mk-style-ticket-atelier-blanc": {
+  "title": "Atelier blanc ticket",
+  "short": "Pure white, a single hairline and a great deal of air: the restraint of a couture house.",
+  "long": "Pure white, a single hairline and a great deal of air: the restraint of a couture house. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=atelier-blanc"
+ },
+ "mk-style-ticket-heritage-crest": {
+  "title": "Heritage crest ticket",
+  "short": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club.",
+  "long": "Cream, racing green and gold: a crest with a monogram and laurels, like an old members’ club. One of ten luxury looks: metallic foil effects are gradients you can recolour, borders are one editable graphic, and the words stay ordinary text layers. Choose Colour in the form to swap the accent.",
+  "where": [
+   "A private bank, hotel, jeweller or couture house",
+   "Awards and invitations that should feel engraved",
+   "Print on heavy, uncoated stock; foil areas can be sent to a foil printer"
+  ],
+  "demo": "maker:ticket?style=heritage-crest"
+ },
+ "mk-style-ticket-bold": {
+  "title": "Bold ticket",
+  "short": "Yellow with a black stub and condensed capitals.",
+  "long": "Yellow with a black stub and condensed capitals. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:ticket?style=bold"
+ },
+ "mk-style-ticket-dark": {
+  "title": "Dark ticket",
+  "short": "Night-black with gold condensed capitals.",
+  "long": "Night-black with gold condensed capitals. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:ticket?style=dark"
+ },
+ "mk-style-ticket-minimal": {
+  "title": "Minimal ticket",
+  "short": "White with a blue edge.",
+  "long": "White with a blue edge. One of the maker’s original styles, kept exactly as before so earlier designs remake the same. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Everyday use",
+   "Schools, clubs and small businesses"
+  ],
+  "demo": "maker:ticket?style=minimal"
+ },
+ "mk-style-ticket-corporate": {
+  "title": "Corporate ticket",
+  "short": "Navy and clear blue, a firm sans and a strong left edge.",
+  "long": "Navy and clear blue, a firm sans and a strong left edge. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=corporate"
+ },
+ "mk-style-ticket-scandi": {
+  "title": "Scandinavian ticket",
+  "short": "Soft oat paper, muted sage, round sans and quiet space.",
+  "long": "Soft oat paper, muted sage, round sans and quiet space. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=scandi"
+ },
+ "mk-style-ticket-deco": {
+  "title": "Art Deco ticket",
+  "short": "Black and gold geometry: stepped corners, fans and tall capitals.",
+  "long": "Black and gold geometry: stepped corners, fans and tall capitals. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=deco"
+ },
+ "mk-style-ticket-swiss": {
+  "title": "Swiss grid ticket",
+  "short": "Red, black and white on a printed grid, flush left, big grotesque type.",
+  "long": "Red, black and white on a printed grid, flush left, big grotesque type. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=swiss"
+ },
+ "mk-style-ticket-editorial": {
+  "title": "Editorial ticket",
+  "short": "Magazine contrast: a Didone headline, rules, and a narrow column of text.",
+  "long": "Magazine contrast: a Didone headline, rules, and a narrow column of text. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=editorial"
+ },
+ "mk-style-ticket-eco": {
+  "title": "Eco natural ticket",
+  "short": "Recycled-paper tones, leaves and a friendly serif.",
+  "long": "Recycled-paper tones, leaves and a friendly serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=eco"
+ },
+ "mk-style-ticket-retro": {
+  "title": "Retro ticket",
+  "short": "Seventies warmth: mustard, rust and a round heavy face.",
+  "long": "Seventies warmth: mustard, rust and a round heavy face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=retro"
+ },
+ "mk-style-ticket-tech": {
+  "title": "Tech gradient ticket",
+  "short": "Midnight blue to violet with a clean geometric sans.",
+  "long": "Midnight blue to violet with a clean geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=tech"
+ },
+ "mk-style-ticket-pastel": {
+  "title": "Pastel ticket",
+  "short": "Soft blush, lilac and mint shapes with a gentle rounded face.",
+  "long": "Soft blush, lilac and mint shapes with a gentle rounded face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=pastel"
+ },
+ "mk-style-ticket-mono": {
+  "title": "Monochrome ticket",
+  "short": "Black on white, heavy rules and a condensed grotesque: brutally plain.",
+  "long": "Black on white, heavy rules and a condensed grotesque: brutally plain. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=mono"
+ },
+ "mk-style-ticket-botanical": {
+  "title": "Botanical ticket",
+  "short": "Cream with hand-drawn sprigs in olive, a soft italic serif.",
+  "long": "Cream with hand-drawn sprigs in olive, a soft italic serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=botanical"
+ },
+ "mk-style-ticket-zen": {
+  "title": "Zen ticket",
+  "short": "Rice paper, an ink ring and one red seal mark; nothing more.",
+  "long": "Rice paper, an ink ring and one red seal mark; nothing more. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=zen"
+ },
+ "mk-style-ticket-geometric": {
+  "title": "Bauhaus ticket",
+  "short": "Primary circle, half disc and bar, with a geometric sans.",
+  "long": "Primary circle, half disc and bar, with a geometric sans. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=geometric"
+ },
+ "mk-style-ticket-navy": {
+  "title": "Navy classic ticket",
+  "short": "White, navy and a red rule: dependable and formal.",
+  "long": "White, navy and a red rule: dependable and formal. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=navy"
+ },
+ "mk-style-ticket-letterpress": {
+  "title": "Letterpress ticket",
+  "short": "Cotton paper, a single deep ink, wood-type capitals and a slab.",
+  "long": "Cotton paper, a single deep ink, wood-type capitals and a slab. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=letterpress"
+ },
+ "mk-style-ticket-coastal": {
+  "title": "Coastal ticket",
+  "short": "Sea blue, sand and a gentle wave line.",
+  "long": "Sea blue, sand and a gentle wave line. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=coastal"
+ },
+ "mk-style-ticket-terracotta": {
+  "title": "Terracotta ticket",
+  "short": "Baked clay and cream, an arch and a warm serif.",
+  "long": "Baked clay and cream, an arch and a warm serif. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=terracotta"
+ },
+ "mk-style-ticket-varsity": {
+  "title": "Varsity ticket",
+  "short": "College green and cream, slab capitals and a double stripe.",
+  "long": "College green and cream, slab capitals and a double stripe. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=varsity"
+ },
+ "mk-style-ticket-kraft": {
+  "title": "Kraft ticket",
+  "short": "Brown kraft board, black and white ink, a hand-stamped feel.",
+  "long": "Brown kraft board, black and white ink, a hand-stamped feel. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=kraft"
+ },
+ "mk-style-ticket-neon": {
+  "title": "Neon night ticket",
+  "short": "Near-black, electric pink and cyan, a bold wide face.",
+  "long": "Near-black, electric pink and cyan, a bold wide face. An established style, laid out for this maker; every colour, font and line stays editable after you make it. Choose Colour in the form to swap the accent.",
+  "where": [
+   "Matching an existing brand style",
+   "Seasonal or themed runs"
+  ],
+  "demo": "maker:ticket?style=neon"
+ }
+}

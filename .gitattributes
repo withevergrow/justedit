@@ -1,0 +1,20 @@
+# The same bytes on every machine and branch: the offline worker, the packs and the npm package pin files by size or sha256.
+* text=auto eol=lf
+# Third-party files and test fixtures are kept exactly as they came
+assets/vendor/** -text
+tests/fixtures/** -text
+# Sample lists are compared byte for byte with what the form loads (tests/makers-print.test.js)
+*.csv text eol=lf
+*.gz binary
+# Template catalog shards are named by the sha256 of their bytes (docs/TEMPLATE-CATALOG.md): never convert line endings
+assets/data/templates/gallery/catalog.json text eol=lf
+assets/data/templates/gallery/catalog/*.json text eol=lf
+# Text reader dictionaries are checked by sha256 and size (assets/js/le-ocr-paddle.js): never convert line endings
+assets/models/ocr/paddle/*.dict.txt text eol=lf
+# The HEIC decoder and its licence texts are pinned by sha256 (tools/heic-decoder/sources.json): never convert line endings
+assets/vendor/heic-decoder/libheif.js text eol=lf
+assets/vendor/licenses/libheif-LICENSE.txt text eol=lf
+assets/vendor/licenses/libde265-COPYING.txt text eol=lf
+
+# CloudFront embeds this function verbatim in the generated stacks.
+infra/cloudfront/viewer-request.js text eol=lf

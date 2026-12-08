@@ -1,0 +1,900 @@
+{
+  "area": "pdf-privacy",
+  "title": "PDF privacy and security",
+  "blurb": "Black out details for good, find private data, see what a PDF hides, check it is safe, make it safe to send, lock it, watermark each copy and prove it has not changed.",
+  "icon": "shield",
+  "hue": "pdf",
+  "order": 18,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "redact-a-pdf",
+      "title": "Black out private details in a PDF for good",
+      "summary": "Cover names, numbers or pictures so they are removed from the file, not just hidden. The studio then opens the new copy and checks that nothing is left.",
+      "time": "4 min",
+      "featured": true,
+      "keywords": [
+        "redact",
+        "redaction",
+        "black out",
+        "hide text in pdf",
+        "remove personal information",
+        "censor pdf",
+        "hide information for good"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=security&job=redact",
+        "label": "Open Hide information for good"
+      },
+      "video": {
+        "name": "redact-a-pdf",
+        "alt": "Screen recording: a phone number in a tenancy reference is found, added as a black box, redacted and verified, and the Download the redacted copy button is reached.",
+        "caption": "Find a phone number, black it out, check the result."
+      },
+      "steps": [
+        {
+          "title": "Open your PDF and choose Hide information for good",
+          "text": "Open the PDF in the PDF Studio. On the left rail press **Protect**, then **Hide information for good**. The file is not uploaded; everything is checked on your device.",
+          "shot": {
+            "name": "redact-entry",
+            "alt": "The Protect panel with its list of jobs. Hide information for good is ringed.",
+            "caption": "Protect lists the privacy jobs. Pick Hide information for good."
+          }
+        },
+        {
+          "title": "Mark what to hide",
+          "text": "Under **1. Mark what to hide** press **Draw boxes**, then drag over anything you want gone: words, a signature, a picture. Press **Draw boxes** again (or `Esc`) to stop drawing. A black box appears with a small cross; press the cross to remove that box. To let the studio find the details for you, press **Find sensitive data** instead. See [Find sensitive data](help:find-sensitive-data).",
+          "shot": {
+            "name": "redact-start",
+            "alt": "The Hide information for good panel with the Draw boxes and Find sensitive data buttons ringed, and a tenancy reference on the page.",
+            "caption": "Two ways to mark: draw a box yourself, or let the studio find details."
+          }
+        },
+        {
+          "title": "Check the box covers it",
+          "text": "The panel says how many boxes you have, for example **1 box on 1 page**. Make sure each box fully covers what you want hidden. **Remove all boxes** starts again.",
+          "shot": {
+            "name": "redact-box",
+            "alt": "A black box drawn over the phone number on the page, ringed, with the panel showing 1 box on 1 page.",
+            "caption": "A box over the phone number."
+          }
+        },
+        {
+          "title": "Choose how it looks",
+          "text": "Under **2. Choose how it looks**, pick a **Label on each box** (**None**, **REDACTED** or **Your words**), decide whether to keep the other text selectable, and choose a quality for pages that are rebuilt as pictures. The next section explains each choice.",
+          "shot": {
+            "name": "redact-options",
+            "alt": "The Choose how it looks section with the Label, Keep other text selectable and Quality choices, and the Redact and verify button below.",
+            "caption": "The look options and the Redact and verify button."
+          }
+        },
+        {
+          "title": "Press Redact and verify",
+          "text": "Press **Redact and verify**. A box asks **Redact for good?** and tells you how many boxes will be removed from a new copy. Your original stays as it is. Press **Redact and verify** again to go ahead.",
+          "shot": {
+            "name": "redact-confirm",
+            "alt": "The Redact for good? dialog explaining that 1 box will be removed from a new copy and the original stays as it is, with Cancel and Redact and verify buttons.",
+            "caption": "The confirmation says your original is not changed."
+          }
+        },
+        {
+          "title": "Read the check, then download",
+          "text": "The new copy is opened again and searched. A green **Verified: the hidden content is no longer in this file** means nothing from under the boxes was found. Press **Download the redacted copy** to save it. If the card says **Not verified: do not send this file**, do not send it; press **Back to the boxes** and try again.",
+          "shot": {
+            "name": "redact-verified",
+            "alt": "The result: a green Verified card, a Pages changed list and a What was checked list with ticks.",
+            "caption": "Verified, with the checks listed."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What the options mean",
+          "text": "By default, every page with a box is rebuilt as a picture of the page with the boxes burned in. Nothing under a box can be copied or recovered, but the text on those pages can no longer be selected. Pages without boxes stay exactly as they are.",
+          "bullets": [
+            "**Label on each box**: **None** leaves the box plain black, **REDACTED** writes that word on each box, **Your words** lets you type a reason such as Personal data.",
+            "**Keep other text selectable**: when a box covers only plain text, those letters are deleted and the rest of the page stays selectable. If a box covers a picture, a drawing or text that cannot be edited exactly, that page is rebuilt as a picture instead.",
+            "**Quality of pages rebuilt as pictures**: **Standard**, **High** or **Best**. Higher is sharper and makes a bigger file."
+          ]
+        },
+        {
+          "title": "What the check looks for",
+          "text": "After redacting, the studio reads the new file again. The list under **What was checked** shows that the saved file opens with all its pages, that no text is left under the boxes, that none of the hidden words are stored anywhere in the file, that every box is solid black, and that the file was written fresh with no earlier version inside.",
+          "shot": {
+            "name": "redact-download",
+            "alt": "The bottom of the result with the blue Download the redacted copy button ringed, and the file name beneath it.",
+            "caption": "Download the redacted copy appears only when the check passes."
+          }
+        },
+        {
+          "title": "Comments, links and form fields under a box",
+          "text": "Comments, links and form fields under a box are removed too. This is why a redacted copy is safer than drawing a black rectangle with a normal drawing tool, which only covers the words."
+        },
+        {
+          "title": "If you press Save PDF with boxes waiting",
+          "text": "Boxes are only marks until you press **Redact and verify**. If you press **Save PDF** while boxes are waiting, the studio warns you that they are not applied yet."
+        }
+      ],
+      "tips": [
+        "Always send the redacted copy, never the original.",
+        "Look at the finished copy on screen before you send it. The check is thorough, but your eyes are the last step.",
+        "Redaction is permanent in the copy. Keep your original somewhere safe if you may need it later."
+      ],
+      "faq": [
+        {
+          "q": "Is a black rectangle from the Box tool the same thing?",
+          "a": "No. A normal box only covers the words; the text is still in the file and can be copied. Only Hide information for good removes it."
+        },
+        {
+          "q": "Can I undo a redaction in the saved copy?",
+          "a": "No. What was under a box is removed from that copy. Your original file is unchanged, so go back to it if you need the details."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The marking, the redaction and the check all happen on your device."
+        }
+      ],
+      "related": [
+        "find-sensitive-data",
+        "what-a-pdf-reveals",
+        "safe-to-send",
+        "edit-pdf-text",
+        "redact-a-photo"
+      ]
+    },
+    {
+      "slug": "find-sensitive-data",
+      "title": "Find phone numbers, emails and card numbers in a PDF",
+      "summary": "Let the studio search a PDF for private details such as emails, phone numbers and bank numbers, and for any names you type, then turn the finds into redaction boxes.",
+      "time": "3 min",
+      "keywords": [
+        "find sensitive data",
+        "find personal information",
+        "search pdf for email",
+        "find card numbers",
+        "pii",
+        "aadhaar",
+        "iban"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=security&job=find",
+        "label": "Open Find sensitive data"
+      },
+      "steps": [
+        {
+          "title": "Open Hide information for good and press Find sensitive data",
+          "text": "Open your PDF, press **Protect**, then **Hide information for good**. Under **1. Mark what to hide** press **Find sensitive data**.",
+          "shot": {
+            "name": "find-button",
+            "alt": "The Hide information for good panel with the Find sensitive data button ringed.",
+            "caption": "The Find sensitive data button."
+          }
+        },
+        {
+          "title": "Add your own names or words if you like",
+          "text": "The box **Also find these names or words (exact text)** takes names or words separated by commas, for example a customer name. Leave it empty to look only for the built-in kinds of detail.",
+          "shot": {
+            "name": "find-box",
+            "alt": "The Find sensitive data box ringed, with an empty names box, a Search this document button and a note listing what is found.",
+            "caption": "The find box lists what it can recognise."
+          }
+        },
+        {
+          "title": "Press Search this document",
+          "text": "The studio reads the text of every page and lists what it found. Each find shows the text, what kind of detail it is and its page, with a small picture of where it sits. Tick the ones you want to hide and untick the rest.",
+          "shot": {
+            "name": "find-results",
+            "alt": "The list of finds: a name, an email address, a phone number, a date of birth and a card number, each with a ticked box and a page thumbnail.",
+            "caption": "Each find has a tick box and a thumbnail."
+          }
+        },
+        {
+          "title": "Look at the page, then add the boxes",
+          "text": "Ticked finds are outlined in blue on the page so you can check them. Press **Add 8 boxes** (the number is how many you ticked) to turn them into redaction boxes.",
+          "shot": {
+            "name": "find-preview",
+            "alt": "The page with blue outlines around each find and the Add 8 boxes button ringed in the panel.",
+            "caption": "Blue outlines preview what will be boxed."
+          }
+        },
+        {
+          "title": "Redact and verify",
+          "text": "The boxes are now on the page, each with a cross to remove it. Nothing is hidden yet. Press **Redact and verify** to make the new copy and check it. See [Black out private details in a PDF for good](help:redact-a-pdf).",
+          "shot": {
+            "name": "find-added",
+            "alt": "The page with eight black redaction boxes over the details, and the message 8 boxes added. Review them on the pages.",
+            "caption": "Eight boxes added, ready to redact."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What it can find",
+          "text": "The finder looks for email addresses, phone numbers, web addresses, IP addresses, dates of birth, card numbers, IBANs, US Social Security numbers, Aadhaar numbers and PAN numbers, and possible ID or bank numbers. Card, IBAN and Aadhaar numbers are only listed when their check digits are valid, so a random number is not flagged by mistake."
+        },
+        {
+          "title": "Possible items",
+          "text": "Finds marked **possible** (for example a possible ID or passport number) are not ticked by default, because they are guesses. Read them and tick the ones that are real."
+        },
+        {
+          "title": "Pages that are pictures",
+          "text": "The finder reads text. If a page is a picture, such as a scan, the panel tells you **this page is a picture; text cannot be searched yet**. For scanned pages, see [Make a scanned PDF searchable](help:searchable-scans), or draw boxes by hand."
+        }
+      ],
+      "tips": [
+        "Searching never changes your file. It only suggests boxes.",
+        "Names are matched as exact text, so try the spellings that appear in your file."
+      ],
+      "faq": [
+        {
+          "q": "Does it find everything?",
+          "a": "No tool can promise that. It finds the kinds of detail listed above in the text it can read. Look through the page yourself before you send it."
+        },
+        {
+          "q": "Why was my card number not listed?",
+          "a": "Card numbers are only listed when their check digits are valid. A number that is mistyped or invented will not appear."
+        }
+      ],
+      "related": [
+        "redact-a-pdf",
+        "what-a-pdf-reveals",
+        "safe-to-send",
+        "searchable-scans"
+      ]
+    },
+    {
+      "slug": "what-a-pdf-reveals",
+      "title": "See what is hidden inside a PDF, and remove it",
+      "summary": "A PDF can carry the author, the software, dates, comments, attached files and text you cannot see. Check what yours holds, then remove it into a clean copy.",
+      "time": "3 min",
+      "keywords": [
+        "pdf metadata",
+        "remove metadata from pdf",
+        "hidden text in pdf",
+        "pdf author",
+        "what does this pdf reveal",
+        "clean pdf",
+        "scrub pdf"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=security&job=reveal",
+        "label": "Open What does this PDF reveal?"
+      },
+      "steps": [
+        {
+          "title": "Choose What does this PDF reveal?",
+          "text": "Open the PDF. On the left rail press **Protect**, then **What does this PDF reveal?**. The file is read on your device.",
+          "shot": {
+            "name": "reveal-entry",
+            "alt": "The Protect panel with What does this PDF reveal? ringed.",
+            "caption": "Pick What does this PDF reveal?"
+          }
+        },
+        {
+          "title": "Read the summary",
+          "text": "A sentence at the top says how many details the file carries and in how many groups. Below it, each group has a title, a plain explanation and a number.",
+          "shot": {
+            "name": "reveal-summary",
+            "alt": "The top of the panel with a summary sentence ringed: This PDF carries 14 details you might not mean to share, in 6 groups.",
+            "caption": "The summary, then one card per group."
+          }
+        },
+        {
+          "title": "Open a group to see the details",
+          "text": "Press a group to open it. **Who made it and when** lists the title, author, software and dates saved in the file. Anyone you send the file to can read them.",
+          "shot": {
+            "name": "reveal-who",
+            "alt": "The Who made it and when group open, listing Title, Author, Subject, Keywords, Made with, Saved by, Created and Last changed, with a Remove this switch.",
+            "caption": "Names, software and dates inside the file."
+          }
+        },
+        {
+          "title": "Look for text you cannot see",
+          "text": "Open **Text you cannot see** to read words that are in the file but not visible on the page, for example white text on a white page. Copy and paste and search still find them.",
+          "shot": {
+            "name": "reveal-hidden",
+            "alt": "The Text you cannot see group open, showing a line of white text on a white page about cost price, with a Remove this switch.",
+            "caption": "A hidden line that anyone can copy out."
+          }
+        },
+        {
+          "title": "Decide what to remove",
+          "text": "Each group has a **Remove this** switch, on by default. Switch it off to keep that group. Comments have a choice too: **Keep the marks** or **Remove all**.",
+          "shot": {
+            "name": "reveal-comments",
+            "alt": "The Comments and markup group open, showing a note and its author, with Keep the marks and Remove all choices and a Remove this switch.",
+            "caption": "Comments can keep their marks or go entirely."
+          }
+        },
+        {
+          "title": "Press Remove all of this",
+          "text": "Press **Remove all of this**. You get a new file; the pages look the same and the details you chose are taken out.",
+          "shot": {
+            "name": "reveal-remove",
+            "alt": "The Remove all of this button ringed at the bottom of the group list.",
+            "caption": "Remove all of this makes a clean copy."
+          }
+        },
+        {
+          "title": "Check the before and after, then download",
+          "text": "A table shows each group with its count before and after, and the new file is read again to confirm. When it says **Cleaned**, press **Download the cleaned copy**.",
+          "shot": {
+            "name": "reveal-after",
+            "alt": "The Cleaned card and the Found, Before, After table with every After number at 0, with a Download the cleaned copy button below.",
+            "caption": "Before and after, counted on the new file."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The groups you may see",
+          "text": "Only groups that the file actually has appear in the list.",
+          "bullets": [
+            "**Who made it and when**: names, software and dates.",
+            "**Hidden details in XML**: a second copy of the file details, often with more history.",
+            "**File fingerprint**: an ID that can link this copy to the original and to other versions.",
+            "**Attached files**: other files packed inside the PDF. They travel with it.",
+            "**Form answers**: what was typed into the form, including fields you may not see.",
+            "**Comments and markup**: notes and highlights with their authors and dates.",
+            "**Links to outside addresses**: web or network addresses the file points to, which can reveal internal systems.",
+            "**Text you cannot see** and **Hidden layers**: words and parts of the page that are switched off or invisible.",
+            "**Earlier versions inside the file**: the file was saved with changes on top, so older content can come back.",
+            "**Unused leftovers**, **Page previews**, **Photo details** and **Private data from other apps**: pieces the file keeps for itself."
+          ]
+        },
+        {
+          "title": "Things that stay",
+          "text": "Fonts and the page count appear under **Also in the file**. Fonts are needed to show the text, so they stay."
+        },
+        {
+          "title": "Your changes in the studio",
+          "text": "This check reads the file as you opened it. Edits you made in the studio are not part of it. To prepare your edited file in one step, use [Make a PDF safe to send](help:safe-to-send)."
+        },
+        {
+          "title": "Locked files",
+          "text": "If the PDF is locked with a password, the details are listed but removal is not offered. Unlock it first."
+        }
+      ],
+      "tips": [
+        "Check a PDF before you email it, especially one exported from Word, a scanner or an accounts program.",
+        "A cleaned copy has a new name ending in -clean. Your original is unchanged."
+      ],
+      "faq": [
+        {
+          "q": "Does removing details change how the pages look?",
+          "a": "No. The pages look the same; only the details behind them are taken out."
+        },
+        {
+          "q": "Is this the same as redaction?",
+          "a": "No. This removes things that are hidden in the file. To remove something you can see on the page, use Hide information for good."
+        }
+      ],
+      "related": [
+        "safe-to-send",
+        "redact-a-pdf",
+        "is-a-pdf-safe-to-open",
+        "photo-metadata",
+        "photo-privacy-check"
+      ]
+    },
+    {
+      "slug": "is-a-pdf-safe-to-open",
+      "title": "Check whether a PDF is safe to open",
+      "summary": "Look inside a PDF for scripts, automatic actions and attached programs without running any of them, then make a safe copy if something is found.",
+      "time": "3 min",
+      "keywords": [
+        "pdf safety check",
+        "is this pdf safe",
+        "pdf javascript",
+        "suspicious pdf",
+        "pdf scripts",
+        "safe copy"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=security&job=safety",
+        "label": "Open Is it safe to open?"
+      },
+      "steps": [
+        {
+          "title": "Choose Is it safe to open?",
+          "text": "Open the PDF. Press **Protect**, then **Is it safe to open?**. Nothing in the file is run; it is only read.",
+          "shot": {
+            "name": "safety-entry",
+            "alt": "The Protect panel with Is it safe to open? ringed.",
+            "caption": "Pick Is it safe to open?"
+          }
+        },
+        {
+          "title": "Read the verdict",
+          "text": "The verdict has a light and a short sentence. A clean file says **Looks safe to open**.",
+          "shot": {
+            "name": "safety-clean",
+            "alt": "A green verdict card ringed: Looks safe to open. No scripts, automatic actions or hidden programs were found.",
+            "caption": "A clean file."
+          }
+        },
+        {
+          "title": "If something is found",
+          "text": "A file with a script that runs when it opens gets a red verdict, **Make a safe copy before opening it elsewhere**. JustEdit has not run anything.",
+          "shot": {
+            "name": "safety-warning",
+            "alt": "A red verdict card ringed: Make a safe copy before opening it elsewhere, it contains scripts or actions that some PDF readers run by themselves.",
+            "caption": "A file with a script."
+          }
+        },
+        {
+          "title": "Read What was found",
+          "text": "Under **What was found**, each item has a title and a plain sentence. Some also show the line of script. A link only opens if someone clicks it; a script or an attached file deserves more care.",
+          "shot": {
+            "name": "safety-found",
+            "alt": "The What was found list ringed: Script when the file opens with its code, Attached file supplier-prices.csv, and a Link to intranet.example.com.",
+            "caption": "Each finding explains itself."
+          }
+        },
+        {
+          "title": "Make a safe copy",
+          "text": "Leave **Keep links to websites** on to keep clickable links, or switch it off. Press **Make a safe copy**. Attached files are left out and the pages stay the same.",
+          "shot": {
+            "name": "safety-make",
+            "alt": "The Make a safe copy button ringed, with the Keep links to websites switch above it.",
+            "caption": "Make a safe copy."
+          }
+        },
+        {
+          "title": "Download the safe copy",
+          "text": "The new file is checked again. **Safe copy ready** lists what was removed. Press **Download the safe copy**.",
+          "shot": {
+            "name": "safety-copy",
+            "alt": "The Safe copy ready card with a list of scripts, actions and attachments removed, and the Download the safe copy button.",
+            "caption": "The safe copy, checked again."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "This is not a virus scan",
+          "text": "The check looks for active content: scripts, automatic actions, links to outside programs and attached files. It does not look for viruses. If you do not trust the sender, do not open the file at all."
+        },
+        {
+          "title": "Three levels",
+          "text": "The verdict is one of three: safe, caution or danger. Findings are marked by how much care they need, from information only to a warning."
+        },
+        {
+          "title": "Safe copy or safe to send?",
+          "text": "A safe copy removes active content. [Make a PDF safe to send](help:safe-to-send) does that and also removes author names, dates, hidden text and earlier versions."
+        }
+      ],
+      "tips": [
+        "Check files from people you do not know before you open them in another program.",
+        "The check works on the file as you opened it."
+      ],
+      "faq": [
+        {
+          "q": "Does the studio run the script to find out what it does?",
+          "a": "No. Nothing is run. The file is only read."
+        }
+      ],
+      "related": [
+        "safe-to-send",
+        "what-a-pdf-reveals",
+        "password-protect-a-pdf"
+      ]
+    },
+    {
+      "slug": "safe-to-send",
+      "title": "Make a PDF safe to send",
+      "summary": "One step makes a clean copy: scripts, author details, attachments, hidden text and old versions are removed, the copy is checked, and you get a list of what changed.",
+      "time": "3 min",
+      "keywords": [
+        "safe to send",
+        "clean pdf before emailing",
+        "remove metadata",
+        "sanitise pdf",
+        "flatten pdf",
+        "prepare pdf to send"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=security&job=send",
+        "label": "Open Make it safe to send"
+      },
+      "video": {
+        "name": "safe-to-send",
+        "alt": "Screen recording: a wedding cake quote is opened, Make it safe to send is chosen, Prepare a copy to send is pressed, and the Ready to send card with its checks appears.",
+        "caption": "Choose, prepare, read the checks, download."
+      },
+      "steps": [
+        {
+          "title": "Choose Make it safe to send",
+          "text": "Open your PDF. Press **Protect**, then **Make it safe to send**. It is the first and main choice.",
+          "shot": {
+            "name": "send-entry",
+            "alt": "The Protect panel with Make it safe to send ringed.",
+            "caption": "The main choice in Protect."
+          }
+        },
+        {
+          "title": "Look at the three switches",
+          "text": "**Flatten forms and comments** keeps how they look and removes the data and names behind them. **Remove links to websites** takes clickable addresses out and keeps the words. **Make the file smaller** re-saves pictures at a lower size. A numbered list shows the steps that will run.",
+          "shot": {
+            "name": "send-options",
+            "alt": "The three switches ringed: Flatten forms and comments on, Remove links to websites off, Make the file smaller on.",
+            "caption": "Three switches. Check each before you go on."
+          }
+        },
+        {
+          "title": "Press Prepare a copy to send",
+          "text": "Press **Prepare a copy to send**. If you changed the file in the studio, those changes are included.",
+          "shot": {
+            "name": "send-run",
+            "alt": "The Prepare a copy to send button ringed below the numbered list of steps.",
+            "caption": "One button does it all."
+          }
+        },
+        {
+          "title": "Read what was done",
+          "text": "**Ready to send** means every check passed on the new file. **What was done** lists each step, for example removing scripts and hidden details.",
+          "shot": {
+            "name": "send-ready",
+            "alt": "The green Ready to send card ringed above the What was done list.",
+            "caption": "Ready to send, with the steps listed."
+          }
+        },
+        {
+          "title": "Read the checks on the new file",
+          "text": "The new file is opened and checked again. **Checked on the new file** confirms for example that it has no scripts, no author or dates, no attached files, no hidden text and only its final version.",
+          "shot": {
+            "name": "send-checks",
+            "alt": "The Checked on the new file heading ringed above a list of ticks.",
+            "caption": "The checks are made on the new file, not the old one."
+          }
+        },
+        {
+          "title": "Download the copy to send",
+          "text": "Press **Download the copy to send**. The name ends in -to-send and your original is unchanged. **Start again** lets you change the switches and run it again.",
+          "shot": {
+            "name": "send-download",
+            "alt": "The blue Download the copy to send button ringed, with the file name and size beneath.",
+            "caption": "Download the copy to send."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "If it says Ready, with notes",
+          "text": "When a check does not pass, the card says **Ready, with notes** and the notes explain why. Read them before you send the file."
+        },
+        {
+          "title": "Parts you can do one at a time",
+          "text": "For more control, use the single jobs: [See what a PDF reveals](help:what-a-pdf-reveals), [Check whether a PDF is safe to open](help:is-a-pdf-safe-to-open) and [Black out private details](help:redact-a-pdf). This guide does not blank out words on the page. Use the redaction guide for that."
+        }
+      ],
+      "tips": [
+        "Use it for quotes, offer letters and invoices before you email them.",
+        "The smaller-file switch changes pictures. If sharp pictures matter, switch it off."
+      ],
+      "faq": [
+        {
+          "q": "Does it remove words I can see on the page?",
+          "a": "No. It removes what is hidden in the file. To remove words you can see, use Hide information for good."
+        }
+      ],
+      "related": [
+        "what-a-pdf-reveals",
+        "is-a-pdf-safe-to-open",
+        "redact-a-pdf",
+        "password-protect-a-pdf",
+        "compress-a-pdf"
+      ]
+    },
+    {
+      "slug": "password-protect-a-pdf",
+      "title": "Put a password on a PDF, or take one off",
+      "summary": "Lock a PDF so it cannot be opened without a password, choose what readers may do, or remove a password you already know. One file or many.",
+      "time": "3 min",
+      "keywords": [
+        "password protect pdf",
+        "encrypt pdf",
+        "lock pdf",
+        "unlock pdf",
+        "remove pdf password",
+        "aes-256"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=bulk&job=protect",
+        "label": "Open Password-protect or unlock"
+      },
+      "steps": [
+        {
+          "title": "Choose Password protect",
+          "text": "Open your PDF, press **Protect**, then **Password protect**. A full-screen page called **Password-protect or unlock** opens.",
+          "shot": {
+            "name": "password-entry",
+            "alt": "The Protect panel with Password protect ringed: Lock the file with a password, or remove one you know.",
+            "caption": "Password protect is the last row in Protect."
+          }
+        },
+        {
+          "title": "Check the file",
+          "text": "With **Add a password** chosen, step **1. Choose the PDF** already holds the open document. Press **Choose PDFs** to add other files, or the cross to remove one. You can lock several at once.",
+          "shot": {
+            "name": "password-start",
+            "alt": "The Password-protect or unlock page with the Add a password and Remove a password choice and the file list ringed.",
+            "caption": "The open document is already chosen."
+          }
+        },
+        {
+          "title": "Type the password twice",
+          "text": "Type a password under **Password to open the PDF** and again under **Type it again**. The eye shows or hides the letters, and **Suggest** makes a random six-word phrase. A bar rates the strength. Passwords in this guide, such as sample-pass-123, are examples only. Make your own.",
+          "shot": {
+            "name": "password-typed",
+            "alt": "The password box ringed with an example password shown, a strength bar and the Suggest button.",
+            "caption": "Type it twice. The bar shows strength."
+          }
+        },
+        {
+          "title": "Choose what readers may do",
+          "text": "Step 3 is optional. Set **Printing** to **Allowed**, **Low quality** or **Not allowed**, and switch **Copy text and images**, **Change the document**, **Add comments** and **Fill in forms** on or off. Choose **AES-256 (recommended)** or **AES-128 (older apps)**.",
+          "shot": {
+            "name": "password-rules",
+            "alt": "Step 3, What readers may do, with Printing choices, four switches and Encryption choices, and the Keep the password safe note ringed.",
+            "caption": "Permissions, encryption and a warning to keep the password safe."
+          }
+        },
+        {
+          "title": "Press Protect PDF",
+          "text": "Press **Protect PDF** at the bottom right. A green card says **1 PDF locked with AES-256**. Press **Download PDF**. With several files you get a zip.",
+          "shot": {
+            "name": "password-result",
+            "alt": "The green card 1 PDF locked with AES-256 ringed, and the Download PDF button ringed at the bottom right.",
+            "caption": "Locked, ready to download."
+          }
+        },
+        {
+          "title": "To remove a password",
+          "text": "Choose **Remove a password**, pick the locked file, type the **Current password** and press **Unlock PDF**. You get a copy that opens without a password.",
+          "shot": {
+            "name": "password-remove",
+            "alt": "The Remove a password choice ringed, with a locked file chosen and the Current password box ringed.",
+            "caption": "Removing a password needs the current one."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Keep the password safe",
+          "text": "If the password is lost, nobody can open the file again, not JustEdit and not anyone else. Send the password to the reader another way, such as a text message, not in the same email as the file."
+        },
+        {
+          "title": "About the permissions",
+          "text": "The permissions are requests. Most apps honour them and some ignore them. The open password is the real protection: without it nobody can read the file."
+        },
+        {
+          "title": "Many files at once",
+          "text": "Choose several PDFs and the button reads **Protect 3 PDFs** (or **Unlock 3 PDFs**). The result is a zip. For a different password per person, see [Per-recipient watermarks](help:per-recipient-watermarks) and [Mail merge](help:pdf-mail-merge)."
+        }
+      ],
+      "tips": [
+        "Open the protected copy once with the password to check it.",
+        "A password protects the file. It does not remove hidden details inside it. Run [Make a PDF safe to send](help:safe-to-send) first."
+      ],
+      "faq": [
+        {
+          "q": "Is my password sent anywhere?",
+          "a": "No. The file is locked on your device."
+        },
+        {
+          "q": "Can JustEdit recover a lost password?",
+          "a": "No. If it is lost, nobody can open the file again."
+        }
+      ],
+      "related": [
+        "safe-to-send",
+        "per-recipient-watermarks",
+        "compress-a-pdf",
+        "pdf-studio-tour"
+      ]
+    },
+    {
+      "slug": "per-recipient-watermarks",
+      "title": "Give each person their own watermarked copy of a PDF",
+      "summary": "Make one copy of a PDF for each recipient, with their name on every page and a hidden copy number, so a leaked copy can be traced. You get a zip and a summary list.",
+      "time": "4 min",
+      "keywords": [
+        "watermark pdf",
+        "watermark with name",
+        "trace a leak",
+        "confidential watermark",
+        "copy number",
+        "bulk watermark"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=bulk&job=watermark",
+        "label": "Open Watermark copies"
+      },
+      "steps": [
+        {
+          "title": "Open Watermark copies",
+          "text": "Open the PDF, press **Tools**, then **Bulk jobs**, then **Watermark copies**. The open document is chosen as **The PDF to share**.",
+          "shot": {
+            "name": "watermark-jobs",
+            "alt": "The Bulk and protect job list with Watermark copies ringed: A copy per recipient with their name on every page.",
+            "caption": "Watermark copies in the Bulk list."
+          }
+        },
+        {
+          "title": "List the recipients",
+          "text": "Under **Recipients** type one name per line, or press **From a spreadsheet** to take them from a file. The page counts the copies, for example **3 copies will be made**.",
+          "shot": {
+            "name": "watermark-recipients",
+            "alt": "The Recipients box ringed with three names, Priya Sharma, Daniel Okafor and Meera Joshi, and the text 3 copies will be made.",
+            "caption": "One name per line."
+          }
+        },
+        {
+          "title": "Write the watermark and choose the look",
+          "text": "The **Text** box starts as Confidential. Issued to {{name}}, {{date}}. **{{name}}** is the recipient, **{{date}}** is today and **{{id}}** is the copy number. Choose **Diagonal**, **Tiled** or **Footer**, then set **Opacity**, **Size** and a colour. The preview on the right shows the first copy.",
+          "shot": {
+            "name": "watermark-look",
+            "alt": "The Text box and the First copy preview ringed, with Diagonal chosen and a diagonal Confidential watermark naming Priya Sharma.",
+            "caption": "The preview shows the first recipient."
+          }
+        },
+        {
+          "title": "Try the Tiled style",
+          "text": "**Tiled** repeats the words across the whole page, which is harder to crop out. It works with **Size** left on **Auto**, or you can set a size of your own. **Footer** puts one small line at the bottom.",
+          "shot": {
+            "name": "watermark-tiled",
+            "alt": "The preview ringed showing the watermark repeated across the page, with Tiled chosen and Size on Auto.",
+            "caption": "Tiled repeats the words across the page."
+          }
+        },
+        {
+          "title": "Keep the hidden copy number on",
+          "text": "Under **Tracing and names**, **Add a hidden copy number** adds a short code in the file properties and in tiny print on every page, listed in the summary. **File name pattern** names each file, for example {{file}} - {{name}}.",
+          "shot": {
+            "name": "watermark-tracing",
+            "alt": "The Tracing and names step with the hidden copy number switch and the note A watermark deters and traces, it does not prevent ringed.",
+            "caption": "The note is honest about what a watermark can do."
+          }
+        },
+        {
+          "title": "Press Create copies and download",
+          "text": "Press **Create 3 copies**. When **3 copies ready** appears, press **Download zip**. It holds one PDF per person and **summary.csv**, which links each recipient to a file and a copy number. Keep it somewhere safe.",
+          "shot": {
+            "name": "watermark-result",
+            "alt": "The green card 3 copies ready ringed, and the Download zip button ringed at the bottom right.",
+            "caption": "Three copies, one zip."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "A watermark deters, it does not prevent",
+          "text": "Someone determined can crop, cover or retype the content. The copy number helps you find out whose copy leaked. Do not rely on it alone for secrets."
+        },
+        {
+          "title": "From a spreadsheet",
+          "text": "Press **From a spreadsheet** and choose a CSV, TSV or Excel file. The first column with name in its title is used for the recipient names."
+        },
+        {
+          "title": "Need a password too?",
+          "text": "Lock each copy with [Put a password on a PDF](help:password-protect-a-pdf), or use the mail-merge job, which can give each person their own password."
+        }
+      ],
+      "tips": [
+        "Test with two names first and open one copy to check the look.",
+        "Always keep summary.csv with the zip."
+      ],
+      "faq": [
+        {
+          "q": "Does the watermark change my original?",
+          "a": "No. You get new copies; your original is unchanged."
+        }
+      ],
+      "related": [
+        "password-protect-a-pdf",
+        "safe-to-send",
+        "watermark-a-pdf",
+        "pdf-mail-merge"
+      ]
+    },
+    {
+      "slug": "fingerprint-receipt",
+      "title": "Make a fingerprint receipt to prove a file has not changed",
+      "summary": "Work out a fingerprint of a file and download a receipt with the code and a QR code. Anyone can later check that a copy is exactly the same file.",
+      "time": "3 min",
+      "keywords": [
+        "file fingerprint",
+        "sha-256",
+        "prove pdf unchanged",
+        "receipt",
+        "checksum",
+        "verify document"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=office&job=fingerprint",
+        "label": "Open Fingerprint receipt"
+      },
+      "steps": [
+        {
+          "title": "Open Fingerprint receipt",
+          "text": "Open the file. Press **Tools**, then **Office kit**, then **Fingerprint receipt**. The page opens with your open document already chosen.",
+          "shot": {
+            "name": "fingerprint-jobs",
+            "alt": "The Office kit job list with Fingerprint receipt ringed: A receipt with a code anyone can use to check a copy is unchanged.",
+            "caption": "Fingerprint receipt in the Office kit."
+          }
+        },
+        {
+          "title": "Check the file",
+          "text": "Step 1 shows the file. To use another file, press **Choose any file**. For the open document the fingerprint is of the file exactly as you opened it, before any changes made here."
+        },
+        {
+          "title": "Read the fingerprint",
+          "text": "Step 2 shows a short code in large letters, the full 64-character code, and the file name, size, pages and the time it was made. On the right a QR code carries a link to check a copy. The fingerprint travels after the # in the link, which browsers never send to a server.",
+          "shot": {
+            "name": "fingerprint-code",
+            "alt": "The fingerprint box with a short code and the full code, and the QR code on the right, both ringed.",
+            "caption": "The code and the QR code."
+          }
+        },
+        {
+          "title": "Copy or share it",
+          "text": "**Copy fingerprint** copies the full code. **Copy check link** copies the link that opens the check page. **Card picture** saves a PNG card with the code that you can post or print.",
+          "shot": {
+            "name": "fingerprint-buttons",
+            "alt": "The Copy fingerprint, Copy check link and Card picture buttons ringed under the fingerprint box.",
+            "caption": "Three ways to share the code."
+          }
+        },
+        {
+          "title": "Download the receipt",
+          "text": "Press **Download receipt** at the bottom right to save a one-page PDF receipt with the file name and fingerprint.",
+          "shot": {
+            "name": "fingerprint-receipt",
+            "alt": "The Download receipt button ringed at the bottom right of the Fingerprint receipt page.",
+            "caption": "Download receipt."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Put the receipt inside a copy",
+          "text": "Open **Put the receipt inside a copy** for two choices: **Copy with the receipt as its last page** and **Copy with the fingerprint in its details**. These make a new copy, which has its own, different fingerprint. The receipt inside it describes the original file you chose.",
+          "shot": {
+            "name": "fingerprint-copies",
+            "alt": "The Put the receipt inside a copy section open and ringed, with two buttons and a note that the copy has its own fingerprint.",
+            "caption": "Both choices make a changed copy."
+          }
+        },
+        {
+          "title": "What a fingerprint does and does not show",
+          "text": "If a copy gives the same fingerprint, it is byte for byte the same file as when the receipt was made. A fingerprint does not show who made the file or when it was first created. Any change, even re-saving it, gives a different fingerprint."
+        },
+        {
+          "title": "Checking a copy later",
+          "text": "Press **Open the check page**, or scan the QR code, then give the page the file you want to test. See [Check a file against a fingerprint](help:verify-a-file)."
+        },
+        {
+          "title": "Any kind of file",
+          "text": "You can fingerprint any file, not only a PDF. Only PDFs can carry a receipt inside."
+        }
+      ],
+      "tips": [
+        "Make the receipt at the moment you finish and send the file.",
+        "Keep the receipt separate from the file."
+      ],
+      "faq": [
+        {
+          "q": "Is the file uploaded to work out the fingerprint?",
+          "a": "No. It is worked out on your device. Only the code is in the check link, after the #, which is not sent to a server."
+        }
+      ],
+      "related": [
+        "verify-a-file",
+        "safe-to-send",
+        "redact-a-pdf"
+      ]
+    }
+  ]
+}

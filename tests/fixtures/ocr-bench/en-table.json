@@ -1,0 +1,409 @@
+{
+ "id": "en-table",
+ "lang": "en",
+ "langs": [
+  "eng"
+ ],
+ "kind": "table",
+ "dpi": 200,
+ "width": 1654,
+ "height": 762,
+ "image": "en-table.png",
+ "text": "Order summary for Northwind Traders\nItem\nQuantity\nUnit price\nTotal\nPrinter paper\n12\n18.50\n222.00\nToner cartridge\n3\n64.00\n192.00\nDelivery\n1\n25.00\n25.00\nStorage labels\n40\n0.35\n14.00\nSubtotal\n453.00",
+ "lines": [
+  {
+   "text": "Order summary for Northwind Traders",
+   "words": [
+    {
+     "text": "Order",
+     "box": [
+      120,
+      128,
+      201.7,
+      150
+     ]
+    },
+    {
+     "text": "summary",
+     "box": [
+      210,
+      134,
+      343.4,
+      156
+     ]
+    },
+    {
+     "text": "for",
+     "box": [
+      351.8,
+      128,
+      391.8,
+      150
+     ]
+    },
+    {
+     "text": "Northwind",
+     "box": [
+      400.1,
+      128,
+      548.4,
+      150
+     ]
+    },
+    {
+     "text": "Traders",
+     "box": [
+      556.7,
+      128,
+      665.1,
+      150
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Item",
+   "words": [
+    {
+     "text": "Item",
+     "box": [
+      136,
+      240,
+      197.7,
+      262
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Quantity",
+   "words": [
+    {
+     "text": "Quantity",
+     "box": [
+      656,
+      240,
+      777.7,
+      268
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Unit price",
+   "words": [
+    {
+     "text": "Unit",
+     "box": [
+      956,
+      240,
+      1014.3,
+      262
+     ]
+    },
+    {
+     "text": "price",
+     "box": [
+      1022.7,
+      240,
+      1094.4,
+      268
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Total",
+   "words": [
+    {
+     "text": "Total",
+     "box": [
+      1256,
+      240,
+      1325.4,
+      262
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Printer paper",
+   "words": [
+    {
+     "text": "Printer",
+     "box": [
+      136,
+      303,
+      224.4,
+      325
+     ]
+    },
+    {
+     "text": "paper",
+     "box": [
+      232.7,
+      309,
+      309.4,
+      331
+     ]
+    }
+   ]
+  },
+  {
+   "text": "12",
+   "words": [
+    {
+     "text": "12",
+     "box": [
+      656,
+      303,
+      689.4,
+      325
+     ]
+    }
+   ]
+  },
+  {
+   "text": "18.50",
+   "words": [
+    {
+     "text": "18.50",
+     "box": [
+      956,
+      303,
+      1031.1,
+      325
+     ]
+    }
+   ]
+  },
+  {
+   "text": "222.00",
+   "words": [
+    {
+     "text": "222.00",
+     "box": [
+      1256,
+      303,
+      1347.8,
+      325
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Toner cartridge",
+   "words": [
+    {
+     "text": "Toner",
+     "box": [
+      136,
+      366,
+      211,
+      388
+     ]
+    },
+    {
+     "text": "cartridge",
+     "box": [
+      219.4,
+      366,
+      336.1,
+      394
+     ]
+    }
+   ]
+  },
+  {
+   "text": "3",
+   "words": [
+    {
+     "text": "3",
+     "box": [
+      656,
+      366,
+      672.7,
+      388
+     ]
+    }
+   ]
+  },
+  {
+   "text": "64.00",
+   "words": [
+    {
+     "text": "64.00",
+     "box": [
+      956,
+      366,
+      1031.1,
+      388
+     ]
+    }
+   ]
+  },
+  {
+   "text": "192.00",
+   "words": [
+    {
+     "text": "192.00",
+     "box": [
+      1256,
+      366,
+      1347.8,
+      388
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Delivery",
+   "words": [
+    {
+     "text": "Delivery",
+     "box": [
+      136,
+      429,
+      244.4,
+      457
+     ]
+    }
+   ]
+  },
+  {
+   "text": "1",
+   "words": [
+    {
+     "text": "1",
+     "box": [
+      656,
+      429,
+      672.7,
+      451
+     ]
+    }
+   ]
+  },
+  {
+   "text": "25.00",
+   "words": [
+    {
+     "text": "25.00",
+     "box": [
+      956,
+      429,
+      1031.1,
+      451
+     ]
+    }
+   ]
+  },
+  {
+   "text": "25.00",
+   "words": [
+    {
+     "text": "25.00",
+     "box": [
+      1256,
+      429,
+      1331.1,
+      451
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Storage labels",
+   "words": [
+    {
+     "text": "Storage",
+     "box": [
+      136,
+      492,
+      241.1,
+      520
+     ]
+    },
+    {
+     "text": "labels",
+     "box": [
+      249.4,
+      492,
+      327.8,
+      514
+     ]
+    }
+   ]
+  },
+  {
+   "text": "40",
+   "words": [
+    {
+     "text": "40",
+     "box": [
+      656,
+      492,
+      689.4,
+      514
+     ]
+    }
+   ]
+  },
+  {
+   "text": "0.35",
+   "words": [
+    {
+     "text": "0.35",
+     "box": [
+      956,
+      492,
+      1014.4,
+      514
+     ]
+    }
+   ]
+  },
+  {
+   "text": "14.00",
+   "words": [
+    {
+     "text": "14.00",
+     "box": [
+      1256,
+      492,
+      1331.1,
+      514
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Subtotal",
+   "words": [
+    {
+     "text": "Subtotal",
+     "box": [
+      136,
+      555,
+      246.1,
+      577
+     ]
+    }
+   ]
+  },
+  {
+   "text": "453.00",
+   "words": [
+    {
+     "text": "453.00",
+     "box": [
+      1256,
+      555,
+      1347.8,
+      577
+     ]
+    }
+   ]
+  }
+ ]
+}

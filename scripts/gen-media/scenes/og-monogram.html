@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>og card, monogram</title>
+<!-- Social card (1200 x 630), "monogram": an ink page for the words, and on the right a panel of the brand's own monogram
+     canvas, the italic j with its dot and small diamonds repeated on a warm plum-to-apricot ground, like a luxury trunk.
+     The art sits in a cream medallion (cut-outs) or a cream-matted print (screens) over the canvas, framed like the mark.
+     Same window.card({...}) contract as og.html. -->
+<style>
+  @font-face { font-family: J; src: url("/assets/fonts/jakarta-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: PD; src: url("/assets/fonts/library/playfair-display/playfair-display-latin-v.445a21.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: PD; font-style: italic; src: url("/assets/fonts/library/playfair-display/playfair-display-latin-vi.445a21.woff2") format("woff2"); font-weight: 400 900; }
+  html,body{margin:0;background:#000}
+  #card{position:relative;width:1200px;height:630px;overflow:hidden;font-family:J,system-ui,sans-serif;color:#F6F1E8;
+    background:radial-gradient(60% 80% at 0% 0%,rgba(80,70,190,.28),rgba(80,70,190,0) 70%),#14162B}
+  .panel{position:absolute;left:720px;top:0;right:0;bottom:0;background:linear-gradient(160deg,#C0285E 0%,#9E1550 45%,#5A1240 100%)}
+  .panel svg{position:absolute;inset:0;width:100%;height:100%}
+  .panel::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:6px;background:linear-gradient(180deg,#FFC7A0,#EF7A45 50%,#B0114F)}
+  .panel::after{content:"";position:absolute;inset:0;background:radial-gradient(70% 60% at 60% 50%,rgba(255,190,150,.28),rgba(255,190,150,0) 70%)}
+  .frame{position:absolute;inset:22px;border-radius:34px;border:1.5px solid rgba(246,241,232,.22);pointer-events:none}
+  .medal{position:absolute;left:960px;top:315px;width:400px;height:400px;margin:-200px 0 0 -200px;border-radius:50%;background:radial-gradient(circle at 40% 35%,#FFFDF8,#F3E6D2);
+    box-shadow:0 0 0 10px rgba(255,251,244,.35),0 0 0 11.5px rgba(255,251,244,.6),0 40px 70px -20px rgba(30,5,20,.65)}
+  .medal::after{content:"";position:absolute;inset:16px;border-radius:50%;border:1.5px solid rgba(20,22,43,.18)}
+  .cut{position:absolute;left:960px;top:318px;transform:translate(-50%,-50%);max-width:330px;max-height:330px;filter:drop-shadow(0 20px 24px rgba(40,10,20,.35))}
+  .mat{position:absolute;left:770px;top:140px;width:520px;padding:12px;border-radius:18px;background:#FBF6EE;transform:rotate(-3deg);box-shadow:0 40px 70px -18px rgba(20,5,15,.7)}
+  .mat img{display:block;width:100%;border-radius:9px}
+  .peek{position:absolute;left:700px;bottom:30px;max-width:190px;max-height:180px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
+  .txt{position:absolute;left:84px;top:0;bottom:0;width:590px;display:flex;flex-direction:column;justify-content:center;padding-bottom:46px}
+  .kick{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:15px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#F2C9A8}
+  .kick::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+  h1{margin:0;font:800 68px/1.02 PD,serif;letter-spacing:-.012em;color:#FBF6EE}
+  h1 em{font-style:italic;font-weight:800;background:linear-gradient(100deg,#FF8FA8 0%,#FFB07D 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+  p{margin:22px 0 0;font-size:26px;line-height:1.36;color:rgba(246,241,232,.74);font-weight:500;max-width:560px}
+  .brand{position:absolute;left:84px;bottom:52px;display:flex;align-items:center;gap:14px}
+  .brand img{width:48px;height:48px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+  .wm{font:italic 900 32px PD,serif;letter-spacing:-.01em;color:#FBF6EE}
+  .wm i{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:50%;background:linear-gradient(135deg,#FF7FA3,#FFAA7F)}
+  .brand small{font-size:17px;color:rgba(246,241,232,.6);font-weight:600;margin-left:10px}
+  [hidden]{display:none !important}
+</style></head><body>
+<div id="card">
+  <div class="panel"><svg aria-hidden="true"><defs><pattern id="mono" width="96" height="96" patternUnits="userSpaceOnUse" patternTransform="rotate(-8)">
+    <text x="22" y="54" font-family="PD" font-style="italic" font-weight="900" font-size="46" fill="rgba(255,236,220,.16)">j</text>
+    <circle cx="40" cy="20" r="0" fill="none"/>
+    <path d="M72 66l5 9-5 9-5-9z" fill="rgba(255,236,220,.13)"/><path d="M72 18l3 5-3 5-3-5z" fill="rgba(255,236,220,.10)"/>
+    <circle cx="20" cy="80" r="2.2" fill="rgba(255,236,220,.18)"/></pattern></defs><rect width="100%" height="100%" fill="url(#mono)"/></svg></div>
+  <div class="medal" id="medal"></div>
+  <div class="mat" id="mat" hidden><img id="still" alt=""></div><img class="cut" id="cut" alt="" hidden><img class="peek" id="peek" alt="" hidden>
+  <div class="frame"></div>
+  <div class="txt"><span class="kick" id="kick"></span><h1 id="t"></h1><p id="l"></p></div>
+  <div class="brand"><img src="/assets/icons/icon-dark.svg" alt=""><span class="wm">justedit<i></i></span><small id="note">Free · works offline</small></div>
+</div>
+<script>
+  function load(img, src) { return new Promise(function (r) { if (!src) { img.hidden = true; return r(); } img.onload = img.onerror = function () { r(); }; img.hidden = false; img.src = src; }); }
+  function setTitle(t, s) { var w = s.split(' '), last = w.pop(); t.textContent = w.length ? w.join(' ') + ' ' : ''; var em = document.createElement('em'); em.textContent = last; t.appendChild(em); }
+  window.card = async function (o) {
+    var nt = document.getElementById('note'); nt.textContent = o.note == null ? 'Free · works offline' : o.note; nt.hidden = !nt.textContent;
+    var k = document.getElementById('kick'); k.textContent = o.kick || ''; k.hidden = !o.kick;
+    var t = document.getElementById('t'), l = document.getElementById('l');
+    setTitle(t, o.title); l.textContent = o.line || '';
+    var fs = 68; t.style.fontSize = fs + 'px';
+    while (t.getBoundingClientRect().height > fs * 1.02 * 2 + 4 && fs > 40) { fs -= 2; t.style.fontSize = fs + 'px'; }
+    var ls = 26; l.style.fontSize = ls + 'px';
+    while (l.getBoundingClientRect().height > ls * 1.36 * 2 + 4 && ls > 19) { ls -= 1; l.style.fontSize = ls + 'px'; }
+    document.getElementById('mat').hidden = !o.still;
+    document.getElementById('medal').hidden = !!o.still;
+    await Promise.all([load(document.getElementById('cut'), o.cut), load(document.getElementById('still'), o.still), load(document.getElementById('peek'), o.peek)]);
+    await document.fonts.ready;
+    return { fs: fs, ls: ls };
+  };
+  document.body.setAttribute('data-ready', '1');
+</script>
+</body></html>

@@ -1,0 +1,1833 @@
+{
+  "area": "photo-studio",
+  "title": "Design Studio basics",
+  "blurb": "Find your way around the Design Studio: the start screen, the rail and panels, saving, downloading, pages, sizes, undo and every shortcut.",
+  "icon": "image",
+  "hue": "photo",
+  "order": 3,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "photo-studio-tour",
+      "title": "Find your way around the Design Studio",
+      "summary": "A short tour of the Design Studio window: the rail on the left, the panel beside the canvas, the top bar, the zoom bar at the bottom, and the Simple and Expert switch.",
+      "time": "3 min",
+      "featured": true,
+      "keywords": [
+        "Design Studio",
+        "tour",
+        "rail",
+        "panel",
+        "canvas",
+        "top bar",
+        "simple",
+        "expert",
+        "where is"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "video": {
+        "name": "photo-studio-tour",
+        "alt": "Screen recording: a photo is open in the studio. The Text, Photos and Apps buttons on the left rail each open a panel beside the canvas, the zoom slider is dragged and Fit is clicked, the Expert switch changes the window and Simple switches back, and the Menu opens.",
+        "caption": "The rail opens a panel for each job, the bottom bar controls the view, and the Menu holds the file commands."
+      },
+      "steps": [
+        {
+          "title": "Start from the start screen",
+          "text": "When no design is open you see **What are you making?** Pick a card, type in the search box, or choose a template. Once a design is open, the studio window replaces it. See [Start a blank design](help:start-a-design) for the ways in.",
+          "shot": {
+            "name": "tour-home",
+            "alt": "The start screen with the heading What are you making, the search box ringed, six cards under it and a row of templates below.",
+            "caption": "The start screen. Everything you make begins here."
+          }
+        },
+        {
+          "title": "Look at the window",
+          "text": "The studio has four parts: the **rail** on the left, the **canvas** in the middle, the **top bar** across the top and the **bottom bar** under the canvas. A panel opens between the rail and the canvas when you pick a job.",
+          "shot": {
+            "name": "tour-window",
+            "alt": "The Design Studio with a family photo on the canvas, the rail on the left, the top bar above and the zoom bar below.",
+            "caption": "The whole studio window with one photo open."
+          }
+        },
+        {
+          "title": "Use the rail to pick a job",
+          "text": "The rail lists **Templates**, **Elements**, **Text**, **Photos**, **Background**, **Edit photo**, **Draw** and **Apps**. **Layers** sits at the bottom. Click one and its panel opens beside the canvas. Click the same button again, or **Close** in the panel, to put it away.",
+          "shot": {
+            "name": "tour-rail",
+            "alt": "The left rail ringed in orange, listing Templates, Elements, Text, Photos, Background, Edit photo, Draw, Apps and Layers.",
+            "caption": "The rail on the left."
+          }
+        },
+        {
+          "title": "Work in the panel",
+          "text": "The panel shows the choices for that job. For example **Text** has **Add a heading**, **Add a subheading**, **Add a little bit of body text**, **Fonts** and ready-made text layouts. Choose **Keep open** at the top of a panel to stop it closing when you click elsewhere.",
+          "shot": {
+            "name": "tour-panel",
+            "alt": "The Text panel open beside the canvas and ringed, with Add a heading, Add a subheading, Add a little bit of body text and Fonts.",
+            "caption": "The Text panel."
+          }
+        },
+        {
+          "title": "Know the top bar and the bar below it",
+          "text": "The top bar holds the **Menu**, the design name, the saved message, **Your designs**, **Undo**, **Redo**, the **Simple** and **Expert** switch, **Share** and **Download**. The bar just under it changes with what you select: click a photo and it shows photo tools such as **Edit photo**, **Crop** and **Filters**.",
+          "shot": {
+            "name": "tour-toolbar",
+            "alt": "A photo is selected and the bar under the top bar is ringed, showing Edit photo, Remove background, Crop, Filters, Replace, Flip, Position and Hide parts.",
+            "caption": "The bar under the top bar shows tools for what is selected."
+          }
+        },
+        {
+          "title": "Use the bottom bar to see your work",
+          "text": "The bottom bar shows the page number, the page size, **Hold to compare**, the zoom slider, **Grid**, **Fit** and **Layers**. Use it to zoom in, fit the page on screen and compare with the original.",
+          "shot": {
+            "name": "tour-footer",
+            "alt": "The bottom bar ringed: Page 1 of 1, 960 by 640 px, Hold to compare, a zoom slider at 89 percent, Grid, Fit and Layers.",
+            "caption": "The bottom bar."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The top bar",
+          "text": "Each part of the top bar has its own help page.",
+          "bullets": [
+            "**Menu**: files, versions, edit commands, view and help. See [The Menu](help:studio-menu).",
+            "**Your designs**: everything saved on this device. See [Your designs](help:your-designs).",
+            "**Undo** and **Redo**: see [Undo, redo and compare](help:undo-and-history).",
+            "**Share** and **Download**: both open the Download panel. See [Download a design](help:download-a-design)."
+          ],
+          "shot": {
+            "name": "tour-topbar",
+            "alt": "The top bar ringed: Menu, design name, Saved on this device, Your designs, Pet, Undo, Redo, Simple, Expert, Share and Download.",
+            "caption": "The top bar."
+          }
+        },
+        {
+          "title": "Simple and Expert",
+          "text": "**Simple** is the everyday studio. **Expert** adds a tool strip on the left, a panel on the right with scopes and effects, and a darker grey surround. Click **Expert** to switch, and **Simple** to come back. Your design stays as it is. The first switch to Expert can take a few seconds while its parts load.",
+          "shot": {
+            "name": "tour-modes",
+            "alt": "The Simple and Expert switch in the top bar, both ringed.",
+            "caption": "Switch between Simple and Expert here."
+          }
+        },
+        {
+          "title": "What Expert mode looks like",
+          "text": "In Expert mode the left side becomes a strip of tools, and a panel on the right holds the histogram, effects and layers. The Expert tools have their own guides.",
+          "shot": {
+            "name": "tour-expert",
+            "alt": "The studio in Expert mode: a tool strip on the left, the photo on a mid grey canvas, and a right-hand panel with a histogram, Light effects and Layers.",
+            "caption": "Expert mode."
+          }
+        },
+        {
+          "title": "The Menu",
+          "text": "Click **Menu** at the top left. It has five tabs, **File**, **Save**, **Edit**, **View** and **Help**, and a search box for commands. See [The Menu](help:studio-menu) for every command.",
+          "shot": {
+            "name": "tour-menu",
+            "alt": "The Menu open with a search box, the tabs File, Save, Edit, View and Help, and cards for New design, What are you making, Open photo, Open RAW photo, Merge to HDR, Import a design file and Your designs.",
+            "caption": "The Menu, on its File tab."
+          }
+        },
+        {
+          "title": "Layers",
+          "text": "**Layers** at the bottom of the rail lists everything on the page, top first. Click a name to select it. Double-click a name to rename it. Drag to reorder.",
+          "shot": {
+            "name": "tour-layers",
+            "alt": "The Layers panel open with one layer called Photo, and the tabs Layers and Arrange.",
+            "caption": "The Layers panel."
+          }
+        }
+      ],
+      "tips": [
+        "Your design saves itself in this browser as you work. The top bar says **Saved on this device**. Select it and **Where is my work kept?** explains that nothing is uploaded, with **Save a backup file**, **Open a backup** and **See what this page has sent**.",
+        "Press `?` on the canvas to see every keyboard shortcut.",
+        "On a phone the rail becomes a row of tabs along the bottom and panels open as a sheet from below."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+0",
+          "Fit the page on screen"
+        ],
+        [
+          "Ctrl+E",
+          "Download"
+        ],
+        [
+          "?",
+          "Show every shortcut"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Where did my panel go?",
+          "a": "A panel closes when you pick another one or choose Close. Click its button on the rail to bring it back."
+        },
+        {
+          "q": "Does switching to Expert change my design?",
+          "a": "No. It changes the tools you see. The design stays as it is."
+        }
+      ],
+      "related": [
+        "start-a-design",
+        "studio-menu",
+        "photo-studio-shortcuts",
+        "zoom-and-fit",
+        "studio-settings"
+      ]
+    },
+    {
+      "slug": "start-a-design",
+      "title": "Start a blank design at the size you want",
+      "summary": "Pick a ready-made size such as an Instagram post, or type your own width and height, and get an empty page to work on.",
+      "time": "2 min",
+      "keywords": [
+        "new design",
+        "blank",
+        "custom size",
+        "canvas size",
+        "instagram post size",
+        "width and height"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open the start screen",
+          "text": "Open the Design Studio. With no design open you see **What are you making?** If a design is already open, choose **Menu**, then **New design** or **What are you making?**.",
+          "shot": {
+            "name": "start-cards",
+            "alt": "The start screen with the Open a photo, Social post and Custom size cards ringed.",
+            "caption": "The cards on the start screen."
+          }
+        },
+        {
+          "title": "Choose Social post to pick a size",
+          "text": "Click **Social post**. A window called **Pick a size** lists sizes in groups such as **Social** and **Print**, each with its width and height in pixels, for example **Instagram post** at 1080 by 1080.",
+          "shot": {
+            "name": "start-size-picker",
+            "alt": "The Pick a size window with cards for Instagram post, Instagram portrait, Story or Reel, YouTube thumbnail, Facebook post and more, each with its size in pixels.",
+            "caption": "The Pick a size window."
+          }
+        },
+        {
+          "title": "Click a size",
+          "text": "Click the size you want. You get a blank white page of that size, and the **Templates** panel opens beside it with ready-made designs for the same size. Ignore it if you want to start from nothing, or click **Blank Instagram post** at the top.",
+          "shot": {
+            "name": "start-blank",
+            "alt": "A blank square page on the canvas with the Templates panel open on the left, filtered to Instagram post.",
+            "caption": "A blank 1080 by 1080 page with matching templates beside it."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Type your own size",
+          "text": "Click **Custom size** on the start screen. Type a **Width** and a **Height** in pixels (up to 16 000 on a side), then click **Create**. The design is named **Custom design**. You can rename it later from the design name at the top.",
+          "shot": {
+            "name": "start-custom-size",
+            "alt": "The Custom size window with Width 1200 and Height 628 typed in, and the Create button ringed.",
+            "caption": "The Custom size window."
+          }
+        },
+        {
+          "title": "Check the size you made",
+          "text": "The page size always shows in the bottom bar. Click the title menu next to the design name, then **Resize...**, to change it later. See [Resize a design](help:resize-a-design).",
+          "shot": {
+            "name": "start-custom-made",
+            "alt": "A blank wide page with 1200 by 628 px ringed in the bottom bar.",
+            "caption": "The size shows in the bottom bar."
+          }
+        },
+        {
+          "title": "Search for what you need",
+          "text": "Type in the search box on the start screen, for example a kind of design or a size. Results appear as you type, grouped as **Quick makers**, **Templates** and **Tools**, and clicking one opens it. Press `/` to jump to the search box.",
+          "shot": {
+            "name": "start-search",
+            "alt": "The start screen with flyer typed in the search box and results below it.",
+            "caption": "Search from the start screen."
+          }
+        },
+        {
+          "title": "New design from the Menu",
+          "text": "From inside the studio, open **Menu** and use **New design** (start fresh with a blank page), **What are you making?** (pick a job, get the right sizes) or **Open photo...** (edit a photo from this device).",
+          "shot": {
+            "name": "start-menu-new",
+            "alt": "The Menu File tab with New design, What are you making and Open photo ringed.",
+            "caption": "Starting points in the Menu."
+          }
+        }
+      ],
+      "tips": [
+        "Your old designs are not lost when you start a new one. They are listed under [Your designs](help:your-designs).",
+        "Not sure of the size? Pick the platform in Social post. You can change the size later and the content adapts."
+      ],
+      "faq": [
+        {
+          "q": "How big can a design be?",
+          "a": "The Custom size window accepts up to 16 000 pixels on a side."
+        }
+      ],
+      "related": [
+        "start-from-a-photo",
+        "start-from-a-template",
+        "resize-a-design",
+        "your-designs"
+      ]
+    },
+    {
+      "slug": "start-from-a-photo",
+      "title": "Start a design from a photo on your computer",
+      "summary": "Open one photo and it becomes a design the same size as the photo, ready to edit, cut out or post. The photo is not uploaded.",
+      "time": "1 min",
+      "keywords": [
+        "open photo",
+        "edit a photo",
+        "upload photo",
+        "start with photo",
+        "ctrl o"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Click Open a photo",
+          "text": "On the start screen click **Open a photo** (it says Edit, cut out, post). Inside the studio you can use **Menu**, then **Open photo...**, or press `Ctrl+O`.",
+          "shot": {
+            "name": "start-cards",
+            "alt": "The start screen with Open a photo ringed.",
+            "caption": "Open a photo is the first card."
+          }
+        },
+        {
+          "title": "Choose the photo",
+          "text": "Pick a photo file in the window your computer shows. The studio opens with the photo on the page. The design takes its name from the file name, and the page is the same size as the photo.",
+          "shot": {
+            "name": "start-photo",
+            "alt": "The studio with a tall photo of a statue filling the page, named arch-01 at the top.",
+            "caption": "The photo is now the design."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Add more photos later",
+          "text": "Open the **Photos** panel and choose **Add photos**, or drop photos on the canvas, or paste with `Ctrl+V`. They are added to the design as new layers. See [Add photos to a design](help:add-photos-to-a-design)."
+        },
+        {
+          "title": "RAW photos and HDR",
+          "text": "The **File** tab of the Menu also has **Open RAW photo...** for camera RAW files and **Merge to HDR...** for bracketed shots. See [The Menu](help:studio-menu)."
+        }
+      ],
+      "tips": [
+        "The photo is opened by your browser and stays on this device. It is not uploaded."
+      ],
+      "related": [
+        "start-a-design",
+        "start-from-a-template",
+        "your-designs"
+      ]
+    },
+    {
+      "slug": "start-from-a-template",
+      "title": "Start from a ready-made template",
+      "summary": "Click a template on the start screen and it opens as a design you can change: swap the photos and words, then download.",
+      "time": "2 min",
+      "keywords": [
+        "template",
+        "ready made",
+        "start screen templates",
+        "pick a template"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find a template on the start screen",
+          "text": "Scroll down to **Templates for this week**. Use the buttons above the row, such as **For you**, **Instagram**, **Stories**, **Christmas**, **Business**, **Invitations** and **Print**, to change what is shown. **All** shows every template. Searching also finds templates: type a word in the search box at the top.",
+          "shot": {
+            "name": "start-templates",
+            "alt": "The start screen with the Templates for this week row and its first template ringed.",
+            "caption": "Templates on the start screen."
+          }
+        },
+        {
+          "title": "Click one to open it",
+          "text": "Click a template. It opens in the studio as your own copy. Click a text or photo to change it.",
+          "shot": {
+            "name": "start-template-opened",
+            "alt": "A template open in the studio, ready to edit.",
+            "caption": "The template is now an editable design."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Templates inside the studio",
+          "text": "Click **Templates** on the rail to browse the gallery, search by name, and pick templates for the size you are working on. The panel also has **Layouts** and **Resize** tabs. See [Design templates](help:design-templates)."
+        }
+      ],
+      "tips": [
+        "Changing a template never changes the original. You are editing a copy that saves in your own browser."
+      ],
+      "related": [
+        "start-a-design",
+        "design-templates",
+        "your-designs"
+      ]
+    },
+    {
+      "slug": "download-a-design",
+      "title": "Download a design as a picture or PDF",
+      "summary": "Choose PNG, JPG, WebP or PDF, pick a size and quality, and save the file to your computer. Nothing is uploaded: the file is made on your device.",
+      "time": "2 min",
+      "featured": true,
+      "keywords": [
+        "download",
+        "export",
+        "save as png",
+        "save as jpg",
+        "webp",
+        "pdf",
+        "transparent background",
+        "file size",
+        "ctrl e"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "video": {
+        "name": "download-a-design",
+        "alt": "Screen recording: Download is clicked at the top right and the Download panel opens. JPG is chosen, the 2 times size is picked, the quality slider is lowered to 80 percent, and Download is clicked. A message at the bottom says Downloaded with the file size.",
+        "caption": "Choose a file type, a size and a quality, then click Download."
+      },
+      "steps": [
+        {
+          "title": "Open Download",
+          "text": "Click **Download** at the top right, or press `Ctrl+E`. The Download panel opens on the **Image** tab. The top bar **Share** button opens the same panel.",
+          "shot": {
+            "name": "dl-open",
+            "alt": "The Download panel open with the File type buttons PNG, JPG, WebP and PDF ringed, and the size chips below.",
+            "caption": "The Download panel, Image tab."
+          }
+        },
+        {
+          "title": "Choose a file type",
+          "text": "Under **File type** pick **PNG**, **JPG**, **WebP** or **PDF**. A line under the buttons says what each is good for. Pick **JPG** for photos and **PNG** for graphics and text.",
+          "shot": {
+            "name": "dl-jpg",
+            "alt": "JPG is chosen. The text says Smallest for photos and a Quality slider at 92 percent is ringed.",
+            "caption": "JPG adds a Quality slider."
+          }
+        },
+        {
+          "title": "Choose a size",
+          "text": "Under **Size** pick how big the picture should be: 0.5×, 1×, 1.5×, 2×, 3× or 4× the design size. Each button shows the exact pixels. A size too large for your device is greyed out.",
+          "shot": {
+            "name": "dl-size",
+            "alt": "The Size buttons ringed: 0.5 times 480 by 320, 1 times 960 by 640, up to 4 times 3840 by 2560.",
+            "caption": "Size buttons show the pixel size."
+          }
+        },
+        {
+          "title": "Click Download",
+          "text": "Check the **Estimated** line for the size in pixels and the file size, then click **Download** at the bottom of the panel. **Print** sits beside it and sends the same pages to the print dialog instead of a file. The file goes to your Downloads folder and a card says **Saved to your Downloads folder as** the file name, with **Download again** and **Share**.",
+          "shot": {
+            "name": "dl-rows",
+            "alt": "The bottom of the Download panel: the Estimated size, the Download and Share buttons and four more rows ringed.",
+            "caption": "Download is at the bottom of the panel."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "PNG, JPG, WebP and PDF",
+          "bullets": [
+            "**PNG**: best for graphics and text. Supports transparency.",
+            "**JPG**: smallest for photos. No transparency: the design is flattened.",
+            "**WebP**: modern and small. Supports transparency.",
+            "**PDF**: one PDF page per design page, sized to your design. Great for printing and sharing. For a design with a print size the panel names the paper size and keeps it at 100% scale."
+          ],
+          "shot": {
+            "name": "dl-pdf",
+            "alt": "PDF is chosen in the File type buttons, with the note One PDF page per design page, sized to your design.",
+            "caption": "PDF keeps the design's size."
+          }
+        },
+        {
+          "title": "Quality for JPG and WebP",
+          "text": "JPG and WebP show a **Quality** slider from 40% to 100%. It starts at 92%. Lower it for a smaller file, raise it for a sharper one. The **Estimated** size updates as you move it.",
+          "shot": {
+            "name": "dl-webp",
+            "alt": "WebP is chosen. The note says Modern and small. Supports transparency, and a Quality slider is shown.",
+            "caption": "WebP also has a Quality slider."
+          }
+        },
+        {
+          "title": "Transparent background",
+          "text": "Open **More options**. For PNG and WebP, turn on **Transparent background** to leave the page background out, so the picture can sit on top of other colours. JPG and PDF cannot be transparent.",
+          "shot": {
+            "name": "dl-transparent",
+            "alt": "The Transparent background switch is on and ringed in the More options part of the panel.",
+            "caption": "Transparent background is under More options."
+          }
+        },
+        {
+          "title": "File name",
+          "text": "Also under **More options**, **File name** starts as the design name. Change it before you click **Download**. The right ending is added for you."
+        },
+        {
+          "title": "Several pages",
+          "text": "If the design has more than one page, a **Pages** choice appears: **This page** or **All pages**. For PNG, JPG and WebP, all pages arrive as one zip file. For PDF, all pages go into one PDF. Pages you hid are left out and the panel says how many. See [Design pages](help:design-pages).",
+          "shot": {
+            "name": "dl-pages",
+            "alt": "A three page design with the Pages choice ringed: This page and All 3 pages (zip).",
+            "caption": "The Pages choice appears with two or more pages."
+          }
+        },
+        {
+          "title": "Share and Copy image",
+          "text": "**Share** sends the file to another app where your browser allows it. Where it does not, Share downloads the file and tells you how to send it. **Copy image** puts a PNG on the clipboard to paste into chats and documents."
+        },
+        {
+          "title": "More ways to save",
+          "text": "Under the buttons there are rows for **Copy image**, **Share as template link** (layout and text in a link, photos stay on this device), **Send to print shop** and **Download design pack** (the editable design and its photos, to open again later). See [Send to print shop](help:send-to-print-shop) and [Template links](help:template-links).",
+          "shot": {
+            "name": "dl-rows",
+            "alt": "The four extra rows ringed: Copy image, Share as template link, Send to print shop and Download design pack.",
+            "caption": "The extra rows under Download and Share."
+          }
+        },
+        {
+          "title": "The other tabs",
+          "text": "The tabs at the top of the panel are **Image**, **Video**, **Every size**, **Slides** and **Replay**. **Present** at the top shows the page full screen. See [Video and GIF](help:download-video-and-gif), [Every size](help:export-every-size), [Carousel](help:carousel-maker), [Process replay](help:process-replay) and [Present a design](help:present-a-design).",
+          "shot": {
+            "name": "dl-tabs",
+            "alt": "The five tabs of the Download panel ringed: Image, Video, Every size, Slides and Replay.",
+            "caption": "The tabs of the Download panel."
+          }
+        }
+      ],
+      "tips": [
+        "Pictures you download carry no camera information: no location, device or time.",
+        "To keep an editable copy, use **Download design pack** and open it again later with **Open a design pack**. If the design has photos you did not use, earlier sizes or photos with a place and camera in them, a short list called **What goes in this file** lets you leave them out."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+E",
+          "Open Download"
+        ],
+        [
+          "Ctrl+Alt+P",
+          "Present the design full screen"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Is my design uploaded when I download?",
+          "a": "No. The file is made on your device and saved by your browser."
+        },
+        {
+          "q": "Why is a size greyed out?",
+          "a": "It is too large for this device to draw. Pick a smaller size."
+        }
+      ],
+      "related": [
+        "download-video-and-gif",
+        "send-to-print-shop",
+        "export-every-size",
+        "your-designs"
+      ]
+    },
+    {
+      "slug": "download-video-and-gif",
+      "title": "Download a moving design as a video or GIF",
+      "summary": "When a design has animation, the Video tab saves it as an MP4 or a GIF, ready for Instagram, WhatsApp status, TikTok or YouTube Shorts.",
+      "time": "2 min",
+      "keywords": [
+        "mp4",
+        "gif",
+        "video",
+        "animation export",
+        "reel",
+        "status video"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Download and click Video",
+          "text": "Click **Download**, then the **Video** tab. If nothing on the page moves yet, the tab says **Nothing moves on this page yet** and offers **Animate: Rise in turn**, which makes every element come in one after another.",
+          "shot": {
+            "name": "dl-video",
+            "alt": "The Video tab: Nothing moves on this page yet, a button Animate Rise in turn, File type MP4 and GIF, and Size Small, Medium and Full.",
+            "caption": "The Video tab of the Download panel."
+          }
+        },
+        {
+          "title": "Pick MP4 or GIF",
+          "text": "**MP4** is for Instagram, WhatsApp status, TikTok and YouTube Shorts. **GIF** is for places that only take pictures that move.",
+          "shot": {
+            "name": "dl-tabs",
+            "alt": "The tabs of the Download panel ringed: Image, Video, Every size, Slides and Replay.",
+            "caption": "Video is the second tab."
+          }
+        },
+        {
+          "title": "Pick a size and length, then download",
+          "text": "Choose **Small**, **Medium** or **Full** under **Size**. The **Length** shows the seconds. The **Estimated** line gives the pixels, the seconds and about how big the file will be. Click **Download**."
+        }
+      ],
+      "tips": [
+        "Change the animation itself in the Animate app. See [Animate a design](help:animate-a-design).",
+        "Made on this device. Nothing is uploaded."
+      ],
+      "related": [
+        "download-a-design",
+        "animate-a-design",
+        "process-replay"
+      ]
+    },
+    {
+      "slug": "send-to-print-shop",
+      "title": "Make a print file to send to a print shop",
+      "summary": "One PDF a print shop can use as it is: a spec page, your artwork with bleed and crop marks, and optional sheets with two or four pieces on a page.",
+      "time": "3 min",
+      "keywords": [
+        "print shop",
+        "bleed",
+        "crop marks",
+        "2-up",
+        "4-up",
+        "print ready",
+        "pdf for printing"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Download and find Send to print shop",
+          "text": "Click **Download**. Scroll to the rows under the buttons and click **Send to print shop**.",
+          "shot": {
+            "name": "ps-row",
+            "alt": "The Send to print shop row ringed in the Download panel.",
+            "caption": "Send to print shop, under Download and Share."
+          }
+        },
+        {
+          "title": "Choose the finished size and options",
+          "text": "A window called **Send to print shop** opens. Three boxes at the top show the **Finished size**, the **Bleed** and the **Pages**. A design without a print size asks you to pick the **Finished size** from a list (for example 4 × 6 in); its shape is kept and the closest size is picked for you. Tick **Add 3 mm bleed by extending the edges** to add bleed. Set the **Quantity** and a **Paper suggestion**, and under **Also on sheets (N-up)** choose **Off**, **2-up** or **4-up**.",
+          "shot": {
+            "name": "ps-dialog",
+            "alt": "The Send to print shop window with Finished size, Bleed and Pages boxes, a size list, a bleed tick box, Quantity, Paper suggestion, the N-up choice Off, 2-up and 4-up, and a Make print PDF button.",
+            "caption": "The print shop window."
+          }
+        },
+        {
+          "title": "Make the file",
+          "text": "Click **Make print PDF**. The PDF is made on this device and saved by your browser. Send it to the shop as it is."
+        }
+      ],
+      "sections": [
+        {
+          "title": "What is in the file",
+          "bullets": [
+            "A spec page: finished size in millimetres and inches, bleed, pages and sides, quantity, a paper suggestion, a check of how sharp each picture will print, and a colour note.",
+            "Your artwork, one PDF page per design page at 100%, with crop marks outside the bleed.",
+            "Optionally 2-up or 4-up sheets on A4, US Letter or A3, with cut marks in the margins."
+          ]
+        },
+        {
+          "title": "About colour",
+          "text": "The file is RGB. JustEdit cannot make true CMYK, so the spec page asks the shop to convert it with the press profile. Bright screen colours that print cannot reach are named on the spec page."
+        }
+      ],
+      "tips": [
+        "If the pieces do not fit on a sheet at full size, the window says so and suggests A3 or 2-up."
+      ],
+      "related": [
+        "download-a-design",
+        "resize-a-design"
+      ]
+    },
+    {
+      "slug": "your-designs",
+      "title": "Find, reopen, rename and delete your saved designs",
+      "summary": "Every design saves itself on this device. Your designs lists them so you can reopen, rename, duplicate, export or delete one.",
+      "time": "3 min",
+      "keywords": [
+        "saved designs",
+        "my designs",
+        "reopen",
+        "rename design",
+        "duplicate design",
+        "delete design",
+        "jepack", "leproject",
+        "import"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Your designs",
+          "text": "Click **Your designs** in the top bar. The panel lists every saved design as a card with its name, its size and when it changed. The design you have open is ringed.",
+          "shot": {
+            "name": "yd-panel",
+            "alt": "The Your designs panel open with three design cards, New design, Open a design pack, Save a version and Export this design buttons, and Storage and Activity sections.",
+            "caption": "The Your designs panel."
+          }
+        },
+        {
+          "title": "Open one from the list",
+          "text": "Click a card's picture to open that design. The start screen has the same list: choose **Your designs** on the left there, and a box called **Find a design by name** filters the cards.",
+          "shot": {
+            "name": "yd-home",
+            "alt": "The Your designs page on the start screen with a Find a design by name box and three design cards: Spring picnic, Garden party invite and Open house flyer.",
+            "caption": "The start screen lists your designs too."
+          }
+        },
+        {
+          "title": "Use the card's menu",
+          "text": "Click the three dots under a card for **Open**, **Rename**, **Duplicate**, **Download design pack** and **Delete**.",
+          "shot": {
+            "name": "yd-card-menu",
+            "alt": "A card's menu open with Open, Rename, Duplicate, Download design pack and Delete.",
+            "caption": "The menu on a design card."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Rename a design",
+          "text": "Choose **Rename** in the card's menu, type the new name and click **Rename**. You can also click the design name at the top of the studio and type.",
+          "shot": {
+            "name": "yd-rename",
+            "alt": "The Rename design window with the name in a box and a Rename button.",
+            "caption": "The Rename design window."
+          }
+        },
+        {
+          "title": "Delete a design",
+          "text": "Choose **Delete**. The window says it deletes the design and its version history from this device, and that photos used by other designs are kept. Click **Delete** to confirm or **Cancel** to keep it.",
+          "shot": {
+            "name": "yd-delete",
+            "alt": "The Delete design question with Cancel and Delete buttons.",
+            "caption": "Deleting asks first."
+          }
+        },
+        {
+          "title": "Back up, move and import designs",
+          "text": "**Export this design** saves the open design as a **.jepack** design pack: the design and its photos in one file. **Open a design pack** brings one back in, or drop the file on the panel. Use this to back up your work or move it to another computer. Older packs ending in .leproject open too. A pack leaves out photos you added but did not use and earlier sizes unless you tick them in."
+        },
+        {
+          "title": "Storage and activity",
+          "text": "Open **Storage** to see how much room designs, photos and versions use. **Clean up unused photos** frees photos no design uses. **Activity** is a plain log of what happened to your designs on this device. See [Storage manager](help:storage-manager).",
+          "shot": {
+            "name": "yd-storage",
+            "alt": "The Storage part open with sizes for designs, photos and versions, and the Activity list below it.",
+            "caption": "Storage and Activity."
+          }
+        },
+        {
+          "title": "Find a design by name",
+          "text": "Once you have more than six designs, a search box called **Find a design** appears at the top of the list. Type part of a name to filter the cards."
+        }
+      ],
+      "tips": [
+        "Designs live only in this browser on this computer. Export a **design pack** (.jepack) to keep a copy elsewhere.",
+        "Clearing the browser's site data deletes saved designs."
+      ],
+      "related": [
+        "version-history",
+        "use-a-photo-folder",
+        "start-a-design",
+        "storage-manager"
+      ]
+    },
+    {
+      "slug": "use-a-photo-folder",
+      "title": "Use a folder of photos on your computer",
+      "summary": "Add a folder in the Photos panel and its pictures are listed there to drop into a design. The folder is only read, never changed or uploaded.",
+      "time": "2 min",
+      "keywords": [
+        "add folder",
+        "photos folder",
+        "local folder",
+        "photo library"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open the Photos panel",
+          "text": "Click **Photos** on the rail.",
+          "shot": {
+            "name": "yd-folder-button",
+            "alt": "The Photos panel with the Add folder button ringed next to Add photos.",
+            "caption": "Add folder, in the Photos panel."
+          }
+        },
+        {
+          "title": "Click Add folder and choose a folder",
+          "text": "Click **Add folder** and pick a folder in the window your browser shows. Its pictures appear in the panel. The folder is remembered, so it is there next time. After a restart your browser may ask once more, and **Allow access again** does that in one click.",
+          "shot": {
+            "name": "tour-window",
+            "alt": "A photo from the folder placed on the canvas in the studio.",
+            "caption": "A photo used in a design is copied into the design."
+          }
+        },
+        {
+          "title": "Use a photo",
+          "text": "Click a photo to add it to the design. It is copied into the design, so the design still works if you move the folder."
+        }
+      ],
+      "sections": [
+        {
+          "title": "What is read",
+          "text": "Folders are read only. Pictures such as JPG, PNG, WebP, GIF, AVIF and SVG are shown. Files over 60 MB and hidden or system folders are skipped, and a folder lists up to 5,000 photos.",
+          "note": "Nothing is uploaded."
+        },
+        {
+          "title": "Browsers that cannot remember folders",
+          "text": "Some browsers, such as Firefox and Safari, cannot keep a folder. There the photos are brought in for this tab only, and the panel says so."
+        }
+      ],
+      "related": [
+        "start-from-a-photo",
+        "your-designs",
+        "stock-photos"
+      ]
+    },
+    {
+      "slug": "design-pages",
+      "title": "Add, reorder, hide and delete pages",
+      "summary": "A design can have many pages. Use the page strip under the canvas to add, duplicate, rename, move or delete pages.",
+      "time": "3 min",
+      "keywords": [
+        "pages",
+        "multi page",
+        "add page",
+        "duplicate page",
+        "reorder pages",
+        "hide page",
+        "page strip"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Show the page strip",
+          "text": "Click **Pages** in the bar under the toolbar, or the page button at the bottom left. A strip of page pictures appears under the canvas. It shows by itself once you have two or more pages.",
+          "shot": {
+            "name": "pg-footer",
+            "alt": "The Page 1 of 1 button in the bottom bar ringed.",
+            "caption": "The Page button in the bottom bar."
+          }
+        },
+        {
+          "title": "Add a page",
+          "text": "Click the **+** at the end of the strip for a blank page after the current one. Click the small arrow next to it for **Blank page**, **Duplicate page** or **From a template...**.",
+          "shot": {
+            "name": "pg-add-menu",
+            "alt": "The add menu open under the strip with Blank page, Duplicate page 2 and From a template.",
+            "caption": "More ways to add a page."
+          }
+        },
+        {
+          "title": "Open a page",
+          "text": "Click a picture in the strip to go to that page. The current page has a blue outline and a number.",
+          "shot": {
+            "name": "pg-strip",
+            "alt": "The page strip ringed under the canvas with page 1 a photo and page 2 reading Opening hours.",
+            "caption": "The page strip."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "A page's menu",
+          "text": "Right-click a page, or click the three dots on it. The menu has **Add page after**, **Duplicate**, **Copy as picture**, **Rename**, **Hide page**, **Move left**, **Move right**, **Change size of this page...** and **Delete page**.",
+          "shot": {
+            "name": "pg-page-menu",
+            "alt": "The menu for page 2 with Add page after, Duplicate, Copy as picture, Rename, Hide page, Move left, Move right, Change size of this page and Delete page.",
+            "caption": "The page menu."
+          }
+        },
+        {
+          "title": "Reorder pages",
+          "text": "Drag a page to a new place, or select it and press `Alt+Left` or `Alt+Right`."
+        },
+        {
+          "title": "Hide a page from downloads",
+          "text": "Choose **Hide page** to leave a page out when you download all pages. A small crossed eye marks it. Choose **Show page** to bring it back. The Download panel says how many hidden pages are left out.",
+          "shot": {
+            "name": "pg-hidden",
+            "alt": "The page strip with page 2 marked as hidden.",
+            "caption": "A hidden page is marked in the strip."
+          }
+        },
+        {
+          "title": "See every page and pick several",
+          "text": "Click the grid button at the right of the strip to open the **Pages** panel with larger pages. Click one and Shift-click another to select several, or hold `Ctrl` to pick separate ones. With several selected the bar offers **Duplicate**, **Hide**, **Delete** and **Clear**. The panel also has **Download all as PDF** and **PNGs (ZIP)** buttons for every page.",
+          "shot": {
+            "name": "pg-grid-multi",
+            "alt": "The Pages panel with two pages selected and the bar showing 2 selected with Duplicate, Hide, Delete and Clear.",
+            "caption": "Several pages selected in the Pages panel."
+          }
+        },
+        {
+          "title": "Undo works for pages too",
+          "text": "Adding, moving, hiding and deleting a page can all be undone with `Ctrl+Z`, in order with your other edits. A design always keeps at least one page."
+        }
+      ],
+      "tips": [
+        "Give a page a title with **Rename** (`F2`). The title shows under its picture.",
+        "A design can hold at most 40 pages when you copy to many sizes."
+      ],
+      "shortcuts": [
+        [
+          "Alt+Down",
+          "Next page"
+        ],
+        [
+          "Alt+Up",
+          "Previous page"
+        ],
+        [
+          "F2",
+          "Rename the page"
+        ],
+        [
+          "Ctrl+D",
+          "Duplicate the page"
+        ],
+        [
+          "Del",
+          "Delete the page"
+        ]
+      ],
+      "related": [
+        "copy-to-more-sizes",
+        "download-a-design",
+        "present-a-design",
+        "undo-and-history"
+      ]
+    },
+    {
+      "slug": "resize-a-design",
+      "title": "Change the size of a design",
+      "summary": "Pick a new size, preview it on the canvas and keep it. Your original photo is never changed, and you can go back.",
+      "time": "2 min",
+      "keywords": [
+        "resize",
+        "change size",
+        "new size",
+        "page size",
+        "resize canvas",
+        "make it a story"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Resize",
+          "text": "Click **Resize** in the bar under the top bar, or the page size at the bottom left. You can also open the title menu next to the design name and choose **Resize...**.",
+          "shot": {
+            "name": "rz-entry",
+            "alt": "The page size button in the bottom bar and the design title menu arrow, both ringed.",
+            "caption": "Ways to open Resize."
+          }
+        },
+        {
+          "title": "Read the Resize panel",
+          "text": "The panel shows the **Current page** size and **Reset to original**. Below are **Copy to more sizes**, **How content adapts** and the list of **Sizes** by platform.",
+          "shot": {
+            "name": "rz-panel",
+            "alt": "The Resize panel with Current page 960 by 640 px, Reset to original, and Copy to more sizes.",
+            "caption": "The Resize panel."
+          }
+        },
+        {
+          "title": "Click a size to preview it",
+          "text": "Scroll to **Sizes** and click one, such as **Instagram portrait**. The canvas shows a preview and a bar at the bottom says **Previewing**.",
+          "shot": {
+            "name": "rz-preview",
+            "alt": "The canvas previewing Instagram portrait 1080 by 1350 with Fill, Fit and Stretch, Scale content, Cancel and Use this size.",
+            "caption": "A preview of the new size."
+          }
+        },
+        {
+          "title": "Click Use this size",
+          "text": "Click **Use this size** to keep it, or **Cancel** to leave the page as it was.",
+          "shot": {
+            "name": "rz-use",
+            "alt": "The Use this size button ringed in the preview bar.",
+            "caption": "Use this size keeps the preview."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Fill, Fit or Stretch",
+          "text": "**Fill** covers the new page and crops the edges. **Fit** keeps the whole picture and leaves space. **Stretch** stretches the picture to the new shape. With **Fill**, drag the dot on the small picture in the panel to choose what stays in frame.",
+          "shot": {
+            "name": "rz-sizes",
+            "alt": "The Resize panel scrolled to the list of sizes grouped by Social, with Instagram post and Instagram portrait.",
+            "caption": "The list of sizes."
+          }
+        },
+        {
+          "title": "Scale content",
+          "text": "**Scale content** makes text, shapes and stickers grow or shrink with the page. Turn it off to keep them the same size."
+        },
+        {
+          "title": "Resize from current result",
+          "text": "When off, every size is rendered fresh from your original photo. Turn it on to resize from what you see now."
+        },
+        {
+          "title": "Custom size and Compare sizes",
+          "text": "At the end of the list, **Custom size** takes a width and height. **Compare sizes** shows several sizes side by side."
+        },
+        {
+          "title": "Go back",
+          "text": "**Reset to original** returns the page to its first size. Resizing can also be undone with `Ctrl+Z`.",
+          "shot": {
+            "name": "rz-done",
+            "alt": "The design after the new size was kept.",
+            "caption": "The design at the new size."
+          }
+        }
+      ],
+      "tips": [
+        "To keep the old size and get a copy at the new one, use [Copy to more sizes](help:copy-to-more-sizes)."
+      ],
+      "related": [
+        "copy-to-more-sizes",
+        "sizes-for-every-platform",
+        "export-every-size",
+        "undo-and-history"
+      ]
+    },
+    {
+      "slug": "copy-to-more-sizes",
+      "title": "Make a copy of a page at several sizes",
+      "summary": "Keep your page and add an editable copy at each size you tick, such as Story, Facebook post and X post. Each copy becomes its own page.",
+      "time": "2 min",
+      "keywords": [
+        "copy to more sizes",
+        "many sizes",
+        "magic resize",
+        "every platform",
+        "resize to multiple"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Copy to more sizes",
+          "text": "Open the title menu next to the design name and choose **Copy to more sizes...**, or use **Menu**, **Edit**, **Copy to more sizes...**. The Resize panel also has a **Copy to more sizes** part.",
+          "shot": {
+            "name": "rz-copy-card",
+            "alt": "The Resize panel with the Copy to more sizes part showing six size previews ticked and an Add 6 pages button.",
+            "caption": "Copy to more sizes in the Resize panel."
+          }
+        },
+        {
+          "title": "Choose sizes",
+          "text": "Click **Choose sizes** to open a window of sizes grouped by platform. Tick the ones you want, or use **Select all** and **None**. You can add your own width and height.",
+          "shot": {
+            "name": "rz-copy-choose",
+            "alt": "The window to choose sizes, grouped by platform, with ticks and an Add pages button.",
+            "caption": "Choose the sizes."
+          }
+        },
+        {
+          "title": "Add the pages",
+          "text": "Click **Add N pages**. Each size becomes a new page after the current one, named with its size, for example **Story / Reel · 1080 × 1920**. Press `Ctrl+Z` once to remove them all."
+        }
+      ],
+      "sections": [
+        {
+          "title": "How the content adapts",
+          "text": "The copies use the same **Fill**, **Fit** and **Stretch** choices and the same **Scale content** setting as Resize. The sizes you tick here are the same ones used in the **Every size** tab of Download."
+        }
+      ],
+      "tips": [
+        "A design with several pages copies the current page only."
+      ],
+      "related": [
+        "resize-a-design",
+        "design-pages",
+        "export-every-size"
+      ]
+    },
+    {
+      "slug": "undo-and-history",
+      "title": "Undo, redo and compare with the original",
+      "summary": "Take back a change with Undo, bring it back with Redo, and hold a button to see your photo as it was before your edits.",
+      "time": "2 min",
+      "keywords": [
+        "undo",
+        "redo",
+        "ctrl z",
+        "go back",
+        "compare",
+        "before and after",
+        "original"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Look at Undo and Redo",
+          "text": "**Undo** and **Redo** are in the top bar. They are greyed out until there is something to undo or redo.",
+          "shot": {
+            "name": "uh-before",
+            "alt": "Undo and Redo in the top bar, both ringed and greyed out.",
+            "caption": "Undo and Redo before any change."
+          }
+        },
+        {
+          "title": "Make a change",
+          "text": "Edit something, for example choose a look under **Edit photo**. **Undo** turns dark.",
+          "shot": {
+            "name": "uh-edited",
+            "alt": "After an edit, Undo is dark and ringed.",
+            "caption": "Undo is ready after an edit."
+          }
+        },
+        {
+          "title": "Click Undo, then Redo",
+          "text": "Click **Undo** or press `Ctrl+Z` to take the change back. **Redo** turns dark. Click **Redo** or press `Ctrl+Shift+Z` to put it back.",
+          "shot": {
+            "name": "uh-undone",
+            "alt": "After Undo, Redo is dark and ringed.",
+            "caption": "Redo puts the change back."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Hold to compare",
+          "text": "Press and hold **Hold to compare** in the bottom bar. The canvas shows the photo as it was, with an **Original** label and the note **Release to see your edits**. Let go to see your edit again. The keyboard shortcut is to hold ``.",
+          "shot": {
+            "name": "uh-compare",
+            "alt": "The mouse button held down on Hold to compare. An Original label shows at the top left and the note Release to see your edits appears at the bottom.",
+            "caption": "Hold the button to see the original."
+          }
+        },
+        {
+          "title": "Page changes are in the same history",
+          "text": "Adding, moving and deleting pages share the same Undo and Redo. A message with an **Undo** button also appears after some actions."
+        },
+        {
+          "title": "Where Undo is in the Menu",
+          "text": "**Menu**, then the **Edit** tab, shows **Undo** and **Redo**. It says **Nothing to undo yet** when there is nothing. For going back further, see [Version history](help:version-history)."
+        }
+      ],
+      "tips": [
+        "Undo goes back one change at a time and only works in the design you have open. For a safer point to return to, [save a version](help:version-history)."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Z",
+          "Undo"
+        ],
+        [
+          "Ctrl+Shift+Z",
+          "Redo"
+        ],
+        [
+          "Hold \\",
+          "Compare with the original"
+        ]
+      ],
+      "related": [
+        "version-history",
+        "design-pages",
+        "photo-studio-shortcuts"
+      ]
+    },
+    {
+      "slug": "version-history",
+      "title": "Save a version and go back to an earlier one",
+      "summary": "The studio keeps earlier versions of your design as you work. Save a named version before a big change, then preview or go back to it.",
+      "time": "2 min",
+      "keywords": [
+        "version",
+        "history",
+        "restore",
+        "checkpoint",
+        "save a version",
+        "ctrl s",
+        "earlier copy"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Version history",
+          "text": "Click **Menu**, the **Save** tab, then **Version history**. The tab also has **Save a version** (`Ctrl+S`), **Download a copy of the file**, **Save as an open design file** and **Share as a template link**.",
+          "shot": {
+            "name": "uh-save-menu",
+            "alt": "The Save tab of the Menu with Save a version and Version history ringed.",
+            "caption": "The Save tab of the Menu."
+          }
+        },
+        {
+          "title": "Name and save a version",
+          "text": "Type a name in **Name this version (optional)**, for example Before the sale, then click **Save version**. A version with no name shows the time it was saved.",
+          "shot": {
+            "name": "uh-history",
+            "alt": "The Version history panel with a name typed in the box and the Save version button.",
+            "caption": "Name the version, then save it."
+          }
+        },
+        {
+          "title": "Preview an earlier version",
+          "text": "Each version is a card with its name, when it was saved, its size and a **Preview** button. Click a card to preview it. The canvas shows that version and a bar says **Version preview**, with **Cancel** and **Restore this version**.",
+          "shot": {
+            "name": "uh-preview",
+            "alt": "A saved version being previewed on the canvas, with a bar at the bottom reading Version preview with Cancel and Restore this version buttons.",
+            "caption": "Previewing a version."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Autosaves and named versions",
+          "text": "Versions are saved automatically as you work, and shown as **Autosave**. A version you save yourself shows with the name you gave it, or **Version**."
+        },
+        {
+          "title": "Look before you go back",
+          "text": "While a preview is showing, the top bar says **Previewing**. Click **Cancel** to leave things as they are, or **Restore this version** to go back to it.",
+          "shot": {
+            "name": "uh-history-saved",
+            "alt": "The Version history panel listing a saved version and an Autosave, each with a Preview button, with Size history below.",
+            "caption": "Saved versions and autosaves."
+          }
+        },
+        {
+          "title": "Size history and activity",
+          "text": "Below the versions, **Size history** records each size you apply, with **Reset to original size**. **Activity for this design** is a plain log of what happened, newest first."
+        },
+        {
+          "title": "Take your design with you",
+          "text": "**Download a copy of the file** saves a design pack (.jepack) to back up or move. See [Your designs](help:your-designs)."
+        }
+      ],
+      "tips": [
+        "Save a version before something you might regret, such as resizing or replacing a photo."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+S",
+          "Save a version"
+        ]
+      ],
+      "related": [
+        "undo-and-history",
+        "your-designs"
+      ]
+    },
+    {
+      "slug": "studio-menu",
+      "title": "Every command in the Menu",
+      "summary": "The Menu holds the file commands, saving, edit commands, view settings and help, and a search box that finds any command by name.",
+      "time": "3 min",
+      "keywords": [
+        "menu",
+        "file menu",
+        "commands",
+        "search commands",
+        "new design",
+        "import"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open the Menu",
+          "text": "Click **Menu** at the top left. Five tabs run across the top: **File**, **Save**, **Edit**, **View** and **Help**. **File** opens first.",
+          "shot": {
+            "name": "tour-menu",
+            "alt": "The Menu on the File tab with command cards.",
+            "caption": "The Menu, File tab."
+          }
+        },
+        {
+          "title": "Pick a tab",
+          "text": "Click a tab to see its commands as cards. Each card has a short line saying what it does.",
+          "shot": {
+            "name": "menu-save",
+            "alt": "The Save tab with Save a version, Version history, Download a copy of the file, Save as an open design file and Share as a template link.",
+            "caption": "The Save tab."
+          }
+        },
+        {
+          "title": "Or search for a command",
+          "text": "Type in **Search commands...** at the top and matching commands appear. Click one to run it.",
+          "shot": {
+            "name": "menu-search",
+            "alt": "The word resize typed into the Search commands box with matching commands listed.",
+            "caption": "Search for a command by name."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "File",
+          "bullets": [
+            "**New design**: start fresh with a blank page.",
+            "**What are you making?**: pick a job, get the right sizes.",
+            "**Open photo...** (`Ctrl+O`): edit a photo from this device.",
+            "**Open RAW photo...**: develop a camera RAW file.",
+            "**Merge to HDR...**: blend bracketed shots into one.",
+            "**Import a design file...**: open a design pack or design file.",
+            "**Your designs**: everything saved on this device."
+          ]
+        },
+        {
+          "title": "Save",
+          "bullets": [
+            "**Save a version** (`Ctrl+S`): a named copy you can go back to.",
+            "**Version history**: see and restore earlier versions.",
+            "**Download a copy of the file**: a design pack (.jepack) to back up or move.",
+            "**Save as an open design file**: readable JSON for code and tools.",
+            "**Share as a template link**: a link others can open and remix."
+          ]
+        },
+        {
+          "title": "Edit",
+          "bullets": [
+            "**Undo** and **Redo**.",
+            "**Swap colours & fonts...**: change one everywhere at once.",
+            "**Resize...**: new size, same layout.",
+            "**Copy to more sizes...**: an editable page for each size.",
+            "**Pages...**: add, reorder and remove pages.",
+            "**Brand kit**: your colours, fonts and logos."
+          ],
+          "shot": {
+            "name": "menu-edit",
+            "alt": "The Edit tab with Undo, Redo, Swap colours and fonts, Resize, Copy to more sizes, Pages and Brand kit.",
+            "caption": "The Edit tab."
+          }
+        },
+        {
+          "title": "View",
+          "bullets": [
+            "**Expert mode**: curves, masks and pro tools.",
+            "**Dark mode**: easier on the eyes at night.",
+            "**Present** (`Ctrl+Alt+P`): show your pages full screen.",
+            "**Fit to screen** (`Ctrl+0`): show the whole page.",
+            "**Rulers & grid...** (`Shift+R`): line things up exactly.",
+            "**Settings**: speed, storage and offline."
+          ],
+          "shot": {
+            "name": "menu-view",
+            "alt": "The View tab with Expert mode, Dark mode, Present, Fit to screen, Rulers and grid and Settings.",
+            "caption": "The View tab."
+          }
+        },
+        {
+          "title": "Help",
+          "bullets": [
+            "**Keyboard shortcuts** (`?`): every key on one sheet.",
+            "**Privacy proof**: see that nothing leaves this device.",
+            "**Agent mode...**: let an AI agent drive the editor.",
+            "**Camera RAW licence**: the licence of the RAW engine.",
+            "**Recipe library**: ready-made looks and edits.",
+            "**Go to PDF Studio** and **JustEdit home**."
+          ],
+          "shot": {
+            "name": "menu-help",
+            "alt": "The Help tab with Keyboard shortcuts, Privacy proof, Agent mode, Camera RAW licence, Recipe library, Go to PDF Studio and JustEdit home.",
+            "caption": "The Help tab."
+          }
+        },
+        {
+          "title": "Show info tips",
+          "text": "The switch at the top right of the Menu turns the small **i** hints beside options on or off."
+        }
+      ],
+      "related": [
+        "photo-studio-shortcuts",
+        "studio-settings",
+        "version-history",
+        "photo-studio-tour"
+      ]
+    },
+    {
+      "slug": "photo-studio-shortcuts",
+      "title": "Keyboard shortcuts for the Design Studio",
+      "summary": "Every key shortcut on one page. Press the question mark key in the studio to see the same list on screen.",
+      "time": "2 min",
+      "keywords": [
+        "shortcuts",
+        "keyboard",
+        "hotkeys",
+        "keys",
+        "ctrl z",
+        "ctrl d"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Press the question mark",
+          "text": "With a design open, press `?`. A sheet called **Keyboard shortcuts** opens. You can also use **Menu**, **Help**, **Keyboard shortcuts**. Click **Close** or press `Esc` to put it away.",
+          "shot": {
+            "name": "keys-top",
+            "alt": "The Keyboard shortcuts sheet listing Undo and Redo, Duplicate, Delete, Group and Ungroup, Copy and Paste, Nudge and more.",
+            "caption": "The shortcuts sheet."
+          }
+        },
+        {
+          "title": "Scroll for the rest",
+          "text": "Scroll the sheet for page keys, Present and the sheet's own key.",
+          "shot": {
+            "name": "keys-bottom",
+            "alt": "The lower part of the shortcuts sheet with Next and previous page, Present full screen and This sheet.",
+            "caption": "The end of the sheet."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Edit and arrange",
+          "bullets": [
+            "`Ctrl+Z` and `Ctrl+Shift+Z`: Undo and Redo.",
+            "`Ctrl+D`: Duplicate.",
+            "`Del`: Delete.",
+            "`Ctrl+G` and `Ctrl+Shift+G`: Group and Ungroup.",
+            "`Ctrl+C` and `Ctrl+V`: Copy and paste layers.",
+            "Arrow keys: Nudge (hold `Shift` for ten times as far).",
+            "`[` and `]`: Layer order.",
+            "`Ctrl+Alt+C` and `Ctrl+Alt+V`: Copy and paste style.",
+            "`Shift` with drag on a corner: Lock aspect while resizing."
+          ]
+        },
+        {
+          "title": "Text and drawing",
+          "bullets": [
+            "`T`: Add text.",
+            "`R`, `C` and `L`: Rectangle, Circle and Line.",
+            "`P`: Draw.",
+            "Double-click: Edit text or crop a photo.",
+            "`Esc` or `Enter`: Finish text or crop.",
+            "`Ctrl+F`: Find text. `Ctrl+H`: Find and replace text.",
+            "`Ctrl+K`: Link."
+          ]
+        },
+        {
+          "title": "View",
+          "bullets": [
+            "`Space` and drag, or scroll: Pan.",
+            "`Ctrl` and scroll, or pinch: Zoom.",
+            "`Ctrl+0`: Fit to screen.",
+            "`Shift+R`: Rulers and guides.",
+            "`Shift+'`: Grid.",
+            "Hold `\\`: Compare with the original."
+          ]
+        },
+        {
+          "title": "Files and pages",
+          "bullets": [
+            "`Ctrl+S`: Save a version.",
+            "`Ctrl+E`: Download.",
+            "`Ctrl+O`: Add photos.",
+            "`Alt+Down` and `Alt+Up`: Next and previous page.",
+            "`Ctrl+Alt+P`: Present full screen.",
+            "`?`: This sheet."
+          ]
+        }
+      ],
+      "tips": [
+        "On a Mac, use the Command key where the sheet says Ctrl."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Z",
+          "Undo"
+        ],
+        [
+          "Ctrl+Shift+Z",
+          "Redo"
+        ],
+        [
+          "Ctrl+D",
+          "Duplicate"
+        ],
+        [
+          "Ctrl+E",
+          "Download"
+        ],
+        [
+          "Ctrl+S",
+          "Save a version"
+        ],
+        [
+          "Ctrl+0",
+          "Fit to screen"
+        ],
+        [
+          "?",
+          "Show the shortcuts sheet"
+        ]
+      ],
+      "related": [
+        "studio-menu",
+        "undo-and-history",
+        "zoom-and-fit"
+      ]
+    },
+    {
+      "slug": "zoom-and-fit",
+      "title": "Zoom in, zoom out and fit the page",
+      "summary": "Use the zoom bar under the canvas, the keyboard or the mouse wheel to look closer or see the whole page.",
+      "time": "1 min",
+      "keywords": [
+        "zoom",
+        "fit",
+        "zoom in",
+        "zoom out",
+        "100 percent",
+        "pan"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find the zoom bar",
+          "text": "The right of the bottom bar has a **Zoom out** button, a slider, a **Zoom in** button and the zoom number.",
+          "shot": {
+            "name": "zr-zoombar",
+            "alt": "The zoom slider, the percentage and Fit ringed in the bottom bar.",
+            "caption": "The zoom controls."
+          }
+        },
+        {
+          "title": "Drag the slider or click the buttons",
+          "text": "Drag the slider, or click **Zoom out** or **Zoom in** for a step at a time.",
+          "shot": {
+            "name": "zr-zoomed",
+            "alt": "The page zoomed in with the slider moved to the right.",
+            "caption": "Zoomed in."
+          }
+        },
+        {
+          "title": "Pick a preset or click Fit",
+          "text": "Click the zoom number for **Fit to screen**, **50%**, **100%**, **200%** and **400%**. Click **Fit** at any time to show the whole page.",
+          "shot": {
+            "name": "zr-zoom-menu",
+            "alt": "The zoom presets menu with Fit to screen, 50, 100, 200 and 400 percent.",
+            "caption": "The zoom presets."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Move around a zoomed page",
+          "text": "Scroll, or hold `Space` and drag, to pan."
+        },
+        {
+          "title": "Zoom with the keyboard and mouse",
+          "text": "Hold `Ctrl` and scroll to zoom. On a touch screen, pinch. `Ctrl+0` fits the page."
+        }
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+0",
+          "Fit to screen"
+        ],
+        [
+          "Ctrl+scroll",
+          "Zoom"
+        ],
+        [
+          "Space+drag",
+          "Pan"
+        ]
+      ],
+      "related": [
+        "rulers-guides-and-grid",
+        "photo-studio-tour"
+      ]
+    },
+    {
+      "slug": "rulers-guides-and-grid",
+      "title": "Rulers, guides, grid and snapping",
+      "summary": "Show rulers and a grid, drag guides onto the page, and choose what things snap to so your layout lines up exactly.",
+      "time": "2 min",
+      "keywords": [
+        "ruler",
+        "guides",
+        "grid",
+        "snap",
+        "alignment",
+        "line up"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open the guides menu",
+          "text": "Click **Grid** in the bottom bar, or press `Shift+R`. A box called **Rulers, grid & snapping** opens.",
+          "shot": {
+            "name": "zr-guides-menu",
+            "alt": "The Rulers, grid and snapping box with Rulers, Grid, Grid size and Snapping switches.",
+            "caption": "The Rulers, grid and snapping box."
+          }
+        },
+        {
+          "title": "Turn on Rulers or Grid",
+          "text": "Turn on **Rulers** to show rulers around the page. Turn on **Grid** to show a layout grid. **Grid size** sets the space between lines.",
+          "shot": {
+            "name": "zr-rulers-grid",
+            "alt": "The page with rulers along the top and left, a grid over the photo and the Rulers, grid and snapping box open with Rulers and Grid on.",
+            "caption": "Rulers and a grid."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Add guides",
+          "text": "With rulers on, drag from a ruler onto the page to add a guide. The **Clear guides** button in the box (it reads **Clear 0 guides** until you add some) removes them all."
+        },
+        {
+          "title": "Snapping",
+          "text": "**Snap while moving** makes things click into line as you drag. Hold `Alt` to move freely. Choose what they snap to: **To other items & page**, **To guides** and **To grid**."
+        }
+      ],
+      "shortcuts": [
+        [
+          "Shift+R",
+          "Rulers and guides"
+        ],
+        [
+          "Shift+'",
+          "Grid"
+        ],
+        [
+          "Alt+drag",
+          "Move without snapping"
+        ]
+      ],
+      "related": [
+        "zoom-and-fit",
+        "layers-and-arranging"
+      ]
+    },
+    {
+      "slug": "present-a-design",
+      "title": "Show your pages full screen",
+      "summary": "Present shows each page of your design full screen, one after another, like a slideshow. It works offline and nothing leaves the device.",
+      "time": "2 min",
+      "keywords": [
+        "present",
+        "slideshow",
+        "full screen",
+        "presentation",
+        "show pages"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Start Present",
+          "text": "Press `Ctrl+Alt+P`, or choose **Menu**, **View**, **Present**, or click **Present** at the top of the Download panel or on the page strip. The Menu path is under the **View** tab.",
+          "shot": {
+            "name": "present-open",
+            "alt": "A page shown full screen on black with controls at the bottom: previous, 1 of 1, next, Window and Exit.",
+            "caption": "Present shows the page full screen."
+          }
+        },
+        {
+          "title": "Move between pages",
+          "text": "Press the right arrow, `Space` or `Enter` for the next page, and the left arrow for the one before. Click to go on, or click the left third to go back.",
+          "shot": {
+            "name": "menu-view",
+            "alt": "The View tab of the Menu with Present listed among Expert mode, Dark mode, Fit to screen, Rulers and grid and Settings.",
+            "caption": "Present is on the View tab of the Menu."
+          }
+        },
+        {
+          "title": "Leave",
+          "text": "Press `Esc`, or click **Exit** in the controls."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Which pages are shown",
+          "text": "The pages that **All pages** downloads include. Hidden pages are left out. It starts on the page you are on."
+        },
+        {
+          "title": "Controls",
+          "text": "Move the mouse and controls appear at the bottom: previous, the page number, next, a full screen button (it reads **Window** while full screen is on) and **Exit**. With several pages there are also all pages and auto play, and **Auto play** can move on every 3, 5 or 10 seconds."
+        },
+        {
+          "title": "More keys",
+          "text": "`B` or `.` blacks the screen. `F` switches full screen. `G` shows all pages. Type a page number and press `Enter` to jump to it."
+        }
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Alt+P",
+          "Present"
+        ],
+        [
+          "Esc",
+          "Leave"
+        ],
+        [
+          "B",
+          "Black screen"
+        ],
+        [
+          "G",
+          "All pages"
+        ]
+      ],
+      "related": [
+        "design-pages",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "studio-settings",
+      "title": "Studio settings: look, speed, storage and offline",
+      "summary": "Choose the theme, light or dark, the canvas surround, how hard the studio works, and see storage and offline use. Open it from the Menu.",
+      "time": "3 min",
+      "keywords": [
+        "settings",
+        "theme",
+        "dark mode",
+        "performance",
+        "battery saver",
+        "canvas surround",
+        "info tips",
+        "pet",
+        "offline",
+        "storage"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Settings",
+          "text": "Click **Menu**, the **View** tab, then **Settings** (speed, storage and offline).",
+          "shot": {
+            "name": "ss-menu-view",
+            "alt": "The View tab with Settings and Rulers and grid ringed.",
+            "caption": "Settings is on the View tab."
+          }
+        },
+        {
+          "title": "Choose how it looks",
+          "text": "At the top, **Appearance** has **Light**, **Dark** and **Auto**, and a choice of eight looks: **Aqua**, **Clear**, **Lapis**, **Graphite**, **Paper**, **Contrast**, **Lumen** and **Folio**. Each has a short description.",
+          "shot": {
+            "name": "ss-top",
+            "alt": "The Settings panel with Appearance, Light, Dark and Auto and the first looks.",
+            "caption": "Appearance at the top of Settings."
+          }
+        },
+        {
+          "title": "Try dark",
+          "text": "Click **Dark** and the whole studio changes at once.",
+          "shot": {
+            "name": "ss-dark-theme",
+            "alt": "The studio in the dark appearance.",
+            "caption": "The dark appearance."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Mode: speed and quality",
+          "text": "**Auto** chooses for this device. **Best quality** draws sharper previews. **Battery saver** uses smaller previews and skips blur and shadows while you edit. Downloads are always full quality. The panel also says what tier your device is.",
+          "shot": {
+            "name": "ss-mode",
+            "alt": "The Mode choice with Auto, Best quality and Battery saver ringed.",
+            "caption": "Mode."
+          }
+        },
+        {
+          "title": "Help and pet companion",
+          "text": "**Show info tips** turns the small i hints on or off. **Show a pet companion** adds a small pet in the top bar. It is off unless you turn it on."
+        },
+        {
+          "title": "Storage and offline",
+          "text": "**Storage** shows what designs, photos and versions use. **Clean up unused photos** frees space. **Manage all storage on this device** opens the storage manager. **Offline** shows how many downloads are on this device, with a **Downloads for offline use** button. See [Storage manager](help:storage-manager) and [Work offline](help:work-offline).",
+          "shot": {
+            "name": "ss-storage",
+            "alt": "The Storage and Offline parts of Settings.",
+            "caption": "Storage and Offline."
+          }
+        },
+        {
+          "title": "Business profile and online photo libraries",
+          "text": "**Business profile** keeps your business name, logo, colours, address and tax numbers on this device so makers and documents fill themselves in. **Online photo libraries** is **On** or **Off**. When on, the words of a search you type in Photos, Elements or Graphics are sent to Openverse and any library you connected, and map tiles come from OpenFreeMap. Nothing is sent before you type or open a map."
+        },
+        {
+          "title": "Canvas surround",
+          "text": "The grey around the page. **Auto** follows the theme and uses mid grey in Expert mode, the fairest for judging colour. Or choose **Light**, **Mid grey** or **Dark**.",
+          "shot": {
+            "name": "ss-surround",
+            "alt": "The Canvas surround choice with Auto, Light, Mid grey and Dark.",
+            "caption": "Canvas surround."
+          }
+        },
+        {
+          "title": "What works on this device",
+          "text": "At the end, **This device** lists what features work in this browser."
+        }
+      ],
+      "related": [
+        "studio-menu",
+        "themes-and-appearance",
+        "storage-manager",
+        "photo-studio-tour"
+      ]
+    }
+  ]
+}

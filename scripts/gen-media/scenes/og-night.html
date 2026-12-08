@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>og card, night edition</title>
+<!-- Social card (1200 x 630), "night edition": the ink of the mark's light-mode tile, a fine inner frame like the mark's,
+     a guilloche rosette engraved behind the art (banknote line work, drawn below in SVG), the art lit by a warm orb (the
+     mark's dot, grown into a sun). Title in Playfair Display with its last word in the warm italic. Same window.card({...})
+     contract as og.html: { title, line, kick, note, mesh, cut, still, peek }. -->
+<style>
+  @font-face { font-family: J; src: url("/assets/fonts/jakarta-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: PD; src: url("/assets/fonts/library/playfair-display/playfair-display-latin-v.445a21.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: PD; font-style: italic; src: url("/assets/fonts/library/playfair-display/playfair-display-latin-vi.445a21.woff2") format("woff2"); font-weight: 400 900; }
+  html,body{margin:0;background:#000}
+  #card{position:relative;width:1200px;height:630px;overflow:hidden;font-family:J,system-ui,sans-serif;color:#F6F1E8;
+    background:radial-gradient(70% 90% at 100% 100%,rgba(176,17,79,.55),rgba(176,17,79,0) 70%),radial-gradient(55% 70% at 0% 0%,rgba(80,70,190,.35),rgba(80,70,190,0) 70%),#14162B}
+  .grain{position:absolute;inset:0;opacity:.18;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  svg.rose{position:absolute;left:560px;top:-110px;width:850px;height:850px}
+  .frame{position:absolute;inset:22px;border-radius:34px;border:1.5px solid rgba(246,241,232,.20)}
+  .frame::after{content:"";position:absolute;inset:7px;border-radius:28px;border:1px solid rgba(246,241,232,.08)}
+  .sun{position:absolute;left:790px;top:120px;width:360px;height:360px;border-radius:50%;background:radial-gradient(circle at 70% 28%,#FFC7A0 0,#EF7A45 38%,#B0114F 80%);box-shadow:0 0 120px 30px rgba(239,122,69,.28);opacity:.92}
+  .txt{position:absolute;left:84px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center;padding-bottom:46px}
+  .kick{display:flex;align-items:center;gap:12px;margin-bottom:22px;font-size:15px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#F2C9A8}
+  .kick::before{content:"";width:34px;height:1px;background:currentColor;opacity:.7}
+  .kick[hidden]{display:none}
+  h1{margin:0;font:800 70px/1.02 PD,serif;letter-spacing:-.012em;color:#FBF6EE}
+  h1 em{font-style:italic;font-weight:800;background:linear-gradient(100deg,#FF8FA8 0%,#FFB07D 70%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+  p{margin:22px 0 0;font-size:26px;line-height:1.36;color:rgba(246,241,232,.74);font-weight:500;max-width:560px}
+  .brand{position:absolute;left:84px;bottom:52px;display:flex;align-items:center;gap:14px}
+  .brand img{width:48px;height:48px;filter:drop-shadow(0 8px 16px rgba(0,0,0,.35))}
+  .wm{font:italic 900 32px PD,serif;letter-spacing:-.01em;color:#FBF6EE}
+  .wm i{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:50%;background:linear-gradient(135deg,#FF7FA3,#FFAA7F)}
+  .brand small{font-size:17px;color:rgba(246,241,232,.6);font-weight:600;margin-left:10px;letter-spacing:.02em}
+  .cut{position:absolute;left:975px;top:318px;transform:translate(-50%,-50%);max-width:430px;max-height:430px;filter:drop-shadow(0 30px 36px rgba(0,0,0,.5))}
+  .mat{position:absolute;left:705px;top:120px;width:560px;padding:14px;border-radius:20px;background:#FBF6EE;transform:rotate(-4deg);box-shadow:0 40px 70px -20px rgba(0,0,0,.6)}
+  .mat img{display:block;width:100%;border-radius:10px}
+  .mat[hidden],.cut[hidden],.peek[hidden]{display:none}
+  .peek{position:absolute;left:670px;bottom:34px;max-width:200px;max-height:190px;filter:drop-shadow(0 22px 26px rgba(0,0,0,.5))}
+</style></head><body>
+<div id="card"><svg class="rose" id="rose" viewBox="-425 -425 850 850" aria-hidden="true"></svg><div class="grain"></div><div class="frame"></div>
+  <div class="sun" id="sun"></div>
+  <div class="mat" id="mat" hidden><img id="still" alt=""></div><img class="cut" id="cut" alt="" hidden><img class="peek" id="peek" alt="" hidden>
+  <div class="txt"><span class="kick" id="kick"></span><h1 id="t"></h1><p id="l"></p></div>
+  <div class="brand"><img src="/assets/icons/icon-dark.svg" alt=""><span class="wm">justedit<i></i></span><small id="note">Free · works offline</small></div>
+</div>
+<script>
+  /* guilloche: rosettes of a sine-modulated circle, drawn as many offset hairlines */
+  (function () {
+    var s = document.getElementById('rose'), NS = 'http://www.w3.org/2000/svg', html = '';
+    for (var ring = 0; ring < 3; ring++) {
+      var R = 150 + ring * 105, A = 26 + ring * 6, K = 12 + ring * 6;
+      for (var n = 0; n < 22; n++) {
+        var ph = n * Math.PI * 2 / 22 / K, d = '';
+        for (var i = 0; i <= 720; i++) {
+          var th = i / 720 * Math.PI * 2, r = R + A * Math.sin(K * th + ph * K) + 10 * Math.sin(3 * th + n * .3);
+          d += (i ? 'L' : 'M') + (r * Math.cos(th)).toFixed(1) + ' ' + (r * Math.sin(th)).toFixed(1);
+        }
+        html += '<path d="' + d + 'Z" fill="none" stroke="rgba(246,241,232,' + (0.05 + ring * 0.012) + ')" stroke-width="0.8"/>';
+      }
+    }
+    s.innerHTML = html;
+  })();
+  function load(img, src) { return new Promise(function (r) { if (!src) { img.hidden = true; return r(); } img.onload = img.onerror = function () { r(); }; img.hidden = false; img.src = src; }); }
+  function setTitle(t, s) { var w = s.split(' '), last = w.pop(); t.textContent = w.length ? w.join(' ') + ' ' : ''; var em = document.createElement('em'); em.textContent = last; t.appendChild(em); }
+  window.card = async function (o) {
+    var nt = document.getElementById('note'); nt.textContent = o.note == null ? 'Free · works offline' : o.note; nt.hidden = !nt.textContent;
+    var k = document.getElementById('kick'); k.textContent = o.kick || ''; k.hidden = !o.kick;
+    var t = document.getElementById('t'), l = document.getElementById('l');
+    setTitle(t, o.title); l.textContent = o.line || '';
+    var fs = 70; t.style.fontSize = fs + 'px';
+    while (t.getBoundingClientRect().height > fs * 1.02 * 2 + 4 && fs > 40) { fs -= 2; t.style.fontSize = fs + 'px'; }
+    var ls = 26; l.style.fontSize = ls + 'px';
+    while (l.getBoundingClientRect().height > ls * 1.36 * 2 + 4 && ls > 19) { ls -= 1; l.style.fontSize = ls + 'px'; }
+    var mat = document.getElementById('mat'); mat.hidden = !o.still;
+    document.getElementById('sun').style.display = o.still ? 'none' : '';
+    await Promise.all([load(document.getElementById('cut'), o.cut), load(document.getElementById('still'), o.still), load(document.getElementById('peek'), o.peek)]);
+    await document.fonts.ready;
+    return { fs: fs, ls: ls };
+  };
+  document.body.setAttribute('data-ready', '1');
+</script>
+</body></html>

@@ -1,0 +1,100 @@
+{
+ "adjust.removebg": {
+  "title": "Remove background",
+  "short": "Cut the person or product out of the photo, on this device.",
+  "long": "One tap finds the subject and clears everything behind it. Your original photo is kept, so you can show it again or refine the edges with the brush. The first use downloads a small model.",
+  "where": [
+   "Product photos on a plain page",
+   "Profile pictures with a new backdrop",
+   "Stickers and cut-outs"
+  ]
+ },
+ "adjust.group.color": {
+  "title": "Colour",
+  "short": "Vibrance, tint and hue, for finer colour work.",
+  "long": "Saturation and warmth sit at the top of Adjust. Open this for the finer colour controls: vibrance lifts dull colours without overdoing skin, tint moves between green and magenta, hue turns every colour around the wheel.",
+  "where": [
+   "Warming up a cold indoor photo",
+   "Making food look fresher",
+   "Matching two photos"
+  ]
+ },
+ "adjust.group.detail": {
+  "title": "Detail",
+  "short": "Sharpness, blur and grain.",
+  "long": "Make the edges crisper, soften the photo, or add film grain. Small amounts go a long way.",
+  "where": [
+   "Sharpening a slightly soft photo",
+   "Softening a busy backdrop",
+   "A film feel"
+  ]
+ },
+ "adjust.group.vignette": {
+  "title": "Vignette",
+  "short": "Darken the corners to pull the eye to the middle.",
+  "long": "A gentle vignette frames the subject. Move the slider right for darker corners.",
+  "where": [
+   "Portraits",
+   "Moody landscapes",
+   "Product shots"
+  ]
+ },
+ "adjust.group.light": {
+  "title": "Light",
+  "short": "Exposure, highlights and shadows.",
+  "long": "Brightness and contrast sit at the top of Adjust. Open this to recover a bright sky (Highlights), lift a dark face (Shadows) or change the whole exposure like a camera would.",
+  "where": [
+   "Backlit portraits",
+   "Bright skies that look white",
+   "Indoor photos that came out dark"
+  ]
+ },
+ "adjust.group.texture": {
+  "title": "Detail & texture",
+  "short": "Sharpness, blur, grain and vignette.",
+  "long": "Make the edges crisper, soften the photo, add film grain, or darken the corners to pull the eye to the middle. Small amounts go a long way.",
+  "where": [
+   "Sharpening a slightly soft photo",
+   "A film feel",
+   "Framing a portrait"
+  ]
+ },
+ "photo.tune": {
+  "title": "Intensity",
+  "short": "How strong the filter or look you picked is. It stays in view while you browse.",
+  "long": "Pick a filter or a look and its name and intensity appear at the top of the list (at the bottom on a phone), so you never scroll back up to tune it. Drag, type a number, or double-click to go back to the default. Hold the compare button to see the original.",
+  "where": [
+   "Softening a strong filter",
+   "Matching the look of several photos"
+  ]
+ },
+ "photo.retouch": {
+  "title": "Retouch",
+  "short": "Heal spots, fix red eyes and patch out distractions, in Expert.",
+  "long": "These brush tools work on the photo itself, so they live in Expert mode with its larger canvas. The button switches to Expert with the tool ready; switch back to Simple at any time.",
+  "where": [
+   "Blemishes and dust spots",
+   "Flash photos with red eyes",
+   "A stray object in the background"
+  ]
+ },
+ "photo.grade": {
+  "title": "Colour grade",
+  "short": "Tint the shadows, midtones and highlights with colour wheels, in Expert.",
+  "long": "Colour grading gives a photo a mood: warm highlights with cool shadows, a soft film tint, a teal and orange look. The button switches to Expert with the colour wheels added to this photo; switch back to Simple at any time.",
+  "where": [
+   "A film or cinema look",
+   "Matching photos in one design",
+   "Warm or cool moods"
+  ]
+ },
+ "recipes.share": {
+  "title": "Share this look",
+  "short": "Get a link to the look on this photo. No photo is included.",
+  "long": "The link carries the list of edits, not your picture. Anyone who opens it can try the look on their own photos.",
+  "where": [
+   "Sending your style to a friend",
+   "A team that wants the same look everywhere"
+  ]
+ }
+}

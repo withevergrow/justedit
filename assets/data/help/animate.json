@@ -1,0 +1,289 @@
+{
+  "animate.views": {
+    "title": "Whole page or Selected",
+    "short": "Animate everything at once, or give one element its own entrance.",
+    "long": "Whole page gives every element an entrance in one tap, one after another from the back. Selected changes only what you picked: its entrance, when it starts and how long it takes.",
+    "where": [
+      "A party invite that builds up",
+      "A sale post where the price comes in last"
+    ]
+  },
+  "animate.play": {
+    "title": "Play",
+    "short": "Plays the animation on the page. Esc, a tap on the page or any change stops it.",
+    "long": "The preview draws over the page, so nothing in your design changes. It plays once and stops. Downloads use exactly the same motion.",
+    "where": [
+      "Checking timing before you download",
+      "Showing a client how a post will move"
+    ]
+  },
+  "animate.download": {
+    "title": "Download video or GIF",
+    "short": "Opens Download on the Video tab (MP4 or GIF).",
+    "long": "Pick MP4 for social apps and WhatsApp status, or GIF for email, chats and slides. Everything is made on this device.",
+    "where": [
+      "Instagram Reels and stories",
+      "WhatsApp invites"
+    ]
+  },
+  "animate.length": {
+    "title": "Length",
+    "short": "How long the page plays, in seconds.",
+    "long": "The page holds its finished look after the last entrance until the end. Longer gives people time to read; 5 to 8 seconds suits most posts.",
+    "where": [
+      "Stories (up to 15 s)",
+      "A looping GIF"
+    ]
+  },
+  "animate.delay": {
+    "title": "Delay",
+    "short": "When this element starts coming in, counted from the start of the page.",
+    "long": "Give the headline 0 s and the details a little later, so people read in the order you want.",
+    "where": [
+      "A price that appears last",
+      "A logo at the very end"
+    ]
+  },
+  "animate.speed": {
+    "title": "Speed",
+    "short": "How long the entrance takes. Smaller is quicker.",
+    "long": "0.4 to 0.8 seconds feels lively. Over 1.5 seconds feels calm and slow.",
+    "where": [
+      "Fast pops for a sale",
+      "Slow fades for a wedding"
+    ]
+  },
+  "animate.feel": {
+    "title": "Feel",
+    "short": "Smooth slows down at the end, Gentle eases in and out, Bouncy overshoots a little and settles.",
+    "long": "Bouncy suits Pop and playful designs. Smooth and Gentle suit most other things.",
+    "where": [
+      "Kids' party invites (Bouncy)",
+      "Business posts (Smooth)"
+    ]
+  },
+  "animate.alltext": {
+    "title": "Apply to all text",
+    "short": "Gives every text on the page this entrance, one after another from the top.",
+    "long": "Handy after you find an entrance you like: all titles and lines then match, with a short gap between them.",
+    "where": [
+      "Menus and lists",
+      "Event details"
+    ]
+  },
+  "animate.style.rise": {
+    "title": "Rise in turn",
+    "short": "Every element rises into place, one after another from the back.",
+    "long": "One tap sets an entrance on every element (a group moves as one). A photo that fills the page comes in first. You can then change any element on its own in Selected.",
+    "where": [
+      "Social posts",
+      "Invites and announcements"
+    ]
+  },
+  "animate.style.fade": {
+    "title": "Fade in turn",
+    "short": "Every element fades in, one after another.",
+    "long": "One tap sets an entrance on every element (a group moves as one). A photo that fills the page comes in first. You can then change any element on its own in Selected.",
+    "where": [
+      "Social posts",
+      "Invites and announcements"
+    ]
+  },
+  "animate.style.pop": {
+    "title": "Pop",
+    "short": "Every element springs up from small with a little bounce.",
+    "long": "One tap sets an entrance on every element (a group moves as one). A photo that fills the page comes in first. You can then change any element on its own in Selected.",
+    "where": [
+      "Social posts",
+      "Invites and announcements"
+    ]
+  },
+  "animate.style.typewriter": {
+    "title": "Typewriter titles",
+    "short": "Text types itself letter by letter; everything else fades in.",
+    "long": "One tap sets an entrance on every element (a group moves as one). A photo that fills the page comes in first. You can then change any element on its own in Selected.",
+    "where": [
+      "Social posts",
+      "Invites and announcements"
+    ]
+  },
+  "animate.style.slide": {
+    "title": "Slide",
+    "short": "Elements slide in from the sides, taking turns left and right.",
+    "long": "One tap sets an entrance on every element (a group moves as one). A photo that fills the page comes in first. You can then change any element on its own in Selected.",
+    "where": [
+      "Social posts",
+      "Invites and announcements"
+    ]
+  },
+  "animate.style.zoom": {
+    "title": "Gentle zoom on photos",
+    "short": "Photos slowly zoom for the whole page; the rest rises in.",
+    "long": "One tap sets an entrance on every element (a group moves as one). A photo that fills the page comes in first. You can then change any element on its own in Selected.",
+    "where": [
+      "Social posts",
+      "Invites and announcements"
+    ]
+  },
+  "animate.style.none": {
+    "title": "None",
+    "short": "Removes all animation from this page.",
+    "long": "Every element goes back to standing still. Undo brings the animation back.",
+    "where": [
+      "A page that should stay still"
+    ]
+  },
+  "animate.in.none": {
+    "title": "None",
+    "short": "This element stands still.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.fade": {
+    "title": "Fade",
+    "short": "Fades in where it is.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.rise": {
+    "title": "Rise",
+    "short": "Moves up into place as it fades in.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.drop": {
+    "title": "Drop",
+    "short": "Moves down into place as it fades in.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.slide-left": {
+    "title": "Slide left",
+    "short": "Comes in from the right, moving left.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.slide-right": {
+    "title": "Slide right",
+    "short": "Comes in from the left, moving right.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.pop": {
+    "title": "Pop",
+    "short": "Grows from small with a little bounce.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.zoom": {
+    "title": "Zoom",
+    "short": "Settles into place from large.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.wipe": {
+    "title": "Wipe",
+    "short": "Is revealed from left to right.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.typewriter": {
+    "title": "Typewriter",
+    "short": "Text appears letter by letter.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.blur": {
+    "title": "Blur in",
+    "short": "Comes into focus as it fades in.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Headlines and prices",
+      "Logos and stickers"
+    ]
+  },
+  "animate.in.pan": {
+    "title": "Slow zoom",
+    "short": "A photo slowly zooms out for the whole page, like a documentary.",
+    "long": "Set when it starts with Delay and how long it takes with Speed. The element then stays in place until the page ends.",
+    "where": [
+      "Travel and food photos",
+      "Property listings"
+    ]
+  },
+  "export.motion.format": {
+    "title": "File type",
+    "short": "MP4 for social apps, GIF for chats, email and slides.",
+    "long": "MP4 is small and sharp and plays in Instagram, WhatsApp status, TikTok and YouTube Shorts. GIF plays everywhere without sound but is bigger and has fewer colours. Browsers that cannot record MP4 make WebM.",
+    "where": [
+      "Reels and stories (MP4)",
+      "Email newsletters (GIF)"
+    ]
+  },
+  "export.motion.size": {
+    "title": "Size",
+    "short": "How big the video or GIF is. Smaller files send faster.",
+    "long": "Sizes are capped for this device so it does not run out of memory. For GIFs, Small or Medium keep the file under the 15 MB many apps accept.",
+    "where": [
+      "WhatsApp (Small GIF)",
+      "Instagram (Full MP4)"
+    ]
+  },
+  "export.motion.length": {
+    "title": "Length",
+    "short": "How long each page plays. The same as Length in Animate.",
+    "long": "The finished design holds after the last entrance until the end. A GIF of a still end costs almost nothing extra.",
+    "where": [
+      "Stories",
+      "Looping GIFs"
+    ]
+  },
+  "export.motion.loop": {
+    "title": "Plays",
+    "short": "How many times the GIF plays.",
+    "long": "Over and over suits chats and websites. Once stops on the finished design.",
+    "where": [
+      "Email (Once)",
+      "Chat stickers (Over and over)"
+    ]
+  },
+  "export.motion.pages": {
+    "title": "Pages",
+    "short": "This page, or every page one after another in one file.",
+    "long": "All pages in a row makes one video or GIF from every page that is not hidden, each with its own length.",
+    "where": [
+      "A short slideshow",
+      "Before and after"
+    ]
+  }
+}

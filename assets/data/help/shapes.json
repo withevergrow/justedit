@@ -1,0 +1,44 @@
+{
+  "edit.fill.solid": {
+    "title": "Solid fill",
+    "short": "One colour inside the shape.",
+    "long": "Tap a colour from your design or the palette, or open the picker for any colour, a hex code or the eyedropper. The swatch always shows the colour the shape has now, after undo too.",
+    "where": ["Brand-coloured bands, buttons and badges", "Backing shapes behind text"]
+  },
+  "edit.fill.none": {
+    "title": "No fill",
+    "short": "An empty shape: only its border shows.",
+    "long": "Turns the inside of the shape off. Give it a border to see the outline. Tap again to bring the last fill back.",
+    "where": ["Outline frames and rings", "Highlight boxes around a part of a photo"]
+  },
+  "edit.fill.gradient": {
+    "title": "Gradient fill",
+    "short": "A blend of colours inside the shape, from simple to grainy.",
+    "long": "Simple blends stay sharp at any size and in a PDF. The grainy, mesh, aurora, swirl, stripes, glow and conic looks come from the gradient maker; pick one, then fine-tune it in the editor below (colours, grain, warp, mesh points).",
+    "where": ["Modern posters and social posts", "App-style icons and badges", "Soft backdrops behind a product"]
+  },
+  "edit.fill.simple": {
+    "title": "Simple gradients",
+    "short": "Two or three colours blended in a line or from the centre.",
+    "long": "Linear blends run at an angle you set; radial ones spread from the middle. They are drawn as vectors, so they stay sharp in a PDF.",
+    "where": ["Buttons and banners", "Gentle colour washes"]
+  },
+  "edit.fill.pattern": {
+    "title": "Pattern fill",
+    "short": "A repeating pattern of icons, emoji or shapes inside the shape.",
+    "long": "Ready-made patterns are a tap away; Made from our icons uses the icon packs in their styles; Make your own opens the pattern maker for this shape. Motif size and spacing are set for the shape, not the page.",
+    "where": ["Playful badges and stickers", "Patterned letters and frames", "Party and seasonal designs"]
+  },
+  "edit.fill.icons": {
+    "title": "Made from our icons",
+    "short": "Patterns built from the icon packs, in their styles.",
+    "long": "Each one repeats real icons from JustEdit's icon sets. They download when this group is first opened.",
+    "where": ["Themed backgrounds inside a shape", "Kids, food, travel and holiday designs"]
+  },
+  "edit.fill.photo": {
+    "title": "Photo fill",
+    "short": "One of your photos inside this outline.",
+    "long": "The shape becomes a framed photo with the same outline and border. Drag to move it, double-click to crop. Undo brings the shape back.",
+    "where": ["Photos in hearts, stars, blobs and badges", "Collage cut-outs"]
+  }
+}

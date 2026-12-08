@@ -1,0 +1,56 @@
+{
+ "home.search": {
+  "title": "Search or create",
+  "short": "Find a size, template, maker, tool or job in one list",
+  "long": "Type a few letters and pick a result with the arrows and Enter. Sizes and templates open the editor, jobs open their tool, and a size such as 1200 x 628 makes a design of exactly that size. Press / to jump here from anywhere on the home.",
+  "where": ["When you know what you want to make", "To make a design of an exact size"]
+ },
+ "home.start.open": {
+  "title": "Open a photo",
+  "short": "Choose a photo to edit, cut out or post",
+  "long": "Your photo opens in the studio on this device. Nothing is uploaded. You can also drop a photo anywhere on this page.",
+  "where": ["Fixing, cropping or styling one picture"]
+ },
+ "home.start.social": {
+  "title": "Social post",
+  "short": "Pick a size for Instagram, Stories, YouTube and more",
+  "long": "Choose a size, and the studio opens with Templates already filtered to it. The size is remembered, so it leads the templates shown for you next time.",
+  "where": ["Starting a post, story, cover or poster from a size"]
+ },
+ "home.start.cutout": {
+  "title": "Remove a background",
+  "short": "Pick a photo and cut the subject out",
+  "long": "Choose a photo and the cut-out tool opens on it. The work happens in your browser, and the result keeps a transparent background.",
+  "where": ["Product photos, portraits and stickers"]
+ },
+ "home.start.invoice": {
+  "title": "Invoice or quote",
+  "short": "Open the PDF Studio on business documents",
+  "long": "Invoices, quotes and receipts with the tax worked out for your country. Your business details and customers stay on this device.",
+  "where": ["Billing a customer", "Sending a price before the work starts"]
+ },
+ "home.start.sign": {
+  "title": "Sign a PDF",
+  "short": "Open the PDF Studio on the signature pad",
+  "long": "Choose your PDF, then draw, type or upload your signature and place it on the page. The file never leaves this device.",
+  "where": ["Contracts, forms and letters that need a signature"]
+ },
+ "pdfhome.choose": {
+  "title": "Choose files",
+  "short": "Pick a PDF, or a Word, PowerPoint, Excel or image file",
+  "long": "The file opens in the PDF Studio on this device. You can also drop files on this box or anywhere on the page. Several files open together so you can merge them.",
+  "where": ["Starting any PDF job from a file"]
+ },
+ "pdfhome.jobs": {
+  "title": "PDF jobs",
+  "short": "Start from the job you want to do",
+  "long": "Each job asks for your file first when it needs one, then opens the right tool. All PDF jobs lists every job and can be searched.",
+  "where": ["When you know the job but not where the tool lives"]
+ },
+ "home.start.custom": {
+  "title": "Custom size",
+  "short": "Make a design of any width and height",
+  "long": "Type a width and height in pixels, up to 16,000 on a side. The studio opens with Templates filtered to that size when there are some.",
+  "where": ["A size no preset covers"]
+ }
+}

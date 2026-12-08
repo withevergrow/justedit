@@ -1,0 +1,158 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+  <defs>
+    <pattern id="s93-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.5"/>
+    </pattern>
+    <radialGradient id="s93-glow" cx="38%" cy="46%" r="54%">
+      <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.16"/>
+      <stop offset="65%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.08"/>
+      <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Backdrop -->
+  <rect width="800" height="600" class="c-bg" fill="#F8FAFC"/>
+  <rect width="800" height="600" fill="url(#s93-grid)"/>
+  <rect width="800" height="600" fill="url(#s93-glow)"/>
+
+  <!-- Main Biomarker Explorer Shadows -->
+  <rect x="58" y="62" width="656" height="478" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+  <rect x="52" y="54" width="656" height="478" rx="16" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.5"/>
+
+  <!-- Top Assay Bar -->
+  <path d="M52 70 C52 61.16 59.16 54 68 54 H692 C700.84 54 708 61.16 708 70 V100 H52 V70 Z" class="c-surface-alt" fill="#F1F5F9"/>
+  <line x1="52" y1="100" x2="708" y2="100" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+  <rect x="74" y="68" width="76" height="20" rx="10" class="c-primary" fill="#4F46E5"/>
+  <rect x="88" y="75" width="48" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+  <rect x="160" y="68" width="66" height="20" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="172" y="75" width="42" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.7"/>
+  <rect x="236" y="68" width="66" height="20" rx="10" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="248" y="75" width="42" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+  <rect x="574" y="68" width="114" height="20" rx="10" class="c-accent-soft" fill="#ECFEFF"/>
+  <circle cx="588" cy="78" r="4" class="c-accent" fill="#06B6D4"/>
+  <rect x="598" y="75" width="76" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+  <!-- Left UMAP / Biomarker Cluster Plot -->
+  <rect x="74" y="116" width="406" height="394" rx="12" class="c-surface-alt c-border" fill="#F1F5F9" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="92" y="130" width="116" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+  <!-- Axes -->
+  <line x1="106" y1="478" x2="454" y2="478" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+  <line x1="106" y1="158" x2="106" y2="478" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <!-- Cluster 1 Boundary & Nodes (Primary) -->
+  <ellipse cx="194" cy="242" rx="68" ry="52" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" fill-opacity="0.65" stroke="#4F46E5" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="172" cy="228" r="6" class="c-primary" fill="#4F46E5"/>
+  <circle cx="192" cy="216" r="5" class="c-primary" fill="#4F46E5" fill-opacity="0.8"/>
+  <circle cx="212" cy="236" r="6.5" class="c-primary" fill="#4F46E5"/>
+  <circle cx="182" cy="256" r="5" class="c-primary" fill="#4F46E5" fill-opacity="0.75"/>
+  <circle cx="204" cy="264" r="4.5" class="c-primary" fill="#4F46E5" fill-opacity="0.85"/>
+  <circle cx="160" cy="246" r="4.5" class="c-primary" fill="#4F46E5" fill-opacity="0.65"/>
+  <circle cx="228" cy="248" r="5" class="c-primary" fill="#4F46E5" fill-opacity="0.75"/>
+
+  <!-- Cluster 2 Boundary & Nodes (Accent) -->
+  <ellipse cx="352" cy="228" rx="66" ry="50" class="c-accent-soft c-accent-stroke" fill="#ECFEFF" fill-opacity="0.75" stroke="#06B6D4" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="332" cy="214" r="5.5" class="c-accent" fill="#06B6D4"/>
+  <circle cx="356" cy="210" r="6" class="c-accent" fill="#06B6D4"/>
+  <circle cx="376" cy="228" r="5" class="c-accent" fill="#06B6D4" fill-opacity="0.8"/>
+  <circle cx="344" cy="242" r="6.5" class="c-accent" fill="#06B6D4"/>
+  <circle cx="368" cy="248" r="4.5" class="c-accent" fill="#06B6D4" fill-opacity="0.75"/>
+  <circle cx="320" cy="236" r="4.5" class="c-accent" fill="#06B6D4" fill-opacity="0.7"/>
+
+  <!-- Cluster 3 Boundary & Nodes (Success) -->
+  <ellipse cx="268" cy="390" rx="74" ry="52" class="c-success-soft c-success-stroke" fill="#ECFDF5" fill-opacity="0.75" stroke="#10B981" stroke-width="1.6" stroke-dasharray="5 4"/>
+  <circle cx="234" cy="382" r="5.5" class="c-success" fill="#10B981"/>
+  <circle cx="262" cy="368" r="6" class="c-success" fill="#10B981"/>
+  <circle cx="288" cy="380" r="6.5" class="c-success" fill="#10B981"/>
+  <circle cx="254" cy="404" r="5" class="c-success" fill="#10B981" fill-opacity="0.8"/>
+  <circle cx="282" cy="410" r="5.5" class="c-success" fill="#10B981"/>
+  <circle cx="310" cy="396" r="4.5" class="c-success" fill="#10B981" fill-opacity="0.75"/>
+
+  <!-- Target Actionable Biomarker Node Highlight -->
+  <circle cx="394" cy="336" r="18" class="c-danger-soft" fill="#FEF2F2"/>
+  <circle cx="394" cy="336" r="8" class="c-danger" fill="#EF4444"/>
+  <line x1="394" y1="312" x2="394" y2="360" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="3 3"/>
+  <line x1="370" y1="336" x2="418" y2="336" class="c-primary-stroke" stroke="#4F46E5" stroke-width="1.2" stroke-dasharray="3 3"/>
+
+  <!-- Right Panel: Biomarker Expression Strip / Box Plots -->
+  <rect x="496" y="116" width="192" height="226" rx="12" class="c-surface c-border" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+  <rect x="512" y="132" width="108" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+  <!-- Range Plot 1 -->
+  <rect x="512" y="156" width="52" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+  <line x1="512" y1="172" x2="670" y2="172" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="548" y="165" width="76" height="14" rx="4" class="c-primary-soft c-primary-stroke" fill="#EEF2FF" stroke="#4F46E5" stroke-width="1.5"/>
+  <line x1="588" y1="165" x2="588" y2="179" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.2"/>
+
+  <!-- Range Plot 2 -->
+  <rect x="512" y="196" width="60" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+  <line x1="512" y1="212" x2="670" y2="212" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="568" y="205" width="84" height="14" rx="4" class="c-accent-soft c-accent-stroke" fill="#ECFEFF" stroke="#06B6D4" stroke-width="1.5"/>
+  <line x1="612" y1="205" x2="612" y2="219" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2.2"/>
+
+  <!-- Range Plot 3 -->
+  <rect x="512" y="236" width="48" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+  <line x1="512" y1="252" x2="670" y2="252" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="530" y="245" width="68" height="14" rx="4" class="c-success-soft c-success-stroke" fill="#ECFDF5" stroke="#10B981" stroke-width="1.5"/>
+  <line x1="564" y1="245" x2="564" y2="259" class="c-success-stroke" stroke="#10B981" stroke-width="2.2"/>
+
+  <!-- Range Plot 4 -->
+  <rect x="512" y="276" width="56" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+  <line x1="512" y1="292" x2="670" y2="292" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+  <rect x="582" y="285" width="64" height="14" rx="4" class="c-danger-soft" fill="#FEF2F2"/>
+  <rect x="610" y="285" width="6" height="14" rx="2" class="c-danger" fill="#EF4444"/>
+
+  <!-- Floating 2.5D Actionable Biomarker Match Card -->
+  <rect x="484" y="356" width="270" height="192" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.09"/>
+  <rect x="478" y="348" width="270" height="192" rx="16" class="c-surface-elevated c-border-strong" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>
+
+  <rect x="498" y="366" width="96" height="18" rx="9" class="c-danger-soft" fill="#FEF2F2"/>
+  <circle cx="510" cy="375" r="3.5" class="c-danger" fill="#EF4444"/>
+  <rect x="520" y="372" width="60" height="6" rx="3" class="c-danger" fill="#EF4444"/>
+  <rect x="668" y="366" width="60" height="18" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+  <rect x="680" y="372" width="36" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+  <circle cx="542" cy="442" r="34" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="8"/>
+  <circle cx="542" cy="442" r="34" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="8" stroke-dasharray="184 214" stroke-linecap="round" transform="rotate(-90 542 442)"/>
+  <circle cx="542" cy="442" r="14" class="c-primary-soft" fill="#EEF2FF"/>
+  <circle cx="542" cy="442" r="6" class="c-primary" fill="#4F46E5"/>
+
+  <rect x="596" y="416" width="128" height="8" rx="4" class="c-ink" fill="#0F172A" fill-opacity="0.78"/>
+  <rect x="596" y="432" width="94" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+  <rect x="596" y="450" width="128" height="10" rx="5" class="c-surface-alt" fill="#F1F5F9"/>
+  <rect x="596" y="450" width="102" height="10" rx="5" class="c-primary" fill="#4F46E5"/>
+
+  <rect x="498" y="496" width="230" height="26" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+  <rect x="514" y="506" width="120" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+  <circle cx="708" cy="509" r="5" class="c-success" fill="#10B981"/>
+</svg>

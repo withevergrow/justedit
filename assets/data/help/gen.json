@@ -1,0 +1,22 @@
+{
+  "stock-local": {
+    "title": "JustEdit stock library",
+    "short": "Hundreds of ready-to-use photos and backgrounds that ship with the app and work offline.",
+    "long": "A built-in library of about 760 photos in 25 categories: portraits, products, food, interiors, travel, textures, luxury backdrops and more. Every image was made for JustEdit, has no logos or text, and leaves room for your headline. They load from the app itself, so nothing is searched or sent anywhere and they work without a connection.",
+    "where": ["Filling a template's photo slots in one click", "Backgrounds and textures behind text", "Product and campaign mock-ups when you have no photo yet", "Working offline or on a private device"],
+    "before": "assets/photos/stock/luxury-backdrop/luxury-backdrop-001-t.webp",
+    "after": "assets/photos/stock/product-luxury/product-luxury-001-t.webp"
+  },
+  "stock-local-category": {
+    "title": "Stock categories",
+    "short": "Browse the built-in library by subject.",
+    "long": "Categories group the built-in photos by what they show, from business portraits to marble textures. Templates ask for a category, so swapping to another photo of the same kind keeps the design balanced. Pick any image to replace the one in the selected frame.",
+    "where": ["Finding a photo that matches a template's mood", "Swapping a template photo for a similar one"]
+  },
+  "stock-local-shuffle": {
+    "title": "Shuffle photo",
+    "short": "Try the next photo from the same category in this frame.",
+    "long": "Shuffle replaces the selected photo with the next image from the same built-in category, keeping its crop and position. Keep pressing to cycle through the whole category; it wraps around at the end.",
+    "where": ["Exploring options for a template quickly", "Making several variations of one design"]
+  }
+}

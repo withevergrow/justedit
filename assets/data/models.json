@@ -1,0 +1,3798 @@
+{
+  "version": 1,
+  "about": "Pinned model files (scripts/build.js). Every byte is checked against sha256 and bytes before use.",
+  "models": [
+    {
+      "id": "minilm-l6-q8",
+      "key": "assets/models/embed/minilm-l6-q8.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/Xenova/all-MiniLM-L6-v2/resolve/751bff37182d3f1213fa05d7196b954e230abad9/onnx/model_quantized.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/embed/minilm-l6-q8.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1/minilm-l6-q8.onnx"
+        }
+      ],
+      "sha256": "afdb6f1a0e45b715d0bb9b11772f032c399babd23bfc31fed1c170afc848bdb1",
+      "bytes": 22972370,
+      "licence": "Apache-2.0 (code and weights)",
+      "catalogue": "assets/js/le-pet-brain.js"
+    },
+    {
+      "id": "depth_anything_v2_small_q4",
+      "key": "assets/models/maps/depth_anything_v2_small_q4.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/maps/depth_anything_v2_small_q4.onnx"
+        }
+      ],
+      "sha256": "9ed0b5ffd3861c497254e9e4cec0e56b583b1c4c9de2bf6f15234cf358e812a7",
+      "bytes": 15737423,
+      "licence": "Apache-2.0 (code and weights)",
+      "catalogue": "assets/js/le-maps.js"
+    },
+    {
+      "id": "face_blendshapes",
+      "key": "assets/models/maps/face_blendshapes.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/maps/face_blendshapes.onnx"
+        }
+      ],
+      "sha256": "9c57d26e38031e3b8eb1e89b47ace81695751a20be6b301b741972eb4acda6df",
+      "bytes": 992811,
+      "licence": "Apache-2.0 (code and weights)",
+      "catalogue": "assets/js/le-maps.js"
+    },
+    {
+      "id": "face_detector",
+      "key": "assets/models/maps/face_detector.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/maps/face_detector.onnx"
+        }
+      ],
+      "sha256": "a7223f93999e9131483438a22268e3287b884a2353c51bebbc45a60b3608f87f",
+      "bytes": 228409,
+      "licence": "Apache-2.0 (code and weights)",
+      "catalogue": "assets/js/le-maps.js"
+    },
+    {
+      "id": "face_landmarks",
+      "key": "assets/models/maps/face_landmarks.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/maps/face_landmarks.onnx"
+        }
+      ],
+      "sha256": "f3776356fcf8222bfcc87af1abae91f4489e262576794b7a23b9b94cce8ea60c",
+      "bytes": 2557688,
+      "licence": "Apache-2.0 (code and weights)",
+      "catalogue": "assets/js/le-maps.js"
+    },
+    {
+      "id": "selfie_multiclass",
+      "key": "assets/models/maps/selfie_multiclass.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/maps/selfie_multiclass.onnx"
+        }
+      ],
+      "sha256": "c872f0873bc084b486704127e8562f36428b15c08bb6991c3dd4c5dc4081c55f",
+      "bytes": 8356582,
+      "licence": "Apache-2.0",
+      "catalogue": "assets/js/le-maps.js"
+    },
+    {
+      "id": "ocr-best-afr",
+      "key": "assets/models/ocr/best/afr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/afr.traineddata"
+        }
+      ],
+      "sha256": "2069b1b2e778a71f3472416254b7f8468f8ff6def2d697674391a506b4a2f31b",
+      "bytes": 2652786,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-amh",
+      "key": "assets/models/ocr/best/amh.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/amh.traineddata"
+        }
+      ],
+      "sha256": "8c23ac7398d428a138e3a9593c401e58cd77510387bafaef39817ad292dc5395",
+      "bytes": 5470118,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ara",
+      "key": "assets/models/ocr/best/ara.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ara.traineddata"
+        }
+      ],
+      "sha256": "e7d6494e2ef249ee97ad151eb01e0e6ae3aaf429256442ad6af534862a2a8c0f",
+      "bytes": 2495395,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-asm",
+      "key": "assets/models/ocr/best/asm.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/asm.traineddata"
+        }
+      ],
+      "sha256": "bda24bb7865a58cfa089d5d55ef91e36925da4afe4e77af3778c7e008d935342",
+      "bytes": 2045467,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-aze",
+      "key": "assets/models/ocr/best/aze.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/aze.traineddata"
+        }
+      ],
+      "sha256": "0a685c4b50defb41b26b2bc3d15a70183446ffe80d4d814864053cf16a0d170b",
+      "bytes": 3524855,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-aze_cyrl",
+      "key": "assets/models/ocr/best/aze_cyrl.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/aze_cyrl.traineddata"
+        }
+      ],
+      "sha256": "895b8c16b3f0b0ee701871b70e40aeb028739b46bf9307eb7651dbbc654b00fd",
+      "bytes": 1943728,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-bel",
+      "key": "assets/models/ocr/best/bel.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/bel.traineddata"
+        }
+      ],
+      "sha256": "843116b7ad1434c59103532f252e3bce7566551262f796a3f2bb41eaece4ca03",
+      "bytes": 4363344,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ben",
+      "key": "assets/models/ocr/best/ben.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ben.traineddata"
+        }
+      ],
+      "sha256": "0b3319da916ce374b1863955d1d61e2aebdebe37bf4e0dbfa59c8596f6d2e57f",
+      "bytes": 1789844,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-bod",
+      "key": "assets/models/ocr/best/bod.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/bod.traineddata"
+        }
+      ],
+      "sha256": "0b1765dcbfef1ece5f3f425ad1eb9826024a72d71db24ca8e3e2a76a011f906f",
+      "bytes": 1966440,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-bos",
+      "key": "assets/models/ocr/best/bos.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/bos.traineddata"
+        }
+      ],
+      "sha256": "2683780090c085179a111e4dd8f023352f35bfbae0e83554604635174cb88035",
+      "bytes": 2498242,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-bre",
+      "key": "assets/models/ocr/best/bre.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/bre.traineddata"
+        }
+      ],
+      "sha256": "782c308073a3646580749885fea57f54a2048ceb9d8a3b65770173e9ed03dd49",
+      "bytes": 6335031,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-bul",
+      "key": "assets/models/ocr/best/bul.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/bul.traineddata"
+        }
+      ],
+      "sha256": "8582d99f327aa5a5cf2ef5c1b2f33d9908ace710518565d6fcc5b1e899457383",
+      "bytes": 2345764,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-cat",
+      "key": "assets/models/ocr/best/cat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/cat.traineddata"
+        }
+      ],
+      "sha256": "8231128312990386f024051cb4e4bc69130ca57202f01655c8010d8dd5a3a8b2",
+      "bytes": 1146068,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ceb",
+      "key": "assets/models/ocr/best/ceb.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ceb.traineddata"
+        }
+      ],
+      "sha256": "3b7232c2fa1521003052da0b3d4e7fc289d1452e65bbe69151cbff2ef9c07897",
+      "bytes": 716262,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ces",
+      "key": "assets/models/ocr/best/ces.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ces.traineddata"
+        }
+      ],
+      "sha256": "8602be919dc0368d01255e1f03ba1003cffdca434f1ba5cc33cfec3ff72aaa32",
+      "bytes": 4342164,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-chi_sim",
+      "key": "assets/models/ocr/best/chi_sim.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/chi_sim.traineddata"
+        }
+      ],
+      "sha256": "9784f7c917c546424b690fcde708ce1f604a4393d08bb51ddab146d7d7c794e6",
+      "bytes": 2471033,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-chi_tra",
+      "key": "assets/models/ocr/best/chi_tra.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/chi_tra.traineddata"
+        }
+      ],
+      "sha256": "6abfb87cce5db0d09624f16eedd8a0b24173718856121f721b6d1214193d4dab",
+      "bytes": 2368636,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-chr",
+      "key": "assets/models/ocr/best/chr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/chr.traineddata"
+        }
+      ],
+      "sha256": "6189c2f2ac7857ce05715be672f75573606fe8d79d40b25ec81e8cbe8c0f56f9",
+      "bytes": 374952,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-cos",
+      "key": "assets/models/ocr/best/cos.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/cos.traineddata"
+        }
+      ],
+      "sha256": "54d53e737ffc8226c96f13a1bdbcfe7aae1844b71b8841a41ff5cfca50a7640d",
+      "bytes": 2299155,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-cym",
+      "key": "assets/models/ocr/best/cym.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/cym.traineddata"
+        }
+      ],
+      "sha256": "2f4a68e58130b8b2ebbc44a57b049fc29247795cbc2d4f93d2b33e4125b78ef3",
+      "bytes": 2208943,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-dan",
+      "key": "assets/models/ocr/best/dan.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/dan.traineddata"
+        }
+      ],
+      "sha256": "8caa660af31fe83225a341e525a9b591ed9c12fc42f23508834ddd3aa02360ed",
+      "bytes": 3237797,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-deu",
+      "key": "assets/models/ocr/best/deu.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/deu.traineddata"
+        }
+      ],
+      "sha256": "a1b72cc25753eac167edfef5af4448a8dc34973503a2265c34c84520f896eb03",
+      "bytes": 2070514,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-div",
+      "key": "assets/models/ocr/best/div.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/div.traineddata"
+        }
+      ],
+      "sha256": "8747355178da3523387feb57a9c07424c87df8155adcd7520b49698666604680",
+      "bytes": 1774591,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-dzo",
+      "key": "assets/models/ocr/best/dzo.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/dzo.traineddata"
+        }
+      ],
+      "sha256": "024bf5be79a98b382cf1ece109cc4afad86a277a3e5bc01fb1d3ef99714519ea",
+      "bytes": 449620,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ell",
+      "key": "assets/models/ocr/best/ell.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ell.traineddata"
+        }
+      ],
+      "sha256": "c8dc383cf201efee45b3f83bf3f8d005bf544ace6a937c46813de5196ea5d79f",
+      "bytes": 2121037,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-eng",
+      "key": "assets/models/ocr/best/eng.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/eng.traineddata"
+        }
+      ],
+      "sha256": "5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747",
+      "bytes": 5199098,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-enm",
+      "key": "assets/models/ocr/best/enm.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/enm.traineddata"
+        }
+      ],
+      "sha256": "f909fcd70a2de53cff28c362bf40f0d8196757520ec878f3cb081e8b148894ec",
+      "bytes": 3101607,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-epo",
+      "key": "assets/models/ocr/best/epo.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/epo.traineddata"
+        }
+      ],
+      "sha256": "447559082f1ccfa65741627e83f4695bc8aa40122edcecbc7c4d845bfe330c2c",
+      "bytes": 4728409,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-est",
+      "key": "assets/models/ocr/best/est.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/est.traineddata"
+        }
+      ],
+      "sha256": "5a5f44c68cdf1365a127c0dad6153b1203cd370d89c1e8bc2ea2caa718b2f3c1",
+      "bytes": 5657319,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-eus",
+      "key": "assets/models/ocr/best/eus.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/eus.traineddata"
+        }
+      ],
+      "sha256": "65c59088ab2dbea2429078b3dd16aab0aa5d3dff8af3bc6ba0f5c61f68d88da7",
+      "bytes": 5175969,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-fao",
+      "key": "assets/models/ocr/best/fao.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/fao.traineddata"
+        }
+      ],
+      "sha256": "a9f75ae22bc35de6ca2ecae52923c22649b4f24f75f5311b8d12117a768ed85d",
+      "bytes": 3439780,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-fas",
+      "key": "assets/models/ocr/best/fas.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/fas.traineddata"
+        }
+      ],
+      "sha256": "ff6a6743a643ebd93717346ae6526aed110aad4e08ca10240279787fc567522c",
+      "bytes": 561300,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-fil",
+      "key": "assets/models/ocr/best/fil.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/fil.traineddata"
+        }
+      ],
+      "sha256": "51465645c3ab88b86047b01c9963c3a5bab612f236b3bd84f81c5ffc28eaf738",
+      "bytes": 2509475,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-fin",
+      "key": "assets/models/ocr/best/fin.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/fin.traineddata"
+        }
+      ],
+      "sha256": "035636c84749b0a946d4c0c6faf12ff1768f189324a42183c08711abf3a3d50e",
+      "bytes": 7865740,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-fra",
+      "key": "assets/models/ocr/best/fra.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/fra.traineddata"
+        }
+      ],
+      "sha256": "bf83833fa957ff0076f6aa93f69e3bdf7b014dea829ea0c0d6be6b48a3ceef6d",
+      "bytes": 1248107,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-frm",
+      "key": "assets/models/ocr/best/frm.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/frm.traineddata"
+        }
+      ],
+      "sha256": "fb686c3c9f4a15c68eb9cbba0cd1a7f99300321d6290d5515807dd573d5c435f",
+      "bytes": 2024972,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-fry",
+      "key": "assets/models/ocr/best/fry.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/fry.traineddata"
+        }
+      ],
+      "sha256": "a5aa19d2059d006fe5b20c99925d8ce8a6ba4b39080ecc4d02d19c31b3a3a0c5",
+      "bytes": 1906058,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-gla",
+      "key": "assets/models/ocr/best/gla.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/gla.traineddata"
+        }
+      ],
+      "sha256": "3022f744ba10f6e7ad11d4a40974e54e7bf30a60edf1b09c3f62bc84d9880509",
+      "bytes": 3068363,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-gle",
+      "key": "assets/models/ocr/best/gle.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/gle.traineddata"
+        }
+      ],
+      "sha256": "65400f1036678c6478e8880c8a89e22c832af638928a57e8b9dcbb878b27abc4",
+      "bytes": 1181856,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-glg",
+      "key": "assets/models/ocr/best/glg.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/glg.traineddata"
+        }
+      ],
+      "sha256": "c4b429605bb586cabc15422ad4be562646e3b80f9d3274ec5be31de301a5d640",
+      "bytes": 2554603,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-grc",
+      "key": "assets/models/ocr/best/grc.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/grc.traineddata"
+        }
+      ],
+      "sha256": "62697eb17f1d70d814ec1aa8393b067bbd82a9408b732d9b7b336436dfc6f7c2",
+      "bytes": 2246360,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-guj",
+      "key": "assets/models/ocr/best/guj.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/guj.traineddata"
+        }
+      ],
+      "sha256": "e01a404f73030a18cfdfd08dc0c714f64dfb7c4bc1c5a84743b66d7fe4060b9b",
+      "bytes": 1963204,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-hat",
+      "key": "assets/models/ocr/best/hat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/hat.traineddata"
+        }
+      ],
+      "sha256": "4eb50aa405580aeb837c23f2dd55cbb3e1517d29947a7f544d04276989b6852a",
+      "bytes": 1976958,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-heb",
+      "key": "assets/models/ocr/best/heb.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/heb.traineddata"
+        }
+      ],
+      "sha256": "a95d74d445e9bbb772a3572b4f01741309b3ab2c015773ef6fe7f25829c2dd0b",
+      "bytes": 1074644,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-hin",
+      "key": "assets/models/ocr/best/hin.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/hin.traineddata"
+        }
+      ],
+      "sha256": "187d00e09ac523b0e7c8c3edf93050ffc1caa8083674fd637f6a493178c5caff",
+      "bytes": 1651097,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-hrv",
+      "key": "assets/models/ocr/best/hrv.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/hrv.traineddata"
+        }
+      ],
+      "sha256": "8b46d68f321075eb632397945fd206dc1ccd6c278c5d4fdb6c40314ca37cdc1a",
+      "bytes": 4661668,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-hun",
+      "key": "assets/models/ocr/best/hun.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/hun.traineddata"
+        }
+      ],
+      "sha256": "f46ebe2687bc1f283a64e6e6ce5fd9a80db987dd5227257b2194bafc97c02f41",
+      "bytes": 5838145,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-hye",
+      "key": "assets/models/ocr/best/hye.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/hye.traineddata"
+        }
+      ],
+      "sha256": "900f4b38060da01abb515bce07ccb6da2d71168d3d00cd078f918eb15e773af2",
+      "bytes": 3594205,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-iku",
+      "key": "assets/models/ocr/best/iku.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/iku.traineddata"
+        }
+      ],
+      "sha256": "ae02f3ce2f560f05b7afddf74a210aa170f6354cb0cb87a19a87f58593fd7d80",
+      "bytes": 2802298,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ind",
+      "key": "assets/models/ocr/best/ind.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ind.traineddata"
+        }
+      ],
+      "sha256": "431ad6931126cfd70a35db57eb14823c090fc6174e0eaf1f400dd06b9cb1baf3",
+      "bytes": 1776253,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-isl",
+      "key": "assets/models/ocr/best/isl.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/isl.traineddata"
+        }
+      ],
+      "sha256": "4a65a839c8741e902ad913863609ccd63bc28f88fd0c2e2ef52a00261014655d",
+      "bytes": 2939205,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ita",
+      "key": "assets/models/ocr/best/ita.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ita.traineddata"
+        }
+      ],
+      "sha256": "36ec897f5f1f489b257801881286167a79b99a16040c6fbc7e3e30f03821b10b",
+      "bytes": 3126172,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ita_old",
+      "key": "assets/models/ocr/best/ita_old.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ita_old.traineddata"
+        }
+      ],
+      "sha256": "54f832106790cf9bd6e3e64156ffa6978294d8bac3ad7da79f12bfb58e9cf7c7",
+      "bytes": 3286139,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-jav",
+      "key": "assets/models/ocr/best/jav.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/jav.traineddata"
+        }
+      ],
+      "sha256": "a185f427cff4dedfba38569d01debb4780eb4e401e3c25ccb1c120db93d5db85",
+      "bytes": 2982765,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-jpn",
+      "key": "assets/models/ocr/best/jpn.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/jpn.traineddata"
+        }
+      ],
+      "sha256": "1a0175291ea145d4a66be681d1084496f10af938aacab247c5d40b31359a604e",
+      "bytes": 3039374,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-kan",
+      "key": "assets/models/ocr/best/kan.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/kan.traineddata"
+        }
+      ],
+      "sha256": "31eebac751c78e5ebd14340f694806c78852c37f24ce489d1f6dd4572ff2ab3e",
+      "bytes": 3608633,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-kat",
+      "key": "assets/models/ocr/best/kat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/kat.traineddata"
+        }
+      ],
+      "sha256": "e431463c52ed976b33ef10fc60b0a03443866e896f9b547c1e156bf1acdbd0a1",
+      "bytes": 2524777,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-kat_old",
+      "key": "assets/models/ocr/best/kat_old.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/kat_old.traineddata"
+        }
+      ],
+      "sha256": "fce0b82c4226f4b6c0884dd2c0067e5b59958f6719d1880680b2cbd21395fa86",
+      "bytes": 423191,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-kaz",
+      "key": "assets/models/ocr/best/kaz.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/kaz.traineddata"
+        }
+      ],
+      "sha256": "472b8b232ac99ea6d84af2e9377ed79effe6bab014b4a2f1e1cefcfae95e7517",
+      "bytes": 4734668,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-khm",
+      "key": "assets/models/ocr/best/khm.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/khm.traineddata"
+        }
+      ],
+      "sha256": "bef2a03cd3614818c906f6b30f0f4623e9745d3f8324d066d9080e1e1e056534",
+      "bytes": 1446926,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-kir",
+      "key": "assets/models/ocr/best/kir.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/kir.traineddata"
+        }
+      ],
+      "sha256": "9df9e1ff77f27b1b84fc6cebb913d70ea72b11f3344d8a3b4a167eae92e99c17",
+      "bytes": 9928505,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-kmr",
+      "key": "assets/models/ocr/best/kmr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/kmr.traineddata"
+        }
+      ],
+      "sha256": "3de1b1c82e8155c469ca02b2d091e5df11f053c2c1afc81d0b4b94601eb49f2d",
+      "bytes": 3568639,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-kor",
+      "key": "assets/models/ocr/best/kor.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/kor.traineddata"
+        }
+      ],
+      "sha256": "ec1749377d49ac38fb3d3cd05dd5e2a53359d329f359762bc638a81132109992",
+      "bytes": 2208378,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-lao",
+      "key": "assets/models/ocr/best/lao.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/lao.traineddata"
+        }
+      ],
+      "sha256": "f0de56e30a7f64eb33553ce6b49334729aa14aac54fc052bf7bdac618c7a285f",
+      "bytes": 7055198,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-lat",
+      "key": "assets/models/ocr/best/lat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/lat.traineddata"
+        }
+      ],
+      "sha256": "fde3f53729e50dc41441d167208be57da9cf6ec42efabd5af6871218b63e114e",
+      "bytes": 3187495,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-lav",
+      "key": "assets/models/ocr/best/lav.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/lav.traineddata"
+        }
+      ],
+      "sha256": "de392dc31273671df002175d084f91e607b71211a8935a4297b183a628578f34",
+      "bytes": 2833341,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-lit",
+      "key": "assets/models/ocr/best/lit.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/lit.traineddata"
+        }
+      ],
+      "sha256": "4df456630e257f88cbbbe21bc2aec813faba2d2d7cd1373ff0207306490dfa30",
+      "bytes": 3713534,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ltz",
+      "key": "assets/models/ocr/best/ltz.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ltz.traineddata"
+        }
+      ],
+      "sha256": "8643bb8d01d0587012022e4b40258732b8a0509d410d1b82596d0c4a9ddc8289",
+      "bytes": 2606434,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-mal",
+      "key": "assets/models/ocr/best/mal.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/mal.traineddata"
+        }
+      ],
+      "sha256": "5d1177f46381dcb3b245d65c59a0bb299638b2ef43b857b34eef971fbc7f1f87",
+      "bytes": 5953545,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-mar",
+      "key": "assets/models/ocr/best/mar.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/mar.traineddata"
+        }
+      ],
+      "sha256": "7c1ad6bcd414d47f22445adf878509d57a9d1dd3565779b1db8d50fcd7db648d",
+      "bytes": 3193203,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-mkd",
+      "key": "assets/models/ocr/best/mkd.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/mkd.traineddata"
+        }
+      ],
+      "sha256": "e253e7f3e55832a89ba5ff8ef56047a8ccc339897123308b698656e3cca7e72f",
+      "bytes": 1486044,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-mlt",
+      "key": "assets/models/ocr/best/mlt.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/mlt.traineddata"
+        }
+      ],
+      "sha256": "24057e5fa50611052552fdf51b9add25d3508d464b47c926c9de9c2bbe9477a5",
+      "bytes": 2308820,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-mon",
+      "key": "assets/models/ocr/best/mon.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/mon.traineddata"
+        }
+      ],
+      "sha256": "f5b793d0690a87ec337a3f30cdf25d3fb019cbb19f4a736cf3e5146c71241393",
+      "bytes": 2137098,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-mri",
+      "key": "assets/models/ocr/best/mri.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/mri.traineddata"
+        }
+      ],
+      "sha256": "b7d3df44ab3efb6ef5622acfdea9e274fab61624163a78123f89d0b09b7c9674",
+      "bytes": 863021,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-msa",
+      "key": "assets/models/ocr/best/msa.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/msa.traineddata"
+        }
+      ],
+      "sha256": "e82c6e95deb6acddf647e8ac433eedc8cdd38e160f5822e6a42acf3f7c935a7b",
+      "bytes": 1747809,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-mya",
+      "key": "assets/models/ocr/best/mya.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/mya.traineddata"
+        }
+      ],
+      "sha256": "83c45c20343b5572197007645ed62e7ce9e2751a477143f8ee0a37cf40bba421",
+      "bytes": 4640601,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-nep",
+      "key": "assets/models/ocr/best/nep.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/nep.traineddata"
+        }
+      ],
+      "sha256": "27fa989ea5f0226f547233d95ab66a75e27bd6a8150dd3ee382c63ef22b0e73d",
+      "bytes": 2189487,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-nld",
+      "key": "assets/models/ocr/best/nld.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/nld.traineddata"
+        }
+      ],
+      "sha256": "363c360db9838838ff7ed3d8b885b33acc0d61d37165708303cf8a81e50164f3",
+      "bytes": 6065224,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-nor",
+      "key": "assets/models/ocr/best/nor.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/nor.traineddata"
+        }
+      ],
+      "sha256": "4fd754e511aa9f88f4fd270c8b5f34bceff1c1a5ad639d52242c5f78fe1046a1",
+      "bytes": 4135903,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-oci",
+      "key": "assets/models/ocr/best/oci.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/oci.traineddata"
+        }
+      ],
+      "sha256": "833f84617c7638061e817b1f136f9f3d31c51b46a6c129de06d9a23a848b6f3d",
+      "bytes": 6322143,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ori",
+      "key": "assets/models/ocr/best/ori.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ori.traineddata"
+        }
+      ],
+      "sha256": "6e5b38cd5100dd480259a99714a48b1cc7c5540438caef1488da39a8a8729637",
+      "bytes": 1480082,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-pan",
+      "key": "assets/models/ocr/best/pan.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/pan.traineddata"
+        }
+      ],
+      "sha256": "6c685b3dfff4f3b52c11b7db867302091a7c06f11d1f3495670d176638cb8149",
+      "bytes": 1698833,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-pol",
+      "key": "assets/models/ocr/best/pol.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/pol.traineddata"
+        }
+      ],
+      "sha256": "02b89cad819f1374631b4a3c92bdac79c214150f97a3686df78de6c8c30782db",
+      "bytes": 5426310,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-por",
+      "key": "assets/models/ocr/best/por.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/por.traineddata"
+        }
+      ],
+      "sha256": "42fab1f017aedab69b92bdecc01bbb11166cd3b177575612ee860f8e2825ece0",
+      "bytes": 2422444,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-pus",
+      "key": "assets/models/ocr/best/pus.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/pus.traineddata"
+        }
+      ],
+      "sha256": "b827e17bd6900c76b16ff63b449fc30d5fa6c79c1b1f97e77bc1615963dcc1bb",
+      "bytes": 1772127,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-que",
+      "key": "assets/models/ocr/best/que.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/que.traineddata"
+        }
+      ],
+      "sha256": "a986ff219f1b307942f07bb6c0ce3f9a7c96e8ce901ad41804d893af318ff8a1",
+      "bytes": 5026376,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ron",
+      "key": "assets/models/ocr/best/ron.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ron.traineddata"
+        }
+      ],
+      "sha256": "d25de8fa98f58eb80365a5c53482a591caf02afd0719a57dcd5eaa081d48486b",
+      "bytes": 3051219,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-rus",
+      "key": "assets/models/ocr/best/rus.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/rus.traineddata"
+        }
+      ],
+      "sha256": "eb9be824435f6bb0f993925acb85fd842c8418d6db7613c818e749e619a1ad6d",
+      "bytes": 5053706,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-san",
+      "key": "assets/models/ocr/best/san.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/san.traineddata"
+        }
+      ],
+      "sha256": "215cdbb9c05ffec214cf5968fd4dcfd14518ce935c45f7933cecdedd4c3afb51",
+      "bytes": 12404733,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-sin",
+      "key": "assets/models/ocr/best/sin.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/sin.traineddata"
+        }
+      ],
+      "sha256": "6b49f3ca8cc83f94d236c9483bc02d2d109a5d8d7db376f3bed513e79e69bdf0",
+      "bytes": 1727461,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-slk",
+      "key": "assets/models/ocr/best/slk.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/slk.traineddata"
+        }
+      ],
+      "sha256": "61122262503493a7893397e13b7182aade824a8113a65ec3e9a414484ba4907a",
+      "bytes": 4973525,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-slv",
+      "key": "assets/models/ocr/best/slv.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/slv.traineddata"
+        }
+      ],
+      "sha256": "b432c0be7d58465be202c43cd73978ae5af5de0d95c81c42b32cc5c29d4b9b25",
+      "bytes": 3118549,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-snd",
+      "key": "assets/models/ocr/best/snd.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/snd.traineddata"
+        }
+      ],
+      "sha256": "41c8b76d2e03cb327fabdb31fbedd8aafdafd4f3d5ca84c7b647ada41f768ea2",
+      "bytes": 1694043,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-spa",
+      "key": "assets/models/ocr/best/spa.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/spa.traineddata"
+        }
+      ],
+      "sha256": "0062377729b81cc268b1822f09eb1c08c09f3f7f1c6b422540b51555a7eeea70",
+      "bytes": 3379457,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-spa_old",
+      "key": "assets/models/ocr/best/spa_old.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/spa_old.traineddata"
+        }
+      ],
+      "sha256": "06dd864644a2d45b90e82e1cc9bafa5259a297578a09d771f5052e5720084ee5",
+      "bytes": 2894787,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-sqi",
+      "key": "assets/models/ocr/best/sqi.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/sqi.traineddata"
+        }
+      ],
+      "sha256": "e3ff7ae4703d46ac300b5132e8d0ee063ad3e39a4cf6143699c5c711caa6e463",
+      "bytes": 1988619,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-srp",
+      "key": "assets/models/ocr/best/srp.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/srp.traineddata"
+        }
+      ],
+      "sha256": "e61ac6db0ba96603194d152b54b5b446c564f3490f2ac1c821395eba27ce570a",
+      "bytes": 2822811,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-srp_latn",
+      "key": "assets/models/ocr/best/srp_latn.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/srp_latn.traineddata"
+        }
+      ],
+      "sha256": "b6629956bf16e01c0cf75fa51c2cac7886a3bd268cda14c8a07270f92d7b7c87",
+      "bytes": 3281787,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-sun",
+      "key": "assets/models/ocr/best/sun.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/sun.traineddata"
+        }
+      ],
+      "sha256": "ec27d1d3ce8f72576fe98ab5ada1e9044372860d6eaf19ce9a915299642fe9c2",
+      "bytes": 1369516,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-swa",
+      "key": "assets/models/ocr/best/swa.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/swa.traineddata"
+        }
+      ],
+      "sha256": "f4a1ca12a79c1475429126a22c33dcb4b15a67ca2705702f743b0693c4dd790d",
+      "bytes": 2167699,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-swe",
+      "key": "assets/models/ocr/best/swe.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/swe.traineddata"
+        }
+      ],
+      "sha256": "a4c33cbd23d988c84b5f9d5d5b2417fc16da061e3dc7b16acb904a4566088b14",
+      "bytes": 4167074,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-syr",
+      "key": "assets/models/ocr/best/syr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/syr.traineddata"
+        }
+      ],
+      "sha256": "4db15534e6128e35a4fbdd6417115b63b20b2d0054946a1a03874b11baa5771e",
+      "bytes": 2207208,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-tam",
+      "key": "assets/models/ocr/best/tam.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/tam.traineddata"
+        }
+      ],
+      "sha256": "84bd618771f88ac6611f257949b4807a1527563a499d79e38b921674465ae22e",
+      "bytes": 3353494,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-tat",
+      "key": "assets/models/ocr/best/tat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/tat.traineddata"
+        }
+      ],
+      "sha256": "54bf8c811b52821fee5928d26f5b88cbb367b7093e4feeba32f7ccb6e1438a11",
+      "bytes": 1072944,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-tel",
+      "key": "assets/models/ocr/best/tel.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/tel.traineddata"
+        }
+      ],
+      "sha256": "eb4be5d1b62cc4be1669a7cda89855ec097a4cb698469aa176c0c9e44d2f6c72",
+      "bytes": 3315613,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-tgk",
+      "key": "assets/models/ocr/best/tgk.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/tgk.traineddata"
+        }
+      ],
+      "sha256": "ee9c8988d756576163b6038468a3108aafdb17c2c7f74980f78e8b96a3eb0bca",
+      "bytes": 2602741,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-tha",
+      "key": "assets/models/ocr/best/tha.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/tha.traineddata"
+        }
+      ],
+      "sha256": "e8cf7af22c02b1cbd1b3a29a76c8e8bacc22c67dac28d8c95a2b40f36c359a70",
+      "bytes": 1072730,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-tir",
+      "key": "assets/models/ocr/best/tir.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/tir.traineddata"
+        }
+      ],
+      "sha256": "d7fb60bff79c7485b748366aba1f9319486e642aa381e5fcf79896eb26b4c4a0",
+      "bytes": 378854,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ton",
+      "key": "assets/models/ocr/best/ton.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ton.traineddata"
+        }
+      ],
+      "sha256": "c4ef22a294d8a9d286b8670bc8f02fc346a32e7d4a4fd831d220bca608cc45df",
+      "bytes": 947281,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-tur",
+      "key": "assets/models/ocr/best/tur.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/tur.traineddata"
+        }
+      ],
+      "sha256": "f0127d0f3745f9c65e2ae7ec6b23198fbe5aa186a61b35661426f5e1ef9dedd7",
+      "bytes": 4680866,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-uig",
+      "key": "assets/models/ocr/best/uig.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/uig.traineddata"
+        }
+      ],
+      "sha256": "a98e7e70cdad88791a8e7f7bf0d99f3af2a1f9d9d4408ea0bc4a8b87ced711b2",
+      "bytes": 2794296,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-ukr",
+      "key": "assets/models/ocr/best/ukr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/ukr.traineddata"
+        }
+      ],
+      "sha256": "c9bceda0ec7f1cd8dc7642ec62221395066b98359fa0e988d5db82ceae727892",
+      "bytes": 4365622,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-urd",
+      "key": "assets/models/ocr/best/urd.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/urd.traineddata"
+        }
+      ],
+      "sha256": "18bf5caf8d79fdd0c2448e2516b8a2a4161d6bf704e62479f8a56f449e763471",
+      "bytes": 1398774,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-uzb",
+      "key": "assets/models/ocr/best/uzb.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/uzb.traineddata"
+        }
+      ],
+      "sha256": "673f17b258b1532249b1d4f294dafeb6c80c4a25da41d0e8d8e9fdcdc0a52a7e",
+      "bytes": 6470711,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-uzb_cyrl",
+      "key": "assets/models/ocr/best/uzb_cyrl.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/uzb_cyrl.traineddata"
+        }
+      ],
+      "sha256": "8b2c5644adab9cedcc5862bc59d0265e4d741b35b494395cd61f417f302722b2",
+      "bytes": 1563525,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-vie",
+      "key": "assets/models/ocr/best/vie.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/vie.traineddata"
+        }
+      ],
+      "sha256": "112f6fd1d04ab4cb0208cad9cada8de214ae33a1e4db3750ffcda69262aef0a8",
+      "bytes": 1667949,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-yid",
+      "key": "assets/models/ocr/best/yid.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/yid.traineddata"
+        }
+      ],
+      "sha256": "22589f05422bab687767d057fdf8852aa501099fa633f8e00176d8a7012dbd35",
+      "bytes": 644222,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-best-yor",
+      "key": "assets/models/ocr/best/yor.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/best/yor.traineddata"
+        }
+      ],
+      "sha256": "054e985c4bbb3cdcce01686bd86d351e75b37f307beb623e65e103a50ff99800",
+      "bytes": 963424,
+      "licence": "Apache-2.0 (tessdata_best, integer)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-eng",
+      "key": "assets/models/ocr/eng.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/eng.traineddata"
+        }
+      ],
+      "sha256": "7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2",
+      "bytes": 4113088,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-afr",
+      "key": "assets/models/ocr/more/afr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/afr.traineddata"
+        }
+      ],
+      "sha256": "126d480bfae95be2a911ed4916465e27bde75fea2da631e21b96762e5f239646",
+      "bytes": 2652786,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-amh",
+      "key": "assets/models/ocr/more/amh.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/amh.traineddata"
+        }
+      ],
+      "sha256": "3ec3311833a108e07d58a1152b00c0cf1848752e4f85769d46e8ca2b718a2ccc",
+      "bytes": 5470094,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ara",
+      "key": "assets/models/ocr/more/ara.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ara.traineddata"
+        }
+      ],
+      "sha256": "e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729",
+      "bytes": 1432056,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-asm",
+      "key": "assets/models/ocr/more/asm.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/asm.traineddata"
+        }
+      ],
+      "sha256": "299c7f6135ac72ca4820d4c39e3cf65b32b24127fc78c4938d11153adbb9fa77",
+      "bytes": 2045427,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-aze",
+      "key": "assets/models/ocr/more/aze.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/aze.traineddata"
+        }
+      ],
+      "sha256": "a365310848aecb739f19369cb3831d4660fcd9345d798e91a3042455f9ccc9f0",
+      "bytes": 3524799,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-aze_cyrl",
+      "key": "assets/models/ocr/more/aze_cyrl.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/aze_cyrl.traineddata"
+        }
+      ],
+      "sha256": "2e96ab67817819e14a3a2d6250261130457c8e78dde3077841ab391fe003551c",
+      "bytes": 1943672,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-bel",
+      "key": "assets/models/ocr/more/bel.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/bel.traineddata"
+        }
+      ],
+      "sha256": "9c6668a0b202f3dcfe074b64620d108e1902ca7498a40b5a11b4a3da6112d58f",
+      "bytes": 3692098,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ben",
+      "key": "assets/models/ocr/more/ben.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ben.traineddata"
+        }
+      ],
+      "sha256": "31163084c279aaebd376216f0c3d5c17ad4b5fee8db49dae79c20000b5de5964",
+      "bytes": 855841,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-bod",
+      "key": "assets/models/ocr/more/bod.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/bod.traineddata"
+        }
+      ],
+      "sha256": "1aab1db8dae337dfc8fa0f94a1c137c47e4c7857c3e6b30093ec726cef912a0b",
+      "bytes": 1966440,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-bos",
+      "key": "assets/models/ocr/more/bos.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/bos.traineddata"
+        }
+      ],
+      "sha256": "6cc8cc87cf1afbfa6a41febb725dbadb14bed96a46685906440a6eb8a7892f04",
+      "bytes": 2498242,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-bre",
+      "key": "assets/models/ocr/more/bre.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/bre.traineddata"
+        }
+      ],
+      "sha256": "db8b31f76b986d63b82dfff9e84e252bf5f7dc53d9128167aaab18b3ec96dd49",
+      "bytes": 6335007,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-bul",
+      "key": "assets/models/ocr/more/bul.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/bul.traineddata"
+        }
+      ],
+      "sha256": "aebc9b0fcc8cfaf8a9f38a02bb7b85052bd850744696a2c11cf0081820e5b21e",
+      "bytes": 1675212,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-cat",
+      "key": "assets/models/ocr/more/cat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/cat.traineddata"
+        }
+      ],
+      "sha256": "250db73cd5b380d2798581295dc12f20d0828cdb335a65d833d12dfdbf57117d",
+      "bytes": 1146012,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ceb",
+      "key": "assets/models/ocr/more/ceb.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ceb.traineddata"
+        }
+      ],
+      "sha256": "346a39de801495c93ece6656d018d7d19d298af7db42d82ebae99dfe8ee14961",
+      "bytes": 716214,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ces",
+      "key": "assets/models/ocr/more/ces.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ces.traineddata"
+        }
+      ],
+      "sha256": "934bcaf97ef3348413263331131c9fa7f55f30db333c711929c124fb635f7e1b",
+      "bytes": 3795684,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-chi_sim",
+      "key": "assets/models/ocr/more/chi_sim.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/chi_sim.traineddata"
+        }
+      ],
+      "sha256": "a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730",
+      "bytes": 2469156,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-chi_tra",
+      "key": "assets/models/ocr/more/chi_tra.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/chi_tra.traineddata"
+        }
+      ],
+      "sha256": "529c5b5797d64b126065cd55f2bb4c7fd7b15790798091b1ff259941a829330b",
+      "bytes": 2366642,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-chr",
+      "key": "assets/models/ocr/more/chr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/chr.traineddata"
+        }
+      ],
+      "sha256": "a4da60d844ebb9dbaeb8843a92290083c1fd275b167fc9c9686d790ccd311fab",
+      "bytes": 374944,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-cos",
+      "key": "assets/models/ocr/more/cos.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/cos.traineddata"
+        }
+      ],
+      "sha256": "018952d1b4b3d4fd6ee5ebbacf90603c9cef6221951359937c274fe1f190f8d3",
+      "bytes": 2299099,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-cym",
+      "key": "assets/models/ocr/more/cym.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/cym.traineddata"
+        }
+      ],
+      "sha256": "7f6ee3374749645a7c92dfe773f5c3d6492194d371712ecfd775edc53c363fb4",
+      "bytes": 2208919,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-dan",
+      "key": "assets/models/ocr/more/dan.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/dan.traineddata"
+        }
+      ],
+      "sha256": "acb1fd074487a31d1294fcdfd7d7c673467ffd8aeacb2ccd61ebcbf04eb4e2fa",
+      "bytes": 2580059,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-deu",
+      "key": "assets/models/ocr/more/deu.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/deu.traineddata"
+        }
+      ],
+      "sha256": "19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d",
+      "bytes": 1525436,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-deu_latf",
+      "key": "assets/models/ocr/more/deu_latf.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/deu_latf.traineddata"
+        }
+      ],
+      "sha256": "7cd1b541e9d3884b9546a7d292c4f349cdb45ff646b4b43166dfc5099a8ad1a1",
+      "bytes": 6423052,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-div",
+      "key": "assets/models/ocr/more/div.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/div.traineddata"
+        }
+      ],
+      "sha256": "06051412588963b34b663cc59a468dbf10753329f015ccd574ee711e8c6b84c3",
+      "bytes": 1774535,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-dzo",
+      "key": "assets/models/ocr/more/dzo.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/dzo.traineddata"
+        }
+      ],
+      "sha256": "364d244fad3f8d4438c9f7ee7642b9b876a4620cf76c0115619b979d6bfef1fa",
+      "bytes": 449596,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ell",
+      "key": "assets/models/ocr/more/ell.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ell.traineddata"
+        }
+      ],
+      "sha256": "4fba8a0b461038d51f1c20d043d4f2ac38c4e778f1b90830847f7bd8fa3ba726",
+      "bytes": 1419514,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-enm",
+      "key": "assets/models/ocr/more/enm.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/enm.traineddata"
+        }
+      ],
+      "sha256": "d312ab5aafc9f99a78082c75e035b0873d2da6cb6d95cde03e219c1b26750034",
+      "bytes": 3101551,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-epo",
+      "key": "assets/models/ocr/more/epo.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/epo.traineddata"
+        }
+      ],
+      "sha256": "71181a6a07af3812aeedfa1aa993623424f4b8a6aac3e271b36ec11774e674d9",
+      "bytes": 4728393,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-est",
+      "key": "assets/models/ocr/more/est.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/est.traineddata"
+        }
+      ],
+      "sha256": "515d4a773682b286369511e83fe412bcff16a92a886f99c761c1d760a7e30456",
+      "bytes": 4458101,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-eus",
+      "key": "assets/models/ocr/more/eus.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/eus.traineddata"
+        }
+      ],
+      "sha256": "40e7418296c355d9fd9ca843d115c51e740089e576e887443e61704823cd6624",
+      "bytes": 5175921,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-fao",
+      "key": "assets/models/ocr/more/fao.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/fao.traineddata"
+        }
+      ],
+      "sha256": "0ed46203c283c952b7de0530d1c6e6ac9a25a79773fb89cadd149275ffea9a80",
+      "bytes": 3439772,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-fas",
+      "key": "assets/models/ocr/more/fas.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/fas.traineddata"
+        }
+      ],
+      "sha256": "db1c0a91208aff00d3cf1ed2c1d23f76419afd5f024688b4f71adc3f2ce4a505",
+      "bytes": 431500,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-fil",
+      "key": "assets/models/ocr/more/fil.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/fil.traineddata"
+        }
+      ],
+      "sha256": "2b17f68014ab44b88b5e2334ebcd0ce0090d9af7c6fbef6fab22e0bbd9a934dd",
+      "bytes": 1841715,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-fin",
+      "key": "assets/models/ocr/more/fin.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/fin.traineddata"
+        }
+      ],
+      "sha256": "61a04cd62b507c3d9ae0e1cda399e6715ebf49dea9df47897c8acdcd3bd3e13c",
+      "bytes": 7865732,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-fra",
+      "key": "assets/models/ocr/more/fra.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/fra.traineddata"
+        }
+      ],
+      "sha256": "ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca",
+      "bytes": 1130365,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-frm",
+      "key": "assets/models/ocr/more/frm.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/frm.traineddata"
+        }
+      ],
+      "sha256": "3fe6eed7108136a85dbbf53baf23d9fb435afe1262323f5fba7711b6c6048728",
+      "bytes": 2024948,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-fry",
+      "key": "assets/models/ocr/more/fry.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/fry.traineddata"
+        }
+      ],
+      "sha256": "7c9dbc47ef3848e33b623d1b927dd4d998ed39ff750fbc0f14aeb0f627b5da15",
+      "bytes": 1906018,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-gla",
+      "key": "assets/models/ocr/more/gla.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/gla.traineddata"
+        }
+      ],
+      "sha256": "cb7b206d9f56b601d1666683ea8a516c8bb9c04362dbb874fc9665b339b72adf",
+      "bytes": 3068307,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-gle",
+      "key": "assets/models/ocr/more/gle.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/gle.traineddata"
+        }
+      ],
+      "sha256": "2fe9ba6119aac7e2a20d6cfb69ed91afe9520f41bc7e3a903f84280f2663858d",
+      "bytes": 1181824,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-glg",
+      "key": "assets/models/ocr/more/glg.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/glg.traineddata"
+        }
+      ],
+      "sha256": "7947619c5544d86849f563bd737ad90dbea9f5319fbd838c4747a7a1cd40b260",
+      "bytes": 2554555,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-grc",
+      "key": "assets/models/ocr/more/grc.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/grc.traineddata"
+        }
+      ],
+      "sha256": "57b735557eeb67503803cf9f99786dd0b62417931352601952a0b1a23b6c4759",
+      "bytes": 2246328,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-guj",
+      "key": "assets/models/ocr/more/guj.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/guj.traineddata"
+        }
+      ],
+      "sha256": "fa69658614b4946a9afae8853d67e0689838803dfa3d12c2e35ec53ee6f8df34",
+      "bytes": 1418394,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-hat",
+      "key": "assets/models/ocr/more/hat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/hat.traineddata"
+        }
+      ],
+      "sha256": "842e489a0e0eb12c72b5cb12e9e6624aae5928de1d097d76445474c263ce8b5a",
+      "bytes": 1976902,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-heb",
+      "key": "assets/models/ocr/more/heb.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/heb.traineddata"
+        }
+      ],
+      "sha256": "11f9e43ab227f786352a50f75c94c2e9906f1baba86d93276da19da7ce0904db",
+      "bytes": 961404,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-hin",
+      "key": "assets/models/ocr/more/hin.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/hin.traineddata"
+        }
+      ],
+      "sha256": "4c73ffc59d497c186b19d1e90f5d721d678ea6b2e277b719bee4e2af12271825",
+      "bytes": 1122751,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-hrv",
+      "key": "assets/models/ocr/more/hrv.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/hrv.traineddata"
+        }
+      ],
+      "sha256": "9e515d9832ce259dbab550b1cc6b998f8b929faf2edacaaca981b05adb130571",
+      "bytes": 4103348,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-hun",
+      "key": "assets/models/ocr/more/hun.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/hun.traineddata"
+        }
+      ],
+      "sha256": "35067e7cfe102dcdc953f9a758fdfaa6296b17a1ee6d874ee780fa306430b9fb",
+      "bytes": 5296273,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-hye",
+      "key": "assets/models/ocr/more/hye.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/hye.traineddata"
+        }
+      ],
+      "sha256": "b701d0d95799a716143dedb0197504e56f27a1bb133d6607ff5778c6988cb67c",
+      "bytes": 3463717,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-iku",
+      "key": "assets/models/ocr/more/iku.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/iku.traineddata"
+        }
+      ],
+      "sha256": "81ef16ee0fa0a3548c8a2d1ff10786e3278b6720e51cefd9a81a506f52660223",
+      "bytes": 2802266,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ind",
+      "key": "assets/models/ocr/more/ind.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ind.traineddata"
+        }
+      ],
+      "sha256": "69786901da87ab8766c1ea7fbb10b28f2110c14da3f6c8f2735df131fba95d88",
+      "bytes": 1122661,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-isl",
+      "key": "assets/models/ocr/more/isl.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/isl.traineddata"
+        }
+      ],
+      "sha256": "5ec828c363f3f0062c3caf08216677cf5f3c0c981b05fab445123a16b98f10a9",
+      "bytes": 2278973,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ita",
+      "key": "assets/models/ocr/more/ita.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ita.traineddata"
+        }
+      ],
+      "sha256": "b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827",
+      "bytes": 2701314,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ita_old",
+      "key": "assets/models/ocr/more/ita_old.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ita_old.traineddata"
+        }
+      ],
+      "sha256": "ee85de25acf70d5eeefdb3012424814a18ab368183099cc2c3f2fe2d3dce3b02",
+      "bytes": 3286123,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-jav",
+      "key": "assets/models/ocr/more/jav.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/jav.traineddata"
+        }
+      ],
+      "sha256": "46107b6bed3bf2d9617e5e192e52524e368242543fead1a7175c363dddd400f2",
+      "bytes": 2982741,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-jpn",
+      "key": "assets/models/ocr/more/jpn.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/jpn.traineddata"
+        }
+      ],
+      "sha256": "1f5de9236d2e85f5fdf4b3c500f2d4926f8d9449f28f5394472d9e8d83b91b4d",
+      "bytes": 2471260,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-kan",
+      "key": "assets/models/ocr/more/kan.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/kan.traineddata"
+        }
+      ],
+      "sha256": "bd31e6b6ae93271e3bcf5383d306d8eefbb91542937cd6d735a5930c970e61d8",
+      "bytes": 3608331,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-kat",
+      "key": "assets/models/ocr/more/kat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/kat.traineddata"
+        }
+      ],
+      "sha256": "557abb6f1c68bc1b286f1bdd00bb6b82f85a427a91899807dab6c2f6c7986731",
+      "bytes": 2524769,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-kat_old",
+      "key": "assets/models/ocr/more/kat_old.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/kat_old.traineddata"
+        }
+      ],
+      "sha256": "7b77290303d5d88db6adc5b679d1eb876e3c62f64c8999e919bcb4608af379bc",
+      "bytes": 423167,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-kaz",
+      "key": "assets/models/ocr/more/kaz.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/kaz.traineddata"
+        }
+      ],
+      "sha256": "fcc01eed3815a42b9c6321c4c9d3606f39b166cbf95ade98b7d8d12063eae53d",
+      "bytes": 4734644,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-khm",
+      "key": "assets/models/ocr/more/khm.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/khm.traineddata"
+        }
+      ],
+      "sha256": "47f110575341b322052f3becbefee61a3ecf1ef549352b5d4d33d28afe30d099",
+      "bytes": 1446926,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-kir",
+      "key": "assets/models/ocr/more/kir.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/kir.traineddata"
+        }
+      ],
+      "sha256": "9777956300900b528d26932cf80693f95e75143433fb851d567194bcc38a31ae",
+      "bytes": 9928497,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-kmr",
+      "key": "assets/models/ocr/more/kmr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/kmr.traineddata"
+        }
+      ],
+      "sha256": "a3ef2daa828399ca8d6ae69edfa21ed21aa5abb3f868e2024d3235406312e7b6",
+      "bytes": 3568615,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-kor",
+      "key": "assets/models/ocr/more/kor.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/kor.traineddata"
+        }
+      ],
+      "sha256": "6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2",
+      "bytes": 1677415,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-lao",
+      "key": "assets/models/ocr/more/lao.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/lao.traineddata"
+        }
+      ],
+      "sha256": "20124962e93e68121e02c49a949d1f9df5db87dd62e5e4aa578362ca532444f8",
+      "bytes": 6386744,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-lat",
+      "key": "assets/models/ocr/more/lat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/lat.traineddata"
+        }
+      ],
+      "sha256": "3859d8ba60404f4b79830622625bbc76fb4ee2808eac1ad360ffa77f0a533328",
+      "bytes": 3187463,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-lav",
+      "key": "assets/models/ocr/more/lav.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/lav.traineddata"
+        }
+      ],
+      "sha256": "7d9eaf22254b381f18b806cd6cb647862a397a7221adbce3e22cc421793a8847",
+      "bytes": 2717247,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-lit",
+      "key": "assets/models/ocr/more/lit.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/lit.traineddata"
+        }
+      ],
+      "sha256": "1e383df5b055583bc01cb5764ecdf74c540753f2cb3f8205e7105361da4bc989",
+      "bytes": 3154896,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ltz",
+      "key": "assets/models/ocr/more/ltz.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ltz.traineddata"
+        }
+      ],
+      "sha256": "5516a78efa30c050da7eb0727fec3de59670c19735c00678a67fdad98e4b3ec1",
+      "bytes": 2606426,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-mal",
+      "key": "assets/models/ocr/more/mal.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/mal.traineddata"
+        }
+      ],
+      "sha256": "bd05cbf1b197e7810d2903419aedb06f9ef77bfedf50b358673c1d18d707cdb4",
+      "bytes": 5275996,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-mar",
+      "key": "assets/models/ocr/more/mar.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/mar.traineddata"
+        }
+      ],
+      "sha256": "0ba3f2d116972e72fe9e176bc84c38e81dfb6670f4ed1f7f6c8e16a27da7cb61",
+      "bytes": 2118233,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-mkd",
+      "key": "assets/models/ocr/more/mkd.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/mkd.traineddata"
+        }
+      ],
+      "sha256": "58622bf154830fa62103359938564aeb8112b929759e22a48224f3ecfaac34c6",
+      "bytes": 1600188,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-mlt",
+      "key": "assets/models/ocr/more/mlt.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/mlt.traineddata"
+        }
+      ],
+      "sha256": "3040b443d5d49e4183da0eaaf58d1033c3a616153d35d2342a56777f9bbb31c7",
+      "bytes": 2308796,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-mon",
+      "key": "assets/models/ocr/more/mon.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/mon.traineddata"
+        }
+      ],
+      "sha256": "a151a3806d61ac43619cd383896d551ba5c3b07388ffec6fc83c8c604d677570",
+      "bytes": 2137042,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-mri",
+      "key": "assets/models/ocr/more/mri.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/mri.traineddata"
+        }
+      ],
+      "sha256": "8552be985e8fa0210d6d815d736151d645089b590a56f2d92391fb864e8bf9c9",
+      "bytes": 862973,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-msa",
+      "key": "assets/models/ocr/more/msa.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/msa.traineddata"
+        }
+      ],
+      "sha256": "e41a3e5febfec50c90371eb1cbb17a48b10cad387900e3420b1f134c1b766cba",
+      "bytes": 1747801,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-mya",
+      "key": "assets/models/ocr/more/mya.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/mya.traineddata"
+        }
+      ],
+      "sha256": "02aa6c25cfe9e583fa7b5d4131eac948f962308983f0f397df077dea58212b03",
+      "bytes": 4640561,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-nep",
+      "key": "assets/models/ocr/more/nep.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/nep.traineddata"
+        }
+      ],
+      "sha256": "280ba9450b4f21afbf5985e0de87857b75a972577c50ef0603c141ddde4f1cb8",
+      "bytes": 1002911,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-nld",
+      "key": "assets/models/ocr/more/nld.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/nld.traineddata"
+        }
+      ],
+      "sha256": "ced0e5e046a84c908a6aa7accbef9a232c4a5d9a8276691b81c6ee64d02963f6",
+      "bytes": 6050296,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-nor",
+      "key": "assets/models/ocr/more/nor.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/nor.traineddata"
+        }
+      ],
+      "sha256": "0451eb4f8049ae78196806bf878a389a2f40f1386fe038568cf4441226ba6ef2",
+      "bytes": 3610079,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-oci",
+      "key": "assets/models/ocr/more/oci.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/oci.traineddata"
+        }
+      ],
+      "sha256": "747b9be4c5b80b4c730ce4f426a3b85060a1bb0de54cd566fcbdcb7f407940c9",
+      "bytes": 6322087,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ori",
+      "key": "assets/models/ocr/more/ori.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ori.traineddata"
+        }
+      ],
+      "sha256": "36f3135e61d501a3acfad41f5fe60b8e791274fff4c5375c969fdcca980cdbac",
+      "bytes": 1480066,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-pan",
+      "key": "assets/models/ocr/more/pan.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/pan.traineddata"
+        }
+      ],
+      "sha256": "1ec0907fc3534065ea9ae190c6bb7ec9e5c74fd9d2fa996aaec7407f11ad8131",
+      "bytes": 497721,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-pol",
+      "key": "assets/models/ocr/more/pol.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/pol.traineddata"
+        }
+      ],
+      "sha256": "c4476cdbc0e33d898d32345122b7be1cbf85ace15f920f06c7714756e1ef79b2",
+      "bytes": 4765518,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-por",
+      "key": "assets/models/ocr/more/por.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/por.traineddata"
+        }
+      ],
+      "sha256": "c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb",
+      "bytes": 1982756,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-pus",
+      "key": "assets/models/ocr/more/pus.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/pus.traineddata"
+        }
+      ],
+      "sha256": "f15550bfe3a20ca781cf5afb7b2af6ee769c6521cf4bb990848e72856b484600",
+      "bytes": 1772087,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-que",
+      "key": "assets/models/ocr/more/que.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/que.traineddata"
+        }
+      ],
+      "sha256": "9a3f78b010254ae237a7ca89e65e6d0c349221e437ac1575df1877e63a76bf57",
+      "bytes": 5026336,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ron",
+      "key": "assets/models/ocr/more/ron.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ron.traineddata"
+        }
+      ],
+      "sha256": "9adfde6b51ba4b97efd10ea37c3070fd3fc2bad7815e81f5c3c198cd96216cc9",
+      "bytes": 2376323,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-rus",
+      "key": "assets/models/ocr/more/rus.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/rus.traineddata"
+        }
+      ],
+      "sha256": "e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225",
+      "bytes": 3861738,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-san",
+      "key": "assets/models/ocr/more/san.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/san.traineddata"
+        }
+      ],
+      "sha256": "a399958921c64e7d2319369ade1e74b4db2577744ac5bfeabd16663cf743b91c",
+      "bytes": 12404677,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-sin",
+      "key": "assets/models/ocr/more/sin.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/sin.traineddata"
+        }
+      ],
+      "sha256": "bc75c6df2375a30c9f7e759fa7d4b58ae3ecf9ce72668a702d01acb13e551422",
+      "bytes": 1727413,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-slk",
+      "key": "assets/models/ocr/more/slk.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/slk.traineddata"
+        }
+      ],
+      "sha256": "fbcc400a9c74c6a13d922fcb1211b655d1b165387b675ed75cd2dbd756b974a5",
+      "bytes": 4427661,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-slv",
+      "key": "assets/models/ocr/more/slv.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/slv.traineddata"
+        }
+      ],
+      "sha256": "b937632c17ce5fdf20535d25feec044da10a0c4c8234f4302d5606fd671cf60d",
+      "bytes": 3003829,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-snd",
+      "key": "assets/models/ocr/more/snd.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/snd.traineddata"
+        }
+      ],
+      "sha256": "f25cae3b325b0a6dc4dd5d8aeb3ac40b129a18bdd92666317022ee198f7878a7",
+      "bytes": 1694035,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-spa",
+      "key": "assets/models/ocr/more/spa.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/spa.traineddata"
+        }
+      ],
+      "sha256": "6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464",
+      "bytes": 2294433,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-spa_old",
+      "key": "assets/models/ocr/more/spa_old.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/spa_old.traineddata"
+        }
+      ],
+      "sha256": "11d89a6763ff134ef8f7e41b995974d36fba5d1a807156d3202d7bf991bb1823",
+      "bytes": 2894755,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-sqi",
+      "key": "assets/models/ocr/more/sqi.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/sqi.traineddata"
+        }
+      ],
+      "sha256": "1d89621d9afe8ddf35b403ecf8951edea52c3a960d241f287b1a7b2c5ba8daac",
+      "bytes": 1874705,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-srp",
+      "key": "assets/models/ocr/more/srp.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/srp.traineddata"
+        }
+      ],
+      "sha256": "aa41ae3d9cc705e60d398ab38a5c3cc8b772c0d420c7d4f0859beb13d0e321b6",
+      "bytes": 2149931,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-srp_latn",
+      "key": "assets/models/ocr/more/srp_latn.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/srp_latn.traineddata"
+        }
+      ],
+      "sha256": "54b2e001bd8a336bdffc249c1487b8b7cb712f0a031f2551930ba050ebefa2a0",
+      "bytes": 3281787,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-sun",
+      "key": "assets/models/ocr/more/sun.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/sun.traineddata"
+        }
+      ],
+      "sha256": "fa939213b005b3477a1032b7222f63cd0b0ac486f83fd9554caf653d6e6c6ffe",
+      "bytes": 1369500,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-swa",
+      "key": "assets/models/ocr/more/swa.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/swa.traineddata"
+        }
+      ],
+      "sha256": "395439d1ec308535066cbaea9b15e0e4cc81f8609170af76ab7e7e8d3ec42f3e",
+      "bytes": 2167651,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-swe",
+      "key": "assets/models/ocr/more/swe.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/swe.traineddata"
+        }
+      ],
+      "sha256": "f7304988d41f833efebcc2d529df54b1903ecebbc3da1faabd19a0fddd4fe586",
+      "bytes": 4167034,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-syr",
+      "key": "assets/models/ocr/more/syr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/syr.traineddata"
+        }
+      ],
+      "sha256": "7435b43466da8343619bdc43c4da8dc8581f21aab3337fa1bd22ed8a8c10af04",
+      "bytes": 2207208,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-tam",
+      "key": "assets/models/ocr/more/tam.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/tam.traineddata"
+        }
+      ],
+      "sha256": "d02fbec24be4b07e32e80d0ccfc3b6b67a3c5d61c9d0a7c8532677990912c6ec",
+      "bytes": 3237963,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-tat",
+      "key": "assets/models/ocr/more/tat.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/tat.traineddata"
+        }
+      ],
+      "sha256": "7ad946d753f4b9688e4e4bcf525a931f486da4aaa9020e32b6a7262718bdf093",
+      "bytes": 1072896,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-tel",
+      "key": "assets/models/ocr/more/tel.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/tel.traineddata"
+        }
+      ],
+      "sha256": "d10691fddd5b67802e1c12800ebb321d3b8bcd8d24a2ac3ff206f93188c04ab5",
+      "bytes": 2769654,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-tgk",
+      "key": "assets/models/ocr/more/tgk.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/tgk.traineddata"
+        }
+      ],
+      "sha256": "7b32ed1374649b9b44b9a20ed07f1e86c1e1004c3bd11ce182496a47a18cb321",
+      "bytes": 2602685,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-tha",
+      "key": "assets/models/ocr/more/tha.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/tha.traineddata"
+        }
+      ],
+      "sha256": "294227cc2d1292b0acb28d61d4115c88252b96d466ca90b417cf4cf0c67bf07c",
+      "bytes": 1072600,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-tir",
+      "key": "assets/models/ocr/more/tir.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/tir.traineddata"
+        }
+      ],
+      "sha256": "73d7430c22a062b061f603a2c1d70c4ea4aa092f7a932a97921926e15b4fdb3d",
+      "bytes": 378822,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ton",
+      "key": "assets/models/ocr/more/ton.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ton.traineddata"
+        }
+      ],
+      "sha256": "23d36448a3c59499da59502419ffcaa279056fa369a0fa2c798e066321d01bd1",
+      "bytes": 947249,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-tur",
+      "key": "assets/models/ocr/more/tur.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/tur.traineddata"
+        }
+      ],
+      "sha256": "7393381111e1152420fc4092cb44eef4237580d21b92bf30d7d221aad192c6b7",
+      "bytes": 4550554,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-uig",
+      "key": "assets/models/ocr/more/uig.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/uig.traineddata"
+        }
+      ],
+      "sha256": "163b360268c39fc69e0c0dc9299c06dfe7a6c51ef8f33766da75022217b69b22",
+      "bytes": 2794272,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-ukr",
+      "key": "assets/models/ocr/more/ukr.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/ukr.traineddata"
+        }
+      ],
+      "sha256": "d59e53e2bded32f4445f124b4b00240fcac7e8044c003ab822ccb94f0b3db59b",
+      "bytes": 3825102,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-urd",
+      "key": "assets/models/ocr/more/urd.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/urd.traineddata"
+        }
+      ],
+      "sha256": "62e8250ce2a994106e313a82e26a516a39e2cf159d0ce3c5b5008387fd0d555f",
+      "bytes": 1398718,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-uzb",
+      "key": "assets/models/ocr/more/uzb.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/uzb.traineddata"
+        }
+      ],
+      "sha256": "0e39021eefe692906b50d9bd22e580fa57fe43fa35db6846ad8b6369ddc21ea8",
+      "bytes": 6470703,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-uzb_cyrl",
+      "key": "assets/models/ocr/more/uzb_cyrl.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/uzb_cyrl.traineddata"
+        }
+      ],
+      "sha256": "a2fe0b3f0eb4a5e46252470160ad51cc5f3c4c0f390ba67d1911beb0dbe80cc8",
+      "bytes": 1563501,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-vie",
+      "key": "assets/models/ocr/more/vie.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/vie.traineddata"
+        }
+      ],
+      "sha256": "79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1",
+      "bytes": 531275,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-yid",
+      "key": "assets/models/ocr/more/yid.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/yid.traineddata"
+        }
+      ],
+      "sha256": "f9a3d74076460a505dc0c6b59a0f5bd1108c6436d570954223b3695988d1666d",
+      "bytes": 545606,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ocr-yor",
+      "key": "assets/models/ocr/more/yor.traineddata",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/more/yor.traineddata"
+        }
+      ],
+      "sha256": "17ab3855f1ba9056183759a84e4c11cebf417a7d3c8c2cdcc37537d7fbffba3d",
+      "bytes": 963400,
+      "licence": "Apache-2.0 (tessdata_fast)",
+      "catalogue": "assets/js/le-pdf-ocr.js"
+    },
+    {
+      "id": "ppocr-textline-ori",
+      "key": "assets/models/ocr/paddle/ppocr-textline-ori.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/PaddlePaddle/PP-LCNet_x0_25_textline_ori_onnx/resolve/aea1f18d97338aaf84b463f90192f2820524a00a/inference.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr-textline-ori.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/94a6a0a0425f2b5f08b5df72086f2d72abe40f1d22f6d12d2cd83674f11f2ff3/ppocr-textline-ori.onnx"
+        }
+      ],
+      "sha256": "94a6a0a0425f2b5f08b5df72086f2d72abe40f1d22f6d12d2cd83674f11f2ff3",
+      "bytes": 1019454,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr5-arabic-rec-dict",
+      "key": "assets/models/ocr/paddle/ppocr5-arabic-rec.dict.txt",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr5-arabic-rec.dict.txt"
+        }
+      ],
+      "sha256": "7f92f7dbb9b75a4787a83bfb4f6d14a8ab515525130c9d40a9036f61cf6999e9",
+      "bytes": 2369,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr5-arabic-rec",
+      "key": "assets/models/ocr/paddle/ppocr5-arabic-rec.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/PaddlePaddle/arabic_PP-OCRv5_mobile_rec_onnx/resolve/14aaedcd75825982689ecf5cd64ab33ee083215a/inference.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr5-arabic-rec.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/799113ebf267fbe742deb99eb36e8d42c9ddc5291ceacf92add41b4d52a59110/ppocr5-arabic-rec.onnx"
+        }
+      ],
+      "sha256": "799113ebf267fbe742deb99eb36e8d42c9ddc5291ceacf92add41b4d52a59110",
+      "bytes": 7998947,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr5-devanagari-rec-dict",
+      "key": "assets/models/ocr/paddle/ppocr5-devanagari-rec.dict.txt",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr5-devanagari-rec.dict.txt"
+        }
+      ],
+      "sha256": "09c7440bfc5477e5c41052304b6b185aff8c4a5e8b2b4c23c1c706f6fe1ee9fc",
+      "bytes": 1943,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr5-devanagari-rec",
+      "key": "assets/models/ocr/paddle/ppocr5-devanagari-rec.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/PaddlePaddle/devanagari_PP-OCRv5_mobile_rec_onnx/resolve/251aec19e36739540d35e2cc943f6aa7503b98e5/inference.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr5-devanagari-rec.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/cb789212ce96c69d3e74728ae4309d179281d68cb3945d0616b67cafab41c986/ppocr5-devanagari-rec.onnx"
+        }
+      ],
+      "sha256": "cb789212ce96c69d3e74728ae4309d179281d68cb3945d0616b67cafab41c986",
+      "bytes": 7912311,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr5-korean-rec-dict",
+      "key": "assets/models/ocr/paddle/ppocr5-korean-rec.dict.txt",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr5-korean-rec.dict.txt"
+        }
+      ],
+      "sha256": "a88071c68c01707489baa79ebe0405b7beb5cca229f4fc94cc3ef992328802d7",
+      "bytes": 47451,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr5-korean-rec",
+      "key": "assets/models/ocr/paddle/ppocr5-korean-rec.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/PaddlePaddle/korean_PP-OCRv5_mobile_rec_onnx/resolve/5c6f574b8e2230adf4287b33e736d71b9fabd28e/inference.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr5-korean-rec.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08/ppocr5-korean-rec.onnx"
+        }
+      ],
+      "sha256": "92f0b7785e64fc9090106a241cf4c1eb97472824558272751b88a2a4476d3a08",
+      "bytes": 13418787,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr6-medium-det",
+      "key": "assets/models/ocr/paddle/ppocr6-medium-det.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_det_onnx/resolve/61323801669c338b7891481ec7bac61ce31b576a/inference.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr6-medium-det.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/eb13b44b25bb36f89528b68720af8a61d9cf381176107f465db1757b65d086e1/ppocr6-medium-det.onnx"
+        }
+      ],
+      "sha256": "eb13b44b25bb36f89528b68720af8a61d9cf381176107f465db1757b65d086e1",
+      "bytes": 62032837,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr6-medium-rec-dict",
+      "key": "assets/models/ocr/paddle/ppocr6-medium-rec.dict.txt",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr6-medium-rec.dict.txt"
+        }
+      ],
+      "sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+      "bytes": 74947,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr6-medium-rec",
+      "key": "assets/models/ocr/paddle/ppocr6-medium-rec.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_medium_rec_onnx/resolve/50c7eacafc52fa7bcf4194e8cd08e46f8558504b/inference.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr6-medium-rec.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba/ppocr6-medium-rec.onnx"
+        }
+      ],
+      "sha256": "9c09abf0957f7968c7586464b7397b84ad2387a0497a351af40e9acc71b673ba",
+      "bytes": 76554979,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr6-small-det",
+      "key": "assets/models/ocr/paddle/ppocr6-small-det.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_det_onnx/resolve/28fe5895c24fd108c19eb3e8479f4ab385fbfc62/inference.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr6-small-det.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/d73e0058b7a8086bbd57f3d10b8bcd4ff95363f67e06e2762b5e814fe9c9410e/ppocr6-small-det.onnx"
+        }
+      ],
+      "sha256": "d73e0058b7a8086bbd57f3d10b8bcd4ff95363f67e06e2762b5e814fe9c9410e",
+      "bytes": 9880512,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr6-small-rec-dict",
+      "key": "assets/models/ocr/paddle/ppocr6-small-rec.dict.txt",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr6-small-rec.dict.txt"
+        }
+      ],
+      "sha256": "b5f2bfe2bdd9448429e3e82b51c789775d9b42f2403d082b00662eb77e401c5d",
+      "bytes": 74947,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ppocr6-small-rec",
+      "key": "assets/models/ocr/paddle/ppocr6-small-rec.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/PaddlePaddle/PP-OCRv6_small_rec_onnx/resolve/b8f84f0b80c529de40b4fbb3544b84fa7233a513/inference.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/ocr/paddle/ppocr6-small-rec.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634/ppocr6-small-rec.onnx"
+        }
+      ],
+      "sha256": "5435fd747c9e0efe15a96d0b378d5bd157e9492ed8fd80edf08f30d02fa24634",
+      "bytes": 21159378,
+      "licence": "Apache-2.0 (PaddleOCR models, PaddlePaddle)",
+      "catalogue": "assets/js/le-ocr-paddle.js"
+    },
+    {
+      "id": "ben2-1024-fp16",
+      "key": "assets/models/pro/ben2-1024-fp16.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/PramaLLC/BEN2/resolve/e48a20765fb421d19dcdb0bf3cc61e802ca5ec8f/BEN2_Base.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/pro/ben2-1024-fp16.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/22cea62108ff53b7ccc20f7a008bf30494228d84b1687f29ecbe76936a998101/ben2-1024-fp16.onnx"
+        }
+      ],
+      "sha256": "22cea62108ff53b7ccc20f7a008bf30494228d84b1687f29ecbe76936a998101",
+      "bytes": 222932053,
+      "licence": "MIT (code and weights)",
+      "catalogue": "assets/js/le-bgremove-pro.js"
+    },
+    {
+      "id": "birefnet-1024-fp16",
+      "key": "assets/models/pro/birefnet-1024-fp16.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/pro/birefnet-1024-fp16.onnx"
+        }
+      ],
+      "sha256": "a54aed0d803540a32019fabb3d2b0503a702e189d76ace0ef60a0ec2c8164f88",
+      "bytes": 480500583,
+      "licence": "MIT (code and weights)",
+      "catalogue": "assets/js/le-bgremove-pro.js"
+    },
+    {
+      "id": "birefnet-lite-1024-fp16",
+      "key": "assets/models/pro/birefnet-lite-1024-fp16.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/pro/birefnet-lite-1024-fp16.onnx"
+        }
+      ],
+      "sha256": "8bd8aa562e19aa76df4d34cd8c935c25471bd030d17fc66dfd10f8c48f841642",
+      "bytes": 108834041,
+      "licence": "MIT (code and weights)",
+      "catalogue": "assets/js/le-bgremove-pro.js"
+    },
+    {
+      "id": "yolos_tiny_q8",
+      "key": "assets/models/pro/detect/yolos_tiny_q8.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/Xenova/yolos-tiny/resolve/e2f9c7673f0fa61849efe2b56a0d7774779ebb9d/onnx/model_quantized.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/pro/detect/yolos_tiny_q8.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/82b5c1de8aaaffd763c67d67b09b742a1c53628acfee3077af3fa59233e86b6b/yolos_tiny_q8.onnx"
+        }
+      ],
+      "sha256": "82b5c1de8aaaffd763c67d67b09b742a1c53628acfee3077af3fa59233e86b6b",
+      "bytes": 9661148,
+      "licence": "Apache-2.0 (code and weights)",
+      "catalogue": "assets/js/le-detect.js"
+    },
+    {
+      "id": "u2net-int8",
+      "key": "assets/models/u2net-int8.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/u2net-int8.onnx"
+        }
+      ],
+      "sha256": "4259d8dc46943e2881462fe8ac9657a18dad67cb7dfe0890d4f66e3d2b5fdfee",
+      "bytes": 44212603,
+      "licence": "Apache-2.0",
+      "catalogue": "assets/js/le-bgremove.js"
+    },
+    {
+      "id": "u2net_human_seg-int8",
+      "key": "assets/models/u2net_human_seg-int8.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/u2net_human_seg-int8.onnx"
+        }
+      ],
+      "sha256": "1a971f94f2a294387837ae5dd7d013e8043f528ec196cb83f84e32fe55e27a58",
+      "bytes": 44212602,
+      "licence": "Apache-2.0",
+      "catalogue": "assets/js/le-bgremove.js"
+    },
+    {
+      "id": "u2netp",
+      "key": "assets/models/u2netp.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/u2netp.onnx"
+        }
+      ],
+      "sha256": "309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8",
+      "bytes": 4574861,
+      "licence": "Apache-2.0",
+      "catalogue": "assets/js/le-bgremove.js"
+    },
+    {
+      "id": "realesr-general-x4v3",
+      "key": "assets/models/upscale/realesr-general-x4v3.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/vlad-grig/realesr-general-x4v3-onnx/resolve/0e95d93e454cf6b5de9bdf5a1c9e7ec340d38231/onnx/model.onnx"
+        },
+        {
+          "host": "site",
+          "url": "assets/models/upscale/realesr-general-x4v3.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/7b10e80021ec3e0ff35017ae5022791879d93a799b2e201e1010a37510202266/realesr-general-x4v3.onnx"
+        }
+      ],
+      "sha256": "7b10e80021ec3e0ff35017ae5022791879d93a799b2e201e1010a37510202266",
+      "bytes": 4866420,
+      "licence": "BSD-3-Clause (Real-ESRGAN, Xintao Wang)",
+      "catalogue": "assets/js/le-upscale.js"
+    }
+  ]
+}

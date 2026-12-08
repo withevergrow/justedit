@@ -1,0 +1,1274 @@
+{
+  "area": "print-makers",
+  "title": "Posters, printables and keepsakes",
+  "blurb": "Movie posters, album covers, front pages, calendars, charts, labels, stickers, photo books and zines, made from a short form.",
+  "icon": "book",
+  "hue": "photo",
+  "order": 13,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "movie-poster",
+      "title": "Make a movie poster",
+      "time": "3 min",
+      "featured": true,
+      "summary": "Turn a trip, a party or a shop opening into a film poster. Type a title and a tagline, add the cast, pick one of 34 looks, and get a poster you can still edit.",
+      "keywords": [
+        "movie poster",
+        "film poster",
+        "poster maker",
+        "cinema poster",
+        "birthday poster",
+        "trip poster",
+        "cast and credits"
+      ],
+      "launch": {
+        "href": "studio/?make=movieposter",
+        "label": "Open the movie poster maker"
+      },
+      "video": {
+        "name": "movie-poster",
+        "alt": "Screen recording: the Movie poster form, the title and tagline are typed over the sample words, the Festival noir look is picked, and Make it puts the finished poster on the page.",
+        "caption": "Type a title and tagline, pick a look, then Make it."
+      },
+      "steps": [
+        {
+          "title": "Open the movie poster maker",
+          "text": "Choose **Open the movie poster maker** above. The form opens with a finished sample poster on the left, so you can see the result before you type anything. The words marked **SAMPLE** are there to be typed over. For how every maker form works, see [Quick makers](help:quick-makers).",
+          "shot": {
+            "name": "mp-form",
+            "alt": "The Movie poster form. A sample poster is on the left. The Title and Tagline boxes on the right are ringed.",
+            "caption": "The form opens with a sample poster."
+          }
+        },
+        {
+          "title": "Type your title and tagline",
+          "text": "Click **Title** and type the film name. Fill **Tagline** (the line above the title), **Date line** (for example a season or a date) and **A film by** (the director name). The poster on the left changes as you type.",
+          "shot": {
+            "name": "mp-filled",
+            "alt": "The form with The Last Loaf as the title, a tagline, a date line and Asha Rao as the director. The poster on the left shows the new words.",
+            "caption": "The poster updates as you type."
+          }
+        },
+        {
+          "title": "Add the cast and the credits",
+          "text": "Open **More details**. Under **Starring**, type one name per line and choose **Add a line** for the next name. The poster holds up to four names. **Credits block** is the small print at the foot of the poster. Leave it empty and the maker writes it from the names above.",
+          "shot": {
+            "name": "mp-cast",
+            "alt": "More details open, with four names under Starring and two lines in the Credits block, both ringed. The poster shows the four names at the top.",
+            "caption": "Starring and Credits block."
+          }
+        },
+        {
+          "title": "Choose your photo",
+          "text": "Still under **More details**, **Hero photo** is the big picture behind the title. Choose **Change photo** to use one of your own. **Colour** sets the accent colour; choose **Use the style’s colour** to go back to the look’s own.",
+          "shot": {
+            "name": "mp-photo",
+            "alt": "The Hero photo field with a small preview and a Change photo button, and the Colour field below it, both ringed.",
+            "caption": "Hero photo and Colour."
+          }
+        },
+        {
+          "title": "Pick a look and make the poster",
+          "text": "Under **Style** there are 34 looks. The first ten, in the **Luxury** group, are quiet and elegant. **More styles** holds film types such as Thriller, Horror, Romance and Western. Each picture shows your own words. Click one, then choose **Make it**.",
+          "shot": {
+            "name": "mp-looks",
+            "alt": "The Style gallery with the Festival noir look selected and ringed. The poster on the left has turned black and white.",
+            "caption": "Click a look to try it on your poster."
+          }
+        },
+        {
+          "title": "Edit the finished poster",
+          "text": "The poster lands on the page as ordinary layers. Click any word or the photo to change it, move it or restyle it. Choose **Edit details** in the message that appears to reopen the form and remake the poster.",
+          "shot": {
+            "name": "mp-made",
+            "alt": "The Design Studio with the finished movie poster on the page and a message reading Made. Tap any part to edit it, with an Edit details link.",
+            "caption": "The made poster, ready to edit."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a size",
+          "text": [
+            "Under **Size**, pick **Poster 2:3** (the classic one-sheet shape), **Portrait 4:5** or **Story 9:16**. The preview changes to the new shape. Pick a size before you choose **Make it**.",
+            "To change the size later, use **Resize** at the top of the studio."
+          ],
+          "shot": {
+            "name": "mp-sizes",
+            "alt": "The Size buttons Poster 2:3, Portrait 4:5 and Story 9:16, ringed, with the first one selected.",
+            "caption": "Three poster shapes."
+          }
+        },
+        {
+          "title": "Save or print the poster",
+          "text": [
+            "Choose **Download** at the top right. **PNG** and **JPG** give a picture. **PDF** gives one page the shape of your poster, which is good for printing and sharing. See [Download a design](help:download-a-design) for every option.",
+            "Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "mp-download",
+            "alt": "The Download panel with the PDF file type selected and ringed.",
+            "caption": "Download as a PDF."
+          }
+        },
+        {
+          "title": "Which looks are there?",
+          "text": "Besides the ten Luxury looks, the list includes Blockbuster, Thriller, Indie, Seventies, Swiss, Horror, Sci-fi, Romance, Comedy, Western, Film noir, Family adventure, Documentary, Action, Epic, Neo-noir, VHS eighties, Grindhouse, New wave, Masala, Mystery, Musical, Cut-out and Sports drama. **Use your brand colours** sits at the top of the gallery if you have set up a brand kit."
+        }
+      ],
+      "tips": [
+        "Choose **Clear the sample** to empty every sample word at once and start from a blank form."
+      ],
+      "faq": [
+        {
+          "q": "Can I change the words after I make it?",
+          "a": "Yes. Click any text on the poster to edit it, or choose Edit details to reopen the form."
+        },
+        {
+          "q": "Does the photo leave my device?",
+          "a": "No. Everything is made in your browser."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "album-cover",
+        "download-a-design",
+        "newspaper-front-page"
+      ]
+    },
+    {
+      "slug": "album-cover",
+      "title": "Make an album or single cover",
+      "time": "3 min",
+      "summary": "Put your photo, the artist name and the title on a square cover. Pick one of 34 looks and add a round sticker such as Explicit lyrics if you want one.",
+      "keywords": [
+        "album cover",
+        "single cover",
+        "music cover",
+        "cover art",
+        "playlist cover",
+        "podcast cover",
+        "band"
+      ],
+      "launch": {
+        "href": "studio/?make=albumcover",
+        "label": "Open the album cover maker"
+      },
+      "steps": [
+        {
+          "title": "Open the album cover maker",
+          "text": "Choose **Open the album cover maker** above. A sample cover shows on the left and the form is on the right. See [Quick makers](help:quick-makers) for how the form works.",
+          "shot": {
+            "name": "ac-form",
+            "alt": "The Album cover form with a sunset cover on the left. The Artist and Title boxes are ringed.",
+            "caption": "Artist and Title are the two main boxes."
+          }
+        },
+        {
+          "title": "Type the artist and the title",
+          "text": "Fill **Artist** and **Title**. The cover on the left changes as you type.",
+          "shot": {
+            "name": "ac-filled",
+            "alt": "The form with Asha Rao as the artist and Maple Street Nights as the title. The cover on the left shows both.",
+            "caption": "Asha Rao, Maple Street Nights."
+          }
+        },
+        {
+          "title": "Add small print and a sticker",
+          "text": "Open **More details** and **More options**. **Photo** is the picture on the cover (choose **Change photo** to use yours) and **Colour** is the accent. **Small print** is the line in the corner, such as a volume or a year. The **Sticker** switch adds a round sticker and **Sticker words** sets what it says.",
+          "shot": {
+            "name": "ac-details",
+            "alt": "The Small print and Sticker words fields ringed. The cover shows a round sticker reading Explicit lyrics.",
+            "caption": "Small print and the sticker."
+          }
+        },
+        {
+          "title": "Pick a look",
+          "text": "Under **Style** there are 34 looks. The Luxury group (such as Noir monograph and Maison ivory) comes first. **More styles** has Photo, Big type, Duotone, Classical, Handmade, Neon night, Swiss grid, Vaporwave, Synthwave, Heavy metal and more. Click one to try it, then choose the size.",
+          "shot": {
+            "name": "ac-looks",
+            "alt": "The Style gallery with Neon night selected and ringed. The cover on the left has pink neon letters on a dark sky.",
+            "caption": "Neon night on the same photo."
+          }
+        },
+        {
+          "title": "Choose a size and make it",
+          "text": "Under **Size**, **Square** is the usual cover shape and **Release 3000²** makes it 3000 by 3000 pixels. Choose **Make it** and the cover lands on the page, ready to edit.",
+          "shot": {
+            "name": "ac-sizes",
+            "alt": "The Size buttons Square and Release 3000 squared, ringed.",
+            "caption": "Square, or the larger Release size."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Edit the cover",
+          "text": "The finished cover is made of ordinary layers. Click the artist name, the title, the photo or the sticker to change it. Choose **Edit details** after making to reopen the form.",
+          "shot": {
+            "name": "ac-made",
+            "alt": "The Design Studio with the finished Neon night cover on the page.",
+            "caption": "The made cover on the page."
+          }
+        },
+        {
+          "title": "Save the cover",
+          "text": [
+            "Choose **Download**. **PNG** keeps the sharpest text. **JPG** gives a smaller file. See [Download a design](help:download-a-design).",
+            "Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "ac-download",
+            "alt": "The Download panel with PNG selected and the file type buttons ringed.",
+            "caption": "Pick a file type in Download."
+          }
+        }
+      ],
+      "tips": [
+        "A square photo with the subject in the middle works with almost every look."
+      ],
+      "faq": [
+        {
+          "q": "Can I turn the sticker off?",
+          "a": "Yes. Open More options, switch Sticker off, then make the cover again."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "movie-poster",
+        "palette-poster",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "newspaper-front-page",
+      "title": "Make a newspaper front page",
+      "time": "4 min",
+      "summary": "Write your own news as a front page: a paper name, a headline, a photo and a story. Good for birthdays, family news, school projects and gifts.",
+      "keywords": [
+        "newspaper",
+        "front page",
+        "headline",
+        "news poster",
+        "gift",
+        "school project",
+        "birth announcement",
+        "mock newspaper"
+      ],
+      "launch": {
+        "href": "studio/?make=frontpage",
+        "label": "Open the front page maker"
+      },
+      "steps": [
+        {
+          "title": "Open the front page maker",
+          "text": "Choose **Open the front page maker** above. A sample front page shows on the left. See [Quick makers](help:quick-makers) for how the form works.",
+          "shot": {
+            "name": "fp-form",
+            "alt": "The Newspaper front page form with a sample front page on the left. The Paper name and Headline boxes are ringed.",
+            "caption": "Paper name and Headline."
+          }
+        },
+        {
+          "title": "Write the masthead and the headline",
+          "text": "Fill **Paper name** (the title across the top), **Headline** and **Sub-headline**. The front page on the left changes as you type.",
+          "shot": {
+            "name": "fp-filled",
+            "alt": "The form with The Maple Street Gazette as the paper name, a headline about a bakery selling out, and a sub-headline.",
+            "caption": "The masthead, headline and sub-headline."
+          }
+        },
+        {
+          "title": "Add the story and the caption",
+          "text": "Open **More options**. **Dateline** is the place in capitals that starts the story. **Story** is the text in the columns. **Caption** sits under the photo.",
+          "shot": {
+            "name": "fp-story",
+            "alt": "More options open with Dateline, Story and Caption filled in and ringed. The front page shows the story in columns.",
+            "caption": "Dateline, Story and Caption."
+          }
+        },
+        {
+          "title": "Set the date, the photo and the colour",
+          "text": "Under **More details**, **Date** is printed under the masthead, **Photo** is the main picture (choose **Change photo** to use yours) and **Colour** sets the accent. **Edition line** is the small line such as the volume and number.",
+          "shot": {
+            "name": "fp-details",
+            "alt": "The Date, Photo and Colour fields ringed, with the story fields below them.",
+            "caption": "Date, Photo and Colour."
+          }
+        },
+        {
+          "title": "Pick a look and a size",
+          "text": "Under **Style** there are 31 looks, from Broadsheet and Tabloid to Vintage, Sunday magazine and Kids herald. The Luxury group comes first. Then choose a size: **Portrait 4:5**, **Story 9:16** or **A4 print**. Choose **Make it**.",
+          "shot": {
+            "name": "fp-looks",
+            "alt": "The Style gallery with Gazette noir selected and ringed. The front page on the left is dark with a light headline.",
+            "caption": "Gazette noir."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Sizes",
+          "text": "Use **A4 print** if you want to print the page on paper. It makes a 2480 by 3508 pixel page, the size of A4 at 300 dpi. The other two sizes are for screens and social posts.",
+          "shot": {
+            "name": "fp-sizes",
+            "alt": "The Size buttons Portrait 4:5, Story 9:16 and A4 print, ringed.",
+            "caption": "Portrait, Story or A4 print."
+          }
+        },
+        {
+          "title": "The finished page",
+          "text": "The front page lands on the studio page as ordinary layers. Click the headline or the story to change the words, or the photo to swap it. **Edit details** reopens the form.",
+          "shot": {
+            "name": "fp-made",
+            "alt": "The Design Studio with the finished dark front page on the page.",
+            "caption": "The made front page."
+          }
+        },
+        {
+          "title": "Print it or save it as a PDF",
+          "text": [
+            "Choose **Download** and pick **PDF** for a page you can print. With the **A4 print** size the PDF page is A4. Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "fp-download",
+            "alt": "The Download panel with PDF selected and the file type buttons ringed.",
+            "caption": "Download as a PDF."
+          }
+        }
+      ],
+      "tips": [
+        "To get the same front page at another size, choose Edit details, pick the new size and choose Make it."
+      ],
+      "related": [
+        "quick-makers",
+        "movie-poster",
+        "download-a-design",
+        "send-to-print-shop"
+      ]
+    },
+    {
+      "slug": "palette-poster",
+      "title": "Make a colour palette poster from a photo",
+      "time": "2 min",
+      "summary": "Pick a photo and get a poster of its main colours, each with a hex code and a name. Good for mood boards, paint choices and brand ideas.",
+      "keywords": [
+        "palette poster",
+        "colour palette",
+        "hex codes",
+        "colour swatches",
+        "mood board",
+        "paint chips",
+        "colours of a photo"
+      ],
+      "launch": {
+        "href": "studio/?make=palette",
+        "label": "Open the palette poster maker"
+      },
+      "steps": [
+        {
+          "title": "Open the palette poster maker",
+          "text": "Choose **Open the palette poster maker** above. A sample palette poster shows on the left. See [Quick makers](help:quick-makers) for how the form works. To read the colours of a photo without making a poster, see [Colour palette from a photo](help:colour-palette-from-a-photo).",
+          "shot": {
+            "name": "pp-form",
+            "alt": "The Palette poster form with a sample poster of a sunset and six colour bars. The Photo field is ringed.",
+            "caption": "Start from a photo."
+          }
+        },
+        {
+          "title": "Choose your photo",
+          "text": "Choose **Change photo** and pick your own. The colours on the poster are taken from the photo."
+        },
+        {
+          "title": "Add a title and a subtitle",
+          "text": "Fill **Title** and **Subtitle**. Both are optional.",
+          "shot": {
+            "name": "pp-filled",
+            "alt": "The form with the title Maple Street at dusk and the subtitle Colours from the bakery window ringed. The poster shows the title above the photo.",
+            "caption": "Title and subtitle."
+          }
+        },
+        {
+          "title": "Set how many colours",
+          "text": "Open **More options**. **Colours** is **5**, **6** or **7**. **Colour names** is a switch: when it is on, each colour has a name under its hex code.",
+          "shot": {
+            "name": "pp-options",
+            "alt": "More options open with the Colours buttons 5, 6 and 7 and the Colour names switch, both ringed.",
+            "caption": "Five, six or seven colours."
+          }
+        },
+        {
+          "title": "Pick a look and make it",
+          "text": "Under **Style**, choose **Bars**, **Grid**, **Circles**, **Paint chips** or **Stripes**. Check the **Size** (**Square**, **Portrait 4:5** or **Story 9:16**), then choose **Make it**.",
+          "shot": {
+            "name": "pp-looks",
+            "alt": "The Style gallery with Paint chips selected and ringed. The poster shows seven colour cards.",
+            "caption": "Paint chips."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The finished poster",
+          "text": "The poster lands on the page as ordinary layers. Click any text to change it.",
+          "shot": {
+            "name": "pp-made",
+            "alt": "The Design Studio with the finished poster: a sunset photo with seven paint chip cards under it.",
+            "caption": "The made palette poster."
+          }
+        },
+        {
+          "title": "Sizes",
+          "text": "Pick a size under the style gallery before you make it.",
+          "shot": {
+            "name": "pp-sizes",
+            "alt": "The Size buttons Square, Portrait 4:5 and Story 9:16, ringed.",
+            "caption": "Three sizes."
+          }
+        },
+        {
+          "title": "Save the poster",
+          "text": [
+            "Everything is made on this device. Your photos and words are not uploaded.",
+            "Choose **Download** and pick a file type. See [Download a design](help:download-a-design)."
+          ],
+          "shot": {
+            "name": "pp-download",
+            "alt": "The Download panel with the PNG file type buttons ringed.",
+            "caption": "Choose a file type in Download."
+          }
+        }
+      ],
+      "tips": [
+        "A photo with a few clear colours gives a calmer palette than a busy one."
+      ],
+      "related": [
+        "quick-makers",
+        "colour-palette-from-a-photo",
+        "film-camera-looks",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "film-camera-looks",
+      "title": "Put a photo on film or an instant print",
+      "time": "3 min",
+      "summary": "Show your photo as a 35mm film frame, an instant print, a disposable camera shot or a contact strip, with a date stamp and a handwritten caption.",
+      "keywords": [
+        "film camera",
+        "35mm",
+        "polaroid",
+        "instant print",
+        "disposable camera",
+        "date stamp",
+        "contact strip",
+        "retro photo"
+      ],
+      "launch": {
+        "href": "studio/?make=film",
+        "label": "Open the film camera maker"
+      },
+      "steps": [
+        {
+          "title": "Open the film camera maker",
+          "text": "Choose **Open the film camera maker** above. A sample film frame shows on the left. See [Quick makers](help:quick-makers) for how the form works.",
+          "shot": {
+            "name": "fc-form",
+            "alt": "The Film camera form with a film frame on the left. The Photos row of four photos is ringed.",
+            "caption": "The Photos row."
+          }
+        },
+        {
+          "title": "Choose your photos",
+          "text": "Under **Photos**, add one photo or up to four. One photo suits a single frame or an instant print. Up to four fill a strip. Click the small cross on a photo to take it out."
+        },
+        {
+          "title": "Add a caption",
+          "text": "Type a **Caption**. It is written under the photo in a handwriting font.",
+          "shot": {
+            "name": "fc-filled",
+            "alt": "The caption Asha at the bakery typed in and ringed. The instant print preview on the left shows it.",
+            "caption": "A caption on the print."
+          }
+        },
+        {
+          "title": "Set the date stamp",
+          "text": "Open **More details** and **More options**. **Date** is the stamp’s date; the maker takes it from the photo when it can. **Date stamp** turns the orange stamp on or off. **Backdrop** is the colour behind the film or print.",
+          "shot": {
+            "name": "fc-stamp",
+            "alt": "Date, Backdrop and the Date stamp switch ringed.",
+            "caption": "Date, Backdrop and Date stamp."
+          }
+        },
+        {
+          "title": "Pick a look and make it",
+          "text": "Under **Style** there are 30 looks. **35mm**, **Instant print**, **Disposable flash** and **Contact strip** are the main ones. Others imitate film types such as Warm portrait 400, Black and white 400, Slide film and Cross-process. Pick one, check the **Size**, then choose **Make it**.",
+          "shot": {
+            "name": "fc-looks",
+            "alt": "The Style gallery with Instant print selected and ringed. The photo on the left is an instant print on a tan backdrop.",
+            "caption": "Instant print."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The finished picture",
+          "text": "The result lands on the page as ordinary layers. Click the photo to swap it, or click the caption to rewrite it.",
+          "shot": {
+            "name": "fc-made",
+            "alt": "The Design Studio with the finished instant print on a tan page.",
+            "caption": "The made instant print."
+          }
+        },
+        {
+          "title": "Sizes",
+          "text": "The sizes are **Square**, **Portrait 4:5** and **Story 9:16**.",
+          "shot": {
+            "name": "fc-sizes",
+            "alt": "The Size buttons Square, Portrait 4:5 and Story 9:16, ringed.",
+            "caption": "Three sizes."
+          }
+        },
+        {
+          "title": "Save it",
+          "text": [
+            "Choose **Download** and pick a file type, such as **JPG** for a small file. Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "fc-download",
+            "alt": "The Download panel with JPG selected and the file type buttons ringed.",
+            "caption": "Download as JPG."
+          }
+        }
+      ],
+      "tips": [
+        "Turn **Date stamp** off for a clean print."
+      ],
+      "related": [
+        "quick-makers",
+        "palette-poster",
+        "photo-filters-and-looks",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "calendar-and-planner",
+      "title": "Make a printable calendar or weekly planner",
+      "time": "3 min",
+      "featured": true,
+      "summary": "A month to hang on the fridge or a week to plan, on A4 or US Letter. Mark the days that matter, add a photo and print it or save it as a PDF.",
+      "keywords": [
+        "calendar",
+        "planner",
+        "weekly planner",
+        "printable calendar",
+        "monthly calendar",
+        "fridge calendar",
+        "school calendar",
+        "birthday calendar"
+      ],
+      "launch": {
+        "href": "studio/?make=calendar",
+        "label": "Open the calendar maker"
+      },
+      "video": {
+        "name": "calendar-and-planner",
+        "alt": "Screen recording: the Calendar and planner form, a title is typed, the Noir look is picked, and Make it puts a December calendar with a photo on the page.",
+        "caption": "Type a title, pick a look, then Make it."
+      },
+      "steps": [
+        {
+          "title": "Open the calendar maker",
+          "text": "Choose **Open the calendar maker** above. A sample month shows on the left. See [Quick makers](help:quick-makers) for how the form works.",
+          "shot": {
+            "name": "cal-form",
+            "alt": "The Calendar and planner form with a December calendar on the left. The Make buttons Month and Week planner and the Title box are ringed.",
+            "caption": "Month or Week planner, then the title."
+          }
+        },
+        {
+          "title": "Choose Month or Week planner and name it",
+          "text": "Under **Make**, choose **Month** for a whole month or **Week planner** for a page with a row for each day. Type a **Title**, such as a family or business name.",
+          "shot": {
+            "name": "cal-filled",
+            "alt": "The Title box with Maple Street Bakery typed in and ringed. The calendar on the left shows it above the month name.",
+            "caption": "A title above the month."
+          }
+        },
+        {
+          "title": "Mark the days that matter",
+          "text": "Open **More details**. Under **Days to mark**, type the day number in the first box and the words in the second, then choose **Add a line** for the next one. The words are printed in that day’s square.",
+          "shot": {
+            "name": "cal-events",
+            "alt": "Days to mark with four rows: 3 Bake sale, 14 Asha Rao birthday, 21 Bread class, 25 Closed. The list is ringed.",
+            "caption": "Four marked days."
+          }
+        },
+        {
+          "title": "Choose the month and year",
+          "text": "Open **More options**. Pick the **Month**, type the **Year**, choose whether **Weeks start on** **Monday** or **Sunday**, and use the **Notes column** switch for a notes area.",
+          "shot": {
+            "name": "cal-options",
+            "alt": "More options open with Month, Year, Weeks start on and the Notes column switch, ringed.",
+            "caption": "Month, Year and the week start."
+          }
+        },
+        {
+          "title": "Pick a look and a paper size",
+          "text": "Under **Style** there are 35 looks. The Luxury group is first. The **Photo** look puts your picture on the page. Under **Size**, choose **A4**, **US Letter**, **A4 landscape** or **Letter landscape**, then choose **Make it**.",
+          "shot": {
+            "name": "cal-looks",
+            "alt": "The Style gallery with Noir selected and ringed. The calendar on the left has a photo on top and a dark title.",
+            "caption": "Noir, with a photo."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Make a weekly planner",
+          "text": "Choose **Week planner** under **Make**. The page shows a row for each day of the week and a notes column. Under **More options**, **Week of** takes any day in the week you want. Leave it empty to get the first week of the month.",
+          "shot": {
+            "name": "cal-planner",
+            "alt": "The Make buttons with Week planner selected and ringed. The page on the left shows a week from 30 Nov to 6 Dec with a row for each day.",
+            "caption": "The Week planner."
+          }
+        },
+        {
+          "title": "The finished calendar",
+          "text": "The calendar lands on the page at paper size. Click any text to change it. **Edit details** reopens the form, for example to make the next month.",
+          "shot": {
+            "name": "cal-made",
+            "alt": "The Design Studio with the finished landscape calendar for December 2026, a photo on the left and the month grid on the right.",
+            "caption": "The made calendar."
+          }
+        },
+        {
+          "title": "Choose a paper size",
+          "text": "Pick **A4** or **US Letter** for upright pages, or **A4 landscape** or **Letter landscape** for wide ones. The page is made at 300 dpi.",
+          "shot": {
+            "name": "cal-sizes",
+            "alt": "The Size buttons A4, US Letter, A4 landscape and Letter landscape, ringed.",
+            "caption": "Four paper sizes."
+          }
+        },
+        {
+          "title": "Save a PDF",
+          "text": [
+            "Choose **Download** and pick **PDF**. The panel says the page is print-ready, for example **A4 landscape: 297 × 210 mm, at 100% scale**.",
+            "Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "cal-pdf",
+            "alt": "The Download panel with PDF selected and ringed. The note under the buttons says Print-ready, A4 landscape, 297 by 210 mm, at 100% scale.",
+            "caption": "PDF keeps the paper size."
+          }
+        },
+        {
+          "title": "Print from the browser or send to a print shop",
+          "text": "Further down in **Download** are two rows. **Print** opens the print dialog with every page at its paper size; choose 100% or Actual size. **Send to print shop** makes a PDF a print shop can use. See [Send to a print shop](help:send-to-print-shop).",
+          "shot": {
+            "name": "cal-print",
+            "alt": "The Print row and the Send to print shop row in the Download panel, both ringed.",
+            "caption": "Print and Send to print shop."
+          }
+        }
+      ],
+      "tips": [
+        "Print at 100% or Actual size so the grid is the size you expect.",
+        "The **Ink saver** look uses no filled areas."
+      ],
+      "faq": [
+        {
+          "q": "Does a week planner need a date?",
+          "a": "No. If Week of is empty the planner uses the first week of the chosen month."
+        }
+      ],
+      "related": [
+        "quick-makers",
+        "chore-and-reward-charts",
+        "labels-and-gift-tags",
+        "send-to-print-shop",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "chore-and-reward-charts",
+      "title": "Make a chore chart or a reward chart",
+      "time": "3 min",
+      "summary": "A weekly chart of jobs with tick circles, or a reward chart with stars to fill. Add a name for each child and you get one page each.",
+      "keywords": [
+        "chore chart",
+        "reward chart",
+        "star chart",
+        "job chart",
+        "habit tracker",
+        "kids chart",
+        "printable chart",
+        "classroom"
+      ],
+      "launch": {
+        "href": "studio/?make=chart",
+        "label": "Open the chart maker"
+      },
+      "steps": [
+        {
+          "title": "Open the chart maker",
+          "text": "Choose **Open the chart maker** above. A sample chart shows on the left. See [Quick makers](help:quick-makers) for how the form works.",
+          "shot": {
+            "name": "ch-form",
+            "alt": "The Chore and reward chart form with two sample charts on the left. The Make buttons and the Title box are ringed.",
+            "caption": "Chore chart or Reward chart."
+          }
+        },
+        {
+          "title": "Name the chart, the children and the jobs",
+          "text": "Type a **Title**. Open **More details**. Under **Names**, type one name per line, and you get one page for each. Leave it empty for a single chart. Under **Jobs**, type one job per line.",
+          "shot": {
+            "name": "ch-filled",
+            "alt": "Names Asha and Ben and four jobs, ringed. The preview shows one page for each name.",
+            "caption": "Two names, four jobs."
+          }
+        },
+        {
+          "title": "Choose the days",
+          "text": "Open **More options**. **Days** is **Whole week** or **Weekdays**, and **Weeks start on** is **Monday** or **Sunday**.",
+          "shot": {
+            "name": "ch-days",
+            "alt": "More options open with Days and Weeks start on ringed.",
+            "caption": "Whole week or weekdays."
+          }
+        },
+        {
+          "title": "Try a reward chart",
+          "text": "Choose **Reward chart** under **Make**. The chart becomes a grid of stars to fill. **Stars to fill** is **10**, **15**, **20** or **30**, and **Reward** is the treat at the end, such as a trip to the bakery.",
+          "shot": {
+            "name": "ch-reward",
+            "alt": "Stars to fill ringed with 15 chosen. The preview shows a grid of fifteen stars on each page.",
+            "caption": "A star chart with 15 stars."
+          }
+        },
+        {
+          "title": "Pick a look and a paper size",
+          "text": "Choose **Chore chart** again if you want ticks. Under **Style**, pick **Friendly**, **Clean**, **Pastel**, **Bold** or **Ink saver**. Under **Size**, choose **A4 landscape**, **Letter landscape**, **A4** or **US Letter**. Choose **Make it**.",
+          "shot": {
+            "name": "ch-looks",
+            "alt": "The Style gallery with Pastel selected and ringed, and the paper sizes below.",
+            "caption": "Pastel."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Switch between the two charts",
+          "text": "**Chore chart** has a row of circles for each job and day. **Reward chart** has stars to fill and a reward line. You can switch back and forth before you make it.",
+          "shot": {
+            "name": "ch-back",
+            "alt": "The Make buttons with Chore chart selected and ringed, and the Style gallery below.",
+            "caption": "Back to the Chore chart."
+          }
+        },
+        {
+          "title": "One page for each child",
+          "text": "When you type names, the chart comes out as several pages, one for each name. A strip of pages shows under the design. See [Design pages](help:design-pages).",
+          "shot": {
+            "name": "ch-made",
+            "alt": "The Design Studio with the finished chore chart for Asha. A page strip below shows two pages.",
+            "caption": "Two pages, one for each name."
+          }
+        },
+        {
+          "title": "Choose a paper size",
+          "text": "The paper sizes are **A4 landscape**, **Letter landscape**, **A4** and **US Letter**.",
+          "shot": {
+            "name": "ch-sizes",
+            "alt": "The Size buttons A4 landscape, Letter landscape, A4 and US Letter, ringed.",
+            "caption": "Four paper sizes."
+          }
+        },
+        {
+          "title": "Print every page",
+          "text": [
+            "Choose **Download** and pick **PDF**. With more than one page, choose **All 2 pages** (the number follows your pages) to put every page in one PDF. Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "ch-pdf",
+            "alt": "The Download panel with PDF selected and ringed, and a Pages choice of This page and All 2 pages.",
+            "caption": "PDF, all pages."
+          }
+        },
+        {
+          "title": "Print from the browser",
+          "text": "The **Print** row opens the print dialog with every page at its paper size. **Send to print shop** is covered in [Send to a print shop](help:send-to-print-shop).",
+          "shot": {
+            "name": "ch-print",
+            "alt": "The Print row and the Send to print shop row in the Download panel, both ringed.",
+            "caption": "Print and Send to print shop."
+          }
+        }
+      ],
+      "tips": [
+        "Choose **Ink saver** for a chart with no filled areas."
+      ],
+      "related": [
+        "quick-makers",
+        "calendar-and-planner",
+        "sticker-sheets",
+        "design-pages"
+      ]
+    },
+    {
+      "slug": "labels-and-gift-tags",
+      "title": "Make labels and gift tags to print",
+      "time": "3 min",
+      "summary": "A sheet of labels for jars, books and school things, or gift tags with a punch hole. Pick how many fit on a sheet and print.",
+      "keywords": [
+        "labels",
+        "gift tags",
+        "jar labels",
+        "name labels",
+        "sticker labels",
+        "price tags",
+        "printable labels"
+      ],
+      "launch": {
+        "href": "studio/?make=labels",
+        "label": "Open the labels maker"
+      },
+      "steps": [
+        {
+          "title": "Open the labels maker",
+          "text": "Choose **Open the labels maker** above. A sample sheet shows on the left. See [Quick makers](help:quick-makers) for how the form works.",
+          "shot": {
+            "name": "lb-form",
+            "alt": "The Labels and gift tags form with a sheet of jam labels on the left. The Make buttons and the Label text list are ringed.",
+            "caption": "Labels or Gift tags."
+          }
+        },
+        {
+          "title": "Type your label text",
+          "text": "Under **Label text**, type one label per line and choose **Add a line** for the next one. The sheet repeats the lines to fill every space. **Second line** is a smaller line on every label, such as a shop name.",
+          "shot": {
+            "name": "lb-filled",
+            "alt": "The Second line box with Maple Street Bakery typed in, ringed. The sheet shows labels reading Sourdough, Rye loaf and Cinnamon buns.",
+            "caption": "Three labels and a second line."
+          }
+        },
+        {
+          "title": "Choose the sheet and the icon",
+          "text": "Open **More options**. **Labels per sheet** is **8**, **14**, **21**, **24**, **30** or **65**. **Icon** is a small picture on each label, or **No icon**. **Cut guides** adds crop marks and cut lines.",
+          "shot": {
+            "name": "lb-sheet",
+            "alt": "More options open with Labels per sheet, Icon and Cut guides ringed.",
+            "caption": "Labels per sheet, Icon and Cut guides."
+          }
+        },
+        {
+          "title": "Pick a look",
+          "text": "Under **Style** there are 35 looks. The Luxury group is first, with looks such as **Parfumerie**, **Cellar** and **Apothecary**. **More styles** has **Clean**, **Kraft**, **Pastel**, **Bold** and **Ink saver** among others.",
+          "shot": {
+            "name": "lb-looks",
+            "alt": "The Style gallery with Kraft selected and ringed. The sheet on the left is brown paper with dark text.",
+            "caption": "Kraft."
+          }
+        },
+        {
+          "title": "Choose a paper size and make it",
+          "text": "Under **Size**, choose **A4** or **US Letter**, then choose **Make it**. The sheet lands on the page at paper size.",
+          "shot": {
+            "name": "lb-sizes",
+            "alt": "The Size buttons A4 and US Letter, ringed.",
+            "caption": "A4 or US Letter."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Gift tags",
+          "text": "Choose **Gift tags** under **Make**. Each tag has a punch hole, and nine fit on a sheet. The **Labels per sheet** setting is for labels only.",
+          "shot": {
+            "name": "lb-tags",
+            "alt": "The Make buttons with Gift tags selected and ringed. The sheet shows gift tags with a hole at the top.",
+            "caption": "Gift tags."
+          }
+        },
+        {
+          "title": "The finished sheet",
+          "text": "Click any label on the page to change its words. Choose **Edit details** to reopen the form.",
+          "shot": {
+            "name": "lb-made",
+            "alt": "The Design Studio with the finished Kraft sheet of labels on the page.",
+            "caption": "The made sheet."
+          }
+        },
+        {
+          "title": "Cut guides and pre-cut sheets",
+          "text": [
+            "Keep **Cut guides** on if you will cut the labels yourself. Switch it off for pre-cut label sheets. Then choose **Download** and pick **PDF**. Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "lb-pdf",
+            "alt": "The Download panel with PDF selected and ringed.",
+            "caption": "Download as a PDF."
+          }
+        },
+        {
+          "title": "Print from the browser",
+          "text": "The **Print** row opens the print dialog at the right paper size. Choose 100% or Actual size so the labels line up.",
+          "shot": {
+            "name": "lb-print",
+            "alt": "The Print row and the Send to print shop row in the Download panel, both ringed.",
+            "caption": "Print and Send to print shop."
+          }
+        }
+      ],
+      "tips": [
+        "Print one test page on plain paper first and hold it over your label sheet."
+      ],
+      "related": [
+        "quick-makers",
+        "sticker-sheets",
+        "calendar-and-planner",
+        "send-to-print-shop"
+      ]
+    },
+    {
+      "slug": "sticker-sheets",
+      "title": "Make a sheet of stickers",
+      "time": "2 min",
+      "summary": "Short words and emoji as a sheet of round or rounded stickers with cut lines. Good for teachers, parties and small shops.",
+      "keywords": [
+        "stickers",
+        "sticker sheet",
+        "round stickers",
+        "emoji stickers",
+        "reward stickers",
+        "teacher stickers",
+        "printable stickers"
+      ],
+      "launch": {
+        "href": "studio/?make=stickers",
+        "label": "Open the sticker sheet maker"
+      },
+      "steps": [
+        {
+          "title": "Open the sticker sheet maker",
+          "text": "Choose **Open the sticker sheet maker** above. A sample sheet shows on the left. See [Quick makers](help:quick-makers) for how the form works.",
+          "shot": {
+            "name": "st-form",
+            "alt": "The Sticker sheet form with a sheet of coloured stickers on the left. The Stickers list is ringed.",
+            "caption": "The Stickers list."
+          }
+        },
+        {
+          "title": "Type the words",
+          "text": "Under **Stickers**, type one short word or emoji per line and choose **Add a line** for the next.",
+          "shot": {
+            "name": "st-filled",
+            "alt": "The Stickers list with six lines, from Well done to Asha Rao, ringed. The sheet shows them on round stickers.",
+            "caption": "Six sticker words."
+          }
+        },
+        {
+          "title": "Choose the shape and the size",
+          "text": "Open **More options**. **Shape** is **Round**, **Rounded** or **Mixed**. **Sticker size** is **Large**, **Medium** or **Small**. **Fill the sheet** repeats the stickers until the sheet is full. **Cut guides** draws the cut lines.",
+          "shot": {
+            "name": "st-options",
+            "alt": "More options open with Shape, Sticker size, Fill the sheet and Cut guides ringed. The stickers are all round.",
+            "caption": "Round, medium, filled, with cut lines."
+          }
+        },
+        {
+          "title": "Pick a look and make it",
+          "text": "Under **Style**, choose **Bright**, **Pastel**, **Retro**, **Black and white** or **Ink saver**. Under **Size**, choose **A4** or **US Letter**. Then choose **Make it**.",
+          "shot": {
+            "name": "st-looks",
+            "alt": "The Style gallery with Bright selected and ringed.",
+            "caption": "Bright."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The finished sheet",
+          "text": "The stickers land on the page as ordinary layers. Click one to change its words or its colour.",
+          "shot": {
+            "name": "st-made",
+            "alt": "The Design Studio with the finished sheet of round stickers on an A4 page.",
+            "caption": "The made sheet."
+          }
+        },
+        {
+          "title": "Choose a paper size",
+          "text": "Under **Size**, pick **A4** or **US Letter**.",
+          "shot": {
+            "name": "st-sizes",
+            "alt": "The Size buttons A4 and US Letter, ringed.",
+            "caption": "A4 or US Letter."
+          }
+        },
+        {
+          "title": "Save a PDF",
+          "text": [
+            "Choose **Download** and pick **PDF**. Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "st-pdf",
+            "alt": "The Download panel with PDF selected and ringed.",
+            "caption": "Download as a PDF."
+          }
+        },
+        {
+          "title": "Print from the browser",
+          "text": "The **Print** row opens the print dialog at the paper size. Choose 100% or Actual size.",
+          "shot": {
+            "name": "st-print",
+            "alt": "The Print row and the Send to print shop row in the Download panel, both ringed.",
+            "caption": "Print and Send to print shop."
+          }
+        }
+      ],
+      "tips": [
+        "Turn **Fill the sheet** off to print only the stickers you typed."
+      ],
+      "related": [
+        "quick-makers",
+        "labels-and-gift-tags",
+        "chore-and-reward-charts",
+        "send-to-print-shop"
+      ]
+    },
+    {
+      "slug": "photo-book",
+      "title": "Make a printable photo book",
+      "time": "4 min",
+      "summary": "A cover, photo pages with captions and page numbers, and a back cover. Choose 8 to 24 pages and print or save a PDF.",
+      "keywords": [
+        "photo book",
+        "photo album",
+        "yearbook",
+        "baby book",
+        "wedding album",
+        "travel book",
+        "printable album",
+        "captions"
+      ],
+      "launch": {
+        "href": "studio/?make=photobook",
+        "label": "Open the photo book maker"
+      },
+      "steps": [
+        {
+          "title": "Open the photo book maker",
+          "text": "Choose **Open the photo book maker** above. A row of sample pages shows on the left. See [Quick makers](help:quick-makers) for how the form works.",
+          "shot": {
+            "name": "pb-form",
+            "alt": "The Photo book form with a row of sample pages on the left. The Title and Subtitle boxes are ringed.",
+            "caption": "Title and Subtitle."
+          }
+        },
+        {
+          "title": "Write the title and subtitle",
+          "text": "Fill **Title** and **Subtitle**. They go on the cover.",
+          "shot": {
+            "name": "pb-filled",
+            "alt": "The form with A year at Maple Street as the title and Asha Rao and the bakery team as the subtitle. The cover on the left shows them.",
+            "caption": "The cover words."
+          }
+        },
+        {
+          "title": "Add your photos",
+          "text": "Open **More details**. Under **Photos**, choose **Change photo** or **Add another**. You can add up to 36. They go in the order they appear. A page with no photo yet keeps a slot to fill.",
+          "shot": {
+            "name": "pb-photos",
+            "alt": "The Photos row with twelve sample photos and an Add another button, ringed.",
+            "caption": "The Photos row."
+          }
+        },
+        {
+          "title": "Add captions and choose the page count",
+          "text": "Under **Captions**, type one line for each photo. Caption 1 goes with photo 1, and so on; leave a line empty to skip. Under **More options**, **Pages** is **8**, **12**, **16**, **20** or **24**.",
+          "shot": {
+            "name": "pb-captions",
+            "alt": "The Captions list with three lines, and the Pages box showing 8, both ringed.",
+            "caption": "Captions and the page count."
+          }
+        },
+        {
+          "title": "Pick a look, a size and make it",
+          "text": "Under **Style** there are 30 looks. The Luxury group is first, with looks such as **Lookbook** and **Noir**. **More styles** has **Classic**, **Modern**, **Journal**, **Dark**, Wedding, Baby book and more. Under **Size**, choose **A5**, **Square 20 cm** or **A4 landscape**. Choose **Make it**.",
+          "shot": {
+            "name": "pb-looks",
+            "alt": "The Style gallery with Lookbook selected and ringed. The cover on the left has large black letters over a sunset photo.",
+            "caption": "Lookbook."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The finished book",
+          "text": "The book lands in the studio as one page for each book page, shown in a strip below the design. Click a page in the strip to work on it. See [Design pages](help:design-pages).",
+          "shot": {
+            "name": "pb-pages",
+            "alt": "The Design Studio with the cover on the page and a strip of eight small page pictures below it.",
+            "caption": "A strip of eight pages."
+          }
+        },
+        {
+          "title": "Choose a size",
+          "text": "The sizes are **A5**, **Square 20 cm** and **A4 landscape**.",
+          "shot": {
+            "name": "pb-sizes",
+            "alt": "The Size buttons A5, Square 20 cm and A4 landscape, ringed.",
+            "caption": "Three book sizes."
+          }
+        },
+        {
+          "title": "Save every page as one PDF",
+          "text": [
+            "Choose **Download** and pick **PDF**. Under **Pages**, choose **All 8 pages** so the whole book is in one file. Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "pb-pdf",
+            "alt": "The Download panel with PDF selected and ringed, and the Pages choice This page and All 8 pages.",
+            "caption": "PDF, all pages."
+          }
+        },
+        {
+          "title": "Print or send to a print shop",
+          "text": "The **Print** row opens the print dialog with every page at its paper size. For a shop, use **Send to print shop**; see [Send to a print shop](help:send-to-print-shop).",
+          "shot": {
+            "name": "pb-print",
+            "alt": "The Print row and the Send to print shop row in the Download panel, both ringed.",
+            "caption": "Print and Send to print shop."
+          }
+        }
+      ],
+      "tips": [
+        "Add all your photos first, then the captions.",
+        "The form preview shows only the first six pages of a long book. The finished book has them all."
+      ],
+      "related": [
+        "quick-makers",
+        "mini-zine",
+        "design-pages",
+        "send-to-print-shop"
+      ]
+    },
+    {
+      "slug": "mini-zine",
+      "title": "Make a mini zine from one sheet of paper",
+      "time": "3 min",
+      "summary": "Eight small pages on one sheet. Print it, fold it, make one cut, and it is a little book.",
+      "keywords": [
+        "zine",
+        "mini zine",
+        "mini book",
+        "fold book",
+        "one sheet booklet",
+        "eight page",
+        "small booklet"
+      ],
+      "launch": {
+        "href": "studio/?make=zine",
+        "label": "Open the mini zine maker"
+      },
+      "steps": [
+        {
+          "title": "Open the mini zine maker",
+          "text": "Choose **Open the mini zine maker** above. A sample sheet of eight pages shows on the left. See [Quick makers](help:quick-makers) for how the form works.",
+          "shot": {
+            "name": "zn-form",
+            "alt": "The Mini zine form with a sample sheet of eight small pages. The Title and Subtitle boxes are ringed.",
+            "caption": "Title and Subtitle."
+          }
+        },
+        {
+          "title": "Write the title and subtitle",
+          "text": "Fill **Title** and **Subtitle**. **Back cover** is a short line for the last page, such as who made it.",
+          "shot": {
+            "name": "zn-filled",
+            "alt": "The form with Maple Street as the title and A tiny guide by Asha Rao as the subtitle.",
+            "caption": "The cover words."
+          }
+        },
+        {
+          "title": "Add photos and words for each page",
+          "text": "Open **More details**. **Photos**: photo 1 is the cover and the others fill pages 2 to 7. **Page words** are the words for pages 2 to 7, one line for each page.",
+          "shot": {
+            "name": "zn-pages",
+            "alt": "The Photos row and the Page words list with three lines, ringed.",
+            "caption": "Photos and Page words."
+          }
+        },
+        {
+          "title": "Keep the fold and cut guides",
+          "text": "Open **More options**. **Fold and cut guides** draws the fold lines and the one cut line on the sheet. Keep it on while you learn how to fold.",
+          "shot": {
+            "name": "zn-guides",
+            "alt": "The Photos row and the Fold and cut guides switch, ringed.",
+            "caption": "Fold and cut guides."
+          }
+        },
+        {
+          "title": "Pick a look and make it",
+          "text": "Under **Style** there are 30 looks. The Luxury group is first. **More styles** has **Classic**, **Bold**, **Journal** and **Ink saver**. Under **Size**, choose **A4 landscape** or **Letter landscape**. Choose **Make it**.",
+          "shot": {
+            "name": "zn-looks",
+            "alt": "The Style gallery with Classic selected and ringed.",
+            "caption": "Classic."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The finished sheet",
+          "text": "The sheet lands on the page as one landscape page. Some pages are upside down on purpose, so they read the right way up after folding.",
+          "shot": {
+            "name": "zn-made",
+            "alt": "The Design Studio with the finished zine sheet: eight small pages in two rows, the top row upside down.",
+            "caption": "Eight pages on one sheet."
+          }
+        },
+        {
+          "title": "Choose a paper size",
+          "text": "**A4 landscape** or **Letter landscape**.",
+          "shot": {
+            "name": "zn-sizes",
+            "alt": "The Size buttons A4 landscape and Letter landscape, ringed.",
+            "caption": "Two paper sizes."
+          }
+        },
+        {
+          "title": "Save a PDF",
+          "text": [
+            "Choose **Download** and pick **PDF**. The panel says the page is print-ready at 100% scale. Everything is made on this device. Your photos and words are not uploaded."
+          ],
+          "shot": {
+            "name": "zn-pdf",
+            "alt": "The Download panel with PDF selected and ringed.",
+            "caption": "Download as a PDF."
+          }
+        },
+        {
+          "title": "Print from the browser",
+          "text": "The **Print** row opens the print dialog at the paper size. Choose 100% or Actual size.",
+          "shot": {
+            "name": "zn-print",
+            "alt": "The Print row and the Send to print shop row in the Download panel, both ringed.",
+            "caption": "Print and Send to print shop."
+          }
+        }
+      ],
+      "tips": [
+        "Short lines of words fit best on the small pages."
+      ],
+      "related": [
+        "quick-makers",
+        "photo-book",
+        "labels-and-gift-tags",
+        "send-to-print-shop"
+      ]
+    }
+  ]
+}

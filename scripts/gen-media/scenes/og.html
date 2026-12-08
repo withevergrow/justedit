@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>og card</title>
+<!-- Social card (1200 x 630) for the generated pages and the homepage (render-og.js, screenshots.js), "stationery": warm cream paper with a faint pattern of small four-point stars and dots, a
+     double hairline frame (the mark's inner frame, twice), and the art seen through an arch window on the right, painted
+     with the family's colour mesh; cut-outs step out of the arch. Title in ink Playfair Display with its last word in the
+     warm italic. render-og.js calls window.card({ title, line, kick, note, mesh, cut, still, peek }) and screenshots #card. The other
+     directions drawn for the 2026 rename stay beside it: og-night.html and og-monogram.html (OG_SCENE=... to try one). -->
+<style>
+  @font-face { font-family: J; src: url("/assets/fonts/jakarta-latin.woff2") format("woff2"); font-weight: 200 800; }
+  @font-face { font-family: PD; src: url("/assets/fonts/library/playfair-display/playfair-display-latin-v.445a21.woff2") format("woff2"); font-weight: 400 900; }
+  @font-face { font-family: PD; font-style: italic; src: url("/assets/fonts/library/playfair-display/playfair-display-latin-vi.445a21.woff2") format("woff2"); font-weight: 400 900; }
+  html,body{margin:0;background:#fff}
+  #card{position:relative;width:1200px;height:630px;overflow:hidden;font-family:J,system-ui,sans-serif;color:#14162B;
+    background:radial-gradient(60% 80% at 0% 100%,rgba(239,122,69,.10),rgba(239,122,69,0) 70%),linear-gradient(180deg,#FFFBF4,#F6EBDB)}
+  .pat{position:absolute;inset:0;opacity:.55}
+  .grain{position:absolute;inset:0;opacity:.10;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+  .frame{position:absolute;inset:20px;border-radius:30px;border:1.5px solid rgba(20,22,43,.22)}
+  .frame::after{content:"";position:absolute;inset:8px;border-radius:23px;border:1px solid rgba(20,22,43,.12)}
+  .arch{position:absolute;left:744px;top:64px;width:372px;height:500px;border-radius:186px 186px 26px 26px;overflow:hidden;background-size:cover;background-position:center;
+    box-shadow:inset 0 0 0 10px #FFFBF4,inset 0 0 0 11.5px rgba(20,22,43,.18),0 30px 50px -24px rgba(60,30,20,.35)}
+  .arch::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.18),rgba(255,255,255,0) 40%,rgba(20,22,43,.12))}
+  .txt{position:absolute;left:84px;top:0;bottom:0;width:600px;display:flex;flex-direction:column;justify-content:center;padding-bottom:46px}
+  .kick{display:inline-flex;align-items:center;gap:10px;align-self:flex-start;margin-bottom:22px;font-size:15px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:#9C1A4B}
+  .kick::before{content:"";width:9px;height:9px;border-radius:50%;background:linear-gradient(135deg,#B0114F,#EF7A45)}
+  .kick[hidden]{display:none}
+  h1{margin:0;font:800 70px/1.02 PD,serif;letter-spacing:-.012em;color:#14162B}
+  h1 em{font-style:italic;font-weight:800;background:linear-gradient(100deg,#B0114F 0%,#E8663A 80%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}
+  p{margin:22px 0 0;font-size:26px;line-height:1.36;color:#4A4658;font-weight:500;max-width:560px}
+  .rule{width:64px;height:1.5px;background:#14162B;opacity:.35;margin:26px 0 0}
+  .brand{position:absolute;left:84px;bottom:50px;display:flex;align-items:center;gap:14px}
+  .brand img{width:48px;height:48px;filter:drop-shadow(0 8px 14px rgba(20,22,43,.25))}
+  .wm{font:italic 900 32px PD,serif;letter-spacing:-.01em;color:#14162B}
+  .wm i{display:inline-block;width:.2em;height:.2em;margin-left:.05em;border-radius:50%;background:linear-gradient(135deg,#B0114F,#EF7A45)}
+  .brand small{font-size:17px;color:#6A6578;font-weight:600;margin-left:10px}
+  .cut{position:absolute;left:930px;top:340px;transform:translate(-50%,-50%);max-width:430px;max-height:420px;filter:drop-shadow(0 26px 30px rgba(60,30,20,.38))}
+  .still{position:absolute;left:770px;top:150px;width:520px;border-radius:14px;box-shadow:0 0 0 8px #FFFBF4,0 0 0 9.5px rgba(20,22,43,.16),0 34px 60px -22px rgba(60,30,20,.5);transform:rotate(-2.5deg)}
+  .peek{position:absolute;left:700px;bottom:30px;max-width:190px;max-height:180px;filter:drop-shadow(0 20px 24px rgba(60,30,20,.4))}
+  [hidden]{display:none !important}
+</style></head><body>
+<div id="card">
+  <svg class="pat" width="1200" height="630" aria-hidden="true"><defs><pattern id="st" width="56" height="56" patternUnits="userSpaceOnUse">
+    <path d="M14 8l1.6 4.4L20 14l-4.4 1.6L14 20l-1.6-4.4L8 14l4.4-1.6z" fill="rgba(156,26,75,.16)"/><circle cx="42" cy="42" r="1.6" fill="rgba(20,22,43,.18)"/></pattern></defs>
+    <rect width="1200" height="630" fill="url(#st)"/></svg>
+  <div class="grain"></div><div class="frame"></div>
+  <div class="arch" id="arch"></div>
+  <img class="still" id="still" alt="" hidden><img class="cut" id="cut" alt="" hidden><img class="peek" id="peek" alt="" hidden>
+  <div class="txt"><span class="kick" id="kick"></span><h1 id="t"></h1><p id="l"></p><div class="rule"></div></div>
+  <div class="brand"><img src="/assets/icons/icon-large.svg" alt=""><span class="wm">justedit<i></i></span><small id="note">Free · works offline</small></div>
+</div>
+<script>
+  function load(img, src) { return new Promise(function (r) { if (!src) { img.hidden = true; return r(); } img.onload = img.onerror = function () { r(); }; img.hidden = false; img.src = src; }); }
+  function setTitle(t, s) { var w = s.split(' '), last = w.pop(); t.textContent = w.length ? w.join(' ') + ' ' : ''; var em = document.createElement('em'); em.textContent = last; t.appendChild(em); }
+  window.card = async function (o) {
+    document.getElementById('arch').style.backgroundImage = 'url(' + o.mesh + ')';
+    var nt = document.getElementById('note'); nt.textContent = o.note == null ? 'Free · works offline' : o.note; nt.hidden = !nt.textContent;
+    var k = document.getElementById('kick'); k.textContent = o.kick || ''; k.hidden = !o.kick;
+    var t = document.getElementById('t'), l = document.getElementById('l');
+    setTitle(t, o.title); l.textContent = o.line || '';
+    var fs = 70; t.style.fontSize = fs + 'px';
+    while (t.getBoundingClientRect().height > fs * 1.02 * 2 + 4 && fs > 40) { fs -= 2; t.style.fontSize = fs + 'px'; }
+    var ls = 26; l.style.fontSize = ls + 'px';
+    while (l.getBoundingClientRect().height > ls * 1.36 * 2 + 4 && ls > 19) { ls -= 1; l.style.fontSize = ls + 'px'; }
+    await Promise.all([load(document.getElementById('cut'), o.cut), load(document.getElementById('still'), o.still), load(document.getElementById('peek'), o.peek)]);
+    await document.fonts.ready;
+    return { fs: fs, ls: ls };
+  };
+  document.body.setAttribute('data-ready', '1');
+</script>
+</body></html>

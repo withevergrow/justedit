@@ -1,0 +1,134 @@
+/* JustEdit mini app: Timetable maker (docs/MINIAPPS.md). Pages are scoped under .mp-timetable; classes start tt-.
+   --tt-k is 1 on A4 and Letter and larger on A3, so a poster-size sheet keeps the same proportions.
+   The settings' own grid editor (.tt-ed, at the end) lives outside the page and takes its colours from the app. */
+.mp-timetable {
+  --tt-k: 1;
+  --tt-deep: #2B3794;
+  --tt-on: #FFFFFF;
+  --tt-soft: #ECEEF8;
+  --tt-accline: #8B94D4;
+  --tt-r: calc(1.8mm * var(--tt-k));
+  --tt-hair: 0.25mm;
+}
+.mp-timetable.tt-sq { --tt-r: 0mm; }
+
+/* ---------- heading ---------- */
+.mp-timetable .tt-head { flex: none; display: flex; align-items: flex-end; gap: calc(5mm * var(--tt-k)); min-width: 0; margin-bottom: calc(4.5mm * var(--tt-k)); }
+.mp-timetable .tt-logo { flex: none; align-self: center; object-fit: contain; }
+.mp-timetable .tt-hmain { flex: 1 1 0; min-width: 0; font-variant-numeric: normal; }
+.mp-timetable .tt-school { font-size: calc(9.5pt * var(--tt-k)); font-weight: 700; line-height: 1.25; letter-spacing: 0.09em; text-transform: uppercase; color: var(--tt-deep); max-height: 2.5em; overflow: hidden; margin-bottom: calc(1mm * var(--tt-k)); }
+.mp-timetable .tt-title { font-size: calc(22pt * var(--tt-k)); font-weight: 700; line-height: 1.12; letter-spacing: -0.012em; max-height: calc(17.8mm * var(--tt-k)); overflow: hidden; }
+.mp-timetable .tt-subl { margin-top: calc(1.4mm * var(--tt-k)); font-size: calc(10pt * var(--tt-k)); line-height: 1.35; color: var(--mp-muted); max-height: 4.05em; overflow: hidden; }
+.mp-timetable .tt-meta { flex: 0 1 auto; min-width: 0; max-width: 44%; text-align: right; font-size: calc(9.5pt * var(--tt-k)); line-height: 1.4; color: var(--mp-muted); max-height: calc(17.8mm * var(--tt-k)); overflow: hidden; }
+.mp-timetable .tt-meta > div:first-child { color: var(--mp-ink); font-weight: 700; }
+.mp-timetable .tt-head-mid { flex-direction: column; align-items: center; text-align: center; gap: calc(2.5mm * var(--tt-k)); margin-bottom: calc(6mm * var(--tt-k)); }
+.mp-timetable .tt-head-mid .tt-hmain { flex: none; width: 100%; }
+.mp-timetable .tt-head-mid .tt-title { font-size: calc(30pt * var(--tt-k)); max-height: calc(25mm * var(--tt-k)); color: var(--tt-deep); }
+.mp-timetable .tt-head-mid .tt-subl { font-size: calc(12pt * var(--tt-k)); }
+
+/* ---------- the note at the foot ---------- */
+.mp-timetable .tt-note { flex: none; margin-top: calc(2.6mm * var(--tt-k)); font-size: calc(8.5pt * var(--tt-k)); line-height: 1.35; color: var(--mp-muted); max-height: 2.7em; overflow: hidden; }
+.mp-timetable.tt-pg-routine .tt-note { text-align: center; font-size: calc(10pt * var(--tt-k)); margin-top: calc(4mm * var(--tt-k)); }
+.mp-timetable .tt-measure { position: absolute; left: 0; top: 0; visibility: hidden; display: flex; flex-direction: column; align-items: flex-start; white-space: nowrap; }
+
+/* ---------- the week grid ---------- */
+.mp-timetable .tt-body { display: flex; flex-direction: column; }
+.mp-timetable .tt-main { flex: none; display: flex; min-width: 0; }
+.mp-timetable .tt-grid { flex: 1 1 0; min-width: 0; display: grid; align-content: start; line-height: 1.2; }
+.mp-timetable.tt-rd .tt-grid { gap: calc(1.1mm * var(--tt-k)); }
+.mp-timetable .tt-grid > * { position: relative; min-width: 0; min-height: 0; overflow: hidden; display: flex; flex-direction: column; justify-content: safe center; text-align: center; padding: calc(0.9mm * var(--tt-k)) calc(1.5mm * var(--tt-k)); border-radius: var(--tt-r); }
+.mp-timetable.tt-sq .tt-grid { border-top: var(--tt-hair) solid var(--mp-line); border-left: var(--tt-hair) solid var(--mp-line); }
+.mp-timetable.tt-sq .tt-grid > * { border-right: var(--tt-hair) solid var(--mp-line); border-bottom: var(--tt-hair) solid var(--mp-line); }
+
+.mp-timetable .tt-sub { font-weight: 700; }
+.mp-timetable .tt-det { margin-top: 0.18em; font-size: 0.8em; color: #45424F; }
+.mp-timetable.tt-rd .tt-empty { border: var(--tt-hair) solid var(--mp-line); }
+.mp-timetable.tt-rd.tt-ink .tt-cell { border: 0.4mm solid var(--mp-line); }
+.mp-timetable .tt-tab { position: absolute; left: 0; top: 0; bottom: 0; width: calc(1.1mm * var(--tt-k)); }
+
+/* day names: band, underline or plain */
+.mp-timetable .tt-dayh { font-weight: 700; }
+.mp-timetable.tt-hb .tt-dayh { background: var(--mp-accent); color: var(--tt-on); }
+.mp-timetable.tt-hb.tt-sq .tt-dayh { border-right-color: var(--tt-accline); border-bottom-color: var(--mp-accent); }
+.mp-timetable.tt-hu .tt-dayh { color: var(--tt-deep); border-bottom: 0.7mm solid var(--mp-accent); border-radius: 0; }
+.mp-timetable.tt-hp .tt-dayh { background: var(--mp-soft); }
+.mp-timetable.tt-ink.tt-hb .tt-dayh { background: none; color: var(--tt-deep); border: 0.45mm solid var(--mp-accent); }
+.mp-timetable.tt-ink.tt-hp .tt-dayh { background: none; }
+.mp-timetable.tt-ink.tt-hp.tt-rd .tt-dayh { border: var(--tt-hair) solid var(--mp-ink); }
+
+/* period names and times */
+.mp-timetable .tt-ph { background: #F6F5F9; }
+.mp-timetable .tt-pname { font-weight: 700; }
+.mp-timetable .tt-ptime { margin-top: 0.15em; font-size: 0.78em; color: var(--mp-muted); }
+.mp-timetable.tt-ink .tt-ph { background: none; }
+.mp-timetable.tt-ink.tt-rd .tt-ph { border: var(--tt-hair) solid var(--mp-line); }
+
+/* a break: one band across the week */
+.mp-timetable .tt-grid > .tt-break { flex-direction: row; align-items: center; justify-content: center; gap: 0.9em; padding-top: 0; padding-bottom: 0; background: var(--mp-soft); color: var(--mp-muted); font-size: 0.8em; white-space: nowrap; }
+.mp-timetable .tt-bname { min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.mp-timetable .tt-btime { flex: none; max-width: 60%; overflow: hidden; text-overflow: ellipsis; }
+.mp-timetable.tt-ink .tt-grid > .tt-break { background: none; }
+.mp-timetable.tt-ink.tt-rd .tt-grid > .tt-break { border: var(--tt-hair) dashed var(--mp-line); }
+.mp-timetable.tt-turn .tt-grid > .tt-break { writing-mode: vertical-rl; transform: rotate(180deg); padding: calc(1.5mm * var(--tt-k)) 0; }
+.mp-timetable.tt-turn .tt-bname, .mp-timetable.tt-turn .tt-btime { min-height: 0; }
+.mp-timetable.tt-turn .tt-btime { max-width: none; max-height: 60%; }
+
+/* the key of subjects */
+.mp-timetable .tt-key { flex: none; display: flex; flex-wrap: wrap; align-content: flex-start; gap: calc(1.2mm * var(--tt-k)) calc(5.5mm * var(--tt-k)); margin-top: calc(3mm * var(--tt-k)); max-height: calc(14.6mm * var(--tt-k)); overflow: hidden; font-size: calc(8.5pt * var(--tt-k)); line-height: 1.3; }
+.mp-timetable .tt-keyi { display: flex; align-items: center; gap: calc(1.5mm * var(--tt-k)); min-width: 0; max-width: 100%; white-space: nowrap; }
+.mp-timetable .tt-sw { flex: none; width: calc(3.3mm * var(--tt-k)); height: calc(3.3mm * var(--tt-k)); border: var(--tt-hair) solid var(--mp-line); border-radius: calc(var(--tt-r) * 0.5); }
+.mp-timetable .tt-keyn { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; font-weight: 700; }
+.mp-timetable .tt-keyt { flex: 0 2 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--mp-muted); }
+
+/* the checklist beside a study planner */
+.mp-timetable .tt-side { flex: none; display: flex; flex-direction: column; min-height: 0; overflow: hidden; padding: calc(2.5mm * var(--tt-k)) calc(3mm * var(--tt-k)); border: var(--tt-hair) solid var(--mp-line); border-radius: var(--tt-r); font-size: 0.9em; line-height: 1.2; }
+.mp-timetable .tt-sidet { flex: none; margin-bottom: calc(1.5mm * var(--tt-k)); padding-bottom: calc(1.4mm * var(--tt-k)); border-bottom: 0.5mm solid var(--mp-accent); font-size: 1.12em; font-weight: 700; color: var(--tt-deep); max-height: 3.2em; overflow: hidden; }
+.mp-timetable .tt-chk { flex: none; display: flex; align-items: center; gap: calc(2.2mm * var(--tt-k)); border-bottom: 0.2mm solid var(--mp-line); }
+.mp-timetable .tt-chk:last-child { border-bottom: 0; }
+.mp-timetable .tt-tick { flex: none; width: calc(3.8mm * var(--tt-k)); height: calc(3.8mm * var(--tt-k)); border: 0.35mm solid var(--mp-muted); border-radius: calc(0.8mm * var(--tt-k)); }
+.mp-timetable .tt-chkt { flex: 1 1 0; min-width: 0; max-height: 2.4em; overflow: hidden; }
+
+/* ---------- exam date sheet ---------- */
+.mp-timetable .tt-xhead, .mp-timetable .tt-xrow { display: grid; align-items: start; padding-left: calc(3mm * var(--tt-k)); padding-right: calc(3mm * var(--tt-k)); }
+.mp-timetable .tt-xhead { flex: none; align-items: center; padding-top: calc(2.3mm * var(--tt-k)); padding-bottom: calc(2.3mm * var(--tt-k)); border-radius: var(--tt-r); line-height: 1.2; }
+.mp-timetable .tt-xhl { min-width: 0; overflow: hidden; white-space: nowrap; font-size: 0.82em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; }
+.mp-timetable.tt-hb .tt-xhead { background: var(--mp-accent); color: var(--tt-on); }
+.mp-timetable.tt-hu .tt-xhead { color: var(--tt-deep); border-top: 0.25mm solid var(--mp-accent); border-bottom: 0.7mm solid var(--mp-accent); border-radius: 0; }
+.mp-timetable.tt-hp .tt-xhead { background: var(--mp-soft); }
+.mp-timetable.tt-ink.tt-hb .tt-xhead { background: none; color: var(--tt-deep); border: 0.45mm solid var(--mp-accent); }
+.mp-timetable.tt-ink.tt-hp .tt-xhead { background: none; border-bottom: 0.4mm solid var(--mp-ink); border-radius: 0; }
+.mp-timetable .tt-xrow { padding-top: calc(2.7mm * var(--tt-k)); padding-bottom: calc(2.7mm * var(--tt-k)); border-bottom: 0.2mm solid var(--mp-line); line-height: 1.3; }
+.mp-timetable .tt-xrow.tt-xsame { margin-top: -0.2mm; }
+.mp-timetable .tt-xc { min-width: 0; max-height: 5.2em; overflow: hidden; }
+.mp-timetable .tt-xdate { font-weight: 700; }
+.mp-timetable .tt-xday { color: var(--mp-muted); }
+.mp-timetable .tt-xsub { font-weight: 700; }
+.mp-timetable .tt-xnote { color: var(--mp-muted); }
+.mp-timetable .tt-xnh { margin-top: calc(6mm * var(--tt-k)); padding: 0 calc(3mm * var(--tt-k)) calc(1.2mm * var(--tt-k)); font-size: 0.82em; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--tt-deep); }
+.mp-timetable .tt-xn { display: flex; gap: calc(2mm * var(--tt-k)); padding: calc(0.9mm * var(--tt-k)) calc(3mm * var(--tt-k)); font-size: 0.92em; line-height: 1.35; }
+.mp-timetable .tt-xnn { flex: none; min-width: 1.4em; color: var(--mp-muted); }
+.mp-timetable .tt-xnt { flex: 1 1 0; min-width: 0; max-height: 6.75em; overflow: hidden; }
+
+/* ---------- daily routine ---------- */
+.mp-timetable .tt-rbody { line-height: 1.15; }
+.mp-timetable .tt-rrow { display: grid; align-items: stretch; overflow: hidden; border: 0.45mm solid transparent; border-radius: calc(var(--tt-r) * 1.8); }
+.mp-timetable .tt-rtime { display: flex; align-items: center; justify-content: center; min-width: 0; overflow: hidden; margin: calc(1.3mm * var(--tt-k)); padding: 0 calc(1.5mm * var(--tt-k)); background: #FFFFFF; border-radius: calc(var(--tt-r) * 1.3); font-weight: 700; white-space: nowrap; }
+.mp-timetable.tt-ink .tt-rtime { background: none; }
+.mp-timetable .tt-ract { display: flex; flex-direction: column; justify-content: safe center; min-width: 0; min-height: 0; overflow: hidden; padding: calc(0.8mm * var(--tt-k)) calc(3mm * var(--tt-k)); }
+.mp-timetable .tt-ract .tt-sub { font-weight: 400; }
+.mp-timetable .tt-rbox { align-self: center; background: #FFFFFF; border: 0.5mm solid var(--mp-muted); border-radius: calc(var(--tt-r) * 0.9); }
+.mp-timetable .tt-measure .tt-rtime { display: block; margin: 0; padding: 0; }
+
+/* ---------- the grid editor in the settings (not on the page) ---------- */
+.tt-ed { display: block; min-width: 0; font-size: 13px; line-height: 1.35; }
+.tt-ed-note { margin: 0 0 8px; opacity: 0.8; }
+.tt-ed-scroll { max-width: 100%; overflow-x: auto; padding-bottom: 4px; }
+.tt-ed-table { border-collapse: separate; border-spacing: 4px; margin: -4px; }
+.tt-ed-table th { padding: 2px 4px; font-size: 12px; font-weight: 600; text-align: left; white-space: nowrap; }
+.tt-ed-table td { padding: 0; }
+.tt-ed-per { vertical-align: middle; }
+.tt-ed-pn { display: block; }
+.tt-ed-pt { display: block; font-size: 11px; font-weight: 400; opacity: 0.7; }
+.tt-ed-in { box-sizing: border-box; display: block; width: 132px; min-width: 0; height: 32px; padding: 0 8px; border: 1px solid rgba(128, 128, 128, 0.45); border-radius: 6px; background: transparent; color: inherit; font: inherit; }
+.tt-ed-in:hover { border-color: rgba(128, 128, 128, 0.8); }
+.tt-ed-in:focus { outline: none; border-color: #3D4DB7; box-shadow: 0 0 0 2px rgba(61, 77, 183, 0.35); }

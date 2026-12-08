@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><title>3D objects build</title></head>
+<body>
+<p>Used by scripts/build-3d.js (headless). It builds every model in models.js, writes GLB and renders the thumbnails.</p>
+<script type="module">
+import * as THREE from '../../assets/vendor/three/three.module.min.js';
+import { GLTFExporter } from './vendor/GLTFExporter.js';
+import { RoundedBoxGeometry } from './vendor/RoundedBoxGeometry.js';
+import { mergeGeometries, mergeVertices } from '../../assets/vendor/three/BufferGeometryUtils.js';
+import { library, CATEGORIES } from './models.js';
+import gl from '../../assets/js/le-3d-gl.js';
+
+const LIB = library(THREE, { RoundedBoxGeometry, mergeVertices });
+
+function bake(group) {
+  group.updateMatrixWorld(true);
+  const by = new Map();
+  group.traverse((o) => {
+    if (!o.isMesh) return;
+    let g = o.geometry.clone();
+    g.applyMatrix4(o.matrixWorld);
+    Object.keys(g.attributes).forEach((k) => { if (k !== 'position' && k !== 'normal') g.deleteAttribute(k); });
+    if (!g.attributes.normal) g.computeVertexNormals();
+    g = mergeVertices(g.index ? g.toNonIndexed() : g, 1e-5);
+    const key = o.material.name + '|' + o.material.color.getHexString();
+    if (!by.has(key)) by.set(key, { mat: o.material, list: [] });
+    by.get(key).list.push(g);
+  });
+  const parts = [...by.values()].map((v) => ({ mat: v.mat, geo: v.list.length > 1 ? mergeGeometries(v.list, false) : v.list[0] }));
+  const box = new THREE.Box3();
+  parts.forEach((p) => { p.geo.computeBoundingBox(); box.union(p.geo.boundingBox); });
+  const c = box.getCenter(new THREE.Vector3());
+  let rmax = 0;
+  parts.forEach((p) => { const a = p.geo.attributes.position; for (let i = 0; i < a.count; i++) { const d = Math.hypot(a.getX(i) - c.x, a.getY(i) - c.y, a.getZ(i) - c.z); if (d > rmax) rmax = d; } });
+  const s = 0.9995 / rmax;
+  const scene = new THREE.Scene();
+  let verts = 0, tris = 0;
+  parts.forEach((p) => {
+    const g = p.geo;
+    g.translate(-c.x, -c.y, -c.z); g.scale(s, s, s);
+    const pa = g.attributes.position, na = g.attributes.normal;
+    const P = new Int16Array(pa.count * 3), N = new Int8Array(pa.count * 3), v = new THREE.Vector3();
+    for (let i = 0; i < pa.count; i++) {
+      P[i * 3] = Math.round(Math.max(-1, Math.min(1, pa.getX(i))) * 32767); P[i * 3 + 1] = Math.round(Math.max(-1, Math.min(1, pa.getY(i))) * 32767); P[i * 3 + 2] = Math.round(Math.max(-1, Math.min(1, pa.getZ(i))) * 32767);
+      v.set(na.getX(i), na.getY(i), na.getZ(i)); if (v.lengthSq() < 1e-12) v.set(0, 1, 0); v.normalize();
+      N[i * 3] = Math.round(v.x * 127); N[i * 3 + 1] = Math.round(v.y * 127); N[i * 3 + 2] = Math.round(v.z * 127);
+    }
+    const q = new THREE.BufferGeometry();
+    q.setAttribute('position', new THREE.BufferAttribute(P, 3, true));
+    q.setAttribute('normal', new THREE.BufferAttribute(N, 3, true));
+    const idx = g.index.array; q.setIndex(new THREE.BufferAttribute(pa.count < 65536 ? new Uint16Array(idx) : new Uint32Array(idx), 1));
+    verts += pa.count; tris += idx.length / 3;
+    const mat = new THREE.MeshStandardMaterial({ color: p.mat.color.clone(), roughness: 0.5, metalness: p.mat.name === 'gold' || p.mat.name === 'silver' ? 1 : 0 });
+    mat.name = p.mat.name;
+    const me = new THREE.Mesh(q, mat); me.name = p.mat.name;
+    scene.add(me);
+  });
+  return { scene, verts, tris };
+}
+
+function b64(buf) { let s = ''; const a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode.apply(null, a.subarray(i, i + 0x8000)); return btoa(s); }
+const VIEW = { rx: 14, ry: -26, rz: 0, fov: 30, zoom: 1, light: 'studio', finish: 'glossy', shadow: true };
+
+window.list = () => LIB.map((d) => ({ id: d.id, name: d.name, cat: d.cat, tags: d.tags, main: d.main, accent: d.accent, view: d.view || null }));
+window.cats = () => CATEGORIES;
+window.build = async (ids, thumb) => {
+  const out = [];
+  for (const d of LIB.filter((x) => !ids || ids.includes(x.id))) {
+    const { scene, verts, tris } = bake(d.make());
+    const glb = await new GLTFExporter().parseAsync(scene, { binary: true });
+    const url = URL.createObjectURL(new Blob([glb], { type: 'model/gltf-binary' }));
+    const cv = await gl.draw(url, Object.assign({}, VIEW, d.view || {}), thumb || 256, thumb || 256);
+    const webp = await new Promise((res) => cv.toBlob(res, 'image/webp', 0.9));
+    out.push({ id: d.id, glb: b64(glb), thumb: b64(await webp.arrayBuffer()), verts, tris });
+    URL.revokeObjectURL(url);
+  }
+  return out;
+};
+window.ready = true;
+</script>
+</body></html>

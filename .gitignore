@@ -1,0 +1,59 @@
+/*.png
+node_modules/
+.claude/worktrees/
+
+# local model evaluation downloads (scripts/fetch-models.js)
+/assets/models/local/
+# large background-remover models built by `node scripts/fetch-models.js pro` (over 100 MB each; uploaded to S3 by scripts/deploy.sh)
+/assets/models/pro/
+# AI upscaler model built by `node scripts/fetch-models.js upscale` (5 MB; uploaded to S3 by scripts/deploy.sh)
+/assets/models/upscale/
+__pycache__/
+
+# maps lab: larger depth candidates fetched by scripts/fetch-maps-models.js
+/assets/models/maps/local/
+
+# OCR language packs fetched by scripts/fetch-ocr-data.js (the English pack is committed)
+/assets/models/ocr/more/
+
+# Chinese, Japanese and Korean fonts, fetched at deploy time (node scripts/fetch-fonts.js --cjk; see docs/FONTS.md)
+/assets/fonts/cjk/
+# camera RAW module build cache: toolchain, sources, objects (tools/raw-decoder/build.sh)
+/tools/raw-decoder/.cache/
+# sample RAW files fetched by scripts/fetch-raw-samples.js
+/labs/raw/samples/
+__pycache__/
+
+# local API key files (never commit; read only by build-time scripts)
+/secrets/
+# image generator run log (scripts/gen-stock.mjs); holds no key
+/scripts/.gen-stock-progress.json
+# full-size stock photos (~110 MB): deployed from the working copy, kept out of git for now
+/assets/photos/stock/**/*-full.jpg
+
+# scratch files and design-review screenshots (kept local; the review notes and checker scripts are committed)
+/.benchtmp/
+/docs/redesign/**/*.jpg
+/docs/redesign/**/*.png
+/docs/redesign/**/*.webm
+/docs/redesign/**/*.mp4
+# launch video masters: upload to YouTube / Product Hunt (the GIFs and stills are committed)
+/docs/launch/**/*.mp4
+/docs/launch/**/*.webm
+
+# pet answers model (scripts/build-pet-brain.js keeps a local copy; the app downloads it from Hugging Face)
+/assets/models/embed/*.onnx
+
+# model backup copies for s3://<bucket>/models/ (scripts/models-backup.js; uploaded by hand or deploy.sh --models)
+/dist/
+
+# PaddleOCR text reader models fetched by scripts/fetch-paddle-ocr.js (uploaded to S3 by scripts/deploy.sh; the
+# dictionaries next to them, *.dict.txt, are committed)
+/assets/models/ocr/paddle/*.onnx
+
+# the classic reader's sharper language data (best_int), fetched by scripts/fetch-ocr-data.js --best-int (uploaded with the site)
+/assets/models/ocr/best/
+/assets/data/templates/gallery/previews/_sheet.html
+
+# how long each test took last time, used to share the work out (tests/run.js)
+/tests/.timings.json

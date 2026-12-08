@@ -1,0 +1,176 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s71-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s71-glow" cx="0.28" cy="0.3" r="0.52">
+    <stop offset="0%" class="c-stop-accent" stop-color="#06B6D4" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s71-glow-2" cx="0.78" cy="0.72" r="0.45">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.12"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s71-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s71-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s71-glow-2)"/>
+
+<!-- Main Lab Biomarker Panel Card -->
+<rect x="64" y="76" width="600" height="456" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="54" y="66" width="600" height="456" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="54" y="66" width="600" height="456" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Header -->
+<rect x="78" y="86" width="42" height="42" rx="12" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="78" y="86" width="42" height="42" rx="12" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="1.5"/>
+<!-- Lab Test Tube Vector Icon -->
+<rect x="94" y="95" width="10" height="23" rx="5" fill="none" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2"/>
+<line x1="92" y1="95" x2="106" y2="95" class="c-accent-stroke" stroke="#06B6D4" stroke-width="2" stroke-linecap="round"/>
+<rect x="96" y="106" width="6" height="10" rx="3" class="c-accent" fill="#06B6D4"/>
+
+<rect x="134" y="92" width="162" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="134" y="110" width="112" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<!-- Range Legend Pills -->
+<rect x="382" y="94" width="76" height="24" rx="12" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="395" cy="106" r="4" class="c-success" fill="#10B981"/>
+<rect x="404" y="103" width="42" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<rect x="466" y="94" width="78" height="24" rx="12" class="c-warning-soft" fill="#FFFBEB"/>
+<circle cx="479" cy="106" r="4" class="c-warning" fill="#F59E0B"/>
+<rect x="488" y="103" width="44" height="6" rx="3" class="c-warning" fill="#F59E0B"/>
+
+<line x1="54" y1="142" x2="654" y2="142" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Row 1: Optimal Biomarker (HbA1c) -->
+<rect x="76" y="158" width="556" height="62" rx="12" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.65"/>
+<rect x="92" y="172" width="96" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="92" y="186" width="62" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<!-- Segmented Range Bar -->
+<rect x="234" y="180" width="90" height="10" rx="5" class="c-danger-soft" fill="#FEF2F2"/>
+<rect x="328" y="180" width="142" height="10" rx="5" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="328" y="180" width="142" height="10" rx="5" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="1"/>
+<rect x="474" y="180" width="76" height="10" rx="5" class="c-warning-soft" fill="#FFFBEB"/>
+<!-- Marker Pin -->
+<circle cx="394" cy="185" r="8" class="c-surface" fill="#FFFFFF"/>
+<circle cx="394" cy="185" r="5" class="c-success" fill="#10B981"/>
+<rect x="566" y="174" width="50" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="576" y="182" width="30" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Row 2: Borderline Biomarker (ApoB) -->
+<rect x="76" y="232" width="556" height="62" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="76" y="232" width="556" height="62" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="92" y="246" width="84" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="92" y="260" width="72" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="234" y="254" width="150" height="10" rx="5" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="388" y="254" width="92" height="10" rx="5" class="c-warning-soft" fill="#FFFBEB"/>
+<rect x="484" y="254" width="66" height="10" rx="5" class="c-danger-soft" fill="#FEF2F2"/>
+<circle cx="436" cy="259" r="8" class="c-surface" fill="#FFFFFF"/>
+<circle cx="436" cy="259" r="5" class="c-warning" fill="#F59E0B"/>
+<rect x="566" y="248" width="50" height="22" rx="11" class="c-warning-soft" fill="#FFFBEB"/>
+<rect x="576" y="256" width="30" height="6" rx="3" class="c-warning" fill="#F59E0B"/>
+
+<!-- Row 3: Optimal Biomarker (hs-CRP) -->
+<rect x="76" y="306" width="556" height="62" rx="12" class="c-surface-alt" fill="#F1F5F9" fill-opacity="0.65"/>
+<rect x="92" y="320" width="108" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="92" y="334" width="54" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="234" y="328" width="170" height="10" rx="5" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="234" y="328" width="170" height="10" rx="5" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="1"/>
+<rect x="408" y="328" width="78" height="10" rx="5" class="c-warning-soft" fill="#FFFBEB"/>
+<rect x="490" y="328" width="60" height="10" rx="5" class="c-danger-soft" fill="#FEF2F2"/>
+<circle cx="308" cy="333" r="8" class="c-surface" fill="#FFFFFF"/>
+<circle cx="308" cy="333" r="5" class="c-success" fill="#10B981"/>
+<rect x="566" y="322" width="50" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="576" y="330" width="30" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Row 4: Elevated Biomarker (LDL-P) -->
+<rect x="76" y="380" width="556" height="62" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="76" y="380" width="556" height="62" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<rect x="92" y="394" width="90" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="92" y="408" width="68" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="234" y="402" width="144" height="10" rx="5" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="382" y="402" width="84" height="10" rx="5" class="c-warning-soft" fill="#FFFBEB"/>
+<rect x="470" y="402" width="80" height="10" rx="5" class="c-danger-soft" fill="#FEF2F2"/>
+<circle cx="498" cy="407" r="8" class="c-surface" fill="#FFFFFF"/>
+<circle cx="498" cy="407" r="5" class="c-danger" fill="#EF4444"/>
+<rect x="566" y="396" width="50" height="22" rx="11" class="c-danger-soft" fill="#FEF2F2"/>
+<rect x="576" y="404" width="30" height="6" rx="3" class="c-danger" fill="#EF4444"/>
+
+<!-- Footer Summary Strip -->
+<rect x="76" y="458" width="400" height="44" rx="12" class="c-primary-soft" fill="#EEF2FF"/>
+<circle cx="98" cy="480" r="8" class="c-primary" fill="#4F46E5"/>
+<rect x="116" y="476" width="180" height="8" rx="4" class="c-primary" fill="#4F46E5"/>
+<rect x="308" y="477" width="110" height="6" rx="3" class="c-primary" fill="#4F46E5" fill-opacity="0.45"/>
+
+<!-- Floating 2.5D Longitudinal Trend Widget (Top-Right) -->
+<rect x="518" y="48" width="246" height="156" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="510" y="40" width="246" height="156" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="510" y="40" width="246" height="156" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<rect x="528" y="58" width="102" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="528" y="72" width="68" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="684" y="56" width="54" height="20" rx="10" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="694" y="63" width="34" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<!-- Mini Sparkline with Target Band -->
+<rect x="528" y="102" width="210" height="44" rx="8" class="c-success-soft" fill="#ECFDF5" fill-opacity="0.6"/>
+<path d="M534 146 L572 132 L610 138 L648 118 L686 122 L728 106" fill="none" class="c-primary-stroke" stroke="#4F46E5" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="572" cy="132" r="3.5" class="c-primary" fill="#4F46E5"/>
+<circle cx="648" cy="118" r="3.5" class="c-primary" fill="#4F46E5"/>
+<circle cx="728" cy="106" r="5" class="c-success" fill="#10B981"/>
+
+<rect x="528" y="164" width="84" height="14" rx="7" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="622" y="164" width="116" height="14" rx="7" class="c-primary-soft" fill="#EEF2FF"/>
+
+<!-- Floating 2.5D Clinical Insight Pill (Bottom-Right) -->
+<rect x="502" y="428" width="256" height="122" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="494" y="420" width="256" height="122" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="494" y="420" width="256" height="122" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Circular Biomarker Score Ring -->
+<circle cx="546" cy="481" r="30" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="8"/>
+<path d="M546 451 A30 30 0 1 1 519 495" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="8" stroke-linecap="round"/>
+<circle cx="546" cy="481" r="14" class="c-success-soft" fill="#ECFDF5"/>
+<path d="M539 481 L543.5 485.5 L553 476 L554.5 477.5 L543.5 488.5 L537.5 482.5 Z" class="c-success" fill="#10B981"/>
+
+<rect x="594" y="452" width="120" height="9" rx="4.5" class="c-ink" fill="#0F172A"/>
+<rect x="594" y="470" width="136" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="594" y="484" width="108" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.65"/>
+<rect x="594" y="502" width="92" height="18" rx="9" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="606" y="508" width="68" height="6" rx="3" class="c-success" fill="#10B981"/>
+</svg>

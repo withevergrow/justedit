@@ -1,0 +1,1897 @@
+{
+  "area": "background-generators",
+  "title": "Backgrounds, patterns and glass effects",
+  "blurb": "Make backgrounds from patterns, gradients, waves, blobs, textures and glass looks, or turn a photo into glass, fabric or light.",
+  "icon": "sparkles",
+  "hue": "photo",
+  "order": 9,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "pattern-maker",
+      "title": "Make a repeating pattern from icons",
+      "summary": "Turn icons into a pattern that repeats without a seam, then use it as the page background. Start from a ready-made pattern and change the icons, layout and colours.",
+      "time": "4 min",
+      "featured": true,
+      "keywords": [
+        "pattern",
+        "seamless pattern",
+        "repeat",
+        "wallpaper",
+        "icon pattern",
+        "tile",
+        "background pattern",
+        "wrapping paper",
+        "motif"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "video": {
+        "name": "pattern-maker",
+        "alt": "Screen recording: Apps, then Pattern maker opens in a large window. A ready-made travel pattern called Island hop is chosen, Shuffle is pressed twice to try new looks, and Use as background puts the pattern on the page.",
+        "caption": "From Apps to a pattern on the page: pick one, shuffle, use as background."
+      },
+      "steps": [
+        {
+          "title": "Open the Pattern maker",
+          "text": "In the Design Studio, open a design first (a blank size or a photo). Then choose **Apps** on the left and **Pattern maker** in the **Generate** group. The maker opens in a large window.",
+          "shot": {
+            "name": "pattern-maker-apps",
+            "alt": "The Apps list in the Design Studio with the Pattern maker row ringed, under the Generate heading.",
+            "caption": "Apps, then Pattern maker."
+          }
+        },
+        {
+          "title": "Pick a ready-made pattern",
+          "text": [
+            "On the left is the library. Under **Patterns**, choose **Our icons** for patterns built from the app's own icons, **Classic** for geometric ones, or **My patterns** for ones you saved. Click a tile to try it. The big preview in the middle changes at once.",
+            "The line above the preview says how big your page is, for example \"Repeats seamlessly across the 1080 × 1350 page\"."
+          ],
+          "shot": {
+            "name": "pattern-maker-open",
+            "alt": "The Pattern maker window. The library of ready-made patterns is on the left, a pattern of food icons in the middle, and the settings on the right.",
+            "caption": "Library on the left, preview in the middle, settings on the right."
+          }
+        },
+        {
+          "title": "Try Shuffle",
+          "text": "Under the preview, choose **Shuffle**. It tries a new designed look and keeps your icons. If you do not like it, choose **Undo** next to it. **Redo** brings it back and **Zoom in** gives a closer look at the repeat."
+        },
+        {
+          "title": "Change the layout and the colours",
+          "text": [
+            "The settings on the right are in groups: **Your icons**, **Layout**, **Spacing**, **Size**, **Rotation** and **Colours**. Each group has its own **Reset**. Change anything and the preview follows.",
+            "For example, under **Layout** choose **Half-drop** or **Diamond** to move the icons around. Under **Colours** choose a colour set such as **Citrus** or **Berry**."
+          ],
+          "shot": {
+            "name": "pattern-maker-layout",
+            "alt": "The Layout group of the settings: Grid, Brick, Half-drop and Scatter, then six more arrangements with Diamond selected, and a New arrangement button.",
+            "caption": "Layout: how the icons are arranged."
+          }
+        },
+        {
+          "title": "Put it on the page",
+          "text": "Choose **Use as background** at the top or the bottom. The window closes and the pattern fills the page behind everything. A message at the bottom says \"Pattern set as the background\" with an **Undo** link. Use **Add to design** instead if you want the pattern as a layer you can move and resize.",
+          "shot": {
+            "name": "pattern-maker-result",
+            "alt": "A portrait page filled with a pattern of blue, orange and green travel icons on a pale blue background.",
+            "caption": "The pattern is now the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The library: Patterns, Icon sets and Icons",
+          "text": [
+            "The three buttons at the top of the library change what you pick from. **Patterns** are finished looks to start from. **Icon sets** fill the pattern with a themed collection at once. **Icons** lets you search the icons, emoji and shapes and tap to add or take out single ones.",
+            "Under **Patterns** there are three groups: **Our icons**, **Classic** and **My patterns**. Tap a tile to use it. You can then change anything in the maker."
+          ],
+          "shot": {
+            "name": "pattern-maker-library",
+            "alt": "The library column showing the Our icons patterns, with Island hop selected.",
+            "caption": "The library, with Island hop chosen."
+          }
+        },
+        {
+          "title": "Your icons",
+          "text": "The first settings group shows **In your pattern**, the icons the pattern uses, for example \"7 of 24\". Click the small cross on an icon to take it out, or choose **Add icons** to put more in. When you use an icon set, the slider under it (\"Icons from the Food set\") chooses how many of the set's icons are used. Fewer icons make a calmer pattern and more make it richer."
+        },
+        {
+          "title": "Icon style",
+          "text": "Under **Icon style** the current style is shown, for example **Line**. Choose **Change** to see all the styles. Tap one and every icon in the pattern changes at once. There is also a choice to give each icon a different style at random; **Shuffle** picks the styles again."
+        },
+        {
+          "title": "Layout, spacing, size and rotation",
+          "bullets": [
+            "**Arrangement**: **Grid**, **Brick**, **Half-drop** or **Scatter**. **More arrangements** adds **Diamond**, **Random**, **Diagonal rows**, **Wave rows**, **Concentric** and **Honeycomb**.",
+            "**New arrangement** moves only the random parts, such as where icons land, their turns and their sizes.",
+            "**Space between icons** and **Margin at the edges** under **Spacing**.",
+            "**Icon size** and **Size variety** under **Size**. Size variety makes some icons bigger and some smaller.",
+            "**How icons turn** under **Rotation**: **Same angle** or **Random turns**, with an **Angle** slider, and **Alternate flip**, which mirrors every other icon."
+          ]
+        },
+        {
+          "title": "Colours and background",
+          "text": [
+            "Under **How icons are coloured** choose **One colour**, **Palette** (colours take turns), **Random**, **Duotone**, **Original** (each style's own colours) or **Brand kit** (the colours saved in your brand kit).",
+            "The **Colour sets** are ready-made palettes: Ink, Blush, Sage, Midnight, Coast, Citrus, Play, Champagne, Berry, Forest, Sunset and Mono. Under **Your colours** tap a colour to change it, or use **Add** and **Remove**.",
+            "The **Background** row sets the colour behind the icons. The chequered circle is a see-through background. **Custom** lets you pick any colour. **Gradient background** fades the background into a second colour."
+          ],
+          "shot": {
+            "name": "pattern-maker-colours",
+            "alt": "The Colours group: How icons are coloured with six choices, twelve colour sets, Your colours with Add and Remove, and a row of background colours ending in Custom.",
+            "caption": "Colours: how icons are coloured, colour sets and the background."
+          },
+          "note": "The gradient background is part of the page and is not included when you download the repeating tile, because a fade would not repeat."
+        },
+        {
+          "title": "Use as background, Add to design and Download",
+          "bullets": [
+            "**Use as background** fills the page with the pattern, behind everything.",
+            "**Add to design** adds the pattern as a layer in the middle of the page. You can move, resize, turn and fade it like any layer.",
+            "**Download** (bottom left) saves the repeating tile as a file you can use in another program."
+          ]
+        }
+      ],
+      "tips": [
+        "Start from a ready-made pattern that is close to what you want, then change one thing at a time. **Undo** steps back.",
+        "Fewer, bigger icons with plenty of spacing work best behind text.",
+        "Everything is drawn on your device. Nothing is uploaded."
+      ],
+      "faq": [
+        {
+          "q": "Will the pattern have visible seams?",
+          "a": "The pattern is built to repeat without a seam. Icons that cross one edge carry on from the opposite edge."
+        },
+        {
+          "q": "Can I use my own drawings?",
+          "a": "Yes. In the **Icons** part of the library you can add your own SVG files as motifs. Plain SVGs work best."
+        },
+        {
+          "q": "How do I change the pattern again later?",
+          "a": "If you used **Add to design**, select the pattern layer and choose **Edit pattern** on its bar to come back to the maker."
+        }
+      ],
+      "related": [
+        "gradient-backgrounds",
+        "texture-backgrounds",
+        "backgrounds-and-colours",
+        "illustrations"
+      ]
+    },
+    {
+      "slug": "gradient-backgrounds",
+      "title": "Make a gradient background",
+      "summary": "Pick a grainy gradient for the page, then change its shape, colours, softness and grain. Download it as a picture if you want.",
+      "time": "3 min",
+      "keywords": [
+        "gradient",
+        "mesh gradient",
+        "aurora",
+        "grainy gradient",
+        "background colour",
+        "ombre",
+        "blend",
+        "wallpaper"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "video": {
+        "name": "gradient-backgrounds",
+        "alt": "Screen recording: Apps, then Gradient backgrounds. A gradient called Chroma is tapped and fills the page, tapped again to open its controls, shuffled, changed to the Aurora shape, given random colours and reversed.",
+        "caption": "Tap a gradient for the page, tap again to fine-tune it."
+      },
+      "steps": [
+        {
+          "title": "Open Gradient backgrounds",
+          "text": "In the Design Studio, with a design open, choose **Apps** on the left and then **Gradient backgrounds**. The **Background** panel opens on its gradient gallery.",
+          "shot": {
+            "name": "gradients-apps",
+            "alt": "The Apps list with the Gradient backgrounds row ringed.",
+            "caption": "Apps, then Gradient backgrounds."
+          }
+        },
+        {
+          "title": "Tap a gradient",
+          "text": "The gallery shows **Grainy gradients**. Each tile has a name and a kind, such as Mesh, Blobs or Aurora. Use the chips above them (**All**, **Mesh**, **Blobs**, **Aurora**, **Swirl**, **Stripes**, **Glow** and more) to show one kind. Tap a tile and it fills the page.",
+          "shot": {
+            "name": "gradients-list",
+            "alt": "The gradient gallery with the Mesh chip ringed among the kind chips All, Mesh, Blobs, Aurora, Swirl and Stripes. Tiles named Iris haze, Chroma, Blush and others are below.",
+            "caption": "The gallery, with the kind chips at the top."
+          }
+        },
+        {
+          "title": "Tap it again to fine-tune",
+          "text": "Tap the same tile a second time to open its controls. At the top is the gradient's name and a **Shuffle** button for a whole new look. Under **Shape** you can show the same colours as any other kind of gradient.",
+          "shot": {
+            "name": "gradients-controls",
+            "alt": "The gradient controls. The Shape row is ringed, showing Mesh, Blobs, Aurora and Swirl pictures. Palette, Colours and Adjust follow. The page shows a swirling orange, teal and black gradient.",
+            "caption": "Shape, palette, colours and adjustments."
+          }
+        },
+        {
+          "title": "Adjust it",
+          "text": "Scroll the panel to **Adjust**. The sliders depend on the shape: for a swirl they are **Direction**, **Swirl**, **Softness**, **Bands** and **Warp**. Under **Grain & finish**, **Grain** and **Grain size** set the film grain, and **Vignette** darkens the edges.",
+          "shot": {
+            "name": "gradients-adjust",
+            "alt": "The Adjust and Grain and finish groups with sliders for Direction, Swirl, Softness, Bands, Warp, Grain, Grain size and Vignette.",
+            "caption": "Sliders change the page as you drag."
+          }
+        },
+        {
+          "title": "Use it or save it",
+          "text": "The gradient is already on the page as the background. Under **Use it**, **Add as a layer** puts a copy on the page as its own layer, and **PNG** or **JPG** download the gradient as a picture. Choose **All gradients** at the top to return to the gallery.",
+          "shot": {
+            "name": "gradients-use",
+            "alt": "The Use it group at the bottom of the panel. Add as a layer and PNG are ringed. Use as fill, JPG and Copy CSS are also shown.",
+            "caption": "Use it: add as a layer, or download."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Result on the page",
+          "text": "This is the page after choosing a swirl gradient. Words and photos you add later sit on top of it.",
+          "shot": {
+            "name": "gradients-result",
+            "alt": "A portrait page filled with a grainy swirling gradient of black, orange, teal and cream.",
+            "caption": "A grainy swirl gradient as the page background."
+          }
+        },
+        {
+          "title": "Shapes",
+          "text": "Under **Shape** you choose how the colours are laid out. The list includes Mesh, Blobs, Aurora, Swirl, Stripes, Glow, Smooth linear, Soft radial, Conic sweep, Liquid, Grain, Silk, Holographic, Glass orbs, Waves & dunes, Arches, Sunburst, Rings & halos, Ribbons, Glow edge, Vignette frame, Light leak, Clouds & fog and Metallic sheen. Each picture shows your current colours drawn in that shape. **New arrangement** keeps the colours and settings and moves things around."
+        },
+        {
+          "title": "Colours and palettes",
+          "bullets": [
+            "**Palette** has ready-made colour sets you can open and choose from.",
+            "Under **Colours**, tap a dot to change that colour, and use the **+** dot to add one.",
+            "**Random colours** picks new colours that go together.",
+            "**From my photo** takes the colours from a photo.",
+            "**Brand colours** uses your brand kit.",
+            "**Reverse** flips the order of the colours."
+          ]
+        },
+        {
+          "title": "Move the colour points (mesh)",
+          "text": "On a mesh gradient there is a **Move colour points** group. Each point carries one colour. **Add** puts in another point (the panel shows, for example, \"5 of 12 points\") and **Remove** takes the last one away. You can drag the points on the page, and the blend follows."
+        },
+        {
+          "title": "Add as a layer, Use as fill and Copy CSS",
+          "text": "Some buttons under **Use it** are greyed out when they do not apply. **Use as fill** puts the gradient inside shapes or text you have selected. **Copy CSS** copies the gradient as code for websites. **PNG** and **JPG** save the gradient at the page size, with the grain, made on your device."
+        },
+        {
+          "title": "Waves and shapes, and more styles",
+          "text": "Below the grainy gradients, the same panel lists **Waves & shapes** and **More styles**. **Waves & shapes** are described in [Waves and shapes](help:waves-and-shapes)."
+        },
+        {
+          "title": "A gradient as a shape",
+          "text": "Right-click a gradient tile (or press the menu key) to add it to the page as a shape filled with the gradient."
+        }
+      ],
+      "tips": [
+        "The gradient is drawn at the size of your page, so it stays smooth on a large print.",
+        "A little grain stops visible banding, so keep **Grain** above zero for printing."
+      ],
+      "faq": [
+        {
+          "q": "How do I get back to a gradient I made?",
+          "a": "Open **Gradient backgrounds** again and tap the gradient on the page, or choose **Edit** on its tile. Your settings come back."
+        },
+        {
+          "q": "Is the gradient a picture?",
+          "a": "It is drawn from its settings, so it stays sharp at any size and you can change it again. **PNG** and **JPG** make a picture of it."
+        }
+      ],
+      "related": [
+        "waves-and-shapes",
+        "blurry-blobs",
+        "texture-backgrounds",
+        "backgrounds-and-colours"
+      ]
+    },
+    {
+      "slug": "waves-and-shapes",
+      "title": "Add waves, peaks and shapes",
+      "summary": "Thirteen generators draw layered waves, mountain ridges, blobs, dots, lines and sunbursts. Tap one for the background or as an element, then shape it with a few sliders.",
+      "time": "3 min",
+      "keywords": [
+        "waves",
+        "layered waves",
+        "mountains",
+        "peaks",
+        "blob",
+        "low poly",
+        "sunburst",
+        "topography",
+        "squiggle",
+        "halftone",
+        "shapes",
+        "divider",
+        "svg"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "video": {
+        "name": "waves-and-shapes",
+        "alt": "Screen recording: Apps, then Waves and shapes. Layered peaks is tapped and fills the page, the Layers slider is dragged, Shuffle is pressed, and Random colours gives the peaks blue and pink colours.",
+        "caption": "Tap Layered peaks, add layers, shuffle and change the colours."
+      },
+      "steps": [
+        {
+          "title": "Open Waves and shapes",
+          "text": "In the Design Studio, with a design open, choose **Apps** and then **Waves and shapes**. The panel is called **Waves & shapes**.",
+          "shot": {
+            "name": "waves-apps",
+            "alt": "The Apps list with the Waves and shapes row ringed.",
+            "caption": "Apps, then Waves and shapes."
+          }
+        },
+        {
+          "title": "Choose where a tap puts it",
+          "text": "Under **A tap adds it**, choose **As the background** to fill the page, or **As an element** to add it as a graphic you can move and resize. Then tap a generator. They are grouped as **Waves**, **Shapes** and **Lines**.",
+          "shot": {
+            "name": "waves-list",
+            "alt": "The Waves and shapes panel. The As the background choice is ringed. Tiles for Layered waves, Layered peaks, Stacked steps, Blob, Blob scene, Blurry blobs, Circle scatter and Low-poly are below.",
+            "caption": "As the background or as an element, then a tile."
+          }
+        },
+        {
+          "title": "Shape it with the sliders",
+          "text": "The panel changes to the controls for that generator. Under **Adjust** there are a few sliders named for what they do. For Layered peaks they are **Layers**, **Height**, **Peaks** and **Jaggedness**. The header card has a **Shuffle** button, which gives a new arrangement with the same settings and colours.",
+          "shot": {
+            "name": "waves-controls",
+            "alt": "The controls for Layered peaks. The Adjust heading is ringed above sliders for Layers, Height, Peaks and Jaggedness. The page shows layers of mountain ridges in warm colours.",
+            "caption": "Adjust: a few sliders for each generator."
+          }
+        },
+        {
+          "title": "Change the colours",
+          "text": "Under **Colours** the backdrop colour comes first, then the colours of the shapes. Tap a dot to change it. **Random colours**, **From my photo**, **Brand colours** and **Reverse** work as in the gradient panel. **Flat colour** fills each shape with one colour. **Gradient** blends each shape into the next.",
+          "shot": {
+            "name": "waves-use",
+            "alt": "The bottom of the controls: colour dots, Flat colour and Gradient choice, the See-through backdrop switch, and the Use it buttons. See-through backdrop and Add as element are ringed.",
+            "caption": "Colours, backdrop and Use it."
+          }
+        },
+        {
+          "title": "Keep it or move it",
+          "text": "Under **Use it**, the first button shows what it is now, for example **This is the background**. **Add as element** adds a copy as a graphic you can move and resize. **SVG** downloads it as a vector file.",
+          "shot": {
+            "name": "waves-result",
+            "alt": "A portrait page filled with layered mountain ridges in cream, peach, rose and deep purple.",
+            "caption": "Layered peaks as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The thirteen generators",
+          "bullets": [
+            "**Layered waves**: smooth waves stacked from the start line down.",
+            "**Layered peaks**: mountain ridges, paler at the back.",
+            "**Stacked steps**: layers of flat steps, like a skyline.",
+            "**Blob**: one smooth organic shape.",
+            "**Blob scene**: rings of blobs growing out of the corners.",
+            "**Blurry blobs**: soft, blurred blobs of colour as a vector. For more control, see [Blurry blobs](help:blurry-blobs).",
+            "**Circle scatter**: dots and rings scattered across the page.",
+            "**Low-poly**: faceted triangles shading across your colours.",
+            "**Flowing lines**: a family of lines flowing and fanning together.",
+            "**Topography**: contour lines of an imaginary landscape.",
+            "**Squiggle**: hand-drawn loops travelling across the page.",
+            "**Halftone dots**: a grid of dots fading across the page.",
+            "**Sunburst**: rays from a centre, in alternating colours."
+          ]
+        },
+        {
+          "title": "See-through backdrop",
+          "text": "Switch on **See-through backdrop** to draw only the shapes. The page behind shows through. This is useful for a wave along the bottom of a poster."
+        },
+        {
+          "title": "Come back and change it",
+          "text": "Choose **All waves & shapes** at the top of the controls to go back to the list of generators."
+        }
+      ],
+      "tips": [
+        "Fewer layers and a lower **Height** leave room for text.",
+        "Choose **As an element** when you want to place a wave only along an edge."
+      ],
+      "faq": [
+        {
+          "q": "Are these pictures or vectors?",
+          "a": "They are drawn from the settings, so they stay sharp at any size. **SVG** downloads a vector file."
+        }
+      ],
+      "related": [
+        "gradient-backgrounds",
+        "blurry-blobs",
+        "svg-shape-generator",
+        "backgrounds-and-colours"
+      ]
+    },
+    {
+      "slug": "blurry-blobs",
+      "title": "Add blurry blobs and soft glows",
+      "summary": "Soft, blurred shapes of colour with grain, from 275 presets. Add one, change its shape, colours, blur and grain, or use it as the background.",
+      "time": "3 min",
+      "keywords": [
+        "blurry blobs",
+        "blob",
+        "aura",
+        "glow",
+        "orb",
+        "grainy",
+        "gradient blob",
+        "fluid",
+        "soft shape",
+        "background"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Blurry blobs",
+          "text": "In the Design Studio, with a design open, choose **Apps** and then **Blurry blobs**.",
+          "shot": {
+            "name": "blobs-apps",
+            "alt": "The Apps list with the Blurry blobs row ringed.",
+            "caption": "Apps, then Blurry blobs."
+          }
+        },
+        {
+          "title": "Pick a blob or randomise one",
+          "text": "The panel shows presets with names such as Cotton candy, Sky cloud and Sunset cloud. The search box finds blobs by colour (blue, pink, gold), shape (ring, cloud, swoosh) or name, and the chips under it narrow the list. Tap a blob to add it to the page. Or choose **Randomise a blob** for a new one.",
+          "shot": {
+            "name": "blobs-list",
+            "alt": "The Blurry blobs panel with a search box, category chips, the Randomise a blob button ringed, and tiles of soft coloured blobs below.",
+            "caption": "Presets, search, and Randomise a blob."
+          }
+        },
+        {
+          "title": "Change the shape and colours",
+          "text": "The blob is added as an element, and the panel changes to its controls. At the top is a preview, the blob's name and three buttons: **Randomise**, **New shape** and **Undo**. Below are the **Shape** choices and then **Complexity**, **Smoothness** and **Size**.",
+          "shot": {
+            "name": "blobs-controls",
+            "alt": "The blob controls: a preview of an orange to purple cloud, buttons Randomise, New shape and Undo, switches for Keep colours and Keep shape family, and the Shape group starting with Lobes, Bean, Drop and Comma. The same blob is on the page.",
+            "caption": "A blob selected on the page, with its controls."
+          }
+        },
+        {
+          "title": "Soften it and add grain",
+          "text": "Scroll down to **Softness** and **Grain & noise**. **Blur** and **Fade out** set how soft the edges are. **Grain** adds film grain; **Film grain** or **Stipple** chooses the kind, with **Amount** and **Grain size** below.",
+          "shot": {
+            "name": "blobs-soft",
+            "alt": "The Softness group with Blur and Fade out sliders, then Grain and noise with a Grain switch, Film grain and Stipple choice, and Amount and Grain size sliders.",
+            "caption": "Softness and grain."
+          }
+        },
+        {
+          "title": "Use it as the background",
+          "text": "At the bottom, under **Use it**, choose **Use as background** to fill the page with the blob, behind everything. **Add a copy** adds another blob like it as a free element. **SVG** downloads it as a vector file.",
+          "shot": {
+            "name": "blobs-use",
+            "alt": "The Use it group with Use as background, Add a copy and SVG buttons, below the Opacity, Blend and Presets groups.",
+            "caption": "Use it: as the background, or add a copy."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Result",
+          "text": "This is the page after **Use as background**. The blob is stretched to fill the page and sits behind anything you add.",
+          "shot": {
+            "name": "blobs-result",
+            "alt": "A portrait page with a large soft blob that fades from orange on the left through pink to purple on the right, on white.",
+            "caption": "A blob used as the background."
+          }
+        },
+        {
+          "title": "Shape",
+          "text": [
+            "Under **Shape** the **Organic** group has **Lobes**, **Bean**, **Drop**, **Comma**, **Pebble**, **Puffy**, **Soft star** and **Arch**. The **Classic** group has **Blob**, **Cloud**, **Swoosh**, **Ring**, **Dome**, **Wisps**, **Mesh orb** and **Glow**.",
+            "**Complexity** sets how many bumps, puffs or strands the shape has. **Smoothness** makes the curves rounder or livelier. **Size** sets how much of its box the shape fills."
+          ],
+          "shot": {
+            "name": "blobs-shape",
+            "alt": "The Complexity, Smoothness and Size sliders, then Colours with three colour dots, ready-made colour sets, and the Linear, Radial, Mesh glow and Patches choice with a Direction slider.",
+            "caption": "Shape sliders and colours."
+          }
+        },
+        {
+          "title": "Randomise, New shape and Keep colours",
+          "bullets": [
+            "**Randomise** makes a whole new blob: shape, softness and colours.",
+            "**New shape** keeps the settings and colours and makes a new arrangement.",
+            "**Keep colours** makes Randomise change only the shape and softness.",
+            "**Keep shape family** makes Randomise stay a bean, a star or a cloud.",
+            "**Undo** steps back one change."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "Under **Colours**, choose how the colours blend: **Linear**, **Radial**, **Mesh glow** or **Patches**. **Direction** sets which way the gradient runs. Tap a colour to change it."
+        },
+        {
+          "title": "Layers around the shape",
+          "text": "The **Layers** group works with the organic shapes (Lobes, Bean, Drop, Comma, Pebble, Puffy, Soft star and Arch). It adds echo outlines, ripples, a glitch outline or small blobs around the main shape."
+        },
+        {
+          "title": "Opacity and blend",
+          "text": "**Opacity** sets how see-through the blob is. **Blend** sets how it mixes with what is under it, for example **Multiply**, **Screen**, **Overlay** or **Soft light**."
+        },
+        {
+          "title": "Presets",
+          "text": "The **Presets** group applies a preset to the blob you have selected. It keeps its place on the page."
+        }
+      ],
+      "tips": [
+        "A big blob with a high **Blur** makes a soft glow behind a title.",
+        "Several blobs of different colours, each added as an element, make a layered glow."
+      ],
+      "faq": [
+        {
+          "q": "How do I edit a blob later?",
+          "a": "Select it on the page and choose **Edit blob** in the bar at the top. The controls come back."
+        }
+      ],
+      "related": [
+        "gradient-backgrounds",
+        "waves-and-shapes",
+        "glass-and-light",
+        "backgrounds-and-colours"
+      ]
+    },
+    {
+      "slug": "texture-backgrounds",
+      "title": "Use a paper or fabric texture as the background",
+      "summary": "Give the page a printed, tactile surface: grain, paper, canvas, concrete or linen. Paper is the base colour and Ink colours the grain.",
+      "time": "2 min",
+      "keywords": [
+        "texture",
+        "paper texture",
+        "canvas",
+        "linen",
+        "concrete",
+        "grain",
+        "paper background",
+        "stationery"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Open Texture backgrounds",
+          "text": "In the Design Studio, with a design open, choose **Apps** and then **Texture backgrounds**. The **Background** panel opens on **Paper & textures**.",
+          "shot": {
+            "name": "textures-apps",
+            "alt": "The Apps list with the Texture backgrounds row ringed.",
+            "caption": "Apps, then Texture backgrounds."
+          }
+        },
+        {
+          "title": "Choose your paper and ink colours",
+          "text": "At the top are two colour buttons. **Paper** is the base colour of the page. **Ink** is the colour of the grain drawn over it. Tap a button, then type a colour code or pick one, such as a cream paper with brown ink. The small texture pictures below take your **Paper** colour too, so you see the result before you choose.",
+          "shot": {
+            "name": "textures-colours",
+            "alt": "The Ink and Paper colour buttons ringed, set to dark brown and warm cream. The five texture pictures below are tinted cream.",
+            "caption": "Paper is the base, Ink is the grain."
+          }
+        },
+        {
+          "title": "Tap a texture",
+          "text": "The textures are **Grain**, **Paper**, **Canvas**, **Concrete** and **Linen**. Tap one and it fills the page. Change **Ink** or **Paper** afterwards and the page updates.",
+          "shot": {
+            "name": "textures-picked",
+            "alt": "The Canvas texture is ringed in the panel and the page shows a fine vertical weave on cream paper.",
+            "caption": "Canvas chosen."
+          }
+        },
+        {
+          "title": "Add your words and photos",
+          "text": "Close the panel. Add text and photos on top. The texture is drawn at the size of your page, so it stays crisp when you download.",
+          "shot": {
+            "name": "textures-result",
+            "alt": "A portrait page filled with cream paper and a fine canvas weave.",
+            "caption": "The texture fills the page."
+          }
+        }
+      ],
+      "tips": [
+        "Textures are subtle. Pick a darker **Ink** if you want a stronger surface.",
+        "**Paper** sets the overall colour of the page, so pick that first.",
+        "If your text is hard to read, add a light dim behind it."
+      ],
+      "faq": [
+        {
+          "q": "Can I use my own texture photo?",
+          "a": "Yes, as a photo background. See [Backgrounds and colours](help:backgrounds-and-colours)."
+        }
+      ],
+      "related": [
+        "gradient-backgrounds",
+        "pattern-maker",
+        "backgrounds-and-colours",
+        "glass-and-light"
+      ]
+    },
+    {
+      "slug": "glass-and-light",
+      "title": "Make glass, light and texture backgrounds",
+      "summary": "Nine looks that draw backgrounds from colours, or turn a photo into glass, fabric or light. Choose a look, press Randomise, then add it as the background.",
+      "time": "3 min",
+      "keywords": [
+        "glass",
+        "light",
+        "background generator",
+        "reeded glass",
+        "fluted glass",
+        "grain",
+        "glow",
+        "photo effect",
+        "abstract background",
+        "randomise"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "video": {
+        "name": "glass-and-light",
+        "alt": "Screen recording: Apps, then Glass and light. The Reeded glass tile is chosen, Randomise is pressed twice to try new designs, and Add as background puts the result on the page.",
+        "caption": "Pick a look, press Randomise, add it as the background."
+      },
+      "steps": [
+        {
+          "title": "Open Glass and light",
+          "text": "In the Design Studio, with a design open, choose **Apps** on the left and then **Glass and light**.",
+          "shot": {
+            "name": "glass-apps",
+            "alt": "The Apps list with the Glass and light row ringed.",
+            "caption": "Apps, then Glass and light."
+          }
+        },
+        {
+          "title": "Start with Randomise or pick a look",
+          "text": "The first card says \"Glass, light and texture\" and has a **Randomise a background** button. It picks a look and makes a new design. Or tap one of the look tiles below it. Each tile is drawn live so you can see what it makes.",
+          "shot": {
+            "name": "glass-home",
+            "alt": "The Glass and light panel. The Randomise a background button is ringed. Tiles for Reeded glass, Fluted glass, Sliced glow and Pixel stretch are below.",
+            "caption": "Randomise a background, or choose a look."
+          }
+        },
+        {
+          "title": "Randomise until you like it",
+          "text": "On a look, the preview is at the top. Choose **Randomise** for a new design, **Undo** to go back, and tick **Keep colours** to keep your colours while the rest changes."
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "glass-result",
+            "alt": "A portrait page filled with a pastel woven texture in pink and blue, in the shape of soft hills.",
+            "caption": "A random look added as the background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The nine looks",
+          "text": "The tiles are in three groups. Each look has its own page.",
+          "bullets": [
+            "**Glass and light**: [Reeded glass](help:reeded-glass), [Fluted glass](help:fluted-glass), [Sliced glow](help:sliced-glow) and [Pixel stretch](help:pixel-stretch).",
+            "**Texture and photo**: [Woven](help:woven-effect), [Motion streaks](help:motion-streaks) and [Dot lens grid](help:dot-lens-grid).",
+            "**Soft forms**: [Echo glow](help:echo-glow) and [Soft tube](help:soft-tube)."
+          ],
+          "shot": {
+            "name": "glass-groups",
+            "alt": "The tile groups in the panel: Texture and photo with Woven, Motion streaks and Dot lens grid.",
+            "caption": "Texture and photo looks."
+          }
+        },
+        {
+          "title": "Search for a look by name",
+          "text": "Each look is also found by name in the Apps search box. Type \"reeded\" or \"woven\" and the look opens on its own settings.",
+          "shot": {
+            "name": "glass-forms",
+            "alt": "The lower part of the panel with Woven, Motion streaks, Dot lens grid, Echo glow and Soft tube tiles, and a note about Randomise.",
+            "caption": "Soft forms, and the note about the quality check."
+          }
+        },
+        {
+          "title": "Use a look on a photo",
+          "text": [
+            "Select a photo on the page and open **Glass and light**. A section called **On this photo** appears with the looks that can use a photo: Reeded glass, Fluted glass, Pixel stretch, Woven, Motion streaks and Dot lens grid. Each tile shows your own photo with the look.",
+            "Choose a tile, adjust it, then choose **Apply to photo**. The photo itself is changed, in one undo step. **Add as new layer** keeps the photo and adds the result as another layer. After you have applied a look, the button reads **Update photo** while the studio stays open.",
+            "The same photo looks are also in **Edit photo**, on the **Filters** tab, in a **Glass and texture** row."
+          ],
+          "shot": {
+            "name": "glass-on-photo",
+            "alt": "A photo of a statue is selected on the page. The panel shows On this photo, ringed, with six tiles showing the photo as reeded glass, fluted glass, pixel stretch, woven, motion streaks and dot lens grid.",
+            "caption": "On this photo: six looks applied to your own picture."
+          }
+        },
+        {
+          "title": "The quality check",
+          "text": "Randomise only keeps designs that pass a quality check: enough contrast, and no blank or broken results. This is why a Randomise always gives something usable."
+        }
+      ],
+      "tips": [
+        "Use **Keep colours** when your colours are already right and you only want a new pattern of glass or light.",
+        "Everything is made on your device from colours and maths, or from your photo. Nothing is uploaded."
+      ],
+      "faq": [
+        {
+          "q": "Is the result a picture?",
+          "a": "Yes. It is added as an image, so you can place it behind your text, move it as an element, or download it with the design."
+        },
+        {
+          "q": "Can I go back and change a look I made?",
+          "a": "While the studio stays open, select the layer and open **Glass and light** again. Its settings come back and the button reads **Update on page** or **Update photo**."
+        }
+      ],
+      "related": [
+        "reeded-glass",
+        "fluted-glass",
+        "woven-effect",
+        "gradient-backgrounds",
+        "blurry-blobs"
+      ]
+    },
+    {
+      "slug": "reeded-glass",
+      "title": "Reeded glass: soft shapes seen through ribbed glass",
+      "summary": "Soft shapes of colour seen through vertical strips of ribbed glass. Use it as a background, or on a photo.",
+      "time": "3 min",
+      "keywords": [
+        "reeded glass",
+        "ribbed glass",
+        "shower glass",
+        "glass strips",
+        "refraction",
+        "blurred shapes",
+        "background"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find Reeded glass",
+          "text": "In the Design Studio, with a design open, choose **Apps** and type **Reeded glass** in the search box, then choose it. You can also choose **Glass and light** and then the **Reeded glass** tile.",
+          "shot": {
+            "name": "reeded-find",
+            "alt": "The Apps search box with \"Reeded glass\" typed in. The Reeded glass result is ringed.",
+            "caption": "Search for Reeded glass in Apps."
+          }
+        },
+        {
+          "title": "Press Randomise",
+          "text": "The look opens with a preview of your page shape. Choose **Randomise** for a new design each time. **Undo** goes back one step. Tick **Keep colours** to keep your colours while the rest changes.",
+          "shot": {
+            "name": "reeded-controls",
+            "alt": "The Reeded glass panel with a large preview. The Randomise button and the Keep colours box are ringed.",
+            "caption": "Randomise and Keep colours."
+          }
+        },
+        {
+          "title": "Choose a preset and colours",
+          "text": "Under **Presets**, scroll sideways and tap one. The presets are Tangerine reeds, Sunset arches, Ocean rings, Sakura blobs and more. Under **Colours** tap a dot to change that colour, or tap one of the colour sets (such as Tangerine, Ocean or Mint) to replace them all.",
+          "shot": {
+            "name": "reeded-presets",
+            "alt": "The Presets row ringed, with four preview tiles, above the Colours dots and a list of colour sets.",
+            "caption": "Presets, then colours."
+          }
+        },
+        {
+          "title": "Fine-tune the settings",
+          "text": "Scroll to **Settings**. Choose the **Shapes** that sit behind the glass, then use the sliders.",
+          "shot": {
+            "name": "reeded-settings",
+            "alt": "The Settings group of the Reeded glass panel showing Shapes chips (Circles, Rings, Blobs, Stripes, Sun and horizon, Arches), Lens chips (Convex, Concave, Prism, Wave), and sliders for Strips, Angle, Refraction, Strip variation, Smear and Shape softness.",
+            "caption": "Settings."
+          }
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "reeded-result",
+            "alt": "A portrait page filled with orange and red arches seen through thin vertical glass strips on a cream background.",
+            "caption": "Reeded glass as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each setting does",
+          "text": "The settings of Reeded glass, in the order they appear:",
+          "bullets": [
+            "**Shapes**: what sits behind the glass: **Circles**, **Rings**, **Blobs**, **Stripes**, **Sun and horizon** or **Arches**. (Colour backgrounds only.)",
+            "**Strips**: how many glass strips there are.",
+            "**Angle**: turns the strips.",
+            "**Lens**: how each strip bends what is behind it: **Convex**, **Concave**, **Prism** or **Wave**.",
+            "**Refraction**: how strongly the glass bends the picture.",
+            "**Strip variation**: how much the strips differ from one another.",
+            "**Smear**: how much the colour is smeared along the strips.",
+            "**Shape softness**: how soft the shapes behind the glass are.",
+            "**Edge line (dark to light)**: a dark line towards the left of the slider and a light line towards the right at the edge of each strip.",
+            "**Canvas texture** and **Grain**: a fine fabric texture and film grain over the picture."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "The first colour is the paper and the others are the colours of the shapes. Tap a dot to change one. **Add colour** adds one more and **Remove last** takes the last one away. The colour sets are Tangerine, Sunset, Citrus, Sakura, Ocean, Lagoon, Lilac, Mint, Rose gold, Ember, Berry, Aurora, Plum, Periwinkle, Spectrum and Graphite."
+        },
+        {
+          "title": "Use it on a photo",
+          "text": [
+            "Select a photo on the page, open **Glass and light** and choose **Reeded glass** under **On this photo**. The preview now shows your photo with the look. On a photo the shape choices are hidden, because your photo takes their place, and the colour controls are hidden too.",
+            "Choose **Apply to photo** to change the photo itself, in one undo step. **Add as new layer** keeps the photo and adds the result as another layer. You can also reach the look from **Edit photo**, on the **Filters** tab."
+          ],
+          "shot": {
+            "name": "reeded-photo",
+            "alt": "The Reeded glass panel on a selected photo. The preview shows the photo with the look and the Apply to photo button at the bottom is ringed.",
+            "caption": "On a photo: Apply to photo."
+          },
+          "tip": "Choose **Undo** in the top bar, or press `Ctrl+Z`, to go back to the original photo."
+        },
+        {
+          "title": "The photo after Apply to photo",
+          "text": "This is the photo after the look was applied.",
+          "shot": {
+            "name": "reeded-photo-result",
+            "alt": "A wide photo of a flower meadow, changed into vertical strips of green, blue and brown as if seen through ribbed glass.",
+            "caption": "The photo with Reeded glass applied."
+          }
+        },
+        {
+          "title": "Come back and change it",
+          "text": "While the studio stays open, select what you made and open **Glass and light** again. Your settings come back and the button reads **Update on page** (or **Update photo**)."
+        }
+      ],
+      "tips": [
+        "Fewer **Strips** with a high **Refraction** looks bold. More strips with low refraction looks fine and calm.",
+        "Pick a **Lens** of **Wave** for a rippled look."
+      ],
+      "faq": [
+        {
+          "q": "Does this need a photo?",
+          "a": "No. On its own it draws from colours. If you select a photo first, it can be applied to that photo instead."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The picture is made on your device."
+        }
+      ],
+      "related": [
+        "fluted-glass",
+        "glass-and-light",
+        "sliced-glow",
+        "gradient-backgrounds"
+      ]
+    },
+    {
+      "slug": "fluted-glass",
+      "title": "Fluted glass: fine ribs over a warm glow",
+      "summary": "Thin glass ribs over a warm glow, with bright curved highlights. Use it as a background, or on a photo.",
+      "time": "3 min",
+      "keywords": [
+        "fluted glass",
+        "ribbed",
+        "ribs",
+        "glass lines",
+        "highlights",
+        "glow",
+        "gradient background"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find Fluted glass",
+          "text": "In the Design Studio, with a design open, choose **Apps** and type **Fluted glass** in the search box, then choose it. You can also choose **Glass and light** and then the **Fluted glass** tile.",
+          "shot": {
+            "name": "fluted-find",
+            "alt": "The Apps search box with \"Fluted glass\" typed in. The Fluted glass result is ringed.",
+            "caption": "Search for Fluted glass in Apps."
+          }
+        },
+        {
+          "title": "Press Randomise",
+          "text": "The look opens with a preview of your page shape. Choose **Randomise** for a new design each time. **Undo** goes back one step. Tick **Keep colours** to keep your colours while the rest changes.",
+          "shot": {
+            "name": "fluted-controls",
+            "alt": "The Fluted glass panel with a large preview. The Randomise button and the Keep colours box are ringed.",
+            "caption": "Randomise and Keep colours."
+          }
+        },
+        {
+          "title": "Choose a preset and colours",
+          "text": "Under **Presets**, scroll sideways and tap one. The presets are Ember flutes, Plum twin glow, Ocean radial, Aurora sweep and more. Under **Colours** tap a dot to change that colour, or tap one of the colour sets (such as Tangerine, Ocean or Mint) to replace them all.",
+          "shot": {
+            "name": "fluted-presets",
+            "alt": "The Presets row ringed, with four preview tiles, above the Colours dots and a list of colour sets.",
+            "caption": "Presets, then colours."
+          }
+        },
+        {
+          "title": "Fine-tune the settings",
+          "text": "Scroll to **Settings**. These sliders shape the ribs, and then the glow behind them.",
+          "shot": {
+            "name": "fluted-settings",
+            "alt": "The Settings group of the Fluted glass panel showing sliders for Ribs, Angle, Highlight, Curve, Rib depth and Rib cover, then a Gradient choice.",
+            "caption": "Settings."
+          }
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "fluted-result",
+            "alt": "A portrait page of thin vertical glass ribs over a glow that goes from deep red at the edges to pink and white.",
+            "caption": "Fluted glass as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each setting does",
+          "text": "The settings of Fluted glass, in the order they appear:",
+          "bullets": [
+            "**Ribs**: how many ribs of glass there are.",
+            "**Angle**: turns the ribs.",
+            "**Highlight**: how bright the curved highlights on the ribs are.",
+            "**Curve**: how much the ribs curve.",
+            "**Rib depth**: how deep the ribs look.",
+            "**Rib cover**: how much of the page the ribs cover.",
+            "**Gradient**: the glow behind the ribs: **Linear**, **Radial**, **Corner glow** or **Two glows**. (Colour backgrounds only.)",
+            "**Gradient angle**, **Glow across**, **Glow down** and **Glow softness**: where the glow sits and how soft it is. (Colour backgrounds only.)",
+            "**Grain**: film grain over the picture."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "The colours make the glow behind the ribs. Tap a dot to change one. **Add colour** adds one more and **Remove last** takes the last one away. The colour sets are Tangerine, Sunset, Citrus, Sakura, Ocean, Lagoon, Lilac, Mint, Rose gold, Ember, Berry, Aurora, Plum, Periwinkle, Spectrum and Graphite."
+        },
+        {
+          "title": "Use it on a photo",
+          "text": [
+            "Select a photo on the page, open **Glass and light** and choose **Fluted glass** under **On this photo**. The preview now shows your photo with the look. On a photo the glow settings are hidden. The colour controls stay, so you can tint the photo.",
+            "Choose **Apply to photo** to change the photo itself, in one undo step. **Add as new layer** keeps the photo and adds the result as another layer. You can also reach the look from **Edit photo**, on the **Filters** tab."
+          ],
+          "shot": {
+            "name": "fluted-photo",
+            "alt": "The Fluted glass panel on a selected photo. The preview shows the photo with the look and the Apply to photo button at the bottom is ringed.",
+            "caption": "On a photo: Apply to photo."
+          },
+          "tip": "Choose **Undo** in the top bar, or press `Ctrl+Z`, to go back to the original photo."
+        },
+        {
+          "title": "The photo after Apply to photo",
+          "text": "This is the photo after the look was applied.",
+          "shot": {
+            "name": "fluted-photo-result",
+            "alt": "A photo of a statue seen through thin vertical glass ribs.",
+            "caption": "The photo with Fluted glass applied."
+          }
+        },
+        {
+          "title": "Come back and change it",
+          "text": "While the studio stays open, select what you made and open **Glass and light** again. Your settings come back and the button reads **Update on page** (or **Update photo**)."
+        }
+      ],
+      "tips": [
+        "Use a low **Highlight** and a dark colour set for a calm, rich background."
+      ],
+      "faq": [
+        {
+          "q": "Does this need a photo?",
+          "a": "No. On its own it draws from colours. If you select a photo first, it can be applied to that photo instead."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The picture is made on your device."
+        }
+      ],
+      "related": [
+        "reeded-glass",
+        "glass-and-light",
+        "sliced-glow",
+        "gradient-backgrounds"
+      ]
+    },
+    {
+      "slug": "sliced-glow",
+      "title": "Sliced glow: a soft glow cut into shifted bands",
+      "summary": "A soft glowing disc, ring or sun cut into bands that are shifted sideways, with grain. It draws from colours only.",
+      "time": "3 min",
+      "keywords": [
+        "sliced glow",
+        "sun",
+        "glow",
+        "disc",
+        "bands",
+        "shifted",
+        "grainy gradient",
+        "orb"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find Sliced glow",
+          "text": "In the Design Studio, with a design open, choose **Apps** and type **Sliced glow** in the search box, then choose it. You can also choose **Glass and light** and then the **Sliced glow** tile.",
+          "shot": {
+            "name": "sliced-find",
+            "alt": "The Apps search box with \"Sliced glow\" typed in. The Sliced glow result is ringed.",
+            "caption": "Search for Sliced glow in Apps."
+          }
+        },
+        {
+          "title": "Press Randomise",
+          "text": "The look opens with a preview of your page shape. Choose **Randomise** for a new design each time. **Undo** goes back one step. Tick **Keep colours** to keep your colours while the rest changes.",
+          "shot": {
+            "name": "sliced-controls",
+            "alt": "The Sliced glow panel with a large preview. The Randomise button and the Keep colours box are ringed.",
+            "caption": "Randomise and Keep colours."
+          }
+        },
+        {
+          "title": "Choose a preset and colours",
+          "text": "Under **Presets**, scroll sideways and tap one. The presets are Sunset slices, Citrus steps, Plum night, Ocean ellipse and more. Under **Colours** tap a dot to change that colour, or tap one of the colour sets (such as Tangerine, Ocean or Mint) to replace them all.",
+          "shot": {
+            "name": "sliced-presets",
+            "alt": "The Presets row ringed, with four preview tiles, above the Colours dots and a list of colour sets.",
+            "caption": "Presets, then colours."
+          }
+        },
+        {
+          "title": "Fine-tune the settings",
+          "text": "Scroll to **Settings**. Choose the **Shape** of the glow first, then its size and position, then how it is cut.",
+          "shot": {
+            "name": "sliced-settings",
+            "alt": "The Settings group of the Sliced glow panel showing a Shape choice (Circle, Ellipse, Half disc, Ring, Two discs, Rounded square, Sun on horizon) and sliders for Size, Across, Down, Bands, Band angle and Shift.",
+            "caption": "Settings."
+          }
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "sliced-result",
+            "alt": "A portrait page with a soft yellow and orange half disc glow cut into vertical bands that are shifted up and down, on a pale yellow page.",
+            "caption": "Sliced glow as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each setting does",
+          "text": "The settings of Sliced glow, in the order they appear:",
+          "bullets": [
+            "**Shape**: **Circle**, **Ellipse**, **Half disc**, **Ring**, **Two discs**, **Rounded square** or **Sun on horizon**.",
+            "**Size**: how big the glow is.",
+            "**Across** and **Down**: where the glow sits on the page.",
+            "**Bands**: how many bands it is cut into.",
+            "**Band angle**: which way the cuts run.",
+            "**Shift**: how far the bands slide sideways.",
+            "**Shift pattern**: **Stepped**, **Alternating** or **Random**.",
+            "**Softness**: how soft the glow is.",
+            "**Gap line**: a **None**, **Light** or **Dark** line between the bands.",
+            "**Grain**: film grain over the picture."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "The first colour is the page and the others are the colours of the glow, from the edge to the middle. Tap a dot to change one. **Add colour** adds one more and **Remove last** takes the last one away. The colour sets are Tangerine, Sunset, Citrus, Sakura, Ocean, Lagoon, Lilac, Mint, Rose gold, Ember, Berry, Aurora, Plum, Periwinkle, Spectrum and Graphite."
+        },
+        {
+          "title": "Come back and change it",
+          "text": "While the studio stays open, select what you made and open **Glass and light** again. Your settings come back and the button reads **Update on page**."
+        }
+      ],
+      "tips": [
+        "Two or three **Bands** with a big **Shift** make a bold poster look.",
+        "**Sun on horizon** gives a sunrise."
+      ],
+      "faq": [
+        {
+          "q": "Does this need a photo?",
+          "a": "No. It draws from colours only."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The picture is made on your device."
+        }
+      ],
+      "related": [
+        "reeded-glass",
+        "glass-and-light",
+        "echo-glow",
+        "blurry-blobs"
+      ]
+    },
+    {
+      "slug": "pixel-stretch",
+      "title": "Pixel stretch: stretched bands of colour",
+      "summary": "Bands of stretched colour, like a slit-scan photo. Use it as a background, or on a photo.",
+      "time": "3 min",
+      "keywords": [
+        "pixel stretch",
+        "slit scan",
+        "stretched",
+        "smear",
+        "bands",
+        "glitch",
+        "scanlines",
+        "spectrum"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find Pixel stretch",
+          "text": "In the Design Studio, with a design open, choose **Apps** and type **Pixel stretch** in the search box, then choose it. You can also choose **Glass and light** and then the **Pixel stretch** tile.",
+          "shot": {
+            "name": "stretch-find",
+            "alt": "The Apps search box with \"Pixel stretch\" typed in. The Pixel stretch result is ringed.",
+            "caption": "Search for Pixel stretch in Apps."
+          }
+        },
+        {
+          "title": "Press Randomise",
+          "text": "The look opens with a preview of your page shape. Choose **Randomise** for a new design each time. **Undo** goes back one step. Tick **Keep colours** to keep your colours while the rest changes.",
+          "shot": {
+            "name": "stretch-controls",
+            "alt": "The Pixel stretch panel with a large preview. The Randomise button and the Keep colours box are ringed.",
+            "caption": "Randomise and Keep colours."
+          }
+        },
+        {
+          "title": "Choose a preset and colours",
+          "text": "Under **Presets**, scroll sideways and tap one. The presets are Spectrum fall, Ocean slit, Ember steps, Aurora sideways and more. Under **Colours** tap a dot to change that colour, or tap one of the colour sets (such as Tangerine, Ocean or Mint) to replace them all.",
+          "shot": {
+            "name": "stretch-presets",
+            "alt": "The Presets row ringed, with four preview tiles, above the Colours dots and a list of colour sets.",
+            "caption": "Presets, then colours."
+          }
+        },
+        {
+          "title": "Fine-tune the settings",
+          "text": "Scroll to **Settings**. Set how many bands there are and how far they stretch, then where the colour comes from.",
+          "shot": {
+            "name": "stretch-settings",
+            "alt": "The Settings group of the Pixel stretch panel showing sliders for Bands, Direction, Stretch, Band jitter and Blur, and a Source choice.",
+            "caption": "Settings."
+          }
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "stretch-result",
+            "alt": "A portrait page of vertical bands of colour that run from dark blue through light blue to white, with a dark corner.",
+            "caption": "Pixel stretch as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each setting does",
+          "text": "The settings of Pixel stretch, in the order they appear:",
+          "bullets": [
+            "**Bands**: how many bands there are.",
+            "**Direction**: which way the bands run.",
+            "**Stretch**: how far the colour is stretched along each band.",
+            "**Band jitter**: how uneven the bands are.",
+            "**Blur**: how soft the result is.",
+            "**Source**: where the colour comes from: **Diagonal sweep**, **Arc** or **Glow**. (Colour backgrounds only.)",
+            "**Sweep angle**, **Sweep width** and **Bend**: the shape of that source. (Colour backgrounds only.)",
+            "**Darkness falloff**: how quickly the colour falls into dark.",
+            "**Scanlines**: fine lines across the picture.",
+            "**Noise**: grain over the picture."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "The colours run across the bands. Tap a dot to change one. **Add colour** adds one more and **Remove last** takes the last one away. The colour sets are Tangerine, Sunset, Citrus, Sakura, Ocean, Lagoon, Lilac, Mint, Rose gold, Ember, Berry, Aurora, Plum, Periwinkle, Spectrum and Graphite."
+        },
+        {
+          "title": "Use it on a photo",
+          "text": [
+            "Select a photo on the page, open **Glass and light** and choose **Pixel stretch** under **On this photo**. The preview now shows your photo with the look. On a photo the colour controls are hidden, because the colours come from the photo.",
+            "Choose **Apply to photo** to change the photo itself, in one undo step. **Add as new layer** keeps the photo and adds the result as another layer. You can also reach the look from **Edit photo**, on the **Filters** tab."
+          ],
+          "shot": {
+            "name": "stretch-photo",
+            "alt": "The Pixel stretch panel on a selected photo. The preview shows the photo with the look and the Apply to photo button at the bottom is ringed.",
+            "caption": "On a photo: Apply to photo."
+          },
+          "tip": "Choose **Undo** in the top bar, or press `Ctrl+Z`, to go back to the original photo."
+        },
+        {
+          "title": "The photo after Apply to photo",
+          "text": "This is the photo after the look was applied.",
+          "shot": {
+            "name": "stretch-photo-result",
+            "alt": "A photo of purple flowers in a meadow, stretched into vertical bands of dark green, grey and purple.",
+            "caption": "The photo with Pixel stretch applied."
+          }
+        },
+        {
+          "title": "Come back and change it",
+          "text": "While the studio stays open, select what you made and open **Glass and light** again. Your settings come back and the button reads **Update on page** (or **Update photo**)."
+        }
+      ],
+      "tips": [
+        "A high **Stretch** with a high **Blur** gives a soft sky of colour."
+      ],
+      "faq": [
+        {
+          "q": "Does this need a photo?",
+          "a": "No. On its own it draws from colours. If you select a photo first, it can be applied to that photo instead."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The picture is made on your device."
+        }
+      ],
+      "related": [
+        "motion-streaks",
+        "glass-and-light",
+        "gradient-backgrounds",
+        "reeded-glass"
+      ]
+    },
+    {
+      "slug": "woven-effect",
+      "title": "Woven: a picture seen through fine fabric",
+      "summary": "A photo or colours made to look like woven fabric with a satin sheen. Use it as a background, or on a photo.",
+      "time": "3 min",
+      "keywords": [
+        "woven",
+        "weave",
+        "fabric",
+        "cloth",
+        "textile",
+        "twill",
+        "satin",
+        "herringbone",
+        "thread",
+        "texture"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find Woven",
+          "text": "In the Design Studio, with a design open, choose **Apps** and type **Woven** in the search box, then choose it. You can also choose **Glass and light** and then the **Woven** tile.",
+          "shot": {
+            "name": "woven-find",
+            "alt": "The Apps search box with \"Woven\" typed in. The Woven result is ringed.",
+            "caption": "Search for Woven in Apps."
+          }
+        },
+        {
+          "title": "Press Randomise",
+          "text": "The look opens with a preview of your page shape. Choose **Randomise** for a new design each time. **Undo** goes back one step. Tick **Keep colours** to keep your colours while the rest changes.",
+          "shot": {
+            "name": "woven-controls",
+            "alt": "The Woven panel with a large preview. The Randomise button and the Keep colours box are ringed.",
+            "caption": "Randomise and Keep colours."
+          }
+        },
+        {
+          "title": "Choose a preset and colours",
+          "text": "Under **Presets**, scroll sideways and tap one. The presets are Sky silk, Lilac satin, Mint linen, Rose basket and more. Under **Colours** tap a dot to change that colour, or tap one of the colour sets (such as Tangerine, Ocean or Mint) to replace them all.",
+          "shot": {
+            "name": "woven-presets",
+            "alt": "The Presets row ringed, with four preview tiles, above the Colours dots and a list of colour sets.",
+            "caption": "Presets, then colours."
+          }
+        },
+        {
+          "title": "Fine-tune the settings",
+          "text": "Scroll to **Settings**. Choose the **Weave**, then set how coarse and how shiny the fabric is.",
+          "shot": {
+            "name": "woven-settings",
+            "alt": "The Settings group of the Woven panel showing a Scene choice (Sky and hill, Soft blobs, Dunes), a Weave choice (Twill, Plain, Satin, Basket, Herringbone), and sliders for Thread size, Angle, Sheen, Depth, Shimmer and Softness.",
+            "caption": "Settings."
+          }
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "woven-result",
+            "alt": "A portrait page of soft lilac, blue and cream light, finely textured like woven fabric.",
+            "caption": "Woven as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each setting does",
+          "text": "The settings of Woven, in the order they appear:",
+          "bullets": [
+            "**Scene**: the picture that is woven: **Sky and hill**, **Soft blobs** or **Dunes**. (Colour backgrounds only.)",
+            "**Weave**: **Twill**, **Plain**, **Satin**, **Basket** or **Herringbone**.",
+            "**Thread size**: how thick the threads are.",
+            "**Angle**: turns the weave.",
+            "**Sheen**: how much the fabric shines.",
+            "**Depth**: how deep the weave looks.",
+            "**Shimmer**: a colourful shimmer over the threads.",
+            "**Softness**: how soft the picture underneath is.",
+            "**Dye with colours**: on a photo, how much the colours you chose tint it.",
+            "**Grain**: film grain over the picture."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "The colours make the scene that is woven. Tap a dot to change one. **Add colour** adds one more and **Remove last** takes the last one away. The colour sets are Tangerine, Sunset, Citrus, Sakura, Ocean, Lagoon, Lilac, Mint, Rose gold, Ember, Berry, Aurora, Plum, Periwinkle, Spectrum and Graphite."
+        },
+        {
+          "title": "Use it on a photo",
+          "text": [
+            "Select a photo on the page, open **Glass and light** and choose **Woven** under **On this photo**. The preview now shows your photo with the look. On a photo the **Scene** choice is hidden and **Dye with colours** appears. At zero the photo keeps its own colours.",
+            "Choose **Apply to photo** to change the photo itself, in one undo step. **Add as new layer** keeps the photo and adds the result as another layer. You can also reach the look from **Edit photo**, on the **Filters** tab."
+          ],
+          "shot": {
+            "name": "woven-photo",
+            "alt": "The Woven panel on a selected photo. The preview shows the photo with the look and the Apply to photo button at the bottom is ringed.",
+            "caption": "On a photo: Apply to photo."
+          },
+          "tip": "Choose **Undo** in the top bar, or press `Ctrl+Z`, to go back to the original photo."
+        },
+        {
+          "title": "The photo after Apply to photo",
+          "text": "This is the photo after the look was applied.",
+          "shot": {
+            "name": "woven-photo-result",
+            "alt": "A photo of a statue, finely textured like woven fabric, in soft grey and pink.",
+            "caption": "The photo with Woven applied."
+          }
+        },
+        {
+          "title": "Come back and change it",
+          "text": "While the studio stays open, select what you made and open **Glass and light** again. Your settings come back and the button reads **Update on page** (or **Update photo**)."
+        }
+      ],
+      "tips": [
+        "A small **Thread size** looks like fine silk. A large one looks like coarse sacking."
+      ],
+      "faq": [
+        {
+          "q": "Does this need a photo?",
+          "a": "No. On its own it draws from colours. If you select a photo first, it can be applied to that photo instead."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The picture is made on your device."
+        }
+      ],
+      "related": [
+        "motion-streaks",
+        "dot-lens-grid",
+        "glass-and-light",
+        "texture-backgrounds"
+      ]
+    },
+    {
+      "slug": "motion-streaks",
+      "title": "Motion streaks: a panned-camera blur with grain",
+      "summary": "Long streaks of motion blur with film grain, like a camera swept across a scene. Use it as a background, or on a photo.",
+      "time": "3 min",
+      "keywords": [
+        "motion streaks",
+        "motion blur",
+        "speed",
+        "panning",
+        "long exposure",
+        "streak",
+        "grain"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find Motion streaks",
+          "text": "In the Design Studio, with a design open, choose **Apps** and type **Motion streaks** in the search box, then choose it. You can also choose **Glass and light** and then the **Motion streaks** tile.",
+          "shot": {
+            "name": "motion-find",
+            "alt": "The Apps search box with \"Motion streaks\" typed in. The Motion streaks result is ringed.",
+            "caption": "Search for Motion streaks in Apps."
+          }
+        },
+        {
+          "title": "Press Randomise",
+          "text": "The look opens with a preview of your page shape. Choose **Randomise** for a new design each time. **Undo** goes back one step. Tick **Keep colours** to keep your colours while the rest changes.",
+          "shot": {
+            "name": "motion-controls",
+            "alt": "The Motion streaks panel with a large preview. The Randomise button and the Keep colours box are ringed.",
+            "caption": "Randomise and Keep colours."
+          }
+        },
+        {
+          "title": "Choose a preset and colours",
+          "text": "Under **Presets**, scroll sideways and tap one. The presets are Forest pan, Night lights, Ocean drift, Citrus rush and more. Under **Colours** tap a dot to change that colour, or tap one of the colour sets (such as Tangerine, Ocean or Mint) to replace them all.",
+          "shot": {
+            "name": "motion-presets",
+            "alt": "The Presets row ringed, with four preview tiles, above the Colours dots and a list of colour sets.",
+            "caption": "Presets, then colours."
+          }
+        },
+        {
+          "title": "Fine-tune the settings",
+          "text": "Scroll to **Settings**. Choose the **Scene**, then set which way and how long the streaks run.",
+          "shot": {
+            "name": "motion-settings",
+            "alt": "The Settings group of the Motion streaks panel showing a Scene choice (Foliage, Lights, Colour field) and sliders for Angle, Length, Streak variation, Streak density, Highlight trails, Keep detail and Softness.",
+            "caption": "Settings."
+          }
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "motion-result",
+            "alt": "A portrait page of dark purple with long horizontal pink and white streaks of light.",
+            "caption": "Motion streaks as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each setting does",
+          "text": "The settings of Motion streaks, in the order they appear:",
+          "bullets": [
+            "**Scene**: what is blurred: **Foliage**, **Lights** or **Colour field**. (Colour backgrounds only.)",
+            "**Angle**: which way the streaks run.",
+            "**Length**: how long the streaks are.",
+            "**Streak variation**: how much the streaks differ from one another.",
+            "**Streak density**: how many streaks there are.",
+            "**Highlight trails**: how strongly bright spots leave trails.",
+            "**Keep detail**: how much of the original detail stays.",
+            "**Softness**: how soft the result is.",
+            "**Tint with colours**: on a photo, how much the colours you chose tint it.",
+            "**Grain**: film grain over the picture."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "The colours make the scene that is blurred. Tap a dot to change one. **Add colour** adds one more and **Remove last** takes the last one away. The colour sets are Tangerine, Sunset, Citrus, Sakura, Ocean, Lagoon, Lilac, Mint, Rose gold, Ember, Berry, Aurora, Plum, Periwinkle, Spectrum and Graphite."
+        },
+        {
+          "title": "Use it on a photo",
+          "text": [
+            "Select a photo on the page, open **Glass and light** and choose **Motion streaks** under **On this photo**. The preview now shows your photo with the look. On a photo the **Scene** choice is hidden and **Tint with colours** appears. At zero the photo keeps its own colours.",
+            "Choose **Apply to photo** to change the photo itself, in one undo step. **Add as new layer** keeps the photo and adds the result as another layer. You can also reach the look from **Edit photo**, on the **Filters** tab."
+          ],
+          "shot": {
+            "name": "motion-photo",
+            "alt": "The Motion streaks panel on a selected photo. The preview shows the photo with the look and the Apply to photo button at the bottom is ringed.",
+            "caption": "On a photo: Apply to photo."
+          },
+          "tip": "Choose **Undo** in the top bar, or press `Ctrl+Z`, to go back to the original photo."
+        },
+        {
+          "title": "The photo after Apply to photo",
+          "text": "This is the photo after the look was applied.",
+          "shot": {
+            "name": "motion-photo-result",
+            "alt": "A photo of a meadow under a cloudy sky, blurred with diagonal streaks of motion.",
+            "caption": "The photo with Motion streaks applied."
+          }
+        },
+        {
+          "title": "Come back and change it",
+          "text": "While the studio stays open, select what you made and open **Glass and light** again. Your settings come back and the button reads **Update on page** (or **Update photo**)."
+        }
+      ],
+      "tips": [
+        "Use **Lights** with a dark colour set for a night-time look.",
+        "Raise **Keep detail** to keep shapes in a photo readable."
+      ],
+      "faq": [
+        {
+          "q": "Does this need a photo?",
+          "a": "No. On its own it draws from colours. If you select a photo first, it can be applied to that photo instead."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The picture is made on your device."
+        }
+      ],
+      "related": [
+        "pixel-stretch",
+        "woven-effect",
+        "glass-and-light",
+        "blurry-blobs"
+      ]
+    },
+    {
+      "slug": "dot-lens-grid",
+      "title": "Dot lens grid: embossed dots over a glowing gradient",
+      "summary": "A grid of embossed lens dots over a soft gradient or a photo. Use it as a background, or on a photo.",
+      "time": "3 min",
+      "keywords": [
+        "dot lens grid",
+        "dots",
+        "halftone",
+        "bubbles",
+        "emboss",
+        "lens",
+        "circles",
+        "gradient"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find Dot lens grid",
+          "text": "In the Design Studio, with a design open, choose **Apps** and type **Dot lens grid** in the search box, then choose it. You can also choose **Glass and light** and then the **Dot lens grid** tile.",
+          "shot": {
+            "name": "dotlens-find",
+            "alt": "The Apps search box with \"Dot lens grid\" typed in. The Dot lens grid result is ringed.",
+            "caption": "Search for Dot lens grid in Apps."
+          }
+        },
+        {
+          "title": "Press Randomise",
+          "text": "The look opens with a preview of your page shape. Choose **Randomise** for a new design each time. **Undo** goes back one step. Tick **Keep colours** to keep your colours while the rest changes.",
+          "shot": {
+            "name": "dotlens-controls",
+            "alt": "The Dot lens grid panel with a large preview. The Randomise button and the Keep colours box are ringed.",
+            "caption": "Randomise and Keep colours."
+          }
+        },
+        {
+          "title": "Choose a preset and colours",
+          "text": "Under **Presets**, scroll sideways and tap one. The presets are Sakura core, Ocean ring, Citrus glow, Lilac drift and more. Under **Colours** tap a dot to change that colour, or tap one of the colour sets (such as Tangerine, Ocean or Mint) to replace them all.",
+          "shot": {
+            "name": "dotlens-presets",
+            "alt": "The Presets row ringed, with four preview tiles, above the Colours dots and a list of colour sets.",
+            "caption": "Presets, then colours."
+          }
+        },
+        {
+          "title": "Fine-tune the settings",
+          "text": "Scroll to **Settings**. Choose the dot **Shape** and size, then the gradient the dots sit on.",
+          "shot": {
+            "name": "dotlens-settings",
+            "alt": "The Settings group of the Dot lens grid panel showing a Shape choice (Circles, Rounded squares, Circles hex packed, Diamonds), sliders for Dot size and Gap, and a Gradient choice.",
+            "caption": "Settings."
+          }
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "dotlens-result",
+            "alt": "A portrait page covered in a honeycomb of round lens dots over a blue glow that is dark blue in the middle and white at the edges.",
+            "caption": "Dot lens grid as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each setting does",
+          "text": "The settings of Dot lens grid, in the order they appear:",
+          "bullets": [
+            "**Shape**: **Circles**, **Rounded squares**, **Circles, hex packed** or **Diamonds**.",
+            "**Dot size** and **Gap**: how big the dots are and how far apart.",
+            "**Gradient**: the glow under the dots: **Radial**, **Linear**, **Ring** or **Two centres**. (Colour backgrounds only.)",
+            "**Centre across**, **Centre down**, **Spread** and **Gradient angle**: where the glow sits and how far it spreads. (Colour backgrounds only.)",
+            "**Emboss**: how raised the dots look.",
+            "**Light angle**: where the light on the dots comes from.",
+            "**Lens**: how much each dot acts as a small lens.",
+            "**Blur under dots**: how soft the picture under the dots is.",
+            "**Tint with colours**: on a photo, how much the colours you chose tint it.",
+            "**Grain**: film grain over the picture."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "The colours run from the centre of the glow to the edge. Tap a dot to change one. **Add colour** adds one more and **Remove last** takes the last one away. The colour sets are Tangerine, Sunset, Citrus, Sakura, Ocean, Lagoon, Lilac, Mint, Rose gold, Ember, Berry, Aurora, Plum, Periwinkle, Spectrum and Graphite."
+        },
+        {
+          "title": "Use it on a photo",
+          "text": [
+            "Select a photo on the page, open **Glass and light** and choose **Dot lens grid** under **On this photo**. The preview now shows your photo with the look. On a photo the gradient settings are hidden and **Tint with colours** appears. At zero the photo keeps its own colours.",
+            "Choose **Apply to photo** to change the photo itself, in one undo step. **Add as new layer** keeps the photo and adds the result as another layer. You can also reach the look from **Edit photo**, on the **Filters** tab."
+          ],
+          "shot": {
+            "name": "dotlens-photo",
+            "alt": "The Dot lens grid panel on a selected photo. The preview shows the photo with the look and the Apply to photo button at the bottom is ringed.",
+            "caption": "On a photo: Apply to photo."
+          },
+          "tip": "Choose **Undo** in the top bar, or press `Ctrl+Z`, to go back to the original photo."
+        },
+        {
+          "title": "The photo after Apply to photo",
+          "text": "This is the photo after the look was applied.",
+          "shot": {
+            "name": "dotlens-photo-result",
+            "alt": "A photo of a statue seen through a grid of round, embossed dots.",
+            "caption": "The photo with Dot lens grid applied."
+          }
+        },
+        {
+          "title": "Come back and change it",
+          "text": "While the studio stays open, select what you made and open **Glass and light** again. Your settings come back and the button reads **Update on page** (or **Update photo**)."
+        }
+      ],
+      "tips": [
+        "A low **Dot size** keeps a photo recognisable. A high one gives a bold graphic look."
+      ],
+      "faq": [
+        {
+          "q": "Does this need a photo?",
+          "a": "No. On its own it draws from colours. If you select a photo first, it can be applied to that photo instead."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The picture is made on your device."
+        }
+      ],
+      "related": [
+        "woven-effect",
+        "motion-streaks",
+        "glass-and-light",
+        "pattern-maker"
+      ]
+    },
+    {
+      "slug": "echo-glow",
+      "title": "Echo glow: a rounded shape echoed in rings and light",
+      "summary": "A rounded shape repeated outwards as stepped rings, glowing trails or a fan of copies. It draws from colours only.",
+      "time": "3 min",
+      "keywords": [
+        "echo glow",
+        "rings",
+        "trails",
+        "neon",
+        "repeat",
+        "rotate",
+        "shape",
+        "glow"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find Echo glow",
+          "text": "In the Design Studio, with a design open, choose **Apps** and type **Echo glow** in the search box, then choose it. You can also choose **Glass and light** and then the **Echo glow** tile.",
+          "shot": {
+            "name": "echo-find",
+            "alt": "The Apps search box with \"Echo glow\" typed in. The Echo glow result is ringed.",
+            "caption": "Search for Echo glow in Apps."
+          }
+        },
+        {
+          "title": "Press Randomise",
+          "text": "The look opens with a preview of your page shape. Choose **Randomise** for a new design each time. **Undo** goes back one step. Tick **Keep colours** to keep your colours while the rest changes.",
+          "shot": {
+            "name": "echo-controls",
+            "alt": "The Echo glow panel with a large preview. The Randomise button and the Keep colours box are ringed.",
+            "caption": "Randomise and Keep colours."
+          }
+        },
+        {
+          "title": "Choose a preset and colours",
+          "text": "Under **Presets**, scroll sideways and tap one. The presets are Plum steps, Hot glow, Rose fan, Poster stack and more. Under **Colours** tap a dot to change that colour, or tap one of the colour sets (such as Tangerine, Ocean or Mint) to replace them all.",
+          "shot": {
+            "name": "echo-presets",
+            "alt": "The Presets row ringed, with four preview tiles, above the Colours dots and a list of colour sets.",
+            "caption": "Presets, then colours."
+          }
+        },
+        {
+          "title": "Fine-tune the settings",
+          "text": "Scroll to **Settings**. Choose the **Shape** and the **Style**, then how the copies are echoed.",
+          "shot": {
+            "name": "echo-settings",
+            "alt": "The Settings group of the Echo glow panel showing a Shape choice (Rounded square, Arch, Pill, Circle, Leaf, Petal, Soft star, Twin arches, Drop), a Style choice, and sliders for Echoes, Turn per echo, Grow per echo and Shift.",
+            "caption": "Settings."
+          }
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "echo-result",
+            "alt": "A portrait page with a dark maroon ground and a white rounded shape in the middle, echoed outwards in orange glowing rings.",
+            "caption": "Echo glow as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each setting does",
+          "text": "The settings of Echo glow, in the order they appear:",
+          "bullets": [
+            "**Shape**: **Rounded square**, **Arch**, **Pill**, **Circle**, **Leaf**, **Petal**, **Soft star**, **Twin arches** or **Drop**.",
+            "**Style**: **Stepped rings**, **Glowing trails** or **Fan of copies**.",
+            "**Echoes**: how many copies are drawn.",
+            "**Turn per echo** and **Grow per echo**: how much each copy turns and grows.",
+            "**Shift direction** and **Shift per echo**: which way and how far each copy moves.",
+            "**Blur**, **Glow** and **Core brightness**: how soft, how bright and how strong the middle is.",
+            "**Size**, **Angle**, **Move across** and **Move down**: the size, turn and position of the shape.",
+            "**Copies**: **One**, **Two stacked** or **Three stacked**, with **Gap between copies** and **Mix styles in a stack**.",
+            "**Grain**: film grain over the picture."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "The first colour is the ground, the dark colour behind the shape. The others make the shape and its glow. Tap a dot to change one. **Add colour** adds one more and **Remove last** takes the last one away. The colour sets are Tangerine, Sunset, Citrus, Sakura, Ocean, Lagoon, Lilac, Mint, Rose gold, Ember, Berry, Aurora, Plum, Periwinkle, Spectrum and Graphite."
+        },
+        {
+          "title": "Come back and change it",
+          "text": "While the studio stays open, select what you made and open **Glass and light** again. Your settings come back and the button reads **Update on page**."
+        }
+      ],
+      "tips": [
+        "**Fan of copies** with a small **Turn per echo** looks like a flower.",
+        "Keep **Core brightness** high so the middle stays clear behind a title."
+      ],
+      "faq": [
+        {
+          "q": "Does this need a photo?",
+          "a": "No. It draws from colours only."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The picture is made on your device."
+        }
+      ],
+      "related": [
+        "sliced-glow",
+        "soft-tube",
+        "glass-and-light",
+        "blurry-blobs"
+      ]
+    },
+    {
+      "slug": "soft-tube",
+      "title": "Soft tube: a 3D tube scribbling across paper",
+      "summary": "A thick, shaded tube that loops across a sheet of paper and changes colour along its length. It draws from colours only.",
+      "time": "3 min",
+      "keywords": [
+        "soft tube",
+        "3d tube",
+        "scribble",
+        "squiggle",
+        "pipe",
+        "noodle",
+        "swirl",
+        "ribbon",
+        "paper"
+      ],
+      "launch": {
+        "href": "studio/?tool=apps",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Find Soft tube",
+          "text": "In the Design Studio, with a design open, choose **Apps** and type **Soft tube** in the search box, then choose it. You can also choose **Glass and light** and then the **Soft tube** tile.",
+          "shot": {
+            "name": "tube-find",
+            "alt": "The Apps search box with \"Soft tube\" typed in. The Soft tube result is ringed.",
+            "caption": "Search for Soft tube in Apps."
+          }
+        },
+        {
+          "title": "Press Randomise",
+          "text": "The look opens with a preview of your page shape. Choose **Randomise** for a new design each time. **Undo** goes back one step. Tick **Keep colours** to keep your colours while the rest changes.",
+          "shot": {
+            "name": "tube-controls",
+            "alt": "The Soft tube panel with a large preview. The Randomise button and the Keep colours box are ringed.",
+            "caption": "Randomise and Keep colours."
+          }
+        },
+        {
+          "title": "Choose a preset and colours",
+          "text": "Under **Presets**, scroll sideways and tap one. The presets are Periwinkle, Sunset loops, Lilac spiral, Mint wave and more. Under **Colours** tap a dot to change that colour, or tap one of the colour sets (such as Tangerine, Ocean or Mint) to replace them all.",
+          "shot": {
+            "name": "tube-presets",
+            "alt": "The Presets row ringed, with four preview tiles, above the Colours dots and a list of colour sets.",
+            "caption": "Presets, then colours."
+          }
+        },
+        {
+          "title": "Fine-tune the settings",
+          "text": "Scroll to **Settings**. Choose the **Path** the tube follows, then how thick and how shaded it is.",
+          "shot": {
+            "name": "tube-settings",
+            "alt": "The Settings group of the Soft tube panel showing a Path choice (Scribble, Loops, Knot, Spiral, Wave, Soft zigzag, Figure eight) and sliders for Randomness, Turns, Thickness and Taper ends.",
+            "caption": "Settings."
+          }
+        },
+        {
+          "title": "Add it to the page",
+          "text": "Choose **Add as background** at the bottom to fill the page. **Add as element** puts it on the page as a picture you can move and resize.",
+          "shot": {
+            "name": "tube-result",
+            "alt": "A portrait page with a cream paper background and a thick shaded tube that coils down the page, red at the top and yellow at the bottom.",
+            "caption": "Soft tube as the page background."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each setting does",
+          "text": "The settings of Soft tube, in the order they appear:",
+          "bullets": [
+            "**Path**: **Scribble**, **Loops**, **Knot**, **Spiral**, **Wave**, **Soft zigzag** or **Figure eight**.",
+            "**Randomness**: how wild the path is.",
+            "**Turns**: how many turns the tube makes.",
+            "**Thickness**: how thick the tube is.",
+            "**Taper ends**: how much the ends narrow.",
+            "**Colour passes**: how many times the colours repeat along the tube.",
+            "**Light from**, **Shading**: where the light comes from and how strong the shading is.",
+            "**Shadow**, **Shadow softness** and **Shadow on paper**: the shadow the tube casts on the paper.",
+            "**Margin**: space kept clear around the tube.",
+            "**Angle**: turns the whole drawing.",
+            "**Let it leave the frame**: lets the tube run off the edges of the page.",
+            "**Paper grain**: grain on the paper."
+          ]
+        },
+        {
+          "title": "Colours",
+          "text": "The first colour is the paper. The others colour the tube along its length. Tap a dot to change one. **Add colour** adds one more and **Remove last** takes the last one away. The colour sets are Tangerine, Sunset, Citrus, Sakura, Ocean, Lagoon, Lilac, Mint, Rose gold, Ember, Berry, Aurora, Plum, Periwinkle, Spectrum and Graphite."
+        },
+        {
+          "title": "Come back and change it",
+          "text": "While the studio stays open, select what you made and open **Glass and light** again. Your settings come back and the button reads **Update on page**."
+        }
+      ],
+      "tips": [
+        "**Spiral** and **Figure eight** make tidy shapes. **Scribble** is looser.",
+        "Switch on **Let it leave the frame** for a bolder, cropped look."
+      ],
+      "faq": [
+        {
+          "q": "Does this need a photo?",
+          "a": "No. It draws from colours only."
+        },
+        {
+          "q": "Is anything uploaded?",
+          "a": "No. The picture is made on your device."
+        }
+      ],
+      "related": [
+        "echo-glow",
+        "glass-and-light",
+        "waves-and-shapes",
+        "blurry-blobs"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "justedit": {
+      "command": "npx",
+      "args": ["-y", "@withevergrow/justedit", "mcp"],
+      "timeout": 120000,
+      "trust": false
+    }
+  }
+}

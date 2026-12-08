@@ -1,0 +1,1317 @@
+{
+  "area": "layouts",
+  "title": "Collages, sizes and batches",
+  "blurb": "Photo collages, one design in every size, carousels, and the same edit on many photos at once.",
+  "icon": "grid",
+  "hue": "photo",
+  "order": 5,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "collage-maker",
+      "title": "Make a photo collage",
+      "summary": "Pick your photos, choose a style and a layout, then swap, zoom and restyle each cell. Every cell stays its own photo, so you can change one without redoing the rest.",
+      "time": "3 min",
+      "featured": true,
+      "keywords": [
+        "collage",
+        "photo grid",
+        "combine photos",
+        "picture collage",
+        "layout",
+        "swap photos",
+        "photo montage",
+        "mosaic"
+      ],
+      "launch": {
+        "href": "studio/?tool=collage",
+        "label": "Open the collage maker"
+      },
+      "video": {
+        "name": "collage",
+        "alt": "Screen recording: Apps, then Collage is opened, four photos are chosen from this device, the collage is made, two photos are swapped by dragging one onto the other, and the corners are rounded with a slider.",
+        "caption": "From Apps to a finished collage: add photos, make it, swap two photos and round the corners."
+      },
+      "steps": [
+        {
+          "title": "Open the collage maker",
+          "text": "Choose **Open the collage maker** above. Or, in the Design Studio, choose **Apps** on the left and then **Collage**. The panel opens on the **Builder** tab.",
+          "shot": {
+            "name": "collage-open",
+            "alt": "The Design Studio with a blank square page. The Apps button on the left and the Collage row in the Apps list are ringed.",
+            "caption": "Apps, then Collage."
+          }
+        },
+        {
+          "title": "Add your photos",
+          "text": [
+            "Under **Add photos**, choose **This device** to pick photos from your computer (select several at once), **Stock** to search stock photos, or **Samples** to try the maker with sample photos.",
+            "Each photo you add appears as a tile under **Your photos**, numbered in the order it will be used. Click a numbered tile again to leave that photo out."
+          ],
+          "shot": {
+            "name": "collage-add",
+            "alt": "The Builder tab with the This device, Stock and Samples buttons ringed. Four photo tiles below are numbered 1 to 4.",
+            "caption": "Four photos chosen, numbered 1 to 4."
+          }
+        },
+        {
+          "title": "Pick a size and make the collage",
+          "text": "Under **Size**, choose the shape of the page: Square, Portrait, Story, Wide, Photo or Poster. Then choose the blue button at the bottom. It reads **Make collage** and the number of photos it will use.",
+          "shot": {
+            "name": "collage-size",
+            "alt": "The Size row with six shapes, and the blue Make collage button reading 4 photos, both ringed.",
+            "caption": "Size, then the blue button."
+          }
+        },
+        {
+          "title": "Choose a style and a layout",
+          "text": [
+            "The collage appears on the page and the panel changes to the controls. The **Style** row shows looks that fit your number of photos, each drawn with your own photos. Under **Layout**, pick how the cells are arranged.",
+            "Nothing is final. You can change the style or the layout at any time and your photos come along."
+          ],
+          "shot": {
+            "name": "collage-layouts",
+            "alt": "A four-photo collage on the page. The Style row and the Layout grid in the panel are ringed.",
+            "caption": "Style on top, Layout below."
+          }
+        },
+        {
+          "title": "Set the spacing and corners, then download",
+          "text": "Under **Look**, drag **Between photos** to change the gap and **Corner radius** to round the cells. When it looks right, choose **Download** at the top right.",
+          "shot": {
+            "name": "collage-corners",
+            "alt": "The Between photos and Corner radius sliders are ringed, and the four photos on the page have rounded corners and a wider gap.",
+            "caption": "The page updates as you drag."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Choose a style",
+          "text": [
+            "The **Style** row is a strip of looks such as Classic, Seamless, Soft tiles, Mosaic, Magazine, Film strip, Instant prints, Taped prints, Circles and Heart. The line next to **Style** says how many fit your number of photos, for example \"21 styles fit 4 photos\".",
+            "Click a style to apply it. Use the two arrow buttons beside the row to see more."
+          ],
+          "shot": {
+            "name": "collage-style",
+            "alt": "The Style row is ringed. Instant prints is selected, and the page shows four photos as tilted prints on a cream background.",
+            "caption": "Instant prints on a cream page."
+          },
+          "tip": "Some styles have no gap or corner controls, because the style sets them. Instant prints has no **Between photos** slider, for example."
+        },
+        {
+          "title": "Shuffle, Next layout, Add photos and New collage",
+          "text": "Four buttons sit under the Style row.",
+          "bullets": [
+            "**Shuffle** moves the photos around between the cells. The layout stays the same.",
+            "**Next layout** switches to the next layout of the current style. If the style has only one layout for your number of photos, a short message says so.",
+            "**Add photos** opens the photo picker so you can add more photos to this collage.",
+            "**New collage** starts a fresh collage. If the page already has something on it, the new collage goes on a new page and the old one stays where it was."
+          ],
+          "shot": {
+            "name": "collage-actions",
+            "alt": "The four buttons Shuffle, Next layout, Add photos and New collage are ringed. The collage on the page uses a layout with one large photo and three small ones.",
+            "caption": "The four buttons under the Style row."
+          }
+        },
+        {
+          "title": "Change how many photos, and add or remove one",
+          "text": [
+            "The **Photos** line shows how many cells the collage has. Press the plus button to add an empty cell and the minus button to remove one. When you remove a cell, an empty one goes first, so your photos are kept.",
+            "Under it, a strip shows every photo. Click a thumbnail to select that photo on the page. Click the small cross on a thumbnail to remove that photo and its cell. An empty cell shows a plus: click it to add a photo there."
+          ],
+          "shot": {
+            "name": "collage-photos",
+            "alt": "The Photos count reads 5 and the strip of thumbnails is ringed. The fifth cell on the page is an empty dashed box with a plus.",
+            "caption": "Five cells: four photos and one empty cell."
+          }
+        },
+        {
+          "title": "Add more photos later",
+          "text": "Choose **Add photos** (or the **Add** tile at the end of the strip). The panel shows the same three sources, **This device**, **Stock** and **Samples**, with a **Back to the collage** link at the top. Pick the photos and choose the blue **Add** button. They fill the empty cells first.",
+          "shot": {
+            "name": "collage-add-more",
+            "alt": "The photo picker over a collage with an empty cell. The Back to the collage link, the three sources and the greyed Pick photos to add button are ringed.",
+            "caption": "Back to the collage is at the top."
+          }
+        },
+        {
+          "title": "Swap two photos",
+          "text": "Drag one photo onto another cell and let go. The two photos trade places and a message says \"Photos swapped\". The cells, gaps and corners stay as they were. Choose **Undo** if you change your mind.",
+          "shot": {
+            "name": "collage-swapped",
+            "alt": "Two cells are ringed. The lupines are now in the top left cell and the family photo is in the bottom right cell, after being swapped.",
+            "caption": "The top left and bottom right photos have traded places."
+          }
+        },
+        {
+          "title": "Move or zoom a photo inside its cell",
+          "text": [
+            "Double-click a photo. The page dims around that cell and the top bar changes to **Zoom out**, **Zoom in** and **Fill cell**, with the hint \"Drag to move, scroll to zoom\". Drag the photo to choose which part shows, and scroll to zoom in or out. **Fill cell** zooms back out until the photo fills the cell.",
+            "Choose **Done** over the page to keep the change, or **Cancel** to drop it. The cell itself does not move or change size. A photo cannot be zoomed out further than the cell."
+          ],
+          "shot": {
+            "name": "collage-zoom",
+            "alt": "One cell is open for framing. The top bar shows Zoom out, Zoom in and Fill cell, and a bar over the page shows Frame photo, Cancel and Done.",
+            "caption": "Framing one photo."
+          },
+          "tip": "On a phone or tablet, double-tap a photo to move it and pinch to zoom."
+        },
+        {
+          "title": "Replace one photo",
+          "text": [
+            "Click a photo, then choose **Replace photo** in the bar at the top. A window opens with three tabs: **Uploads** (photos already in this design), **This device** and **Stock photos**. Pick one and it takes the place of that photo, keeping the cell, its corners and its border. You can also drop a photo file straight onto a cell to replace it. On a phone, tap a photo and choose **Replace**.",
+            "Clicking a photo opens the **Edit photo** panel in place of the Collage panel. To get the collage controls back, choose **Apps** and then **Collage** again."
+          ],
+          "shot": {
+            "name": "collage-replace",
+            "alt": "The Replace photo window with the tabs Uploads, This device and Stock photos, and four photo thumbnails.",
+            "caption": "The Replace photo window."
+          }
+        },
+        {
+          "title": "Change the background colour",
+          "text": "Under **Look**, **Background** shows a row of colour swatches. Click one to colour the page behind the photos. It shows in the gaps and around the edge. The **+** swatch opens a colour picker for any other colour.",
+          "shot": {
+            "name": "collage-background",
+            "alt": "The Background swatches are ringed with the near-black swatch selected, and the collage sits on a dark page.",
+            "caption": "A dark background."
+          }
+        },
+        {
+          "title": "Change the size of the page",
+          "text": "The **Size** row works after the collage is made too. Choose another shape and the cells are laid out again for it. Your photos stay in their cells.",
+          "shot": {
+            "name": "collage-size-story",
+            "alt": "The Size row is ringed with Story selected, and the collage on the page is tall and narrow.",
+            "caption": "The same photos on a Story page."
+          }
+        },
+        {
+          "title": "Margin, border and shadow",
+          "text": "Open **Margin, border and shadow** under the Size row for more controls.",
+          "bullets": [
+            "**Outer margin**: the space between the photos and the edge of the page.",
+            "**Width**: how thick the border around each photo is. A row of colour swatches below it sets the border colour.",
+            "**Shadow**: how strong the soft shadow under each photo is."
+          ],
+          "shot": {
+            "name": "collage-margin",
+            "alt": "The Margin, border and shadow group is open and ringed. Outer margin is 70, Width is 14 and Shadow is 45, and the photos on the dark page have white borders and shadows.",
+            "caption": "A wide margin, a white border and a shadow."
+          }
+        },
+        {
+          "title": "The Templates tab",
+          "text": [
+            "The **Templates** tab, next to **Builder**, is a catalogue of ready-made collage designs. Search by a word such as \"polaroid\", \"heart\" or \"travel\", and narrow the list with the **Photos** chips (for example 4 to 6) and the **Orientation** chips (Square, Portrait, Landscape). Click a style to see its variations, then click one to use it.",
+            "A template is filled with sample photos at first. Click a photo to replace it with your own, or use **Fill from uploads** to put the photos you have added into the template."
+          ],
+          "shot": {
+            "name": "collage-templates",
+            "alt": "The Templates tab of the Collage panel with a search box, filter chips and a grid of collage style cards.",
+            "caption": "Browse collage styles in the Templates tab."
+          }
+        },
+        {
+          "title": "Pick a template style",
+          "text": "Click a style card, such as Coquette, to see its variations. Each card shows the layout of its cells. Click a variation to use it. Choose **All styles** at the top to go back.",
+          "shot": {
+            "name": "collage-template-style",
+            "alt": "The variations of one collage style shown as a grid of cards, each with the layout of its photo cells, and an All styles link at the top.",
+            "caption": "The variations of one style."
+          }
+        },
+        {
+          "title": "Credits for stock and sample photos",
+          "text": "When you select a photo that came from **Stock** or **Samples**, a line near the bottom of the page names the photographer and the licence, with a **Credits** button. It opens a list you can copy into a caption. Photos from your own device have no such line."
+        }
+      ],
+      "tips": [
+        "Your collage is saved on this device as you work. Find it again under **Your designs**.",
+        "A collage is an ordinary design, so you can add text, stickers or a logo on top, and use **Download** for any size or file type.",
+        "If you move a cell by hand, a notice says so and offers **Re-apply layout** to put it back."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Z",
+          "Undo the last change"
+        ],
+        [
+          "Ctrl+Shift+Z",
+          "Redo"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "How many photos can a collage hold?",
+          "a": "Up to 20 cells. The Style row tells you how many styles fit your number of photos."
+        },
+        {
+          "q": "Can I start with empty cells?",
+          "a": "Yes. On the first screen, set a number under **Or start with empty cells** and choose the blue **Make empty cells** button. Click any empty cell to add a photo."
+        },
+        {
+          "q": "Are my photos uploaded anywhere?",
+          "a": "No. The collage is built in your browser on this device and works with no internet connection. Only **Stock** searches need a connection."
+        }
+      ],
+      "related": [
+        "sizes-for-every-platform",
+        "export-every-size",
+        "carousel-maker",
+        "contact-sheet"
+      ]
+    },
+    {
+      "slug": "sizes-for-every-platform",
+      "title": "Resize a design for Instagram, YouTube and other platforms",
+      "summary": "Pick a size from the list of platform sizes, preview it, and keep it. Your original is never changed, so you can switch sizes or go back as often as you like.",
+      "time": "3 min",
+      "featured": false,
+      "keywords": [
+        "resize",
+        "instagram size",
+        "story size",
+        "youtube thumbnail size",
+        "aspect ratio",
+        "social media sizes",
+        "custom size",
+        "whatsapp status size",
+        "change size",
+        "fill fit stretch"
+      ],
+      "launch": {
+        "href": "studio/?tool=resize",
+        "label": "Pick a size"
+      },
+      "video": {
+        "name": "sizes",
+        "alt": "Screen recording: a landscape beach photo is open. Resize is chosen, Story / Reel is clicked and previewed, Use this size is chosen, then YouTube thumbnail is picked the same way, and finally Reset to original brings back the first size.",
+        "caption": "Preview a size, keep it with Use this size, and go back with Reset to original."
+      },
+      "steps": [
+        {
+          "title": "Open a design and choose Resize",
+          "text": "Open a photo or a design in the Design Studio. Click an empty part of the page so nothing is selected, then choose **Resize** at the top left of the canvas. The Resize panel opens. At the top it shows the **Current page** size in pixels and the original size.",
+          "shot": {
+            "name": "sizes-open",
+            "alt": "The Resize panel is open on the left, showing Current page 640 by 425 px, a Reset to original button and the Copy to more sizes group. The Resize tab at the top of the panel is ringed.",
+            "caption": "The Resize panel. The Current page size is at the top."
+          }
+        },
+        {
+          "title": "Pick a size from the list",
+          "text": "Scroll down to **Sizes**. The sizes are grouped as **Social**, **Print**, **Screen**, **Chat and local** and **Carousel**. Each button shows its name and its size in pixels. Click one, for example **Story / Reel** (1080 by 1920). The page shows a preview at that size.",
+          "shot": {
+            "name": "sizes-list",
+            "alt": "The Sizes list in the Resize panel, ringed, showing Social sizes such as Instagram post, Instagram portrait, Story / Reel, YouTube thumbnail, Facebook post and LinkedIn post, each with its pixel size.",
+            "caption": "The list of sizes."
+          }
+        },
+        {
+          "title": "Check the preview and choose how the content fits",
+          "text": [
+            "A bar appears at the bottom of the page. It names the size and has three choices for how your content fills the new shape. **Fill** covers the whole page and crops what does not fit. **Fit** shows the whole picture with empty bands. **Stretch** squeezes the picture to the new shape.",
+            "**Scale content** makes text, shapes and stickers grow or shrink with the page. Choose **Cancel** to try another size."
+          ],
+          "shot": {
+            "name": "sizes-preview",
+            "alt": "A tall Story preview of the beach photo. The bar at the bottom, ringed, reads Previewing Story / Reel, with Fill, Fit and Stretch, a Scale content tick box, Cancel and Use this size.",
+            "caption": "The preview bar."
+          }
+        },
+        {
+          "title": "Choose Use this size",
+          "text": "When the preview looks right, choose the blue **Use this size**. The page changes to that size. You can pick another size from the list and use it too. Each one is made fresh from your original photo, so switching back and forth does not blur it."
+        },
+        {
+          "title": "Go back to the original if you need to",
+          "text": "Choose **Reset to original** in the **Current page** box at the top of the panel. The page returns to the size you started with."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Fill, Fit and Stretch",
+          "text": [
+            "**Fill** is the usual choice. When it is on, a small picture with a dot appears in the panel under **How content adapts**. Drag the dot to choose which part of the photo stays in view when it is cropped, for example the faces.",
+            "**Fit** keeps the whole picture and fills the rest of the page with a plain background."
+          ],
+          "shot": {
+            "name": "sizes-fit",
+            "alt": "The preview of Story / Reel with Fit selected: the whole landscape photo sits in the middle of a white tall page. The Fit button in the panel is ringed.",
+            "caption": "Fit keeps the whole photo and adds empty bands."
+          }
+        },
+        {
+          "title": "Your own size",
+          "text": "Under **Custom size**, type a **Width** and a **Height** in pixels. The padlock button between them keeps the shape: with it on, changing one number changes the other. Choose **Preview size** to see it, then **Use this size**. Sizes can be from 16 to 16,000 pixels.",
+          "shot": {
+            "name": "sizes-custom",
+            "alt": "The Custom size form is ringed with Width 900 and Height 598, a padlock button between them and a Preview size button.",
+            "caption": "Width, Height and the padlock."
+          }
+        },
+        {
+          "title": "Compare sizes side by side",
+          "text": "Choose **Compare sizes**, next to the **Sizes** heading. A window shows the same design in up to four sizes at once. Click size names at the top to add or remove them. Choose **Use this** under any preview to switch to that size.",
+          "shot": {
+            "name": "sizes-compare",
+            "alt": "The Compare sizes window with a row of size names at the top and four previews below: Instagram post, Story / Reel, YouTube thumbnail and Pinterest pin, each with a Use this button.",
+            "caption": "Four sizes at once."
+          }
+        },
+        {
+          "title": "Copy to more sizes",
+          "text": [
+            "At the top of the panel, **Copy to more sizes** makes one editable copy of the page for each size you tick. With **Copy to new pages** chosen, your page stays and a new page is added for every ticked size. With **Resize this page** chosen, the open page itself is replaced.",
+            "Tick or untick the sizes, use **Select all** or **None**, then choose the button at the bottom, for example **Add 6 pages**. **Choose sizes** opens the full list, including your own size."
+          ],
+          "shot": {
+            "name": "sizes-copy",
+            "alt": "The Copy to more sizes group with six ticked sizes. The Choose sizes link and the Add 6 pages button are ringed.",
+            "caption": "One new page for each ticked size."
+          }
+        },
+        {
+          "title": "Earlier sizes",
+          "text": "Every size you use is recorded. Choose **Earlier sizes** at the bottom of the Resize panel to see the list, and choose **Revert** next to any entry to step back to it."
+        },
+        {
+          "title": "Resize from the current result",
+          "text": "The switch **Resize from current result** is off by default, so each size is made from your original photo. Turn it on if you want each new size to start from what the page looks like now."
+        }
+      ],
+      "tips": [
+        "The Resize panel is also under **Templates** at the top left of the studio, on its **Resize** tab.",
+        "To start a new design at a size instead, use **Social post** on the home page and pick the size there.",
+        "To save every size at once as files, use [Export every size](help:export-every-size)."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Z",
+          "Undo the last change"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "Will changing the size stretch my design?",
+          "a": "Only if you choose **Stretch**. **Fill** and **Fit** keep the shapes of your photos. Each size is made from your original, and **Reset to original** puts it back."
+        },
+        {
+          "q": "What sizes are in the list?",
+          "a": "Instagram post, portrait, 3:4 grid post, story, reel and reel cover; WhatsApp Status and WhatsApp DP; Google Business Profile post; Facebook post, cover and event cover; YouTube thumbnail, Shorts cover and channel banner; LinkedIn post, banner and carousel slide; X post and header; Pinterest pin; A4 poster, US Letter, business card, 16:9 slides and phone wallpaper."
+        },
+        {
+          "q": "Can I resize only a photo?",
+          "a": "Yes. The small [image resizer](help:resize-an-image) changes the pixel size of one photo in one step."
+        }
+      ],
+      "related": [
+        "export-every-size",
+        "carousel-maker",
+        "collage-maker",
+        "resize-a-design"
+      ]
+    },
+    {
+      "slug": "export-every-size",
+      "title": "Download one design in every size at once",
+      "summary": "Tick the platform sizes you need, check a preview of each, and download them together as one zip. Your open page is not changed.",
+      "time": "3 min",
+      "keywords": [
+        "export all sizes",
+        "zip",
+        "every size",
+        "resize for every platform",
+        "instagram and facebook sizes",
+        "download many sizes",
+        "batch sizes"
+      ],
+      "launch": {
+        "href": "studio/?tool=export-sizes",
+        "label": "Export every size"
+      },
+      "video": {
+        "name": "export-sizes",
+        "alt": "Screen recording: Download is chosen, then the Every size tab. Three sizes are ticked, previews of each appear, and Download zip is chosen. A message says three sizes were downloaded.",
+        "caption": "Tick sizes, check the previews, download one zip."
+      },
+      "steps": [
+        {
+          "title": "Open Download and choose Every size",
+          "text": "Finish your design, then choose **Download** at the top right. In the panel, choose the **Every size** tab. It says \"One design, adapted to each size. The open page is not changed.\"",
+          "shot": {
+            "name": "every-size-open",
+            "alt": "The Download panel with the Every size tab ringed. Below it, a grid of size buttons with four of them highlighted.",
+            "caption": "The Every size tab."
+          }
+        },
+        {
+          "title": "Tick the sizes you need",
+          "text": "Under **Sizes**, click each size you want. A ticked size is highlighted, and the count at the top right of the group (for example \"4 selected\") follows. The list has the same platform sizes as the Resize panel, such as Instagram post, Story / Reel, YouTube thumbnail, Facebook post, LinkedIn post, X post, Pinterest pin, A4 poster and WhatsApp Status.",
+          "shot": {
+            "name": "every-size-chips",
+            "alt": "The Sizes group. The Instagram post button is ringed, and the other ticked sizes are highlighted.",
+            "caption": "Click a size to tick or untick it."
+          }
+        },
+        {
+          "title": "Check the previews",
+          "text": "Scroll down to **Preview**. Each ticked size shows a small picture of how your design will look at that size, with its name and pixel size under it. Look at each one before you download.",
+          "shot": {
+            "name": "every-size-previews",
+            "alt": "The Preview grid, ringed, with small pictures of the beach photo as a square, a portrait and a story.",
+            "caption": "One preview for each ticked size."
+          }
+        },
+        {
+          "title": "Download the zip",
+          "text": "Choose **Download zip**. One zip file is saved with a picture for every ticked size. A message says how many sizes were saved and the total file size. **Share** sends the pictures to another app where your browser allows it. **Add these as pages to edit** makes an editable page for each size instead.",
+          "shot": {
+            "name": "every-size-actions",
+            "alt": "The Download zip and Share buttons and the Add these as pages to edit button, all ringed.",
+            "caption": "Download zip, Share, or add as pages."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Adjust how one size looks",
+          "text": "Click any preview to open its own window. **Photo** has **Fill**, **Fit** and **Stretch**, as in the Resize panel. **Keep in view** is a grid of nine dots: click the one for the part of the photo that must stay visible when it is cropped. **Reset** undoes your changes for that size. **Edit at this size** opens that size as its own page for full editing. **Done** goes back.",
+          "shot": {
+            "name": "every-size-adjust",
+            "alt": "The Instagram portrait window with a larger preview, Fill, Fit and Stretch, a three by three grid of dots labelled Keep in view, and Reset, Edit at this size and Done buttons.",
+            "caption": "Click a preview to adjust it."
+          }
+        },
+        {
+          "title": "Your own size and the file type",
+          "text": "Below the size buttons, type a width (**W**) and a height (**H**) and choose **Add size** to add your own size to the list. **File type** is **JPG**, **PNG** or **WebP**, and it applies to every file in the zip.",
+          "shot": {
+            "name": "every-size-custom",
+            "alt": "The W and H boxes with an Add size button, and the File type choice JPG, PNG and WebP with JPG selected.",
+            "caption": "A custom size and the file type."
+          }
+        }
+      ],
+      "tips": [
+        "Exported pictures carry no camera information such as location, device or time.",
+        "To see how one size looks before you ever export, use [Resize](help:sizes-for-every-platform)."
+      ],
+      "faq": [
+        {
+          "q": "Does it change my design?",
+          "a": "No. The open page stays as it is. The sizes are made only for the download."
+        },
+        {
+          "q": "Where is the zip made?",
+          "a": "In your browser, on this device. Nothing is uploaded."
+        },
+        {
+          "q": "What is the difference from Resize?",
+          "a": "Resize changes the size of the page you are working on. Every size leaves the page alone and saves a copy at each size."
+        }
+      ],
+      "related": [
+        "sizes-for-every-platform",
+        "carousel-maker",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "carousel-maker",
+      "title": "Make a swipeable carousel",
+      "summary": "Turn one design into a row of slides. Anything that crosses a slide edge carries on across it when people swipe. Download numbered slides in one zip.",
+      "time": "4 min",
+      "featured": false,
+      "keywords": [
+        "carousel",
+        "instagram carousel",
+        "seamless carousel",
+        "swipe",
+        "slides",
+        "panorama post"
+      ],
+      "launch": {
+        "href": "studio/?tool=carousel",
+        "label": "Make a carousel"
+      },
+      "video": {
+        "name": "carousel",
+        "alt": "Screen recording: Download is chosen, then the Slides tab. Make slides turns a portrait beach photo into three slides, the slide strip is used to jump to slide two and three, the swipe preview is opened and scrolled, and Download 3 slides is chosen.",
+        "caption": "From one photo to three slides that line up."
+      },
+      "steps": [
+        {
+          "title": "Open Download and choose Slides",
+          "text": "Open or make a design. Choose **Download** at the top right, then the **Slides** tab. Under **Carousel** a counter shows how many slides, 3 to start. Use the minus and plus buttons to change it.",
+          "shot": {
+            "name": "carousel-open",
+            "alt": "The Slides tab with a counter reading 3 slides ringed, the blue Make slides button ringed, and a New carousel button beside it.",
+            "caption": "The Slides tab."
+          }
+        },
+        {
+          "title": "Choose Make slides",
+          "text": "Choose **Make slides**. Your page becomes slide 1 and the other slides start empty, side by side on one wide canvas. A photo that fills the page runs across all the slides, so no slide is blank. A message says so, with **Undo** beside it.",
+          "shot": {
+            "name": "carousel-guides",
+            "alt": "The page is now a wide strip of three slides with the beach photo running across it. Dashed lines mark the slide edges. The words A day by the sea cross the first seam. The slide strip at the bottom of the canvas is ringed.",
+            "caption": "Dashed lines mark the slide edges."
+          }
+        },
+        {
+          "title": "Design across the slides",
+          "text": "Add text, photos and shapes as usual. Layers snap to the dashed slide edges. Anything that crosses an edge is cut in two when you download, and the two halves line up in the feed. Use the strip at the bottom of the canvas (**Slides 1 2 3 +**) to jump to a slide."
+        },
+        {
+          "title": "Check the swipe preview",
+          "text": "In the panel, choose **Swipe preview** (\"Check that the seams line up before you post\"). A window shows the slides one at a time, as people will see them. Tick **Show seams side by side** to see the joins.",
+          "shot": {
+            "name": "carousel-swipe",
+            "alt": "The Swipe preview window showing one wide slide of the beach photo with the headline, three dots below it and the Show seams side by side box ticked.",
+            "caption": "The swipe preview."
+          }
+        },
+        {
+          "title": "Download the slides",
+          "text": "Choose **JPG** or **PNG** under **File type**, then choose **Download 3 slides**. You get a zip of numbered files (slide 1, slide 2 and so on) to post in order. **Share** sends them to another app where your browser allows it.",
+          "shot": {
+            "name": "carousel-download",
+            "alt": "The Download 3 slides button and the Back to a single page row are ringed in the panel. The canvas shows the wide three-slide design.",
+            "caption": "Download 3 slides."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The slide list: add, remove, jump",
+          "text": "Under **Slides** in the panel, each slide has a numbered tile. Click a tile to jump to that slide. Click the small cross on a tile to remove that slide. Click **Add** to add a slide at the end. Slides can be from 2 to 20. Content on later slides moves along with its slide when you add or remove one before it.",
+          "shot": {
+            "name": "carousel-panel",
+            "alt": "The Slides list in the panel, ringed: three numbered tiles with a cross on each and an Add tile.",
+            "caption": "The slide list."
+          }
+        },
+        {
+          "title": "Start a new carousel at the right size",
+          "text": "Choose **New carousel** beside **Make slides**. It starts a fresh design with three empty Instagram slides of 1080 by 1350 pixels each. You can also pick **Instagram carousel** from the Carousel group in the [Resize panel](help:sizes-for-every-platform).",
+          "shot": {
+            "name": "carousel-new",
+            "alt": "The New carousel button next to Make slides is ringed.",
+            "caption": "New carousel."
+          }
+        },
+        {
+          "title": "Go back to a single page",
+          "text": "Choose **Back to a single page** (\"Keeps everything; removes the slide split\") if you change your mind. You can also use **Undo** straight after Make slides."
+        },
+        {
+          "title": "Present full screen",
+          "text": "At the top of the Slides tab, **Present** shows the page full screen. The keys are `Ctrl+Alt+P`."
+        }
+      ],
+      "tips": [
+        "On a phone a very wide carousel is drawn in pieces, so a photo or gradient background can show a faint seam. Use the swipe preview to check.",
+        "Slides are cut and saved on this device. Nothing is uploaded."
+      ],
+      "shortcuts": [
+        [
+          "Ctrl+Alt+P",
+          "Present the page full screen"
+        ]
+      ],
+      "faq": [
+        {
+          "q": "How many slides can I make?",
+          "a": "From 2 to 20."
+        },
+        {
+          "q": "What size is each slide?",
+          "a": "A new Instagram carousel is 1080 by 1350 pixels per slide. If you turn an existing page into slides, each slide is as wide as the page was."
+        },
+        {
+          "q": "Will the seams line up?",
+          "a": "Yes, the slides are cut from one wide picture. Check the swipe preview before you post."
+        }
+      ],
+      "related": [
+        "export-every-size",
+        "sizes-for-every-platform",
+        "collage-maker"
+      ]
+    },
+    {
+      "slug": "thumbnail-maker",
+      "title": "Make a video thumbnail with a cut-out and a bold headline",
+      "summary": "Pick a photo, cut out the subject, type a headline and choose one of eight layouts. The 1280 by 720 thumbnail opens in the studio with every part still editable.",
+      "time": "3 min",
+      "keywords": [
+        "thumbnail",
+        "youtube thumbnail",
+        "video cover",
+        "cut out",
+        "headline",
+        "cover image"
+      ],
+      "launch": {
+        "href": "studio/?tool=thumbnail",
+        "label": "Make a thumbnail"
+      },
+      "steps": [
+        {
+          "title": "Open Apps and choose Thumbnail",
+          "text": "In the Design Studio, choose **Apps** on the left, then **Thumbnail** (\"Cut-out and a bold title, 1280 by 720\"). The panel is marked **Beta**.",
+          "shot": {
+            "name": "thumbnail-apps",
+            "alt": "The Apps list with the Thumbnail row ringed.",
+            "caption": "Apps, then Thumbnail."
+          }
+        },
+        {
+          "title": "Pick a photo and cut out the subject",
+          "text": [
+            "Under **1 · Photo**, choose the photo. A photo you already have open is chosen for you. Use **Add photo** to bring another from your device. The best photos have one clear person or object.",
+            "Choose **Cut out the subject**. The panel shows progress (\"Getting ready...\" the first time) and the work happens on this device. Choose **Use the whole photo** instead if you do not want a cut-out."
+          ],
+          "shot": {
+            "name": "thumbnail-start",
+            "alt": "The Thumbnail panel with the photo tile and the blue Cut out the subject button ringed. The Headline box already holds Our best day, and a smaller Use the whole photo button is below the cut-out button.",
+            "caption": "Choose the photo, then Cut out the subject."
+          }
+        },
+        {
+          "title": "Type a headline",
+          "text": "Under **2 · Headline**, type your words. Two to four words read best on a phone. You can type them before or after you choose **Cut out the subject**: the headline is kept either way. When the cut-out is done, the layouts appear below, and the previews update as you type.",
+          "shot": {
+            "name": "thumbnail-headline",
+            "alt": "The Headline box is ringed and holds the words Our best day. Below it the layout previews, made after the cut-out, show the same words.",
+            "caption": "The previews follow your headline."
+          }
+        },
+        {
+          "title": "Choose a layout",
+          "text": "Under **3 · Layout**, click the layout you like. There are eight: Bold left, subject right; Subject left, bold right; Big word behind; Blurred scene; Colour block; Circle pop; Bottom banner; and Badge corner. The thumbnail opens as a new 1280 by 720 design.",
+          "shot": {
+            "name": "thumbnail-layouts",
+            "alt": "The Layout group, ringed, with eight small previews of the thumbnail, each with its name under it.",
+            "caption": "Eight layouts, each shown with your photo and headline."
+          }
+        },
+        {
+          "title": "Edit and download",
+          "text": "A message says \"Thumbnail ready. Every part is editable.\" The headline, the cut-out and the background are separate layers: click any of them to change it. Choose **Download** when it is ready.",
+          "shot": {
+            "name": "thumbnail-result",
+            "alt": "A yellow 1280 by 720 thumbnail with the words OUR BEST in large black letters behind a cut-out family, outlined in white.",
+            "caption": "The Big word behind layout."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What the cut-out does",
+          "text": "The subject is separated from the background so the headline can sit behind it or beside it, with a white outline around it. The cut-out stays editable. If it misses a part, you can refine it with the [background remover](help:remove-a-background).",
+          "shot": {
+            "name": "thumbnail-cutting",
+            "alt": "The Layout group shows a progress bar reading Getting ready, with a Cancel button below it.",
+            "caption": "Cutting out the subject."
+          }
+        }
+      ],
+      "tips": [
+        "Your photo and headline stay on this device. The cut-out runs here too.",
+        "If the cut-out cannot be made, you can still make a thumbnail with the whole photo."
+      ],
+      "faq": [
+        {
+          "q": "What size is a thumbnail?",
+          "a": "1280 by 720 pixels, a 16 to 9 shape."
+        },
+        {
+          "q": "Do I have to cut out the subject?",
+          "a": "No. Choose **Use the whole photo**. A cut-out often stands out more at small sizes."
+        },
+        {
+          "q": "Why does it say Beta?",
+          "a": "The cut-out works best on one clear subject, so results can vary."
+        }
+      ],
+      "related": [
+        "remove-a-background",
+        "sizes-for-every-platform",
+        "export-every-size"
+      ]
+    },
+    {
+      "slug": "contact-sheet",
+      "title": "Put all your photos on one contact sheet",
+      "summary": "Make one picture that shows every photo in the open design in a grid, with the file names under them. Pick the number of columns and download it.",
+      "time": "1 min",
+      "keywords": [
+        "contact sheet",
+        "photo index",
+        "proof sheet",
+        "all photos on one page",
+        "thumbnails grid"
+      ],
+      "launch": {
+        "href": "studio/?tool=contact",
+        "label": "Open the contact sheet"
+      },
+      "steps": [
+        {
+          "title": "Open a design that holds your photos",
+          "text": "The contact sheet uses the photos that are in the design you have open, for example the photos of a [collage](help:collage-maker). Add them first with **Photos** or the collage maker."
+        },
+        {
+          "title": "Choose Apps, then Contact sheet",
+          "text": "Choose **Apps** on the left, then **Contact sheet** (\"All uploads on one page\").",
+          "shot": {
+            "name": "contact-apps",
+            "alt": "The Apps list scrolled so the Contact sheet row, with the words All uploads on one page, is ringed.",
+            "caption": "Apps, then Contact sheet."
+          }
+        },
+        {
+          "title": "Set the columns and download",
+          "text": "Drag **Columns** from 1 to 6. The default is 3. Then choose **Download contact sheet**. A JPG called contact-sheet is saved, with every photo in a grid and its file name under it. If the design has no photos, a message asks you to upload some first.",
+          "shot": {
+            "name": "contact-panel",
+            "alt": "The Contact sheet panel with the Columns slider at 4 and the blue Download contact sheet button, both ringed. A six-photo collage is on the page.",
+            "caption": "Columns, then Download contact sheet."
+          }
+        }
+      ],
+      "tips": [
+        "The sheet is made on your device. Photos are not uploaded."
+      ],
+      "faq": [
+        {
+          "q": "Which photos are included?",
+          "a": "Every photo that has been added to the open design. Page backgrounds are left out."
+        }
+      ],
+      "related": [
+        "collage-maker",
+        "sneak-peek-kit",
+        "batch-in-the-studio"
+      ]
+    },
+    {
+      "slug": "sneak-peek-kit",
+      "title": "Make same-day sneak peeks for an event",
+      "summary": "Choose 10 to 60 photos, put one look on all of them, add your name, make teaser collages and every size, and download it all in one zip.",
+      "time": "5 min",
+      "keywords": [
+        "sneak peek",
+        "wedding photographer",
+        "event photos",
+        "same day preview",
+        "watermark many photos",
+        "teaser collage",
+        "photographer kit"
+      ],
+      "launch": {
+        "href": "studio/?workflow=sneak-peek",
+        "label": "Open the sneak peek kit"
+      },
+      "steps": [
+        {
+          "title": "Open Apps, then Sneak peek",
+          "text": "In the Design Studio, choose **Apps**, then **Sneak peek** (\"Same-day previews in every size\"). In the panel choose **Open the sneak peek kit**. A big window opens. You can also use the launch link above.",
+          "shot": {
+            "name": "sneak-apps",
+            "alt": "The Apps list with the Sneak peek row ringed.",
+            "caption": "Apps, then Sneak peek."
+          }
+        },
+        {
+          "title": "Choose 10 to 60 photos",
+          "text": "Under **1 Photos**, choose the dashed box **Choose 10 to 60 photos**, or drop the photos on it. The photos appear as small pictures, and the count appears next to **Photos**. Tap the star on your favourites: they are used for the teasers.",
+          "shot": {
+            "name": "sneak-open",
+            "alt": "The Sneak peek kit window. The Choose 10 to 60 photos box is ringed.",
+            "caption": "Choose 10 to 60 photos."
+          }
+        },
+        {
+          "title": "Pick one look and add your name",
+          "text": [
+            "Under **2 Look**, choose the look from **One look on every photo** and set its **Strength**. The picture on the right shows it on your first photo. Hold **Hold to compare** to see the original.",
+            "Under **3 Watermark**, choose **None**, **Name** or **Logo**. For a name, type it under **Name on the photos**. **Position, opacity and size** has more choices."
+          ],
+          "shot": {
+            "name": "sneak-look",
+            "alt": "The look list, the Watermark choice None, Name and Logo, and the name box holding Maple Street Studio are ringed.",
+            "caption": "Look and watermark."
+          }
+        },
+        {
+          "title": "Choose teaser collages and sizes",
+          "text": [
+            "Under **4 Teaser collages**, choose **None**, **1**, **2** or **3** collages and the styles to use, in order, such as Hero, Bento and Instant prints.",
+            "Under **5 Sizes**, choose the sizes to make: Instagram post, Instagram portrait, Story, WhatsApp Status and Web 2048 px. **Contact sheet PDF** puts every photo on A4, numbered. You can type an **Event name** to name the zip and the contact sheet."
+          ],
+          "shot": {
+            "name": "sneak-collages",
+            "alt": "The Teaser collages choice 3 and the style chips Hero, Bento and Instant prints are ringed.",
+            "caption": "Teaser collages."
+          }
+        },
+        {
+          "title": "Check the total and make it",
+          "text": "The side panel says what you will get, for example \"54 files: 10 photos x 5 sizes + 3 teasers + contact sheet\". Leave **Save these settings as a kit** ticked to reuse the settings for the next event. Choose **Make the sneak peek**.",
+          "shot": {
+            "name": "sneak-sizes",
+            "alt": "The five size buttons and the Contact sheet PDF tick box are ringed.",
+            "caption": "Sizes and the contact sheet."
+          }
+        },
+        {
+          "title": "Download the zip",
+          "text": "When it finishes, a green box says **Your sneak peek is ready** with the number of files and the size. Choose **Download zip**. **Contact sheet** saves only the PDF, and **Kit file** saves the settings. **Make another** starts over.",
+          "shot": {
+            "name": "sneak-result",
+            "alt": "The Your sneak peek is ready message with the buttons Download zip, Contact sheet and Kit file, and three small teaser collages below.",
+            "caption": "The finished kit."
+          }
+        }
+      ],
+      "tips": [
+        "The kit works on one photo at a time, so it runs on ordinary phones and laptops. You can cancel at any point.",
+        "Everything stays on this device. Nothing is uploaded.",
+        "Your saved kits appear under **Your kits** in the Sneak peek panel."
+      ],
+      "faq": [
+        {
+          "q": "How many photos?",
+          "a": "From 10 to 60."
+        },
+        {
+          "q": "Where do the teaser collages come from?",
+          "a": "They use the collage maker styles. See [Make a photo collage](help:collage-maker)."
+        }
+      ],
+      "related": [
+        "collage-maker",
+        "batch-in-the-studio",
+        "export-every-size",
+        "contact-sheet"
+      ],
+      "sections": [
+        {
+          "title": "After you choose the photos",
+          "text": "Each chosen photo appears as a small picture with a star. Click the star on the photos you like best. The teaser collages use your starred photos. The picture on the right previews the look and your name on the first photo.",
+          "shot": {
+            "name": "sneak-photos",
+            "alt": "Ten chosen photos shown as small pictures, each with a star in the corner, in the Photos group, which is ringed.",
+            "caption": "Ten photos chosen."
+          }
+        }
+      ]
+    },
+    {
+      "slug": "batch-in-the-studio",
+      "title": "Edit many photos at once with Batch",
+      "summary": "Choose photos or a folder, pick one look, fine-tune it on one photo, apply it to all, and download them together in a zip. Names and folders are kept.",
+      "time": "4 min",
+      "keywords": [
+        "batch edit",
+        "edit many photos",
+        "bulk edit",
+        "apply filter to many photos",
+        "same edit on all photos",
+        "bulk resize"
+      ],
+      "launch": {
+        "href": "studio/?tool=batch",
+        "label": "Open Batch"
+      },
+      "steps": [
+        {
+          "title": "Open Apps, then Batch",
+          "text": "In the Design Studio, choose **Apps**, then **Batch** (\"Apply one look to many photos\"). The **Batch edit** window opens. It has five steps across the top: Import, Choose, Edit, Review and Export.",
+          "shot": {
+            "name": "batch-apps",
+            "alt": "The Apps list with the Batch row ringed.",
+            "caption": "Apps, then Batch."
+          }
+        },
+        {
+          "title": "Import your photos",
+          "text": "Choose **Choose photos** to pick files, or **Choose a folder** to take a whole folder (folders inside it are included). You can also drop them on the window. JPG, PNG, WebP and HEIC work.",
+          "shot": {
+            "name": "batch-import",
+            "alt": "The Batch edit window with the Choose photos and Choose a folder buttons ringed.",
+            "caption": "Choose photos or a folder."
+          }
+        },
+        {
+          "title": "Select the photos to edit",
+          "text": [
+            "The photos appear as tiles. A ticked tile will be edited; click a tile to tick or untick it. Use **Select all**, **Select none**, **Invert** and **Remove all** above the tiles.",
+            "To narrow the list, type in **Filter by name or folder**, or use the three menus for the file type, the file size and the shape (landscape, portrait or square). Then choose **Next: choose a look**."
+          ],
+          "shot": {
+            "name": "batch-photos",
+            "alt": "The filter box and menus and the six ticked photo tiles are ringed.",
+            "caption": "Filter, select and count your photos."
+          }
+        },
+        {
+          "title": "Choose a starting look",
+          "text": "Pick one card. The tabs are **Recipes**, **Filters** and **From a design** (copy the edit of a photo in one of your designs). Every card shows a live example on your photo, or on a sample if you choose **A sample** under **Examples on**. Search, or use the chips such as Portrait, Product or Wedding. **No look** starts from nothing. Then choose **Next: edit**.",
+          "shot": {
+            "name": "batch-look",
+            "alt": "The tabs Recipes, Filters and From a design and the grid of look cards are ringed.",
+            "caption": "Every card is a live example."
+          }
+        },
+        {
+          "title": "Fine-tune it on one photo",
+          "text": [
+            "The left side shows one photo. The right side has the look with a **Strength** slider and **Change look**, and sliders in groups such as **Light** (Exposure, Brightness, Contrast, Highlights), **Colour** (Warmth, Tint, Saturation, Vibrance) and **Texture** (Sharpness, Vignette, Grain). **Hold to see the original** compares. Click another photo in the strip at the bottom to test the edit on it.",
+            "Choose **Reset edits** to start again. When it looks right, choose **Apply to 6 photos**."
+          ],
+          "shot": {
+            "name": "batch-edit",
+            "alt": "The strip of six photos under the large preview and the Change look button are ringed.",
+            "caption": "Build the edit on one photo."
+          }
+        },
+        {
+          "title": "Review the results",
+          "text": "The photos are edited one at a time, with a progress bar and a **Cancel** button. When it is done, each photo has **Touch up** for its own changes and an **Include** tick to leave it out. Then choose **Next: export**.",
+          "shot": {
+            "name": "batch-review",
+            "alt": "Six edited photos, each with Touch up and Include, under the heading Review your photos. The Next: export button is ringed.",
+            "caption": "Review your photos."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Under **Download your photos**, set the **File type** (same as the original or another), **Size**, **Quality** and **Add to names** (for example -edited). The summary says how many photos and about how big. Choose **Download zip**, or **Download** beside one photo. Names are kept, and photos from folders keep their folders inside the zip.",
+          "shot": {
+            "name": "batch-export",
+            "alt": "The Download your photos step with File type, Size, Quality and Add to names, a summary of 6 photos, and a list of files each with a Download button.",
+            "caption": "Choose the format and download."
+          }
+        }
+      ],
+      "tips": [
+        "Everything stays on this device.",
+        "Recipes that need a depth or face map for each photo leave those effects out, and the window says so.",
+        "For the recipes page and the recipe studio, see [Recipes and batch editing](help:recipes-and-batch-editing)."
+      ],
+      "faq": [
+        {
+          "q": "Can I use my own recipe?",
+          "a": "Yes. On the look step, choose **Import a recipe file...** at the bottom, or pick a recipe you saved."
+        }
+      ],
+      "related": [
+        "recipes-and-batch-editing",
+        "sneak-peek-kit",
+        "contact-sheet"
+      ]
+    },
+    {
+      "slug": "recipes-and-batch-editing",
+      "title": "Use recipes: the same look on any photo",
+      "summary": "A recipe is a saved list of edits with one strength slider. Try one on your own photo, switch steps off, save your own version and share it as a small file or link.",
+      "time": "4 min",
+      "featured": false,
+      "keywords": [
+        "recipes",
+        "photo recipes",
+        "presets",
+        "lightroom presets alternative",
+        "same look on every photo",
+        "share a recipe",
+        "batch edit recipe"
+      ],
+      "launch": {
+        "href": "recipes/",
+        "label": "Browse recipes"
+      },
+      "video": {
+        "name": "recipes",
+        "alt": "Screen recording: the recipe library, the Cinematic Portrait card is opened, Use your photo loads a family photo, the Strength slider is dragged down, the Vignette step is switched off and Download result is chosen.",
+        "caption": "Open a recipe, try it on your photo, change it and download."
+      },
+      "steps": [
+        {
+          "title": "Open the recipes page",
+          "text": "The recipes page explains recipes and shows signature looks with before and after pictures: drag across a picture to compare. Choose **Open the recipe studio** to go to the library.",
+          "shot": {
+            "name": "recipes-landing",
+            "alt": "The Recipes page headed Photo recipes with a woman in a field and the card Golden Hour. The Open the recipe studio button is ringed.",
+            "caption": "The recipes page."
+          }
+        },
+        {
+          "title": "Find a recipe in the library",
+          "text": "The **Library** lists every recipe. Use the chips to filter by occasion (Wedding, Holidays, Travel, Corporate, Party, Family) or style (Portrait, Product, Food, Landscape, Film and vintage, Black and white, Social, Documents, Expert), or **Favourites**. Or type in **Search looks, steps or occasions**.",
+          "shot": {
+            "name": "recipes-library",
+            "alt": "The filter chips and the search box in the Library are ringed.",
+            "caption": "Filter or search the library."
+          }
+        },
+        {
+          "title": "Open a recipe and try it on your photo",
+          "text": "Click a card. A window shows a before and after with a divider you can drag, and **Split**, **Original** and **Result** buttons. Choose **Use your photo** and pick one of your own photos; the button then reads **Change photo**. The photo stays on this device. Drag **Strength** to make the look stronger or softer.",
+          "shot": {
+            "name": "recipes-detail",
+            "alt": "The recipe window for Cinematic Portrait on a family photo. The Strength slider and the Split, Original, Result buttons are ringed.",
+            "caption": "Strength and the compare buttons."
+          }
+        },
+        {
+          "title": "Change the steps",
+          "text": "Under **Steps**, each edit has a switch, a **Step strength** slider and arrows. Switch a step off, set its strength, or drag it into a new order. The preview follows every change and an **Edited** badge appears.",
+          "shot": {
+            "name": "recipes-steps",
+            "alt": "Step 5, Vignette, is switched off and ringed in the list of steps.",
+            "caption": "Switch a step off."
+          }
+        },
+        {
+          "title": "Download, or keep your own version",
+          "text": "Choose **Download result** to save your photo with the recipe applied. **Open in Design Studio** opens the recipe in the studio. **Save as my recipe** keeps your changed version on this device, under **On this device** on the page, and **Duplicate** copies a recipe. **Add to favourites** marks it for the Favourites chip."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Search the library",
+          "text": "Search finds recipes by name, step or occasion. The count beside **Library** follows.",
+          "shot": {
+            "name": "recipes-search",
+            "alt": "The search box holds the word wedding and the library shows four wedding recipes.",
+            "caption": "Searching for wedding."
+          }
+        },
+        {
+          "title": "Share a recipe",
+          "text": "Choose **Share** in a recipe window. A link appears with **Copy link** and a QR code. The recipe travels after the **#** in the link, which browsers never send to a server, and no photo is included. **Download recipe** saves it as a small file ending in .jerecipe.",
+          "shot": {
+            "name": "recipes-share",
+            "alt": "The Share section open under the recipe buttons, with a link, a Copy link button and a QR code.",
+            "caption": "A recipe link and QR code."
+          }
+        },
+        {
+          "title": "Import a recipe",
+          "text": "Choose **Import a recipe** at the top of the studio page. Choose a file, or paste a recipe link or the file text. Choose **Preview recipe**. It is checked before anything is saved. Recipes are plain data, so they can never run code.",
+          "shot": {
+            "name": "recipes-import",
+            "alt": "The Import a recipe window with a Choose a file button, a box to paste a link, and the Preview recipe button. The box and button are ringed.",
+            "caption": "Import a recipe file or link."
+          }
+        },
+        {
+          "title": "Expert looks",
+          "text": "The **Expert** chip lists recipes that hold Expert mode effects, with their masks. Apply them to a photo in the studio."
+        },
+        {
+          "title": "Apply a recipe to many photos",
+          "text": "To put one recipe on a whole set of photos, use **Batch** in the Design Studio. Pick the recipe on the look step. See [Edit many photos at once with Batch](help:batch-in-the-studio)."
+        }
+      ],
+      "tips": [
+        "Everything runs in your browser. Your photos are never uploaded."
+      ],
+      "faq": [
+        {
+          "q": "What is a recipe?",
+          "a": "A saved list of edits, such as warmth, contrast and grain, with one strength slider."
+        },
+        {
+          "q": "How many recipes are there?",
+          "a": "The library page lists 62 looks, including 8 Expert looks."
+        }
+      ],
+      "related": [
+        "batch-in-the-studio",
+        "adjust-a-photo",
+        "sneak-peek-kit"
+      ]
+    },
+    {
+      "slug": "process-replay",
+      "title": "Turn the making of a design into a short video",
+      "summary": "Save the steps you took, in order, as a 6 to 20 second video for a reel or a story. If no edits were recorded, the layers build in one by one instead.",
+      "time": "2 min",
+      "keywords": [
+        "process video",
+        "timelapse",
+        "replay",
+        "making of",
+        "speed art",
+        "reel"
+      ],
+      "launch": {
+        "href": "studio/?tool=replay",
+        "label": "Replay your edits"
+      },
+      "steps": [
+        {
+          "title": "Make or open a design and edit it",
+          "text": "Work on your design as usual. The studio remembers your edits for this session. They are kept in memory only, so after you reload the page the replay builds the design layer by layer instead."
+        },
+        {
+          "title": "Open Download and choose Replay",
+          "text": "Choose **Download** at the top right, then the **Replay** tab. The heading says **Watch it come together**. A line under it says how many edits were recorded, or that none were, so each layer builds in from back to front.",
+          "shot": {
+            "name": "replay-open",
+            "alt": "The Download panel with the Replay tab ringed. The panel is headed Watch it come together and a beach photo with the words Golden hour is on the page.",
+            "caption": "The Replay tab."
+          }
+        },
+        {
+          "title": "Set the length and the pace",
+          "text": [
+            "Drag **Length** from 6 to 20 seconds. **Hold the final frame** keeps the finished design on screen at the end, from 0 to 4 seconds. Under **Pace**, choose **Even**, **Gentle** or **Quick start**.",
+            "If your edits were recorded, **Build layer by layer instead** appears. Switch it on to ignore the recorded edits."
+          ],
+          "shot": {
+            "name": "replay-settings",
+            "alt": "The Length slider set to 6 s and the Pace choice Even, Gentle and Quick start are ringed.",
+            "caption": "Length and pace."
+          }
+        },
+        {
+          "title": "Choose the video type and the end tag",
+          "text": "Under **Video**, choose **MP4** or **WEBM** if your browser offers both. A line shows the size of the video, which follows the shape of your design. The switch **\"Made with JustEdit\" end tag** adds a small label on the last frame. It is off unless you turn it on.",
+          "shot": {
+            "name": "replay-end-tag",
+            "alt": "The end tag switch, set to off, and the Make the replay button are ringed.",
+            "caption": "The end tag switch and the Make the replay button."
+          }
+        },
+        {
+          "title": "Make the replay, watch it and download",
+          "text": "Choose **Make the replay**. A progress bar shows the recording. When it ends, a video appears in the panel and plays. Its line shows the type, size, length and file size. Choose **Download** to save it, or **Share** to send it to another app where your browser allows it. **Make it again** records a new one after you change a setting.",
+          "shot": {
+            "name": "replay-result",
+            "alt": "A short video player in the panel, ringed, showing the beach photo with the words Golden hour, at 0:02 of 0:06.",
+            "caption": "The finished replay plays in the panel."
+          }
+        }
+      ],
+      "tips": [
+        "Your open design is never changed by making a replay.",
+        "If your browser cannot record video, the button reads **Make frames (zip)** and you get a zip of JPEG pictures instead."
+      ],
+      "faq": [
+        {
+          "q": "Is my edit history saved?",
+          "a": "No. Recorded edits last for this session only. Nothing is uploaded; the video is made on this device."
+        },
+        {
+          "q": "Does the video include my photos?",
+          "a": "Yes, as they appear in the design, drawn on your device."
+        }
+      ],
+      "related": [
+        "export-every-size",
+        "carousel-maker",
+        "download-a-design"
+      ]
+    },
+    {
+      "slug": "template-links",
+      "title": "Share a design as a template link",
+      "summary": "Make a link that opens a copy of your layout, text, colours and shapes. Photos are not included, so whoever opens it adds their own.",
+      "time": "2 min",
+      "keywords": [
+        "share template",
+        "share link",
+        "remix",
+        "template link",
+        "share a design",
+        "copy link"
+      ],
+      "launch": {
+        "href": "studio/?tool=share",
+        "label": "Share a template link"
+      },
+      "steps": [
+        {
+          "title": "Open Download and find Share as template link",
+          "text": "Open your design. Choose **Download** at the top right. On the **Image** tab, scroll to **Share as template link** (\"Layout and text in a link; photos stay on this device\") and click it. You can also find it in the **Menu** at the top left.",
+          "shot": {
+            "name": "template-link-row",
+            "alt": "The Share as template link row in the Download panel is ringed, between Copy image and Send to print shop.",
+            "caption": "Share as template link."
+          }
+        },
+        {
+          "title": "Add a credit and copy the link",
+          "text": [
+            "A window explains that anyone with the link opens a copy and edits it, and that the template rides after the **#** in the link so it never reaches a server. Photos are not included.",
+            "Type your name under **Credit (optional)** if you like. A meter shows **Fits in a link** and how many characters it is. Choose **Copy link** and send it."
+          ],
+          "shot": {
+            "name": "template-link-dialog",
+            "alt": "The Share as template link window with the Credit box holding Asha Rao, the meter reading Fits in a link and 456 characters, and the blue Copy link button, all ringed. A QR code is below.",
+            "caption": "Credit, meter and Copy link."
+          }
+        },
+        {
+          "title": "What the other person sees",
+          "text": "When someone opens the link, a **Shared template** window shows a preview, the number of pages and photo slots, and \"Originally by\" your credit. They choose **Use this template**, or **Cancel**. Nothing opens until they choose.",
+          "shot": {
+            "name": "template-link-open",
+            "alt": "The Shared template window showing a preview with an empty photo slot, the text 1 page, 640 by 428, 1 photo slot and Originally by Asha Rao. The Use this template button is ringed.",
+            "caption": "The preview before anything opens."
+          }
+        },
+        {
+          "title": "They add their own photos",
+          "text": "The template opens as a new design in their Your designs. Your own design is not touched. Empty photo slots show a plus: they click one to add a photo.",
+          "shot": {
+            "name": "template-link-result",
+            "alt": "The template open in the studio, with an empty dashed photo slot and a message reading Template ready. Tap a photo slot to add yours.",
+            "caption": "The template opens with an empty photo slot."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Other choices in the window",
+          "text": "The same window has more buttons.",
+          "bullets": [
+            "**Share…** sends the link through your device share sheet. It appears only where the browser supports it.",
+            "**Copy embed code** copies a small piece of code that shows the template on a web page.",
+            "**Download design file** saves the design as a file instead. Use it when the design is too big for a link, or when you want to send the photos too."
+          ]
+        },
+        {
+          "title": "The QR code and the size meter",
+          "text": "Under the link, a QR code opens the link on a phone when scanned. If the link is too long for a code, the window says so. A link can hold about 30,000 characters. If the meter says **Too large for a link**, share a design file instead."
+        }
+      ],
+      "tips": [
+        "A link carries design data only. It can never run code. Links never carry photos, notes to your assistant or brand notes."
+      ],
+      "faq": [
+        {
+          "q": "Are my photos in the link?",
+          "a": "No. The window says \"Left out\" and lists them. They become empty photo slots."
+        },
+        {
+          "q": "How do I share a design with its photos?",
+          "a": "Use **Download design file**, or save a project file, and send the file."
+        }
+      ],
+      "related": [
+        "collage-maker",
+        "download-a-design",
+        "brand-kit"
+      ]
+    }
+  ]
+}

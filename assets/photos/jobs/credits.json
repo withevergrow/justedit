@@ -1,0 +1,329 @@
+{
+ "note": "Job hub backgrounds made by scripts/gen-media/ (OpenAI). Full prompts: scripts/gen-media/jobs-hubs.json.",
+ "files": [
+  {
+   "file": "assets/photos/jobs/ai-agents-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "soft futuristic lab, teal and violet light; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/ai-agents-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "soft futuristic lab, teal and violet light; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/ai-agents.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "soft futuristic lab, teal and violet light; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/business-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "cosy small shopfront interior, morning; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/business-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "cosy small shopfront interior, morning; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/business.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "cosy small shopfront interior, morning; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/expert-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "dim colour-grading suite with monitor glow; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/expert-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "dim colour-grading suite with monitor glow; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/expert.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "dim colour-grading suite with monitor glow; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/office-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "bright minimal workspace with plants; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/office-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "bright minimal workspace with plants; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/office.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "bright minimal workspace with plants; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/pdf-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "calm office desk with neat paper stacks; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/pdf-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "calm office desk with neat paper stacks; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/pdf.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "calm office desk with neat paper stacks; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/photo-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "sunlit creative studio desk, paper and paint; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/photo-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "sunlit creative studio desk, paper and paint; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/photo.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "sunlit creative studio desk, paper and paint; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/photographers-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "golden-hour landscape bokeh; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/photographers-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "golden-hour landscape bokeh; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/photographers.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "golden-hour landscape bokeh; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/privacy-tools-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "deep navy with soft geometric light; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/privacy-tools-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "deep navy with soft geometric light; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/privacy-tools.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "deep navy with soft geometric light; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/sellers-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "warm product tabletop on seamless paper; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/sellers-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "warm product tabletop on seamless paper; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/sellers.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "warm product tabletop on seamless paper; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/social-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "pastel phone-photography flat lay; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/social-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "pastel phone-photography flat lay; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/social.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "pastel phone-photography flat lay; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/teachers-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "sunny classroom, soft chalkboard tones; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/teachers-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "sunny classroom, soft chalkboard tones; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/teachers.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "sunny classroom, soft chalkboard tones; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/tools-card-blur.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "workshop wall with neat pegboard; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, Gaussian blur 48 px, then 360x240, WebP q85",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/tools-card.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "workshop wall with neat pegboard; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized to 720x480, WebP q88",
+   "for": "homepage job cards and hub pages"
+  },
+  {
+   "file": "assets/photos/jobs/tools.webp",
+   "source": "generated",
+   "origin": "OpenAI gpt-image-1.5 (medium, 1536x1024)",
+   "license": "Generated for JustEdit; no third-party rights",
+   "prompt": "workshop wall with neat pegboard; calm centre/top and lower-left, no text, logos or people",
+   "edited": "resized 1536x1024 PNG to WebP q88",
+   "for": "homepage job cards and hub pages"
+  }
+ ]
+}

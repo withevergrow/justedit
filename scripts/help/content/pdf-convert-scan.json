@@ -1,0 +1,1037 @@
+{
+  "area": "pdf-convert-scan",
+  "title": "Convert, scan and compress PDFs",
+  "blurb": "Turn files into PDFs and PDFs into Word, Excel, PowerPoint, images or text, read scans, scan paper with a camera and shrink a PDF to a size.",
+  "icon": "swap",
+  "hue": "convert",
+  "order": 17,
+  "updated": "2026-11-28",
+  "articles": [
+    {
+      "slug": "convert-to-pdf",
+      "title": "Turn Word, Excel, images and more into a PDF",
+      "time": "3 min",
+      "featured": true,
+      "summary": "Choose a Word, PowerPoint, Excel, image, web page or text file, check every page in the preview, then download one PDF. Pick several files and they become one PDF.",
+      "keywords": [
+        "word to pdf",
+        "docx to pdf",
+        "convert to pdf",
+        "excel to pdf",
+        "powerpoint to pdf",
+        "image to pdf",
+        "text to pdf",
+        "html to pdf",
+        "markdown to pdf",
+        "merge files into pdf"
+      ],
+      "launch": {
+        "href": "convert-to-pdf/",
+        "label": "Open Convert to PDF"
+      },
+      "video": {
+        "name": "convert-to-pdf",
+        "alt": "Screen recording: a Word file is chosen on Convert to PDF, the preview shows three pages, Exact picture of each page is tried and switched back, and Download PDF is pressed.",
+        "caption": "Choose, check, download."
+      },
+      "steps": [
+        {
+          "title": "Choose your files",
+          "text": "Choose **Choose files**, or drop files anywhere on the page. It reads Word, PowerPoint, Excel and CSV, images, web pages, Markdown, text, code and JSON, and books in EPUB, ODT or RTF.",
+          "shot": {
+            "name": "convert-to-pdf-open",
+            "alt": "The Convert to PDF start page with the Choose files button ringed.",
+            "caption": "The start page."
+          }
+        },
+        {
+          "title": "Look at the preview",
+          "text": "Every page of the PDF appears on the right, and the top shows the page count, the paper size and the file size. The **S**, **M** and **L** buttons make the pages smaller or larger. A green dot says the text can be selected and searched.",
+          "shot": {
+            "name": "convert-to-pdf-preview",
+            "alt": "A three page preview of a Word file, with Add and Download PDF ringed.",
+            "caption": "The preview, with Add and Download PDF ringed."
+          }
+        },
+        {
+          "title": "Change the page setup",
+          "text": "The **Page setup** card on the left changes the preview as you go: **Save as**, **Text style**, **Page size**, **Orientation**, **Margins**, **Scale** and **Image quality**. **Reset** puts everything back.",
+          "shot": {
+            "name": "convert-to-pdf-setup",
+            "alt": "The Page setup card with the Save as choice ringed.",
+            "caption": "Page setup."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download PDF** (or press `Ctrl+S`). The file is saved with the name of your first file. Choose **Open in PDF Studio** instead if you want to edit, sign or compress it next."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Searchable text or an exact picture",
+          "text": "Under **Save as**, **Searchable text** makes a smaller file where the text can be selected, searched and read aloud. The layout is a clean reflow, not an exact copy. **Exact picture of each page** looks like the original, but each page becomes a picture, so the text cannot be selected. A note above the preview says which one you have."
+        },
+        {
+          "title": "Header, footer and page numbers",
+          "text": "Open **Header, footer & page numbers**. Turn on **Page numbers**, or type your own **Header** and **Footer**. You can use {page}, {pages}, {date} and {file} and they are filled in for you, for example `Page {page} of {pages}`.",
+          "shot": {
+            "name": "convert-to-pdf-footer",
+            "alt": "The Header and Footer boxes filled in, with a page number line showing at the foot of the preview pages."
+          }
+        },
+        {
+          "title": "Several files in one PDF",
+          "text": "Add more files with **Add**. Files are joined from top to bottom. Use the arrows on a file to move it up or down, or drag it, and the cross removes it. The bar at the foot says how many files become one PDF.",
+          "shot": {
+            "name": "convert-to-pdf-many",
+            "alt": "Three files in the list, a Word file, a photo and an Excel file, with the move up and remove buttons ringed."
+          }
+        },
+        {
+          "title": "Options that appear for some files",
+          "text": "Some options only show when they apply.",
+          "bullets": [
+            "**Image fit** (**Fill width** or **Whole page**) for photos and drawings.",
+            "**Sheets** for Excel files: leave it empty for all sheets, or type names or numbers such as `Sales, 2`.",
+            "**Line numbers** for code and JSON.",
+            "**Page size** includes **Same as image** for photos."
+          ]
+        },
+        {
+          "title": "Preview quality",
+          "text": "The small dial next to **Open in PDF Studio** opens **Performance**: **Auto**, **Best quality** or **Battery saver**. Use **Battery saver** for lighter previews on an older phone."
+        }
+      ],
+      "tips": [
+        "Word layout is approximated. A note under the file name says when headers, footers, text boxes or exact spacing may differ. Choose **Exact picture of each page** if the look matters more than the text.",
+        "For a photo or scan that you want as a PDF with real text, use [Searchable scans](help:searchable-scans) afterwards.",
+        "The Word to PDF page opens this same tool."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The file is turned into a PDF in your browser, on this device."
+        },
+        {
+          "q": "Why are some pages pictures?",
+          "a": "Only when you choose Exact picture of each page, or for a file type that has to be drawn as a picture. The line above the preview says so."
+        },
+        {
+          "q": "Can I go the other way, from PDF to Word?",
+          "a": "Yes. See [Convert a PDF to anything](help:convert-pdf-to-anything)."
+        }
+      ],
+      "related": [
+        "convert-pdf-to-anything",
+        "images-to-pdf",
+        "merge-pdfs",
+        "compress-a-pdf"
+      ]
+    },
+    {
+      "slug": "convert-pdf-to-anything",
+      "title": "Convert a PDF to Word, Excel, PowerPoint, images or text",
+      "time": "2 min",
+      "summary": "The quick converter: pick a format, choose a PDF, and the new file is made on your device. For every option, open the same job in the PDF Studio.",
+      "keywords": [
+        "pdf converter",
+        "pdf to docx",
+        "pdf to csv",
+        "pdf to jpg",
+        "pdf to png",
+        "pdf to text",
+        "pdf to txt",
+        "convert pdf"
+      ],
+      "launch": {
+        "href": "convert-pdf/",
+        "label": "Open Convert PDF to anything"
+      },
+      "steps": [
+        {
+          "title": "Pick the format",
+          "text": "Under **Convert to**, choose **Word**, **Excel**, **CSV**, **PowerPoint**, **Images** or **Text**. A short line on each card says what you get.",
+          "shot": {
+            "name": "convert-pdf-targets",
+            "alt": "The six format cards with the first one, Word, chosen.",
+            "caption": "Six formats."
+          }
+        },
+        {
+          "title": "Set the one option it needs",
+          "text": "Each format shows its own small choice below the cards. Read the next section for what each one means.",
+          "shot": {
+            "name": "convert-pdf-opt-excel",
+            "alt": "The Excel format chosen, with the Sheets choice ringed.",
+            "caption": "Excel: one sheet per table or per page."
+          }
+        },
+        {
+          "title": "Choose the PDF",
+          "text": "Choose **Choose a PDF**, or drop it anywhere on the page. The card shows its name, size and page count. **Change** swaps it for another. A PDF with a password asks for it first, then opens it on this device without storing the password.",
+          "shot": {
+            "name": "convert-pdf-open",
+            "alt": "The page with the Choose a PDF button ringed.",
+            "caption": "The start of the page."
+          }
+        },
+        {
+          "title": "Convert",
+          "text": "Press the button, for example **Convert to Word**. The file downloads at once and a green card shows its name, its size and what was found, with **Download again** if you need it a second time.",
+          "shot": {
+            "name": "convert-pdf-done",
+            "alt": "The green result card for report.docx, with Download again.",
+            "caption": "The result."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What each format asks",
+          "text": "",
+          "bullets": [
+            "**Word**: **Layout**, **Editable** (flowing text and tables) or **Exact layout** (every block stays in place).",
+            "**Excel**: **Sheets**, **One per table** or **One per page**. Tables come across as real numbers.",
+            "**CSV**: **Separator**, **Comma**, **Semicolon** or **Tab**. One file per table, in a ZIP when there are several.",
+            "**PowerPoint**: **Slides**, **Editable** or **Exact look**. One slide per page.",
+            "**Images**: **Format** (**JPG** or **PNG**) and **Sharpness** (**Screen**, **Standard** or **Print**). One image per page, in a ZIP when there is more than one.",
+            "**Text**: the words of every page in reading order, with a blank line between pages."
+          ]
+        },
+        {
+          "title": "Images options",
+          "text": "Choose **Print** for a sharper picture you will print, and **Screen** for a small file you will send in a message.",
+          "shot": {
+            "name": "convert-pdf-opt-image",
+            "alt": "The Images format chosen, with the Format and Sharpness choices ringed."
+          }
+        },
+        {
+          "title": "PowerPoint options",
+          "text": "Choose **Editable** to move text and pictures, or **Exact look** to keep each page as it was drawn.",
+          "shot": {
+            "name": "convert-pdf-opt-ppt",
+            "alt": "The PowerPoint format chosen, with the Slides choice ringed."
+          }
+        },
+        {
+          "title": "Scanned pages",
+          "text": "This quick page cannot read the words of a scan. A scanned page comes out as a picture in Word and PowerPoint, and empty in Excel, CSV and Text. To read the words, use the PDF Studio: see [Searchable scans](help:searchable-scans)."
+        },
+        {
+          "title": "Every option, in the PDF Studio",
+          "text": "Choose **All options in the PDF Studio** to take the same PDF to the Word, Excel or PowerPoint job there. It gives you a page picker, a preview next to the PDF and many more choices: see [PDF to Word](help:pdf-to-word), [PDF to Excel](help:pdf-to-excel) and [PDF to PowerPoint](help:pdf-to-powerpoint). Further down the page, cards open the studio for picking tables, reading scans, editing text, PDF to JPG and splitting."
+        }
+      ],
+      "tips": [
+        "The converted file is rebuilt from the PDF, so check it before you send it on. A PDF stores where each letter goes, not paragraphs."
+      ],
+      "faq": [
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is read and converted by your browser on this device."
+        },
+        {
+          "q": "Will the Word file look exactly like the PDF?",
+          "a": "Editable rebuilds the page as flowing text, so it can differ. Exact layout keeps every block where it was."
+        },
+        {
+          "q": "What about a PDF with a password?",
+          "a": "You are asked for the password when you choose the file. It opens the PDF on this device and is not stored."
+        }
+      ],
+      "related": [
+        "pdf-to-word",
+        "pdf-to-excel",
+        "pdf-to-powerpoint",
+        "convert-to-pdf",
+        "pdf-to-images"
+      ]
+    },
+    {
+      "slug": "pdf-to-word",
+      "title": "Turn a PDF into a Word document you can edit",
+      "time": "4 min",
+      "summary": "In the PDF Studio, choose a layout, the pages and how scans are read, preview the result next to the PDF, then save a .docx with real paragraphs, headings, lists and tables.",
+      "keywords": [
+        "pdf to word",
+        "pdf to docx",
+        "edit pdf in word",
+        "convert pdf to word",
+        "scanned pdf to word"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=export-office&job=word",
+        "label": "Open PDF to Word"
+      },
+      "steps": [
+        {
+          "title": "Open the PDF",
+          "text": "Choose **Choose files** and pick your PDF. The panel **Word, Excel & PowerPoint** opens with **Word** chosen. If you opened the page without a PDF, the panel waits until you add one.",
+          "shot": {
+            "name": "pdf-to-word-open",
+            "alt": "The panel with the Word, Excel and PowerPoint tabs ringed.",
+            "caption": "The panel with its three formats."
+          }
+        },
+        {
+          "title": "Choose the layout",
+          "text": "Under **Layout** choose **Editable** (flowing paragraphs, headings, lists and tables, the recommended one), **Exact layout** (every block stays where it was, still editable) or **Picture perfect** (each page is a picture, so it looks the same but cannot be edited).",
+          "shot": {
+            "name": "pdf-to-word-layout",
+            "alt": "The three layout cards, Editable, Exact layout and Picture perfect, ringed.",
+            "caption": "Three layouts."
+          }
+        },
+        {
+          "title": "Choose the pages",
+          "text": "Leave **All pages**, or choose **Choose pages** to pick from thumbnails. Click a page to add or drop it. `Shift`+click picks every page between, and arrow keys and `Space` work too. You can also type a range such as `1-3`.",
+          "shot": {
+            "name": "pdf-to-word-pages",
+            "alt": "Choose pages, with two of four thumbnails ticked and the range 1-2 typed.",
+            "caption": "Choosing pages."
+          }
+        },
+        {
+          "title": "Preview, then convert",
+          "text": "Choose **Preview before download** to see each Word page next to its PDF page. Drag the slider to compare. When it looks right, choose **Convert to Word**. The .docx downloads, and the result lists what was made, for example pages, headings, lists, tables and pictures.",
+          "shot": {
+            "name": "pdf-to-word-preview",
+            "alt": "The preview: the PDF page and the Word page, divided by a slider.",
+            "caption": "Preview before download."
+          }
+        },
+        {
+          "title": "Check the result",
+          "text": "A card shows the file name and size, **Page by page** notes, **Download again** and **Preview**. It also reminds you that the file is rebuilt from the PDF, so check it.",
+          "shot": {
+            "name": "pdf-to-word-done",
+            "alt": "The result card for report.docx with Download again and Preview.",
+            "caption": "The result."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Text options",
+          "text": "Open **Text** for **Fonts**: **Closest Office font** (the recommended choice, it looks the same on every computer), **Keep the PDF's fonts** or **One font**. **Lines**: **Join lines into paragraphs** so the text rewraps as you edit, or **Keep line breaks**. There are also switches for **Rejoin split words** and **Links**.",
+          "shot": {
+            "name": "pdf-to-word-text",
+            "alt": "The Fonts and Lines choices ringed."
+          }
+        },
+        {
+          "title": "What to keep",
+          "text": "Open **What to keep** for switches: **Pictures**, **Tables** (real Word tables), **Headers and footers** (a real header and footer with live page numbers), **Columns** and **Drawings** (charts and shapes, kept as pictures).",
+          "shot": {
+            "name": "pdf-to-word-keep",
+            "alt": "The What to keep switches."
+          }
+        },
+        {
+          "title": "Page size",
+          "text": "Open **Page size** and choose **As in the PDF**, **A4** or **Letter**.",
+          "shot": {
+            "name": "pdf-to-word-size",
+            "alt": "The Page size choices ringed."
+          }
+        },
+        {
+          "title": "Scanned pages",
+          "text": "If some pages are pictures of paper, the panel says so, for example Found 1 scanned page. Keep **Read text in scanned pages** on to give them words you can edit. First choose the **Language of the text**, then **How to read it**: **Quick**, **Balanced** (recommended) or **Most accurate**. The sizes shown are the one-time download for that reader. Under **The picture of each scanned page** choose **Text only**, **Keep picture** or **Behind text**. **Also read text inside pictures** reads words in photos and diagrams on normal pages too, which is slower.",
+          "shot": {
+            "name": "pdf-to-word-scans",
+            "alt": "The Read text in scanned pages switch, with the language and the three reading options below it."
+          },
+          "note": "The reading data downloads once, after you agree, and stays on this device. Your PDF is never uploaded."
+        },
+        {
+          "title": "Several PDFs at once",
+          "text": "Under **Several PDFs**, choose **Add PDFs** or drop more files. They are converted with the same options into one ZIP."
+        }
+      ],
+      "tips": [
+        "Words the reader was unsure of are counted in the result. Check those.",
+        "To change the PDF itself rather than make a Word file, use [Edit PDF text](help:edit-pdf-text)."
+      ],
+      "faq": [
+        {
+          "q": "Will it look exactly like the PDF?",
+          "a": "Not always. Editable rebuilds the page. Exact layout keeps blocks in place. Picture perfect looks the same, but the words cannot be edited."
+        },
+        {
+          "q": "Does it work on a scanned PDF?",
+          "a": "Yes, if you leave Read text in scanned pages on. The first time, you are asked once to download the text reader."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The PDF is read and the Word file is written on this device."
+        }
+      ],
+      "related": [
+        "convert-pdf-to-anything",
+        "pdf-to-excel",
+        "pdf-to-powerpoint",
+        "searchable-scans",
+        "edit-pdf-text"
+      ]
+    },
+    {
+      "slug": "pdf-to-excel",
+      "title": "Turn the tables in a PDF into an Excel file",
+      "time": "3 min",
+      "summary": "Open the PDF in the PDF Studio, choose Excel (or CSV), check the options and convert. Tables come across as sheets with real numbers and dates.",
+      "keywords": [
+        "pdf to excel",
+        "pdf to xlsx",
+        "pdf to csv",
+        "extract tables",
+        "bank statement to excel"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=export-office&job=excel",
+        "label": "Open PDF to Excel"
+      },
+      "steps": [
+        {
+          "title": "Open the PDF",
+          "text": "Choose **Choose files**, pick the PDF, and the panel **Word, Excel & PowerPoint** opens at **Excel**. You can also choose the **Excel** tab at any time.",
+          "shot": {
+            "name": "pdf-to-excel-open",
+            "alt": "The Word, Excel and PowerPoint tabs ringed.",
+            "caption": "The three tabs."
+          }
+        },
+        {
+          "title": "Pick the file type and sheets",
+          "text": "Under **File** choose **Excel (.xlsx)** or **CSV**. Under **Sheets** choose **One per table**, **One per page** or **All on one sheet**.",
+          "shot": {
+            "name": "pdf-to-excel-format",
+            "alt": "The format and Sheets choices ringed.",
+            "caption": "File type and sheets."
+          }
+        },
+        {
+          "title": "Choose the pages and options",
+          "text": "Use **All pages** or **Choose pages** as in [PDF to Word](help:pdf-to-word). The options under **Values** and **More** are below.",
+          "shot": {
+            "name": "pdf-to-excel-values",
+            "alt": "The number style and date order choices ringed.",
+            "caption": "Values."
+          }
+        },
+        {
+          "title": "Convert",
+          "text": "Choose **Convert to Excel**. The file downloads and the result says what was found, for example 2 tables in 2 sheets, and the other text on a sheet of its own.",
+          "shot": {
+            "name": "pdf-to-excel-done",
+            "alt": "The result card for report.xlsx: 3 pages, 2 tables in 2 sheets.",
+            "caption": "The result."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Values",
+          "text": "Open **Values**. **Numbers and dates as values** turns money, percentages and dates into real numbers you can add up; off keeps every cell as text. **Number style** is **Automatic**, `1,234.56`, `1.234,56` or `1 234,56`. **Date order** is **Automatic**, **Day-month** or **Month-day**. Use them when the PDF writes numbers in a style Excel would misread."
+        },
+        {
+          "title": "More options",
+          "text": "Open **More** for **Text outside tables** (headings and notes go on a sheet of their own), **Formatting** (fonts, bold, colours, fills and borders), **Freeze header and filter**, **Join tables across pages** (a table that runs on gets its header once) and **Form fields sheet** (the answers in a PDF form).",
+          "shot": {
+            "name": "pdf-to-excel-more",
+            "alt": "Freeze header and filter and Join tables across pages ringed."
+          }
+        },
+        {
+          "title": "Choose tables first",
+          "text": "The **Choose tables first** button finds the tables so you can pick and fix them before saving. For a table-by-table picker with fixes, see [PDF tables to a spreadsheet](help:pdf-tables-to-a-spreadsheet)."
+        },
+        {
+          "title": "Scanned pages",
+          "text": "A scan has no text for a spreadsheet to take. Keep **Read text in scanned pages** on, choose the language and how to read it, and the words are read first. See [Searchable scans](help:searchable-scans) for what the options mean.",
+          "shot": {
+            "name": "pdf-to-excel-scans",
+            "alt": "The Scanned pages section."
+          }
+        },
+        {
+          "title": "Several PDFs at once",
+          "text": "**Add PDFs** under **Several PDFs** converts more files with the same options into one ZIP."
+        }
+      ],
+      "tips": [
+        "Always check the numbers. A PDF only stores where each figure sits, so a table without clear columns can come out wrong."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. It is read and written on this device."
+        },
+        {
+          "q": "CSV or Excel?",
+          "a": "CSV is plain text that any app opens, one file per table. Excel keeps several sheets and formatting."
+        }
+      ],
+      "related": [
+        "pdf-tables-to-a-spreadsheet",
+        "pdf-to-word",
+        "convert-pdf-to-anything",
+        "searchable-scans"
+      ]
+    },
+    {
+      "slug": "pdf-to-powerpoint",
+      "title": "Turn a PDF into PowerPoint slides",
+      "time": "3 min",
+      "summary": "Each PDF page becomes a slide. Choose how editable the slides are, the slide shape and whether text becomes speaker notes, then save a .pptx.",
+      "keywords": [
+        "pdf to powerpoint",
+        "pdf to pptx",
+        "pdf to slides",
+        "convert pdf to ppt"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=export-office&job=ppt",
+        "label": "Open PDF to PowerPoint"
+      },
+      "steps": [
+        {
+          "title": "Open the PDF",
+          "text": "Choose **Choose files**, pick the PDF, then choose the **PowerPoint** tab in the panel **Word, Excel & PowerPoint**.",
+          "shot": {
+            "name": "pdf-to-powerpoint-open",
+            "alt": "The tabs ringed, with PowerPoint on the right.",
+            "caption": "The three tabs."
+          }
+        },
+        {
+          "title": "Choose the kind of slide",
+          "text": "Under **Slides** pick one: **Editable** (text boxes and pictures you can move, the recommended one), **Fully editable** (also real tables, bullet lists and shapes), **Picture with selectable text** (each slide looks like its page) or **Pictures only** (nothing can be edited).",
+          "shot": {
+            "name": "pdf-to-powerpoint-slides",
+            "alt": "The four slide choices ringed.",
+            "caption": "Four kinds of slide."
+          }
+        },
+        {
+          "title": "Choose the pages and the size",
+          "text": "Use **All pages** or **Choose pages**. Open **Slide size** and choose **Match the PDF**, **16:9**, **4:3**, **A4 portrait** or **A4 landscape**.",
+          "shot": {
+            "name": "pdf-to-powerpoint-size",
+            "alt": "The Slide size choices ringed.",
+            "caption": "Slide size."
+          }
+        },
+        {
+          "title": "Convert",
+          "text": "Choose **Convert to PowerPoint**. The .pptx downloads and the result lists the slides, text boxes and pictures.",
+          "shot": {
+            "name": "pdf-to-powerpoint-done",
+            "alt": "The result card for report.pptx: 3 slides.",
+            "caption": "The result."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "More options",
+          "text": "Open **More**. Choose **One per paragraph** or **One per line** for the text boxes, turn on **Speaker notes** to put each page's text in the notes, and set background quality: **Balanced**, **High** or **Maximum**.",
+          "shot": {
+            "name": "pdf-to-powerpoint-more",
+            "alt": "The text box, notes and background quality choices."
+          }
+        },
+        {
+          "title": "Scanned pages",
+          "text": "For scans, keep **Read text in scanned pages** on and pick the language and reading option. For each scan you can choose **Picture with selectable text** or **Editable text only**. See [Searchable scans](help:searchable-scans)."
+        },
+        {
+          "title": "Preview and several files",
+          "text": "**Preview before download** shows each slide next to its PDF page. **Several PDFs** converts more files into one ZIP."
+        }
+      ],
+      "tips": [
+        "Fonts that are not on your computer are swapped for similar ones, so check the slides before presenting."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. Everything happens on this device."
+        },
+        {
+          "q": "Which choice keeps the look exactly?",
+          "a": "Pictures only, or Picture with selectable text. Nothing then moves, and the text in the second one can be selected."
+        }
+      ],
+      "related": [
+        "pdf-to-word",
+        "pdf-to-excel",
+        "convert-pdf-to-anything",
+        "searchable-scans"
+      ]
+    },
+    {
+      "slug": "pdf-tables-to-a-spreadsheet",
+      "title": "Find tables in a PDF and save them as Excel or CSV",
+      "time": "3 min",
+      "summary": "Choose a PDF, find its tables on one page or every page, fix a column if needed and download Excel or CSV. It works from where the text sits, so check the result.",
+      "keywords": [
+        "extract table from pdf",
+        "pdf table to excel",
+        "pdf table to csv",
+        "pick a table",
+        "pdf tables"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=docs",
+        "label": "Extract tables"
+      },
+      "steps": [
+        {
+          "title": "Open the tables job",
+          "text": "In the PDF Studio the **Business documents** panel lists **Extract tables to a spreadsheet** under **From a PDF**. Choose it.",
+          "shot": {
+            "name": "tables-open",
+            "alt": "The Business documents panel with Extract tables to a spreadsheet ringed.",
+            "caption": "The panel."
+          }
+        },
+        {
+          "title": "Choose a PDF",
+          "text": "Choose **Choose a PDF**. A note says the result is best effort, and that scanned pages have no text to read yet.",
+          "shot": {
+            "name": "tables-job",
+            "alt": "The tables page with the Choose a PDF button ringed.",
+            "caption": "Choose a PDF."
+          }
+        },
+        {
+          "title": "Find the tables",
+          "text": "Use the arrows to pick a page, then **Find on this page**, or **Find in every page**. To pick just one table, drag a box around it on the page and choose **Read the box**.",
+          "shot": {
+            "name": "tables-choose",
+            "alt": "The page preview with Find on this page ringed.",
+            "caption": "Find on this page."
+          }
+        },
+        {
+          "title": "Check and fix",
+          "text": "Each table found is listed, for example Table 1, page 1, 5 columns by 15 rows. The table appears on the right. Tap a cell to correct it. Leave **First row is a header** ticked if it is one.",
+          "shot": {
+            "name": "tables-found",
+            "alt": "The found table with its columns and rows on the right.",
+            "caption": "A table found."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Choose **Download Excel** or **Download CSV**. The table count shows at the foot.",
+          "shot": {
+            "name": "tables-save",
+            "alt": "Download CSV and Download Excel ringed.",
+            "caption": "Excel or CSV."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Fix the columns",
+          "text": "Each column has a type chip (**Text** or **Number**) and two small buttons. One splits the column in two, the other merges it with the next one. Use them when two columns were read as one, or one was split in two.",
+          "shot": {
+            "name": "tables-merge",
+            "alt": "A merge of the first two columns, with the split button ringed."
+          },
+          "tip": "Numbers with leading zeros, such as 004100, and dates stay as text in Excel, so IDs are not changed."
+        },
+        {
+          "title": "Tables across pages",
+          "text": "A table that carries on over several pages is joined into one table, without repeating its header row."
+        },
+        {
+          "title": "Look at the whole table",
+          "text": "The grid shows every column and row you will save.",
+          "shot": {
+            "name": "tables-grid",
+            "alt": "The table grid ready to save."
+          }
+        }
+      ],
+      "tips": [
+        "If a PDF is a scan, first make it searchable: see [Searchable scans](help:searchable-scans). Then find the tables.",
+        "For a whole PDF into Excel at once, use [PDF to Excel](help:pdf-to-excel)."
+      ],
+      "faq": [
+        {
+          "q": "How accurate is it?",
+          "a": "It works from where the text sits on the page. Tables with clear columns work well. Merged cells and pictures of tables can come out wrong, so check the numbers."
+        },
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. It runs on this device."
+        }
+      ],
+      "related": [
+        "pdf-to-excel",
+        "searchable-scans",
+        "convert-pdf-to-anything"
+      ]
+    },
+    {
+      "slug": "searchable-scans",
+      "title": "Make a scanned PDF searchable and copy its text",
+      "time": "4 min",
+      "summary": "Pick the language and how carefully to read, and the scanned pages get real text you can search, select and copy. The pictures stay exactly as they are.",
+      "keywords": [
+        "ocr",
+        "searchable pdf",
+        "scanned pdf to text",
+        "text recognition",
+        "read scanned pdf",
+        "copy text from a scan"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=scan",
+        "label": "Open Make searchable"
+      },
+      "steps": [
+        {
+          "title": "Open a scanned PDF",
+          "text": "Choose **Choose files** and pick the PDF. When some pages are pictures with no text, a bar at the foot offers **Make searchable**, or **Not now**.",
+          "shot": {
+            "name": "scans-offer",
+            "alt": "The bar saying the PDF has scans, with Make searchable ringed.",
+            "caption": "The offer bar."
+          }
+        },
+        {
+          "title": "Open the panel",
+          "text": "Choose **Convert** on the left, or the bar's button. The panel **Make searchable** says how many pages are scans, for example 2 pages of 3.",
+          "shot": {
+            "name": "scans-panel",
+            "alt": "The Make searchable panel with the language and reading options.",
+            "caption": "The panel."
+          }
+        },
+        {
+          "title": "Choose the language",
+          "text": "Under **Language of the text** choose **Change**. Type to find a language, or pick **Detect the language**. You can choose up to three when a page mixes languages.",
+          "shot": {
+            "name": "scans-language",
+            "alt": "The language list with English ticked.",
+            "caption": "Languages."
+          }
+        },
+        {
+          "title": "Choose how to read it",
+          "text": "Pick **Quick**, **Balanced** or **Most accurate**. Each card shows its one-time download size, its speed and accuracy, and the time a page takes.",
+          "shot": {
+            "name": "scans-options",
+            "alt": "The three reading cards with Quick chosen.",
+            "caption": "Three reading options."
+          }
+        },
+        {
+          "title": "Make it searchable",
+          "text": "Choose **Make searchable**. A progress card shows the page being read, and you can stop at any time.",
+          "shot": {
+            "name": "scans-go",
+            "alt": "The Make searchable button ringed.",
+            "caption": "Start."
+          }
+        },
+        {
+          "title": "Use the result",
+          "text": "The panel says how many pages and words it found. Search with `Ctrl+F` or the magnifier, then **Save PDF** to keep the text in the file. **Undo** puts the original back.",
+          "shot": {
+            "name": "scans-done",
+            "alt": "The result: 2 pages made searchable, 70 words found.",
+            "caption": "Done."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "The three reading options",
+          "text": "**Quick** is fast and suits clear, simple printed pages. **Balanced** is recommended for most scans and phone photos. **Most accurate** suits small print and faint or busy pages, takes noticeably longer and downloads more, so it is best on a computer. The reading data downloads once, only after you say yes, and stays on this device.",
+          "note": "Nothing is uploaded. The pages are read on this device."
+        },
+        {
+          "title": "Sharpness and which pages",
+          "text": "**Page sharpness** is **Lower**, **Normal** or **Higher**: higher is slower but can read small print. **Only pages without text** (on by default) leaves pages that already have text untouched."
+        },
+        {
+          "title": "See the text it found",
+          "text": "Under **Text found** each page lists its lines, with the number of words and any it was unsure of. Choose a line to see where it sits on the page. **Copy** copies one page's text. **Copy text** and **Save text (.txt)** use the whole document.",
+          "shot": {
+            "name": "scans-text",
+            "alt": "The text found on page 2, with a line highlighted."
+          }
+        },
+        {
+          "title": "Pages that were hard to read",
+          "text": "If a page read poorly, the panel offers to read it again with **Most accurate**, to **Choose another language**, or to read again with more detail."
+        },
+        {
+          "title": "Edit this text",
+          "text": "Choose **Edit this text** in the result to correct words in the studio."
+        }
+      ],
+      "tips": [
+        "Always check numbers and names, because a reading can be wrong. Words it was unsure of are marked.",
+        "Pages from [a camera scan](help:scan-with-a-camera) can be made searchable in one go with its **Make it searchable too** switch."
+      ],
+      "faq": [
+        {
+          "q": "Is my file uploaded?",
+          "a": "No. The text reader runs on this device. Only its reading data is downloaded, once."
+        },
+        {
+          "q": "Does it change how the page looks?",
+          "a": "No. The picture stays as it is and the words are added invisibly behind it."
+        }
+      ],
+      "related": [
+        "scan-with-a-camera",
+        "pdf-to-word",
+        "pdf-tables-to-a-spreadsheet",
+        "convert-pdf-to-anything"
+      ]
+    },
+    {
+      "slug": "scan-with-a-camera",
+      "title": "Scan paper with your camera and save a PDF",
+      "time": "3 min",
+      "summary": "Photograph a page, check the corners, choose how to clean it up and make a PDF. You can also choose photos you already have.",
+      "keywords": [
+        "camera scan",
+        "scan document",
+        "scan to pdf",
+        "document scanner",
+        "phone scanner"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=scan&job=camera",
+        "label": "Scan with camera"
+      },
+      "steps": [
+        {
+          "title": "Open the scanner",
+          "text": "Open the link, or choose **Scan with camera** on the studio start page or in the **Convert** panel. The first screen offers **Take a photo** and **Choose photos**.",
+          "shot": {
+            "name": "camera-start",
+            "alt": "The Scan with camera start screen, with Take a photo ringed.",
+            "caption": "The start screen."
+          }
+        },
+        {
+          "title": "Take a photo, or choose photos",
+          "text": "**Take a photo** uses this device's camera: your browser asks to use it, you see a live view, and the round shutter button takes the picture. **Choose photos** adds photos you already have, several at once. Lay the page flat in even light with all four corners in view. A dark table behind white paper works best."
+        },
+        {
+          "title": "Check the corners",
+          "text": "The page is found for you. Drag a corner if it is off. **Find page** looks again, **Whole photo** uses the whole picture and the round arrows turn it. Choose **Next**.",
+          "shot": {
+            "name": "camera-corners",
+            "alt": "The corner screen with the four handles, Find page, Whole photo, the turn buttons and Next.",
+            "caption": "Check the corners."
+          }
+        },
+        {
+          "title": "Clean it up",
+          "text": "Pick **Original**, **Document** (black on white), **Colour boost** or **Greyscale**. Choose **Add page**.",
+          "shot": {
+            "name": "camera-clean-bw",
+            "alt": "The page straightened and set to Document, with Document ringed.",
+            "caption": "Document mode."
+          }
+        },
+        {
+          "title": "Make the PDF",
+          "text": "The tray shows your pages. Choose **Make PDF** to open them in the studio, or **Download PDF** to save without opening it.",
+          "shot": {
+            "name": "camera-tray",
+            "alt": "The tray with one page, and Download PDF and Make PDF ringed.",
+            "caption": "The tray."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Several pages",
+          "text": "In the tray choose **Take a photo** or **Choose photos** to add pages. On a page, the arrows move it earlier or later, the pencil adjusts it, the camera retakes it and the bin deletes it."
+        },
+        {
+          "title": "Page size and searchable text",
+          "text": "**Page size** is **A4**, **Letter** or **Same as photo**. Turn on **Make it searchable too** to read the words on this device. See [Searchable scans](help:searchable-scans)."
+        },
+        {
+          "title": "After Make PDF",
+          "text": "The PDF opens in the PDF Studio as a new document, or the pages are added to the one you had open. From there you can sign, edit or save it.",
+          "shot": {
+            "name": "camera-made",
+            "alt": "The scan open in the PDF Studio with the Make searchable bar."
+          },
+          "tip": "Choose **Discard this scan** in the tray to start again."
+        },
+        {
+          "title": "When the camera does not work",
+          "text": "If the camera is blocked, missing or in use, you see a short message and **Choose photos** is still there. The camera stops when you leave the screen."
+        },
+        {
+          "title": "Clean up options",
+          "text": "**Document** turns the page black on white, **Colour boost** brightens colour, **Greyscale** removes colour and **Original** leaves the photo as taken.",
+          "shot": {
+            "name": "camera-clean",
+            "alt": "The Clean up screen with the four choices."
+          }
+        }
+      ],
+      "tips": [
+        "Nothing leaves this device. The photos are only used to make the PDF."
+      ],
+      "faq": [
+        {
+          "q": "Do I need the camera?",
+          "a": "No. Choose photos you already have."
+        },
+        {
+          "q": "Where do the pages go?",
+          "a": "Make PDF opens them in the studio. Download PDF saves a file and keeps the pages here so you can try again."
+        }
+      ],
+      "related": [
+        "searchable-scans",
+        "compress-a-pdf",
+        "pdf-studio-tour",
+        "images-to-pdf"
+      ]
+    },
+    {
+      "slug": "compress-a-pdf",
+      "title": "Compress a PDF to a size you choose",
+      "time": "3 min",
+      "featured": false,
+      "summary": "Choose a PDF and a target size. It is tidied first, then photos and scans are made lighter step by step until it fits. Text stays sharp.",
+      "keywords": [
+        "compress pdf",
+        "reduce pdf size",
+        "pdf under 2 mb",
+        "pdf size reducer",
+        "shrink pdf",
+        "email size pdf"
+      ],
+      "launch": {
+        "href": "pdf-studio/?panel=bulk&job=compress",
+        "label": "Open Compress a PDF"
+      },
+      "video": {
+        "name": "compress-a-pdf",
+        "alt": "Screen recording: a PDF is chosen, Under 500 KB is picked, Compress is pressed, and the result shows 1.4 MB made 405.3 KB with a Download button.",
+        "caption": "Choose, pick a size, compress."
+      },
+      "steps": [
+        {
+          "title": "Choose the PDF",
+          "text": "Under **Choose the PDF** choose **Choose PDFs**. You can add one file or several.",
+          "shot": {
+            "name": "compress-open",
+            "alt": "The Compress to a size page with Choose PDFs ringed.",
+            "caption": "Start."
+          }
+        },
+        {
+          "title": "Pick a target size",
+          "text": "Under **Target size** choose **Email (10 MB)**, **Under 2 MB**, **Under 500 KB** or **Custom**.",
+          "shot": {
+            "name": "compress-sizes",
+            "alt": "The four size choices ringed, with one PDF chosen.",
+            "caption": "Sizes."
+          }
+        },
+        {
+          "title": "Press Compress",
+          "text": "Choose **Compress** (it says **Compress 3 PDFs** for three files). A progress card shows the work, then a result card says **Done.** and, for each file, its new name ending in `-compressed`, the old and new size and how much smaller it is, such as 1.4 MB to 405.3 KB (72% smaller). If a file cannot get smaller it says **no smaller**. **Details** lists what was changed.",
+          "shot": {
+            "name": "compress-result",
+            "alt": "The result card: Done, with 1.4 MB to 405.3 KB (72% smaller) and a Details line.",
+            "caption": "Done."
+          }
+        },
+        {
+          "title": "Download",
+          "text": "Choose the **Download** button at the foot of the result, which shows the new size, for example **Download 405.3 KB PDF**. For several files the button says **Download zip** and you get `compressed-pdfs.zip`."
+        }
+      ],
+      "sections": [
+        {
+          "title": "A size of your own",
+          "text": "Choose **Custom** and type the largest size in megabytes under **Largest size (MB)**.",
+          "shot": {
+            "name": "compress-custom",
+            "alt": "The Custom size with the MB box ringed."
+          }
+        },
+        {
+          "title": "What happens to the file",
+          "text": "First the file is tidied with no change in quality: duplicates, unused parts and thumbnails go. Then photos are made lighter one step at a time, until the target fits. CMYK, masked, JPEG 2000 and scan images are left as they are. Text and drawings stay sharp and selectable."
+        },
+        {
+          "title": "Remove document details",
+          "text": "Turn on **Remove document details** to remove the author, software, dates and other properties."
+        },
+        {
+          "title": "When the size cannot be reached",
+          "text": "If text alone cannot reach the size, the result says, for example, **Still 1.2 MB. Your limit is 500 KB.** and shows how small it got. You can choose **Turn pages into pictures** to reach the target (that file is named `-compressed-pictures`); the smaller-than-before file stays available under **Download**. That makes the file smaller, but text can no longer be selected or searched and links stop working.",
+          "shot": {
+            "name": "compress-honest",
+            "alt": "The result for a 50 KB target: could not be reached with text kept, with the pictures button."
+          },
+          "note": "The turn-into-pictures step only runs when you choose it."
+        },
+        {
+          "title": "Compress to a set size: 50 KB to 2 MB",
+          "text": "These pages open the same compressor with the size already chosen. A size set this way is counted strictly, so a file that says under 50 KB also passes a site that counts 1 KB as 1,024 bytes.",
+          "bullets": [
+            "[Compress PDF to 50 KB](compress-pdf-to-50kb/)",
+            "[Compress PDF to 100 KB](compress-pdf-to-100kb/)",
+            "[Compress PDF to 200 KB](compress-pdf-to-200kb/)",
+            "[Compress PDF to 300 KB](compress-pdf-to-300kb/)",
+            "[Compress PDF to 500 KB](compress-pdf-to-500kb/)",
+            "[Compress PDF to 1 MB](compress-pdf-to-1mb/)",
+            "[Compress PDF to 2 MB](compress-pdf-to-2mb/)"
+          ],
+          "shot": {
+            "name": "compress-linked",
+            "alt": "A target of Under 50 KB chosen from a link."
+          }
+        }
+      ],
+      "tips": [
+        "A scanned PDF is all pictures, so it can only get smaller by losing detail. Try a higher target first.",
+        "If a file is too big because of its pages, you can [split it](help:split-a-pdf)."
+      ],
+      "faq": [
+        {
+          "q": "Will text stay sharp?",
+          "a": "Yes, by default. Only photos are made lighter."
+        },
+        {
+          "q": "Is my PDF uploaded?",
+          "a": "No. The PDF is compressed on this device."
+        },
+        {
+          "q": "Why does 50 KB show as 48.8 KB on the button?",
+          "a": "The size is counted as 50,000 bytes. The button shows it in 1,024-byte units."
+        }
+      ],
+      "related": [
+        "merge-pdfs",
+        "split-a-pdf",
+        "convert-to-pdf",
+        "scan-with-a-camera"
+      ]
+    }
+  ]
+}

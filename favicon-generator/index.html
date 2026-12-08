@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en" data-root="../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Favicon Generator: ICO, PNG &amp; Manifest | JustEdit</title>
+<meta name="description" content="Create a favicon.ico plus 16–512 px PNG app icons from an image, text or emoji, with HTML link tags and a web manifest. Free, private, no upload, works offline.">
+<meta name="keywords" content="favicon generator, favicon.ico generator, create favicon, emoji favicon, text favicon, apple touch icon, png to ico, web manifest icons, favicon from image">
+<link rel="canonical" href="https://justedit.io/favicon-generator/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="theme-color" content="#F5F5F7">
+<link rel="manifest" href="../manifest.webmanifest">
+<link rel="icon" href="../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="JustEdit">
+<meta property="og:title" content="Favicon Generator: Free &amp; Private">
+<meta property="og:description" content="Generate favicon.ico, Apple touch and Android icons from an image, text or emoji, with the HTML and manifest ready to paste. Nothing is uploaded.">
+<meta property="og:url" content="https://justedit.io/favicon-generator/">
+<meta property="og:image" content="https://justedit.io/assets/photos/tools/favicon-generator/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../assets/css/app.css">
+<link rel="stylesheet" href="../assets/css/le-skins.css">
+<link rel="stylesheet" href="../assets/css/le-kit.css">
+<link rel="stylesheet" href="../assets/css/tools.css">
+<link rel="stylesheet" href="../assets/css/le-footer.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}</script>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"Favicon Generator","url":"https://justedit.io/favicon-generator/","applicationCategory":"DeveloperApplication","operatingSystem":"Any (browser-based)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Create a favicon.ico plus 16–512 px PNG app icons from an image, text or emoji, with HTML link tags and a web manifest. Free, private, no upload, works offline.","featureList":["From an image, text or emoji","Square, rounded or circle shape, padding and background color, or a transparent background","Live preview of every size and of a browser tab","Multi-size favicon.ico (16, 32, 48 px)","PNG icons 16, 32, 48, 180, 192 and 512 px","HTML link tags and site.webmanifest to copy or download","Download all 8 files in one go","Style settings remembered on this device","Works offline","No upload: files stay on your device"]},{"@type":"HowTo","name":"How do I make a favicon?","totalTime":"PT2M","step":[{"@type":"HowToStep","position":1,"name":"Pick a source","text":"Type one to three letters or an emoji, or choose Image and add a square logo."},{"@type":"HowToStep","position":2,"name":"Style it","text":"Pick Square, Rounded or Circle, then set the padding and background color while every size updates live."},{"@type":"HowToStep","position":3,"name":"Download","text":"Press Download all for favicon.ico, six PNG icons and site.webmanifest, then copy the HTML tags into the head of your site."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What favicon sizes do I need?","acceptedAnswer":{"@type":"Answer","text":"Use favicon.ico (16, 32 and 48 px) for browsers, a 180 × 180 apple-touch-icon for iPhone and iPad, and 192 × 192 and 512 × 512 PNGs in site.webmanifest for Android and installable web apps. This tool makes all of them."}},{"@type":"Question","name":"Is the favicon.ico a real ICO file?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is a genuine multi-size ICO file built in your browser, with 16, 32 and 48 px PNG images inside, which all modern browsers and Windows support."}},{"@type":"Question","name":"Can I make a favicon from an emoji or letter?","acceptedAnswer":{"@type":"Answer","text":"Yes. Type up to three characters, then pick a text color, font, background color and shape. Emoji use your device's emoji font, so they look slightly different on each system."}},{"@type":"Question","name":"Where do I put the favicon files?","acceptedAnswer":{"@type":"Answer","text":"Upload the files to the root folder of your site, next to your home page, and paste the generated link tags inside the head of your HTML. The site.webmanifest file goes in the same folder."}},{"@type":"Question","name":"Why does my favicon look blurry?","acceptedAnswer":{"@type":"Answer","text":"At 16 px there are only 256 pixels, so fine detail turns to mush. Use a simple mark or one or two letters, raise the padding a little, and start from a logo of at least 512 px."}},{"@type":"Question","name":"Are my images uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. All icons are drawn with the canvas API in your browser. Nothing leaves your device, and the generator works offline."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JustEdit","item":"https://justedit.io/"},{"@type":"ListItem","position":2,"name":"Image tools","item":"https://justedit.io/#image"},{"@type":"ListItem","position":3,"name":"Favicon Generator","item":"https://justedit.io/favicon-generator/"}]}]}
+</script>
+<style>
+/* Favicon generator only. Shared parts are in tools.css. */
+.fv-main { display: grid; gap: var(--s-4); min-width: 0; }
+.fv-tab { display: flex; align-items: center; gap: 8px; width: max-content; max-width: 100%; padding: 10px 14px; border-radius: 12px 12px 0 0; background: var(--surface); border: var(--hair-w) solid var(--line); border-bottom: 0; box-shadow: 0 -1px 0 var(--line) inset; font-size: var(--text-sm); color: var(--ink); }
+.fv-tab span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.fv-tab-wrap { padding: 10px 12px 0; border-radius: var(--r-lg) var(--r-lg) 0 0; background: var(--surface-2); border-bottom: var(--hair-w) solid var(--line); }
+.fv-sizes { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-3); grid-template-columns: repeat(auto-fill, minmax(min(100%, 136px), 1fr)); }
+.fv-size { display: grid; border-radius: var(--r-lg); border: var(--hair-w) solid var(--line); background: var(--surface); overflow: hidden; animation: tl-in 300ms var(--tl-ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
+.fv-view { display: grid; place-items: center; height: 128px; background: var(--surface-2) conic-gradient(var(--fill) 25%, transparent 0 50%, var(--fill) 0 75%, transparent 0) 0 0 / 12px 12px; }
+.fv-view canvas { image-rendering: auto; }
+.fv-cap { display: flex; align-items: center; gap: 4px; padding: 6px 4px 6px 12px; min-width: 0; }
+.fv-cap div { flex: 1; min-width: 0; }
+.fv-cap b { display: block; font-size: var(--text-sm); color: var(--ink); font-variant-numeric: tabular-nums; }
+.fv-cap small { display: block; color: var(--muted); font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fv-code { display: grid; gap: 6px; min-width: 0; }
+.fv-code-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 8px; }
+.fv-code-head label { font-weight: 600; font-size: var(--text-sm); color: var(--ink); }
+.fv-code-head span { display: flex; gap: 4px; }
+.fv-ta { width: 100%; min-height: 150px; padding: 12px 14px; border: var(--hair-w) solid var(--border); border-radius: var(--r-md); background: var(--surface); color: var(--ink); font: 12.5px/1.55 var(--mono); resize: vertical; white-space: pre; overflow: auto; }
+.fv-ta:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
+.fv-codes { display: grid; gap: var(--s-4); }
+@media (min-width: 1100px) { .fv-codes { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
+.fv-colors { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; }
+.fv-color { display: flex; align-items: center; gap: 10px; font-weight: 600; font-size: var(--text-sm); color: var(--ink); min-height: var(--target); }
+.fv-color input[type=color] { width: 52px; height: var(--target); padding: 3px; border: var(--hair-w) solid var(--border); border-radius: var(--r-sm); background: var(--surface); cursor: pointer; }
+.fv-color input[type=color]:disabled { opacity: 0.4; cursor: not-allowed; }
+#srcImage .tl-drop { padding: var(--s-3); }
+.fv-img-name { margin: 0; color: var(--muted); font-size: 14px; overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: reduce) { .fv-size { animation: none; } }
+</style>
+</head>
+<body class="tl-page" data-tl-cat="image">
+<a class="skip" href="#tool">Skip to tool</a>
+<header class="site-header"><div class="container">
+  <a class="logo" href="../"><span class="logo-mark"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>JustEdit</a>
+  <span class="nav-spacer"></span>
+  <button class="btn btn-sm install-btn" type="button"> Install app</button>
+  <a class="btn btn-sm" href="../#all-tools">All tools</a>
+  <button class="icon-btn" type="button" data-theme-toggle aria-label="Toggle dark mode"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div></header>
+
+<main id="main" class="container">
+  <nav class="breadcrumbs" aria-label="Breadcrumb"><a href="../">Home</a> › <a href="../#image">Image tools</a> › Favicon Generator</nav>
+
+  <section class="tl-hero" aria-labelledby="tl-title">
+    <div class="tl-hero-copy">
+      <p class="tl-kicker"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><path d="M9 8h6M12 8v8"/></svg></i>Favicon Generator</p>
+      <h1 id="tl-title">Make every favicon size <em>at once.</em></h1>
+      <p class="tl-promise">Turn a logo, a letter or an emoji into <strong>favicon.ico, six PNG icons from 16 to 512 px and a site.webmanifest</strong>, with the HTML tags ready to paste. Nothing is uploaded.</p>
+      <ul class="tl-trust" aria-label="Why it is safe">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Free, no account</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>No upload</li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Works offline</li>
+      </ul>
+    </div>
+    <figure class="tl-art" aria-hidden="true">
+      <span class="tl-blob"></span>
+      <span class="tl-art-fb"><svg viewBox="0 0 400 400">
+        <rect x="70" y="70" width="190" height="190" rx="44" style="fill:var(--tl-b)"/><text x="165" y="200" text-anchor="middle" font-size="110" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">A</text>
+        <rect x="280" y="150" width="84" height="84" rx="20" style="fill:var(--tl-a)"/>
+        <rect x="280" y="250" width="48" height="48" rx="12" style="fill:var(--tl-c);stroke:var(--line)" stroke-width="2"/>
+        <rect x="340" y="260" width="28" height="28" rx="7" style="fill:var(--tl-b)" opacity=".7"/>
+        <rect x="70" y="290" width="190" height="40" rx="12" style="fill:var(--surface);stroke:var(--line)" stroke-width="2"/><rect x="84" y="302" width="16" height="16" rx="4" style="fill:var(--tl-b)"/><rect x="110" y="306" width="110" height="8" rx="4" style="fill:var(--fill-2)"/>
+        <rect x="236" y="340" width="130" height="34" rx="17" style="fill:var(--ok-fill,var(--ok))"/><text x="301" y="363" text-anchor="middle" font-size="16" font-weight="800" fill="#fff" font-family="system-ui,sans-serif">16–512 px</text>
+      </svg></span>
+      <img data-tl-src="favicon-generator/hero.webp" alt="" width="720" height="720" decoding="async">
+    </figure>
+  </section>
+
+  <section class="tl-app" id="tool" aria-label="Favicon Generator" data-state="ready">
+    <ol class="tl-steps" aria-label="Steps">
+      <li aria-current="step">Pick a source</li>
+      <li>Style it</li>
+      <li>Download</li>
+    </ol>
+
+    <div class="tl-work tl-split" id="app">
+      <div class="fv-main">
+        <div class="tl-bar">
+          <p class="tl-bar-sum" id="sum" role="status"></p>
+          <button type="button" class="btn btn-quiet" id="dlIco">favicon.ico</button>
+          <button type="button" class="btn btn-primary" id="dlAll">Download all 8 files</button>
+        </div>
+        <div class="tl-progress" id="prog" hidden><i></i></div>
+        <div id="note" hidden></div>
+        <div>
+          <div class="fv-tab-wrap" aria-hidden="true"><div class="fv-tab"><canvas id="tabIcon" width="16" height="16"></canvas><span id="tabName">My Website</span></div></div>
+        </div>
+        <ul class="fv-sizes" id="sizes" aria-label="Icon sizes"></ul>
+      </div>
+      <div class="tl-side">
+        <fieldset class="tl-set">
+          <legend>Source</legend>
+          <div class="tl-chips tl-fill" id="srcChips" role="radiogroup" aria-label="Source">
+            <button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="text" data-src="text">Text or emoji</button>
+            <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="image" data-src="image">Image</button>
+          </div>
+          <div id="srcText" class="tl-row" style="gap:var(--s-3)">
+            <div class="tl-row">
+              <div class="tl-row-head"><label for="txt">Text or emoji</label><span class="tl-help">1–3 characters</span></div>
+              <input class="input" id="txt" value="" maxlength="6" placeholder="A" autocomplete="off">
+            </div>
+            <div class="tl-row">
+              <div class="tl-row-head"><label for="font">Font</label></div>
+              <select class="select" id="font"><option value="700 X Inter,system-ui,Arial,sans-serif">Sans bold</option><option value="700 X Georgia,'Times New Roman',serif">Serif bold</option><option value="700 X ui-monospace,Menlo,Consolas,monospace">Monospace</option><option value="400 X system-ui,sans-serif">Regular</option></select>
+            </div>
+            <label class="fv-color"><input type="color" id="fg" value="#ffffff"> Text color</label>
+          </div>
+          <div id="srcImage" class="tl-row" hidden>
+            <div class="tl-drop is-compact" id="drop" aria-describedby="imgName">
+              <button type="button" class="btn btn-primary" data-tl-choose>Choose logo</button>
+              <span class="tl-drop-more">or drop it here</span>
+              <input type="file" aria-label="Choose logo image">
+            </div>
+            <p class="fv-img-name" id="imgName">A square PNG or SVG of 512 px or more works best.</p>
+          </div>
+        </fieldset>
+        <fieldset class="tl-set">
+          <legend>Look</legend>
+          <div class="tl-row">
+            <div class="tl-row-head"><span class="tl-label" id="shape-l">Shape</span></div>
+            <div class="tl-chips tl-fill" id="shape" role="radiogroup" aria-labelledby="shape-l">
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="0">Square</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="true" data-v="22">Rounded</button>
+              <button type="button" class="tl-chip" role="radio" aria-checked="false" data-v="50">Circle</button>
+            </div>
+          </div>
+          <div class="tl-row">
+            <div class="tl-row-head"><label for="radius">Corner radius</label><output id="rV" for="radius">22%</output></div>
+            <input type="range" id="radius" min="0" max="50" value="22">
+          </div>
+          <div class="tl-row">
+            <div class="tl-row-head"><label for="pad">Padding</label><output id="pV" for="pad">12%</output></div>
+            <input type="range" id="pad" min="0" max="35" value="12">
+            <p class="tl-help">A little padding keeps the mark readable at 16 px.</p>
+          </div>
+          <div class="fv-colors">
+            <label class="fv-color"><input type="color" id="bg" value="#5b5bf7"> Background</label>
+            <label class="check"><input type="checkbox" id="transparent"> Transparent</label>
+          </div>
+        </fieldset>
+        <fieldset class="tl-set">
+          <legend>Manifest</legend>
+          <div class="tl-row">
+            <div class="tl-row-head"><label for="appName">App name</label></div>
+            <input class="input" id="appName" value="My Website" autocomplete="off">
+          </div>
+        </fieldset>
+        <p class="tl-private">Drawn on this device. Your style settings are remembered here; your text and logo are not.</p>
+      </div>
+      <div class="fv-codes">
+        <div class="fv-code">
+          <div class="fv-code-head"><label for="html">HTML for your &lt;head&gt;</label><span><button type="button" class="btn btn-quiet btn-sm" data-copy="html"><span class="tl-morph">Copy</span></button></span></div>
+          <textarea class="fv-ta" id="html" readonly spellcheck="false"></textarea>
+        </div>
+        <div class="fv-code">
+          <div class="fv-code-head"><label for="mani">site.webmanifest</label><span><button type="button" class="btn btn-quiet btn-sm" data-copy="mani"><span class="tl-morph">Copy</span></button><button type="button" class="btn btn-quiet btn-sm" id="dlMani">Download</button></span></div>
+          <textarea class="fv-ta" id="mani" readonly spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="how">
+    <p class="k-label">Three steps</p>
+    <h2 id="how">How do I make a favicon?</h2>
+    <p class="tl-answer"><strong>Type a letter or add your logo, pick a shape and colors, and press Download all.</strong> You get favicon.ico, the Apple and Android icons and a web manifest in one go, plus the HTML tags to paste into your site.</p>
+    <ol class="tl-howto">
+      <li><h3>Pick a source</h3><p>Type one to three letters or an emoji, or choose Image and add a square logo.</p></li>
+      <li><h3>Style it</h3><p>Pick Square, Rounded or Circle, then set the padding and background color while every size updates live.</p></li>
+      <li><h3>Download</h3><p>Press Download all for favicon.ico, six PNG icons and site.webmanifest, then copy the HTML tags into the head of your site.</p></li>
+    </ol>
+    <figure class="tl-clip" data-tl-clip="favicon-generator/clip" hidden>
+      <div class="tl-clip-frame"><video muted playsinline loop preload="none" aria-label="Screen recording: a logo is added, every favicon size is shown in a grid, and all are downloaded together."></video>
+        <button type="button" class="btn btn-sm tl-clip-btn" hidden><span>Play</span></button></div>
+      <figcaption>A logo, every size, Download all.</figcaption>
+    </figure>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="what">
+    <p class="k-label">Why it is different</p>
+    <h2 id="what">What is a favicon?</h2>
+    <div class="tl-duo">
+    <div class="tl-prose">
+      <p><strong>A favicon is the small icon a browser shows in tabs, bookmarks and history, and a site today needs it in several sizes.</strong> A favicon.ico with 16, 32 and 48 px images covers browsers, a 180 × 180 apple-touch-icon covers iPhone and iPad home screens, and 192 × 192 and 512 × 512 PNGs listed in a web app manifest cover Android and installable web apps.</p>
+      <p>This generator draws a 512 px master on a canvas and halves it step by step for each smaller size, which keeps small icons crisp. It then builds a real ICO file in JavaScript: a 6-byte header, one 16-byte entry per size and the PNG data for each. Logos that are not square are centred and fitted, never stretched.</p>
+      <p>Everything is made on your device. Nothing is uploaded, and the tool works offline.</p>
+    </div>
+    <div class="k-scroll">
+      <table class="k-versus">
+        <caption class="tl-sr">JustEdit compared with favicon sites</caption>
+        <thead><tr><th scope="col"></th><th scope="col" class="is-us">JustEdit</th><th scope="col">Favicon sites</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Logo leaves your device</th><td class="is-us"><span class="k-yes">No</span></td><td><span class="k-no">Often yes</span></td></tr>
+          <tr><th scope="row">Account or email</th><td class="is-us"><span class="k-yes">None</span></td><td>Sometimes</td></tr>
+          <tr><th scope="row">Every common size</th><td class="is-us"><span class="k-yes">Yes, one Download all</span></td><td>Varies</td></tr>
+          <tr><th scope="row">Preview of each size</th><td class="is-us"><span class="k-yes">Yes</span></td><td>Sometimes</td></tr>
+          <tr><th scope="row">Works offline</th><td class="is-us"><span class="k-yes">Yes</span></td><td><span class="k-no">No</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    </div>
+  </section>
+
+  <section class="tl-sec tl-faq" aria-labelledby="faq">
+    <p class="k-label">FAQ</p>
+    <h2 id="faq">Questions people ask</h2>
+    <div class="faq">
+      <details><summary>What favicon sizes do I need?</summary><p>Use favicon.ico (16, 32 and 48 px) for browsers, a 180 × 180 apple-touch-icon for iPhone and iPad, and 192 × 192 and 512 × 512 PNGs in site.webmanifest for Android and installable web apps. This tool makes all of them.</p></details>
+      <details><summary>Is the favicon.ico a real ICO file?</summary><p>Yes. It is a genuine multi-size ICO file built in your browser, with 16, 32 and 48 px PNG images inside, which all modern browsers and Windows support.</p></details>
+      <details><summary>Can I make a favicon from an emoji or letter?</summary><p>Yes. Type up to three characters, then pick a text color, font, background color and shape. Emoji use your device's emoji font, so they look slightly different on each system.</p></details>
+      <details><summary>Where do I put the favicon files?</summary><p>Upload the files to the root folder of your site, next to your home page, and paste the generated link tags inside the head of your HTML. The site.webmanifest file goes in the same folder.</p></details>
+      <details><summary>Why does my favicon look blurry?</summary><p>At 16 px there are only 256 pixels, so fine detail turns to mush. Use a simple mark or one or two letters, raise the padding a little, and start from a logo of at least 512 px.</p></details>
+      <details><summary>Are my images uploaded?</summary><p>No. All icons are drawn with the canvas API in your browser. Nothing leaves your device, and the generator works offline.</p></details>
+    </div>
+  </section>
+
+  <section class="tl-sec" aria-labelledby="rel">
+    <p class="k-label">Keep going</p>
+    <h2 id="rel">What else can I do with my images?</h2>
+    <ul class="tl-more">
+      <li class="tl-more-hub"><a class="tl-hub" href="../photo/">
+        <img class="tl-hub-bg" src="../assets/photos/jobs/photo-card.webp" alt="" width="720" height="480" loading="lazy" decoding="async">
+        <img class="tl-hub-art" src="../assets/photos/jobs/art/photo.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+        <span class="tl-hub-body"><span class="k-label">Design Studio</span><b>Edit, design and collage, all on this device</b><small>Layers, text, background removal, filters and every social size, in one free editor.</small></span>
+      </a></li>
+      <li><a class="tl-rel" href="../image-resizer/"><span class="tl-rel-pic"><img data-tl-src="image-resizer/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span class="tl-rel-body"><b>Image Resizer</b><small>Resize to exact pixels or a percentage.</small></span></a></li>
+      <li><a class="tl-rel" href="../image-converter/"><span class="tl-rel-pic"><img data-tl-src="image-converter/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 2l4 4-4 4"/><path d="M3 11V9a3 3 0 0 1 3-3h15"/><path d="M7 22l-4-4 4-4"/><path d="M21 13v2a3 3 0 0 1-3 3H3"/></svg></span><span class="tl-rel-body"><b>Image Converter</b><small>Convert between JPG, PNG, WebP and BMP.</small></span></a></li>
+      <li><a class="tl-rel" href="../image-to-base64/"><span class="tl-rel-pic"><img data-tl-src="image-to-base64/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span class="tl-rel-body"><b>Image to Base64</b><small>Inline a small icon as a data URI.</small></span></a></li>
+      <li><a class="tl-rel" href="../image-cropper/"><span class="tl-rel-pic"><img data-tl-src="image-cropper/card.webp" alt="" width="640" height="400" loading="lazy" decoding="async"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span class="tl-rel-body"><b>Image Cropper</b><small>Crop out a street sign or a face.</small></span></a></li>
+    </ul>
+  </section>
+  <aside class="k-cta tl-cta" aria-labelledby="cta-t">
+    <div>
+      <h2 class="k-title" id="cta-t">Icon done. Need the logo itself?</h2>
+      <p>Design a logo, remove its background or cut it out in the Design Studio. Free, no account, and it keeps working offline.</p>
+    </div>
+    <div class="k-actions"><a class="btn btn-lg k-btn-on-deep" href="../studio/">Edit your photo</a></div>
+    <img class="tl-cta-art" src="../assets/photos/jobs/art/photo.svg" alt="" width="480" height="360" loading="lazy" decoding="async">
+  </aside>
+</main>
+
+<!-- BEGIN site footer -->
+        <footer class="hp-foot lh-mega">
+          <div class="lh-sky lh-deco" aria-hidden="true"></div>
+          <div class="lh-foot-lead">
+            <a class="le-brand lh-brand26" href="../"><span class="lh-mark26"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><clipPath id="lefa-tile"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z"/></clipPath><radialGradient id="lefa-gb" cx=".96" cy=".98" r=".66"><stop offset="0" stop-color="#B0114F" stop-opacity=".55"/><stop offset="1" stop-color="#B0114F" stop-opacity="0"/></radialGradient><linearGradient id="lefa-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lefa-cream" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#F1E3CF"/></linearGradient><radialGradient id="lefa-warm" cx=".96" cy=".98" r=".7"><stop offset="0" stop-color="#EF7A45" stop-opacity=".16"/><stop offset="1" stop-color="#EF7A45" stop-opacity="0"/></radialGradient><linearGradient id="lefa-drop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B0114F"/><stop offset=".45" stop-color="#EF8C57"/><stop offset="1" stop-color="#FEB38C"/></linearGradient></defs><g clip-path="url(#lefa-tile)"><g class="je-ink"><rect width="512" height="512" fill="#14162B"/><rect width="512" height="512" fill="url(#lefa-gb)"/><rect width="512" height="512" fill="url(#lefa-sheen)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(255,255,255,.34)"/></g><g class="je-cream" display="none"><rect width="512" height="512" fill="url(#lefa-cream)"/><rect width="512" height="512" fill="url(#lefa-warm)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(20,22,43,.28)"/></g></g><g class="je-glyph"><path class="je-j" d="M175.6 429.5 177.3 422.6Q191.1 422.6 202.9 412.8Q214.6 402.9 220.5 379.1L266.4 214.7Q268.5 206.7 267.8 203.5Q267.1 200.2 263 200.2Q257.8 200.2 253.3 205.2Q248.8 210.2 244.3 221.9L236.4 243H229.8L239.5 216.1Q246.7 196 261.4 188.3Q276.1 180.5 291.6 180.5Q309.2 180.5 317 187.9Q324.8 195.3 325.5 206.6Q326.2 217.8 323.1 228.8L293.4 336.9Q288.5 357.3 282.6 371.1Q276.8 384.9 269 394.6Q261.2 404.3 250.2 412.2Q239.5 419.8 221.9 424.7Q204.3 429.5 175.6 429.5Z" fill="#fff"/><path d="M279.5 131.1Q279.5 112.5 291.6 103.5Q303.7 94.5 321.7 94.5Q336.9 94.5 344.6 100.4Q352.4 106.2 352.4 118Q352.4 134.2 340.2 144.1Q327.9 153.9 309.9 153.9Q295.1 153.9 287.3 148Q279.5 142.2 279.5 131.1Z" fill="url(#lefa-drop)"/></g></svg></span><span class="lh-word26 le-wordmark">justedit<span></span></span></a>
+            <p class="lh-foot-title lh-rebus">Built for <span class="lh-rb lh-rb-a" aria-hidden="true"><img src="../assets/img/home/people-08.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></span> people who believe their <span class="lh-rb lh-rb-b" aria-hidden="true"><img src="../assets/img/home/travel-08.webp" width="560" height="374" alt="" loading="lazy" decoding="async"></span> photos and <span class="lh-rb lh-rb-c" aria-hidden="true"><img src="../assets/photos/jobs/pdf-card.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span> papers are <em>their own.<svg class="lh-rb-loop" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 60 14, 150 10, 292 18 M 284 9 C 250 30, 120 38, 18 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em><span class="lh-rb-pet" aria-hidden="true"><img src="../assets/photos/landing/corgi.webp" width="322" height="520" alt="" loading="lazy" decoding="async"></span></p>
+            <div class="lh-foot-cta"><a class="btn btn-gold btn-lg" href="../studio/"><span data-i18n="home.cta">Edit a photo or design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn btn-lg lh-foot-install" data-le-install>Install the app</button></div>
+          </div>
+          <div class="lh-lcards"><div class="lh-lcard lc-a"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><div><h3>Studios</h3><p>Make anything, start to finish</p></div></div><ul><li><a href="../studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><span>Design Studio <em class="lh-badge">Popular</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span>PDF Studio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../quick-makers/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Quick makers <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?mode=expert"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Expert mode</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../design-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Templates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../social-media-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="18" rx="1.5"/></svg></span><span>Social media templates <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../studio/?tool=collage"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></span><span>Collage maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-b"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><h3>Photo tools</h3><p>One job, one tap</p></div></div><ul><li><a href="../studio/?tool=cutout"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span>Remove a background</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-compressor/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span>Compress images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-resizer/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span>Resize images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-converter/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span>Convert images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../image-cropper/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span>Crop images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../photo-privacy/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Photo privacy check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-c"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div><h3>PDF tools</h3><p>Paperwork, without the paper</p></div></div><ul><li><a href="../merge-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h10a2 2 0 0 1 2 2v12"/><rect x="2" y="2" width="12" height="16" rx="2"/></svg></span><span>Merge PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../split-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M12 22v-8"/></svg></span><span>Split PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../jpg-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><span>JPG to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-to-jpg/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>PDF to JPG</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../pdf-studio/?panel=sign"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2.5-2 4-8 6.5-8 2.8 0-.8 8 2.2 8 2 0 2.6-3.5 4.6-3.5 1.6 0 1.7 2.5 4.7 2.5"/><path d="M3 21h18"/></svg></span><span>Sign a PDF <em class="lh-badge">Free</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../convert-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></span><span>Convert to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-d"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/></svg></span><div><h3>Make and learn</h3><p>Recipes, agents and more</p></div></div><ul><li><a href="../recipes/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg></span><span>Recipes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../ai-agents/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>For AI agents</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../open-design-format/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>Open design format</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../device-check/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span>Device check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../tools/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Every tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../llms.txt"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>llms.txt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div>
+<section class="lh-stage" data-lh-stage aria-label="The studio pets">
+            <div class="lh-stage-word" aria-hidden="true">justedit</div>
+            <div class="lh-stage-mid">
+              <div class="lh-stage-head"><p class="lh-stage-name" aria-live="polite" data-lh-pet-name>Miso the cat</p></div>
+              <button type="button" class="lh-stage-nav lh-stage-prev" data-lh-pet-prev aria-label="Previous pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="lh-stage-pet" data-lh-pet role="img" aria-label="Miso the cat, the studio pet. It watches your pointer."></div>
+              <button type="button" class="lh-stage-nav lh-stage-next" data-lh-pet-next aria-label="Next pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            </div>
+          </section>
+          <div class="lh-foot-base">
+            <div class="lh-fb-brand"><div class="lh-fb-id"><span class="lh-fb-mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><linearGradient id="lefb-sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D2040"/><stop offset="1" stop-color="#121427"/></linearGradient><linearGradient id="lefb-sc" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EFE0C9"/></linearGradient><linearGradient id="lefb-sd" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C21E58"/><stop offset="1" stop-color="#FF9A5E"/></linearGradient></defs><g class="je-ink"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sb)"/></g><g class="je-cream" display="none"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sc)"/></g><g class="je-glyph"><path class="je-j" d="M152.5 473 154.7 464.1Q172.5 464.1 187.5 451.5Q202.6 438.9 210.1 408.3L269.1 197.3Q271.8 187.1 270.9 182.9Q270 178.6 264.7 178.6Q258 178.6 252.3 185.1Q246.5 191.5 240.7 206.6L230.5 233.6H222.1L234.5 199Q243.8 173.3 262.7 163.4Q281.5 153.4 301.5 153.4Q324.1 153.4 334 162.9Q344 172.4 344.9 186.9Q345.8 201.3 341.8 215.4L303.7 354.2Q297.5 380.4 289.9 398.1Q282.4 415.8 272.4 428.2Q262.5 440.6 248.3 450.8Q234.5 460.6 211.9 466.8Q189.3 473 152.5 473Z" fill="#fff"/><path d="M285.9 90Q285.9 66.1 301.5 54.5Q317 43 340 43Q359.5 43 369.5 50.5Q379.5 58.1 379.5 73.1Q379.5 94 363.7 106.6Q348 119.2 325 119.2Q305.9 119.2 295.9 111.7Q285.9 104.2 285.9 90Z" fill="url(#lefb-sd)"/></g></svg></span><p><b>&copy; 2026 <span class="le-wordmark">justedit<span></span></span></b><span>Made for people who keep their files to themselves.</span></p></div>
+            <p class="lh-fb-safe"><span class="lh-fb-dot" aria-hidden="true"></span><span data-i18n="footer.privacy">Works offline. Your bills, IDs, and photos never leave your device.</span></p><a class="lh-fb-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Evergrow gets businesses recommended on ChatGPT and AI search"><img src="../assets/img/evergrow/evergrow-mark-64.webp" width="20" height="20" alt="" decoding="async" loading="lazy"><span>Powered by <b>Evergrow</b></span></a></div>
+            <nav class="lh-fb-links" aria-label="Legal and more"><a href="../about/" data-i18n="footer.privacyPolicy">Privacy policy</a><a href="../terms/" data-i18n="footer.terms">Terms of Use</a><a href="../licenses/" data-i18n="footer.licences">Licences</a><a href="../privacy-proof/" data-i18n="footer.checkIt">Check it yourself</a><a href="../help/" data-i18n="drawer.help">Help and guides</a><a href="../llms.txt">llms.txt</a></nav>
+            <div class="lh-fb-lang" data-le-lang-slot></div>
+            <details class="lh-credits"><summary data-i18n="footer.credits">Image credits</summary><p class="hp-credits">Photos via Openverse: <a href="https://stocksnap.io/photo/friends-fun-TK55STNQN8" rel="noopener">Matt Moloney</a> (CC0), <a href="https://www.flickr.com/photos/135396164@N05/29183443693" rel="noopener">freestocks.org</a> (CC0), <a href="https://www.flickr.com/photos/92082510@N04/49728296203" rel="noopener">*rboed*</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), <a href="https://www.flickr.com/photos/59383938@N04/52540347293" rel="noopener">Robin Mulligan</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), resized and cropped. The homepage cut-outs and all screen recordings were made with JustEdit itself; some backgrounds and illustrations were generated for JustEdit. Flowers, leaves, people, objects and backgrounds on this site are from <a href="https://pixabay.com/" rel="noopener">Pixabay</a> (<a href="https://pixabay.com/service/license-summary/" rel="noopener license">Pixabay Content License</a>), cut out with JustEdit; sources in <a href="../assets/photos/landing/credits.json">credits.json</a>.</p></details>
+          </div>
+        </footer>
+        <!-- END site footer -->
+<script src="../assets/js/app.js"></script>
+<script src="../assets/js/le-tool-ui.js"></script>
+<script>
+(function () {
+'use strict';
+var $ = function (id) { return document.getElementById(id); };
+var ICON_DL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>';
+var SIZES = [16, 32, 48, 180, 192, 512];
+var NAMES = { 16: 'favicon-16x16.png', 32: 'favicon-32x32.png', 48: 'favicon-48x48.png', 180: 'apple-touch-icon.png', 192: 'android-chrome-192x192.png', 512: 'android-chrome-512x512.png' };
+var USE = { 16: 'Browser tab', 32: 'Taskbar', 48: 'Windows', 180: 'iPhone, iPad', 192: 'Android', 512: 'Splash, stores' };
+var ui = LETool.app($('tool'));
+var prefs = LETool.prefs('favicon-generator', { fg: '#ffffff', bg: '#5b5bf7', transparent: false, radius: 22, pad: 12, font: '700 X Inter,system-ui,Arial,sans-serif' });
+var P = prefs.get();
+var src = 'text', img = null, cans = {}, busy = false;
+
+$('fg').value = P.fg; $('bg').value = P.bg; $('transparent').checked = P.transparent;
+$('radius').value = P.radius; $('pad').value = P.pad;
+if (Array.prototype.some.call($('font').options, function (o) { return o.value === P.font; })) $('font').value = P.font;
+
+SIZES.forEach(function (s, i) {
+  var li = document.createElement('li'); li.className = 'fv-size'; li.style.setProperty('--i', String(i));
+  var view = document.createElement('div'); view.className = 'fv-view';
+  var c = document.createElement('canvas'); c.width = c.height = s; var d = Math.min(s, s >= 180 ? 96 : s * 2); c.style.width = c.style.height = d + 'px';
+  c.setAttribute('role', 'img'); c.setAttribute('aria-label', s + ' by ' + s + ' icon preview'); cans[s] = c; view.appendChild(c);
+  var cap = document.createElement('div'); cap.className = 'fv-cap';
+  var t = document.createElement('div'); var b = document.createElement('b'); b.textContent = s + ' × ' + s; var sm = document.createElement('small'); sm.textContent = USE[s]; sm.title = NAMES[s];
+  t.append(b, sm);
+  var btn = document.createElement('button'); btn.type = 'button'; btn.className = 'tl-ibtn'; btn.innerHTML = ICON_DL; btn.setAttribute('aria-label', 'Download ' + NAMES[s]);
+  btn.addEventListener('click', function () { IT.canvasToBlob(c, 'image/png').then(function (bl) { IT.download(bl, NAMES[s], { quiet: true }); IT.say('Saved ' + NAMES[s]); }); });
+  cap.append(t, btn); li.append(view, cap); $('sizes').appendChild(li);
+});
+
+function shape(x, S, r) { x.beginPath(); if (x.roundRect) x.roundRect(0, 0, S, S, r); else x.rect(0, 0, S, S); }
+function master() {
+  var S = 512, c = document.createElement('canvas'); c.width = c.height = S; var x = c.getContext('2d');
+  var r = $('radius').value / 100 * S, pad = $('pad').value / 100 * S;
+  if (!$('transparent').checked) { x.fillStyle = $('bg').value; shape(x, S, r); x.fill(); }
+  x.save(); shape(x, S, r); x.clip();
+  if (src === 'text') {
+    var t = $('txt').value.trim() || 'A', chars = Array.from(t).slice(0, 3).join(''), n = Array.from(chars).length;
+    var fs = (S - 2 * pad) * (n === 1 ? 0.86 : n === 2 ? 0.62 : 0.44);
+    x.font = $('font').value.replace('X', fs + 'px'); x.fillStyle = $('fg').value; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
+    var m = x.measureText(chars), w = m.width, max = S - 2 * pad;
+    if (w > max) { fs *= max / w; x.font = $('font').value.replace('X', fs + 'px'); m = x.measureText(chars); }
+    var asc = m.actualBoundingBoxAscent || fs * 0.7, desc = m.actualBoundingBoxDescent || 0;
+    x.fillText(chars, S / 2, S / 2 + (asc - desc) / 2);
+  } else if (img) {
+    var box = S - 2 * pad, iw = img.naturalWidth || box, ih = img.naturalHeight || box, k = Math.min(box / iw, box / ih);
+    x.imageSmoothingQuality = 'high'; x.drawImage(img, (S - iw * k) / 2, (S - ih * k) / 2, iw * k, ih * k);
+  }
+  x.restore(); return c;
+}
+/* Step down by halves so small icons stay crisp. */
+function scale(m, s) {
+  var cur = m;
+  while (cur.width / 2 >= s) { var h = document.createElement('canvas'); h.width = h.height = cur.width / 2; var hx = h.getContext('2d'); hx.imageSmoothingQuality = 'high'; hx.drawImage(cur, 0, 0, h.width, h.height); cur = h; }
+  var o = cans[s], ox = o.getContext('2d'); ox.clearRect(0, 0, s, s); ox.imageSmoothingQuality = 'high'; ox.drawImage(cur, 0, 0, s, s);
+}
+function ready() { return src === 'text' || !!img; }
+var raf;
+function render() {
+  cancelAnimationFrame(raf); stats();
+  raf = requestAnimationFrame(function () {
+    var m = master(); SIZES.forEach(function (s) { scale(m, s); });
+    var t = $('tabIcon').getContext('2d'); t.clearRect(0, 0, 16, 16); t.drawImage(cans[16], 0, 0);
+    $('tabName').textContent = $('appName').value || 'My Website';
+    snippets(); stats();
+  });
+}
+function stats() {
+  var ok = ready();
+  $('dlAll').disabled = !ok || busy; $('dlIco').disabled = !ok || busy; $('dlMani').disabled = busy;
+  Array.prototype.forEach.call(document.querySelectorAll('#sizes .tl-ibtn'), function (b) { b.disabled = !ok; });
+  $('sum').innerHTML = ok ? '<b>8 files</b> · favicon.ico, 6 PNG icons and site.webmanifest' : 'Add a logo to make the icons, or switch to Text or emoji.';
+}
+function snippets() {
+  var name = $('appName').value || 'My Website', bg = $('transparent').checked ? '#ffffff' : $('bg').value;
+  $('html').value = '<link rel="icon" href="/favicon.ico" sizes="any">\n<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">\n<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">\n<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n<link rel="manifest" href="/site.webmanifest">\n<meta name="theme-color" content="' + bg + '">';
+  $('mani').value = JSON.stringify({ name: name, short_name: name.slice(0, 12), icons: [{ src: '/android-chrome-192x192.png', sizes: '192x192', type: 'image/png' }, { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png' }, { src: '/android-chrome-512x512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }], theme_color: bg, background_color: bg, display: 'standalone', start_url: '/' }, null, 2);
+}
+function pngBytes(c) { return IT.canvasToBlob(c, 'image/png').then(function (b) { return b.arrayBuffer(); }).then(function (a) { return new Uint8Array(a); }); }
+function buildIco() {
+  var ss = [16, 32, 48];
+  return Promise.all(ss.map(function (s) { return pngBytes(cans[s]); })).then(function (pngs) {
+    var n = pngs.length, hdr = 6 + 16 * n, total = hdr + pngs.reduce(function (a, p) { return a + p.length; }, 0), buf = new ArrayBuffer(total), dv = new DataView(buf), u8 = new Uint8Array(buf);
+    dv.setUint16(0, 0, true); dv.setUint16(2, 1, true); dv.setUint16(4, n, true); var off = hdr;
+    pngs.forEach(function (p, i) { var e = 6 + 16 * i, s = ss[i]; dv.setUint8(e, s >= 256 ? 0 : s); dv.setUint8(e + 1, s >= 256 ? 0 : s); dv.setUint8(e + 2, 0); dv.setUint8(e + 3, 0); dv.setUint16(e + 4, 1, true); dv.setUint16(e + 6, 32, true); dv.setUint32(e + 8, p.length, true); dv.setUint32(e + 12, off, true); u8.set(p, off); off += p.length; });
+    return new Blob([buf], { type: 'image/x-icon' });
+  });
+}
+function maniBlob() { return new Blob([$('mani').value], { type: 'application/manifest+json' }); }
+$('dlIco').addEventListener('click', function () { buildIco().then(function (b) { IT.download(b, 'favicon.ico', { quiet: true }); IT.say('Saved favicon.ico · ' + IT.formatBytes(b.size)); }); });
+$('dlMani').addEventListener('click', function () { IT.download(maniBlob(), 'site.webmanifest', { quiet: true }); IT.say('Saved site.webmanifest'); });
+
+/* Browsers allow a burst of downloads only when they are spaced out, so files go one by one. */
+function downloadAll() {
+  if (!ready() || busy) return;
+  busy = true; stats(); LETool.notice($('note'), null);
+  $('dlAll').setAttribute('aria-busy', 'true');
+  ui.state('working').step(3);
+  var q = [function () { return buildIco().then(function (b) { IT.download(b, 'favicon.ico', { quiet: true }); }); }];
+  SIZES.forEach(function (s) { q.push(function () { return IT.canvasToBlob(cans[s], 'image/png').then(function (b) { IT.download(b, NAMES[s], { quiet: true }); }); }); });
+  q.push(function () { IT.download(maniBlob(), 'site.webmanifest', { quiet: true }); return Promise.resolve(); });
+  var i = 0;
+  (function next() {
+    ui.progress(i, q.length);
+    if (i >= q.length) {
+      busy = false; $('dlAll').removeAttribute('aria-busy'); ui.progress(false).state('done'); stats();
+      LETool.notice($('note'), { kind: 'done', title: 'Saved ' + q.length + ' files', text: 'Check your Downloads folder, upload the files to the root of your site and paste the HTML below into its head.', actions: [
+        { label: 'Download again', onClick: downloadAll },
+        { label: 'Copy HTML', onClick: function () { IT.copy($('html').value); IT.say('Copied the HTML'); } }
+      ] });
+      IT.celebrate('Downloaded ' + q.length + ' files');
+      return;
+    }
+    q[i++]().then(function () { setTimeout(next, 350); }, function () { setTimeout(next, 350); });
+  })();
+}
+$('dlAll').addEventListener('click', downloadAll);
+
+Array.prototype.forEach.call(document.querySelectorAll('[data-copy]'), function (b) {
+  b.addEventListener('click', function () { LETool.copy(b, $(b.getAttribute('data-copy')).value); });
+});
+var srcChips = LETool.chips($('srcChips'), function (v) {
+  src = v; $('srcText').hidden = v !== 'text'; $('srcImage').hidden = v !== 'image';
+  ui.step(2); render();
+});
+var shapeChips = LETool.chips($('shape'), function (v) {
+  $('radius').value = v; $('rV').textContent = v + '%'; prefs.set({ radius: +v }); ui.step(2); render();
+});
+function syncShape() { var v = $('radius').value; shapeChips.set(['0', '22', '50'].indexOf(v) >= 0 ? v : '', true); }
+$('rV').textContent = $('radius').value + '%'; $('pV').textContent = $('pad').value + '%'; syncShape();
+$('bg').disabled = $('transparent').checked;
+
+var input = LETool.drop($('drop'), { accept: 'image/*', paste: true, onFiles: function (files) {
+  var f = files.filter(function (x) { return /^image\//.test(x.type) || /\.(png|jpe?g|webp|gif|svg|bmp|avif|ico|heic|heif)$/i.test(x.name); })[0];
+  if (!f) { IT.say('That file is not an image'); return; }
+  IT.loadImage(f).then(function (im) {
+    img = im; LETool.notice($('note'), null);
+    var w = im.naturalWidth, h = im.naturalHeight;
+    $('imgName').textContent = f.name + ' · ' + w + ' × ' + h + (w !== h ? ' · centred to fit the square' : '') + (Math.max(w, h) < 180 ? ' · small, so the big icons will look soft' : '');
+    if (src !== 'image') srcChips.set('image');
+    else { ui.step(2); render(); }
+  }).catch(function () {
+    var heic = /\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type);
+    ui.state('error');
+    LETool.notice($('note'), { kind: 'error', title: 'Could not open ' + f.name, text: heic ? 'HEIC photos do not open in this browser. Try Safari, or export the logo as PNG first.' : 'It may be damaged or in a format this browser cannot read. Try a PNG or SVG.', actions: [{ label: 'Choose another logo', onClick: function () { input.click(); } }] });
+  });
+} });
+
+['txt', 'fg', 'font', 'bg', 'transparent', 'radius', 'pad', 'appName'].forEach(function (id) {
+  $(id).addEventListener('input', function () { if ($('tool').getAttribute('data-state') !== 'working') ui.state('ready').step(2); render(); });
+  $(id).addEventListener('change', render);
+});
+$('radius').addEventListener('input', function () { $('rV').textContent = this.value + '%'; syncShape(); });
+$('radius').addEventListener('change', function () { prefs.set({ radius: +this.value }); });
+$('pad').addEventListener('input', function () { $('pV').textContent = this.value + '%'; });
+$('pad').addEventListener('change', function () { prefs.set({ pad: +this.value }); });
+$('fg').addEventListener('change', function () { prefs.set({ fg: this.value }); });
+$('bg').addEventListener('change', function () { prefs.set({ bg: this.value }); });
+$('font').addEventListener('change', function () { prefs.set({ font: this.value }); });
+$('transparent').addEventListener('change', function () { prefs.set({ transparent: this.checked }); $('bg').disabled = this.checked; });
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(render);
+render();
+})();
+</script>
+<script src="../assets/js/le-footer.js" defer></script>
+</body>
+</html>

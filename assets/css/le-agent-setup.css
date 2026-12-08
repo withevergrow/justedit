@@ -1,0 +1,40 @@
+/* "Connect your agent": per-agent setup blocks with Copy buttons (assets/js/le-agent-setup.js). Used on the agent pages and in the studio's agent panel. */
+.las { padding-top: var(--s-12, 48px); min-width: 0; }
+.las-lead { margin: 0 0 12px; color: var(--muted); font-size: 15px; line-height: 1.5; max-width: 64ch; }
+.las-run { display: grid; gap: 8px; margin: 0 0 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); min-width: 0; }
+.las-run legend { padding: 0 4px; font-size: 13px; font-weight: 700; color: var(--ink); }
+.las-run label { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--ink); }
+.las-run label small { color: var(--muted); }
+.las-field { display: grid !important; gap: 4px; }
+.las-field[hidden] { display: none !important; }
+.las-field span { font-size: 12.5px; color: var(--muted); }
+.las-field input { width: 100%; min-width: 0; box-sizing: border-box; padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface-2, transparent); color: var(--ink); font: 13px/1.3 var(--mono, monospace); }
+.las-list { display: grid; gap: 8px; min-width: 0; }
+.las-agent { border: 1px solid var(--line); border-radius: 12px; background: var(--surface); min-width: 0; }
+.las-agent > summary { display: flex; align-items: center; gap: 8px; padding: 12px 14px; cursor: pointer; list-style: none; min-height: 44px; box-sizing: border-box; }
+.las-agent > summary::-webkit-details-marker { display: none; }
+.las-agent > summary::after { content: ""; width: 8px; height: 8px; margin-left: 4px; border-right: 2px solid var(--muted); border-bottom: 2px solid var(--muted); transform: rotate(45deg); transition: transform .15s; flex: none; }
+.las-agent[open] > summary::after { transform: rotate(-135deg); }
+.las-agent > summary b { font-size: 15px; color: var(--ink); }
+.las-agent > summary small { color: var(--muted); font-size: 12.5px; }
+.las-badge { margin-left: auto; padding: 2px 8px; border-radius: 999px; background: var(--surface-2, rgba(0,0,0,.05)); color: var(--muted); font: 600 11.5px/1.5 inherit; font-style: normal; white-space: nowrap; }
+.las-badge[data-route="wraps"], .las-badge[data-route="cli"] { color: var(--ink); }
+.las-body { display: grid; gap: 10px; padding: 0 14px 14px; min-width: 0; }
+.las-intro, .las-note, .las-check, .las-rules, .las-src { margin: 0; font-size: 13.5px; line-height: 1.5; color: var(--ink); }
+.las-note, .las-src { color: var(--muted); }
+.las-src { font-size: 12.5px; }
+.las-body code, .las-note code { font-family: var(--mono, monospace); font-size: .92em; overflow-wrap: anywhere; }
+.las-block { border: 1px solid var(--line); border-radius: 10px; overflow: hidden; min-width: 0; }
+.las-block-h { display: flex; align-items: center; gap: 10px; justify-content: space-between; padding: 8px 8px 8px 12px; background: var(--surface-2, rgba(0,0,0,.03)); }
+.las-block-h > span { display: grid; gap: 2px; min-width: 0; }
+.las-block-h b { font-size: 13px; color: var(--ink); }
+.las-block-h small { font-size: 12px; color: var(--muted); overflow-wrap: anywhere; }
+.las-copy { flex: none; min-width: 72px; min-height: 36px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: 600 13px/1 inherit; cursor: pointer; }
+@media (hover: hover) { .las-copy:hover { border-color: var(--border-hover, var(--ink)); } }
+.las-copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.las-copy.is-done { color: var(--accent); }
+.las-code { margin: 0; padding: 12px; overflow-x: auto; max-width: 100%; box-sizing: border-box; font: 12.5px/1.55 var(--mono, monospace); color: var(--ink); background: transparent; white-space: pre; tab-size: 2; }
+.las-code[data-lang="text"] { white-space: pre-wrap; overflow-wrap: anywhere; }
+/* In the studio's agent panel */
+.sxa-connect .las { padding-top: 0; }
+.sxa-connect .pg-label { margin: 0 0 8px; font-size: 13px; font-weight: 700; color: var(--muted); display: flex; gap: 6px; }

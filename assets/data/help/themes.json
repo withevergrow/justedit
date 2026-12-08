@@ -1,0 +1,89 @@
+{
+  "theme-mode": {
+    "title": "Light, Dark or Auto",
+    "short": "Choose a light or dark interface, or follow your device.",
+    "long": "Light and Dark keep the interface in one mode. Auto follows your device's setting and switches when it does. The mode is separate from the theme, so every theme comes in both. Your designs and PDFs never change with it.",
+    "where": [
+      "Dark for long evening sessions or photo work",
+      "Light for bright rooms and reading",
+      "Auto if your device already switches at night"
+    ]
+  },
+  "theme-aqua": {
+    "title": "Aqua",
+    "short": "The default: like a Mac, with glass sidebars, the system typeface and blue accents.",
+    "long": "Aqua follows the macOS desktop. The title bar, toolbars and sidebar are translucent glass with hairline edges, the tool panel floats as an inset sheet, controls are compact 13 px segmented buttons and pill switches, and one blue marks the main action. It uses your device's own typeface (no downloads) and its own set of line icons. The area around your canvas stays neutral grey so colours read true.",
+    "where": [
+      "Everyday editing on a laptop or desktop",
+      "When you want JustEdit to feel like a native Mac app"
+    ]
+  },
+  "theme-clear": {
+    "title": "Clear",
+    "short": "Scandinavian white: airy and quiet, round controls and one sage accent.",
+    "long": "Clear is the calm one: paper-white surfaces with no shadows, big soft corners and pill buttons, lighter headings and generous spacing, in your device's own typeface (zero downloads). A single sage-forest green marks the main action and where you are.",
+    "where": [
+      "Long sessions when you want the interface to step back",
+      "Bright rooms and bright screens"
+    ]
+  },
+  "theme-lapis": {
+    "title": "Lapis",
+    "short": "Deep lapis blue and brass, with serif headings like a fine edition.",
+    "long": "Lapis keeps the first JustEdit design: Plus Jakarta Sans, a serif accent word in headlines, pill buttons and Lapis blue for the main action. The home page keeps its original layout too.",
+    "where": [
+      "If you liked the original look",
+      "Friendly, rounded type for presentations"
+    ]
+  },
+  "theme-graphite": {
+    "title": "Graphite",
+    "short": "Brutalist and monochrome: square, dense, hard shadows and mono labels.",
+    "long": "Graphite removes colour from the interface: black and white actions, small square corners, denser type and no translucency. More of the screen goes to your work.",
+    "where": [
+      "Colour-critical photo work",
+      "Small laptop screens",
+      "When you want nothing but your picture to have colour"
+    ]
+  },
+  "theme-paper": {
+    "title": "Paper",
+    "short": "Warm and tactile: cream stock with a fine grain, letterpress edges and serif headings.",
+    "long": "Paper uses a warm page tone, soft ink and serif headlines, with a muted blue for actions. The canvas surround stays neutral grey so colour judgement on your image is not affected.",
+    "where": [
+      "Long PDF reading and form filling",
+      "Writing-heavy designs",
+      "Evening sessions in dark mode"
+    ]
+  },
+  "theme-contrast": {
+    "title": "Contrast",
+    "short": "Strongest contrast, 112.5 % text and 48 px targets.",
+    "long": "Contrast is pure black and white with heavier type, thick focus rings, larger text and larger touch targets, and no translucency or shadows. It is suggested (never forced) when your device asks for more contrast.",
+    "where": [
+      "Low vision or bright sunlight",
+      "Touch screens and larger hands",
+      "Keyboard-only use (thick focus rings)"
+    ]
+  },
+  "theme-lumen": {
+    "title": "Lumen",
+    "short": "Spatial glass: a floating rail and panel on a soft field, one glowing indigo.",
+    "long": "Lumen is built like a modern pro tool. One typeface (Inter) on a tight minor-third scale, soft squircle corners, layered shadows that read as depth, and deep frosted glass for bars, sheets and menus that float over your work. A single indigo marks the main action, selection and focus; everything around your canvas stays neutral grey. It looks its best in Dark.",
+    "where": [
+      "Long design sessions, especially in Dark",
+      "Photo and layout work where the chrome should recede",
+      "Large desktop screens"
+    ]
+  },
+  "theme-folio": {
+    "title": "Folio",
+    "short": "Editorial: big serif headlines, numbered sections and fine rules.",
+    "long": "Folio reads like a well-set magazine page. Instrument Serif headlines over a precise sans, uppercase tracked labels, a wide type scale, square corners and ruled hairlines instead of shadows. The main action is solid ink; one Rubine accent marks links, selection and focus. There is no blur anywhere, so text stays as sharp as it can be.",
+    "where": [
+      "Editorial and typographic work",
+      "PDF reading and review",
+      "Bright screens where crisp edges help"
+    ]
+  }
+}

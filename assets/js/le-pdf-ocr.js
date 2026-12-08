@@ -1,0 +1,2761 @@
+/* JustEdit: read the text in scanned PDFs (D9, "Make searchable"). See docs/PDF-OCR-SCAN.md.
+ *
+ * Part 1, window.LE.ocr: the on-device text reader, usable on any page (the lab at labs/pdf-ocr/ uses it too). Two engines:
+ * the standard reader (LE.ocrPaddle, assets/js/le-ocr-paddle.js, loaded on first need) and the classic reader (Tesseract,
+ * below). The language picked decides the route (spec docs/superpowers/specs/2026-11-23-paddle-ocr-editable-office-design.md
+ * sections 3.1, 3.2, 3.4 and 7; contract C1 in docs/superpowers/plans/2026-11-23-paddle-ocr-editable-office.md).
+ *   Options (what the person picks, after the language): 'quick', 'balanced' (the default), 'best'; each resolves per language
+ *   route to an engine setup ('fast', 'small', 'medium', 'small-best', 'medium-best'; see "the three reading options" below).
+ *   Old ids still work: 'auto' (LE.downloads.pick among the tiers LE.support rates on this device; offline, the best one
+ *   already on the device), 'small', 'medium', 'better' (classic reader, best_int data) and 'fast' (classic reader,
+ *   tessdata_fast data: the old behaviour, and still the default when a caller passes only `lang`).
+ *
+ *   LE.ocr.choices(langs)                       -> Promise<[{ id, label, sub, bytes, notCached, cached, support, speed, accuracy, perPage, setup }]>
+ *   LE.ocr.choiceId(oldOrStoredId)              -> 'quick'|'balanced'|'best'
+ *
+ *   LE.ocr.tiers(langs?)                        -> [{ id, label, sub, bytes, cached, support }]   sizes for those languages
+ *   LE.ocr.languages({ tier }?)                 -> [{ id, label, script, rtl, paddle, tesseract:{ fast, best }, bytes:{ fast, best, small, medium },
+ *                                                    cached, cachedBy:{...}, bundled, path, url, licence }]   (the full classic list + the standard reader's)
+ *   LE.ocr.refresh()                            -> Promise   re-reads what is on the device (tiers() and languages() use the answer)
+ *   LE.ocr.plan({ langs, tier })                -> Promise<{ tier, requested, engine, route:{ det, rec, tess }, files:[{ id, bytes, cached }], bytes, notCached, reasons, langs }>
+ *   LE.ocr.available()                          -> Promise<[id]>  classic language data on this copy of the site (packs.json)
+ *   LE.ocr.load(lang | plan, onProgress, signal, { data: 'fast'|'best' })  -> Promise<{ lang, fromCache, ms }>
+ *   LE.ocr.recognize(canvasOrImage, { lang | langs, tier, engine: 'auto'|'paddle'|'tesseract', signal, onProgress, prep, psm, dpi,
+ *                                     timeoutMs, minConfidence, confirmed })
+ *                                               -> Promise<{ text, words:[{ text, bbox:{x0,y0,x1,y1}, confidence, line, base, size, quad, chars? }],
+ *                                                    lines:[{ text, bbox, baseline, size, confidence, words, quad, angle, script, engine, dir }],
+ *                                                    blocks:[{ bbox, lines:[i] }], engine, tier, route, confidence, width, height, ms, fallback? }>
+ *   LE.ocr.detect(canvas, opts)                 -> Promise<{ langs, script, share, weak, lines }>   which script a page is in ("Detect")
+ *   LE.ocr.pageModel(pdfjsDoc | pdfBytes | { canvas, width, height }, { page, langs, tier, dpi, signal, onProgress, styles })
+ *                                               -> Promise<PageModel>  everything in PDF points (contract C1)
+ *   LE.ocr.status(pdfBytesOrPdfjsDoc, { maxPages }) -> Promise<{ pages:[{ page, chars, picture, scan }], scans:[page], text:[page] }>  (0-based pages)
+ *   LE.ocr.makeSearchable(pdfBytes, { lang | langs, tier, pages, onProgress, signal, dpi, skipTextPages, confirmed })
+ *                                               -> Promise<Uint8Array>   (original pages untouched, invisible text layer added; .report)
+ *   LE.ocr.cachedLanguages() / clearCache(id) / engineCached()   Cache Storage 'le-models-v1' (storage manager: "AI models")
+ *   LE.ocr.unload()                             -> frees both engines (terminates their workers, ~100-400 MB)
+ *   LE.ocr.defaults()                           -> { dpi, maxPixels } for this device (150 dpi on phones and small-memory devices)
+ *
+ * Part 2 (only inside the PDF Studio, when window.PS exists): the "Scan" panel's "Make searchable" card with the language
+ * picker (step 1) and the three reading options (step 2), the offer shown when a scanned PDF is opened, Copy text / Save text, and the hook that lets
+ * "Find sensitive data" read scanned pages first.
+ *
+ * Classic engine: Tesseract 5 (LSTM only) compiled to WebAssembly (tesseract.js-core 7.0.0, Apache-2.0), driven through the
+ * message protocol of the tesseract.js 7.0.0 worker script (Apache-2.0). Nothing is fetched until load() is called.
+ * Language data (tessdata_fast and best_int, Apache-2.0) comes through LE.modelFetch, checked against the sha256 and size in
+ * the table below (generated by scripts/fetch-ocr-data.js --catalogue), and is kept in Cache Storage 'le-models-v1'
+ * (x-le-model: ocr-<id>, ocr-best-<id>); the engine script is kept there too (ocr-engine).
+ * Needs: WebAssembly (+SIMD preferred), Web Worker, canvas. makeSearchable also needs pdf.js (window.pdfjsLib) and pdf-lib (window.PDFLib).
+ * Document text is never logged, stored or sent anywhere.
+ */
+(function (global) {
+  'use strict';
+  var LE = global.LE = global.LE || {};
+
+  var CACHE = 'le-models-v1';
+  var scriptUrl = (document.currentScript && document.currentScript.src) || location.href;
+  var dataRoot = document.documentElement.getAttribute('data-root');
+  var cfg = { root: dataRoot != null ? new URL(dataRoot || './', location.href).href : new URL('../../', scriptUrl).href, maxSide: 3600, maxPixels: 9000000, params: { preserve_interword_spaces: '1' }, sendDpi: true };
+
+  /* Phones and small-memory devices: 150 dpi and a smaller working image (docs/research/pdf-ocr-scan.md: 300 dpi buys nothing, 200 dpi peaks
+     at about 330 MB, 150 dpi at about 190 MB). */
+  function smallDevice() {
+    var mem = navigator.deviceMemory, coarse = false;
+    try { coarse = global.matchMedia && global.matchMedia('(pointer: coarse)').matches; } catch (e) { coarse = false; }
+    return (mem && mem <= 4) || (coarse && Math.min(screen.width, screen.height) < 820);
+  }
+  function defaults() {
+    var small = smallDevice();
+    return { dpi: small ? 150 : 200, maxPixels: small ? 4500000 : 9000000, maxDpi: small ? 200 : 300, small: !!small };
+  }
+
+  var TESS_DIR = 'assets/vendor/tesseract/';
+  var ENGINE = { worker: TESS_DIR + 'worker.min.js', simd: TESS_DIR + 'tesseract-core-simd-lstm.wasm.js', plain: TESS_DIR + 'tesseract-core-lstm.wasm.js', simdBytes: 3899472, plainBytes: 3896484 };
+
+  /* ---------- classic language data ----------
+     One row per language: tessdata_fast (the old reader's data; English ships in the repo, the others are fetched by
+     scripts/fetch-ocr-data.js into assets/models/ocr/more/) and best_int ("Classic, sharper", assets/models/ocr/best/,
+     null where there is none). Both git-ignored and hosted with the site. Sizes are the raw .traineddata bytes. */
+  function T(id, label, script, rtl, fast, best) { return { id: id, label: label, script: script, rtl: !!rtl, fast: fast, best: best }; }
+  /* BEGIN catalogue: generated by node scripts/fetch-ocr-data.js --catalogue from its PACKS table (do not edit by hand) */
+  var PACKS = [
+    T('afr', 'Afrikaans', 'Latin', 0, { sha256: '126d480bfae95be2a911ed4916465e27bde75fea2da631e21b96762e5f239646', path: 'assets/models/ocr/more/afr.traineddata', bytes: 2652786, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '2069b1b2e778a71f3472416254b7f8468f8ff6def2d697674391a506b4a2f31b', path: 'assets/models/ocr/best/afr.traineddata', bytes: 2652786, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('amh', 'Amharic', 'Ethiopic', 0, { sha256: '3ec3311833a108e07d58a1152b00c0cf1848752e4f85769d46e8ca2b718a2ccc', path: 'assets/models/ocr/more/amh.traineddata', bytes: 5470094, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '8c23ac7398d428a138e3a9593c401e58cd77510387bafaef39817ad292dc5395', path: 'assets/models/ocr/best/amh.traineddata', bytes: 5470118, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ara', 'Arabic', 'Arabic', 1, { sha256: 'e3206d3dc87fd50c24a0fb9f01838615911d25168f4e64415244b67d2bb3e729', path: 'assets/models/ocr/more/ara.traineddata', bytes: 1432056, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'e7d6494e2ef249ee97ad151eb01e0e6ae3aaf429256442ad6af534862a2a8c0f', path: 'assets/models/ocr/best/ara.traineddata', bytes: 2495395, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('asm', 'Assamese', 'Bengali', 0, { sha256: '299c7f6135ac72ca4820d4c39e3cf65b32b24127fc78c4938d11153adbb9fa77', path: 'assets/models/ocr/more/asm.traineddata', bytes: 2045427, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'bda24bb7865a58cfa089d5d55ef91e36925da4afe4e77af3778c7e008d935342', path: 'assets/models/ocr/best/asm.traineddata', bytes: 2045467, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('aze', 'Azerbaijani', 'Latin', 0, { sha256: 'a365310848aecb739f19369cb3831d4660fcd9345d798e91a3042455f9ccc9f0', path: 'assets/models/ocr/more/aze.traineddata', bytes: 3524799, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '0a685c4b50defb41b26b2bc3d15a70183446ffe80d4d814864053cf16a0d170b', path: 'assets/models/ocr/best/aze.traineddata', bytes: 3524855, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('aze_cyrl', 'Azerbaijani (Cyrillic)', 'Cyrillic', 0, { sha256: '2e96ab67817819e14a3a2d6250261130457c8e78dde3077841ab391fe003551c', path: 'assets/models/ocr/more/aze_cyrl.traineddata', bytes: 1943672, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '895b8c16b3f0b0ee701871b70e40aeb028739b46bf9307eb7651dbbc654b00fd', path: 'assets/models/ocr/best/aze_cyrl.traineddata', bytes: 1943728, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('bel', 'Belarusian', 'Cyrillic', 0, { sha256: '9c6668a0b202f3dcfe074b64620d108e1902ca7498a40b5a11b4a3da6112d58f', path: 'assets/models/ocr/more/bel.traineddata', bytes: 3692098, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '843116b7ad1434c59103532f252e3bce7566551262f796a3f2bb41eaece4ca03', path: 'assets/models/ocr/best/bel.traineddata', bytes: 4363344, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ben', 'Bengali', 'Bengali', 0, { sha256: '31163084c279aaebd376216f0c3d5c17ad4b5fee8db49dae79c20000b5de5964', path: 'assets/models/ocr/more/ben.traineddata', bytes: 855841, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '0b3319da916ce374b1863955d1d61e2aebdebe37bf4e0dbfa59c8596f6d2e57f', path: 'assets/models/ocr/best/ben.traineddata', bytes: 1789844, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('bod', 'Tibetan', 'Tibetan', 0, { sha256: '1aab1db8dae337dfc8fa0f94a1c137c47e4c7857c3e6b30093ec726cef912a0b', path: 'assets/models/ocr/more/bod.traineddata', bytes: 1966440, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '0b1765dcbfef1ece5f3f425ad1eb9826024a72d71db24ca8e3e2a76a011f906f', path: 'assets/models/ocr/best/bod.traineddata', bytes: 1966440, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('bos', 'Bosnian', 'Latin', 0, { sha256: '6cc8cc87cf1afbfa6a41febb725dbadb14bed96a46685906440a6eb8a7892f04', path: 'assets/models/ocr/more/bos.traineddata', bytes: 2498242, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '2683780090c085179a111e4dd8f023352f35bfbae0e83554604635174cb88035', path: 'assets/models/ocr/best/bos.traineddata', bytes: 2498242, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('bre', 'Breton', 'Latin', 0, { sha256: 'db8b31f76b986d63b82dfff9e84e252bf5f7dc53d9128167aaab18b3ec96dd49', path: 'assets/models/ocr/more/bre.traineddata', bytes: 6335007, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '782c308073a3646580749885fea57f54a2048ceb9d8a3b65770173e9ed03dd49', path: 'assets/models/ocr/best/bre.traineddata', bytes: 6335031, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('bul', 'Bulgarian', 'Cyrillic', 0, { sha256: 'aebc9b0fcc8cfaf8a9f38a02bb7b85052bd850744696a2c11cf0081820e5b21e', path: 'assets/models/ocr/more/bul.traineddata', bytes: 1675212, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '8582d99f327aa5a5cf2ef5c1b2f33d9908ace710518565d6fcc5b1e899457383', path: 'assets/models/ocr/best/bul.traineddata', bytes: 2345764, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('cat', 'Catalan', 'Latin', 0, { sha256: '250db73cd5b380d2798581295dc12f20d0828cdb335a65d833d12dfdbf57117d', path: 'assets/models/ocr/more/cat.traineddata', bytes: 1146012, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '8231128312990386f024051cb4e4bc69130ca57202f01655c8010d8dd5a3a8b2', path: 'assets/models/ocr/best/cat.traineddata', bytes: 1146068, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ceb', 'Cebuano', 'Latin', 0, { sha256: '346a39de801495c93ece6656d018d7d19d298af7db42d82ebae99dfe8ee14961', path: 'assets/models/ocr/more/ceb.traineddata', bytes: 716214, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '3b7232c2fa1521003052da0b3d4e7fc289d1452e65bbe69151cbff2ef9c07897', path: 'assets/models/ocr/best/ceb.traineddata', bytes: 716262, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ces', 'Czech', 'Latin', 0, { sha256: '934bcaf97ef3348413263331131c9fa7f55f30db333c711929c124fb635f7e1b', path: 'assets/models/ocr/more/ces.traineddata', bytes: 3795684, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '8602be919dc0368d01255e1f03ba1003cffdca434f1ba5cc33cfec3ff72aaa32', path: 'assets/models/ocr/best/ces.traineddata', bytes: 4342164, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('chi_sim', 'Chinese (simplified)', 'Han', 0, { sha256: 'a5fcb6f0db1e1d6d8522f39db4e848f05984669172e584e8d76b6b3141e1f730', path: 'assets/models/ocr/more/chi_sim.traineddata', bytes: 2469156, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '9784f7c917c546424b690fcde708ce1f604a4393d08bb51ddab146d7d7c794e6', path: 'assets/models/ocr/best/chi_sim.traineddata', bytes: 2471033, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('chi_tra', 'Chinese (traditional)', 'Han', 0, { sha256: '529c5b5797d64b126065cd55f2bb4c7fd7b15790798091b1ff259941a829330b', path: 'assets/models/ocr/more/chi_tra.traineddata', bytes: 2366642, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '6abfb87cce5db0d09624f16eedd8a0b24173718856121f721b6d1214193d4dab', path: 'assets/models/ocr/best/chi_tra.traineddata', bytes: 2368636, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('chr', 'Cherokee', 'Cherokee', 0, { sha256: 'a4da60d844ebb9dbaeb8843a92290083c1fd275b167fc9c9686d790ccd311fab', path: 'assets/models/ocr/more/chr.traineddata', bytes: 374944, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '6189c2f2ac7857ce05715be672f75573606fe8d79d40b25ec81e8cbe8c0f56f9', path: 'assets/models/ocr/best/chr.traineddata', bytes: 374952, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('cos', 'Corsican', 'Latin', 0, { sha256: '018952d1b4b3d4fd6ee5ebbacf90603c9cef6221951359937c274fe1f190f8d3', path: 'assets/models/ocr/more/cos.traineddata', bytes: 2299099, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '54d53e737ffc8226c96f13a1bdbcfe7aae1844b71b8841a41ff5cfca50a7640d', path: 'assets/models/ocr/best/cos.traineddata', bytes: 2299155, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('cym', 'Welsh', 'Latin', 0, { sha256: '7f6ee3374749645a7c92dfe773f5c3d6492194d371712ecfd775edc53c363fb4', path: 'assets/models/ocr/more/cym.traineddata', bytes: 2208919, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '2f4a68e58130b8b2ebbc44a57b049fc29247795cbc2d4f93d2b33e4125b78ef3', path: 'assets/models/ocr/best/cym.traineddata', bytes: 2208943, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('dan', 'Danish', 'Latin', 0, { sha256: 'acb1fd074487a31d1294fcdfd7d7c673467ffd8aeacb2ccd61ebcbf04eb4e2fa', path: 'assets/models/ocr/more/dan.traineddata', bytes: 2580059, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '8caa660af31fe83225a341e525a9b591ed9c12fc42f23508834ddd3aa02360ed', path: 'assets/models/ocr/best/dan.traineddata', bytes: 3237797, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('deu', 'German', 'Latin', 0, { sha256: '19d219bbb6672c869d20a9636c6816a81eb9a71796cb93ebe0cb1530e2cdb22d', path: 'assets/models/ocr/more/deu.traineddata', bytes: 1525436, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'a1b72cc25753eac167edfef5af4448a8dc34973503a2265c34c84520f896eb03', path: 'assets/models/ocr/best/deu.traineddata', bytes: 2070514, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('deu_latf', 'German (Fraktur)', 'Latin', 0, { sha256: '7cd1b541e9d3884b9546a7d292c4f349cdb45ff646b4b43166dfc5099a8ad1a1', path: 'assets/models/ocr/more/deu_latf.traineddata', bytes: 6423052, licence: 'Apache-2.0 (tessdata_fast)' },
+      null),
+    T('div', 'Dhivehi', 'Thaana', 1, { sha256: '06051412588963b34b663cc59a468dbf10753329f015ccd574ee711e8c6b84c3', path: 'assets/models/ocr/more/div.traineddata', bytes: 1774535, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '8747355178da3523387feb57a9c07424c87df8155adcd7520b49698666604680', path: 'assets/models/ocr/best/div.traineddata', bytes: 1774591, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('dzo', 'Dzongkha', 'Tibetan', 0, { sha256: '364d244fad3f8d4438c9f7ee7642b9b876a4620cf76c0115619b979d6bfef1fa', path: 'assets/models/ocr/more/dzo.traineddata', bytes: 449596, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '024bf5be79a98b382cf1ece109cc4afad86a277a3e5bc01fb1d3ef99714519ea', path: 'assets/models/ocr/best/dzo.traineddata', bytes: 449620, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ell', 'Greek', 'Greek', 0, { sha256: '4fba8a0b461038d51f1c20d043d4f2ac38c4e778f1b90830847f7bd8fa3ba726', path: 'assets/models/ocr/more/ell.traineddata', bytes: 1419514, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'c8dc383cf201efee45b3f83bf3f8d005bf544ace6a937c46813de5196ea5d79f', path: 'assets/models/ocr/best/ell.traineddata', bytes: 2121037, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('eng', 'English', 'Latin', 0, { sha256: '7d4322bd2a7749724879683fc3912cb542f19906c83bcc1a52132556427170b2', path: 'assets/models/ocr/eng.traineddata', bytes: 4113088, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '5dc5d8d640a212c9d6184921ba103b186f50e0fed9ee716c53e6b312b400d747', path: 'assets/models/ocr/best/eng.traineddata', bytes: 5199098, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('enm', 'English, Middle (1100-1500)', 'Latin', 0, { sha256: 'd312ab5aafc9f99a78082c75e035b0873d2da6cb6d95cde03e219c1b26750034', path: 'assets/models/ocr/more/enm.traineddata', bytes: 3101551, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'f909fcd70a2de53cff28c362bf40f0d8196757520ec878f3cb081e8b148894ec', path: 'assets/models/ocr/best/enm.traineddata', bytes: 3101607, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('epo', 'Esperanto', 'Latin', 0, { sha256: '71181a6a07af3812aeedfa1aa993623424f4b8a6aac3e271b36ec11774e674d9', path: 'assets/models/ocr/more/epo.traineddata', bytes: 4728393, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '447559082f1ccfa65741627e83f4695bc8aa40122edcecbc7c4d845bfe330c2c', path: 'assets/models/ocr/best/epo.traineddata', bytes: 4728409, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('est', 'Estonian', 'Latin', 0, { sha256: '515d4a773682b286369511e83fe412bcff16a92a886f99c761c1d760a7e30456', path: 'assets/models/ocr/more/est.traineddata', bytes: 4458101, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '5a5f44c68cdf1365a127c0dad6153b1203cd370d89c1e8bc2ea2caa718b2f3c1', path: 'assets/models/ocr/best/est.traineddata', bytes: 5657319, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('eus', 'Basque', 'Latin', 0, { sha256: '40e7418296c355d9fd9ca843d115c51e740089e576e887443e61704823cd6624', path: 'assets/models/ocr/more/eus.traineddata', bytes: 5175921, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '65c59088ab2dbea2429078b3dd16aab0aa5d3dff8af3bc6ba0f5c61f68d88da7', path: 'assets/models/ocr/best/eus.traineddata', bytes: 5175969, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('fao', 'Faroese', 'Latin', 0, { sha256: '0ed46203c283c952b7de0530d1c6e6ac9a25a79773fb89cadd149275ffea9a80', path: 'assets/models/ocr/more/fao.traineddata', bytes: 3439772, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'a9f75ae22bc35de6ca2ecae52923c22649b4f24f75f5311b8d12117a768ed85d', path: 'assets/models/ocr/best/fao.traineddata', bytes: 3439780, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('fas', 'Persian', 'Arabic', 1, { sha256: 'db1c0a91208aff00d3cf1ed2c1d23f76419afd5f024688b4f71adc3f2ce4a505', path: 'assets/models/ocr/more/fas.traineddata', bytes: 431500, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'ff6a6743a643ebd93717346ae6526aed110aad4e08ca10240279787fc567522c', path: 'assets/models/ocr/best/fas.traineddata', bytes: 561300, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('fil', 'Filipino', 'Latin', 0, { sha256: '2b17f68014ab44b88b5e2334ebcd0ce0090d9af7c6fbef6fab22e0bbd9a934dd', path: 'assets/models/ocr/more/fil.traineddata', bytes: 1841715, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '51465645c3ab88b86047b01c9963c3a5bab612f236b3bd84f81c5ffc28eaf738', path: 'assets/models/ocr/best/fil.traineddata', bytes: 2509475, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('fin', 'Finnish', 'Latin', 0, { sha256: '61a04cd62b507c3d9ae0e1cda399e6715ebf49dea9df47897c8acdcd3bd3e13c', path: 'assets/models/ocr/more/fin.traineddata', bytes: 7865732, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '035636c84749b0a946d4c0c6faf12ff1768f189324a42183c08711abf3a3d50e', path: 'assets/models/ocr/best/fin.traineddata', bytes: 7865740, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('fra', 'French', 'Latin', 0, { sha256: 'ced037562e8c80c13122dece28dd477d399af80911a28791a66a63ac1e3445ca', path: 'assets/models/ocr/more/fra.traineddata', bytes: 1130365, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'bf83833fa957ff0076f6aa93f69e3bdf7b014dea829ea0c0d6be6b48a3ceef6d', path: 'assets/models/ocr/best/fra.traineddata', bytes: 1248107, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('frm', 'French, Middle (1400-1600)', 'Latin', 0, { sha256: '3fe6eed7108136a85dbbf53baf23d9fb435afe1262323f5fba7711b6c6048728', path: 'assets/models/ocr/more/frm.traineddata', bytes: 2024948, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'fb686c3c9f4a15c68eb9cbba0cd1a7f99300321d6290d5515807dd573d5c435f', path: 'assets/models/ocr/best/frm.traineddata', bytes: 2024972, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('fry', 'Frisian', 'Latin', 0, { sha256: '7c9dbc47ef3848e33b623d1b927dd4d998ed39ff750fbc0f14aeb0f627b5da15', path: 'assets/models/ocr/more/fry.traineddata', bytes: 1906018, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'a5aa19d2059d006fe5b20c99925d8ce8a6ba4b39080ecc4d02d19c31b3a3a0c5', path: 'assets/models/ocr/best/fry.traineddata', bytes: 1906058, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('gla', 'Scottish Gaelic', 'Latin', 0, { sha256: 'cb7b206d9f56b601d1666683ea8a516c8bb9c04362dbb874fc9665b339b72adf', path: 'assets/models/ocr/more/gla.traineddata', bytes: 3068307, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '3022f744ba10f6e7ad11d4a40974e54e7bf30a60edf1b09c3f62bc84d9880509', path: 'assets/models/ocr/best/gla.traineddata', bytes: 3068363, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('gle', 'Irish', 'Latin', 0, { sha256: '2fe9ba6119aac7e2a20d6cfb69ed91afe9520f41bc7e3a903f84280f2663858d', path: 'assets/models/ocr/more/gle.traineddata', bytes: 1181824, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '65400f1036678c6478e8880c8a89e22c832af638928a57e8b9dcbb878b27abc4', path: 'assets/models/ocr/best/gle.traineddata', bytes: 1181856, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('glg', 'Galician', 'Latin', 0, { sha256: '7947619c5544d86849f563bd737ad90dbea9f5319fbd838c4747a7a1cd40b260', path: 'assets/models/ocr/more/glg.traineddata', bytes: 2554555, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'c4b429605bb586cabc15422ad4be562646e3b80f9d3274ec5be31de301a5d640', path: 'assets/models/ocr/best/glg.traineddata', bytes: 2554603, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('grc', 'Greek, Ancient', 'Greek', 0, { sha256: '57b735557eeb67503803cf9f99786dd0b62417931352601952a0b1a23b6c4759', path: 'assets/models/ocr/more/grc.traineddata', bytes: 2246328, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '62697eb17f1d70d814ec1aa8393b067bbd82a9408b732d9b7b336436dfc6f7c2', path: 'assets/models/ocr/best/grc.traineddata', bytes: 2246360, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('guj', 'Gujarati', 'Gujarati', 0, { sha256: 'fa69658614b4946a9afae8853d67e0689838803dfa3d12c2e35ec53ee6f8df34', path: 'assets/models/ocr/more/guj.traineddata', bytes: 1418394, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'e01a404f73030a18cfdfd08dc0c714f64dfb7c4bc1c5a84743b66d7fe4060b9b', path: 'assets/models/ocr/best/guj.traineddata', bytes: 1963204, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('hat', 'Haitian Creole', 'Latin', 0, { sha256: '842e489a0e0eb12c72b5cb12e9e6624aae5928de1d097d76445474c263ce8b5a', path: 'assets/models/ocr/more/hat.traineddata', bytes: 1976902, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '4eb50aa405580aeb837c23f2dd55cbb3e1517d29947a7f544d04276989b6852a', path: 'assets/models/ocr/best/hat.traineddata', bytes: 1976958, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('heb', 'Hebrew', 'Hebrew', 1, { sha256: '11f9e43ab227f786352a50f75c94c2e9906f1baba86d93276da19da7ce0904db', path: 'assets/models/ocr/more/heb.traineddata', bytes: 961404, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'a95d74d445e9bbb772a3572b4f01741309b3ab2c015773ef6fe7f25829c2dd0b', path: 'assets/models/ocr/best/heb.traineddata', bytes: 1074644, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('hin', 'Hindi', 'Devanagari', 0, { sha256: '4c73ffc59d497c186b19d1e90f5d721d678ea6b2e277b719bee4e2af12271825', path: 'assets/models/ocr/more/hin.traineddata', bytes: 1122751, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '187d00e09ac523b0e7c8c3edf93050ffc1caa8083674fd637f6a493178c5caff', path: 'assets/models/ocr/best/hin.traineddata', bytes: 1651097, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('hrv', 'Croatian', 'Latin', 0, { sha256: '9e515d9832ce259dbab550b1cc6b998f8b929faf2edacaaca981b05adb130571', path: 'assets/models/ocr/more/hrv.traineddata', bytes: 4103348, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '8b46d68f321075eb632397945fd206dc1ccd6c278c5d4fdb6c40314ca37cdc1a', path: 'assets/models/ocr/best/hrv.traineddata', bytes: 4661668, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('hun', 'Hungarian', 'Latin', 0, { sha256: '35067e7cfe102dcdc953f9a758fdfaa6296b17a1ee6d874ee780fa306430b9fb', path: 'assets/models/ocr/more/hun.traineddata', bytes: 5296273, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'f46ebe2687bc1f283a64e6e6ce5fd9a80db987dd5227257b2194bafc97c02f41', path: 'assets/models/ocr/best/hun.traineddata', bytes: 5838145, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('hye', 'Armenian', 'Armenian', 0, { sha256: 'b701d0d95799a716143dedb0197504e56f27a1bb133d6607ff5778c6988cb67c', path: 'assets/models/ocr/more/hye.traineddata', bytes: 3463717, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '900f4b38060da01abb515bce07ccb6da2d71168d3d00cd078f918eb15e773af2', path: 'assets/models/ocr/best/hye.traineddata', bytes: 3594205, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('iku', 'Inuktitut', 'Canadian syllabics', 0, { sha256: '81ef16ee0fa0a3548c8a2d1ff10786e3278b6720e51cefd9a81a506f52660223', path: 'assets/models/ocr/more/iku.traineddata', bytes: 2802266, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'ae02f3ce2f560f05b7afddf74a210aa170f6354cb0cb87a19a87f58593fd7d80', path: 'assets/models/ocr/best/iku.traineddata', bytes: 2802298, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ind', 'Indonesian', 'Latin', 0, { sha256: '69786901da87ab8766c1ea7fbb10b28f2110c14da3f6c8f2735df131fba95d88', path: 'assets/models/ocr/more/ind.traineddata', bytes: 1122661, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '431ad6931126cfd70a35db57eb14823c090fc6174e0eaf1f400dd06b9cb1baf3', path: 'assets/models/ocr/best/ind.traineddata', bytes: 1776253, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('isl', 'Icelandic', 'Latin', 0, { sha256: '5ec828c363f3f0062c3caf08216677cf5f3c0c981b05fab445123a16b98f10a9', path: 'assets/models/ocr/more/isl.traineddata', bytes: 2278973, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '4a65a839c8741e902ad913863609ccd63bc28f88fd0c2e2ef52a00261014655d', path: 'assets/models/ocr/best/isl.traineddata', bytes: 2939205, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ita', 'Italian', 'Latin', 0, { sha256: 'b8f89e1e785118dac4d51ae042c029a64edb5c3ee42ef73027a6d412748d8827', path: 'assets/models/ocr/more/ita.traineddata', bytes: 2701314, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '36ec897f5f1f489b257801881286167a79b99a16040c6fbc7e3e30f03821b10b', path: 'assets/models/ocr/best/ita.traineddata', bytes: 3126172, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ita_old', 'Italian (old)', 'Latin', 0, { sha256: 'ee85de25acf70d5eeefdb3012424814a18ab368183099cc2c3f2fe2d3dce3b02', path: 'assets/models/ocr/more/ita_old.traineddata', bytes: 3286123, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '54f832106790cf9bd6e3e64156ffa6978294d8bac3ad7da79f12bfb58e9cf7c7', path: 'assets/models/ocr/best/ita_old.traineddata', bytes: 3286139, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('jav', 'Javanese', 'Latin', 0, { sha256: '46107b6bed3bf2d9617e5e192e52524e368242543fead1a7175c363dddd400f2', path: 'assets/models/ocr/more/jav.traineddata', bytes: 2982741, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'a185f427cff4dedfba38569d01debb4780eb4e401e3c25ccb1c120db93d5db85', path: 'assets/models/ocr/best/jav.traineddata', bytes: 2982765, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('jpn', 'Japanese', 'Japanese', 0, { sha256: '1f5de9236d2e85f5fdf4b3c500f2d4926f8d9449f28f5394472d9e8d83b91b4d', path: 'assets/models/ocr/more/jpn.traineddata', bytes: 2471260, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '1a0175291ea145d4a66be681d1084496f10af938aacab247c5d40b31359a604e', path: 'assets/models/ocr/best/jpn.traineddata', bytes: 3039374, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('kan', 'Kannada', 'Kannada', 0, { sha256: 'bd31e6b6ae93271e3bcf5383d306d8eefbb91542937cd6d735a5930c970e61d8', path: 'assets/models/ocr/more/kan.traineddata', bytes: 3608331, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '31eebac751c78e5ebd14340f694806c78852c37f24ce489d1f6dd4572ff2ab3e', path: 'assets/models/ocr/best/kan.traineddata', bytes: 3608633, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('kat', 'Georgian', 'Georgian', 0, { sha256: '557abb6f1c68bc1b286f1bdd00bb6b82f85a427a91899807dab6c2f6c7986731', path: 'assets/models/ocr/more/kat.traineddata', bytes: 2524769, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'e431463c52ed976b33ef10fc60b0a03443866e896f9b547c1e156bf1acdbd0a1', path: 'assets/models/ocr/best/kat.traineddata', bytes: 2524777, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('kat_old', 'Georgian (old)', 'Georgian', 0, { sha256: '7b77290303d5d88db6adc5b679d1eb876e3c62f64c8999e919bcb4608af379bc', path: 'assets/models/ocr/more/kat_old.traineddata', bytes: 423167, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'fce0b82c4226f4b6c0884dd2c0067e5b59958f6719d1880680b2cbd21395fa86', path: 'assets/models/ocr/best/kat_old.traineddata', bytes: 423191, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('kaz', 'Kazakh', 'Cyrillic', 0, { sha256: 'fcc01eed3815a42b9c6321c4c9d3606f39b166cbf95ade98b7d8d12063eae53d', path: 'assets/models/ocr/more/kaz.traineddata', bytes: 4734644, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '472b8b232ac99ea6d84af2e9377ed79effe6bab014b4a2f1e1cefcfae95e7517', path: 'assets/models/ocr/best/kaz.traineddata', bytes: 4734668, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('khm', 'Khmer', 'Khmer', 0, { sha256: '47f110575341b322052f3becbefee61a3ecf1ef549352b5d4d33d28afe30d099', path: 'assets/models/ocr/more/khm.traineddata', bytes: 1446926, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'bef2a03cd3614818c906f6b30f0f4623e9745d3f8324d066d9080e1e1e056534', path: 'assets/models/ocr/best/khm.traineddata', bytes: 1446926, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('kir', 'Kyrgyz', 'Cyrillic', 0, { sha256: '9777956300900b528d26932cf80693f95e75143433fb851d567194bcc38a31ae', path: 'assets/models/ocr/more/kir.traineddata', bytes: 9928497, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '9df9e1ff77f27b1b84fc6cebb913d70ea72b11f3344d8a3b4a167eae92e99c17', path: 'assets/models/ocr/best/kir.traineddata', bytes: 9928505, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('kmr', 'Kurdish (Kurmanji)', 'Latin', 0, { sha256: 'a3ef2daa828399ca8d6ae69edfa21ed21aa5abb3f868e2024d3235406312e7b6', path: 'assets/models/ocr/more/kmr.traineddata', bytes: 3568615, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '3de1b1c82e8155c469ca02b2d091e5df11f053c2c1afc81d0b4b94601eb49f2d', path: 'assets/models/ocr/best/kmr.traineddata', bytes: 3568639, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('kor', 'Korean', 'Hangul', 0, { sha256: '6b85e11d9bbf07863b97b3523b1b112844c43e713df8b66418a081fd1060b3b2', path: 'assets/models/ocr/more/kor.traineddata', bytes: 1677415, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'ec1749377d49ac38fb3d3cd05dd5e2a53359d329f359762bc638a81132109992', path: 'assets/models/ocr/best/kor.traineddata', bytes: 2208378, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('lao', 'Lao', 'Lao', 0, { sha256: '20124962e93e68121e02c49a949d1f9df5db87dd62e5e4aa578362ca532444f8', path: 'assets/models/ocr/more/lao.traineddata', bytes: 6386744, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'f0de56e30a7f64eb33553ce6b49334729aa14aac54fc052bf7bdac618c7a285f', path: 'assets/models/ocr/best/lao.traineddata', bytes: 7055198, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('lat', 'Latin', 'Latin', 0, { sha256: '3859d8ba60404f4b79830622625bbc76fb4ee2808eac1ad360ffa77f0a533328', path: 'assets/models/ocr/more/lat.traineddata', bytes: 3187463, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'fde3f53729e50dc41441d167208be57da9cf6ec42efabd5af6871218b63e114e', path: 'assets/models/ocr/best/lat.traineddata', bytes: 3187495, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('lav', 'Latvian', 'Latin', 0, { sha256: '7d9eaf22254b381f18b806cd6cb647862a397a7221adbce3e22cc421793a8847', path: 'assets/models/ocr/more/lav.traineddata', bytes: 2717247, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'de392dc31273671df002175d084f91e607b71211a8935a4297b183a628578f34', path: 'assets/models/ocr/best/lav.traineddata', bytes: 2833341, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('lit', 'Lithuanian', 'Latin', 0, { sha256: '1e383df5b055583bc01cb5764ecdf74c540753f2cb3f8205e7105361da4bc989', path: 'assets/models/ocr/more/lit.traineddata', bytes: 3154896, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '4df456630e257f88cbbbe21bc2aec813faba2d2d7cd1373ff0207306490dfa30', path: 'assets/models/ocr/best/lit.traineddata', bytes: 3713534, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ltz', 'Luxembourgish', 'Latin', 0, { sha256: '5516a78efa30c050da7eb0727fec3de59670c19735c00678a67fdad98e4b3ec1', path: 'assets/models/ocr/more/ltz.traineddata', bytes: 2606426, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '8643bb8d01d0587012022e4b40258732b8a0509d410d1b82596d0c4a9ddc8289', path: 'assets/models/ocr/best/ltz.traineddata', bytes: 2606434, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('mal', 'Malayalam', 'Malayalam', 0, { sha256: 'bd05cbf1b197e7810d2903419aedb06f9ef77bfedf50b358673c1d18d707cdb4', path: 'assets/models/ocr/more/mal.traineddata', bytes: 5275996, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '5d1177f46381dcb3b245d65c59a0bb299638b2ef43b857b34eef971fbc7f1f87', path: 'assets/models/ocr/best/mal.traineddata', bytes: 5953545, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('mar', 'Marathi', 'Devanagari', 0, { sha256: '0ba3f2d116972e72fe9e176bc84c38e81dfb6670f4ed1f7f6c8e16a27da7cb61', path: 'assets/models/ocr/more/mar.traineddata', bytes: 2118233, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '7c1ad6bcd414d47f22445adf878509d57a9d1dd3565779b1db8d50fcd7db648d', path: 'assets/models/ocr/best/mar.traineddata', bytes: 3193203, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('mkd', 'Macedonian', 'Cyrillic', 0, { sha256: '58622bf154830fa62103359938564aeb8112b929759e22a48224f3ecfaac34c6', path: 'assets/models/ocr/more/mkd.traineddata', bytes: 1600188, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'e253e7f3e55832a89ba5ff8ef56047a8ccc339897123308b698656e3cca7e72f', path: 'assets/models/ocr/best/mkd.traineddata', bytes: 1486044, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('mlt', 'Maltese', 'Latin', 0, { sha256: '3040b443d5d49e4183da0eaaf58d1033c3a616153d35d2342a56777f9bbb31c7', path: 'assets/models/ocr/more/mlt.traineddata', bytes: 2308796, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '24057e5fa50611052552fdf51b9add25d3508d464b47c926c9de9c2bbe9477a5', path: 'assets/models/ocr/best/mlt.traineddata', bytes: 2308820, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('mon', 'Mongolian', 'Cyrillic', 0, { sha256: 'a151a3806d61ac43619cd383896d551ba5c3b07388ffec6fc83c8c604d677570', path: 'assets/models/ocr/more/mon.traineddata', bytes: 2137042, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'f5b793d0690a87ec337a3f30cdf25d3fb019cbb19f4a736cf3e5146c71241393', path: 'assets/models/ocr/best/mon.traineddata', bytes: 2137098, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('mri', 'Maori', 'Latin', 0, { sha256: '8552be985e8fa0210d6d815d736151d645089b590a56f2d92391fb864e8bf9c9', path: 'assets/models/ocr/more/mri.traineddata', bytes: 862973, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'b7d3df44ab3efb6ef5622acfdea9e274fab61624163a78123f89d0b09b7c9674', path: 'assets/models/ocr/best/mri.traineddata', bytes: 863021, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('msa', 'Malay', 'Latin', 0, { sha256: 'e41a3e5febfec50c90371eb1cbb17a48b10cad387900e3420b1f134c1b766cba', path: 'assets/models/ocr/more/msa.traineddata', bytes: 1747801, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'e82c6e95deb6acddf647e8ac433eedc8cdd38e160f5822e6a42acf3f7c935a7b', path: 'assets/models/ocr/best/msa.traineddata', bytes: 1747809, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('mya', 'Burmese', 'Myanmar', 0, { sha256: '02aa6c25cfe9e583fa7b5d4131eac948f962308983f0f397df077dea58212b03', path: 'assets/models/ocr/more/mya.traineddata', bytes: 4640561, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '83c45c20343b5572197007645ed62e7ce9e2751a477143f8ee0a37cf40bba421', path: 'assets/models/ocr/best/mya.traineddata', bytes: 4640601, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('nep', 'Nepali', 'Devanagari', 0, { sha256: '280ba9450b4f21afbf5985e0de87857b75a972577c50ef0603c141ddde4f1cb8', path: 'assets/models/ocr/more/nep.traineddata', bytes: 1002911, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '27fa989ea5f0226f547233d95ab66a75e27bd6a8150dd3ee382c63ef22b0e73d', path: 'assets/models/ocr/best/nep.traineddata', bytes: 2189487, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('nld', 'Dutch', 'Latin', 0, { sha256: 'ced0e5e046a84c908a6aa7accbef9a232c4a5d9a8276691b81c6ee64d02963f6', path: 'assets/models/ocr/more/nld.traineddata', bytes: 6050296, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '363c360db9838838ff7ed3d8b885b33acc0d61d37165708303cf8a81e50164f3', path: 'assets/models/ocr/best/nld.traineddata', bytes: 6065224, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('nor', 'Norwegian', 'Latin', 0, { sha256: '0451eb4f8049ae78196806bf878a389a2f40f1386fe038568cf4441226ba6ef2', path: 'assets/models/ocr/more/nor.traineddata', bytes: 3610079, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '4fd754e511aa9f88f4fd270c8b5f34bceff1c1a5ad639d52242c5f78fe1046a1', path: 'assets/models/ocr/best/nor.traineddata', bytes: 4135903, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('oci', 'Occitan', 'Latin', 0, { sha256: '747b9be4c5b80b4c730ce4f426a3b85060a1bb0de54cd566fcbdcb7f407940c9', path: 'assets/models/ocr/more/oci.traineddata', bytes: 6322087, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '833f84617c7638061e817b1f136f9f3d31c51b46a6c129de06d9a23a848b6f3d', path: 'assets/models/ocr/best/oci.traineddata', bytes: 6322143, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ori', 'Odia', 'Oriya', 0, { sha256: '36f3135e61d501a3acfad41f5fe60b8e791274fff4c5375c969fdcca980cdbac', path: 'assets/models/ocr/more/ori.traineddata', bytes: 1480066, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '6e5b38cd5100dd480259a99714a48b1cc7c5540438caef1488da39a8a8729637', path: 'assets/models/ocr/best/ori.traineddata', bytes: 1480082, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('pan', 'Punjabi', 'Gurmukhi', 0, { sha256: '1ec0907fc3534065ea9ae190c6bb7ec9e5c74fd9d2fa996aaec7407f11ad8131', path: 'assets/models/ocr/more/pan.traineddata', bytes: 497721, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '6c685b3dfff4f3b52c11b7db867302091a7c06f11d1f3495670d176638cb8149', path: 'assets/models/ocr/best/pan.traineddata', bytes: 1698833, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('pol', 'Polish', 'Latin', 0, { sha256: 'c4476cdbc0e33d898d32345122b7be1cbf85ace15f920f06c7714756e1ef79b2', path: 'assets/models/ocr/more/pol.traineddata', bytes: 4765518, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '02b89cad819f1374631b4a3c92bdac79c214150f97a3686df78de6c8c30782db', path: 'assets/models/ocr/best/pol.traineddata', bytes: 5426310, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('por', 'Portuguese', 'Latin', 0, { sha256: 'c4932b937207a9514b7514d518b931a99938c02a28a5a5a553f8599ed58b7deb', path: 'assets/models/ocr/more/por.traineddata', bytes: 1982756, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '42fab1f017aedab69b92bdecc01bbb11166cd3b177575612ee860f8e2825ece0', path: 'assets/models/ocr/best/por.traineddata', bytes: 2422444, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('pus', 'Pashto', 'Arabic', 1, { sha256: 'f15550bfe3a20ca781cf5afb7b2af6ee769c6521cf4bb990848e72856b484600', path: 'assets/models/ocr/more/pus.traineddata', bytes: 1772087, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'b827e17bd6900c76b16ff63b449fc30d5fa6c79c1b1f97e77bc1615963dcc1bb', path: 'assets/models/ocr/best/pus.traineddata', bytes: 1772127, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('que', 'Quechua', 'Latin', 0, { sha256: '9a3f78b010254ae237a7ca89e65e6d0c349221e437ac1575df1877e63a76bf57', path: 'assets/models/ocr/more/que.traineddata', bytes: 5026336, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'a986ff219f1b307942f07bb6c0ce3f9a7c96e8ce901ad41804d893af318ff8a1', path: 'assets/models/ocr/best/que.traineddata', bytes: 5026376, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ron', 'Romanian', 'Latin', 0, { sha256: '9adfde6b51ba4b97efd10ea37c3070fd3fc2bad7815e81f5c3c198cd96216cc9', path: 'assets/models/ocr/more/ron.traineddata', bytes: 2376323, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'd25de8fa98f58eb80365a5c53482a591caf02afd0719a57dcd5eaa081d48486b', path: 'assets/models/ocr/best/ron.traineddata', bytes: 3051219, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('rus', 'Russian', 'Cyrillic', 0, { sha256: 'e16e5e036cce1d9ec2b00063cf8b54472625b9e14d893a169e2b0dedeb4df225', path: 'assets/models/ocr/more/rus.traineddata', bytes: 3861738, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'eb9be824435f6bb0f993925acb85fd842c8418d6db7613c818e749e619a1ad6d', path: 'assets/models/ocr/best/rus.traineddata', bytes: 5053706, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('san', 'Sanskrit', 'Devanagari', 0, { sha256: 'a399958921c64e7d2319369ade1e74b4db2577744ac5bfeabd16663cf743b91c', path: 'assets/models/ocr/more/san.traineddata', bytes: 12404677, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '215cdbb9c05ffec214cf5968fd4dcfd14518ce935c45f7933cecdedd4c3afb51', path: 'assets/models/ocr/best/san.traineddata', bytes: 12404733, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('sin', 'Sinhala', 'Sinhala', 0, { sha256: 'bc75c6df2375a30c9f7e759fa7d4b58ae3ecf9ce72668a702d01acb13e551422', path: 'assets/models/ocr/more/sin.traineddata', bytes: 1727413, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '6b49f3ca8cc83f94d236c9483bc02d2d109a5d8d7db376f3bed513e79e69bdf0', path: 'assets/models/ocr/best/sin.traineddata', bytes: 1727461, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('slk', 'Slovak', 'Latin', 0, { sha256: 'fbcc400a9c74c6a13d922fcb1211b655d1b165387b675ed75cd2dbd756b974a5', path: 'assets/models/ocr/more/slk.traineddata', bytes: 4427661, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '61122262503493a7893397e13b7182aade824a8113a65ec3e9a414484ba4907a', path: 'assets/models/ocr/best/slk.traineddata', bytes: 4973525, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('slv', 'Slovenian', 'Latin', 0, { sha256: 'b937632c17ce5fdf20535d25feec044da10a0c4c8234f4302d5606fd671cf60d', path: 'assets/models/ocr/more/slv.traineddata', bytes: 3003829, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'b432c0be7d58465be202c43cd73978ae5af5de0d95c81c42b32cc5c29d4b9b25', path: 'assets/models/ocr/best/slv.traineddata', bytes: 3118549, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('snd', 'Sindhi', 'Arabic', 1, { sha256: 'f25cae3b325b0a6dc4dd5d8aeb3ac40b129a18bdd92666317022ee198f7878a7', path: 'assets/models/ocr/more/snd.traineddata', bytes: 1694035, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '41c8b76d2e03cb327fabdb31fbedd8aafdafd4f3d5ca84c7b647ada41f768ea2', path: 'assets/models/ocr/best/snd.traineddata', bytes: 1694043, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('spa', 'Spanish', 'Latin', 0, { sha256: '6f2e04d02774a18f01bed44b1111f2cd7f3ba7ac9dc4373cd3f898a40ea6b464', path: 'assets/models/ocr/more/spa.traineddata', bytes: 2294433, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '0062377729b81cc268b1822f09eb1c08c09f3f7f1c6b422540b51555a7eeea70', path: 'assets/models/ocr/best/spa.traineddata', bytes: 3379457, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('spa_old', 'Spanish (old)', 'Latin', 0, { sha256: '11d89a6763ff134ef8f7e41b995974d36fba5d1a807156d3202d7bf991bb1823', path: 'assets/models/ocr/more/spa_old.traineddata', bytes: 2894755, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '06dd864644a2d45b90e82e1cc9bafa5259a297578a09d771f5052e5720084ee5', path: 'assets/models/ocr/best/spa_old.traineddata', bytes: 2894787, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('sqi', 'Albanian', 'Latin', 0, { sha256: '1d89621d9afe8ddf35b403ecf8951edea52c3a960d241f287b1a7b2c5ba8daac', path: 'assets/models/ocr/more/sqi.traineddata', bytes: 1874705, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'e3ff7ae4703d46ac300b5132e8d0ee063ad3e39a4cf6143699c5c711caa6e463', path: 'assets/models/ocr/best/sqi.traineddata', bytes: 1988619, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('srp', 'Serbian', 'Cyrillic', 0, { sha256: 'aa41ae3d9cc705e60d398ab38a5c3cc8b772c0d420c7d4f0859beb13d0e321b6', path: 'assets/models/ocr/more/srp.traineddata', bytes: 2149931, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'e61ac6db0ba96603194d152b54b5b446c564f3490f2ac1c821395eba27ce570a', path: 'assets/models/ocr/best/srp.traineddata', bytes: 2822811, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('srp_latn', 'Serbian (Latin)', 'Latin', 0, { sha256: '54b2e001bd8a336bdffc249c1487b8b7cb712f0a031f2551930ba050ebefa2a0', path: 'assets/models/ocr/more/srp_latn.traineddata', bytes: 3281787, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'b6629956bf16e01c0cf75fa51c2cac7886a3bd268cda14c8a07270f92d7b7c87', path: 'assets/models/ocr/best/srp_latn.traineddata', bytes: 3281787, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('sun', 'Sundanese', 'Latin', 0, { sha256: 'fa939213b005b3477a1032b7222f63cd0b0ac486f83fd9554caf653d6e6c6ffe', path: 'assets/models/ocr/more/sun.traineddata', bytes: 1369500, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'ec27d1d3ce8f72576fe98ab5ada1e9044372860d6eaf19ce9a915299642fe9c2', path: 'assets/models/ocr/best/sun.traineddata', bytes: 1369516, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('swa', 'Swahili', 'Latin', 0, { sha256: '395439d1ec308535066cbaea9b15e0e4cc81f8609170af76ab7e7e8d3ec42f3e', path: 'assets/models/ocr/more/swa.traineddata', bytes: 2167651, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'f4a1ca12a79c1475429126a22c33dcb4b15a67ca2705702f743b0693c4dd790d', path: 'assets/models/ocr/best/swa.traineddata', bytes: 2167699, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('swe', 'Swedish', 'Latin', 0, { sha256: 'f7304988d41f833efebcc2d529df54b1903ecebbc3da1faabd19a0fddd4fe586', path: 'assets/models/ocr/more/swe.traineddata', bytes: 4167034, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'a4c33cbd23d988c84b5f9d5d5b2417fc16da061e3dc7b16acb904a4566088b14', path: 'assets/models/ocr/best/swe.traineddata', bytes: 4167074, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('syr', 'Syriac', 'Syriac', 1, { sha256: '7435b43466da8343619bdc43c4da8dc8581f21aab3337fa1bd22ed8a8c10af04', path: 'assets/models/ocr/more/syr.traineddata', bytes: 2207208, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '4db15534e6128e35a4fbdd6417115b63b20b2d0054946a1a03874b11baa5771e', path: 'assets/models/ocr/best/syr.traineddata', bytes: 2207208, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('tam', 'Tamil', 'Tamil', 0, { sha256: 'd02fbec24be4b07e32e80d0ccfc3b6b67a3c5d61c9d0a7c8532677990912c6ec', path: 'assets/models/ocr/more/tam.traineddata', bytes: 3237963, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '84bd618771f88ac6611f257949b4807a1527563a499d79e38b921674465ae22e', path: 'assets/models/ocr/best/tam.traineddata', bytes: 3353494, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('tat', 'Tatar', 'Cyrillic', 0, { sha256: '7ad946d753f4b9688e4e4bcf525a931f486da4aaa9020e32b6a7262718bdf093', path: 'assets/models/ocr/more/tat.traineddata', bytes: 1072896, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '54bf8c811b52821fee5928d26f5b88cbb367b7093e4feeba32f7ccb6e1438a11', path: 'assets/models/ocr/best/tat.traineddata', bytes: 1072944, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('tel', 'Telugu', 'Telugu', 0, { sha256: 'd10691fddd5b67802e1c12800ebb321d3b8bcd8d24a2ac3ff206f93188c04ab5', path: 'assets/models/ocr/more/tel.traineddata', bytes: 2769654, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'eb4be5d1b62cc4be1669a7cda89855ec097a4cb698469aa176c0c9e44d2f6c72', path: 'assets/models/ocr/best/tel.traineddata', bytes: 3315613, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('tgk', 'Tajik', 'Cyrillic', 0, { sha256: '7b32ed1374649b9b44b9a20ed07f1e86c1e1004c3bd11ce182496a47a18cb321', path: 'assets/models/ocr/more/tgk.traineddata', bytes: 2602685, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'ee9c8988d756576163b6038468a3108aafdb17c2c7f74980f78e8b96a3eb0bca', path: 'assets/models/ocr/best/tgk.traineddata', bytes: 2602741, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('tha', 'Thai', 'Thai', 0, { sha256: '294227cc2d1292b0acb28d61d4115c88252b96d466ca90b417cf4cf0c67bf07c', path: 'assets/models/ocr/more/tha.traineddata', bytes: 1072600, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'e8cf7af22c02b1cbd1b3a29a76c8e8bacc22c67dac28d8c95a2b40f36c359a70', path: 'assets/models/ocr/best/tha.traineddata', bytes: 1072730, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('tir', 'Tigrinya', 'Ethiopic', 0, { sha256: '73d7430c22a062b061f603a2c1d70c4ea4aa092f7a932a97921926e15b4fdb3d', path: 'assets/models/ocr/more/tir.traineddata', bytes: 378822, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'd7fb60bff79c7485b748366aba1f9319486e642aa381e5fcf79896eb26b4c4a0', path: 'assets/models/ocr/best/tir.traineddata', bytes: 378854, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ton', 'Tongan', 'Latin', 0, { sha256: '23d36448a3c59499da59502419ffcaa279056fa369a0fa2c798e066321d01bd1', path: 'assets/models/ocr/more/ton.traineddata', bytes: 947249, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'c4ef22a294d8a9d286b8670bc8f02fc346a32e7d4a4fd831d220bca608cc45df', path: 'assets/models/ocr/best/ton.traineddata', bytes: 947281, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('tur', 'Turkish', 'Latin', 0, { sha256: '7393381111e1152420fc4092cb44eef4237580d21b92bf30d7d221aad192c6b7', path: 'assets/models/ocr/more/tur.traineddata', bytes: 4550554, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'f0127d0f3745f9c65e2ae7ec6b23198fbe5aa186a61b35661426f5e1ef9dedd7', path: 'assets/models/ocr/best/tur.traineddata', bytes: 4680866, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('uig', 'Uyghur', 'Arabic', 1, { sha256: '163b360268c39fc69e0c0dc9299c06dfe7a6c51ef8f33766da75022217b69b22', path: 'assets/models/ocr/more/uig.traineddata', bytes: 2794272, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'a98e7e70cdad88791a8e7f7bf0d99f3af2a1f9d9d4408ea0bc4a8b87ced711b2', path: 'assets/models/ocr/best/uig.traineddata', bytes: 2794296, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('ukr', 'Ukrainian', 'Cyrillic', 0, { sha256: 'd59e53e2bded32f4445f124b4b00240fcac7e8044c003ab822ccb94f0b3db59b', path: 'assets/models/ocr/more/ukr.traineddata', bytes: 3825102, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: 'c9bceda0ec7f1cd8dc7642ec62221395066b98359fa0e988d5db82ceae727892', path: 'assets/models/ocr/best/ukr.traineddata', bytes: 4365622, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('urd', 'Urdu', 'Arabic', 1, { sha256: '62e8250ce2a994106e313a82e26a516a39e2cf159d0ce3c5b5008387fd0d555f', path: 'assets/models/ocr/more/urd.traineddata', bytes: 1398718, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '18bf5caf8d79fdd0c2448e2516b8a2a4161d6bf704e62479f8a56f449e763471', path: 'assets/models/ocr/best/urd.traineddata', bytes: 1398774, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('uzb', 'Uzbek', 'Latin', 0, { sha256: '0e39021eefe692906b50d9bd22e580fa57fe43fa35db6846ad8b6369ddc21ea8', path: 'assets/models/ocr/more/uzb.traineddata', bytes: 6470703, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '673f17b258b1532249b1d4f294dafeb6c80c4a25da41d0e8d8e9fdcdc0a52a7e', path: 'assets/models/ocr/best/uzb.traineddata', bytes: 6470711, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('uzb_cyrl', 'Uzbek (Cyrillic)', 'Cyrillic', 0, { sha256: 'a2fe0b3f0eb4a5e46252470160ad51cc5f3c4c0f390ba67d1911beb0dbe80cc8', path: 'assets/models/ocr/more/uzb_cyrl.traineddata', bytes: 1563501, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '8b2c5644adab9cedcc5862bc59d0265e4d741b35b494395cd61f417f302722b2', path: 'assets/models/ocr/best/uzb_cyrl.traineddata', bytes: 1563525, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('vie', 'Vietnamese', 'Latin', 0, { sha256: '79df64caf7bcfb2a27df5042ecb6121e196eada34da774956995747636d5bfa1', path: 'assets/models/ocr/more/vie.traineddata', bytes: 531275, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '112f6fd1d04ab4cb0208cad9cada8de214ae33a1e4db3750ffcda69262aef0a8', path: 'assets/models/ocr/best/vie.traineddata', bytes: 1667949, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('yid', 'Yiddish', 'Hebrew', 1, { sha256: 'f9a3d74076460a505dc0c6b59a0f5bd1108c6436d570954223b3695988d1666d', path: 'assets/models/ocr/more/yid.traineddata', bytes: 545606, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '22589f05422bab687767d057fdf8852aa501099fa633f8e00176d8a7012dbd35', path: 'assets/models/ocr/best/yid.traineddata', bytes: 644222, licence: 'Apache-2.0 (tessdata_best, integer)' }),
+    T('yor', 'Yoruba', 'Latin', 0, { sha256: '17ab3855f1ba9056183759a84e4c11cebf417a7d3c8c2cdcc37537d7fbffba3d', path: 'assets/models/ocr/more/yor.traineddata', bytes: 963400, licence: 'Apache-2.0 (tessdata_fast)' },
+      { sha256: '054e985c4bbb3cdcce01686bd86d351e75b37f307beb623e65e103a50ff99800', path: 'assets/models/ocr/best/yor.traineddata', bytes: 963424, licence: 'Apache-2.0 (tessdata_best, integer)' })
+  ];
+  /* END catalogue */
+  var BY = {};
+  PACKS.forEach(function (p) { BY[p.id] = p; p.bundled = p.id === 'eng'; });
+
+  var eng = null, loadedKey = null, loading = null, seq = 0, simdOk = null;
+
+  function abs(p) { return new URL(p, cfg.root).href; }
+  function langInfo(id) { return BY[id] || null; }
+  function langList(l) { return (Array.isArray(l) ? l : String(l || 'eng').split('+')).map(function (s) { return String(s).trim(); }).filter(Boolean); }
+  function abortErr(m) { return new DOMException(m || 'Stopped', 'AbortError'); }
+  function sleep(ms) { return new Promise(function (r) { setTimeout(r, ms); }); }
+  function coded(msg, code) { var e = new Error(msg); e.code = code; return e; }
+  function isAbort(e) { return e && (e.name === 'AbortError' || e.code === 'cancelled'); }
+  function mbText(n) { var m = n / 1048576; return m >= 10 ? Math.round(m) + ' MB' : m.toFixed(1) + ' MB'; }
+
+  /* WebAssembly SIMD feature test (validates a tiny module that uses a v128 op). */
+  function hasSimd() {
+    if (simdOk !== null) return simdOk;
+    try {
+      simdOk = WebAssembly.validate(new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]));
+    } catch (e) { simdOk = false; }
+    return simdOk;
+  }
+
+  /* A row's file as an LE.modelFetch entry: this site's copy only, checked against the recorded sha256 and size. */
+  function entryOf(p, kind) {
+    var f = kind === 'best' ? p.best : p.fast;
+    if (!f) return null;
+    return { id: kind === 'best' ? 'ocr-best-' + p.id : 'ocr-' + p.id, key: f.path, bytes: f.bytes, sha256: f.sha256,
+      sources: [{ host: 'site', url: f.path }], label: 'Text reader: ' + p.label + (kind === 'best' ? ' (sharper)' : '') };
+  }
+  /* 'better' reads with best_int where a language has it and this copy carries it (best_int data is optional per
+     deployment: scripts/fetch-ocr-data.js --best-int), its fast data otherwise, so the download question, the sizes and
+     the read agree. */
+  function dataFor(p, data) { return data === 'best' && p.best && !(availDone && !availBest[p.id]) ? 'best' : 'fast'; }
+
+  /* The downloader (le-model-fetch.js) and the standard reader (le-ocr-paddle.js) load on first need, never on page load. */
+  function loadScript(src) {
+    if (LE.lazy) return Promise.resolve(LE.lazy(src));
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src; s.async = true;
+      s.onload = function () { resolve(); };
+      s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); reject(coded('Could not load ' + src, 'download')); };
+      document.head.appendChild(s);
+    });
+  }
+  var fetcherP = null, paddleP = null;
+  function fetcher() {
+    if (LE.modelFetch) return Promise.resolve(LE.modelFetch);
+    if (!fetcherP) fetcherP = loadScript(abs('assets/js/le-model-fetch.js')).then(function () {
+      if (!LE.modelFetch) throw coded('The downloader did not load.', 'download');
+      return LE.modelFetch;
+    }, function (e) { fetcherP = null; throw e; });
+    return fetcherP;
+  }
+  function paddle() {
+    if (LE.ocrPaddle) { LE.ocrPaddle.config({ root: cfg.root }); return Promise.resolve(LE.ocrPaddle); }
+    if (!paddleP) paddleP = loadScript(abs('assets/js/le-ocr-paddle.js')).then(function () {
+      if (!LE.ocrPaddle) throw coded('The text reader did not load.', 'engine');
+      LE.ocrPaddle.config({ root: cfg.root });
+      return LE.ocrPaddle;
+    }, function (e) { paddleP = null; throw e; });
+    return paddleP;
+  }
+
+  /* ---------- language data bytes: LE.modelFetch (Cache Storage first, then this site; sha256 and size checked) ---------- */
+  async function langBytes(p, data, onProgress, signal) {
+    var kind = dataFor(p, data), entry = entryOf(p, kind), F = await fetcher();
+    var got;
+    try {
+      got = await F.get(entry, { root: cfg.root, signal: signal, onProgress: function (e) {
+        if (onProgress) onProgress({ stage: 'language', lang: p.id, data: kind, loaded: e.loaded, total: e.total || entry.bytes, fraction: e.fraction, cached: !!e.cached });
+      } });
+    } catch (e) {
+      if (isAbort(e) || (signal && signal.aborted)) throw abortErr('Stopped');
+      if (e && e.code === 'missing') throw coded('The text reader for ' + p.label + ' is not on this copy of JustEdit.', 'missing');
+      if (e && e.code === 'integrity') throw coded('The text reader download was damaged. Try again later.', 'integrity');
+      throw e;
+    }
+    if (onProgress && got.cached) onProgress({ stage: 'language', lang: p.id, data: kind, loaded: entry.bytes, total: entry.bytes, fraction: 1, cached: true });
+    return { buf: new Uint8Array(got.buf), cached: !!got.cached };
+  }
+  /* The engine script is fetched once with progress (so the download bar is honest) and kept in 'le-models-v1' with
+     x-le-model: ocr-engine, so the storage manager lists it as one item with a delete button. The worker's importScripts() then
+     hits the service worker (which serves /assets/vendor/tesseract/ from 'le-models-v1') or, without one, the HTTP cache. */
+  async function engineCached(url) {
+    if (!global.caches) return false;
+    try {
+      if (!(await caches.has(CACHE))) return false;
+      var c = await caches.open(CACHE);
+      return !!(await c.match(url || abs(hasSimd() ? ENGINE.simd : ENGINE.plain)));
+    } catch (e) { return false; }
+  }
+  async function warmEngine(url, bytes, onProgress, signal) {
+    var controlled = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+    if (controlled && await engineCached(url)) { if (onProgress) onProgress({ stage: 'engine', loaded: bytes, total: bytes, fraction: 1, cached: true }); return true; }
+    var res = await fetch(url, signal ? { signal: signal } : undefined);
+    if (!res.ok) throw new Error('The text reader is not available (' + res.status + ')');
+    var total = +res.headers.get('content-length') || bytes, loaded = 0, chunks = [];
+    if (res.body && res.body.getReader) {
+      var rd = res.body.getReader();
+      for (;;) {
+        var r = await rd.read(); if (r.done) break;
+        chunks.push(r.value); loaded += r.value.length;
+        if (onProgress) onProgress({ stage: 'engine', loaded: loaded, total: total, fraction: Math.min(1, loaded / total) });
+      }
+    } else { chunks.push(new Uint8Array(await res.arrayBuffer())); loaded = chunks[0].length; }
+    if (global.caches) {
+      try {
+        var cache = await caches.open(CACHE);
+        await cache.put(new Request(url), new Response(new Blob(chunks, { type: 'text/javascript' }), { headers: { 'content-type': 'text/javascript', 'content-length': String(loaded), 'x-le-model': 'ocr-engine' } }));
+      } catch (e) { /* quota: run anyway */ }
+    }
+    chunks = null;
+    return false;
+  }
+
+  /* ---------- worker client (tesseract.js worker message protocol) ---------- */
+  function Engine() {
+    var self = this;
+    this.w = new Worker(abs(ENGINE.worker));
+    this.jobs = {};
+    this.w.onmessage = function (e) {
+      var d = e.data, j = self.jobs[d.jobId];
+      if (!j) return;
+      if (d.status === 'progress') { if (j.onProgress) j.onProgress(d.data); return; }
+      delete self.jobs[d.jobId];
+      if (d.status === 'resolve') j.resolve(d.data); else j.reject(new Error(String(d.data)));
+    };
+    this.w.onerror = function (e) {
+      var msg = (e && e.message) || 'The text reader failed to start';
+      Object.keys(self.jobs).forEach(function (k) { self.jobs[k].reject(new Error(msg)); delete self.jobs[k]; });
+    };
+  }
+  Engine.prototype.call = function (action, payload, onProgress, transfer) {
+    var self = this, id = 'j' + (++seq);
+    return new Promise(function (resolve, reject) {
+      self.jobs[id] = { resolve: resolve, reject: reject, onProgress: onProgress };
+      self.w.postMessage({ workerId: 'le-ocr', jobId: id, action: action, payload: payload }, transfer || []);
+    });
+  };
+  Engine.prototype.kill = function (reason) {
+    this.w.terminate();
+    var jobs = this.jobs; this.jobs = {};
+    Object.keys(jobs).forEach(function (k) { jobs[k].reject(abortErr(reason)); });
+  };
+
+
+  /* ---------- public: what is on this device ---------- */
+  /* The URLs kept in 'le-models-v1', read without creating the cache (looking must not leave a trace). tiers() and
+     languages() answer from the last reading; refresh() reads again. */
+  var held = { urls: {}, at: 0 };
+  async function refresh() {
+    var urls = {};
+    if (global.caches) {
+      try {
+        if (await caches.has(CACHE)) {
+          var keys = await (await caches.open(CACHE)).keys();
+          keys.forEach(function (k) { urls[k.url] = true; });
+        }
+      } catch (e) { /* ignore */ }
+    }
+    held = { urls: urls, at: Date.now() };
+    return held;
+  }
+  function isHeld(path) { return !!held.urls[abs(path)]; }
+  function langHeld(p, kind) { var f = kind === 'best' ? p.best : p.fast; return !!(f && isHeld(f.path)); }
+  async function cachedIds() {
+    await refresh();
+    var ids = {};
+    PACKS.forEach(function (p) { if (langHeld(p, 'fast')) ids[p.id] = true; });
+    return ids;
+  }
+
+  function checkSignal(signal) { if (signal && signal.aborted) throw abortErr('Stopped'); }
+
+  /* Which classic language data is on this copy of the site. English always ships; the others are listed in
+     assets/data/packs.json by the build when scripts/fetch-ocr-data.js put them in assets/models/ocr/more/ (fast) or
+     assets/models/ocr/best/ (best_int). No language data is requested to find out. */
+  var availP = null, availBest = {}, availFast = { eng: true }, availDone = false;
+  function walkManifest(m, onModel, onUrl) {
+    (function walk(o) {
+      if (!o || typeof o !== 'object') return;
+      if (Array.isArray(o)) { o.forEach(walk); return; }
+      if (typeof o.model === 'string') onModel(o.model);
+      if (typeof o.u === 'string') onUrl(o.u);
+      Object.keys(o).forEach(function (k) { if (o[k] && typeof o[k] === 'object') walk(o[k]); });
+    })(m);
+  }
+  function idsFromManifest(m) {
+    var ids = { eng: true };
+    walkManifest(m, function (model) {
+      var mm = /^ocr-([a-z_]+)$/.exec(model);
+      if (mm && mm[1] !== 'engine') ids[mm[1]] = true;
+    }, function (u) {
+      var um = /assets\/models\/ocr\/(?:more\/)?([a-z_]+)\.traineddata$/.exec(u);
+      if (um) ids[um[1]] = true;
+    });
+    /* English, the default, leads; the rest keep the pack order. */
+    return ['eng'].concat(PACKS.filter(function (l) { return ids[l.id] && l.id !== 'eng'; }).map(function (l) { return l.id; }));
+  }
+  function bestFromManifest(m) {
+    var ids = {};
+    walkManifest(m, function (model) { var mm = /^ocr-best-([a-z_]+)$/.exec(model); if (mm) ids[mm[1]] = true; },
+      function (u) { var um = /assets\/models\/ocr\/best\/([a-z_]+)\.traineddata$/.exec(u); if (um) ids[um[1]] = true; });
+    return PACKS.filter(function (l) { return ids[l.id] && l.best; }).map(function (l) { return l.id; });
+  }
+  function available() {
+    if (availP) return availP;
+    var D = LE.downloads;
+    var src = D && D.ready && D.manifest ? Promise.resolve(D.ready).catch(function () {}).then(function () { return D.manifest(); }) : Promise.resolve(null);
+    availP = src.then(function (m) {
+      if (m) return m;
+      return fetch(abs('assets/data/packs.json')).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    }).then(function (m) {
+      var ids = m ? idsFromManifest(m) : ['eng'], best = m ? bestFromManifest(m) : [];
+      availFast = {}; ids.forEach(function (id) { availFast[id] = true; });
+      availBest = {}; best.forEach(function (id) { availBest[id] = true; });
+      availDone = true;
+      return ids;
+    }, function () { return ['eng']; });
+    return availP;
+  }
+
+  /* ---------- load (classic engine) ---------- */
+  /* lang: 'eng' | 'eng+hin' | ['eng','hin'] | a plan from plan(). o.data: 'fast' (default) or 'best' (where a language has it). */
+  function load(lang, onProgress, signal, o) {
+    o = o || {};
+    if (lang && typeof lang === 'object' && !Array.isArray(lang)) { o = Object.assign({ data: lang.tier === 'better' || lineData(lang.tier) === 'best' ? 'best' : 'fast' }, o); lang = (lang.route && lang.route.tess && lang.route.tess.length ? lang.route.tess : lang.langs) || 'eng'; }
+    var ids = langList(lang), data = o.data === 'best' ? 'best' : 'fast';
+    var key = ids.join('+') + (data === 'best' ? '@best' : '');
+    if (eng && loadedKey === key) return Promise.resolve({ lang: ids.join('+'), fromCache: true, ms: 0 });
+    if (loading && loading.key === key) return loading.p;
+    var p = (async function () {
+      var t0 = performance.now();
+      if (eng) { eng.kill('Unloaded'); eng = null; loadedKey = null; }
+      var infos = ids.map(function (id) { var l = langInfo(id); if (!l) throw coded('Unknown language: ' + id, 'language'); return l; });
+      var simd = hasSimd(), core = simd ? ENGINE.simd : ENGINE.plain;
+      await warmEngine(abs(core), simd ? ENGINE.simdBytes : ENGINE.plainBytes, onProgress, signal);
+      checkSignal(signal);
+      var datas = [], allCached = true;
+      for (var i = 0; i < infos.length; i++) {
+        var got = await langBytes(infos[i], data, onProgress, signal);
+        checkSignal(signal);
+        allCached = allCached && got.cached; datas.push({ code: infos[i].id, data: got.buf });
+      }
+      if (onProgress) onProgress({ stage: 'starting', fraction: 1 });
+      var e = new Engine();
+      try {
+        await e.call('load', { options: { lstmOnly: true, corePath: abs(core), logging: false } });
+        await e.call('loadLanguage', { langs: datas, options: { gzip: false, cacheMethod: 'none', lstmOnly: true } });
+        await e.call('initialize', { langs: ids.join('+'), oem: 1, config: {} });
+        await e.call('setParameters', { params: Object.assign({ tessedit_pageseg_mode: '3' }, cfg.params) });
+      } catch (err) { e.kill(); throw err; }
+      eng = e; loadedKey = key;
+      return { lang: ids.join('+'), data: data, fromCache: allCached, ms: Math.round(performance.now() - t0), simd: simd };
+    })();
+    loading = { key: key, p: p };
+    p.then(function () { loading = null; }, function () { loading = null; });
+    return p;
+  }
+
+  /* Frees both engines. */
+  function unload() {
+    if (eng) { eng.kill('Unloaded'); eng = null; loadedKey = null; }
+    if (LE.ocrPaddle) { try { LE.ocrPaddle.unload(); } catch (e) { /* already gone */ } }
+  }
+  /* ---------- pre-processing: flatten uneven light, reduce noise, stretch contrast ---------- */
+  function toCanvas(src, maxSide) {
+    var w = src.naturalWidth || src.videoWidth || src.width, h = src.naturalHeight || src.videoHeight || src.height;
+    var s = Math.min(1, maxSide / Math.max(w, h), Math.sqrt(cfg.maxPixels / (w * h)));
+    var cw = Math.max(1, Math.round(w * s)), ch = Math.max(1, Math.round(h * s));
+    var c = document.createElement('canvas'); c.width = cw; c.height = ch;
+    var ctx = c.getContext('2d', { willReadFrequently: true });
+    ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, cw, ch);
+    ctx.drawImage(src, 0, 0, cw, ch);
+    return c;
+  }
+
+
+  /* Page skew by projection profile: the angle (degrees, canvas convention) at which ink rows are sharpest. Tesseract's own
+   * layout analysis drops whole blocks at about 3 degrees of skew (measured), so we straighten first. */
+  function estimateSkew(g, w, h) {
+    var f = Math.max(1, Math.floor(Math.max(w, h) / 900)), xs = [], ys = [], x, y, cx = w / 2, cy = h / 2;
+    for (y = 0; y < h; y += f) for (x = 0; x < w; x += f) if (g[y * w + x] < 140) { xs.push((x - cx) / f); ys.push((y - cy) / f); }
+    var n = xs.length;
+    if (n < 200) return 0;
+    var step = Math.max(1, Math.floor(n / 60000)), span = Math.ceil(Math.hypot(w, h) / f) + 4, bins = new Uint32Array(span * 2);
+    function score(deg) {
+      var a = deg * Math.PI / 180, sn = Math.sin(a), cs = Math.cos(a), i, sc = 0;
+      bins.fill(0);
+      for (i = 0; i < n; i += step) bins[Math.round(xs[i] * sn + ys[i] * cs) + span]++;
+      for (i = 0; i < bins.length; i++) sc += bins[i] * bins[i];
+      return sc;
+    }
+    var s0 = score(0), best = 0, bs = s0, d, sc;
+    for (d = -8; d <= 8; d += 0.5) { sc = score(d); if (sc > bs) { bs = sc; best = d; } }
+    var c0 = best;
+    for (d = c0 - 0.5; d <= c0 + 0.5; d += 0.1) { sc = score(d); if (sc > bs) { bs = sc; best = d; } }
+    return bs > s0 * 1.03 && Math.abs(best) >= 0.2 ? +best.toFixed(2) : 0;
+  }
+
+  /* Returns stats so callers can show "cleaned up" hints. Modifies the canvas in place (grey, flattened). */
+  function prepCanvas(c, mode) {
+    var w = c.width, h = c.height, ctx = c.getContext('2d', { willReadFrequently: true });
+    var im = ctx.getImageData(0, 0, w, h), d = im.data, n = w * h, g = new Uint8ClampedArray(n), i, x, y;
+    for (i = 0, x = 0; i < n; i++, x += 4) g[i] = (d[x] * 77 + d[x + 1] * 150 + d[x + 2] * 29) >> 8;
+    var stats = { noise: 0, flattened: false, denoised: false, skew: 0, rot: null };
+    /* 1. paper level on a coarse grid: 85th percentile of each cell, then smoothed */
+    var cell = Math.max(12, Math.round(Math.max(w, h) / 120)), gw = Math.ceil(w / cell), gh = Math.ceil(h / cell);
+    var bg = new Float32Array(gw * gh), hist = new Uint32Array(256), cx, cy, px, py, k, acc, target;
+    for (cy = 0; cy < gh; cy++) for (cx = 0; cx < gw; cx++) {
+      hist.fill(0); var x0 = cx * cell, y0 = cy * cell, x1 = Math.min(w, x0 + cell), y1 = Math.min(h, y0 + cell), cnt = 0;
+      for (py = y0; py < y1; py++) for (px = x0; px < x1; px++) { hist[g[py * w + px]]++; cnt++; }
+      target = cnt * 0.85; acc = 0; for (k = 0; k < 256; k++) { acc += hist[k]; if (acc >= target) break; }
+      bg[cy * gw + cx] = k;
+    }
+    var tmp = new Float32Array(gw * gh);
+    for (var pass = 0; pass < 2; pass++) {   /* max of neighbours, then average: keeps paper level under big letters */
+      for (cy = 0; cy < gh; cy++) for (cx = 0; cx < gw; cx++) {
+        var m = 0; for (y = Math.max(0, cy - 1); y <= Math.min(gh - 1, cy + 1); y++) for (x = Math.max(0, cx - 1); x <= Math.min(gw - 1, cx + 1); x++) m = Math.max(m, bg[y * gw + x]);
+        tmp[cy * gw + cx] = m;
+      }
+      for (cy = 0; cy < gh; cy++) for (cx = 0; cx < gw; cx++) {
+        var s = 0, q = 0; for (y = Math.max(0, cy - 1); y <= Math.min(gh - 1, cy + 1); y++) for (x = Math.max(0, cx - 1); x <= Math.min(gw - 1, cx + 1); x++) { s += tmp[y * gw + x]; q++; }
+        bg[cy * gw + cx] = s / q;
+      }
+    }
+    var lo = 255, hi = 0; for (i = 0; i < gw * gh; i++) { if (bg[i] < lo) lo = bg[i]; if (bg[i] > hi) hi = bg[i]; }
+    stats.flattened = (hi - lo) > 20;
+    /* 2. divide by the bilinear background */
+    var row = new Float32Array(w);
+    for (y = 0; y < h; y++) {
+      var fy = Math.min(gh - 1, Math.max(0, (y + 0.5) / cell - 0.5)), iy = Math.floor(fy), ty = fy - iy, iy2 = Math.min(gh - 1, iy + 1);
+      for (x = 0; x < w; x++) {
+        var fx = Math.min(gw - 1, Math.max(0, (x + 0.5) / cell - 0.5)), ix = Math.floor(fx), tx = fx - ix, ix2 = Math.min(gw - 1, ix + 1);
+        var b = (bg[iy * gw + ix] * (1 - tx) + bg[iy * gw + ix2] * tx) * (1 - ty) + (bg[iy2 * gw + ix] * (1 - tx) + bg[iy2 * gw + ix2] * tx) * ty;
+        row[x] = b;
+      }
+      for (x = 0; x < w; x++) { var v = g[y * w + x] * 250 / Math.max(40, row[x]); g[y * w + x] = v > 255 ? 255 : v; }
+    }
+    /* 3. noise estimate on a sample of the page, light denoise if it is noisy */
+    var dev = 0, samples = 0;
+    for (y = 2; y < h - 2; y += 7) for (x = 2; x < w - 2; x += 7) {
+      var cv = g[y * w + x]; if (cv < 150) continue;     /* paper pixels only */
+      dev += Math.abs(cv - (g[y * w + x - 1] + g[y * w + x + 1] + g[(y - 1) * w + x] + g[(y + 1) * w + x]) / 4); samples++;
+    }
+    stats.noise = samples ? dev / samples : 0;
+    if (mode !== 'flatten' && stats.noise > 3.2) {
+      stats.denoised = true;
+      var t2 = new Uint8ClampedArray(n);
+      for (y = 0; y < h; y++) for (x = 0; x < w; x++) {
+        var xm = x > 0 ? x - 1 : x, xp = x < w - 1 ? x + 1 : x, ym = y > 0 ? y - 1 : y, yp = y < h - 1 ? y + 1 : y;
+        t2[y * w + x] = (4 * g[y * w + x] + 2 * (g[y * w + xm] + g[y * w + xp] + g[ym * w + x] + g[yp * w + x]) + g[ym * w + xm] + g[ym * w + xp] + g[yp * w + xm] + g[yp * w + xp]) >> 4;
+      }
+      g = t2;
+    }
+    /* 4. contrast stretch: darkest 0.3 % to black */
+    hist.fill(0); for (i = 0; i < n; i++) hist[g[i]]++;
+    acc = 0; var blk = 0; for (k = 0; k < 256; k++) { acc += hist[k]; if (acc >= n * 0.003) { blk = k; break; } }
+    blk = Math.min(blk, 110);   /* a nearly empty page has almost no ink: never treat paper as black */
+    var span = Math.max(100, 250 - blk);
+    for (i = 0, x = 0; i < n; i++, x += 4) { var o = (g[i] - blk) * 255 / span; o = o < 0 ? 0 : o > 255 ? 255 : o; d[x] = d[x + 1] = d[x + 2] = o; d[x + 3] = 255; }
+    ctx.putImageData(im, 0, 0);
+    if (mode !== 'flatten') {
+      var deg = estimateSkew(g, w, h);
+      if (deg) {
+        var tc = document.createElement('canvas'); tc.width = w; tc.height = h; tc.getContext('2d').drawImage(c, 0, 0);
+        ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h);
+        ctx.save(); ctx.translate(w / 2, h / 2); ctx.rotate(deg * Math.PI / 180); ctx.drawImage(tc, -w / 2, -h / 2); ctx.restore();
+        stats.skew = deg; stats.rot = { a: deg * Math.PI / 180, cx: w / 2, cy: h / 2 };
+      }
+    }
+    return stats;
+  }
+
+  function canvasPng(c) {
+    return new Promise(function (resolve, reject) {
+      c.toBlob(function (b) { if (!b) return reject(new Error('Could not encode the page image')); b.arrayBuffer().then(function (ab) { resolve(new Uint8Array(ab)); }, reject); }, 'image/png');
+    });
+  }
+
+  /* ---------- recognise ---------- */
+  /* Words and lines in source-image pixels. toSrc maps a point of the (scaled, straightened) OCR image back to the source image.
+   * Each word also gets base: { x0, y0, x1, y1 } (its baseline, source pixels) and quad (TL, TR, BR, BL), each line size
+   * (ascender height, source pixels), quad and angle (degrees), and blocks lists the lines of each of the engine's blocks. */
+  function flatten(blocks, toSrc) {
+    var words = [], lines = [], outBlocks = [];
+    function quad(b) { return [toSrc(b.x0, b.y0), toSrc(b.x1, b.y0), toSrc(b.x1, b.y1), toSrc(b.x0, b.y1)]; }
+    function box(p) {
+      return { x0: Math.min(p[0][0], p[1][0], p[2][0], p[3][0]), y0: Math.min(p[0][1], p[1][1], p[2][1], p[3][1]), x1: Math.max(p[0][0], p[1][0], p[2][0], p[3][0]), y1: Math.max(p[0][1], p[1][1], p[2][1], p[3][1]) };
+    }
+    (blocks || []).forEach(function (b) {
+      var ids = [];
+      b.paragraphs.forEach(function (p) {
+        p.lines.forEach(function (ln) {
+          var li = lines.length, lw = [];
+          var bl = ln.baseline && ln.baseline.x1 !== ln.baseline.x0 ? ln.baseline : { x0: ln.bbox.x0, y0: ln.bbox.y1, x1: ln.bbox.x1, y1: ln.bbox.y1 };
+          var slope = (bl.y1 - bl.y0) / (bl.x1 - bl.x0), size = Math.max(4, bl.y0 - ln.bbox.y0);
+          var s0 = toSrc(0, 0), s1 = toSrc(0, size), sizeSrc = Math.hypot(s1[0] - s0[0], s1[1] - s0[1]);
+          ln.words.forEach(function (w) {
+            var q0 = toSrc(w.bbox.x0, bl.y0 + (w.bbox.x0 - bl.x0) * slope), q1 = toSrc(w.bbox.x1, bl.y0 + (w.bbox.x1 - bl.x0) * slope), wq = quad(w.bbox);
+            var o = { text: w.text, bbox: box(wq), confidence: w.confidence, line: li, base: { x0: q0[0], y0: q0[1], x1: q1[0], y1: q1[1] }, size: sizeSrc, quad: wq };
+            words.push(o); lw.push(o);
+          });
+          var lb = toSrc(bl.x0, bl.y0), le = toSrc(bl.x1, bl.y1), lq = quad(ln.bbox);
+          lines.push({ bbox: box(lq), baseline: { x0: lb[0], y0: lb[1], x1: le[0], y1: le[1] }, size: sizeSrc, quad: lq,
+            angle: Math.atan2(le[1] - lb[1], le[0] - lb[0]) * 180 / Math.PI,
+            text: ln.text.replace(/\s+$/, ''), confidence: ln.confidence, words: lw });
+          ids.push(li);
+        });
+      });
+      if (ids.length) outBlocks.push({ bbox: box(quad(b.bbox)), lines: ids });
+    });
+    return { words: words, lines: lines, blocks: outBlocks };
+  }
+
+  var RTL_SCRIPTS = { Arabic: 1, Hebrew: 1, Syriac: 1, Thaana: 1 };
+  function scriptOfText(text, fallback) {
+    var P = LE.ocrPaddle, s = P && P._internals && P._internals.scriptOf ? P._internals.scriptOf(text) : null;
+    return s && s !== 'Common' ? s : fallback;
+  }
+
+  /* Runs one engine call with the caller's signal and a time limit. A stopped or timed-out job cannot be interrupted
+     inside WebAssembly: the classic worker is dropped (the next call reloads it from the cache). */
+  function guarded(myEng, action, payload, opts, ms) {
+    var timer = null, onAbort = null;
+    var done = new Promise(function (resolve, reject) {
+      if (opts.signal) { if (opts.signal.aborted) return reject(abortErr('Stopped')); onAbort = function () { reject(abortErr('Stopped')); }; opts.signal.addEventListener('abort', onAbort); }
+      timer = setTimeout(function () { reject(new Error('Reading one page took longer than ' + Math.round(ms / 1000) + ' s')); }, ms);
+    });
+    return Promise.race([myEng.call(action, payload), done]).then(function (v) {
+      clearTimeout(timer); if (onAbort) opts.signal.removeEventListener('abort', onAbort); return v;
+    }, function (err) {
+      clearTimeout(timer); if (onAbort) opts.signal.removeEventListener('abort', onAbort);
+      if (eng === myEng) { eng.kill('Stopped'); eng = null; loadedKey = null; }
+      throw err;
+    });
+  }
+  var OUTPUT = { text: true, blocks: true, hocr: false, tsv: false, pdf: false, unlv: false, box: false, osd: false, imageColor: false, imageGrey: false, imageBinary: false, debug: false };
+
+  /* The classic reader on one page. opts: lang, signal, prep 'auto'|'none'|'flatten', psm (default '3'), timeoutMs (default
+     90000), minConfidence (drop words below), maxSide. */
+  async function tessRecognize(src, opts, ids, tier) {
+    var data = tier === 'better' ? 'best' : 'fast', key = ids.join('+') + (data === 'best' ? '@best' : '');
+    if (!eng || loadedKey !== key) await load(ids, opts.onProgress, opts.signal, { data: data });
+    checkSignal(opts.signal);
+    var t0 = performance.now(), srcW = src.naturalWidth || src.videoWidth || src.width, srcH = src.naturalHeight || src.videoHeight || src.height;
+    var c = toCanvas(src, opts.maxSide || cfg.maxSide), scale = c.width / srcW, pstats = null;
+    if (opts.prep !== 'none') pstats = prepCanvas(c, opts.prep === 'flatten' ? 'flatten' : 'auto');
+    var png = await canvasPng(c), tPrep = performance.now() - t0;
+    c.width = c.height = 1; c = null;                  /* release the working copy before the engine allocates its own */
+    checkSignal(opts.signal);
+    var myEng = eng, ms = opts.timeoutMs || 90000, tR = performance.now();
+    var params = Object.assign({}, cfg.params, { tessedit_pageseg_mode: String(opts.psm || '3') });
+    if (cfg.sendDpi) params.user_defined_dpi = String(opts.dpi || 200);
+    await guarded(myEng, 'setParameters', { params: params }, opts, ms);
+    var res = await guarded(myEng, 'recognize', { image: png, options: {}, output: OUTPUT }, opts, ms);
+    var rot = pstats && pstats.rot, ca = rot ? Math.cos(-rot.a) : 1, sa = rot ? Math.sin(-rot.a) : 1;
+    var toSrc = function (x, y) {
+      if (rot) { var dx = x - rot.cx, dy = y - rot.cy; x = rot.cx + dx * ca - dy * sa; y = rot.cy + dx * sa + dy * ca; }
+      return [x / scale, y / scale];
+    };
+    var f = flatten(res.blocks, toSrc), min = opts.minConfidence == null ? 0 : opts.minConfidence;
+    var first = langInfo(ids[0]) || {}, rtlLang = ids.some(function (id) { return langInfo(id) && langInfo(id).rtl; });
+    f.lines.forEach(function (ln) {
+      ln.engine = 'tesseract';
+      ln.script = scriptOfText(ln.text, first.script || 'Latin');
+      ln.dir = RTL_SCRIPTS[ln.script] || (rtlLang && !/[A-Za-z]/.test(ln.text)) ? 'rtl' : 'ltr';
+    });
+    f.blocks.forEach(function (b) { b.dir = f.lines[b.lines[0]] ? f.lines[b.lines[0]].dir : 'ltr'; });
+    var words = f.words.filter(function (w) { return w.text.trim() && w.confidence >= min; });
+    return { text: res.text || '', words: words, lines: f.lines, blocks: f.blocks, confidence: res.confidence, width: srcW, height: srcH, ms: Math.round(performance.now() - t0),
+      skew: pstats ? pstats.skew : 0, timings: { prepMs: Math.round(tPrep), recognizeMs: Math.round(performance.now() - tR) }, prep: pstats,
+      lang: ids.join('+'), langs: ids.slice(), engine: 'tesseract', tier: tier, route: { det: null, rec: [], tess: ids.slice(), primary: null } };
+  }
+
+  /* How the standard reader borrows the classic one for the hybrid line reads (spec 3.2): each cleaned line strip is read
+     with psm 7; Arabic-script lines with preserve_interword_spaces 0. Languages in `required` are downloaded when missing;
+     the others (an optional second opinion on weak lines) are read only when their data is already on the device. */
+  /* data: 'fast' | 'best', or (id) => one of them (lineDataOf): each line read takes best_int only when every language
+     it reads wants it */
+  function makeLineReader(required, opts, state, data) {
+    var dataOf = typeof data === 'function' ? data : function () { return data === 'best' ? 'best' : 'fast'; };
+    return async function (canvas, o) {
+      o = o || {};
+      var ids = langList(o.lang).filter(function (id) { return !!langInfo(id); });
+      if (!ids.length) return null;
+      var key = ids.join('+'), need = ids.some(function (id) { return required.indexOf(id) >= 0; });
+      /* best_int line data (Most accurate); a language whose sharper data cannot be had reads with its fast data */
+      var wantsBest = ids.every(function (id) { return dataOf(id) === 'best' && dataFor(langInfo(id), 'best') === 'best'; });
+      var want = wantsBest && !state.noBest[key] ? 'best' : 'fast', lkey = key + (want === 'best' ? '@best' : '');
+      if (state.failed[key]) return null;
+      if (!(eng && loadedKey === lkey)) {
+        if (!need) {
+          var core = isHeld(hasSimd() ? ENGINE.simd : ENGINE.plain);
+          var here = core && ids.every(function (id) { var l = langInfo(id); return langHeld(l, want === 'best' && l.best ? 'best' : 'fast'); });
+          if (!here && want === 'best') { want = 'fast'; lkey = key; here = core && ids.every(function (id) { return langHeld(langInfo(id), 'fast'); }); }
+          if (!here) return null;
+        }
+        if (!(eng && loadedKey === lkey)) {
+          try { await load(ids, opts.onProgress, opts.signal, { data: want }); }
+          catch (e) {
+            if (isAbort(e)) throw e;
+            var ok = false, err = e;
+            if (want === 'best') { state.noBest[key] = true; try { await load(ids, opts.onProgress, opts.signal, { data: 'fast' }); ok = true; } catch (e2) { if (isAbort(e2)) throw e2; err = e2; } }
+            if (!ok) { state.failed[key] = true; if (need && !state.error) state.error = err; return null; }
+          }
+        }
+      }
+      var arabic = ids.some(function (id) { return langInfo(id).script === 'Arabic'; });
+      var params = Object.assign({}, cfg.params, o.params || {});
+      params.tessedit_pageseg_mode = String(o.psm || '7');
+      params.preserve_interword_spaces = arabic ? '0' : String(cfg.params.preserve_interword_spaces || '1');
+      if (cfg.sendDpi) params.user_defined_dpi = '300';
+      var png = await canvasPng(canvas), myEng = eng;
+      await guarded(myEng, 'setParameters', { params: params }, opts, 30000);
+      var res = await guarded(myEng, 'recognize', { image: png, options: {}, output: OUTPUT }, opts, 30000);
+      var f = flatten(res.blocks, function (x, y) { return [x, y]; });
+      return { text: String(res.text || '').replace(/\s+/g, ' ').trim(), confidence: res.confidence || 0,
+        words: f.words.map(function (w) { return { text: w.text, bbox: w.bbox, confidence: w.confidence }; }) };
+    };
+  }
+
+  /* The classic files a hybrid route's line reads will fetch, not yet stored (counted in the standard reader's question). */
+  function classicExtra(ids, tier) {
+    var fs = filesFor(ids, tier) || [];
+    return fs.filter(function (f) { return (f.lang || f.id === 'ocr-engine') && !f.cached; }).reduce(function (a, f) { return a + f.bytes; }, 0);
+  }
+  function webgpuOk() {
+    try { return !!(LE.support && LE.support.has && LE.support.has('webgpu') === true); } catch (e) { return false; }
+  }
+
+  /* The standard reader on one page; classic line reads where the route asks for them. */
+  async function paddleRecognize(src, opts, ids, tier) {
+    var P = await paddle(), base = baseTier(tier);
+    await refresh();
+    var rt = P.route(ids, base), required = [];
+    rt.groups.forEach(function (g) { if (g.always) g.tess.forEach(function (t) { if (langInfo(t) && required.indexOf(t) < 0) required.push(t); }); });
+    var state = { failed: {}, noBest: {}, error: null };
+    opts = Object.assign({}, opts, { extraBytes: classicExtra(ids, tier) });
+    var r = await P.recognize(src, { langs: ids, tier: base, signal: opts.signal, onProgress: opts.onProgress, lineReader: makeLineReader(required, opts, state, lineDataOf(tier, P)),
+      minConfidence: opts.minConfidence, maxSide: opts.maxSide, prep: opts.prep === 'none' ? 'none' : 'auto', orientation: !!opts.orientation,
+      webgpu: base === 'medium' && webgpuOk(), confirmed: !!opts.confirmed, quiet: !!opts.quiet, extraBytes: opts.extraBytes });
+    if (state.error && !r.lines.length && !rt.primary) throw state.error;   /* nothing could read this script */
+    if (tier !== base) r.tier = tier;
+    return r;
+  }
+
+  /* Codes after which the next tier down is tried (spec 7, "Engine failure"). A refused download is the person's answer
+     and is not worked around. */
+  var FALLBACK = { missing: 1, download: 1, integrity: 1, engine: 1, memory: 1, 'needs-tesseract': 1, tier: 1, insecure: 1 };
+  /* broken: tiers that cannot run on this device, for the session (no secure page, a worker or session that does not start).
+     Anything else (a missing language file, one page out of memory, a download that failed) falls back for that call only,
+     or for the rest of one job when the caller passes a scope (makeSearchable). */
+  var broken = {};
+  function markBroken(tier, e, scope) {
+    tier = baseTier(tier);
+    if (e && (e.code === 'insecure' || e.startup)) broken[tier] = e.code;
+    if (scope) scope[tier] = e.code;
+    reportFailure(SUPPORT[tier], e);
+  }
+  function isBroken(tier, scope) { tier = baseTier(tier); return broken[tier] || (scope && scope[tier]) || null; }
+  /* The setup to try when one cannot run: the larger line finder gives way to the small one (same line data), the
+     standard reader to the classic one. */
+  function nextDown(tier, scope) { return baseTier(tier) === 'medium' && !isBroken('small', scope) ? 'small' + (lineData(tier) === 'best' ? '-best' : '') : 'fast'; }
+  /* After a fall back, the files of the tier that now reads were not in the question the person answered: ask for them
+     (LE.downloads stays silent in automatic mode under its limits). The standard reader asks in its own load(). */
+  async function askClassic(ids, data, opts) {
+    await refresh();
+    var fs = tessFiles(ids, data);
+    fs.forEach(function (f) { f.cached = !!held.urls[f.key]; });
+    var need = sum(fs, true);
+    if (!need) return;
+    var D = LE.downloads, r;
+    if (D && typeof D.request === 'function') {
+      try { r = await D.request({ id: 'ocr-' + (data === 'best' ? 'better' : 'fast') + '-' + ids.join('+'), name: 'Text reader', bytes: need, kind: 'model', reason: 'Read the text in scans and photos on this device', quiet: !!opts.quiet }); }
+      catch (e) { r = { ok: false, why: 'ask' }; }
+    } else r = need > 60e6 ? { ok: false, why: 'ask' } : { ok: true };
+    if (r && r.ok) return;
+    if (r && r.why !== 'ask') throw coded('The download was not started (' + (r.why || 'declined') + ').', r.why === 'space' ? 'quota' : 'declined');
+    var nd = coded('Text reading needs a one-time download of ' + (need / 1048576).toFixed(1) + ' MB.', 'needs-download'); nd.downloadMB = +(need / 1048576).toFixed(1); throw nd;
+  }
+  function reportFailure(id, e) { try { if (LE.support && LE.support.reportFailure) LE.support.reportFailure(id, e); } catch (x) { /* ignore */ } }
+
+  /* opts: lang | langs, tier, engine, signal, onProgress, prep, psm, dpi, timeoutMs, minConfidence, maxSide, confirmed.
+     With neither langs nor tier nor engine (the old call), the classic reader reads, as before. */
+  async function recognize(src, opts) {
+    opts = opts || {};
+    checkSignal(opts.signal);
+    var ids, tier = opts.tier;
+    if (opts.langs || opts.lang) ids = langList(opts.langs || opts.lang);
+    else if (loadedKey) { ids = langList(loadedKey.replace(/@best$/, '')); if (!tier && /@best$/.test(loadedKey)) tier = 'better'; }
+    else ids = ['eng'];
+    ids = ids.slice(0, 3);
+    if (!tier) tier = opts.langs || opts.engine === 'paddle' || opts.engine === 'auto' ? 'auto' : 'fast';
+    var choice = isChoice(tier) ? tier : null;
+    if (opts.engine === 'tesseract' && !/^(fast|better)$/.test(tier)) tier = 'fast';
+    if (tier === 'auto') tier = (await plan({ langs: ids, tier: 'auto', engine: opts.engine })).tier;
+    else if (isChoice(tier)) tier = (await resolveTier(ids, tier)).tier;
+    if (opts.engine === 'paddle' && !isStd(tier)) tier = 'small';
+    if (choice) { var rc = await recognize(src, Object.assign({}, opts, { langs: ids, tier: tier })); rc.choice = choice; return rc; }
+    if (isStd(tier)) {
+      var scope = opts.scope || {}, code = isBroken(tier, scope);
+      if (!code) {
+        try { return await paddleRecognize(src, opts, ids, tier); }
+        catch (e) {
+          if (isAbort(e) || opts.engine === 'paddle' || !(e && FALLBACK[e.code])) throw e;
+          markBroken(tier, e, scope);
+          code = e.code;
+        }
+      } else if (opts.engine === 'paddle') throw coded('The standard text reader is not available here.', code);
+      var next = nextDown(tier, scope);
+      /* the fall back tier's files were not in the question answered: it asks again (spec 3.4) */
+      var r = await recognize(src, Object.assign({}, opts, { langs: ids, tier: next, engine: next === 'fast' ? 'tesseract' : opts.engine, scope: scope, confirmed: false, askClassic: true }));
+      r.fallback = { from: tier, to: r.tier, code: code };
+      return r;
+    }
+    var known = ids.filter(function (id) { return !!langInfo(id); });
+    if (!known.length) throw coded('The classic reader has no data for ' + ids.join(', ') + '.', 'language');
+    if (opts.askClassic) await askClassic(known, tier === 'better' ? 'best' : 'fast', opts);
+    return tessRecognize(src, opts, known, tier === 'better' ? 'better' : 'fast');
+  }
+
+  /* ---------- tiers, languages, plans ---------- */
+  var TIERS = [
+    { id: 'auto', label: 'Standard (recommended)', short: 'Standard', sub: 'Best for most scans and phone photos' },
+    { id: 'small', label: 'Standard', short: 'Standard', sub: 'Best for most scans and phone photos' },
+    { id: 'medium', label: 'High accuracy', short: 'High accuracy', sub: 'Slower, larger download. Desktop recommended' },
+    { id: 'better', label: 'Classic, sharper', short: 'Classic, sharper', sub: 'Older reader with high-quality data; good for clean, printed pages' },
+    { id: 'fast', label: 'Classic, smallest', short: 'Classic, smallest', sub: 'The smallest download; fine for clear, simple pages' }
+  ];
+  var QUALITY = { medium: 4, small: 3, better: 2, fast: 1 }, SPEED = { fast: 3, small: 2, better: 1, medium: 1 };
+  var SUPPORT = { small: 'ocr.paddle-small', medium: 'ocr.paddle-medium', better: 'ocr.read', fast: 'ocr.read', 'small-best': 'ocr.paddle-small', 'medium-best': 'ocr.paddle-medium' };
+
+  /* ---------- the three reading options ----------
+     The person picks the language first, then one of three options. An option is an engine setup chosen per language
+     route (docs/research/ocr-bench-2026-11.md and the options measurement in docs/PDF-OCR-SCAN.md). Setup ids:
+       'fast'         classic reader, tessdata_fast data, whole page
+       'better'       classic reader, best_int data, whole page (kept for callers and the benchmark; no option uses it:
+                      on the benchmark pages it was not better than 'fast')
+       'small'        the standard line finder and readers (small); classic line reads with fast data where the route asks
+       'medium'       the same with the larger line finder and Latin reader
+       'small-best', 'medium-best'   the same as small and medium, with best_int data for the classic line reads
+     Option ids: 'quick', 'balanced' (the default), 'best'. The old ids still work: 'fast', 'better', 'small' and 'medium'
+     run their setup as before, 'auto' picks as before; stored choices move over with choiceId(). */
+  var CHOICES = [
+    { id: 'quick', label: 'Quick', sub: 'Clear, simple printed pages', speed: 3, accuracy: 1 },
+    { id: 'balanced', label: 'Balanced', sub: 'Most scans and phone photos', speed: 2, accuracy: 2, recommended: true },
+    { id: 'best', label: 'Most accurate', sub: 'Hard pages: small print, faint or busy scans', speed: 1, accuracy: 3 }
+  ];
+  var CHOICE_OF = { quick: 'quick', balanced: 'balanced', best: 'best', fast: 'quick', better: 'quick', small: 'balanced', auto: 'balanced', medium: 'best', 'small-best': 'best', 'medium-best': 'best' };
+  /* A stored or old choice -> an option id (le-ocr-tier held 'auto', 'small', 'medium', 'better' or 'fast'; some copies
+     stored it JSON-quoted). */
+  function choiceId(t) { t = String(t == null ? '' : t).replace(/^"+|"+$/g, ''); return CHOICE_OF[t] || 'balanced'; }
+  function isChoice(t) { return t === 'quick' || t === 'balanced' || t === 'best'; }
+  function baseTier(t) { return t === 'small-best' ? 'small' : t === 'medium-best' ? 'medium' : t; }
+  function lineData(t) { return /-best$/.test(t) ? 'best' : 'fast'; }
+  function isStd(t) { var b = baseTier(t); return b === 'small' || b === 'medium'; }
+  function choiceInfo(id) { return CHOICES.filter(function (c) { return c.id === id; })[0] || null; }
+  /* Most accurate per route, measured (docs/PDF-OCR-SCAN.md, "The three options"): Latin, Greek, Chinese, Japanese and
+     Korean take the larger line finder and reader. Hindi and Arabic take the larger line finder with the classic line reads
+     on fast data: best_int data there read worse (Hindi 0.99% against 0.50% CER, Arabic 1.98% against 0.50%), the larger
+     line finder alone gave the best word boxes. Languages with no standard reader (Russian, Bengali, Thai...) read each line
+     found by the small line finder with best_int data: the same letters as fast data on Russian, better word boxes on a
+     poor scan (IoU 0.77 against 0.75); the larger line finder took 6 times as long for nothing. */
+  var NO_READER_BEST = 'small-best';
+  function routeRec(id, P) {
+    if (!P) {   /* before the standard reader's table loads: a close guess from the script */
+      var l = langInfo(id), sc = l ? l.script : 'Latin';
+      return { Latin: 'v6', Greek: 'v6', Han: 'v6', Japanese: 'v6', Devanagari: 'v5-devanagari', Arabic: 'v5-arabic', Hangul: 'v5-korean' }[sc] || null;
+    }
+    for (var i = 0; i < P.ROUTES.length; i++) if (P.ROUTES[i].id === id) return P.ROUTES[i].rec;
+    return null;
+  }
+  /* Can the classic reader read this language on this copy (its data is in the catalogue and, once the site's list
+     is known, on the site)? */
+  function classicHere(id) { return !!langInfo(id) && (!availDone || !!availFast[id]); }
+  /* What one language wants for an option. Quick needs the classic data (else the language reads with Balanced's
+     setup); Most accurate on a language with no standard reader takes best_int line data only where this copy has it. */
+  function wantFor(id, choice, P) {
+    if (choice === 'quick') return classicHere(id) ? 'fast' : 'small';
+    if (choice === 'balanced') return 'small';
+    var rec = routeRec(id, P);
+    if (rec) return 'medium';
+    var l = langInfo(id);
+    return l && l.best && (!availDone || availBest[id]) ? NO_READER_BEST : 'small';
+  }
+  /* The line data per language for a setup: best_int only for the languages whose own Most accurate wish asks for it
+     (Hindi and Arabic read worse with it; see wantFor). -> (id) => 'best' | 'fast' */
+  function lineDataOf(tier, P) {
+    if (lineData(tier) !== 'best') return function () { return 'fast'; };
+    return function (id) { return lineData(wantFor(id, 'best', P)) === 'best' ? 'best' : 'fast'; };
+  }
+  /* Several languages: one setup that covers each language's wish (the larger line finder if any wants it, best_int line
+     data if any wants it). Files shared by the languages are counted once (filesFor). */
+  function setupFor(ids, choice, P) {
+    var w = ids.map(function (id) { return wantFor(id, choice, P); });
+    if (choice === 'quick') return w.every(function (x) { return x === 'fast'; }) ? 'fast' : 'small';
+    if (choice === 'balanced') return 'small';
+    var med = w.some(function (x) { return baseTier(x) === 'medium'; }), best = w.some(function (x) { return lineData(x) === 'best'; });
+    return (med ? 'medium' : 'small') + (best ? '-best' : '');
+  }
+  /* The option a setup stands for with these languages (labels for results and fall backs). */
+  function choiceOfSetup(setup, ids, P) {
+    for (var i = CHOICES.length - 1; i >= 0; i--) if (setupFor(ids, CHOICES[i].id, P) === setup) return CHOICES[i].id;
+    return CHOICE_OF[setup] || 'balanced';
+  }
+  /* Rough time a page on a laptop (warm, one thread; benchmark B and the options measurement), per setup and route. */
+  function pageMs(ids, setup, P) {
+    if (setup === 'fast' || setup === 'better') return 500;
+    var recs = ids.map(function (id) { return routeRec(id, P); }), v6 = recs.indexOf('v6') >= 0;
+    if (baseTier(setup) === 'medium') return v6 ? 29000 : 5000;
+    return v6 ? 4800 : 1500;
+  }
+  function perPageText(ms) {
+    if (ms < 1500) return 'about 1 s a page';
+    if (ms < 15000) { var lo = Math.max(1, Math.round(ms * 0.6 / 1000)), hi = Math.max(lo + 1, Math.round(ms * 1.4 / 1000)); return 'about ' + lo + ' to ' + hi + ' s a page'; }
+    return 'about 30 s or more a page, best on a computer';
+  }
+  /* The three options for these languages: sizes from what is on this device, how well each runs here, and the setup it
+     uses. Needs the standard reader's table (loads le-ocr-paddle.js, no model). */
+  function choicesNow(langs) {
+    var P = LE.ocrPaddle, ids = langList(langs || 'eng').slice(0, 3);
+    return CHOICES.map(function (c) {
+      var setup = setupFor(ids, c.id, P), fs = P || setup === 'fast' ? filesFor(ids, setup) : null, why = null, support = supportOf(setup);
+      if (c.id === 'quick') {
+        var missing = ids.filter(function (id) { return !langInfo(id) || (availDone && !availFast[id]); });
+        if (missing.length) why = 'Not for ' + missing.map(function (id) { var r = routeInfo(id); return r ? r.label : id; }).join(', ');
+      } else if (!P) why = null;
+      if (isStd(setup) && broken[baseTier(setup)]) why = 'Did not work on this device';
+      if (support === 'unsupported' && !why) why = 'Does not run on this device';
+      /* Quick's own time even when its card is off (the card still describes Quick) */
+      var ms = pageMs(ids, c.id === 'quick' && why ? 'fast' : setup, P);
+      return { id: c.id, label: c.label, sub: c.sub, recommended: !!c.recommended, speed: 0, accuracy: c.accuracy, setup: setup,
+        bytes: sum(fs), notCached: sum(fs, true), cached: !!(fs && fs.every(function (f) { return f.cached; })),
+        support: why ? 'unsupported' : support, why: why, perPage: perPageText(ms), ms: ms };
+    }).map(function (c, i, all) {
+      /* speed relative to the other two for these languages: the quickest 3 bars, then one bar less per slower time
+         (equal times, equal bars: Most accurate on Russian is as quick as Balanced) */
+      var times = all.map(function (x) { return x.ms; }).filter(function (m, k, a) { return a.indexOf(m) === k; }).sort(function (a, b) { return a - b; });
+      c.speed = Math.max(1, 3 - times.indexOf(c.ms));
+      return c;
+    });
+  }
+  async function choices(langs) {
+    try { await paddle(); } catch (e) { /* the classic option still stands */ }
+    await refresh();
+    try { await available(); } catch (e) { /* ignore */ }
+    return choicesNow(langs);
+  }
+  /* Any tier or option id -> the setup that reads (an option resolves per language; 'auto' as before). */
+  async function resolveTier(ids, t, o) {
+    o = o || {};
+    if (isChoice(t)) {
+      var P = null;
+      try { P = await paddle(); } catch (e) { P = null; }
+      /* the option's card is off for these languages (Quick without their classic data): Balanced reads, and says so */
+      var card = null;
+      try { card = choicesNow(ids).filter(function (c) { return c.id === t; })[0]; } catch (e) { card = null; }
+      if (card && card.support === 'unsupported' && t !== 'balanced') {
+        var bs = setupFor(ids, 'balanced', P);
+        if (!P) return { tier: 'fast', choice: t, reasons: ['The standard reader did not load, so the classic reader is used.'] };
+        return { tier: bs, choice: 'balanced', reasons: [card.label + (/^Not for /.test(card.why || '') ? ' does not read ' + card.why.replace(/^Not for /, '') : ' does not run on this device') + ', so Balanced is used.'] };
+      }
+      var s = setupFor(ids, t, P);
+      if (!P && isStd(s)) return { tier: 'fast', choice: t, reasons: ['The standard reader did not load, so the classic reader is used.'] };
+      if (baseTier(s) === 'medium' && supportOf(s) === 'unsupported') { s = 'small' + (lineData(s) === 'best' ? '-best' : ''); return { tier: s, choice: t, reasons: ['Most accurate does not run fully on this device, so a lighter setup is used.'] }; }
+      return { tier: s, choice: t, reasons: [] };
+    }
+    if (t === 'auto' || !t) { var pk = await pickTier(ids, o); return { tier: pk.tier, choice: 'balanced', reasons: pk.reasons, auto: true }; }
+    return { tier: t, choice: CHOICE_OF[t] || 'balanced', reasons: [] };
+  }
+  /* onnxruntime-web, as le-ocr-paddle.js counts it */
+  var ORT = { wasm: { path: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', bytes: 2900000 }, gpu: { path: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', bytes: 7200000 } };
+  var lastAuto = {};
+
+  /* data: 'fast' | 'best', or a function (language id) -> one of them */
+  function tessFiles(ids, data) {
+    var core = hasSimd() ? ENGINE.simd : ENGINE.plain, out = [{ id: 'ocr-engine', key: abs(core), bytes: hasSimd() ? ENGINE.simdBytes : ENGINE.plainBytes, label: 'Text reader' }];
+    ids.forEach(function (id) {
+      var p = langInfo(id);
+      if (!p) return;
+      var k = dataFor(p, typeof data === 'function' ? data(id) : data), e = entryOf(p, k);
+      out.push({ id: e.id, key: abs(e.key), bytes: e.bytes, label: e.label, lang: id, data: k });
+    });
+    return out;
+  }
+  /* Every file a tier needs for these languages, with `cached` from the last refresh(). null: not known yet (the standard
+     reader's table has not loaded). */
+  function filesFor(ids, tier) {
+    var out;
+    if (tier === 'fast' || tier === 'better') out = tessFiles(ids, tier === 'better' ? 'best' : 'fast');
+    else {
+      var P = LE.ocrPaddle, base = baseTier(tier);
+      if (!P) return null;
+      var rt = P.route(ids, base), gpu = base === 'medium' && webgpuOk();
+      out = P.files(ids, base).map(function (m) { return { id: m.id, key: abs(m.key), bytes: m.bytes, label: m.label }; });
+      out.push({ id: 'ai-engine', key: abs((gpu ? ORT.gpu : ORT.wasm).path), bytes: (gpu ? ORT.gpu : ORT.wasm).bytes, label: 'AI engine' });
+      var need = [];
+      rt.groups.forEach(function (g) { if (g.always) g.tess.forEach(function (t) { if (langInfo(t) && need.indexOf(t) < 0) need.push(t); }); });
+      if (need.length) out = out.concat(tessFiles(need, lineDataOf(tier, P)));
+    }
+    out.forEach(function (f) { f.cached = !!held.urls[f.key]; });
+    return out;
+  }
+  function sum(files, notCached) { return files ? files.reduce(function (a, f) { return a + (notCached && f.cached ? 0 : f.bytes); }, 0) : null; }
+  function supportOf(tier) {
+    var id = SUPPORT[tier] || SUPPORT[baseTier(tier)];
+    if (!id || !(LE.support && LE.support.check)) return 'ok';
+    try { var s = LE.support.check(id).status; return s === 'unsupported' ? 'unsupported' : s === 'ok' ? 'ok' : 'limited'; } catch (e) { return 'ok'; }
+  }
+  function tierInfo(id) { return TIERS.filter(function (t) { return t.id === id; })[0] || null; }
+
+  function tiers(langs) {
+    var ids = langList(langs || 'eng').slice(0, 3), key = ids.join('+');
+    return TIERS.map(function (t) {
+      var eff = t.id === 'auto' ? (lastAuto[key] || 'small') : t.id, fs = filesFor(ids, eff);
+      return { id: t.id, label: t.label, short: t.short, sub: t.sub, resolves: eff, bytes: sum(fs), notCached: sum(fs, true),
+        cached: !!(fs && fs.every(function (f) { return f.cached; })), support: supportOf(eff) };
+    });
+  }
+
+  function routeInfo(id) {
+    var P = LE.ocrPaddle;
+    if (!P) return null;
+    for (var i = 0; i < P.ROUTES.length; i++) if (P.ROUTES[i].id === id) return P.ROUTES[i];
+    return null;
+  }
+  /* The full classic list plus the languages only the standard reader knows. paddle: which standard reader covers the
+     language ('v6', 'v5-devanagari', 'v5-korean', 'v5-arabic') or null (the classic reader reads its lines). */
+  function languages(o) {
+    o = o || {};
+    var P = LE.ocrPaddle, ids = ['eng'].concat(PACKS.map(function (p) { return p.id; }).filter(function (id) { return id !== 'eng'; }));   /* English first, as before */
+    if (P) P.ROUTES.forEach(function (r) { if (!BY[r.id]) ids.push(r.id); });
+    return ids.map(function (id) {
+      var p = BY[id], r = routeInfo(id), fsS = P ? filesFor([id], 'small') : null, fsM = P ? filesFor([id], 'medium') : null;
+      var cachedBy = { fast: !!(p && langHeld(p, 'fast')), best: !!(p && p.best && langHeld(p, 'best')),
+        small: !!(fsS && fsS.every(function (f) { return f.cached; })), medium: !!(fsM && fsM.every(function (f) { return f.cached; })) };
+      cachedBy.better = cachedBy.best;
+      var t = o.tier === 'auto' || !o.tier ? (lastAuto[id] || 'small') : isChoice(o.tier) ? baseTier(setupFor([id], o.tier, P)) : baseTier(o.tier);
+      return {
+        id: id, label: p ? p.label : r.label, script: (r && r.script) || (p && p.script) || 'Other', rtl: !!((p && p.rtl) || (r && r.rtl)),
+        paddle: r ? r.rec : null, tesseract: { fast: !!p, best: !!(p && p.best) }, onSite: { fast: !!availFast[id], best: !!availBest[id] },
+        bytes: { fast: p ? p.fast.bytes : null, best: p && p.best ? p.best.bytes : null, small: sum(fsS), medium: sum(fsM) },
+        cachedBy: cachedBy, cached: !!cachedBy[t], bundled: !!(p && p.bundled),
+        path: p ? p.fast.path : null, url: p ? abs(p.fast.path) : null, licence: p ? 'Apache-2.0 (tesseract-ocr/tessdata_fast)' : 'Apache-2.0 (PaddleOCR models)'
+      };
+    });
+  }
+
+  /* Downloads a tier's model files ahead of use (LE.downloads' background "better next time"); no worker starts. */
+  /* signal: LE.downloads stops background fetching when the person interacts; the transfer stops with it */
+  async function prefetch(ids, tier, signal) {
+    var P = await paddle(), F = await fetcher();
+    var files = P.files(ids, tier);
+    for (var i = 0; i < files.length; i++) {
+      if (signal && signal.aborted) throw new DOMException('Stopped', 'AbortError');
+      await F.get(P.model(files[i].id), { root: cfg.root, signal: signal });
+    }
+    await refresh();
+  }
+
+  async function pickTier(ids, o) {
+    var P = null;
+    try { P = await paddle(); } catch (e) { P = null; }
+    var cands = [];
+    ['medium', 'small', 'better', 'fast'].forEach(function (t) {
+      var paddleTier = t === 'small' || t === 'medium';
+      if (paddleTier && (!P || broken[t] || o.engine === 'tesseract')) return;
+      if (!paddleTier && (o.engine === 'paddle' || !ids.every(function (id) { return !!langInfo(id); }))) return;
+      var fs = filesFor(ids, t), nc = sum(fs, true);
+      if (!fs) return;
+      if (t === 'medium' && nc > 0) return;            /* High accuracy only when the person chose it, or it is already here */
+      cands.push({ id: t, name: 'Text reader', kind: 'model', quality: QUALITY[t], speed: SPEED[t], supportId: SUPPORT[t], bytes: nc, cached: nc === 0 });
+    });
+    if (!cands.length) return { tier: 'fast', reasons: [] };
+    var label = function (t) { return tierInfo(t).short; };
+    if (navigator.onLine === false) {
+      var here = cands.filter(function (c) { return c.cached; }).sort(function (a, b) { return b.quality - a.quality; })[0];
+      if (here) return { tier: here.id, reasons: here.id === 'small' ? [] : ['You are offline, so the reader already on this device is used (' + label(here.id) + ').'] };
+      return { tier: cands.filter(function (c) { return c.id === 'small'; }).length ? 'small' : cands[0].id, reasons: ['You are offline, and the text reader has not been downloaded yet.'], offline: true };
+    }
+    var D = LE.downloads;
+    if (D && typeof D.pick === 'function') {
+      if (o.prefetch) cands.forEach(function (c) { if (c.id === 'small') c.fetch = function (fo) { return prefetch(ids, 'small', fo && fo.signal); }; });
+      var r = D.pick(cands);
+      if (r && r.now) return { tier: r.now.id, reasons: r.now.id !== 'small' && r.now.cached && cands.some(function (c) { return c.id === 'small' && !c.cached; }) ? ['The reader already on this device is used (' + label(r.now.id) + ').'] : [] };
+    }
+    var ok = cands.filter(function (c) { return supportOf(c.id) !== 'unsupported'; }).sort(function (a, b) { return b.quality - a.quality; });
+    return { tier: (ok[0] || cands[0]).id, reasons: [] };
+  }
+
+  /* o: { langs | lang, tier: 'auto'|'small'|'medium'|'better'|'fast', engine, prefetch } */
+  async function plan(o) {
+    o = o || {};
+    var ids = langList(o.langs || o.lang || 'eng').slice(0, 3), requested = o.tier || 'auto', tier = requested, reasons = [], choice = null;
+    await refresh();
+    available().catch(function () {});
+    if (isChoice(tier)) {
+      var rs = await resolveTier(ids, tier, o);
+      tier = rs.tier; choice = rs.choice; reasons = reasons.concat(rs.reasons);
+      if (isStd(tier) && broken[baseTier(tier)]) { reasons.push(choiceInfo(choice).label + ' did not work here earlier, so the classic reader is used.'); tier = 'fast'; }
+    } else if (tier === 'auto') {
+      var pk = await pickTier(ids, o);
+      tier = pk.tier; reasons = reasons.concat(pk.reasons);
+      lastAuto[ids.join('+')] = tier;
+      if (ids.length === 1) lastAuto[ids[0]] = tier;
+    } else if (isStd(tier)) {
+      try { await paddle(); } catch (e) { reasons.push('The standard reader did not load, so the classic reader is used.'); tier = 'fast'; }
+      if (baseTier(tier) === 'medium' && supportOf('medium') === 'unsupported') { tier = 'small' + (lineData(tier) === 'best' ? '-best' : ''); reasons.push('Most accurate does not run on this device, so Balanced is used.'); }
+      if (isStd(tier) && broken[baseTier(tier)]) { reasons.push((tierInfo(baseTier(tier)) || { short: 'That option' }).short + ' did not work here earlier, so the classic reader is used.'); tier = 'fast'; }
+    }
+    if (!choice) choice = CHOICE_OF[requested] || 'balanced';
+    if ((tier === 'fast' || tier === 'better') && !ids.every(function (id) { return !!langInfo(id); })) {
+      reasons.push('The classic reader has no data for ' + ids.filter(function (id) { return !langInfo(id); }).map(function (id) { var r = routeInfo(id); return r ? r.label : id; }).join(', ') + '.');
+    }
+    if (tier === 'better') ids.forEach(function (id) { var p = langInfo(id); if (p && !p.best) reasons.push(p.label + ' has no sharper data, so its standard data is used.'); });
+    var files = filesFor(ids, tier) || [], engine, route;
+    if (tier === 'fast' || tier === 'better') { engine = 'tesseract'; route = { det: null, rec: [], tess: ids.filter(function (id) { return !!langInfo(id); }) }; }
+    else {
+      var rt = LE.ocrPaddle.route(ids, baseTier(tier));
+      engine = rt.engine;
+      route = { det: rt.det, rec: rt.rec.slice(), tess: rt.tess.slice(), primary: rt.primary };
+      rt.groups.forEach(function (g) { if (!g.rec) { var nm = g.langs.map(function (l) { var r = routeInfo(l); return r ? r.label : l; }).join(', '); reasons.push(nm + ' is read line by line, so the reading data for ' + nm + ' is part of the download.'); } });
+    }
+    return { tier: tier, choice: choice, requested: requested, engine: engine, route: route, langs: ids, lineData: isStd(tier) ? lineData(tier) : tier === 'better' ? 'best' : 'fast',
+      files: files.map(function (f) { return { id: f.id, bytes: f.bytes, cached: f.cached }; }), bytes: sum(files), notCached: sum(files, true), reasons: reasons };
+  }
+
+  /* "Detect": the standard reader reads the page with its multi-script reader and the script with most letters wins.
+     weak: more than 15 % of the lines scored under 0.5 and many of them do not look like Latin text (another script). */
+  var SCRIPT_LANG = { Latin: 'eng', Han: 'chi_sim', Japanese: 'jpn', Hangul: 'kor', Arabic: 'ara', Devanagari: 'hin', Cyrillic: 'rus', Greek: 'ell',
+    Hebrew: 'heb', Thai: 'tha', Bengali: 'ben', Tamil: 'tam', Telugu: 'tel', Kannada: 'kan', Malayalam: 'mal', Gujarati: 'guj', Gurmukhi: 'pan', Oriya: 'ori',
+    Sinhala: 'sin', Georgian: 'kat', Armenian: 'hye', Ethiopic: 'amh' };
+  async function detect(src, opts) {
+    opts = opts || {};
+    var P = await paddle();
+    var r = await P.recognize(src, { langs: ['eng'], tier: 'small', signal: opts.signal, onProgress: opts.onProgress, confirmed: !!opts.confirmed, quiet: !!opts.quiet });
+    var counts = P._internals.scriptCounts(r.text), total = 0, best = 'Latin', n = 0;
+    Object.keys(counts).forEach(function (k) { total += counts[k]; if (counts[k] > n) { n = counts[k]; best = k; } });
+    if (counts.Japanese && counts.Han && counts.Japanese * 4 >= counts.Han) best = 'Japanese';   /* kana with kanji: Japanese */
+    var lines = r.lines.length, low = r.lines.filter(function (l) { return l.confidence < 50; });
+    var odd = low.filter(function (l) { var t = l.text.replace(/\s/g, ''), latin = (t.match(/[A-Za-z]/g) || []).length; return !t.length || latin / t.length < 0.6 || l.confidence < 30; }).length;
+    var weak = lines > 0 && low.length / lines > 0.15 && odd >= Math.max(2, lines * 0.1);
+    /* the multi-script reader cannot write Hangul, Arabic, Devanagari or Cyrillic: such lines come back empty (and are
+       dropped) or as a few stray marks. Lines found but mostly not read: another script, so the person is asked. */
+    /* Printed text gives about 2 to 3 characters per line height of width (benchmark B pages 2.3 to 2.8; a photo more); the
+       Hindi page read as "R RR" gave 0.18. */
+    var found = r.found == null ? lines : r.found, chars = 0, room = 0;
+    r.lines.forEach(function (l) { chars += l.text.replace(/\s/g, '').length; room += (l.bbox.x1 - l.bbox.x0) / Math.max(1, l.bbox.y1 - l.bbox.y0); });
+    if (found > 0 && (lines / found < 0.5 || chars < 0.6 * room)) weak = true;
+    var lang = SCRIPT_LANG[best] || 'eng';
+    if (best === 'Latin' && opts.latin && langList(opts.latin).length) lang = langList(opts.latin)[0];   /* keep the person's Latin-script language */
+    return { langs: [lang], script: best, share: total ? n / total : 0, weak: weak, lines: lines };
+  }
+  /* ---------- searchable PDF: invisible text layer, word by word ---------- */
+  /* Tesseract's "GlyphLessFont" (Apache-2.0, tesseract-ocr/tesseract src/api/pdf_ttf.h): a 572-byte TrueType font whose every glyph is blank,
+   * with CID = UTF-16 code unit and an identity ToUnicode map. Text drawn in render mode 3 selects, searches and copies as Unicode. */
+  var GLYPHLESS_TTF = 'AAEAAAAKAIAAAwAgT1MvMlbeyJQAAAEoAAAAYGNtYXAACgA0AAABkAAAAB5nbHlmFSJBJAAAAbgAAAAYaGVhZAt48WUAAACsAAAANmhoZWEMAgQCAAAA5AAAACRobXR4BAAAAAAAAYgAAAAIbG9jYQAMAAAAAAGwAAAABm1heHAABAAFAAABCAAAACBuYW1l8usW2gAAAdAAAABLcG9zdAABAAEAAAIcAAAAIAABAAAAAQAAsJRxEF8PPPUEBwgAAAAAAM+a/G4AAAAA1MOn8gAAAAAEAAgAAAAAEAACAAAAAAAAAAEAAAgA//8AAAQAAAAAAAQAAAEAAAAAAAAAAAAAAAAAAAACAAEAAAACAAQAAQAAAAAAAQAAAAAAAAAAAAAAAAAAAAAAAwAAAZAABQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAUAAQABAAAAAAAAAAAAAAAAAAAAAAAAAAAAR09PRwBAAAAAAAAB//8AAAABAAGAAAAAAAAAAAAAAAAAAAABAAAAAAAABAAAAAAAAAIAAQAAAAAAFAADAAAAAAAUAAYACgAAAAAAAAAAAAAAAAAMAAAAAQAAAAAEAAgAAAMAADEhESEEAPwACAAAAAADACoAAAADAAAABQAWAAAAAQAAAAAABQALABYAAwABBAkABQAWAAAAVgBlAHIAcwBpAG8AbgAgADEALgAwVmVyc2lvbiAxLjAAAAEAAAAAAAAAAAAAAAAAAQAAAAAAAAAAAAAAAAAAAAA=';
+  var TOUNICODE = '/CIDInit /ProcSet findresource begin\n12 dict begin\nbegincmap\n/CIDSystemInfo\n<<\n  /Registry (Adobe)\n  /Ordering (UCS)\n  /Supplement 0\n>> def\n/CMapName /Adobe-Identity-UCS def\n/CMapType 2 def\n1 begincodespacerange\n<0000> <FFFF>\nendcodespacerange\n1 beginbfrange\n<0000> <FFFF> <0000>\nendbfrange\nendcmap\nCMapName currentdict /CMap defineresource pop\nend\nend\n';
+
+  function b64(s) { var bin = atob(s), u = new Uint8Array(bin.length); for (var i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i); return u; }
+
+  function addGlyphlessFont(pdfDoc) {
+    var L = global.PDFLib, ctx = pdfDoc.context, N = L.PDFName, ttf = ctx.register(ctx.stream(b64(GLYPHLESS_TTF), { Length1: 572 }));
+    /* CIDToGIDMap: every CID -> glyph 1 (the blank glyph). 128 KB raw; stored uncompressed here and deflated by pdf-lib's save via useObjectStreams off + a Flate filter */
+    var map = new Uint8Array(131072); for (var i = 0; i < 65536; i++) { map[i * 2] = 0; map[i * 2 + 1] = 1; }
+    var mapStream = ctx.flateStream(map);
+    var toUni = ctx.register(ctx.flateStream(TOUNICODE));
+    var desc = ctx.register(ctx.obj({ Type: 'FontDescriptor', FontName: 'GlyphLessFont', Flags: 5, FontBBox: [0, 0, 500, 1000], ItalicAngle: 0, Ascent: 1000, Descent: -1, CapHeight: 1000, StemV: 80, FontFile2: ttf }));
+    var cid = ctx.register(ctx.obj({ Type: 'Font', Subtype: 'CIDFontType2', BaseFont: 'GlyphLessFont', CIDSystemInfo: { Registry: L.PDFString.of('Adobe'), Ordering: L.PDFString.of('Identity'), Supplement: 0 }, FontDescriptor: desc, CIDToGIDMap: ctx.register(mapStream), DW: 500 }));
+    return ctx.register(ctx.obj({ Type: 'Font', Subtype: 'Type0', BaseFont: 'GlyphLessFont', Encoding: 'Identity-H', DescendantFonts: [cid], ToUnicode: toUni }));
+  }
+
+  function hexOf(str) {
+    var out = '';
+    for (var i = 0; i < str.length; i++) { var c = str.charCodeAt(i); out += (c < 4096 ? (c < 256 ? (c < 16 ? '000' : '00') : '0') : '') + c.toString(16); }
+    return out;
+  }
+
+  /* Draw every OCR word of one page. `toPdf(px, py)` maps a pixel of the OCR image to PDF user space (pdf.js viewport.convertToPdfPoint).
+     Text extractors (pdf.js among them) rebuild lines and spaces from positions, so the layer is drawn the way they read:
+     - every word of a line shares the line's angle and size, and a line within 1.5 degrees of level is drawn level;
+     - a level line stretches each word to its width (Tz); a tilted line keeps one scale for the line (extractors compare
+       tilted positions through the whole text matrix) and fits each word with character spacing, kept under the
+       0.1 em that would read as a space inside the word;
+     - the gap before the next word is drawn between 0.25 and 0.5 em (narrower and the space is lost, wider and it turns
+       into several), unless the words really are far apart (over 2 em: table cells, columns). */
+  function drawWords(L, page, fontName, res, toPdf, pxToPt) {
+    var ops = [L.pushGraphicsState(), L.beginText(), L.setTextRenderingMode(L.TextRenderingMode.Invisible)];
+    var wrote = 0, PO = L.PDFOperator, PN = L.PDFNumber, NM = L.PDFName, num = function (v, d) { return PN.of(+v.toFixed(d)); };
+    res.lines.forEach(function (ln) {
+      var lastIdx = ln.words.length - 1, items = [];
+      ln.words.forEach(function (w, wi) {
+        var text = w.text.replace(/[\u0000-\u001f\u007f]/g, '');
+        if (!text) return;
+        var p0 = toPdf(w.base.x0, w.base.y0), p1 = toPdf(w.base.x1, w.base.y1);
+        items.push({ text: text, space: wi < lastIdx, p0: p0, wPt: Math.hypot(p1[0] - p0[0], p1[1] - p0[1]), size: (w.size || ln.size) * pxToPt });
+      });
+      if (!items.length) return;
+      var bl = ln.baseline, ang;
+      if (bl && bl.x1 !== bl.x0) { var b0 = toPdf(bl.x0, bl.y0), b1 = toPdf(bl.x1, bl.y1); ang = Math.atan2(b1[1] - b0[1], b1[0] - b0[0]); }
+      else { var last = items[items.length - 1]; ang = items.length > 1 ? Math.atan2(last.p0[1] - items[0].p0[1], last.p0[0] - items[0].p0[0]) : 0; }
+      if (Math.abs(ang) < 1.5 * Math.PI / 180) ang = 0;
+      var c = Math.cos(ang), s = Math.sin(ang);
+      /* Ascent is 1000 and Descent -1, so the font size is the ascender height; every glyph advances 500/1000 of it */
+      var sz = items.map(function (it) { return it.size; }).sort(function (x, y) { return x - y; });
+      var size = Math.max(1, sz[sz.length >> 1]);
+      items.forEach(function (it, i) {
+        var nx = items[i + 1];
+        if (!nx) return;
+        var dist = (nx.p0[0] - it.p0[0]) * c + (nx.p0[1] - it.p0[1]) * s, gap = dist - it.wPt;
+        if (gap <= 2 * size) it.wPt = Math.max(it.wPt * 0.5, Math.min(dist - 0.25 * size, Math.max(dist - 0.5 * size, it.wPt)));
+      });
+      ops.push(PO.of('Tf', [NM.of(fontName), num(size, 2)]));
+      var k = 1;
+      if (ang) {
+        var rs = items.map(function (it) { return it.wPt / (it.text.length * 0.5 * size); }).sort(function (x, y) { return x - y; });
+        k = Math.max(0.1, Math.min(10, rs[rs.length >> 1]));
+        ops.push(PO.of('Tz', [num(k * 100, 2)]));
+      }
+      items.forEach(function (it) {
+        var n = it.text.length, tc = 0;
+        if (ang) tc = Math.max(-0.18 * size / k, Math.min(0.09 * size / k, it.wPt / (n * k) - 0.5 * size));
+        else ops.push(PO.of('Tz', [num(Math.max(10, Math.min(1000, it.wPt / (n * 0.5 * size) * 100)), 2)]));
+        ops.push(PO.of('Tc', [num(tc, 3)]));
+        ops.push(L.setTextMatrix(+c.toFixed(5), +s.toFixed(5), +(-s).toFixed(5), +c.toFixed(5), +it.p0[0].toFixed(2), +it.p0[1].toFixed(2)));
+        ops.push(L.showText(L.PDFHexString.of(hexOf(it.text + (it.space ? ' ' : '')))));
+        wrote++;
+      });
+    });
+    ops.push(L.endText(), L.popGraphicsState());
+    if (wrote) page.pushOperators.apply(page, ops);
+    return wrote;
+  }
+
+  /* A rerun replaces the text layer an earlier run added instead of stacking a second copy on top (copy, search and
+     Save text would then hold every word twice). Only content streams of exactly our shape are removed: one invisible
+     text block drawn in GlyphLessFont. Returns how many were removed. */
+  function stripOldLayer(L, doc, page) {
+    var ctx = doc.context, N = L.PDFName, node = page.node, c = node.get(N.of('Contents'));
+    var arr = c && ctx.lookup(c);
+    if (!(arr instanceof L.PDFArray)) return 0;   /* a single stream is the page itself, never only our layer */
+    var keep = [], removed = 0;
+    for (var i = 0; i < arr.size(); i++) {
+      var ref = arr.get(i), s = ctx.lookup(ref), ours = false;
+      try {
+        var raw = s instanceof L.PDFRawStream ? L.decodePDFRawStream(s).decode() : (s && s.getContents ? s.getContents() : null);
+        if (raw && raw.length < 4e6) {
+          var txt = ''; for (var k = 0; k < raw.length; k += 8192) txt += String.fromCharCode.apply(null, raw.subarray(k, k + 8192));
+          ours = /^\s*q\s+BT\s+3\s+Tr\s/.test(txt) && /\/GlyphLessFont\s/.test(txt) && /ET\s+Q\s*$/.test(txt) && !/\bDo\b|\bre\b|\bBI\b/.test(txt);
+        }
+      } catch (e) { ours = false; }
+      if (ours) removed++; else keep.push(ref);
+    }
+    if (removed) node.set(N.of('Contents'), ctx.obj(keep));
+    return removed;
+  }
+
+  /* ---------- which pages need reading ---------- */
+  function isPdfjsDoc(x) { return x && typeof x.getPage === 'function' && typeof x.numPages === 'number'; }
+  function u8(b) { return b instanceof Uint8Array ? b : new Uint8Array(b); }
+  function openPdfjs(bytes) {
+    var pj = global.pdfjsLib;
+    if (pj.GlobalWorkerOptions && !pj.GlobalWorkerOptions.workerSrc) pj.GlobalWorkerOptions.workerSrc = abs('assets/vendor/pdf.worker.min.js');
+    return pj.getDocument({ data: u8(bytes).slice(), isEvalSupported: false }).promise;   /* never without isEvalSupported: false (CVE-2024-4367) */
+  }
+  /* A page "needs reading" when it has (almost) no text and paints an image: a scan or a photo of a page. 0-based page numbers. */
+  async function status(input, opts) {
+    opts = opts || {};
+    var own = !isPdfjsDoc(input), pdf = own ? await openPdfjs(input) : input;
+    try {
+      var n = Math.min(pdf.numPages, opts.maxPages || 2000), out = { count: pdf.numPages, pages: [], scans: [], text: [] };
+      var O = global.pdfjsLib && global.pdfjsLib.OPS;
+      for (var p = 1; p <= n; p++) {
+        checkSignal(opts.signal);
+        var page = await pdf.getPage(p), tc = await page.getTextContent(), chars = 0, picture = false;
+        (tc.items || []).forEach(function (it) { chars += String(it.str || '').replace(/\s/g, '').length; });
+        if (chars <= 25 && O) {
+          try {
+            var ol = await page.getOperatorList();
+            picture = ol.fnArray.some(function (f) { return f === O.paintImageXObject || f === O.paintInlineImageXObject || f === O.paintJpegXObject || f === O.paintImageXObjectRepeat; });
+          } catch (e) { picture = false; }
+        }
+        var row = { page: p - 1, chars: chars, picture: picture, scan: chars <= 25 && picture };
+        out.pages.push(row);
+        (row.scan ? out.scans : chars > 25 ? out.text : []).push(p - 1);
+        page.cleanup();
+        if (p % 8 === 0) await sleep(0);
+      }
+      return out;
+    } finally { if (own) { try { pdf.destroy(); } catch (e) { /* ignore */ } } }
+  }
+
+
+  /* Gets the engine for a tier ready before the first page (downloads, worker), so progress shows before page 1. A tier
+     that cannot run here gives way to the next one down (spec 7); returns the tier that will read. */
+  async function ready(ids, tier, opts, progress, scope) {
+    var fell = false;
+    scope = scope || {};
+    for (;;) {
+      checkSignal(opts.signal);
+      if (tier === 'fast' || tier === 'better') {
+        var known = ids.filter(function (id) { return !!langInfo(id); });
+        if (!known.length) throw coded('The classic reader has no data for ' + ids.join(', ') + '.', 'language');
+        if (fell) await askClassic(known, tier === 'better' ? 'best' : 'fast', opts);
+        await load(known, progress, opts.signal, { data: tier === 'better' ? 'best' : 'fast' });
+        return tier;
+      }
+      if (isBroken(tier, scope)) { tier = nextDown(tier, scope); fell = true; continue; }
+      try {
+        var P = await paddle();
+        await P.load({ langs: ids, tier: baseTier(tier), signal: opts.signal, onProgress: progress, confirmed: !!opts.confirmed && !fell, quiet: !!opts.quiet, webgpu: baseTier(tier) === 'medium' && webgpuOk(), extraBytes: classicExtra(ids, tier) });
+        return tier;
+      } catch (e) {
+        if (isAbort(e) || !(e && FALLBACK[e.code])) throw e;
+        markBroken(tier, e, scope);
+        tier = nextDown(tier, scope);
+        fell = true;
+      }
+    }
+  }
+
+  /* opts: lang | langs, tier (default 'fast' for the old call with only `lang`, 'auto' with `langs`), pages (1-based), dpi,
+     skipTextPages (default true), signal, minConfidence (default 25), timeoutMs, confirmed (the person already agreed to the
+     download), onProgress({ stage: 'engine'|'language'|'download'|'starting'|'start'|'page'|'page-done', loaded, total,
+     fraction, page, index, count, words, ms }).
+     The bytes returned carry .report = { pages:[{ page (1-based), words, uncertain, confidence, ms, weak, engine, lines } | { page, skipped }],
+     words, uncertain, skipped, weak:[page], tier, engines:[...], fallback? }. */
+  async function makeSearchable(pdfBytes, opts) {
+    opts = opts || {};
+    var L = global.PDFLib, pj = global.pdfjsLib;
+    if (!L || !pj) throw new Error('makeSearchable needs pdf-lib and pdf.js on the page');
+    var signal = opts.signal, dpi = opts.dpi || defaults().dpi, progress = opts.onProgress || function () {};
+    var ids = langList(opts.langs || opts.lang || 'eng').slice(0, 3);
+    var asked = opts.tier || (opts.langs ? 'auto' : 'fast'), tier = asked;
+    if (tier === 'auto') tier = (await plan({ langs: ids, tier: 'auto', prefetch: true })).tier;
+    else if (isChoice(tier)) tier = (await resolveTier(ids, tier)).tier;
+    var first = tier, scope = {};   /* tiers that failed in this job */
+    tier = await ready(ids, tier, opts, function (p) { progress(Object.assign({ page: 0 }, p)); }, scope);
+    checkSignal(signal);
+    var bytes = u8(pdfBytes);
+    var pdf = await openPdfjs(bytes);
+    try {
+      var doc;
+      try { doc = await L.PDFDocument.load(bytes, { ignoreEncryption: false, updateMetadata: false }); }
+      catch (e) { var le = new Error('This PDF is locked with a password. Unlock it first, then make it searchable.'); le.code = 'locked'; throw le; }
+      var fontRef = null, FNAME = 'GlyphLessFont';
+      var wanted = opts.pages && opts.pages.length ? opts.pages.slice() : Array.apply(null, { length: pdf.numPages }).map(function (_, i) { return i + 1; });
+      var report = { pages: [], words: 0, uncertain: 0, skipped: 0, weak: [], tier: tier, choice: isChoice(asked) ? asked : choiceOfSetup(tier, ids, LE.ocrPaddle), engines: [] };
+      if (first !== tier) report.fallback = { from: first, to: tier, code: isBroken(first, scope) };
+      for (var wi = 0; wi < wanted.length; wi++) {
+        checkSignal(signal);
+        var pn = wanted[wi];
+        if (pn < 1 || pn > pdf.numPages) continue;
+        var pg = await pdf.getPage(pn), page = doc.getPage(pn - 1);
+        progress({ stage: 'page', page: pn, index: wi, count: wanted.length, fraction: wi / wanted.length });
+        if (opts.skipTextPages !== false) {
+          var tc = await pg.getTextContent(), chars = 0; tc.items.forEach(function (it) { chars += (it.str || '').replace(/\s/g, '').length; });
+          if (chars > 25) { report.pages.push({ page: pn, skipped: 'already has text' }); report.skipped++; pg.cleanup(); continue; }
+        }
+        var base = pg.getViewport({ scale: 1 }), scale = dpi / 72;
+        scale = Math.min(scale, Math.sqrt(cfg.maxPixels / (base.width * base.height)));
+        var vp = pg.getViewport({ scale: scale }), cv = document.createElement('canvas');
+        cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+        var cx = cv.getContext('2d', { willReadFrequently: true }); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+        var res;
+        try {
+          await pg.render({ canvasContext: cx, viewport: vp }).promise;
+          checkSignal(signal);
+          res = await recognize(cv, { langs: ids, tier: tier, signal: signal, dpi: Math.round(scale * 72), minConfidence: opts.minConfidence == null ? 25 : opts.minConfidence,
+            timeoutMs: opts.timeoutMs, confirmed: true, scope: scope, quiet: !!opts.quiet, onProgress: function (p) { if (p.stage === 'engine' || p.stage === 'language' || p.stage === 'download') progress(Object.assign({ page: pn }, p)); } });
+        } finally { cv.width = cv.height = 1; cx = null; pg.cleanup(); }   /* one page in memory at a time */
+        if (report.engines.indexOf(res.engine) < 0) report.engines.push(res.engine);
+        if (res.fallback && !report.fallback) report.fallback = res.fallback;
+        /* lines whose words were filtered keep only the surviving words */
+        var keep = new Set(res.words);
+        var res2 = { lines: res.lines.map(function (ln) { return Object.assign({}, ln, { words: ln.words.filter(function (w) { return keep.has(w); }) }); }).filter(function (ln) { return ln.words.length; }) };
+        if (!fontRef) fontRef = addGlyphlessFont(doc);
+        stripOldLayer(L, doc, page);
+        page.node.setFontDictionary(L.PDFName.of(FNAME), fontRef);
+        var nw = drawWords(L, page, FNAME, res2, function (x, y) { return vp.convertToPdfPoint(x, y); }, 1 / scale);
+        var unsure = res.words.filter(function (w) { return w.confidence < 60; }).length;
+        var weak = nw < 5 || res.confidence < 50;
+        /* what was written, for the panel's text preview: lines in page points (pdf.js scale-1 viewport, top-left origin), word confidence 0-100 */
+        var k = 1 / scale;
+        var pbox = function (b) { return { x: b.x0 * k, y: b.y0 * k, w: (b.x1 - b.x0) * k, h: (b.y1 - b.y0) * k }; };
+        var pq = function (q) { return q ? q.map(function (p) { return [p[0] * k, p[1] * k]; }) : null; };
+        var plines = opts.keepText === false ? null : res2.lines.map(function (ln) {
+          return { text: ln.words.map(function (w) { return w.text; }).join(' '), confidence: Math.round(ln.confidence || 0),
+            box: pbox(ln.bbox), quad: pq(ln.quad), engine: ln.engine || res.engine, dir: ln.dir || 'ltr',
+            words: ln.words.map(function (w) { return { text: w.text, confidence: Math.round(w.confidence), box: pbox(w.bbox) }; }) };
+        });
+        var prow = { page: pn, words: nw, uncertain: unsure, confidence: Math.round(res.confidence), ms: res.ms, weak: weak, engine: res.engine, tier: res.tier };
+        if (plines) prow.lines = plines;
+        report.pages.push(prow);
+        report.words += nw; report.uncertain += unsure; if (weak) report.weak.push(pn);
+        res = res2 = keep = null;
+        progress({ stage: 'page-done', page: pn, index: wi + 1, count: wanted.length, fraction: (wi + 1) / wanted.length, words: nw });
+      }
+      checkSignal(signal);
+      var out = await doc.save({ useObjectStreams: false });
+      out.report = report;
+      return out;
+    } finally { try { pdf.destroy(); } catch (e) { /* ignore */ } }
+  }
+
+  /* ---------- one page as text with its layout, in PDF points (contract C1, PageModel) ---------- */
+  /* input: a pdf.js document, PDF bytes, or { canvas, width, height } (width and height in points; without them a point is
+     72/dpi pixels). Points are top-left based on the page's unrotated scale-1 viewport (rotation 0); a page with /Rotate is
+     read upright and its boxes mapped back (model.rotate says by how much). Styles (LE.ocrStyle, when loaded) are added
+     with opts.styles !== false. The caller releases the render with model.release(). */
+  async function pageModel(input, opts) {
+    opts = opts || {};
+    var t0 = performance.now(), dpi = opts.dpi || defaults().dpi, own = false, canvas, toPt, perPt, W, H, rotate = 0, ownDoc = null;
+    if (input && input.canvas && !isPdfjsDoc(input)) {
+      canvas = input.canvas;
+      var k = input.width ? input.width / canvas.width : 72 / dpi;
+      perPt = 1 / k; W = input.width || canvas.width * k; H = input.height || canvas.height * k;
+      toPt = function (x, y) { return [x * k, y * k]; };
+    } else {
+      var pdf = isPdfjsDoc(input) ? input : (ownDoc = await openPdfjs(input));
+      try {
+        var pg = await pdf.getPage((opts.page || 0) + 1);
+        var v0 = pg.getViewport({ scale: 1, rotation: 0 }), vr1 = pg.getViewport({ scale: 1 });
+        rotate = pg.rotate || 0;
+        perPt = Math.min(dpi / 72, Math.sqrt(cfg.maxPixels / (vr1.width * vr1.height)));
+        var vr = pg.getViewport({ scale: perPt });
+        canvas = document.createElement('canvas'); own = true;
+        canvas.width = Math.round(vr.width); canvas.height = Math.round(vr.height);
+        var cx = canvas.getContext('2d', { willReadFrequently: true });
+        cx.fillStyle = '#fff'; cx.fillRect(0, 0, canvas.width, canvas.height);
+        await pg.render({ canvasContext: cx, viewport: vr }).promise;
+        W = v0.width; H = v0.height;
+        toPt = function (x, y) { var p = vr.convertToPdfPoint(x, y); return v0.convertToViewportPoint(p[0], p[1]); };
+        pg.cleanup();
+      } finally { if (ownDoc) { try { ownDoc.destroy(); } catch (e) { /* ignore */ } } }
+    }
+    var res;
+    try {
+      res = await recognize(canvas, { langs: langList(opts.langs || opts.lang || 'eng'), tier: opts.tier || 'auto', engine: opts.engine, signal: opts.signal,
+        onProgress: opts.onProgress, dpi: Math.round(perPt * 72), minConfidence: opts.minConfidence, confirmed: !!opts.confirmed, quiet: !!opts.quiet });
+    } catch (e) { if (own) canvas.width = canvas.height = 1; throw e; }
+    var len = 1 / perPt;
+    var mq = function (q) { return q.map(function (p) { return toPt(p[0], p[1]); }); };
+    var qOf = function (b) { return [[b.x0, b.y0], [b.x1, b.y0], [b.x1, b.y1], [b.x0, b.y1]]; };
+    var rect = function (q) {
+      var xs = q.map(function (p) { return p[0]; }), ys = q.map(function (p) { return p[1]; });
+      var x = Math.min.apply(null, xs), y = Math.min.apply(null, ys);
+      return { x: x, y: y, w: Math.max.apply(null, xs) - x, h: Math.max.apply(null, ys) - y };
+    };
+    var lines = res.lines.map(function (ln) {
+      var q = mq(ln.quad || qOf(ln.bbox)), bl = ln.baseline || { x0: ln.bbox.x0, y0: ln.bbox.y1, x1: ln.bbox.x1, y1: ln.bbox.y1 };
+      var b0 = toPt(bl.x0, bl.y0), b1 = toPt(bl.x1, bl.y1);
+      return {
+        text: ln.text, confidence: ln.confidence, bbox: rect(q), quad: q, angle: Math.atan2(b1[1] - b0[1], b1[0] - b0[0]) * 180 / Math.PI,
+        baseline: { x0: b0[0], y0: b0[1], x1: b1[0], y1: b1[1] }, size: (ln.size || 0) * len, dir: ln.dir || 'ltr', script: ln.script || null, engine: ln.engine || res.engine,
+        words: ln.words.map(function (w) {
+          var wq = mq(w.quad || qOf(w.bbox)), o = { text: w.text, confidence: w.confidence, bbox: rect(wq), quad: wq };
+          if (w.chars && w.base) {
+            var y = (w.base.y0 + w.base.y1) / 2;
+            o.chars = w.chars.map(function (c) { return { ch: c.ch, x0: toPt(c.x0, y)[0], x1: toPt(c.x1, y)[0] }; });
+          }
+          return o;
+        })
+      };
+    });
+    var blocks = (res.blocks || []).map(function (b) {
+      var bx = null;
+      b.lines.forEach(function (i) {
+        var r = lines[i] && lines[i].bbox;
+        if (!r) return;
+        if (!bx) bx = { x0: r.x, y0: r.y, x1: r.x + r.w, y1: r.y + r.h };
+        else { bx.x0 = Math.min(bx.x0, r.x); bx.y0 = Math.min(bx.y0, r.y); bx.x1 = Math.max(bx.x1, r.x + r.w); bx.y1 = Math.max(bx.y1, r.y + r.h); }
+      });
+      return { bbox: bx ? { x: bx.x0, y: bx.y0, w: bx.x1 - bx.x0, h: bx.y1 - bx.y0 } : { x: 0, y: 0, w: 0, h: 0 }, lines: b.lines.slice(), dir: b.dir || (lines[b.lines[0]] && lines[b.lines[0]].dir) || 'ltr' };
+    });
+    var model = {
+      page: opts.page || 0, width: W, height: H, rotate: rotate, engine: res.engine, tier: res.tier, choice: res.choice || null, langs: res.langs || null, ms: 0,
+      confidence: res.confidence || 0, scale: perPt, canvas: canvas, blocks: blocks, lines: lines,
+      release: function () { if (model.canvas && own) { model.canvas.width = model.canvas.height = 1; } model.canvas = null; }
+    };
+    if (res.fallback) model.fallback = res.fallback;
+    if (opts.styles !== false && LE.ocrStyle && typeof LE.ocrStyle.analyze === 'function' && res.lines.length) {
+      try {
+        var px = function (b) { return { x: b.x0, y: b.y0, w: b.x1 - b.x0, h: b.y1 - b.y0, x0: b.x0, y0: b.y0, x1: b.x1, y1: b.y1 }; };
+        var st = LE.ocrStyle.analyze(canvas, res.lines.map(function (ln) {
+          return { quad: ln.quad || qOf(ln.bbox), bbox: px(ln.bbox), text: ln.text, baseline: ln.baseline,
+            words: ln.words.map(function (w) { return { text: w.text, quad: w.quad || qOf(w.bbox), bbox: px(w.bbox) }; }) };
+        }), { dpi: perPt * 72, fonts: opts.fonts });
+        var conv = function (s) {
+          if (!s) return null;
+          var o = {};
+          Object.keys(s).forEach(function (key) { if (key !== 'words') o[key] = s[key]; });
+          /* analyze() was given the dpi, so its sizes are points already (sizePx keeps the pixels) */
+          return o;
+        };
+        (st && st.lines || []).forEach(function (s, i) {
+          if (!lines[i] || !s) return;
+          lines[i].style = conv(s);
+          (s.words || []).forEach(function (ws, j) { if (lines[i].words[j] && ws) lines[i].words[j].style = conv(ws); });
+        });
+        if (st && st.page) { model.pageStyle = conv(st.page); }
+      } catch (e) { /* styles are an extra: the text and boxes stand without them */ }
+    }
+    model.ms = Math.round(performance.now() - t0);
+    return model;
+  }
+
+  /* ---------- storage manager hooks ---------- */
+  async function cachedLanguages() {
+    await refresh();
+    var out = [];
+    PACKS.forEach(function (p) {
+      if (langHeld(p, 'fast')) out.push({ id: p.id, label: p.label, bytes: p.fast.bytes, url: abs(p.fast.path), data: 'fast' });
+      if (p.best && langHeld(p, 'best')) out.push({ id: p.id, label: p.label, bytes: p.best.bytes, url: abs(p.best.path), data: 'best' });
+    });
+    return out;
+  }
+  /* id: a language (both its data files), 'best-<id>' (only the sharper data), 'engine', or nothing (everything). */
+  async function clearCache(id) {
+    if (!global.caches || !(await caches.has(CACHE))) return 0;
+    var cache = await caches.open(CACHE), n = 0, onlyBest = /^best-/.test(id || ''), lid = onlyBest ? id.slice(5) : id;
+    for (var i = 0; i < PACKS.length; i++) {
+      var p = PACKS[i];
+      if (id && p.id !== lid) continue;
+      if (!onlyBest && await cache.delete(new Request(abs(p.fast.path)))) n++;
+      if (p.best && await cache.delete(new Request(abs(p.best.path)))) n++;
+    }
+    if (!id || id === 'engine') {
+      var eng2 = [ENGINE.worker, ENGINE.simd, ENGINE.plain];
+      for (var j = 0; j < eng2.length; j++) if (await cache.delete(new Request(abs(eng2[j])))) n++;
+    }
+    await refresh();
+    return n;
+  }
+
+  LE.ocr = {
+    config: function (o) {
+      if (o && o.root) { cfg.root = new URL(o.root, location.href).href; if (LE.ocrPaddle) LE.ocrPaddle.config({ root: cfg.root }); }
+      if (o && o.maxSide) cfg.maxSide = o.maxSide;
+      if (o && o.maxPixels) cfg.maxPixels = o.maxPixels;
+      if (o && o.params) cfg.params = o.params;
+      if (o && o.sendDpi != null) cfg.sendDpi = o.sendDpi;
+      return cfg;
+    },
+    defaults: defaults,
+    languages: languages,
+    /* the classic list in the old shape (bytes: the fast data's size), with what is on this device */
+    languagesWithCache: async function () {
+      await refresh();
+      return PACKS.map(function (p) { return { id: p.id, label: p.label, script: p.script, rtl: p.rtl, bytes: p.fast.bytes, path: p.fast.path, bundled: p.bundled, url: abs(p.fast.path), licence: 'Apache-2.0 (tesseract-ocr/tessdata_fast)', cached: langHeld(p, 'fast'), best: p.best ? { bytes: p.best.bytes, cached: langHeld(p, 'best') } : null }; });
+    },
+    tiers: tiers, plan: plan, refresh: refresh, detect: detect, pageModel: pageModel,
+    /* the three reading options for these languages (Promise), and an old or stored choice -> an option id */
+    choices: choices, choicesNow: choicesNow, choiceId: choiceId, CHOICES: CHOICES,
+    available: available,
+    availableBest: function () { return available().then(function () { return Object.keys(availBest); }); },
+    engineBytes: function () { return hasSimd() ? ENGINE.simdBytes : ENGINE.plainBytes; },
+    engineCached: function () { return engineCached(); },
+    isLoaded: function () { return eng ? loadedKey : (LE.ocrPaddle && LE.ocrPaddle.isLoaded() ? 'standard' : null); },
+    hasSimd: hasSimd,
+    load: load, recognize: recognize, status: status, makeSearchable: makeSearchable, unload: unload,
+    cachedLanguages: cachedLanguages, clearCache: clearCache,
+    paddle: paddle,
+    _prep: prepCanvas, _toCanvas: toCanvas, _idsFromManifest: idsFromManifest,
+    _internals: { PACKS: PACKS, entryOf: entryOf, filesFor: filesFor, flatten: flatten, pickTier: pickTier, broken: broken, TIERS: TIERS, SUPPORT: SUPPORT,
+      setupFor: setupFor, choiceOfSetup: choiceOfSetup, baseTier: baseTier, lineData: lineData, lineDataOf: lineDataOf, resolveTier: resolveTier, isStd: isStd, tessFiles: tessFiles,
+      makeLineReader: makeLineReader,
+      /* tests: which classic data this copy carries ({ fast:[ids], best:[ids] }), as available() would find it */
+      avail: function (o) { if (o) { availP = Promise.resolve(o.fast.slice()); availFast = {}; availBest = {}; o.fast.forEach(function (id) { availFast[id] = true; }); (o.best || []).forEach(function (id) { availBest[id] = true; }); availDone = true; } return { fast: Object.keys(availFast), best: Object.keys(availBest), done: availDone }; },
+      /* the invisible text layer's font, for Make text editable (le-pdf-editable.js) */
+      addGlyphlessFont: addGlyphlessFont, hexOf: hexOf }
+  };
+  cfg.maxPixels = defaults().maxPixels;
+
+  /* What /device-check/ and LE.support.gate() know about this feature (docs/SUPPORT.md). A non-SIMD engine exists (2.2 times
+     slower), so SIMD is a "want" for the classic reader. Ambiguous answers (no deviceMemory on Safari and Firefox) leave
+     "Try anyway" on. The two standard tiers (spec 3.4) run onnxruntime-web, which needs SIMD. */
+  (global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || []).push({
+    id: 'ocr.read', name: 'Make scanned PDFs searchable', group: 'PDF Studio',
+    needs: ['wasm', 'worker'], wants: ['wasm-simd', 'cache-storage', 'device-memory-4gb'], memoryMB: 350, downloadMB: 8,
+    note: 'Reads the text in scanned pages on this device, so you can search, select and copy it.'
+  }, {
+    id: 'ocr.paddle-small', name: 'Read scans: Balanced', group: 'PDF Studio',
+    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['cache-storage'], memoryMB: 600, downloadMB: 34,
+    note: 'The standard text reader for scans and phone photos, on this device.'
+  }, {
+    id: 'ocr.paddle-medium', name: 'Read scans: Most accurate', group: 'PDF Studio',
+    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb', 'cache-storage'], memoryMB: 1400, downloadMB: 146,
+    note: 'A larger, slower text reader for hard pages. Best on a computer.'
+  });
+})(window);
+
+/* =====================================================================
+   Part 2: "Make searchable" in the PDF Studio
+   ===================================================================== */
+(function (global) {
+  'use strict';
+  var LE = global.LE || {};
+  var OCR = LE.ocr;
+  var PS = global.PS;
+  if (!PS || !PS.panels || !PS.S || !OCR) return;
+  var d = global.document;
+  var S = PS.S;
+  var el = PS.el, esc = PS.esc, $ = PS.$;
+  var MB = 1048576;
+
+  var I = {
+    scan: '<path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><path d="M8 9h8M8 12h8M8 15h5"/>',
+    text: '<path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/>',
+    copy: '<rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/>',
+    save: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    search: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    check: '<path d="M5 12.5l4.5 4.5L19.5 7"/>',
+    info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>'
+  };
+  function ic(name, cls) { return '<svg class="' + (cls || 'i') + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (I[name] || '') + '</svg>'; }
+  function h(tag, cls, html, attrs) { var n = el(tag, cls, html); Object.keys(attrs || {}).forEach(function (k) { n.setAttribute(k, attrs[k]); }); return n; }
+  function button(cls, html, onClick, attrs) { var b = h('button', cls, html, attrs); b.type = 'button'; if (onClick) b.addEventListener('click', onClick); return b; }
+  function say(m, ms) { if (PS.say) PS.say(m, ms); }
+  function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
+  function lsGet(k) { try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { localStorage.setItem(k, v); } catch (e) { /* private mode */ } }
+  function isAbort(e) { return e && (e.name === 'AbortError' || e.cancelled); }
+  function list(nums) { return nums.length === 1 ? String(nums[0]) : nums.slice(0, -1).join(', ') + ' and ' + nums[nums.length - 1]; }
+
+  function lsJson(k) { try { var v = JSON.parse(localStorage.getItem(k)); return v; } catch (e) { return null; } }
+  function lsDel(k) { try { localStorage.removeItem(k); } catch (e) { /* private mode */ } }
+
+  var DEF = OCR.defaults();
+  var TIER_IDS = ['quick', 'balanced', 'best'], MAX_LANGS = 3, DETECT = 'detect';
+  /* Choices kept on this device: le-ocr-langs (up to 3 ids, or ['detect']), le-ocr-tier, le-ocr-recent. The old single
+     le-ocr-lang is read once and moved over. */
+  function savedLangs() {
+    var v = lsJson('le-ocr-langs');
+    if (!Array.isArray(v)) {
+      var old = lsGet('le-ocr-lang');
+      v = old ? String(old).split('+') : ['eng'];
+      lsSet('le-ocr-langs', JSON.stringify(v)); lsDel('le-ocr-lang');
+    }
+    v = v.filter(function (x) { return typeof x === 'string' && /^[a-z_]{2,12}$/.test(x); }).slice(0, MAX_LANGS);
+    if (v.indexOf(DETECT) >= 0) v = [DETECT];
+    return v.length ? v : ['eng'];
+  }
+  /* le-ocr-tier held 'auto', 'small', 'medium', 'better' or 'fast' before the three options: moved over once */
+  function savedTier() {
+    var raw = lsGet('le-ocr-tier'), t = OCR.choiceId(raw);
+    if (raw != null && raw !== t) lsSet('le-ocr-tier', t);
+    return t;
+  }
+  var ST = {
+    status: {}, checking: {}, dismissed: {}, busy: false, last: null, pane: null, offer: null, avail: ['eng'], availBest: [],
+    langs: savedLangs(), tier: savedTier(),
+    /* recent choices lead the language list; the language already chosen counts as one */
+    recent: (function () { var r = lsJson('le-ocr-recent'); return Array.isArray(r) ? r.filter(function (x) { return typeof x === 'string' && x !== DETECT; }).slice(0, 6) : savedLangs().filter(function (x) { return x !== DETECT; }); })(),
+    picker: false, query: '', planInfo: null, ready: !!LE.ocrPaddle,
+    dpi: +lsGet('le-ocr-dpi') || DEF.dpi, onlyNoText: true, readScansForFind: false, sections: [],
+    preview: [], hl: null, pvAll: false
+  };
+  /* legacy readers of PS.ocr.state.lang */
+  Object.defineProperty(ST, 'lang', { get: function () { return ST.langs[0] === DETECT ? 'eng' : ST.langs.join('+'); }, set: function (v) { setLangs(String(v || 'eng').split('+')); } });
+  if (ST.dpi > DEF.maxDpi) ST.dpi = DEF.dpi;
+  OCR.available().then(function (ids) { ST.avail = ids; return OCR.availableBest(); }).then(function (b) { ST.availBest = b || []; render(); }, function () {});
+
+  function setLangs(ids) {
+    ids = (ids || []).filter(Boolean);
+    if (ids.indexOf(DETECT) >= 0) ids = [DETECT];
+    ids = ids.slice(0, MAX_LANGS);
+    if (!ids.length) ids = ['eng'];
+    ST.langs = ids;
+    lsSet('le-ocr-langs', JSON.stringify(ids));
+  }
+  function remember(ids) {
+    var r = ids.filter(function (x) { return x !== DETECT; }).concat(ST.recent.filter(function (x) { return ids.indexOf(x) < 0; })).slice(0, 6);
+    ST.recent = r; lsSet('le-ocr-recent', JSON.stringify(r));
+  }
+  function setTier(t) { ST.tier = OCR.choiceId(t); lsSet('le-ocr-tier', ST.tier); }
+  /* The option that reads, from the three cards for these languages: the chosen one, or Balanced while the chosen card is
+     off for them (Quick without their classic data; plan() says the same in its reasons). */
+  function effectiveTier(list) {
+    var c = list.filter(function (x) { return x.id === ST.tier; })[0];
+    if (!c || c.support !== 'unsupported') return ST.tier;
+    var ok = list.filter(function (x) { return x.id === 'balanced' && x.support !== 'unsupported'; })[0] || list.filter(function (x) { return x.support !== 'unsupported'; })[0];
+    return ok ? ok.id : ST.tier;
+  }
+  /* The languages the reader will use: Detect reads with English until the page says otherwise. */
+  function langsNow() { return ST.langs[0] === DETECT ? ['eng'] : ST.langs.slice(); }
+
+  /* The standard reader's table (routes, sizes) loads with the panel; nothing it describes is downloaded. */
+  function needPaddle() {
+    if (ST.ready) return;
+    OCR.paddle().then(function () { ST.ready = true; describe(); refreshPlan(); render(); }, function () { ST.ready = 'failed'; });
+  }
+  var planT = null, planSeq = 0;
+  function refreshPlan() {
+    clearTimeout(planT);
+    planT = setTimeout(function () {
+      var my = ++planSeq;
+      OCR.plan({ langs: langsNow(), tier: ST.tier }).then(function (p) { if (my !== planSeq) return; ST.planInfo = p; render(); }, function () {});
+    }, 60);
+  }
+
+  /* The storage manager names our cache entries (le-pwa.js lists 'le-models-v1' under "AI models"). */
+  function describe() {
+    if (!global.LEPwa || !LEPwa.describeModel) return false;
+    LEPwa.describeModel('ocr-engine', { name: 'Text reader', about: 'Reads the text in scanned pages (Make searchable)' });
+    OCR._internals.PACKS.forEach(function (l) {
+      LEPwa.describeModel('ocr-' + l.id, { name: 'Text reader: ' + l.label, about: 'Language data for Make searchable' });
+      if (l.best) LEPwa.describeModel('ocr-best-' + l.id, { name: 'Text reader: ' + l.label + ' (sharper)', about: 'Language data for the Classic, sharper quality' });
+    });
+    if (LE.ocrPaddle) LE.ocrPaddle.MODELS.forEach(function (m) { LEPwa.describeModel(m.id, { name: 'Text reader: ' + String(m.label).replace(/\s*\([^)]*\)\s*$/, ''), about: 'Reads the text in scans and photos (Make searchable)' }); });
+    return true;
+  }
+  if (!describe()) global.addEventListener('load', function () { if (!describe()) setTimeout(describe, 1500); });
+
+  /* ---------- which pages are scans ---------- */
+
+  function docIdsInUse() {
+    var ids = [];
+    S.pages.forEach(function (r) { if (r.docId && S.docs[r.docId] && ids.indexOf(r.docId) < 0) ids.push(r.docId); });
+    return ids;
+  }
+  /* { pages: refs in the document, scans: refs on scanned pages, checking: bool, text: refs with text } */
+  function summary() {
+    var out = { pages: S.pages.length, scans: 0, text: 0, checking: false, docs: [] };
+    var byDoc = {};
+    S.pages.forEach(function (r) {
+      if (!r.docId) return;
+      var st = ST.status[r.docId];
+      if (!st) { out.checking = true; return; }
+      var row = st.pages[r.pageIndex];
+      if (!row) return;
+      if (row.scan) { out.scans++; (byDoc[r.docId] = byDoc[r.docId] || []).push(r.pageIndex + 1); }
+      else if (row.chars > 25) out.text++;
+    });
+    Object.keys(byDoc).forEach(function (id) { out.docs.push({ docId: id, pages: byDoc[id].filter(function (p, i, a) { return a.indexOf(p) === i; }).sort(function (a, b) { return a - b; }) }); });
+    return out;
+  }
+  var checkTimer = null;
+  function scheduleCheck() { clearTimeout(checkTimer); checkTimer = setTimeout(check, 250); }
+  function check() {
+    docIdsInUse().forEach(function (id) {
+      if (ST.status[id] || ST.checking[id]) return;
+      var doc = S.docs[id];
+      if (!doc || !doc._pdfjs) return;
+      ST.checking[id] = true;
+      OCR.status(doc._pdfjs, { maxPages: 500 }).then(function (st) { ST.status[id] = st; }, function () { ST.status[id] = { count: 0, pages: [], scans: [], text: [] }; })
+        .then(function () { delete ST.checking[id]; refreshOffer(); render(); });
+    });
+    refreshOffer();
+  }
+
+  /* ---------- the offer: shown once per document, when it has scanned pages ---------- */
+
+  function refreshOffer() {
+    var stage = d.getElementById('ps-stage');
+    if (!stage) return;
+    var sm = summary();
+    var key = docIdsInUse().join('|');
+    var show = sm.scans > 0 && !ST.busy && !ST.dismissed[key] && S.pages.length && S.panel !== 'scan';
+    if (!show) { if (ST.offer) ST.offer.hidden = true; return; }
+    if (!ST.offer) {
+      ST.offer = h('div', 'por-offer', '', { role: 'region', 'aria-label': 'Scanned pages' });
+      stage.appendChild(ST.offer);
+      ST.offer.addEventListener('click', function (e) {
+        var b = e.target.closest('[data-por-offer]');
+        if (!b) return;
+        var a = b.getAttribute('data-por-offer');
+        ST.dismissed[docIdsInUse().join('|')] = true;
+        ST.offer.hidden = true;
+        if (a === 'go') { PS.openPanel('scan'); run({}); }
+      });
+    }
+    var all = sm.scans === sm.pages;
+    ST.offer.innerHTML = '<span class="por-offer-ic">' + ic('scan') + '</span>' +
+      '<p class="por-offer-t"><strong>' + (all ? (sm.pages === 1 ? 'This page is a scan.' : 'This PDF is a scan.') : esc(plural(sm.scans, 'page')) + ' ' + (sm.scans === 1 ? 'is a scan.' : 'are scans.')) + '</strong>' +
+      '<span>' + (all || sm.scans === 1 ? 'Its' : 'Their') + ' text can’t be searched, selected or copied yet.</span></p>' +
+      '<button class="btn btn-sm btn-ink por-offer-go" type="button" data-por-offer="go">' + ic('search') + '<span>Make searchable</span></button>' +
+      '<button class="ps-ib por-offer-x has-label" type="button" data-por-offer="close" aria-label="Not now" title="Not now">' + ic('close') + '<span>Not now</span></button>';
+    ST.offer.hidden = false;
+  }
+
+  /* ---------- the job ---------- */
+
+  var LANGS_BY = null;
+  function langRows() { if (!LANGS_BY || LANGS_BY.ready !== !!LE.ocrPaddle) { LANGS_BY = { ready: !!LE.ocrPaddle, rows: OCR.languages(), by: {} }; LANGS_BY.rows.forEach(function (l) { LANGS_BY.by[l.id] = l; }); } return LANGS_BY; }
+  function langLabel(id) { if (id === DETECT) return 'Detect the language'; var l = langRows().by[id]; return l ? l.label : id; }
+  function langsLabel(ids) { return ids.map(langLabel).join(', '); }
+  /* an option or setup id -> the option's name ('medium-best' read for Hindi is Most accurate) */
+  function tierLabel(id, langs) {
+    var c = OCR.CHOICES.filter(function (x) { return x.id === id; })[0];
+    if (!c && langs) { var cid = OCR._internals.choiceOfSetup(id, langs, LE.ocrPaddle); c = OCR.CHOICES.filter(function (x) { return x.id === cid; })[0]; }
+    if (!c) c = OCR.CHOICES.filter(function (x) { return x.id === OCR.choiceId(id); })[0];
+    return c ? c.label : id;
+  }
+
+  /* One question for everything the plan still has to download (docs/DOWNLOADS.md): LE.downloads stays silent in automatic
+     mode, asks once in "ask" mode or on a metered line. */
+  async function allowPlan(p) {
+    var D = LE.downloads;
+    try { if (D && D.used) D.used('ocr'); } catch (e) { /* ignore */ }
+    var need = p.notCached || 0;
+    if (!need) return { ok: true, bytes: 0 };
+    /* without the download manager: 60 MB or less without asking, more is not fetched (docs/DOWNLOADS.md) */
+    if (!D || !D.request) return need > 60e6 ? { ok: false, why: 'unavailable', bytes: need } : { ok: true, bytes: need };
+    var r = await D.request({ id: 'ocr-' + p.tier + '-' + p.langs.join('+'), name: 'Text reader (' + langsLabel(p.langs) + ')', bytes: need, kind: 'model', reason: 'Reads the text in scanned pages on this device' });
+    return { ok: !!r.ok, why: r.why, bytes: need };
+  }
+
+  /* Progress card with Cancel; Cancel stops the engine at once (it terminates the worker). */
+  function progressCard(label, ctrl) {
+    var pr = PS.progress(label, true);
+    var cb = d.querySelector('#ps-progress .ps-prog-cancel');
+    function onCancel() { ctrl.abort(); }
+    if (cb) cb.addEventListener('click', onCancel);
+    return {
+      set: function (done, total, sub) { try { pr.set(done, total, sub); } catch (e) { /* cancelled: the abort is already on its way */ } },
+      end: function () { if (cb) cb.removeEventListener('click', onCancel); pr.end(); }
+    };
+  }
+
+  /* Runs makeSearchable over a list of { bytes, pages } jobs with one progress card, one download chip and one cancel.
+     opts: { label, langs | lang, tier, dpi, skipTextPages }. One download question for the whole plan. */
+  async function readJobs(jobs, opts) {
+    opts = opts || {};
+    var ctrl = new AbortController(), dpi = opts.dpi || ST.dpi;
+    var langs = opts.langs ? opts.langs.slice(0, MAX_LANGS) : opts.lang ? String(opts.lang).split('+') : langsNow();
+    var total = jobs.reduce(function (a, j) { return a + j.pages.length; }, 0);
+    var card = progressCard(opts.label || 'Reading the text in your scans', ctrl);
+    var D = LE.downloads, chip = null, done = 0, t0 = 0, outs = [], p = null, supportId = 'ocr.read';
+    try {
+      if (LE.pdf && LE.pdf.ready) await LE.pdf.ready();
+      p = await OCR.plan({ langs: langs, tier: opts.tier || ST.tier, prefetch: true });
+      supportId = OCR._internals.SUPPORT[p.tier] || 'ocr.read';
+      var allow = await allowPlan(p);
+      if (!allow.ok) {
+        var e1 = new Error(allow.why === 'space' ? 'There is not enough space on this device for the text reader.' : 'Text reading needs a one-time download of ' + (allow.bytes / MB).toFixed(1) + ' MB. Press the button again when you are ready.');
+        e1.code = 'download'; throw e1;
+      }
+      if (allow.bytes && D && D.track) chip = D.track('ocr-' + p.tier + '-' + p.langs.join('+'), { name: 'Text reader (' + langsLabel(p.langs) + ')', bytes: allow.bytes, cancel: function () { ctrl.abort(); } });
+      var dl = { engine: 0, language: {}, download: 0 };
+      var got = function () { var s = dl.engine + dl.download; Object.keys(dl.language).forEach(function (k) { s += dl.language[k]; }); return Math.min(s, allow.bytes || s); };
+      function onProgress(e) {
+        if (e.stage === 'engine' || e.stage === 'language' || e.stage === 'download') {
+          if (e.stage === 'language') dl.language[e.lang + (e.data || '')] = e.cached ? 0 : e.loaded || 0;
+          else dl[e.stage] = e.cached ? 0 : e.loaded || 0;
+          var g = got();
+          if (chip) chip.progress(g, allow.bytes);
+          if (allow.bytes && g) card.set(g, allow.bytes, 'Getting the text reader ready (first time only) · ' + (g / MB).toFixed(1) + ' of ' + (allow.bytes / MB).toFixed(1) + ' MB');
+          else if (!done) card.set(0, 1, 'Starting the text reader');
+        } else if (e.stage === 'starting' || e.stage === 'start') {
+          if (chip && !done) { chip.done(); chip = null; }
+          if (!done) card.set(0, 1, 'Starting the text reader');
+        } else if (e.stage === 'page') {
+          if (!t0) t0 = Date.now();
+          var left = '';
+          if (done > 0) { var s = Math.round((Date.now() - t0) / done * (total - done) / 1000); left = s >= 5 ? ' · about ' + (s >= 90 ? Math.round(s / 60) + ' min' : s + ' s') + ' left' : ''; }
+          card.set(done, total, 'Page ' + (done + 1) + ' of ' + total + left);
+        } else if (e.stage === 'page-done') {
+          done++;
+          card.set(done, total, 'Page ' + Math.min(done + 1, total) + ' of ' + total);
+        }
+      }
+      for (var i = 0; i < jobs.length; i++) {
+        var out = await OCR.makeSearchable(jobs[i].bytes, { langs: p.langs, tier: p.tier, dpi: dpi, pages: jobs[i].pages, skipTextPages: opts.skipTextPages, signal: ctrl.signal, onProgress: onProgress, confirmed: true });
+        outs.push(out);
+      }
+      if (chip) chip.done();
+      if (LE.support && LE.support.reportSuccess) LE.support.reportSuccess(OCR._internals.SUPPORT[(outs[0] && outs[0].report && outs[0].report.tier) || p.tier] || supportId);
+      outs.plan = p;
+      return outs;
+    } catch (e) {
+      if (chip) { if (isAbort(e)) chip.done(); else chip.fail(e); }
+      if (!isAbort(e) && e.code !== 'download' && e.code !== 'locked' && LE.support && LE.support.reportFailure) LE.support.reportFailure(supportId, e);
+      throw e;
+    } finally {
+      card.end();
+      OCR.unload();                       /* an idle engine holds 100-400 MB: free it as soon as the job ends */
+    }
+  }
+
+  /* "Detect": read the first scanned page with the standard reader and pick the language from its script. */
+  async function detectLangs(job) {
+    if (!job || !job.pages.length || !LE.pdf) return null;
+    var doc = S.docs[job.docId], pdf = doc && doc._pdfjs;
+    if (!pdf) return null;
+    var ctrl = new AbortController(), card = progressCard('Finding the language', ctrl), cv = null;
+    try {
+      var pl = await OCR.plan({ langs: ['eng'], tier: 'small' });
+      if (pl.tier !== 'small') return null;
+      var allow = await allowPlan(pl);
+      if (!allow.ok) return null;
+      card.set(0, 1, 'Finding the language');
+      var pg = await pdf.getPage(job.pages[0]), vp = pg.getViewport({ scale: 150 / 72 });
+      cv = d.createElement('canvas'); cv.width = Math.round(vp.width); cv.height = Math.round(vp.height);
+      var cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height);
+      await pg.render({ canvasContext: cx, viewport: vp }).promise;
+      return await OCR.detect(cv, { signal: ctrl.signal, confirmed: true, latin: ST.recent.filter(function (id) { var l = langRows().by[id]; return l && l.script === 'Latin'; })[0] });
+    } catch (e) {
+      if (isAbort(e)) throw e;
+      return null;                        /* the standard reader is not here: read as English, as before */
+    } finally { if (cv) cv.width = cv.height = 1; card.end(); }
+  }
+
+  /* Replace a source document by its searchable copy. Page refs keep their rotation and annotations; Undo brings the old one back. */
+  function swapDoc(oldId, doc) {
+    S.docs[doc.id] = doc;
+    S.docNames[doc.id] = S.docNames[oldId] || doc.name;
+    if (S.formValues && S.formValues[oldId]) S.formValues[doc.id] = JSON.parse(JSON.stringify(S.formValues[oldId]));
+    if (S.fields && S.fields.some(function (f) { return f.docId === oldId; })) {
+      S.fields = S.fields.concat(S.fields.filter(function (f) { return f.docId === oldId; }).map(function (f) { return Object.assign({}, f, { docId: doc.id, key: doc.id + '|' + f.name }); }));
+    }
+    var old = ST.status[oldId];
+    PS.commitPages(function () { S.pages.forEach(function (r) { if (r.docId === oldId) r.docId = doc.id; }); }, 'Make searchable');
+    return old;
+  }
+
+  /* opts: { langs, tier, dpi, all (also pages that already have text) } */
+  function run(opts) {
+    opts = opts || {};
+    if (ST.busy) return Promise.resolve(null);
+    var go = function () { return runJob(opts); };
+    /* the device check for the setup this option uses with these languages (Most accurate on Russian runs the small
+       line finder, so it is checked as that) */
+    var tier = OCR.choiceId(opts.tier || ST.tier), sid = 'ocr.read';
+    try { var setup = OCR._internals.setupFor([].concat(opts.langs || langsNow()).join('+').split('+').filter(Boolean), tier, LE.ocrPaddle); if (OCR._internals.isStd(setup)) sid = OCR._internals.SUPPORT[setup] || OCR._internals.SUPPORT[OCR._internals.baseTier(setup)] || sid; } catch (e) { /* the general check */ }
+    if (sid === 'ocr.paddle-small') sid = 'ocr.read';
+    if (LE.support && LE.support.gate) return Promise.resolve(LE.support.gate(sid, { title: 'Make searchable', run: go, onCancel: function () {} }));
+    return go();
+  }
+  async function runJob(opts) {
+    var sm = summary(), jobs = [];
+    var all = opts.all != null ? opts.all : !ST.onlyNoText;
+    if (opts.jobs) jobs = opts.jobs.slice();
+    else if (all) {
+      docIdsInUse().forEach(function (id) {
+        var pages = [];
+        S.pages.forEach(function (r) { if (r.docId === id && pages.indexOf(r.pageIndex + 1) < 0) pages.push(r.pageIndex + 1); });
+        pages.sort(function (a, b) { return a - b; });
+        jobs.push({ docId: id, pages: pages });
+      });
+    } else jobs = sm.docs.map(function (x) { return { docId: x.docId, pages: x.pages }; });
+    jobs = jobs.filter(function (j) { return j.pages.length && S.docs[j.docId]; });
+    if (!jobs.length) { say(sm.checking ? 'Still checking the pages. Try again in a moment.' : 'Every page already has text you can search.'); return null; }
+    if (jobs.some(function (j) { return S.docs[j.docId].encrypted; })) { ST.last = { error: 'This PDF is locked with a password. Unlock it first (Bulk, then Password-protect or unlock).' }; render(); return null; }
+    ST.busy = true; ST.last = null; ST.preview = []; ST.hl = null; ST.picker = false;
+    if (PS.refreshOverlays) PS.refreshOverlays();
+    if (ST.offer) ST.offer.hidden = true;
+    render();
+    var t0 = Date.now(), langs = opts.langs || (ST.langs[0] === DETECT ? null : ST.langs.slice()), tier = opts.tier || ST.tier, detected = null;
+    try {
+      if (!langs) {
+        detected = await detectLangs(jobs[0]);
+        if (detected && detected.weak) {
+          ST.last = { detectWeak: true, script: detected.script };
+          ST.picker = true;
+          return ST.last;
+        }
+        langs = detected ? detected.langs : ['eng'];
+      }
+      remember(langs);
+      var outs = await readJobs(jobs.map(function (j) { return { bytes: S.docs[j.docId]._bytes, pages: j.pages }; }), { langs: langs, tier: tier, dpi: opts.dpi, skipTextPages: !all });
+      var rep = { pages: 0, words: 0, uncertain: 0, weak: [], skipped: 0, ms: 0, tier: null, engines: [], fallback: null }, preview = [];
+      for (var i = 0; i < jobs.length; i++) {
+        var r = outs[i].report || { pages: [] };
+        if (r.tier && !rep.tier) rep.tier = r.tier;
+        (r.engines || []).forEach(function (e) { if (rep.engines.indexOf(e) < 0) rep.engines.push(e); });
+        if (r.fallback && !rep.fallback) rep.fallback = r.fallback;
+        var doc = await LE.pdf.open(outs[i], { name: S.docs[jobs[i].docId].name });
+        var oldStatus = swapDoc(jobs[i].docId, doc);
+        /* the new document's page status is known: what was a scan now has text */
+        if (oldStatus) ST.status[doc.id] = { count: oldStatus.count, pages: oldStatus.pages.map(function (p) { var hit = r.pages.filter(function (x) { return x.page === p.page + 1 && !x.skipped; })[0]; return hit ? { page: p.page, chars: 99, picture: p.picture, scan: false, read: true } : p; }), scans: [], text: [] };
+        r.pages.forEach(function (p) {
+          if (p.skipped) { rep.skipped++; return; }
+          rep.pages++;
+          if (!p.lines) return;
+          S.pages.forEach(function (ref) { if (ref.docId === doc.id && ref.pageIndex === p.page - 1) preview.push({ uid: ref.uid, docId: doc.id, pageIndex: p.page - 1, lines: p.lines, words: p.words, uncertain: p.uncertain, confidence: p.confidence }); });
+        });
+        rep.words += r.words || 0; rep.uncertain += r.uncertain || 0;
+        (r.weak || []).forEach(function (pn) { var idx = -1; S.pages.forEach(function (ref, k) { if (idx < 0 && ref.docId === doc.id && ref.pageIndex === pn - 1) idx = k; }); rep.weak.push(idx >= 0 ? idx + 1 : pn); });
+      }
+      rep.ms = Date.now() - t0;
+      ST.last = { ok: true, report: rep, langs: langs, tier: rep.tier || (outs.plan && outs.plan.tier), choice: (outs.plan && outs.plan.choice) || OCR.choiceId(tier), asked: tier, reasons: (outs.plan && outs.plan.reasons) || [], detected: detected, dpi: opts.dpi || ST.dpi };
+      ST.preview = preview; ST.hl = null; ST.pvAll = false;
+      ST.dismissed[docIdsInUse().join('|')] = true;
+      say(rep.pages ? plural(rep.pages, 'page') + ' made searchable. Search with Ctrl+F or the magnifier.' : 'Nothing needed reading.', 4200);
+      return ST.last;
+    } catch (e) {
+      ST.last = isAbort(e) ? { stopped: true } : { error: e && e.message ? e.message : 'The text could not be read.', code: e && e.code };
+      if (isAbort(e)) say('Stopped. The document is unchanged.');
+      return ST.last;
+    } finally {
+      ST.busy = false;
+      render();
+      check();
+      refreshPlan();
+    }
+  }
+
+  /* ---------- text out: copy and save ---------- */
+
+  async function allText() {
+    var parts = [];
+    for (var i = 0; i < S.pages.length; i++) {
+      var r = S.pages[i];
+      if (!r.docId || !S.docs[r.docId] || !S.docs[r.docId].text) continue;
+      try { var t = await S.docs[r.docId].text(r.pageIndex); if (t && t.text) parts.push(t.text); } catch (e) { /* skip a page that cannot be read */ }
+    }
+    return parts.join('\n\n');
+  }
+  /* Clipboard first, then the old copy command; the text never leaves the device. */
+  async function copyString(t) {
+    try { await navigator.clipboard.writeText(t); return true; }
+    catch (e) {
+      var ta = d.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0';
+      d.body.appendChild(ta); ta.select(); var ok = false; try { ok = d.execCommand('copy'); } catch (e2) { ok = false; }
+      ta.remove();
+      return ok;
+    }
+  }
+  async function copyText() {
+    var t = await allText();
+    if (!t.trim()) { say('There is no text to copy yet. Make the pages searchable first.'); return false; }
+    if (!(await copyString(t))) { say('Copying is blocked here. Use Save text instead.'); return false; }
+    say('Copied the text of ' + plural(S.pages.length, 'page') + '.');
+    return true;
+  }
+  async function saveText() {
+    var t = await allText();
+    if (!t.trim()) { say('There is no text to save yet. Make the pages searchable first.'); return false; }
+    var blob = new Blob([t], { type: 'text/plain;charset=utf-8' });
+    var name = (PS.baseName ? PS.baseName(S.name || 'document') : 'document') + '.txt';
+    if (global.IT && IT.download) IT.download(blob, name);
+    else { var a = d.createElement('a'); a.href = URL.createObjectURL(blob); a.download = name; d.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 1000); }
+    return true;
+  }
+
+  /* ---------- text found: per-page preview of what was read ---------- */
+  /* ST.preview rows come from makeSearchable's report (lines with boxes in page points and word confidence). A row stays valid
+     while its page ref still shows that document page; Undo or a new run makes it disappear. */
+
+  var LOW = 60;                                   /* same line as "uncertain" in the report */
+  function previewRows() {
+    var out = [];
+    ST.preview.forEach(function (p) {
+      var i = PS.refIndex ? PS.refIndex(p.uid) : -1;
+      if (i < 0) return;
+      var ref = S.pages[i];
+      if (ref.docId !== p.docId || ref.pageIndex !== p.pageIndex) return;
+      out.push(Object.assign({ at: i }, p));
+    });
+    return out.sort(function (a, b) { return a.at - b.at; });
+  }
+  function pageText(row) { return row.lines.map(function (ln) { return ln.text; }).join('\n'); }
+  function hasBox(ln) { return !!(ln.box && ln.box.w > 0 && ln.box.h > 0); }
+  function isLow(w) { return w.confidence != null && w.confidence < LOW; }
+
+  /* The box of the chosen line, drawn on its page (le-pdf-studio.js calls every PS.overlays entry per visible page). */
+  PS.overlays.ocr = function (slot, ref) {
+    var hl = ST.hl && ST.hl.uid === ref.uid ? ST.hl : null;
+    var key = hl ? hl.key + '|' + (ref.rotation || 0) : '';
+    if (slot._key === key) return;
+    slot._key = key;
+    slot.innerHTML = '';
+    if (!hl || !PS.geom) return;
+    var b = PS.geom.rotateBox(hl.box, ref, PS.geom.baseSize(ref)), size = PS.refSize(ref);
+    var m = el('i', 'por-hl');
+    m.setAttribute('style', PS.geom.pct({ x: b.x - 2, y: b.y - 2, w: b.w + 4, h: b.h + 4 }, size));
+    slot.appendChild(m);
+  };
+
+  function showLine(row, li) {
+    var ln = row.lines[li];
+    if (!ln || !hasBox(ln)) return;
+    var key = row.uid + ':' + li;
+    if (ST.hl && ST.hl.key === key) { clearHighlight(); return; }   /* a second press clears it */
+    ST.hl = { uid: row.uid, box: ln.box, key: key };
+    markLines();
+    var i = PS.refIndex(row.uid), ref = S.pages[i], p = PS.pageEls && PS.pageEls[row.uid], v = PS.E && PS.E.viewer;
+    if (p && v && PS.geom) {
+      var b = PS.geom.rotateBox(ln.box, ref, PS.geom.baseSize(ref));
+      v.scrollTo({ top: Math.max(0, p.offsetTop + b.y * S.zoom - v.clientHeight * 0.35), behavior: 'auto' });
+      if (v.scrollWidth > v.clientWidth) v.scrollLeft = Math.max(0, p.offsetLeft + b.x * S.zoom - v.clientWidth / 2);
+    }
+    PS.refreshOverlays();
+  }
+  function clearHighlight() { if (!ST.hl) return; ST.hl = null; markLines(); if (PS.refreshOverlays) PS.refreshOverlays(); }
+  function markLines() {
+    if (!ST.pane) return;
+    [].forEach.call(ST.pane.querySelectorAll('.por-pv-line[data-key]'), function (n) {
+      var on = !!(ST.hl && ST.hl.key === n.getAttribute('data-key'));
+      n.classList.toggle('is-on', on);
+      n.setAttribute('aria-pressed', String(on));
+    });
+  }
+
+  function lineHtml(ln) {
+    if (!ln.words || !ln.words.length) return esc(ln.text);
+    return ln.words.map(function (w) {
+      if (!isLow(w)) return esc(w.text);
+      return '<mark class="por-pv-low" title="' + esc('Not sure about this word (' + w.confidence + '% sure)') + '">' + esc(w.text) + '<span class="sr-only"> (unsure)</span></mark>';
+    }).join(' ');
+  }
+
+  /* Roving focus inside one page's text: arrows move between lines, Enter or Space shows the line on the page, Escape clears. */
+  function onLinesKey(e) {
+    var host = e.target && e.target.closest && e.target.closest('.por-pv-text');
+    if (!host || e.ctrlKey || e.metaKey || e.altKey) return;
+    var cur = e.target.closest('.por-pv-line[data-key]');
+    if (e.key === 'Escape') { if (ST.hl) { clearHighlight(); e.stopPropagation(); } return; }
+    if (!cur) return;
+    var all = [].slice.call(host.querySelectorAll('.por-pv-line[data-key]')), i = all.indexOf(cur), to = -1;
+    if (e.key === 'ArrowDown') to = Math.min(all.length - 1, i + 1);
+    else if (e.key === 'ArrowUp') to = Math.max(0, i - 1);
+    else if (e.key === 'Home') to = 0;
+    else if (e.key === 'End') to = all.length - 1;
+    else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(cur); return; }
+    else return;
+    e.preventDefault();
+    if (to < 0 || to === i) return;
+    cur.tabIndex = -1; all[to].tabIndex = 0; all[to].focus();
+  }
+  function press(p) {
+    var box = p.parentNode;
+    [].forEach.call(box.querySelectorAll('.por-pv-line[data-key]'), function (x) { x.tabIndex = x === p ? 0 : -1; });
+    var k = p.getAttribute('data-key').split(':'), li = +k.pop(), uid = k.join(':');
+    var row = previewRows().filter(function (r) { return String(r.uid) === uid; })[0];
+    if (row) showLine(row, li);
+  }
+
+  function pageBlock(row) {
+    var n = row.at + 1, nWords = 0, nLow = 0, boxes = row.lines.some(hasBox);
+    row.lines.forEach(function (ln) { (ln.words || []).forEach(function (w) { nWords++; if (isLow(w)) nLow++; }); });
+    if (!nWords) nWords = row.words || 0;
+    var wrap = h('div', 'por-pv-page', '', { 'data-uid': row.uid, 'data-page': String(n) });
+    var head = h('div', 'por-pv-head');
+    var id = 'por-pv-h-' + String(row.uid).replace(/[^\w-]/g, '_');
+    head.appendChild(h('h4', 'por-pv-num', 'Page ' + n, { id: id }));
+    head.appendChild(h('span', 'por-pv-count', esc(plural(nWords, 'word') + ' · ' + plural(row.lines.length, 'line') + (nLow ? ' · ' + nLow + ' unsure' : ''))));
+    head.appendChild(button('btn btn-sm por-pv-copy', ic('copy') + '<span>Copy</span>', function () {
+      copyString(pageText(row)).then(function (ok) { say(ok ? 'Copied the text of page ' + n + '.' : 'Copying is blocked here. Use Save text instead.'); });
+    }, { 'data-por': 'pv-copy', 'aria-label': 'Copy the text of page ' + n }));
+    wrap.appendChild(head);
+    var box = h('div', 'por-pv-text', '', { role: 'group', 'aria-labelledby': id, 'data-por': 'pv-text' });
+    if (!row.lines.length) box.appendChild(h('p', 'por-pv-empty', 'No text was found on this page.'));
+    var first = true;
+    row.lines.forEach(function (ln, li) {
+      var low = (ln.words || []).some(isLow);
+      if (boxes && hasBox(ln)) {
+        var key = row.uid + ':' + li, on = !!(ST.hl && ST.hl.key === key);
+        var p = h('p', 'por-pv-line is-link' + (on ? ' is-on' : '') + (low ? ' has-low' : ''), lineHtml(ln), { role: 'button', 'data-key': key, 'aria-pressed': String(on) });
+        p.tabIndex = first ? 0 : -1; first = false;
+        p.addEventListener('click', function () {
+          if (String(global.getSelection ? global.getSelection() : '').length) return;   /* selecting text to copy is not a press */
+          press(p);
+        });
+        box.appendChild(p);
+      } else box.appendChild(h('p', 'por-pv-line' + (low ? ' has-low' : ''), lineHtml(ln)));
+    });
+    if (!boxes) box.tabIndex = 0;                   /* still reachable for scrolling with the keyboard */
+    wrap.appendChild(box);
+    return wrap;
+  }
+
+  /* on window, capture: the studio's own capture handler (le-pdf-studio.js) stops arrows and Space from reaching the panel */
+  global.addEventListener('keydown', onLinesKey, true);
+
+  var PV_FIRST = 6;
+  function previewSection() {
+    var rows = previewRows();
+    if (!rows.length) return null;
+    var s = h('section', 'ps-sec por-pv', '', { 'aria-labelledby': 'por-pv-title' });
+    s.appendChild(h('h3', 'ps-sec-title', 'Text found', { id: 'por-pv-title' }));
+    var any = rows.some(function (r) { return r.lines.some(hasBox); });
+    var lowAny = rows.some(function (r) { return r.lines.some(function (ln) { return (ln.words || []).some(isLow); }); });
+    var tips = [];
+    if (lowAny) tips.push('Words the reader was unsure of are marked.');
+    if (any) tips.push('Choose a line to see it on the page.');
+    if (tips.length) s.appendChild(h('p', 'ps-note por-pv-note', esc(tips.join(' '))));
+    var show = ST.pvAll ? rows : rows.slice(0, PV_FIRST);
+    show.forEach(function (r) { s.appendChild(pageBlock(r)); });
+    if (rows.length > show.length) {
+      s.appendChild(button('btn btn-sm por-pv-more', '<span>Show all ' + rows.length + ' pages</span>', function () { ST.pvAll = true; render(); }, { 'data-por': 'pv-more' }));
+    }
+    return s;
+  }
+
+  /* ---------- the panel ---------- */
+
+  function seg(options, value, onPick, label) {
+    var w = h('div', 'seg ps-seg por-seg', '', { role: 'group', 'aria-label': label });
+    options.forEach(function (o) {
+      var b = button(null, esc(o[1]), function () {
+        [].forEach.call(w.children, function (x) { x.setAttribute('aria-pressed', String(x === b)); });
+        onPick(o[0]);
+      }, { 'aria-pressed': String(o[0] === value), 'data-v': String(o[0]) });
+      w.appendChild(b);
+    });
+    return w;
+  }
+
+  /* ---------- language picker and reading quality ---------- */
+
+  var SCRIPT_ORDER = ['Latin', 'Han', 'Japanese', 'Hangul', 'Arabic', 'Devanagari', 'Cyrillic', 'Greek', 'Hebrew'];
+  var SCRIPT_NAME = { Han: 'Chinese characters', Hangul: 'Korean', Japanese: 'Japanese', Oriya: 'Odia', Gurmukhi: 'Gurmukhi (Punjabi)' };
+  function mbSize(n) { if (!n) return ''; var m = n / MB; return m >= 10 ? Math.round(m) + ' MB' : m.toFixed(1) + ' MB'; }
+  /* Languages this copy can read with one of the options: the standard reader's own, plus those whose classic data is
+     here (the classic reader reads their lines). The language comes first; the options follow from it. */
+  function pickable() {
+    return langRows().rows.filter(function (l) {
+      if (l.paddle) return true;
+      return l.tesseract.fast && ST.avail.indexOf(l.id) >= 0;
+    });
+  }
+  /* the size of the chosen option for this language alone */
+  function langMeta(l) {
+    var c = null;
+    try { var all = OCR.choicesNow([l.id]), eff = effectiveTier(all); c = all.filter(function (x) { return x.id === eff; })[0]; } catch (e) { c = null; }
+    if (c && c.setup === 'fast' && l.bundled) return l.cachedBy.fast ? 'On this device' : 'Included';
+    if (c && c.bytes != null) return c.cached ? 'On this device' : mbSize(c.bytes);
+    if (l.cachedBy.fast) return 'On this device';
+    return l.bytes.fast ? mbSize(l.bytes.fast) : '';
+  }
+  /* The picker and the quality choice draw into the Scan panel (MAIN) or into another panel (mountPickers, used by Make
+     text editable in Edit text): ctx = { ui: { picker, query }, render, root, pfx } keeps their ids and redraws apart.
+     The choice itself (languages, quality) is shared and remembered. */
+  var MAIN = { ui: ST, render: function () { render(); }, pfx: 'por', get root() { return ST.pane || d; } };
+  function langItem(l, on, full, ctx) {
+    var b = button('por-li' + (on ? ' is-on' : ''), '<span class="por-li-name">' + esc(l.label) + '</span><span class="por-li-meta">' + esc(langMeta(l)) + '</span>' + ic('check', 'i por-li-ic'), function () { toggleLang(l.id, ctx); },
+      { role: 'checkbox', 'aria-checked': String(on), 'data-lang': l.id });
+    if (full && !on) { b.disabled = true; b.title = 'Up to 3 languages'; }
+    return b;
+  }
+  function toggleLang(id, ctx) {
+    var cur = ST.langs.slice();
+    if (id === DETECT) cur = cur[0] === DETECT ? ['eng'] : [DETECT];
+    else {
+      cur = cur.filter(function (x) { return x !== DETECT; });
+      var at = cur.indexOf(id);
+      if (at >= 0) { if (cur.length > 1) cur.splice(at, 1); }
+      else if (cur.length < MAX_LANGS) cur.push(id);
+    }
+    setLangs(cur);
+    if (ST.last && ST.last.detectWeak && cur[0] !== DETECT) ST.last = null;
+    refreshPlan();
+    paintPicker(ctx || MAIN);
+  }
+  /* The list alone is redrawn while the person types, so the search box keeps its focus. */
+  function fillList(box, ctx) {
+    ctx = ctx || MAIN;
+    box.innerHTML = '';
+    var q = ctx.ui.query.trim().toLowerCase(), rows = pickable(), full = ST.langs.length >= MAX_LANGS && ST.langs[0] !== DETECT, shown = 0;
+    var match = function (l) { return !q || l.label.toLowerCase().indexOf(q) >= 0 || l.id.indexOf(q) === 0 || String(SCRIPT_NAME[l.script] || l.script).toLowerCase().indexOf(q) >= 0; };
+    var group = function (title, items) {
+      if (!items.length) return;
+      var g = h('div', 'por-lg', '', { role: 'group', 'aria-label': title });
+      g.appendChild(h('p', 'por-lg-t', esc(title), { 'aria-hidden': 'true' }));
+      items.forEach(function (l) { g.appendChild(langItem(l, ST.langs.indexOf(l.id) >= 0, full, ctx)); shown++; });
+      box.appendChild(g);
+    };
+    if (!ctx.noDetect && (!q || 'detect the language'.indexOf(q) >= 0)) {
+      var on = ST.langs[0] === DETECT;
+      var det = button('por-li por-li-detect' + (on ? ' is-on' : ''), '<span class="por-li-name">Detect the language</span><span class="por-li-meta">Reads the first page to find it</span>' + ic('check', 'i por-li-ic'), function () { toggleLang(DETECT, ctx); },
+        { role: 'checkbox', 'aria-checked': String(on), 'data-lang': DETECT });
+      if (!LE.ocrPaddle) { det.disabled = true; }
+      box.appendChild(det);
+    }
+    var by = {};
+    rows.forEach(function (l) { by[l.id] = l; });
+    if (!q) group('Recent', ST.recent.map(function (id) { return by[id]; }).filter(Boolean));
+    var scripts = {};
+    rows.filter(match).forEach(function (l) { (scripts[l.script] = scripts[l.script] || []).push(l); });
+    Object.keys(scripts).sort(function (a, b) {
+      var ia = SCRIPT_ORDER.indexOf(a), ib = SCRIPT_ORDER.indexOf(b);
+      return (ia < 0 ? 99 : ia) - (ib < 0 ? 99 : ib) || (a < b ? -1 : 1);
+    }).forEach(function (sc) {
+      group(SCRIPT_NAME[sc] || sc, scripts[sc].sort(function (a, b) { return a.label < b.label ? -1 : 1; }));
+    });
+    if (!shown && q) box.appendChild(h('p', 'ps-note por-lg-none', 'No language matches “' + esc(ctx.ui.query) + '”.'));
+  }
+  function langPicker(ctx) {
+    ctx = ctx || MAIN;
+    var U = ctx.ui, P = ctx.pfx, R = ctx.root;
+    var find = function (sel) { return R.querySelector ? R.querySelector(sel) : d.querySelector(sel); };
+    var wrap = h('div', 'por-langpick');
+    var id = P + '-langs';
+    wrap.appendChild(h('p', 'ps-label por-step-h', '<span class="por-step-n" aria-hidden="true">1</span><span>Language of the text</span>', { id: P + '-lang-l' }));
+    /* Detect runs only in Scan & read text; a panel without it reads as English and says so */
+    var detectHere = ctx.noDetect && ST.langs[0] === DETECT;
+    var chosen = detectHere ? 'English' : ST.langs.map(langLabel).join(', ');
+    var tb = button('por-lang-btn', '<span class="por-lang-v">' + esc(chosen) + '</span><span class="por-lang-hint">' + (U.picker ? 'Done' : 'Change') + '</span>', function () {
+      U.picker = !U.picker; U.query = ''; ctx.render();
+      if (U.picker) { var si = find('#' + P + '-lang-q'); if (si) si.focus(); }
+    }, { 'aria-expanded': String(!!U.picker), 'aria-controls': id, 'aria-labelledby': P + '-lang-l ' + P + '-lang-v', 'data-por': 'lang' });
+    tb.querySelector('.por-lang-v').id = P + '-lang-v';
+    wrap.appendChild(tb);
+    if (detectHere) wrap.appendChild(h('p', 'ps-note por-lang-note', 'Detect the language works in Scan &amp; read text. Here the text is read as English.'));
+    if (!U.picker) return wrap;
+    var panel = h('div', 'por-langs', '', { id: id });
+    var q = h('input', 'input por-lang-q', '', { id: P + '-lang-q', type: 'search', placeholder: 'Find a language', 'aria-label': 'Find a language', autocomplete: 'off', spellcheck: 'false' });
+    q.value = U.query;
+    var box = h('div', 'por-lang-list', '', { 'data-por': 'lang-list' });
+    q.addEventListener('input', function () { U.query = q.value; fillList(box, ctx); });
+    q.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); U.picker = false; ctx.render(); var b2 = find('[data-por="lang"]'); if (b2) b2.focus(); } });
+    panel.appendChild(q);
+    panel.appendChild(h('p', 'ps-note por-lang-note', 'Pick up to 3 when a page mixes languages.'));
+    fillList(box, ctx);
+    panel.appendChild(box);
+    panel.appendChild(button('btn btn-sm por-lang-done', '<span>Done</span>', function () { U.picker = false; ctx.render(); var b3 = find('[data-por="lang"]'); if (b3) b3.focus(); }, { 'data-por': 'lang-done' }));
+    wrap.appendChild(panel);
+    return wrap;
+  }
+  /* Repaint after a pick, keeping the focus on the same entry (or the search box). */
+  function paintPicker(ctx) {
+    ctx = ctx || MAIN;
+    var R = ctx.root.querySelector ? ctx.root : d;
+    var a = d.activeElement, lang = a && a.getAttribute && a.getAttribute('data-lang'), inQ = a && a.id === ctx.pfx + '-lang-q';
+    ctx.render();
+    var to = inQ ? R.querySelector('#' + ctx.pfx + '-lang-q') : lang ? R.querySelector('.por-lang-list [data-lang="' + lang + '"]') : null;
+    if (to && !to.disabled) to.focus();
+  }
+
+  /* Step 2: the three reading options as cards (a radio group: arrows move the choice, Tab leaves the group). Each has its
+     own colour, icon and name (colour is never the only cue), the size for the chosen languages, a one-line use, a speed
+     and an accuracy meter and the time a page. Re-drawn when the languages change. */
+  var CHOICE_IC = {
+    quick: '<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z"/>',
+    balanced: '<path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z"/>',
+    best: '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/>'
+  };
+  var LEVEL = ['', 'low', 'medium', 'high'];
+  function bars(n, what, cls) {
+    var b = '';
+    for (var i = 1; i <= 3; i++) b += '<i' + (i <= n ? ' class="is-on"' : '') + '></i>';
+    return '<span class="por-meter ' + cls + '"><span class="por-meter-l">' + what + '</span><span class="por-bars" aria-hidden="true">' + b + '</span></span>';
+  }
+  function tierChoice(ctx) {
+    ctx = ctx || MAIN;
+    var R = ctx.root.querySelector ? ctx.root : d, P = ctx.pfx;
+    var wrap = h('div', 'por-tierwrap');
+    wrap.appendChild(h('p', 'ps-label por-step-h', '<span class="por-step-n" aria-hidden="true">2</span><span>How to read it</span>', { id: P + '-tier-l' }));
+    var g = h('div', 'por-tiers por-choices', '', { role: 'radiogroup', 'aria-labelledby': P + '-tier-l' });
+    var list = OCR.choicesNow(langsNow()), known = !!LE.ocrPaddle, eff = effectiveTier(list);
+    list.forEach(function (t) {
+      var id = t.id, on = eff === id, off = t.support === 'unsupported';
+      /* before the reader's table loads, the brackets hold a placeholder, so they do not appear later and move the card */
+      var size = off ? '' : t.cached ? 'on this device' : t.notCached && (known || t.setup === 'fast') ? mbSize(t.notCached) : known ? '' : 'size in a moment';
+      var nid = P + '-c-' + id, did = P + '-c-' + id + '-d';
+      var srText = (t.recommended ? 'Recommended. ' : '') + 'Speed ' + LEVEL[t.speed] + ', accuracy ' + LEVEL[t.accuracy] + ', ' + t.perPage + '.' + (off ? ' ' + (t.why || 'Not on this device') + '.' : t.support === 'limited' ? ' May be slow on this device.' : '');
+      var b = button('por-tier por-choice' + (on ? ' is-on' : ''),
+        '<span class="por-choice-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + CHOICE_IC[id] + '</svg></span>' +
+        '<span class="por-choice-main">' +
+          '<span class="por-tier-top"><span class="por-tier-name" id="' + nid + '">' + esc(t.label) + (size ? ' <span class="por-tier-size">(' + esc(size) + ')</span>' : '') + '</span>' +
+          (t.recommended ? '<span class="por-tag">Recommended</span>' : '') + '</span>' +
+          '<span class="por-tier-sub">' + esc(t.sub) + '</span>' +
+          '<span class="por-meters">' + bars(t.speed, 'Speed', 'is-speed') + bars(t.accuracy, 'Accuracy', 'is-acc') + '</span>' +
+          '<span class="por-choice-time">' + esc(t.perPage) + '</span>' +
+          (off ? '<span class="por-choice-warn">' + esc(t.why || 'Not on this device') + '</span>' : t.support === 'limited' ? '<span class="por-choice-warn">May be slow on this device</span>' : '') +
+          '<span class="por-sr" id="' + did + '">' + esc(t.sub + '. ' + srText) + '</span>' +
+        '</span>' +
+        '<span class="por-choice-dot" aria-hidden="true"></span>',
+        function () { if (ST.tier === id && eff === id) return; setTier(id); refreshPlan(); ctx.render(); var nb = R.querySelector('.por-tiers [data-por-tier="' + id + '"]'); if (nb) nb.focus(); },
+        { role: 'radio', 'aria-checked': String(on), 'data-por-tier': id, 'data-tone': id, 'aria-labelledby': nid, 'aria-describedby': did });
+      b.tabIndex = on ? 0 : -1;
+      if (off) { b.disabled = true; b.setAttribute('aria-disabled', 'true'); }
+      g.appendChild(b);
+    });
+    /* the chosen option cannot run here: the group still needs one stop for Tab */
+    if (!g.querySelector('[tabindex="0"]:not([disabled])')) { var first = g.querySelector('[data-por-tier]:not([disabled])'); if (first) first.tabIndex = 0; }
+    wrap.appendChild(g);
+    /* the chosen option is off for these languages: say which one reads instead (polite, as the cards redraw) */
+    var chosen = list.filter(function (x) { return x.id === ST.tier; })[0], effC = list.filter(function (x) { return x.id === eff; })[0];
+    wrap.appendChild(h('p', 'ps-note por-choice-swap', chosen && effC && eff !== ST.tier ? esc(chosen.label + (/^Not for /.test(chosen.why || '') ? ' does not read ' + chosen.why.replace(/^Not for /, '') : ' does not run on this device') + ', so ' + effC.label + ' is used.') : '', { 'aria-live': 'polite' }));
+    var bal = list[1], best = list[2], slow = best.ms >= bal.ms * 2;
+    wrap.appendChild(h('p', 'ps-note por-choice-note', ic('info') + '<span>' + (slow ? 'Most accurate takes noticeably longer and downloads more.' : 'Most accurate downloads a little more for these languages.') +
+      ' Quick suits clean printed pages. Times are for a laptop; a phone takes longer.</span>'));
+    return wrap;
+  }
+  /* Arrows move the reading option (radio group); the studio's own capture handler would stop them. */
+  global.addEventListener('keydown', function (e) {
+    var g = e.target && e.target.closest && e.target.closest('.por-tiers');
+    if (!g || e.ctrlKey || e.metaKey || e.altKey) return;
+    var dir = e.key === 'ArrowDown' || e.key === 'ArrowRight' ? 1 : e.key === 'ArrowUp' || e.key === 'ArrowLeft' ? -1 : 0;
+    var all = [].slice.call(g.querySelectorAll('[data-por-tier]:not([disabled])')), i = all.indexOf(e.target.closest('[data-por-tier]'));
+    var to = dir ? all[(i + dir + all.length) % all.length] : e.key === 'Home' ? all[0] : e.key === 'End' ? all[all.length - 1] : null;
+    if (!to) return;
+    e.preventDefault(); e.stopPropagation();
+    to.click();
+  }, true);
+
+  /* Read some pages again (the weak ones) with other settings. refs: 1-based positions in the studio. */
+  function rerun(refs, o) {
+    var jobs = {};
+    refs.forEach(function (n) { var r = S.pages[n - 1]; if (!r || !r.docId) return; (jobs[r.docId] = jobs[r.docId] || []).push(r.pageIndex + 1); });
+    var list2 = Object.keys(jobs).map(function (id) { return { docId: id, pages: jobs[id].filter(function (p, i, a) { return a.indexOf(p) === i; }).sort(function (a, b) { return a - b; }) }; });
+    return run(Object.assign({ jobs: list2, all: true }, o || {}));
+  }
+
+  function weakBox(r, L) {
+    var box = h('div', 'por-weak', '', { role: 'group', 'aria-label': 'Pages that were hard to read' });
+    box.appendChild(h('p', 'por-weak-t', ic('info') + '<span>' + esc((r.weak.length === 1 ? 'Couldn’t read page ' + r.weak[0] + ' well.' : 'Couldn’t read pages ' + list(r.weak) + ' well.') + ' Try one of these:') + '</span>'));
+    var acts = h('div', 'por-weak-acts');
+    if (L.choice !== 'best' && OCR.choicesNow(L.langs || langsNow()).some(function (t) { return t.id === 'best' && t.support !== 'unsupported'; })) {
+      acts.appendChild(button('btn btn-sm', '<span>Read again with Most accurate</span>', function () { setTier('best'); rerun(r.weak, { tier: 'best', langs: L.langs }); }, { 'data-por': 'weak-medium' }));
+    }
+    acts.appendChild(button('btn btn-sm', '<span>Choose another language</span>', function () {
+      ST.picker = true; ST.query = ''; render(); var si = d.getElementById('por-lang-q'); if (si) si.focus();
+    }, { 'data-por': 'weak-lang' }));
+    if (ST.dpi < DEF.maxDpi) acts.appendChild(button('btn btn-sm', '<span>Read again with more detail</span>', function () { ST.dpi = DEF.maxDpi; lsSet('le-ocr-dpi', String(ST.dpi)); rerun(r.weak, { dpi: ST.dpi, langs: L.langs, tier: L.asked }); }, { 'data-por': 'weak-dpi' }));
+    box.appendChild(acts);
+    return box;
+  }
+
+  function readSection() {
+    var s = h('section', 'ps-sec por-read');
+    s.appendChild(h('h3', 'ps-sec-title', 'Read the text in scans'));
+    if (!S.pages.length) {
+      s.appendChild(h('p', 'ps-note', 'Open a scanned PDF and make it searchable: you can then find words, select them and copy them. It is read on this device; nothing is uploaded.'));
+      s.appendChild(button('btn btn-sm', ic('text') + '<span>Open a PDF</span>', function () { if (PS.intent) PS.intent('open'); }, { 'data-por': 'open' }));
+      return s;
+    }
+    needPaddle();
+    if (!ST.planInfo) refreshPlan();
+    var sm = summary();
+    var line = sm.checking ? 'Checking the pages…'
+      : sm.scans ? (sm.scans === sm.pages ? (sm.pages === 1 ? 'This page is a scan with no text.' : 'All ' + sm.pages + ' pages are scans with no text.') : plural(sm.scans, 'page') + ' of ' + sm.pages + (sm.scans === 1 ? ' is a scan' : ' are scans') + ' with no text.')
+        : 'Every page already has text you can search.';
+    s.appendChild(h('p', 'por-status' + (sm.scans ? ' has-scans' : ''), ic(sm.scans ? 'scan' : 'check') + '<span>' + esc(line) + '</span>', { 'aria-live': 'polite' }));
+
+    var L = ST.last;
+    if (L && L.detectWeak) s.appendChild(h('p', 'ps-note ps-warn por-detect-weak', 'This page may be in another script: choose language.', { role: 'alert' }));
+    s.appendChild(langPicker());
+    s.appendChild(tierChoice());
+
+    s.appendChild(h('div', 'ps-eyebrow', 'Page sharpness'));
+    var q = [[150, 'Lower'], [200, 'Normal']];
+    if (DEF.maxDpi >= 300) q.push([300, 'Higher']);
+    s.appendChild(seg(q, ST.dpi, function (v) { ST.dpi = +v; lsSet('le-ocr-dpi', String(v)); }, 'Page sharpness'));
+
+    var tg = h('label', 'ps-toggle por-only');
+    var cb = d.createElement('input'); cb.type = 'checkbox'; cb.checked = ST.onlyNoText;
+    cb.addEventListener('change', function () { ST.onlyNoText = cb.checked; render(); });
+    tg.appendChild(cb); tg.appendChild(h('span', 'ps-toggle-ui'));
+    tg.appendChild(h('span', 'ps-toggle-text', 'Only pages without text<small>Pages that already have text stay exactly as they are.</small>'));
+    s.appendChild(tg);
+
+    var go = button('btn btn-gold btn-block por-go', ic('search') + '<span>' + (ST.busy ? 'Reading…' : 'Make searchable') + '</span>', function () { run({}); }, { 'data-por': 'go' });
+    go.disabled = ST.busy || sm.checking || (ST.onlyNoText && !sm.scans);
+    s.appendChild(go);
+    var P = ST.planInfo;
+    if (!L && sm.scans) {
+      var need = P ? P.notCached : OCR.engineBytes() + 4113088;
+      s.appendChild(h('p', 'ps-note por-first', need ? 'The first time, the text reader is downloaded once (about ' + Math.max(1, Math.round(need / MB)) + ' MB) and kept on this device. Pages are read one at a time; you can stop at any moment.'
+        : 'The text reader is on this device. Pages are read one at a time; you can stop at any moment.'));
+    }
+    if (P && P.reasons && P.reasons.length && !L) s.appendChild(h('p', 'ps-note por-reasons', esc(P.reasons.join(' '))));
+
+    if (L && L.ok) {
+      var r = L.report;
+      var box = h('div', 'por-result', '', { role: 'status' });
+      box.appendChild(h('p', 'por-result-head', ic('check') + '<strong>' + esc(r.pages ? plural(r.pages, 'page') + ' made searchable' : 'Nothing needed reading') + '</strong>'));
+      var lines = [];
+      if (r.pages) lines.push(plural(r.words, 'word') + ' found' + (r.uncertain ? ', ' + r.uncertain + ' of them uncertain' : '') + '.');
+      if (r.pages) lines.push('Read as ' + langsLabel(L.langs) + (L.detected ? ' (detected)' : '') + ' with ' + tierLabel(L.choice || L.tier || 'balanced', L.langs) + '.');
+      if (r.fallback) lines.push(tierLabel(r.fallback.from, L.langs) + ' could not run here, so ' + (r.fallback.to === 'fast' ? 'Quick' : tierLabel(r.fallback.to, L.langs)) + ' was used.');
+      lines.push('Search with Ctrl+F or the magnifier. Save PDF keeps the text. Undo puts the original back.');
+      lines.forEach(function (t) { box.appendChild(h('p', 'por-result-line', esc(t))); });
+      /* change the words: Edit text opens on the first page read, in its Make text editable job */
+      var first = previewRows()[0];
+      if (r.pages && first) box.appendChild(button('btn btn-sm por-edit', ic('text') + '<span>Edit this text</span>', function () { editThis(first.uid); }, { 'data-por': 'edit-text', 'data-le-help': 'edittext-editable' }));
+      s.appendChild(box);
+      if (r.weak.length) s.appendChild(weakBox(r, L));
+    } else if (L && L.error) s.appendChild(h('p', 'ps-note ps-bad por-error', esc(L.error), { role: 'alert' }));
+    else if (L && L.stopped) s.appendChild(h('p', 'ps-note por-stopped', 'Stopped. The document is unchanged.'));
+
+    var tx = h('div', 'por-textacts');
+    tx.appendChild(button('btn btn-sm', ic('copy') + '<span>Copy text</span>', function () { copyText(); }, { 'data-por': 'copy' }));
+    tx.appendChild(button('btn btn-sm', ic('save') + '<span>Save text (.txt)</span>', function () { saveText(); }, { 'data-por': 'save-text' }));
+    s.appendChild(tx);
+    return s;
+  }
+
+  /* "Edit this text": Edit text on that page, reading it again with its look so its words can be changed. */
+  function editThis(uid) {
+    if (PS.goTo) { var i = PS.refIndex ? PS.refIndex(uid) : -1; if (i >= 0) PS.goTo(i); }
+    if (PS.editable && PS.editable.makePage) PS.editable.makePage(uid);
+    else if (PS.editText && PS.editText.start) PS.editText.start(true);
+  }
+
+  /* The language picker and the reading quality drawn into another panel's host (Make text editable). onChange runs after
+     every choice; the host is redrawn in place. Returns { refresh }. */
+  /* A selector for the focused control inside `box` (its id, or the language, quality or action it stands for), so a
+     redraw can put the focus back on the same control. */
+  function focusKey(box) {
+    var a = d.activeElement;
+    if (!a || a === box || !box.contains(a)) return null;
+    var attr = ['data-lang', 'data-por-tier', 'data-por', 'data-ped', 'data-ped-scope'].filter(function (k) { return a.hasAttribute(k); })[0];
+    return a.id ? '#' + a.id : attr ? '[' + attr + '="' + a.getAttribute(attr) + '"]' : null;
+  }
+  function refocusIn(box, sel) {
+    if (!sel) return;
+    var to = box.querySelector(sel);
+    if (to && !to.disabled) { try { to.focus({ preventScroll: true }); } catch (e) { /* ignore */ } }
+  }
+  var mounts = 0;
+  /* o.pfx: the id prefix (each host its own, so labels never point into another panel); o.ui: keep the open list and its
+     search across the host's own redraws. Detect is not offered: only the Scan panel runs it. */
+  function mountPickers(host, onChange, o) {
+    o = o || {};
+    var ctx = { ui: o.ui || { picker: false, query: '' }, root: host, pfx: o.pfx || 'ocr-m' + (++mounts), noDetect: true }, drawn = false;
+    ctx.render = function () {
+      var sel = focusKey(host);
+      host.innerHTML = '';
+      LANGS_BY = null;
+      host.appendChild(langPicker(ctx));
+      host.appendChild(tierChoice(ctx));
+      refocusIn(host, sel);
+      if (drawn && onChange) { try { onChange({ langs: langsNow(), tier: ST.tier }); } catch (e) { /* the host's own redraw */ } }
+      drawn = true;
+    };
+    /* o.deferReader: the standard reader's table loads when the person reaches the pickers, not when the host draws them */
+    var wake = function () {
+      host.removeEventListener('focusin', wake); host.removeEventListener('pointerdown', wake); host.removeEventListener('pointerenter', wake);
+      if (ST.ready === true) return;
+      needPaddle();
+      OCR.paddle().then(function () { if (host.isConnected) { var keep = drawn; drawn = false; ctx.render(); drawn = keep; } }, function () {});
+    };
+    if (o.deferReader && ST.ready !== true) {
+      host.addEventListener('focusin', wake); host.addEventListener('pointerdown', wake); host.addEventListener('pointerenter', wake);
+    } else {
+      needPaddle();
+      /* needPaddle redraws the Scan panel only: this host draws its sizes again once the table is here */
+      if (!LE.ocrPaddle) OCR.paddle().then(function () { if (host.isConnected) { var keep = drawn; drawn = false; ctx.render(); drawn = keep; } }, function () {});
+    }
+    ctx.render();
+    return { refresh: ctx.render, wake: wake };
+  }
+
+  function render() {
+    var pane = ST.pane;
+    if (!pane) return;
+    LANGS_BY = null;
+    var keep = PS.E && PS.E.panelBody ? PS.E.panelBody.scrollTop : 0;
+    /* a redraw (the plan settling after a pick, say) keeps the keyboard focus on the same control */
+    var refocus = focusKey(pane);
+    pane.innerHTML = '';
+    pane.appendChild(h('p', 'por-private', ic('lock') + '<span>Read and scanned on this device. Nothing is uploaded.</span>'));
+    var parts = [];
+    ST.sections.forEach(function (sec) { try { var n = sec.render(); if (n) parts.push({ order: sec.order || 0, node: n }); } catch (e) { /* a broken section must not break the panel */ } });
+    var readNode = readSection();
+    if (readNode && readNode.setAttribute) readNode.setAttribute('data-le-help', 'pdf.scan.read');   /* explainer (le-panelux.js) */
+    parts.push({ order: S.pages.length ? 0 : 5, node: readNode });
+    var pv = S.pages.length ? previewSection() : null;
+    if (pv) parts.push({ order: 0.5, node: pv });
+    parts.sort(function (a, b) { return a.order - b.order; }).forEach(function (p) { pane.appendChild(p.node); });
+    if (PS.E && PS.E.panelBody) PS.E.panelBody.scrollTop = keep;
+    refocusIn(pane, refocus);
+  }
+
+  PS.panels.scan = {
+    title: 'Scan & read text', icon: 'search', tone: 'sapphire', snap: 'half', noDoc: true,
+    build: function (pane) { ST.pane = pane; pane.classList.add('por-pane'); render(); },
+    show: function () { needPaddle(); render(); check(); refreshOffer(); },
+    hide: function () { clearHighlight(); setTimeout(refreshOffer, 0); }
+  };
+
+  function addEntryPoints() {
+    var rail = d.getElementById('ps-rail');
+    if (rail && !rail.querySelector('[data-panel="scan"]')) {
+      var b = h('button', null, ic('scan') + '<span>Scan</span>', { type: 'button', role: 'tab', 'aria-selected': 'false', 'data-panel': 'scan', title: 'Scan and read text', 'aria-label': 'Scan and read text' });
+      var exp = rail.querySelector('[data-panel="export"]');
+      rail.insertBefore(b, exp || null);
+    }
+    var stack = d.getElementById('pv-stack');
+    if (stack && global.MutationObserver) new MutationObserver(scheduleCheck).observe(stack, { childList: true });
+    if (global.MutationObserver) new MutationObserver(scheduleCheck).observe(d.body, { attributes: true, attributeFilter: ['class', 'data-panel'] });
+    scheduleCheck();
+  }
+
+  /* ---------- "Find sensitive data" (D2, le-pdf-security.js): read scanned pages first when the person asks ---------- */
+
+  function hookSecurity() {
+    var SEC = PS.security, API = LE.pdfSecurity;
+    if (!SEC || !API || SEC.findWith) return;
+    /* Called by the find view instead of API.findSensitive(bytes, opts). */
+    SEC.findWith = async function (bytes, opts) {
+      if (!ST.readScansForFind) return API.findSensitive(bytes, opts);
+      ST.readScansForFind = false;
+      var st = await OCR.status(bytes);
+      var pages = st.scans.map(function (p) { return p + 1; });
+      if (!pages.length) return API.findSensitive(bytes, opts);
+      var read;
+      try { read = (await readJobs([{ bytes: bytes, pages: pages }], { label: 'Reading the text in scanned pages', skipTextPages: false }))[0]; }
+      catch (e) {
+        if (isAbort(e)) { say('Stopped. Scanned pages were not searched.'); return API.findSensitive(bytes, opts); }
+        throw e;
+      }
+      var out = await API.findSensitive(read, opts);
+      read = null;
+      (out.matches || []).forEach(function (m) {
+        if (pages.indexOf(m.page + 1) < 0) return;
+        m.fromScan = true; m.possible = true;          /* read from a picture: unticked, the person confirms each one */
+        m.label = m.label + ' · read from a scan, please check';
+      });
+      out.readScans = pages.length;
+      return out;
+    };
+    /* Called with the find result; returns an element to show under the "this page is a picture" notes, or null. */
+    SEC.scanHint = function (res) {
+      var pics = (res && res.pages || []).filter(function (p) { return p.status === 'picture'; }).map(function (p) { return p.page + 1; });
+      if (!pics.length) return null;
+      var w = h('div', 'por-findhint');
+      w.appendChild(h('p', null, ic('scan') + '<span>' + esc((pics.length === 1 ? 'Page ' + pics[0] + ' is a scan.' : 'Pages ' + list(pics) + ' are scans.') + ' Read the text in them first, so they are searched too. Matches found there are left unticked for you to check.') + '</span>'));
+      w.appendChild(button('btn btn-sm por-findhint-go', ic('search') + '<span>Read the scans and search again</span>', function () {
+        ST.readScansForFind = true;
+        var again = d.querySelector('.sec-findbox [data-sec-search]');
+        if (again) again.click(); else ST.readScansForFind = false;
+      }, { 'data-por': 'find-scans' }));
+      return w;
+    };
+  }
+
+  PS.ocr = {
+    run: run, status: summary, check: check, copyText: copyText, saveText: saveText, allText: allText, readJobs: readJobs,
+    state: ST, render: render, addSection: function (sec) { ST.sections.push(sec); render(); },
+    setLangs: function (ids) { setLangs(ids); refreshPlan(); render(); }, setTier: function (t) { setTier(t); refreshPlan(); render(); }, langs: langsNow, pickable: pickable,
+    preview: previewRows, clearHighlight: clearHighlight,
+    /* for Make text editable (le-pdf-editable.js): the same choices in its own panel, and the one download question */
+    mountPickers: mountPickers, allowPlan: allowPlan, tier: function () { return ST.tier; }
+  };
+
+  function boot() { addEntryPoints(); hookSecurity(); }
+  /* Protect may load after this file (docs/LOADING.md): hook it when it arrives. */
+  global.addEventListener('le-load', function (e) { if (e.detail && e.detail.id === 'security' && e.detail.state === 'loaded') hookSecurity(); });
+  if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 0); });
+  else setTimeout(boot, 0);
+})(window);

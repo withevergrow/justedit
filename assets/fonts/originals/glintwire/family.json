@@ -1,0 +1,114 @@
+{
+ "family": "Glintwire",
+ "slug": "glintwire",
+ "source": "justedit",
+ "version": "1.000",
+ "intent": "display",
+ "collection": "display",
+ "genre": "Inline display",
+ "feel": [
+  "elegant",
+  "nostalgic"
+ ],
+ "tags": [
+  "inline",
+  "engraved",
+  "art deco",
+  "chrome"
+ ],
+ "categories": [
+  "Display",
+  "Poster"
+ ],
+ "refs": [
+  2,
+  6
+ ],
+ "description": "Heavy letters with a fine engraved inline. Deco signs and chrome titles.",
+ "concept": "A heavy, slightly squared sans with a hairline carved at a fixed depth inside every stroke, the way sign-painters and engravers add a highlight.",
+ "sample": "Starlight Revue",
+ "category": "display",
+ "weights": [
+  400,
+  700
+ ],
+ "italic": false,
+ "styles": {
+  "400": "Regular",
+  "700": "Bold"
+ },
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "400": {
+   "woff2": "assets/fonts/originals/glintwire/glintwire-400.woff2",
+   "woff": "assets/fonts/originals/glintwire/glintwire-400.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/glintwire/glintwire-700.woff2",
+   "woff": "assets/fonts/originals/glintwire/glintwire-700.woff"
+  }
+ },
+ "bytes": {
+  "400": {
+   "woff2": 39792,
+   "woff": 48276
+  },
+  "700": {
+   "woff2": 39460,
+   "woff": 48048
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 520
+ },
+ "glyphs": 382,
+ "kerningPairs": {
+  "400": 1829,
+  "700": 1871
+ },
+ "built": "tools/typefoundry/build_display.py",
+ "parameters": {
+  "base": {
+   "st": 190,
+   "ratio": 0.8,
+   "wid": 1.08,
+   "xh": 520,
+   "sq": 0.62,
+   "aperture": 0.3,
+   "term": "h",
+   "spacing": 0.98,
+   "join": 0.62,
+   "fx": [
+    [
+     "inline",
+     {
+      "depth": 40,
+      "gap": 13
+     }
+    ]
+   ]
+  },
+  "instances": {
+   "400": {},
+   "700": {
+    "st": 232,
+    "join": 0.54,
+    "wid": 1.12,
+    "fx": [
+     [
+      "inline",
+      {
+       "depth": 48,
+       "gap": 15
+      }
+     ]
+    ]
+   }
+  }
+ }
+}

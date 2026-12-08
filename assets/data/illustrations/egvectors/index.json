@@ -1,0 +1,1745 @@
+{
+ "version": 1,
+ "note": "Illustration set in egvectors/. Each entry gives the file (relative to this folder), its folder, a title, search tags, the licence and the source. All entries are CC0-1.0: the numbered files and the library files were built for JustEdit and are dedicated to the public domain.",
+ "folders": {
+  "saas": "SaaS software screens and icons",
+  "ai": "AI and developer tools",
+  "healthcare": "Healthcare and clinical",
+  "mockups": "Office, location and app mockups",
+  "retail": "Grocery and retail store",
+  "trades": "Trades: HVAC, roofing, plumbing and electrical",
+  "clothing": "Clothing brands",
+  "payments-wifi": "Payments and WiFi stickers"
+ },
+ "count": 216,
+ "items": [
+  {
+   "file": "ai/35-ai-copilot-chat-thread.svg",
+   "folder": "ai",
+   "title": "Ai copilot chat thread",
+   "tags": "ai copilot chat thread ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/36-streaming-code-assistant.svg",
+   "folder": "ai",
+   "title": "Streaming code assistant",
+   "tags": "streaming code assistant ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/37-voice-ai-waveform-transcript.svg",
+   "folder": "ai",
+   "title": "Voice ai waveform transcript",
+   "tags": "voice ai waveform transcript ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/38-prompt-engineering-studio.svg",
+   "folder": "ai",
+   "title": "Prompt engineering studio",
+   "tags": "prompt engineering studio ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/39-rag-vector-retrieval-ui.svg",
+   "folder": "ai",
+   "title": "Rag vector retrieval ui",
+   "tags": "rag vector retrieval ui ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/40-vector-embedding-cluster.svg",
+   "folder": "ai",
+   "title": "Vector embedding cluster",
+   "tags": "vector embedding cluster ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/41-semantic-search-citations.svg",
+   "folder": "ai",
+   "title": "Semantic search citations",
+   "tags": "semantic search citations ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/42-document-json-extractor.svg",
+   "folder": "ai",
+   "title": "Document json extractor",
+   "tags": "document json extractor ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/43-vision-bounding-box-analyzer.svg",
+   "folder": "ai",
+   "title": "Vision bounding box analyzer",
+   "tags": "vision bounding box analyzer ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/44-audio-synthesis-spectrogram.svg",
+   "folder": "ai",
+   "title": "Audio synthesis spectrogram",
+   "tags": "audio synthesis spectrogram ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/45-code-diff-ai-review.svg",
+   "folder": "ai",
+   "title": "Code diff ai review",
+   "tags": "code diff ai review ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/46-sql-copilot-query-chart.svg",
+   "folder": "ai",
+   "title": "Sql copilot query chart",
+   "tags": "sql copilot query chart ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/47-meeting-notes-action-items.svg",
+   "folder": "ai",
+   "title": "Meeting notes action items",
+   "tags": "meeting notes action items ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/48-floating-ai-assistant-widget.svg",
+   "folder": "ai",
+   "title": "Floating ai assistant widget",
+   "tags": "floating ai assistant widget ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/49-prompt-ab-comparison-card.svg",
+   "folder": "ai",
+   "title": "Prompt ab comparison card",
+   "tags": "prompt ab comparison card ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/50-reasoning-chain-steps-ui.svg",
+   "folder": "ai",
+   "title": "Reasoning chain steps ui",
+   "tags": "reasoning chain steps ui ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/51-image-generation-prompt-grid.svg",
+   "folder": "ai",
+   "title": "Image generation prompt grid",
+   "tags": "image generation prompt grid ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/52-neural-network-layers.svg",
+   "folder": "ai",
+   "title": "Neural network layers",
+   "tags": "neural network layers ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/53-multi-agent-swarm-graph.svg",
+   "folder": "ai",
+   "title": "Multi agent swarm graph",
+   "tags": "multi agent swarm graph ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/54-autonomous-workflow-canvas.svg",
+   "folder": "ai",
+   "title": "Autonomous workflow canvas",
+   "tags": "autonomous workflow canvas ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/55-model-benchmark-radar.svg",
+   "folder": "ai",
+   "title": "Model benchmark radar",
+   "tags": "model benchmark radar ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/56-token-context-window-meter.svg",
+   "folder": "ai",
+   "title": "Token context window meter",
+   "tags": "token context window meter ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/57-fine-tuning-loss-curve.svg",
+   "folder": "ai",
+   "title": "Fine tuning loss curve",
+   "tags": "fine tuning loss curve ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/58-ai-guardrails-safety-shield.svg",
+   "folder": "ai",
+   "title": "Ai guardrails safety shield",
+   "tags": "ai guardrails safety shield ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/59-knowledge-memory-graph.svg",
+   "folder": "ai",
+   "title": "Knowledge memory graph",
+   "tags": "knowledge memory graph ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/60-model-router-fallback-tree.svg",
+   "folder": "ai",
+   "title": "Model router fallback tree",
+   "tags": "model router fallback tree ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/61-gpu-cluster-batch-inference.svg",
+   "folder": "ai",
+   "title": "Gpu cluster batch inference",
+   "tags": "gpu cluster batch inference ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/62-browser-agent-automation-ui.svg",
+   "folder": "ai",
+   "title": "Browser agent automation ui",
+   "tags": "browser agent automation ui ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/63-confidence-hallucination-gauge.svg",
+   "folder": "ai",
+   "title": "Confidence hallucination gauge",
+   "tags": "confidence hallucination gauge ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/64-synthetic-data-pipeline.svg",
+   "folder": "ai",
+   "title": "Synthetic data pipeline",
+   "tags": "synthetic data pipeline ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/65-embedding-index-sync.svg",
+   "folder": "ai",
+   "title": "Embedding index sync",
+   "tags": "embedding index sync ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/66-tool-calling-function-schema.svg",
+   "folder": "ai",
+   "title": "Tool calling function schema",
+   "tags": "tool calling function schema ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/67-edge-ai-inference-chip.svg",
+   "folder": "ai",
+   "title": "Edge ai inference chip",
+   "tags": "edge ai inference chip ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/ai-chip.svg",
+   "folder": "ai",
+   "title": "AI microchip with circuit pins",
+   "tags": "ai chip microchip processor cpu circuit hardware artificial intelligence tech ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/ai-sparkle.svg",
+   "folder": "ai",
+   "title": "Large AI sparkle with two small sparkles",
+   "tags": "ai sparkle magic generate star shine artificial intelligence assistant new feature ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/api-code-window.svg",
+   "folder": "ai",
+   "title": "Code editor window with bracket lines",
+   "tags": "code editor window api developer programming software ide terminal brackets dev coding ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/chat-bubbles.svg",
+   "folder": "ai",
+   "title": "Two chat bubbles",
+   "tags": "chat bubbles message conversation support chatbot talk comment reply messaging ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "ai/neural-network.svg",
+   "folder": "ai",
+   "title": "Neural network of connected nodes",
+   "tags": "neural network ai machine learning deep learning nodes layers brain data model ai and developer tools",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "clothing/clothes-hanger.svg",
+   "folder": "clothing",
+   "title": "Shirt on a hanger",
+   "tags": "hanger shirt clothes wardrobe closet clothing boutique shop laundry fashion store clothing brands",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "clothing/hoodie.svg",
+   "folder": "clothing",
+   "title": "Flat-lay hoodie",
+   "tags": "hoodie sweatshirt hood clothing apparel pullover streetwear fashion merch clothes clothing brands",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "clothing/sneaker.svg",
+   "folder": "clothing",
+   "title": "Side-view sneaker",
+   "tags": "sneaker shoe trainer footwear running sports fashion sole laces coral shop clothing brands",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "clothing/tote-bag.svg",
+   "folder": "clothing",
+   "title": "Fashion tote bag",
+   "tags": "tote bag shopping bag fashion handbag carry canvas eco shop retail brand merch clothing brands",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "clothing/tshirt.svg",
+   "folder": "clothing",
+   "title": "Flat-lay t-shirt",
+   "tags": "tshirt t-shirt shirt clothing apparel fashion tee merch brand clothes crew neck clothing brands",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/100-biolab-bioreactor-telemetry.svg",
+   "folder": "healthcare",
+   "title": "Biolab bioreactor telemetry",
+   "tags": "biolab bioreactor telemetry healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/68-clinical-ehr-dashboard.svg",
+   "folder": "healthcare",
+   "title": "Clinical ehr dashboard",
+   "tags": "clinical ehr dashboard healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/69-vitals-ecg-telemetry-monitor.svg",
+   "folder": "healthcare",
+   "title": "Vitals ecg telemetry monitor",
+   "tags": "vitals ecg telemetry monitor healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/70-telehealth-consultation-chat-ui.svg",
+   "folder": "healthcare",
+   "title": "Telehealth consultation chat ui",
+   "tags": "telehealth consultation chat ui healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/71-lab-biomarker-ranges.svg",
+   "folder": "healthcare",
+   "title": "Lab biomarker ranges",
+   "tags": "lab biomarker ranges healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/72-eprescription-fulfillment-card.svg",
+   "folder": "healthcare",
+   "title": "Eprescription fulfillment card",
+   "tags": "eprescription fulfillment card healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/73-medication-dosage-tracker.svg",
+   "folder": "healthcare",
+   "title": "Medication dosage tracker",
+   "tags": "medication dosage tracker healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/74-appointment-clinic-slots.svg",
+   "folder": "healthcare",
+   "title": "Appointment clinic slots",
+   "tags": "appointment clinic slots healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/75-insurance-claims-verification.svg",
+   "folder": "healthcare",
+   "title": "Insurance claims verification",
+   "tags": "insurance claims verification healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/76-clinical-trial-enrollment-funnel.svg",
+   "folder": "healthcare",
+   "title": "Clinical trial enrollment funnel",
+   "tags": "clinical trial enrollment funnel healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/77-symptom-triage-chat-bot.svg",
+   "folder": "healthcare",
+   "title": "Symptom triage chat bot",
+   "tags": "symptom triage chat bot healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/78-wearable-health-sync-dashboard.svg",
+   "folder": "healthcare",
+   "title": "Wearable health sync dashboard",
+   "tags": "wearable health sync dashboard healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/79-care-plan-checklist-card.svg",
+   "folder": "healthcare",
+   "title": "Care plan checklist card",
+   "tags": "care plan checklist card healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/80-ambient-clinical-scribe-ui.svg",
+   "folder": "healthcare",
+   "title": "Ambient clinical scribe ui",
+   "tags": "ambient clinical scribe ui healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/81-prior-authorization-workflow.svg",
+   "folder": "healthcare",
+   "title": "Prior authorization workflow",
+   "tags": "prior authorization workflow healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/82-remote-monitoring-alert-card.svg",
+   "folder": "healthcare",
+   "title": "Remote monitoring alert card",
+   "tags": "remote monitoring alert card healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/83-sleep-recovery-trend-chart.svg",
+   "folder": "healthcare",
+   "title": "Sleep recovery trend chart",
+   "tags": "sleep recovery trend chart healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/84-hipaa-encrypted-health-vault.svg",
+   "folder": "healthcare",
+   "title": "Hipaa encrypted health vault",
+   "tags": "hipaa encrypted health vault healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/85-genomics-dna-sequence-browser.svg",
+   "folder": "healthcare",
+   "title": "Genomics dna sequence browser",
+   "tags": "genomics dna sequence browser healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/86-dicom-scan-viewer-frame.svg",
+   "folder": "healthcare",
+   "title": "Dicom scan viewer frame",
+   "tags": "dicom scan viewer frame healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/87-fhir-hl7-interoperability-hub.svg",
+   "folder": "healthcare",
+   "title": "Fhir hl7 interoperability hub",
+   "tags": "fhir hl7 interoperability hub healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/88-pharmacy-cold-chain-monitor.svg",
+   "folder": "healthcare",
+   "title": "Pharmacy cold chain monitor",
+   "tags": "pharmacy cold chain monitor healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/89-pathology-cell-cluster-analyzer.svg",
+   "folder": "healthcare",
+   "title": "Pathology cell cluster analyzer",
+   "tags": "pathology cell cluster analyzer healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/90-hospital-bed-capacity-grid.svg",
+   "folder": "healthcare",
+   "title": "Hospital bed capacity grid",
+   "tags": "hospital bed capacity grid healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/91-diagnostic-ai-confidence-report.svg",
+   "folder": "healthcare",
+   "title": "Diagnostic ai confidence report",
+   "tags": "diagnostic ai confidence report healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/92-medical-iot-device-gateway.svg",
+   "folder": "healthcare",
+   "title": "Medical iot device gateway",
+   "tags": "medical iot device gateway healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/93-precision-biomarker-cluster.svg",
+   "folder": "healthcare",
+   "title": "Precision biomarker cluster",
+   "tags": "precision biomarker cluster healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/94-population-health-risk-matrix.svg",
+   "folder": "healthcare",
+   "title": "Population health risk matrix",
+   "tags": "population health risk matrix healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/95-radiology-pacs-annotation-queue.svg",
+   "folder": "healthcare",
+   "title": "Radiology pacs annotation queue",
+   "tags": "radiology pacs annotation queue healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/96-vaccine-storage-temperature-log.svg",
+   "folder": "healthcare",
+   "title": "Vaccine storage temperature log",
+   "tags": "vaccine storage temperature log healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/97-blood-supply-inventory-tracker.svg",
+   "folder": "healthcare",
+   "title": "Blood supply inventory tracker",
+   "tags": "blood supply inventory tracker healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/98-clinic-shift-schedule-slots.svg",
+   "folder": "healthcare",
+   "title": "Clinic shift schedule slots",
+   "tags": "clinic shift schedule slots healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/99-digital-therapeutic-progress-ui.svg",
+   "folder": "healthcare",
+   "title": "Digital therapeutic progress ui",
+   "tags": "digital therapeutic progress ui healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/ambulance.svg",
+   "folder": "healthcare",
+   "title": "Ambulance",
+   "tags": "ambulance emergency vehicle van rescue paramedic hospital transport siren health healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/appointment-calendar.svg",
+   "folder": "healthcare",
+   "title": "Appointment calendar",
+   "tags": "calendar appointment schedule booking date doctor visit clinic planner health day healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/bandage-roll.svg",
+   "folder": "healthcare",
+   "title": "Roll of bandage",
+   "tags": "bandage roll gauze dressing first aid wound care medical wrap injury health supplies healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/blood-drop.svg",
+   "folder": "healthcare",
+   "title": "Blood drop",
+   "tags": "blood drop donation donor transfusion plasma water liquid health red cross lab healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/capsule-tablets.svg",
+   "folder": "healthcare",
+   "title": "Capsules and tablets",
+   "tags": "capsule tablets pills medicine pharmacy drug vitamins supplement tablet medication dose healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/clipboard-health.svg",
+   "folder": "healthcare",
+   "title": "Clipboard with medical cross",
+   "tags": "clipboard checklist medical record chart report patient health form notes clinic healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/dna-helix.svg",
+   "folder": "healthcare",
+   "title": "DNA double helix",
+   "tags": "dna helix genetics biology science genome gene lab research chromosome medical healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/first-aid-kit.svg",
+   "folder": "healthcare",
+   "title": "First aid kit",
+   "tags": "first aid kit emergency medical box safety bandage rescue health supplies case healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/heart-ecg.svg",
+   "folder": "healthcare",
+   "title": "Heart with heartbeat line",
+   "tags": "heart ecg heartbeat pulse cardiology health cardio medical love vital healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/hospital-building.svg",
+   "folder": "healthcare",
+   "title": "Hospital building with cross",
+   "tags": "hospital building clinic medical centre health emergency care city architecture healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/lungs.svg",
+   "folder": "healthcare",
+   "title": "Lungs",
+   "tags": "lungs breathing respiratory chest organ pulmonary health anatomy asthma medical breath healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/medical-shield.svg",
+   "folder": "healthcare",
+   "title": "Shield with medical cross",
+   "tags": "shield medical cross protection insurance health safety secure care cover healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/microscope.svg",
+   "folder": "healthcare",
+   "title": "Microscope",
+   "tags": "microscope lab science research laboratory biology magnify slide medical analysis healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/mortar-pestle.svg",
+   "folder": "healthcare",
+   "title": "Mortar and pestle with leaves",
+   "tags": "mortar pestle pharmacy herbs medicine apothecary ayurveda natural remedy grind leaves herbal healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/pill-bottle.svg",
+   "folder": "healthcare",
+   "title": "Pill bottle with tablets",
+   "tags": "pill bottle medicine tablets pharmacy prescription drug capsule medication chemist healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/stethoscope.svg",
+   "folder": "healthcare",
+   "title": "Stethoscope",
+   "tags": "stethoscope doctor medical heart check clinic health exam hospital healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/syringe.svg",
+   "folder": "healthcare",
+   "title": "Syringe",
+   "tags": "syringe injection needle vaccine vaccination shot medicine nurse clinic dose medical healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/test-tubes.svg",
+   "folder": "healthcare",
+   "title": "Test tubes in a rack",
+   "tags": "test tubes lab laboratory chemistry science rack sample blood test research medical healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/thermometer.svg",
+   "folder": "healthcare",
+   "title": "Thermometer",
+   "tags": "thermometer temperature fever health medical clinic heat check body measure healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "healthcare/tooth.svg",
+   "folder": "healthcare",
+   "title": "Tooth",
+   "tags": "tooth molar dental dentist teeth oral care clinic smile hygiene dentistry healthcare and clinical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/healthcare.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/101-office-desk-plants-monitor.svg",
+   "folder": "mockups",
+   "title": "Office desk plants monitor",
+   "tags": "office desk plants monitor office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/102-studio-shelves-botanical-desk.svg",
+   "folder": "mockups",
+   "title": "Studio shelves botanical desk",
+   "tags": "studio shelves botanical desk office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/103-focus-pod-plants-lighting.svg",
+   "folder": "mockups",
+   "title": "Focus pod plants lighting",
+   "tags": "focus pod plants lighting office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/104-conference-room-display-plants.svg",
+   "folder": "mockups",
+   "title": "Conference room display plants",
+   "tags": "conference room display plants office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/105-multi-device-responsive-screens.svg",
+   "folder": "mockups",
+   "title": "Multi device responsive screens",
+   "tags": "multi device responsive screens office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/106-laptop-tablet-phone-stack.svg",
+   "folder": "mockups",
+   "title": "Laptop tablet phone stack",
+   "tags": "laptop tablet phone stack office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/107-smartwatch-phone-companion-ui.svg",
+   "folder": "mockups",
+   "title": "Smartwatch phone companion ui",
+   "tags": "smartwatch phone companion ui office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/108-ultrawide-mobile-split-mockups.svg",
+   "folder": "mockups",
+   "title": "Ultrawide mobile split mockups",
+   "tags": "ultrawide mobile split mockups office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/109-floating-mobile-screens-cascade.svg",
+   "folder": "mockups",
+   "title": "Floating mobile screens cascade",
+   "tags": "floating mobile screens cascade office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/110-ceiling-wifi-access-point-waves.svg",
+   "folder": "mockups",
+   "title": "Ceiling wifi access point waves",
+   "tags": "ceiling wifi access point waves office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/111-mesh-wifi-router-plants-shelf.svg",
+   "folder": "mockups",
+   "title": "Mesh wifi router plants shelf",
+   "tags": "mesh wifi router plants shelf office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/112-enterprise-ap-poe-switch-network.svg",
+   "folder": "mockups",
+   "title": "Enterprise ap poe switch network",
+   "tags": "enterprise ap poe switch network office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/114-contactless-card-stack-emv.svg",
+   "folder": "mockups",
+   "title": "Contactless card stack emv",
+   "tags": "contactless card stack emv office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/115-pos-terminal-tap-to-pay.svg",
+   "folder": "mockups",
+   "title": "Pos terminal tap to pay",
+   "tags": "pos terminal tap to pay office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/116-mobile-wallet-checkout-screen.svg",
+   "folder": "mockups",
+   "title": "Mobile wallet checkout screen",
+   "tags": "mobile wallet checkout screen office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/117-virtual-corporate-cards-fan.svg",
+   "folder": "mockups",
+   "title": "Virtual corporate cards fan",
+   "tags": "virtual corporate cards fan office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/browser-mockup.svg",
+   "folder": "mockups",
+   "title": "Browser window mockup",
+   "tags": "browser window website mockup web page chrome safari app screen internet landing page template office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/desk-setup.svg",
+   "folder": "mockups",
+   "title": "Desk with laptop, mug and plant",
+   "tags": "desk workspace laptop mug plant office home office work from home coffee study setup office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/laptop-mockup.svg",
+   "folder": "mockups",
+   "title": "Laptop with dashboard mockup",
+   "tags": "laptop mockup computer dashboard screen analytics notebook device website app template workspace office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/location-pin.svg",
+   "folder": "mockups",
+   "title": "Map pin on a map",
+   "tags": "location pin map marker gps place address navigation store locator directions destination office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/office-tower.svg",
+   "folder": "mockups",
+   "title": "Glass office tower",
+   "tags": "office tower building skyscraper business corporate company city real estate headquarters office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/phone-app-mockup.svg",
+   "folder": "mockups",
+   "title": "Phone app screen mockup",
+   "tags": "phone app mockup mobile screen ui ux smartphone interface design template android ios office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "mockups/potted-plant.svg",
+   "folder": "mockups",
+   "title": "Potted plant",
+   "tags": "plant potted plant pot leaves houseplant indoor office decor green nature home garden office, location and app mockups",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "payments-wifi/card-terminal.svg",
+   "folder": "payments-wifi",
+   "title": "Card payment terminal",
+   "tags": "card terminal pos machine payment reader tap swipe checkout shop retail point of sale payments and wifi stickers",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "payments-wifi/coin-stack.svg",
+   "folder": "payments-wifi",
+   "title": "Stack of coins",
+   "tags": "coins stack money savings cash finance payment gold coin bank investment wealth payments and wifi stickers",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "payments-wifi/contactless-card.svg",
+   "folder": "payments-wifi",
+   "title": "Contactless payment card",
+   "tags": "contactless card tap pay nfc payment debit credit chip wireless bank checkout payments and wifi stickers",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "payments-wifi/credit-card.svg",
+   "folder": "payments-wifi",
+   "title": "Credit card",
+   "tags": "credit card bank payment debit chip stripe money checkout finance shopping plastic payments and wifi stickers",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "payments-wifi/mobile-wallet.svg",
+   "folder": "payments-wifi",
+   "title": "Mobile wallet",
+   "tags": "mobile wallet phone pay app card digital payment smartphone upi tap contactless fintech payments and wifi stickers",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "payments-wifi/qr-code.svg",
+   "folder": "payments-wifi",
+   "title": "QR code",
+   "tags": "qr code scan square code payment link menu scan to pay barcode pattern upi checkout payments and wifi stickers",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "payments-wifi/receipt.svg",
+   "folder": "payments-wifi",
+   "title": "Paper receipt",
+   "tags": "receipt bill invoice paper purchase shopping payment order slip ticket store checkout payments and wifi stickers",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "payments-wifi/wifi-sticker.svg",
+   "folder": "payments-wifi",
+   "title": "Round WiFi sticker",
+   "tags": "wifi sticker wireless internet signal cafe hotspot free wifi network sign decal payments and wifi stickers",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/general.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/apple.svg",
+   "folder": "retail",
+   "title": "Fresh apple",
+   "tags": "apple fruit fresh healthy grocery produce orchard food coral red retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/barcode-scanner.svg",
+   "folder": "retail",
+   "title": "Barcode scanner",
+   "tags": "barcode scanner laser scan code checkout product price pos retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/bread-loaf.svg",
+   "folder": "retail",
+   "title": "Loaf of bread",
+   "tags": "bread loaf bakery baked fresh sourdough food grocery breakfast toast retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/carrot.svg",
+   "folder": "retail",
+   "title": "Carrot",
+   "tags": "carrot vegetable fresh healthy grocery produce root food coral retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/cash-register.svg",
+   "folder": "retail",
+   "title": "Cash register",
+   "tags": "cash register till pos checkout point of sale payment store counter retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/discount-badge.svg",
+   "folder": "retail",
+   "title": "Discount starburst badge",
+   "tags": "discount badge starburst sale offer deal promotion label coupon off savings retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/egg-carton.svg",
+   "folder": "retail",
+   "title": "Open egg carton with eggs",
+   "tags": "egg carton eggs dozen dairy breakfast farm fresh grocery protein retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/ice-cream-cone.svg",
+   "folder": "retail",
+   "title": "Ice cream cone",
+   "tags": "ice cream cone scoop dessert sweet waffle treat summer cold gelato shop retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/loyalty-card.svg",
+   "folder": "retail",
+   "title": "Loyalty punch card",
+   "tags": "loyalty card punch card stamp rewards points customer coffee shop membership retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/milk-carton.svg",
+   "folder": "retail",
+   "title": "Milk carton",
+   "tags": "milk carton dairy drink gable top fridge grocery breakfast calcium retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/paper-bag.svg",
+   "folder": "retail",
+   "title": "Grocery paper bag",
+   "tags": "paper bag grocery shopping carry takeaway eco packaging store retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/pizza-slice.svg",
+   "folder": "retail",
+   "title": "Pizza slice",
+   "tags": "pizza slice pepperoni cheese italian food fast food takeaway lunch restaurant menu retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/price-tag.svg",
+   "folder": "retail",
+   "title": "Sale price tag",
+   "tags": "price tag sale label discount offer deal coral shopping clearance retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/produce-crate.svg",
+   "folder": "retail",
+   "title": "Crate of apples and lemons",
+   "tags": "crate produce fruit apples lemons market farm fresh wooden grocery harvest retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/product-shelf.svg",
+   "folder": "retail",
+   "title": "Shelf with bottles and boxes",
+   "tags": "shelf shelves products bottles boxes supermarket aisle display stock inventory retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/refrigerator.svg",
+   "folder": "retail",
+   "title": "Double-door refrigerator",
+   "tags": "refrigerator fridge freezer kitchen appliance cold food storage grocery home retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/shopping-basket.svg",
+   "folder": "retail",
+   "title": "Woven shopping basket",
+   "tags": "basket woven wicker shopping grocery fruit market picnic items retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/shopping-cart.svg",
+   "folder": "retail",
+   "title": "Shopping cart",
+   "tags": "shopping cart trolley basket supermarket grocery store buy checkout retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/store-front.svg",
+   "folder": "retail",
+   "title": "Small shop with awning",
+   "tags": "store shop front awning storefront market boutique small business retail open door grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "retail/takeaway-cup.svg",
+   "folder": "retail",
+   "title": "Takeaway coffee cup",
+   "tags": "coffee cup takeaway takeout hot drink cafe tea latte lid sleeve to go retail grocery and retail store",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/retail.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/01-analytics-overview-dashboard.svg",
+   "folder": "saas",
+   "title": "Analytics overview dashboard",
+   "tags": "analytics overview dashboard saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/02-revenue-mrr-growth.svg",
+   "folder": "saas",
+   "title": "Revenue mrr growth",
+   "tags": "revenue mrr growth saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/03-conversion-funnel-pipeline.svg",
+   "folder": "saas",
+   "title": "Conversion funnel pipeline",
+   "tags": "conversion funnel pipeline saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/04-cohort-retention-heatmap.svg",
+   "folder": "saas",
+   "title": "Cohort retention heatmap",
+   "tags": "cohort retention heatmap saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/05-realtime-traffic-geo-monitor.svg",
+   "folder": "saas",
+   "title": "Realtime traffic geo monitor",
+   "tags": "realtime traffic geo monitor saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/06-kanban-sprint-board.svg",
+   "folder": "saas",
+   "title": "Kanban sprint board",
+   "tags": "kanban sprint board saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/07-calendar-scheduling-matrix.svg",
+   "folder": "saas",
+   "title": "Calendar scheduling matrix",
+   "tags": "calendar scheduling matrix saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/08-rbac-permissions-matrix.svg",
+   "folder": "saas",
+   "title": "Rbac permissions matrix",
+   "tags": "rbac permissions matrix saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/09-subscription-pricing-tiers.svg",
+   "folder": "saas",
+   "title": "Subscription pricing tiers",
+   "tags": "subscription pricing tiers saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/10-invoice-payout-ledger.svg",
+   "folder": "saas",
+   "title": "Invoice payout ledger",
+   "tags": "invoice payout ledger saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/11-api-rate-limit-monitor.svg",
+   "folder": "saas",
+   "title": "Api rate limit monitor",
+   "tags": "api rate limit monitor saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/12-webhook-event-stream.svg",
+   "folder": "saas",
+   "title": "Webhook event stream",
+   "tags": "webhook event stream saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/13-audit-log-timeline.svg",
+   "folder": "saas",
+   "title": "Audit log timeline",
+   "tags": "audit log timeline saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/14-feature-flags-rollout.svg",
+   "folder": "saas",
+   "title": "Feature flags rollout",
+   "tags": "feature flags rollout saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/15-ab-experiment-split-test.svg",
+   "folder": "saas",
+   "title": "Ab experiment split test",
+   "tags": "ab experiment split test saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/16-crm-deal-pipeline.svg",
+   "folder": "saas",
+   "title": "Crm deal pipeline",
+   "tags": "crm deal pipeline saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/17-support-ticket-triage-chat.svg",
+   "folder": "saas",
+   "title": "Support ticket triage chat",
+   "tags": "support ticket triage chat saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/18-notification-inbox-center.svg",
+   "folder": "saas",
+   "title": "Notification inbox center",
+   "tags": "notification inbox center saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/19-team-chat-channels.svg",
+   "folder": "saas",
+   "title": "Team chat channels",
+   "tags": "team chat channels saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/20-onboarding-checklist-progress.svg",
+   "folder": "saas",
+   "title": "Onboarding checklist progress",
+   "tags": "onboarding checklist progress saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/21-cloud-file-vault-grid.svg",
+   "folder": "saas",
+   "title": "Cloud file vault grid",
+   "tags": "cloud file vault grid saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/22-command-palette-search.svg",
+   "folder": "saas",
+   "title": "Command palette search",
+   "tags": "command palette search saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/23-empty-state-clean-workspace.svg",
+   "folder": "saas",
+   "title": "Empty state clean workspace",
+   "tags": "empty state clean workspace saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/24-system-status-uptime-page.svg",
+   "folder": "saas",
+   "title": "System status uptime page",
+   "tags": "system status uptime page saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/25-cicd-deployment-pipeline.svg",
+   "folder": "saas",
+   "title": "Cicd deployment pipeline",
+   "tags": "cicd deployment pipeline saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/26-database-schema-query-editor.svg",
+   "folder": "saas",
+   "title": "Database schema query editor",
+   "tags": "database schema query editor saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/27-design-system-token-inspector.svg",
+   "folder": "saas",
+   "title": "Design system token inspector",
+   "tags": "design system token inspector saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/28-theme-switcher-ui-card.svg",
+   "folder": "saas",
+   "title": "Theme switcher ui card",
+   "tags": "theme switcher ui card saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/29-integration-marketplace-hub.svg",
+   "folder": "saas",
+   "title": "Integration marketplace hub",
+   "tags": "integration marketplace hub saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/30-mobile-companion-dashboard.svg",
+   "folder": "saas",
+   "title": "Mobile companion dashboard",
+   "tags": "mobile companion dashboard saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/31-multi-tenant-workspace-switcher.svg",
+   "folder": "saas",
+   "title": "Multi tenant workspace switcher",
+   "tags": "multi tenant workspace switcher saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/32-security-2fa-vault-shield.svg",
+   "folder": "saas",
+   "title": "Security 2fa vault shield",
+   "tags": "security 2fa vault shield saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/33-nps-feedback-survey-widget.svg",
+   "folder": "saas",
+   "title": "Nps feedback survey widget",
+   "tags": "nps feedback survey widget saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/34-product-roadmap-gantt.svg",
+   "folder": "saas",
+   "title": "Product roadmap gantt",
+   "tags": "product roadmap gantt saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "assets/data/illustrations/egvectors (built for JustEdit by the project agent; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/analytics-dashboard.svg",
+   "folder": "saas",
+   "title": "Monitor with a bar chart and trend line",
+   "tags": "analytics dashboard monitor chart graph bar line growth report metrics data kpi statistics saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/calendar-schedule.svg",
+   "folder": "saas",
+   "title": "Calendar page with one highlighted day",
+   "tags": "calendar schedule date planner event booking appointment month agenda deadline saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/cloud-storage.svg",
+   "folder": "saas",
+   "title": "Cloud with a download arrow",
+   "tags": "cloud storage download save backup file hosting saas upload online drive saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/cloud-sync.svg",
+   "folder": "saas",
+   "title": "Cloud with two circular sync arrows",
+   "tags": "cloud sync refresh update backup synchronise reload cloud computing saas data transfer saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/database.svg",
+   "folder": "saas",
+   "title": "Stack of three database cylinders",
+   "tags": "database stack data storage sql server records db backend cylinder tables saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/integration-puzzle.svg",
+   "folder": "saas",
+   "title": "Three puzzle pieces fitting together",
+   "tags": "puzzle pieces integration plugin extension connect app marketplace add on api partner saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/kanban-board.svg",
+   "folder": "saas",
+   "title": "Kanban board with three columns",
+   "tags": "kanban board tasks project management columns cards agile to do sprint workflow scrum saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/notification-bell.svg",
+   "folder": "saas",
+   "title": "Notification bell with a coral badge",
+   "tags": "notification bell alert reminder notify badge ring message alarm unread update saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/padlock-secure.svg",
+   "folder": "saas",
+   "title": "Padlock with a keyhole",
+   "tags": "padlock lock secure security private password protected locked access safe encryption saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/pricing-cards.svg",
+   "folder": "saas",
+   "title": "Three pricing plan cards",
+   "tags": "pricing plans cards subscription tiers packages cost compare saas premium plan saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/rocket-launch.svg",
+   "folder": "saas",
+   "title": "Rocket launching from a pad",
+   "tags": "rocket launch startup boost growth fast release ship space go live speed success saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/server-rack.svg",
+   "folder": "saas",
+   "title": "Server rack with three units",
+   "tags": "server rack hosting data center hardware network storage devops backend infrastructure saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/settings-gear.svg",
+   "folder": "saas",
+   "title": "Settings gear with a centre hole",
+   "tags": "settings gear cog configuration options preferences setup admin control mechanism saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/shield-check.svg",
+   "folder": "saas",
+   "title": "Shield with a check mark",
+   "tags": "shield check security protect safe verified secure trust privacy protection approved saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "saas/workflow-nodes.svg",
+   "folder": "saas",
+   "title": "Three connected workflow boxes",
+   "tags": "workflow automation flow process steps pipeline nodes arrows diagram connect sequence saas software screens and icons",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/ai-saas.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/air-vent.svg",
+   "folder": "trades",
+   "title": "Square ceiling air vent",
+   "tags": "air vent grille ceiling register ventilation duct hvac airflow slats trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/ceiling-fan.svg",
+   "folder": "trades",
+   "title": "Ceiling fan with three blades",
+   "tags": "ceiling fan blades cooling air home appliance hvac ventilation summer trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/cordless-drill.svg",
+   "folder": "trades",
+   "title": "Cordless drill with battery and bit",
+   "tags": "cordless drill power tool battery bit electric driver diy construction hardware trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/flame-heat.svg",
+   "folder": "trades",
+   "title": "Flame heating badge",
+   "tags": "flame fire heat heating warm hot burner furnace badge coral trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/furnace-boiler.svg",
+   "folder": "trades",
+   "title": "Furnace boiler unit with dial",
+   "tags": "furnace boiler heating heater hvac gas central heating pipe dial home trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/gutter-downspout.svg",
+   "folder": "trades",
+   "title": "Rain gutter with downspout",
+   "tags": "gutter downspout rain water drainage roof eavestrough drain house pipe roofing trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/hammer-screwdriver.svg",
+   "folder": "trades",
+   "title": "Hammer and screwdriver crossed",
+   "tags": "hammer screwdriver tools crossed repair diy carpenter handyman trades fix trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/hard-hat.svg",
+   "folder": "trades",
+   "title": "Coral safety hard hat",
+   "tags": "hard hat helmet safety construction site worker protection ppe roofing trades trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/ladder.svg",
+   "folder": "trades",
+   "title": "Leaning straight ladder",
+   "tags": "ladder climb rungs roofing painter maintenance steps height access trades trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/paint-roller.svg",
+   "folder": "trades",
+   "title": "Paint roller with tray of paint",
+   "tags": "paint roller tray painting decorating wall coral painter home improvement diy trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/pipe-fittings.svg",
+   "folder": "trades",
+   "title": "Plumbing tee and elbow fittings",
+   "tags": "pipe fittings elbow tee joint plumbing plumber pipework connector assembly water trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/power-outlet.svg",
+   "folder": "trades",
+   "title": "Wall power socket plate with switch",
+   "tags": "power outlet socket plug switch electrical electrician wall plate wiring electricity trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/roof-house.svg",
+   "folder": "trades",
+   "title": "House with shingled roof",
+   "tags": "house roof home shingles chimney door roofing real estate building repair trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/roof-shingles.svg",
+   "folder": "trades",
+   "title": "Roof shingles with curled corner",
+   "tags": "roof shingles roofing tiles asphalt rows corner curl roofer material repair trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/smart-thermostat.svg",
+   "folder": "trades",
+   "title": "Round smart thermostat",
+   "tags": "thermostat smart home temperature dial heating cooling control hvac climate trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/snowflake-cool.svg",
+   "folder": "trades",
+   "title": "Snowflake cooling badge",
+   "tags": "snowflake cool cooling cold freeze winter ice badge air conditioning hvac trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/split-ac.svg",
+   "folder": "trades",
+   "title": "Wall split air conditioner",
+   "tags": "air conditioner ac split hvac cooling wall unit climate cool home trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/toolbox.svg",
+   "folder": "trades",
+   "title": "Indigo toolbox with tray",
+   "tags": "toolbox tool box tools repair handyman carry kit trades maintenance trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/water-heater.svg",
+   "folder": "trades",
+   "title": "Water heater tank with gauge",
+   "tags": "water heater tank boiler hot water plumbing gauge pipes geyser home appliance trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  },
+  {
+   "file": "trades/wrench.svg",
+   "folder": "trades",
+   "title": "Open-ended wrench",
+   "tags": "wrench spanner tool repair plumbing mechanic fix maintenance hardware trades: hvac, roofing, plumbing and electrical",
+   "licence": "CC0-1.0",
+   "source": "tools/illustrations/graphics/samples/library/trades.js (drawn for JustEdit; dedicated to the public domain under CC0 1.0)"
+  }
+ ]
+}

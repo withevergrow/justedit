@@ -1,0 +1,80 @@
+{
+  "draw.line": {
+    "title": "Line",
+    "short": "Drag to draw a straight line. Shift snaps it to 15° steps.",
+    "long": "Press where the line starts and drag to where it ends. A tap draws a short line you can stretch. The line stays editable: select it to drag either end, change its colour, width, dash or ends.",
+    "where": ["Underlines and dividers", "Pointing at part of a photo", "Diagrams and sketches"]
+  },
+  "draw.arrow": {
+    "title": "Arrow",
+    "short": "A straight line with an arrowhead at the end you drag to.",
+    "long": "Drag from the tail to the tip. The arrowhead grows with the line's width. Change either end to an open arrow, triangle, circle, square, bar or diamond, or swap them.",
+    "where": ["Callouts on screenshots", "Before and after", "Flow charts"]
+  },
+  "draw.curve": {
+    "title": "Curve",
+    "short": "A smooth curve with two round handles to shape it.",
+    "long": "Drag from start to end: the line bows gently. Then drag the two round handles to bend it any way you like; moving an end takes its handle along so the shape holds. Add an arrow end for a curved arrow.",
+    "where": ["Curved arrows", "Hand-drawn style notes", "Connecting things around an obstacle"]
+  },
+  "draw.elbow": {
+    "title": "Elbow connector",
+    "short": "Two points joined with right angles.",
+    "long": "Drag between two points: the line goes across, then down (or the other way, by the way you drag). Move the middle handle to shift the bend. Edit line → Bend direction switches it.",
+    "where": ["Org charts and flow charts", "Labels that point at a detail"]
+  },
+  "draw.poly": {
+    "title": "Polyline",
+    "short": "Click point after point; Enter or double-click ends it.",
+    "long": "Each click adds a corner. Backspace removes the last one, Esc or Enter finishes, clicking the first point again closes it. Afterwards drag any point, use the small + between points to add one, or double-click a point to remove it.",
+    "where": ["Zigzags and paths", "Routes on a map", "Simple charts"]
+  },
+  "draw.arc": {
+    "title": "Arc",
+    "short": "Part of a circle through three points.",
+    "long": "Drag from start to end, then pull the middle handle to make the arc flatter or rounder.",
+    "where": ["Rainbows and bridges", "Curved underlines", "Circular arrows"]
+  },
+  "draw.free": {
+    "title": "Free line",
+    "short": "Draw freely; it becomes a smooth vector line.",
+    "long": "Unlike a pen stroke, a free line is a clean vector you can give arrow ends and dashes, and it stays sharp at any size. Smoothing tidies the wobble. Hold still at the end to make it straight.",
+    "where": ["Hand-drawn arrows", "Signatures as lines", "Loose sketches"]
+  },
+  "draw.pencil": {
+    "title": "Pencil",
+    "short": "A soft graphite line with grain.",
+    "long": "A textured stroke that looks like pencil on paper. The grain is the same every time the design is drawn or downloaded.",
+    "where": ["Sketches", "Handwritten notes", "Paper-style designs"]
+  },
+  "draw.calligraphy": {
+    "title": "Calligraphy",
+    "short": "A flat nib: thick and thin by the direction you draw.",
+    "long": "Strokes are wide in one direction and fine in the other, like a broad pen held at an angle. With a stylus, pressing harder makes it a little wider.",
+    "where": ["Lettering and names", "Flourishes", "Invitations"]
+  },
+  "draw.opacity": {
+    "title": "Opacity",
+    "short": "How see-through the line or stroke is.",
+    "long": "100% is solid. The highlighter starts lower and darkens what it covers, like a real one.",
+    "where": ["Highlighting text in a screenshot", "Soft guide lines"]
+  },
+  "draw.ends": {
+    "title": "Ends",
+    "short": "What sits at the start and the end of a line.",
+    "long": "None, arrow, open arrow, triangle, circle, square, bar or diamond, for each end separately. They grow with the line's width; End size makes them bigger or smaller.",
+    "where": ["Arrows", "Dimension lines (bar at both ends)", "Timelines (circles)"]
+  },
+  "draw.kind": {
+    "title": "Line type",
+    "short": "Turn the line into a straight line, curve, elbow, arc or polyline.",
+    "long": "Its two ends stay where they are; the new type takes its default shape between them, ready to adjust with its handles.",
+    "where": ["Trying a curved arrow instead of a straight one"]
+  },
+  "draw.pens": {
+    "title": "Pen type",
+    "short": "Pen, marker, highlighter, pencil or calligraphy for this stroke.",
+    "long": "Changes how the stroke you selected is drawn; its path stays the same.",
+    "where": ["Turning a pen note into a highlight"]
+  }
+}

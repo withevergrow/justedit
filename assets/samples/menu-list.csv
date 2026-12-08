@@ -1,0 +1,13 @@
+branch,address,phone,wifi,order
+Harbour Lane,"12 Harbour Lane, Bristol BS1 4RN",0117 496 0123,HarbourGuest,harbourlane.example/order
+Clifton Village,"3 Regent Street, Bristol BS8 4HW",0117 496 0456,CliftonGuest,harbourlane.example/clifton
+Gloucester Road,"208 Gloucester Road, Bristol BS7 8NU",0117 496 0789,GloRoadGuest,harbourlane.example/gloucester
+Bath Abbey,"9 Abbey Green, Bath BA1 1NW",01225 496 012,AbbeyGuest,harbourlane.example/bath
+Cardiff Bay,"4 Mermaid Quay, Cardiff CF10 5BZ",029 2049 6034,BayGuest,harbourlane.example/cardiff
+Cheltenham,"27 Montpellier Walk, Cheltenham GL50 1SD",01242 496 056,MontpellierGuest,harbourlane.example/cheltenham
+Exeter Quay,"2 The Quay, Exeter EX2 4AN",01392 496 078,QuayGuest,harbourlane.example/exeter
+Oxford Jericho,"51 Walton Street, Oxford OX2 6AE",01865 496 090,JerichoGuest,harbourlane.example/oxford
+Brighton Lanes,"14 Meeting House Lane, Brighton BN1 1HB",01273 496 011,LanesGuest,harbourlane.example/brighton
+Manchester NQ,"33 Tib Street, Manchester M4 1LA",0161 496 0133,NQGuest,harbourlane.example/manchester
+Leeds Corn Exchange,"5 Call Lane, Leeds LS1 7BR",0113 496 0155,CornGuest,harbourlane.example/leeds
+York Shambles,"18 The Shambles, York YO1 7LZ",01904 496 077,ShamblesGuest,harbourlane.example/york

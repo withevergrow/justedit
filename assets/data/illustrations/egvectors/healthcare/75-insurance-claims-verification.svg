@@ -1,0 +1,137 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s75-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s75-glow" cx="0.3" cy="0.3" r="0.52">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s75-glow-2" cx="0.78" cy="0.7" r="0.45">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s75-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s75-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s75-glow-2)"/>
+
+<!-- Main Claims & Benefits Ledger Card -->
+<rect x="80" y="96" width="590" height="432" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="70" y="88" width="590" height="432" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="70" y="88" width="590" height="432" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Ledger Header -->
+<rect x="96" y="112" width="180" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="96" y="130" width="120" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<!-- Deductible & Out-of-Pocket Progress Bars -->
+<rect x="96" y="160" width="260" height="84" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="114" y="178" width="96" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="276" y="178" width="60" height="7" rx="3.5" class="c-primary" fill="#4F46E5"/>
+<rect x="114" y="198" width="224" height="10" rx="5" class="c-surface" fill="#FFFFFF"/>
+<rect x="114" y="198" width="154" height="10" rx="5" class="c-primary" fill="#4F46E5"/>
+<rect x="114" y="218" width="110" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+<rect x="372" y="160" width="262" height="84" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="390" y="178" width="112" height="7" rx="3.5" class="c-ink" fill="#0F172A"/>
+<rect x="556" y="178" width="58" height="7" rx="3.5" class="c-accent" fill="#06B6D4"/>
+<rect x="390" y="198" width="224" height="10" rx="5" class="c-surface" fill="#FFFFFF"/>
+<rect x="390" y="198" width="118" height="10" rx="5" class="c-accent" fill="#06B6D4"/>
+<rect x="390" y="218" width="98" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+
+<!-- Claim Line Items (EDI 837 / EOB Rows) -->
+<rect x="96" y="264" width="538" height="58" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="96" y="264" width="538" height="58" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="114" y="280" width="58" height="24" rx="6" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="124" y="289" width="38" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="188" y="282" width="142" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="188" y="298" width="96" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="528" y="281" width="88" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="544" y="289" width="56" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<rect x="96" y="334" width="538" height="58" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="96" y="334" width="538" height="58" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="114" y="350" width="58" height="24" rx="6" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="124" y="359" width="38" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+<rect x="188" y="352" width="164" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="188" y="368" width="112" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="528" y="351" width="88" height="22" rx="11" class="c-success-soft" fill="#ECFDF5"/>
+<rect x="544" y="359" width="56" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<rect x="96" y="404" width="538" height="58" rx="12" class="c-surface" fill="#FFFFFF"/>
+<rect x="96" y="404" width="538" height="58" rx="12" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+<rect x="114" y="420" width="58" height="24" rx="6" class="c-warning-soft" fill="#FFFBEB"/>
+<rect x="124" y="429" width="38" height="6" rx="3" class="c-warning" fill="#F59E0B"/>
+<rect x="188" y="422" width="128" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="188" y="438" width="86" height="5" rx="2.5" class="c-muted" fill="#94A3B8"/>
+<rect x="528" y="421" width="88" height="22" rx="11" class="c-warning-soft" fill="#FFFBEB"/>
+<rect x="544" y="429" width="56" height="6" rx="3" class="c-warning" fill="#F59E0B"/>
+
+<!-- Floating 2.5D Digital Insurance Card (Top-Left/Overlapping) -->
+<rect x="44" y="42" width="276" height="148" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.12"/>
+<rect x="36" y="34" width="276" height="148" rx="16" class="c-primary" fill="#4F46E5"/>
+<circle cx="272" cy="64" r="56" class="c-accent" fill="#06B6D4" fill-opacity="0.28"/>
+<circle cx="242" cy="148" r="44" class="c-surface" fill="#FFFFFF" fill-opacity="0.08"/>
+<rect x="56" y="54" width="32" height="24" rx="6" class="c-surface" fill="#FFFFFF" fill-opacity="0.22"/>
+<rect x="68" y="59" width="8" height="14" rx="2" class="c-surface" fill="#FFFFFF"/>
+<rect x="65" y="62" width="14" height="8" rx="2" class="c-surface" fill="#FFFFFF"/>
+<rect x="100" y="59" width="96" height="8" rx="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="100" y="73" width="60" height="5" rx="2.5" class="c-surface" fill="#FFFFFF" fill-opacity="0.65"/>
+<rect x="56" y="106" width="166" height="8" rx="4" class="c-surface" fill="#FFFFFF" fill-opacity="0.85"/>
+<rect x="56" y="122" width="110" height="6" rx="3" class="c-surface" fill="#FFFFFF" fill-opacity="0.6"/>
+<rect x="56" y="144" width="82" height="18" rx="9" class="c-success" fill="#10B981"/>
+<rect x="70" y="150" width="54" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+
+<!-- Floating 2.5D EDI 271 Eligibility Verified Card (Right) -->
+<rect x="498" y="366" width="262" height="174" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.11"/>
+<rect x="490" y="358" width="262" height="174" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="490" y="358" width="262" height="174" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<circle cx="532" cy="400" r="20" class="c-success-soft" fill="#ECFDF5"/>
+<path d="M523 400 L529 406 L541 394" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="564" y="388" width="148" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="564" y="406" width="102" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<rect x="512" y="438" width="218" height="36" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="528" y="452" width="96" height="7" rx="3.5" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+<rect x="656" y="447" width="60" height="18" rx="9" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="668" y="453" width="36" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<rect x="512" y="486" width="218" height="28" rx="14" class="c-success" fill="#10B981"/>
+<rect x="564" y="497" width="114" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+</svg>

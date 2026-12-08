@@ -1,0 +1,534 @@
+{
+ "id": "es-clean",
+ "lang": "es",
+ "langs": [
+  "spa"
+ ],
+ "kind": "clean",
+ "dpi": 200,
+ "width": 1654,
+ "height": 429,
+ "image": "es-clean.png",
+ "text": "La entrega de doce cajas de papel llegó al almacén el lunes por la mañana. El conductor pidió una firma\nen el muelle de carga y el paquete se revisó antes de guardarlo. Por favor, pague el total de 1.250,00\nEUR en un plazo de treinta días e indique la referencia 88213. Gracias por su confianza.",
+ "lines": [
+  {
+   "text": "La entrega de doce cajas de papel llegó al almacén el lunes por la mañana. El conductor pidió una firma",
+   "words": [
+    {
+     "text": "La",
+     "box": [
+      120,
+      128,
+      153.4,
+      150
+     ]
+    },
+    {
+     "text": "entrega",
+     "box": [
+      161.7,
+      129,
+      263.5,
+      156
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      271.8,
+      128,
+      305.2,
+      150
+     ]
+    },
+    {
+     "text": "doce",
+     "box": [
+      313.5,
+      128,
+      378.5,
+      150
+     ]
+    },
+    {
+     "text": "cajas",
+     "box": [
+      386.9,
+      128,
+      456.9,
+      156
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      465.2,
+      128,
+      498.6,
+      150
+     ]
+    },
+    {
+     "text": "papel",
+     "box": [
+      507,
+      128,
+      580.4,
+      156
+     ]
+    },
+    {
+     "text": "llegó",
+     "box": [
+      588.7,
+      128,
+      652.1,
+      156
+     ]
+    },
+    {
+     "text": "al",
+     "box": [
+      660.4,
+      128,
+      683.8,
+      150
+     ]
+    },
+    {
+     "text": "almacén",
+     "box": [
+      692.1,
+      128,
+      805.5,
+      150
+     ]
+    },
+    {
+     "text": "el",
+     "box": [
+      813.8,
+      128,
+      837.2,
+      150
+     ]
+    },
+    {
+     "text": "lunes",
+     "box": [
+      845.5,
+      128,
+      917.2,
+      150
+     ]
+    },
+    {
+     "text": "por",
+     "box": [
+      925.6,
+      134,
+      968.9,
+      156
+     ]
+    },
+    {
+     "text": "la",
+     "box": [
+      977.3,
+      128,
+      1000.6,
+      150
+     ]
+    },
+    {
+     "text": "mañana.",
+     "box": [
+      1008.9,
+      130,
+      1125.7,
+      150
+     ]
+    },
+    {
+     "text": "El",
+     "box": [
+      1134,
+      128,
+      1160.7,
+      150
+     ]
+    },
+    {
+     "text": "conductor",
+     "box": [
+      1169,
+      128,
+      1300.8,
+      150
+     ]
+    },
+    {
+     "text": "pidió",
+     "box": [
+      1309.1,
+      128,
+      1372.5,
+      156
+     ]
+    },
+    {
+     "text": "una",
+     "box": [
+      1380.8,
+      134,
+      1430.9,
+      150
+     ]
+    },
+    {
+     "text": "firma",
+     "box": [
+      1439.2,
+      128,
+      1505.9,
+      150
+     ]
+    }
+   ]
+  },
+  {
+   "text": "en el muelle de carga y el paquete se revisó antes de guardarlo. Por favor, pague el total de 1.250,00",
+   "words": [
+    {
+     "text": "en",
+     "box": [
+      120,
+      179,
+      153.4,
+      195
+     ]
+    },
+    {
+     "text": "el",
+     "box": [
+      161.7,
+      173,
+      185.1,
+      195
+     ]
+    },
+    {
+     "text": "muelle",
+     "box": [
+      193.4,
+      173,
+      281.8,
+      195
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      290.1,
+      173,
+      323.5,
+      195
+     ]
+    },
+    {
+     "text": "carga",
+     "box": [
+      331.8,
+      179,
+      406.8,
+      201
+     ]
+    },
+    {
+     "text": "y",
+     "box": [
+      415.2,
+      179,
+      430.2,
+      201
+     ]
+    },
+    {
+     "text": "el",
+     "box": [
+      438.5,
+      173,
+      461.9,
+      195
+     ]
+    },
+    {
+     "text": "paquete",
+     "box": [
+      470.2,
+      174,
+      578.6,
+      201
+     ]
+    },
+    {
+     "text": "se",
+     "box": [
+      587,
+      179,
+      618.7,
+      195
+     ]
+    },
+    {
+     "text": "revisó",
+     "box": [
+      627,
+      173,
+      707,
+      195
+     ]
+    },
+    {
+     "text": "antes",
+     "box": [
+      715.4,
+      174,
+      788.7,
+      195
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      797.1,
+      173,
+      830.4,
+      195
+     ]
+    },
+    {
+     "text": "guardarlo.",
+     "box": [
+      838.8,
+      173,
+      973.9,
+      201
+     ]
+    },
+    {
+     "text": "Por",
+     "box": [
+      982.2,
+      173,
+      1028.9,
+      195
+     ]
+    },
+    {
+     "text": "favor,",
+     "box": [
+      1037.2,
+      173,
+      1110.6,
+      199
+     ]
+    },
+    {
+     "text": "pague",
+     "box": [
+      1118.9,
+      179,
+      1202.4,
+      201
+     ]
+    },
+    {
+     "text": "el",
+     "box": [
+      1210.7,
+      173,
+      1234,
+      195
+     ]
+    },
+    {
+     "text": "total",
+     "box": [
+      1242.4,
+      173,
+      1299.1,
+      195
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      1307.4,
+      173,
+      1340.8,
+      195
+     ]
+    },
+    {
+     "text": "1.250,00",
+     "box": [
+      1349.1,
+      173,
+      1465.9,
+      199
+     ]
+    }
+   ]
+  },
+  {
+   "text": "EUR en un plazo de treinta días e indique la referencia 88213. Gracias por su confianza.",
+   "words": [
+    {
+     "text": "EUR",
+     "box": [
+      120,
+      218,
+      183.3,
+      240
+     ]
+    },
+    {
+     "text": "en",
+     "box": [
+      191.7,
+      224,
+      225,
+      240
+     ]
+    },
+    {
+     "text": "un",
+     "box": [
+      233.4,
+      224,
+      266.7,
+      240
+     ]
+    },
+    {
+     "text": "plazo",
+     "box": [
+      275.1,
+      218,
+      346.8,
+      246
+     ]
+    },
+    {
+     "text": "de",
+     "box": [
+      355.1,
+      218,
+      388.5,
+      240
+     ]
+    },
+    {
+     "text": "treinta",
+     "box": [
+      396.8,
+      218,
+      480.2,
+      240
+     ]
+    },
+    {
+     "text": "días",
+     "box": [
+      488.6,
+      218,
+      545.3,
+      240
+     ]
+    },
+    {
+     "text": "e",
+     "box": [
+      553.6,
+      224,
+      570.3,
+      240
+     ]
+    },
+    {
+     "text": "indique",
+     "box": [
+      578.6,
+      218,
+      675.4,
+      246
+     ]
+    },
+    {
+     "text": "la",
+     "box": [
+      683.7,
+      218,
+      707.1,
+      240
+     ]
+    },
+    {
+     "text": "referencia",
+     "box": [
+      715.4,
+      218,
+      848.8,
+      240
+     ]
+    },
+    {
+     "text": "88213.",
+     "box": [
+      857.1,
+      218,
+      948.9,
+      240
+     ]
+    },
+    {
+     "text": "Gracias",
+     "box": [
+      957.2,
+      218,
+      1060.6,
+      240
+     ]
+    },
+    {
+     "text": "por",
+     "box": [
+      1068.9,
+      224,
+      1112.3,
+      246
+     ]
+    },
+    {
+     "text": "su",
+     "box": [
+      1120.6,
+      224,
+      1152.3,
+      240
+     ]
+    },
+    {
+     "text": "confianza.",
+     "box": [
+      1160.6,
+      218,
+      1297.4,
+      240
+     ]
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,4 @@
+/* Elements › Campaign kit (le-studio-campaign.js). Kit tokens only. */
+.sxcp-grid .pk-cell-art { background: var(--surface-2, rgba(127,127,127,.08)); }
+.sxcp-grid .pk-cell-art img { object-fit: contain; padding: 8%; }
+.sxcp-grid.is-parts .pk-cell-art { --r: 4/3; }

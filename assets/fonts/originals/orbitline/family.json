@@ -1,0 +1,167 @@
+{
+ "family": "Orbitline",
+ "slug": "orbitline",
+ "source": "justedit",
+ "version": "1.000",
+ "set": "display-2",
+ "intent": "poster",
+ "collection": "JustEdit originals",
+ "genre": "Geometric sans, hairline to black",
+ "ref": [
+  9,
+  10
+ ],
+ "feel": [
+  "calm",
+  "elegant",
+  "bold"
+ ],
+ "tags": [
+  "geometric",
+  "circle",
+  "hairline",
+  "black",
+  "italic",
+  "brand",
+  "modern"
+ ],
+ "categories": [
+  "sans",
+  "geometric",
+  "display"
+ ],
+ "description": "Pure circles and straight lines, from hairline to black, with italics.",
+ "sample": "Light travels in circles",
+ "uses": [
+  "Brand wordmarks",
+  "Fashion and beauty",
+  "Big quiet headlines"
+ ],
+ "concept": "Geometric sans built from true circles and straight stems: single-storey a and g, straight j, pointed apexes and vertical terminal cuts. Five weights from a 22-unit hairline to a black, plus Italic and Black Italic (11 degree obliques).",
+ "category": "sans",
+ "weights": [
+  100,
+  300,
+  400,
+  700,
+  900
+ ],
+ "italic": true,
+ "styles": [
+  {
+   "key": "100",
+   "style": "Thin",
+   "weight": 100,
+   "italic": false
+  },
+  {
+   "key": "300",
+   "style": "Light",
+   "weight": 300,
+   "italic": false
+  },
+  {
+   "key": "400",
+   "style": "Regular",
+   "weight": 400,
+   "italic": false
+  },
+  {
+   "key": "400i",
+   "style": "Italic",
+   "weight": 400,
+   "italic": true
+  },
+  {
+   "key": "700",
+   "style": "Bold",
+   "weight": 700,
+   "italic": false
+  },
+  {
+   "key": "900",
+   "style": "Black",
+   "weight": 900,
+   "italic": false
+  },
+  {
+   "key": "900i",
+   "style": "Black Italic",
+   "weight": 900,
+   "italic": true
+  }
+ ],
+ "license": "JustEdit-Proprietary (pending owner decision)",
+ "files": {
+  "100": {
+   "woff2": "assets/fonts/originals/orbitline/orbitline-100.woff2",
+   "woff": "assets/fonts/originals/orbitline/orbitline-100.woff"
+  },
+  "300": {
+   "woff2": "assets/fonts/originals/orbitline/orbitline-300.woff2",
+   "woff": "assets/fonts/originals/orbitline/orbitline-300.woff"
+  },
+  "400": {
+   "woff2": "assets/fonts/originals/orbitline/orbitline-400.woff2",
+   "woff": "assets/fonts/originals/orbitline/orbitline-400.woff"
+  },
+  "400i": {
+   "woff2": "assets/fonts/originals/orbitline/orbitline-400i.woff2",
+   "woff": "assets/fonts/originals/orbitline/orbitline-400i.woff"
+  },
+  "700": {
+   "woff2": "assets/fonts/originals/orbitline/orbitline-700.woff2",
+   "woff": "assets/fonts/originals/orbitline/orbitline-700.woff"
+  },
+  "900": {
+   "woff2": "assets/fonts/originals/orbitline/orbitline-900.woff2",
+   "woff": "assets/fonts/originals/orbitline/orbitline-900.woff"
+  },
+  "900i": {
+   "woff2": "assets/fonts/originals/orbitline/orbitline-900i.woff2",
+   "woff": "assets/fonts/originals/orbitline/orbitline-900i.woff"
+  }
+ },
+ "bytes": {
+  "100": {
+   "woff2": 13732,
+   "woff": 18136
+  },
+  "300": {
+   "woff2": 13536,
+   "woff": 17860
+  },
+  "400": {
+   "woff2": 13580,
+   "woff": 17964
+  },
+  "400i": {
+   "woff2": 14048,
+   "woff": 18600
+  },
+  "700": {
+   "woff2": 13492,
+   "woff": 17816
+  },
+  "900": {
+   "woff2": 13472,
+   "woff": 17776
+  },
+  "900i": {
+   "woff2": 14048,
+   "woff": 18648
+  }
+ },
+ "metrics": {
+  "unitsPerEm": 1000,
+  "ascender": 950,
+  "descender": -250,
+  "lineGap": 0,
+  "capHeight": 700,
+  "xHeight": 510
+ },
+ "build": {
+  "engine": "geo",
+  "tool": "tools/typefoundry/build_set2.py"
+ }
+}

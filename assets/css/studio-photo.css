@@ -1,0 +1,181 @@
+/* Edit photo (le-studio-photo.js): the home of photo tools, then the Adjust, Filters, Looks and Effects pages. Tokens only;
+   the panel kit (le-panelkit.css) draws the sticky region, drill-in pages, segmented tabs, sections, sliders and fold cards, so
+   this file only places things and draws the home cards and the tune bar. Prefix: ph-. */
+
+/* The header carries a 32 px picture of the photo being edited. */
+.ph-thumb {
+  flex: none; width: 32px; height: 32px; margin-right: 10px; border-radius: var(--pk-thumb-r, var(--r-sm, 8px));
+  background: var(--surface-3, var(--fill)) center / cover no-repeat;
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+#sx-panel-head:has(.ph-thumb) { gap: 0; }
+#sx-panel-head .ph-thumb + .sx-panel-title, #sx-panel-head .ph-thumb + .pk-title { flex: 1 1 auto; min-width: 0; }
+#sx-panel-head .pk-back + .ph-thumb { margin-left: 2px; }
+
+/* ---------- Home: the tools as cards, each with a quick row ---------- */
+.ph-home { display: grid; gap: 10px; margin-top: 12px; min-width: 0; }
+.ph-cards-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; min-width: 0; }
+.ph-cards-2.is-one { grid-template-columns: minmax(0, 1fr); }
+.ph-card {
+  display: grid; gap: 0; min-width: 0; box-sizing: border-box; overflow: hidden;
+  border: var(--hair-w, 1px) solid var(--line); border-radius: var(--pk-tile-r, var(--r-md, 12px)); background: var(--surface);
+}
+.ph-card-h {
+  display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 10px; width: 100%; min-height: 52px; margin: 0;
+  padding: 8px 10px 8px 10px; box-sizing: border-box; border: 0; background: transparent; color: var(--ink); text-align: left; font: inherit; cursor: pointer;
+  transition: background-color var(--pk-dur-fast, 120ms) var(--pk-ease, ease);
+}
+.ph-card.is-half .ph-card-h { grid-template-columns: 32px minmax(0, 1fr); gap: 8px; padding: 8px; }
+.ph-card.is-half .ph-card-h:has(.ph-card-go) { grid-template-columns: 32px minmax(0, 1fr) auto; }
+.ph-card-h:hover { background: var(--fill); }
+.ph-card-h:active { background: var(--fill-2); }
+.ph-card-h:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: -2px; border-radius: inherit; }
+.ph-card-ic { display: grid; place-items: center; width: 32px; height: 32px; border-radius: var(--pk-thumb-r, 8px); background: var(--surface-2); color: var(--accent); }
+.ph-card-ic .sx-ic { width: 18px; height: 18px; }
+.ph-card-t { display: grid; gap: 1px; min-width: 0; }
+.ph-card-t b { font-size: 13px; font-weight: 650; line-height: 1.25; letter-spacing: -0.005em; }
+.ph-card-t small { overflow: hidden; font-size: 12px; line-height: 1.3; color: var(--faint, var(--muted)); text-overflow: ellipsis; white-space: nowrap; }
+.ph-card-go { display: grid; place-items: center; width: 20px; color: var(--faint, var(--muted)); }
+.ph-card-go .sx-ic { width: 16px; height: 16px; }
+
+/* Quick row: one tap each. Icon buttons (Auto, Rotate…) or pictures of this photo (filters, looks). */
+.ph-card-q { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 6px; padding: 0 8px 8px; min-width: 0; }
+.ph-q {
+  display: grid; justify-items: center; align-content: center; gap: 3px; min-width: 0; min-height: 44px; margin: 0; padding: 6px 4px;
+  box-sizing: border-box; border: 0; border-radius: var(--r-sm, 8px); background: var(--surface-2); color: var(--ink); font: inherit; cursor: pointer;
+  transition: background-color var(--pk-dur-fast, 120ms) var(--pk-ease, ease), transform var(--pk-dur-fast, 120ms) var(--pk-ease, ease);
+}
+.ph-q:hover { background: var(--fill-2); }
+.ph-q:active { transform: scale(var(--pk-press, 0.97)); }
+.ph-q:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 1px; }
+.ph-q[aria-pressed="true"] { background: var(--selected-bg); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--selected-edge); }
+.ph-q .sx-ic { width: 18px; height: 18px; }
+.ph-q-l { max-width: 100%; overflow: hidden; font-size: 11.5px; font-weight: 560; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
+.ph-card-q.is-thumbs .ph-q { padding: 4px 4px 5px; align-content: start; }
+.ph-q-art { display: block; width: 100%; aspect-ratio: 4 / 3; border-radius: calc(var(--r-sm, 8px) - 3px); background: var(--surface-3, var(--fill)) center / cover no-repeat; }
+.ph-q-art:not(.is-ready) { animation: ph-pulse 1.2s ease-in-out infinite alternate; }
+@keyframes ph-pulse { from { opacity: 0.55; } to { opacity: 1; } }
+
+.ph-card-h.is-static { cursor: default; }
+.ph-card-h.is-static:hover, .ph-card-h.is-static:active { background: transparent; }
+/* Half cards: the name and one status line on one line each, no icon, so nothing wraps at 360 px. */
+.ph-card.is-half .ph-card-h { grid-template-columns: minmax(0, 1fr); min-height: 48px; padding: 8px 10px; }
+.ph-card.is-half .ph-card-h:has(.ph-card-go) { grid-template-columns: minmax(0, 1fr) auto; }
+.ph-card.is-half .ph-card-ic { display: none; }
+.ph-card.is-half .ph-card-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* A head that does the card's job at once (Remove background, Crop): an inset button in the accent tint, so it reads as
+   the first tap. Not a second filled primary: the panel kit keeps solid fills for the footer. */
+.ph-card-h.is-action { width: auto; margin: 6px 6px 8px; padding: 7px 10px; min-height: 46px; border-radius: var(--r-sm, 8px);
+  background: var(--selected-bg, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--selected-edge, var(--line)); }
+.ph-card-h.is-action .ph-card-t b { color: var(--accent); }
+.ph-card-h.is-action:hover { background: var(--fill-2); }
+.ph-card-h.is-action:active { background: var(--fill-2); transform: scale(var(--pk-press, 0.97)); }
+.ph-card-h.is-action:focus-visible { outline-offset: 1px; border-radius: var(--r-sm, 8px); }
+
+/* Half cards stretch to one height, so an action head that wraps keeps both quick rows level. */
+.ph-card.is-half { grid-template-rows: minmax(0, 1fr) auto; }
+.ph-card.is-half .ph-card-h.is-action .ph-card-t b { white-space: normal; overflow: visible; }
+
+/* More for this photo: two columns of named rows (icon, then the name): every name fits in full, in every theme. */
+.ph-moretools.pk-sec { margin-top: 6px; }
+.ph-tgrid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; min-width: 0; }
+.ph-tool {
+  display: flex; align-items: center; gap: 8px; min-width: 0; min-height: 40px; margin: 0; padding: 4px 10px; box-sizing: border-box; text-align: left;
+  border: var(--hair-w, 1px) solid var(--line); border-radius: var(--r-sm, 8px); background: var(--surface); color: var(--ink); font: inherit; cursor: pointer;
+  transition: background-color var(--pk-dur-fast, 120ms) var(--pk-ease, ease), transform var(--pk-dur-fast, 120ms) var(--pk-ease, ease);
+}
+.ph-tool .sx-ic { flex: none; width: 18px; height: 18px; color: var(--accent); }
+.ph-tool span { min-width: 0; font-size: 12.5px; font-weight: 560; line-height: 1.2; overflow-wrap: anywhere; }
+.ph-tool:hover { background: var(--fill); }
+.ph-tool:active { transform: scale(var(--pk-press, 0.97)); background: var(--fill-2); }
+.ph-tool:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 1px; }
+
+/* Where the photo came from: the credit and licence in one quiet line, and Full size when there is one. */
+.ph-src { display: grid; grid-template-columns: 16px minmax(0, 1fr) auto; align-items: center; gap: 8px; min-width: 0; padding: 8px 10px; box-sizing: border-box;
+  border-radius: var(--r-sm, 8px); background: var(--surface-2); color: var(--muted); font-size: 12px; line-height: 1.35; }
+.ph-src-ic { display: grid; place-items: center; color: var(--faint, var(--muted)); }
+.ph-src-ic .sx-ic { width: 16px; height: 16px; }
+.ph-src-t { min-width: 0; overflow-wrap: anywhere; }
+.ph-src-full { min-height: 32px; margin: 0; padding: 0 10px; border: var(--hair-w, 1px) solid var(--line); border-radius: 999px; background: var(--surface); color: var(--accent);
+  font: inherit; font-size: 12px; font-weight: 650; white-space: nowrap; cursor: pointer; }
+.ph-src-full:hover { background: var(--fill); }
+.ph-src-full:disabled { opacity: 0.5; cursor: progress; }
+.ph-src-full:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 1px; }
+
+/* The photo itself: quiet rows. */
+/* Each button as wide as its words (a longer label takes the room a short one leaves); a fourth word-wide button wraps. */
+.ph-acts-row { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.ph-acts-row > .ph-act { flex: 1 1 auto; }
+.ph-act {
+  display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; min-height: 40px; margin: 0; padding: 4px 6px; box-sizing: border-box;
+  border: 0; border-radius: var(--r-sm, 8px); background: var(--fill); color: var(--ink); font: inherit; font-size: 12px; font-weight: 560; cursor: pointer;
+}
+/* Labels wrap to a second line rather than cut off (wide serif and mono themes). */
+.ph-act span { min-width: 0; line-height: 1.15; text-align: center; overflow-wrap: anywhere; }
+.ph-act .sx-ic { flex: none; width: 16px; height: 16px; }
+.ph-act:hover { background: var(--fill-2); }
+.ph-act:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 1px; }
+
+/* ---------- Pages ---------- */
+/* Adjust, Filters and Looks: the segmented control and hold-to-compare share a row. */
+.ph-segrow { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px; }
+.ph-segrow > .pk-seg { min-width: 0; }
+.ph-hold { color: var(--ink); }
+.ph-hold.has-label { width: auto; grid-auto-flow: column; align-items: center; gap: 6px; padding: 0 10px; font: 600 12.5px var(--font); white-space: nowrap; -webkit-user-select: none; user-select: none; }
+.ph-hold.has-label svg { width: 16px; height: 16px; }
+.ph-hold:active, .is-comparing .ph-hold { background: var(--selected-bg); color: var(--accent); }
+.ph-tools { display: grid; gap: 8px; margin-top: 8px; }
+.ph-tools[hidden], .ph-tunebox[hidden] { display: none; }
+.ph-host { min-width: 0; }
+.ph-host > .sxr, .ph-host > .lk-wrap { margin-top: 12px; }
+.ph-host.ph-effects > .sxc-entry { display: none; }   /* Remove background is on the home */
+/* The Effects page: the panel kit's section rhythm between Shadow, Photo effects and the folds (they were flush). */
+.ph-host.ph-effects > .sx-sec + .sx-sec { margin-top: var(--pk-section-gap, 20px); }
+.ph-host.ph-effects { padding-top: 12px; }
+
+/* The tune bar: what was picked, its intensity and a reset, always in view. */
+.ph-tunebox { margin-top: 8px; }
+.ph-tune, .ph-tunebox > .sxr-applied {
+  display: grid; gap: 2px; min-width: 0; margin: 0; padding: 6px 10px 8px; box-sizing: border-box;
+  border-radius: var(--pk-tile-r, var(--r-md, 12px)); background: var(--surface-2); box-shadow: inset 0 0 0 var(--hair-w, 1px) var(--line);
+}
+.ph-tune-h { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 4px; min-height: 32px; }
+.ph-tune-h > .pk-slider-v { margin: 0; }
+.ph-tune .pk-slider { grid-template-columns: minmax(0, 1fr); }
+.ph-tune .pk-slider > label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ph-tune-t { display: flex; align-items: baseline; gap: 6px; min-width: 0; overflow: hidden; white-space: nowrap; }
+.ph-tune-t b { overflow: hidden; font-size: 13px; font-weight: 650; text-overflow: ellipsis; }
+.ph-tune-t small { overflow: hidden; font-size: 11.5px; color: var(--faint, var(--muted)); text-overflow: ellipsis; }
+.ph-tune-reset .sx-ic { width: 16px; height: 16px; }
+.ph-tune-reset:disabled { opacity: 0.4; cursor: default; }
+.ph-tune .pk-slider { margin: 0; }
+/* The recipes list's Applied card drawn into the bar: compact. */
+.ph-tunebox > .sxr-applied .sxr-applied-head { display: flex; align-items: baseline; gap: 6px; min-width: 0; }
+.ph-tunebox > .sxr-applied .sxr-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+
+/* Phones: the bar is pinned to the bottom of the sheet, where the thumb is. */
+.ph-dock { position: sticky; bottom: 0; z-index: 4; margin: 12px calc(-1 * var(--pk-pad, 16px)) 0; padding: 8px var(--pk-pad, 16px) calc(8px + env(safe-area-inset-bottom, 0px)); background: var(--pk-sticky-layer, none), var(--pk-sticky-bg, var(--surface)); box-shadow: inset 0 1px 0 var(--line); }
+.ph-dock:has(> .ph-tunebox[hidden]) { display: none; }
+.ph-dock > .ph-tunebox { margin-top: 0; }
+/* The bar takes the body's bottom padding, so nothing scrolls by under it. */
+#sx-panel-body:has(> .pk-page.is-top > .ph-dock) { padding-bottom: 0; }
+.pk-page > .ph-host:has(+ .ph-dock > .ph-tunebox[hidden]) { padding-bottom: var(--pk-pad-b, 24px); }
+
+/* Adjust: the quick row, the four sliders people use most, then folds. */
+.ph-quick.sx-quick { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 6px; margin-top: 12px; }
+.ph-quick .sx-quick-btn { min-height: 52px; padding: 6px 4px; }
+.ph-host > .pk-sec { margin-top: 16px; }
+.ph-host > .le-fold { margin-top: 12px; }
+.ph-foot { display: flex; justify-content: flex-start; margin-top: 16px; }
+.ph-note { margin-top: 12px; }
+
+@media (pointer: coarse) {
+  .ph-q, .ph-act, .ph-src-full, .ph-tool { min-height: 44px; }
+  .ph-card-h { min-height: 56px; }
+  .ph-card.is-half .ph-card-h { min-height: 48px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ph-card-h, .ph-q, .ph-tool { transition: none; }
+  .ph-q:active, .ph-tool:active { transform: none; }
+  .ph-q-art:not(.is-ready) { animation: none; }
+}

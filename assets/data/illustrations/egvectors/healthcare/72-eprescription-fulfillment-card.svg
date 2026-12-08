@@ -1,0 +1,161 @@
+<svg viewBox="0 0 800 600" fill="none" xmlns="http://www.w3.org/2000/svg">
+<style>
+  .c-bg { fill: var(--svg-bg, #F8FAFC); }
+  .c-surface { fill: var(--svg-surface, #FFFFFF); }
+  .c-surface-alt { fill: var(--svg-surface-alt, #F1F5F9); }
+  .c-surface-elevated { fill: var(--svg-surface-elevated, #FFFFFF); }
+  .c-border { stroke: var(--svg-border, #E2E8F0); }
+  .c-border-strong { stroke: var(--svg-border-strong, #CBD5E1); }
+  .c-ink { fill: var(--svg-ink, #0F172A); }
+  .c-ink-stroke { stroke: var(--svg-ink, #0F172A); }
+  .c-muted { fill: var(--svg-muted, #94A3B8); }
+  .c-muted-stroke { stroke: var(--svg-muted, #94A3B8); }
+  .c-primary { fill: var(--svg-primary, #4F46E5); }
+  .c-primary-stroke { stroke: var(--svg-primary, #4F46E5); }
+  .c-primary-soft { fill: var(--svg-primary-soft, #EEF2FF); }
+  .c-accent { fill: var(--svg-accent, #06B6D4); }
+  .c-accent-stroke { stroke: var(--svg-accent, #06B6D4); }
+  .c-accent-soft { fill: var(--svg-accent-soft, #ECFEFF); }
+  .c-success { fill: var(--svg-success, #10B981); }
+  .c-success-stroke { stroke: var(--svg-success, #10B981); }
+  .c-success-soft { fill: var(--svg-success-soft, #ECFDF5); }
+  .c-warning { fill: var(--svg-warning, #F59E0B); }
+  .c-warning-soft { fill: var(--svg-warning-soft, #FFFBEB); }
+  .c-danger { fill: var(--svg-danger, #EF4444); }
+  .c-danger-soft { fill: var(--svg-danger-soft, #FEF2F2); }
+  .c-shadow { fill: var(--svg-shadow, #0F172A); }
+  .c-stop-primary { stop-color: var(--svg-primary, #4F46E5); }
+  .c-stop-accent { stop-color: var(--svg-accent, #06B6D4); }
+  .c-stop-success { stop-color: var(--svg-success, #10B981); }
+  .c-stop-bg { stop-color: var(--svg-bg, #F8FAFC); }
+  .c-stop-surface { stop-color: var(--svg-surface, #FFFFFF); }
+</style>
+<defs>
+  <pattern id="s72-grid" width="24" height="24" patternUnits="userSpaceOnUse">
+    <path d="M 24 0 L 0 0 0 24" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="0.7" stroke-opacity="0.6"/>
+  </pattern>
+  <radialGradient id="s72-glow" cx="0.35" cy="0.35" r="0.52">
+    <stop offset="0%" class="c-stop-primary" stop-color="#4F46E5" stop-opacity="0.14"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+  <radialGradient id="s72-glow-2" cx="0.75" cy="0.75" r="0.45">
+    <stop offset="0%" class="c-stop-success" stop-color="#10B981" stop-opacity="0.13"/>
+    <stop offset="100%" class="c-stop-bg" stop-color="#F8FAFC" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+
+<!-- Backdrop -->
+<rect width="800" height="600" rx="16" class="c-bg" fill="#F8FAFC"/>
+<rect width="800" height="600" rx="16" fill="url(#s72-grid)"/>
+<rect width="800" height="600" rx="16" fill="url(#s72-glow)"/>
+<rect width="800" height="600" rx="16" fill="url(#s72-glow-2)"/>
+
+<!-- Background Layered Rx Sheet -->
+<rect x="108" y="54" width="530" height="474" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.05"/>
+<rect x="98" y="46" width="530" height="474" rx="16" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="98" y="46" width="530" height="474" rx="16" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Main e-Prescription Fulfillment Card -->
+<rect x="78" y="84" width="546" height="444" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.06"/>
+<rect x="70" y="76" width="546" height="444" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="70" y="76" width="546" height="444" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Card Header with Medical Cross + Capsule Emblem -->
+<rect x="94" y="98" width="48" height="48" rx="14" class="c-primary" fill="#4F46E5"/>
+<rect x="114" y="109" width="8" height="26" rx="2.5" class="c-surface" fill="#FFFFFF"/>
+<rect x="105" y="118" width="26" height="8" rx="2.5" class="c-surface" fill="#FFFFFF"/>
+
+<rect x="156" y="106" width="166" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="156" y="124" width="114" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<rect x="480" y="108" width="112" height="28" rx="14" class="c-success-soft" fill="#ECFDF5"/>
+<circle cx="496" cy="122" r="4.5" class="c-success" fill="#10B981"/>
+<rect x="508" y="119" width="68" height="6" rx="3" class="c-success" fill="#10B981"/>
+<line x1="70" y1="162" x2="616" y2="162" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- Hero Medication Capsule & Sig Block -->
+<rect x="94" y="180" width="498" height="114" rx="14" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="94" y="180" width="498" height="114" rx="14" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<!-- 2.5D Tilted Capsule Icon -->
+<rect x="112" y="198" width="78" height="78" rx="16" class="c-surface" fill="#FFFFFF"/>
+<rect x="112" y="198" width="78" height="78" rx="16" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1"/>
+<g transform="rotate(-35 151 237)">
+  <rect x="129" y="224" width="44" height="26" rx="13" class="c-primary" fill="#4F46E5"/>
+  <path d="M151 224 H160 A13 13 0 0 1 173 237 A13 13 0 0 1 160 250 H151 Z" class="c-accent" fill="#06B6D4"/>
+  <rect x="136" y="229" width="18" height="4" rx="2" class="c-surface" fill="#FFFFFF" fill-opacity="0.45"/>
+</g>
+
+<!-- Dosage & Sig Details -->
+<rect x="208" y="204" width="174" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="208" y="224" width="236" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+<rect x="208" y="238" width="192" height="6" rx="3" class="c-muted" fill="#94A3B8" fill-opacity="0.7"/>
+
+<!-- Pills Quantity / Refills Chips -->
+<rect x="208" y="256" width="76" height="22" rx="11" class="c-primary-soft" fill="#EEF2FF"/>
+<rect x="220" y="264" width="52" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+<rect x="294" y="256" width="88" height="22" rx="11" class="c-accent-soft" fill="#ECFEFF"/>
+<rect x="306" y="264" width="64" height="6" rx="3" class="c-accent" fill="#06B6D4"/>
+
+<!-- 4-Step Pharmacy Fulfillment Stepper -->
+<rect x="94" y="312" width="498" height="94" rx="14" class="c-surface" fill="#FFFFFF"/>
+<rect x="94" y="312" width="498" height="94" rx="14" fill="none" class="c-border" stroke="#E2E8F0" stroke-width="1.5"/>
+
+<line x1="146" y1="348" x2="540" y2="348" class="c-border-strong" stroke="#CBD5E1" stroke-width="3" stroke-linecap="round"/>
+<line x1="146" y1="348" x2="410" y2="348" class="c-success-stroke" stroke="#10B981" stroke-width="3" stroke-linecap="round"/>
+
+<!-- Step 1 -->
+<circle cx="146" cy="348" r="14" class="c-success" fill="#10B981"/>
+<path d="M140.5 347.5 L144 351 L151.5 343.5 L153 345 L144 354 L139 349 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="122" y="374" width="48" height="6" rx="3" class="c-ink" fill="#0F172A"/>
+
+<!-- Step 2 -->
+<circle cx="278" cy="348" r="14" class="c-success" fill="#10B981"/>
+<path d="M272.5 347.5 L276 351 L283.5 343.5 L285 345 L276 354 L271 349 Z" class="c-surface" fill="#FFFFFF"/>
+<rect x="252" y="374" width="52" height="6" rx="3" class="c-ink" fill="#0F172A"/>
+
+<!-- Step 3 (Active) -->
+<circle cx="410" cy="348" r="16" class="c-primary-soft" fill="#EEF2FF"/>
+<circle cx="410" cy="348" r="11" class="c-primary" fill="#4F46E5"/>
+<circle cx="410" cy="348" r="4" class="c-surface" fill="#FFFFFF"/>
+<rect x="382" y="374" width="56" height="6" rx="3" class="c-primary" fill="#4F46E5"/>
+
+<!-- Step 4 (Pending) -->
+<circle cx="540" cy="348" r="14" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="540" cy="348" r="14" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="2"/>
+<rect x="516" y="374" width="48" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<!-- Verification Barcode Strip -->
+<rect x="94" y="424" width="356" height="72" rx="12" class="c-surface-alt" fill="#F1F5F9"/>
+<rect x="114" y="440" width="4" height="40" rx="1" class="c-ink" fill="#0F172A"/>
+<rect x="122" y="440" width="8" height="40" rx="1" class="c-ink" fill="#0F172A"/>
+<rect x="134" y="440" width="3" height="40" rx="1" class="c-ink" fill="#0F172A"/>
+<rect x="142" y="440" width="6" height="40" rx="1" class="c-ink" fill="#0F172A"/>
+<rect x="152" y="440" width="3" height="40" rx="1" class="c-ink" fill="#0F172A"/>
+<rect x="160" y="440" width="9" height="40" rx="1" class="c-ink" fill="#0F172A"/>
+<rect x="174" y="440" width="4" height="40" rx="1" class="c-ink" fill="#0F172A"/>
+<rect x="184" y="440" width="6" height="40" rx="1" class="c-ink" fill="#0F172A"/>
+<rect x="195" y="440" width="3" height="40" rx="1" class="c-ink" fill="#0F172A"/>
+<rect x="216" y="446" width="144" height="8" rx="4" class="c-ink" fill="#0F172A"/>
+<rect x="216" y="464" width="104" height="6" rx="3" class="c-muted" fill="#94A3B8"/>
+
+<!-- Floating 2.5D Drug Interaction Shield Callout (Right) -->
+<rect x="498" y="346" width="252" height="196" rx="18" class="c-shadow" fill="#0F172A" fill-opacity="0.1"/>
+<rect x="490" y="338" width="252" height="196" rx="16" class="c-surface-elevated" fill="#FFFFFF"/>
+<rect x="490" y="338" width="252" height="196" rx="16" fill="none" class="c-border-strong" stroke="#CBD5E1" stroke-width="1.5"/>
+
+<!-- Shield Icon -->
+<path d="M538 362 L560 370 V388 C560 403 549 412 538 418 C527 412 516 403 516 388 V370 Z" class="c-success-soft" fill="#ECFDF5"/>
+<path d="M538 362 L560 370 V388 C560 403 549 412 538 418 C527 412 516 403 516 388 V370 Z" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2"/>
+<path d="M529 390 L535 396 L548 383" fill="none" class="c-success-stroke" stroke="#10B981" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+
+<rect x="576" y="370" width="136" height="10" rx="5" class="c-ink" fill="#0F172A"/>
+<rect x="576" y="388" width="98" height="6" rx="3" class="c-success" fill="#10B981"/>
+
+<rect x="514" y="434" width="204" height="36" rx="10" class="c-surface-alt" fill="#F1F5F9"/>
+<circle cx="532" cy="452" r="5" class="c-primary" fill="#4F46E5"/>
+<rect x="546" y="449" width="128" height="6" rx="3" class="c-ink" fill="#0F172A" fill-opacity="0.75"/>
+
+<rect x="514" y="482" width="204" height="32" rx="16" class="c-primary" fill="#4F46E5"/>
+<rect x="562" y="495" width="108" height="6" rx="3" class="c-surface" fill="#FFFFFF"/>
+</svg>
