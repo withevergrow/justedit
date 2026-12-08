@@ -34,7 +34,7 @@ Read and check
   render <file>              Draw a page  [--page n|id|all] [-o out.png] [--scale 1] [--format png|jpg|webp|pdf]
   catalog <kind> [query]     fonts | icons | shapes | recipes | makers | layouts | sizes | fx | photos | posters | art | shapegen
                              (fx: expert effects; the query is a word, an effect id, "schema" or "actions")
-                             (photos: stock photos, fetched once on first use from the npm package; use one as "src": "stock:<id>")
+                             (photos: stock photos, fetched once on first use from agents.justedit.io; use one as "src": "stock:<id>")
 
 PDF and Create many
   pdf <action> <file.pdf…>   PDF tools: merge, split, extract, delete, rotate, compress, fill, watermark, sign, protect,
@@ -872,11 +872,12 @@ function batchText(x) {
 }
 
 async function main(argv) {
+  if (argv.length === 1 && /^(--version|-v|-V)$/.test(argv[0])) { process.stdout.write(pkg.version + '\n'); return 0; }
   let args;
   try { args = parseArgs(argv); } catch (e) { process.stderr.write(e.message + '\n'); return 2; }
   let cmd = args._.shift();
   if (cmd === 'help') { const t = args._[0]; process.stdout.write((HELP[t] || HELP._) + '\n'); return 0; }
-  if (args.version || cmd === 'version' || cmd === '--version') { process.stdout.write(pkg.version + '\n'); return 0; }
+  if (cmd === 'version') { process.stdout.write(pkg.version + '\n'); return 0; }
   if (!cmd || args.help) { process.stdout.write((HELP[cmd] || HELP._) + '\n'); return cmd || args.help ? 0 : 2; }
   if (!COMMANDS[cmd]) { process.stderr.write('Unknown command "' + cmd + '". Run: justedit --help\n'); return 2; }
   args._cmd = cmd;

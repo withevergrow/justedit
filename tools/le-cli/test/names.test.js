@@ -201,6 +201,14 @@ test('file_inspect stays in its root, marks words from the file as untrusted and
   assert.ok((await call('out/outside.jedesign.json')).r.isError, 'a link out of the root is refused');
 });
 
+test('the version is printed for version, --version and -v', () => {
+  for (const a of ['version', '--version', '-v']) {
+    const r = require('child_process').spawnSync(process.execPath, [path.join(CLI, 'bin', 'justedit.js'), a], { encoding: 'utf8' });
+    assert.strictEqual(r.status, 0, a + ': ' + r.stderr);
+    assert.strictEqual(r.stdout.trim(), require(path.join(CLI, 'package.json')).version);
+  }
+});
+
 test('old names and ids are written only in the file gate', () => {
   const bad = [];
   for (const f of fs.readdirSync(path.join(CLI, 'lib')).filter((x) => x.endsWith('.js'))) {
