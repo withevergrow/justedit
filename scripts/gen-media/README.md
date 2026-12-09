@@ -20,6 +20,8 @@ Helpers that make the redesign's pictures and clips. Run from the repo root. Scr
 | `shoot-screens.js [family ...]` | Screens of the real app for the family stills (`.benchtmp/gm/screens/`); `scenes/code.html` and `scenes/install.html` are built scenes. |
 | `compose-stills.py [family ...]` | Family stills: screen as a rounded card on the homepage mesh with grain -> `assets/photos/pages/fam/fam-*.webp`. |
 | `render-og.js list.json [slug ...]` | Social cards from `scenes/og.html` (page lists, or explicit `{outPath, title, line, mesh, cut, still, peek, note}` jobs). |
+| `readme.js [hero walls recipes expert example credits]` | Still pictures of the repository's README (`docs/readme/*.webp`, never shipped) from real templates, recipes and screens, composed by `scenes/readme.html`. `example` runs the commands printed in the README; `credits` draws the open source banner and group marks. |
+| `readme-gifs.py [studio pdf recipes]` | The README's GIFs, from the recordings in `assets/media/pages/` and the recipe photos. Needs Pillow, numpy and fontTools with brotli. |
 | `tool-cards.py [slug ...]` | Related-tool cards (640x400, object popping out of a pastel panel) -> `assets/photos/tools/<slug>/card.webp`. |
 | `tool-cut-sm.py [slug ...] [--force]` | For the All tools page: `hero.webp` -> `cut-360.webp` (360 px cut-out) and the frame 3 s into `clip-sm.mp4` -> `clip-mid.webp` (a poster of the tool at work). Then run `tools-manifest.py`. |
 | `tools-manifest.py` | Rebuild `assets/photos/tools/media.json` from the files present. |
