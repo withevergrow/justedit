@@ -35,7 +35,7 @@ cases['2.0 round trip: the reader normalises a look, writes it back the same, an
       ok: v.ok, errors: v.errors, version: v.workflow && v.workflow.version, min: v.workflow && v.workflow.compatibility.minimumEditorVersion, steps: v.workflow && v.workflow.steps.length,
       fx: v.workflow && v.workflow.fx, same: again.ok && JSON.stringify(again.workflow) === JSON.stringify(v.workflow), strength: v.workflow && v.workflow.parameters[0].default,
       v1ok: v1.ok, v1same: JSON.stringify(v1.workflow) === JSON.stringify(old), v1version: v1.workflow.version, v1fx: 'fx' in v1.workflow,
-      future: future.ok ? '' : future.errors[0], builtins: window.LE.recipes2.builtins.length, cards: document.querySelectorAll('.rx-card .rx-xtag').length
+      future: future.ok ? '' : future.errors[0], builtins: window.LE.recipes2.builtins.length, cards: document.querySelectorAll('.rx-tile .rx-xtag').length
     };
   }, LOOK);
   h.assert(r.ok, '2.0 look is accepted: ' + JSON.stringify(r.errors));
@@ -45,8 +45,9 @@ cases['2.0 round trip: the reader normalises a look, writes it back the same, an
   h.assert(r.same, 'reading the written file gives the same recipe');
   h.assert(r.v1ok && r.v1same && !r.v1fx && /^1\./.test(r.v1version), '1.x recipes are read exactly as before');
   h.assert(/newer JustEdit/.test(r.future), 'a major version above 2 is refused: ' + r.future);
-  h.assert.equal(r.builtins, 8, 'eight built-in Expert looks');
-  h.assert.equal(r.cards, 8, 'the recipes page tags them "Expert"');
+  /* Eight built in; the recipe studio adds the thirty premium looks (le-looks.js) once it is idle. */
+  h.assert(r.builtins === 8 || r.builtins === 38, 'eight built-in Expert looks (thirty-eight with the premium looks): ' + r.builtins);
+  h.assert(r.cards >= 1, 'the recipe studio tags them "Expert"');
   /* The example in the repository is valid and stays in step with the format. */
   const ex = JSON.parse(fs.readFileSync(path.join(ROOT, 'examples/recipes/warm-fade-look.jerecipe'), 'utf8'));
   const ev = await page.evaluate((x) => { const v = window.LE.recipes.validate(x); return { ok: v.ok, errors: v.errors, same: v.ok && JSON.stringify(v.workflow) === JSON.stringify(x) }; }, ex);
@@ -199,13 +200,16 @@ cases['Expert mode: Save look as a recipe; share link and file round-trip; a lin
   /* The shared link opens on the recipes page with an Expert tag and offers the studio. */
   const url = await page.evaluate(() => window.LE.recipes.encodeLink(window.LE.userRecipes.get(window.__saved2), { base: location.origin + '/recipes/' }).then((l) => l.url));
   const rp = await h.open(browser, base, url.replace(base, ''), 'phone');
-  await rp.waitForSelector('#rx-shared-open', { state: 'attached' });
+  await rp.waitForSelector('#rx-shared:not([hidden]) #rx-shared-save');
   h.assert(/Expert look/.test(await rp.textContent('#rx-shared')), 'the shared look is announced as an Expert look');
-  await rp.waitForSelector('#rx-d-studio');   /* a shared link opens its preview */
-  h.assert(await rp.$('.rx-xnote') && !(await rp.$('#rx-d-result')) && (await rp.$$eval('.rx-steps li', (n) => n.length)) === 2, 'the detail lists its effects and points to the studio');
+  /* A shared link opens on a sample photo, drawn by the effect renderer, with its effects listed as steps. */
+  await rp.waitForFunction(() => window.LERecipesPage && window.LERecipesPage.state.mode === 'shared' && document.body.classList.contains('rx-has-photo') && window.LERecipesPage.idle(), null, { timeout: 30000 });
+  await rp.evaluate(() => window.LERecipesPage.setTab('steps', { open: false }));
+  h.assert.equal(await rp.$$eval('#rx-steps .rx-step.is-fx', (n) => n.length), 2, 'the steps list its effects');
   await h.noOverflow(rp);
   /* Open in studio: the look rides beside the photo and is applied there after the same checks. */
-  await Promise.all([rp.waitForURL(/\/studio\/\?tool=recipes/, { timeout: 30000 }), rp.click('#rx-d-studio')]);
+  await rp.evaluate(() => window.LERecipesPage.setTab('save', { open: false }));
+  await Promise.all([rp.waitForURL(/\/studio\/\?tool=recipes/, { timeout: 30000 }), rp.evaluate(() => document.getElementById('rx-studio-open').click())]);
   await rp.waitForFunction(() => { const S = window.LEStudio, l = S && S.targetImage && S.targetImage(); return l && (l.fx || []).length === 2 && l.adjust && l.adjust.recipe && /^rcp\./.test(l.fx[0].id); }, null, { timeout: 45000 });
   h.assert.equal(await rp.evaluate(() => sessionStorage.getItem('le-recipe-v2')), null, 'the handed-over look is taken once');
   h.assert.noErrors(rp);

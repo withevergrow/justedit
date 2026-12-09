@@ -222,7 +222,7 @@ cases['build: the new page is in the sitemap rule, the precache, llms.txt, site 
   h.assert(fs.existsSync(path.join(ROOT, 'convert-pdf/index.html')), 'the page exists');
   /* buildMeta lists every top-level folder with an index.html (except embed/) in sitemap.xml */
   const src = fs.readFileSync(path.join(ROOT, 'scripts/build.js'), 'utf8');
-  h.assert(/entry !== 'embed' && fs\.existsSync\(path\.join\(ROOT, entry, 'index\.html'\)\)\) urls\.push/.test(src), 'sitemap takes every page folder');
+  h.assert(/entry !== 'embed' && fs\.existsSync\(f\)[^\n]*\) urls\.push\(entry \+ '\/'\)/.test(src), 'sitemap takes every page folder');
   h.assert(src.includes('/convert-pdf/'), 'llms.txt studio line names /convert-pdf/');
   h.assert(build.precacheList().includes('./convert-pdf/'), 'precached like Convert to PDF');
   h.assert(build.precacheList().includes('./assets/js/le-pdf-convert-ui.js') && build.precacheList().includes('./assets/js/le-convert-tabs.js'), 'its scripts are precached');

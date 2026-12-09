@@ -11,7 +11,7 @@
   border: 1px solid var(--line, rgba(0, 0, 0, 0.1));
   border-radius: 22px;
   background: var(--surface, #fff);
-  color: var(--ink, #17131F);
+  color: var(--ink);
   box-shadow: 0 30px 80px -30px rgba(15, 12, 40, 0.5);
   overflow: hidden;
   font-family: var(--font, system-ui, sans-serif);
@@ -29,15 +29,15 @@
 .le-qs .qs-top input::placeholder { color: var(--muted, #6B6778); font-weight: 450; }
 .le-qs .qs-clear, .le-qs .qs-x { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 10px; border: 0; border-radius: 10px;
   background: none; color: var(--muted, #6B6778); font: 600 13px/1 var(--font, system-ui); cursor: pointer; }
-.le-qs .qs-clear:hover, .le-qs .qs-x:hover { background: var(--surface-2, #F4F3F8); color: var(--ink, #17131F); }
+.le-qs .qs-clear:hover, .le-qs .qs-x:hover { background: var(--surface-2, #F4F3F8); color: var(--ink); }
 .le-qs .qs-clear[hidden] { display: none; }
 
 .le-qs .qs-chips { flex: none; display: flex; gap: 6px; padding: 0 14px 10px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.1)); }
 .le-qs .qs-chips::-webkit-scrollbar { display: none; }
 .le-qs .qs-chips button { flex: none; height: 32px; padding: 0 13px; border-radius: 999px; border: 1px solid var(--line, rgba(0, 0, 0, 0.12)); background: var(--surface, #fff);
-  color: var(--ink, #17131F); font: 600 13px/1 var(--font, system-ui); cursor: pointer; }
+  color: var(--ink); font: 600 13px/1 var(--font, system-ui); cursor: pointer; }
 .le-qs .qs-chips button:hover { background: var(--surface-2, #F4F3F8); }
-.le-qs .qs-chips button[aria-pressed="true"] { background: var(--ink, #17131F); border-color: var(--ink, #17131F); color: var(--surface, #fff); }
+.le-qs .qs-chips button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--surface, #fff); }
 .le-qs .qs-chips button:focus-visible, .le-qs .qs-filters :focus-visible, .le-qs .qs-more:focus-visible { outline: 2px solid var(--qs-accent); outline-offset: 2px; }
 
 .le-qs .qs-filters { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 10px; padding: 10px 14px; border-bottom: 1px solid var(--line, rgba(0, 0, 0, 0.1)); }
@@ -64,7 +64,7 @@
 /* Rows: one line each, the keycap only on the active row. */
 .le-qs .qs-row { display: grid; grid-template-columns: 36px minmax(0, 1fr) auto auto; align-items: center; gap: 12px; min-height: 52px; padding: 7px 10px; border-radius: 12px; cursor: pointer; }
 .le-qs .qs-row.is-slim { min-height: 42px; }
-.le-qs .qs-ic { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--surface-2, #F4F3F8); color: var(--ink, #17131F); }
+.le-qs .qs-ic { width: 36px; height: 36px; display: grid; place-items: center; border-radius: 10px; background: var(--surface-2, #F4F3F8); color: var(--ink); }
 .le-qs .qs-ic svg { width: 19px; height: 19px; }
 .le-qs .qs-txt { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
 .le-qs .qs-txt b { font: 600 14.5px/1.3 var(--font, system-ui); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -106,7 +106,7 @@
 .le-qs .qs-idea:hover { background: var(--surface-2, #F4F3F8); }
 .le-qs .qs-note { margin: 4px 8px 8px; color: var(--muted, #6B6778); font-size: 13.5px; }
 .le-qs .qs-none { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; padding: 40px 16px; color: var(--muted, #6B6778); }
-.le-qs .qs-none b { color: var(--ink, #17131F); font-size: 15px; }
+.le-qs .qs-none b { color: var(--ink); font-size: 15px; }
 
 .le-qs .qs-foot { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 16px; padding: 9px 16px; border-top: 1px solid var(--line, rgba(0, 0, 0, 0.1)); font-size: 12px; color: var(--muted, #6B6778); }
 .le-qs .qs-foot kbd { margin-right: 3px; }
@@ -123,7 +123,7 @@
   .le-qs { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
   .le-qs .qs-top { padding: max(10px, env(safe-area-inset-top)) 10px 8px 16px; }
   .le-qs .qs-top input { height: 52px; font-size: 18px; }
-  .le-qs .qs-x { height: 44px; padding: 0 12px; background: var(--surface-2, #F4F3F8); color: var(--ink, #17131F); }
+  .le-qs .qs-x { height: 44px; padding: 0 12px; background: var(--surface-2, #F4F3F8); color: var(--ink); }
   .le-qs .qs-x kbd { display: none; }
   .le-qs .qs-clear { height: 44px; }
   .le-qs .qs-chips { flex-wrap: wrap; overflow: visible; }   /* every chip in view: two short rows, never cut at the edge */

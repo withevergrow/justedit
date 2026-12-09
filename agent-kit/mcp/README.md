@@ -6,7 +6,7 @@ Needs: Node 20+, and Chrome, Edge, Chromium or Brave (or set `LE_BROWSER` to the
 
 Every snippet below uses `npx -y @withevergrow/justedit mcp`, which installs the public package. From a checkout of this repository, use `node` with the absolute path of `tools/le-cli/bin/justedit.js` instead, as in `claude-code.mcp.json`'s second entry.
 
-**Every agent, copy-paste:** `docs/AGENT-SETUP.md` (and the "Connect your agent" section on `/agent-cli/`, `/agent-mode/` and `/ai-agents/`, and the studio's agent panel → Connect) has the exact file or command, where it goes, how to check it loaded and a ready prompt for Claude Code, Claude Desktop, Codex, OpenCode, Antigravity, Cursor, T3 Code, OpenClaw, Hermes Agent, Windsurf (Devin Desktop), Cline, Gemini CLI, GitHub Copilot, Zed, Continue, and any agent with a terminal. Those formats were checked against each tool's documentation on 2026-11-26. The files below are the same snippets for the most common ones.
+**Every agent, copy-paste:** `docs/AGENT-SETUP.md` (and the "Connect your agent" section on `/agent-cli/` and `/ai-agents/`, the copy-paste blocks on https://agents.justedit.io/ and the home page, and the studio agent panel, Connect) has the exact file or command, where it goes, how to check it loaded and a ready prompt for Claude Code, Claude Desktop, Codex, OpenCode, Antigravity, Cursor, T3 Code, OpenClaw, Hermes Agent, Windsurf (Devin Desktop), Cline, Gemini CLI, GitHub Copilot, Zed, Continue, and any agent with a terminal. Those formats were checked against each tool's documentation on 2026-11-26. The files below are the same snippets for the most common ones.
 
 | Client | File here | Where it goes |
 |---|---|---|

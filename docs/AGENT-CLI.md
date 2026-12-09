@@ -150,7 +150,7 @@ Example batches:
     "align": "center", "x": "center", "y": 90, "w": "86%", "h": 360, "fit": "shrink" } },
   { "op": "add", "layer": { "id": "hero", "type": "image", "slot": true, "x": 90, "y": 500, "w": 900, "h": 600, "radius": 32 } },
   { "op": "add", "layer": { "id": "badge", "type": "shape", "shape": "burst", "fill": "#E0B354", "x": 800, "y": 1090, "w": 220, "h": 220 } },
-  { "op": "add", "layer": { "id": "cake", "type": "icon", "icon": "lucide:cake", "color": "#17131F", "x": 870, "y": 1160, "w": 80 } }
+  { "op": "add", "layer": { "id": "cake", "type": "icon", "icon": "lucide:cake", "color": "#1C1917", "x": 870, "y": 1160, "w": 80 } }
 ]
 ```
 

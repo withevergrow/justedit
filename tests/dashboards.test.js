@@ -212,13 +212,13 @@ cases['home page: eight sections, each tool group a full bento until See all, SE
     const secs = [...document.querySelectorAll('.home > section.hp-hero, .home > section.lh-vs, .home > section.hp-section')].map((s) => s.id || s.className.split(' ').filter((c) => /^lh-(?!off$)|^hp-faq|^eg-strip$/.test(c))[0]);   /* lh-off is added to sections out of view */
     return { secs, h1: document.querySelector('h1').textContent, text: document.body.innerText, starts: [...document.querySelectorAll('.hp-start b')].map((b) => b.textContent), jobs: document.querySelectorAll('.hp-alljobs .ls-tile').length, tools: [...document.querySelectorAll('[data-tool-dir] .hp-tool')].filter((a) => a.offsetParent).length, height: document.documentElement.scrollHeight, faq: document.querySelectorAll('.faq details').length };
   });
-  h.assert.equal(r.secs.join(','), 'lh-hero,lh-vs,lh-tpl,lh-make,lh-feats,lh-priv,lh-pop,tools,hp-faq,lh-dev,eg-strip,lh-close', 'hero, the alternative card, templates, making, studios, privacy, popular tools, tools, questions, developers, the sponsor strip, closing call');
+  h.assert.equal(r.secs.join(','), 'lh-hero,lh-vs,lh-tpl,lh-make,lh-agent,lh-feats,lh-priv,eg-strip,lh-pop,tools,hp-faq,lh-dev,lh-close', 'hero, the alternative card, templates, making, edit with your AI agent, studios, privacy, the sponsor strip, popular tools, tools, questions, developers, closing call');
   h.assert(/stays on your/.test(r.h1), 'the headline is kept');
   h.assert.equal(r.starts.join(','), 'Open a photo,Invitation or card,Social post,Remove a background,Invoice or quote,Sign a PDF,Custom size');
   h.assert.equal(r.jobs, 8, 'the eight jobs stay behind All jobs');
   h.assert.equal(r.tools, 34, 'each group starts as a full bento (featured tools plus one row): 34 tools before See all');
   h.assert.equal(r.faq, 7, 'seven questions, matching the FAQPage data');
-  h.assert(r.height < 16000, 'about 14,000 to 15,700 px at 1440 with the demo, templates, studios, job cards and the footer stage: ' + r.height);
+  h.assert(r.height < 16800, 'about 14,000 to 16,500 px at 1440 with the demo, templates, the agent section, studios, job cards and the footer stage: ' + r.height);
   ['Nothing is uploaded', 'without a connection', 'Works offline', 'quick makers'].forEach((t) => h.assert(new RegExp(t, 'i').test(r.text), 'text kept: ' + t));
   h.assert.noErrors(page);
 };

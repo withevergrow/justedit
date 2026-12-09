@@ -7,7 +7,7 @@ const { openUrl } = require('./sysexe');
 const pkg = require('../package.json');
 
 const HELP = {
-  _: `justedit ${pkg.version} — make and edit JustEdit designs (.jedesign.json) from the command line.
+  _: `justedit ${pkg.version}: make and edit JustEdit designs (.jedesign.json) from the command line.
 The real editor runs in a headless Chrome, Edge or Chromium; nothing leaves this machine.
 
 Usage: justedit <command> [arguments] [options]      (short names: je, le)
@@ -144,7 +144,7 @@ brand-logo-size), each with a "fix" operation in --json. Exit 1 when a file has 
 A .design.js file is a program and runs on this computer. Build only scripts you wrote or have read.
 It is run with Node and exports designs made with the builder (require('@withevergrow/justedit/dsl')): one design,
 a list, an object of name: design, or a function returning those. Each is written next to the script as
-<name>.jedesign.json — plain data, the same open format, nothing in it is run when it is opened. Every page of
+<name>.jedesign.json: plain data, the same open format, nothing in it is run when it is opened. Every page of
 every design is then drawn into the output folder (default out/): <name>.png, or <name>-<page>.png for several pages.
 Problems are listed; add "justedit check" for a failing exit code. Guide: docs/DESIGN-AS-CODE.md`,
   diff: `justedit diff <a.jedesign.json> <b.jedesign.json> [--pixels diff.png] [--page n]
@@ -423,7 +423,7 @@ async function linkViaServe(args, studio) {
   const info = { ok: true, reused: true, id: r.id, file: r.file, studio: r.studio, localUrl: hideToken(r.localUrl), pid: srv.pid, root, stop: stopHint };
   if (args['show-token']) info.url = url;
   if (args.json) process.stdout.write(JSON.stringify(info) + '\n');
-  else process.stdout.write('Linked ' + plain(r.file) + ' in the running serve for ' + root + (args['show-token'] ? ' — open: ' + url : opened ? ' — opened in your browser' : ' — to print the address to open, add --show-token') + '\nThe link ends with that serve: ' + stopHint + '\n');
+  else process.stdout.write('Linked ' + plain(r.file) + ' in the running serve for ' + root + (args['show-token'] ? '. Open: ' + url : opened ? '. Opened in your browser' : '. To print the address to open, add --show-token') + '\nThe link ends with that serve: ' + stopHint + '\n');
   return 0;
 }
 /* --studio (or LE_STUDIO_URL): checked here, before any server starts. */
@@ -594,7 +594,7 @@ const COMMANDS = {
         const items = x.items || [];
         const line = (i) => kind === 'fonts' ? i.family + '  (' + i.category + '; ' + i.weights.join(', ') + ')'
           : kind === 'sizes' ? i.preset.padEnd(28) + ' ' + i.width + '×' + i.height + '  ' + i.group
-          : kind === 'makers' ? i.id.padEnd(20) + ' ' + i.name + ' — ' + i.summary + '\n      inputs: ' + i.inputs.map((n) => n.key + ':' + n.type + (n.required ? '*' : '')).join(', ') + '\n      styles: ' + i.styles.join(', ') + '; sizes: ' + i.sizes.join(', ')
+          : kind === 'makers' ? i.id.padEnd(20) + ' ' + i.name + ': ' + i.summary + '\n      inputs: ' + i.inputs.map((n) => n.key + ':' + n.type + (n.required ? '*' : '')).join(', ') + '\n      styles: ' + i.styles.join(', ') + '; sizes: ' + i.sizes.join(', ')
           : kind === 'recipes' ? i.id.padEnd(22) + ' ' + i.name
           : kind === 'fx' || kind === 'effects' ? i.id.padEnd(24) + ' ' + i.section.padEnd(16) + ' ' + i.summary
           : kind === 'layouts' ? i.id.padEnd(10) + ' ' + i.cells + ' photos'

@@ -439,7 +439,7 @@
         },
         {
           "title": "The agent guide and llms.txt",
-          "text": "The full instructions are in `docs/AGENT-GUIDE.md`, one document that explains the channels, the operations, the error codes and how to work with a person who is watching. `llms.txt` at the root of the site lists every page and tool in plain text for language models."
+          "text": "The full instructions are in the [agent guide](docs/agent-guide/), one document that explains the channels, the operations, the error codes and how to work with a person who is watching. `llms.txt` at the root of the site lists every page and tool in plain text for language models."
         },
         {
           "title": "Tell it where your designs are",
@@ -1321,7 +1321,7 @@
         },
         {
           "title": "Writing one with an agent",
-          "text": "The format pages in the docs are exact: `docs/FORMAT-WORKFLOW.md` and `docs/FORMAT-PDF-WORKFLOW.md`. Tell the agent to follow them literally, to use only the listed steps and names, and to import the result and read any message."
+          "text": "The format pages in the docs are exact: the [recipe format](docs/format-workflow/) and the [PDF workflow format](docs/format-pdf-workflow/). Each page has a short brief to copy for your agent. Tell the agent to follow them literally, to use only the listed steps and names, and to import the result and read any message."
         },
         {
           "title": "Smallest valid files",

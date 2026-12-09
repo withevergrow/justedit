@@ -208,6 +208,9 @@
     }
   ];
 
+  /* With no brief, the agent starts by asking the person what they want (the owner's rule for every copy-paste prompt). */
+  var ASK_FIRST = 'not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: ' +
+    'a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.';
   var PROMPT_MCP = 'Use the justedit MCP server to make or edit a JustEdit design in {file}.\n' +
     'First read the resource justedit://docs/agent-cli. Then:\n' +
     '1. If {file} exists, call design_read and change layers by id; otherwise call design_new with a size preset.\n' +
@@ -252,7 +255,7 @@
       .replace(/\{oargs\}/g, mcp.map(function (a) { return '--arg ' + shellWord(a); }).join(' '))
       .replace(/\{root\}/g, r.root)
       .replace(/\{file\}/g, extra.file || 'poster.jedesign.json')
-      .replace(/\{brief\}/g, extra.brief || 'a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.');
+      .replace(/\{brief\}/g, extra.brief || ASK_FIRST);
   }
   function promptFor(agent, r, extra) { return fill(agent.route === 'cli' ? PROMPT_CLI : PROMPT_MCP, agent, r, extra); }
   function list() { return AGENTS.map(function (a) { return a.id; }); }

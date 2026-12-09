@@ -60,7 +60,7 @@ const TOOLS = [
   },
   {
     name: 'design_read', title: 'Read a design',
-    description: 'Read a design. mode "outline" (default) lists pages and every layer with its id, type, text and box — use it before changing anything. mode "full" returns the whole normalised file. Also returns the revision (rev) and current problems.',
+    description: 'Read a design. mode "outline" (default) lists pages and every layer with its id, type, text and box; use it before changing anything. mode "full" returns the whole normalised file. Also returns the revision (rev) and current problems.',
     inputSchema: { type: 'object', properties: { path: PATH, mode: { type: 'string', enum: ['outline', 'full'], default: 'outline' } }, required: ['path'], additionalProperties: false },
     annotations: { readOnlyHint: true }
   },

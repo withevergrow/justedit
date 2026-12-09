@@ -18,7 +18,7 @@ A brand file from someone else is data only: nothing in it runs, and it loads no
     { "role": "primary", "value": "#14213D", "name": "Harbour navy" },
     { "role": "accent", "value": "#E0B354" },
     { "role": "background", "value": "#FFF8EC" },
-    { "role": "text", "value": "#17131F" }
+    { "role": "text", "value": "#1C1917" }
   ],
   "fonts": { "heading": { "family": "Anton", "weight": 400 }, "body": { "family": "Inter", "weight": 400 } },
   "logos": [ { "id": "main", "src": "assets/harbour-logo.png", "on": "light", "clearSpace": 0.25, "minWidth": 120 } ],

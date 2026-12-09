@@ -430,12 +430,16 @@ function buildMeta() {
   const today = new Date().toISOString().slice(0, 10);
   const urls = [''];
   for (const entry of fs.readdirSync(ROOT)) {
-    if (entry !== 'embed' && fs.existsSync(path.join(ROOT, entry, 'index.html'))) urls.push(entry + '/');   /* the embed viewer is noindex */
+    const f = path.join(ROOT, entry, 'index.html');
+    /* the embed viewer is noindex; a moved page (site.json "redirect", e.g. agent-mode/) only sends people on */
+    if (entry !== 'embed' && fs.existsSync(f) && !/<meta http-equiv="refresh"/.test(fs.readFileSync(f, 'utf8'))) urls.push(entry + '/');
   }
   /* Pages one level down: the recipe studio sits under the recipes landing. */
   for (const sub of ['recipes/studio/', 'svg-shape-generator/studio/', 'mockup-generator/studio/']) if (fs.existsSync(path.join(ROOT, sub, 'index.html'))) urls.push(sub);
   /* The help centre's guides sit one level under /help/ (scripts/build-help.js). */
   for (const u of require('./build-help.js').pages()) if (!urls.includes(u)) urls.push(u);
+  /* The format and agent guides as pages, /docs/<slug>/ (scripts/build-docs.js). */
+  for (const u of require('./build-docs.js').pages()) if (!urls.includes(u)) urls.push(u);
   fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.map((u) => `  <url><loc>${SITE}${u}</loc><lastmod>${today}</lastmod><priority>${u === '' ? '1.0' : ['about/', 'terms/', 'licenses/'].includes(u) ? '0.5' : '0.8'}</priority></url>`).join('\n')}\n</urlset>\n`);
   fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\n\n# AI / answer engines are welcome\nUser-agent: GPTBot\nAllow: /\nUser-agent: OAI-SearchBot\nAllow: /\nUser-agent: ClaudeBot\nAllow: /\nUser-agent: PerplexityBot\nAllow: /\nUser-agent: Google-Extended\nAllow: /\n\nSitemap: ${SITE}sitemap.xml\n`);
 
@@ -464,6 +468,7 @@ A coding agent (Claude Code, Cursor, Codex, OpenCode, Antigravity and others) ca
 - [Agent kit](${SITE}agent-kit/README.md): drop-in instruction files for Claude Code, Codex/OpenCode, Cursor and Gemini.
 - [Design file format](${SITE}docs/FORMAT-DESIGN.md) and its [JSON Schema](${SITE}schema/design-1.json): \`.jedesign.json\`, the plain file an agent can write.
 - [Recipe workflows](${SITE}docs/FORMAT-WORKFLOW.md) and [PDF workflows](${SITE}docs/FORMAT-PDF-WORKFLOW.md).
+- The same guides as web pages for people: [Docs](${SITE}docs/) (each page links its .md).
 - Without a browser tab: the \`justedit\` command and its MCP server ([Command line and MCP](${SITE}docs/AGENT-CLI.md)) edit design files, PDFs and photos on the computer. Background removal runs there too: \`justedit cutout photo.jpg -o out\` (MCP \`photos_cutout\`) writes a see-through PNG with a quality report, and \`image.cutout\` needs no mask. The touch-ups the model misses run there as in the studio (\`cutout.brush\`, \`cutout.points\`, \`cutout.color\`, \`cutout.refine\` with \`matte\` for hair, \`cutout.clean\`), in \`--ops\`; the model is fetched once with \`justedit models pull --for bgremove --smallest\`.
 
 ## Expert mode and RAW
@@ -1534,8 +1539,10 @@ module.exports = { buildOffline, CRITICAL_AGENTS, AGENTS_SW, agentsPrecache, bui
 
 if (require.main === module) {
   buildIndex(); buildAbout(); buildOffline();
+  require('./build-agent-quick.js').build(); // "Edit with your AI agent" on the home and recipes pages, and dist/agents/index.html (agents.justedit.io /)
   require('./build-seo-tools.js').build(); // upload-size and format tool pages (before the hub build puts the footer on them)
   require('./build-help.js').build(); // the help centre, /help/ and its guides (before the sitemap lists them)
+  require('./build-docs.js').build(); // the format and agent guides as pages, /docs/ and /docs/<slug>/ (the .md files stay)
   PAGES.build(); buildMeta(); PAGES.build({ quiet: true }); // pages first (sitemap lists them), then their llms.txt section
   console.log('Apps menu: ' + require('./build-apps.js').write().items + ' apps in assets/data/apps.json'); // the drawer's Apps and the search (after the pages)
   require('./build-it-kit.js').build(); // the kit for IT teams (assets/downloads/, /it-teams/)

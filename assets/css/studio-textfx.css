@@ -136,7 +136,7 @@
 .sxtb-posart::before { content: ''; position: absolute; left: 5px; right: 5px; height: 5px; border-radius: 2px; background: var(--amethyst, #6E56CF); }
 .sxtb-posart.is-top::before { top: 4px; } .sxtb-posart.is-centre::before { top: 10.5px; } .sxtb-posart.is-bottom::before { bottom: 4px; }
 .sxtb-posart.is-head::before { top: 6px; }
-.sxtb-posart.is-head::after { content: ''; position: absolute; left: 12px; top: 8px; width: 10px; height: 18px; border-radius: 5px 5px 0 0; background: var(--ink, #17131F); }
+.sxtb-posart.is-head::after { content: ''; position: absolute; left: 12px; top: 8px; width: 10px; height: 18px; border-radius: 5px 5px 0 0; background: var(--ink); }
 .sxtb-privacy { margin: 0; font-size: var(--fs-12, 12px); color: var(--muted, #6B6577); }
 .sxtb-go.is-busy { opacity: .7; }
 .sxtb-pick { display: flex; flex-direction: column; gap: 14px; }

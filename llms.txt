@@ -68,6 +68,7 @@ A coding agent (Claude Code, Cursor, Codex, OpenCode, Antigravity and others) ca
 - [Agent kit](https://justedit.io/agent-kit/README.md): drop-in instruction files for Claude Code, Codex/OpenCode, Cursor and Gemini.
 - [Design file format](https://justedit.io/docs/FORMAT-DESIGN.md) and its [JSON Schema](https://justedit.io/schema/design-1.json): `.jedesign.json`, the plain file an agent can write.
 - [Recipe workflows](https://justedit.io/docs/FORMAT-WORKFLOW.md) and [PDF workflows](https://justedit.io/docs/FORMAT-PDF-WORKFLOW.md).
+- The same guides as web pages for people: [Docs](https://justedit.io/docs/) (each page links its .md).
 - Without a browser tab: the `justedit` command and its MCP server ([Command line and MCP](https://justedit.io/docs/AGENT-CLI.md)) edit design files, PDFs and photos on the computer. Background removal runs there too: `justedit cutout photo.jpg -o out` (MCP `photos_cutout`) writes a see-through PNG with a quality report, and `image.cutout` needs no mask. The touch-ups the model misses run there as in the studio (`cutout.brush`, `cutout.points`, `cutout.color`, `cutout.refine` with `matte` for hair, `cutout.clean`), in `--ops`; the model is fetched once with `justedit models pull --for bgremove --smallest`.
 
 ## Expert mode and RAW

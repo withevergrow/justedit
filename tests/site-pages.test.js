@@ -4,7 +4,8 @@
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
-const dirs = fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT, d, 'index.html')) && !/^(studio|pdf-studio|convert-to-pdf|recipes|node_modules)$/.test(d)).sort();
+const dirs = fs.readdirSync(ROOT).filter((d) => fs.existsSync(path.join(ROOT, d, 'index.html')) && !/^(studio|pdf-studio|convert-to-pdf|recipes|node_modules)$/.test(d))
+  .filter((d) => !/<meta http-equiv="refresh"/.test(fs.readFileSync(path.join(ROOT, d, 'index.html'), 'utf8'))).sort();   /* moved pages (agent-mode/) only redirect: tests/agent-quick.test.js */
 const cases = {};
 const SIZE = 12;
 const groups = [];

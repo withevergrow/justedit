@@ -94,7 +94,7 @@ cases['every live feature, tool page and hub is registered: llms.txt, header sea
 
 cases['each page has one h1, a unique title and description, and valid JSON-LD'] = async ({ h }) => {
   const titles = new Set(), descs = new Set();
-  for (const e of site.pages) {
+  for (const e of site.pages.filter((x) => !x.redirect)) {   /* pages that only redirect (agent-mode/) are checked in tests/agent-quick */
     const html = read(e.url);
     h.assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, e.url + ' h1 count');
     const title = html.match(/<title>([^<]+)<\/title>/)[1];
@@ -228,7 +228,7 @@ for (const [url, entry] of pdfLaunches) {
 }
 
 /* Every page at every size and theme. */
-site.pages.forEach((e) => {
+site.pages.filter((x) => !x.redirect).forEach((e) => {
   cases['/' + e.url + ' renders cleanly at desktop, phone and small in both themes'] = async ({ browser, base, h }) => {
     for (const vp of ['desktop', 'phone', 'small']) {
       for (const theme of ['light', 'dark']) {

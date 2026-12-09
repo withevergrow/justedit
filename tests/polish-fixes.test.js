@@ -32,7 +32,7 @@ cases['404 and offline pages always give a way home'] = async ({ h }) => {
 };
 
 cases['agent pages list the scoped npm option after the repository option'] = async ({ h }) => {
-  ['agent-mode', 'ai-agents', 'agent-cli'].forEach((p) => {
+  ['ai-agents', 'agent-cli'].forEach((p) => {   /* agent-mode/ now redirects to agents.justedit.io */
     const html = read(p + '/index.html');
     const c = html.indexOf('name="las-mode" value="clone"'), n = html.indexOf('name="las-mode" value="npm"');
     h.assert(c > 0 && n > c, p + ': the repository copy comes before the npm package');

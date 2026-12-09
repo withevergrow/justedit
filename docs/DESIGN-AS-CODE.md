@@ -29,7 +29,7 @@ module.exports = design({ name: 'Bake sale', size: [1080, 1350], brand: 'brand.j
     .image('assets/cake.jpg', { id: 'hero', x: 90, y: 540, w: 900, h: 600, radius: 32 })
     .fx({ type: 'exposure', p: { ev: 0.3 } })                 // on the layer just added
     .shape('burst', { id: 'badge', fill: '#E0B354', x: 800, y: 1010, w: 220, h: 220 })
-    .icon('lucide:cake', { color: '#17131F', x: 870, y: 1080, w: 80 })
+    .icon('lucide:cake', { color: '#1C1917', x: 870, y: 1080, w: 80 })
   .page({ background: '#FFF8EC' })
     .text('What we are baking', { font: 'Anton', size: 96, color: '#14213D', x: 90, y: 110, w: 900 });
 ```
@@ -81,7 +81,7 @@ justedit diff main.jedesign.json branch.jedesign.json --pixels out/diff.png
 ```
 
 ```
-~ layer title: color "#17131F" → "#C0392B", x 40 → 60
+~ layer title: color "#1C1917" → "#C0392B", x 40 → 60
 - layer bar (shape)
 + layer dot (shape) on page p1
 page 0: 4.21 % of the pixels differ  → out/diff.png

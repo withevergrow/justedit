@@ -2,7 +2,7 @@
 /* The recipes landing (/recipes/) and the recipe studio (/recipes/studio/): the hero film with its five looks, the
    signature looks, the six moods, the recipe taken apart, occasion sections with real before/after pairs, the questions,
    theme following, contrast measured on the rendered page, motion rules, SEO, old deep links, and the studio's filters,
-   favourites and step editor. */
+   step editor. (Favourites were removed from the studio on purpose; the landing has none.) */
 const fs = require('fs');
 const path = require('path');
 const ROOT = path.resolve(__dirname, '..');
@@ -70,7 +70,7 @@ async function loadAll(page) {
         h1: document.querySelectorAll('h1').length, main: !!document.querySelector('main'),
         opens: [...document.querySelectorAll('.rl-open')].map((a) => a.getAttribute('href'))
       }));
-      h.assert.equal(r.order.slice(0, 5).join(' '), 'rl-hero signature looks how occasions', 'the best looks come before the occasions: ' + r.order.join(' '));
+      h.assert.equal(r.order.slice(0, 6).join(' '), 'rl-hero signature looks how rl-agent occasions', 'the best looks and the agent section come before the occasions: ' + r.order.join(' '));
       h.assert.equal(r.packs.join(' '), PACKS.map((p) => p + ':3:3').join(' '), 'six sections, three recipes and three pairs each');
       h.assert.equal(r.sig, 8, 'eight signature looks, each a pair');
       h.assert.equal(r.moods, 6, 'six moods');
@@ -216,6 +216,12 @@ cases['before/after pairs drag, follow the keyboard and sweep once into view'] =
   h.assert.noErrors(page);
 };
 
+/* The studio opened on a look: the photo is a sample, the look is applied and its steps are listed on the Steps tab. */
+async function studioReady(page) {
+  await page.waitForFunction(() => document.body.classList.contains('rx-has-photo') && window.LERecipesPage && window.LERecipesPage.state.look && window.LERecipesPage.idle(), null, { timeout: 30000 });
+}
+const afterDiffers = (page) => page.evaluate(() => { const a = document.querySelector('#rx-compare canvas.is-after'), b = document.querySelector('#rx-compare canvas.is-before'); return a.width > 0 && a.width === b.width && a.toDataURL() !== b.toDataURL(); });
+
 cases['a signature look and an occasion recipe open in the recipe studio with their steps'] = async ({ browser, base, h }) => {
   for (const sel of ['#signature .rl-sig[data-recipe="noir"] .rl-open', '#party .rl-card .rl-open']) {
     const page = await h.open(browser, base, '/recipes/', 'phone');
@@ -223,23 +229,19 @@ cases['a signature look and an occasion recipe open in the recipe studio with th
     const href = await page.$eval(sel, (a) => a.getAttribute('href'));
     const id = href.split('#')[1];
     await Promise.all([page.waitForURL(/\/recipes\/studio\/#/), page.click(sel)]);
-    await page.waitForSelector('#rx-detail:not([hidden]) .rx-steps li');
-    const r = await page.evaluate(() => ({ title: document.getElementById('rx-d-title').textContent, steps: document.querySelectorAll('#rx-steps li').length, hash: location.hash }));
+    await studioReady(page);
+    await page.evaluate(() => window.LERecipesPage.setTab('steps'));
+    const r = await page.evaluate(() => ({ title: document.getElementById('rx-title').textContent, steps: document.querySelectorAll('#rx-steps li').length, hash: location.hash, look: window.LERecipesPage.state.look.metadata.id }));
     const want = await page.evaluate((i) => window.LE.recipes.find(i).metadata.name, id);
     h.assert.equal(r.hash, '#' + id, 'the studio opens on the same recipe');
-    h.assert.equal(r.title, want, 'the recipe is shown');
+    h.assert.equal(r.look, id, 'the look is applied');
+    h.assert(r.title.indexOf(want) >= 0, 'the recipe is shown: ' + r.title);
     h.assert(r.steps >= 4, 'its steps are listed for editing');
-    await page.waitForFunction(() => !document.querySelector('.rx-compare').classList.contains('is-loading'), null, { timeout: 15000 });
-    h.assert(await h.noOverflow(page), 'no sideways scroll with the detail open');
+    h.assert(await afterDiffers(page), 'the look changes the photo');
+    h.assert(await h.noOverflow(page), 'no sideways scroll with the look open');
     h.assert.noErrors(page);
     await page.context().close();
   }
-  /* "Every party look" filters the library to that occasion. */
-  const p2 = await h.open(browser, base, '/recipes/studio/?cat=party', 'desktop');
-  const shown = await p2.$$eval('#rx-grid .rx-card', (c) => c.filter((e) => !e.hidden).map((e) => e.dataset.id));
-  h.assert.equal(shown.sort().join(','), 'afterglow,champagne-gold,string-lights', 'the party filter shows its three looks');
-  h.assert(await p2.$eval('.rx-chip[data-cat="party"]', (b) => b.getAttribute('aria-pressed') === 'true'), 'its chip is pressed');
-  h.assert.noErrors(p2);
 };
 
 cases['moods: each button shows its look on the photo and the matching recipe, which opens in the studio'] = async ({ browser, base, h }) => {
@@ -261,19 +263,19 @@ cases['moods: each button shows its look on the photo and the matching recipe, w
   }
   h.assert.equal(new Set(seen).size, 6, 'six different recipes');
   await Promise.all([page.waitForURL(/\/recipes\/studio\/#/), page.click('.rl-mood-info:not([hidden]) .rl-open')]);
-  await page.waitForSelector('#rx-detail:not([hidden]) .rx-steps li');
-  h.assert.equal(await page.textContent('#rx-d-title'), DATA.moods[DATA.moods.length - 1].look.metadata.name, 'the studio shows the recipe of the last mood');
+  await studioReady(page);
+  h.assert.equal(await page.evaluate(() => window.LERecipesPage.state.look.metadata.name), DATA.moods[DATA.moods.length - 1].look.metadata.name, 'the studio shows the recipe of the last mood');
   h.assert.noErrors(page);
 };
 
 cases['old /recipes/ deep links still open in the studio; section anchors stay on the landing'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/recipes/#golden-hour', 'desktop');
-  await page.waitForSelector('#rx-detail:not([hidden])');
+  await studioReady(page);
   h.assert(/\/recipes\/studio\/#golden-hour$/.test(page.url()), 'an id link lands on the studio: ' + page.url());
-  h.assert.equal(await page.textContent('#rx-d-title'), 'Golden Hour', 'the recipe opens');
+  h.assert.equal(await page.evaluate(() => window.LERecipesPage.state.look.metadata.name), 'Golden Hour', 'the recipe opens');
   const link = await page.evaluate(async () => (await window.LE.recipes.encodeLink(window.LE.recipes.find('noir'), { base: location.origin + '/recipes/' })).url);
   const p2 = await h.open(browser, base, link.replace(/^https?:\/\/[^/]+/, ''), 'desktop');
-  await p2.waitForSelector('#rx-detail:not([hidden]) .rx-banner');
+  await p2.waitForSelector('#rx-shared:not([hidden]) #rx-shared-save');
   h.assert(/\/recipes\/studio\/#r=/.test(p2.url()), 'an old share link lands on the studio');
   h.assert(/\/recipes\/studio\/#r=/.test(await page.evaluate(async () => (await window.LE.recipes.encodeLink(window.LE.recipes.find('noir'))).url)), 'new share links point at the studio');
   for (const a of ['wedding', 'signature', 'looks', 'how', 'faq']) {
@@ -421,76 +423,89 @@ cases['reduced motion: poster only, nothing moves or cycles, pairs and sections 
   }
 };
 
-cases['studio: occasion and favourite filters, with the favourite kept on this device'] = async ({ browser, base, h }) => {
+cases['studio: the signature looks lead, every look is drawn on the photo, groups and search filter them'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/recipes/studio/', 'desktop');
-  const chips = await page.$$eval('#rx-cats .rx-chip', (b) => b.map((x) => x.dataset.cat));
-  ['all', 'fav'].concat(['wedding', 'holidays', 'travel', 'corporate', 'party', 'family']).forEach((c) => h.assert(chips.indexOf(c) >= 0, 'a ' + c + ' filter'));
-  await page.click('.rx-chip[data-cat="fav"]');
-  h.assert(await page.isVisible('#rx-none') && /No favourites yet/.test(await page.textContent('#rx-none')), 'an empty favourites view explains itself');
-  await page.click('.rx-chip[data-cat="wedding"]');
-  const ids = await page.$$eval('#rx-grid .rx-card', (c) => c.filter((e) => !e.hidden).map((e) => e.dataset.id));
-  h.assert.equal(ids.sort().join(','), 'candlelit-vows,garden-film,ivory-vows', 'wedding shows its looks');
-  h.assert(/cat=wedding/.test(page.url()), 'the filter is in the address');
-  await page.click('#rx-grid .rx-card[data-id="garden-film"] .rx-fav');
-  h.assert.equal(await page.getAttribute('#rx-grid .rx-card[data-id="garden-film"] .rx-fav', 'aria-pressed'), 'true', 'the heart is pressed');
-  await page.reload({ waitUntil: 'networkidle' });
-  await page.click('.rx-chip[data-cat="fav"]');
-  const favs = await page.$$eval('#rx-grid .rx-card', (c) => c.filter((e) => !e.hidden).map((e) => e.dataset.id));
-  h.assert.equal(favs.join(','), 'garden-film', 'the favourite survives a reload and filters');
-  h.assert(/1/.test(await page.textContent('.rx-chip[data-cat="fav"] small')), 'the favourites count');
-  /* search reaches step names and shows a way back when nothing matches */
+  await page.waitForFunction(() => window.LERecipesPage && document.querySelector('.rx-sample'));
+  await page.click('.rx-sample');
+  await page.waitForFunction(() => document.body.classList.contains('rx-has-photo') && window.LERecipesPage.idle(), null, { timeout: 20000 });
+  const groups = await page.$$eval('#rx-groups .rx-chip', (b) => b.map((x) => x.dataset.group));
+  ['popular', 'film', 'portrait', 'bw', 'expert', 'all'].forEach((g) => h.assert(groups.indexOf(g) >= 0, 'a ' + g + ' group'));
+  h.assert.equal(await page.getAttribute('#rx-groups .rx-chip[data-group="popular"]', 'aria-pressed'), 'true', 'Popular is the first view');
+  /* The signature looks come first, each tile a thumbnail of the photo. */
+  await page.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile.is-ready').length >= 4, null, { timeout: 25000 });
+  const first = await page.$$eval('#rx-looks .rx-tile[data-id]', (t) => t.map((e) => e.dataset.id));
+  h.assert.equal(first.slice(0, 4).join(','), 'teal-dream,subway-gold,press-print,velvet-night', 'the signature looks lead: ' + first.slice(0, 4));
+  h.assert(await page.evaluate(() => [...document.querySelectorAll('#rx-looks .rx-tile.is-ready img')].every((i) => i.getAttribute('src') && i.complete && i.naturalWidth > 0)), 'ready tiles show a picture');
+  const counts = {};
+  for (const g of ['popular', 'bw', 'expert', 'all']) {
+    await page.click('#rx-groups .rx-chip[data-group="' + g + '"]');
+    counts[g] = await page.$$eval('#rx-looks .rx-tile[data-id]', (t) => t.length);
+    h.assert.equal(await page.getAttribute('#rx-groups .rx-chip[data-group="' + g + '"]', 'aria-pressed'), 'true', g + ' is pressed');
+  }
+  h.assert(counts.popular > 0 && counts.bw > 0 && counts.expert > 0 && counts.all > counts.popular && counts.all >= counts.bw + counts.expert, 'each group has looks and All holds them: ' + JSON.stringify(counts));
+  h.assert.equal(await page.$eval('#rx-looks-count', (e) => e.textContent), counts.all + ' looks', 'the count follows the group');
+  /* search reaches every group and shows a way back when nothing matches */
+  await page.fill('#rx-q', 'noir');
+  await wait(500);
+  const hits = await page.$$eval('#rx-looks .rx-tile[data-id]', (t) => t.length);
+  h.assert(hits > 0 && hits < counts.all, 'search narrows the library: ' + hits);
   await page.fill('#rx-q', 'zzzz-nothing');
-  await page.waitForSelector('#rx-none:not([hidden])');
-  await page.click('#rx-none-clear');
-  h.assert(await page.$eval('#rx-none', (e) => e.hidden), 'Show every recipe clears the search and filter');
+  await page.waitForSelector('#rx-looks-empty:not([hidden])');
+  await page.fill('#rx-q', '');
+  await page.waitForFunction(() => document.getElementById('rx-looks-empty').hidden);
+  /* Choosing a tile applies the look. */
+  await page.click('#rx-groups .rx-chip[data-group="popular"]');
+  await page.click('#rx-looks .rx-tile[data-id="teal-dream"]');
+  await page.waitForFunction(() => window.LERecipesPage.state.look && window.LERecipesPage.state.look.metadata.id === 'teal-dream' && window.LERecipesPage.idle(), null, { timeout: 20000 });
+  h.assert.equal(await page.getAttribute('#rx-looks .rx-tile[data-id="teal-dream"]', 'aria-pressed'), 'true', 'the chosen tile is pressed');
+  h.assert(await afterDiffers(page), 'the chosen look changes the photo');
   h.assert.noErrors(page);
 };
 
-cases['studio editor: switch a step off, set its strength, reorder, save as mine, rename and duplicate'] = async ({ browser, base, h }) => {
+cases['studio editor: set a step strength, switch a step off, reorder, save as mine and download'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/recipes/studio/#ivory-vows', 'desktop');
+  await studioReady(page);
+  await page.evaluate(() => window.LERecipesPage.setTab('steps'));
   await page.waitForSelector('#rx-steps li');
-  await page.waitForFunction(() => !document.querySelector('.rx-compare').classList.contains('is-loading'), null, { timeout: 15000 });
-  const sum = () => page.evaluate(() => { const c = document.querySelector('.rx-compare canvas.is-after'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 0; i < d.length; i += 16) s += d[i] + d[i + 1] + d[i + 2]; return s; });
+  const sum = () => page.evaluate(() => { const c = document.querySelector('#rx-compare canvas.is-after'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let s = 0; for (let i = 0; i < d.length; i += 16) s += d[i] + d[i + 1] + d[i + 2]; return s; });
   const s0 = await sum();
-  /* step strength: exposure at 0 % */
-  await page.$eval('#rx-k-0', (e) => { e.value = '0'; e.dispatchEvent(new Event('input')); });
-  await wait(600);
-  const s1 = await sum();
-  h.assert(s1 !== s0, 'the preview follows a step strength');
+  /* step strength: the first step at 0 % folds to its no-change value */
+  await page.$eval('#rx-k-0', (e) => { e.value = '0'; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.waitForFunction(() => window.LERecipesPage.idle(), null, { timeout: 15000 });
+  await wait(300);
+  h.assert((await sum()) !== s0, 'the preview follows a step strength');
   const cur = await page.evaluate(() => window.LERecipesPage.current().steps[0].parameters.value);
   h.assert.equal(cur, 0, 'a step at 0 % folds to its no-change value');
   /* switch the second step off, move the third up */
+  const label2 = await page.$eval('#rx-steps li:nth-child(2) .rx-step-t b', (e) => e.textContent);
   await page.$eval('#rx-steps li:nth-child(2) input[type=checkbox]', (e) => { e.click(); });
+  const order0 = await page.$$eval('#rx-steps li .rx-step-t b', (b) => b.map((x) => x.textContent));
   await page.click('#rx-steps li:nth-child(3) .rx-up');
   const order = await page.$$eval('#rx-steps li .rx-step-t b', (b) => b.map((x) => x.textContent));
-  h.assert.equal(order.slice(0, 3).join(','), 'Exposure,Shadows,Highlights', 'Up moved the step');
-  h.assert(await page.$eval('.rx-ed', (e) => e.classList.contains('is-dirty')), 'the editor shows it is edited');
+  h.assert.equal(order[1], order0[2], 'Up moved the step');
+  h.assert(await page.evaluate(() => window.LERecipesPage.state.dirty), 'the studio notes the look was edited');
   /* compare views */
-  await page.click('.rx-seg [data-view="before"]');
-  h.assert.equal(await page.$eval('.rx-compare', (e) => e.dataset.view), 'before', 'Original view');
-  await page.click('.rx-seg [data-view="split"]');
-  /* save as mine: a valid 1.x recipe with the folded values */
-  await page.click('#rx-d-saveas');
-  await page.waitForSelector('#rx-d-name');
-  const saved = await page.evaluate(() => { const all = window.LE.userRecipes.all(); const w = all[0]; return { name: w.metadata.name, id: w.metadata.id, ok: window.LE.recipes.validate(window.LE.recipes.stringify(w)).ok, off: w.steps.find((s) => s.label === 'Highlights').enabled, exp: w.steps[0].parameters.value, cat: w.metadata.category, keys: Object.keys(w).join(',') }; });
-  h.assert(saved.ok && /\(mine\)/.test(saved.name), 'saved as a valid recipe of my own: ' + JSON.stringify(saved));
-  h.assert(saved.off === false && saved.exp === 0, 'the switched-off step and the step strength are in the saved file');
-  h.assert(!/intensity|strengths/.test(JSON.stringify(saved.keys)), 'no new top-level fields');
-  /* rename */
-  await page.fill('#rx-d-name', 'Ivory, my way');
-  await page.click('#rx-d-update');
-  h.assert.equal(await page.evaluate((id) => window.LE.userRecipes.get(id).metadata.name, saved.id), 'Ivory, my way', 'Save changes renames it');
-  h.assert.equal(await page.textContent('#rx-d-title'), 'Ivory, my way', 'the title follows');
-  /* duplicate */
-  await page.click('#rx-d-dup');
-  await page.waitForFunction(() => window.LE.userRecipes.all().length === 2);
-  h.assert(/copy/.test(await page.evaluate(() => window.LE.userRecipes.all()[0].metadata.name)), 'Duplicate makes a copy');
-  h.assert(await page.$$eval('#rx-mine .rx-card', (c) => c.length) === 2, 'both are on this device');
+  await page.click('#rx-compare-btn');
+  h.assert.equal(await page.$eval('#rx-compare', (e) => e.dataset.view), 'split', 'Compare shows the split');
+  /* save as mine: a valid recipe with the folded values */
+  await page.evaluate(() => window.LERecipesPage.setTab('save'));
+  await page.fill('#rx-name', 'Ivory, my way');
+  await page.click('#rx-save');
+  const saved = await page.evaluate((label2) => { const w = window.LE.userRecipes.all()[0]; return { name: w.metadata.name, ok: window.LE.recipes.validate(window.LE.recipes.stringify(w)).ok, off: (w.steps.find((s) => s.label === label2) || {}).enabled, exp: w.steps.some((s) => s.parameters && s.parameters.value === 0), keys: Object.keys(w).join(',') }; }, label2);
+  h.assert(saved.ok && saved.name === 'Ivory, my way', 'saved as a valid recipe of my own: ' + JSON.stringify(saved));
+  h.assert(saved.off === false && saved.exp, 'the switched-off step and the step strength are in the saved file');
+  h.assert(!/intensity|strengths/.test(saved.keys), 'no new top-level fields');
+  h.assert.equal(await page.textContent('#rx-title'), 'Ivory, my way', 'the title follows');
+  h.assert.equal(await page.$$eval('#rx-mine li', (l) => l.length), 1, 'it is listed with the ones on this device');
+  const dl = await h.capture(page, () => page.click('#rx-file-dl'));
+  h.assert.equal(dl.name, 'ivory-my-way.jerecipe', 'the recipe file is named after it');
   h.assert.noErrors(page);
 };
 
-cases['studio editor: drag a step by its handle and move it with the keyboard'] = async ({ browser, base, h }) => {
+cases['studio editor: move a step with the keyboard and by dragging its handle'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/recipes/studio/#garden-film', 'desktop');
+  await studioReady(page);
+  await page.evaluate(() => window.LERecipesPage.setTab('steps'));
   await page.waitForSelector('#rx-steps li');
   const before = await page.$$eval('#rx-steps li .rx-step-t b', (b) => b.map((x) => x.textContent));
   await page.focus('#rx-steps li:nth-child(1) .rx-grip');
@@ -510,18 +525,20 @@ cases['studio editor: drag a step by its handle and move it with the keyboard'] 
   h.assert.noErrors(page);
 };
 
-cases['studio at 360 px and under reduced motion: no sideways scroll, no card or sheet animation'] = async ({ browser, base, h }) => {
+cases['studio at 360 px and under reduced motion: no sideways scroll, readable small text, in both themes'] = async ({ browser, base, h }) => {
   for (const theme of ['light', 'dark']) {
     const page = await h.openTheme(browser, base, '/recipes/studio/', 'small', theme, { reducedMotion: 'reduce' });
-    await page.evaluate(() => document.getElementById('rx-sig').scrollIntoView());
-    await page.waitForFunction(() => document.querySelectorAll('.rx-card.is-ready').length >= 2, null, { timeout: 20000 });
-    h.assert(await h.noOverflow(page), 'library scrolls sideways (' + theme + ')');
-    const anim = await page.$$eval('.rx-card', (c) => c.filter((e) => getComputedStyle(e).animationName !== 'none').length);
-    h.assert.equal(anim, 0, 'cards do not rise in under reduced motion');
+    await page.waitForFunction(() => window.LERecipesPage && document.querySelector('.rx-sample'));
+    h.assert(await h.noOverflow(page), 'the empty studio scrolls sideways (' + theme + ')');
     await page.goto(base + '/recipes/studio/#true-colour-day', { waitUntil: 'networkidle' });
+    await studioReady(page);
+    await page.evaluate(() => window.LERecipesPage.setTab('looks'));
+    await page.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile.is-ready').length >= 2, null, { timeout: 20000 });
+    h.assert(await h.noOverflow(page), 'the looks scroll sideways (' + theme + ')');
+    await page.evaluate(() => window.LERecipesPage.setTab('steps'));
     await page.waitForSelector('#rx-steps li');
-    h.assert(await h.noOverflow(page), 'detail scrolls sideways (' + theme + ')');
-    const small = await h.inkContrast(page, '#rx-detail .rx-step-v, #rx-detail .rx-ed-hint, #rx-detail .rx-step-k label, .rx-chip-sep');
+    h.assert(await h.noOverflow(page), 'the steps scroll sideways (' + theme + ')');
+    const small = await h.inkContrast(page, '#rx-panel .rx-step-v, #rx-panel .rx-hint, #rx-panel .rx-step-k label');
     small.forEach((x) => h.assert(x.ratio >= 4.5, theme + ': "' + x.text + '" is ' + x.ratio + ':1 (' + x.color + ' on ' + x.bg + ')'));
     h.assert.noErrors(page);
     await page.context().close();

@@ -1897,6 +1897,31 @@ function catOf(e) {
   return '';
 }
 
+/* An entry with "redirect" (an https address) keeps its folder as a small page that sends people on, so old links and
+   bookmarks keep working, and every link the generated pages make to it goes straight to the new address.
+   agent-mode/ -> https://agents.justedit.io/ (owner, Dec 2026). The sitemap leaves such a page out (scripts/build.js). */
+function redirectPage(e) {
+  const to = esc(e.redirect);
+  const shown = esc(e.redirect.replace(/^https:\/\//, '').replace(/\/$/, ''));
+  return '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n' +
+    '<meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+    '<title>' + esc(plain(e.title)) + ' has moved | JustEdit</title>\n' +
+    '<meta name="description" content="' + esc(plain(e.title)) + ' now lives at ' + shown + '. This page sends you there; if nothing happens, use the link on this page.">\n' + MARK + '\n' +
+    '<meta name="robots" content="noindex">\n<link rel="canonical" href="' + to + '">\n' +
+    '<meta http-equiv="refresh" content="0; url=' + to + '">\n' +
+    '<script>location.replace(' + JSON.stringify(e.redirect) + ' + location.hash)</script>\n' +
+    '<style>body{font:16px/1.5 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box;color:#1a1a1a;background:#fafafa}a{color:#0b57d0}</style>\n' +
+    '</head>\n<body>\n<div class="moved">\n<h1>' + esc(plain(e.title)) + ' has moved</h1>\n' +
+    '<p>It is now at <a href="' + to + '">' + shown + '</a>.</p>\n</div>\n</body>\n</html>\n';   /* no <main> or <footer>: the site footer pass leaves it alone */
+}
+function movedLinks(site, html) {
+  site.pages.filter((e) => e.redirect).forEach((e) => {
+    const u = e.url.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    html = html.replace(new RegExp('href="(?:\\.\\./)*' + u + '"', 'g'), 'href="' + esc(e.redirect) + '"');
+  });
+  return html;
+}
+
 function write(file, text) {
   if (fs.existsSync(file) && fs.readFileSync(file, 'utf8') === text) return false;
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -1978,13 +2003,13 @@ function build(opts) {
   const site = load();
   const changed = [];
   for (const e of site.pages) {
-    let html = e.kind === 'feature' ? featurePage(site, e) : hubPage(site, e);
+    let html = e.redirect ? redirectPage(e) : e.kind === 'feature' ? featurePage(site, e) : hubPage(site, e);
     const cat = catOf(e);
-    if (cat) html = html.replace(/<body class="([^"]*)">/, '<body class="$1" data-cat="' + cat + '">');
-    if (write(path.join(ROOT, e.url, 'index.html'), html)) changed.push(e.url);
+    if (cat && !e.redirect) html = html.replace(/<body class="([^"]*)">/, '<body class="$1" data-cat="' + cat + '">');
+    if (write(path.join(ROOT, e.url, 'index.html'), movedLinks(site, html))) changed.push(e.url);
   }
   for (const c of site.comparisons) {
-    if (write(path.join(ROOT, c.url, 'index.html'), comparePage(site, c))) changed.push(c.url);
+    if (write(path.join(ROOT, c.url, 'index.html'), movedLinks(site, comparePage(site, c)))) changed.push(c.url);
   }
   for (const d of stale(site)) {
     fs.rmSync(path.join(ROOT, d), { recursive: true, force: true });
@@ -2004,6 +2029,8 @@ function build(opts) {
   if (homeCrlf) home = home.replace(/\n/g, '\r\n');
   if (write(homeFile, home)) changed.push('index.html');
   changed.push(...applySiteFooter(site).map((f) => f + ' (footer)'));
+  /* docs/AGENT-SETUP.md is generated from le-agent-setup.js (tests/agent-setup checks it matches) */
+  if (write(path.join(ROOT, 'docs/AGENT-SETUP.md'), AGENT_SETUP.markdown() + '\n')) changed.push('docs/AGENT-SETUP.md');
   patchLlms(site);
   patchSitemap(site);
   if (!opts.quiet) console.log(`Pages: ${site.hubs.length} hubs, ${site.features.length} feature pages, ${site.comparisons.length} comparison pages${changed.length ? '; changed ' + changed.join(', ') : '; nothing changed'}.`);

@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="en" data-root="../../">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Connect your agent | JustEdit Docs</title>
+<meta name="description" content="The MCP config or command for Claude Code, Codex, Cursor, Gemini CLI, Copilot and more: where it goes and how to check it.">
+<link rel="canonical" href="https://justedit.io/docs/agent-setup/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta name="generator" content="JustEdit build-docs">
+<meta name="theme-color" content="#FAFAFA">
+<link rel="manifest" href="../../manifest.webmanifest">
+<link rel="icon" href="../../assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+<link rel="alternate" type="text/markdown" href="https://justedit.io/docs/AGENT-SETUP.md" title="Connect your agent as Markdown">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="JustEdit">
+<meta property="og:title" content="Connect your agent">
+<meta property="og:description" content="The MCP config or command for Claude Code, Codex, Cursor, Gemini CLI, Copilot and more: where it goes and how to check it.">
+<meta property="og:url" content="https://justedit.io/docs/agent-setup/">
+<meta property="og:image" content="https://justedit.io/assets/icons/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../../assets/css/app.css">
+<link rel="stylesheet" href="../../assets/css/le-skins.css">
+<link rel="stylesheet" href="../../assets/css/le-kit.css">
+<link rel="stylesheet" href="../../assets/css/pages.css">
+<link rel="stylesheet" href="../../assets/css/help.css">
+<link rel="stylesheet" href="../../assets/css/docpages.css">
+<link rel="stylesheet" href="../../assets/css/le-footer.css">
+<script>try{var t=localStorage.getItem('le-theme')||localStorage.getItem('it-theme');if(t==='auto')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';if(t!=='dark')t='light';document.documentElement.setAttribute('data-theme',t);var k=localStorage.getItem('le-skin')||'aqua';if(k!=='clear')document.documentElement.setAttribute('data-skin',k)}catch(e){}document.documentElement.classList.add('dp-js')</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://justedit.io/"},{"@type":"ListItem","position":2,"name":"Docs","item":"https://justedit.io/docs/"},{"@type":"ListItem","position":3,"name":"Connect your agent","item":"https://justedit.io/docs/agent-setup/"}]},{"@type":"TechArticle","headline":"Connect your agent","description":"The MCP config or command for Claude Code, Codex, Cursor, Gemini CLI, Copilot and more: where it goes and how to check it.","url":"https://justedit.io/docs/agent-setup/","inLanguage":"en","isAccessibleForFree":true,"encoding":{"@type":"MediaObject","contentUrl":"https://justedit.io/docs/AGENT-SETUP.md","encodingFormat":"text/markdown"},"publisher":{"@type":"Organization","name":"JustEdit","url":"https://justedit.io/"}}]}</script>
+</head>
+<body class="le-built pg-body pg-kit hc-body dp-page" data-cat="util">
+<a class="skip" href="#main">Skip to content</a>
+<div class="le-app">
+  <aside class="le-side" data-fill aria-label="Menu"></aside>
+  <div class="le-main">
+    <header class="le-top" data-fill></header>
+    <main id="main" class="le-content">
+      <div class="pg hc dp" data-hue="util">
+        <nav class="pg-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">Home</a></li><li><a href="../">Docs</a></li><li><a href="../#agents">For AI agents</a></li><li aria-current="page">Connect your agent</li></ol></nav>
+        <div class="dp-layout">
+<nav class="dp-toc" data-dp-toc aria-label="On this page">
+  <button type="button" class="btn dp-toc-toggle" data-dp-toc-toggle aria-expanded="false" aria-controls="dp-toc-body"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><span>On this page</span></button>
+  <div class="dp-toc-body" id="dp-toc-body">
+    <p class="dp-toc-label">On this page</p>
+    <ul class="dp-toc-list" data-dp-toc-list><li class="dp-toc-d2"><a href="#for-ai-agents">For AI agents</a></li><li class="dp-toc-d2"><a href="#claude-code">Claude Code</a></li><li class="dp-toc-d2"><a href="#claude-desktop">Claude Desktop</a></li><li class="dp-toc-d2"><a href="#codex">Codex</a></li><li class="dp-toc-d2"><a href="#opencode">OpenCode</a></li><li class="dp-toc-d2"><a href="#antigravity">Antigravity</a></li><li class="dp-toc-d2"><a href="#cursor">Cursor</a></li><li class="dp-toc-d2"><a href="#t3-code">T3 Code</a></li><li class="dp-toc-d2"><a href="#openclaw">OpenClaw</a></li><li class="dp-toc-d2"><a href="#hermes-agent">Hermes Agent</a></li><li class="dp-toc-d2"><a href="#windsurf-devin-desktop">Windsurf (Devin Desktop)</a></li><li class="dp-toc-d2"><a href="#cline">Cline</a></li><li class="dp-toc-d2"><a href="#gemini-cli">Gemini CLI</a></li><li class="dp-toc-d2"><a href="#github-copilot">GitHub Copilot</a></li><li class="dp-toc-d2"><a href="#zed">Zed</a></li><li class="dp-toc-d2"><a href="#continue">Continue</a></li><li class="dp-toc-d2"><a href="#any-agent-with-a-terminal">Any agent with a terminal</a></li></ul>
+    <p class="dp-toc-label">All docs</p>
+    <ul class="dp-toc-docs"><li><a href="../">Docs home</a></li><li><a href="../format-design/">Design file format</a></li><li><a href="../format-workflow/">Recipe format</a></li><li><a href="../format-pdf-workflow/">PDF workflow format</a></li><li><a href="../format-brand/">Brand file format</a></li><li><a href="../agent-guide/">Agent guide</a></li><li><a href="../agent-setup/" aria-current="page">Connect your agent</a></li><li><a href="../agent-cli/">Command line and MCP</a></li><li><a href="../design-as-code/">Design as code</a></li></ul>
+  </div>
+</nav>
+<article class="hc-article dp-article">
+<header class="hc-head dp-head">
+  <p class="k-label">For AI agents</p>
+  <h1 class="k-display hc-title">Connect your agent</h1>
+  <p class="hc-lead">The MCP config or command for Claude Code, Codex, Cursor, Gemini CLI, Copilot and more: where it goes and how to check it.</p>
+</header>
+<section class="dp-agent" aria-labelledby="for-ai-agents">
+  <div class="dp-agent-head">
+    <span class="dp-agent-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V4"/><circle cx="12" cy="3.5" r="1"/><circle cx="9.5" cy="13" r="1.2"/><circle cx="14.5" cy="13" r="1.2"/><path d="M9.5 16.5h5"/></svg></span>
+    <div><h2 id="for-ai-agents">For AI agents</h2><p>Paste this brief into your agent. It points the agent at the plain Markdown of this guide.</p></div>
+  </div>
+  <div class="dp-code dp-brief">
+    <div class="dp-code-bar"><span>Brief for your agent</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy the brief</span></button></div>
+    <pre tabindex="0"><code>Connect an agent to JustEdit: the MCP config for each agent, where it goes and how to check it.
+Raw guide: https://justedit.io/docs/AGENT-SETUP.md
+Every setup runs: npx -y @withevergrow/justedit mcp   (Node 20+ and Chrome, Edge, Chromium or Brave). Check with: npx -y @withevergrow/justedit doctor</code></pre>
+  </div>
+  <div class="dp-agent-links">
+    <a class="btn" href="../AGENT-SETUP.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg><span>Read the raw .md</span></a>
+    <a class="btn" href="../AGENT-SETUP.md" download="AGENT-SETUP.md"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 4v11M7 10l5 5 5-5"/><path d="M5 20h14"/></svg><span>Download the .md</span></a>
+  </div>
+</section>
+<div class="dp-body">
+<p>Generated from <code>assets/js/le-agent-setup.js</code> by <code>node scripts/build-pages.js</code>; edit that file, not this one. Formats checked against each tool’s documentation on 2026-11-26.</p>
+<p>The npm snippets use <code>npx -y @withevergrow/justedit</code>. For a source checkout, select <strong>From a clone</strong> on the agent pages or use <code>node</code> with the absolute path to <code>tools/le-cli/bin/justedit.js</code>. JustEdit needs Node 20+ and Chrome, Edge, Chromium or Brave. Check your setup with <code>npx -y @withevergrow/justedit doctor</code>.</p>
+<p>Agents marked <em>root</em> run outside a project folder, so their snippet adds <code>--root /absolute/path/to/your/designs</code>: change it to the folder that holds your designs.</p>
+<div class="dp-table" tabindex="0"><table>
+<thead><tr><th>Agent</th><th>Route</th><th>Where</th></tr></thead>
+<tbody><tr><td><a href="#claude-code">Claude Code</a></td><td>MCP</td><td>.mcp.json in the project root</td></tr>
+<tr><td><a href="#claude-desktop">Claude Desktop</a></td><td>MCP (root)</td><td>claude_desktop_config.json (macOS: ~/Library/Application Support/Claude/, Windows: %APPDATA%\Claude)</td></tr>
+<tr><td><a href="#codex">Codex</a></td><td>MCP</td><td>~/.codex/config.toml (or .codex/config.toml in a trusted project)</td></tr>
+<tr><td><a href="#opencode">OpenCode</a></td><td>MCP</td><td>opencode.json in the project root (or ~/.config/opencode/opencode.json)</td></tr>
+<tr><td><a href="#antigravity">Antigravity</a></td><td>MCP</td><td>.agents/mcp_config.json in the workspace (or ~/.gemini/config/mcp_config.json for all workspaces)</td></tr>
+<tr><td><a href="#cursor">Cursor</a></td><td>MCP</td><td>.cursor/mcp.json in the project (or ~/.cursor/mcp.json)</td></tr>
+<tr><td><a href="#t3code">T3 Code</a></td><td>the agent it runs</td><td>Terminal</td></tr>
+<tr><td><a href="#openclaw">OpenClaw</a></td><td>MCP (root)</td><td>~/.openclaw/openclaw.json (JSON5), under mcp.servers</td></tr>
+<tr><td><a href="#hermes">Hermes Agent</a></td><td>MCP (root)</td><td>~/.hermes/config.yaml</td></tr>
+<tr><td><a href="#windsurf">Windsurf (Devin Desktop)</a></td><td>MCP</td><td>.devin/mcp_config.json (user: ~/.config/devin/mcp_config.json)</td></tr>
+<tr><td><a href="#cline">Cline</a></td><td>MCP</td><td>cline_mcp_settings.json</td></tr>
+<tr><td><a href="#gemini-cli">Gemini CLI</a></td><td>MCP</td><td>.gemini/settings.json (or ~/.gemini/settings.json)</td></tr>
+<tr><td><a href="#copilot">GitHub Copilot</a></td><td>MCP</td><td>Terminal (writes ~/.copilot/mcp-config.json)</td></tr>
+<tr><td><a href="#zed">Zed</a></td><td>MCP (root)</td><td>Zed settings.json (zed: open settings)</td></tr>
+<tr><td><a href="#continue">Continue</a></td><td>MCP</td><td>.continue/mcpServers/justedit.yaml</td></tr>
+<tr><td><a href="#cli">Any agent with a terminal</a></td><td>command line</td><td>Terminal</td></tr></tbody>
+</table></div>
+<p>&lt;a id=&quot;claude-code&quot;&gt;&lt;/a&gt;</p>
+<h2 id="claude-code" class="dp-h">Claude Code<a class="dp-anchor" href="#claude-code"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>One command in your project folder. The server works on files in that folder.</p>
+<p><strong>Add the server (run in your project folder)</strong>: Terminal</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">claude mcp add --transport stdio --scope project justedit -- npx -y @withevergrow/justedit mcp</code></pre>
+</div>
+<p><strong>Or put it in the project file</strong>: .mcp.json in the project root</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;justedit&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;]
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into Claude Code</strong>: Claude Code</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>On Windows (not WSL) wrap the npx form: <code>claude mcp add --transport stdio --scope project justedit -- cmd /c npx -y @withevergrow/justedit mcp</code>.</li>
+<li>Claude Code asks you to approve servers from .mcp.json the first time.</li>
+<li>Check: Run <code>claude mcp list</code>, or type <code>/mcp</code> in a session: justedit should be connected.</li>
+<li>Project instructions: CLAUDE.md, or the skill in agent-kit/claude/SKILL.md (copy it to .claude/skills/justedit/SKILL.md).</li>
+<li>Source: <a href="https://code.claude.com/docs/en/mcp" rel="noopener">https://code.claude.com/docs/en/mcp</a></li>
+</ul>
+<p>&lt;a id=&quot;claude-desktop&quot;&gt;&lt;/a&gt;</p>
+<h2 id="claude-desktop" class="dp-h">Claude Desktop<a class="dp-anchor" href="#claude-desktop"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>Claude Desktop does not start servers in a project folder, so tell the server which folder holds your designs.</p>
+<p><strong>Open Settings → Developer → Edit Config and add</strong>: claude_desktop_config.json (macOS: ~/Library/Application Support/Claude/, Windows: %APPDATA%\Claude)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;justedit&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;, &quot;--root&quot;, &quot;/absolute/path/to/your/designs&quot;]
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into Claude Desktop</strong>: Claude Desktop</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Quit Claude Desktop fully and open it again after saving.</li>
+<li>If the file already has &quot;mcpServers&quot;, add the &quot;justedit&quot; entry inside it.</li>
+<li>Check: Click + in the message box → Connectors: justedit is listed. Logs: mcp-server-justedit.log in Claude’s logs folder.</li>
+<li>Project instructions: None: paste the prompt below into the chat.</li>
+<li>Source: <a href="https://modelcontextprotocol.io/docs/develop/connect-local-servers" rel="noopener">https://modelcontextprotocol.io/docs/develop/connect-local-servers</a></li>
+</ul>
+<p>&lt;a id=&quot;codex&quot;&gt;&lt;/a&gt;</p>
+<h2 id="codex" class="dp-h">Codex<a class="dp-anchor" href="#codex"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>The Codex CLI, IDE extension and app share one config file.</p>
+<p><strong>Add the server</strong>: Terminal</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">codex mcp add justedit -- npx -y @withevergrow/justedit mcp</code></pre>
+</div>
+<p><strong>Or add it to the config</strong>: ~/.codex/config.toml (or .codex/config.toml in a trusted project)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>TOML</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-toml">[mcp_servers.justedit]
+command = &quot;npx&quot;
+args = [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;]</code></pre>
+</div>
+<p><strong>Then paste this prompt into Codex</strong>: Codex</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Codex starts the server in the folder you run codex in; only files under it can be used.</li>
+<li>Check: Run <code>codex mcp list</code>, or type <code>/mcp</code> in Codex.</li>
+<li>Project instructions: AGENTS.md (copy agent-kit/AGENTS.md to your project).</li>
+<li>Source: <a href="https://developers.openai.com/codex/mcp" rel="noopener">https://developers.openai.com/codex/mcp</a></li>
+</ul>
+<p>&lt;a id=&quot;opencode&quot;&gt;&lt;/a&gt;</p>
+<h2 id="opencode" class="dp-h">OpenCode<a class="dp-anchor" href="#opencode"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>OpenCode takes the program and its arguments as one list.</p>
+<p><strong>Add the server</strong>: Terminal, in your project folder (add --global for every project)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">opencode mcp add justedit -- npx -y @withevergrow/justedit mcp</code></pre>
+</div>
+<p><strong>Or add it to the config</strong>: opencode.json in the project root (or ~/.config/opencode/opencode.json)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;$schema&quot;: &quot;https://opencode.ai/config.json&quot;,
+  &quot;mcp&quot;: {
+    &quot;servers&quot;: {
+      &quot;justedit&quot;: {
+        &quot;type&quot;: &quot;local&quot;,
+        &quot;command&quot;: [&quot;npx&quot;, &quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;]
+      }
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into OpenCode</strong>: OpenCode</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Older OpenCode versions want the server directly under &quot;mcp&quot; (no &quot;servers&quot; level) with &quot;enabled&quot;: true.</li>
+<li>Check: Run <code>opencode mcp list</code>: it should show justedit connected.</li>
+<li>Project instructions: AGENTS.md.</li>
+<li>Source: <a href="https://opencode.ai/docs/mcp-servers/" rel="noopener">https://opencode.ai/docs/mcp-servers/</a></li>
+</ul>
+<p>&lt;a id=&quot;antigravity&quot;&gt;&lt;/a&gt;</p>
+<h2 id="antigravity" class="dp-h">Antigravity<a class="dp-anchor" href="#antigravity"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>The Antigravity IDE, app and CLI read the same MCP files.</p>
+<p><strong>Add the server to the workspace file</strong>: .agents/mcp_config.json in the workspace (or ~/.gemini/config/mcp_config.json for all workspaces)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;justedit&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;]
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into Antigravity</strong>: Antigravity</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>In the IDE: agent panel … → MCP Servers → Manage MCP Servers → View raw config opens the same file.</li>
+<li>Check: IDE: Manage MCP Servers shows justedit with its tools. CLI: type <code>/mcp</code>.</li>
+<li>Project instructions: AGENTS.md or GEMINI.md, or a file in .agents/rules/.</li>
+<li>Source: <a href="https://antigravity.google/docs/mcp" rel="noopener">https://antigravity.google/docs/mcp</a></li>
+</ul>
+<p>&lt;a id=&quot;cursor&quot;&gt;&lt;/a&gt;</p>
+<h2 id="cursor" class="dp-h">Cursor<a class="dp-anchor" href="#cursor"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>A project file, so everyone on the project gets it.</p>
+<p><strong>Add the server</strong>: .cursor/mcp.json in the project (or ~/.cursor/mcp.json)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;justedit&quot;: {
+      &quot;type&quot;: &quot;stdio&quot;,
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;]
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into Cursor</strong>: Cursor</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Check: Cursor Settings → MCP lists justedit with a toggle; errors show in the Output panel under MCP Logs.</li>
+<li>Project instructions: .cursor/rules/justedit.mdc (copy agent-kit/cursor/justedit.mdc) or AGENTS.md.</li>
+<li>Source: <a href="https://cursor.com/docs/context/mcp" rel="noopener">https://cursor.com/docs/context/mcp</a></li>
+</ul>
+<p>&lt;a id=&quot;t3code&quot;&gt;&lt;/a&gt;</p>
+<h2 id="t3-code" class="dp-h">T3 Code<a class="dp-anchor" href="#t3-code"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>T3 Code has no MCP setting of its own. It runs the coding agents you already have (Claude Code, Codex, OpenCode, Cursor and others), and those read their own MCP config. Set up the agent T3 Code uses, then use it from T3 Code as usual.</p>
+<p><strong>If T3 Code runs Codex</strong>: Terminal</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">codex mcp add justedit -- npx -y @withevergrow/justedit mcp</code></pre>
+</div>
+<p><strong>If T3 Code runs Claude Code (in your project folder)</strong>: Terminal</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">claude mcp add --transport stdio --scope project justedit -- npx -y @withevergrow/justedit mcp</code></pre>
+</div>
+<p><strong>Then paste this prompt into T3 Code</strong>: T3 Code</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>For another agent, use its entry on this list. T3 Code’s docs do not name an MCP file of its own, so this follows its provider pages.</li>
+<li>Check: Check in the underlying agent (<code>codex mcp list</code> or <code>claude mcp list</code>), then start a thread in T3 Code.</li>
+<li>Project instructions: Whatever the underlying agent reads (AGENTS.md for Codex, CLAUDE.md for Claude Code).</li>
+<li>Source: <a href="https://github.com/pingdotgg/t3code" rel="noopener">https://github.com/pingdotgg/t3code</a></li>
+</ul>
+<p>&lt;a id=&quot;openclaw&quot;&gt;&lt;/a&gt;</p>
+<h2 id="openclaw" class="dp-h">OpenClaw<a class="dp-anchor" href="#openclaw"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>OpenClaw is a personal agent that runs outside your project, so tell the server which folder holds your designs.</p>
+<p><strong>Add the server</strong>: Terminal</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">openclaw mcp add justedit --command npx --arg -y --arg @withevergrow/justedit --arg mcp --arg --root --arg /absolute/path/to/your/designs</code></pre>
+</div>
+<p><strong>Or add it to the config</strong>: ~/.openclaw/openclaw.json (JSON5), under mcp.servers</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON5</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json5">{
+  mcp: {
+    servers: {
+      justedit: { command: &quot;npx&quot;, args: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;, &quot;--root&quot;, &quot;/absolute/path/to/your/designs&quot;], enabled: true }
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into OpenClaw</strong>: OpenClaw</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>The key is mcp.servers, not mcpServers.</li>
+<li>Check: Run <code>openclaw mcp probe justedit</code>: it opens a connection and lists the tools.</li>
+<li>Project instructions: AGENTS.md in the OpenClaw workspace (by default ~/.openclaw/workspace/AGENTS.md), not in your repository.</li>
+<li>Source: <a href="https://docs.openclaw.ai/tools/mcp" rel="noopener">https://docs.openclaw.ai/tools/mcp</a></li>
+</ul>
+<p>&lt;a id=&quot;hermes&quot;&gt;&lt;/a&gt;</p>
+<h2 id="hermes-agent" class="dp-h">Hermes Agent<a class="dp-anchor" href="#hermes-agent"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>Hermes reads MCP servers from its YAML config.</p>
+<p><strong>Add the server</strong>: ~/.hermes/config.yaml</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>YAML</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-yaml">mcp_servers:
+  justedit:
+    command: &quot;npx&quot;
+    args: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;, &quot;--root&quot;, &quot;/absolute/path/to/your/designs&quot;]</code></pre>
+</div>
+<p><strong>Then paste this prompt into Hermes Agent</strong>: Hermes Agent</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Hermes passes the server only the environment you configure; if it cannot find Chrome, add <code>env: { LE_BROWSER: &quot;/path/to/chrome&quot; }</code>.</li>
+<li>Check: Run <code>hermes mcp test justedit</code>, or <code>/reload-mcp</code> in a session. Tools appear as mcp_justedit_….</li>
+<li>Project instructions: HERMES.md or AGENTS.md in the project.</li>
+<li>Source: <a href="https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp" rel="noopener">https://hermes-agent.nousresearch.com/docs/user-guide/features/mcp</a></li>
+</ul>
+<p>&lt;a id=&quot;windsurf&quot;&gt;&lt;/a&gt;</p>
+<h2 id="windsurf-devin-desktop" class="dp-h">Windsurf (Devin Desktop)<a class="dp-anchor" href="#windsurf-devin-desktop"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>Windsurf is now Devin Desktop. Current builds read .devin/mcp_config.json.</p>
+<p><strong>Add the server</strong>: Terminal, in your project folder</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">devin mcp add justedit -s project -- npx -y @withevergrow/justedit mcp</code></pre>
+</div>
+<p><strong>Or add it to the project file</strong>: .devin/mcp_config.json (user: ~/.config/devin/mcp_config.json)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;justedit&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;]
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into Windsurf (Devin Desktop)</strong>: Windsurf (Devin Desktop)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Older Windsurf builds read the same JSON from ~/.codeium/windsurf/mcp_config.json.</li>
+<li>Check: Agents window → Customize → MCPs, then refresh: justedit is listed.</li>
+<li>Project instructions: AGENTS.md or .devin/rules/*.md (older .windsurfrules files are still read).</li>
+<li>Source: <a href="https://docs.devin.ai/desktop/cascade/mcp" rel="noopener">https://docs.devin.ai/desktop/cascade/mcp</a></li>
+</ul>
+<p>&lt;a id=&quot;cline&quot;&gt;&lt;/a&gt;</p>
+<h2 id="cline" class="dp-h">Cline<a class="dp-anchor" href="#cline"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>Open the file from Cline’s MCP Servers button → Configure → Configure MCP Servers.</p>
+<p><strong>Add the server</strong>: cline_mcp_settings.json</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;justedit&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;],
+      &quot;disabled&quot;: false,
+      &quot;autoApprove&quot;: []
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into Cline</strong>: Cline</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Check: The MCP Servers panel shows justedit with a green dot.</li>
+<li>Project instructions: .clinerules/ or AGENTS.md.</li>
+<li>Source: <a href="https://docs.cline.bot/mcp/configuring-mcp-servers" rel="noopener">https://docs.cline.bot/mcp/configuring-mcp-servers</a></li>
+</ul>
+<p>&lt;a id=&quot;gemini-cli&quot;&gt;&lt;/a&gt;</p>
+<h2 id="gemini-cli" class="dp-h">Gemini CLI<a class="dp-anchor" href="#gemini-cli"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>Google now offers Antigravity CLI to free-tier users; Gemini CLI still works the same way.</p>
+<p><strong>Add the server (project scope)</strong>: Terminal, in your project folder</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">gemini mcp add justedit npx -y @withevergrow/justedit mcp</code></pre>
+</div>
+<p><strong>Or add it to the settings</strong>: .gemini/settings.json (or ~/.gemini/settings.json)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;mcpServers&quot;: {
+    &quot;justedit&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;]
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into Gemini CLI</strong>: Gemini CLI</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>A local server only connects in a trusted folder (<code>gemini trust</code>).</li>
+<li>Check: Run <code>gemini mcp list</code>, or type <code>/mcp</code> in a session.</li>
+<li>Project instructions: GEMINI.md (copy agent-kit/gemini/GEMINI.md).</li>
+<li>Source: <a href="https://geminicli.com/docs/tools/mcp-server/" rel="noopener">https://geminicli.com/docs/tools/mcp-server/</a></li>
+</ul>
+<p>&lt;a id=&quot;copilot&quot;&gt;&lt;/a&gt;</p>
+<h2 id="github-copilot" class="dp-h">GitHub Copilot<a class="dp-anchor" href="#github-copilot"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>Agent mode in VS Code and Copilot CLI run the server on your machine.</p>
+<p><strong>VS Code agent mode</strong>: .vscode/mcp.json in the workspace (the key is &quot;servers&quot;)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;servers&quot;: {
+    &quot;justedit&quot;: {
+      &quot;type&quot;: &quot;stdio&quot;,
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;]
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Copilot CLI</strong>: Terminal (writes ~/.copilot/mcp-config.json)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">copilot mcp add justedit -- npx -y @withevergrow/justedit mcp</code></pre>
+</div>
+<p><strong>Then paste this prompt into GitHub Copilot</strong>: GitHub Copilot</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Copilot coding agent on github.com runs on GitHub’s servers, so it can only use the published npm package, not a copy on your computer: Settings → Copilot → MCP servers, with &quot;type&quot;: &quot;local&quot; and &quot;tools&quot;: [&quot;*&quot;].</li>
+<li>Check: VS Code: Command Palette → MCP: List Servers. CLI: <code>copilot mcp list</code>.</li>
+<li>Project instructions: .github/copilot-instructions.md or AGENTS.md.</li>
+<li>Source: <a href="https://code.visualstudio.com/docs/agents/reference/mcp-configuration" rel="noopener">https://code.visualstudio.com/docs/agents/reference/mcp-configuration</a></li>
+</ul>
+<p>&lt;a id=&quot;zed&quot;&gt;&lt;/a&gt;</p>
+<h2 id="zed" class="dp-h">Zed<a class="dp-anchor" href="#zed"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>Zed calls MCP servers context servers.</p>
+<p><strong>Add the server</strong>: Zed settings.json (zed: open settings)</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-json">{
+  &quot;context_servers&quot;: {
+    &quot;justedit&quot;: {
+      &quot;command&quot;: &quot;npx&quot;,
+      &quot;args&quot;: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;, &quot;--root&quot;, &quot;/absolute/path/to/your/designs&quot;],
+      &quot;env&quot;: {}
+    }
+  }
+}</code></pre>
+</div>
+<p><strong>Then paste this prompt into Zed</strong>: Zed</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Check: Agent panel → Settings → MCP Servers: a green dot means “Server is active”.</li>
+<li>Project instructions: .rules or AGENTS.md.</li>
+<li>Source: <a href="https://zed.dev/docs/ai/mcp" rel="noopener">https://zed.dev/docs/ai/mcp</a></li>
+</ul>
+<p>&lt;a id=&quot;continue&quot;&gt;&lt;/a&gt;</p>
+<h2 id="continue" class="dp-h">Continue<a class="dp-anchor" href="#continue"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>MCP tools work in Continue’s agent mode.</p>
+<p><strong>Add a server block</strong>: .continue/mcpServers/justedit.yaml</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>YAML</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-yaml">name: JustEdit
+version: 0.0.1
+schema: v1
+mcpServers:
+  - name: justedit
+    type: stdio
+    command: npx
+    args: [&quot;-y&quot;, &quot;@withevergrow/justedit&quot;, &quot;mcp&quot;]</code></pre>
+</div>
+<p><strong>Then paste this prompt into Continue</strong>: Continue</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the justedit MCP server to make or edit a JustEdit design in poster.jedesign.json.
+First read the resource justedit://docs/agent-cli. Then:
+1. If poster.jedesign.json exists, call design_read and change layers by id; otherwise call design_new with a size preset.
+2. Change it with design_apply in small batches: layout, then text, then colour.
+3. Call design_check and fix every problem it reports.
+4. Call design_render, look at the picture and fix spacing, alignment and contrast.
+5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li>Switch the chat to Agent mode; MCP tools are not offered in Chat mode.</li>
+<li>Check: Continue has no server list; ask the agent to list the justedit tools.</li>
+<li>Project instructions: .continue/rules/.</li>
+<li>Source: <a href="https://docs.continue.dev/customize/deep-dives/mcp" rel="noopener">https://docs.continue.dev/customize/deep-dives/mcp</a></li>
+</ul>
+<p>&lt;a id=&quot;cli&quot;&gt;&lt;/a&gt;</p>
+<h2 id="any-agent-with-a-terminal" class="dp-h">Any agent with a terminal<a class="dp-anchor" href="#any-agent-with-a-terminal"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h2>
+<p>No MCP? Any agent that can run commands can use the command line instead (Aider, Goose, Amp, Kiro and others).</p>
+<p><strong>Check the setup</strong>: Terminal</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">npx -y @withevergrow/justedit doctor</code></pre>
+</div>
+<p><strong>The loop the agent runs</strong>: Terminal</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>BASH</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code class="language-bash">npx -y @withevergrow/justedit new poster.jedesign.json --preset instagram-portrait
+npx -y @withevergrow/justedit apply poster.jedesign.json ops.json
+npx -y @withevergrow/justedit check poster.jedesign.json
+npx -y @withevergrow/justedit render poster.jedesign.json -o poster.png
+npx -y @withevergrow/justedit link poster.jedesign.json</code></pre>
+</div>
+<p><strong>Then paste this prompt into Any agent with a terminal</strong>: Your agent</p>
+<div class="dp-code">
+<div class="dp-code-bar"><span>Text</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
+<pre tabindex="0"><code>Use the JustEdit command line to make or edit a design in poster.jedesign.json. Read docs/AGENT-CLI.md (or `npx -y @withevergrow/justedit help`) first. Use `npx -y @withevergrow/justedit show` to read it, `npx -y @withevergrow/justedit apply` with small batches of operations, `npx -y @withevergrow/justedit check` until there are no problems, and `npx -y @withevergrow/justedit render -o preview.png` to look at it. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` so I can watch and edit it in my browser.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.</code></pre>
+</div>
+<ul>
+<li><code>npx -y @withevergrow/justedit help</code> lists every command; docs/AGENT-CLI.md explains the operations.</li>
+<li>Check: <code>npx -y @withevergrow/justedit doctor</code> prints ok for every check.</li>
+<li>Project instructions: AGENTS.md (copy agent-kit/AGENTS.md).</li>
+<li>Source: <a href="https://justedit.io/agent-cli/" rel="noopener">https://justedit.io/agent-cli/</a></li>
+</ul>
+</div>
+<p class="hc-privacy"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg><span>Works offline. Your bills, IDs, and photos never leave your device.</span></p>
+</article>
+        </div>
+        <!-- BEGIN site footer -->
+        <footer class="hp-foot lh-mega">
+          <div class="lh-sky lh-deco" aria-hidden="true"></div>
+          <div class="lh-foot-lead">
+            <a class="le-brand lh-brand26" href="../../"><span class="lh-mark26"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><clipPath id="lefa-tile"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z"/></clipPath><radialGradient id="lefa-gb" cx=".96" cy=".98" r=".66"><stop offset="0" stop-color="#B0114F" stop-opacity=".55"/><stop offset="1" stop-color="#B0114F" stop-opacity="0"/></radialGradient><linearGradient id="lefa-sheen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".14"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="lefa-cream" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF9F0"/><stop offset="1" stop-color="#F1E3CF"/></linearGradient><radialGradient id="lefa-warm" cx=".96" cy=".98" r=".7"><stop offset="0" stop-color="#EF7A45" stop-opacity=".16"/><stop offset="1" stop-color="#EF7A45" stop-opacity="0"/></radialGradient><linearGradient id="lefa-drop" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#B0114F"/><stop offset=".45" stop-color="#EF8C57"/><stop offset="1" stop-color="#FEB38C"/></linearGradient></defs><g clip-path="url(#lefa-tile)"><g class="je-ink"><rect width="512" height="512" fill="#14162B"/><rect width="512" height="512" fill="url(#lefa-gb)"/><rect width="512" height="512" fill="url(#lefa-sheen)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(255,255,255,.34)"/></g><g class="je-cream" display="none"><rect width="512" height="512" fill="url(#lefa-cream)"/><rect width="512" height="512" fill="url(#lefa-warm)"/><rect x="40" y="40" width="432" height="432" rx="118" fill="none" stroke-width="7" stroke="rgba(20,22,43,.28)"/></g></g><g class="je-glyph"><path class="je-j" d="M175.6 429.5 177.3 422.6Q191.1 422.6 202.9 412.8Q214.6 402.9 220.5 379.1L266.4 214.7Q268.5 206.7 267.8 203.5Q267.1 200.2 263 200.2Q257.8 200.2 253.3 205.2Q248.8 210.2 244.3 221.9L236.4 243H229.8L239.5 216.1Q246.7 196 261.4 188.3Q276.1 180.5 291.6 180.5Q309.2 180.5 317 187.9Q324.8 195.3 325.5 206.6Q326.2 217.8 323.1 228.8L293.4 336.9Q288.5 357.3 282.6 371.1Q276.8 384.9 269 394.6Q261.2 404.3 250.2 412.2Q239.5 419.8 221.9 424.7Q204.3 429.5 175.6 429.5Z" fill="#fff"/><path d="M279.5 131.1Q279.5 112.5 291.6 103.5Q303.7 94.5 321.7 94.5Q336.9 94.5 344.6 100.4Q352.4 106.2 352.4 118Q352.4 134.2 340.2 144.1Q327.9 153.9 309.9 153.9Q295.1 153.9 287.3 148Q279.5 142.2 279.5 131.1Z" fill="url(#lefa-drop)"/></g></svg></span><span class="lh-word26 le-wordmark">justedit<span></span></span></a>
+            <p class="lh-foot-title lh-rebus">Built for <span class="lh-rb lh-rb-a" aria-hidden="true"><img src="../../assets/img/home/people-08.webp" width="960" height="640" alt="" loading="lazy" decoding="async"></span> people who believe their <span class="lh-rb lh-rb-b" aria-hidden="true"><img src="../../assets/img/home/travel-08.webp" width="560" height="374" alt="" loading="lazy" decoding="async"></span> photos and <span class="lh-rb lh-rb-c" aria-hidden="true"><img src="../../assets/photos/jobs/pdf-card.webp" width="720" height="480" alt="" loading="lazy" decoding="async"></span> papers are <em>their own.<svg class="lh-rb-loop" viewBox="0 0 300 40" preserveAspectRatio="none" aria-hidden="true"><path d="M6 26 C 60 14, 150 10, 292 18 M 284 9 C 250 30, 120 38, 18 34" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></em><span class="lh-rb-pet" aria-hidden="true"><img src="../../assets/photos/landing/corgi.webp" width="322" height="520" alt="" loading="lazy" decoding="async"></span></p>
+            <div class="lh-foot-cta"><a class="btn btn-gold btn-lg" href="../../studio/"><span data-i18n="home.cta">Edit a photo or design</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><button type="button" class="btn btn-lg lh-foot-install" data-le-install>Install the app</button></div>
+          </div>
+          <div class="lh-lcards"><div class="lh-lcard lc-a"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><div><h3>Studios</h3><p>Make anything, start to finish</p></div></div><ul><li><a href="../../studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="15" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m4 17 5-4.5 3.5 3 3-2.5 4.5 4"/></svg></span><span>Design Studio <em class="lh-badge">Popular</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../pdf-studio/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><span>PDF Studio</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../quick-makers/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span><span>Quick makers <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../studio/?mode=expert"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6"/></svg></span><span>Expert mode</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../design-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Templates</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../social-media-templates/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="8" height="10" rx="1.5"/><rect x="13" y="3" width="8" height="18" rx="1.5"/></svg></span><span>Social media templates <em class="lh-badge">New</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../studio/?tool=collage"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="8" height="10" rx="2"/><rect x="13" y="3" width="8" height="6" rx="2"/><rect x="13" y="11" width="8" height="10" rx="2"/><rect x="3" y="15" width="8" height="6" rx="2"/></svg></span><span>Collage maker</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-b"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><div><h3>Photo tools</h3><p>One job, one tap</p></div></div><ul><li><a href="../../studio/?tool=cutout"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/></svg></span><span>Remove a background</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../image-compressor/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg></span><span>Compress images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../image-resizer/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></span><span>Resize images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../image-converter/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17 1l4 4-4 4"/><path d="M3 11V9a4 4 0 0 1 4-4h14M7 23l-4-4 4-4"/><path d="M21 13v2a4 4 0 0 1-4 4H3"/></svg></span><span>Convert images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../image-cropper/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg></span><span>Crop images</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../photo-privacy/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/></svg></span><span>Photo privacy check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-c"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/></svg></span><div><h3>PDF tools</h3><p>Paperwork, without the paper</p></div></div><ul><li><a href="../../merge-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6h10a2 2 0 0 1 2 2v12"/><rect x="2" y="2" width="12" height="16" rx="2"/></svg></span><span>Merge PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../split-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 3h5v5M8 3H3v5M21 3l-7 7M3 3l7 7M12 22v-8"/></svg></span><span>Split PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../jpg-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg></span><span>JPG to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../pdf-to-jpg/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>PDF to JPG</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../pdf-studio/?panel=sign"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c2.5-2 4-8 6.5-8 2.8 0-.8 8 2.2 8 2 0 2.6-3.5 4.6-3.5 1.6 0 1.7 2.5 4.7 2.5"/><path d="M3 21h18"/></svg></span><span>Sign a PDF <em class="lh-badge">Free</em></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../convert-to-pdf/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h11l-3-3M20 17H9l3 3"/></svg></span><span>Convert to PDF</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div><div class="lh-lcard lc-d"><div class="lh-lcard-h"><span class="lh-lcard-em"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 2 8l10 5 10-5z"/><path d="M6 10.5V16c2 2 10 2 12 0v-5.5"/></svg></span><div><h3>Make and learn</h3><p>Recipes, agents and more</p></div></div><ul><li><a href="../../recipes/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h9l3 3v15H6z"/><path d="M15 3v4h4M8 12h8M8 16h5"/></svg></span><span>Recipes</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../ai-agents/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>For AI agents</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../open-design-format/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg></span><span>Open design format</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../device-check/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></svg></span><span>Device check</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../tools/"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/></svg></span><span>Every tool</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li><li><a href="../../llms.txt"><span class="lh-li-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/></svg></span><span>llms.txt</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li></ul></div></div>
+<section class="lh-stage" data-lh-stage aria-label="The studio pets">
+            <div class="lh-stage-word" aria-hidden="true">justedit</div>
+            <div class="lh-stage-mid">
+              <div class="lh-stage-head"><p class="lh-stage-name" aria-live="polite" data-lh-pet-name>Miso the cat</p></div>
+              <button type="button" class="lh-stage-nav lh-stage-prev" data-lh-pet-prev aria-label="Previous pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+              <div class="lh-stage-pet" data-lh-pet role="img" aria-label="Miso the cat, the studio pet. It watches your pointer."></div>
+              <button type="button" class="lh-stage-nav lh-stage-next" data-lh-pet-next aria-label="Next pet"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            </div>
+          </section>
+          <div class="lh-foot-base">
+            <div class="lh-fb-brand"><div class="lh-fb-id"><span class="lh-fb-mark"><svg aria-hidden="true" focusable="false" viewBox="0 0 512 512"><defs><linearGradient id="lefb-sb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1D2040"/><stop offset="1" stop-color="#121427"/></linearGradient><linearGradient id="lefb-sc" x1="0" y1="0" x2=".5" y2="1"><stop offset="0" stop-color="#FFF8EC"/><stop offset="1" stop-color="#EFE0C9"/></linearGradient><linearGradient id="lefb-sd" x1="0" y1="1" x2="1" y2="0"><stop offset="0" stop-color="#C21E58"/><stop offset="1" stop-color="#FF9A5E"/></linearGradient></defs><g class="je-ink"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sb)"/></g><g class="je-cream" display="none"><path d="M256 0C51 0 0 51 0 256s51 256 256 256 256-51 256-256S461 0 256 0z" fill="url(#lefb-sc)"/></g><g class="je-glyph"><path class="je-j" d="M152.5 473 154.7 464.1Q172.5 464.1 187.5 451.5Q202.6 438.9 210.1 408.3L269.1 197.3Q271.8 187.1 270.9 182.9Q270 178.6 264.7 178.6Q258 178.6 252.3 185.1Q246.5 191.5 240.7 206.6L230.5 233.6H222.1L234.5 199Q243.8 173.3 262.7 163.4Q281.5 153.4 301.5 153.4Q324.1 153.4 334 162.9Q344 172.4 344.9 186.9Q345.8 201.3 341.8 215.4L303.7 354.2Q297.5 380.4 289.9 398.1Q282.4 415.8 272.4 428.2Q262.5 440.6 248.3 450.8Q234.5 460.6 211.9 466.8Q189.3 473 152.5 473Z" fill="#fff"/><path d="M285.9 90Q285.9 66.1 301.5 54.5Q317 43 340 43Q359.5 43 369.5 50.5Q379.5 58.1 379.5 73.1Q379.5 94 363.7 106.6Q348 119.2 325 119.2Q305.9 119.2 295.9 111.7Q285.9 104.2 285.9 90Z" fill="url(#lefb-sd)"/></g></svg></span><p><b>&copy; 2026 <span class="le-wordmark">justedit<span></span></span></b><span>Made for people who keep their files to themselves.</span></p></div>
+            <p class="lh-fb-safe"><span class="lh-fb-dot" aria-hidden="true"></span><span data-i18n="footer.privacy">Works offline. Your bills, IDs, and photos never leave your device.</span></p><a class="lh-fb-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Evergrow gets businesses recommended on ChatGPT and AI search"><img src="../../assets/img/evergrow/evergrow-mark-64.webp" width="20" height="20" alt="" decoding="async" loading="lazy"><span>Powered by <b>Evergrow</b></span></a></div>
+            <nav class="lh-fb-links" aria-label="Legal and more"><a href="../../about/" data-i18n="footer.privacyPolicy">Privacy policy</a><a href="../../terms/" data-i18n="footer.terms">Terms of Use</a><a href="../../licenses/" data-i18n="footer.licences">Licences</a><a href="../../privacy-proof/" data-i18n="footer.checkIt">Check it yourself</a><a href="../../help/" data-i18n="drawer.help">Help and guides</a><a href="../../llms.txt">llms.txt</a></nav>
+            <div class="lh-fb-lang" data-le-lang-slot></div>
+            <details class="lh-credits"><summary data-i18n="footer.credits">Image credits</summary><p class="hp-credits">Photos via Openverse: <a href="https://stocksnap.io/photo/friends-fun-TK55STNQN8" rel="noopener">Matt Moloney</a> (CC0), <a href="https://www.flickr.com/photos/135396164@N05/29183443693" rel="noopener">freestocks.org</a> (CC0), <a href="https://www.flickr.com/photos/92082510@N04/49728296203" rel="noopener">*rboed*</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), <a href="https://www.flickr.com/photos/59383938@N04/52540347293" rel="noopener">Robin Mulligan</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), resized and cropped. The homepage cut-outs and all screen recordings were made with JustEdit itself; some backgrounds and illustrations were generated for JustEdit. Flowers, leaves, people, objects and backgrounds on this site are from <a href="https://pixabay.com/" rel="noopener">Pixabay</a> (<a href="https://pixabay.com/service/license-summary/" rel="noopener license">Pixabay Content License</a>), cut out with JustEdit; sources in <a href="../../assets/photos/landing/credits.json">credits.json</a>.</p></details>
+            <section class="lh-support" aria-label="Support JustEdit">
+            <p class="lh-support-t"><b>Support JustEdit.</b> JustEdit is free and open source. If it helped you, buy us a coffee or star it on GitHub. Found a problem? Tell us in GitHub Discussions.</p>
+            <div class="lh-support-links">
+              <a class="lh-support-btn lh-support-coffee" href="https://buymeacoffee.com/withevergrow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/></svg>Buy us a coffee</a>
+              <a class="lh-support-btn" href="https://github.com/withevergrow/justedit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>Star JustEdit on GitHub</a>
+              <a class="lh-support-btn" href="https://github.com/withevergrow/justedit/discussions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Found a problem or have an idea? Tell us in GitHub Discussions</a>
+            </div>
+          </section>
+          </div>
+        </footer>
+        <!-- END site footer -->
+      </div>
+    </main>
+  </div>
+</div>
+<button class="le-scrim" type="button" data-scrim hidden tabindex="-1" aria-label="Close menu"></button>
+<script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/le-footer.js" defer></script>
+<script src="../../assets/js/le-docpages.js" defer></script>
+</body>
+</html>

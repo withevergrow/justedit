@@ -224,7 +224,7 @@ fi
 if [ "$TARGET" = agents ]; then
   # agents.justedit.io: only what agents load. Same cache classes and NEVER excludes as the site.
   # AGENT_INCLUDE is the whole allow-list; nothing else from the repo goes to the agents bucket.
-  # No main home page (index.html) and not the site's sw.js: the agents worker is dist/agents/sw.js (scripts/build.js,
+  # Not the site home page (index.html) or sw.js: the agents landing is dist/agents/index.html and the worker dist/agents/sw.js (scripts/build.js,
   # CRITICAL_AGENTS: the studio, offline.html and the manifest), uploaded as /sw.js below.
   AGENT_INCLUDE=("studio/*" "assets/*" "offline.html" "404.html" "manifest.webmanifest" "manifest-design.webmanifest" "llms.txt" "robots.txt" "schema/*.json" "agent-kit/*")
   for d in "${PUBLIC_DOCS[@]}"; do AGENT_INCLUDE+=("docs/$d.md"); done
@@ -268,13 +268,22 @@ if [ "$TARGET" = agents ]; then
     echo "Error: no $AGENTS_SW. Run node scripts/build.js first (it writes the studio-only worker)." >&2
     exit 1
   fi
+  # The agents landing (not the site's home page): the copy-paste block for each coding agent (scripts/build-agent-quick.js).
+  AGENTS_HOME="dist/agents/index.html"
+  if [ -f "$AGENTS_HOME" ]; then
+    echo "-- agents landing: $AGENTS_HOME -> $DEST/index.html"
+    run "${AWS[@]}" s3 cp "$AGENTS_HOME" "$DEST/index.html" --cache-control "$CC_PAGE" --content-type "text/html; charset=utf-8" "${COMMON[@]}"
+  else
+    echo "Error: no $AGENTS_HOME. Run node scripts/build.js first (it writes the agents landing)." >&2
+    exit 1
+  fi
   if [ "$DELETE" = 1 ]; then
     echo "== Removing agent files that are no longer shipped (models/ and downloads/ are kept)"
     KEEP_PRO=()
     [ "${#PRO_MISSING[@]}" -gt 0 ] && KEEP_PRO=(--exclude "assets/models/pro/*")
     [ "$UPSCALE_MISSING" = 1 ] && KEEP_PRO+=(--exclude "assets/models/upscale/*")
     AI=(); for p in "${AGENT_INCLUDE[@]}"; do AI+=(--include "$p"); done
-    run "${AWS[@]}" s3 sync . "$DEST" --exclude "*" "${AI[@]}" "${NEVER[@]}" "${KEEP_PRO[@]}" --exclude "models/*" --exclude "downloads/*" --exclude "sw.js" "${COMMON[@]}" --size-only --delete
+    run "${AWS[@]}" s3 sync . "$DEST" --exclude "*" "${AI[@]}" "${NEVER[@]}" "${KEEP_PRO[@]}" --exclude "models/*" --exclude "downloads/*" --exclude "sw.js" --exclude "index.html" "${COMMON[@]}" --size-only --delete
   fi
 fi
 
@@ -311,6 +320,15 @@ pass "$CC_PAGE" "" "*.html" "robots.txt" "sitemap.xml" "llms.txt" "*.ico"
 echo "-- $CC_PAGE (text/markdown): agent guide, format specs, agent kit"
 run "${AWS[@]}" "${VERB[@]}" . "$DEST" --exclude "*" "${NEVER[@]}" "${DOC_INCLUDES[@]}" --include "agent-kit/*.md" \
   --cache-control "$CC_PAGE" --content-type "text/markdown; charset=utf-8" "${COMMON[@]}"
+#     The same guides as web pages (/docs/ and /docs/<slug>/, scripts/build-docs.js). NEVER excludes docs/*, so each
+#     generated page is let through by name after it; nothing else in docs/ goes up this way.
+DOC_PAGES=(--include "docs/index.html")
+for u in $(node -e "require('./scripts/build-docs.js').pages().forEach((u) => console.log(u))"); do
+  [ "$u" = "docs/" ] || DOC_PAGES+=(--include "${u}index.html")
+done
+echo "-- $CC_PAGE (text/html): docs pages"
+run "${AWS[@]}" "${VERB[@]}" . "$DEST" --exclude "*" "${NEVER[@]}" "${DOC_PAGES[@]}" \
+  --cache-control "$CC_PAGE" --content-type "text/html; charset=utf-8" "${COMMON[@]}"
 pass "$CC_PAGE" "" "agent-kit/*"
 pass "$CC_PAGE" "application/schema+json" "schema/*.json"
 # 6c. The template catalog: shards, then its pointer (after the code that reads it, before the worker).

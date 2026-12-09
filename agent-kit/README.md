@@ -2,6 +2,8 @@
 
 Drop-in instructions so your coding agent can make and edit JustEdit designs while you watch them change in your browser. Each file is short and points to `docs/AGENT-GUIDE.md`.
 
+Fastest start: copy the block for your agent from https://agents.justedit.io/ (also on the justedit.io home page) and paste it into a new chat. It connects the MCP server, lists the tools and file formats, and asks you what to make first. The blocks live in `assets/data/agent-quickstart.json`; each kit file below ends with the same short start.
+
 | Agent | Add it in one step (from your project folder) |
 |---|---|
 | Claude Code | `mkdir -p .claude/skills/justedit && cp agent-kit/claude/SKILL.md .claude/skills/justedit/SKILL.md` |

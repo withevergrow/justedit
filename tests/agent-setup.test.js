@@ -69,7 +69,7 @@ cases['docs/AGENT-SETUP.md is generated from the same table'] = async ({ h }) =>
   NAMES.forEach((n) => h.assert(doc.indexOf('## ' + n) >= 0, n));
 };
 
-for (const url of ['/agent-cli/', '/agent-mode/', '/ai-agents/']) {
+for (const url of ['/agent-cli/', '/ai-agents/']) {   /* /agent-mode/ now sends people to agents.justedit.io (tests/agent-quick.test.js) */
   cases['page ' + url + ': one card per agent, Copy puts the exact snippet on the clipboard'] = async ({ browser, base, h }) => {
     const page = await h.open(browser, base, url, 'desktop', CLIP);
     await page.waitForFunction(() => window.LE && LE.agentSetup);
@@ -109,7 +109,7 @@ cases['the run switch rewrites every snippet for a clone and remembers it'] = as
 };
 
 cases['page works without script: snippets are in the HTML'] = async ({ browser, base, h }) => {
-  const page = await h.open(browser, base, '/agent-mode/', 'desktop', { javaScriptEnabled: false });
+  const page = await h.open(browser, base, '/ai-agents/', 'desktop', { javaScriptEnabled: false });
   const n = await page.$$eval('.las-agent', (x) => x.length);
   h.assert.equal(n, NAMES.length);
   h.assert(/"mcpServers"/.test(await page.textContent('[data-las-agent="cursor"] pre')), 'snippet in the page');

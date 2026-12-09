@@ -103,13 +103,13 @@ cases['recipe files: the old name and id still open on the recipes page and in b
   const recipe = (format, name) => ({ name, mimeType: 'application/octet-stream', buffer: Buffer.from(JSON.stringify({ format, version: '1.0', metadata: { id: 'from-a-friend', name: 'From a friend' }, steps: [{ operation: 'contrast', parameters: { value: 12 } }] })) });
   const page = await enginePage(browser, base, h);
   for (const f of [recipe('localeditor-workflow', 'friend.leworkflow'), recipe('justedit-recipe', 'friend.jerecipe')]) {
+    await page.evaluate(() => { window.LERecipesPage.state.look = null; });
     await page.setInputFiles('#rx-import-file', f);
-    await page.waitForSelector('#rx-detail:not([hidden]) #rx-d-file-dl');
-    const dl = await h.capture(page, () => page.click('#rx-d-file-dl'));
+    await page.waitForFunction(() => { const s = window.LERecipesPage.state; return s.look && s.look.metadata.name === 'From a friend' && s.mode === 'import'; }, null, { timeout: 15000 });
+    await page.evaluate(() => window.LERecipesPage.setTab('save'));
+    const dl = await h.capture(page, () => page.click('#rx-file-dl'));
     h.assert.equal(dl.name, 'from-a-friend.jerecipe', 'from ' + f.name);
     h.assert.equal(JSON.parse(dl.buf.toString('utf8')).format, 'justedit-recipe', 'new id from ' + f.name);
-    await page.keyboard.press('Escape');
-    await page.waitForSelector('#rx-detail', { state: 'hidden' });
   }
   h.assert.noErrors(page);
 };
@@ -274,65 +274,158 @@ cases['batch from a recipe card opens batch edit on that recipe and makes a zip 
   h.assert.noErrors(page);
 };
 
+/* The recipe studio is a full-screen editor (assets/js/le-recipes-ui.js): photo on a canvas, panel tabs, compare. */
+async function studioWithSample(browser, base, h, vp) {
+  const page = await h.open(browser, base, '/recipes/studio/', vp);
+  await page.waitForFunction(() => window.LERecipesPage && document.querySelector('.rx-sample'));
+  h.assert(await page.isVisible('.rx-dropzone'), 'The empty state offers a drop zone');
+  await page.click('.rx-sample');
+  await page.waitForFunction(() => document.body.classList.contains('rx-has-photo') && window.LERecipesPage.idle(), null, { timeout: 20000 });
+  return page;
+}
+async function pickLook(page, id) {
+  await page.evaluate((id) => window.LERecipesPage.chooseLook(window.LE.recipes.find(id), 'builtin'), id);
+  await page.waitForFunction(() => window.LERecipesPage.idle(), null, { timeout: 30000 });
+  await wait(150);
+}
+function differs(page) {
+  return page.evaluate(() => { const a = document.querySelector('#rx-compare canvas.is-after'), b = document.querySelector('#rx-compare canvas.is-before'); return a.width > 0 && a.width === b.width && a.toDataURL() !== b.toDataURL(); });
+}
+
 ['desktop', 'phone', 'small'].forEach((vp) => {
-  cases['/recipes/studio/ renders with previews (' + vp + ')'] = async ({ browser, base, h }) => {
-    const page = await h.open(browser, base, '/recipes/studio/', vp);
-    await page.waitForFunction(() => document.querySelectorAll('.rx-card.is-ready').length >= 2, null, { timeout: 20000 });
-    h.assert(await page.evaluate(() => document.querySelectorAll('#rx-grid .rx-card').length >= 20), 'Library is missing cards');
-    await page.click('#rx-grid .rx-card .rx-card-btn');
-    await page.waitForSelector('#rx-detail:not([hidden]) .rx-steps li');
-    await wait(400);
-    h.assert(await h.noOverflow(page), 'Page scrolls sideways with the detail open');
-    await page.keyboard.press('Escape');
-    h.assert(await page.evaluate(() => document.getElementById('rx-detail').hidden), 'Escape should close the detail');
+  cases['/recipes/studio/ renders looks on the photo (' + vp + ')'] = async ({ browser, base, h }) => {
+    const page = await studioWithSample(browser, base, h, vp);
+    if (vp !== 'desktop') await page.click('.rx-tab[data-tab="looks"]');
+    await page.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile.is-ready').length >= 4, null, { timeout: 25000 });
+    h.assert(await page.evaluate(() => ![...document.querySelectorAll('#rx-looks .rx-tile img')].some((i) => i.getAttribute('src') && i.complete && !i.naturalWidth)), 'No broken thumbnails');
+    await page.click('#rx-looks .rx-tile[data-id]');
+    await page.waitForFunction(() => window.LERecipesPage.state.look && window.LERecipesPage.idle(), null, { timeout: 20000 });
+    h.assert(await differs(page), 'The chosen look changes the photo');
     h.assert(await h.noOverflow(page), 'Page scrolls sideways');
     h.assert.noErrors(page);
   };
 });
 
-cases['/recipes/studio/ signature looks sit on their own photos and the compare slider drags anywhere on the picture'] = async ({ browser, base, h }) => {
-  const page = await h.open(browser, base, '/recipes/studio/', 'desktop');
-  await page.evaluate(() => document.getElementById('rx-sig').scrollIntoView());
-  await page.waitForFunction(() => document.querySelectorAll('#rx-sig .rx-card.is-ready').length >= 3, null, { timeout: 20000 });
-  const r = await page.evaluate(() => {
-    const sig = [...document.querySelectorAll('#rx-sig .rx-card')].map((c) => c.dataset.id);
-    const dup = [...document.querySelectorAll('#rx-grid .rx-card')].filter((c) => !c.hidden && sig.indexOf(c.dataset.id) >= 0).length;
-    const covers = new Set(LE.recipes.builtins.map((w) => w.metadata.cover)).size;
-    const ok = LE.recipes.validate(Object.assign({}, LE.recipes.builtins[0], { metadata: Object.assign({}, LE.recipes.builtins[0].metadata, { cover: 'people-photo-18' }) }));
-    const bad = LE.recipes.validate(Object.assign({}, LE.recipes.builtins[0], { metadata: Object.assign({}, LE.recipes.builtins[0].metadata, { cover: '../secrets/x-01' }) }));
-    return { sig: sig.length, dup, covers, count: LE.recipes.builtins.length, stockOk: ok.ok && ok.workflow.metadata.cover === 'people-photo-18', badDropped: bad.ok && !bad.workflow.metadata.cover, inset: !!document.querySelector('#rx-sig .rx-card.is-ready .rx-card-art img.is-before[src]') && !document.querySelector('.rx-inset') };
-  });
-  h.assert(r.sig >= 8, 'Signature looks missing: ' + r.sig);
-  h.assert.equal(r.dup, 0, 'Signature looks are repeated in the grid under All');
-  h.assert(r.covers >= r.count - 8, 'Too many recipes share a sample photo: ' + r.covers + ' photos for ' + r.count);
-  h.assert(r.stockOk, 'A stock cover id should be accepted');
-  h.assert(r.badDropped, 'A cover with path characters must be dropped');
-  h.assert(r.inset, 'Cards should hold the original for the compare wipe, with nothing covering the photo');
-  /* At rest nothing covers the result; moving the mouse across a card wipes the original in. */
-  await wait(1500);
-  const art = await page.$eval('#rx-sig .rx-card .rx-card-art', (e) => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
-  const rest = await page.$eval('#rx-sig .rx-card .rx-card-art', (e) => ({ x: e.style.getPropertyValue('--x'), cmp: e.classList.contains('is-cmp') }));
-  h.assert(!rest.cmp && (rest.x === '0%' || rest.x === ''), 'At rest the card should show only the result: ' + JSON.stringify(rest));
-  await page.mouse.move(art.x + art.w * 0.6, art.y + art.h * 0.5);
-  await page.mouse.move(art.x + art.w * 0.4, art.y + art.h * 0.5, { steps: 3 });
-  const hov = await page.$eval('#rx-sig .rx-card .rx-card-art', (e) => ({ x: parseFloat(e.style.getPropertyValue('--x')), cmp: e.classList.contains('is-cmp') }));
-  h.assert(hov.cmp && Math.abs(hov.x - 40) < 3, 'Hover should wipe the original to the pointer: ' + JSON.stringify(hov));
-  await page.mouse.move(art.x + art.w * 0.5, art.y - 40);
-  h.assert(!(await page.$eval('#rx-sig .rx-card .rx-card-art', (e) => e.classList.contains('is-cmp'))), 'Leaving the card should return to the result');
-  await page.click('#rx-sig .rx-card .rx-card-btn');
-  await page.waitForSelector('.rx-compare canvas.is-after');
-  await wait(600);
-  const box = await page.$eval('.rx-compare', (e) => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
-  /* Drag from the middle of the picture, well below the top strip that used to be the only hit area. */
+cases['/recipes/studio/ compare keeps working after switching to an Expert look (desktop)'] = async ({ browser, base, h }) => {
+  const page = await studioWithSample(browser, base, h, 'desktop');
+  for (const id of ['teal-orange', 'x-teal-orange', 'golden-hour', 'x-noir']) {
+    await pickLook(page, id);
+    h.assert(await differs(page), 'After differs from before for ' + id + ' (Expert looks are drawn by the effect renderer)');
+  }
+  await page.click('#rx-compare-btn');
+  const box = await page.$eval('#rx-compare', (e) => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
   await page.mouse.move(box.x + box.w * 0.5, box.y + box.h * 0.7);
   await page.mouse.down();
   await page.mouse.move(box.x + box.w * 0.25, box.y + box.h * 0.7, { steps: 5 });
   await page.mouse.up();
-  const split = parseFloat(await page.$eval('.rx-compare', (e) => e.style.getPropertyValue('--split')));
-  h.assert(Math.abs(split - 25) < 2, 'Dragging on the picture should move the split to 25%, got ' + split);
+  const split = parseFloat(await page.$eval('#rx-compare', (e) => e.style.getPropertyValue('--split')));
+  h.assert(Math.abs(split - 25) < 2, 'Dragging on the picture moves the split to 25%, got ' + split);
+  await page.focus('#rx-split-range');
   await page.keyboard.press('ArrowRight');
-  const key = parseFloat(await page.$eval('.rx-compare', (e) => e.style.getPropertyValue('--split')));
-  h.assert(key > split, 'Arrow keys should still move the split');
+  const key = parseFloat(await page.$eval('#rx-compare', (e) => e.style.getPropertyValue('--split')));
+  h.assert(key > split, 'Arrow keys move the split');
+  /* Switching looks keeps the split view and its position. */
+  await pickLook(page, 'x-filmic-fade');
+  h.assert.equal(await page.$eval('#rx-compare', (e) => e.dataset.view), 'split', 'still split after a switch');
+  h.assert(await differs(page), 'Expert look drawn after a switch in split view');
+  /* Hold for original */
+  const hold = await page.$('#rx-hold');
+  const hb = await hold.boundingBox();
+  await page.mouse.move(hb.x + 10, hb.y + 10);
+  await page.mouse.down();
+  h.assert(await page.$eval('#rx-compare', (e) => e.classList.contains('is-holding')), 'Holding shows the original');
+  await page.mouse.up();
+  h.assert(!(await page.$eval('#rx-compare', (e) => e.classList.contains('is-holding'))), 'Releasing shows the result');
+  h.assert.noErrors(page);
+};
+
+cases['/recipes/studio/ phone: tabs at the bottom edge, sheet, hold to compare after an Expert look'] = async ({ browser, base, h }) => {
+  const page = await studioWithSample(browser, base, h, 'phone');
+  const vh = await page.evaluate(() => innerHeight);
+  const tabs = await page.$eval('.rx-tabs', (e) => { const b = e.getBoundingClientRect(); return { bottom: b.bottom, h: b.height }; });
+  h.assert(Math.abs(tabs.bottom - vh) < 2, 'The tab bar sits on the bottom edge: ' + tabs.bottom + ' of ' + vh);
+  const small = await page.$$eval('.rx-tab, #rx-download, #rx-undo, #rx-hold', (n) => n.filter((e) => { const b = e.getBoundingClientRect(); return b.width && (b.height < 40 || b.width < 40); }).length);
+  h.assert.equal(small, 0, 'Touch targets are at least 40 px');
+  await page.tap('.rx-tab[data-tab="adjust"]');
+  h.assert(await page.isVisible('#rx-panel'), 'A tab opens the sheet');
+  const sheet = await page.$eval('#rx-panel', (e) => e.getBoundingClientRect().bottom);
+  h.assert(Math.abs(sheet - (vh - tabs.h)) < 2, 'The sheet reaches the tab bar');
+  await pickLook(page, 'x-noir');
+  h.assert(await differs(page), 'Expert look drawn on a phone');
+  /* Pull the sheet down by its handle to close it. */
+  const g = await (await page.$('#rx-grab')).boundingBox();
+  await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2);
+  await page.mouse.down();
+  await page.mouse.move(g.x + g.width / 2, g.y + 200, { steps: 6 });
+  await page.mouse.up();
+  await wait(300);
+  h.assert(!(await page.isVisible('#rx-panel')), 'Pulling the sheet down closes it');
+  const box = await (await page.$('#rx-compare')).boundingBox();
+  const cdp = await page.context().newCDPSession(page);
+  const pt = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [pt] });
+  await wait(400);
+  h.assert(await page.$eval('#rx-compare', (e) => e.classList.contains('is-holding')), 'Touch and hold on the photo shows the original');
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await wait(100);
+  h.assert(!(await page.$eval('#rx-compare', (e) => e.classList.contains('is-holding'))), 'Lifting the finger shows the result');
+  h.assert(await h.noOverflow(page), 'Page scrolls sideways');
+  h.assert.noErrors(page);
+};
+
+cases['/recipes/studio/ adjust, steps, undo and save'] = async ({ browser, base, h }) => {
+  const page = await studioWithSample(browser, base, h, 'desktop');
+  await pickLook(page, 'golden-hour');
+  const n0 = await page.evaluate(() => window.LERecipesPage.state.rows.length);
+  await page.click('.rx-tab[data-tab="adjust"]');
+  await page.$eval('#rx-a-contrast', (e) => { e.value = '30'; e.dispatchEvent(new Event('input', { bubbles: true })); e.dispatchEvent(new Event('change', { bubbles: true })); });
+  await page.waitForFunction(() => window.LERecipesPage.idle());
+  h.assert(await page.evaluate(() => window.LERecipesPage.current().steps.some((s) => s.operation === 'adjust' && s.parameters.contrast === 30)), 'Adjust adds an adjust step');
+  await page.click('[data-reset="contrast"]');
+  h.assert(await page.evaluate(() => !window.LERecipesPage.current().steps.some((s) => s.operation === 'adjust')), 'Reset clears the slider');
+  await page.click('#rx-undo');
+  h.assert(await page.evaluate(() => window.LERecipesPage.current().steps.some((s) => s.operation === 'adjust')), 'Undo brings the adjustment back');
+  await page.dblclick('#rx-a-contrast');
+  h.assert(await page.evaluate(() => !window.LERecipesPage.current().steps.some((s) => s.operation === 'adjust')), 'Double-click resets the slider');
+  await page.click('#rx-undo');
+  await page.click('.rx-tab[data-tab="crop"]');
+  await page.click('#rx-rot-r');
+  await page.click('#rx-aspects [data-aspect="square"]');
+  await page.waitForFunction(() => window.LERecipesPage.idle());
+  const sq = await page.$eval('#rx-compare canvas.is-after', (c) => [c.width, c.height]);
+  h.assert.equal(sq[0], sq[1], 'Square crop');
+  await page.click('.rx-tab[data-tab="steps"]');
+  const first = await page.$eval('#rx-steps .rx-step[data-i="0"] b', (e) => e.textContent);
+  await page.click('#rx-steps .rx-step[data-i="0"] .rx-down');
+  h.assert.equal(await page.$eval('#rx-steps .rx-step[data-i="1"] b', (e) => e.textContent), first, 'Move down reorders');
+  await page.click('#rx-steps .rx-step[data-i="0"] .rx-del');
+  h.assert.equal(await page.evaluate(() => window.LERecipesPage.state.rows.length), n0 - 1, 'Remove deletes a step');
+  await page.keyboard.press('Control+z');
+  h.assert.equal(await page.evaluate(() => window.LERecipesPage.state.rows.length), n0, 'Ctrl+Z restores it');
+  await page.click('.rx-tab[data-tab="save"]');
+  await page.fill('#rx-name', 'My golden test');
+  await page.click('#rx-save');
+  const saved = await page.evaluate(() => window.LE.userRecipes.all().find((w) => w.metadata.name === 'My golden test'));
+  h.assert(saved && saved.steps.some((s) => s.operation === 'rotate') && saved.steps.some((s) => s.operation === 'crop'), 'Saved with crop and rotation');
+  const dl = await h.capture(page, () => page.click('#rx-file-dl'));
+  h.assert(/\.jerecipe$/.test(dl.name) && JSON.parse(dl.buf.toString('utf8')).steps.length === saved.steps.length, 'Recipe file downloads');
+  const photo = await h.capture(page, () => page.click('#rx-download'));
+  h.assert(/\.jpg$/.test(photo.name) && photo.buf.length > 1000, 'Photo downloads: ' + photo.name);
+  h.assert.noErrors(page);
+};
+
+cases['/recipes/studio/ batch applies the recipe to many photos'] = async ({ browser, base, h }) => {
+  const page = await studioWithSample(browser, base, h, 'desktop');
+  await pickLook(page, 'x-teal-orange');
+  const imgs = await page.evaluate(async () => {
+    const one = (w, hh, col) => new Promise((r) => { const c = document.createElement('canvas'); c.width = w; c.height = hh; const x = c.getContext('2d'); x.fillStyle = col; x.fillRect(0, 0, w, hh); x.fillStyle = '#fff'; x.fillRect(4, 4, w / 3, hh / 3); c.toBlob((b) => b.arrayBuffer().then((a) => r(Array.from(new Uint8Array(a)))), 'image/png'); });
+    return [await one(3000, 1200, '#3a6'), await one(40, 90, '#a36'), await one(800, 800, '#36a')];
+  });
+  await page.click('.rx-tab[data-tab="batch"]');
+  await page.setInputFiles('#rx-batch-files', imgs.map((b, i) => ({ name: 'p' + i + '.png', mimeType: 'image/png', buffer: Buffer.from(b) })));
+  const dl = await h.capture(page, () => page.click('#rx-batch-go'));
+  h.assert(/\.zip$/.test(dl.name), 'Batch gives a zip: ' + dl.name);
+  h.assert(/3 photos are ready/.test(await page.textContent('#rx-batch-progress')), 'Progress reports the count');
   h.assert.noErrors(page);
 };
 
@@ -343,17 +436,19 @@ cases['/recipes/studio/ opens a #r= share link and saves it'] = async ({ browser
     wf.metadata.id = 'friends-pastel'; wf.metadata.name = 'Friend’s Pastel'; wf.metadata.author = 'Sam';
     return (await LE.recipes.encodeLink(wf)).url;
   });
-  const p2 = await h.open(browser, base, url.replace(/^https?:\/\/[^/]+/, ''), 'phone');
-  await p2.waitForSelector('#rx-detail:not([hidden]) .rx-banner');
-  h.assert(/Friend’s Pastel/.test(await p2.textContent('#rx-d-title')), 'Shared recipe not shown');
-  await p2.click('#rx-d-save');
+  const p2 = await h.open(browser, base, '/recipes/studio/' + url.slice(url.indexOf('#')), 'phone');
+  await p2.waitForSelector('#rx-shared:not([hidden]) #rx-shared-save');
+  await p2.waitForFunction(() => document.body.classList.contains('rx-has-photo') && window.LERecipesPage.state.mode === 'shared' && window.LERecipesPage.idle(), null, { timeout: 20000 });
+  h.assert(/Friend’s Pastel/.test(await p2.textContent('#rx-title')), 'Shared recipe not shown');
+  h.assert(await differs(p2), 'The shared look is drawn on a sample photo');
+  await p2.click('#rx-shared-save');
   await wait(200);
   h.assert(await p2.evaluate(() => !!LE.userRecipes.get('friends-pastel')), 'Shared recipe not saved');
   h.assert(await h.noOverflow(p2), 'Page scrolls sideways');
   h.assert.noErrors(p2);
   const bad = await h.open(browser, base, '/recipes/#r=zAAAAgarbage', 'desktop');
   await bad.waitForSelector('#rx-shared.is-bad');
-  h.assert(await bad.evaluate(() => document.getElementById('rx-detail').hidden), 'A broken link must not open a recipe');
+  h.assert(await bad.evaluate(() => !window.LERecipesPage.state.look), 'A broken link must not open a recipe');
   h.assert.noErrors(bad);
 };
 

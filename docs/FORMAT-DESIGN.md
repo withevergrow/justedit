@@ -35,7 +35,7 @@ One design as one plain JSON file. Every page and layer opens as editable in the
       "layers": [
         { "id": "title", "type": "text", "text": "SUMMER\nSALE", "font": "Anton", "size": 180, "align": "center", "x": "center", "y": 700, "w": "90%" },
         { "id": "badge", "type": "shape", "shape": "ellipse", "fill": "#E0B354", "x": 820, "y": 60, "w": 200, "h": 200 },
-        { "id": "sun", "type": "icon", "icon": "lucide:sun", "color": "#17131F", "x": 880, "y": 120, "w": 80 },
+        { "id": "sun", "type": "icon", "icon": "lucide:sun", "color": "#1C1917", "x": 880, "y": 120, "w": 80 },
         { "id": "hero", "type": "image", "slot": true, "x": 0, "y": 0, "w": 1080, "h": 640 }
       ]
     }
@@ -123,7 +123,7 @@ An **id** is 1–48 characters of letters, digits, `-`, `_`, `.` or `:`, unique 
 | `weight` | 100–900, `"normal"`, `"bold"` | 700 | Most families ship 400 and 700. |
 | `italic` | boolean | false | |
 | `size` | 1–5000 px | 48 | |
-| `color` | colour | `#17131F` | |
+| `color` | colour | `#1C1917` | |
 | `fill` | fill | none | A gradient fill replaces `color`. |
 | `align` | `left` `center` `right` | `left` | |
 | `lineHeight` | 0.5–5 | 1.2 | |
@@ -170,7 +170,7 @@ A recipe on an empty slot is fine: the look applies to the photo the person adds
 | `radius` | px | 0 | Rounds the corners of `rectangle` (it becomes `rounded-rectangle` with that radius) and `rounded-rectangle`. On a shape with no radius setting (ellipse, pill, star…) it is ignored, with a warning. |
 | `fill` | fill | none | **No fill unless you give one.** |
 | `stroke` | colour or `{ width, color, dash, cap, join }` | none | A colour string means a 4 px stroke. |
-| `redact` | `{ mode, amount, color }` | none | Makes the shape a redaction of everything beneath it, burned in on export: `mode` `solid` (default), `pixelate` or `blur`; `amount` 0–500 page px (0 = automatic, never too weak to hide text); `color` hex for `solid` (`#17131F`). |
+| `redact` | `{ mode, amount, color }` | none | Makes the shape a redaction of everything beneath it, burned in on export: `mode` `solid` (default), `pixelate` or `blur`; `amount` 0–500 page px (0 = automatic, never too weak to hide text); `color` hex for `solid` (`#1C1917`). |
 
 ### Vector shapes
 
@@ -184,7 +184,7 @@ A recipe on an empty slot is fine: the look applies to the photo the person adds
 ```json
 { "type": "shape", "shape": "vector", "x": 120, "y": 80, "w": 200, "h": 160,
   "params": { "d": "M0 160C0 60 80 0 200 0L200 160Z", "vw": 200, "vh": 160 },
-  "fill": { "type": "solid", "color": "#7457F0" } }
+  "fill": { "type": "solid", "color": "#5B4BDB" } }
 ```
 
 A vector shape is not checked against the shape catalogue (no `unknown-shape` warning), and a `radius` has no effect on it. `fill: none` with a `stroke` gives an open line. Details and the editing tools: `docs/VECTOR.md`.
@@ -194,13 +194,13 @@ A vector shape is not checked against the shape catalogue (no `unknown-shape` wa
 `type: "icon"` is shorthand for an `svg` layer that names a catalogue icon:
 
 ```json
-{ "id": "sun", "type": "icon", "icon": "lucide:sun", "color": "#17131F", "strokeWidth": 2, "x": 40, "y": 40, "w": 96 }
+{ "id": "sun", "type": "icon", "icon": "lucide:sun", "color": "#1C1917", "strokeWidth": 2, "x": 40, "y": 40, "w": 96 }
 ```
 
 | Key | Type | Default | Notes |
 |---|---|---|---|
 | `icon` / `assetId` | `set:name` | — | Sets: `lucide` (2100), `phosphor` (1798, also `ph:`), `emoji` (918), `stickers` (42), `withicons:<style>/<icon>`. |
-| `color` | colour | `#17131F` for lucide / phosphor | |
+| `color` | colour | `#1C1917` for lucide / phosphor | |
 | `strokeWidth` | 0–48 | 2 for lucide | |
 | `w`, `h` | px | 120 | One side given → square. |
 | `iconStyle` | object | none | Icon picker state (`style`, `name`, `palette`, `color`, `colors`). |
@@ -210,7 +210,7 @@ The studio writes icons as `{ "type": "svg", "assetId": "lucide:sun", … }` wit
 
 ### Path (drawings)
 
-`points: [[x, y, pressure?], …]` (≤ 20000), `smoothing` 0–1 (0.55), `width` 0.5–2000 (4), `color` (`#17131F`), `mode` `pen` `marker` `highlighter` `pencil` `calligraphy` (round 5: pencil has a fixed graphite grain, calligraphy a flat nib at -38°).
+`points: [[x, y, pressure?], …]` (≤ 20000), `smoothing` 0–1 (0.55), `width` 0.5–2000 (4), `color` (`#1C1917`), `mode` `pen` `marker` `highlighter` `pencil` `calligraphy` (round 5: pencil has a fixed graphite grain, calligraphy a flat nib at -38°).
 
 ### Lines and arrows (round 5)
 
@@ -226,7 +226,7 @@ A line is a shape with `shape: "pathline"`, `fill` none and a `stroke` `{ width,
 | `mid`, `axis` | 0–1, `h` or `v` | 0.5, `h` | Elbow: where the bend sits, and which way the line leaves its start. |
 
 ```json
-{ "type": "shape", "shape": "pathline", "x": 100, "y": 200, "w": 600, "h": 120, "stroke": { "width": 6, "color": "#17131F", "cap": "round" },
+{ "type": "shape", "shape": "pathline", "x": 100, "y": 200, "w": 600, "h": 120, "stroke": { "width": 6, "color": "#1C1917", "cap": "round" },
   "params": { "kind": "curve", "pts": [[0.05, 0.8], [0.3, 0.1], [0.7, 0.1], [0.95, 0.8]], "end": "arrow" } }
 ```
 
@@ -379,7 +379,7 @@ An icon / emoji pattern, used as a page background (`spec` with `"type": "color"
 | `rotation` | −360…360 | 0 | Every motif; radial, spiral and wave also turn motifs to follow the layout. |
 | `jitter` | `{ rotate 0–180, scale 0–0.9 }` | `{ 0, 0 }` | Random ± rotation (degrees) and size per motif. |
 | `seed` | 1–999999 | 1 | Picks the random arrangement (scatter, jitter, mixed colours); the same seed always draws the same pattern. |
-| `colors` | 1–8 colours | `["#17131F"]` | Motif colours, cycled. |
+| `colors` | 1–8 colours | `["#1C1917"]` | Motif colours, cycled. |
 | `cycle` | `sequence` `random` | `sequence` | |
 | `bg` | colour | `#ffffff` | The area behind the motifs; `rgba(0,0,0,0)` for none. |
 | `opacity` | 0–1 | 1 | Of the motifs. |
@@ -528,7 +528,7 @@ Filling never changes the layers: a template with values draws the values; witho
 
 - Keys in a fixed order; two-space indent; short lists and small flat objects on one line, so text diffs stay small.
 - Layer key order: `id`, `name`, `type`, `x`, `y`, `w`, `h`, the common fields, then the type's own fields in the order of the tables above.
-- Defaults are left out where the reader restores them: `name` equal to the id, `rotation 0`, `opacity 1`, normal blend, visible, unlocked, unflipped; text `Plus Jakarta Sans` / 700 / 48 / `#17131F` / left / 1.2; empty `adjust`; full `crop` on an empty frame; shape fill `none`.
+- Defaults are left out where the reader restores them: `name` equal to the id, `rotation 0`, `opacity 1`, normal blend, visible, unlocked, unflipped; text `Plus Jakarta Sans` / 700 / 48 / `#1C1917` / left / 1.2; empty `adjust`; full `crop` on an empty frame; shape fill `none`.
 - `x y w h` are rounded to 0.01 px, fractions to 0.0001. Text `h` is always written.
 - Photos carry `crop` always. Icons are written by asset id, never as inline SVG.
 - Per-layer side data the studio keeps in `meta.studio` (`icons`, `qr`, `fx`, keyed by layer id) is written on the layer as `iconStyle`, `qr` and `fx`, and moved back on read.

@@ -59,7 +59,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - On Windows (not WSL) wrap the npx form: `claude mcp add --transport stdio --scope project justedit -- cmd /c npx -y @withevergrow/justedit mcp`.
@@ -96,7 +96,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Quit Claude Desktop fully and open it again after saving.
@@ -134,7 +134,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Codex starts the server in the folder you run codex in; only files under it can be used.
@@ -179,7 +179,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Older OpenCode versions want the server directly under "mcp" (no "servers" level) with "enabled": true.
@@ -215,7 +215,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - In the IDE: agent panel … → MCP Servers → Manage MCP Servers → View raw config opens the same file.
@@ -252,7 +252,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Check: Cursor Settings → MCP lists justedit with a toggle; errors show in the Output panel under MCP Logs.
@@ -286,7 +286,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - For another agent, use its entry on this list. T3 Code’s docs do not name an MCP file of its own, so this follows its provider pages.
@@ -327,7 +327,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - The key is mcp.servers, not mcpServers.
@@ -359,7 +359,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Hermes passes the server only the environment you configure; if it cannot find Chrome, add `env: { LE_BROWSER: "/path/to/chrome" }`.
@@ -401,7 +401,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Older Windsurf builds read the same JSON from ~/.codeium/windsurf/mcp_config.json.
@@ -439,7 +439,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Check: The MCP Servers panel shows justedit with a green dot.
@@ -480,7 +480,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - A local server only connects in a trusted folder (`gemini trust`).
@@ -523,7 +523,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Copilot coding agent on github.com runs on GitHub’s servers, so it can only use the published npm package, not a copy on your computer: Settings → Copilot → MCP servers, with "type": "local" and "tools": ["*"].
@@ -560,7 +560,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Check: Agent panel → Settings → MCP Servers: a green dot means “Server is active”.
@@ -595,7 +595,7 @@ First read the resource justedit://docs/agent-cli. Then:
 3. Call design_check and fix every problem it reports.
 4. Call design_render, look at the picture and fix spacing, alignment and contrast.
 5. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` (or tell me to) so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - Switch the chat to Agent mode; MCP tools are not offered in Chat mode.
@@ -628,7 +628,7 @@ npx -y @withevergrow/justedit link poster.jedesign.json
 
 ```
 Use the JustEdit command line to make or edit a design in poster.jedesign.json. Read docs/AGENT-CLI.md (or `npx -y @withevergrow/justedit help`) first. Use `npx -y @withevergrow/justedit show` to read it, `npx -y @withevergrow/justedit apply` with small batches of operations, `npx -y @withevergrow/justedit check` until there are no problems, and `npx -y @withevergrow/justedit render -o preview.png` to look at it. When it looks right, run `npx -y @withevergrow/justedit link poster.jedesign.json` so I can watch and edit it in my browser.
-Brief: a 1080×1350 poster for a weekend bake sale, warm colours, with a photo slot and the date and place.
+Brief: not given yet. Before doing anything, ask me what I want to make or edit first, and offer 3 or 4 example choices: a social media post, a poster or flyer, a photo with the background removed, or a PDF job such as merging or signing.
 ```
 
 - `npx -y @withevergrow/justedit help` lists every command; docs/AGENT-CLI.md explains the operations.

@@ -1905,7 +1905,7 @@
       "status": "live",
       "updated": "2026-11-22",
       "url": "agent-mode/",
-      "agentSetup": "Connect your agent: setup and a ready prompt",
+      "redirect": "https://agents.justedit.io/",
       "title": "Agent mode",
       "icon": "spark",
       "parents": ["ai-agents"],
@@ -1969,8 +1969,8 @@
       "title": "Agent guide",
       "icon": "book",
       "tagline": "Read once before driving the studio",
-      "launch": "docs/AGENT-GUIDE.md",
-      "launchCheck": "file",
+      "launch": "docs/agent-guide/",
+      "launchCheck": "page",
       "keywords": ["agent guide", "llm", "instructions for ai", "agent documentation"]
     },
     {
@@ -2013,8 +2013,8 @@
       "title": "Design file format",
       "icon": "book",
       "tagline": "Every field of a design file, in plain words",
-      "launch": "docs/FORMAT-DESIGN.md",
-      "launchCheck": "file",
+      "launch": "docs/format-design/",
+      "launchCheck": "page",
       "keywords": ["design file format", "jedesign", "ledesign", "open format"]
     },
     {
@@ -2024,8 +2024,8 @@
       "title": "Recipe and PDF workflow formats",
       "icon": "recipes",
       "tagline": "Share a photo look or a PDF job as a small file",
-      "launch": "docs/FORMAT-WORKFLOW.md",
-      "launchCheck": "file",
+      "launch": "docs/format-workflow/",
+      "launchCheck": "page",
       "keywords": ["jerecipe", "leworkflow", "recipe format", "pdf workflow format", "jeflow", "lepdfworkflow"]
     },
     {

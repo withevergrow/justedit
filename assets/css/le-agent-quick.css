@@ -1,0 +1,33 @@
+/* "Edit with your AI agent": one copy-paste block per coding agent (assets/js/le-agent-quick.js). Home page, recipes page, agents.justedit.io. */
+.aq { min-width: 0; }
+.aq .aq-head { max-width: 760px; margin: 0 auto 16px; text-align: center; }
+.aq .aq-head h2 { margin: 0 0 8px; }
+.aq-lead { margin: 0 auto; max-width: 62ch; color: var(--muted); font-size: 16px; line-height: 1.55; }
+.aq-box { max-width: 920px; margin: 0 auto; display: grid; gap: 12px; min-width: 0; }
+.aq-tabs { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.aq-tab { min-height: 40px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: 600 14px/1.2 inherit; cursor: pointer; }
+@media (hover: hover) { .aq-tab:hover { border-color: var(--border-hover, var(--ink)); } }
+.aq-tab[aria-selected="true"] { background: var(--ink); color: var(--surface, #fff); border-color: var(--ink); }
+.aq-tab:focus-visible, .aq-copy:focus-visible, .aq-panel:focus-visible, .aq-pick select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.aq-pick { display: none; gap: 4px; font-size: 13px; color: var(--muted); }
+.aq-pick select { min-height: 44px; width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: 600 15px/1.2 inherit; }
+.aq-panel { border: 1px solid var(--line); border-radius: 14px; background: var(--surface); overflow: hidden; min-width: 0; text-align: left; }
+.aq-bar { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 10px 10px 16px; border-bottom: 1px solid var(--line); background: var(--surface-2, rgba(0,0,0,.03)); }
+.aq-name { font-weight: 700; color: var(--ink); font-size: 14px; }
+.aq-copy { margin-left: auto; min-width: 96px; min-height: 40px; }
+.aq-copy.is-done { color: var(--accent); }
+.aq-status { flex-basis: 100%; order: 3; font-size: 13px; color: var(--muted); }
+.aq-status:empty { display: none; }
+.aq-code { margin: 0; padding: 14px 16px; max-height: 340px; overflow: auto; box-sizing: border-box; font: 12.5px/1.55 var(--mono, ui-monospace, SFMono-Regular, Menlo, Consolas, monospace); color: var(--ink); background: transparent; white-space: pre-wrap; overflow-wrap: anywhere; }
+.aq-links { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; margin: 4px 0 0; }
+.aq-more { font-size: 14px; }
+@media (max-width: 640px) {
+  .aq-tabs { display: none; }
+  .aq-pick { display: grid; }
+  .aq-copy { min-height: 44px; }
+  .aq-code { max-height: 300px; font-size: 12px; }
+}
+/* Recipes page: its own spacing (the page has no hp-section). */
+.rl-agent { padding: clamp(56px, 8vw, 112px) 20px; }
+/* agents.justedit.io landing */
+.ag-quick { padding: 8px 0; }
