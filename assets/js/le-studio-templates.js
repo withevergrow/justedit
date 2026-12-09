@@ -286,7 +286,10 @@
     })).then(function () {
       var st = res.project.meta && res.project.meta.studio;
       if (st && !st.originalSize) { st.originalSize = { w: res.project.pages[0].width, h: res.project.pages[0].height }; st.fit = st.fit || 'cover'; st.focal = st.focal || { x: 0.5, y: 0.5 }; st.scaleContent = st.scaleContent !== false; }
-      return c.startProject(res.project, { toast: '“' + t.name + '” is ready. Everything in it can be edited.' });
+      /* phone: the sheet closes and the new design fills the screen, so it is clear the pick worked */
+      var phone = c.isPhone && c.isPhone();
+      if (phone && c.S.panel) c.closePanel();
+      return c.startProject(res.project, { toast: '“' + t.name + '” is ready. ' + (phone ? 'Tap any words or picture to change it.' : 'Everything in it can be edited.') });
     }).then(function () { return c.saveNow({ created: true }); }).then(function () { return 'new'; });
   }
   /* Into the open design: its photos go through the studio's own import (same checks and caps as a photo you add). */
@@ -318,6 +321,7 @@
       c.markDirty();
       if (c.renderFoot) c.renderFoot();
       if (c.renderToolbar) c.renderToolbar();
+      if (c.isPhone && c.isPhone() && c.S.panel) c.closePanel();   /* phone: show the result, not the sheet */
       c.toast(mode === 'page' ? '“' + t.name + '” added as a new page' : 'Page replaced with “' + t.name + '”', { action: { label: 'Undo', fn: function () { c.scene.undo(); } } });
       return mode;
     });

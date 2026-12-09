@@ -469,6 +469,7 @@
     var x = p.querySelector('.sx-pop-x');
     if (x) x.onclick = function () { closePop(); };
     placePop();
+    bindPopSheet(p);
     requestAnimationFrame(function () { p.classList.add('is-on'); });
     if (opts.focus !== false) {
       var first = focusables(p).filter(function (n) { return isMenu || !/INPUT|TEXTAREA|SELECT/.test(n.tagName) || !coarse(); })[0];
@@ -943,7 +944,7 @@
   var PRIMARY = ['templates', 'elements', 'text', 'photos'];   /* phone tabs (spec §10): these four + More */
   var SNAPS = ['peek', 'half', 'full'];
   /* Edit panels open at peek with their quick row, so the photo stays in view (spec §10). */
-  var SHEET_PREF = { fonts: 'full', projects: 'full', recipes: 'peek', history: 'full', adjust: 'peek', filters: 'peek', draw: 'peek' };
+  var SHEET_PREF = { fonts: 'full', projects: 'full', export: 'full', recipes: 'peek', history: 'full', adjust: 'peek', filters: 'peek', draw: 'peek' };
   function iconHtml(name) {
     if (I[name]) return ic(name);
     if (/^\s*</.test(name || '')) return '<svg class="sx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + name + '</svg>';
@@ -1059,6 +1060,7 @@
     if (!v && opts && opts.full) v = 'full';
     if (!v) { try { v = typeof spec.sheet === 'function' ? spec.sheet(ctx, opts || {}) : spec.sheet; } catch (e) { v = null; } }
     if (!v) v = SHEET_PREF[id];
+    if (!(opts && opts.sheet) && !S.project && isPhone()) v = 'full';   /* start screen: a page of its own, not a half sheet over the start screen */
     return SNAPS.indexOf(v) >= 0 ? v : 'half';
   }
   /* New rail ids and app panels resolve to the panel that does the job (see RAIL_HOME, APP_PANELS). */
@@ -1202,9 +1204,12 @@
 
   /* ---------- Phone sheet: peek / half / full ---------- */
   function sheetSnaps() {
-    var avail = innerHeight - (E.tabs.offsetHeight || 64) - (E.head.offsetHeight || 52);
-    /* spec §6.17: half is 56 % (add panels show their first row of tiles), full 92 % */
-    return { peek: Math.round(Math.min(avail * 0.3, 148)), half: Math.round(avail * 0.56), full: Math.round(avail * 0.92) };
+    var tabsH = E.tabs.offsetHeight || 64, headH = E.head.offsetHeight || 52;
+    var avail = innerHeight - tabsH - headH;
+    /* spec §6.17: half is 56 % (add panels show their first row of tiles), full 92 %. The sheet rises from the bottom edge,
+       over the tab bar (as the big mobile editors do), so each size adds the tab bar's height and its top stays where it was.
+       With no design open yet (the start screen) full means the whole screen under the header: a page of its own. */
+    return { peek: Math.round(Math.min(avail * 0.3, 148)) + tabsH, half: Math.round(avail * 0.56) + tabsH, full: S.project ? Math.round(avail * 0.92) + tabsH : innerHeight - headH };
   }
   function setSheet(px, animate) {
     root.classList.toggle('sheet-drag', !animate);
@@ -1235,25 +1240,44 @@
   (function bindSheet() {
     var start = null;
     function down(e) {
-      if (!isPhone() || !S.panel) return;
+      if (!isPhone() || !S.panel || start) return;   /* one finger: a second touch never takes over the drag */
       if (e.target.closest('button, input, select, a')) return;
-      start = { y: e.clientY, h: E.panel.offsetHeight };
+      start = { y: e.clientY, h: E.panel.offsetHeight, id: e.pointerId, t: Date.now(), ly: e.clientY, lt: Date.now(), v: 0 };
       try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
     }
     function move(e) {
-      if (!start) return;
-      var hgt = clamp(start.h - (e.clientY - start.y), 60, sheetSnaps().full + 20);
-      setSheet(hgt, false);
+      if (!start || e.pointerId !== start.id) return;
+      var now = Date.now();
+      if (now > start.lt) { start.v = (e.clientY - start.ly) / (now - start.lt); start.ly = e.clientY; start.lt = now; }
+      var max = sheetSnaps().full, hgt = start.h - (e.clientY - start.y);
+      /* past the tallest size it slows down (friction), it does not hit a wall */
+      if (hgt > max) hgt = max + Math.sqrt(hgt - max) * 4;
+      setSheet(Math.max(40, hgt), false);
     }
     function up(e) {
-      if (!start) return;
+      if (!start || e.pointerId !== start.id) return;
+      try { if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {}
       var hgt = start.h - (e.clientY - start.y);
       var moved = Math.abs(e.clientY - start.y);
+      var v = Date.now() - start.lt < 120 ? start.v : 0;   /* px per ms, down is positive; a finger that stopped has no flick */
       start = null;
       var snaps = sheetSnaps();
       if (moved < 6) { openSheet(S.sheet === 'peek' ? 'half' : S.sheet === 'half' ? 'full' : 'half'); return; }
-      if (hgt < snaps.peek * 0.6) { closePanel(); return; }
-      var best = 'peek';
+      var order = SNAPS.slice().sort(function (a, b) { return snaps[a] - snaps[b]; });
+      if (Math.abs(v) > 0.45) {
+        /* a flick: on to the next size in its direction from where the finger let go; flicked down below the smallest, it closes */
+        if (v > 0) {
+          var below = order.filter(function (n) { return snaps[n] < hgt - 4; });
+          if (!below.length) { closePanel(); return; }
+          openSheet(below[below.length - 1]);
+        } else {
+          var above = order.filter(function (n) { return snaps[n] > hgt + 4; });
+          openSheet(above.length ? above[0] : order[order.length - 1]);
+        }
+        return;
+      }
+      if (hgt < snaps.peek * 0.7) { closePanel(); return; }
+      var best = order[0];
       SNAPS.forEach(function (n) { if (Math.abs(hgt - snaps[n]) < Math.abs(hgt - snaps[best])) best = n; });
       openSheet(best);
     }
@@ -1267,6 +1291,57 @@
     E.grip.setAttribute('tabindex', '-1');
     E.grip.setAttribute('aria-label', 'Resize panel');
   })();
+  /* Phone sheets made from a popover (the Menu, colour and option sheets): a grab handle and a Close button, and they follow
+     the finger down and close when pulled or flicked down. */
+  function bindPopSheet(p) {
+    if (!p.classList.contains('is-sheet') || p.querySelector(':scope > .sx-pop-grip')) return;
+    var grip = h('<div class="sx-pop-grip"><i aria-hidden="true"></i>' + (p.querySelector('.sx-pop-x') ? '' : '<button type="button" class="sx-pop-gx" aria-label="Close" title="Close">' + ic('x') + '<span>Close</span></button>') + '</div>');
+    p.insertBefore(grip, p.firstChild);
+    var gx = grip.querySelector('.sx-pop-gx');
+    if (gx) gx.onclick = function () { closePop(); };
+    if (p._sheetBound) return;   /* the listeners live on the pop itself, which is reused: bind them once */
+    p._sheetBound = true;
+    var st = null;
+    function down(e) {
+      if (st || e.target.closest('button, input, select, a, textarea')) return;
+      /* the body scrolls first: a drag only moves the sheet from the handle and header, or when the body is at its top */
+      if (!p.classList.contains('is-sheet')) return;
+      var body = p.querySelector('.sx-pop-body');
+      var fromHead = !!e.target.closest('.sx-pop-grip, .sx-pop-head');
+      if (!fromHead && body && body.scrollTop > 0) return;
+      if (!fromHead && p.scrollTop > 0) return;
+      st = { id: e.pointerId, y: e.clientY, t: Date.now(), ly: e.clientY, lt: Date.now(), v: 0, on: false, head: fromHead };
+    }
+    function move(e) {
+      if (!st || e.pointerId !== st.id) return;
+      var dy = e.clientY - st.y;
+      if (!st.on) {
+        if (Math.abs(dy) < 6) return;
+        if (dy < 0 && !st.head) { st = null; return; }   /* pulling up scrolls the content */
+        st.on = true;
+        p.classList.add('is-dragging');   /* (no capture moved to the sheet: the touch keeps its own target, or the browser drops the next tap) */
+      }
+      var now = Date.now();
+      if (now > st.lt) { st.v = (e.clientY - st.ly) / (now - st.lt); st.ly = e.clientY; st.lt = now; }
+      p.style.transform = 'translateY(' + (dy > 0 ? dy : -Math.sqrt(-dy) * 2) + 'px)';
+    }
+    function up(e) {
+      if (!st || e.pointerId !== st.id) return;
+      var s0 = st; st = null;
+      /* let go of the finger before the sheet hides, or the next tap goes to the hidden sheet and is lost */
+      if (!s0.on) return;
+      p.classList.remove('is-dragging');
+      var dy = e.clientY - s0.y, v = Date.now() - s0.lt < 120 ? s0.v : 0;
+      if (dy > p.offsetHeight * 0.3 || v > 0.45) {
+        p.style.transform = 'translateY(100%)';
+        setTimeout(function () { p.style.transform = ''; closePop(); }, reduced() ? 0 : 200);
+      } else p.style.transform = '';
+    }
+    p.addEventListener('pointerdown', down);
+    p.addEventListener('pointermove', move);
+    p.addEventListener('pointerup', up);
+    p.addEventListener('pointercancel', up);
+  }
   /* Dragging a slider in the sheet: the sheet shrinks to that slider (it stays under the finger) and the canvas gets the room. */
   (function bindScrub() {
     var st = null;
@@ -3786,7 +3861,68 @@
   scene.on('history', onHistory);
   scene.on('zoom', onZoom);
   scene.on('tool', onTool);
-  scene.on('edit-text', function (e) { S.editing = !!e.editing; placeMini(); renderToolbar(); });
+  scene.on('edit-text', function (e) { S.editing = !!e.editing; placeMini(); renderToolbar(); textFocus(e); });
+  /* Phone: editing words zooms in on them, above the keyboard, like the big mobile editors (the page never shrinks to make room).
+     The sheet and tab bar step aside while typing; Done (or tapping away) zooms back out to the whole page. */
+  var TF = null;
+  function animView(z, x, y, ms, done) {
+    var v0 = scene.view(), t0 = 0;
+    if (!ms || reduced()) { S.fitting = true; scene.setView(z, x, y); S.fitting = false; if (done) done(); return; }
+    var id = (TF && TF.anim) || 0;
+    if (id) cancelAnimationFrame(id);
+    function ease(t) { return 1 - Math.pow(1 - t, 4); }   /* a strong ease-out: moves at once, settles gently */
+    function step(ts) {
+      if (!t0) t0 = ts;
+      var k = Math.min(1, (ts - t0) / ms), e = ease(k);
+      S.fitting = true;
+      scene.setView(v0.zoom + (z - v0.zoom) * e, v0.panX + (x - v0.panX) * e, v0.panY + (y - v0.panY) * e);
+      S.fitting = false;
+      if (k < 1) { var n = requestAnimationFrame(step); if (TF) TF.anim = n; } else if (done) done();
+    }
+    var n0 = requestAnimationFrame(step);
+    if (TF) TF.anim = n0;
+  }
+  function focusEditedText(ms) {
+    if (!TF || !scene._editing) return;
+    var sr = scene.screenRect(scene._editing), el = E.sceneEl.getBoundingClientRect();
+    if (!sr || !sr.width) return;
+    var v = scene.view();
+    /* the layer in page units, from where it is drawn now */
+    var lx = (sr.left - el.left - v.panX) / v.zoom, ly = (sr.top - el.top - v.panY) / v.zoom, lw = sr.width / v.zoom, lh = sr.height / v.zoom;
+    var vv = window.visualViewport;
+    var visBottom = Math.min(el.bottom, vv ? vv.offsetTop + vv.height : innerHeight);
+    var w = el.width, hh = Math.max(120, visBottom - el.top);
+    var z = Math.min((w - 40) / lw, (hh * 0.55) / Math.max(lh, 1));
+    z = clamp(z, TF.zoom, Math.max(TF.zoom, 6));   /* only ever zoom in, never smaller than the page was */
+    animView(z, w / 2 - (lx + lw / 2) * z, Math.min(hh * 0.42, hh - 24 - lh * z / 2) - (ly + lh / 2) * z, ms);
+  }
+  function onVV() { clearTimeout(TF && TF.vvT); if (TF) TF.vvT = setTimeout(function () { focusEditedText(220); }, 60); }
+  function textFocus(e) {
+    if (e.editing) {
+      if (!isPhone() || TF) return;
+      var v = scene.view();
+      TF = { zoom: v.zoom, autoFit: S.autoFit };
+      S.autoFit = false;
+      root.classList.add('is-texting');
+      if (window.visualViewport) visualViewport.addEventListener('resize', onVV);
+      setTimeout(function () { focusEditedText(320); }, 30);
+      return;
+    }
+    if (!TF) return;
+    var t = TF;
+    if (window.visualViewport) visualViewport.removeEventListener('resize', onVV);
+    clearTimeout(t.vvT);
+    root.classList.remove('is-texting');
+    /* back to the whole page once the sheet and the keyboard have moved away */
+    setTimeout(function () {
+      if (TF !== t || scene._editing) return;
+      var from = scene.view();
+      fit();
+      var to = scene.view();
+      S.fitting = true; scene.setView(from.zoom, from.panX, from.panY); S.fitting = false;
+      animView(to.zoom, to.panX, to.panY, 300, function () { if (TF === t) { TF = null; S.autoFit = t.autoFit !== false; if (S.autoFit) fit(); } });
+    }, 300);   /* the sheet takes 0.28 s to come back */
+  }
 
   E.sceneEl.addEventListener('pointerdown', function () { S.pointer = true; E.mini.hidden = true; closePop({ keepFocus: true }); }, true);
   window.addEventListener('pointerup', function () {

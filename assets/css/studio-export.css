@@ -181,7 +181,11 @@
 .sxe-gate-act .btn { min-height: 44px; }
 
 @media (max-width: 767px) {
-  .sxe-actions { margin: 16px -16px 0; padding-left: 16px; padding-right: 16px; }
+  /* phone: one slim row (Download, Share, Print) so the choices above it are never hidden behind a tall block */
+  .sxe-actions { margin: 16px -16px 0; padding: 10px 16px calc(10px + env(safe-area-inset-bottom)); box-shadow: 0 -8px 24px rgba(16, 16, 16, 0.06); }
+  .sxe-actions.has-print { grid-template-columns: 1.6fr 1fr 1fr; }
+  .sxe-actions.has-print > :first-child { grid-column: auto; }
+  .sxe-actions .sxe-act { min-height: 48px; padding-left: 10px; padding-right: 10px; }
   .sxe-detail { grid-template-columns: 1fr; }
   .sxe-detail-art { max-height: 40vh; }
   .sxe-strip { bottom: 8px; }

@@ -30,9 +30,11 @@ const PANELS = ['templates', 'elements', 'text', 'photos', 'background', 'photo'
     h.assert(btns.every((b) => b.l >= 0 && b.r <= vw + 1), 'every tab is on screen without scrolling the bar');
     for (const id of PANELS) {
       const direct = btns.some((b) => b.id === id);
+      /* an open sheet covers the tab bar (it rises from the bottom edge), so the sheet is closed before the next tab */
+      if (await page.evaluate(() => !!window.LEStudio.S.panel && window.LEStudio.S.panel !== 'more')) { await page.evaluate(() => window.LEStudio.closePanel()); await page.waitForTimeout(400); }
       if (direct) await page.locator('#sx-tabs [data-panel-btn=' + id + ']').tap();
       else {
-        if ((await page.evaluate(() => window.LEStudio.S.panel)) !== 'more') await page.locator('#sx-tabs [data-panel-btn=more]').tap();
+        if ((await page.evaluate(() => window.LEStudio.S.panel)) !== 'more') { await page.evaluate(() => window.LEStudio.closePanel()); await page.waitForTimeout(350); await page.locator('#sx-tabs [data-panel-btn=more]').tap(); }
         await page.waitForTimeout(400);
         await page.locator('#sx-panel-body [data-panel-btn=' + id + ']').tap();
       }
@@ -43,7 +45,7 @@ const PANELS = ['templates', 'elements', 'text', 'photos', 'background', 'photo'
       h.assert(await h.noOverflow(page), id + ': sideways scroll with the sheet open');
       const pressed = await page.locator('#sx-tabs [data-panel-btn=' + (direct ? id : 'more') + ']').getAttribute('aria-pressed');
       h.assert(pressed === 'true', id + ': ' + (direct ? 'its tab' : 'More') + ' shows pressed state');
-      if (!direct) { await page.locator('#sx-tabs [data-panel-btn=more]').tap(); await page.waitForTimeout(350); }
+      if (!direct) { await page.evaluate(() => window.LEStudio.closePanel()); await page.waitForTimeout(350); }
     }
     h.assert.noErrors(page);
   };
@@ -245,6 +247,82 @@ const PANELS = ['templates', 'elements', 'text', 'photos', 'background', 'photo'
     h.assert(await h.noOverflow(page), 'sideways scroll');
     const r = await h.rect(page, (await h.layers(page))[0].id);
     h.assert(r.left >= -1 && r.right <= (await page.evaluate(() => innerWidth)) + 1, 'photo within the screen width: ' + Math.round(r.left) + '..' + Math.round(r.right));
+    h.assert.noErrors(page);
+  };
+
+  /* Phone round 4 (Dec 2026): sheets from the bottom edge, pull to close, zoom in on the words being typed, full-page start choices. */
+  cases[tag + ' a tool sheet rises from the bottom edge over the tab bar, and the tab bar comes back when it closes'] = async ({ browser, base, h }) => {
+    const page = await h.newDesign(browser, base, vp, 'Instagram post');
+    await page.locator('#sx-tabs [data-panel-btn=elements]').tap();
+    await page.waitForTimeout(600);
+    const r = await page.evaluate(() => ({ bottom: document.getElementById('sx-panel').getBoundingClientRect().bottom, vh: innerHeight, tabs: getComputedStyle(document.getElementById('sx-tabs')).visibility }));
+    h.assert(Math.abs(r.bottom - r.vh) <= 1, 'the sheet touches the bottom edge: ' + JSON.stringify(r));
+    h.assert.equal(r.tabs, 'hidden', 'the tab bar steps aside under the sheet');
+    await page.locator('#sx-panel-head [data-cmd=closePanel]').tap();
+    await page.waitForTimeout(600);
+    h.assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('sx-tabs')).visibility), 'visible', 'the tab bar is back');
+    h.assert.noErrors(page);
+  };
+
+  cases[tag + ' the Menu sheet has a Close button and closes when pulled down by its handle'] = async ({ browser, base, h }) => {
+    const page = await h.newDesign(browser, base, vp, 'Instagram post');
+    /* opened with a click: after a synthetic touch drag, Chrome's emulator drops the next synthetic tap (whatever it lands on) */
+    const open = async () => { await page.locator('[data-cmd="fileMenu"]').first().click(); await page.waitForTimeout(500); };
+    const hidden = () => page.evaluate(() => document.querySelector('.sx-pop').hidden);
+    await open();
+    const r = await page.evaluate(() => { const p = document.querySelector('.sx-pop'); const b = p.getBoundingClientRect(); return { sheet: p.classList.contains('is-sheet'), bottom: b.bottom, vh: innerHeight, x: !!p.querySelector('.sx-pop-gx, .sx-pop-x'), grip: !!p.querySelector('.sx-pop-grip') }; });
+    h.assert(r.sheet && r.x && r.grip && Math.abs(r.bottom - r.vh) <= 1, 'a bottom sheet with a handle and a Close button: ' + JSON.stringify(r));
+    await page.locator('.sx-pop-gx, .sx-pop-x').first().tap();
+    await page.waitForTimeout(400);
+    h.assert(await hidden(), 'Close closes it');
+    await open();
+    const g = await page.locator('.sx-pop-grip').boundingBox();
+    await h.touchDrag(page, { x: g.x + 60, y: g.y + 12 }, { x: g.x + 60, y: g.y + 360 }, 12);
+    await page.waitForTimeout(500);
+    h.assert(await hidden(), 'pulling it down closes it');
+    await open();
+    /* slowly: 30 px over about half a second (pointer steps with pauses, so it is not a flick) */
+    await page.mouse.move(g.x + 60, g.y + 12); await page.mouse.down();
+    for (let i = 1; i <= 6; i++) { await page.mouse.move(g.x + 60, g.y + 12 + i * 5); await page.waitForTimeout(80); }
+    await page.mouse.up();
+    await page.waitForTimeout(500);
+    h.assert(!(await hidden()), 'a short, slow pull springs back and keeps it open');
+    h.assert.noErrors(page);
+  };
+
+  cases[tag + ' editing words zooms in on them (never out), and Done zooms back to the whole page'] = async ({ browser, base, h }) => {
+    const page = await h.newDesign(browser, base, vp, 'Instagram post');
+    const [a] = await h.addLayers(page, [{ type: 'text', text: 'Hello there', x: 300, y: 450, w: 480, h: 120, size: 80 }]);
+    await page.waitForTimeout(400);
+    const z0 = await page.evaluate(() => window.LEStudio.scene.view().zoom);
+    await page.evaluate((id) => window.LEStudio.startTextEdit(id), a);
+    await page.waitForTimeout(900);
+    const r = await page.evaluate((id) => { const s = window.LEStudio.scene; const sr = s.screenRect(id); return { z: s.view().zoom, w: sr.width, vw: innerWidth, left: sr.left, right: sr.right, texting: document.getElementById('sx').classList.contains('is-texting') }; }, a);
+    h.assert(r.texting, 'typing mode is on');
+    h.assert(r.z > z0 * 1.3, 'zoomed in: ' + z0 + ' -> ' + r.z);
+    h.assert(r.w > r.vw * 0.7 && r.left >= -1 && r.right <= r.vw + 1, 'the words fill most of the width and stay on screen: ' + JSON.stringify(r));
+    await page.evaluate(() => window.LEStudio.scene._commitEdit && window.LEStudio.scene._commitEdit(true));
+    await page.waitForTimeout(900);
+    const z2 = await page.evaluate(() => window.LEStudio.scene.view().zoom);
+    h.assert(Math.abs(z2 - z0) < 0.02, 'back to the whole page: ' + z0 + ' -> ' + z2);
+    h.assert.noErrors(page);
+  };
+
+  cases[tag + ' a template picked from a full-page sheet on the start screen closes the sheet and shows the design'] = async ({ browser, base, h }) => {
+    const page = await h.open(browser, base, '/studio/?tool=templates&q=invitation', vp);
+    /* every toast, in case a later one replaces it before it is read */
+    await page.evaluate(() => { window.__toasts = []; new MutationObserver(() => { const t = document.getElementById('sx-toast'); if (t && t.textContent) window.__toasts.push(t.textContent); }).observe(document.getElementById('sx-toast'), { childList: true, subtree: true, characterData: true }); });
+    await page.waitForSelector('#sx-panel-body [data-tpl]', { timeout: 20000 });
+    await page.waitForFunction(() => !document.getElementById('sx-panel').getAnimations().length && !document.getElementById('sx').classList.contains('sheet-drag'), null, { timeout: 5000 }).catch(() => {});
+    await page.waitForTimeout(700);
+    const r = await page.evaluate(() => { const p = document.getElementById('sx-panel').getBoundingClientRect(); const hd = document.querySelector('.sx-head').getBoundingClientRect(); return { top: p.top, headBottom: hd.bottom, bottom: p.bottom, vh: innerHeight }; });
+    h.assert(r.top <= r.headBottom + 2 && Math.abs(r.bottom - r.vh) <= 1, 'from the start screen the sheet is a full page under the header: ' + JSON.stringify(r));
+    await page.locator('#sx-panel-body [data-tpl]').first().tap();
+    await page.waitForFunction(() => window.LEStudio.S.project && !window.LEStudio.S.panel, null, { timeout: 20000 });
+    await page.waitForTimeout(500);
+    h.assert(await page.locator('#sx-panel').isHidden(), 'the sheet is closed so the design is in view');
+    const said = await page.evaluate(() => window.__toasts || []);
+    h.assert(said.some((t) => /is ready\. Tap any words or picture/.test(t)), 'a message says it is ready and what to do next: ' + JSON.stringify(said));
     h.assert.noErrors(page);
   };
 });

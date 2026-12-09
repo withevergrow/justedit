@@ -192,7 +192,7 @@
   box-sizing: border-box;
   margin: 0;
   padding: 0;
-  border: 1px dashed var(--primary);
+  border: 0;   /* the dashed line is an outline: a border took 2 px from the width, so words wrapped where the page does not */
   border-radius: 2px;
   background: transparent;
   color: var(--ink, #151515);
@@ -201,13 +201,14 @@
   overflow: hidden;
   white-space: pre-wrap;
   word-wrap: break-word;
-  outline: none;
+  outline: 1px dashed var(--primary);
+  outline-offset: 1px;
   transform-origin: center center;
   user-select: text;
   -webkit-user-select: text;
 }
 .le-textedit[hidden] { display: none !important; }
-.le-textedit:focus-visible { outline: none; }
+.le-textedit:focus-visible { outline: 1px dashed var(--primary); }
 @media (prefers-reduced-motion: reduce) {
   .le-scene,
   .le-scene * {

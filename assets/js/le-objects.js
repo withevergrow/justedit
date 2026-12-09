@@ -4464,6 +4464,12 @@
     if (!layer) return;
     this._place(this._editor, layer);
     var ed = this._editor;
+    /* a little slack each side: the browser measures some fonts a hair wider than the page does, and a word must not wrap here
+       when it does not wrap on the page */
+    var slack = 4;
+    ed.style.width = (parseFloat(ed.style.width) + slack * 2) + 'px';
+    ed.style.left = (parseFloat(ed.style.left) - slack) + 'px';
+    ed.style.padding = '0 ' + slack + 'px';
     ed.style.fontFamily = fontFamily(layer.font);
     ed.style.fontWeight = String(layer.weight || 400);
     ed.style.fontStyle = layer.italic ? 'italic' : 'normal';
