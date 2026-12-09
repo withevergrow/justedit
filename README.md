@@ -326,7 +326,7 @@ Map data is fetched only when you use Maps. Charts are JustEdit’s own code. QR
 <tr><td><a href="https://github.com/themesberg/flowbite-illustrations"><b>Flowbite Illustrations</b></a></td><td>52 scenes by Themesberg</td><td>MIT</td></tr>
 <tr><td><a href="https://openclipart.org"><b>Openclipart</b></a></td><td>55 flowers, <a href="docs/licenses/flowers.md">artists named</a></td><td>CC0 1.0</td></tr>
 <tr><td><a href="https://nappy.co"><b>Nappy</b></a></td><td>30 photos, <a href="assets/data/stock-local.json">photographers named</a></td><td>CC0 1.0</td></tr>
-<tr><td><a href="https://openverse.org"><b>Openverse</b></a></td><td>48 collage photos, <a href="assets/data/collages/photos.json">photographers named</a></td><td>CC BY 2.0 (38), CC0 (10)</td></tr>
+<tr><td><a href="https://openverse.org"><b>Openverse</b></a></td><td>48 collage photos, <a href="docs/licenses/collage-photos.md">credits</a></td><td>CC BY 2.0 (38), CC0 (10)</td></tr>
 <tr><td><a href="https://www.pexels.com"><b>Pexels</b></a></td><td>Photos on website pages, <a href="assets/photos/pages/credits.json">credits</a></td><td>Pexels License</td></tr>
 <tr><td><a href="https://pixabay.com"><b>Pixabay</b></a></td><td>Photos on website pages, <a href="assets/photos/landing/credits.json">credits</a></td><td>Pixabay Content License</td></tr>
 </table>
@@ -374,4 +374,4 @@ JustEdit is free and provided as is, without warranty. You use it at your own ri
 
 ## License
 
-[MIT](LICENSE) covers first-party application source code. Third-party libraries, fonts, models and media carry their own terms. Versions, files and full terms are in the [third-party notices](assets/vendor/LICENSES.md) and [artwork notices](docs/licenses/).
+[MIT](LICENSE) covers first-party application source code. Third-party libraries, fonts, models and media carry their own terms. The stock photos made for JustEdit are free for anyone to use under [CC0 1.0](assets/vendor/licenses/cc0-1.0-LEGALCODE.txt), with no credit needed. Versions, files and full terms are in the [third-party notices](assets/vendor/LICENSES.md) and [artwork notices](docs/licenses/).

@@ -84,7 +84,11 @@ gpt-image-2. `people-photo-40` … `-77` are transparent cut-outs (tag `cutout`)
 and position (`stock:people-photo#12`), so keep their ids and order. The people are not real. `method` in the manifest says
 whether a photo was made from text only or guided by a reference picture.
 
-## Commercial-use terms (checked 2026-11-18; not legal advice)
+## Licence of the library
+
+On 9 December 2026 the owner confirmed that Evergrow holds the rights to the AI-made photos in this library and dedicated them, with the OpenAI campaign and people photos, to the public domain under CC0 1.0 (`assets/vendor/licenses/cc0-1.0-LEGALCODE.txt`). The Nappy collection is CC0 1.0 as marked by Nappy. No Riverflow image is in the library.
+
+## Commercial-use terms (checked 2026-11-18; not legal advice; kept for the record)
 
 - **OpenAI (GPT Image, campaign photos):** OpenAI's Terms of Use assign to the user the rights in output they generate,
   subject to the terms and usage policies. Re-check the current terms before relying on them.

@@ -4,7 +4,7 @@
    scroll at 390 px in light and dark. */
 const cases = {};
 const ORIGINALS = require('../assets/data/stock-local.json').images.some((im) => im.model === 'photo/pixabay');
-const LICENCE_ROWS = 86 + (ORIGINALS ? 1 : 0);   /* 59 + the Pixabay people photos and cut-outs + the text reader models (5) + the sharper classic data + the hero photograph (Pexels) + HEIC photo support (4) + the photo and PDF hub hero photos (Pexels) + the site faces LE Display and LE Text (2) + the hub section scenes (OpenAI renders and a Pixabay photo) + the footer meadow and the footer scene (2) + the LE Wordmark face + its sans alternate, kept after the 2026 rename + the design graphics drawn for JustEdit (4) + Evergrow Editorial + the AI service logos of the Powered by Evergrow strip + the Nappy photo collection */
+const LICENCE_ROWS = 91 + (ORIGINALS ? 1 : 0);   /* 86 + Inter, YOLOS-tiny, all-MiniLM-L6-v2, the AI-made stock library and the collage photos (5); 59 + the Pixabay people photos and cut-outs + the text reader models (5) + the sharper classic data + the hero photograph (Pexels) + HEIC photo support (4) + the photo and PDF hub hero photos (Pexels) + the site faces LE Display and LE Text (2) + the hub section scenes (OpenAI renders and a Pixabay photo) + the footer meadow and the footer scene (2) + the LE Wordmark face + its sans alternate, kept after the 2026 rename + the design graphics drawn for JustEdit (4) + Evergrow Editorial + the AI service logos of the Powered by Evergrow strip + the Nappy photo collection */
 
 async function openAt(browser, base, url, width, theme) {
   const ctx = await browser.newContext({ viewport: { width, height: width > 600 ? 900 : 844 }, serviceWorkers: 'block', colorScheme: theme });

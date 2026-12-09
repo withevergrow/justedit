@@ -273,7 +273,7 @@ const body = `
           <div><dt>${totalItems}</dt><dd>components, fonts, models and art sets</dd></div>
           <div><dt>257</dt><dd>font families, all OFL-1.1 or Apache-2.0</dd></div>
           <div><dt>${OPEN.length}</dt><dd>permissive licences: ${OPEN.map((f) => LABEL[f]).join(', ')}</dd></div>
-          <div class="is-warn"><dt>1</dt><dd>optional LGPL module, fetched only for camera RAW files</dd></div>
+          <div class="is-warn"><dt>2</dt><dd>optional LGPL modules, fetched only for camera RAW and iPhone HEIC files</dd></div>
         </dl>
       </section>
       <div class="pg">
