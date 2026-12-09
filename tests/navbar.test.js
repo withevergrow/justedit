@@ -6,19 +6,19 @@ const cases = {};
 
 /* [address, section marked in the pill (null: none), aria-current on it, primary action text, its address] */
 const PAGES = [
-  ['/', null, null, 'Open Design Studio', '/studio/'],
-  ['/photo/', 'photo', 'page', 'Open Design Studio', '/studio/'],
+  ['/', null, null, 'Start designing', '/studio/'],
+  ['/photo/', 'photo', 'page', 'Start designing', '/studio/'],
   ['/pdf/', 'pdf', 'page', 'Open PDF Studio', '/pdf-studio/'],
   ['/pdf-editor/', 'pdf', 'true', 'Open PDF Studio', '/pdf-studio/'],
   ['/merge-pdf/', 'pdf', 'true', 'Open PDF Studio', '/pdf-studio/'],
-  ['/background-remover/', 'photo', 'true', 'Open Design Studio', '/studio/'],
-  ['/image-compressor/', 'photo', 'true', 'Open Design Studio', '/studio/'],
+  ['/background-remover/', 'photo', 'true', 'Start designing', '/studio/'],
+  ['/image-compressor/', 'photo', 'true', 'Start designing', '/studio/'],
   ['/office/', 'pdf', 'true', 'Open PDF Studio', '/pdf-studio/'],
-  ['/tools/', 'tools', 'page', 'Open Design Studio', '/studio/'],
-  ['/word-counter/', 'tools', 'true', 'Open Design Studio', '/studio/'],
+  ['/tools/', 'tools', 'page', 'Start designing', '/studio/'],
+  ['/word-counter/', 'tools', 'true', 'Start designing', '/studio/'],
   ['/recipes/', 'recipes', 'page', 'Open recipe studio', '/recipes/studio/'],
-  ['/about/', null, null, 'Open Design Studio', '/studio/'],
-  ['/svg-shape-generator/', 'photo', 'true', 'Open Design Studio', '/studio/']
+  ['/about/', null, null, 'Start designing', '/studio/'],
+  ['/svg-shape-generator/', 'photo', 'true', 'Start designing', '/studio/']
 ];
 
 async function pill(page) {
@@ -68,7 +68,7 @@ cases['hierarchy: the page\'s section is marked and the primary action matches t
     const want = sec ? [[sec, cur]] : [];
     if (JSON.stringify(got.marked) !== JSON.stringify(want)) bad.push(url + ' marked ' + JSON.stringify(got.marked) + ', want ' + JSON.stringify(want));
     if (got.cta !== cta || got.href !== href) bad.push(url + ' action "' + got.cta + '" ' + got.href + ', want "' + cta + '" ' + href);
-    if (got.links.join() !== 'Design,PDF,Convert,Tools,Recipes' || got.seps !== 1) bad.push(url + ' sections ' + got.links.join() + ' with ' + got.seps + ' divider');
+    if (got.links.join() !== 'Design,PDF,Convert,Tools,Photo looks' || got.seps !== 1) bad.push(url + ' sections ' + got.links.join() + ' with ' + got.seps + ' divider');
     await page.close();
   }
   /* Convert's two pages use the site's own pill (Convert marked, Open PDF Studio as the action), with their pair of
@@ -88,7 +88,7 @@ cases['hierarchy: the page\'s section is marked and the primary action matches t
       };
     });
     if (got.old) bad.push(url + ' still has its own header');
-    if (got.links !== 'Design,PDF,Convert,Tools,Recipes') bad.push(url + ' sections ' + got.links);
+    if (got.links !== 'Design,PDF,Convert,Tools,Photo looks') bad.push(url + ' sections ' + got.links);
     if (got.marked !== 'convert') bad.push(url + ' marked ' + got.marked);
     if (got.cta !== 'Open PDF Studio') bad.push(url + ' action ' + got.cta);
     if (got.tabs.join() !== (tab === 'to' ? 'to*,from' : 'to,from*')) bad.push(url + ' tabs ' + got.tabs.join());
@@ -123,7 +123,7 @@ cases['keyboard: Tab walks the pill in reading order with a visible focus ring']
     if (f) seen.push(f);
     if (f && f.name === 'cta') break;
   }
-  h.assert.equal(seen.map((s) => s.name).join(), 'brand,Design,PDF,Convert,Tools,Recipes,search,theme,menu,cta', 'tab order');
+  h.assert.equal(seen.map((s) => s.name).join(), 'brand,Design,PDF,Convert,Tools,Photo looks,search,theme,menu,cta', 'tab order');
   h.assert(seen.every((s) => s.ring), 'every item shows a focus ring: ' + JSON.stringify(seen));
   /* Enter on the menu button opens the drawer; Escape closes it and returns focus. */
   await page.focus('.le-top [data-menu]');

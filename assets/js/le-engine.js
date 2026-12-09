@@ -2285,7 +2285,7 @@
       var url = URL.createObjectURL(file);
       var img = new Image();
       img.onload = function () { URL.revokeObjectURL(url); res(img); };
-      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('Could not read that image.')); };
+      img.onerror = function () { URL.revokeObjectURL(url); rej(new Error('Could not open that file. Use a JPG, PNG or WebP picture.')); };
       img.src = url;
     });
   }

@@ -167,13 +167,22 @@
   function fontUrl(slug, weight, italic) {
     return asset('assets/fonts/library/' + slug + '/' + slug + '-' + weight + (italic ? '-italic' : '') + '.woff');
   }
+  /* A font that never arrives (a blocked decoder, a stalled download) must not hold a save forever:
+     after FONT_WAIT ms the wait fails and the caller falls back to a standard font. */
+  var FONT_WAIT = 30000;
+  function fontInTime(p) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error('The font took too long to load')); }, FONT_WAIT);
+      Promise.resolve(p).then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
   var byteCache = {};
   function fontBytes(face, weight, italic) {
     var key = face.slug + weight + (italic ? 'i' : '');
     if (byteCache[key]) return byteCache[key];
     var job;
     if (LE.fonts && typeof LE.fonts.bytes === 'function') {
-      job = Promise.resolve().then(function () { return LE.fonts.bytes(face.family, weight, italic); }).catch(function () { return null; });
+      job = Promise.resolve().then(function () { return fontInTime(LE.fonts.bytes(face.family, weight, italic)); }).catch(function () { return null; });
     } else job = Promise.resolve(null);
     byteCache[key] = job.then(function (buf) {
       if (buf && (buf.byteLength || buf.length)) return new Uint8Array(buf);

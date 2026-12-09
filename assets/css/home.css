@@ -2153,3 +2153,32 @@ html:not(.lh-still) .lh-demo:not(.is-saved) .lh-d-saved { opacity: 0; }
 /* Right to left (docs/I18N.md): the hero words mirror; the drawn art and the sky keep their layout. */
 [dir="rtl"] .lh-deco, [dir="rtl"] .lh-art, [dir="rtl"] .lh-rot { direction: ltr; }
 [dir="rtl"] .lh-hero .lh-hero-copy, [dir="rtl"] .lh-home .lh-priv-head { text-align: right; direction: rtl; }
+
+/* ---------- Clarity pass: wrapping job chips, seven start tiles, developer block, tap targets ---------- */
+@media (max-width: 959px) {
+  .lh-hero .hp-pdfjobs { flex-wrap: wrap; overflow: visible; }
+  .hp-pdfjobs a { white-space: normal; }
+}
+:root:not([data-lh-plain]) .lh-home .hp-starts > li.lh-ft:first-child { grid-row: span 3; }
+:root:not([data-lh-plain]) .lh-home .hp-starts > li.lh-ft > .hp-start { min-height: 184px; }
+:root:not([data-lh-plain]) .lh-home .hp-starts > li.lh-ft:first-child > .hp-start { min-height: 580px; }
+:root:not([data-lh-plain]) .lh-home .lh-sart-photo img:nth-child(1) { width: 38%; right: 46%; top: 8%; transform: rotate(-7deg); }
+:root:not([data-lh-plain]) .lh-home .lh-sart-photo img:nth-child(2) { width: 46%; right: 6%; top: 6%; transform: rotate(5deg); z-index: 1; }
+:root:not([data-lh-plain]) .lh-home .lh-sart-photo img:nth-child(3) { width: 42%; right: 18%; top: 30%; transform: rotate(-2deg); z-index: 2; }
+@media (max-width: 899px) {
+  :root:not([data-lh-plain]) .lh-home .hp-starts > li.lh-ft:first-child > .hp-start { min-height: 220px; }
+  :root:not([data-lh-plain]) .lh-home .lh-sart-photo img:nth-child(1) { display: block; }
+  :root:not([data-lh-plain]) .lh-home .lh-sart-photo img:nth-child(n+2) { display: none; }
+  :root:not([data-lh-plain]) .lh-home .lh-sart-photo img:nth-child(1) { width: 44%; right: 6%; top: 18%; transform: rotate(4deg); }
+}
+.lh-dev { max-width: 760px; margin-inline: auto; }
+.lh-dev-code { margin: 0 0 var(--s-4); padding: 16px 18px; overflow-x: auto; border-radius: var(--r-lg, 16px); background: #141414; color: #E6E6E6; font: 500 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+.lh-dev-links { display: flex; flex-wrap: wrap; gap: var(--s-2); margin: 0; }
+/* Inline links in running text: at least 24px to hit (44px on a phone) without changing how the lines sit. */
+.lh-pop-alt a, .hp-faq .hp-head p a { display: inline-block; padding-block: 4px; margin-block: -4px; }
+@media (max-width: 640px), (pointer: coarse) {
+  .lh-pop-alt a, .hp-faq .hp-head p a { padding-block: 13px; margin-block: -13px; }
+}
+@media (max-width: 959px) { .lh-hero .hp-pdfjobs { justify-content: center; } }
+@media (max-width: 639px) { .lh-hero .hp-ways { display: none; } }
+@media (max-width: 899px) { :root:not([data-lh-plain]) .lh-home .hp-starts > li.lh-ft:first-child > .hp-start { min-height: 220px; } :root:not([data-lh-plain]) .lh-home .hp-starts > li.lh-ft > .hp-start { min-height: 220px; } }

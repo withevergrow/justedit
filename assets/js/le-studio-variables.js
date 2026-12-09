@@ -491,6 +491,8 @@
   function sampleCsv(c, list) {
     var p = c.S.project, s = p && ST.samples[p.id];
     if (s && s.rows) return s.rows;
+    /* A quick maker's own example list (makers/printkit.js openMany). */
+    if (ST.bulk && ST.bulk.example && p && ST.bulk.project === p.id) return ST.bulk.example;
     var head = list.map(function (d) { return d.key; });
     var one = list.map(function (d) { var v = d.sample != null ? String(d.sample) : (c.scene._doc.values && c.scene._doc.values[d.key] != null && d.type !== 'image' ? String(c.scene._doc.values[d.key]) : ''); return /[",\n]/.test(v) ? '"' + v.replace(/"/g, '""') + '"' : v; });
     return head.join(',') + '\n' + one.join(',') + '\n';
@@ -501,16 +503,30 @@
     b.fixed = {};
   }
   function viewList(c, view, list, b, next) {
-    view.appendChild(el('<p class="vx-lead" data-le-help="bulk.list">Bring a list: one row for each person. The first row names the columns. It is read on this device and never uploaded.</p>'));
     var k0 = (list.filter(function (d) { return d.type === 'text'; })[0] || list[0] || {}).key || 'name';
-    view.appendChild(el('<p class="mk-hint vx-tokens-explain">In your design, <code>{{' + esc(k0) + '}}</code> is a blank that gets filled in. Each column of your list fills the blank with the same name, so a column called <b>' + esc(k0) + '</b> fills <code>{{' + esc(k0) + '}}</code> on every page.</p>'));
+    /* A design with a name field takes a plain list of names, one per line, with no column titles. */
+    var names = list.some(function (d) { return d.key === 'name' && d.type === 'text'; });
+    var exampleOn = !!(b.table && b.table.source === 'example');
+    if (names) {
+      view.appendChild(el('<h3 class="vx-lead vx-names-h" data-le-help="bulk.list">Paste your names (one per line)</h3>'));
+      view.appendChild(el('<p class="mk-hint vx-tokens-explain">You get one copy for each name. Everything else stays as it is in your design. Read on this device, never uploaded.</p>'));
+    } else {
+      view.appendChild(el('<p class="vx-lead" data-le-help="bulk.list">Bring a list: one row for each person. The first row names the columns. It is read on this device and never uploaded.</p>'));
+      view.appendChild(el('<p class="mk-hint vx-tokens-explain">Your design has a spot called <b>' + esc(k0) + '</b>. A column with the same title fills that spot, one copy for each row.</p>'));
+    }
     view.appendChild(clip('quick-makers', 'bulk-create', 'Watch how a list becomes a page for each person'));
-    var area = el('<div class="vx-drop"><label for="vx-paste" class="vx-mini-label">Paste from a spreadsheet</label><textarea id="vx-paste" class="sx-input vx-paste" rows="5" spellcheck="false" autocomplete="off"></textarea>' +
+    var area = el('<div class="vx-drop"><label for="vx-paste" class="vx-mini-label">' + (names ? 'Names, or a spreadsheet with a column for each part' : 'Paste from a spreadsheet') + '</label><textarea id="vx-paste" class="sx-input vx-paste" rows="5" spellcheck="false" autocomplete="off"></textarea>' +
       '<div class="vx-row vx-pick"><label class="btn">' + c.ic('file') + '<span>Choose a file</span><input type="file" accept=".csv,.tsv,.txt,.xlsx,.xlsm,.xls,.ods,text/csv,text/tab-separated-values" hidden></label>' +
-      '<button type="button" class="btn btn-ghost" data-a="type" data-le-help="bulk.type" data-le-help-at="inline">Type it here</button><button type="button" class="btn btn-ghost" data-a="sample" data-le-help="bulk.example" data-le-help-at="inline">Try the example list</button></div>' +
-      '<p class="mk-hint">CSV, TSV or Excel. Drop a file here too. <b>Try the example list</b> fills in a few made-up people so you can see how it works. Replace them with your own.</p><p class="vx-status" role="status" aria-live="polite"></p></div>');
+      '<button type="button" class="btn btn-ghost" data-a="type" data-le-help="bulk.type" data-le-help-at="inline">Type it here</button><button type="button" class="btn btn-ghost" data-a="sample" data-le-help="bulk.example" data-le-help-at="inline"' + (exampleOn ? ' hidden' : '') + '>Try the example list</button></div>' +
+      '<p class="mk-hint">CSV, TSV or Excel. Drop a file here too.' + (exampleOn ? ' The example list is loaded: replace it with your own.' : ' <b>Try the example list</b> fills in a few made-up people so you can see how it works.') + '</p><p class="vx-status" role="status" aria-live="polite"></p></div>');
     var ta = area.querySelector('textarea'), status = area.querySelector('.vx-status');
-    ta.placeholder = sampleCsv(c, list).split('\n').slice(0, 3).join('\n').replace(/,/g, '\t');
+    /* One name per line, no commas or tabs and no "name" title: the title is added so every line is a name. */
+    function namesFirst(text) {
+      if (!names || /[,\t;]/.test(text)) return text;
+      var first = text.trim().split(/\r?\n/)[0].trim().toLowerCase();
+      return /^(names?|full names?|students?|student names?|recipients?)$/.test(first) ? text : 'name\n' + text;
+    }
+    ta.placeholder = names ? 'Amara Okafor\nLeo Fernandes\nMei Tanaka' : sampleCsv(c, list).split('\n').slice(0, 3).join('\n').replace(/,/g, '\t');
     function show() {
       if (!b.table) { status.textContent = ''; return; }
       status.textContent = plural(b.table.rows.length, 'row') + ' · ' + plural(b.table.columns.length, 'column') + (b.table.source === 'xlsx' && b.table.sheet ? ' · sheet “' + b.table.sheet + '”' : '') + (b.table.warnings.length ? ' · ' + b.table.warnings.join(' ') : '');
@@ -522,7 +538,7 @@
       pasteT = setTimeout(function () {
         if (!ta.value.trim()) { b.table = null; show(); if (btn) btn.disabled = true; return; }
         if (ta.value.length > V().LIMITS.pasteChars) { status.textContent = 'That is too much to paste here. Save it as a CSV file and choose it instead.'; return; }
-        setTable(c, b, V().parseCSV(ta.value), list); show();
+        setTable(c, b, V().parseCSV(namesFirst(ta.value)), list); show();
       }, 200);
     });
     function file(f) {
@@ -543,6 +559,10 @@
     area.addEventListener('drop', function (e) { e.preventDefault(); e.stopPropagation(); area.classList.remove('is-over'); file(e.dataTransfer.files && e.dataTransfer.files[0]); });
     area.querySelector('[data-a=sample]').onclick = function () {
       setTable(c, b, V().parseCSV(sampleCsv(c, list), { source: 'example' }), list);
+      /* Loaded: the button goes, so the next step is the only thing to press. */
+      this.hidden = true;
+      var hint = area.querySelector('.vx-pick + .mk-hint');
+      if (hint) hint.textContent = 'CSV, TSV or Excel. Drop a file here too. The example list is loaded: replace it with your own.';
       var s = c.S.project && ST.samples[c.S.project.id];
       if (s && s.photos && s.photos.length && needsPhotos(list)) {
         status.textContent = 'Getting the example photos…';
@@ -557,6 +577,7 @@
     if (b.grid && b.table) view.appendChild(grid(c, b, list));
     var btn = primary(c, view, next === 'match' ? 'Next: which column is which' : 'Next', function () { go(c, next); }, !(b.table && b.table.rows.length));
     show();
+    if (b.focusList) { b.focusList = false; setTimeout(function () { if (ta.isConnected) try { ta.focus({ preventScroll: false }); } catch (e) {} }, 60); }
   }
   /* A small grid to type rows: a table on wide screens, one card per row on a phone. */
   function grid(c, b, list) {
@@ -913,7 +934,9 @@
     view.appendChild(note);
     if (b.done) showDone(c, b, doneBox);
     var n = Math.min(rows.length, o.kind === 'pages' ? Math.max(0, cap) : cap2);
-    var btn = primary(c, view, b.done ? 'Create again' : 'Create ' + plural(n, 'design'), function () { start(c, b, rows.slice(0, n), doc, list, prog, doneBox, btn); }, !n);
+    /* The button says what comes out: one PDF is a download of n pages, the rest are n designs. */
+    var goLabel = o.kind === 'pdf' ? 'Download PDF (' + plural(n, 'page') + ')' : o.kind === 'sheet' ? 'Download PDF to print' : 'Create ' + plural(n, 'design');
+    var btn = primary(c, view, b.done ? (o.kind === 'pdf' ? 'Download again' : 'Create again') : goLabel, function () { start(c, b, rows.slice(0, n), doc, list, prog, doneBox, btn); }, !n);
     function save() { lsSet('le-bulk-out', { kind: o.kind, format: o.format, scale: o.scale, paper: o.paper, cellW: 0, marks: o.marks }); }
   }
   /* Just the name column: the project name holds the first person's name, so it never goes in the pattern. */
@@ -962,7 +985,7 @@
       b.done = { blob: res.blob, name: name, count: res.count, bytes: res.bytes, ms: res.ms, problems: res.problems, sheets: res.sheets };
       c.download(res.blob, name);
       showDone(c, b, doneBox);
-      btn.textContent = 'Create again';
+      btn.textContent = o.kind === 'pdf' ? 'Download again' : 'Create again';
     }).catch(function (e) {
       prog.hidden = true; btn.hidden = false; btn.disabled = false; b.job = null;
       c.toast(e && e.message || 'Creating stopped. Your design is safe.');
@@ -971,7 +994,7 @@
   function showDone(c, b, box) {
     var d = b.done;
     box.hidden = false;
-    box.innerHTML = '<p><b>Downloaded ' + esc(d.name) + '</b> · ' + (d.sheets ? plural(d.sheets, 'sheet') : plural(d.count, 'design')) + ' · ' + esc(c.fmtBytes(d.bytes)) + ' · ' + fmtTime(d.ms) + '</p>' + (d.problems && d.problems.length ? '<p class="mk-hint">' + plural(d.problems.length, 'note') + (/zip$/.test(d.name) ? ' in problems.csv inside the zip.' : '.') + '</p>' : '') + '<button type="button" class="btn btn-sm btn-ghost">Download again</button>';
+    box.innerHTML = '<p><b>Downloaded ' + esc(d.name) + '</b> · ' + (d.sheets ? plural(d.sheets, 'sheet') : plural(d.count, /[.]pdf$/.test(d.name) ? 'page' : 'design')) + ' · ' + esc(c.fmtBytes(d.bytes)) + (d.ms >= 1000 ? ' · ' + fmtTime(d.ms) : '') + '</p>' + (d.problems && d.problems.length ? '<p class="mk-hint">' + plural(d.problems.length, 'note') + (/zip$/.test(d.name) ? ' in problems.csv inside the zip.' : '.') + '</p>' : '') + '<button type="button" class="btn btn-sm btn-ghost">Download again</button>';
     box.querySelector('button').onclick = function () { c.download(d.blob, d.name); };
   }
   function addPages(c, b, rows, doc) {

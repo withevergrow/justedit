@@ -118,7 +118,7 @@
         if (r2 === 1) vis[n - 1].classList.add('lh-q4');
       });
     }
-    function set(open) { dir.classList.toggle('is-open', open); tg.setAttribute('aria-expanded', open); tg.textContent = open ? 'Show fewer tools' : 'Show all ' + all.length + ' tools'; fill(); }
+    function set(open) { dir.classList.toggle('is-open', open); tg.setAttribute('aria-expanded', open); tg.textContent = open ? 'Show fewer tools' : 'Show all tools'; fill(); }
     set(false);
     tg.addEventListener('click', function () { set(!dir.classList.contains('is-open')); });
     function later() { setTimeout(fill, 0); }

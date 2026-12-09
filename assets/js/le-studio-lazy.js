@@ -47,7 +47,7 @@
   /* Folders on this device as a photo source (le-studio-folders.js): Add folder in Photos and the large gallery. Loaded as
      the pointer nears Add folder, or when the Photos panel or the gallery opens and folders were added before. */
   M.defer({ id: 'folders', src: JS + 'le-studio-folders.js', css: CSS + 'studio-folders.css', label: 'folders' });
-  M.defer({ id: 'color', src: JS + 'le-studio-color.js', css: CSS + 'studio-color.css', label: 'colour tools', deps: ['assets'], panels: { replace: 'Replace', brand: 'Brand kit' }, doc: function (pages) { return anyPage(pages, function (p) { return p.background && p.background.spec; }); }, idle: 2 });
+  M.defer({ id: 'color', src: JS + 'le-studio-color.js', css: CSS + 'studio-color.css', label: 'colour tools', deps: ['assets'], panels: { replace: 'Swap colours & fonts', brand: 'Brand kit' }, doc: function (pages) { return anyPage(pages, function (p) { return p.background && p.background.spec; }); }, idle: 2 });
   /* Find and replace text (le-studio-findtext.js): Replace all › Text. Ctrl+F opens Find and Ctrl+H Replace when focus is in
      the studio but not in a field; with no design open, or from a field, the browser's own find still runs. */
   M.defer({ id: 'findtext', src: JS + 'le-studio-findtext.js', css: CSS + 'studio-findtext.css', label: 'find and replace', deps: ['color'], cmds: ['findText'], idle: 5, features: ['studio.replace'] });

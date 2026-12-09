@@ -243,10 +243,24 @@
       return draw(res, edge);
     }).then(function (cv) { return LE.toBlob(cv, type || 'image/webp', quality == null ? 0.84 : quality); });
   }
+  /* Offline before the templates were ever saved: say so once, above the cards, instead of a page of empty boxes. */
+  var OFFLINE_T = 'Templates need a connection the first time. Connect once and they are saved for offline use.';
+  function offlineNote(img) {
+    if (navigator.onLine !== false || !img || !img.closest) return;
+    var grid = img.closest('.tpg-grid');
+    var host = grid && (grid.closest('#sx-panel-body') || grid.closest('.sx-modal') || grid.parentNode);
+    if (!host || host.querySelector('.tpg-offline')) return;
+    var n = el('<p class="sx-note tpg-offline" role="status"></p>');
+    n.textContent = OFFLINE_T;
+    var first = host.querySelector('.tpg-grid');
+    var at = first;
+    while (at && at.parentNode !== host) at = at.parentNode;
+    host.insertBefore(n, at || host.firstChild);
+  }
   function livePreview(t, img) {
     var key = t.id;
     if (!ST.live[key]) ST.live[key] = render(t.id, 480, 'image/jpeg', 0.86).then(function (b) { return URL.createObjectURL(b); });
-    ST.live[key].then(function (u) { img.src = u; var sk = img.closest('.tpg-art').querySelector('.skel'); if (sk) sk.remove(); img.closest('.tpg-art').classList.add('is-live'); }, function () { img.closest('.tpg-art').classList.add('is-broken'); });
+    ST.live[key].then(function (u) { img.src = u; var sk = img.closest('.tpg-art').querySelector('.skel'); if (sk) sk.remove(); img.closest('.tpg-art').classList.add('is-live'); }, function () { img.closest('.tpg-art').classList.add('is-broken'); offlineNote(img); });
   }
 
   /* ---------- Using a template ---------- */
@@ -351,7 +365,7 @@
       });
     }).catch(function (err) {
       busy = false;
-      c.toast((err && err.message && !/^missing/.test(err.message) ? err.message : 'This template did not download. Check your connection and try again.'));
+      c.toast(navigator.onLine === false ? OFFLINE_T : (err && err.message && !/^missing/.test(err.message) ? err.message : 'This template did not download. Check your connection and try again.'));
       return null;
     });
   }

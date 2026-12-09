@@ -446,7 +446,7 @@
     ['PDF Studio', 'pdf-studio/', 'Sign, fill, annotate, merge and reorder pages'],
     ['Convert to PDF', 'convert-to-pdf/', 'Word, Excel, PowerPoint, images and text to PDF'],
     ['Convert PDF to anything', 'convert-pdf/', 'PDF to Word, Excel, CSV, PowerPoint, JPG, PNG or text'],
-    ['Recipes', 'recipes/', 'Apply, edit and share a list of photo edits'],
+    ['Photo looks', 'recipes/', 'Apply, edit and share a list of photo edits'],
     ['Image compressor', 'image-compressor/', 'Shrink a photo for the web or email'],
     ['Image resizer', 'image-resizer/', 'Change pixel size or use a social preset'],
     ['Image converter', 'image-converter/', 'JPG, PNG, WebP'],
@@ -588,7 +588,7 @@
         item('pdf-studio/', 'PDF Studio', 'pdfstudio', '', 'drawer.pdfStudio') +
         item('convert-to-pdf/', 'Convert to PDF', 'convert', '', 'drawer.convertToPdf') +
         item('convert-pdf/', 'Convert PDF to anything', 'convert', '', 'drawer.convertPdf') +
-        item('recipes/', 'Recipes', 'recipes', '', 'drawer.recipes') +
+        item('recipes/', 'Photo looks', 'recipes', '', 'drawer.recipes') +
         /* Every app, maker and tool in its category (assets/data/apps.json), drawn when the menu first opens. */
         '<div class="le-label" id="le-apps-h" data-i18n="drawer.apps">Apps</div>' +
         '<div class="le-apps" data-le-apps role="group" aria-labelledby="le-apps-h">' +
@@ -617,7 +617,7 @@
     ['convert', 'Convert', 'convert-to-pdf/', 'Convert files to PDF and PDF to anything', 'nav.convert'],
     null,
     ['tools', 'Tools', 'tools/', 'Every single-step tool on one page', 'nav.tools'],
-    ['recipes', 'Recipes', 'recipes/', 'Photo recipes for every occasion', 'nav.recipes']
+    ['recipes', 'Photo looks', 'recipes/', 'One-tap photo looks for every occasion', 'nav.recipes']
   ];
   /* Pages that are a section, or a hub that belongs to one. */
   var SECTION_OF = {
@@ -630,11 +630,11 @@
   var SECTION_OF_CAT = { image: 'photo', pdf: 'pdf', text: 'tools', dev: 'tools' };
   /* The one primary action, by section. Pages in no section open the Design Studio. */
   var CTA = {
-    photo: ['studio/', 'Open Design Studio', 'cta.photoStudio'],
+    photo: ['studio/', 'Start designing', 'cta.photoStudio'],
     pdf: ['pdf-studio/', 'Open PDF Studio', 'cta.pdfStudio'],
     recipes: ['recipes/studio/', 'Open recipe studio', 'cta.recipeStudio'],
     convert: ['pdf-studio/', 'Open PDF Studio', 'cta.pdfStudio'],
-    '': ['studio/', 'Open Design Studio', 'cta.photoStudio']
+    '': ['studio/', 'Start designing', 'cta.photoStudio']
   };
   /* Where this page sits: body[data-le-section] wins, then the address, the tool category, then the breadcrumb's hub. */
   function navSection() {

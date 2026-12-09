@@ -180,7 +180,8 @@
   var WIZ = ['Online search', 'More libraries', 'Done'];
   function welcome(first) {
     dlg.wizard = true;
-    var ovOn = !U().sources || U().sources().openverse !== false;
+    /* Off until the person turns it on (privacy first); a choice made before is kept. */
+    var ovOn = !!(U().sources && U().sources().openverse === true);
     var b = el('<div class="pls-view pls-welcome">' +
       '<div class="pls-hero" aria-hidden="true"><span class="pls-tile t1"></span><span class="pls-tile t2"></span><span class="pls-tile t3"></span><span class="pls-hero-ic">' + ic('photos') + '</span></div>' +
       '<h2>Find more free photos online</h2>' +

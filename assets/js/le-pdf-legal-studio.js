@@ -129,7 +129,7 @@
     h.appendChild(el('p', 'lg-eyebrow', 'Legal pack'));
     h.appendChild(el('h3', 'lg-title', esc(title)));
     if (sub) h.appendChild(el('p', 'lg-sub', esc(sub)));
-    h.appendChild(el('p', 'lg-private', ic('lock') + '<span>Runs on this device. Files never leave it.</span>'));
+    h.appendChild(el('p', 'lg-private', ic('lock') + '<span>Works offline. Your bills, IDs, and photos never leave your device.</span>'));
     pane.appendChild(h);
     var body = el('div', 'lg-body');
     pane.appendChild(body);

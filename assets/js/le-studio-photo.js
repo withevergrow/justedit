@@ -356,10 +356,22 @@
   function list(names, none) { return names.length ? names.slice(0, 3).join(', ') + (names.length > 3 ? ' +' + (names.length - 3) : '') : none; }
 
   function removeSub(l) { var cut = l && l.cutout; return cut ? (cut.enabled === false ? 'Original shown' : 'Removed') : l && l.removeBg ? 'Plain colour removed' : 'AI or a plain colour'; }
-  function cropSub(l) {
-    var cr = l && l.crop, cropped = !!(cr && (cr.w < 0.999 || cr.h < 0.999)), turned = !!(l && l.rotation);
-    return cropped && turned ? 'Cropped and turned' : cropped ? 'Cropped' : turned ? 'Turned ' + Math.round(l.rotation) + '°' : 'Frame, rotate, flip';
+  /* Cropped by the person, not just trimmed to fill its box: a photo placed in a box of another shape already shows only the
+     middle part (the cover crop), and that is not a crop anyone made. */
+  function isCropped(l) {
+    var cr = l && l.crop;
+    if (!cr || (cr.w >= 0.999 && cr.h >= 0.999)) return false;
+    var C = window.LEStudio, m = C && C.mem && l.src ? C.mem[l.src] : null, cv = m && m.canvas;
+    if (!cv || !cv.width || !cv.height || !l.w || !l.h) return true;
+    var A = cv.width / cv.height, T = l.w / l.h;
+    var fw = A > T ? T / A : 1, fh = A > T ? 1 : A / T;
+    return cr.w < fw - 0.01 || cr.h < fh - 0.01;
   }
+  function cropSub(l) {
+    var cropped = isCropped(l), turned = !!(l && l.rotation);
+    return cropped && turned ? 'Cropped and turned' : cropped ? 'Cropped' : turned ? 'Turned ' + Math.round(l.rotation) + '°' : 'Not cropped';
+  }
+  function removeOn(l) { return !!(l && ((l.cutout && l.cutout.enabled !== false) || l.removeBg)); }
   /* The tools that act on the selection work on this photo: select it first (the home also edits a base photo nobody picked). */
   function mine(c, id) { var s = c.one && c.one(); if (!s || s.id !== id) c.scene.select([id]); }
   /* A free photo that came in at the standard size: fetch the full-size picture before an edit that needs the pixels
@@ -518,7 +530,7 @@
     var row1 = el('div', 'ph-cards-2');
     wrap.appendChild(row1);
     var cut = img.cutout;
-    /* Remove background and Crop: the card head is the one-tap job, drawn as a button (accent, filled) so the first tap is
+    /* Remove background and Crop: the card head is the one-tap job, drawn as a button (tinted only while in use) so the first tap is
        obvious; the quick row under it holds the related tools. Heads that drill in are plain, with a chevron. */
     var cutGo = function () { mine(c, id); withFull(c, id).then(function () { if (c.L(id)) { mine(c, id); c.cmd('cutout'); } }); };
     cards.remove = card(c, row1, {
@@ -528,12 +540,15 @@
         onClick: function () { plainOn(c, id); openPage(c, body, o, 'plain', false); } }]
     });
     cards.remove.head.setAttribute('data-act', 'removeBg');
+    cards.remove.head.classList.toggle('is-on', removeOn(img));
     cards.crop = card(c, row1, {
       id: 'crop', title: 'Crop', icon: 'crop', half: true, action: true, help: 'edit.crop', sub: cropSub(img), onOpen: function () { c.startCrop(id); }, qLabel: 'Rotate and flip',
       quick: [
         { id: 'rotate', label: 'Rotate', icon: 'rotate', title: 'Rotate 90°', onClick: function () { var l = L(); c.patch(id, { rotation: ((l.rotation || 0) + 90) % 360 }); } },
         { id: 'flip', label: 'Flip', icon: 'flip', title: 'Flip horizontally', pressed: !!img.flipX, onClick: function () { c.patch(id, { flipX: !L().flipX }); } }]
     });
+
+    cards.crop.head.classList.toggle('is-on', isCropped(img));
 
     /* Adjust, with four one-tap fixes. */
     var n = adjustCount(img);
@@ -664,6 +679,8 @@
       }
       cards.remove.sub(removeSub(l));
       cards.crop.sub(cropSub(l));
+      cards.remove.head.classList.toggle('is-on', removeOn(l));
+      cards.crop.head.classList.toggle('is-on', isCropped(l));
       var cutT = cards.remove.head.querySelector('b'), cutL = l.cutout ? 'Cut-out options' : 'Remove background';
       if (cutT.textContent !== cutL) cutT.textContent = cutL;
       cards.remove.quick.querySelector('[data-id=plain]').setAttribute('aria-pressed', String(!!l.removeBg));

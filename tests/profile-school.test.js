@@ -3,11 +3,11 @@
    home page's everyday PDF job buttons. */
 const cases = {};
 
-cases['home: five plain PDF job buttons above the fold, each a labelled link'] = async ({ browser, base, h }) => {
+cases['home: five plain job buttons above the fold, each a labelled link'] = async ({ browser, base, h }) => {
   for (const vp of ['desktop', 'phone']) {
     const page = await h.open(browser, base, '/', vp);
     const jobs = await page.evaluate(() => [...document.querySelectorAll('.hp-pdfjobs a')].map((a) => ({ t: a.textContent.trim(), href: a.getAttribute('href'), top: a.getBoundingClientRect().top, h: a.getBoundingClientRect().height })));
-    h.assert.equal(jobs.map((j) => j.t).join('|'), 'Compress a PDF|Merge PDFs|Sign a PDF|Make an invoice|Edit a PDF', 'job labels at ' + vp);
+    h.assert.equal(jobs.map((j) => j.t).join('|'), 'Edit a photo|Make an invitation|Remove a background|Sign a PDF|Make an invoice', 'job labels at ' + vp);
     h.assert(jobs.every((j) => j.href && j.h >= 40), 'jobs have targets and are tappable at ' + vp);
     if (vp === 'desktop') h.assert(jobs.every((j) => j.top < 900), 'jobs sit above the fold on desktop');
     h.assert(await h.noOverflow(page), 'no sideways scroll at ' + vp);

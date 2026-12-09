@@ -63,10 +63,12 @@
 .ph-card.is-half .ph-card-h:has(.ph-card-go) { grid-template-columns: minmax(0, 1fr) auto; }
 .ph-card.is-half .ph-card-ic { display: none; }
 .ph-card.is-half .ph-card-t b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-/* A head that does the card's job at once (Remove background, Crop): an inset button in the accent tint, so it reads as
-   the first tap. Not a second filled primary: the panel kit keeps solid fills for the footer. */
+/* A head that does the card's job at once (Remove background, Crop): an inset button, so it reads as the first tap. Not a
+   second filled primary: the panel kit keeps solid fills for the footer. The selected tint marks only one that is in use
+   (a background removed, a photo cropped), never both for no reason. */
 .ph-card-h.is-action { width: auto; margin: 6px 6px 8px; padding: 7px 10px; min-height: 46px; border-radius: var(--r-sm, 8px);
-  background: var(--selected-bg, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--selected-edge, var(--line)); }
+  background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--line); }
+.ph-card-h.is-action.is-on { background: var(--selected-bg, var(--surface-2)); box-shadow: inset 0 0 0 1px var(--selected-edge, var(--line)); }
 .ph-card-h.is-action .ph-card-t b { color: var(--accent); }
 .ph-card-h.is-action:hover { background: var(--fill-2); }
 .ph-card-h.is-action:active { background: var(--fill-2); transform: scale(var(--pk-press, 0.97)); }

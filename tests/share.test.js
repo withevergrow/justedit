@@ -294,6 +294,7 @@ cases['print shop: maker business cards → spec page, trim and bleed boxes, cro
   /* Through the Download panel row. */
   await h.openPanel(page, 'export', { tab: 'image' });
   h.assert.equal(await page.getAttribute('#sx-panel-body [data-act="printshop"]', 'data-le-help'), 'printshop.open');
+  await page.click('#sx-panel-body .sxe-ways-s');   /* under More ways to save */
   await page.click('#sx-panel-body [data-act="printshop"]');
   await page.waitForSelector('dialog.lps-sheet[open]');
   await page.click('dialog.lps-sheet .lps-seg[aria-label="Pages"] [data-v="all"]');

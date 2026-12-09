@@ -224,7 +224,10 @@
       it.rm.addEventListener('click', function () { remove(it); });
       return it;
     }
-    function outName(it) { return base(it.file.name) + '-' + String(target).replace('.', '_') + 'kb.jpg'; }
+    function outName(it) {
+      if (it.r && it.r.kept) return it.file.name;
+      return base(it.file.name) + '-' + String(target).replace('.', '_') + 'kb.jpg';
+    }
     function remove(it) {
       URL.revokeObjectURL(it.url0); if (it.url1) URL.revokeObjectURL(it.url1);
       it.li.remove(); items.splice(items.indexOf(it), 1);
@@ -252,7 +255,8 @@
       try {
         if (!it.img) it.img = await load(it.file);
         var b = box(), bytes = Math.floor(target * 1000);
-        var r = await S.encodeUnder(it.img, { bytes: bytes, w: b && b.w, h: b && b.h });
+        var same = !b && it.file.size <= bytes;
+        var r = same ? { blob: it.file, q: 1, w: it.img.naturalWidth || it.img.width, h: it.img.naturalHeight || it.img.height, under: true, scaled: false, kept: true } : await S.encodeUnder(it.img, { bytes: bytes, w: b && b.w, h: b && b.h });
         if (items.indexOf(it) < 0 || ver !== my) return;
         it.blob = r.blob; it.ver = my; it.r = r;
         if (it.url1) URL.revokeObjectURL(it.url1);
@@ -262,8 +266,10 @@
         it.meta.innerHTML = '';
         var a = doc.createElement('s'); a.textContent = S.kb(it.file.size);
         var bb = doc.createElement('b'); bb.textContent = S.kb(r.blob.size);
-        it.meta.append(a, ' → ', bb, ' · ' + r.w + ' × ' + r.h + ' px · quality ' + Math.round(r.q * 100) + '%');
-        if (!r.under) it.meta.append(doc.createElement('br'), 'This pixel size cannot get under ' + target + ' KB. Pick “Keep shape” or a smaller size.');
+        if (r.kept) it.meta.append(a, ' · ' + r.w + ' × ' + r.h + ' px', doc.createElement('br'), 'Already under ' + target + ' KB, left as it was.');
+        else it.meta.append(a, ' → ', bb, ' · ' + r.w + ' × ' + r.h + ' px · quality ' + Math.round(r.q * 100) + '%');
+        if (r.kept) {}
+        else if (!r.under) it.meta.append(doc.createElement('br'), 'This pixel size cannot get under ' + target + ' KB. Pick “Keep shape” or a smaller size.');
         else if (r.scaled) it.meta.append(doc.createElement('br'), 'Made smaller in pixels so it stays sharp.');
         it.dl.disabled = false;
       } catch (e) {
@@ -297,7 +303,7 @@
       var ready = items.filter(function (it) { return it.blob && it.ver === ver; });
       ready.forEach(function (it, i) { setTimeout(function () { dl(it.blob, outName(it)); }, i * 350); });
       ui.state('done').step(3);
-      T.notice($('#note', root), { kind: 'done', title: 'Saved ' + ready.length + ' photo' + (ready.length > 1 ? 's' : ''), text: 'Each one is a JPG under ' + target + ' KB, counted as ' + (target * 1000).toLocaleString('en-IN') + ' bytes. Check your Downloads folder.', actions: [{ label: 'Add more photos', onClick: function () { input.click(); } }] });
+      T.notice($('#note', root), { kind: 'done', title: 'Saved ' + ready.length + ' photo' + (ready.length > 1 ? 's' : ''), text: 'Each one is under ' + target + ' KB, counted as ' + (target * 1000).toLocaleString('en-IN') + ' bytes. Check your Downloads folder.', actions: [{ label: 'Add more photos', onClick: function () { input.click(); } }] });
       if (IT.celebrate) IT.celebrate(ready.length > 1 ? 'Downloading ' + ready.length + ' photos' : 'Downloaded');
     });
     $('#clear', root).addEventListener('click', reset);

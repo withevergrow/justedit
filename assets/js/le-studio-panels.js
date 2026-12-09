@@ -1337,9 +1337,11 @@
         b5.appendChild(c.ui.slider({ label: 'Smoothing', min: 0, max: 100, value: Math.round((l.smoothing == null ? 0.5 : l.smoothing) * 100), onInput: function (v, key) { c.patch(ids, { smoothing: v / 100 }, key); } }));
         body.appendChild(s5);
       } else if (l.type === 'text') {
-        var s6 = c.ui.section('Text');
+        /* Changing the words comes first, so a phone sheet shows it without scrolling. */
+        body.appendChild(btn(c, 'Edit words', 'text', 'btn btn-ghost sx-block sx-edit-words', function () { c.startTextEdit(l.id); }));
+        var s6 = c.ui.section('Font');
         var b6 = s6.querySelector('.sx-sec-body');
-        var fb = c.h('<button type="button" class="sx-font-pick"><span style="font-family:' + c.esc(c.fontCss(l.font)) + '">' + c.esc(l.font) + '</span>' + c.ic('right') + '</button>');
+        var fb = c.h('<button type="button" class="sx-font-pick" aria-label="Font: ' + c.esc(l.font) + '. Change font"><span style="font-family:' + c.esc(c.fontCss(l.font)) + '">' + c.esc(l.font) + '</span>' + c.ic('right') + '</button>');
         fb.onclick = function () { c.openPanel('fonts', { back: 'edit' }); };
         b6.appendChild(fb);
         b6.appendChild(help(c.ui.slider({ label: 'Size', min: 6, max: 600, value: Math.round(l.size), onInput: function (v, key) { c.patch(ids, { size: v }, key); } }), 'edit.size'));
@@ -1350,7 +1352,6 @@
         b6.appendChild(c.ui.swatchBtn(l.fill || l.color, 'Text color', function (b) { c.colorPop(b, { value: l.fill || l.color, gradient: true, title: 'Text color', onChange: function (v, key) { if (typeof v === 'string') c.patch(ids, { color: v, fill: null }, key); else if (v && v.colors) c.patch(ids, { fill: { type: v.type, colors: v.colors, angle: v.angle || 0 }, color: v.colors[0] }, key); } }); }));
         body.appendChild(s6);
         body.appendChild(sp6);
-        body.appendChild(btn(c, 'Edit text on canvas', 'text', 'btn btn-ghost sx-block', function () { c.startTextEdit(l.id); }));
       } else if (l.type === 'image') {
         /* Two calm groups: Edit (three equal tiles, icon over a one-word label) and Photo (a 2 x 2 list of rows, icon
            then label). Short labels never wrap; the full name is the tooltip and the accessible name. */

@@ -38,6 +38,32 @@
     print: svg('<path d="M6 9V3h12v6M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="7" rx="1"/>')
   };
   function say(msg, ms) { if (global.IT && IT.say) IT.say(msg, ms); }
+  /* A failed conversion: a card over the page (the progress card's look) that stays until Close, with the next step. */
+  function failCard(title, err, next) {
+    var old = d.getElementById('cv-fail');
+    if (old) old.remove();
+    var msg = String((err && err.message) || '').trim();
+    var box = d.createElement('div');
+    box.className = 'cv-progress';
+    box.id = 'cv-fail';
+    box.setAttribute('role', 'alertdialog');
+    box.setAttribute('aria-modal', 'true');
+    box.setAttribute('aria-labelledby', 'cv-fail-t');
+    box.innerHTML = '<div class="cv-prog-card"><strong class="cv-prog-label" id="cv-fail-t" style="white-space:normal"></strong>' +
+      '<p class="cv-fail-msg" style="margin:0;font-size:14px;line-height:1.5"></p><p class="cv-prog-sub" style="margin:0"></p>' +
+      '<button class="btn btn-sm cv-prog-cancel" type="button" data-cv="fail-close">Close</button></div>';
+    box.querySelector('#cv-fail-t').textContent = title;
+    box.querySelector('.cv-fail-msg').textContent = msg && /[.!?]$/.test(msg) ? msg : (msg ? msg + '.' : 'Something went wrong while making the PDF.');
+    box.querySelector('.cv-prog-sub').textContent = /Reload the page/i.test(msg) ? '' : (next || 'Reload the page and try again, or try a different file.');
+    box.querySelector('.cv-prog-sub').hidden = !box.querySelector('.cv-prog-sub').textContent;
+    function close() { box.remove(); d.removeEventListener('keydown', onKey); }
+    function onKey(e) { if (e.key === 'Escape') close(); }
+    box.querySelector('button').addEventListener('click', close);
+    d.addEventListener('keydown', onKey);
+    d.body.appendChild(box);
+    box.querySelector('button').focus();
+    return box;
+  }
   function bytesLabel(n) { return global.IT && IT.formatBytes ? IT.formatBytes(n) : Math.round(n / 1024) + ' KB'; }
   function baseName(n) { return String(n || 'document').replace(/\.[^.]+$/, ''); }
   function uid() { return 'f' + Math.random().toString(36).slice(2, 9); }
@@ -504,14 +530,14 @@
     build().then(function (b) {
       IT.download(new Blob([b.bytes], { type: 'application/pdf' }), b.name);
       say('PDF ready · ' + b.pageCount + ' page' + (b.pageCount === 1 ? '' : 's'));
-    }, function (err) { if (!err.cancelled) say(err.message || 'Conversion failed', 4200); });
+    }, function (err) { if (!(err && err.cancelled)) failCard('Could not make the PDF', err); });
   }
   function toStudio() {
     build().then(function (b) {
       return LE.handoff.put(new Blob([b.bytes], { type: 'application/pdf' }), { name: b.name, from: 'convert' }).then(function () {
         location.href = '../pdf-studio/?from=convert';
       });
-    }).catch(function (err) { if (!err.cancelled) say(err.message || 'Could not open the PDF Studio', 4200); });
+    }).catch(function (err) { if (!(err && err.cancelled)) failCard('Could not open it in the PDF Studio', err); });
   }
   function updateMeta() {
     var list = usable();

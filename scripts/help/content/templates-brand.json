@@ -596,7 +596,7 @@
       "steps": [
         {
           "title": "Open the swap panel",
-          "text": "With a design open, choose **Swap colours, fonts & text** in the bar above the page. A panel called **Replace all** opens with four tabs: **Colours**, **Text**, **Fonts** and **Styles**.",
+          "text": "With a design open, choose **Swap colours & fonts** in the bar above the page. A panel called **Swap colours & fonts** opens with four tabs: **Colours**, **Text**, **Fonts** and **Styles**.",
           "shot": {
             "name": "swap-open",
             "alt": "A green quote design on the page. The Swap colours, fonts and text button above the page is ringed.",
@@ -608,7 +608,7 @@
           "text": "Each tab works on the whole design, on every page. The first tab, **Colours**, lists every colour the design uses.",
           "shot": {
             "name": "swap-tabs",
-            "alt": "The Replace all panel with its four tabs ringed: Colours, Text, Fonts and Styles. Three colours are listed below.",
+            "alt": "The Swap colours & fonts panel with its four tabs ringed: Colours, Text, Fonts and Styles. Three colours are listed below.",
             "caption": "Four tabs, one job each."
           }
         },
@@ -1044,7 +1044,7 @@
           "text": "Your brand colours appear under **Brand kit** in every colour picker, including the one in [Swap colours, fonts and text](help:swap-colours-fonts-and-text).",
           "shot": {
             "name": "brand-in-picker",
-            "alt": "The colour picker in the Replace all panel with the Brand kit row ringed, showing four saved colours.",
+            "alt": "The colour picker in the Swap colours & fonts panel with the Brand kit row ringed, showing four saved colours.",
             "caption": "Brand kit colours inside a picker."
           }
         },

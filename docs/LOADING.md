@@ -247,6 +247,12 @@ the code it loads (`'../assets/js/…'`). The loader maps name every deferred fi
 change to `build.js` was needed; `tests/loading.test.js` fails if a deferred file falls out of its part, and
 `tests/install.test.js` loads every deferred studio module offline in a Design-only install.
 
+What the worker keeps besides the precache (Dec 2026): the `/help/` front page is precached; feature and tool pages are not
+(`tests/pages.test.js`) but are kept once visited. Template preview pictures and catalogue data are kept as they are seen
+(revision-tagged copies replace older ones), and seeing a template also keeps its design file, so a template seen once opens
+offline. When the worker becomes active, `le-pwa.js` sends it a `le-keep` message with what the page already loaded before the
+worker took over (at most 400 files), and shows "Ready to use offline." once per device.
+
 ## How to add a deferred module
 
 Take its `<script>` (and `<link>`) out of the page and add one `M.defer({...})` line to the page's loader map. Then make sure nothing

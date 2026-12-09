@@ -903,6 +903,16 @@
     return writeSfnt(flavor, tables);
   }
 
+  /* A font that never arrives (a blocked decoder, a stalled download) must not hold a save forever:
+     after FONT_WAIT ms the wait fails and the caller falls back to a standard font. */
+  var FONT_WAIT = 30000;
+  function fontInTime(p) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error('The font took too long to load')); }, FONT_WAIT);
+      Promise.resolve(p).then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
+
   async function embedFont(doc, family, weight, italic, report) {
     var cache = doc.__leFonts || (doc.__leFonts = {});
     var key = String(family || 'Helvetica') + '/' + (weight || 400) + '/' + (italic ? 'i' : 'n');
@@ -910,7 +920,7 @@
     var builtIn = !family || /^(helvetica|arial|sans-serif|times|times new roman|serif|courier|courier new|monospace)$/i.test(String(family).trim());
     if (!builtIn && LE.fonts && typeof LE.fonts.bytes === 'function') {
       try {
-        var buf = await LE.fonts.bytes(family, weight || 400, !!italic);
+        var buf = await fontInTime(LE.fonts.bytes(family, weight || 400, !!italic));
         if (buf && (buf.byteLength || buf.length)) {
           if (!doc.__leFontkit) {
             await ready();

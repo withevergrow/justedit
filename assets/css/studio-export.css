@@ -41,6 +41,14 @@
 .sxe-act.is-unsupported { opacity: 0.62; }
 .sxe-actions + * { margin-top: 0 !important; }
 
+/* More ways to save: a closed disclosure under the rows (template link, print shop, design pack). */
+.sxe-ways-s { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 8px 2px; border-bottom: 1px solid var(--line);
+  list-style: none; cursor: pointer; color: var(--ink-2, var(--ink)); font-weight: 600; user-select: none; }
+.sxe-ways-s::-webkit-details-marker { display: none; }
+.sxe-ways-s svg { width: 16px; height: 16px; transition: transform 160ms ease; }
+.sxe-ways[open] > .sxe-ways-s svg { transform: rotate(180deg); }
+.sxe-ways-b { display: grid; }
+
 /* Secondary rows: plain, hairline-separated. */
 .sxe-rows { display: grid; border-top: 1px solid var(--line); margin-top: 16px !important; }
 .sxe-row {

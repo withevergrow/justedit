@@ -1410,7 +1410,7 @@
       var bg = doc().background || {};
       /* Nothing selected: page actions (spec §5.2). Adding things lives in the rail, not here. */
       html = S.project ? tb('resize', 'resize', 'Resize', { text: true, pri: 1 }) + swatch('pageBg', bg.type === 'gradient' ? { type: 'gradient', kind: bg.kind, colors: bg.colors, angle: bg.angle } : (bg.color || '#ffffff'), 'Background color', 1, 'Background') + (fire('toolbar', 'page') || '') + SEP +
-        tb('replaceAll', 'swap', 'Swap colours, fonts & text', { text: ph ? 'Swap' : true, pri: 2 }) + tb('pagesPanel', 'pages', 'Pages', { text: true, pri: 2 }) + '<span class="sx-grow"></span>' +
+        tb('replaceAll', 'swap', 'Swap colours & fonts', { text: ph ? 'Swap' : true, pri: 2 }) + tb('pagesPanel', 'pages', 'Pages', { text: true, pri: 2 }) + '<span class="sx-grow"></span>' +
         tb('tbMore', 'more', 'More', { text: !ph, short: 'More', pri: 0, hidden: true, popup: 'menu' }) : '';
     }
     /* Plain names for buttons other modules add (spec §5.6). */
@@ -1701,7 +1701,7 @@
         var err = new Error('The photo was not opened.'); err.cancelled = true; throw err;
       });
     }).then(function (canvas) {
-      if (!canvas || !canvas.width) throw new Error('Could not read that image.');
+      if (!canvas || !canvas.width) throw new Error('Could not open that file. Use a JPG, PNG or WebP picture.');
       var edge = Math.max(canvas.width, canvas.height);
       var shrink = edge > pol.trigger;
       var heavy = file.size > pol.bytes || file.size > cap;
@@ -1821,31 +1821,55 @@
       var first = imgs.shift();
       chain = chain.then(function () { return newFromPhoto(first); });
     }
+    /* One picture chosen while a photo frame is selected goes into the frame, as a stock photo does. */
+    var frame = !opts.trayOnly && !opts.at && S.project && imgs.length === 1 ? frameTarget() : null;
+    var said = '';
     imgs.forEach(function (f) {
       chain = chain.then(function () {
         return ingest(f).then(function (meta) {
           if (!S.project) newBlankFromMeta(meta);
-          if (!opts.trayOnly) added.push(placeImage(meta.id, opts.at));
+          if (opts.trayOnly) return;
+          var cur = frame && L(frame.id), m = S.mem[meta.id];
+          if (cur && m && cur.type === 'image') {
+            patch(cur.id, { src: meta.id, crop: coverCrop(m.canvas.width, m.canvas.height, null, cur.w, cur.h, null) });
+            if (cur.id === S.baseId) studio().baseRegion = { x: 0, y: 0, w: 1, h: 1 };
+            said = 'Photo placed in the frame';
+            return;
+          }
+          var busy = !opts.at && scene.layers().some(function (l) { return !l.hidden; });
+          added.push(placeImage(meta.id, opts.at, busy));
+          if (!opts.at) said = imgs.length > 1 ? 'Photos added to the page' : 'Photo added to the page';
         });
-      }).catch(function (err) { toast(err.message || 'Could not read that image.'); });
+      }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
     });
     return chain.then(function () {
       if (added.length > 1) scene.select(added);
+      if (said) toast(said);
       if (opts.trayOnly) toast('Added to Uploads');
       markDirty();
       if (S.panel === 'uploads') renderPanel(true);
-    }).catch(function (err) { toast(err.message || 'Could not read that image.'); });
+    }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
   }
-  function placeImage(id, at) {
+  function placeImage(id, at, small) {
     var m = S.mem[id];
     if (!m) return null;
     var d = doc();
-    var s = Math.min(d.width * 0.62 / m.canvas.width, d.height * 0.62 / m.canvas.height);
+    /* small: an upload onto a page that already has things on it comes in at about a quarter of the page width, in a clear
+       spot, instead of covering the design. */
+    var k = small ? 0.25 : 0.62;
+    var s = Math.min(d.width * k / m.canvas.width, d.height * (small ? 0.4 : 0.62) / m.canvas.height);
     var w = m.canvas.width * s, hh = m.canvas.height * s;
+    if (small && !at) at = freeSpot(w, hh);
     var x = at ? at.x - w / 2 : (d.width - w) / 2;
     var y = at ? at.y - hh / 2 : (d.height - hh) / 2;
     scene.setTool('select');
     return scene.add({ type: 'image', src: id, x: x, y: y, w: w, h: hh, name: (m.meta.name || 'Photo').replace(/\.[^.]+$/, '').slice(0, 40) });
+  }
+  /* The selected photo frame (a masked photo, a collage slot or a frame placeholder), or null. */
+  function frameTarget() {
+    var l = one();
+    if (!l || l.locked || l.type !== 'image') return null;
+    return (l.mask && l.mask !== 'none') || l.slot || l.name === 'Photo cell' || l.name === 'Frame' ? l : null;
   }
   function replaceSpec(input) {
     if (!input) return null;
@@ -1886,7 +1910,7 @@
     return ready.then(function (meta) {
       var mem = meta && S.mem[meta.id];
       var cur = L(layerId);
-      if (!mem || !mem.canvas || !cur || cur.type !== 'image') throw new Error('Could not read that image.');
+      if (!mem || !mem.canvas || !cur || cur.type !== 'image') throw new Error('Could not open that file. Use a JPG, PNG or WebP picture.');
       var crop = coverCrop(mem.canvas.width, mem.canvas.height, null, cur.w, cur.h, null);
       var name = String(meta.name || 'Photo').replace(/\.[^.]+$/, '').slice(0, 40);
       patch(layerId, { src: meta.id, crop: crop, name: name });
@@ -2274,14 +2298,18 @@
       return LE.filesOut.pack(ctx, { project: r[0], thumb: r[1] });
     }).catch(function (err) { toast((err && err.message) || 'Could not make the design pack.'); });
   }
-  function safeName(n) { return String(n || 'design').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').replace(/-{2,}/g, '-').toLowerCase().slice(0, 60) || 'design'; }
+  /* "Café" saves as "cafe", not "caf": accents come off the letters first, then anything else unsafe goes. */
+  function plainLetters(s) { s = String(s || ''); return s.normalize ? s.normalize('NFD').replace(/[\u0300-\u036f]/g, '') : s; }
+  function safeName(n) { return plainLetters(n || 'design').replace(/[^\w\- ]+/g, '').trim().replace(/\s+/g, '-').replace(/-{2,}/g, '-').toLowerCase().slice(0, 60) || 'design'; }
   /* The done card (le-done.js, the "done" module) says where the file went, with Download again and Share. The studio's own
      toast is the fallback when the module is not here. LE.done.show({ name, blob }) is the call other tools make. */
   function saidDone(blob, name) {
     var M = LE.modules;
     var first = false;
     try { first = localStorage.getItem('le-saveinfo-seen') !== '1'; if (first) localStorage.setItem('le-saveinfo-seen', '1'); } catch (e) {}
-    var note = first ? 'Your design is also kept in this browser on this device. Select "Saved on this device" at the top for backup options.' : '';
+    /* The backup hint names a control that is on screen: the save status where it shows, otherwise the Menu (phones). */
+    var pill = document.getElementById('sx-save'), pillShown = !!(pill && pill.getBoundingClientRect().width && getComputedStyle(pill).visibility !== 'hidden');
+    var note = !first ? '' : pillShown ? 'Also kept on this device. For a backup, select "Saved on this device" at the top.' : 'Also kept on this device. For a backup, open Menu, then Download a copy of the file.';
     var go = function () { if (LE.done) { LE.done.show({ name: name, blob: blob, note: note }); return true; } return false; };
     if (go()) return;
     if (M && M.need && M.has && M.has('done')) M.need('done').then(function () { if (!go()) toast('Saved: ' + name); }, function () { toast('Saved: ' + name); });
@@ -2422,7 +2450,7 @@
       applySizeNow(ps.w, ps.h, ps.label, { fit: 'cover' });
       toast(ps.label + ' · ' + ps.w + ' × ' + ps.h + '. Your photo fills it', { action: { label: 'Add text', fn: function () { openPanel('text'); } } });
       if (imgs.length > 1) return addFiles(imgs.slice(1));
-    }).catch(function (err) { toast((err && err.message) || 'Could not read that image.'); });
+    }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
   }
 
   /* ---------- First-run guidance (spec §2 #25, §11 WP1) ----------
@@ -2538,6 +2566,8 @@
     function rectAt(x, y) { return { x: x - w / 2, y: y - hh / 2, w: w, h: hh }; }
     function fits(x, y) { return x - w / 2 >= 0 && y - hh / 2 >= 0 && x + w / 2 <= c.W && y + hh / 2 <= c.H; }
     var texts = scene.layers().filter(function (l) { return l.type === 'text' && !l.hidden; }).map(bx);
+    /* Pictures, shapes and stickers too (not a background that covers most of the page): a clear spot avoids them first. */
+    var things = scene.layers().filter(function (l) { return !l.hidden && l.type !== 'group' && l.w * l.h < c.W * c.H * 0.6; }).map(bx);
     var sb = null;
     sel().forEach(function (id) {
       var l = L(id);
@@ -2545,20 +2575,28 @@
       var b = bx(l);
       if (!sb) sb = b; else { var x1 = Math.max(sb.x + sb.w, b.x + b.w), y1 = Math.max(sb.y + sb.h, b.y + b.h); sb.x = Math.min(sb.x, b.x); sb.y = Math.min(sb.y, b.y); sb.w = x1 - sb.x; sb.h = y1 - sb.y; }
     });
-    function clear(x, y, avoidSel) { var r = rectAt(x, y); return !texts.some(function (t) { return over(r, t); }) && !(avoidSel && sb && over(r, sb)); }
-    if (sb) {
-      var cands = [[sb.x + sb.w + pad + w / 2, sb.y + sb.h / 2], [sb.x - pad - w / 2, sb.y + sb.h / 2], [sb.x + sb.w / 2, sb.y + sb.h + pad + hh / 2], [sb.x + sb.w / 2, sb.y - pad - hh / 2]];
-      for (var i = 0; i < cands.length; i++) if (fits(cands[i][0], cands[i][1]) && clear(cands[i][0], cands[i][1], true)) return { x: cands[i][0], y: cands[i][1] };
+    var strict = false;
+    function clear(x, y, avoidSel) { var r = rectAt(x, y); return !(strict ? things : texts).some(function (t) { return over(r, t); }) && !(avoidSel && sb && over(r, sb)); }
+    function look() {
+      if (sb) {
+        var cands = [[sb.x + sb.w + pad + w / 2, sb.y + sb.h / 2], [sb.x - pad - w / 2, sb.y + sb.h / 2], [sb.x + sb.w / 2, sb.y + sb.h + pad + hh / 2], [sb.x + sb.w / 2, sb.y - pad - hh / 2]];
+        for (var i = 0; i < cands.length; i++) if (fits(cands[i][0], cands[i][1]) && clear(cands[i][0], cands[i][1], true)) return { x: cands[i][0], y: cands[i][1] };
+      }
+      if (clear(c.x, c.y)) return { x: c.x, y: c.y };
+      var best = null, bestD = Infinity;
+      for (var gy = 0; gy <= 8; gy++) for (var gx = 0; gx <= 8; gx++) {
+        var x = w / 2 + (c.W - w) * gx / 8, y = hh / 2 + (c.H - hh) * gy / 8;
+        if (!clear(x, y)) continue;
+        var dd = (x - c.x) * (x - c.x) + (y - c.y) * (y - c.y);
+        if (dd < bestD) { bestD = dd; best = { x: x, y: y }; }
+      }
+      return best;
     }
-    if (clear(c.x, c.y)) return { x: c.x, y: c.y };
-    var best = null, bestD = Infinity;
-    for (var gy = 0; gy <= 8; gy++) for (var gx = 0; gx <= 8; gx++) {
-      var x = w / 2 + (c.W - w) * gx / 8, y = hh / 2 + (c.H - hh) * gy / 8;
-      if (!clear(x, y)) continue;
-      var dd = (x - c.x) * (x - c.x) + (y - c.y) * (y - c.y);
-      if (dd < bestD) { bestD = dd; best = { x: x, y: y }; }
-    }
-    return best || { x: c.x, y: c.y };
+    /* First a spot clear of everything, then one clear of text only, then the centre. */
+    strict = true;
+    var spot = look();
+    strict = false;
+    return spot || look() || { x: c.x, y: c.y };
   }
   function textHeight(text, size, lh) { return Math.ceil(String(text).split('\n').length * size * (lh || 1.2) * 1.06 + 4); }
   function addText(spec, at) {

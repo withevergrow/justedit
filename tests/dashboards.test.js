@@ -189,9 +189,9 @@ cases['PDF Studio start: LE.start.pdfHome draws one drop zone, six job tiles and
     window.__h = LE.start.pdfHome(host, { recent: [{ name: 'contract.pdf', pages: 3, open() { window.__recent.push('open'); } }], intent(n) { window.__recent.push('intent:' + n); }, job(p, j) { window.__recent.push('job:' + p + ':' + j); } });
   });
   h.assert.equal(await page.locator('#pst-test .pst-drop').count(), 1, 'one drop zone');
-  h.assert.equal(await page.locator('#pst-test .pst-job').count(), 6, 'six job tiles');
+  h.assert.equal(await page.locator('#pst-test .pst-job').count(), 8, 'eight job tiles');
   h.assert.equal(await page.locator('#pst-test .btn-primary').count(), 1, 'one filled button');
-  h.assert.equal((await page.locator('#pst-test .pst-job b').allTextContents()).join(','), 'Sign,Fill a form,Merge,Invoice or quote,Scan with camera,All PDF jobs');
+  h.assert.equal((await page.locator('#pst-test .pst-job b').allTextContents()).join(','), 'Sign,Fill a form,Merge,Shrink PDF size,Split pages,Invoice or quote,Scan with camera,All PDF jobs');
   h.assert(await page.locator('#pst-test .pst-recent').isVisible(), 'recent files show when the studio passes them');
   await page.click('#pst-test [data-pst-job=sign]');
   await page.click('#pst-test [data-pst-job=merge]');
@@ -209,16 +209,16 @@ cases['home page: eight sections, each tool group a full bento until See all, SE
   const page = await h.open(browser, base, '/', 'desktop');
   await page.waitForTimeout(400);
   const r = await page.evaluate(() => {
-    const secs = [...document.querySelectorAll('.home > section.hp-hero, .home > section.lh-vs, .home > section.hp-section')].map((s) => s.id || s.className.split(' ').filter((c) => /^lh-|^hp-faq/.test(c))[0]);
+    const secs = [...document.querySelectorAll('.home > section.hp-hero, .home > section.lh-vs, .home > section.hp-section')].map((s) => s.id || s.className.split(' ').filter((c) => /^lh-(?!off$)|^hp-faq|^eg-strip$/.test(c))[0]);   /* lh-off is added to sections out of view */
     return { secs, h1: document.querySelector('h1').textContent, text: document.body.innerText, starts: [...document.querySelectorAll('.hp-start b')].map((b) => b.textContent), jobs: document.querySelectorAll('.hp-alljobs .ls-tile').length, tools: [...document.querySelectorAll('[data-tool-dir] .hp-tool')].filter((a) => a.offsetParent).length, height: document.documentElement.scrollHeight, faq: document.querySelectorAll('.faq details').length };
   });
-  h.assert.equal(r.secs.join(','), 'lh-hero,lh-vs,lh-tpl,lh-off,lh-make,lh-feats,lh-priv,lh-pop,tools,hp-faq,lh-close', 'hero, the alternative card, templates, making, studios, privacy, popular tools, tools, questions, closing call');
+  h.assert.equal(r.secs.join(','), 'lh-hero,lh-vs,lh-tpl,lh-make,lh-feats,lh-priv,lh-pop,tools,hp-faq,lh-dev,eg-strip,lh-close', 'hero, the alternative card, templates, making, studios, privacy, popular tools, tools, questions, developers, the sponsor strip, closing call');
   h.assert(/stays on your/.test(r.h1), 'the headline is kept');
-  h.assert.equal(r.starts.join(','), 'Open a photo,Social post,Remove a background,Invoice or quote,Sign a PDF,Custom size');
+  h.assert.equal(r.starts.join(','), 'Open a photo,Invitation or card,Social post,Remove a background,Invoice or quote,Sign a PDF,Custom size');
   h.assert.equal(r.jobs, 8, 'the eight jobs stay behind All jobs');
   h.assert.equal(r.tools, 34, 'each group starts as a full bento (featured tools plus one row): 34 tools before See all');
   h.assert.equal(r.faq, 7, 'seven questions, matching the FAQPage data');
-  h.assert(r.height < 15000, 'about 13,000 to 14,000 px at 1440 with the demo, templates, studios, job cards and the footer stage: ' + r.height);
+  h.assert(r.height < 16000, 'about 14,000 to 15,700 px at 1440 with the demo, templates, studios, job cards and the footer stage: ' + r.height);
   ['Nothing is uploaded', 'without a connection', 'Works offline', 'quick makers'].forEach((t) => h.assert(new RegExp(t, 'i').test(r.text), 'text kept: ' + t));
   h.assert.noErrors(page);
 };

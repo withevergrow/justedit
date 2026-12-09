@@ -34,10 +34,10 @@ const TASKS = [
   { label: 'Sign a PDF', hint: 'Draw, type or place your signature.', key: 'help.task.signPdf', slug: 'sign-a-pdf' },
   { label: 'Make an invoice', hint: 'Invoices, quotes and receipts.', key: 'help.task.invoice', slug: 'invoices-quotes-receipts' },
   { label: 'Make certificates for a class', hint: 'One certificate for every name on a list.', key: 'help.task.certificates', slug: 'bulk-certificates', poster: 'certificate-maker' },
+  { label: 'Make many from a list', hint: 'Invitations, badges or labels, one for every name.', slug: 'bulk-create', poster: 'certificate-maker' },
   { label: 'Fix or resize a photo', hint: 'Light, colour and size.', key: 'help.task.fixPhoto', slug: 'adjust-a-photo' },
   { label: 'Remove a background', hint: 'Cut the person or product out.', key: 'help.task.removeBg', slug: 'remove-a-background' },
   { label: 'Make a poster or invitation', hint: 'Start from a short form.', key: 'help.task.poster', slug: 'flyer-maker' },
-  { label: 'Get started', hint: 'A short tour of JustEdit.', key: 'help.task.start', slug: 'find-your-way' }
 ];
 const START = ['photo-studio-tour', 'pdf-studio-tour', 'tutorial-your-first-design', 'tutorial-edit-your-first-photo', 'download-a-design', 'quick-makers'];
 function groupsOf(data) {

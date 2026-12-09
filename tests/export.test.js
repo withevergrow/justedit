@@ -244,6 +244,7 @@ cases['template link row appears when the share dialog exists'] = async ({ brows
   await h.need(page, ['export', 'design']);
   await page.evaluate(() => { window.LE.design = window.LE.design || {}; window.__opened = 0; window.LE.design.openShare = () => { window.__opened++; }; window.LEStudio.openPanel('export', { tab: 'image' }); });
   await page.waitForTimeout(200);
+  await page.click('#sx-panel-body .sxe-ways-s');   /* under More ways to save */
   await page.click('#sx-panel-body .sxe-row:has-text("Share as template link")');
   h.assert.equal(await page.evaluate(() => window.__opened), 1);
   h.assert(/no camera metadata/.test(await page.textContent('#sx-panel-body .sxe-privacy')), 'privacy line');

@@ -118,7 +118,8 @@
   }
 
   /* ---------- Small helpers ---------- */
-  function slug(s) { return String(s || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'size'; }
+  function slug(s) { s = String(s || ''); if (s.normalize) s = s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');   /* "Café" -> "cafe" */
+    return s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40) || 'size'; }
   function extOf(fmt) { return fmt === 'jpeg' ? 'jpg' : fmt; }
   function mimeOf(fmt) { return { jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp', pdf: 'application/pdf' }[fmt] || 'image/png'; }
   function release(cv) { if (cv && cv.getContext) { cv.width = 1; cv.height = 1; } }
@@ -976,11 +977,45 @@
     b.appendChild(g);
   }
 
+  /* Defaults that follow the design, until the person picks something themselves:
+     - a cut-out photo (Remove background) with nothing behind it: a transparent PNG, the switch in view;
+     - a print maker's design (a menu, business card, certificate): a PDF, with every page when it has more than one.
+     The person's own saved choices are put back for the next design. AUTO: { pid, kind, was }; MINE: designs where the
+     person changed a setting by hand. */
+  var AUTO = null, MINE = {};
+  function cutoutPage(c, d) {
+    var bg = d.background, clear = !bg || bg === 'transparent' || bg.type === 'none';
+    var base = c.S.baseId;
+    return (d.layers || []).some(function (l) {
+      if (l.type !== 'image' || l.hidden || !l.cutout || l.cutout.enabled === false) return false;
+      return clear || l.id === base;
+    });
+  }
+  function autoDefaults(c, o, d) {
+    var p = c.S.project, pid = p ? p.id : '';
+    var want = !pid ? '' : cutoutPage(c, d) ? 'cut' : d.print ? 'print' : '';
+    if (AUTO && AUTO.pid === pid && AUTO.kind === want) return want;
+    if (AUTO) {
+      var w = AUTO.was, set = AUTO.set;
+      Object.keys(set).forEach(function (k) { if (o[k] === set[k]) o[k] = w[k]; });
+      AUTO = null;
+    }
+    if (!want || MINE[pid + '|' + want]) return want;
+    var nw = want === 'cut' ? { format: o.format === 'webp' ? 'webp' : 'png', transparent: true }
+      : { format: 'pdf', pages: p.pages.length > 1 ? 'all' : (o.pages || 'current') };
+    AUTO = { pid: pid, kind: want, was: { format: o.format, pages: o.pages, transparent: o.transparent }, set: nw };
+    Object.keys(nw).forEach(function (k) { o[k] = nw[k]; });
+    return want;
+  }
   function renderImage(c, body) {
     var o = c.S.exportOpts;
     var d = c.doc();
     var maxS = c.maxScale();
-    function save() { c.lsSet('le-studio-export', o); }
+    var auto = autoDefaults(c, o, d);
+    c.S.exportMine = MINE;
+    /* A choice made here is the person's own: it is kept, and this design's automatic default steps aside. */
+    function save() { if (c.S.project) MINE[c.S.project.id + '|' + auto] = 1; AUTO = null; c.lsSet('le-studio-export', o); }
+    var cutNow = auto === 'cut' && o.format !== 'jpeg' && o.format !== 'pdf';
     if (moves(c)) {   /* a moving page: the video is one tap away */
       var mv = c.h('<button type="button" class="sxe-moves" data-le-help="animate.download"><span>This page moves. Download it as MP4 or GIF</span>' + c.ic('chev') + '</button>');
       mv.onclick = function () { tabPicked = 'motion'; c.openPanel('export', { tab: 'motion' }); };
@@ -1008,20 +1043,29 @@
     }
     /* Which pages stays in view; transparency and the file name wait under More options (open when transparency is on). */
     var multi = c.S.project.pages.length > 1;
-    var s4 = fold(c, 'More options', 'export.options', { active: (!!o.transparent && o.format !== 'jpeg' && o.format !== 'pdf') || xoActive(c, o) });
+    var s4 = fold(c, 'More options', 'export.options', { active: (!cutNow && !!o.transparent && o.format !== 'jpeg' && o.format !== 'pdf') || xoActive(c, o) });
     var b4 = s4.querySelector('.sx-sec-body');
-    if (o.format !== 'jpeg' && o.format !== 'pdf') b4.appendChild(hp(c.ui.toggle('Transparent background', !!o.transparent, function (v) { o.transparent = v; save(); est(); }, 'Leaves the page background out.'), 'export.transparent'));
+    var tr = o.format !== 'jpeg' && o.format !== 'pdf' ? hp(c.ui.toggle('Transparent background', !!o.transparent, function (v) { o.transparent = v; save(); est(); paintInfo(); }, 'Leaves the page background out.'), 'export.transparent') : null;
+    /* A cut-out photo: the switch sits in view, under File type, not inside More options. */
+    if (tr && cutNow) s1.querySelector('.sx-sec-body').appendChild(tr);
+    else if (tr) b4.appendChild(tr);
     moreControls(c, o, b4, d, function () { return nm.querySelector('input').value; }, function () { c.renderPanel(true); });
     var s5 = hp(c.ui.section('Pages'), 'export.pages');
     var nOut = outIdx(c).length, nHid = c.S.project.pages.length - nOut;   /* hidden pages (le-studio-pages.js) stay out */
-    if (multi) s5.querySelector('.sx-sec-body').appendChild(c.ui.seg([['current', 'This page'], ['all', 'All ' + nOut + ' pages' + (o.format === 'pdf' ? '' : ' (zip)')]], o.pages || 'current', function (v) { o.pages = v; save(); }, 'sx-seg-sm'));
+    if (multi) s5.querySelector('.sx-sec-body').appendChild(c.ui.seg([['current', 'This page'], ['all', 'All ' + nOut + ' pages' + (o.format === 'pdf' ? '' : ' (zip)')]], o.pages || 'current', function (v) { o.pages = v; save(); c.renderPanel(true); }, 'sx-seg-sm'));
     if (multi && nHid > 0) s5.querySelector('.sx-sec-body').appendChild(c.h('<p class="sx-note is-muted">' + nHid + ' hidden page' + (nHid > 1 ? 's are' : ' is') + ' left out.</p>'));
+    if (multi && o.pages === 'all') s5.querySelector('.sx-sec-body').appendChild(c.h('<p class="sx-note is-muted sxe-pages-note">' + (nOut === 2 ? 'Downloads both pages' : 'Downloads all ' + nOut + ' pages') + (o.format === 'pdf' ? ' in one PDF.' : ' in one zip.') + '</p>'));
     if (multi) body.appendChild(s5);
     var nm = c.h('<label class="sx-field" data-le-help="export.name"><span>File name</span><input class="sx-input" maxlength="80" value="' + c.esc(c.safeName(c.S.project.name)) + '"></label>');
     b4.appendChild(nm);
     body.appendChild(s4);
-    var info = c.h('<div class="sx-export-info"><span class="sx-eyebrow">Estimated</span><strong>…</strong><small>Flattened on export · made on this device</small></div>');
+    var info = c.h('<div class="sx-export-info"><span class="sx-eyebrow">Estimated</span><strong>…</strong><small></small></div>');
     body.appendChild(info);
+    function paintInfo() {
+      var clear = cutNow && !!o.transparent;
+      info.querySelector('small').textContent = clear ? (o.format === 'webp' ? 'Transparent WebP' : 'Transparent PNG') + '. Background removed. Made on this device' : 'Saved as one picture · made on this device';
+    }
+    paintInfo();
     function fname() { return nm.querySelector('input').value; }
     function items() {
       var oo = Object.assign({}, o);
@@ -1054,10 +1098,13 @@
     if (cpNote) { cp.classList.add('is-unsupported'); cp.appendChild(c.h('<small>' + c.esc(cpNote) + '</small>')); }
     else cp.appendChild(c.h('<small>PNG, ready to paste into chats and docs</small>'));
     more.appendChild(cp);
+    /* The rarely used ways wait behind one disclosure, so the panel stays short. */
+    var ways = c.h('<details class="sxe-ways"><summary class="sxe-ways-s">' + c.ic('chev') + '<span>More ways to save</span></summary><div class="sxe-ways-b"></div></details>');
+    var wb = ways.querySelector('.sxe-ways-b');
     if (LE.design && typeof LE.design.openShare === 'function') {
       var tl = btn(c, 'Share as template link', 'share', 'sxe-row', function () { LE.design.openShare(c); });
       tl.appendChild(c.h('<small>Layout and text in a link; photos stay on this device</small>'));
-      more.appendChild(tl);
+      wb.appendChild(tl);
     }
     if (hasPrint(c)) more.appendChild(c.h('<p class="sx-note is-muted sxe-printnote">Print opens the print dialog with every page at its paper size. Choose 100% or Actual size.</p>'));
     /* Send to print shop (le-printshop.js): spec page, bleed and crop marks, 2-up/4-up sheets. Any page, print size or not. */
@@ -1070,10 +1117,11 @@
     shop.setAttribute('data-act', 'printshop');
     shop.setAttribute('data-le-help', 'printshop.open');
     shop.appendChild(c.h('<small>A PDF a print shop accepts as is: spec page, bleed, crop marks, 2-up or 4-up sheets</small>'));
-    more.appendChild(shop);
+    wb.appendChild(shop);
     var pj = btn(c, 'Download design pack', 'file', 'sxe-row', function () { c.exportProject(); });
     pj.appendChild(c.h('<small>The design and its photos in one file (.jepack), to open again later</small>'));
-    more.appendChild(pj);
+    wb.appendChild(pj);
+    more.appendChild(ways);
     body.appendChild(more);
     body.appendChild(privacyLine(c));
     var token = 0;

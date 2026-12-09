@@ -173,6 +173,9 @@
 .mk-head-tools { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .mk-head-tools:empty, .mk-switch:empty { display: none; }
 .mk-switch { min-width: 0; }
+/* No profile yet: the words "Add your business details" show in full (never a bare plus in a circle). */
+.mk-switch .bp-chip.is-empty .bp-chip-txt { flex: none; }
+.mk-switch .bp-chip.is-empty .bp-chip-txt b { max-width: none; }
 .mk-modes button { gap: 6px; padding: 0 12px; white-space: nowrap; }
 .mk-modes button .sx-ic { width: 15px; height: 15px; }
 @media (max-width: 639px) {

@@ -2289,6 +2289,7 @@
   function plural(n, one, many) { return n + ' ' + (n === 1 ? one : (many || one + 's')); }
   function baseName(n) { return String(n || 'document').replace(/\.[^.]+$/, ''); }
   function download(blob, name) { if (global.IT && IT.download) IT.download(blob, name); }
+  function quietDownload(blob, name) { if (global.IT && IT.download) IT.download(blob, name, { quiet: true }); }
   function pdfBlob(bytes) { return new Blob([bytes], { type: 'application/pdf' }); }
 
   var EXTRA_ICONS = {
@@ -2369,7 +2370,7 @@
     if (W) return W;
     W = h('section', 'pb-work', '', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'pb-work-title', hidden: '' });
     W.innerHTML = '<header class="pb-head"><button class="ps-ib pb-close has-label" type="button" aria-label="Back to the studio" title="Back to the studio">' + ic('back') + '<span>Back</span></button>' +
-      '<div class="pb-head-text"><h2 id="pb-work-title"></h2><p class="pb-head-sub">' + ic('shield') + '<span>Runs on this device. Files never leave it.</span></p></div></header>' +
+      '<div class="pb-head-text"><h2 id="pb-work-title"></h2><p class="pb-head-sub">' + ic('shield') + '<span>Works offline. Your bills, IDs, and photos never leave your device.</span></p></div></header>' +
       '<div class="pb-body"><div class="pb-main"></div><aside class="pb-side" aria-label="Preview"></aside></div>' +
       '<footer class="pb-foot"><p class="pb-foot-msg" aria-live="polite"></p><div class="pb-foot-acts"></div></footer>';
     d.body.appendChild(W);
@@ -3475,8 +3476,9 @@
     ctx.main.appendChild(s1);
     ctx.main.appendChild(s2);
     var pvx = previewBox(ctx, 'What happens');
+    pvx.stage.classList.add('pb-stage-text');
     pvx.stage.innerHTML = '<p class="pb-outcome">Your PDF is tidied and its photos made lighter until it fits. Text stays sharp and selectable.</p>' +
-      '<details class="pb-details"><summary>Details</summary><ol class="pb-checklist"><li>Tidy: duplicates, unused parts and thumbnails are removed.</li><li>Photos that are sharper than needed are shrunk to a lighter picture (a "dpi" figure is how much detail a picture keeps).</li><li>A few special picture types (print-colour CMYK, transparent, JPEG 2000 and scans) are left exactly as they are, because shrinking them can damage them.</li><li>If it is still too big, you choose whether pages may become pictures. That always fits, but the text can no longer be selected.</li></ol></details>';
+      '<ol class="pb-checklist"><li>Tidy: duplicates, unused parts and thumbnails are removed.</li><li>Photos that are sharper than needed are shrunk to a lighter picture (a "dpi" figure is how much detail a picture keeps).</li><li>A few special picture types (print-colour CMYK, transparent, JPEG 2000 and scans) are left exactly as they are, because shrinking them can damage them.</li><li>If it is still too big, you choose whether pages may become pictures. That always fits, but the text can no longer be selected.</li></ol>';
 
     if (linked) s2.appendChild(note(linked.label + ' is counted strictly, so the file also passes a website that measures a little differently (' + linked.bytes.toLocaleString('en-US') + ' bytes in all).'));
     function target() {
@@ -3538,9 +3540,13 @@
       if (!unreachable.length) head = '<strong>' + (out.length === 1 ? 'Done.' : esc(plural(out.length, 'file')) + ' compressed.') + '</strong>';
       else if (out.length === 1) head = '<strong>' + esc('Still ' + fmtBytes(out[0].bytes.length) + '. Your limit is ' + fmtBytes(limit) + '.') + '</strong>';
       else head = '<strong>' + esc(plural(unreachable.length, 'file') + (unreachable.length === 1 ? ' is' : ' are') + ' still above your limit of ' + fmtBytes(limit) + '.') + '</strong>';
+      /* The sizes on the card are decimal (the same maths as the targets), so the download is confirmed on the
+         card in those words instead of by the site-wide done card, which counts in 1,024s. */
+      var savedNote = null;
       function save() {
-        if (out.length === 1) download(pdfBlob(out[0].bytes), out[0].name);
-        else download(B.zip(out), 'compressed-pdfs.zip');
+        if (out.length === 1) quietDownload(pdfBlob(out[0].bytes), out[0].name);
+        else quietDownload(B.zip(out), 'compressed-pdfs.zip');
+        if (savedNote) savedNote.textContent = 'Saved to Downloads';
       }
       var saveLabel = out.length === 1 ? 'Download ' + fmtBytes(out[0].bytes.length) + ' PDF' : 'Download zip';
       if (unreachable.length && !allowRaster) {
@@ -3551,6 +3557,17 @@
       } else {
         var box2 = showResult(ctx, head + html, save, saveLabel);
         if (unreachable.length) box2.classList.add('is-warn');
+        else {
+          /* the download sits on the green card too, right where the result is read */
+          var row = h('div', 'pb-res-acts');
+          var inCard = button('btn btn-sm', ic('download') + '<span>' + esc(saveLabel) + '</span>', save);
+          inCard.setAttribute('data-act', 'compress-download');
+          savedNote = h('span', 'pb-res-saved');
+          savedNote.setAttribute('aria-live', 'polite');
+          row.appendChild(inCard);
+          row.appendChild(savedNote);
+          box2.appendChild(row);
+        }
       }
     }
     refresh();

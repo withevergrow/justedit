@@ -2494,7 +2494,7 @@
     if (W) return W;
     W = h('section', 'po-work', '', { role: 'dialog', 'aria-modal': 'true', 'aria-labelledby': 'po-work-title', hidden: '' });
     W.innerHTML = '<header class="po-head"><button class="ps-ib po-close has-label" type="button" aria-label="Back to the studio" title="Back to the studio">' + ic('back') + '<span>Back</span></button>' +
-      '<div class="po-head-text"><h2 id="po-work-title"></h2><p class="po-head-sub">' + ic('shield') + '<span>Runs on this device. Files never leave it.</span></p></div></header>' +
+      '<div class="po-head-text"><h2 id="po-work-title"></h2><p class="po-head-sub">' + ic('shield') + '<span>Works offline. Your bills, IDs, and photos never leave your device.</span></p></div></header>' +
       '<div class="po-body"><div class="po-main"></div><aside class="po-side" aria-label="Preview"></aside></div>' +
       '<footer class="po-foot"><p class="po-foot-msg" aria-live="polite"></p><div class="po-foot-acts"></div></footer>';
     d.body.appendChild(W);

@@ -1309,7 +1309,7 @@
     RP.orig = null;
   }
   P.replace = {
-    title: 'Replace all', eyebrow: 'Colours, text, fonts & styles on every page', doc: true,
+    title: 'Swap colours & fonts', eyebrow: 'Change one everywhere, on every page', doc: true,
     render: function (c, body, o) {
       if (U.needProject(c, body)) return;
       var tab = o.tab || 'colors';
@@ -1570,7 +1570,7 @@
     s4.querySelector('.sx-sec-body').appendChild(brandIn);
     s4.querySelector('.sx-sec-body').appendChild(U.note(c, 'A brand file (brand.jebrand.json) holds these colours, fonts and logos as plain data, so an assistant or a script can follow the same brand.', 'is-muted'));
     host.appendChild(s4);
-    host.appendChild(U.note(c, 'Your brand kit is stored in this browser’s project ledger and appears in every colour picker and in Replace all.', 'is-muted'));
+    host.appendChild(U.note(c, 'Your brand kit is stored in this browser’s project ledger and appears in every colour picker and in Swap colours & fonts.', 'is-muted'));
   }
 
   window.LEStudioColor = {

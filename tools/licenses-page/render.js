@@ -310,7 +310,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Open-source licences — JustEdit</title>
+<title>Open-source licences | JustEdit</title>
 <meta name="description" content="${esc(DESC)}">
 <link rel="canonical" href="${URL}">
 <meta name="robots" content="index,follow">
@@ -320,7 +320,7 @@ const html = `<!doctype html>
 <link rel="apple-touch-icon" href="../assets/icons/icon-192.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="JustEdit">
-<meta property="og:title" content="Open-source licences — JustEdit">
+<meta property="og:title" content="Open-source licences | JustEdit">
 <meta property="og:description" content="${esc(DESC)}">
 <meta property="og:url" content="${URL}">
 <meta property="og:image" content="https://justedit.io/assets/icons/og.jpg">

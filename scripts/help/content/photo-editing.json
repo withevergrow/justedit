@@ -35,7 +35,7 @@
       "steps": [
         {
           "title": "Open a photo and choose Remove background",
-          "text": "In the Design Studio, open your photo and click it so it is selected. Then click **Remove background** in the bar above the canvas. The panel on the left asks **Remove the background?** and says it works best with one clear subject.",
+          "text": "In the Design Studio, open your photo and click it so it is selected. Then click the button marked **Remove BG** in the bar above the canvas. Its full name is **Remove background (Beta)**, which you see when you point at it. On a narrow screen it shows as an icon. The panel on the left asks **Remove the background?** and says it works best with one clear subject.",
           "shot": {
             "name": "cutout-start",
             "alt": "The Remove background panel with a family photo selected. The blue Remove background button is ringed.",

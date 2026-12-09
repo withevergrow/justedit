@@ -767,7 +767,7 @@
     cardFor = host;
     c.innerHTML = '<div class="le-help-media-slot">' + (e.demo || e.after ? '<div class="le-help-media is-wait"><span class="skel"></span></div>' : '') + '</div>' +
       '<div class="le-help-text"><strong>' + esc(e.title) + '</strong>' + (e.short ? '<p>' + esc(e.short) + '</p>' : '') +
-      '<small>' + (host.classList.contains('le-help-chip') ? (touchOnly() ? 'Press and hold for more' : d.activeElement === host && viaKey ? 'Press Shift+F10 for more' : 'Right-click for more') : viaKey ? 'Press ? for the full explanation' : (touchOnly() ? 'Tap the i for the full explanation' : 'Click the i for the full explanation')) + '</small></div>';
+      '<small>' + (host.classList.contains('le-help-chip') ? (touchOnly() ? 'Press and hold for more' : d.activeElement === host && viaKey ? 'Press Shift+F10 for more' : 'Right-click for more') : viaKey && !touchOnly() ? 'Press ? for the full explanation' : (touchOnly() ? 'Tap the i for the full explanation' : 'Click the i for the full explanation')) + '</small></div>';
     c.hidden = false;
     c.classList.remove('is-in');
     placeCard(anchor);
@@ -877,7 +877,8 @@
   /* ---------------------------------------------------------------- Events (delegated) */
   function onOver(ev) {
     var i = ev.target.closest && ev.target.closest('.le-help-i');
-    if (!i && ev.pointerType !== 'touch' && ev.target.closest) {
+    /* No hover card on a touch screen: a tap's leftover hover would open it over the controls. */
+    if (!i && ev.pointerType !== 'touch' && !touchOnly() && ev.target.closest) {
       var q = ev.target.closest('[data-le-help-at="none"]');
       if (q && q.__leHelpQuiet && cardFor !== q) {
         clearTimeout(hideT); clearTimeout(showT);

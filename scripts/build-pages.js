@@ -1131,9 +1131,9 @@ function directoryHTML(site, e, fams, scenes) {
 /* The sticky bar of kinds (app.js reads data-dir-cat), the same look as the photo and PDF hubs. */
 function toolsPills(fams) {
   const total = fams.reduce((t, f) => t + f.count, 0);
-  const chip = (id, name, on, count) => `<button type="button" class="chip hs-pill" data-dir-cat="${id}" aria-pressed="${on ? 'true' : 'false'}">${esc(name)}<span class="hs-pill-n">${count}</span></button>`;
+  const chip = (id, name, on, count) => `<button type="button" class="chip hs-pill" data-dir-cat="${id}" aria-pressed="${on ? 'true' : 'false'}">${esc(name)}${count == null ? '' : `<span class="hs-pill-n">${count}</span>`}</button>`;
   return hsBar(hsSearch('pg-dir-q', 'Search all tools, like “merge”', 'Search tools', ' data-dir-search'),
-    [chip('all', 'All', true, total)].concat(fams.map((f) => chip(f.id, f.title, false, f.count))).join('\n              '), 'Filter by kind');
+    [chip('all', 'All', true, null)].concat(fams.map((f) => chip(f.id, f.title, false, f.count))).join('\n              '), 'Filter by kind');
 }
 
 /* The featured row: the four jobs people come for most, each a colour-tinted card with a crisp before/after drawn from
@@ -1186,7 +1186,7 @@ function toolsHero(site, e, fams) {
           <div class="le-fullhero-media tl-hero-bg" aria-hidden="true"><span class="tl-hero-glow"></span><span class="tl-hero-lines"></span><span class="tl-hero-marks"></span>
             <span class="hs-cut hs-cut-wave"></span></div>
           <div class="le-fullhero-inner hs-inner">
-            <p class="k-label le-fullhero-eyebrow hs-eyebrow"><i aria-hidden="true"></i>All tools<span>${total} tools</span></p>
+            <p class="k-label le-fullhero-eyebrow hs-eyebrow"><i aria-hidden="true"></i>All tools</p>
             <h1 class="k-display" id="pg-title">${headline(e.headline)}</h1>
             <p class="le-fullhero-answer pg-answer hs-answer">${esc(answer(e))}</p>
             ${hsDrop({ kind: 'any', accept: '', drop: 'Drop any file', formats: 'A photo, a PDF, a Word, Excel or PowerPoint file, or text', acts: TL_ACTS.map((a) => [a[0], a[1], a[2], a[3], a[4] + (a[5] ? ' idle' : '')]), multiple: true, placeholder: 'Search all tools, like “merge”', label: 'tools' })}

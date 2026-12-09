@@ -238,7 +238,7 @@
   function csv(rows) {
     return rows.map(function (r) { return r.map(function (c) { c = String(c == null ? '' : c); return /[",\n]/.test(c) ? '"' + c.replace(/"/g, '""') + '"' : c; }).join(','); }).join('\n') + '\n';
   }
-  /* Opens Create many on the design just made, with the maker's example list loaded and its columns matched. */
+  /* Opens Create many on the design just made, at Your list with the box empty; the maker's example list is one click away. */
   function openMany(c, rows, page) {
     /* Create many fills the page in view: move to the page of the make that carries the fields (a card's back). */
     if (page && c.S && c.S.project && c.switchPage) c.switchPage(Math.min(c.S.project.pages.length - 1, c.S.project.activePage + page));
@@ -248,12 +248,12 @@
       var X = window.LEStudioVariables, V = LE.variables, b = X && X.bulk && X.bulk(), p = c.S && c.S.project;
       if (!(b && V && V.parseCSV && p && b.project === p.id && b.page === p.activePage)) { if (++tries < 100) setTimeout(wait, 100); return; }
       c.syncProject();
-      b.table = V.parseCSV(csv(rows), { source: 'example' });
-      b.rows = null; b.done = null; b.preview = 0; b.fixed = {};
-      b.mapping = V.automap(b.table.columns, V.definitions(p));
-      b.step = 'match';
+      /* Step 1 with the list box empty and ready to paste into. The maker's example list waits behind "Try the example list". */
+      b.example = csv(rows);
+      b.table = null; b.rows = null; b.done = null; b.preview = 0; b.fixed = {}; b.mapping = {};
+      b.step = 'list';
+      b.focusList = true;
       c.renderPanel(true);
-      c.toast('An example list is loaded. Go back to Your list to paste or choose your own.', { ms: 6000 });
     })();
   }
   /* A maker's ui hook: adds the button next to Make it. rows: the example list, first row the column names.

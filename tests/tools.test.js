@@ -9,16 +9,16 @@ async function tool(browser, base, h, url, vp) {
   return page;
 }
 
-cases['image compressor: a JPG becomes a smaller WebP of the same pixel size'] = async ({ browser, base, h }) => {
+cases['image compressor: a JPG stays a smaller JPG of the same pixel size by default'] = async ({ browser, base, h }) => {
   const page = await tool(browser, base, h, '/image-compressor/');
   await page.setInputFiles('input[type=file]', h.PHOTO(0));
   await page.waitForFunction(() => !document.getElementById('dl-all').disabled, null, { timeout: 15000 });
   const orig = fs.statSync(h.PHOTO(0)).size;
   const r = await h.capture(page, () => page.click('#dl-all'));
   const i = h.imageInfo(r.buf);
-  h.assert(i.type === 'webp' && i.w === 480 && i.h === 640, 'webp same size: ' + JSON.stringify(i));
+  h.assert(i.type === 'jpeg' && i.w === 480 && i.h === 640, 'jpeg same size: ' + JSON.stringify(i));
   h.assert(r.size > 500 && r.size < orig, 'smaller than the original: ' + r.size + ' < ' + orig);
-  h.assert(/compressed\.webp$/.test(r.name), 'named: ' + r.name);
+  h.assert(/compressed\.jpg$/.test(r.name), 'named: ' + r.name);
   h.assert.noErrors(page);
 };
 cases['image compressor: JPEG output and a max width are honoured'] = async ({ browser, base, h }) => {
@@ -133,9 +133,10 @@ cases['JPG to PDF: Letter size and landscape change the page size'] = async ({ b
   const s = (await h.pdfRead(browser, base, r.buf)).sizes[0];
   h.assert(s[0] === 792 && s[1] === 612, 'US Letter landscape: ' + s);
 };
-cases['QR code: the default URL renders a code; PNG and SVG downloads are valid files'] = async ({ browser, base, h }) => {
+cases['QR code: a typed URL renders a code; PNG and SVG downloads are valid files'] = async ({ browser, base, h }) => {
   const page = await tool(browser, base, h, '/qr-code-generator/');
-  await page.waitForTimeout(600);
+  await page.fill('#f-url', 'https://justedit.io/');
+  await page.waitForTimeout(1500);
   const dark = await page.evaluate(() => { const c = document.getElementById('cv'); const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data; let n = 0; for (let i = 0; i < d.length; i += 4) if (d[i] < 80) n++; return { n, w: c.width }; });
   h.assert(dark.n > 500, 'a QR pattern is drawn: dark pixels ' + dark.n);
   const png = await h.capture(page, () => page.click('#png'));

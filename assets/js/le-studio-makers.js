@@ -11,6 +11,9 @@
   var ST = { q: '', cat: '', thumbs: {}, thumbJobs: {}, noStatic: {}, samples: {}, form: null };
   function root() { var r = document.documentElement.getAttribute('data-root') || ''; if (r && r.charAt(r.length - 1) !== '/') r += '/'; return r; }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+  /* A maker's name inside a sentence: "Invitation with QR" reads "invitation with QR". Only the first letter of each plain
+     word drops; acronyms and names in capitals (QR, CV, ID, Wi-Fi) stay as written. */
+  function lowerName(n) { return String(n || '').split(' ').map(function (w) { return /^[A-Z][a-z]/.test(w) && !/^Wi-Fi$/.test(w) ? w.charAt(0).toLowerCase() + w.slice(1) : w; }).join(' '); }
   /* An "i" badge never sits on a button corner or over a label: on a button it follows the bold title if there is one,
      else the button stays quiet (a pause, ? or F1 still explains it). Applied to everything built here. */
   function tame(n) {
@@ -267,23 +270,23 @@
     "albumcover": ["648c16b3","Album cover","426898d6"],
     "appshots": ["5be15d99","App store screenshots","0ffb0fd9"],
     "beautify": ["41bf4c6f","Screenshot beautifier","4b9ec203"],
-    "businesscard": ["d8711ba9","Business card","d94154ba"],
-    "calendar": ["65689e4f","Calendar and planner","1093b143"],
+    "businesscard": ["d8711ba9","Business card","c9e129d4"],
+    "calendar": ["65689e4f","Calendar and planner","856960e2"],
     "catalogue": ["a3eb7045","Catalogue, price list or menu","8a374143"],
-    "certificate": ["62ef1ff1","Certificate","ebc9b5ad"],
+    "certificate": ["62ef1ff1","Certificate","20f99c6c"],
     "chart": ["22cd10fc","Chore and reward chart","dcac0c96"],
     "chartposter": ["664a6587","Chart poster","2d3c84a8"],
-    "eventkit": ["9488f4d6","Event kit","5075b3ff"],
+    "eventkit": ["9488f4d6","Event kit","3d066303"],
     "film": ["e652daac","Film camera","039cef1e"],
-    "flyer": ["19d7e528","Flyer","873acf3f"],
+    "flyer": ["19d7e528","Flyer","d6f16374"],
     "frontpage": ["43174910","Newspaper front page","28581317"],
-    "greetingcard": ["cbdd021f","Greeting card","df715f31"],
-    "idbadge": ["f6b5a104","ID badge","df999e3e"],
-    "labels": ["67ccd422","Labels and gift tags","c00acd13"],
-    "letterhead": ["1cc19bae","Letterhead","c81ed1e8"],
+    "greetingcard": ["cbdd021f","Greeting card","228d3465"],
+    "idbadge": ["f6b5a104","ID badge","f832b980"],
+    "labels": ["67ccd422","Labels and gift tags","5e6eec4f"],
+    "letterhead": ["1cc19bae","Letterhead","c1635fbc"],
     "linkcard": ["f9e36432","Link card and banner","119c6dfb"],
-    "loyaltycard": ["aba43f88","Loyalty card","d2b7ff75"],
-    "menu": ["14276c35","Menu and price list","be640bf3"],
+    "loyaltycard": ["aba43f88","Loyalty card","10ed7fca"],
+    "menu": ["14276c35","Menu and price list","6bdc9b0a"],
     "milestone": ["7f4ecf5a","Milestone card","958511ec"],
     "movieposter": ["7c628216","Movie poster","643b1c0c"],
     "palette": ["a892db1e","Palette poster","0bf092f7"],
@@ -291,17 +294,17 @@
     "payposter": ["f0ea96ff","Scan to pay","5a594333"],
     "photobook": ["02b44729","Photo book","5512abd5"],
     "photobooth": ["5531e2e5","Photobooth strip","89ea75e8"],
-    "qrinvite": ["d7768b6e","Invitation with QR","16654aa0"],
+    "qrinvite": ["d7768b6e","Invitation with QR","e62fe537"],
     "quote": ["6c5a09b8","Quote card","2e9d09fc"],
     "recap": ["84bc541d","Recap collage","2aceacf0"],
     "receipt": ["a429f145","Receipt list","19db7729"],
-    "resume": ["70725417","CV on one page","64bfbdba"],
+    "resume": ["70725417","CV on one page","1571cb90"],
     "review": ["f98a71d6","Review card","d461bf62"],
     "stickers": ["397f05a9","Sticker sheet","fb1a6ce5"],
-    "ticket": ["36cbd5d3","Event ticket","847009cf"],
-    "voucher": ["26ad9cae","Gift voucher","c4444d72"],
+    "ticket": ["36cbd5d3","Event ticket","25e36741"],
+    "voucher": ["26ad9cae","Gift voucher","e72c371a"],
     "weddingsuite": ["8716d67c","Wedding suite","63ddde84"],
-    "wifisign": ["63751d37","Wi-Fi sign","9d22d659"],
+    "wifisign": ["63751d37","Wi-Fi sign","82933d45"],
     "zine": ["a38e12be","Mini zine","af60c66b"]
   };
   /* thumbs:end */
@@ -501,6 +504,18 @@
       if (biz) {
         var sw = F.node.querySelector('.mk-switch');
         try { F.switcher = F.profile.mountSwitcher(sw, { where: 'makers', compact: true }); } catch (e) { sw.remove(); }
+        /* No profile yet: the chip says what it does ("Add your business details"), not a bare plus in a circle. The chip
+           redraws itself on a change, so the words are put back each time while the profile is still empty. */
+        var emptyWords = function () {
+          var chip = sw.querySelector('.bp-chip'), b = chip && chip.querySelector('.bp-chip-txt b');
+          var empty = !!(F.profile && F.profile.isEmpty && F.profile.isEmpty());
+          if (chip) chip.classList.toggle('is-empty', empty);
+          if (!b || !empty || b.textContent === 'Add your business details') return;
+          b.textContent = 'Add your business details';
+          chip.setAttribute('aria-label', 'Add your business details');
+          chip.title = 'Add your business details: saved on this device, they fill in every business maker';
+        };
+        if (sw.isConnected || sw.parentNode) { emptyWords(); if (window.MutationObserver) new MutationObserver(emptyWords).observe(sw, { childList: true, subtree: true }); }
       }
       F.node.classList.toggle('is-wiz', F.mode === 'wizard');
       renderForm(F);
@@ -1094,7 +1109,7 @@
     if (!bar) return;
     var s = sampleKeys(F).length, p = Object.keys(F.prev).filter(function (k) { return !F.typed[k]; }).length;
     bar.hidden = !s && !p;
-    bar.querySelector('span').innerHTML = s ? '<b>Sample words</b> are shown so you can see the finished design. Type over them, or' : '<b>From your last ' + esc(F.m.name.toLowerCase()) + '</b>. Change anything, or';
+    bar.querySelector('span').innerHTML = s ? 'These are <b>sample words</b>. Type over them or press Clear the sample.' : '<b>From your last ' + esc(lowerName(F.m.name)) + '</b>. Change anything, or press Start empty.';
     bar.querySelector('button').textContent = s ? 'Clear the sample' : 'Start empty';
   }
   function coarse() { try { return window.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } }
@@ -1208,7 +1223,7 @@
     if (i < 0) {
       /* The start: the design is already complete (profile, last time or sample); choose how to fill it in. */
       var asks = n - 1, intro = el('<div class="mk-wiz-step mk-wiz-intro">' +
-        '<h3 class="mk-wiz-q" tabindex="-1">Let’s make your ' + esc(m.name.toLowerCase()) + '</h3>' +
+        '<h3 class="mk-wiz-q" tabindex="-1">Let’s make your ' + esc(lowerName(m.name)) + '</h3>' +
         '<p class="mk-wiz-sub">' + (Object.keys(F.from).length && !schoolMaker(m) ? 'Your business details are already in. ' : '') + 'The preview is already a finished design. Press <b>Make it</b> to use it as it is, or change the words first:</p>' +
         '<div class="mk-wiz-choices" role="group" aria-label="Change the words first">' +
         '<button type="button" class="mk-wiz-choice is-main" data-le-help="maker-mode-guided"><span class="mk-wiz-ic" aria-hidden="true">' + c.ic('wand') + '</span><span class="mk-wiz-ct"><b>Change the words step by step</b><small>' + n + ' short steps, ending with a pick of look</small></span>' + c.ic('right') + '</button>' +
@@ -1614,7 +1629,10 @@
   function fileNameOf(c, typed) {
     var p = c.S && c.S.project;
     if (!p) return '';
-    var o = c.S.exportOpts || {}, fmt = o.format || 'png', ext = fmt === 'jpeg' ? 'jpg' : fmt;
+    var o = c.S.exportOpts || {}, fmt = o.format || 'png';
+    /* A print design downloads as a PDF unless the person picked another type for it (le-studio-export.js, autoDefaults). */
+    if (c.doc && c.doc().print && !(c.S.exportMine && c.S.exportMine[p.id + '|print'])) fmt = 'pdf';
+    var ext = fmt === 'jpeg' ? 'jpg' : fmt;
     var base = c.safeName(typed != null ? typed : p.name);
     var n = c.exportPages ? c.exportPages().length : p.pages.length;
     if (fmt !== 'pdf' && o.pages === 'all' && n > 1) return base + '.zip';

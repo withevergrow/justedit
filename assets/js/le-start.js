@@ -23,6 +23,8 @@
     class: '<path d="M2 9.5 12 5l10 4.5-10 4.5z"/><path d="M6 11.5V16c0 1.4 2.7 3 6 3s6-1.6 6-3v-4.5M22 9.5V15"/>',
     sign: '<path d="M3 17c2.5-2 4-8 6.5-8 2.8 0-.8 8 2.2 8 2 0 2.6-3.5 4.6-3.5 1.6 0 1.7 2.5 4.7 2.5"/><path d="M3 21h18"/>',
     form: '<rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8h8M8 12h8M8 16h4"/>', merge: '<path d="M8 3v6a4 4 0 0 0 4 4h0a4 4 0 0 1 4 4v4M16 3v6a4 4 0 0 1-4 4"/><path d="m5 6 3-3 3 3M13 6l3-3 3 3"/>',
+    shrink: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+    split: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
     scan: '<path d="M4 8V6a2 2 0 0 1 2-2h2M16 4h2a2 2 0 0 1 2 2v2M20 16v2a2 2 0 0 1-2 2h-2M8 20H6a2 2 0 0 1-2-2v-2"/><path d="M4 12h16"/>',
     check: '<path d="m5 12 5 5 9-10"/>', arrow: '<path d="M5 12h14M13 6l6 6-6 6"/>', back: '<path d="M19 12H5M11 18l-6-6 6-6"/>',
     close: '<path d="M6 6l12 12M18 6 6 18"/>', lock: '<rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/>'
@@ -324,7 +326,7 @@
   }
 
   /* ---------- The PDF Studio's start screen (WP5; docs/research/UI-REDESIGN-SPEC-2026-11.md §9.2) ----------
-     No rail, one drop zone, six jobs, and "All PDF jobs" (a searchable sheet, grouped as the new rail).
+     No rail, one drop zone, eight jobs, and "All PDF jobs" (a searchable sheet, grouped as the new rail).
      The PDF Studio owns the page and its shell (WP6); this file owns only what is drawn inside the start screen.
 
        LE.start.pdfHome(host, opts)  ->  { destroy(), refresh() }
@@ -369,6 +371,8 @@
       ['sign', 'Sign', 'Draw, type or upload', IC.sign, null, null, 'sign'],
       ['fill', 'Fill a form', 'Type into any field', IC.form, null, null, 'fill'],
       ['merge', 'Merge', 'Combine into one PDF', IC.merge, null, null, 'merge'],
+      ['compress', 'Shrink PDF size', 'Get it under an email limit', IC.shrink, 'bulk', 'compress', null],
+      ['split', 'Split pages', 'One file per page', IC.split, null, null, 'split'],
       ['invoice', 'Invoice or quote', 'Tax worked out', IC.gst, '@doc', 'invoice', null],
       ['scan', 'Scan with camera', 'Paper to PDF', IC.scan, 'scan', null, null]
     ];
@@ -379,7 +383,7 @@
         return '<button type="button" class="pst-job" data-pst-job="' + j[0] + '" data-le-help="pdfhome.jobs" data-le-help-at="none"><span class="pst-job-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + j[3] + '</svg></span><b>' + esc(j[1]) + '</b><small>' + esc(j[2]) + '</small></button>';
       }).join('') + '<button type="button" class="pst-job" data-pst="all" data-le-help="pdfhome.jobs" data-le-help-at="none"><span class="pst-job-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg></span><b>All PDF jobs</b><small>Search every job</small></button></div>' +
       '<section class="pst-recent" aria-labelledby="pst-recent-t" hidden><h2 id="pst-recent-t">Recent files on this device</h2><ul class="pst-recent-list"></ul></section>' +
-      '<p class="pst-foot">' + ic('lock', 'ls-ic ls-ic-sm') + 'Processed on this device. Nothing is sent anywhere.</p></div>';
+      '<p class="pst-foot">' + ic('lock', 'ls-ic ls-ic-sm') + 'Works offline. Your bills, IDs, and photos never leave your device.</p></div>';
     var zone = host.querySelector('.pst-drop');
     host.querySelector('[data-pst="choose"]').onclick = function (e) { e.stopPropagation(); pick(); };
     zone.addEventListener('click', function (e) { if (e.target === zone || e.target.closest('.pst-drop-t, .pst-drop-ic')) pick(); });

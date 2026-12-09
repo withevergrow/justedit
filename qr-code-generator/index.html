@@ -34,11 +34,26 @@
 {"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"QR Code Generator","url":"https://justedit.io/qr-code-generator/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any (browser-based)","browserRequirements":"Requires JavaScript","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Make a QR code with your colours, gradients, dot shapes, a logo in the middle and a Scan me frame. Every code is test-scanned. PNG, SVG, PDF. Free, on your device.","featureList":["Links, text, Wi-Fi, contact cards, email, phone, SMS, chat links, places, events and UPI payments","20 ready-made looks, 7 dot shapes, corner styles, solid colours and gradients","A logo or photo in the middle, or a dimmed picture behind the code","Scan me frames with your own words","Every code is test-scanned at two sizes","PNG, SVG and PDF downloads, copy, open in the editor","Make many codes from CSV or Excel","Works offline","No upload: everything stays on your device"]},{"@type":"HowTo","name":"How do I make a styled QR code that still scans?","totalTime":"PT1M","step":[{"@type":"HowToStep","position":1,"name":"Pick what it holds","text":"Pick what the code holds (a link, text, Wi-Fi, a contact card, email, phone, SMS, a chat link, a place, an event or a payment) and fill in the fields."},{"@type":"HowToStep","position":2,"name":"Style it","text":"Tap a look, then change the dot shape, colours, corners, centre picture or Scan me frame. The line under the code tells you whether a test scan could read it."},{"@type":"HowToStep","position":3,"name":"Download or make many","text":"Download PNG, SVG or PDF, copy it, or open it in the editor to design around it. Use Make many to turn a spreadsheet into one code per row."}]},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Will a coloured code still scan?","acceptedAnswer":{"@type":"Answer","text":"Yes, when the dots stay clearly darker than the background. Every change is checked: the page measures the contrast, the empty margin and how much a picture covers, then reads the code back with a real decoder at two sizes. If it fails you are told why and offered the one fix, such as Make the dots darker."}},{"@type":"Question","name":"Do my links go anywhere?","acceptedAnswer":{"@type":"Answer","text":"No. The code is drawn in your browser and holds exactly what you typed. There is no redirect, no tracking link and no account, so the code keeps working for as long as the link itself does. Wi-Fi passwords, contact details and pictures stay on this device."}},{"@type":"Question","name":"Can I put a logo or photo in the middle?","acceptedAnswer":{"@type":"Answer","text":"Yes. Choose a centre picture and the dots behind it are cleared for a rounded plate. The code switches to its strongest repair setting and the picture size is capped at 30% of the width so it still scans."}},{"@type":"Question","name":"Can I make many codes from a spreadsheet?","acceptedAnswer":{"@type":"Answer","text":"Yes. Open Make many, paste rows copied from a spreadsheet or open a CSV, TSV or Excel file, and pick the column that holds the content. You get a zip of PNG or SVG files, or a PDF sheet with cut marks. Cells are read as plain text and formulas are never run."}},{"@type":"Question","name":"Should I download PNG, SVG or PDF?","acceptedAnswer":{"@type":"Answer","text":"Use PNG for websites, documents and messages. Use SVG for print and signs because it stays sharp at any size. Use PDF when you want to print one code on a page or a sheet of them."}},{"@type":"Question","name":"Do these QR codes expire?","acceptedAnswer":{"@type":"Answer","text":"No. They are static codes that store your content in the pattern itself, so they do not depend on any server."}}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"JustEdit","item":"https://justedit.io/"},{"@type":"ListItem","position":2,"name":"Everyday utilities","item":"https://justedit.io/#dev"},{"@type":"ListItem","position":3,"name":"QR Code Generator","item":"https://justedit.io/qr-code-generator/"}]}]}
 </script>
 <style>
+/* Compact hero: the main action sits above the fold. */
+.tl-hero { gap: var(--s-4); padding-bottom: var(--s-4); }
+:root .tl-hero h1 { font-size: clamp(2rem, 1.2rem + 2.4vw, 2.75rem); max-width: 22ch; margin-bottom: var(--s-2); }
+.tl-kicker { margin-bottom: var(--s-2); }
+.tl-promise { margin-bottom: var(--s-3); font-size: 1.05rem; max-width: 56ch; }
+@media (min-width: 860px) { .tl-hero { gap: var(--s-6); padding-bottom: var(--s-4); } .tl-art { width: min(100%, 200px); } }
+@media (max-width: 859px) { .tl-trust { display: none; } }
 /* QR page shell only. The editor itself is styled by qr.css (shared with the studio). */
 .qr-app { padding-top: var(--s-4); }
 .qr-many { margin-top: var(--s-5); }
 .qr-many > summary { cursor: pointer; min-height: 44px; display: flex; align-items: center; font-weight: 680; font-size: var(--text-lg); }
 .qr-many[open] > summary { margin-bottom: var(--s-3); }
+/* Phones: the field comes first, then the preview and Download, then the looks. */
+@media (max-width: 879px) {
+  .qr-app[data-mode="page"] .qr-controls { display: contents; }
+  .qr-app[data-mode="page"] .qr-sec-content { order: 0; }
+  .qr-app[data-mode="page"] .qr-stage { order: 1; }
+  .qr-app[data-mode="page"] .qr-controls > :not(.qr-sec-content) { order: 2; }
+}
+.qr-out .btn:disabled { opacity: .5; cursor: not-allowed; }
 </style>
 </head>
 <body class="tl-page" data-tl-cat="dev">
@@ -183,6 +198,14 @@
             <nav class="lh-fb-links" aria-label="Legal and more"><a href="../about/" data-i18n="footer.privacyPolicy">Privacy policy</a><a href="../terms/" data-i18n="footer.terms">Terms of Use</a><a href="../licenses/" data-i18n="footer.licences">Licences</a><a href="../privacy-proof/" data-i18n="footer.checkIt">Check it yourself</a><a href="../help/" data-i18n="drawer.help">Help and guides</a><a href="../llms.txt">llms.txt</a></nav>
             <div class="lh-fb-lang" data-le-lang-slot></div>
             <details class="lh-credits"><summary data-i18n="footer.credits">Image credits</summary><p class="hp-credits">Photos via Openverse: <a href="https://stocksnap.io/photo/friends-fun-TK55STNQN8" rel="noopener">Matt Moloney</a> (CC0), <a href="https://www.flickr.com/photos/135396164@N05/29183443693" rel="noopener">freestocks.org</a> (CC0), <a href="https://www.flickr.com/photos/92082510@N04/49728296203" rel="noopener">*rboed*</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), <a href="https://www.flickr.com/photos/59383938@N04/52540347293" rel="noopener">Robin Mulligan</a> (<a href="https://creativecommons.org/licenses/by/2.0/" rel="noopener license">CC&nbsp;BY&nbsp;2.0</a>), resized and cropped. The homepage cut-outs and all screen recordings were made with JustEdit itself; some backgrounds and illustrations were generated for JustEdit. Flowers, leaves, people, objects and backgrounds on this site are from <a href="https://pixabay.com/" rel="noopener">Pixabay</a> (<a href="https://pixabay.com/service/license-summary/" rel="noopener license">Pixabay Content License</a>), cut out with JustEdit; sources in <a href="../assets/photos/landing/credits.json">credits.json</a>.</p></details>
+            <section class="lh-support" aria-label="Support JustEdit">
+            <p class="lh-support-t"><b>Support JustEdit.</b> JustEdit is free and open source. If it helped you, buy us a coffee or star it on GitHub. Found a problem? Tell us in GitHub Discussions.</p>
+            <div class="lh-support-links">
+              <a class="lh-support-btn lh-support-coffee" href="https://buymeacoffee.com/withevergrow" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"/><path d="M16 10h2a2.5 2.5 0 0 1 0 5h-2"/><path d="M8 3v2M12 3v2"/></svg>Buy us a coffee</a>
+              <a class="lh-support-btn" href="https://github.com/withevergrow/justedit" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.8-4.5 4.2 1.1 6-5.4-3-5.4 3 1.1-6L3.2 9.4l6.1-.8z"/></svg>Star JustEdit on GitHub</a>
+              <a class="lh-support-btn" href="https://github.com/withevergrow/justedit/discussions" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg>Found a problem or have an idea? Tell us in GitHub Discussions</a>
+            </div>
+          </section>
           </div>
         </footer>
         <!-- END site footer -->
@@ -207,6 +230,18 @@
     '<label class="qr-f"><span>PDF</span><select class="select" id="pdfmode" data-le-help="qr-export-pdf"><option value="one-a4">One code, A4</option><option value="sheet-a4">A sheet of it, A4</option><option value="one-letter">One code, Letter</option><option value="sheet-letter">A sheet of it, Letter</option></select></label>' +
     '<label class="check" data-le-help="qr-transparent"><input type="checkbox" role="switch" id="clear"> <span>See-through background</span></label></div></details>' +
     '<p class="qr-hint">SVG stays sharp at any size for print. Open in the editor puts the code (or the sticker, as one group) on a page you can design around. <button type="button" class="qr-link" id="manyBtn" data-le-help="qr-many">Make many from a list</button></p>';
+  /* Start empty: no code to download until there is something in the field. A grey sample shows where it will appear. */
+  var dlBtns = ['png', 'svg', 'pdf', 'copy', 'studio'].map($);
+  function syncDl() { var off = ed.el.hasAttribute('data-error'); dlBtns.forEach(function (b) { b.disabled = off; b.title = off ? 'Type a web address first' : ''; }); }
+  syncDl();
+  new MutationObserver(syncDl).observe(ed.el, { attributes: true, attributeFilter: ['data-error'] });
+  ed.el.addEventListener('input', function () { setTimeout(syncDl, 0); });
+  Q.ready().then(function () {
+    var f = $('f-url'); f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true }));
+    var cv = ed.el.querySelector('canvas');
+    if (ed.spec().text) return;
+    Q.canvas(Q.withStyle('https://example.com', 'ink'), 720).then(function (c) { if (ed.spec().text) return; cv.width = c.width; cv.height = c.height; cv.getContext('2d').drawImage(c, 0, 0); });
+  }).catch(function () {});
   function px() { var v = $('px').value; return v === 'custom' ? Math.max(128, Math.min(4096, parseInt($('pxc').value, 10) || 1024)) : Number(v); }
   function out(spec) { return UI.out.flat(spec, $('clear').checked); }
   function so(sk) { return sk ? { sticker: sk } : undefined; }

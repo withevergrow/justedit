@@ -256,14 +256,14 @@ cases['name and file name follow the recipient: Edit details renames the design 
   let r = await state();
   h.assert.equal(r.name, 'Certificate - Amara Okafor', 'seeded with a hyphen, no em dash');
   h.assert(!/—/.test(r.name), 'no em dash in the name');
-  h.assert.equal(r.file, 'certificate-amara-okafor.png');
-  h.assert.equal(r.head, 'Saves as certificate-amara-okafor.png', 'the title area shows the file name');
+  h.assert.equal(r.file, 'certificate-amara-okafor.pdf');
+  h.assert.equal(r.head, 'Saves as certificate-amara-okafor.pdf', 'the title area shows the file name');
   /* the Download panel: the file name and the sample warning */
   await page.evaluate(() => LEStudio.openPanel('export'));
   await page.waitForSelector('.mk-sample-warn');
   const w = await page.evaluate(() => ({ warn: document.querySelector('.mk-sample-warn').textContent, note: document.querySelector('.mk-fname-note b').textContent, dl: !!document.querySelector('.sxe-actions .btn, [data-le-help="export.name"]') }));
   h.assert(/still has sample details/.test(w.warn) && /Amara Okafor/.test(w.warn), 'the warning names the sample: ' + w.warn);
-  h.assert.equal(w.note, 'certificate-amara-okafor.png', 'the Download panel shows the file name');
+  h.assert.equal(w.note, 'certificate-amara-okafor.pdf', 'the Download panel shows the file name');
   await page.evaluate(() => LEStudio.closePanel());
   /* Edit details with a new recipient renames the design and the file */
   await page.evaluate(() => LEStudioMakers.edit());
@@ -273,11 +273,11 @@ cases['name and file name follow the recipient: Edit details renames the design 
   r = await state();
   h.assert.equal(r.name, 'Certificate - Priya Sharma', 'the design follows the recipient');
   h.assert.equal(r.input, 'Certificate - Priya Sharma', 'the name box in the header follows too');
-  h.assert.equal(r.file, 'certificate-priya-sharma.png', 'and the file name');
-  await page.waitForFunction(() => (document.querySelector('.mk-fname') || {}).textContent === 'Saves as certificate-priya-sharma.png');
+  h.assert.equal(r.file, 'certificate-priya-sharma.pdf', 'and the file name');
+  await page.waitForFunction(() => (document.querySelector('.mk-fname') || {}).textContent === 'Saves as certificate-priya-sharma.pdf');
   await page.evaluate(() => LEStudio.openPanel('export'));
   await page.waitForSelector('.mk-fname-note');
-  h.assert.equal(await page.evaluate(() => document.querySelector('.mk-fname-note b').textContent), 'certificate-priya-sharma.png');
+  h.assert.equal(await page.evaluate(() => document.querySelector('.mk-fname-note b').textContent), 'certificate-priya-sharma.pdf');
   h.assert.equal(await page.evaluate(() => document.querySelector('.sx-field[data-le-help="export.name"] input').value), 'certificate-priya-sharma', 'the file name box is seeded from the new name');
   const left = await page.evaluate(() => (document.querySelector('.mk-sample-warn') || {}).textContent || '');
   h.assert(!/Amara Okafor/.test(left), 'the recipient is no longer sample: ' + left);
@@ -290,7 +290,7 @@ cases['name and file name follow the recipient: Edit details renames the design 
   await make();
   r = await state();
   h.assert.equal(r.name, 'Year 6 award', 'a hand-picked name is kept');
-  h.assert.equal(r.file, 'year-6-award.png');
+  h.assert.equal(r.file, 'year-6-award.pdf');
   h.assert.noErrors(page);
 };
 

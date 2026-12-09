@@ -235,6 +235,9 @@ async function tool(browser, base, h, vp, opts) {
   const page = await h.open(browser, base, '/qr-code-generator/', vp || 'desktop', opts);
   page.setDefaultTimeout(15000);
   await settled(page);
+  await page.fill('#f-url', 'https://justedit.io/'); /* the page starts empty */
+  await page.press('#f-url', 'Tab'); /* leave the field so the page stops scrolling to it */
+  await settled(page, 'ok');
   return page;
 }
 const settled = (page, state) => page.waitForFunction((s) => { const e = document.querySelector('.qr-status'); return e && (s ? e.getAttribute('data-state') === s : e.getAttribute('data-state') !== 'wait'); }, state || null);
@@ -341,7 +344,7 @@ cases['tool page: a code that fails the check cannot be downloaded without "Down
   await setValue(page, '#f-text', 'x'.repeat(1300));
   await page.waitForTimeout(300);
   h.assert(/1300 characters/.test(await page.textContent('.qr-status')) && /fail/.test(await page.getAttribute('.qr-status', 'data-state')), 'too long is explained');
-  h.assert(await none(page, () => page.click('#png')), 'nothing downloads for content that does not fit');
+  h.assert(await page.isDisabled('#png'), 'Download is off for content that does not fit');
   await setValue(page, '#f-text', 'y'.repeat(400));
   await settled(page);
   h.assert(/getting dense/.test(await page.textContent('.qr-status')), 'the density note: ' + await page.textContent('.qr-status'));
@@ -385,6 +388,7 @@ cases['tool page on a phone: 360 and 390 wide, 44 px targets, no sideways scroll
     const page = await h.open(browser, base, '/qr-code-generator/', vp);
     const urls = [];
     page.on('request', (q) => urls.push(q.url()));
+    await page.fill('#f-url', 'https://justedit.io/');
     await settled(page, 'ok');
     await page.evaluate(() => { document.querySelectorAll('.qr-app details, #many').forEach((d) => { d.open = true; }); });
     await page.click('button[data-preset="mint"]');

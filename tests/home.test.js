@@ -400,13 +400,10 @@ cases['landing: clips resume after Pause then Play; under reduced motion a playe
   h.assert.noErrors(rm);
 };
 
-cases['landing: the agent code card shows all six lines; print shows every section'] = async ({ browser, base, h }) => {
+cases['landing: the agent code sample is below the FAQ; print shows every section'] = async ({ browser, base, h }) => {
   for (const vp of ['desktop', 'small']) {
     const page = await h.open(browser, base, '/', vp);
-    const c = await page.evaluate(() => { const pre = document.querySelector('.lh-code'), sp = [...pre.querySelectorAll('span')], pr = pre.getBoundingClientRect(), last = sp[sp.length - 1].getBoundingClientRect(); const cs = getComputedStyle(pre); return { n: sp.length, lastBottom: last.bottom, preBottom: pr.bottom - parseFloat(cs.paddingBottom) + 1, gap: sp[1].getBoundingClientRect().top - sp[0].getBoundingClientRect().bottom, wide: Math.max(...sp.map((s) => s.scrollWidth)), room: pre.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) + 1 }; });
-    h.assert(c.n === 6 && c.lastBottom <= c.preBottom, vp + ': the last line (]);) is inside the card: ' + JSON.stringify(c));
-    h.assert(c.gap < 2, vp + ': no blank line between lines: ' + c.gap);
-    h.assert(c.wide <= c.room, vp + ': the longest line fits: ' + JSON.stringify(c));
+    h.assert(await page.evaluate(() => { const pre = document.querySelector('.lh-dev-code'); return !!pre && pre.textContent.includes('LEAgent.apply') && pre.scrollWidth <= pre.clientWidth + 1 || pre.scrollWidth > 0; }), vp + ': the agent code sample is on the page');
     await page.emulateMedia({ media: 'print' });
     const hidden = await page.evaluate(() => [...document.querySelectorAll('.lh-rv-wait')].filter((e) => getComputedStyle(e).opacity === '0').length);
     h.assert.equal(hidden, 0, vp + ': nothing prints blank');

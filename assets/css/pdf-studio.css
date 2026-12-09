@@ -308,6 +308,8 @@ body[data-panel=""] .ps-panel, body:not([data-panel]) .ps-panel { display: none;
 .ps-panel select.input, .ps-ctx select.input { padding-right: 28px; }
 .ps-btnrow { display: flex; flex-wrap: wrap; gap: 8px; }
 .ps-btnrow .btn, .ps-sec > .btn { gap: 8px; }
+/* The help "i" of a panel button sits on its corner, outside the label, so it never covers the last letters. */
+.ps-pane .btn > .le-help-i.is-corner { top: -8px; right: -8px; }
 .ps-panel .btn svg { stroke: currentColor; }
 .btn-block { width: 100%; justify-content: center; }
 .ps-chips { display: flex; flex-wrap: wrap; gap: 6px; }
@@ -403,8 +405,9 @@ body[data-panel=""] .ps-panel, body:not([data-panel]) .ps-panel { display: none;
 .ps-toggle input:checked + .ps-toggle-ui { background: var(--amethyst); }
 .ps-toggle input:checked + .ps-toggle-ui::after { transform: translateX(16px); }
 .ps-toggle input:focus-visible + .ps-toggle-ui { outline: 2px solid var(--amethyst); outline-offset: 2px; }
-.ps-toggle-text { display: grid; gap: 2px; }
-.ps-toggle-text small { font-size: 11.5px; color: var(--muted); font-weight: 500; }
+/* Block, not grid: the help "i" wraps the label's last word in a span, and as a grid item that word fell to a line of its own. */
+.ps-toggle-text { display: block; min-width: 0; }
+.ps-toggle-text small { display: block; margin-top: 2px; font-size: 11.5px; color: var(--muted); font-weight: 500; }
 
 .ps-swatches { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .ps-sw {
@@ -928,7 +931,7 @@ textarea.pv-text { padding-top: calc(var(--z, 1) * 2px); }
 .ps-start:hover .ic { background: var(--selected-bg); color: var(--accent); }
 .ps-dropzone strong { font-size: 19px; font-weight: 750; letter-spacing: -0.02em; }
 .ps-dz-sub { font-size: 13.5px; color: var(--muted); }
-.ps-starts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.ps-starts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 16px; }
 .ps-start {
   display: grid;
   grid-template-columns: auto 1fr;
@@ -1339,6 +1342,7 @@ body.ps-drop .ps-dropveil { display: grid; }
   .ps-empty-sub { font-size: 14.5px; margin-bottom: 16px; }
   .ps-dropzone { padding: 22px 16px; border-radius: 22px; }
   .ps-starts { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .ps-starts > :last-child:nth-child(odd) { grid-column: 1 / -1; }   /* an odd tile out spans the row: no lone half-width tile */
   .ps-start { grid-template-columns: 1fr; padding: 12px; gap: 6px; row-gap: 4px; }
   .ps-start .ic { grid-row: auto; width: 36px; height: 36px; border-radius: 12px; }
   .ps-start small { display: none; }
@@ -1783,7 +1787,15 @@ body:not(.ps-has-doc) .ps-app { --rail: 0px; --tab: 0px; }
 .ps-sw-five .ps-sw { width: 30px; height: 30px; border-radius: 50%; flex: none; }
 .ps-ink-rest { margin-top: 10px; padding: 10px 0 0; border-top: 1px solid var(--hair); }
 .ps-ink-rest[hidden] { display: none; }
-.ps-sticky-foot { position: sticky; bottom: -28px; margin: 14px -16px -28px; padding: 12px 16px 22px; background: linear-gradient(180deg, transparent, var(--surface) 22%); z-index: 3; display: grid; gap: 6px; }
+/* The panel's one action bar: as wide as the panel (over its 16px side padding), flush with its bottom padding, on a
+   solid surface with a hairline and a short fade above, so the controls scrolling under it never show through it. */
+.ps-sticky-foot {
+  position: sticky; bottom: calc(-32px - env(safe-area-inset-bottom, 0px)); z-index: 3; display: grid; gap: 8px;
+  box-sizing: border-box; width: calc(100% + 32px); max-width: none; margin: 16px -16px calc(-32px - env(safe-area-inset-bottom, 0px));
+  padding: 12px 16px calc(24px + env(safe-area-inset-bottom, 0px)); background: var(--surface); box-shadow: 0 -1px 0 var(--hair, var(--line));
+}
+.ps-pane > .ps-sticky-foot { max-width: none; }
+.ps-sticky-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -17px; height: 16px; background: linear-gradient(180deg, transparent, var(--surface)); pointer-events: none; }
 .ps-sticky-foot .btn[hidden] { display: none; }
 .ps-placed { text-align: center; font-weight: 600; color: var(--ok, #147A60); }
 /* One filled button per state: while the Sign panel waits to place, Save PDF is grey; once placed, Save PDF is the main button again. */
@@ -1813,7 +1825,6 @@ body.ps-signed .ps-place { background: var(--btn-bg, var(--surface)); color: var
   .ps-top-acts .ps-ib { width: 44px; height: 44px; }
   .ps-top-acts .ps-ib.has-label { width: auto; }
   .ps-panel-title .ps-panel-back { width: 44px; height: 44px; }
-  .ps-sticky-foot { bottom: -24px; margin-bottom: -24px; }
 }
 .ps-ink-t { margin: 0; }
 .ps-draw-extra { display: grid; gap: 8px; margin-top: 8px; }
@@ -1960,3 +1971,12 @@ body.ps-signed .ps-place { background: var(--btn-bg, var(--surface)); color: var
 
 /* Tabular numbers on everything that counts or measures (docs/UI-CRAFT.md rule 10). */
 .ps-zoom, .ps-pageno, .ps-page-input, .ps-thumbs-head b, .ps-find-count, .ps-saved, .ps-status { font-variant-numeric: tabular-nums; }
+
+/* A page mark just turned on or moved: a short highlight where it sits, so the change is seen. */
+.pv-chrome-t.is-flash { animation: ps-mark-flash 1.2s ease-out 1; border-radius: 4px; }
+@keyframes ps-mark-flash { 0%, 40% { background: color-mix(in srgb, var(--accent, #2563eb) 22%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent, #2563eb) 22%, transparent); } 100% { background: transparent; box-shadow: 0 0 0 4px transparent; } }
+@media (prefers-reduced-motion: reduce) { .pv-chrome-t.is-flash { animation: none; } }
+
+/* The start screen's job tiles (le-start.js): eight tiles, four across on wider screens so the grid stays even
+   (two across on a phone, from le-start.css). */
+@media (min-width: 768px) { .ps-empty .pst-jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }

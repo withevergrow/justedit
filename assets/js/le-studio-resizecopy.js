@@ -177,11 +177,14 @@
 
   /* ---------- The card on Design → Resize ----------
      Two ways to use the sizes, always both on offer (a switch at the top of the card):
-     - Copy to new pages: every chosen size is a tick box (all ticked at first; Select all / None); "Add N pages" adds only
-       the ticked ones. Unticking is remembered for this visit (OFF), so a size chosen later starts ticked.
+     - Copy to new pages: every chosen size is a tick box (Select all / None); "Add N pages" adds only
+       the ticked ones. The built-in list starts unticked (one size is one click); sizes chosen in Choose sizes start ticked.
      - Resize this page: one size at a time (the first ticked one to start with); the button replaces the open page in
        place, one undo step, the same as picking a size in the Resize list below. */
-  var MODE = 'copy', OFF = {}, ONE = null;
+  var MODE = 'copy', ON = {}, ONE = null;
+  /* Ticked: what was ticked or unticked by hand on this visit, else ticked only when the person chose these sizes themselves
+     (Choose sizes). The built-in starting list is never pre-ticked, so picking one size is one click. */
+  function isOn(c, id) { return Object.prototype.hasOwnProperty.call(ON, id) ? !!ON[id] : Array.isArray(saved(c).ids); }
   function addLabel(c, n) {
     var p = c.S.project;
     var multi = p && p.pages.length > 1;
@@ -191,11 +194,11 @@
   /* The sizes ticked for copying: chosen sizes that are not this page's size and not unticked. */
   function picked(c) {
     var cur = current(c);
-    return chosen(c).filter(function (z) { return !same(z, cur) && !OFF[z.id]; });
+    return chosen(c).filter(function (z) { return !same(z, cur) && isOn(c, z.id); });
   }
   function oneSize(c) {
     var cur = current(c), list = chosen(c).filter(function (z) { return !same(z, cur); });
-    var z = list.filter(function (x) { return x.id === ONE; })[0] || list.filter(function (x) { return !OFF[x.id]; })[0] || list[0] || null;
+    var z = list.filter(function (x) { return x.id === ONE; })[0] || list.filter(function (x) { return isOn(c, x.id); })[0] || list[0] || null;
     ONE = z ? z.id : null;
     return z;
   }
@@ -250,7 +253,7 @@
       }
       usable.concat(list.filter(function (z) { return same(z, cur); })).forEach(function (z) {
         var skip = same(z, cur);
-        var on = !skip && (copy ? !OFF[z.id] : !!one && one.id === z.id);
+        var on = !skip && (copy ? isOn(c, z.id) : !!one && one.id === z.id);
         var bx = sizeBox(z, 76, 60);
         var li = c.h('<li class="rc-cell"><button type="button" class="rc-item' + (skip ? ' is-same' : '') + '" aria-pressed="' + on + '"' + (skip ? ' disabled' : '') +
           ' data-size="' + c.esc(z.id) + '" aria-label="' + c.esc(z.name + ', ' + z.w + ' by ' + z.h + (skip ? ', same as this page, skipped' : '')) + '">' +
@@ -258,7 +261,7 @@
           '<b>' + c.esc(z.name) + '</b><small>' + (skip ? 'This size' : z.w + ' × ' + z.h) + '</small></button></li>');
         var btn = li.querySelector('button');
         if (!skip) btn.onclick = function () {
-          if (MODE === 'copy') { if (OFF[z.id]) delete OFF[z.id]; else OFF[z.id] = 1; }
+          if (MODE === 'copy') ON[z.id] = !isOn(c, z.id);
           else ONE = z.id;
           paintSel();
         };
@@ -276,7 +279,7 @@
       var sel = copy ? picked(c) : [], one = copy ? null : oneSize(c), pl = plan(c, sel), n = pl.make.length;
       [].forEach.call(strip.querySelectorAll('.rc-item:not(.is-same)'), function (x) {
         var id = x.getAttribute('data-size');
-        x.setAttribute('aria-pressed', String(copy ? !OFF[id] : !!one && one.id === id));
+        x.setAttribute('aria-pressed', String(copy ? isOn(c, id) : !!one && one.id === id));
       });
       count.textContent = copy && usable.length ? sel.length + ' of ' + usable.length + ' ticked' : '';
       go.innerHTML = c.ic(copy ? 'copy' : 'resize') + '<span></span>';
@@ -307,8 +310,8 @@
         if (t) t.focus();
       };
     });
-    b.querySelector('.rc-all').onclick = function () { OFF = {}; paintSel(); };
-    b.querySelector('.rc-nothing').onclick = function () { chosen(c).forEach(function (z) { OFF[z.id] = 1; }); paintSel(); };
+    b.querySelector('.rc-all').onclick = function () { chosen(c).forEach(function (z) { ON[z.id] = true; }); paintSel(); };
+    b.querySelector('.rc-nothing').onclick = function () { chosen(c).forEach(function (z) { ON[z.id] = false; }); paintSel(); };
     sec.querySelector('.rc-choose').onclick = function () { sheet(c); };
     go.onclick = function () {
       if (MODE === 'copy') addSizesAsPages(c, picked(c), null);
@@ -368,7 +371,7 @@
         '<i class="rc-tick" aria-hidden="true">' + c.ic('check') + '</i></button>');
       b.onclick = function () {
         var i = on.indexOf(z.id);
-        if (i >= 0) on.splice(i, 1); else { on.push(z.id); delete OFF[z.id]; }
+        if (i >= 0) on.splice(i, 1); else { on.push(z.id); ON[z.id] = true; }
         b.setAttribute('aria-pressed', String(i < 0));
         setIds(c, on);
         count();
@@ -397,6 +400,7 @@
       var cs = customs(c);
       if (!cs.some(function (x) { return x.id === z.id; })) cs.push(z);
       if (on.indexOf(z.id) < 0) on.push(z.id);
+      ON[z.id] = true;
       setIds(c, on, cs.slice(-12).map(function (x) { return { id: x.id, name: x.name, w: x.w, h: x.h }; }));
       var chip = chipsAll.filter(function (x) { return x.getAttribute('data-size') === z.id; })[0];
       if (chip) chip.setAttribute('aria-pressed', 'true');
@@ -427,7 +431,7 @@
       var done = c.h('<button type="button" class="btn">Done</button>');
       done.onclick = function () { c.closeModal(); };
       addBtn = c.h('<button type="button" class="btn btn-primary rc-sheet-go"></button>');
-      addBtn.onclick = function () { c.closeModal(); OFF = {}; addSizesAsPages(c, chosen(c), null); };
+      addBtn.onclick = function () { c.closeModal(); addSizesAsPages(c, chosen(c), null); };
       foot.appendChild(note); foot.appendChild(done); foot.appendChild(addBtn);
     }
     count();

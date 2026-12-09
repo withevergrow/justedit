@@ -142,3 +142,8 @@
 .vx-clip { margin: 8px 0 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-2); }
 .vx-clip > summary { cursor: pointer; padding: 10px 12px; min-height: 44px; display: flex; align-items: center; font-size: 13px; color: var(--ink); }
 .vx-clip video { display: block; width: 100%; max-height: 220px; object-fit: contain; border-radius: 0 0 12px 12px; background: #000; }
+
+/* Try the example list, once the example is loaded. */
+.vx-pick .btn[hidden] { display: none; }
+/* Step 1 for a design with a name field: the question as a heading. */
+.vx-names-h { margin: 0 0 4px; font-size: 16px; font-weight: 650; color: var(--ink); }

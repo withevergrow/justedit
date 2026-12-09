@@ -291,7 +291,12 @@
         "create many",
         "name badges from list",
         "spreadsheet to designs",
-        "csv"
+        "csv",
+        "invitations for many names",
+        "invitations",
+        "names",
+        "class list",
+        "bulk"
       ],
       "launch": {
         "href": "studio/?tool=bulk",
@@ -448,7 +453,12 @@
         "many certificates",
         "certificate list",
         "csv certificates",
-        "class awards"
+        "class awards",
+        "invitations",
+        "names",
+        "mail merge",
+        "class list",
+        "bulk"
       ],
       "launch": {
         "href": "studio/?make=certificate",
@@ -465,17 +475,8 @@
           }
         },
         {
-          "title": "See the example list",
-          "text": "The certificate is made and **Create many** opens on the **Which column is which** step with a short example list already loaded. A message says an example list is loaded and where to go to use your own.",
-          "shot": {
-            "name": "bulkcert-example",
-            "alt": "The Create many panel on step 2, Which column is which, with Name, Reason and Awarded each matched to a column, beside the made certificate.",
-            "caption": "The example list is matched."
-          }
-        },
-        {
-          "title": "Use your own list",
-          "text": "Choose step **1**, **Your list**. Paste your rows or choose a CSV, TSV or Excel file with **Choose a file**. The first row has the column names: `name`, `reason`, `awarded`. A line shows how many rows were read.",
+          "title": "Paste your names",
+          "text": "The certificate is made and **Create many** opens on **Paste your names (one per line)**, with the box ready to type in. Paste one name on each line, or choose a CSV, TSV or Excel file with **Choose a file**. For more than one field, start with a row of column names such as `name`, `reason`, `awarded`. A line shows how many rows were read. **Try the example list** fills in a short list if you want to see how it works first.",
           "shot": {
             "name": "bulkcert-list",
             "alt": "The Your list step showing 12 rows and 3 columns with Choose a file and Next: which column is which ringed.",
@@ -493,7 +494,7 @@
         },
         {
           "title": "Create them",
-          "text": "On **Create**, choose what you want to end up with, then the blue button, which reads, for example, **Create 12 designs**. **One PDF with every certificate** is selected to start with.",
+          "text": "On **Create**, choose what you want to end up with. **One PDF with every certificate** is selected to start with, and the blue button then reads, for example, **Download PDF (12 pages)**.",
           "shot": {
             "name": "bulkcert-create",
             "alt": "The Create step with the five choices, One PDF with every certificate, One PDF per person, One image per person (zip), Several per printed page and Add as pages in this design, ringed.",

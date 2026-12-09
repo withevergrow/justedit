@@ -37,7 +37,7 @@
     '.le-done-row .le-done-pri{background:var(--primary,#3f67d9);border-color:transparent;color:#fff}' +
     '.le-done button:focus-visible,.le-done a:focus-visible{outline:none;box-shadow:0 0 0 2px var(--surface,#fff),0 0 0 4px var(--primary,#3f67d9)}' +
     '@media (hover:hover){.le-done-row button:hover,.le-done-row a:hover,.le-done-x:hover{background:var(--hover,rgba(0,0,0,.05))}.le-done-row .le-done-pri:hover{background:var(--primary,#3f67d9);filter:brightness(1.08)}}' +
-    '@media (max-width:640px){.le-done{right:12px;left:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom))}}' +
+    '@media (max-width:640px){.le-done{right:12px;left:12px;width:auto;bottom:calc(76px + env(safe-area-inset-bottom));padding:10px 12px 12px}.le-done-n,.le-done [data-done=copy]{display:none}.le-done-row{margin-top:8px}}' +   /* phones: a smaller card that covers less of the design */
     '@media (prefers-reduced-motion:reduce){.le-done{transition:none}}';
 
   /* The text in the active language (docs/I18N.md); the English you pass is the fallback and what English readers see. */
@@ -149,7 +149,7 @@
       else if (a === 'copy') copyText(name, b);
       else if (a === 'share') { try { navigator.share({ files: [file], title: name }).catch(function () {}); } catch (err) {} }
     });
-    function arm() { clearTimeout(timer); timer = setTimeout(hide, 20000); }
+    function arm() { clearTimeout(timer); timer = setTimeout(hide, (global.innerWidth || 1024) <= 640 ? 8000 : 20000); }   /* on a phone it sits over the design, so it leaves sooner */
     el.addEventListener('mouseenter', function () { clearTimeout(timer); });
     el.addEventListener('focusin', function () { clearTimeout(timer); });
     el.addEventListener('mouseleave', arm);

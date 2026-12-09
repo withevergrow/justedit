@@ -377,6 +377,7 @@ cases['Continue in the setup searches at once and is never asked again'] = async
   await page.fill('#sx-panel-body .ph-search input', 'coffee');
   await page.click('#sx-panel-body .lsg-setup-line button');
   await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 10000 });
+  await page.click('.pls-ov .pls-switchrow');   /* Openverse starts off: turn it on */
   await page.click('.pls-ov .pls-continue');
   await page.click('.pls-ov .pls-close');
   await page.waitForSelector('#sx-panel-body [data-group="free"] .ph-item[data-key^="openverse:"]', { timeout: 10000 });

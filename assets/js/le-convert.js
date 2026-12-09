@@ -1548,6 +1548,15 @@ function relAttr(el) {
     if (italic) return 'sans-italic';
     return 'sans';
   }
+  /* A font that never arrives (a blocked decoder, a stalled download) must not hold a save forever:
+     after FONT_WAIT ms the wait fails and the caller falls back to a standard font. */
+  var FONT_WAIT = 30000;
+  function fontInTime(p) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { reject(new Error('The font took too long to load')); }, FONT_WAIT);
+      Promise.resolve(p).then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+    });
+  }
   function makeFonts(doc) {
     return loadFontkit().then(function (kit) {
       var STD = global.PDFLib.StandardFonts;
@@ -1566,7 +1575,7 @@ function relAttr(el) {
         if (!sans) return fonts;
         try { doc.registerFontkit(kit); } catch (e2) { return fonts; }
         function embed(family, weight, italic) {
-          return global.LE.fonts.bytes(family, weight, italic).then(function (buf) {
+          return fontInTime(global.LE.fonts.bytes(family, weight, italic)).then(function (buf) {
             /* contextual ligatures in the mono face trip a fontkit bug; code wants plain glyphs anyway */
             var features = mono && family === mono.family ? { calt: false, liga: false, clig: false, dlig: false } : undefined;
             return doc.embedFont(buf, { subset: true, features: features });
@@ -2709,6 +2718,46 @@ function captureHtml(layout, scale) {
       return out.bytes;
     });
   }
+  function isJpegBytes(b) { return !!(b && b.length > 3 && b[0] === 0xFF && b[1] === 0xD8 && b[2] === 0xFF); }
+  /* EXIF orientation of a JPEG (1 = upright, 0 = none found). */
+  function jpegOrientation(b) {
+    try {
+      var i = 2;
+      while (i + 4 < b.length && b[i] === 0xFF) {
+        var marker = b[i + 1], len = (b[i + 2] << 8) | b[i + 3];
+        if (marker === 0xDA) break;
+        if (marker === 0xE1 && b[i + 4] === 0x45 && b[i + 5] === 0x78 && b[i + 6] === 0x69 && b[i + 7] === 0x66) {
+          var t = i + 10, le = b[t] === 0x49;
+          var u16 = function (o) { return le ? b[o] | (b[o + 1] << 8) : (b[o] << 8) | b[o + 1]; };
+          var u32 = function (o) { return le ? (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) >>> 0 : ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3]) >>> 0; };
+          var ifd = t + u32(t + 4), n = u16(ifd);
+          for (var k = 0; k < n; k++) {
+            var ent = ifd + 2 + k * 12;
+            if (u16(ent) === 0x0112) return u16(ent + 8);
+          }
+          return 0;
+        }
+        i += 2 + len;
+      }
+    } catch (err) {}
+    return 0;
+  }
+  function jpegBytes(img, w, h, quality) {
+    var sized = capCanvas(w, h);
+    var canvas = document.createElement('canvas');
+    canvas.width = sized.w;
+    canvas.height = sized.h;
+    var ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#fff';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    return new Promise(function (resolve, reject) {
+      canvas.toBlob(function (blob) {
+        if (!blob) { reject(new Error('Could not encode the image')); return; }
+        blob.arrayBuffer().then(function (buf) { resolve(new Uint8Array(buf)); }, reject);
+      }, 'image/jpeg', Math.min(1, quality));
+    });
+  }
   function imagePdf(parsed, opts) {
     return decodeImage(parsed).then(function (im) {
       return newDoc(parsed.name).then(function (doc) {
@@ -2757,8 +2806,19 @@ function captureHtml(layout, scale) {
           var e = extOf(parsed.name);
           var quality = normQuality(opts.imageQuality);
           var embedJob;
-          if ((e === 'jpg' || e === 'jpeg') && quality >= 0.92 && !im.svg) embedJob = doc.embedJpg(im.bytes).catch(function () { return null; });
-          else embedJob = Promise.resolve(null);
+          /* A JPEG goes in with its original bytes: decoding and encoding it again only makes it bigger or blurrier.
+             At the default quality (85) or above it is untouched; a lower setting re-encodes it as JPEG and keeps
+             whichever of the two is smaller. A JPEG whose stored
+             pixels are turned by its EXIF orientation is drawn upright through a canvas instead. */
+          var isJpeg = (e === 'jpg' || e === 'jpeg' || im.mime === 'image/jpeg') && !im.svg && isJpegBytes(im.bytes);
+          if (isJpeg && jpegOrientation(im.bytes) <= 1) {
+            embedJob = (quality < 0.845 ? jpegBytes(im.img, im.w, im.h, quality).catch(function () { return null; }) : Promise.resolve(null)).then(function (smaller) {
+              var use = smaller && smaller.length < im.bytes.length ? smaller : im.bytes;
+              return doc.embedJpg(use).catch(function () { return null; });
+            });
+          } else if (isJpeg) {
+            embedJob = jpegBytes(im.img, im.w, im.h, Math.max(quality, 0.92)).then(function (b) { return doc.embedJpg(b); }).catch(function () { return null; });
+          } else embedJob = Promise.resolve(null);
           return embedJob.then(function (existing) {
             var next = existing ? Promise.resolve(existing) : imageToPngBytes(im.img, im.w, im.h).then(function (png) { return doc.embedPng(png); });
             return next.then(function (pdfImg) {
@@ -3044,10 +3104,22 @@ function captureHtml(layout, scale) {
     return { html: view.html || '', css: view.css || '', pages: view.pages || parsed.pages || null, warnings: uniq(parsed.warnings || []) };
   }
 
+  /* A failure inside the text and font steps (a blocked font decoder, a font that never arrived) reaches the page
+     as plain words instead of an engine message. Other messages already speak plainly and pass through. */
+  function plainError(e) {
+    var m = String((e && (e.name + ' ' + e.message)) || e || '');
+    if (e && e.cancelled) return e;
+    if (/code generation|EvalError|unsafe-eval|Content Security|fontkit|font took too long|woff2|embedFont|glyph/i.test(m)) {
+      var out = new Error('Could not add text to this PDF. Reload the page and try again.');
+      out.cause = e;
+      return out;
+    }
+    return e;
+  }
   function toPDF(file, opts) {
     opts = opts || {};
-    if (opts.vector) return printDocument(file, opts);
-    return buildPdf(file, opts);
+    var job = opts.vector ? printDocument(file, opts) : buildPdf(file, opts);
+    return Promise.resolve(job).catch(function (e) { throw plainError(e); });
   }
   function previewPages(file, opts) {
     opts = opts || {};
@@ -3062,6 +3134,9 @@ function captureHtml(layout, scale) {
     });
   }
   function many(files, opts) {
+    return manyFiles(files, opts).catch(function (e) { throw plainError(e); });
+  }
+  function manyFiles(files, opts) {
     files = [].slice.call(files || []);
     if (!files.length) return Promise.reject(new Error('No files to convert'));
     opts = Object.assign({}, opts || {}, { vector: false });
@@ -3181,7 +3256,7 @@ function captureHtml(layout, scale) {
       header: 'String or {text, align}. Tokens {page} {pages} {date} {file}.',
       footer: 'Same as header. align defaults to center.',
       pageNumbers: 'When true and footer is empty, footer becomes {page} / {pages}.',
-      imageQuality: 'JPEG quality 0.2–1 or 20–100. Values at or above 0.97 embed PNG. PNG and SVG images stay lossless.',
+      imageQuality: 'JPEG quality 0.2–1 or 20–100. Values at or above 0.97 embed PNG. PNG and SVG images stay lossless. A JPEG image keeps its original bytes at 0.85 or above.',
       sheets: 'Spreadsheet names or zero-based indexes to include.',
       lineNumbers: 'Code files number lines unless this is false.',
       pretty: 'JSON is pretty-printed. Invalid JSON is shown raw with a warning.',

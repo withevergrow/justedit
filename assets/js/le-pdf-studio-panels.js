@@ -713,15 +713,15 @@
         if (!r.pages.length) { say('Type the pages to extract'); return; }
         extractPages(r.pages.map(function (n) { return S.pages[n - 1]; }), '-pages.pdf');
       });
-      sr.appendChild(splitBtn);
-      sr.appendChild(exBtn);
-      s4.appendChild(sr);
-      var every = btn('btn btn-sm btn-ghost', 'Split every page', { 'data-le-help': 'pdf.pages.splitevery' });
+      var every = btn('btn btn-sm', icon('copy') + 'Split every page', { 'data-le-help': 'pdf.pages.splitevery', 'data-act': 'split-every' });
       every.addEventListener('click', function () {
         var parts = S.pages.map(function (_, i) { return String(i + 1); }).join(',');
         splitRanges(parts);
       });
-      s4.appendChild(every);
+      sr.appendChild(splitBtn);
+      sr.appendChild(exBtn);
+      sr.appendChild(every);
+      s4.appendChild(sr);
       pane.appendChild(s4);
     },
     show: function () { updateSelCount(); }
@@ -739,19 +739,23 @@
     if (!refs.length) return;
     var pr = PS.progress('Extracting ' + refs.length + ' page' + (refs.length === 1 ? '' : 's'), true);
     try {
-      var bytes = await PS.buildPdf({ pages: refs, progress: pr });
+      var bytes = await pr.race(PS.buildPdf({ pages: refs, progress: pr }));
       pr.end();
       IT.download(new Blob([bytes], { type: 'application/pdf' }), PS.outName(suffix));
     } catch (e) {
       pr.end();
-      if (!e.cancelled) say('Could not extract: ' + e.message, 4200);
+      if (!(e && e.cancelled)) PS.saveFailed(e, 'Could not extract the pages');
     }
   }
   function extractSelected() {
     var idx = PS.selectedIndexes();
-    extractPages(idx.map(function (i) { return S.pages[i]; }), idx.length === 1 ? '-page-' + (idx[0] + 1) + '.pdf' : '-selection.pdf');
+    extractPages(idx.map(function (i) { return S.pages[i]; }), idx.length === 1 ? '-page-' + padPage(idx[0] + 1) + '.pdf' : '-selection.pdf');
   }
   PS.extractSelected = extractSelected;
+
+  /* zero-padded so split files sort in page order: ten-page-01.pdf ... ten-page-10.pdf */
+  function padPage(n) { return String(n).padStart(Math.max(2, String(S.pages.length).length), '0'); }
+  PS.padPage = padPage;
 
   async function splitRanges(spec) {
     var r = LE.pdf.parseRanges(spec, S.pages.length);
@@ -762,8 +766,8 @@
       for (var i = 0; i < r.groups.length; i++) {
         var g = r.groups[i];
         pr.set(i, r.groups.length, 'File ' + (i + 1) + ' of ' + r.groups.length);
-        var bytes = await PS.buildPdf({ pages: g.map(function (n) { return S.pages[n - 1]; }) });
-        var label = g.length === 1 ? 'page-' + g[0] : 'pages-' + g[0] + '-' + g[g.length - 1];
+        var bytes = await pr.race(PS.buildPdf({ pages: g.map(function (n) { return S.pages[n - 1]; }) }));
+        var label = g.length === 1 ? 'page-' + padPage(g[0]) : 'pages-' + padPage(g[0]) + '-' + padPage(g[g.length - 1]);
         files.push({ name: PS.baseName(PS.outName()) + '-' + label + '.pdf', data: bytes });
         await PS.frame();
       }
@@ -772,7 +776,7 @@
       else IT.download(LE.zip(files), PS.outName('-split.zip'));
     } catch (e) {
       pr.end();
-      if (!e.cancelled) say('Could not split: ' + e.message, 4200);
+      if (!(e && e.cancelled)) PS.saveFailed(e, 'Could not split the PDF');
     }
   }
   PS.splitRanges = splitRanges;
@@ -1637,6 +1641,20 @@
       else if (n.getAttribute('role') === 'checkbox') n.setAttribute('aria-checked', String(!!v));
       else n.value = v == null ? '' : v;
     });
+    updateFormMeter();
+  }
+  /* "2 of 3 filled": counted again on every answer, typed in the panel or on the page. */
+  function filledCount(fields) {
+    return fields.filter(function (f) { if (f.type === 'signature' || f.type === 'button') return false; var v = fieldValue(f); return v !== '' && v != null && v !== false; }).length;
+  }
+  function formMeterHTML(fields) {
+    var all = fields.filter(function (f) { return f.type !== 'signature' && f.type !== 'button'; }).length || fields.length;
+    var filled = filledCount(fields);
+    return '<div class="ps-meter"><i style="width:' + Math.round(filled / Math.max(1, all) * 100) + '%"></i></div><span>' + filled + ' of ' + all + ' filled</span>';
+  }
+  function updateFormMeter() {
+    var head = $('.ps-formhead');
+    if (head) head.innerHTML = formMeterHTML(fieldsOnDoc());
   }
   function cssEsc(s) { return global.CSS && CSS.escape ? CSS.escape(s) : String(s).replace(/["\\]/g, '\\$&'); }
   function fieldsOnDoc() {
@@ -1708,8 +1726,8 @@
         return;
       }
       var head = el('div', 'ps-formhead');
-      var filled = fields.filter(function (f) { var v = fieldValue(f); return v !== '' && v != null && v !== false; }).length;
-      head.innerHTML = '<div class="ps-meter"><i style="width:' + Math.round(filled / fields.length * 100) + '%"></i></div><span>' + filled + ' of ' + fields.length + ' filled</span>';
+      head.innerHTML = formMeterHTML(fields);
+      head.setAttribute('aria-live', 'polite');
       head.setAttribute('data-le-help', 'pdf.forms.fields');
       pane.appendChild(head);
       var list = el('div', 'ps-formlist');
@@ -1848,6 +1866,31 @@
   }
   PS.ui.posPicker = posPicker;
   function chromeChanged() { PS.refreshOverlays(); PS.markDirty(); }
+  /* Page numbers and headers sit at a page's edge, often below the fold: bring the current page's mark into view
+     so turning one on (or moving it) visibly changes the page. */
+  function revealMarks() {
+    setTimeout(function () {
+      var ref = S.pages[S.current];
+      var pg = ref && d.querySelector('.pv-page[data-uid="' + cssEsc(ref.uid) + '"]');
+      var marks = pg && pg.querySelectorAll('.pv-marks .pv-chrome-t');
+      var m = marks && marks.length ? marks[marks.length - 1] : null;
+      if (!m) return;
+      /* Scroll the viewer so the mark sits in the part of it that shows: on a phone the panel sheet covers the lower half. */
+      var viewer = d.getElementById('ps-viewer');
+      if (viewer) {
+        var vr = viewer.getBoundingClientRect(), mr = m.getBoundingClientRect();
+        var bottom = vr.bottom;
+        var sheet = d.getElementById('ps-panel');
+        if (PS.isPhone() && sheet && !sheet.hidden) { var sr = sheet.getBoundingClientRect(); if (sr.top > vr.top && sr.top < bottom) bottom = sr.top; }
+        var mid = vr.top + (bottom - vr.top) / 2;
+        var dy = (mr.top + mr.height / 2) - mid;
+        if (mr.top < vr.top + 16 || mr.bottom > bottom - 16) viewer.scrollBy({ top: dy, behavior: 'smooth' });
+      }
+      m.classList.remove('is-flash');
+      void m.offsetWidth;
+      m.classList.add('is-flash');
+    }, 80);
+  }
   function toolCard(title, iconName, key, defaults, buildBody) {
     var card = el('section', 'ps-card');
     card.setAttribute('data-le-help', 'pdf.tools.' + key);
@@ -1861,6 +1904,7 @@
       card.classList.toggle('is-on', v);
       if (v) body._cfg = S.docTools[key];
       chromeChanged();
+      if (v && key !== 'watermark' && key !== 'metadata') revealMarks();
     });
     t.classList.add('ps-toggle-head');
     t.setAttribute('aria-label', 'Turn ' + title.toLowerCase() + ' on or off');
@@ -1879,9 +1923,9 @@
   PS.panels.marks = {
     title: 'Page marks', icon: 'hash', tone: 'copper', snap: 'half',
     build: function (pane) {
-      pane.appendChild(el('p', 'ps-note ps-lead', 'Turn one on to preview it on every page. It is added when you save.'));
+      pane.appendChild(el('p', 'ps-note ps-lead', 'Turn one on to see it on the pages, as it will print. It is added when you save.'));
       pane.appendChild(toolCard('Page numbers', 'hash', 'pageNumbers', { position: 'bc', format: 'n / N', start: 1, size: 10, margin: 28, color: '#333333', skipFirst: false, font: 'Plus Jakarta Sans' }, function (b, cfg) {
-        b.appendChild(posPicker(cfg().position, function (v) { cfg().position = v; chromeChanged(); }));
+        b.appendChild(posPicker(cfg().position, function (v) { cfg().position = v; chromeChanged(); revealMarks(); }));
         var fmt = selectEl([['n', '1'], ['n / N', '1 / 12'], ['Page n', 'Page 1'], ['Page n of N', 'Page 1 of 12']], cfg().format);
         fmt.addEventListener('change', function () { cfg().format = fmt.value; chromeChanged(); });
         var row = el('div', 'ps-row');

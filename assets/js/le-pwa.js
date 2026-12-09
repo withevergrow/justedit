@@ -558,6 +558,60 @@
   var applying = false;
   var reloadOnShow = false;
   var hadController = !!(navigator.serviceWorker && navigator.serviceWorker.controller);
+  /* ---------- What this page loaded before the worker was in charge ----------
+     On a first visit the worker takes a minute or two to download the app; until then nothing the page loads passes
+     through it (template pictures and designs, catalog data, the page itself), so none of it would work offline. Once the
+     worker is active the page hands it that list ('le-keep'), and it keeps those files where it would have put them.
+     Pages opened in this tab before that are remembered for the session (sessionStorage le-pwa-seen, paths only). */
+  var navEntry = null;
+  try { navEntry = performance.getEntriesByType('navigation')[0] || null; } catch (e) {}
+  var startedAlone = !hadController || !!(navEntry && navEntry.workerStart === 0);
+  var SEEN_KEY = 'le-pwa-seen';
+  function seenPages() {
+    var v = [];
+    try { v = JSON.parse(sessionStorage.getItem(SEEN_KEY) || '[]') || []; } catch (e) {}
+    return Array.isArray(v) ? v.filter(function (p) { return typeof p === 'string' && p.charAt(0) === '/'; }).slice(-20) : [];
+  }
+  if (startedAlone && navigator.serviceWorker) {
+    try {
+      var seenNow = seenPages().filter(function (p) { return p !== location.pathname; }).concat(location.pathname).slice(-20);
+      sessionStorage.setItem(SEEN_KEY, JSON.stringify(seenNow));
+    } catch (e) {}
+    /* The browser keeps 250 resource timings by default; the studio and its template picker load more. */
+    try { if (performance.setResourceTimingBufferSize) performance.setResourceTimingBufferSize(2000); } catch (e) {}
+  }
+  function seenUrls() {
+    var out = [], have = {};
+    function add(u) {
+      if (!u || typeof u !== 'string') return;
+      var a;
+      try { a = new URL(u, location.href); } catch (e) { return; }
+      if (a.origin !== location.origin) return;
+      a.hash = '';
+      if (!have[a.href]) { have[a.href] = 1; out.push(a.href); }
+    }
+    seenPages().forEach(add);
+    var rest = [];
+    try { performance.getEntriesByType('resource').forEach(function (r) { rest.push(r.name); }); } catch (e) {}
+    [].forEach.call(document.images || [], function (im) { rest.push(im.currentSrc || im.src); });
+    /* Data and template pictures first: the list is capped and those are what break offline. */
+    var rank = function (u) { return /\/assets\/data\//.test(u) ? 0 : /\/assets\/photos\//.test(u) ? 1 : 2; };
+    rest.sort(function (a, b) { return rank(String(a)) - rank(String(b)); }).forEach(add);
+    return out.slice(0, 400);
+  }
+  var keepJob = null;
+  function keepWhatWasSeen() {
+    if (!startedAlone || !sw()) return Promise.resolve(null);
+    if (keepJob) return keepJob;
+    keepJob = Promise.race([sw().ready, new Promise(function (r) { setTimeout(function () { r(null); }, 120e3); })]).then(function (r) {
+      return r && r.active ? ask(r.active, { type: 'le-keep', urls: seenUrls() }, 60e3) : null;
+    }).then(function (res) {
+      try { sessionStorage.removeItem(SEEN_KEY); } catch (e) {}
+      emit('kept', res || { kept: 0, asked: 0 });
+      return res;
+    }, function () { return null; });
+    return keepJob;
+  }
   var updateSnoozed = false;
   /* How often an open tab asks for a new version: ten minutes on the site, at every return to the tab on a local preview. */
   var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
@@ -652,24 +706,31 @@
       if (e.ports && e.ports[0]) e.ports[0].postMessage({ busy: busy() });
     } else if (d.type === 'le-installed' && d.first) {
       offlineReady(d.count, d.failed && d.failed.length);
+    } else if (d.type === 'le-activated') {
+      keepWhatWasSeen();
     }
   }
+  /* "Ready to use offline.": once per device (state offlineAt, cleared only with everything else by Erase), after the worker
+     is active and has kept what this page already showed, so the words are true when they appear. Quiet: no button that
+     asks for anything, closes by itself, never over an open dialog. */
+  var readyShown = false;
   function offlineReady(count, failed) {
-    if (state().offlineAt) return;
+    if (readyShown || state().offlineAt) return;
+    readyShown = true;
     state({ offlineAt: Date.now() });
-    emit('offline-ready', { count: count || 0, failed: failed || 0 });
-    appFilesSize().then(function (bytes) {
+    keepWhatWasSeen().then(function () { return appFilesSize(); }).then(function (bytes) {
+      emit('offline-ready', { count: count || 0, failed: failed || 0, bytes: bytes || 0 });
       /* Never over an open dialog or sheet (the Download sheet, a picker): wait until it closes, for up to a minute. */
       var tries = 0;
       (function show() {
         if (tries++ < 60 && document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([hidden])')) return void setTimeout(show, 1000);
-      showNotice('offline', {
-        icon: ICON.ready,
-        title: 'JustEdit now works offline',
-        text: (bytes ? fmt(bytes) + ' of app files are saved on this device.' : 'The app is saved on this device.') + (failed ? ' A few extras will download when you use them.' : ''),
-        actions: [{ label: 'Manage storage', run: function () { openStorage(); } }],
-        ms: 8000
-      });
+        showNotice('offline', {
+          icon: ICON.ready,
+          title: 'Ready to use offline.',
+          text: (bytes ? 'JustEdit is saved on this device (' + fmt(bytes) + '), so it keeps working without a connection.' : 'JustEdit is saved on this device, so it keeps working without a connection.') + (failed ? ' A few extras download when you first use them.' : ''),
+          actions: [{ label: 'Manage storage', run: function () { openStorage(); } }],
+          ms: 7000
+        });
       })();
     });
   }
@@ -681,6 +742,7 @@
     if (c.getRegistration) c.getRegistration().then(function (r) { if (r) watch(r); }).catch(function () {});
     c.ready.then(function (r) {
       watch(r);
+      keepWhatWasSeen();
       if (!state().offlineAt) offlineReady(0, 0);
     }).catch(function () {});
   }

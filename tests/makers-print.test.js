@@ -269,7 +269,7 @@ cases['QR codes on cards, badges, vouchers and tickets read back exactly'] = asy
   h.assert.noErrors(page);
 };
 
-cases['Make one for each row of a list: makes the design, opens Create many with the example list matched'] = async ({ browser, base, h }) => {
+cases['Make one for each row of a list: makes the design, opens Create many on Your list (empty, focused); the example list is one click and matches'] = async ({ browser, base, h }) => {
   const page = await studio(h, browser, base);
   for (const [id, pageIndex, pages] of [['certificate', 0, 1], ['loyaltycard', 1, 2]]) {
     await page.evaluate((id) => LEStudioMakers.open(id), id);
@@ -277,8 +277,14 @@ cases['Make one for each row of a list: makes the design, opens Create many with
     h.assert.equal(await page.evaluate(() => document.querySelector('.mk-foot .mk-many').textContent), 'Make one for each row of a list');
     const before = await page.evaluate(() => (LEStudio.S.project ? LEStudio.S.project.pages.length : 0));
     await page.click('.mk-foot .mk-many');
-    /* The design is made first (Create many from the previous maker may still be open). */
-    await page.waitForFunction((id) => { const b = window.LEStudioVariables && LEStudioVariables.bulk(), mk = LEStudio.scene.toJSON().maker; return mk && mk.id === id && !document.querySelector('.mk-sheet') && b && b.table && String(b.table.columns) === String(LE.makers.lists[id][0]) && b.step === 'match' && document.querySelector('.vx-map'); }, id, { timeout: 30000 });
+    /* The design is made first (Create many from the previous maker may still be open). It lands on Your list with the box
+       empty and focused; the maker's example list waits behind Try the example list. */
+    await page.waitForFunction((id) => { const b = window.LEStudioVariables && LEStudioVariables.bulk(), mk = LEStudio.scene.toJSON().maker; return mk && mk.id === id && !document.querySelector('.mk-sheet') && b && !b.table && b.step === 'list' && document.querySelector('#vx-paste'); }, id, { timeout: 30000 });
+    await page.waitForFunction(() => document.activeElement && document.activeElement.id === 'vx-paste' && document.querySelector('#vx-paste').value === '');
+    await page.click('[data-a=sample]');
+    h.assert(await page.locator('[data-a=sample]').isHidden(), 'Try the example list goes once it is loaded');
+    await page.click('.vx-next');
+    await page.waitForFunction((id) => { const b = LEStudioVariables.bulk(); return b.table && String(b.table.columns) === String(LE.makers.lists[id][0]) && b.step === 'match' && document.querySelector('.vx-map'); }, id, { timeout: 10000 });
     const r = await page.evaluate(() => {
       const c = LEStudio, b = LEStudioVariables.bulk(); c.syncProject();
       const d = c.scene.toJSON();
@@ -358,7 +364,9 @@ cases['Create many for certificates: file names default to the name column and t
   await page.evaluate(() => LEStudioMakers.open('certificate'));
   await page.waitForFunction(() => document.querySelector('.mk-foot .mk-many'));
   await page.click('.mk-foot .mk-many');
-  await page.waitForFunction(() => window.LEStudioVariables && LEStudioVariables.bulk() && LEStudioVariables.bulk().table && LEStudio.S.panel === 'bulk');
+  await page.waitForFunction(() => window.LEStudioVariables && LEStudioVariables.bulk() && LEStudio.S.panel === 'bulk' && document.querySelector('[data-a=sample]'));
+  await page.click('[data-a=sample]');
+  await page.waitForFunction(() => LEStudioVariables.bulk().table);
   await page.evaluate(() => { LEStudioVariables.bulk().step = 'check'; LEStudio.renderPanel(true); });
   await page.waitForFunction(() => LEStudioVariables.bulk().rows, null, { timeout: 20000 });
   await page.evaluate(() => { LEStudioVariables.bulk().step = 'make'; LEStudio.renderPanel(true); });

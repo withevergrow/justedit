@@ -199,6 +199,11 @@
     { t: 'Sign a PDF', k: 'signature sign document draw type', href: 'panel=sign', sub: 'PDF Studio' },
     { t: 'Invoice or quote', k: 'bill invoice quote estimate receipt gst vat tax', href: 'panel=documents', sub: 'PDF Studio' }
   ];
+  /* More words people type for the "What are you making?" jobs, by job id. */
+  var JOB_WORDS = {
+    class: 'many names class list bulk mail merge students school award every name certificate',
+    shop: 'sale offer discount store business price'
+  };
   function jobsIndex(c) {
     var out = [
       { type: 'job', t: 'Open a photo', k: 'edit picture upload image', sub: 'Design Studio', run: function () { openPhoto(c); } },
@@ -209,7 +214,7 @@
     /* The eight "What are you making?" jobs (le-studio-lazy.js START_TILES; tests/trust.test.js keeps the lists in step). */
     (LE.startTiles || []).forEach(function (t) {
       var id = t[0], pdf = t[1] === 'pdf';
-      out.push({ type: 'job', t: t[2], k: t[3] + ' ' + id, sub: pdf ? 'PDF Studio' : 'Design Studio', run: function () {
+      out.push({ type: 'job', t: t[2], k: t[3] + ' ' + id + ' ' + (JOB_WORDS[id] || ''), sub: pdf ? 'PDF Studio' : 'Design Studio', run: function () {
         if (pdf) { location.href = pdfUrl('start=' + id); return; }
         need('start').then(function () { LE.start.job(id); }, function () { c.toast('That did not download. Check your connection and try again.'); });
       } });
@@ -222,21 +227,36 @@
   function sizesIndex(c) {
     return c.SIZES.map(function (s) { return { type: 'size', t: s.name, k: s.group + ' ' + s.id + ' ' + s.w + 'x' + s.h + ' ' + s.w + ' ' + s.h, sub: s.w + ' × ' + s.h, run: function () { startSize(c, s); } }; });
   }
-  function words(q) { return String(q || '').toLowerCase().replace(/[×*]/g, 'x').split(/\s+/).filter(Boolean); }
+  /* Small words that say nothing about what is wanted ("certificate for many names"). Kept when they are all there is. */
+  var STOP = /^(a|an|the|for|of|and|or|to|in|on|with|my|me|i|some|make|want|need|new|create)$/;
+  function words(q) {
+    var all = String(q || '').toLowerCase().replace(/[×*]/g, 'x').split(/\s+/).filter(Boolean);
+    var ws = all.filter(function (w) { return !STOP.test(w); });
+    /* "invitations" finds "invitation": a plural s is dropped from longer words. */
+    return (ws.length ? ws : all).map(function (w) { return w.length > 4 && /[^s]s$/.test(w) ? w.slice(0, -1) : w; });
+  }
+  /* Each word counts on its own (any word may match). A result that matches more of the words ranks higher, then one
+     whose title has them. it.n and it.th keep the matched words and title hits for ordering the groups. */
   function score(it, ws) {
-    var title = it.t.toLowerCase(), hay = it.hay || (it.hay = (title + ' ' + (it.k || '')).toLowerCase()), s = 0;
+    var title = it.t.toLowerCase(), hay = it.hay || (it.hay = (title + ' ' + (it.k || '')).toLowerCase()), s = 0, n = 0, th = 0;
     for (var i = 0; i < ws.length; i++) {
       var w = ws[i];
-      if (hay.indexOf(w) < 0) return -1;
-      if (title.indexOf(w) === 0) s += 30;
-      else if (title.indexOf(' ' + w) >= 0) s += 22;
-      else if (title.indexOf(w) >= 0) s += 12;
+      if (hay.indexOf(w) < 0) continue;
+      n++;
+      if (title.indexOf(w) === 0) { s += 30; th++; }
+      else if (title.indexOf(' ' + w) >= 0) { s += 22; th++; }
+      else if (title.indexOf(w) >= 0) { s += 12; th++; }
       else s += 2;
     }
-    return s - Math.min(title.length, 40) / 40;
+    if (!n) return -1;
+    it.n = n; it.th = th;
+    return n * 100 + s - Math.min(title.length, 40) / 40;
   }
   var CAPS = { design: 4, size: 4, job: 4, maker: 4, template: 5, tool: 4 };
   var ORDER = ['design', 'size', 'job', 'maker', 'template', 'tool'];
+  /* Which group leads when their best results match equally well: your designs, sizes, jobs, then templates (a template
+     named for the thing comes before a quick maker) and makers. */
+  var LEAD = { design: 6, size: 5, job: 4, template: 3, maker: 2, tool: 1 };
   var LABEL = { design: 'Your designs', size: 'Sizes', job: 'Jobs', maker: 'Quick makers', template: 'Templates', tool: 'Tools' };
   /* Your designs in the search, from the small design cards (never the designs themselves). Read again after a change. */
   function designsIndex(c, ix, tick) {
@@ -295,10 +315,18 @@
       out.push({ type: 'size', t: 'Create a ' + w + ' × ' + hh + ' design', sub: 'Custom size', run: function () { startSize(c, { w: w, h: hh, name: 'Custom design' }); } });
     }
     if (!ws.length) return out;
-    ORDER.forEach(function (k) {
+    /* Groups stay together; the group whose best result matches the most words (then the most title words) comes first. */
+    var groups = ORDER.map(function (k) {
       var hits = [];
       ix[k].forEach(function (it) { var s = score(it, ws); if (s >= 0) hits.push([s, it]); });
       hits.sort(function (a, b) { return b[0] - a[0]; });
+      var top = hits[0] && hits[0][1];
+      /* Tool pages leave the studio, so they always come last. */
+      return { k: k, hits: hits, rank: !top ? -1 : k === 'tool' ? 0 : top.n * 100 + top.th * 10 + LEAD[k] };
+    });
+    groups.sort(function (a, b) { return b.rank - a.rank; });
+    groups.forEach(function (g) {
+      var k = g.k, hits = g.hits;
       hits.slice(0, CAPS[k]).forEach(function (x) { out.push(x[1]); });
       /* More designs match than the search shows: the last row opens Your designs with the find field filled in. */
       if (k === 'design' && hits.length > CAPS[k]) {

@@ -109,3 +109,6 @@
 .sx-grid-5 { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; }
 @media (max-width: 767px) { .sx-grad-grid, .sx-pat-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 @media (max-width: 767px) { .sx-sw { width: 32px; height: 32px; } }
+
+/* The swap detail card waits hidden until a colour is picked (an empty card showed as a stray pill). */
+.sx-rp-detail[hidden] { display: none; }

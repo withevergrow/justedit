@@ -237,9 +237,22 @@
     cancelBtn.hidden = !cancellable;
     var st = { cancelled: false };
     progressState = st;
-    cancelBtn.onclick = function () { st.cancelled = true; cancelBtn.disabled = true; $('.ps-prog-sub', box).textContent = 'Stopping…'; };
+    /* Cancel must stop even a step that never answers: race() rejects at once, and if nothing ends the
+       progress within a moment the box closes by itself so the page is never stuck behind it. */
+    var stopNow;
+    var stopped = new Promise(function (_, reject) { stopNow = reject; });
+    stopped.catch(function () {});
+    cancelBtn.onclick = function () {
+      st.cancelled = true;
+      cancelBtn.disabled = true;
+      $('.ps-prog-sub', box).textContent = 'Stopping…';
+      var err = new Error('Cancelled'); err.cancelled = true;
+      stopNow(err);
+      setTimeout(function () { if (progressState === st && !box.hidden) { box.hidden = true; say('Stopped'); } }, 1500);
+    };
     cancelBtn.disabled = false;
     return {
+      race: function (p) { return Promise.race([p, stopped]); },
       set: function (done, total, sub) {
         if (st.cancelled) { var err = new Error('Cancelled'); err.cancelled = true; throw err; }
         var pct = total ? Math.round(done / total * 100) : 0;
@@ -344,6 +357,7 @@
     var pr = files.length > 1 || !isPdfFile(files[0]) ? progress(files.length > 1 ? 'Adding files' : 'Opening ' + files[0].name, false) : null;
     var newRefs = [];
     var firstName = null;
+    var badPdfs = [];
     for (var i = 0; i < files.length; i++) {
       var f = files[i];
       if (pr) pr.set(i, files.length, f.name);
@@ -354,13 +368,16 @@
         if (!firstName) firstName = f.name;
         newRefs = newRefs.concat(refsFor(doc));
       } catch (err) {
-        say((f.name ? f.name + ': ' : '') + (err && err.message ? err.message : 'could not be opened'), 4200);
+        /* A damaged PDF gets a message that stays until it is closed; other files keep the short note. */
+        if (isPdfFile(f) && !/memory|allocation|RangeError|too many pages|too large|failed to load|encrypt/i.test(String((err && (err.name + ' ' + err.message)) || err))) badPdfs.push(f.name || 'This file');
+        else say((f.name ? f.name + ': ' : '') + (err && err.message ? err.message : 'could not be opened'), 4200);
         /* A damaged or unsupported file says nothing about the device; running out of memory does. */
         if (sup && /memory|allocation|RangeError/i.test(String((err && (err.name + ' ' + err.message)) || err))) sup.reportFailure(supId, err);
       }
       await frame();
     }
     if (pr) pr.end();
+    if (badPdfs.length) brokenPdf(badPdfs);
     if (sup && newRefs.length) sup.reportSuccess(supId);
     if (!newRefs.length) return 0;
     var wasEmpty = !S.pages.length;
@@ -373,6 +390,7 @@
       H.redo = [];
       updateHistory();
       S.name = baseName(firstName || 'document') + '.pdf';
+      S.autoName = S.name;
       E.name.value = S.name;
       showWorkspace(true);
       fitTo('width');
@@ -387,6 +405,15 @@
     return newRefs.length;
   }
   PS.addFiles = addFiles;
+
+  function brokenPdf(names) {
+    var body = el('div', 'ps-report');
+    body.appendChild(el('p', null, esc((names.length === 1 ? 'This file is' : 'These files are') + ' not a valid PDF, so ' + (names.length === 1 ? 'it' : 'they') + ' could not be opened. Try exporting ' + (names.length === 1 ? 'it' : 'them') + ' again from the program that made ' + (names.length === 1 ? 'it' : 'them') + '.')));
+    var list = el('ul', 'ps-bad-files');
+    names.slice(0, 8).forEach(function (n) { list.appendChild(el('li', null, esc(n))); });
+    body.appendChild(list);
+    dialog({ title: names.length === 1 ? 'Could not open this PDF' : 'Could not open ' + names.length + ' PDFs', body: body, ok: 'Close', cancel: false });
+  }
 
   /* ?panel=<id>&job=<job> deep links: security views (send, reveal, safety, redact, find) and bulk jobs (protect, merge, split, watermark, compress). */
   function runDeepJob() {
@@ -430,6 +457,7 @@
       H.undo = [];
       updateHistory();
       S.name = 'Untitled.pdf';
+      S.autoName = S.name;
       E.name.value = S.name;
       showWorkspace(true);
       fitTo('width');
@@ -2065,23 +2093,49 @@
   }
   PS.outName = outName;
 
+  /* The name a saved copy gets: contract.pdf becomes contract-signed.pdf, form-filled.pdf, ten-numbered.pdf or
+     report-edited.pdf, so the original is never overwritten by mistake. A name the person typed is kept as it is. */
+  function editTag() {
+    var sig = false, marks = false;
+    S.pages.forEach(function (r) {
+      var layers = (r.scene && r.scene.layers) || [];
+      if (layers.length) marks = true;
+      if (layers.some(function (l) { return l.visible !== false && (PS.isSigLayer ? PS.isSigLayer(l) : /^(Signature|Initials)$/.test(l.name || '')); })) sig = true;
+    });
+    if (sig) return '-signed';
+    if (Object.keys(S.formValues || {}).some(function (id) { return hasFormValues(id); })) return '-filled';
+    var t = S.docTools || {};
+    if (t.pageNumbers && !marks && !t.watermark && !t.headerFooter && !t.bates) return '-numbered';
+    if (H.undo.length || marks || t.pageNumbers || t.watermark || t.headerFooter || t.bates || t.flatten || (t.compress && t.compress !== 'none')) return '-edited';
+    return '';
+  }
+  function savedName() {
+    var n = outName();
+    if (S.autoName && n === S.autoName) {
+      var tag = editTag();
+      if (tag && !new RegExp(tag + '\.pdf$', 'i').test(n)) n = baseName(n) + tag + '.pdf';
+    }
+    return n;
+  }
+  PS.savedName = savedName;
+
   async function save(asName) {
     if (!S.pages.length) { say('Open a PDF first'); return null; }
     if (asName) {
       var wrap = el('div', 'ps-field');
       wrap.innerHTML = '<label for="ps-saveas">File name</label><input class="input" id="ps-saveas">';
-      wrap.querySelector('input').value = outName();
+      wrap.querySelector('input').value = savedName();
       var ok = await dialog({ title: 'Save as', body: wrap, ok: 'Save' });
       if (!ok) return null;
       E.name.value = wrap.querySelector('input').value;
       S.name = E.name.value;
     }
     commitEditing();
+    var name = savedName();
     var pr = progress('Saving PDF', true);
     try {
-      var bytes = await buildPdf({ progress: pr });
+      var bytes = await pr.race(buildPdf({ progress: pr }));
       pr.end();
-      var name = outName();
       IT.download(new Blob([bytes], { type: 'application/pdf' }), name);
       var rep = bytes.report || LE.pdf.lastReport || { warnings: [] };
       S.lastSave = { bytes: bytes, report: rep, name: name };
@@ -2093,11 +2147,33 @@
     } catch (err) {
       pr.end();
       if (err && err.cancelled) say('Save cancelled');
-      else say('Could not save: ' + (err && err.message ? err.message : err), 5000);
+      else saveFailed(err);
       return null;
     }
   }
   PS.save = save;
+
+  /* Does the document carry text that has to be drawn with an embedded font (typed text, dates, page numbers, headers)? */
+  function hasAddedText() {
+    var t = S.docTools || {};
+    if (t.pageNumbers || t.headerFooter || t.bates || (t.watermark && t.watermark.text)) return true;
+    return S.pages.some(function (r) {
+      return ((r.scene && r.scene.layers) || []).some(function (l) { return l.visible !== false && (l.type === 'text' || l.text != null); });
+    });
+  }
+  /* A failed save says so plainly and stays on screen until the person closes it. */
+  function saveFailed(err, what) {
+    var text = hasAddedText()
+      ? 'Could not add text to this PDF. Reload the page and try again, or save without the text.'
+      : 'Could not save this PDF. Reload the page and try again.';
+    var body = el('div', 'ps-report');
+    body.appendChild(el('p', null, esc(text)));
+    var detail = err && err.message ? String(err.message) : '';
+    if (detail) body.appendChild(el('p', 'ps-note', esc('Details: ' + detail)));
+    if (global.console) console.warn('[pdf-studio] save failed', err);
+    return dialog({ title: what || 'Could not save', body: body, ok: 'Close', cancel: false });
+  }
+  PS.saveFailed = saveFailed;
 
   function showReport(rep) {
     var box = el('div', 'ps-report');
@@ -2158,6 +2234,7 @@
       await LE.store.set(SESSION, {
         at: Date.now(),
         name: E.name.value || S.name,
+        autoName: S.autoName || '',
         docs: Object.keys(used),
         pages: S.pages.map(function (r) { var c = clone(r); return c; }),
         assets: assets,
@@ -2225,6 +2302,7 @@
       S.flattenForms = !!sess.flattenForms;
       S.pages = pages;
       S.name = sess.name || 'document.pdf';
+      S.autoName = sess.autoName || S.name;
       E.name.value = S.name;
       Object.keys(map).forEach(function (o) { savedDocs[map[o]] = 1; });
       pr.end();
@@ -2291,6 +2369,34 @@
   PS.ACCEPT_ANY = ACCEPT_ANY;
   function intent(name) {
     if (name === 'blank') { newBlankDocument('A4'); openPanel(isPhone() ? '' : 'edit'); return; }
+    if (name === 'compress') {
+      /* Shrink PDF size: the compress job, run on the PDF chosen here (as ?panel=bulk&job=compress). */
+      pickFiles('.pdf,application/pdf', false).then(function (files) {
+        if (!files.length) return;
+        PS.pendingPanel = 'bulk';
+        PS.pendingJob = 'compress';
+        addFiles(files, { panel: 'bulk' });
+      });
+      return;
+    }
+    if (name === 'split') {
+      /* Split pages (one file per page): open the PDF on the Pages panel with "Split every page" in view. */
+      pickFiles('.pdf,application/pdf', false).then(function (files) {
+        if (!files.length) return;
+        return addFiles(files, { panel: 'pages' }).then(function (n) {
+          if (!n) return;
+          setTimeout(function () {
+            var b = d.querySelector('.ps-pane[data-pane="pages"] [data-act="split-every"]');
+            if (!b) return;
+            var f = b.closest('details');
+            if (f) f.open = true;
+            b.scrollIntoView({ block: 'center' });
+            b.focus({ preventScroll: true });
+          }, 120);
+        });
+      });
+      return;
+    }
     var accept = name === 'images' ? 'image/*' : name === 'open' || name === 'sign' || name === 'fill' ? '.pdf,application/pdf' : ACCEPT_ANY;
     var multiple = name === 'merge' || name === 'images' || name === 'convert';
     pickFiles(accept, multiple).then(function (files) {

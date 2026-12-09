@@ -240,3 +240,8 @@ body.pb-open { overflow: hidden; }
 .pb-details > summary:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; border-radius: 6px; }
 .pb-details[open] > summary { margin-bottom: 4px; }
 .pb-details > span { display: block; }
+.pb-preview-stage.pb-stage-text { justify-items: stretch; align-content: start; min-height: 0; gap: 0; }
+.pb-res-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; padding-top: 8px; }
+.pb-res-saved { font-size: 13px; color: var(--ink); font-variant-numeric: tabular-nums; }
+.pb-res-saved:empty { display: none; }
+.pb-res-file span { font-variant-numeric: tabular-nums; }

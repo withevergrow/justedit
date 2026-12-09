@@ -385,7 +385,8 @@ cases['Create step: plain-word choices, a clip that loads only when opened, and 
   const steps = await page.evaluate(() => [].map.call(document.querySelectorAll('.vx-step-t'), (n) => n.textContent).join('|'));
   h.assert(/Your list\|Which column is which\|Check\|Preview\|Create/.test(steps), 'steps in plain words: ' + steps);
   const lead = await page.evaluate(() => document.querySelector('.vx-tokens-explain').textContent);
-  h.assert(/\{\{\w+\}\}/.test(lead) && /column/.test(lead), 'the {{field}} blank is explained: ' + lead);
+  /* A design with a name field explains the list in plain words (one copy for each name); others explain the {{field}} blank. */
+  h.assert((/\{\{\w+\}\}/.test(lead) && /column/.test(lead)) || /one copy for each name/.test(lead), 'the list is explained: ' + lead);
   h.assert.equal(media.length, 0, 'no clip is fetched before it is opened');
   await page.click('.vx-clip summary');
   await page.waitForSelector('.vx-clip video');

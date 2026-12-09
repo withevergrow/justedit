@@ -68,7 +68,7 @@ cases['first run: opening Photos shows the setup once; nothing is sent before Co
   await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 10000 });
   const t = await page.textContent('.pls-ov');
   h.assert(/Find more free photos online/.test(t) && /Only the words you search for are sent\. Nothing else leaves this device\./.test(t) && /Openverse/.test(t), 'says what is sent and to whom: ' + t.slice(0, 300));
-  h.assert(await page.isChecked('.pls-ov .pls-switch-in'), 'Openverse on by default');
+  h.assert(!(await page.isChecked('.pls-ov .pls-switch-in')), 'Openverse off until the person turns it on');
   h.assert(/Step 1 of 3/.test(await page.textContent('.pls-ov .pls-prog')), 'progress');
   h.assert.equal(await page.getAttribute('.pls-ov', 'aria-modal'), 'true', 'a modal dialog');
   h.assert(/Search online|pls-continue/.test(await focused(page)) || /Continue/.test(await focused(page)), 'Continue has focus: ' + await focused(page));
@@ -76,7 +76,10 @@ cases['first run: opening Photos shows the setup once; nothing is sent before Co
   h.assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('le-photo-setup'))), 'shown', 'shown once');
   await shot(page, 'wizard-welcome-light');
   h.assert.equal(searchCalls(net).length, 0, 'nothing sent');
-  await page.keyboard.press('Enter');
+  /* Turn Openverse on, then Continue (the switch took the focus). */
+  await page.click('.pls-ov .pls-switchrow');
+  h.assert(await page.isChecked('.pls-ov .pls-switch-in'), 'Openverse on');
+  await page.click('.pls-ov .pls-continue');
   await page.waitForSelector('.pls-ov[data-view="libraries"]');
   h.assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('le-online-libs'))), 'allow', 'the answer, kept in le-online-libs');
   const cards = await page.$$eval('.pls-ov .pls-lib', (n) => n.map((x) => x.dataset.provider));
@@ -142,6 +145,7 @@ cases['closed without an answer: nothing is sent; a typed search offers "Set up"
   h.assert.equal(searchCalls(net).length, 0, 'nothing sent');
   await page.click('#sx-panel-body .lsg-setup-line button');
   await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 8000 });
+  await page.click('.pls-ov .pls-switchrow');   /* Openverse starts off */
   await page.click('.pls-ov .pls-continue');
   await page.waitForSelector('.pls-ov[data-view="libraries"]');
   await page.click('.pls-ov .pls-close');
