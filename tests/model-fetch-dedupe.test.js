@@ -134,14 +134,18 @@ cases['an absent backup copy (404) fails gracefully as missing'] = async ({ brow
   h.assert.equal(code, 'missing');
 };
 
-cases['every catalogue with public sources ends with the backup copy at https://agents.justedit.io/models/<sha256>/<file>'] = async ({ h }) => {
+cases['every model starts with Hugging Face (app-shipped reader data with this site) and ends with the backup at https://agents.justedit.io/models/<sha256>/<file>'] = async ({ h }) => {
   const j = require('../assets/data/models.json');
   const remote = j.models.filter((m) => m.sources.some((s) => /^https:/.test(s.url)));
   h.assert(remote.length >= 4, 'remote entries: ' + remote.length);
   remote.forEach((m) => {
     const last = m.sources[m.sources.length - 1];
     h.assert.equal(last.url, 'https://agents.justedit.io/models/' + m.sha256 + '/' + m.key.split('/').pop(), m.id + ' backup source');
-    h.assert.equal(m.sources[0].host, 'huggingface', m.id + ' first source');
+    /* Owner's rule: Hugging Face first. The English text-reader data and the reader dictionaries ship with the app, so
+       English reading needs no outside request: those start with this site's own copy. */
+    const appShipped = m.key === 'assets/models/ocr/eng.traineddata' || /\.dict\.txt$/.test(m.key);
+    if (appShipped) h.assert(m.sources[0].host === 'site' && !/^https:/.test(m.sources[0].url), m.id + ' starts with this site');
+    else h.assert.equal(m.sources[0].host, 'huggingface', m.id + ' first source');
   });
 };
 

@@ -1,8 +1,9 @@
 /* JustEdit: download an on-device AI model from its pinned public sources, verify it, keep it.  window.LE.modelFetch
  *
- * Owner's rule (18 Nov 2026): small AI models come from Hugging Face (a resolve URL pinned to a commit, never `main`), then
- * from a GitHub release asset when one exists, then from this site's own copy, then the backup copy at
- * models/<sha256>/<file> (docs/DEPLOY.md 4h; it may not be uploaded yet, a 404 there just moves on). Every file is checked
+ * Owner's rule (18 Nov 2026, Dec 2026): every AI model comes from Hugging Face first (a resolve URL pinned to a commit,
+ * never `main`; Evergrow's own repository withevergrow/justedit-models for files with no copy from their publisher), then
+ * a byte-identical public GitHub file where one exists (raw.githubusercontent.com; release downloads are refused by
+ * browsers, no CORS), then this site's own copy, then agents.justedit.io (a 404 there just moves on). Every file is checked
  * against the SHA-256 and byte size recorded in its catalogue entry before it is used or stored; a mismatch is refused and
  * the next source is tried. Nothing is requested until the person starts the download (the "no third-party requests"
  * rule). The verified file is kept in Cache Storage 'le-models-v1' under this site's own URL for the file (entry.key), so
@@ -95,6 +96,17 @@
     return Promise.resolve();
   }
 
+  /* A caller that only knows this site's copy (the text reader's language rows) gets the full source list the build
+     pinned for the same file in assets/data/models.json: Hugging Face first, then GitHub, this site and agents.justedit.io.
+     Used only when the sha256 and size match, so the check after download is unchanged. */
+  async function sourcesFor(entry, root) {
+    if (entry.sources.some(function (s) { return /^https:/.test(s.url); })) return entry.sources;
+    var pin = null;
+    try { pin = await pinned(entry.key, root); } catch (e) { pin = null; }
+    if (pin && pin.sha256 === String(entry.sha256).toLowerCase() && pin.bytes === entry.bytes && pin.sources && pin.sources.length) return pin.sources;
+    return entry.sources;
+  }
+
   async function load(entry, o, root, key) {
     var cache = await openCache();
     if (cache) {
@@ -106,9 +118,9 @@
       }
     }
     if (navigator.onLine === false) throw coded('You are offline, and this model has not been downloaded yet.', 'offline');
-    var errors = [], bad = false;
-    for (var i = 0; i < entry.sources.length; i++) {
-      var src = entry.sources[i];
+    var errors = [], bad = false, sources = await sourcesFor(entry, root);
+    for (var i = 0; i < sources.length; i++) {
+      var src = sources[i];
       if (o.signal && o.signal.aborted) throw cancelled();
       try {
         var buf = await fromSource(src, entry, root, o.onProgress, o.signal);

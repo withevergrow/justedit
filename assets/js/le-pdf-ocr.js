@@ -529,10 +529,18 @@
     if (availP) return availP;
     var D = LE.downloads;
     var src = D && D.ready && D.manifest ? Promise.resolve(D.ready).catch(function () {}).then(function () { return D.manifest(); }) : Promise.resolve(null);
-    availP = src.then(function (m) {
+    /* Every language with a pinned file in assets/data/models.json can be downloaded (Hugging Face first), whether or not
+       this copy of the site carries it, so those count as available too. */
+    var pinsP = fetch(abs('assets/data/models.json')).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+    availP = Promise.all([src.then(function (m) {
       if (m) return m;
       return fetch(abs('assets/data/packs.json')).then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
-    }).then(function (m) {
+    }), pinsP]).then(function (both) {
+      var m = both[0], pins = both[1];
+      if (pins && pins.models) {
+        var extra = { models: pins.models.filter(function (e) { return e && /^ocr-/.test(e.id || ''); }).map(function (e) { return { u: e.key }; }) };
+        m = m ? [m, extra] : extra;
+      }
       var ids = m ? idsFromManifest(m) : ['eng'], best = m ? bestFromManifest(m) : [];
       availFast = {}; ids.forEach(function (id) { availFast[id] = true; });
       availBest = {}; best.forEach(function (id) { availBest[id] = true; });

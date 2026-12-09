@@ -27,6 +27,9 @@
       speed: 'medium', example: 'assets/img/cutout/fine.jpg',
       supportId: 'cutout.fine', tier: 'pro', runtime: 'webgpu', fp16: true, warmup: false, minmax: false, subject: 'general',
       path: 'assets/models/pro/birefnet-lite-1024-fp16.onnx', bytes: 0, downloadMB: 0, size: 1024, memoryMB: 1500, bufferMB: 256,
+      /* Our export is hosted on Evergrow's Hugging Face repository (pinned commit), then this site, then the backup on agents.justedit.io. */
+      sha256: '8bd8aa562e19aa76df4d34cd8c935c25471bd030d17fc66dfd10f8c48f841642',
+      sources: [{ host: 'huggingface', url: 'https://huggingface.co/withevergrow/justedit-models/resolve/fb80ea0d7d0139576b03805c6d8ba8c4571eda02/pro/birefnet-lite-1024-fp16.onnx' }, { host: 'site', url: 'assets/models/pro/birefnet-lite-1024-fp16.onnx' }, { host: 'site', url: 'https://agents.justedit.io/models/8bd8aa562e19aa76df4d34cd8c935c25471bd030d17fc66dfd10f8c48f841642/birefnet-lite-1024-fp16.onnx' }],
       about: { model: 'BiRefNet lite (Swin-T backbone), 1024 px input, half precision; exported by JustEdit', licence: 'MIT (code and weights)', source: 'github.com/ZhengPeng7/BiRefNet', notes: 'Trained on DIS5K, DUTS, HRSOD, UHRSD, P3M and others; some of these datasets are for research use only. Needs a graphics card (WebGPU).' }
     },
     {
@@ -35,6 +38,9 @@
       speed: 'slow', example: 'assets/img/cutout/best.jpg',
       supportId: 'cutout.best', tier: 'pro', runtime: 'webgpu', fp16: true, warmup: false, minmax: false, subject: 'general',
       path: 'assets/models/pro/birefnet-1024-fp16.onnx', bytes: 0, downloadMB: 0, size: 1024, memoryMB: 4000, bufferMB: 512,
+      /* Our export is hosted on Evergrow's Hugging Face repository (pinned commit), then this site, then the backup on agents.justedit.io. */
+      sha256: 'a54aed0d803540a32019fabb3d2b0503a702e189d76ace0ef60a0ec2c8164f88',
+      sources: [{ host: 'huggingface', url: 'https://huggingface.co/withevergrow/justedit-models/resolve/fb80ea0d7d0139576b03805c6d8ba8c4571eda02/pro/birefnet-1024-fp16.onnx' }, { host: 'site', url: 'assets/models/pro/birefnet-1024-fp16.onnx' }, { host: 'site', url: 'https://agents.justedit.io/models/a54aed0d803540a32019fabb3d2b0503a702e189d76ace0ef60a0ec2c8164f88/birefnet-1024-fp16.onnx' }],
       about: { model: 'BiRefNet (Swin-L backbone), 1024 px input, half precision; exported by JustEdit', licence: 'MIT (code and weights)', source: 'github.com/ZhengPeng7/BiRefNet', notes: 'Trained on DIS5K, DUTS, HRSOD, UHRSD, P3M and others; some of these datasets are for research use only. Needs a recent graphics card with plenty of memory.' }
     },
     {

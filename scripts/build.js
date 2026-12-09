@@ -505,9 +505,14 @@ Puts a screenshot or design on the screen, poster or card of a photo scene, bent
 }
 
 
-/* Shown by the worker when someone opens a page offline that was never saved on this device. */
+/* Shown by the worker when someone opens a page offline that was never saved on this device. The two studios come first,
+   each with one plain line on what it does offline; every link that is not saved here is hidden by the script below. */
 function buildOffline() {
-  const links = [['', 'Home', 'drawer.home'], ['studio/', 'Design Studio', 'drawer.photoStudio'], ['pdf-studio/', 'PDF Studio', 'drawer.pdfStudio'], ['convert-to-pdf/', 'Convert to PDF', 'drawer.convertToPdf'], ['convert-pdf/', 'Convert PDF to anything', 'drawer.convertPdf'],['image-compressor/', 'Compress a photo'], ['merge-pdf/', 'Merge PDF']];
+  const apps = [
+    ['studio/', 'Design Studio', 'drawer.photoStudio', 'Edit photos, make designs from your templates, and save them as PNG, JPG or PDF.', true],
+    ['pdf-studio/', 'PDF Studio', 'drawer.pdfStudio', 'Open, fill in, sign, merge and edit PDF files.']
+  ];
+  const links = [['', 'Home', 'drawer.home'], ['convert-to-pdf/', 'Convert to PDF', 'drawer.convertToPdf'], ['convert-pdf/', 'Convert PDF to anything', 'drawer.convertPdf'], ['image-compressor/', 'Compress a photo'], ['merge-pdf/', 'Merge PDF'], ['help/', 'Help and guides', 'drawer.help']];
   const html = head({
     title: 'Offline | JustEdit',
     desc: 'You are offline. Everything saved on this device keeps working.',
@@ -516,7 +521,9 @@ function buildOffline() {
   }).replace('<meta name="robots" content="index,follow,max-image-preview:large">', '<meta name="robots" content="noindex">') +
     '<main id="main" class="container" style="max-width:720px"><section class="hero"><span class="eyebrow" data-i18n="offline.eyebrow">Offline</span><h1 data-i18n="offline.title">This page is not on this device yet</h1>' +
     '<p class="lead" id="le-off-lead" data-i18n="offline.lead">You are offline, and this page was never opened here before. Everything below is saved on this device and works without a connection.</p></section>' +
-    '<div class="content"><section class="card"><p id="le-off-part" hidden></p><ul id="le-off-links">' + links.map(([u, n, k]) => `<li><a href="/${u}"${k ? ' data-i18n="' + k + '"' : ''}>${n}</a></li>`).join('') + '</ul>' +
+    '<div class="content"><section class="card"><p id="le-off-part" hidden></p><ul id="le-off-links" style="list-style:none;padding:0;margin:0">' +
+    apps.map(([u, n, k, about, main]) => `<li style="margin:0 0 1.25em"><a class="btn${main ? ' btn-primary' : ''}" href="/${u}" data-i18n="${k}">${n}</a><p style="margin:.5em 0 0">${about}</p></li>`).join('') +
+    links.map(([u, n, k]) => `<li style="margin:.35em 0"><a href="/${u}"${k ? ' data-i18n="' + k + '"' : ''}>${n}</a></li>`).join('') + '</ul>' +
     '<p style="margin-top:1em"><a class="btn" href="" data-i18n="btn.tryAgain">Try again</a></p></section></div></main>' +
     /* A single-studio install keeps only its own part offline (docs/INSTALL.md): name the part that is missing and list only what is here. */
     `<script>(function(){var P=[['/pdf-studio/','The PDF Studio'],['/studio/','The Design Studio']],p=location.pathname,m=P.filter(function(x){return p.indexOf(x[0])===0})[0],el=document.getElementById('le-off-part');
@@ -540,8 +547,9 @@ function walk(dir, out = []) {
 }
 /* Downloaded on request and owned by a runtime cache (listed in the storage manager), never precached.
    assets/media/: the home page's screen-recording clips (fetched only when they scroll near, never on Save-Data).
-   help/: the help centre's guides (about a hundred pages; read online, kept by the runtime cache once opened). */
-const ON_DEMAND = /^assets\/i18n\/(?!en\.json$)|^embed\/|^help\/|^assets\/css\/help\.css$|^assets\/js\/le-help\.js$|^assets\/js\/le-embed\.js$|^assets\/css\/embed\.css$|^assets\/js\/expert\/mock-fx\.js$|^tools\/(?!index\.html$)|^agent-kit\/|^examples\/|^assets\/vendor\/raw-decoder\/|^assets\/vendor\/heic-decoder\/|^assets\/js\/raw\/(?!le-raw-studio\.js$)|^assets\/fonts\/originals\/|^assets\/vendor\/tesseract\/|^assets\/vendor\/pdf-lib-crypt|^assets\/vendor\/ort|^labs\/|^assets\/fonts\/library\/|^assets\/fonts\/(cjk|previews)\/|^assets\/data\/fonts-(cjk|details)\.json$|^assets\/data\/(lucide|phosphor|emoji)\.json$|^assets\/data\/withicons\/|^assets\/data\/templates\/gallery\/|^assets\/data\/resume\/|^assets\/data\/xmas\/|^assets\/data\/text-layouts\.json$|^assets\/photos\/|^assets\/data\/collages\/|^assets\/data\/illustrations\/|^assets\/data\/3d\/|^assets\/vendor\/three\/|^assets\/vendor\/maplibre\/|^assets\/models\/|^assets\/screenshots\/|^assets\/downloads\/|^assets\/media\/|^assets\/js\/le-pet-brain(?:-worker)?\.js$|^assets\/data\/pet-brain\.json$|^assets\/data\/models\.json$|^assets\/js\/pets\//;
+   help/: the help centre's guides (a few hundred pages; read online, kept by the worker once opened). Its front page,
+   help/index.html with help.css and le-help.js, is precached so a Help link works offline (about 60 KB to transfer). */
+const ON_DEMAND = /^assets\/i18n\/(?!en\.json$)|^embed\/|^help\/(?!index\.html$)|^assets\/js\/le-embed\.js$|^assets\/css\/embed\.css$|^assets\/js\/expert\/mock-fx\.js$|^tools\/(?!index\.html$)|^agent-kit\/|^examples\/|^assets\/vendor\/raw-decoder\/|^assets\/vendor\/heic-decoder\/|^assets\/js\/raw\/(?!le-raw-studio\.js$)|^assets\/fonts\/originals\/|^assets\/vendor\/tesseract\/|^assets\/vendor\/pdf-lib-crypt|^assets\/vendor\/ort|^labs\/|^assets\/fonts\/library\/|^assets\/fonts\/(cjk|previews)\/|^assets\/data\/fonts-(cjk|details)\.json$|^assets\/data\/(lucide|phosphor|emoji)\.json$|^assets\/data\/withicons\/|^assets\/data\/templates\/gallery\/|^assets\/data\/resume\/|^assets\/data\/xmas\/|^assets\/data\/text-layouts\.json$|^assets\/photos\/|^assets\/data\/collages\/|^assets\/data\/illustrations\/|^assets\/data\/3d\/|^assets\/vendor\/three\/|^assets\/vendor\/maplibre\/|^assets\/models\/|^assets\/screenshots\/|^assets\/downloads\/|^assets\/media\/|^assets\/js\/le-pet-brain(?:-worker)?\.js$|^assets\/data\/pet-brain\.json$|^assets\/data\/models\.json$|^assets\/js\/pets\//;
 /* If one of these fails to download, the new version is not installed (the old one keeps working). */
 const CRITICAL = ['./', './offline.html', './studio/', './assets/js/app.js', './assets/css/app.css', './assets/css/le-skins.css', './assets/js/le-pwa.js', './assets/css/le-pwa.css', './manifest.webmanifest'];
 /* agents.justedit.io serves the studio only (no home page): its worker (dist/agents/sw.js, uploaded as /sw.js by
@@ -1018,6 +1026,128 @@ function swMain(VERSION, ASSETS, CRITICAL, EXPERT_FILES, PARTS) {
     });
   }
 
+  /* Data this version downloaded up front (packs.json, the help index, en.json) is in its own cache, not in le-assets-v1:
+     serve that copy first (a page asking for a fresh copy gets the network, and this copy offline). Without it these files
+     failed offline whenever the runtime cache had not seen them, as on a first visit. */
+  function own(e, then) {
+    var req = e.request;
+    var fresh = req.cache === 'reload' || req.cache === 'no-cache' || req.cache === 'no-store';
+    return caches.open(CACHE).then(function (c) { return c.match(req, { ignoreSearch: true }); }).then(function (hit) {
+      if (!hit) return then();
+      if (!fresh) return hit;
+      return ask(req).then(function (res) { return res && res.ok ? res : hit; }, function () { return hit; });
+    }, function () { return then(); });
+  }
+
+  /* Template pictures (previews/<id>.webp?v=<revision>): what the person has seen is kept in le-assets-v1, never the whole
+     gallery up front (about 7 MB). With a revision the exact copy is used and older revisions of it are dropped; without
+     one the copy is checked once per version. Offline, any stored copy beats a grey box. Seeing a template also keeps its
+     design (t/<id>.json, about 9 KB, 2 KB to transfer) so it opens offline; two at a time, and never on Save-Data. */
+  var slow = [], slowBusy = 0;
+  function gently(job) {
+    return new Promise(function (done) {
+      slow.push(function () { return job().then(done, done); });
+      pump();
+    });
+  }
+  function pump() {
+    while (slowBusy < 2 && slow.length) {
+      slowBusy++;
+      slow.shift()().then(function () { slowBusy--; pump(); });
+    }
+  }
+  function saveData() { var c = self.navigator && self.navigator.connection; return !!(c && c.saveData); }
+  function keepDesign(url) {
+    var m = /\/previews\/([\w-]{1,80})\.webp$/.exec(url.pathname);
+    if (!m || saveData()) return Promise.resolve(0);
+    var d = new URL('../t/' + m[1] + '.json', url).href;
+    return caches.open(RT.assets).then(function (c) { return c.match(d, { ignoreSearch: true }); }).then(function (hit) {
+      if (hit) return 0;
+      return gently(function () {
+        return fetch(new Request(d, { cache: 'no-cache', credentials: 'same-origin' })).then(function (res) {
+          return res.status === 200 && res.type === 'basic' ? store(null, RT.assets, d, res).then(function () { return 1; }) : 0;
+        });
+      });
+    }).catch(function () { return 0; });
+  }
+  function keepPreview(c, key, res) {
+    return c.delete(key, { ignoreSearch: true }).then(function () { return store(null, RT.assets, key, res); });
+  }
+  function preview(e, url) {
+    var req = e.request;
+    var exact = !!url.search;
+    return caches.open(RT.assets).then(function (c) {
+      return c.match(req, { ignoreSearch: !exact }).then(function (hit) {
+        if (hit && (exact || checked(hit))) { touch(e, RT.assets, req, hit); e.waitUntil(keepDesign(url)); return hit; }
+        var net = ask(req).then(function (res) {
+          if (res && res.status === 200 && res.type === 'basic') {
+            e.waitUntil(keepPreview(c, req.url, res.clone()).catch(function () {}));
+            e.waitUntil(keepDesign(url));
+          }
+          return res;
+        });
+        var any = function (err) { return (hit ? Promise.resolve(hit) : c.match(req, { ignoreSearch: true })).then(function (r) { if (r) return r; throw err; }); };
+        if (hit) return withTimeout(net.catch(function () { return hit; }), 4000).then(function (r) { return r || hit; });
+        return net.catch(any);
+      });
+    });
+  }
+
+  /* What a page loaded before this worker was in charge (a first visit, until the worker takes over a minute or two later)
+     never passed through it, so it was not kept: the page itself, template pictures and designs, catalog data, photos,
+     fonts. le-pwa.js sends that list once the worker is active ('le-keep'); each file is stored where the worker would have
+     put it. Files already kept are skipped, at most 400, four at a time; the browser's own cache usually answers. */
+  function keepHome(url) {
+    var p = url.pathname;
+    if (/\/sw\.js$/.test(p) || p.indexOf('/__') >= 0 || p.indexOf('/assets/models/') >= 0 || p.indexOf('/assets/vendor/') >= 0 || p.indexOf('/assets/media/') >= 0) return null;
+    if (/\/assets\/data\/templates\/gallery\/previews\/[\w-]+\.webp$/.test(p)) return 'preview';
+    if (/\/assets\/data\/templates\/gallery\/catalog(\.json|\/)/.test(p)) return RT.assets;
+    if (p.indexOf('/assets/fonts/library/') >= 0 || p.indexOf('/assets/fonts/originals/') >= 0) return RT.fonts;
+    if (/\/assets\/(data|i18n)\/[\w\/-]+\.json$/.test(p)) return RT.assets;
+    if (p.indexOf('/assets/photos/') >= 0) return RT.photos;
+    if (p.indexOf('/assets/') >= 0 || /\/$|\.html$/.test(p)) return CACHE;
+    return null;
+  }
+  function keepOne(url, home) {
+    var page = home === CACHE && /\/$|\.html$/.test(url.pathname);
+    var key = page ? url.origin + url.pathname.replace(/index\.html$/, '') : url.href;
+    var name = home === 'preview' ? RT.assets : home;
+    return caches.match(key, { ignoreSearch: home !== 'preview' }).then(function (hit) {
+      if (hit) return 0;
+      var plainCopy = home === 'preview' || name === RT.photos || name === RT.fonts;
+      return fetch(new Request(key, { cache: plainCopy ? 'default' : 'no-cache', credentials: 'same-origin' })).then(function (res) {
+        if (!res || res.status !== 200 || res.type !== 'basic' || res.redirected) return 0;
+        if (page && !/^text\/html/.test(res.headers.get('content-type') || '')) return 0;
+        return caches.open(name).then(function (c) {
+          if (home === 'preview') return keepPreview(c, key, res).then(function () { return keepDesign(url); });
+          if (name === CACHE) return c.put(key, res);
+          return store(null, name, key, res);
+        }).then(function () { return 1; });
+      });
+    }).catch(function () { return 0; });
+  }
+  function keepSeen(urls) {
+    var list = [], seen = {};
+    (urls || []).slice(0, 400).forEach(function (u) {
+      var url;
+      try { url = new URL(String(u), self.location); } catch (x) { return; }
+      if (url.origin !== self.location.origin || !/^https?:$/.test(url.protocol)) return;
+      url.hash = '';
+      var home = keepHome(url);
+      if (!home || seen[url.href]) return;
+      seen[url.href] = 1;
+      list.push({ url: url, home: home });
+    });
+    var kept = 0;
+    function lane() {
+      var j = list.shift();
+      if (!j) return Promise.resolve();
+      return keepOne(j.url, j.home).then(function (n) { kept += n ? 1 : 0; }).then(lane);
+    }
+    var asked = list.length;
+    return Promise.all([lane(), lane(), lane(), lane()]).then(function () { return { kept: kept, asked: asked }; });
+  }
+
   /* App files: this version's cache first, so an open page never mixes old and new code. */
   function navKeys(url) {
     var p = url.pathname;
@@ -1089,7 +1219,8 @@ function swMain(VERSION, ASSETS, CRITICAL, EXPERT_FILES, PARTS) {
     /* Template catalog: the pointer network-first; its shards are content-addressed (hash in the name), so cache-first for good. */
     if (/\/assets\/data\/templates\/gallery\/catalog\.json$/.test(p)) { e.respondWith(latest(e, RT.assets)); return; }
     if (/\/assets\/data\/templates\/gallery\/catalog\/[a-z0-9-]{1,40}\.[a-f0-9]{12}\.json$/.test(p)) { e.respondWith(runtime(e, RT.assets, false, false)); return; }
-    if (/\/assets\/(data|i18n)\/[\w\/-]+\.json$/.test(p)) { e.respondWith(runtime(e, RT.assets, true, true)); return; }
+    if (/\/assets\/data\/templates\/gallery\/previews\/[\w-]+\.webp$/.test(p)) { e.respondWith(preview(e, url)); return; }
+    if (/\/assets\/(data|i18n)\/[\w\/-]+\.json$/.test(p)) { e.respondWith(own(e, function () { return runtime(e, RT.assets, true, true); })); return; }
     if (p.indexOf('/assets/photos/') >= 0) { e.respondWith(runtime(e, RT.photos, false, true)); return; }
     e.respondWith(app(e, url));
   });
@@ -1212,6 +1343,8 @@ function swMain(VERSION, ASSETS, CRITICAL, EXPERT_FILES, PARTS) {
       reply(Object.keys(jobs).map(function (k) { return packState(jobs[k]); }));
     } else if (d.type === 'le-pack-forget' && d.id) {
       e.waitUntil(caches.open(RT.packs).then(function (c) { return c.delete('./__packs/' + d.id); }).then(function () { reply({ ok: true }); }));
+    } else if (d.type === 'le-keep' && Array.isArray(d.urls)) {
+      e.waitUntil(keepSeen(d.urls).then(reply, function () { reply({ kept: 0, asked: 0 }); }));
     } else if (d.type === 'le-precache') {
       e.waitUntil(precache(CACHE).then(function (r) { reply({ count: r.count, failed: r.failed }); }, function () { reply({ count: 0, failed: ASSETS }); }));
     }
@@ -1329,6 +1462,37 @@ function validateModelEntries(list) {
   }
   return list;
 }
+/* Owner's rule (Dec 2026): every model downloads from Hugging Face first. A file with no copy from its own publisher there
+   gets Evergrow's copy (assets/data/models-mirror.json: repository, commit and the sha256 of each file, added only when
+   it matches the pin), then a byte-identical public GitHub copy where one exists (tessdata_fast), then this site, then
+   agents.justedit.io (the one S3 copy both sites share). GitHub release downloads are not used: browsers refuse them
+   (no CORS). Every source is checked against the same sha256, so a wrong copy is never used. */
+const MODELS_MIRROR = 'assets/data/models-mirror.json';
+const AGENTS_ORIGIN = 'https://agents.justedit.io/';
+let mirrorCache = null;
+function modelsMirror() {
+  if (mirrorCache) return mirrorCache;
+  try { mirrorCache = JSON.parse(fs.readFileSync(path.join(ROOT, MODELS_MIRROR), 'utf8')); } catch (e) { mirrorCache = { files: {} }; }
+  return mirrorCache;
+}
+function withMirrors(e) {
+  const src = e.sources.slice();
+  const has = (u) => src.some((s) => s.url === u);
+  if (!src.some((s) => s.host === 'huggingface')) {
+    const m = modelsMirror();
+    if (m.repo && /^[0-9a-f]{40}$/.test(String(m.revision || '')) && m.files && m.files[e.key] === e.sha256) {
+      src.unshift({ host: 'huggingface', url: 'https://huggingface.co/' + m.repo + '/resolve/' + m.revision + '/' + e.key.replace(/^assets\/models\//, '') });
+    }
+  }
+  const fast = /^assets\/models\/ocr\/more\/([a-z_]+)\.traineddata$/.exec(e.key);   /* eng ships with the app: this site first */
+  if (fast) {
+    const u = 'https://raw.githubusercontent.com/tesseract-ocr/tessdata_fast/main/' + fast[1] + '.traineddata';
+    if (!has(u)) { const i = src.findIndex((s) => s.host === 'site'); src.splice(i < 0 ? src.length : i, 0, { host: 'github', url: u }); }
+  }
+  /* Last: the content-addressed backup on agents.justedit.io (models/<sha256>/<file>, docs/DEPLOY.md 4h), unless one is listed. */
+  if (!src.some((s) => /(^|\/)models\/[0-9a-f]{64}\//.test(s.url))) src.push({ host: 'site', url: AGENTS_ORIGIN + 'models/' + e.sha256 + '/' + e.key.split('/').pop() });
+  return src;
+}
 /* opts (tests): { files, read(rel), exists(rel), size(rel), sha(rel), warn } */
 function modelCatalogue(opts = {}) {
   const files = opts.files || MODEL_CATALOGUES, warn = opts.warn || ((m) => console.warn(m));
@@ -1352,6 +1516,7 @@ function modelCatalogue(opts = {}) {
         e.sha256 = sha(e.key); e.bytes = n;
       }
       if (!e.sources.length) e.sources = [{ host: 'site', url: e.key }];
+      e.sources = withMirrors(e);
       byKey.set(e.key, { id: modelIdOf(e.key), key: e.key, sources: e.sources, sha256: e.sha256, bytes: e.bytes, licence: e.licence, catalogue: rel });
     }
   }
@@ -1365,7 +1530,7 @@ function buildModels() {
   return j.models.length;
 }
 
-module.exports = { CRITICAL_AGENTS, AGENTS_SW, agentsPrecache, buildAgentsSW, MODELS_JSON, MODEL_CATALOGUES, modelCatalogue, validateModelEntries, scanModelCatalogue, buildModels, ROOT, VERSION, ON_DEMAND, CRITICAL, EXPERT, MODELS, WHOLE_EDITOR_LIMIT, manifestJSON, appManifestJSON, APPS, APP_MANIFEST_FILES, APP_PARTS, appParts, partsJSON, precacheListFor, precacheList, swSource, packSizes, packsJSON, packDecision, TOOLS, CATS, I };
+module.exports = { buildOffline, CRITICAL_AGENTS, AGENTS_SW, agentsPrecache, buildAgentsSW, MODELS_JSON, MODEL_CATALOGUES, modelCatalogue, validateModelEntries, scanModelCatalogue, buildModels, ROOT, VERSION, ON_DEMAND, CRITICAL, EXPERT, MODELS, WHOLE_EDITOR_LIMIT, manifestJSON, appManifestJSON, APPS, APP_MANIFEST_FILES, APP_PARTS, appParts, partsJSON, precacheListFor, precacheList, swSource, packSizes, packsJSON, packDecision, TOOLS, CATS, I };
 
 if (require.main === module) {
   buildIndex(); buildAbout(); buildOffline();
