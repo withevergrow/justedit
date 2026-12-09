@@ -20,6 +20,15 @@
   <a href="https://justedit.io/help/">Help</a>
 </p>
 
+<p align="center">
+  <a href="https://buymeacoffee.com/withevergrow"><img src="https://img.shields.io/badge/Buy%20us%20a%20coffee-FFDD00?style=for-the-badge&logo=buymeacoffee&logoColor=black" alt="Buy us a coffee"></a>
+  <a href="https://github.com/withevergrow/justedit"><img src="https://img.shields.io/github/stars/withevergrow/justedit?style=for-the-badge&logo=github&label=Star%20on%20GitHub" alt="Star JustEdit on GitHub"></a>
+  <a href="https://github.com/withevergrow/justedit/discussions"><img src="https://img.shields.io/badge/Ideas%20and%20problems-Discussions-2F6FEB?style=for-the-badge&logo=github" alt="Tell us in GitHub Discussions"></a>
+</p>
+
+> [!TIP]
+> **Have an AI agent?** Share this page with it and ask: *"Set up JustEdit from https://github.com/withevergrow/justedit and make me a poster for our bake sale on Saturday."* The agent finds its steps in [For AI agents](#for-ai-agents).
+
 <br>
 
 <p align="center">
@@ -98,8 +107,7 @@ The command line and MCP server run the real editor on your computer. An agent c
 </p>
 
 ```sh
-# from a clone of this repository
-alias justedit="node '$PWD/tools/le-cli/bin/justedit.js'"
+npm install -g @withevergrow/justedit
 
 justedit new coat.jedesign.json --size 1600x800
 justedit apply coat.jedesign.json '[
@@ -117,6 +125,60 @@ justedit check coat.jedesign.json
 The same tool gives a folder of photos one look, with `justedit batch photos -o graded --recipe autumn-ember`. You need Node.js 20 or later and Chrome, Edge, Chromium or Brave.
 
 [Connect your agent](docs/AGENT-SETUP.md) · [Agent guide](docs/AGENT-GUIDE.md) · [CLI and MCP reference](docs/AGENT-CLI.md) · [Design format](docs/FORMAT-DESIGN.md)
+
+## For AI agents
+
+If a person shared this page and asked you to set up or use JustEdit, follow these steps. Everything runs on their computer; nothing is uploaded and no account is needed.
+
+**1. Check what is installed.** JustEdit needs Node.js 20 or later and one of Chrome, Edge, Chromium or Brave. Run:
+
+```sh
+npx -y @withevergrow/justedit doctor
+```
+
+It ends with `All good.` when the computer is ready. If Node.js is missing, ask the person to install it from https://nodejs.org/ (the LTS version). If no browser is found, ask them to install Chrome, or pass `--browser <path>` to every command.
+
+**2. Choose how to work.**
+
+| You are | Do this |
+|---|---|
+| An agent with a terminal (Claude Code, Codex, Cursor, Gemini CLI and others) | Use the commands below with `npx -y @withevergrow/justedit`, or install once with `npm install -g @withevergrow/justedit` and use `justedit`. |
+| An agent that uses MCP tools | Add the server: command `npx`, arguments `-y @withevergrow/justedit mcp`. In Claude Code that is `claude mcp add --transport stdio --scope project justedit -- npx -y @withevergrow/justedit mcp` (on Windows, put `cmd /c` before `npx`). Then read the resource `justedit://docs/agent-cli`. [Every agent's config](docs/AGENT-SETUP.md) |
+
+**3. Make the design.** The quickest start is a quick maker, which turns a few values into a finished design:
+
+```sh
+justedit catalog makers                     # what can be made, and the values each one takes
+justedit make review -o review.jedesign.json --style card --size square \
+  --values '{"review":"Best croissant in town.","name":"Maya R.","rating":5}' --render review.png
+```
+
+For anything else, start from a size and add layers:
+
+```sh
+justedit catalog sizes                      # instagram-post, story-reel, a4-poster, business-card and more
+justedit new poster.jedesign.json --preset instagram-portrait
+justedit catalog photos bakery              # free stock photos: use one as "src": "stock:<id>"
+justedit apply poster.jedesign.json '[{"op":"add","layer":{"type":"text","text":"Bake sale","x":80,"y":80,"w":900,"size":120}}]'
+```
+
+**4. Check it and look at it.** Always do both before you show the person:
+
+```sh
+justedit check poster.jedesign.json         # text that overflows, low contrast, missing images
+justedit render poster.jedesign.json -o poster.png
+```
+
+Open `poster.png`, look at it, and fix spacing, alignment and contrast with more `apply` calls. Change layers by their id (`justedit show poster.jedesign.json` lists them).
+
+**5. Hand it over.** Give the person the PNG (or `--format pdf` for print). If they want to change it themselves, run `justedit link poster.jedesign.json`: it opens the design in their browser, and their edits are saved back to the file.
+
+Good to know:
+- Run `justedit help <command>` for any command, and add `--json` when you want to read the output in a script.
+- Make many at once: `justedit bulk <design> --csv names.csv` (certificates, badges, cards) and `justedit batch <photos…> -o out --recipe <id>` (one look on many photos).
+- PDFs: `justedit pdf merge|split|compress|sign|fill|ocr …` (`justedit help pdf`).
+- Remove a photo's background: `justedit cutout photo.jpg -o out`.
+- Full reference: [CLI and MCP reference](docs/AGENT-CLI.md) · [Agent guide](docs/AGENT-GUIDE.md) · [Design format](docs/FORMAT-DESIGN.md).
 
 ## Your files stay with you
 
@@ -363,6 +425,14 @@ Open http://127.0.0.1:8765/. There is nothing to install or build first.
 - [Contributing](CONTRIBUTING.md) covers builds, tests and project layout.
 - [S3 and CloudFront deployment](docs/DEPLOY.md) covers infrastructure, release checks and rollback.
 - [Security policy](SECURITY.md) explains how to report vulnerabilities privately.
+
+## Support JustEdit
+
+JustEdit is free, with no ads and no account. If it saved you time:
+
+- **[Buy us a coffee](https://buymeacoffee.com/withevergrow).** It pays for hosting and keeps the project going.
+- **Star the repository** (the Star button at the top of this page) so more people find it.
+- **Found a problem or have an idea?** Tell us in [GitHub Discussions](https://github.com/withevergrow/justedit/discussions). Security issues go privately through the [security policy](SECURITY.md).
 
 ## Who makes it
 
