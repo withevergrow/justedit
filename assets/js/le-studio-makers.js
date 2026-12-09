@@ -1547,7 +1547,8 @@
     if (typeof orig !== 'function') return;
     var add = function (c, host) {
       var inner = host.querySelector('.sx-start-inner');
-      if (!inner) return;
+      /* Not on the home's results page (le-studio-home.js, /studio/?q=): it has no makers row. */
+      if (!inner || inner.querySelector('.sh-sr')) return;
       var sec = el('<div class="sx-start-sec mk-start"><div class="sx-sec-head"><h2>Quick makers</h2><button type="button" class="sx-link">See all</button></div><div class="mk-row-cards"></div></div>');
       sec.querySelector('.sx-link').onclick = function () { c.openPanel('apps', { app: 'make' }); };
       /* Loaded after the start screen was drawn (docs/LOADING.md): take the place of its skeleton row. */

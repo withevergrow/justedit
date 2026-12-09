@@ -170,10 +170,19 @@
   background: var(--surface);
   border-right: 1px solid var(--border);
   z-index: 4;
-  animation: sx-panel-in 0.24s var(--ease-out);
+  animation: sx-panel-slide 0.2s cubic-bezier(0.23, 1, 0.32, 1);
 }
 .sx-panel[hidden] { display: none; }
-@keyframes sx-panel-in { from { opacity: 0; transform: translateX(-10px); } }
+/* Opening slides and fades the panel in; closing plays it back, quicker (le-studio.js hidePanelFrame hides it when that
+   ends). Transform and opacity only, so no frame lays the page out again. Switching panels keeps the frame still: only the
+   contents fade (sx-panel-fade below). Phones have their own sheet motion; reduced motion turns all of it off. */
+@keyframes sx-panel-slide { from { opacity: 0; transform: translateX(-12px); } }
+#sx-panel.is-closing { animation: sx-panel-leave 0.15s cubic-bezier(0.4, 0, 1, 1) forwards; }
+@media (min-width: 1024px) {
+  /* out of the layout while it leaves: the canvas takes the room back at once and glides there under it */
+  #sx-panel.is-closing { position: absolute; left: var(--rail-w); top: var(--head-h); bottom: 0; z-index: 9; }
+}
+@keyframes sx-panel-leave { to { opacity: 0; transform: translateX(-12px); } }
 .sx-sheet-grip { display: none; }
 .sx-panel-head {
   display: flex; align-items: center; gap: 6px;
@@ -1056,9 +1065,11 @@ select.sx-input { padding-right: 28px; }
 
 .sx-panel-body { overflow-x: hidden; }
 
-/* panel slide */
-.sx-panel-body > * { animation: sx-panel-in 0.22s var(--ease-tb); }
-@keyframes sx-panel-in { from { opacity: 0; transform: translateY(4px); } }
+/* panel contents: a quick fade when they change (another panel, another layer); none when they change in quick succession
+   (arrow keys through layers, a slider redrawing the panel), set by le-studio.js renderPanel */
+.sx-panel-body > * { animation: sx-panel-fade 0.12s ease-out; }
+:where(.sx-panel.is-swift) .sx-panel-body > * { animation: none; }   /* no stronger than the line above: a panel's own page motion (.pk-page.is-in) still plays */
+@keyframes sx-panel-fade { from { opacity: 0; transform: translateY(4px); } }   /* the 4 px matters on phones: without a transform here a drilled panelkit page scrolled sideways (panelkit.test.js) */
 
 /* ---------- Colour picker ---------- */
 .sx-pop.is-color { width: 312px; max-width: calc(100vw - 16px); }

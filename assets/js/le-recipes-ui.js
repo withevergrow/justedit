@@ -282,10 +282,11 @@
       ST.photo = Math.max(ST.photoFull.width, ST.photoFull.height) > PREVIEW_MAX ? LE.fit(ST.photoFull, PREVIEW_MAX) : ST.photoFull;
       old.forEach(function (c) { if (c && c !== ST.photo && c !== ST.photoFull) { c.width = 0; c.height = 0; } });
       ST.photoName = file.name || 'photo.jpg';
+      ST.photoFile = file;
       ST.photoKey = 'p' + Date.now();
       ST.sample = !!opts.sample;
       ST.zoom = 0;
-      thumbBase = null;
+      dropPhotoThumbs();
       document.body.classList.add('rx-has-photo');
       $('rx-photo-name').textContent = ST.sample ? 'Sample photo' : ST.photoName;
       renderBefore();
@@ -310,6 +311,26 @@
   var cvAfter = box.querySelector('canvas.is-after');
   var splitRange = $('rx-split-range');
   var tokens = { before: 0, after: 0 };
+
+  /* ---------- The working overlay over the photo (le-ai-shimmer.js, loaded the first time something takes a moment) ---------- */
+  var JS_DIR = ((document.querySelector('script[src*="le-recipes-ui.js"]') || {}).src || '').replace(/le-recipes-ui\.js.*$/, '');
+  function working(text, delay) {
+    var h = null, off = false, f = null, tx = null;
+    if (JS_DIR) LE.lazy(JS_DIR + 'le-ai-shimmer.js').then(function () {
+      if (off || !LE.aiShimmer) return;
+      h = LE.aiShimmer.attach(box, { text: text, delay: delay == null ? 140 : delay });
+      if (tx) h.setText(tx);
+      if (f != null) h.setProgress(f);
+    }, function () {});
+    return {
+      setProgress: function (v) { f = v; if (h) h.setProgress(v); },
+      setText: function (t) { tx = t; if (h) h.setText(t); },
+      stop: function () { off = true; if (h) h.stop(); h = null; }
+    };
+  }
+  var lookShim = null;
+  function shimOn(text) { if (!lookShim && ST.photo) lookShim = working(text); }
+  function shimOff() { if (lookShim) { lookShim.stop(); lookShim = null; } }
   var beforeCanvas = null;
   function drawTo(target, src) {
     target.width = src.width; target.height = src.height;
@@ -343,6 +364,7 @@
       if (t !== tokens.after) { release(res.canvas); return; }
       drawTo(cvAfter, res.canvas);
       release(res.canvas);
+      shimOff();
       stage.classList.remove('is-busy');
       box.classList.add('is-ready');
       $('rx-notes').innerHTML = res.notes.map(function (n) { return '<p>' + esc(n) + '</p>'; }).join('');
@@ -430,46 +452,82 @@
     $('rx-hold').setAttribute('aria-pressed', String(!!on));
   }
 
-  /* ---------- Looks tab ---------- */
-  var thumbBase = null;
-  var thumbs = {};
+  /* ---------- Looks tab ----------
+     Each card is a before and after of the same picture: the original on the left, the look on the right, split down the
+     middle (hover or drag across the card to move the split). The picture is the person's photo when one is open, else one
+     of the six sample photos, a different one card to card. Cards draw lazily (in view, one at a time, when the page is
+     idle) on small canvases, cached per look and picture, so scrolling stays smooth. */
+  var CARD_W = 360, CARD_H = 270;
+  var thumbs = {};     /* look key -> object URL of the look's picture */
+  var bases = {};      /* picture key -> Promise<{ canvas, url }> (the "before") */
   var tq = [], tbusy = false;
-  function thumbSrc() {
-    if (!thumbBase && ST.photo) thumbBase = LE.fit(ST.photo, 240);
-    return thumbBase;
+  var idleRun = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 250 }); } : function (f) { setTimeout(f, 16); };
+  function coverCrop(src, w, h) {
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var k = Math.max(w / src.width, h / src.height), sw = w / k, sh = h / k;
+    var x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+    x.drawImage(src, (src.width - sw) / 2, (src.height - sh) / 2, sw, sh, 0, 0, w, h);
+    return c;
+  }
+  function blobUrl(cv) { return new Promise(function (ok) { cv.toBlob(function (b) { ok(b ? URL.createObjectURL(b) : ''); }, 'image/jpeg', 0.84); }); }
+  /* The picture a card shows: the open photo, or a sample. */
+  function baseKey(sampleId) { return ST.photo ? 'p|' + ST.photoKey : 's|' + sampleId; }
+  function baseFor(sampleId) {
+    var key = baseKey(sampleId);
+    if (!bases[key]) {
+      var made = ST.photo ? Promise.resolve(coverCrop(ST.photo, CARD_W, CARD_H)) : fetchCover(sampleId).then(function (f) { return LE.load(f); }).then(function (cv) { var c = coverCrop(cv, CARD_W, CARD_H); cv.width = 0; cv.height = 0; return c; });
+      bases[key] = made.then(function (cv) { return blobUrl(cv).then(function (u) { return { canvas: cv, url: u }; }); });
+      bases[key].catch(function () { delete bases[key]; });
+    }
+    return bases[key];
+  }
+  /* A new photo: the cards of the last one are not needed any more. */
+  function dropPhotoThumbs() {
+    Object.keys(thumbs).forEach(function (k) { if (/^p\|/.test(k)) { if (thumbs[k]) URL.revokeObjectURL(thumbs[k]); delete thumbs[k]; } });
+    Object.keys(bases).forEach(function (k) { if (/^p\|/.test(k)) { bases[k].then(function (b) { URL.revokeObjectURL(b.url); b.canvas.width = 0; }, function () {}); delete bases[k]; } });
   }
   function pumpThumbs() {
     if (tbusy) return;
     var job = tq.shift();
     if (!job) return;
     tbusy = true;
-    var next = function () { tbusy = false; setTimeout(pumpThumbs, 0); };
+    var next = function () { tbusy = false; idleRun(pumpThumbs); };
     job().then(next, next);
   }
-  function lookKey(wf) { return ST.photoKey + '|' + wf.metadata.id + '|' + JSON.stringify(wf.steps).length + '|' + (wf.fx ? JSON.stringify(wf.fx).length : 0); }
+  function lookKey(wf, bk) { return bk + '|' + wf.metadata.id + '|' + JSON.stringify(wf.steps).length + '|' + (wf.fx ? JSON.stringify(wf.fx).length : 0); }
   function thumbFor(tile, wf) {
-    var key = lookKey(wf);
-    if (thumbs[key]) { showThumb(tile, thumbs[key]); return; }
-    var photoKey = ST.photoKey;
+    var sample = tile._sample, bk = baseKey(sample), key = lookKey(wf, bk);
+    if (thumbs[key] != null && bases[bk]) { bases[bk].then(function (b) { showThumb(tile, b.url, thumbs[key]); }); return; }
     tq.push(function () {
-      if (photoKey !== ST.photoKey || !tile.isConnected) return Promise.resolve();
-      var src = thumbSrc();
-      if (!src) return Promise.resolve();
-      return fullLook(wf).then(function (full) {
-        return render(src, lookAt(full, defaultStrength(full)));
-      }).then(function (res) {
-        return new Promise(function (ok) {
-          res.canvas.toBlob(function (b) { release(res.canvas); thumbs[key] = b ? URL.createObjectURL(b) : ''; ok(); }, 'image/jpeg', 0.82);
-        });
-      }).then(function () { if (photoKey === ST.photoKey) showThumb(tile, thumbs[key]); }, function () { tile.classList.add('is-failed'); });
+      if (bk !== baseKey(sample) || !tile.isConnected) return Promise.resolve();
+      return baseFor(sample).then(function (b) {
+        if (thumbs[key] != null) { showThumb(tile, b.url, thumbs[key]); return; }
+        return fullLook(wf).then(function (full) {
+          return render(b.canvas, lookAt(full, defaultStrength(full)));
+        }).then(function (res) {
+          return blobUrl(res.canvas).then(function (u) { release(res.canvas); thumbs[key] = u; });
+        }).then(function () { if (bk === baseKey(sample)) showThumb(tile, b.url, thumbs[key]); });
+      }).catch(function () { tile.classList.add('is-failed'); });
     });
     pumpThumbs();
   }
-  function showThumb(tile, url) {
-    var img = tile.querySelector('img');
-    if (!url) { tile.classList.add('is-failed'); return; }
-    img.onload = function () { tile.classList.add('is-ready'); };
-    img.src = url;
+  function showThumb(tile, before, after) {
+    var imgs = tile.querySelectorAll('.rx-tile-art img');
+    if (!before || (imgs.length > 1 && !after)) { tile.classList.add('is-failed'); return; }
+    var left = imgs.length;
+    var done = function () { if (!--left) tile.classList.add('is-ready'); };
+    imgs[0].onload = done; imgs[0].src = before;
+    if (imgs[1]) { imgs[1].onload = done; imgs[1].src = after; }
+  }
+  /* Hover or drag across a card to move its before and after line. */
+  function wireSplit(t) {
+    var art = t.querySelector('.rx-tile-art');
+    art.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse' && !e.buttons) return;
+      var r = art.getBoundingClientRect();
+      if (r.width) art.style.setProperty('--s', Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100) + '%');
+    });
+    art.addEventListener('pointerleave', function () { art.style.removeProperty('--s'); });
   }
   function defaultStrength(wf) { return wf.parameters && wf.parameters[0] && wf.parameters[0].default != null ? wf.parameters[0].default : 100; }
   /* A look alone at a strength, as a composed recipe (for thumbnails). */
@@ -483,7 +541,7 @@
   }
   var tio = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { tio.unobserve(e.target); thumbFor(e.target, e.target._wf); } });
-  }, { root: null, rootMargin: '200px 0px' }) : null;
+  }, { root: null, rootMargin: '240px 0px' }) : null;
   function paintGroups() {
     var g = $('rx-groups');
     var mineN = LE.userRecipes.all().length;
@@ -493,6 +551,11 @@
       return '<button type="button" class="rx-chip" data-group="' + esc(x.id) + '" aria-pressed="' + (ST.group === x.id) + '">' + esc(x.label) + '</button>';
     }).join('');
     g.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { ST.group = b.dataset.group; paintGroups(); paintLooks(); }); });
+  }
+  function groupLabel(wf) {
+    if (isX(wf)) return 'Expert look';
+    if (LE.userRecipes.get(wf.metadata.id) && !R.isBuiltin(wf.metadata.id)) return 'Yours';
+    return R.categoryLabel(wf.metadata.category) || 'Look';
   }
   function paintLooks() {
     var grid = $('rx-looks');
@@ -508,26 +571,27 @@
     none.type = 'button';
     none.className = 'rx-tile is-none';
     none.setAttribute('aria-pressed', String(!ST.look));
-    none.innerHTML = '<span class="rx-tile-art">' + (ST.photo ? '<img alt="">' : '') + '</span><span class="rx-tile-name">Original</span>';
+    none.innerHTML = '<span class="rx-tile-art"><img alt=""></span><span class="rx-tile-t"><span class="rx-tile-name">Original</span><span class="rx-tile-g">No look</span></span>';
+    none._sample = SAMPLES[0].id;
     none.addEventListener('click', function () { chooseLook(null); });
     grid.appendChild(none);
-    if (ST.photo) {
-      var src = thumbSrc();
-      var u = thumbs['orig|' + ST.photoKey];
-      if (!u) { u = src.toDataURL('image/jpeg', 0.8); thumbs['orig|' + ST.photoKey] = u; }
-      showThumb(none, u);
-    }
-    list.forEach(function (wf) {
+    baseFor(none._sample).then(function (b) { if (none.isConnected) showThumb(none, b.url); }, function () { none.classList.add('is-failed'); });
+    list.forEach(function (wf, i) {
       var t = document.createElement('button');
       t.type = 'button';
       t.className = 'rx-tile';
       t.dataset.id = wf.metadata.id;
       t.setAttribute('aria-pressed', String(!!ST.look && ST.look.metadata.id === wf.metadata.id));
-      t.innerHTML = '<span class="rx-tile-art"><img alt="">' + (isX(wf) ? '<span class="rx-xtag">Expert</span>' : '') + '</span><span class="rx-tile-name">' + esc(wf.metadata.name) + '</span>';
+      t.setAttribute('aria-label', wf.metadata.name + ', ' + groupLabel(wf) + '. Before and after preview');
+      t.innerHTML = '<span class="rx-tile-art"><img alt="" class="is-before"><img alt="" class="is-after"><i class="rx-tile-line" aria-hidden="true"></i>' +
+        '<span class="rx-ba" aria-hidden="true"><span>Before</span><span>After</span></span>' + (isX(wf) ? '<span class="rx-xtag">Expert</span>' : '') + '</span>' +
+        '<span class="rx-tile-t"><span class="rx-tile-name">' + esc(wf.metadata.name) + '</span><span class="rx-tile-g">' + esc(groupLabel(wf)) + '</span></span>';
       t._wf = wf;
-      t.addEventListener('click', function () { var m = LE.userRecipes.get(wf.metadata.id) && !R.isBuiltin(wf.metadata.id) ? 'mine' : 'builtin'; ensurePhoto(wf).then(function () { chooseLook(wf, m); }); });
+      t._sample = SAMPLES[(i + 1) % SAMPLES.length].id;
+      t.addEventListener('click', function () { var m = LE.userRecipes.get(wf.metadata.id) && !R.isBuiltin(wf.metadata.id) ? 'mine' : 'builtin'; ensurePhoto(wf, t._sample).then(function () { chooseLook(wf, m); }); });
+      wireSplit(t);
       grid.appendChild(t);
-      if (ST.photo) { if (tio) tio.observe(t); else thumbFor(t, wf); }
+      if (tio) tio.observe(t); else thumbFor(t, wf);
     });
     $('rx-looks-empty').hidden = list.length > 0;
     $('rx-looks-count').textContent = list.length + (list.length === 1 ? ' look' : ' looks');
@@ -554,6 +618,7 @@
       return Promise.resolve();
     }
     stage.classList.add('is-busy');
+    shimOn(isX(wf) ? 'Applying the Expert look on this device' : 'Applying the look on this device');
     return fullLook(wf).then(function (full) {
       if (t !== lookToken) return;
       ST.look = clone(full);
@@ -567,6 +632,7 @@
     }, function (err) {
       if (t !== lookToken) return;
       stage.classList.remove('is-busy');
+      shimOff();
       say((err && err.message) || 'That look could not be opened here.');
     });
   }
@@ -920,31 +986,43 @@
     e.textContent = msg || 'That is not a valid recipe.';
   }
   /* A look needs a picture: the person's photo, else the look's own cover, else a sample. */
-  function ensurePhoto(wf) {
+  function ensurePhoto(wf, sampleId) {
     if (ST.photo) return Promise.resolve();
     var id = wf && wf.metadata.cover;
-    return openSample(coverOk(id) ? id : SAMPLES[0].id, true);
+    return openSample(sampleId || (coverOk(id) ? id : SAMPLES[0].id), true);
   }
 
-  /* ---------- Download the photo ---------- */
+  /* ---------- Download the photo: a panel with format, quality, size, camera details and name (le-recipes-export.js) ---------- */
+  var exportJob = null;
+  function exportLib() {
+    if (LE.recipesExport) return Promise.resolve(LE.recipesExport);
+    if (!exportJob) {
+      exportJob = LE.lazy(JS_DIR + 'le-recipes-export.js').then(function () { return LE.recipesExport; });
+      exportJob.catch(function () { exportJob = null; });
+    }
+    return exportJob;
+  }
   function downloadPhoto() {
     if (!ST.photoFull) { say('Open a photo first.'); return; }
     var btn = $('rx-download');
-    btn.disabled = true;
-    stage.classList.add('is-saving');
-    var wf = compose(ST.photoFull);
-    render(ST.photoFull, wf).then(function (res) {
-      var fmt = (wf.export && wf.export.format) || 'jpeg';
-      return LE.exportImage(res.canvas, { format: fmt, quality: ((wf.export && wf.export.quality) || 90) / 100 }).then(function (blob) {
-        release(res.canvas);
-        var base = ST.sample ? 'sample' : String(ST.photoName).replace(/\.[^.]+$/, '');
-        save(blob, base + '-' + (R.slug(ST.name || (ST.look && ST.look.metadata.name) || 'edited') || 'edited') + '.' + (fmt === 'jpeg' ? 'jpg' : fmt));
-        say('Photo saved to your downloads.');
+    exportLib().then(function (X) {
+      X.open({
+        base: ST.sample ? 'sample' : String(ST.photoName).replace(/\.[^.]+$/, ''),
+        look: R.slug(ST.name || (ST.look && ST.look.metadata.name) || 'edited') || 'edited',
+        file: ST.sample ? null : ST.photoFile,
+        returnFocus: btn, save: save, say: say,
+        /* The full-size result, drawn once while the panel is open. */
+        source: function () {
+          stage.classList.add('is-saving');
+          var w = working('Preparing your download', 200);
+          return render(ST.photoFull, compose(ST.photoFull)).then(function (res) {
+            w.stop(); stage.classList.remove('is-saving');
+            return res.canvas;
+          }, function (e) { w.stop(); stage.classList.remove('is-saving'); throw e; });
+        },
+        done: function (cv) { release(cv); }
       });
-    }).catch(function () { say('That photo could not be saved.'); }).then(function () {
-      btn.disabled = false;
-      stage.classList.remove('is-saving');
-    });
+    }, function () { say('The download options could not load. Check your connection and try again.'); });
   }
 
   /* ---------- Batch ---------- */
@@ -954,6 +1032,12 @@
     $('rx-batch-list').textContent = n ? n + (n === 1 ? ' photo chosen' : ' photos chosen') : 'No photos chosen yet.';
     $('rx-batch-go').disabled = !n || batch.running || !current();
     $('rx-batch-none').hidden = !!current();
+    paintBatchFmt();
+  }
+  function paintBatchFmt() {
+    var n = $('rx-batch-fmt');
+    if (LE.recipesExport) { n.textContent = 'Saved as ' + LE.recipesExport.summary(LE.recipesExport.prefs()) + '.'; return; }
+    exportLib().then(function (X) { n.textContent = 'Saved as ' + X.summary(X.prefs()) + '.'; }, function () {});
   }
   function runBatch() {
     var wf = current();
@@ -964,37 +1048,43 @@
     $('rx-batch-run').hidden = false;
     $('rx-batch-go').disabled = true;
     $('rx-batch-stop').hidden = false;
-    var fmt = (wf.export && wf.export.format) || 'jpeg', ext = fmt === 'jpeg' ? 'jpg' : fmt;
-    var used = {};
+    var X = LE.recipesExport, o = X.prefs(), look = R.slug(ST.name || (ST.look && ST.look.metadata.name) || wf.metadata.name || 'edited') || 'edited';
+    var used = {}, mime = 'image/jpeg';
+    var shim = working('Editing photos on this device', 0);
     function next() {
       if (batch.cancel || i >= files.length) return finish();
       var f = files[i++];
       txt.textContent = 'Working on ' + i + ' of ' + files.length + ': ' + f.name;
       bar.style.setProperty('--p', ((i - 1) / files.length * 100) + '%');
+      shim.setText('Editing photo ' + i + ' of ' + files.length + ' on this device');
+      shim.setProgress((i - 1) / files.length);
       return LE.load(f).then(function (cv) {
         var src = Math.max(cv.width, cv.height) > 4096 ? LE.fit(cv, 4096) : cv;
         if (src !== cv) { cv.width = 0; cv.height = 0; }
         return render(src, compose(src)).then(function (res) {
           src.width = 0; src.height = 0;
-          return LE.exportImage(res.canvas, { format: fmt, quality: ((wf.export && wf.export.quality) || 90) / 100 }).then(function (blob) {
+          return X.encode(res.canvas, o, f).then(function (r) {
             res.canvas.width = 0; res.canvas.height = 0;
-            return blob.arrayBuffer();
+            mime = r.blob.type || mime;
+            return r.blob.arrayBuffer().then(function (buf) { return { buf: buf, ext: r.ext }; });
           });
         });
-      }).then(function (buf) {
-        var base = String(f.name).replace(/\.[^.]+$/, '') || 'photo', name = base + '-edited.' + ext, n = 2;
-        while (used[name]) name = base + '-edited-' + (n++) + '.' + ext;
+      }).then(function (r) {
+        var buf = r.buf, ext = r.ext;
+        var base = String(f.name).replace(/\.[^.]+$/, '') || 'photo', name = base + '-' + look + '.' + ext, n = 2;
+        while (used[name]) name = base + '-' + look + '-' + (n++) + '.' + ext;
         used[name] = 1;
         out.push({ name: name, data: new Uint8Array(buf) });
       }, function () { failed++; }).then(next);
     }
     function finish() {
       bar.style.setProperty('--p', '100%');
+      shim.stop();
       batch.running = false;
       $('rx-batch-stop').hidden = true;
       var msg = (batch.cancel ? 'Stopped. ' : '') + out.length + (out.length === 1 ? ' photo is' : ' photos are') + ' ready' + (failed ? ', ' + failed + ' could not be read' : '') + '.';
       txt.textContent = msg;
-      if (out.length === 1) save(new Blob([out[0].data], { type: 'image/' + fmt }), out[0].name);
+      if (out.length === 1) save(new Blob([out[0].data], { type: mime }), out[0].name);
       else if (out.length) save(LE.zip(out), R.slug(wf.metadata.name || 'recipe') + '-photos.zip');
       paintBatch();
     }
@@ -1130,7 +1220,8 @@
       $('rx-batch-run').hidden = true;
       paintBatch();
     });
-    $('rx-batch-go').addEventListener('click', runBatch);
+    $('rx-batch-go').addEventListener('click', function () { exportLib().then(runBatch, function () { say('The download options could not load. Check your connection and try again.'); }); });
+    $('rx-batch-opts').addEventListener('click', function () { exportLib().then(function (X) { X.openBatch({ returnFocus: $('rx-batch-opts'), onDone: paintBatchFmt }); }); });
     $('rx-batch-stop').addEventListener('click', function () { batch.cancel = true; });
     wireCompare();
     wireCrop();

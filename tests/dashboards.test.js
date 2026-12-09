@@ -53,9 +53,10 @@ cases['search: "insta" finds Instagram post, "invoice" finds the invoice job, a 
   /* Every listed result can be opened: each has a handler (the list never holds a dead row). */
   const dead = await page.evaluate(() => ['insta', 'invoice', 'sign', 'menu', 'resize', 'merge', 'wedding', 'photo'].filter((q) => LE.home.search(q).some((r) => typeof r.run !== 'function')));
   h.assert(!dead.length, 'results without an action: ' + dead);
-  /* keyboard: Enter on the first result opens it */
+  /* keyboard: Down then Enter opens the first result (Enter alone opens the results page, studio-home-search.test.js) */
   await page.fill('.sh-search input', 'insta');
   await page.waitForSelector('.sh-r');
+  await page.keyboard.press('ArrowDown');
   await page.keyboard.press('Enter');
   await page.waitForFunction(() => window.LEStudio.S.project, null, { timeout: 10000 });
   const d = await h.doc(page);

@@ -103,6 +103,7 @@
   "reference": [
     "Sizes: catalog sizes lists every preset (such as instagram-portrait, story-reel, a4-poster); then new name.jedesign.json --preset <name>.",
     "apply takes a JSON list inline, a file, or - for stdin. Add --render out.png to apply and look in one step.",
+    "MCP arguments: files are always \"path\". design_new {path, preset or width and height}, design_apply {path, ops, render}, design_check {path}, design_render {path, save_to}, catalog_search {kind, query}. tools/list gives the rest.",
     "Text layer: {\"op\":\"add\",\"layer\":{\"id\":\"title\",\"type\":\"text\",\"text\":\"Hello\",\"x\":\"center\",\"y\":200,\"w\":\"84%\",\"h\":160,\"font\":\"Fraunces\",\"size\":120,\"weight\":700,\"color\":\"#3B1F0E\",\"align\":\"center\",\"fit\":\"shrink\"}}",
     "Shape layer: {\"op\":\"add\",\"layer\":{\"id\":\"dot\",\"type\":\"shape\",\"shape\":\"ellipse\",\"x\":240,\"y\":120,\"w\":600,\"h\":600,\"fill\":\"#C8793A\"}} (shape: rect, ellipse and more from catalog shapes)",
     "Icon layer: {\"op\":\"add\",\"layer\":{\"id\":\"cup\",\"type\":\"icon\",\"icon\":\"lucide:coffee\",\"x\":390,\"y\":270,\"w\":300,\"h\":300,\"color\":\"#F6E3C4\"}} (ids from catalog icons <word>)",
@@ -122,6 +123,8 @@
     {
       "id": "claude-code",
       "name": "Claude Code",
+      "icon": "assets/img/agents/claude-code.svg",
+      "hint": "MCP in one command",
       "how": "run",
       "where": "in a terminal, in your project folder",
       "setup": "claude mcp add --transport stdio --scope project justedit -- npx -y @withevergrow/justedit mcp",
@@ -130,6 +133,8 @@
     {
       "id": "codex",
       "name": "Codex",
+      "icon": "assets/img/agents/codex.svg",
+      "hint": "MCP in one command",
       "how": "run",
       "where": "in a terminal",
       "setup": "codex mcp add justedit -- npx -y @withevergrow/justedit mcp",
@@ -138,6 +143,8 @@
     {
       "id": "cursor",
       "name": "Cursor",
+      "icon": "assets/img/agents/cursor.svg",
+      "hint": "MCP config file",
       "how": "file",
       "where": ".cursor/mcp.json in the project",
       "setup": "{\n  \"mcpServers\": {\n    \"justedit\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@withevergrow/justedit\", \"mcp\"]\n    }\n  }\n}",
@@ -146,6 +153,8 @@
     {
       "id": "gemini",
       "name": "Gemini CLI / Antigravity",
+      "icon": "assets/img/agents/gemini.svg",
+      "hint": "MCP config file",
       "how": "file",
       "where": ".gemini/settings.json for Gemini CLI, or .agents/mcp_config.json for Antigravity",
       "setup": "{\n  \"mcpServers\": {\n    \"justedit\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@withevergrow/justedit\", \"mcp\"]\n    }\n  }\n}",
@@ -154,6 +163,8 @@
     {
       "id": "copilot",
       "name": "GitHub Copilot",
+      "icon": "assets/img/agents/copilot.svg",
+      "hint": "MCP config file",
       "how": "file",
       "where": ".vscode/mcp.json in the workspace (VS Code agent mode; the key is \"servers\")",
       "setup": "{\n  \"servers\": {\n    \"justedit\": {\n      \"type\": \"stdio\",\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@withevergrow/justedit\", \"mcp\"]\n    }\n  }\n}",
@@ -162,6 +173,8 @@
     {
       "id": "windsurf",
       "name": "Windsurf",
+      "icon": "assets/img/agents/windsurf.svg",
+      "hint": "MCP config file",
       "how": "file",
       "where": ".devin/mcp_config.json in the project (older Windsurf: ~/.codeium/windsurf/mcp_config.json)",
       "setup": "{\n  \"mcpServers\": {\n    \"justedit\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@withevergrow/justedit\", \"mcp\"]\n    }\n  }\n}",
@@ -170,6 +183,8 @@
     {
       "id": "cline",
       "name": "Cline",
+      "icon": "assets/img/agents/cline.svg",
+      "hint": "MCP config file",
       "how": "file",
       "where": "cline_mcp_settings.json (MCP Servers, Configure)",
       "setup": "{\n  \"mcpServers\": {\n    \"justedit\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@withevergrow/justedit\", \"mcp\"],\n      \"disabled\": false,\n      \"autoApprove\": []\n    }\n  }\n}",
@@ -178,6 +193,8 @@
     {
       "id": "opencode",
       "name": "OpenCode",
+      "icon": "assets/img/agents/opencode.svg",
+      "hint": "MCP config file",
       "how": "file",
       "where": "opencode.json in the project root",
       "setup": "{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"mcp\": {\n    \"servers\": {\n      \"justedit\": {\n        \"type\": \"local\",\n        \"command\": [\"npx\", \"-y\", \"@withevergrow/justedit\", \"mcp\"]\n      }\n    }\n  }\n}",
@@ -186,6 +203,8 @@
     {
       "id": "claude-desktop",
       "name": "Claude Desktop",
+      "icon": "assets/img/agents/claude-desktop.svg",
+      "hint": "MCP config file",
       "how": "file",
       "where": "claude_desktop_config.json (Settings, Developer, Edit Config)",
       "setup": "{\n  \"mcpServers\": {\n    \"justedit\": {\n      \"command\": \"npx\",\n      \"args\": [\"-y\", \"@withevergrow/justedit\", \"mcp\", \"--root\", \"/absolute/path/to/your/designs\"]\n    }\n  }\n}",
@@ -194,6 +213,8 @@
     {
       "id": "any",
       "name": "Any agent",
+      "icon": "assets/img/agents/any.svg",
+      "hint": "Command line, no setup",
       "how": "cli",
       "where": "in a terminal",
       "setup": "npx -y @withevergrow/justedit doctor",

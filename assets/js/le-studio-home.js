@@ -59,7 +59,12 @@
     job: '<path d="M4 20 9 7l8 8z"/><path d="M14 4v2M19 9h2M16.5 6.5 18 5"/>',
     tool: '<path d="M14.5 6.5a4 4 0 0 0-5 5L4 17l3 3 5.5-5.5a4 4 0 0 0 5-5l-2.5 2.5-2-.5-.5-2z"/>',
     more: '<circle cx="5" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="19" cy="12" r="1.3"/>',
-    file: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>'
+    file: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
+    back: '<path d="M19 12H5M11 6l-6 6 6 6"/>',
+    text: '<path d="M5 19 10.5 5h1L17 19M7.4 14h7.2"/>',
+    out: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
+    help: '<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5z"/><path d="M4 5.5v16M9 8h7"/>',
+    app: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/>'
   };
   function ic(n, cls) { return svg(IC[n] || IC.arrow, cls); }
   function when(ts) {
@@ -261,13 +266,14 @@
   /* Your designs in the search, from the small design cards (never the designs themselves). Read again after a change. */
   function designsIndex(c, ix, tick) {
     ST.designsDirty = false;
-    if (!(LE.project && LE.project.list)) return;
+    if (!(LE.project && LE.project.list)) { if (ix.got) ix.got.design = true; return; }
     LE.project.list().then(function (list) {
       ix.design = list.map(function (p) {
         return { type: 'design', t: p.name || 'Untitled design', k: 'design my saved ' + (p.width ? p.width + 'x' + p.height : ''), sub: when(p.updatedAt) + (p.width ? ' · ' + p.width + ' × ' + p.height : ''), card: p, run: function () { return c.openProject(p.id); } };
       });
+      if (ix.got) ix.got.design = true;
       tick();
-    }, function () { ST.designsDirty = true; });
+    }, function () { ST.designsDirty = true; if (ix.got) ix.got.design = true; tick(); });
   }
   if (!d.__shDesigns) {
     d.__shDesigns = true;
@@ -280,7 +286,9 @@
   function ensureIndex(c) {
     var tick = function () { if (ST.onIndex) ST.onIndex(); };
     if (ST.idx) { if (ST.designsDirty) designsIndex(c, ST.idx, tick); return ST.idx; }
-    var ix = ST.idx = { design: [], size: sizesIndex(c), job: jobsIndex(c), maker: [], template: [], tool: [] };
+    var ix = ST.idx = { design: [], size: sizesIndex(c), job: jobsIndex(c), maker: [], template: [], tool: [], got: {} };
+    /* got: the sources that have answered (or failed), for the results page's loading state. */
+    var got = function (k) { return function (v) { ix.got[k] = true; tick(); return v; }; };
     /* Each source arrives when it can; a search already open is repainted by the caller through ST.onIndex. */
     designsIndex(c, ix, tick);
     /* The makers' names and words come from a small index (scripts/maker-thumbs.js), not from the forty makers' code; a
@@ -290,31 +298,32 @@
         .then(function (j) { return Array.isArray(j) && j.length ? j : LE.makers.ready(); }, function () { return LE.makers.ready(); });
     }).then(function (list) {
       ix.maker = list.map(function (m) { return { type: 'maker', t: m.name, k: (m.summary || '') + ' ' + (m.category || '') + ' ' + (m.keywords || []).join(' '), sub: m.category || 'Quick maker', id: m.id, run: function () { window.LEStudioMakers.open(m.id); } }; });
-      tick();
-    }, function () {});
+      got('maker')();
+    }, got('maker'));
     need('templates').then(function () { return LE.templates.index(); }).then(function (t) {
       ST.tplIx = t;
       ix.template = t.templates.map(function (x) {
         var s = t.byId[x.size];
         return { type: 'template', t: x.name, k: [x.style, x.brand, s.name, s.group, x.cats.join(' '), x.tags.join(' '), x.ultra ? 'signature luxury premium' : ''].join(' '), sub: s.name + ' · ' + x.w + ' × ' + x.h, tpl: x, run: function () { LE.templates.apply(x.id); } };
       });
-      tick();
-    }, function () {});
+      got('template')();
+    }, got('template'));
     fetch(root() + 'assets/data/search.json', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : []; }).then(function (j) {
       if (!Array.isArray(j)) return;
-      ix.tool = j.filter(function (p) { return p && p[0] && p[1] && !/^studio\/?$/.test(p[1]); }).map(function (p) { return { type: 'tool', t: p[0], k: (p[2] || '') + ' ' + (p[3] || ''), sub: p[2] || 'Tool page', run: function () { location.href = root() + p[1]; } }; });
-      tick();
-    }).catch(function () {});
+      ix.tool = j.filter(function (p) { return p && p[0] && p[1] && !/^studio\/?$/.test(p[1]); }).map(function (p) { return { type: 'tool', t: p[0], k: (p[2] || '') + ' ' + (p[3] || ''), sub: p[2] || 'Tool page', page: true, run: function () { location.href = root() + p[1]; } }; });
+      got('tool')();
+    }).catch(got('tool'));
     return ix;
   }
-  function runSearch(c, q) {
-    var ix = ensureIndex(c), ws = words(q), out = [];
+  /* Every match of q, by group (the groups in rank order, each best first), and a "Create a W × H design" for a size. */
+  function searchGroups(c, q) {
+    var ix = ensureIndex(c), ws = words(q), create = null;
     var m = String(q).toLowerCase().match(/^\s*(\d{2,5})\s*[x×*]\s*(\d{2,5})\s*(px)?\s*$/);
     if (m) {
       var w = c.clamp(+m[1], 16, 16000), hh = c.clamp(+m[2], 16, 16000);
-      out.push({ type: 'size', t: 'Create a ' + w + ' × ' + hh + ' design', sub: 'Custom size', run: function () { startSize(c, { w: w, h: hh, name: 'Custom design' }); } });
+      create = { type: 'size', t: 'Create a ' + w + ' × ' + hh + ' design', sub: 'Custom size', run: function () { startSize(c, { w: w, h: hh, name: 'Custom design' }); } };
     }
-    if (!ws.length) return out;
+    if (!ws.length) return { create: create, groups: [], ws: ws };
     /* Groups stay together; the group whose best result matches the most words (then the most title words) comes first. */
     var groups = ORDER.map(function (k) {
       var hits = [];
@@ -325,7 +334,12 @@
       return { k: k, hits: hits, rank: !top ? -1 : k === 'tool' ? 0 : top.n * 100 + top.th * 10 + LEAD[k] };
     });
     groups.sort(function (a, b) { return b.rank - a.rank; });
-    groups.forEach(function (g) {
+    return { create: create, groups: groups, ws: ws };
+  }
+  function runSearch(c, q) {
+    var sg = searchGroups(c, q), out = [];
+    if (sg.create) out.push(sg.create);
+    sg.groups.forEach(function (g) {
       var k = g.k, hits = g.hits;
       hits.slice(0, CAPS[k]).forEach(function (x) { out.push(x[1]); });
       /* More designs match than the search shows: the last row opens Your designs with the find field filled in. */
@@ -363,32 +377,42 @@
     }
     function paint() {
       var q = input.value.trim();
-      items = runSearch(c, q);
+      /* Type-ahead: the five best (and a design group's "See all" row), then a row for the full results page. */
+      var n = 0;
+      items = runSearch(c, q).filter(function (it) { if (it.more) return true; return ++n <= 5; });
+      if (items.length) items.push({ type: 'all', all: true, t: 'See all results for “' + q + '”', sub: 'Templates, tools, photos, fonts and help', run: function () { openResults(q, 'push'); } });
       if (!q) { close(); return; }
       var html = '', last = '';
       items.forEach(function (it, i) {
-        var g = it.type === 'size' && /^Create/.test(it.t) ? 'Create' : LABEL[it.type];
-        if (g !== last) { html += '<li class="sh-group" role="presentation">' + esc(g) + '</li>'; last = g; }
+        var g = it.all ? '' : it.type === 'size' && /^Create/.test(it.t) ? 'Create' : LABEL[it.type];
+        if (g && g !== last) { html += '<li class="sh-group" role="presentation">' + esc(g) + '</li>'; last = g; }
         var thumb = it.tpl ? '<span class="sh-r-art"><img alt="" loading="lazy" src="' + root() + 'assets/data/templates/gallery/previews/' + esc(it.tpl.id) + '.webp' + (it.tpl.rev ? '?v=' + esc(it.tpl.rev) : '') + '"></span>'
           : it.card ? '<span class="sh-r-art">' + (it.card.thumb ? '<img alt="" decoding="async" src="' + thumbUrl(it.card) + '">' : ic('folder')) + '</span>'
           : it.more ? '<span class="sh-r-ic">' + ic('folder') + '</span>'
+          : it.all ? '<span class="sh-r-ic">' + ic('search') + '</span>'
           : '<span class="sh-r-ic">' + ic(it.type === 'size' ? 'size' : it.type === 'job' ? 'job' : it.type === 'maker' ? 'wand' : 'tool') + '</span>';
-        html += '<li id="sh-r-' + i + '" role="option" aria-selected="false" data-i="' + i + '" class="sh-r">' + thumb + '<span class="sh-r-t"><b>' + esc(it.t) + '</b><small>' + esc(it.sub || '') + '</small></span>' + ic('arrow', 'sh-ic sh-r-go') + '</li>';
+        html += '<li id="sh-r-' + i + '" role="option" aria-selected="false" data-i="' + i + '" class="sh-r' + (it.all ? ' sh-r-all' : '') + '">' + thumb + '<span class="sh-r-t"><b>' + esc(it.t) + '</b><small>' + esc(it.sub || '') + '</small></span>' + ic('arrow', 'sh-ic sh-r-go') + '</li>';
       });
       if (!items.length) html = '<li class="sh-none" role="presentation">Nothing found for “' + esc(q) + '”. Try “Instagram post”, “invoice” or “1200 x 628”.</li>';
       list.innerHTML = html;
       list.hidden = false;
       input.setAttribute('aria-expanded', 'true');
-      live.textContent = items.length ? items.length + ' results' : 'No results';
-      if (items.length) setActive(0);
+      live.textContent = items.length ? (items.length - 1) + ' suggestions. Press Enter for all results.' : 'No results. Press Enter to search everything.';
+      /* Nothing is picked until the arrows move: Enter opens the results page. */
+      active = -1;
+      input.removeAttribute('aria-activedescendant');
     }
     ST.onIndex = function () { if (d.activeElement === input && input.value.trim()) paint(); };
     input.addEventListener('focus', function () { ensureIndex(c); if (input.value.trim()) paint(); });
     input.addEventListener('input', paint);
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) paint(); else setActive(active + 1); }
-      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active - 1); }
-      else if (e.key === 'Enter') { if (active >= 0 && !list.hidden) { e.preventDefault(); pick(active); } }
+      else if (e.key === 'ArrowUp') { e.preventDefault(); setActive(active < 0 ? -1 : active - 1); }
+      else if (e.key === 'Enter') {
+        e.preventDefault();
+        if (active >= 0 && !list.hidden) pick(active);
+        else if (input.value.trim()) { var q = input.value.trim(); close(); openResults(q, 'push'); }
+      }
       else if (e.key === 'Escape') { if (input.value || !list.hidden) { e.preventDefault(); e.stopPropagation(); input.value = ''; close(); } }
     });
     list.addEventListener('mousemove', function (e) { var r = e.target.closest('[role=option]'); if (r && +r.getAttribute('data-i') !== active) setActive(+r.getAttribute('data-i')); });
@@ -396,6 +420,12 @@
     list.addEventListener('click', function (e) { var r = e.target.closest('[role=option]'); if (r) pick(+r.getAttribute('data-i')); });
     input.addEventListener('blur', function () { setTimeout(close, 120); });
     wrap.querySelector('.sh-kbd').onclick = function () { input.focus(); };
+    wrap.querySelector('.sh-go').onclick = function (e) {
+      e.preventDefault();
+      var q = input.value.trim();
+      if (!q) { input.focus(); return; }
+      close(); openResults(q, 'push');
+    };
     return input;
   }
   /* "/" focuses the search while the home is showing (one listener for the page). */
@@ -654,7 +684,7 @@
   function searchHtml() {
     return '<div class="sh-search" data-le-help="home.search" data-le-help-at="none"><label class="sh-search-box">' + ic('search', 'sh-ic sh-search-ic') +
       '<input type="text" role="combobox" aria-expanded="false" aria-controls="sh-list" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Try “Instagram post” or “invoice”…" aria-label="Search sizes, templates, makers, tools and jobs">' +
-      '<button type="button" class="sh-kbd" tabindex="-1" aria-hidden="true">/</button></label>' +
+      '<button type="button" class="sh-kbd" tabindex="-1" aria-hidden="true">/</button><button type="button" class="sh-go">' + ic('search') + '<span>Search</span></button></label>' +
       '<ul class="sh-results" id="sh-list" role="listbox" aria-label="Results" hidden></ul><span class="sh-live" role="status" aria-live="polite"></span></div>';
   }
   function secHead(title, id, linkText, view) {
@@ -678,8 +708,13 @@
     var egImg = host.querySelector('.sh-nav-eg img[data-src]');
     if (egImg) { var egGo = function () { if (egImg.hasAttribute('data-src')) { egImg.src = egImg.getAttribute('data-src'); egImg.removeAttribute('data-src'); } }; if (window.requestIdleCallback) window.requestIdleCallback(egGo, { timeout: 3000 }); else setTimeout(egGo, 1500); }
     wireStarts(c, host);
+    if (view !== 'search' && urlQ()) { try { history.replaceState(null, '', urlWith('')); } catch (e) {} }
+    if (ST.title0 == null) ST.title0 = d.title;
+    if (view !== 'search') d.title = ST.title0;
     if (view === 'home') drawHome(c, main);
+    else if (view === 'search') drawResults(c, main);
     else drawView(c, main, view);
+    watchHost(host);
     /* The side items that act: Design Studio, privacy proof, a design pack. */
     [].forEach.call(host.querySelectorAll('[data-act]'), function (b) {
       b.onclick = function () { var a = b.getAttribute('data-act'); if (a === 'photo') openPhoto(c); else if (a === 'privacy') c.cmd('trustPanel'); };
@@ -847,10 +882,351 @@
     }
   }
 
+  /* ---------- The results page ----------
+     Enter in the home search (or its Search button, or the list's last row) shows every match in the home's main area:
+     Your designs, Templates, Quick makers, Tools and apps, Photos, Vectors and icons, Fonts and Help guides. The address
+     carries ?q= (Back returns to the start, a reload or a shared link shows the same results). Templates, tools, photos,
+     vectors, fonts and help come from the studio's quick search (le-studio-search.js query(), the same ranking and
+     actions); designs, quick makers, jobs, sizes and tool pages from the home's own index above. */
+  var SR_CHIPS = [['all', 'All'], ['designs', 'Your designs'], ['templates', 'Templates'], ['tools', 'Tools'], ['makers', 'Quick makers'], ['photos', 'Photos'], ['vectors', 'Vectors and icons'], ['fonts', 'Fonts'], ['help', 'Help']];
+  var SR_TITLE = { designs: 'Your designs', templates: 'Templates', makers: 'Quick makers', tools: 'Tools and apps', photos: 'Photos', vectors: 'Vectors and icons', fonts: 'Fonts', help: 'Help guides' };
+  var SR_FEW = { designs: 6, templates: 6, makers: 6, tools: 6, photos: 6, vectors: 12, fonts: 4, help: 4 };
+  var SR_MANY = { designs: 200, templates: 60, makers: 60, tools: 60, photos: 60, vectors: 72, fonts: 24, help: 30 };
+  var SR_IDEAS = ['Instagram post', 'Birthday invitation', 'Invoice', 'Remove background', 'Poster', 'Menu'];
+  function urlQ() { try { return (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 120); } catch (e) { return ''; } }
+  function urlWith(q) {
+    var u = new URL(location.href);
+    if (q) u.searchParams.set('q', q); else u.searchParams.delete('q');
+    return u.pathname + u.search + u.hash;
+  }
+  /* Show the results for q. how: 'push' (a new history entry: Back returns to the start), 'replace', or 'none'. */
+  function openResults(q, how) {
+    q = String(q || '').trim().slice(0, 120);
+    if (!q || !ST.c || !ST.host) return;
+    var already = ST.view === 'search' && ST.host.querySelector('.sh-sr');
+    try {
+      if (how === 'push' && !already) { history.pushState({ shq: q }, '', urlWith(q)); ST.pushed = true; }
+      else if (how !== 'none') history.replaceState({ shq: q }, '', urlWith(q));
+    } catch (e) {}
+    ST.sq = q;
+    if (already) { var inp = ST.host.querySelector('.sh-sr-form input'); if (inp && inp.value.trim() !== q) inp.value = q; srRun(); return; }
+    ST.schip = 'all';
+    ST.view = 'search';
+    render(ST.c, ST.host, { keepView: true });
+    var m = ST.host.querySelector('.sh-main');
+    if (m) { m.scrollTop = 0; ST.host.scrollTop = 0; }
+    /* The field keeps the focus (typing refines); on a phone the heading takes it, so the keyboard does not cover the results. */
+    var c = ST.c, coarse = c.coarse && c.coarse();
+    var to = coarse ? ST.host.querySelector('#sh-sr-title') : ST.host.querySelector('.sh-sr-form input');
+    if (to) { try { to.focus({ preventScroll: true }); } catch (e) { to.focus(); } }
+  }
+  function leaveResults() {
+    if (ST.pushed && history.state && history.state.shq != null) { ST.pushed = false; history.back(); return; }
+    try { history.replaceState(null, '', urlWith('')); } catch (e) {}
+    toHome();
+  }
+  function toHome() {
+    ST.view = 'home'; ST.sq = '';
+    render(ST.c, ST.host, { keepView: true });
+    var i = ST.host.querySelector('.sh-search input');
+    if (i) { try { i.focus({ preventScroll: true }); } catch (e) { i.focus(); } }
+  }
+  if (!d.__shPop) {
+    d.__shPop = true;
+    window.addEventListener('popstate', function () {
+      if (!alive()) return;
+      var q = urlQ();
+      ST.pushed = false;
+      if (q) openResults(q, 'none');
+      else if (ST.view === 'search') toHome();
+    });
+  }
+  /* A design opened from the results (or anywhere) hides the home: the address drops ?q=, so a reload opens that design. */
+  function watchHost(host) {
+    if (host.__shWatch || !window.MutationObserver) return;
+    host.__shWatch = new MutationObserver(function () {
+      if (host.hidden && urlQ()) { ST.pushed = false; try { history.replaceState(null, '', urlWith('')); } catch (e) {} }
+    });
+    host.__shWatch.observe(host, { attributes: true, attributeFilter: ['hidden'] });
+  }
+
+  function drawResults(c, main) {
+    main.innerHTML = '<div class="sh-sr">' +
+      '<button type="button" class="sh-sr-back">' + ic('back') + '<span>Back to start</span></button>' +
+      '<form class="sh-sr-form" role="search" action="#"><label class="sh-search-box">' + ic('search', 'sh-ic sh-search-ic') +
+        '<input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" placeholder="Search templates, tools, photos and more" aria-label="Search templates, tools, photos, fonts and help"></label>' +
+        '<button type="submit" class="sh-go sh-sr-go">' + ic('search') + '<span>Search</span></button></form>' +
+      '<div class="sh-sr-head"><h1 id="sh-sr-title" tabindex="-1"></h1><p class="sh-sr-n" role="status" aria-live="polite"></p></div>' +
+      '<div class="sh-sr-chips"><div class="sh-chips" role="group" aria-label="Show only"></div></div>' +
+      '<div class="sh-sr-body" role="region" aria-labelledby="sh-sr-title"></div></div>';
+    var input = main.querySelector('.sh-sr-form input'), t = 0;
+    input.value = ST.sq || '';
+    main.querySelector('.sh-sr-back').onclick = leaveResults;
+    main.querySelector('.sh-sr-form').onsubmit = function (e) {
+      e.preventDefault();
+      clearTimeout(t);
+      var q = input.value.trim();
+      if (!q) { input.focus(); return; }
+      openResults(q, 'replace');
+    };
+    /* Typing refines the results as you go (the address follows, without a new history entry per letter). */
+    input.addEventListener('input', function () {
+      clearTimeout(t);
+      t = setTimeout(function () { var q = input.value.trim(); if (q && q !== ST.sq) openResults(q, 'replace'); }, 220);
+    });
+    main.querySelector('.sh-sr-chips').addEventListener('click', function (e) {
+      var b = e.target.closest('[data-chip]');
+      if (b) srChip(b.getAttribute('data-chip'));
+    });
+    main.querySelector('.sh-sr-body').addEventListener('click', srClick);
+    ST.onIndex = function () { if (ST.view === 'search') srSoon(); };
+    srRun();
+  }
+  function srChip(id, focus) {
+    ST.schip = id;
+    srPaint();
+    var m = ST.host.querySelector('.sh-main'), sr = ST.host.querySelector('.sh-sr-chips');
+    if (m && sr && sr.getBoundingClientRect().top < 0) sr.scrollIntoView({ block: 'start' });
+    var on = ST.host.querySelector('.sh-sr-chips [aria-pressed="true"]');
+    if (on) { if (on.scrollIntoView) on.scrollIntoView({ block: 'nearest', inline: 'nearest' }); if (focus) on.focus(); }
+  }
+  var srT = 0;
+  function srSoon() { if (srT) return; srT = setTimeout(function () { srT = 0; if (ST.view === 'search' && alive()) srPaint(); }, 60); }
+  /* A fresh search: the quick search's groups start loading, the home's own index answers at once. */
+  function srRun() {
+    var c = ST.c, q = ST.sq;
+    var R = ST.sr = { q: q, pal: null, acts: {}, sig: {} };
+    var title = ST.host.querySelector('#sh-sr-title');
+    if (title) title.textContent = 'Results for “' + q + '”';
+    try { d.title = 'Results for “' + q + '” · JustEdit'; } catch (e) {}
+    ensureIndex(c);
+    if (!ST.tplIx) need('templates').then(function () { return LE.templates.index(); }).then(function (ix) { ST.tplIx = ix; srSoon(); }, function () {});
+    var IT = window.IT;
+    var load = window.LEStudioSearch ? Promise.resolve(window.LEStudioSearch) : IT && IT.studioSearch ? IT.studioSearch() : Promise.reject(new Error('no search'));
+    R.pal = { loading: true };
+    load.then(function (S) {
+      if (ST.sr !== R) return;
+      if (!S.query) throw new Error('no query');
+      var groups = S.query(q, { kinds: ['tools', 'templates', 'photos', 'vectors', 'fonts', 'help'] });
+      R.pal = {};
+      Object.keys(groups).forEach(function (k) {
+        R.pal[k] = null;
+        groups[k].then(function (list) { if (ST.sr === R) { R.pal[k] = list || []; srSoon(); } }, function () { if (ST.sr === R) { R.pal[k] = []; srSoon(); } });
+      });
+      R.online = S.online;
+      srSoon();
+    }).catch(function () { if (ST.sr === R) { R.pal = { failed: true }; srSoon(); } });
+    var body = ST.host.querySelector('.sh-sr-body');
+    if (body) body.innerHTML = '';
+    srPaint();
+  }
+  /* Names compared across groups ("Remove a background" and "Remove background" are one row). */
+  function nameKey(s) { return String(s || '').toLowerCase().replace(/\b(a|an|the)\b/g, '').replace(/[^a-z0-9]+/g, ''); }
+  /* Every group's results now: { items, state: 'loading' | 'done' } (items null while loading). */
+  function srGroups() {
+    var c = ST.c, R = ST.sr, q = R.q, sg = searchGroups(c, q), ix = ST.idx || {}, got = ix.got || {}, pal = R.pal || {};
+    var hits = {};
+    sg.groups.forEach(function (g) { hits[g.k] = g.hits.map(function (x) { return x[1]; }); });
+    var palDone = function (k) { return pal.failed ? [] : pal.loading || pal[k] == null ? null : pal[k]; };
+    var G = {};
+    G.designs = { items: (hits.design || []).filter(function (it) { return it.card; }).map(function (it) { var p = it.card; if (p.kind !== 'pdf') p.kind = 'design'; return p; }), done: !!got.design };
+    /* Templates: the quick search's ranking (typos and synonyms), the home's own when it is not there. */
+    var pt = palDone('templates');
+    if (pal.failed) G.templates = { items: (hits.template || []).map(function (it) { return it.tpl; }), done: !!got.template };
+    else G.templates = { items: pt ? pt.map(function (x) { return x.id; }) : null, done: !!pt };
+    if (G.templates.items && G.templates.items.length && typeof G.templates.items[0] === 'string') {
+      var byId = srTplById();
+      G.templates.items = byId ? G.templates.items.map(function (id) { return byId[id]; }).filter(Boolean) : null;
+      if (!byId) G.templates.done = false;
+    }
+    G.makers = { items: hits.maker || [], done: !!got.maker };
+    /* Tools and apps: jobs and sizes the home can start, then the studio's tools and apps, then tool pages elsewhere on the site. */
+    var seen = {}, tools = [];
+    /* A quick maker is listed once, under Quick makers. */
+    G.makers.items.forEach(function (it) { seen[nameKey(it.t)] = 1; });
+    var add = function (row) { var k = nameKey(row.name); if (!k || seen[k]) return; seen[k] = 1; tools.push(row); };
+    if (sg.create) add({ name: sg.create.t, desc: sg.create.sub, icon: 'size', run: sg.create.run });
+    (hits.job || []).forEach(function (it) { add({ name: it.t, desc: it.sub, icon: 'job', run: it.run }); });
+    (hits.size || []).forEach(function (it) { add({ name: it.t, desc: 'New design · ' + it.sub, icon: 'size', run: it.run }); });
+    var ptools = palDone('tools');
+    (ptools || []).forEach(function (e) { if (!e.maker) add({ name: e.name, desc: e.desc, icon: e.icon === 'app' ? 'app' : 'tool', run: e.run }); });
+    (hits.tool || []).forEach(function (it) { add({ name: it.t, desc: it.sub, icon: 'out', page: true, run: it.run }); });
+    G.tools = { items: tools, done: !!got.tool && !!ptools };
+    ['photos', 'vectors', 'fonts', 'help'].forEach(function (k) { var v = palDone(k); G[k] = { items: v, done: !!v }; });
+    return G;
+  }
+  function srTplById() {
+    var ix = ST.tplIx;
+    if (!ix) return null;
+    if (!ix.__byTpl) { ix.__byTpl = {}; ix.templates.forEach(function (t) { ix.__byTpl[t.id] = t; }); }
+    return ix.__byTpl;
+  }
+  /* The order of the groups on All: Tools first when a tool or job is named exactly ("remove background"). */
+  function srOrder(G) {
+    var q = nameKey(ST.sr.q), lead = (G.tools.items || []).slice(0, 3).some(function (t) { return nameKey(t.name) === q; });
+    var o = ['designs', 'templates', 'makers', 'tools', 'photos', 'vectors', 'fonts', 'help'];
+    if (lead) o = ['designs', 'tools', 'templates', 'makers', 'photos', 'vectors', 'fonts', 'help'];
+    return o;
+  }
+  function srPaint() {
+    var host = ST.host, R = ST.sr;
+    if (!host || !R) return;
+    var body = host.querySelector('.sh-sr-body'), chipsEl = host.querySelector('.sh-sr-chips .sh-chips'), out = host.querySelector('.sh-sr-n');
+    if (!body) return;
+    var G = srGroups(), chip = ST.schip || 'all', order = srOrder(G);
+    var count = function (k) { return G[k].items ? G[k].items.length : 0; };
+    var allDone = order.every(function (k) { return G[k].done; });
+    var total = order.reduce(function (n, k) { return n + count(k); }, 0);
+    /* Chips: a count once known; Your designs only when a design matches; a chip with nothing in it steps aside once done. */
+    chipsEl.innerHTML = SR_CHIPS.filter(function (x) {
+      var k = x[0];
+      if (k === 'all' || k === chip) return true;
+      if (k === 'designs') return count('designs') > 0;
+      return !G[k].done || count(k) > 0;
+    }).map(function (x) {
+      var k = x[0], n = k === 'all' ? (allDone ? total : null) : G[k].done || count(k) ? count(k) : null;
+      return '<button type="button" class="sh-chip" data-chip="' + k + '" aria-pressed="' + (k === chip) + '">' + esc(x[1]) + (n != null ? ' <span class="sh-chip-n">' + n + '</span>' : '') + '</button>';
+    }).join('');
+    out.textContent = !allDone && !total ? 'Searching…' : total ? total + (total === 1 ? ' result' : ' results') + (allDone ? '' : ' so far') : 'No results';
+    /* Sections are kept and only redrawn when what they show changes (pictures already loaded stay put). */
+    var show = chip === 'all' ? order : [chip];
+    var html = '';
+    show.forEach(function (k) { if (!body.querySelector('[data-g="' + k + '"]')) html += '<section class="sh-sec sh-sr-sec" data-g="' + k + '" aria-labelledby="sh-sr-h-' + k + '" hidden></section>'; });
+    if (html) body.insertAdjacentHTML('beforeend', html);
+    [].forEach.call(body.querySelectorAll('[data-g]'), function (sec) {
+      var k = sec.getAttribute('data-g'), on = show.indexOf(k) >= 0;
+      if (!on) { sec.hidden = true; ST.sr.sig[k] = null; return; }
+      body.appendChild(sec);   /* in this view's order */
+      srSection(sec, k, G[k], chip === 'all');
+    });
+    var empty = body.querySelector('.sh-sr-empty');
+    var none = allDone && !(chip === 'all' ? total : count(chip));
+    if (none && !empty) body.appendChild(srEmpty());
+    else if (!none && empty) empty.remove();
+  }
+  function srSection(sec, k, g, few) {
+    var R = ST.sr, items = g.items, n = items ? items.length : 0;
+    var limit = few ? SR_FEW[k] : SR_MANY[k];
+    var shown = items ? items.slice(0, limit) : null;
+    var sig = [ST.schip, g.done, n, shown ? shown.map(function (x) { return x.id || x.key || x.name || x.t || x.family || ''; }).join('|') : 'loading', k === 'templates' ? !!ST.tplIx : ''].join('#');
+    if (R.sig[k] === sig) return;
+    R.sig[k] = sig;
+    if (g.done && !n) { sec.hidden = true; sec.innerHTML = ''; return; }
+    sec.hidden = false;
+    var more = few && n > limit ? '<button type="button" class="sh-link" data-chip-go="' + k + '">Show all ' + n + '</button>' : '';
+    if (k === 'templates' && !few && n) more = '<button type="button" class="sh-link" data-gallery>Open in the Templates gallery</button>';
+    if (k === 'photos' && !few && R.online) more = '<button type="button" class="sh-link" data-online>Search online photo libraries</button>';
+    sec.innerHTML = '<div class="sh-sec-head"><h2 id="sh-sr-h-' + k + '">' + esc(SR_TITLE[k]) + (n ? ' <span class="sh-sr-c">' + n + '</span>' : '') + '</h2>' + more + '</div><div class="sh-sr-box"></div>';
+    var box = sec.querySelector('.sh-sr-box');
+    if (!shown) { box.innerHTML = srSkel(k, few); return; }
+    srFill(box, k, shown);
+  }
+  function srSkel(k, few) {
+    var n = few ? SR_FEW[k] : Math.min(12, SR_MANY[k]);
+    if (k === 'tools' || k === 'makers' || k === 'help' || k === 'fonts') {
+      return '<div class="sh-sr-rows" aria-busy="true">' + new Array(Math.min(n, 4) + 1).join('<span class="sh-sr-row sh-sr-sk" aria-hidden="true"><span class="sh-r-ic"></span><span class="sh-r-t"><b>&nbsp;</b><small>&nbsp;</small></span></span>') + '</div>';
+    }
+    if (k === 'templates' || k === 'designs') return '<div class="sh-grid sh-sr-grid" aria-busy="true">' + (k === 'templates' ? new Array(n + 1).join('<span class="sh-card sh-skel sh-tpl-skel" aria-hidden="true"><span class="sh-card-art"></span><b>&nbsp;</b></span>') : skelCards(n)) + '</div>';
+    return '<div class="sh-sr-tiles' + (k === 'vectors' ? ' is-sq' : '') + '" aria-busy="true">' + new Array(n + 1).join('<span class="sh-sr-tile sh-sr-sk" aria-hidden="true"><span class="sh-sr-art"></span></span>') + '</div>';
+  }
+  var srN = 0;
+  function srAct(fn) { var k = 'a' + (++srN); ST.sr.acts[k] = fn; return k; }
+  function srRow(icon, name, desc, run, o) {
+    o = o || {};
+    return '<button type="button" class="sh-sr-row" data-act-k="' + srAct(run) + '"><span class="sh-r-ic">' + ic(icon) + '</span><span class="sh-r-t"><b' + (o.font ? ' class="sh-sr-font" data-fam="' + esc(o.font) + '"' : '') + '>' + esc(name) + '</b><small>' + esc(desc || '') + '</small></span>' +
+      (o.ext ? '<span class="sh-sr-ext">' + ic('out') + '<span class="sh-sr-sr">Opens in a new tab</span></span>' : '') + '</button>';
+  }
+  function srFill(box, k, list) {
+    var c = ST.c;
+    if (k === 'designs') {
+      var g = h('<div class="sh-grid sh-sr-grid" role="list" aria-label="Your designs"></div>');
+      g.appendChild(designCards(c, list));
+      box.appendChild(g);
+    } else if (k === 'templates') {
+      var tg = h('<div class="sh-grid sh-sr-grid sh-sr-tpls"></div>'), ix = ST.tplIx;
+      list.forEach(function (t) {
+        if (!ix || !ix.byId[t.size]) return;
+        var card = tplCard(c, t, ix), img = card.querySelector('img');
+        if (img) img.onerror = function () { card.remove(); };
+        tg.appendChild(card);
+      });
+      box.appendChild(tg);
+    } else if (k === 'makers') {
+      box.innerHTML = '<div class="sh-sr-rows">' + list.map(function (it) { return srRow('wand', it.t, it.sub, it.run); }).join('') + '</div>';
+    } else if (k === 'tools') {
+      box.innerHTML = '<div class="sh-sr-rows">' + list.map(function (it) { return srRow(it.icon, it.name, it.desc, it.run, { ext: it.page }); }).join('') + '</div>';
+    } else if (k === 'help') {
+      box.innerHTML = '<div class="sh-sr-rows">' + list.map(function (it) { return srRow('help', it.name, it.desc, it.run, { ext: it.ext }); }).join('') + '</div>';
+    } else if (k === 'fonts') {
+      /* The sample is the font's own name, drawn in it (the preview faces hold the letters of the name). */
+      box.innerHTML = '<div class="sh-sr-rows sh-sr-fonts">' + list.map(function (f) { return srRow('text', f.family, 'Use on the selected text, or add a heading in it', f.run, { font: f.family }); }).join('') + '</div>';
+      [].forEach.call(box.querySelectorAll('[data-fam]'), function (b) {
+        var f = list.filter(function (x) { return x.family === b.getAttribute('data-fam'); })[0];
+        if (f) f.preview().then(function (css) { if (css) b.style.fontFamily = '"' + String(css).replace(/"/g, '') + '", system-ui'; });
+      });
+    } else if (k === 'photos') {
+      box.innerHTML = '<div class="sh-sr-tiles">' + list.map(function (it) {
+        return '<button type="button" class="sh-sr-tile" data-act-k="' + srAct(it.run) + '" aria-label="' + esc('Add photo: ' + it.name) + '"><span class="sh-sr-art"><img alt="" loading="lazy" decoding="async" data-src="' + esc(it.thumb) + '"></span></button>';
+      }).join('') + '</div>';
+      [].forEach.call(box.querySelectorAll('img[data-src]'), function (im) {
+        var tile = im.closest('.sh-sr-tile');
+        im.onload = function () { tile.classList.add('is-ready'); };
+        im.onerror = function () { tile.remove(); };
+        im.src = im.getAttribute('data-src');
+        im.removeAttribute('data-src');
+      });
+    } else if (k === 'vectors') {
+      box.innerHTML = '<div class="sh-sr-tiles is-sq">' + list.map(function (it, i) {
+        return '<button type="button" class="sh-sr-tile" data-act-k="' + srAct(it.run) + '" data-vi="' + i + '" aria-label="' + esc('Add ' + it.name) + '" title="' + esc(it.name) + '"><span class="sh-sr-art"></span></button>';
+      }).join('') + '</div>';
+      [].forEach.call(box.querySelectorAll('[data-vi]'), function (tile) {
+        var it = list[+tile.getAttribute('data-vi')], art = tile.querySelector('.sh-sr-art');
+        art.__gone = function () { tile.remove(); };
+        art.classList.add('is-ready-wait');
+        if (!it.paint || !it.paint(art)) tile.remove();
+        else { var mo = new MutationObserver(function () { if (art.classList.contains('is-ready')) { tile.classList.add('is-ready'); mo.disconnect(); } }); mo.observe(art, { attributes: true, attributeFilter: ['class'] }); }
+      });
+    }
+  }
+  function srEmpty() {
+    var R = ST.sr, q = R.q;
+    var box = h('<div class="sh-empty sh-sr-empty"><b></b><p>Check the spelling, try fewer words, or try one of these.</p><div class="sh-sr-ideas"></div><div class="sh-empty-act"></div></div>');
+    box.querySelector('b').textContent = 'Nothing found for “' + q + '”';
+    box.querySelector('.sh-sr-ideas').innerHTML = SR_IDEAS.map(function (w) { return '<button type="button" class="sh-chip" data-idea="' + esc(w) + '">' + esc(w) + '</button>'; }).join('');
+    var act = box.querySelector('.sh-empty-act');
+    if (R.online) act.insertAdjacentHTML('beforeend', '<button type="button" class="btn btn-ghost btn-sm" data-online>Search online photo libraries</button>');
+    act.insertAdjacentHTML('beforeend', '<button type="button" class="btn btn-ghost btn-sm" data-gallery-all>Browse all templates</button>');
+    return box;
+  }
+  function srClick(e) {
+    var c = ST.c, R = ST.sr, t = e.target;
+    var go = t.closest('[data-chip-go]');
+    if (go) { srChip(go.getAttribute('data-chip-go'), true); return; }
+    var idea = t.closest('[data-idea]');
+    if (idea) { openResults(idea.getAttribute('data-idea'), 'replace'); var i = ST.host.querySelector('.sh-sr-form input'); if (i) i.value = ST.sq; return; }
+    if (t.closest('[data-online]')) { if (R.online) R.online(R.q).catch(function () { c.toast('The photo libraries did not open. Check your connection and try again.'); }); return; }
+    if (t.closest('[data-gallery]') || t.closest('[data-gallery-all]')) {
+      var q = t.closest('[data-gallery]') ? R.q : '';
+      need('templates').then(function () {
+        try { if (LE.templates && LE.templates.filter) LE.templates.filter({ size: 'all', cat: 'all', q: q }); } catch (err) {}
+        c.openPanel(P.templates ? 'templates' : 'design', { tab: 'gallery', size: 'all' });
+      }, function () { c.toast('Templates did not download. Check your connection and try again.'); });
+      return;
+    }
+    var b = t.closest('[data-act-k]');
+    if (!b) return;
+    var run = R.acts[b.getAttribute('data-act-k')];
+    if (!run) return;
+    try { run(); } catch (err) { c.toast('That did not open.'); }
+  }
+
   LE.home = {
     render: render, startSize: startSize, customSize: customSize, sizeSheet: sizeSheet,
     search: function (q) { return runSearch(ST.c || window.LEStudio, q).map(function (x) { return { type: x.type, title: x.t, sub: x.sub, run: x.run }; }); },
-    key: KEY
+    key: KEY,
+    /* The results page: open it for q (as Enter does), and what it shows now, for tests and agents. */
+    results: function (q) { openResults(q, 'push'); },
+    resultGroups: function () { if (!ST.sr || ST.view !== 'search') return null; var G = srGroups(), o = {}; Object.keys(G).forEach(function (k) { o[k] = { done: G[k].done, n: G[k].items ? G[k].items.length : null }; }); return o; }
   };
   /* /studio/?new=social | custom | 1200x628: the home page's starts. Read once, then dropped from the address. */
   var linkDone = false;
@@ -864,7 +1240,15 @@
     else if (v === 'custom') setTimeout(function () { customSize(c); }, 0);
     else if (m) setTimeout(function () { startSize(c, { w: c.clamp(+m[1], 16, 16000), h: c.clamp(+m[2], 16, 16000), name: 'Custom design' }); }, 0);
   }
-  P._start = function (c, host) { render(c, host); fromLink(c); };
+  P._start = function (c, host) {
+    /* /studio/?q=launch (a shared or reloaded results page): read before the home draws, as the home drops ?q= from the
+       address. Not with ?tool= (a landing page's Templates link carries its own q). */
+    var q0 = '';
+    try { var sp = new URLSearchParams(location.search); if (!sp.get('tool')) q0 = urlQ(); } catch (e) {}
+    if (q0 && !(ST.host === host && ST.view === 'search' && alive())) { ST.c = c; ST.host = host; ST.view = 'search'; ST.sq = q0; ST.schip = 'all'; render(c, host, { keepView: true }); }
+    else render(c, host);
+    fromLink(c);
+  };
   /* Another file may have wrapped P._start since (the makers row does); the one assignment above is the real start. */
   /* A new design started somewhere else (a template, a photo) clears #sx-start; the object URLs go with it. */
   d.addEventListener('visibilitychange', function () { if (ST.host && ST.host.hidden) release(); });

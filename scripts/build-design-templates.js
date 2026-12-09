@@ -13,6 +13,7 @@ const crypto = require('crypto');
 const L = require('./design-templates/lib');
 const PHOTOS = require('./design-templates/_photos');
 const FEATURED = require('./design-templates/_featured');
+const LAYER_ORDER = require('./template-layer-order');
 
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.join(ROOT, 'assets/data/templates/gallery');
@@ -73,6 +74,8 @@ L.LIST.forEach((t) => {
   const page = { id: 'page', width: s.w, height: s.h, background: built.bg || '#FFFFFF' };
   if (s.print) page.print = s.print;
   page.layers = layers;
+  /* Words stay clickable: a large decoration on top of words goes below them (scripts/template-layer-order.js). */
+  LAYER_ORDER.reorderPage(page, LAYER_ORDER.KEEP[t.id]);
   const design = { format: 'localeditor-design', version: 1, name: t.name, pages: [page] };
   const text = JSON.stringify(design);
   const rev = crypto.createHash('sha1').update(text).digest('hex').slice(0, 10);

@@ -127,19 +127,25 @@
     if (!cv) return;
     var ac = new AbortController();
     ST.job = { ac: ac, p: null, layer: img.id, src: img.src, t0: Date.now() };
+    /* The working overlay over the photo on the canvas (le-ai-shimmer.js); the panel keeps its progress and Cancel. */
+    var shim = LE.aiWorkingLayer ? LE.aiWorkingLayer(c, img.id, { text: 'Enlarging on this device', delay: 120 }) : null;
+    var unshim = function () { if (shim) shim.stop(); shim = null; };
     c.renderPanel(true);
     LE.upscale.run(cv, { factor: ST.factor, method: ST.method === 'classic' ? 'classic' : 'auto', signal: ac.signal, onProgress: function (p) {
       if (!ST.job) return;
       ST.job.p = p;
+      if (shim) shim.setProgress(p.tiles ? (p.done || 0) / p.tiles : null);
       if (p.stage === 'start') LE.upscale.gpu().then(function (g) { if (ST.job) ST.job.ep = g ? 'webgpu' : 'wasm'; });
       if (ST.job.paint) ST.job.paint();
     } }).then(function (r) {
+      unshim();
       ST.job = null;
       ST.result = { canvas: r.canvas, method: r.method, ep: r.ep, ms: r.ms, note: r.note, factor: ST.factor, layer: img.id, src: img.src };
       if (r.note) c.toast(r.note);
       refreshStatus(c);
       c.renderPanel(true);
     }, function (e) {
+      unshim();
       ST.job = null;
       c.toast(e && e.code === 'cancelled' ? 'Cancelled. Nothing changed.' : (e && e.message) || 'The upscale did not work.');
       refreshStatus(c).then(function () { c.renderPanel(true); });

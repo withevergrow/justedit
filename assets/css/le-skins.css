@@ -576,7 +576,7 @@
   :root[data-skin="aqua"] .sx-panel { animation-name: le-aq-sheet; animation-timing-function: var(--ease-out); animation-duration: var(--dur-2); }
   :root[data-skin="aqua"] .sx-panel + .sx-main .sx-tool { border-left: 0; }
 }
-@keyframes le-aq-sheet { from { opacity: 0; } }
+@keyframes le-aq-sheet { from { opacity: 0; transform: translateX(-12px); } }   /* slides in as it fades (studio.css sx-panel-slide) */
 :root[data-skin="aqua"] .sx-panel-head { padding: 12px 8px 10px 16px; box-shadow: inset 0 -0.5px 0 var(--aq-hair); margin-bottom: 8px; }
 :root[data-skin="aqua"] .sx-panel-title h2 { font-size: 15px; font-weight: 700; letter-spacing: -0.012em; }
 :root[data-skin="aqua"] .sx-eyebrow { font-size: 11px; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--faint); }
@@ -843,11 +843,11 @@
   :root[data-skin="lumen"] .sx { --rail-w: 80px; }
   :root[data-skin="lumen"] .sx-rail { padding: 12px 6px; background: var(--lm-glass); -webkit-backdrop-filter: var(--bar-filter); backdrop-filter: var(--bar-filter); box-shadow: inset -1px 0 0 var(--line); }
   :root[data-skin="lumen"] :is(.sx-panel, .ps-panel) { margin: 0; border: 0; border-radius: 0; background: var(--lm-glass); -webkit-backdrop-filter: var(--sheet-filter); backdrop-filter: var(--sheet-filter); box-shadow: inset -1px 0 0 var(--line); }
-  :root[data-skin="lumen"] .sx-panel { animation: le-lm-float var(--dur-3) var(--ease-out); }
+  :root[data-skin="lumen"] .sx-panel { animation: le-lm-float var(--dur-2) var(--ease-out); }
   :root[data-skin="lumen"] .sx-main { margin: 10px 12px 10px 12px; border-radius: 28px; overflow: hidden; box-shadow: var(--lm-depth); }
   :root[data-skin="lumen"] .ps-rail { background: var(--lm-glass); -webkit-backdrop-filter: var(--bar-filter); backdrop-filter: var(--bar-filter); box-shadow: inset -1px 0 0 var(--line); }
 }
-@keyframes le-lm-float { from { opacity: 0; } }
+@keyframes le-lm-float { from { opacity: 0; transform: translateX(-12px); } }
 :root[data-skin="lumen"] .sx-body, :root[data-skin="lumen"] .ps-body { background-color: var(--bg); background-image: var(--lm-field); }
 :root[data-skin="lumen"] .sx-head, :root[data-skin="lumen"] .ps-top, :root[data-skin="lumen"][data-theme="dark"] .ps-top { background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 :root[data-skin="lumen"] .sx-head::after { display: none; }
@@ -1231,3 +1231,6 @@ html[data-skin="aqua"] :is(.sx-rail, .sx-tabs, .ps-rail) svg { transition: opaci
 :root[data-skin="graphite"] { --sk-tex: url("../photos/skins/graphite/tex.webp"); } :root[data-skin="graphite"][data-theme="dark"] { --sk-tex: url("../photos/skins/graphite/tex-dark.webp"); }
 :root[data-skin="folio"] { --sk-tex: url("../photos/skins/folio/tex.webp"); } :root[data-skin="folio"][data-theme="dark"] { --sk-tex: url("../photos/skins/folio/tex-dark.webp"); }
 :root[data-skin="paper"] { --sk-tex: url("../photos/skins/paper/tex.webp"); } :root[data-skin="paper"][data-theme="dark"] { --sk-tex: url("../photos/skins/paper/tex-dark.webp"); }
+
+/* The edit panel sliding out: no backdrop blur for those 150ms, so the canvas glide behind it stays cheap. */
+:root:is([data-skin="aqua"], [data-skin="lumen"]) #sx-panel.is-closing { -webkit-backdrop-filter: none; backdrop-filter: none; }

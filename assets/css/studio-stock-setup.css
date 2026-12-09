@@ -167,3 +167,15 @@
   .pls-head .sx-iconbtn { width: 44px; height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .pls-sheet { transition: none; } .pls-ic.is-spin { animation: none; } }
+
+/* Openverse: keep a copy of the client ID and secret (shown once by Openverse). */
+.pls-keep { margin: 16px 0 4px; padding: 14px 16px; border: 1px solid var(--line, rgba(16, 16, 16, 0.12)); border-radius: 14px; background: var(--surface-2, #f6f6f4); text-align: left; }
+.pls-keep-h { display: flex; align-items: center; gap: 8px; margin: 0 0 6px; font-size: 14px; }
+.pls-keep-h .pls-ic { width: 18px; height: 18px; flex: none; }
+.pls-keep-p { margin: 0 0 12px; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.pls-keep-acts { display: flex; flex-wrap: wrap; gap: 8px; }
+.pls-keep-acts .btn { display: inline-flex; align-items: center; gap: 6px; min-height: 40px; }
+.pls-keep-acts .pls-ic { width: 16px; height: 16px; }
+.pls-keep-st { margin: 8px 0 0; font-size: 12px; color: var(--muted); }
+.pls-keep-st:empty { display: none; }
+@media (pointer: coarse) { .pls-keep-acts .btn { min-height: 44px; } }

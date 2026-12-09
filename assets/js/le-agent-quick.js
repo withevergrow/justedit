@@ -1,8 +1,9 @@
 /* "Edit with your AI agent": one copy-paste block per coding agent, built from assets/data/agent-quickstart.json.
    Used three ways: scripts/build-agent-quick.js renders the section into the home page, the recipes page and the
-   agents.justedit.io landing (node), and this file adds the tabs, the phone select and the Copy button (browser).
-   The first agent's block is in the HTML, so the section reads without script; the data file loads only when the
-   person picks another agent. */
+   agents.justedit.io landing (node), and this file adds the browser part: a Copy button on every agent card, and a
+   preview of the block (a Markdown-style view in a dialog) when the person opens a card.
+   The cards, names and hints are in the HTML, so the section reads without script; the data file loads once, as soon
+   as the section is near, so Copy can write to the clipboard straight away. */
 (function (root, factory) {
   var api = factory();
   if (typeof module === 'object' && module.exports) module.exports = api;
@@ -13,28 +14,35 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function get(data, id) { return (data.agents || []).filter(function (a) { return a.id === id; })[0] || null; }
 
-  /* The block for one agent: self-contained, so it works pasted into a fresh chat. */
-  function text(data, id) {
+  /* The block for one agent as typed parts: [kind, text]. kind: h1, h2, p, code, li, ask or '' (blank line).
+     text() joins the texts; the preview styles each kind. */
+  function parts(data, id) {
     var a = get(data, id);
-    if (!a) return '';
+    if (!a) return [];
+    var P = [];
+    function add(k, s) { P.push([k, s]); }
     var connect = a.how === 'run' ? 'Add the JustEdit MCP server once, ' + a.where + ':'
       : a.how === 'file' ? 'Add the JustEdit MCP server to ' + a.where + ', then reload MCP:'
       : 'Check the setup, ' + a.where + ' (it downloads nothing):';
-    var out = ['JustEdit quick start for ' + a.name, '', data.about, '', 'Connect', connect, a.setup];
-    if (a.note) out.push(a.note);
-    if (a.how !== 'cli') out.push('If the justedit tools are not in this session yet, use the command line, which has the same tools: ' + data.run + ' help. Check the setup with ' + data.run + ' doctor (it downloads nothing).');
-    out.push('', 'Tools (MCP tool, then the command)');
-    data.tools.forEach(function (t) { out.push('- ' + t[0] + ', ' + t[1] + ': ' + t[2]); });
-    out.push('', 'Files');
-    data.formats.forEach(function (f) { out.push('- ' + f[0] + ' (' + f[1] + '): ' + f[2] + '. ' + f[3]); });
-    out.push('- Full guide: ' + data.guide + ' (MCP resource justedit://docs/agent-cli)');
-    if (data.reference) { out.push('', 'Quick reference'); data.reference.forEach(function (r) { out.push('- ' + r); }); }
-    out.push('', 'Live studio: ' + data.studio + ' shows each change in my browser.');
-    out.push('', 'Rules');
-    data.rules.forEach(function (r) { out.push('- ' + r); });
-    out.push('', data.askFirst + ' ' + data.examples);
-    return out.join('\n');
+    add('h1', 'JustEdit quick start for ' + a.name); add('', ''); add('p', data.about); add('', '');
+    add('h2', 'Connect'); add('p', connect); add('code', a.setup);
+    if (a.note) add('p', a.note);
+    if (a.how !== 'cli') add('p', 'If the justedit tools are not in this session yet, use the command line, which has the same tools: ' + data.run + ' help. Check the setup with ' + data.run + ' doctor (it downloads nothing).');
+    add('', ''); add('h2', 'Tools (MCP tool, then the command)');
+    data.tools.forEach(function (t) { add('li', '- ' + t[0] + ', ' + t[1] + ': ' + t[2]); });
+    add('', ''); add('h2', 'Files');
+    data.formats.forEach(function (f) { add('li', '- ' + f[0] + ' (' + f[1] + '): ' + f[2] + '. ' + f[3]); });
+    add('li', '- Full guide: ' + data.guide + ' (MCP resource justedit://docs/agent-cli)');
+    if (data.reference) { add('', ''); add('h2', 'Quick reference'); data.reference.forEach(function (r) { add('li', '- ' + r); }); }
+    add('', ''); add('p', 'Live studio: ' + data.studio + ' shows each change in my browser.');
+    add('', ''); add('h2', 'Rules');
+    data.rules.forEach(function (r) { add('li', '- ' + r); });
+    add('', ''); add('ask', data.askFirst + ' ' + data.examples);
+    return P;
   }
+
+  /* The block for one agent: self-contained, so it works pasted into a fresh chat. */
+  function text(data, id) { return parts(data, id).map(function (p) { return p[1]; }).join('\n'); }
 
   /* The short form for the agent kit files (agent-kit/AGENTS.md, claude/SKILL.md, gemini/GEMINI.md, cursor/justedit.mdc):
      the same connection, studio, formats and ask-first ending as the blocks. Markdown. */
@@ -47,34 +55,103 @@
       data.askFirst + ' ' + data.examples].join('\n');
   }
 
-  /* The section. opts: { cls, id, heading, lead, first, src (data file URL), title tag level } */
+  /* ---------- the preview: Markdown look, developer feel ---------- */
+  /* Inline: links, JSON snippets, commands, flags and file names get code colours. Input is plain text. */
+  function inline(s) {
+    var out = '', re = /(https?:\/\/[^\s)]+[^\s).,:])|(\{"[\s\S]*\}(?=\s|\)|$))|(npx -y @[\w./-]+(?: [a-z_-]+)?)|((?:^|[\s(])--[a-z][\w-]*)|((?:[\w-]+)?\.(?:jedesign|jebrand|jeworkflow|jepdfflow)\.json|[\w./-]+\.(?:json|md|png|mdc)\b)/g;
+    var last = 0, m;
+    while ((m = re.exec(s))) {
+      out += esc(s.slice(last, m.index));
+      var cls = m[1] ? 'md-url' : m[2] ? 'md-json' : m[3] ? 'md-cmd' : m[4] ? 'md-flag' : 'md-file';
+      out += '<span class="' + cls + '">' + (m[2] ? json(m[2]) : esc(m[0])) + '</span>';
+      last = m.index + m[0].length;
+    }
+    return out + esc(s.slice(last));
+  }
+  function json(s) {
+    return esc(s).replace(/(&quot;(?:[^&]|&(?!quot;))*?&quot;)(\s*:)?|\b(true|false|null)\b|(-?\b\d+(?:\.\d+)?%?)/g, function (m, str, colon, lit, num) {
+      if (str) return '<span class="' + (colon ? 'md-key' : 'md-str') + '">' + str + '</span>' + (colon || '');
+      if (lit) return '<span class="md-lit">' + lit + '</span>';
+      return '<span class="md-num">' + num + '</span>';
+    });
+  }
+  function shell(s) {
+    return esc(s).replace(/^(\S+)|(\s--?[\w-]+)|(@[\w./-]+)/g, function (m, cmd, flag, pkg) {
+      if (cmd) return '<span class="md-cmd">' + cmd + '</span>';
+      if (flag) return '<span class="md-flag">' + flag + '</span>';
+      return '<span class="md-str">' + pkg + '</span>';
+    });
+  }
+  /* One row per line, so the gutter can number them. */
+  function markdown(data, id) {
+    var rows = [];
+    function row(cls, html) { rows.push('<span class="md-l ' + cls + '"><span class="md-c">' + (html || '') + '</span></span>'); }
+    parts(data, id).forEach(function (p) {
+      var k = p[0], s = p[1];
+      if (k === 'h1') row('md-h1', '<span class="md-mk"># </span>' + esc(s));
+      else if (k === 'h2') row('md-h2', '<span class="md-mk">## </span>' + esc(s));
+      else if (k === 'code') {
+        var isJson = /^\s*\{/.test(s);
+        row('md-fence', '```' + (isJson ? 'json' : 'bash'));
+        s.split('\n').forEach(function (l) { row('md-code', isJson ? json(l) : shell(l)); });
+        row('md-fence', '```');
+      } else if (k === 'li') {
+        var t = s.replace(/^- /, ''), tool = /^([a-z]+_[a-z_]+), ([a-z]+):/.exec(t);
+        row('md-li', '<span class="md-mk">- </span>' + (tool ? '<span class="md-tool">' + tool[1] + '</span>, <span class="md-cmd">' + tool[2] + '</span>:' + inline(t.slice(tool[0].length)) : inline(t)));
+      }
+      else if (k === 'ask') row('md-ask', '<span class="md-mk">&gt; </span>' + inline(s));
+      else if (k === 'p') row('md-p', inline(s));
+      else row('md-blank', '');
+    });
+    return rows.join('');
+  }
+
+  /* The agent's logo (assets/img/agents/<id>.svg, Lobe Icons, MIT). Decorative: the agent's name is always next to it. */
+  function iconHtml(base, a, attrs) {
+    return a && a.icon ? '<img class="aq-ic" src="' + esc(base + a.icon) + '" alt="" width="40" height="40" decoding="async" loading="lazy"' + (attrs || '') + '>' : '';
+  }
+  function fileName(a) { return 'justedit-' + a.id + '.md'; }
+
+  /* The section. opts: { cls, id, eyebrow, heading, lead, src (data file URL), steps (list of [title, text]), open, openLabel, more } */
   function sectionHtml(data, opts) {
     opts = opts || {};
     var id = opts.id || 'aq';
-    var first = get(data, opts.first) || data.agents[0];
-    var tabs = data.agents.map(function (a) {
-      var on = a.id === first.id;
-      return '<button type="button" role="tab" class="aq-tab" id="' + id + '-tab-' + esc(a.id) + '" data-aq-agent="' + esc(a.id) + '" aria-selected="' + on + '" aria-controls="' + id + '-panel"' + (on ? '' : ' tabindex="-1"') + '>' + esc(a.name) + '</button>';
+    var src = opts.src || 'assets/data/agent-quickstart.json';
+    var base = src.replace(/assets\/data\/agent-quickstart\.json$/, '');
+    var cards = data.agents.map(function (a) {
+      return '<li class="aq-card' + (a.how === 'cli' ? ' aq-card-any' : '') + '" data-aq-agent="' + esc(a.id) + '">' +
+        '<button type="button" class="aq-open" data-aq-open aria-haspopup="dialog" aria-controls="' + id + '-dialog">' + iconHtml(base, a) +
+        '<span class="aq-card-t"><b>' + esc(a.name) + '</b><small>' + esc(a.hint || '') + '</small></span>' +
+        '<span class="aq-peek">Preview</span></button>' +
+        '<button type="button" class="btn aq-copy" data-aq-copy aria-label="Copy the ' + esc(a.name) + ' block"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy</span></button>' +
+        '</li>';
     }).join('');
-    var options = data.agents.map(function (a) { return '<option value="' + esc(a.id) + '"' + (a.id === first.id ? ' selected' : '') + '>' + esc(a.name) + '</option>'; }).join('');
-    return '<section class="' + esc(opts.cls || 'aq') + ' aq" data-le-agent-quick data-src="' + esc(opts.src || 'assets/data/agent-quickstart.json') + '" aria-labelledby="' + id + '-title">' +
+    return '<section class="' + esc(opts.cls || 'aq') + ' aq" data-le-agent-quick data-src="' + esc(src) + '" aria-labelledby="' + id + '-title">' +
       '<div class="aq-head">' +
       (opts.eyebrow ? '<p class="eyebrow">' + esc(opts.eyebrow) + '</p>' : '') +
       '<h2 id="' + id + '-title">' + (opts.heading || 'Edit with your AI agent') + '</h2>' +
-      '<p class="aq-lead">' + esc(opts.lead || 'Pick your coding agent, copy the block and paste it into a new chat. It connects JustEdit, explains the tools and files, then asks what you want to make. Nothing is uploaded.') + '</p>' +
+      '<p class="aq-lead">' + esc(opts.lead || 'Pick your coding agent, copy its block and paste it into a new chat. It connects JustEdit, explains the tools and files, then asks what you want to make. Open a card to read the block first. Nothing is uploaded.') + '</p>' +
+      (opts.steps ? '<ol class="aq-steps">' + opts.steps.map(function (s, i) { return '<li><b><span class="aq-step-n" aria-hidden="true">' + (i + 1) + '</span>' + esc(s[0]) + '</b>' + esc(s[1]) + '</li>'; }).join('') + '</ol>' : '') +
       '</div>' +
       '<div class="aq-box">' +
-      '<label class="aq-pick"><span>Your agent</span><select data-aq-select>' + options + '</select></label>' +
-      '<div class="aq-tabs" role="tablist" aria-label="Coding agents">' + tabs + '</div>' +
-      '<div class="aq-panel" role="tabpanel" id="' + id + '-panel" aria-labelledby="' + id + '-tab-' + esc(first.id) + '" tabindex="0">' +
-      '<div class="aq-bar"><span class="aq-name" data-aq-name>' + esc(first.name) + '</span>' +
-      '<button type="button" class="btn aq-copy" data-aq-copy>Copy</button>' +
-      '<span class="aq-status" role="status" aria-live="polite" data-aq-status></span></div>' +
-      '<pre class="aq-code" data-aq-code><code>' + esc(text(data, first.id)) + '</code></pre>' +
-      '</div>' +
+      '<ul class="aq-grid" aria-label="Coding agents">' + cards + '</ul>' +
+      '<p class="aq-status" role="status" aria-live="polite" data-aq-status></p>' +
       '<p class="aq-links"><a class="btn" href="' + esc(opts.open || data.agentsSite) + '">' + esc(opts.openLabel || 'Open agent mode') + '</a>' +
       (opts.more ? ' <a class="aq-more" href="' + esc(opts.more[0]) + '">' + esc(opts.more[1]) + '</a>' : '') + '</p>' +
-      '</div></section>';
+      '</div>' +
+      '<dialog class="aq-modal" id="' + id + '-dialog" aria-labelledby="' + id + '-dname" data-aq-modal>' +
+      '<div class="aq-m-win">' +
+      '<div class="aq-m-head"><img class="aq-ic" src="' + esc(base + (data.agents[0].icon || '')) + '" alt="" width="40" height="40" data-aq-micon>' +
+      '<div class="aq-m-t"><h3 id="' + id + '-dname" data-aq-mname>' + esc(data.agents[0].name) + '</h3><small data-aq-mhint>' + esc(data.agents[0].hint || '') + '</small></div>' +
+      '<button type="button" class="btn btn-gold aq-copy aq-m-copy" data-aq-mcopy><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><span>Copy block</span></button>' +
+      '<button type="button" class="btn aq-m-close" data-aq-close><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close</span></button></div>' +
+      '<div class="aq-m-ed">' +
+      '<div class="aq-m-tabs" aria-hidden="true"><span class="aq-m-dots"><i></i><i></i><i></i></span><span class="aq-m-file" data-aq-mfile>' + esc(fileName(data.agents[0])) + '</span><span class="aq-m-mode">Markdown preview</span></div>' +
+      '<div class="aq-m-body" tabindex="0" role="document" aria-label="The block your agent reads" data-aq-md></div>' +
+      '</div>' +
+      '<p class="aq-m-foot"><span class="aq-m-status" role="status" aria-live="polite" data-aq-mstatus></span><span class="aq-m-tip">Paste it into a new chat. Your agent asks what you want to make first.</span></p>' +
+      '</div></dialog>' +
+      '</section>';
   }
 
   /* ---------- browser ---------- */
@@ -100,56 +177,91 @@
   function enhance(sec) {
     if (!sec || sec.__aq) return;
     sec.__aq = true;
-    var tabs = [].slice.call(sec.querySelectorAll('[role="tab"]'));
-    var sel = sec.querySelector('[data-aq-select]');
-    var panel = sec.querySelector('[role="tabpanel"]');
-    var code = sec.querySelector('[data-aq-code] code');
-    var name = sec.querySelector('[data-aq-name]');
-    var status = sec.querySelector('[data-aq-status]');
-    var btn = sec.querySelector('[data-aq-copy]');
     var src = sec.getAttribute('data-src');
-    var timer = 0;
-    function pick(id, focus) {
-      tabs.forEach(function (t) {
-        var on = t.getAttribute('data-aq-agent') === id;
-        t.setAttribute('aria-selected', String(on));
-        if (on) { t.removeAttribute('tabindex'); panel.setAttribute('aria-labelledby', t.id); if (focus) t.focus(); } else t.setAttribute('tabindex', '-1');
-      });
-      if (sel && sel.value !== id) sel.value = id;
-      sec.setAttribute('data-agent', id);
-      return load(src).then(function (data) {
-        var a = get(data, id);
-        if (!a || sec.getAttribute('data-agent') !== id) return;
-        code.textContent = text(data, id);
-        name.textContent = a.name;
-      }).catch(function () { status.textContent = 'Could not load this agent. Check your connection and try again.'; });
+    var base = src.replace(/assets\/data\/agent-quickstart\.json$/, '');
+    var status = sec.querySelector('[data-aq-status]');
+    var dlg = sec.querySelector('[data-aq-modal]');
+    var md = dlg.querySelector('[data-aq-md]');
+    var mstatus = dlg.querySelector('[data-aq-mstatus]');
+    var mcopy = dlg.querySelector('[data-aq-mcopy]');
+    var current = null, opener = null, data = null, p = null;
+    function need() {
+      if (!p) { p = load(src).then(function (d) { data = d; return d; }); p.catch(function () {}); }
+      return p;
     }
+    /* Load the blocks when the section comes near, so Copy can write in the same click. */
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (es) { if (es.some(function (x) { return x.isIntersecting; })) { io.disconnect(); need(); } }, { rootMargin: '800px 0px' });
+      io.observe(sec);
+    } else need();
+    function failed() { status.textContent = 'Could not load the agent blocks. Check your connection and try again.'; }
+
+    function flash(btn, ok, label) {
+      var span = btn.querySelector('span');
+      var was = btn.getAttribute('data-label') || span.textContent;
+      btn.setAttribute('data-label', was);
+      span.textContent = ok ? 'Copied' : 'Press Ctrl+C';
+      btn.classList.toggle('is-done', !!ok);
+      clearTimeout(btn.__t);
+      btn.__t = setTimeout(function () { span.textContent = was; btn.classList.remove('is-done'); }, 2000);
+    }
+    function copy(id, btn, live) {
+      function go(d) {
+        var a = get(d, id);
+        return copyText(text(d, id)).then(function (ok) {
+          flash(btn, ok);
+          live.textContent = ok ? 'Copied the ' + a.name + ' block. Paste it into a new chat.' : 'Copy was blocked. Open the preview, select the block and press Ctrl+C or Cmd+C.';
+          if (!ok && live === mstatus) selectAll();
+        });
+      }
+      /* Data already here: copy inside the click, so browsers keep the permission to write. */
+      if (data) go(data); else need().then(go, failed);
+    }
+    function selectAll() {
+      try { var r = document.createRange(); r.selectNodeContents(md); var w = window.getSelection(); w.removeAllRanges(); w.addRange(r); } catch (e) {}
+    }
+    function open(id, from) {
+      need().then(function (d) {
+        var a = get(d, id);
+        if (!a) return;
+        current = id; opener = from;
+        dlg.querySelector('[data-aq-mname]').textContent = a.name;
+        dlg.querySelector('[data-aq-mhint]').textContent = a.hint || '';
+        dlg.querySelector('[data-aq-mfile]').textContent = fileName(a);
+        if (a.icon) dlg.querySelector('[data-aq-micon]').src = base + a.icon;
+        md.innerHTML = markdown(d, id);
+        md.scrollTop = 0;
+        mstatus.textContent = '';
+        if (typeof dlg.showModal === 'function') { if (!dlg.open) dlg.showModal(); } else dlg.setAttribute('open', '');
+        document.documentElement.classList.add('aq-locked');
+        mcopy.focus();
+      }, failed);
+    }
+    function close() {
+      if (dlg.open && typeof dlg.close === 'function') dlg.close(); else dlg.removeAttribute('open');
+    }
+    dlg.addEventListener('close', function () {
+      document.documentElement.classList.remove('aq-locked');
+      if (opener && opener.focus) opener.focus();
+    });
+    /* A click on the dim backdrop (the dialog box itself, outside the window) closes it. */
+    dlg.addEventListener('click', function (e) { if (e.target === dlg) close(); });
+    dlg.querySelector('[data-aq-close]').addEventListener('click', close);
+    mcopy.addEventListener('click', function () { if (current) copy(current, mcopy, mstatus); });
+    /* Without showModal (old browsers): Esc and a simple Tab loop. */
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && typeof dlg.showModal !== 'function') { e.preventDefault(); close(); }
+      if (e.key !== 'Tab') return;
+      var f = [].slice.call(dlg.querySelectorAll('button, [tabindex="0"]'));
+      var i = f.indexOf(document.activeElement);
+      if (e.shiftKey && i <= 0) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && i === f.length - 1) { e.preventDefault(); f[0].focus(); }
+    });
     sec.addEventListener('click', function (e) {
-      var t = e.target.closest && e.target.closest('[role="tab"]');
-      if (t) pick(t.getAttribute('data-aq-agent'));
-    });
-    sec.querySelector('[role="tablist"]').addEventListener('keydown', function (e) {
-      var i = tabs.indexOf(document.activeElement);
-      if (i < 0) return;
-      var n = e.key === 'ArrowRight' ? i + 1 : e.key === 'ArrowLeft' ? i - 1 : e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : null;
-      if (n == null) return;
-      e.preventDefault();
-      n = (n + tabs.length) % tabs.length;
-      pick(tabs[n].getAttribute('data-aq-agent'), true);
-    });
-    if (sel) sel.addEventListener('change', function () { pick(sel.value); });
-    btn.addEventListener('click', function () {
-      var s = code.textContent;
-      copyText(s).then(function (ok) {
-        if (!ok) {
-          try { var r = document.createRange(); r.selectNodeContents(code); var w = window.getSelection(); w.removeAllRanges(); w.addRange(r); } catch (e) {}
-        }
-        btn.textContent = ok ? 'Copied' : 'Press Ctrl+C';
-        btn.classList.toggle('is-done', !!ok);
-        status.textContent = ok ? 'Copied the ' + name.textContent + ' block. Paste it into a new chat.' : 'Copy was blocked. The block is selected: press Ctrl+C or Cmd+C.';
-        clearTimeout(timer);
-        timer = setTimeout(function () { btn.textContent = 'Copy'; btn.classList.remove('is-done'); }, 2000);
-      });
+      var t = e.target.closest && e.target.closest('[data-aq-copy], [data-aq-open]');
+      if (!t || !sec.contains(t) || dlg.contains(t)) return;
+      var id = t.closest('[data-aq-agent]').getAttribute('data-aq-agent');
+      if (t.hasAttribute('data-aq-copy')) copy(id, t, status); else open(id, t);
     });
   }
   function enhanceAll(rootEl) {
@@ -162,5 +274,5 @@
     else enhanceAll();
   }
 
-  return { text: text, kit: kit, sectionHtml: sectionHtml, get: get, enhance: enhance, enhanceAll: enhanceAll, autoEnhance: autoEnhance };
+  return { text: text, parts: parts, markdown: markdown, kit: kit, sectionHtml: sectionHtml, get: get, enhance: enhance, enhanceAll: enhanceAll, autoEnhance: autoEnhance };
 });

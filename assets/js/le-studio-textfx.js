@@ -406,7 +406,7 @@
     var go = c.h('<button type="button" class="btn btn-primary sxtb-go">' + (editing ? 'Save changes' : 'Insert') + '</button>');
     if (foot) { foot.innerHTML = ''; foot.appendChild(note); foot.appendChild(cancel); foot.appendChild(go); }
     cancel.onclick = function () { c.closeModal(); };
-    c.S.onModalClose = function () { if (job.ac) job.ac.abort(); job.closed = true; };
+    c.S.onModalClose = function () { if (job.ac) job.ac.abort(); job.closed = true; if (job.shim) { job.shim.stop(); job.shim = null; } };
 
     /* ---- preview ---- */
     function paintPhoto() {
@@ -598,6 +598,10 @@
     /* ---- subject: found on this device ---- */
     function show(state, msg, frac, acts) {
       job.state = state;
+      /* The working overlay over the preview while the subject is found (le-ai-shimmer.js), under the message box. */
+      var working = (state === 'busy' || state === 'download') && !job.closed;
+      if (working && !job.shim && LE.aiWorking) job.shim = LE.aiWorking(stage, { before: busy });
+      if (job.shim) { if (working) job.shim.setProgress(frac); else { job.shim.stop(); job.shim = null; } }
       stage.classList.toggle('is-busy', state === 'busy' || state === 'download');
       stage.classList.toggle('is-ask', state === 'ask' || state === 'error');
       busy.hidden = state === 'ready';

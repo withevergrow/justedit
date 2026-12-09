@@ -328,4 +328,24 @@ cases['with no photo the panel offers a Choose a photo button'] = async ({ brows
   h.assert.noErrors(page, [/404/]);
 };
 
+cases['the working overlay covers the photo on the canvas while the cut-out runs, then leaves nothing behind'] = async ({ browser, base, h }) => {
+  const page = await studioWithPhoto(browser, base, h, 'desktop', 'people-07');
+  h.assert(!(await page.evaluate(() => !!window.LE.aiShimmer)), 'the overlay is not loaded before an AI tool runs');
+  await page.evaluate(() => { window.__run = LEStudioCutout.run(null, { quiet: true, model: 'u2netp' }); });
+  await page.waitForSelector('#sx-scene .le-shim.is-on canvas', { timeout: 20000 });
+  const r = await page.evaluate(() => {
+    const s = document.querySelector('#sx-scene .le-shim').getBoundingClientRect();
+    const l = LEStudio.scene.layers().find((x) => x.type === 'image');
+    const q = LEStudio.scene.screenRect(l.id);
+    return { dx: Math.abs(s.left - q.left) + Math.abs(s.top - q.top), dw: Math.abs(s.width - q.width) + Math.abs(s.height - q.height), pill: (document.querySelector('#sx-scene .le-shim-pill') || {}).textContent };
+  });
+  h.assert(r.dx <= 2 && r.dw <= 2, 'the overlay sits on the photo layer: ' + JSON.stringify(r));
+  h.assert(/on this device/.test(r.pill || ''), 'it says the work happens on this device: ' + r.pill);
+  const res = await page.evaluate(() => window.__run);
+  h.assert(res && res.asset, 'the cut-out finished');
+  await page.waitForTimeout(400);
+  h.assert.equal(await page.evaluate(() => document.querySelectorAll('[data-le-shimmer], .le-shim-cv').length), 0, 'no overlay is left after the run');
+  h.assert.noErrors(page);
+};
+
 module.exports = cases;

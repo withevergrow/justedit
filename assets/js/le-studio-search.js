@@ -533,7 +533,7 @@
     }
     [].forEach.call(body.querySelectorAll('.qs-font[data-fam]'), function (b) {
       var fam = b.getAttribute('data-fam');
-      if (LE.fonts && LE.fonts.preview) LE.fonts.preview(fam).then(function (css) { if (css) b.style.fontFamily = '"' + css + '", ' + 'system-ui'; }).catch(function () {});
+      if (LE.fonts && LE.fonts.preview) LE.fonts.preview(fam).then(function (css) { if (css) b.style.fontFamily = '"' + String(css).replace(/"/g, '') + '", system-ui'; }).catch(function () {});
     });
   }
 
@@ -749,8 +749,117 @@
     back = null;
   }
 
+  /* ---------- The same search for a page (the studio home's results page, le-studio-home.js) ----------
+     query(q, { kinds }) answers at once with one promise per group, each with the same ranking, words and typo tolerance
+     as the quick search above, and each result runs as it does here: { tools, templates, photos, vectors, fonts, help }.
+       tools      [{ key, name, desc, icon, ext, maker, run }]       best first; maker: a quick maker row from the apps list
+       templates  [{ key, id, name, desc, thumb, ar, run }]          every match, best first
+       photos     [{ key, name, thumb, w, h, run }]                  the free photo library on this device
+       vectors    [{ key, name, kind, run, paint(art) }]             paint(art) draws the vector into art (false: none)
+       fonts      [{ key, family, run, preview() }]                  preview() resolves to a CSS family for the sample
+       help       [{ key, name, desc, icon, ext, run }]
+     Vectors and fonts need a design to go into: with none open, a square design is made first. Design Studio only. */
+  function withDesign(fn) {
+    return function () {
+      var c = studio();
+      if (!c) return;
+      if (!(c.S && c.S.project) && c.newDesign) { c.newDesign(1080, 1080, 'Untitled design'); setTimeout(fn, 60); return; }
+      fn();
+    };
+  }
+  function vectorTile(kit, it) {
+    return function (art) {
+      if (!kit || !kit.itemTile) return false;
+      var tile = kit.itemTile(studio(), it), t0 = Date.now();
+      var timer = setInterval(function () {
+        if (tile.classList.contains('is-loading') && Date.now() - t0 < 15000) return;
+        clearInterval(timer);
+        var pic = tile.classList.contains('is-missing') ? null : tile.querySelector('svg, img');
+        if (pic) { art.innerHTML = ''; art.appendChild(pic); art.classList.add('is-ready'); }
+        else if (art.__gone) art.__gone();
+      }, 60);
+      if (tile.__elPaint) tile.__elPaint();
+      return true;
+    };
+  }
+  function query(q, o) {
+    o = o || {};
+    q = String(q == null ? '' : q).trim();
+    var kinds = o.kinds || ['tools', 'templates', 'photos', 'vectors', 'fonts', 'help'];
+    var want = function (k) { return kinds.indexOf(k) >= 0; };
+    var out = {}, none = Promise.resolve([]);
+    if (!ST.sc) ST.sc = 'design';
+    if (!q || scope() !== 'design') { kinds.forEach(function (k) { out[k] = none; }); return out; }
+    if (want('tools')) {
+      out.tools = (window.LEStudioApps ? Promise.resolve() : need('panels2').catch(function () {})).then(function () {
+        if (window.LEStudioApps) SRC.apps = null;
+        return rank(designStatic().concat(appEntries()), q, 60).map(function (e) {
+          return { key: e.key, name: e.name, desc: e.desc, icon: e.icon, ext: !!e.ext, maker: /^a:maker-/.test(e.key), run: e.run };
+        });
+      });
+    }
+    if (want('templates')) {
+      out.templates = loadTemplates().then(function (list) {
+        return rank(list, q, 400).map(function (e) { return { key: e.key, id: e.key.slice(3), name: e.name, desc: e.desc, thumb: e.thumb, ar: e.ar, run: e.run }; });
+      });
+    }
+    if (want('photos')) {
+      out.photos = need('stockui').then(function () { return window.LEStudioStock.ready(); }).then(function () {
+        var S = window.LEStudioStock, r = S.search(q);
+        return (r && r.items || []).slice(0, 60).map(function (it, i) {
+          var src = S.thumbOf(it);
+          return src ? { key: 'ph:' + (it.id || it.key || i), name: it.alt || 'Photo', thumb: src, w: it.w, h: it.h, run: function () { S.use('add', it, studio()); } } : null;
+        }).filter(Boolean);
+      }).catch(function () { return []; });
+    }
+    if (want('vectors')) {
+      var saved = { q: ST.q, vkind: ST.vkind, vstyle: ST.vstyle };
+      ST.q = q; ST.vkind = ''; ST.vstyle = '';
+      var key = vectorKey();
+      ST.q = saved.q; ST.vkind = saved.vkind; ST.vstyle = saved.vstyle;
+      out.vectors = new Promise(function (res) {
+        var m = MEDIA[key];
+        var done = function () {
+          res((m.items || []).map(function (it) {
+            return { key: 'vx:' + it.kind + ':' + it.id, name: it.name, kind: it._k || it.kind, paint: vectorTile(m.kit, it), run: withDesign(function () { m.kit.insertItem(studio(), it); }) };
+          }));
+        };
+        if (m && m.state === 'done') { done(); return; }
+        if (m) { var iv = setInterval(function () { if (m.state === 'done') { clearInterval(iv); done(); } }, 100); return; }
+        ST.q = q; ST.vkind = ''; ST.vstyle = '';
+        m = vectors(function () { done(); });
+        ST.q = saved.q; ST.vkind = saved.vkind; ST.vstyle = saved.vstyle;
+        if (m.state === 'done') done();
+      });
+    }
+    if (want('fonts')) {
+      out.fonts = need('fonts').then(function () { return LE.fonts.ready(); }).then(function () {
+        return (LE.fonts.search(q) || []).filter(function (f) { return f && f.family; }).slice(0, 24).map(function (f) {
+          var fam = f.family;
+          return { key: 'ft:' + fam, family: fam, run: withDesign(function () { useFont(fam); }),
+            preview: function () { return LE.fonts.preview ? Promise.resolve(LE.fonts.preview(fam)).catch(function () { return null; }) : Promise.resolve(null); } };
+        });
+      }).catch(function () { return []; });
+    }
+    if (want('help')) {
+      out.help = loadGuides().then(function () {
+        return helpResults_(q).filter(function (e) { return !e.tip; }).map(function (e) { return { key: e.key, name: e.name, desc: e.desc, icon: e.icon, ext: !!e.ext, run: e.run }; });
+      });
+    }
+    return out;
+  }
+  /* helpResults for any query (the quick search's own uses ST.q). */
+  function helpResults_(q) {
+    var seen = {};
+    return rank(guideEntries().concat(tipEntries()), q, 60).filter(function (e) { if (seen[e.nn]) return false; seen[e.nn] = 1; return true; }).slice(0, 30);
+  }
+
   window.LEStudioSearch = {
-    open: open, close: close, scope: scope,
+    open: open, close: close, scope: scope, query: query,
+    /* The free online photo libraries, searched for q (the stock gallery; it asks before anything leaves the device). */
+    online: function (q) {
+      return need('stockui').then(function () { var S = window.LEStudioStock; S.set({ q: q || '' }); S.open({ c: studio(), mode: 'add' }); });
+    },
     isOpen: function () { return !!(dlg && dlg.open); },
     /* For tests: the visible results in order, [{ key, name, section }] */
     results: function () {

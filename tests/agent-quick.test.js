@@ -1,5 +1,5 @@
 'use strict';
-/* "Edit with your AI agent": one copy-paste block per coding agent (assets/data/agent-quickstart.json, assets/js/le-agent-quick.js,
+/* "Edit with your AI agent": a card and a copy-paste block per coding agent (assets/data/agent-quickstart.json, assets/js/le-agent-quick.js,
    scripts/build-agent-quick.js) on the home page, the recipes page and agents.justedit.io; the agent kit files end the same way;
    /agent-mode/ sends people to agents.justedit.io. */
 const fs = require('fs');
@@ -71,68 +71,149 @@ cases['pages and agent kit files hold the built blocks (node scripts/build-agent
   });
 };
 
-cases['home page: the agent section follows What are you making, tabs switch and Copy copies the block'] = async ({ browser, base, h }) => {
+cases['home page: the agent section follows What are you making; a card per agent with its logo, and Copy copies that block'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/', 'desktop', CLIP);
   const order = await page.evaluate(() => [...document.querySelectorAll('.home > section')].map((s) => s.className));
   const i = order.findIndex((c) => /\blh-make\b/.test(c));
   h.assert(/\blh-agent\b/.test(order[i + 1]), 'right after lh-make: ' + order[i + 1]);
   await page.waitForFunction(() => window.LE && LE.agentQuick);
   const sec = '.lh-agent';
-  h.assert.equal(await page.$$eval(sec + ' [role="tab"]', (t) => t.length), NAMES.length);
-  h.assert(/claude mcp add/.test(await page.textContent(sec + ' pre')), 'Claude Code first, in the HTML');
-  await page.click(sec + ' [data-aq-agent="codex"]');
-  await page.waitForFunction((s) => /codex mcp add/.test(document.querySelector(s + ' pre').textContent), sec);
-  h.assert.equal(await page.getAttribute(sec + ' [data-aq-agent="codex"]', 'aria-selected'), 'true');
-  await page.click(sec + ' [data-aq-copy]');
-  await page.waitForSelector(sec + ' .aq-copy.is-done');
-  h.assert.equal(await page.textContent(sec + ' [data-aq-copy]'), 'Copied');
-  h.assert(/Copied/.test(await page.textContent(sec + ' [role="status"]')), 'announced');
-  const clip = await clipText(page);
-  h.assert.equal(clip, QUICK.text(DATA, 'codex'));
-  /* Arrow keys move between tabs. */
-  await page.focus(sec + ' [data-aq-agent="codex"]');
-  await page.keyboard.press('ArrowRight');
-  await page.waitForFunction((s) => /\.cursor\/mcp\.json/.test(document.querySelector(s + ' pre').textContent), sec);
+  const cards = await page.$$eval(sec + ' .aq-card', (cs) => cs.map((c) => ({ id: c.getAttribute('data-aq-agent'), name: c.querySelector('.aq-card-t b').textContent, hint: c.querySelector('.aq-card-t small').textContent, img: c.querySelector('img.aq-ic') && c.querySelector('img.aq-ic').getAttribute('src'), alt: c.querySelector('img.aq-ic') && c.querySelector('img.aq-ic').getAttribute('alt'), copy: c.querySelector('[data-aq-copy]').getAttribute('aria-label') })));
+  h.assert.equal(cards.map((c) => c.name).join('|'), NAMES.join('|'));
+  for (const c of cards) {
+    h.assert(c.img === 'assets/img/agents/' + c.id + '.svg' && fs.existsSync(path.join(ROOT, c.img)), c.id + ': logo file');
+    h.assert.equal(c.alt, '', c.id + ': the logo is decorative, the name is next to it');
+    h.assert(c.hint.length > 3, c.id + ': a one-line hint');
+    h.assert.equal(c.copy, 'Copy the ' + c.name + ' block');
+  }
+  /* 3 x 3, then Any agent across the whole row. */
+  const box = await page.$$eval(sec + ' .aq-card', (cs) => cs.map((c) => { const r = c.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width)]; }));
+  h.assert.equal(new Set(box.slice(0, 9).map((b) => b[0])).size, 3, 'three columns');
+  h.assert.equal(new Set(box.slice(0, 9).map((b) => b[1])).size, 3, 'three rows');
+  h.assert(box[9][2] > box[0][2] * 2.5, 'Any agent spans the grid');
+  const logos = await page.$$eval(sec + ' .aq-card img.aq-ic', (im) => Promise.all(im.map((x) => { x.loading = 'eager'; return x.decode().then(() => x.naturalWidth, () => 0); })));
+  h.assert(logos.every((w) => w > 0), 'every logo loads');
+  await page.click(sec + ' [data-aq-agent="codex"] [data-aq-copy]');
+  await page.waitForSelector(sec + ' [data-aq-agent="codex"] .aq-copy.is-done');
+  h.assert.equal((await page.textContent(sec + ' [data-aq-agent="codex"] [data-aq-copy]')).trim(), 'Copied');
+  h.assert(/Copied the Codex block/.test(await page.textContent(sec + ' [data-aq-status]')), 'announced');
+  h.assert.equal(await page.getAttribute(sec + ' [data-aq-status]', 'aria-live'), 'polite');
+  h.assert.equal(await clipText(page), QUICK.text(DATA, 'codex'));
   h.assert.equal(await page.getAttribute(sec + ' a[href="https://agents.justedit.io/"]', 'class'), 'btn');
   h.assert.noErrors(page);
 };
 
-cases['phone: a select picks the agent, no sideways scroll, 44px controls'] = async ({ browser, base, h }) => {
-  const page = await h.open(browser, base, '/', 'phone', CLIP);
+cases['home page: a card opens the block in a Markdown preview dialog; Copy, Esc and the backdrop work, focus returns'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/', 'desktop', CLIP);
   await page.waitForFunction(() => window.LE && LE.agentQuick);
-  h.assert(await page.isHidden('.lh-agent [role="tablist"]'), 'tabs hidden');
-  await page.selectOption('.lh-agent [data-aq-select]', 'claude-desktop');
-  await page.waitForFunction(() => /--root/.test(document.querySelector('.lh-agent pre').textContent));
-  h.assert(await h.noOverflow(page), 'no sideways scroll');
-  const small = await page.$$eval('.lh-agent [data-aq-copy], .lh-agent select', (b) => b.map((x) => x.getBoundingClientRect().height).filter((x) => x < 44).length);
-  h.assert.equal(small, 0);
+  const sec = '.lh-agent', dlg = sec + ' dialog.aq-modal';
+  const opener = sec + ' [data-aq-agent="cursor"] [data-aq-open]';
+  await page.click(sec + ' [data-aq-agent="cursor"] .aq-card-t');
+  await page.waitForFunction((s) => document.querySelector(s).open, dlg);
+  h.assert.equal((await page.textContent(dlg + ' [data-aq-mname]')).trim(), 'Cursor');
+  h.assert.equal((await page.textContent(dlg + ' [data-aq-mfile]')).trim(), 'justedit-cursor.md');
+  h.assert(/cursor\.svg$/.test(await page.getAttribute(dlg + ' [data-aq-micon]', 'src')), 'the agent logo in the header');
+  const md = await page.evaluate((s) => { const b = document.querySelector(s + ' [data-aq-md]'); return { text: [...b.querySelectorAll('.md-c')].map((x) => x.textContent).join('\n'), h2: [...b.querySelectorAll('.md-h2')].map((x) => x.textContent), code: b.querySelectorAll('.md-code').length, fence: b.querySelector('.md-fence').textContent, scroll: b.scrollHeight > b.clientHeight, ask: b.querySelector('.md-ask').textContent }; }, dlg);
+  h.assert(md.h2.includes('## Connect') && md.h2.includes('## Quick reference') && md.h2.includes('## Rules'), 'headings: ' + md.h2.join(', '));
+  h.assert(md.code > 5 && md.fence === '```json', 'the config is a fenced JSON block');
+  h.assert(md.scroll, 'the block scrolls inside the dialog');
+  h.assert(md.ask.includes(ASK), 'the ask-first line ends the preview');
+  /* The preview holds the same words as the block (Markdown marks and code fences aside). */
+  const plain = md.text.split('\n').filter((l) => !/^```/.test(l)).map((l) => l.replace(/^(# |## |- |> )/, '')).join('\n');
+  h.assert.equal(plain, QUICK.text(DATA, 'cursor').split('\n').map((l) => l.replace(/^- /, '')).join('\n'));
+  h.assert(await page.evaluate((s) => document.activeElement === document.querySelector(s + ' [data-aq-mcopy]'), dlg), 'focus starts on Copy');
+  await page.click(dlg + ' [data-aq-mcopy]');
+  await page.waitForSelector(dlg + ' [data-aq-mcopy].is-done');
+  h.assert.equal(await clipText(page), QUICK.text(DATA, 'cursor'));
+  h.assert(/Copied the Cursor block/.test(await page.textContent(dlg + ' [data-aq-mstatus]')), 'announced in the dialog');
+  /* Tab stays inside the dialog. */
+  for (let k = 0; k < 5; k++) await page.keyboard.press('Tab');
+  h.assert(await page.evaluate((s) => document.querySelector(s).contains(document.activeElement), dlg), 'focus stays in the dialog');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction((s) => !document.querySelector(s).open, dlg);
+  h.assert(await page.evaluate((s) => document.activeElement === document.querySelector(s), opener), 'focus back on the card');
+  /* The backdrop closes it too, and Close does. */
+  await page.click(sec + ' [data-aq-agent="any"] [data-aq-open]');
+  await page.waitForFunction((s) => document.querySelector(s).open, dlg);
+  h.assert(/```bash/.test(await page.textContent(dlg + ' [data-aq-md]')), 'Any agent: a shell block');
+  await page.mouse.click(8, 8);
+  await page.waitForFunction((s) => !document.querySelector(s).open, dlg);
+  await page.click(sec + ' [data-aq-agent="gemini"] [data-aq-open]');
+  await page.waitForFunction((s) => document.querySelector(s).open, dlg);
+  await page.click(dlg + ' [data-aq-close]');
+  await page.waitForFunction((s) => !document.querySelector(s).open, dlg);
   h.assert.noErrors(page);
 };
 
-cases['recipes page: the compact agent section copies its block'] = async ({ browser, base, h }) => {
+cases['phone: one column of cards, 44px controls, no sideways scroll, the preview is a full-screen sheet'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/', 'phone', CLIP);
+  await page.waitForFunction(() => window.LE && LE.agentQuick);
+  const sec = '.lh-agent';
+  const lefts = await page.$$eval(sec + ' .aq-card', (cs) => new Set(cs.map((c) => Math.round(c.getBoundingClientRect().left))).size);
+  h.assert.equal(lefts, 1, 'one column');
+  const small = await page.$$eval(sec + ' [data-aq-copy], ' + sec + ' [data-aq-open]', (b) => b.map((x) => x.getBoundingClientRect().height).filter((x) => x < 44).length);
+  h.assert.equal(small, 0, '44px targets');
+  h.assert(await h.noOverflow(page), 'no sideways scroll');
+  await page.click(sec + ' [data-aq-agent="claude-desktop"] [data-aq-open]');
+  await page.waitForFunction(() => document.querySelector('.lh-agent dialog').open);
+  await page.waitForTimeout(300);
+  const r = await page.evaluate(() => { const b = document.querySelector('.lh-agent dialog').getBoundingClientRect(); return [b.left, b.top, b.width, b.height, innerWidth, innerHeight]; });
+  h.assert(r[0] <= 1 && r[1] <= 1 && r[2] >= r[4] - 1 && r[3] >= r[5] - 1, 'full screen: ' + r.join(','));
+  h.assert(/--root/.test(await page.textContent('.lh-agent [data-aq-md]')), 'Claude Desktop block');
+  const tall = await page.$$eval('.lh-agent dialog .btn', (b) => b.map((x) => x.getBoundingClientRect().height).filter((x) => x < 44).length);
+  h.assert.equal(tall, 0, '44px dialog buttons');
+  h.assert.noErrors(page);
+};
+
+cases['recipes page: the agent cards copy their block'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/recipes/', 'desktop', CLIP);
   await page.waitForFunction(() => window.LE && LE.agentQuick);
-  await page.click('.rl-agent [data-aq-agent="gemini"]');
-  await page.waitForFunction(() => /\.gemini\/settings\.json/.test(document.querySelector('.rl-agent pre').textContent));
-  await page.click('.rl-agent [data-aq-copy]');
-  await page.waitForSelector('.rl-agent .aq-copy.is-done');
+  h.assert(/^\.\.\/assets\/img\/agents\/gemini\.svg$/.test(await page.getAttribute('.rl-agent [data-aq-agent="gemini"] img.aq-ic', 'src')), 'logo path from the recipes page');
+  await page.click('.rl-agent [data-aq-agent="gemini"] [data-aq-copy]');
+  await page.waitForSelector('.rl-agent [data-aq-agent="gemini"] .aq-copy.is-done');
   h.assert.equal(await clipText(page), QUICK.text(DATA, 'gemini'));
   h.assert.noErrors(page);
 };
 
-cases['agents.justedit.io landing (dist/agents/index.html) has the blocks and a clear start'] = async ({ browser, base, h }) => {
+cases['agents.justedit.io landing (dist/agents/index.html): hero, logos, cards, safety, questions and a clear start'] = async ({ browser, base, h }) => {
   BUILD.build({ quiet: true });
+  const html = read('dist/agents/index.html');
+  h.assert(!/—/.test(html), 'no em dash');
+  h.assert(/<link rel="canonical" href="https:\/\/agents\.justedit\.io\/">/.test(html) && /og:image" content="https:\/\/agents\.justedit\.io\/assets\/photos\/pages\/og\/ai-agents\.jpg"/.test(html), 'canonical and og image');
+  h.assert(fs.existsSync(path.join(ROOT, 'assets/photos/pages/og/ai-agents.jpg')) && fs.existsSync(path.join(ROOT, 'assets/img/agents/bean-poster.webp')), 'images exist');
+  /* Every picture has its size set (no layout shift); everything past the hero loads lazily. */
+  [...html.matchAll(/<img [^>]*>/g)].forEach((m) => h.assert(/ width="\d+"/.test(m[0]) && / height="\d+"/.test(m[0]) && / alt="[^"]*"/.test(m[0]), 'sized, with alt: ' + m[0].slice(0, 80)));
+  h.assert(/assets\/photos\/pages\/card\/agent-mode\.webp" alt="" width="960" height="600" loading="lazy"/.test(html), 'card pictures are lazy');
   const page = await h.open(browser, base, '/dist/agents/index.html', 'desktop', CLIP);
   await page.waitForFunction(() => window.LE && LE.agentQuick);
-  h.assert(/Make designs with your AI agent/.test(await page.textContent('h1')), 'headline');
-  h.assert.equal(await page.getAttribute('a.btn-gold', 'href'), '#ag-quick-title');
-  await page.click('.ag-quick [data-aq-agent="cline"]');
-  await page.waitForFunction(() => /autoApprove/.test(document.querySelector('.ag-quick pre').textContent));
-  await page.click('.ag-quick [data-aq-copy]');
-  await page.waitForSelector('.ag-quick .aq-copy.is-done');
-  h.assert(/Before doing anything, ask the user/.test(await page.evaluate(() => navigator.clipboard.readText())), 'copied');
-  h.assert(/never leave your device/.test(await page.textContent('footer')), 'privacy line');
+  h.assert(/Design with your AI agent\./.test((await page.textContent('h1')).replace(/\s+/g, ' ')), 'headline');
+  h.assert.equal(await page.getAttribute('.ag-hero a.btn-gold', 'href'), '#pick');
+  h.assert.equal(await page.getAttribute('.ag-hero .ag-cta a:not(.btn-gold)', 'href'), DATA.studio);
+  h.assert(/never leave your device/.test(await page.textContent('.ag-hero')), 'privacy line in the hero');
+  h.assert.equal(await page.$$eval('.ag-logos li', (l) => l.length), NAMES.length);
+  h.assert.equal(await page.$$eval('.ag-quick .aq-card', (l) => l.length), NAMES.length);
+  h.assert.equal(await page.$$eval('.ag-quick .aq-steps li', (l) => l.length), 3);
+  const links = await page.$$eval('.ag-cards a', (a) => a.map((x) => x.getAttribute('href')));
+  h.assert.equal(links.length, 6);
+  links.forEach((u) => { const slug = u.replace('https://justedit.io/docs/', '').replace(/\/$/, ''); h.assert(fs.existsSync(path.join(ROOT, 'docs', slug, 'index.html')), 'doc page ' + slug); });
+  h.assert.equal(await page.$$eval('.ag-faq details', (l) => l.length), 5);
+  await page.click('.ag-quick [data-aq-agent="cline"] [data-aq-copy]');
+  await page.waitForSelector('.ag-quick [data-aq-agent="cline"] .aq-copy.is-done');
+  const clip = await clipText(page);
+  h.assert(/autoApprove/.test(clip) && clip.trim().endsWith(DATA.askFirst + ' ' + DATA.examples), 'copied, ending with the ask-first line');
+  const foot = await page.textContent('footer');
+  h.assert(/never leave your device/.test(foot) && /GitHub/.test(foot) && /Buy us a coffee/.test(foot) && /justedit\.io/.test(foot), 'footer');
+  /* Theme: the button switches and says what it does. */
+  const before = await page.getAttribute('html', 'data-theme');
+  await page.click('[data-ag-theme]');
+  h.assert(before !== await page.getAttribute('html', 'data-theme'), 'theme switched');
+  h.assert(/mode$/.test((await page.textContent('[data-ag-theme]')).trim()), 'labelled');
+  h.assert(await h.noOverflow(page), 'no sideways scroll');
   h.assert.noErrors(page);
+  const phone = await h.open(browser, base, '/dist/agents/index.html', 'phone', CLIP);
+  await phone.waitForFunction(() => window.LE && LE.agentQuick);
+  h.assert(await h.noOverflow(phone), 'no sideways scroll on a phone');
+  h.assert.noErrors(phone);
 };
 
 cases['/agent-mode/ sends people to agents.justedit.io (with and without script)'] = async ({ browser, base, h }) => {

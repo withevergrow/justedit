@@ -199,6 +199,9 @@
       matte: opts.matte != null ? opts.matte !== false : lsGet(MATTE_KEY, true) !== false, box: photoBox(opts.box) };
     var ran = false;
     refresh(c);
+    /* The working overlay over the photo on the canvas (le-ai-shimmer.js); the panel keeps its own progress and Cancel. */
+    job.shim = LE.aiWorkingLayer ? LE.aiWorkingLayer(c, l.id, { text: 'Removing the background on this device', delay: 120 }) : null;
+    var unshim = function (v) { if (job.shim) job.shim.stop(); job.shim = null; return v; };
     return remover().then(function (bg) {
       var info = bg.model(model);
       return bg.gate(model, {
@@ -215,6 +218,7 @@
               job.indeterminate = p.stage === 'running' || p.stage === 'starting' || p.cached;
               job.fraction = p.fraction || 0;
               if (p.stage === 'running' && info && info.speed === 'slow') job.stage += ' This can take a minute.';
+              if (job.shim) job.shim.setProgress(job.indeterminate || !p.total ? null : job.fraction);
               paintProgress();
             }
           }).catch(function (e) {
@@ -261,7 +265,7 @@
       }
       refresh(c);
       return null;
-    });
+    }).then(unshim, function (e) { unshim(); throw e; });
   }
   function cancel() {
     if (ST.run) ST.run.abort.abort();

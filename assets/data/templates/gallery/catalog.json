@@ -1,8 +1,8 @@
 {
  "kind": "localeditor-template-catalog",
  "schema": 1,
- "version": "3f3d9ffb3782ef6b",
- "publishedAt": "2026-12-08T08:20:50.341Z",
+ "version": "4d5d6aa48bc2cc9d",
+ "publishedAt": "2026-12-09T20:49:01.014Z",
  "count": 472,
  "shards": [
   {
@@ -29,22 +29,22 @@
   {
    "name": "items-business",
    "kind": "items",
-   "path": "catalog/items-business.cb875fe80dd7.json",
-   "sha256": "cb875fe80dd7f68cfdb22b7abad0186f6a9776d315d93d3751c56e45246cf32e",
+   "path": "catalog/items-business.ceaec51bfa23.json",
+   "sha256": "ceaec51bfa2319d506cd5bbf577396c84a7572146ec63fbb299ae0472e54fcc1",
    "bytes": 13773
   },
   {
    "name": "items-campaign",
    "kind": "items",
-   "path": "catalog/items-campaign.ce285b5cb543.json",
-   "sha256": "ce285b5cb543ce0ef4cd1185a0e4ba0fc001b38e6b5c6a2930909077c9bcf135",
+   "path": "catalog/items-campaign.6bbb9b67ca6e.json",
+   "sha256": "6bbb9b67ca6e3d0bd2042011c5e4289d304478936bb728c70bb951d529574880",
    "bytes": 39089
   },
   {
    "name": "items-celebrations",
    "kind": "items",
-   "path": "catalog/items-celebrations.0632371419d9.json",
-   "sha256": "0632371419d9ce934327a3bddfb8501ce88d5494eb2b8db5475522d1b45e32d6",
+   "path": "catalog/items-celebrations.544443f17ff5.json",
+   "sha256": "544443f17ff5a14d3be3d80b11ec86faae30eff24e29089dba0d40bc32009bff",
    "bytes": 28690
   },
   {
@@ -57,15 +57,15 @@
   {
    "name": "items-lifestyle",
    "kind": "items",
-   "path": "catalog/items-lifestyle.7b44f399eea0.json",
-   "sha256": "7b44f399eea07fdae8e47141fa6fdf25b2cf7ee9f3e618ef813e3de1f45ae8ce",
+   "path": "catalog/items-lifestyle.47dec96f9e30.json",
+   "sha256": "47dec96f9e305430abf3b014345446fd4b8368b303cfba71e88e0d0f06515c6f",
    "bytes": 11809
   },
   {
    "name": "items-more",
    "kind": "items",
-   "path": "catalog/items-more.4dd6d5d9f5af.json",
-   "sha256": "4dd6d5d9f5afee07b67e4e3b46565e9b658abe8ae959eb5c503b647cbb2b43fb",
+   "path": "catalog/items-more.470c8c4b3f9e.json",
+   "sha256": "470c8c4b3f9ed1b3e4cdec714cc11b376c65d5e3752b91bdc2fc7b3ffd4e1014",
    "bytes": 3679
   },
   {
@@ -102,13 +102,13 @@
   ]
  },
  "previous": {
-  "version": "967afba2e770a144",
+  "version": "3f3d9ffb3782ef6b",
   "paths": [
    "catalog/taxonomy.316f8a0d3410.json",
    "catalog/order.852d277f0cdb.json",
    "catalog/search.e0a627f175ee.json",
    "catalog/items-business.cb875fe80dd7.json",
-   "catalog/items-campaign.af8733a539b1.json",
+   "catalog/items-campaign.ce285b5cb543.json",
    "catalog/items-celebrations.0632371419d9.json",
    "catalog/items-food.08400835825a.json",
    "catalog/items-lifestyle.7b44f399eea0.json",

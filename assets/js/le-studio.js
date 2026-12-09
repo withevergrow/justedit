@@ -1096,6 +1096,8 @@
     root.classList.toggle('panel-float', !!(typeof AUTO !== 'undefined' && AUTO && AUTO.floatNext));
     if (typeof AUTO !== 'undefined' && AUTO) AUTO.floatNext = false;
     root.setAttribute('data-panel', id);
+    if (S.panelOut) S.panelOut(true);   /* reopened while sliding out: it stays */
+    else if (!was && !root.classList.contains('panel-float')) glideMark();
     E.panel.hidden = false;
     root.classList.add('has-panel');
     markRail();
@@ -1122,9 +1124,8 @@
     S.panelSpec = null;
     root.setAttribute('data-panel', '');
     root.setAttribute('data-home', '');
-    root.classList.remove('has-panel', 'panel-float');
-    E.panel.hidden = true;
-    E.panelBody.innerHTML = '';
+    root.classList.remove('has-panel');
+    hidePanelFrame();
     markRail();
     closeSheet();
     try {
@@ -1140,9 +1141,93 @@
       if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
     }
   }
+  /* Wider than a phone, a closing panel leaves the layout at once (studio.css #sx-panel.is-closing lifts it over the canvas
+     edge), so the canvas takes the room back straight away and glides there (glideFit) while the panel slides and fades out
+     on top. It is hidden when that ends (a timer stands in if the end never comes). Phones keep their sheet; reduced motion,
+     a hidden tab, or a skin that turns the motion off hide it at once. Hidden means display: none, so assistive tech no
+     longer sees it either. */
+  function hidePanelFrame() {
+    var p = E.panel;
+    function gone() {
+      p.classList.remove('is-closing');
+      root.classList.remove('panel-float');
+      p.hidden = true;
+      E.panelBody.innerHTML = '';
+    }
+    if (S.panelOut) S.panelOut(true);
+    if (p.hidden) return gone();
+    if (!root.classList.contains('panel-float')) glideMark();
+    if (isPhone() || reduced() || document.hidden) return gone();
+    p.classList.add('is-closing');
+    if (getComputedStyle(p).animationName !== 'sx-panel-leave') return gone();
+    function onEnd(e) { if (e.target === p && e.animationName === 'sx-panel-leave') done(false); }
+    function done(keep) {
+      clearTimeout(t);
+      p.removeEventListener('animationend', onEnd);
+      S.panelOut = null;
+      if (keep) { p.classList.remove('is-closing'); return; }
+      gone();
+    }
+    var t = setTimeout(function () { done(false); }, 260);
+    p.addEventListener('animationend', onEnd);
+    S.panelOut = done;
+  }
+  /* The canvas moves once when a panel opens or closes. The page is fitted in its new space at once (the stage observer, not a
+     timer) and then glides there from where it was: a transform on the scene, so the compositor does the frames and the scene
+     is drawn once, not every frame. */
+  var GLIDE = null;
+  /* hold: a press mid-glide keeps the page where the person sees it (so the click lands on what is under the pointer). */
+  function glideStop(hold) {
+    var el = E.sceneEl, m = null;
+    if (!el.style.transform && !el.style.transition) return;
+    if (hold && el.style.transform && scene.setView) {
+      try { m = new DOMMatrixReadOnly(getComputedStyle(el).transform); } catch (e) { m = null; }
+    }
+    clearTimeout(S.glideT);
+    el.style.transition = 'none'; el.style.transform = ''; el.style.transformOrigin = '';
+    if (m && !m.isIdentity) {
+      var v = scene.view();
+      /* the transform scales about (panX, panY) then moves by (e, f): the page now sits at pan + (e, f), zoom x a */
+      S.fitting = true; scene.setView(v.zoom * m.a, v.panX + m.e, v.panY + m.f); S.fitting = false;
+      /* finish the move once the press is over */
+      if (S.autoFit) window.addEventListener('pointerup', function done() {
+        window.removeEventListener('pointerup', done, true);
+        setTimeout(function () { if (!S.autoFit || S.pointer) return; glideMark(); if (GLIDE) glideFit(); }, 0);
+      }, true);
+    }
+  }
+  function glideMark() {
+    GLIDE = null;
+    glideStop();
+    if (isPhone() || isTablet() || reduced() || !S.project || !S.autoFit || !scene.view || !scene._doc || xpOn()) return;
+    var r = E.sceneEl.getBoundingClientRect(), v = scene.view();
+    GLIDE = { x: r.left + v.panX, y: r.top + v.panY, z: v.zoom, at: Date.now() };
+  }
+  function glideFit() {
+    var g = GLIDE, el = E.sceneEl;
+    GLIDE = null;
+    clearTimeout(S.roT);
+    fit();
+    var r = el.getBoundingClientRect(), v = scene.view();
+    var s = g.z / v.zoom, dx = g.x - (r.left + v.panX), dy = g.y - (r.top + v.panY);
+    if (Math.abs(dx) < 1 && Math.abs(dy) < 1 && Math.abs(s - 1) < 0.005) return;
+    clearTimeout(S.glideT);
+    el.style.transition = 'none';
+    el.style.transformOrigin = v.panX + 'px ' + v.panY + 'px';
+    el.style.transform = 'translate(' + dx.toFixed(1) + 'px,' + dy.toFixed(1) + 'px) scale(' + s.toFixed(4) + ')';
+    requestAnimationFrame(function () {
+      if (!el.style.transform) return;   /* stopped by a press meanwhile */
+      el.style.transition = 'transform 0.2s cubic-bezier(0.23, 1, 0.32, 1)';
+      el.style.transform = '';
+      S.glideT = setTimeout(function () { el.style.transition = ''; el.style.transformOrigin = ''; }, 260);
+    });
+  }
   function renderPanel(keepScroll) {
     var spec = PANELS[S.panel];
     if (!spec) return;
+    var now = Date.now();
+    E.panel.classList.toggle('is-swift', now - (S.renderAt || 0) < 250);   /* drawn again straight away: no fade */
+    S.renderAt = now;
     if (S.panelSpec && S.panelSpec !== spec && S.panelSpec.close) S.panelSpec.close(ctx);
     S.panelSpec = spec;
     var top = keepScroll ? E.panelBody.scrollTop : 0;
@@ -1597,6 +1682,17 @@
   /* ---------- Mini bar (spec §6.16): Duplicate · Delete · Lock · More, 12 px above the selection (below it when there is
      no room). Desktop only: a phone has no mini bar. Hidden while dragging and while typing. ---------- */
   function miniShown() { return !E.mini.hidden; }
+  /* A selection that fills the stage (a page-size graphic) gets the bar on top of it: from the stage's bottom edge up,
+     the first spot that covers no words, so the words under the graphic can still be clicked. */
+  function miniClearY(sr, x, mw, mh, ids) {
+    var cx = clamp(x, 8, sr.width - mw - 8), bottom = sr.height - mh - 8;
+    var words = scene.layers().filter(function (l) { return l.type === 'text' && l.visible !== false && ids.indexOf(l.id) < 0; }).map(function (l) { return scene.screenRect(l.id); }).filter(Boolean);
+    for (var y = bottom; y >= 8; y -= 12) {
+      var hit = words.some(function (r) { return r.left - sr.left < cx + mw && r.right - sr.left > cx && r.top - sr.top < y + mh && r.bottom - sr.top > y; });
+      if (!hit) return y;
+    }
+    return bottom;
+  }
   function placeMini() {
     var ids = sel();
     var m = E.mini;
@@ -1640,7 +1736,7 @@
       var cy = clamp((rect.top + rect.bottom) / 2 - sr.top - mh / 2, 8, sr.height - mh - 8);
       if (rect.right - sr.left + 14 + mw <= sr.width - 8) { x = rect.right - sr.left + 14; y = cy; }
       else if (rect.left - sr.left - 14 - mw >= 8) { x = rect.left - sr.left - 14 - mw; y = cy; }
-      else y = sr.height - mh - 8;
+      else y = miniClearY(sr, x, mw, mh, ids);
     }
     if (S.miniShift) { x += S.miniShift.x; y += S.miniShift.y; }   /* moved by its grip; kept for this session */
     m.style.transform = 'translate(' + Math.round(clamp(x, 8, sr.width - mw - 8)) + 'px,' + Math.round(clamp(y, 8, sr.height - mh - 8)) + 'px)';
@@ -3758,10 +3854,13 @@
       /* Docked like any panel: the canvas makes room, so the panel never covers the design (the owner's call). */
       AUTO.floatNext = false;
       var o = Object.assign({ sheet: 'peek' }, want[1]);
+      var fresh = !S.panel;   /* with a panel already open, picking another layer only fades its contents (renderPanel) */
       openPanel(want[0], o);
       AUTO.opts = S.panelOpts;
-      E.panel.classList.remove('is-auto'); void E.panel.offsetWidth; E.panel.classList.add('is-auto');
-      clearTimeout(AUTO.calm); AUTO.calm = setTimeout(function () { E.panel.classList.remove('is-auto'); }, 600);
+      if (fresh) {
+        E.panel.classList.remove('is-auto'); void E.panel.offsetWidth; E.panel.classList.add('is-auto');
+        clearTimeout(AUTO.calm); AUTO.calm = setTimeout(function () { E.panel.classList.remove('is-auto'); }, 600);
+      }
     };
     /* Mid-drag the layout must not change under the pointer: open once the pointer is up. */
     var tries = 0;
@@ -3931,7 +4030,13 @@
     }, 300);   /* the sheet takes 0.28 s to come back */
   }
 
-  E.sceneEl.addEventListener('pointerdown', function () { S.pointer = true; E.mini.hidden = true; closePop({ keepFocus: true }); }, true);
+  /* While the page glides, a strip of the stage can show beside it: a press there is a press on empty canvas. */
+  E.stage.addEventListener('pointerdown', function (e) {
+    if (e.target !== E.stage || e.button !== 0) return;
+    glideStop(true);
+    if (scene.selection && scene.selection().length && !S.editing) scene.select([]);
+  });
+  E.sceneEl.addEventListener('pointerdown', function () { glideStop(true); S.pointer = true; E.mini.hidden = true; closePop({ keepFocus: true }); }, true);
   window.addEventListener('pointerup', function () {
     if (!S.pointer) return;
     S.pointer = false;
@@ -4144,7 +4249,13 @@
     if (dx || dy) { var v = scene.view(); S.fitting = true; scene.setView(v.zoom, v.panX - dx, v.panY - dy); S.fitting = false; }
     return true;
   }
-  if (window.ResizeObserver) new ResizeObserver(function () { if (!anchorView() && S.autoFit) { clearTimeout(S.roT); S.roT = setTimeout(fit, 30); } placeMini(); placePop(); }).observe(E.stage);
+  if (window.ResizeObserver) new ResizeObserver(function () {
+    if (!anchorView() && S.autoFit) {
+      if (GLIDE && Date.now() - GLIDE.at < 600) glideFit();   /* a panel opened or closed: fit now and glide (glideMark) */
+      else { GLIDE = null; clearTimeout(S.roT); S.roT = setTimeout(fit, 30); }
+    }
+    placeMini(); placePop();
+  }).observe(E.stage);
   if (window.ResizeObserver) new ResizeObserver(function () { fitToolbarSoon(); }).observe(E.tool);
   window.addEventListener('resize', debounce(function () {
     if (S.panel && isPhone()) openSheet(S.sheet || 'half'); else if (!isPhone()) closeSheet();
@@ -4441,6 +4552,8 @@
       try { var u = new URL(location.href); u.searchParams.delete('design'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } catch (e) {}
       return { design: id };
     }
+    /* /studio/?q=… is the home's results page (le-studio-home.js): a reload or a shared link shows it again. */
+    if (q.get('q') && !q.get('tool')) return { fresh: true };
     try { nav = performance.getEntriesByType('navigation')[0]; } catch (e) {}
     var type = nav && nav.type;
     if (type === 'reload' || type === 'back_forward') return {};

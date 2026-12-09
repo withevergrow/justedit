@@ -37,6 +37,29 @@
   M.defer({ id: 'upscale', src: JS + 'le-studio-upscale.js', css: CSS + 'studio-upscale.css', label: 'upscaler', deps: ['upscalelib'], wrap: { apps: function (o) { return o.app === 'upscale'; } } });
   /* AI tools (le-studio-ai.js): every on-device AI tool in one panel; the rail item after Draw, the phone's More sheet. */
   M.defer({ id: 'aitools', src: JS + 'le-studio-ai.js', css: CSS + 'studio-ai.css', label: 'AI tools', panels: { ai: 'AI tools' } });
+  /* The "working on this device" overlay (le-ai-shimmer.js) over a photo while an AI tool runs: loaded the first time one does.
+     LE.aiWorking(target, opts) answers at once; the overlay appears once its file is here (opts: le-ai-shimmer.js).
+     LE.aiWorkingLayer(c, id, opts) covers one layer on the canvas and follows zoom and pan. */
+  M.defer({ id: 'aishimmer', src: JS + 'le-ai-shimmer.js', css: CSS + 'le-ai-shimmer.css', label: 'working overlay' });
+  LE.aiWorking = function (target, opts) {
+    var h = null, off = false, f = null, tx = null;
+    M.need('aishimmer').then(function () {
+      if (off || !LE.aiShimmer) return;
+      h = LE.aiShimmer.attach(target, opts);
+      if (tx) h.setText(tx);
+      if (f != null) h.setProgress(f);
+    }, function () {});
+    return {
+      setProgress: function (v) { f = v; if (h) h.setProgress(v); },
+      setText: function (t) { tx = t; if (h) h.setText(t); },
+      stop: function () { off = true; if (h) h.stop(); h = null; }
+    };
+  };
+  LE.aiWorkingLayer = function (c, id, opts) {
+    var host = c && c.E && c.E.sceneEl;
+    if (!host || !c.scene || !c.scene.screenRect) return LE.aiWorking(null);
+    return LE.aiWorking(host, Object.assign({ rect: function () { return c.scene.screenRect(id); } }, opts || {}));
+  };
   (P._rail = P._rail || []).push({ id: 'ai', label: 'AI tools', icon: 'sparkle', order: 65 });
   M.defer({ id: 'stock', src: JS + 'le-stock.js', label: 'stock photos', rerender: ['apps', 'uploads'] /* (not Elements: it shows no stock photos; a redraw there lost the keyboard place) */, wrap: { uploads: function (o) { return o.tab === 'stock'; } }, idle: 9, features: ['studio.uploads'] });
   /* The stock gallery (le-studio-stock.js): the JustEdit collection, connected libraries, lightbox, connect guides. */

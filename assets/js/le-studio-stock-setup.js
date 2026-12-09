@@ -34,6 +34,8 @@
     eye: '<path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/>',
     eyeOff: '<path d="M3 3l18 18M10.6 6a9 9 0 011.4-.1c6 0 9.5 6.5 9.5 6.5a17 17 0 01-2.7 3.4M6.2 7.6C3.9 9.3 2.5 12 2.5 12S6 18.5 12 18.5a9 9 0 004-.9"/><path d="M9.9 9.9a3 3 0 004.2 4.2"/>',
     paste: '<rect x="6" y="4.5" width="12" height="16" rx="2"/><path d="M9.5 4.5V3.5h5v1M9 10h6M9 13.5h6M9 17h3.5"/>',
+    key: '<circle cx="8" cy="15" r="3.5"/><path d="M10.5 12.5L19 4M16 7l2.5 2.5M14 9l2 2"/>',
+    copy: '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5V6a1.5 1.5 0 0 0-1.5-1.5H6A1.5 1.5 0 0 0 4.5 6v8A1.5 1.5 0 0 0 6 15.5h2.5"/>',
     mail: '<rect x="3.5" y="5.5" width="17" height="13" rx="2"/><path d="M4 7l8 6 8-6"/>',
     bolt: '<path d="M13 3L5 13.5h6L10.5 21 19 10h-6z"/>',
     photos: '<rect x="3.5" y="5" width="17" height="14" rx="2.5"/><path d="M3.5 15.5l4.5-4.5 4 4 3-3 5.5 5.5"/><circle cx="15.5" cy="9.5" r="1.5"/>',
@@ -467,7 +469,7 @@
         if (!email || email.indexOf('@') < 1) { stl.setAttribute('data-state', 'err'); stl.innerHTML = ic('warn') + '<span>Enter the email address Openverse should confirm.</span>'; f.querySelector('input').focus(); return; }
         if (go) go.disabled = true;
         stl.setAttribute('data-state', 'checking'); stl.innerHTML = ic('spin', 'is-spin') + '<span>Registering with Openverse…</span>';
-        a.registerOpenverse({ name: 'JustEdit on this device', email: email }).then(function () {
+        a.registerOpenverse({ base: 'JustEdit', email: email }).then(function () {
           if (U().setSource) U().setSource('openverse', true);
           if (consent() !== 'allow') setConsent('allow');
           toast('Check your email to confirm Openverse');
@@ -496,9 +498,27 @@
         '<h2>Check your email</h2>' +
         '<p class="pls-lede">Openverse sent a link to ' + esc(o.email || 'your inbox') + '. Open it, then come back and press Connect. Until then, searches work as before.</p>' +
         '<p class="pls-saved">Client ID <code>' + esc(tail(o.clientId)) + '</code> · secret <code>' + esc(tail(o.clientSecret)) + '</code></p>' +
+        (o.clientId && o.clientSecret ? '<div class="pls-keep" role="group" aria-labelledby="pls-keep-h"><p class="pls-keep-h" id="pls-keep-h">' + ic('key') + '<b>Keep a copy of your client ID and secret</b></p>' +
+          '<p class="pls-keep-p">Openverse shows them only once. They are saved in this browser, so you can use them on another browser or device later: paste them under "I already have a client ID and secret". If you lose them, you can register again with the same email.</p>' +
+          '<div class="pls-keep-acts"><button type="button" class="btn btn-secondary btn-sm pls-keep-dl">' + ic('download') + 'Save as a file</button>' +
+          '<button type="button" class="btn btn-ghost btn-sm pls-keep-copy">' + ic('copy') + 'Copy both</button></div>' +
+          '<p class="pls-keep-st" role="status" aria-live="polite"></p></div>' : '') +
         '<p class="pls-status" role="status" aria-live="polite"></p>' +
         '<button type="button" class="sx-link pls-forget">Forget these and start again</button></div>');
       var st1 = b.querySelector('.pls-status');
+      var keepTxt = 'Openverse app for JustEdit\nEmail: ' + (o.email || '') + '\nClient ID: ' + (o.clientId || '') + '\nClient secret: ' + (o.clientSecret || '') +
+        '\n\nKeep this file private. To use it on another browser or device: Photos, Photo sources, Openverse, "I already have a client ID and secret".\n';
+      var kst = b.querySelector('.pls-keep-st');
+      if (b.querySelector('.pls-keep-dl')) b.querySelector('.pls-keep-dl').onclick = function () {
+        var url = URL.createObjectURL(new Blob([keepTxt], { type: 'text/plain' })), d = document.createElement('a');
+        d.href = url; d.download = 'justedit-openverse-keys.txt'; document.body.appendChild(d); d.click(); d.remove();
+        setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+        kst.textContent = 'Saved justedit-openverse-keys.txt to your downloads.';
+      };
+      if (b.querySelector('.pls-keep-copy')) b.querySelector('.pls-keep-copy').onclick = function () {
+        (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(keepTxt) : Promise.reject()).then(function () { kst.textContent = 'Copied. Paste it somewhere safe, such as a password manager.'; },
+          function () { kst.textContent = 'Could not copy here. Use Save as a file instead.'; });
+      };
       b.querySelector('.pls-forget').onclick = function () { a.setKeys({ openverse: { clientId: '', clientSecret: '', token: '', tokenExp: 0 } }); openverse(0, back); };
       var conn = btn('I confirmed it: connect', 'btn-gold pls-primary pls-connect', function () {
         conn.disabled = true;

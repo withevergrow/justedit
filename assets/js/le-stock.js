@@ -1110,9 +1110,18 @@
     return e ? { status: e.status, message: e.message, timeout: e.timeout, at: e.at } : null;
   }
 
-  function registerOpenverse(info) {
+  /* Openverse needs a different app name for every registration (a second account with the same name is refused),
+     so each one gets the base name plus a short random code, and a "name taken" answer retries once with a new code. */
+  function ovAppName(base) {
+    var code = '';
+    try { var b = new Uint8Array(6); crypto.getRandomValues(b); for (var i = 0; i < b.length; i++) code += (b[i] % 36).toString(36); }
+    catch (e) { code = Math.random().toString(36).slice(2, 8); }
+    return String(base || 'JustEdit').slice(0, 180) + ' ' + code + Date.now().toString(36).slice(-3);
+  }
+  function registerOpenverse(info, retried) {
     info = info || {};
-    var name = String(info.name || 'JustEdit on this device').slice(0, 200);
+    var base = info.base || info.name || 'JustEdit';
+    var name = ovAppName(base);
     var description = String(info.description || 'Design Studio on this device. Searches Openverse and keeps images locally.').slice(0, 500);
     var email = String(info.email || '').replace(/^\s+|\s+$/g, '');
     if (!email || email.indexOf('@') < 1 || email.indexOf('.', email.indexOf('@')) < 0) {
@@ -1127,6 +1136,9 @@
       var data = res.data || {};
       var clientId = data.client_id || data.clientId || '';
       var clientSecret = data.client_secret || data.clientSecret || '';
+      if (!res.ok && !retried && res.status === 400 && /name/i.test(JSON.stringify(data || {}))) {
+        return registerOpenverse({ base: base, description: info.description, email: info.email }, true);
+      }
       if (!res.ok || !clientId || !clientSecret) {
         var why = detailOf(data) || 'Openverse could not register this device.';
         var err = new Error(why);

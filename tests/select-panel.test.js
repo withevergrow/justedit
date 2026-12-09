@@ -78,6 +78,9 @@ cases['deselecting returns to the panel that was open; a panel opened by the per
   h.assert.equal((await state(page)).panel, 'text', 'the Text panel stays while adding');
   /* With nothing open, deselecting closes the panel it opened. */
   await page.evaluate(() => { window.LEStudio.scene.select([]); window.LEStudio.closePanel(); });
+  /* the panel slides out and the page glides wider first */
+  await page.waitForFunction(() => document.getElementById('sx-panel').hidden && !document.getElementById('sx-scene').style.transform, null, { timeout: 3000 });
+  await page.waitForTimeout(120);
   await clickLayer(h, page, s);
   await clickEmpty(page);
   h.assert.equal((await state(page)).panel, null, 'closed again');

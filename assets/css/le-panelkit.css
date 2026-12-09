@@ -775,7 +775,8 @@ html.pk-sheet-open, html.pk-sheet-open body { overflow: hidden; }
 .le-resize:focus-visible::before { opacity: 1; }
 .le-resize:focus-visible > i { background: var(--focus-ring); }
 .le-resizing, .le-resizing * { cursor: col-resize !important; user-select: none !important; -webkit-user-select: none !important; }
-.le-resizing .sx-panel, .le-resizing .ps-panel, .le-resizing .sx-panel-body > * { animation: none !important; transition: none !important; }
+/* paused, not none: taking the animation away and giving it back would play the panel's slide-in again when the drag ends */
+.le-resizing .sx-panel, .le-resizing .ps-panel, .le-resizing .sx-panel-body > * { animation-play-state: paused !important; transition: none !important; }
 .le-resizing iframe, .le-resizing canvas { pointer-events: none; }
 .le-will-close > :not(.le-resize) { opacity: .45; transition: opacity var(--pk-dur-fast) var(--pk-ease); }
 @media (min-width: 1024px) { .ps-panel { position: relative; } }

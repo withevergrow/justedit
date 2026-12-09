@@ -409,7 +409,9 @@ cases['/recipes/studio/ adjust, steps, undo and save'] = async ({ browser, base,
   h.assert(saved && saved.steps.some((s) => s.operation === 'rotate') && saved.steps.some((s) => s.operation === 'crop'), 'Saved with crop and rotation');
   const dl = await h.capture(page, () => page.click('#rx-file-dl'));
   h.assert(/\.jerecipe$/.test(dl.name) && JSON.parse(dl.buf.toString('utf8')).steps.length === saved.steps.length, 'Recipe file downloads');
-  const photo = await h.capture(page, () => page.click('#rx-download'));
+  await page.click('#rx-download');
+  await page.waitForSelector('#rx-dl-go:not([disabled])', { timeout: 30000 });
+  const photo = await h.capture(page, () => page.click('#rx-dl-go'));
   h.assert(/\.jpg$/.test(photo.name) && photo.buf.length > 1000, 'Photo downloads: ' + photo.name);
   h.assert.noErrors(page);
 };
@@ -450,6 +452,174 @@ cases['/recipes/studio/ opens a #r= share link and saves it'] = async ({ browser
   await bad.waitForSelector('#rx-shared.is-bad');
   h.assert(await bad.evaluate(() => !window.LERecipesPage.state.look), 'A broken link must not open a recipe');
   h.assert.noErrors(bad);
+};
+
+/* ---------- Look cards, the working overlay and the Download panel (December 2026) ---------- */
+/* Width and height of a JPEG (SOF marker) or a PNG (IHDR). */
+function imageSize(buf) {
+  if (buf[0] === 0x89 && buf[1] === 0x50) return { type: 'png', w: buf.readUInt32BE(16), h: buf.readUInt32BE(20) };
+  if (buf[0] === 0xFF && buf[1] === 0xD8) {
+    let o = 2;
+    while (o < buf.length) {
+      if (buf[o] !== 0xFF) { o++; continue; }
+      const m = buf[o + 1], len = buf.readUInt16BE(o + 2);
+      if (m >= 0xC0 && m <= 0xCF && m !== 0xC4 && m !== 0xC8 && m !== 0xCC) return { type: 'jpeg', w: buf.readUInt16BE(o + 7), h: buf.readUInt16BE(o + 5) };
+      o += 2 + len;
+    }
+  }
+  if (buf.slice(0, 4).toString() === 'RIFF' && buf.slice(8, 12).toString() === 'WEBP') return { type: 'webp' };
+  return { type: 'unknown' };
+}
+/* Mean colour difference and mean saturation of the left (before) and right (after) halves of a card. */
+function cardHalves(page, id) {
+  return page.evaluate((id) => {
+    const t = document.querySelector('#rx-looks .rx-tile[data-id="' + id + '"]');
+    const [a, b] = t.querySelectorAll('.rx-tile-art img');
+    const read = (img) => { const c = document.createElement('canvas'); c.width = 120; c.height = 90; const x = c.getContext('2d'); x.drawImage(img, 0, 0, 120, 90); return x.getImageData(0, 0, 120, 90).data; };
+    const da = read(a), db = read(b);
+    let diff = 0, n = 0;
+    for (let y = 0; y < 90; y++) for (let x = 60; x < 120; x++) { const i = (y * 120 + x) * 4; diff += Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]); n++; }
+    const r = t.querySelector('.rx-tile-art').getBoundingClientRect();
+    const clip = getComputedStyle(b).clipPath;
+    return { diff: diff / n / 3, width: r.width, clip, labels: [...t.querySelectorAll('.rx-ba span')].map((s) => s.textContent), name: t.querySelector('.rx-tile-name').textContent, group: t.querySelector('.rx-tile-g').textContent, a: a.src, b: b.src };
+  }, id);
+}
+
+cases['/recipes/studio/ look cards are large before and after previews, with and without a photo'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/recipes/studio/', 'desktop');
+  await page.waitForFunction(() => window.LERecipesPage && document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]').length >= 4, null, { timeout: 30000 });
+  /* No photo: the sample photos, a different one from card to card. */
+  const pics = await page.$$eval('#rx-looks .rx-tile.is-ready[data-id]', (t) => t.slice(0, 4).map((e) => e.querySelector('img.is-before').src));
+  h.assert(new Set(pics).size >= 3, 'cards rotate the sample photos: ' + pics.length);
+  const s = await cardHalves(page, 'teal-dream');
+  h.assert(s.width >= 150, 'a card is at least 150 px wide on desktop: ' + s.width);
+  h.assert.equal(s.labels.join('|'), 'Before|After', 'a card is labelled Before and After');
+  h.assert(/50%/.test(s.clip), 'the after half starts in the middle: ' + s.clip);
+  h.assert(s.a !== s.b && s.diff > 4, 'the two halves differ: ' + s.diff.toFixed(1));
+  h.assert(s.name === 'Teal Dream' && s.group.length > 1, 'name and group under the card: ' + s.name + ' / ' + s.group);
+  /* With a photo: every card is drawn from it. */
+  await page.click('.rx-sample');
+  await page.waitForFunction(() => document.body.classList.contains('rx-has-photo') && document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]').length >= 4, null, { timeout: 30000 });
+  const mine = await page.$$eval('#rx-looks .rx-tile.is-ready[data-id]', (t) => t.slice(0, 4).map((e) => e.querySelector('img.is-before').src));
+  h.assert.equal(new Set(mine).size, 1, 'with a photo, every card shows that photo');
+  const s2 = await cardHalves(page, 'teal-dream');
+  h.assert(s2.diff > 4, 'the photo card shows a real after half: ' + s2.diff.toFixed(1));
+  /* Phone: two cards per row. */
+  const ph = await studioWithSample(browser, base, h, 'phone');
+  await ph.click('.rx-tab[data-tab="looks"]');
+  await ph.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]').length >= 2, null, { timeout: 30000 });
+  const tops = await ph.$$eval('#rx-looks .rx-tile', (t) => t.slice(0, 3).map((e) => Math.round(e.getBoundingClientRect().top)));
+  h.assert(tops[0] === tops[1] && tops[2] > tops[1], 'two cards per row on a phone: ' + tops);
+  h.assert.noErrors(page);
+  h.assert.noErrors(ph);
+};
+
+cases['/recipes/studio/ the working overlay shows while a look renders and leaves nothing behind'] = async ({ browser, base, h }) => {
+  const page = await studioWithSample(browser, base, h, 'desktop');
+  h.assert(!(await page.evaluate(() => !!window.LE.aiShimmer)), 'the overlay is not loaded before it is needed');
+  /* Watch every overlay: record when one is put on the page. */
+  await page.evaluate(() => new Promise((ok) => { const s = document.createElement('script'); s.src = '../../assets/js/le-ai-shimmer.js'; s.onload = ok; document.head.appendChild(s); }));
+  await page.evaluate(() => {
+    window.__shim = { attached: 0, shown: 0 };
+    const real = LE.aiShimmer.attach;
+    LE.aiShimmer.attach = function (t, o) { window.__shim.attached++; return real(t, Object.assign({}, o, { delay: 0 })); };
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.hasAttribute('data-le-shimmer')) window.__shim.shown++; }))).observe(document.body, { childList: true, subtree: true });
+  });
+  await pickLook(page, 'x-noir');
+  await wait(400);
+  const r = await page.evaluate(() => ({ attached: window.__shim.attached, shown: window.__shim.shown, left: document.querySelectorAll('[data-le-shimmer], .le-shim-cv').length, live: LE.aiShimmer.count() }));
+  h.assert(r.attached >= 1 && r.shown >= 1, 'an overlay was attached during the render: ' + JSON.stringify(r));
+  h.assert(r.left === 0 && r.live === 0, 'no overlay or canvas is left after: ' + JSON.stringify(r));
+  /* Directly: a canvas over the photo while it runs, the pill text, gone after stop(). */
+  const d = await page.evaluate(async () => {
+    const hd = LE.aiShimmer.attach(document.getElementById('rx-compare'), { text: 'Applying the look on this device' });
+    hd.setProgress(0.4);
+    await new Promise((r) => setTimeout(r, 500));
+    const on = document.querySelector('#rx-compare .le-shim.is-on canvas') ? 1 : 0;
+    const pill = (document.querySelector('#rx-compare .le-shim-pill') || {}).textContent;
+    const st = LE.aiShimmer.stats();
+    hd.stop();
+    await new Promise((r) => setTimeout(r, 400));
+    return { on, pill, frames: st.frames, avg: st.avg, left: document.querySelectorAll('[data-le-shimmer]').length };
+  });
+  h.assert(d.on === 1 && d.frames > 3, 'the overlay draws: ' + JSON.stringify(d));
+  h.assert(/on this device… 40%$/.test(d.pill), 'progress in the pill: ' + d.pill);
+  h.assert(d.avg < 4, 'a frame costs little: ' + d.avg.toFixed(2) + ' ms');
+  h.assert.equal(d.left, 0, 'stop() removes the overlay');
+  h.assert.noErrors(page);
+};
+
+cases['/recipes/studio/ Download panel: formats, quality and size, size presets, camera details, file name'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/recipes/studio/', 'desktop');
+  await page.waitForFunction(() => window.LERecipesPage);
+  /* A 2400 x 1600 JPEG photo with a camera details (Exif) block. */
+  await page.evaluate(async () => {
+    const c = document.createElement('canvas'); c.width = 2400; c.height = 1600;
+    const x = c.getContext('2d'); const g = x.createLinearGradient(0, 0, 2400, 1600); g.addColorStop(0, '#c63'); g.addColorStop(1, '#36c'); x.fillStyle = g; x.fillRect(0, 0, 2400, 1600);
+    for (let i = 0; i < 400; i++) { x.fillStyle = 'hsl(' + (i * 37 % 360) + ',60%,50%)'; x.fillRect((i * 97) % 2400, (i * 53) % 1600, 40, 40); }
+    const jpg = new Uint8Array(await (await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.9))).arrayBuffer());
+    const tiff = [0x4D, 0x4D, 0x00, 0x2A, 0x00, 0x00, 0x00, 0x08, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00];
+    const body = [0x45, 0x78, 0x69, 0x66, 0x00, 0x00].concat(tiff), len = body.length + 2;
+    const app1 = [0xFF, 0xE1, len >> 8, len & 255].concat(body);
+    const out = new Uint8Array(jpg.length + app1.length); out.set(jpg.slice(0, 2)); out.set(app1, 2); out.set(jpg.slice(2), 2 + app1.length);
+    await LERecipesPage.usePhoto(new File([out], 'beach.jpg', { type: 'image/jpeg' }));
+  });
+  await page.waitForFunction(() => window.LERecipesPage.idle(), null, { timeout: 20000 });
+  await pickLook(page, 'teal-dream');
+  await page.click('#rx-download');
+  await page.waitForSelector('#rx-dl-go:not([disabled])', { timeout: 30000 });
+  /* Formats: exactly the ones this browser can write. */
+  const offered = await page.$$eval('#rx-dl-fmt button', (b) => b.map((x) => x.dataset.v));
+  const can = await page.evaluate(() => Promise.all(['webp', 'avif'].map((f) => new Promise((r) => { const c = document.createElement('canvas'); c.width = 2; c.height = 2; c.toBlob((b) => r(b && b.type === 'image/' + f ? f : null), 'image/' + f, 0.8); })))).then((l) => ['jpeg', 'png'].concat(l.filter(Boolean)));
+  h.assert.equal(offered.slice().sort().join(','), can.slice().sort().join(','), 'formats offered: ' + offered);
+  h.assert.equal(await page.getAttribute('#rx-dl-fmt [aria-checked="true"]', 'data-v'), 'jpeg', 'JPG by default');
+  h.assert.equal(await page.inputValue('#rx-dl-name'), 'beach-teal-dream', 'default file name is photo and look');
+  h.assert.equal(await page.isChecked('#rx-dl-meta'), false, 'camera details are removed by default');
+  /* Quality changes the estimated size. */
+  const estAt = async (q) => { await page.$eval('#rx-dl-q', (e, q) => { e.value = String(q); e.dispatchEvent(new Event('input', { bubbles: true })); }, q); await page.waitForFunction(() => /KB|MB/.test(document.querySelector('#rx-dl-est b').textContent)); return page.textContent('#rx-dl-est b'); };
+  const toKB = (t) => { const m = /([\d.]+)\s*(KB|MB)/.exec(t); return m ? +m[1] * (m[2] === 'MB' ? 1024 : 1) : 0; };
+  const lo = await estAt(40), hi = await estAt(100);
+  h.assert(toKB(hi) > toKB(lo) * 1.3, 'higher quality, larger estimate: ' + lo + ' / ' + hi);
+  await estAt(90);
+  /* Size preset 1080: the download is 1080 px on its long edge; metadata is not in it; the name is respected. */
+  await page.click('#rx-dl-size [data-v="1080"]');
+  await page.fill('#rx-dl-name', 'holiday shot');
+  const one = await h.capture(page, () => page.click('#rx-dl-go'));
+  const s1 = imageSize(one.buf);
+  h.assert.equal(one.name, 'holiday shot.jpg', 'file name respected');
+  h.assert(s1.type === 'jpeg' && s1.w === 1080 && s1.h === 720, 'JPG at 1080 x 720: ' + JSON.stringify(s1));
+  h.assert(one.buf.indexOf('Exif') < 0, 'no camera details by default');
+  /* PNG, custom width, camera details kept is not offered for PNG. */
+  await page.click('#rx-download');
+  await page.waitForSelector('#rx-dl-go:not([disabled])', { timeout: 30000 });
+  h.assert.equal(await page.getAttribute('#rx-dl-size [aria-checked="true"]', 'data-v'), '1080', 'the last choices are remembered');
+  await page.click('#rx-dl-fmt [data-v="png"]');
+  h.assert(await page.isDisabled('#rx-dl-meta'), 'camera details only for JPG');
+  h.assert(await page.isHidden('#rx-dl-q-sec'), 'no quality for PNG');
+  await page.click('#rx-dl-size [data-v="width"]');
+  await page.fill('#rx-dl-w', '600');
+  const two = await h.capture(page, () => page.click('#rx-dl-go'));
+  const s2 = imageSize(two.buf);
+  h.assert(/\.png$/.test(two.name) && s2.type === 'png' && s2.w === 600 && s2.h === 400, 'PNG 600 x 400: ' + two.name + ' ' + JSON.stringify(s2));
+  /* JPG with camera details kept. */
+  await page.click('#rx-download');
+  await page.waitForSelector('#rx-dl-go:not([disabled])', { timeout: 30000 });
+  await page.click('#rx-dl-fmt [data-v="jpeg"]');
+  await page.click('#rx-dl-size [data-v="original"]');
+  await page.check('#rx-dl-meta');
+  const three = await h.capture(page, () => page.click('#rx-dl-go'));
+  const s3 = imageSize(three.buf);
+  h.assert(s3.w === 2400 && s3.h === 1600, 'original size: ' + JSON.stringify(s3));
+  h.assert(three.buf.indexOf('Exif') > 0, 'camera details kept when asked');
+  /* Batch: the same choices, shown in the Batch tab. */
+  await page.click('.rx-tab[data-tab="batch"]');
+  await page.waitForFunction(() => /JPG/.test(document.getElementById('rx-batch-fmt').textContent));
+  await page.click('#rx-batch-opts');
+  await page.waitForSelector('#rx-dl-use');
+  await page.click('#rx-dl-fmt [data-v="png"]');
+  await page.click('#rx-dl-use');
+  await page.waitForFunction(() => /^Saved as PNG/.test(document.getElementById('rx-batch-fmt').textContent));
+  h.assert.noErrors(page);
 };
 
 module.exports = cases;

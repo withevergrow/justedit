@@ -23,7 +23,7 @@ async function setup(browser, base, h, vp, cfg) {
     if (req.method() === 'OPTIONS') return route.fulfill({ status: 204, headers: CORS });
     const url = new URL(req.url());
     const json = (status, b) => route.fulfill({ status, contentType: 'application/json', body: JSON.stringify(b), headers: CORS });
-    net.calls.push({ host: url.hostname, path: url.pathname, method: req.method(), key: url.searchParams.get('key') || req.headers().authorization || '' });
+    net.calls.push({ host: url.hostname, path: url.pathname, method: req.method(), body: req.postData() || '', key: url.searchParams.get('key') || req.headers().authorization || '' });
     if (url.pathname === '/v1/auth_tokens/register/') return json(201, { client_id: 'CID-test-0001', client_secret: 'SEC-test-0002', name: 'JustEdit', msg: 'Check your email' });
     if (url.pathname === '/v1/auth_tokens/token/') return net.ovVerified ? json(200, { access_token: 'TOKEN-test', expires_in: 36000 }) : json(401, { detail: 'Verify your email first.' });
     if (url.pathname === '/v1/rate_limit/') return json(200, { requests_today: 3 });
@@ -239,6 +239,11 @@ cases['Unsplash guide: five steps, never the Secret key; Openverse: register wit
   await page.keyboard.press('Enter');
   await page.waitForSelector('.pls-ov .pls-guide[data-provider="openverse"][data-step="1"]', { timeout: 6000 });
   h.assert(/me@example\.com/.test(await page.textContent('.pls-ov')) && /••••0001/.test(await page.textContent('.pls-ov')), 'says where the email went; the ID masked');
+  /* keep a copy: Openverse shows the secret once */
+  h.assert(/only once/.test(await page.textContent('.pls-ov .pls-keep')) && /same email/.test(await page.textContent('.pls-ov .pls-keep')), 'explains it is shown once and how to redo it');
+  const [kdl] = await Promise.all([page.waitForEvent('download'), page.click('.pls-ov .pls-keep-dl')]);
+  const ktxt = require('fs').readFileSync(await kdl.path(), 'utf8');
+  h.assert(kdl.suggestedFilename() === 'justedit-openverse-keys.txt' && /CID-test-0001/.test(ktxt) && /SEC-test-0002/.test(ktxt), 'saves both as a file');
   await page.click('.pls-ov .pls-connect');
   await page.waitForSelector('.pls-ov .pls-status[data-state="err"]', { timeout: 6000 });
   net.ovVerified = true;
@@ -247,6 +252,7 @@ cases['Unsplash guide: five steps, never the Secret key; Openverse: register wit
   h.assert.equal(await page.evaluate(() => LE.stock.anonymous()), false, 'connected: no anonymous budget now');
   const reg = net.calls.find((c) => c.path === '/v1/auth_tokens/register/');
   h.assert(reg && reg.method === 'POST', 'registered');
+  h.assert(/^JustEdit [0-9a-z]{9}$/.test(JSON.parse(reg.body || '{}').name || ''), 'a different app name every time: ' + (reg && reg.body));
   h.assert.noErrors(page, [/Failed to load resource/, /401/]);
 };
 

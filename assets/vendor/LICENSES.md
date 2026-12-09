@@ -76,10 +76,11 @@ The `.woff` files the original 44 families shipped for pdf-lib were removed: PDF
 | JustEdit stickers | original artwork, 2026 (142 stickers: 42 in `scripts/fetch-assets.js`, 100 more in `scripts/stickers-more.js`) | JustEdit (no upstream license) | `assets/data/stickers.json` | hand-authored SVG; sticker-like withicons styles (sticker, anime, plush, clay, gothic, kawaii) are the MIT withicons packs above |
 | withicons | 0.6.0 (`@withicons/core`, `@withicons/core-plus`, `@withicons/soft3d`, `@withicons/holiday`; 1000 icons × 34 styles) | MIT | `assets/data/withicons/*.json`, `assets/vendor/licenses/withicons-LICENSE.txt` | https://withicons.com · https://github.com/withicons |
 | AI service logos (OpenAI, Gemini, Perplexity, Google) | from Lobe Icons, as served by withevergrow.com | MIT | `assets/img/evergrow/engines/*.svg` | https://github.com/lobehub/lobe-icons |
+| Coding agent logos (Claude Code, Claude, Codex, Cursor, Gemini CLI, GitHub Copilot, Windsurf, Cline, OpenCode) | Lobe Icons, `@lobehub/icons-static-svg` 1.107.0 (titles removed; one-colour marks filled #16161A for a light chip) | MIT | `assets/img/agents/*.svg` (`any.svg` is the Lucide terminal icon, ISC) | https://github.com/lobehub/lobe-icons |
 
 Icon JSON is the Iconify collection format. Lucide’s license is ISC. Phosphor and Fluent Emoji are MIT. Bodies are sanitized at build time (no script, event handlers, `foreignObject`, or external URLs).
 
-The AI service logos name the services in the Powered by Evergrow strip; the marks belong to their owners. The Evergrow mark, wordmark and photos in `assets/img/evergrow/` are Evergrow's own (Evergrow runs JustEdit).
+The AI service logos name the services in the Powered by Evergrow strip, and the coding agent logos name the agents in the agent quick start (home page, recipes page, agents.justedit.io); the marks belong to their owners. The Evergrow mark, wordmark and photos in `assets/img/evergrow/` are Evergrow's own (Evergrow runs JustEdit).
 
 ## Illustrations
 

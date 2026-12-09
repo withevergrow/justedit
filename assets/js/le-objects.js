@@ -3487,12 +3487,24 @@
     ctx.stroke();
   };
 
-  P.hitTest = function (x, y) {
+  /* The layer under a point. Words win over a large decoration on top of them (a graphic, sticker or shape covering
+     35% of the page or more, not a photo frame): a click on the words picks the words. `raw` gives the topmost layer
+     whatever it is (Alt+click, and a second click on the words, reach the decoration that way; see _down). */
+  P.hitTest = function (x, y, raw) {
     var layers = this._doc.layers;
     for (var i = layers.length - 1; i >= 0; i--) {
       var layer = layers[i];
       if (layer.type === 'group' || layer.type === 'adjust' || layer.visible === false || this._hidden(layer) || this._locked(layer)) continue;
-      if (this._hits(layer, x, y)) return layer.id;
+      if (this._hits(layer, x, y)) {
+        if (!raw && this._bigDecor(layer)) {
+          for (var j = i - 1; j >= 0; j--) {
+            var t = layers[j];
+            if (t.type !== 'text' || t.visible === false || this._hidden(t) || this._locked(t)) continue;
+            if (this._hits(t, x, y)) return t.id;
+          }
+        }
+        return layer.id;
+      }
     }
     for (var g = layers.length - 1; g >= 0; g--) {
       var group = layers[g];
@@ -3500,6 +3512,14 @@
       if (x >= group.x && y >= group.y && x <= group.x + group.w && y <= group.y + group.h) return group.id;
     }
     return null;
+  };
+  /* A decoration large enough to sit over words by accident: a graphic, shape or drawing covering 35% of the page or
+     more. Photos, photo frames and shapes filled with a photo are not (people click those to change the photo). */
+  P._bigDecor = function (layer) {
+    if (!layer || (layer.type !== 'svg' && layer.type !== 'shape' && layer.type !== 'path') || layer.frame) return false;
+    if (layer.fill && typeof layer.fill === 'object' && (layer.fill.assetId || layer.fill.type === 'image')) return false;
+    var page = (this._doc.width || 1) * (this._doc.height || 1);
+    return Math.abs((layer.w || 0) * (layer.h || 0)) >= 0.35 * page;
   };
   P._hits = function (layer, x, y) {
     if (layer.type === 'path') return this._hitPath(layer, x, y);
@@ -3765,6 +3785,10 @@
       return;
     }
     var leaf = this._find(this.hitTest(doc.x, doc.y));
+    /* Words under a large decoration (hitTest): Alt+click picks the decoration itself; otherwise it is `under`, which
+       a second click on the selected words picks (and a drag that starts on it while it is selected moves it). */
+    var top = leaf ? this._find(this.hitTest(doc.x, doc.y, true)) : null, under = null;
+    if (top && top !== leaf) { if (e.altKey && this._tool === 'select') leaf = top; else under = top; }
     var now = Date.now();
     var tapped = this._lastTap && leaf && this._lastTap.id === leaf.id && now - this._lastTap.t < 320 && Math.abs(local.x - this._lastTap.x) < 28 && Math.abs(local.y - this._lastTap.y) < 28;
     this._lastTap = { t: now, x: local.x, y: local.y, id: leaf ? leaf.id : null };
@@ -3808,9 +3832,16 @@
       };
       return;
     }
+    var clickSid = sid;
+    if (under && !additive) {
+      var usid = this._topGroup(under.id);
+      if (this._sel.indexOf(usid) >= 0) sid = usid;
+      else if (this._sel.length === 1 && this._sel[0] === sid && e.detail < 2) clickSid = usid;
+    }
     this._gesture = {
       type: 'pending',
       sid: sid,
+      clickSid: clickSid,
       leaf: leaf.id,
       additive: additive,
       pointerType: e.pointerType || 'mouse',
@@ -3906,7 +3937,7 @@
         var i = set.indexOf(g.sid);
         if (i >= 0) set.splice(i, 1); else set.push(g.sid);
         this.select(set);
-      } else this.select([g.sid]);
+      } else this.select([g.clickSid || g.sid]);
     }
     if (g.type === 'marquee') {
       this._marqueeEl.classList.remove('is-on');

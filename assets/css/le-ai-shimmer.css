@@ -1,0 +1,24 @@
+/* JustEdit: the "working on this device" overlay (le-ai-shimmer.js). Loaded with it, on demand. Prefix: le-shim. */
+.le-shim { position: absolute; inset: 0; z-index: 3; pointer-events: none; overflow: hidden; border-radius: inherit; opacity: 0; transition: opacity 0.25s cubic-bezier(0.22, 1, 0.36, 1); contain: strict; }
+.le-shim.is-rect { inset: auto; left: 0; top: 0; border-radius: 0; }
+.le-shim.is-on { opacity: 1; }
+.le-shim.is-off { opacity: 0; transition: opacity 0.2s cubic-bezier(0.4, 0, 1, 1); }
+/* A light veil so the dots read on bright photos; the photo stays visible below. */
+.le-shim-veil { position: absolute; inset: 0; background: radial-gradient(120% 90% at 50% 45%, rgba(12, 10, 24, 0.14), rgba(12, 10, 24, 0.32)); }
+.le-shim-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; mix-blend-mode: screen; }
+.le-shim-pill {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); display: inline-flex; align-items: center; gap: 9px;
+  max-width: calc(100% - 24px); box-sizing: border-box; padding: 9px 16px 9px 13px; border-radius: 999px;
+  background: rgba(16, 14, 28, 0.62); color: #fff; font: 600 13.5px/1.25 var(--font, system-ui, sans-serif); letter-spacing: 0.005em;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.28), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+  -webkit-backdrop-filter: blur(10px) saturate(1.3); backdrop-filter: blur(10px) saturate(1.3);
+  font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+.le-shim-t { overflow: hidden; text-overflow: ellipsis; }
+.le-shim-dot { flex: none; width: 8px; height: 8px; border-radius: 50%; background: conic-gradient(from 0deg, #9fd8ff, #d7a8ff, #ffc2a8, #b5ffd9, #9fd8ff); box-shadow: 0 0 10px rgba(190, 170, 255, 0.9); animation: le-shim-pulse 1.6s ease-in-out infinite; }
+@keyframes le-shim-pulse { 0%, 100% { transform: scale(0.8); opacity: 0.7; } 50% { transform: scale(1.15); opacity: 1; } }
+/* Reduced motion: a still dotted veil that slowly breathes. */
+.le-shim.is-still.is-on { animation: le-shim-breathe 2.8s ease-in-out infinite; }
+.le-shim.is-still .le-shim-dot { animation: none; }
+@keyframes le-shim-breathe { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .le-shim, .le-shim.is-off { transition-duration: 0.01s; } }
