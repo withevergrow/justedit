@@ -60,28 +60,102 @@ cases['Apps: a Generate group, makers found by search, best group first, order b
   h.assert.noErrors(page);
 };
 
-cases['Ctrl+K and / in the studio: studio results first, Enter opens one in place'] = async ({ browser, base, h }) => {
+cases['Ctrl+K and / in the studio: the studio quick search, Enter opens a result in place'] = async ({ browser, base, h }) => {
   const page = await studio(browser, base, h);
   await page.evaluate(() => { window.LEStudio.scene.select([]); if (document.activeElement) document.activeElement.blur(); });
   await page.keyboard.press('Control+k');
-  await page.waitForSelector('dialog.le-sx[open]');
-  await page.fill('dialog.le-sx input', 'pattern');
-  await page.waitForSelector('dialog.le-sx a[data-local]', { timeout: 15000 });
-  const first = await page.textContent('dialog.le-sx .sx-sec h3');
-  h.assert(/in this studio/i.test(first), 'the studio section comes first');
-  h.assert(/Pattern maker/.test(await page.textContent('dialog.le-sx a[data-local]')), 'Pattern maker listed');
-  await page.press('dialog.le-sx input', 'Enter');
+  await page.waitForSelector('dialog.le-qs[open]');
+  h.assert.equal(await page.locator('dialog.le-sx[open]').count(), 0, 'not the site search');
+  await page.fill('dialog.le-qs input', 'pattern');
+  await page.waitForFunction(() => (window.LEStudioSearch.results()[0] || {}).name === 'Pattern maker', null, { timeout: 15000 });
+  h.assert(/Tools/.test(await page.evaluate(() => window.LEStudioSearch.results()[0].section)), 'tools come first');
+  await page.press('dialog.le-qs input', 'Enter');
   await page.waitForSelector('#sx-modal .sxpm', { timeout: 20000 });
-  h.assert(!(await page.evaluate(() => document.querySelector('dialog.le-sx').open)), 'the search closes');
+  h.assert(!(await page.evaluate(() => window.LEStudioSearch.isOpen())), 'the search closes');
   h.assert(/\/studio\/?/.test(new URL(page.url()).pathname), 'no page change');
 
   await page.keyboard.press('Escape');
   await page.evaluate(() => { if (document.activeElement) document.activeElement.blur(); });
   await page.keyboard.press('/');
-  await page.waitForSelector('dialog.le-sx[open]');
-  await page.fill('dialog.le-sx input', 'shape generator');
-  await page.waitForSelector('dialog.le-sx a[data-local]', { timeout: 15000 });
-  h.assert(/Shape generator/.test(await page.textContent('dialog.le-sx a[data-local]')), '/ search finds the shape generator');
+  await page.waitForSelector('dialog.le-qs[open]');
+  await page.fill('dialog.le-qs input', 'shape generator');
+  await page.waitForFunction(() => (window.LEStudioSearch.results()[0] || {}).name === 'Shape generator', null, { timeout: 15000 });
+  /* typos within a letter or two still find the tool */
+  await page.fill('dialog.le-qs input', 'remvoe backgorund');
+  await page.waitForFunction(() => (window.LEStudioSearch.results()[0] || {}).name === 'Remove background', null, { timeout: 5000 });
+  h.assert.noErrors(page);
+};
+
+cases['Studio quick search: "text behind image" puts Text behind a photo first, no unrelated generators'] = async ({ browser, base, h }) => {
+  const page = await studio(browser, base, h);
+  await page.click('#sx-head [data-search]');
+  await page.waitForSelector('dialog.le-qs[open]');
+  await page.fill('dialog.le-qs input', 'text behind image');
+  await page.waitForFunction(() => window.LEStudioSearch.results().length > 0, null, { timeout: 15000 });
+  await page.waitForTimeout(600);
+  const r = await page.evaluate(() => window.LEStudioSearch.results().filter((x) => /Tools/.test(x.section)).map((x) => x.name));
+  h.assert.equal(r[0], 'Text behind a photo', 'the feature is first');
+  ['Texture backgrounds', 'Woven'].forEach((n) => h.assert(!r.includes(n), n + ' is not listed'));
+  h.assert.equal(await page.locator('dialog.le-qs .is-active kbd.qs-enter').count(), 1, 'the Enter keycap shows on the active row');
+  h.assert.equal(await page.evaluate(() => [...document.querySelectorAll('dialog.le-qs .qs-enter')].filter((k) => getComputedStyle(k).visibility === 'visible').length), 1, 'and only there');
+  h.assert.noErrors(page);
+};
+
+cases['Studio quick search: only Design Studio results in the Design Studio, only PDF results in the PDF Studio'] = async ({ browser, base, h }) => {
+  const page = await studio(browser, base, h);
+  await page.keyboard.press('Control+k');
+  await page.waitForSelector('dialog.le-qs[open]');
+  const chips = await page.evaluate(() => [...document.querySelectorAll('dialog.le-qs .qs-chips button')].map((b) => b.textContent));
+  h.assert.equal(chips.join(','), 'All,Tools,Templates,Elements,Photos,Vectors,Fonts,Help', 'design chips');
+  await page.fill('dialog.le-qs input', 'merge pdf');
+  await page.waitForTimeout(1500);
+  const d = await page.evaluate(() => window.LEStudioSearch.results().map((x) => x.key));
+  h.assert(!d.some((k) => /^p:/.test(k)), 'no PDF Studio tools in the Design Studio');
+  h.assert(!d.some((k) => /^g:help\/(merge|split|sign-a-pdf|compress)/.test(k)), 'no PDF guides in the Design Studio');
+
+  const pdf = await h.open(browser, base, '/pdf-studio/', 'desktop');
+  await pdf.waitForFunction(() => window.PS && window.PS.S);
+  await h.settle(pdf);
+  await pdf.keyboard.press('Control+k');
+  await pdf.waitForSelector('dialog.le-qs[open]');
+  const pchips = await pdf.evaluate(() => [...document.querySelectorAll('dialog.le-qs .qs-chips button')].map((b) => b.textContent));
+  h.assert.equal(pchips.join(','), 'All,Tools,Pages,Help', 'PDF chips');
+  await pdf.fill('dialog.le-qs input', 'remove background');
+  await pdf.waitForTimeout(1500);
+  const p = await pdf.evaluate(() => window.LEStudioSearch.results().map((x) => x.key));
+  h.assert(!p.some((k) => /^(t|a|tp|ph|vx):/.test(k)), 'no Design Studio tools, templates, photos or vectors in the PDF Studio');
+  await pdf.fill('dialog.le-qs input', 'combine pdfs');
+  await pdf.waitForFunction(() => (window.LEStudioSearch.results()[0] || {}).name === 'Merge files', null, { timeout: 10000 });
+  h.assert.noErrors(pdf);
+};
+
+cases['Studio quick search: nothing cropped at desktop, tablet and phone sizes, results scroll inside'] = async ({ browser, base, h }) => {
+  const page = await studio(browser, base, h);
+  for (const [w, hh] of [[1440, 900], [820, 1180], [390, 844]]) {
+    await page.setViewportSize({ width: w, height: hh });
+    await page.click('#sx-head [data-search]');
+    await page.waitForSelector('dialog.le-qs[open]');
+    await page.fill('dialog.le-qs input', 'text');
+    await page.waitForTimeout(1200);
+    const m = await page.evaluate(() => {
+      const dl = document.querySelector('dialog.le-qs').getBoundingClientRect();
+      const body = document.querySelector('dialog.le-qs .qs-body');
+      const out = [...document.querySelectorAll('dialog.le-qs .qs-row, dialog.le-qs .qs-chips, dialog.le-qs .qs-top')].filter((e) => {
+        const r = e.getBoundingClientRect();
+        return r.left < dl.left - 1 || r.right > dl.right + 1;
+      }).length;
+      const rows = [...document.querySelectorAll('dialog.le-qs .qs-row')].map((e) => e.getBoundingClientRect().left);
+      return { dl: [dl.top, dl.bottom, dl.left, dl.right], vw: innerWidth, vh: innerHeight, out, scrolls: getComputedStyle(body).overflowY, more: body.scrollHeight > body.clientHeight,
+        fade: body.classList.contains('is-more'), aligned: new Set(rows.map((x) => Math.round(x))).size };
+    });
+    h.assert(m.dl[0] >= 0 && m.dl[1] <= m.vh + 1 && m.dl[2] >= 0 && m.dl[3] <= m.vw + 1, w + ': the panel is inside the window ' + JSON.stringify(m));
+    h.assert.equal(m.out, 0, w + ': nothing sticks out sideways');
+    h.assert.equal(m.scrolls, 'auto', w + ': results scroll inside the panel');
+    if (m.more) h.assert(m.fade, w + ': a fade shows there is more');
+    h.assert.equal(m.aligned, 1, w + ': rows line up in one column');
+    if (w === 390) h.assert(m.dl[3] - m.dl[2] >= 389, 'phone: a full-width sheet');
+    await page.keyboard.press('Escape');
+  }
   h.assert.noErrors(page);
 };
 

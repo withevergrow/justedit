@@ -173,6 +173,13 @@
       LE.modules.need('profile').then(function () { if (LE.profile.mountSwitcher) LE.profile.mountSwitcher(swh, { where: 'pdf' }); }).catch(function () {});
     }
     pop.appendChild(btn('ps-opt', '<strong>Business profile…</strong><small>Name, logo, colours, address, tax numbers, bank · on this device</small>', { 'data-le-profile-open': '', 'data-le-help': 'profile-open' }));
+    /* The first-run welcome (le-welcome.js), on request. */
+    if (global.LEWelcome) {
+      pop.appendChild(el('h3', 'ps-sec-title', 'Help'));
+      var wel = btn('ps-opt', '<strong>Show the welcome again</strong><small>Where files go and how to use it offline</small>', { 'data-ps-welcome': '' });
+      wel.addEventListener('click', function () { pop.hidden = true; global.LEWelcome.open({ from: 'menu' }); });
+      pop.appendChild(wel);
+    }
     pop.hidden = false;
     var r = anchor.getBoundingClientRect();
     pop.style.top = Math.min(global.innerHeight - pop.offsetHeight - 8, r.bottom + 8) + 'px';

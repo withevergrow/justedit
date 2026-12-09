@@ -915,6 +915,8 @@
       '</div>' +
       '<button type="button" class="btn btn-ghost sx-designs-btn sx-head-act" data-cmd="yourDesigns" aria-label="Your designs" title="Your designs: every design saved on this device">' + ic('projects') + '<span class="sx-l-long">Your designs</span><span class="sx-l-short" data-l="Designs" aria-hidden="true"></span></button>' +
       '<span class="sx-grow"></span>' +
+      /* The quick search (app.js opens le-studio-search.js on any [data-search]); "/" and Ctrl+K open it too. */
+      '<button type="button" class="sx-iconbtn sx-head-search le-qs-btn has-label" data-search aria-label="Search the studio (/)" title="Search tools, templates, photos and help (/ or Ctrl+K)">' + ic('search') + '<span>Search</span><kbd aria-hidden="true">/</kbd></button>' +
       '<button type="button" class="sx-iconbtn sx-head-act has-label" data-cmd="undo" aria-label="Undo (Ctrl+Z)" title="Undo (Ctrl+Z)"' + (S.canUndo ? '' : ' disabled') + '>' + ic('undo') + '<span>Undo</span></button>' +
       '<button type="button" class="sx-iconbtn sx-head-act sx-redo has-label" data-cmd="redo" aria-label="Redo (Ctrl+Shift+Z)" title="Redo (Ctrl+Shift+Z)"' + (S.canRedo ? '' : ' disabled') + '>' + ic('redo') + '<span>Redo</span></button>' +
       modeSeg() +
@@ -1576,6 +1578,8 @@
     function it(cmd, icon, label) { return E.tool.querySelector('[data-cmd="' + cmd + '"]') ? '' : '<button type="button" data-cmd="' + cmd + '" data-from-more>' + ic(icon) + esc(label) + '</button>'; }
     var out = it('opacity', 'opacity', 'Transparency…');
     if (t === 'text') out += it('upper', 'upper', l && l.uppercase ? 'Normal case' : 'Uppercase') + (PANELS._cmds && PANELS._cmds.fields && !E.tool.querySelector('[data-cmd^="fields:"]') ? it('fields:make', 'sheet', 'Make it fillable') : '');
+    /* a text behind a subject (le-studio-textfx.js): its dialog opens again from here */
+    if (t === 'text' && l && scene.layers().slice(scene.layers().findIndex(function (x) { return x.id === l.id; }) + 1).some(function (x) { return x.type === 'image' && x.cutout && /^Subject \(in front/.test(x.name || ''); })) out += it('photoTextBehind', 'text', 'Edit text behind');
     if (t === 'image') out += it('photoPage:adjust', 'adjust', 'Adjust') + it('photoPage:effects', 'sparkle', 'Effects') + it('photoTextBehind', 'text', 'Text behind subject') + it('tool:upscale', 'upscale', 'Upscale') + it('redactStart', 'shield', 'Hide parts') + it('setBg', 'background', 'Set as background') + it('resetLayer', 'reset', 'Reset edits') + it('tool:metadata', 'metadata', 'Photo details');
     if (t === 'shape' || t === 'svg' || t === 'path' || t === 'group') out += it('flipMenu', 'flip', 'Flip…');
     return out;
@@ -1628,14 +1632,15 @@
     var mw = m.offsetWidth || 132, mh = m.offsetHeight || 36;
     var x = (rect.left + rect.right) / 2 - sr.left - mw / 2;
     /* above the selection, clear of the rotate knob; below it when there is no room above; then beside it (right, then
-       left); only a selection that fills the whole stage gets the bar on top of it, pinned to the stage's top edge */
+       left); only a selection that fills the whole stage gets the bar on top of it, pinned to the stage's bottom edge
+       (the top edge hid the rotate knob and the top handle, e.g. a photo opened on a 1280 x 720 laptop) */
     var y = rect.top - sr.top - mh - 46;
     if (y < 8) y = rect.bottom - sr.top + 14;
     if (y + mh > sr.height - 8) {
       var cy = clamp((rect.top + rect.bottom) / 2 - sr.top - mh / 2, 8, sr.height - mh - 8);
       if (rect.right - sr.left + 14 + mw <= sr.width - 8) { x = rect.right - sr.left + 14; y = cy; }
       else if (rect.left - sr.left - 14 - mw >= 8) { x = rect.left - sr.left - 14 - mw; y = cy; }
-      else y = 8;
+      else y = sr.height - mh - 8;
     }
     if (S.miniShift) { x += S.miniShift.x; y += S.miniShift.y; }   /* moved by its grip; kept for this session */
     m.style.transform = 'translate(' + Math.round(clamp(x, 8, sr.width - mw - 8)) + 'px,' + Math.round(clamp(y, 8, sr.height - mh - 8)) + 'px)';
@@ -3013,6 +3018,7 @@
       case 'history': closePop(); openPanel('history'); break;
       case 'settings': closePop(); openPanel('settings'); break;
       case 'shortcuts': closePop(); shortcuts(); break;
+      case 'welcome': closePop(); if (window.LEWelcome) LEWelcome.open({ from: 'menu' }); break;   /* the first-run welcome (le-welcome.js) */
       case 'fit': closePop(); fit(); break;
       case 'zoomIn': S.fitting = true; scene.zoomTo(scene.zoom() * 1.25); S.fitting = false; S.autoFit = false; break;
       case 'zoomOut': S.fitting = true; scene.zoomTo(scene.zoom() / 1.25); S.fitting = false; S.autoFit = false; break;
@@ -3453,6 +3459,7 @@
     add('view', { cmd: 'settings', icon: 'gauge', t: 'Settings', d: 'Speed, storage and offline' });
     add('help', { cmd: 'shortcuts', icon: 'keyboard', t: 'Keyboard shortcuts', d: 'Every key on one sheet', k: '?' });
     add('help', { cmd: 'trustPanel', icon: 'shield', t: 'Privacy proof', d: 'See that nothing leaves this device' });
+    if (window.LEWelcome) add('help', { cmd: 'welcome', icon: 'sparkle', t: 'Show the welcome again', d: 'Privacy, photo sources and offline use' });
     if (window.LEAgent) add('help', { cmd: 'agentMode', icon: 'sparkle', t: 'Agent mode…', d: 'Let an AI agent drive the editor' });
     if (rawCmd('rawLicence')) add('help', { cmd: 'rawLicence', icon: 'file', t: 'Camera RAW licence', d: 'The licence of the RAW engine' });
     add('help', { href: '../recipes/', icon: 'recipes', t: 'Recipe library', d: 'Ready-made looks and edits' });

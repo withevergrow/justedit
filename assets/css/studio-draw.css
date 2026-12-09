@@ -2,15 +2,19 @@
 
 /* ---------- Tool strips (sticky): one row of line tools, one of pens; 44 px targets on touch ---------- */
 .sxd-strips { display: grid; gap: 6px; padding-top: 2px; }
-.sxd-tools { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 2px; }
+.sxd-tools { display: grid; grid-template-columns: repeat(auto-fill, minmax(68px, 1fr)); gap: 2px; }
+/* Every tool carries its name under its icon (docs/UI-CRAFT.md, audience override 1). */
 .sxd-tool {
-  position: relative; display: grid; place-items: center; height: 44px; min-width: 0; margin: 0; padding: 0; border: 0;
+  position: relative; display: grid; grid-template-rows: 22px auto; justify-items: center; align-content: center; gap: 3px;
+  min-height: 52px; min-width: 0; margin: 0; padding: 4px 2px; border: 0;
   border-radius: var(--pk-tile-r, 10px); background: transparent; color: var(--ink); cursor: pointer;
+  -webkit-user-select: none; user-select: none;
   transition: background var(--pk-dur-fast, 120ms) var(--pk-ease, ease), transform var(--pk-dur-fast, 120ms) var(--pk-ease, ease);
 }
 .sxd-tool .sx-ic { width: 22px; height: 22px; }
-.sxd-tool-l { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-.sxd-tool:hover { background: var(--fill); }
+.sxd-tool-l { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; font-weight: 560; line-height: 14px; color: var(--muted); }
+.sxd-tool[aria-pressed="true"] .sxd-tool-l { color: inherit; }
+@media (hover: hover) { .sxd-tool:hover { background: var(--fill); } }
 .sxd-tool:active { transform: scale(var(--pk-press, .97)); }
 .sxd-tool:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: -2px; }
 .sxd-tool[aria-pressed="true"] { background: var(--selected-bg); color: var(--accent); box-shadow: inset 0 0 0 1.5px var(--selected-edge); }
@@ -19,13 +23,13 @@
 .sxd-strips { gap: 2px; }
 .sxd-glab { font-size: 11.5px; font-weight: 560; line-height: 16px; color: var(--muted); }
 .sxd-tools + .sxd-glab { margin-top: 4px; padding-top: 6px; border-top: 1px solid var(--line); }
-/* Phone: the same two rows of seven 44 px tiles (7 × 44 fits 328 px), nothing scrolled out of sight; the names give way to
-   keep the peeking sheet short, the rows keep a hairline between them. */
+/* Phone: the same labelled tiles (44 px and up), nothing scrolled out of sight; the group names give way, the rows keep a
+   hairline between them. The named tiles are taller, so the strip scrolls with the options instead of pinning half the sheet. */
 @media (max-width: 767px) {
   .sxd-glab { display: none; }
-  .sxd-tools { gap: 2px; }
   .sxd-tool { min-width: 44px; }
   .sxd-tools + .sxd-glab + .sxd-tools { border-top: 1px solid var(--line); padding-top: 4px; }
+  #sx-panel-body > .pk-sticky:has(> .sxd-strips) { position: static; box-shadow: none; }
 }
 
 /* The pen for shapes (le-studio-pen.js): one labelled row under the strips; a single 44 px line on a phone. */
@@ -48,6 +52,8 @@
 
 /* ---------- Options ---------- */
 .sxd-opts { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--pk-section-gap, 20px); padding-top: 12px; }
+/* The grid gap alone spaces Colour, Stroke and Feel; the kit's own margin between sections would double it. */
+.sxd-opts > .pk-sec + .pk-sec, .sxd-opts > .pk-sec + * { margin-top: 0; }
 .sxd-head { display: flex; gap: 10px; align-items: flex-start; }
 .sxd-head > .sx-ic { flex: none; width: 22px; height: 22px; margin-top: 1px; color: var(--accent); }
 .sxd-head b { display: block; font-size: 13px; font-weight: 650; color: var(--ink); }

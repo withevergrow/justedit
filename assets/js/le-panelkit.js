@@ -1005,7 +1005,7 @@
     var grip = el('div', 'pk-sheet-grip', { 'aria-hidden': 'true' });
     var head = el('div', 'pk-head');
     head.appendChild(el('h2', 'pk-title', null, o.title || ''));
-    var x = el('button', 'pk-iconbtn', { type: 'button', 'aria-label': 'Close' }); x.appendChild(icon('x'));
+    var x = el('button', 'pk-iconbtn has-label', { type: 'button', 'aria-label': 'Close', title: 'Close' }); x.appendChild(icon('x')); x.appendChild(el('span', null, null, 'Close'));
     head.appendChild(x);
     var body = el('div', 'pk-body');
     var c = nodeOf(content); if (c) body.appendChild(c);

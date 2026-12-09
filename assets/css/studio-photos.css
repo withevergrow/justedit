@@ -64,6 +64,10 @@
 /* Touch: no hover, so the ⋯ is always there, with a 44 px target. */
 @media (hover: none), (pointer: coarse) {
   .ph-more { top: 0; right: 0; width: 44px; height: 44px; opacity: 1; }
+  /* the target stays 44 px, the visible dot is small and tucked in the corner so it does not cover the picture */
+  .ph-more { place-items: start end; padding: 5px; }
+  .ph-more > i { width: 22px; height: 22px; background: rgba(0, 0, 0, .38); -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+  .ph-more svg { width: 13px; height: 13px; }
   .ph-credit { display: none; }
 }
 .ph-menu-credit { max-width: 260px; margin: 2px 0 4px; padding: 6px 10px 8px; border-bottom: var(--hair-w, 1px) solid var(--line); font-size: 12px; line-height: 1.4; color: var(--muted); }

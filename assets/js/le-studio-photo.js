@@ -388,22 +388,24 @@
     c.patch(id, { removeBg: { color: (u.guessBg && u.guessBg(c, l)) || '#ffffff', tolerance: 28 } }, c.gesture());
   }
 
-  /* Text behind the subject: the headline over the photo, or a new one, goes behind a cut-out copy of the subject
-     (le-studio-textfx.js does the work; its module loads on use). */
-  function overlap(a, b) { return a.x < b.x + b.w && b.x < a.x + a.w && a.y < b.y + b.h && b.y < a.y + a.h; }
+  /* Text behind the subject: opens the Text behind subject dialog (le-studio-textfx.js, loaded on use; a skeleton shows
+     at once while it loads). From a photo, its text or its cut-out copy; with nothing selected it asks for a photo. */
   function textBehind(c, id) {
-    var l = id ? c.L(id) : c.one();
-    if (!l || l.type !== 'image') l = c.targetImage && c.targetImage();
-    if (!l || l.type !== 'image' || !l.src) { c.toast('Select a photo first.'); return; }
-    var ls = c.scene.layers(), i = ls.findIndex(function (x) { return x.id === l.id; });
-    var has = ls.slice(i + 1).some(function (x) { return x.type === 'text' && overlap(x, l); });
-    if (!has) {
-      var size = Math.max(24, Math.round(Math.min(l.h * 0.26, l.w * 0.3)));
-      c.scene.add({ type: 'text', name: 'Text behind', text: 'BIG WORD', font: 'Anton', weight: 400, align: 'center', color: '#FFFFFF', lineHeight: 1,
-        size: size, x: l.x, y: l.y + l.h * 0.12, w: l.w, h: Math.round(size * 1.1) });
-    }
-    c.scene.select([l.id]);
-    c.cmd('textBehind');
+    var T = P._textFx;
+    if (T && T.openDialog) { T.openDialog(c, id || null); return; }
+    var sk = document.createElement('div');
+    sk.className = 'le-load-wait sxtb-wait';
+    sk.setAttribute('aria-busy', 'true');
+    sk.innerHTML = '<span class="skel" style="height:min(52vh,420px)"></span><p class="sx-note" role="status">Opening Text behind subject...</p>';
+    c.openModal('Text behind <em>subject</em>', sk, { big: true });
+    (M && M.need ? M.need('textfx') : Promise.reject(new Error('no loader'))).then(function () {
+      if (!sk.isConnected) return;
+      P._textFx.openDialog(c, id || null);
+    }, function () {
+      if (!sk.isConnected) return;
+      sk.removeAttribute('aria-busy');
+      sk.innerHTML = '<p class="sx-note">Text behind subject could not open. Check your connection once and try again.</p>';
+    });
   }
   if (P._cmds || (P._cmds = {})) P._cmds.photoTextBehind = function (c, arg) { textBehind(c, arg || null); };
 

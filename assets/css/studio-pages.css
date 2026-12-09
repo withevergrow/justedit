@@ -109,6 +109,16 @@ html.sxp-grabbing, html.sxp-grabbing * { cursor: grabbing !important; }
 .sxp-bar.is-multi .sxp-count { order: -1; margin: 0 auto 0 2px; color: var(--ink); font-weight: 600; font-size: 13px; }
 /* With several pages picked the bar keeps every word (Duplicate, Hide, Delete, Clear); it wraps instead. */
 .sxp-bar.is-multi .sxp-barbtn { padding: 0 8px; }
+/* One page picked: Add page, Duplicate, Present and More share one row and grow to fill it; in a narrow panel they
+   wrap two by two, never three and one. The page count rides along only where there is room for it. */
+.sxp-bar { container-type: inline-size; }
+.sxp-bar:not(.is-multi) .sxp-barbtn { flex: 1 1 auto; gap: 4px; padding: 0 6px; }
+@container (max-width: 339px) {   /* the four need about 330 px in one row */
+  .sxp-bar:not(.is-multi) .sxp-barbtn { flex: 1 1 calc(50% - 2px); }
+}
+@container (max-width: 459px) {
+  .sxp-bar:not(.is-multi) .sxp-count { display: none; }
+}
 .sxp-gridlist { list-style: none; margin: 4px 0 14px; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 12px 10px; }
 .sxp-gridlist .sxp-item { display: grid; justify-items: stretch; gap: 6px; padding: 6px; border-radius: var(--pk-tile-r, 12px); }
 .sxp-gridlist .sxp-thumb { height: auto; width: 100%; max-width: none; aspect-ratio: 4 / 3 !important; box-shadow: inset 0 0 0 1px var(--line, rgba(0, 0, 0, 0.08)); }

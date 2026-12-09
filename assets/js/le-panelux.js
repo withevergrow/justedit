@@ -882,7 +882,8 @@
       var q = ev.target.closest('[data-le-help-at="none"]');
       if (q && q.__leHelpQuiet && cardFor !== q) {
         clearTimeout(hideT); clearTimeout(showT);
-        showT = setTimeout(function () { if (q.matches(':hover')) showCard(q, q, true); }, 900);
+        /* not while the button's own menu is open: the card would sit on top of the menu it describes */
+        showT = setTimeout(function () { if (q.matches(':hover') && q.getAttribute('aria-expanded') !== 'true') showCard(q, q, true); }, 900);
       }
       return;
     }

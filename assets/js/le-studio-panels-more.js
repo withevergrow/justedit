@@ -997,7 +997,18 @@
   WORDART_ROWS.forEach(function (r) {
     GEN_ROWS.push({ id: 'wordart-' + r[0], name: r[1], desc: r[2], icon: ['text', 'sparkle'], searchOnly: true, words: r[3] + ' word art text effect', run: function (c) { c.cmd('wordArt:' + r[0]); } });
   });
-  window.LEStudioApps = { search: studioSearch, wordart: function () { return WORDART_ROWS.map(function (r) { return r.slice(0, 3); }); }, makers: function () { return MAKER_ROWS.map(function (m) { return m[0]; }); }, bgfx: function () { return BGFX_ROWS.map(function (r) { return r[0]; }); } };
+  /* Every app, generator, look and quick maker with its search words, for the quick search (le-studio-search.js), which
+     ranks them with the rest of the studio: [{ id, name, desc, group, words, run(c) }]. */
+  function studioRows() {
+    var out = [];
+    APP_ROWS.concat(GEN_ROWS).forEach(function (r) {
+      out.push({ id: r.id, name: r.name, desc: r.desc, group: r.run ? 'Generate' : 'Apps', words: r.words || '',
+        run: r.run || function (cx) { if (r.panel) cx.openPanel(r.panel); else cx.openPanel('apps', { app: r.id, back: 'apps' }); } });
+    });
+    MAKER_ROWS.forEach(function (m) { out.push({ id: 'maker-' + m[0], name: m[1], desc: 'Quick maker', group: 'Quick makers', words: m[2], run: function (cx) { openMaker(cx, m[0]); } }); });
+    return out;
+  }
+  window.LEStudioApps = { search: studioSearch, rows: studioRows, wordart: function () { return WORDART_ROWS.map(function (r) { return r.slice(0, 3); }); }, makers: function () { return MAKER_ROWS.map(function (m) { return m[0]; }); }, bgfx: function () { return BGFX_ROWS.map(function (r) { return r[0]; }); } };
   function appsRoot(c, body) {
     var pk = LE.pk;
     var known = {};

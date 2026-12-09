@@ -141,6 +141,23 @@ const PANELS = ['templates', 'elements', 'text', 'photos', 'background', 'photo'
     h.assert(await h.noOverflow(page), 'sideways scroll after the drag');
   };
 
+  cases[tag + ' a photo corner dragged inwards by touch shrinks it and keeps the ratio'] = async ({ browser, base, h }) => {
+    const page = await h.newDesign(browser, base, vp, 'Instagram post');
+    await h.addPhoto(page);
+    const id = (await h.layers(page)).slice(-1)[0].id;
+    for (const [dx, dy, grow] of [[-40, 25, false], [40, -25, true]]) {
+      await page.evaluate((l) => { const s = window.LEStudio.scene; s.update(l, { x: 240, y: 440, w: 600, h: 200, rotation: 0 }); s.select([l]); }, id);
+      await page.waitForTimeout(500);
+      const hb = await h.handleBox(page, 'se');
+      h.assert(hb, 'se handle');
+      await h.touchDrag(page, hb, { x: hb.x + dx, y: hb.y + dy }, 8);
+      const l = (await h.layers(page)).find((x) => x.id === id);
+      const tag2 = dx + ',' + dy + ': ' + [l.x, l.y, l.w, l.h].map(Math.round);
+      h.assert(grow ? l.w > 601 : l.w < 599, (grow ? 'grew ' : 'shrank ') + tag2);
+      h.assert(Math.abs(l.w / l.h - 3) < 0.02 && Math.abs(l.x - 240) < 1 && Math.abs(l.y - 440) < 1, 'ratio kept, top-left fixed ' + tag2);
+    }
+  };
+
   cases[tag + ' tapping a layer selects it and shows the contextual toolbar; tapping empty canvas clears it'] = async ({ browser, base, h }) => {
     const page = await h.newDesign(browser, base, vp, 'Instagram post');
     const [a] = await h.addLayers(page, [{ type: 'shape', shape: 'rectangle', x: 200, y: 300, w: 400, h: 300, fill: { type: 'solid', color: '#7457F0' } }]);

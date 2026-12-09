@@ -762,7 +762,7 @@
       { id: 'gradients', label: 'Gradient', previews: function () { return gradientPreviews(); }, help: 'background.tab.gradients' },
       { id: 'photos', label: 'Photo', previews: function () { return photoPreviews(c); }, help: 'background.tab.photos' },
       { id: 'patterns', label: 'Pattern', previews: function () { return patternPreviews(); }, help: 'background.tab.patterns' },
-      { id: 'textures', label: 'Texture', previews: function () { return texturePreviews(); }, help: 'background.tab.textures', feature: true },
+      { id: 'textures', label: 'Texture', previews: function () { return texturePreviews(); }, help: 'background.tab.textures' },   /* six even tiles, two by three */
       /* Glass and light (le-studio-bgfx.js, docs/BGFX.md): its own panel; drawn previews here so nothing downloads until it opens. */
       { id: 'bgfx', label: 'Glass and light', previews: GLASS_PV, onClick: function () { c.openPanel('bgfx'); } }
     ];

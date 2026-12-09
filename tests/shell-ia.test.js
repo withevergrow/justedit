@@ -5,7 +5,7 @@
    placement of new elements, the phone tabs and Expert gate, and at most one coach mark. */
 const cases = {};
 
-const RAIL = ['templates', 'elements', 'text', 'photos', 'background', 'photo', 'draw', 'apps', 'layers'];
+const RAIL = ['templates', 'elements', 'text', 'photos', 'background', 'photo', 'draw', 'ai', 'apps', 'layers'];   /* ai: AI tools (le-studio-ai.js) */
 const quiet = (page) => page.evaluate(() => window.LEStudio.coach('off'));
 async function at(browser, base, w, hh, h) {
   const ctx = await browser.newContext({ viewport: { width: w, height: hh }, serviceWorkers: 'block', deviceScaleFactor: 1 });
@@ -46,11 +46,11 @@ cases['rail: eight items in three groups, Layers pinned at the foot, in the spec
   const ids = await page.evaluate(() => window.LEStudio.railItems().map((x) => x.id));
   h.assert.equal(ids.slice(0, RAIL.length).join(), RAIL.join(), 'railItems order');
   const dom = await page.evaluate(() => [...document.querySelectorAll('#sx-rail > *')].filter((n) => !n.hidden).map((n) => n.dataset.panelBtn || (n.classList.contains('sx-rail-sep') ? '|' : n.dataset.cmd)));
-  h.assert.equal(dom.join(' '), 'templates elements text photos | background photo draw | apps layers', 'rail DOM with group hairlines');
+  h.assert.equal(dom.join(' '), 'templates elements text photos | background photo draw | ai apps layers', 'rail DOM with group hairlines');
   const g = await page.evaluate(() => { const r = document.getElementById('sx-rail').getBoundingClientRect(); const l = document.querySelector('#sx-rail [data-panel-btn=layers]').getBoundingClientRect(); const a = document.querySelector('#sx-rail [data-panel-btn=apps]').getBoundingClientRect(); return { gap: r.bottom - l.bottom, apart: l.top - a.bottom }; });
   h.assert(g.gap < 24 && g.apart > 100, 'Layers sits at the foot of the rail ' + JSON.stringify(g));
   const labels = await page.evaluate(() => [...document.querySelectorAll('#sx-rail .sx-rail-btn:not([hidden]) .sx-rail-lb')].map((n) => n.textContent));
-  h.assert.equal(labels.join(','), 'Templates,Elements,Text,Photos,Background,Edit photo,Draw,Apps,Layers', 'labels');
+  h.assert.equal(labels.join(','), 'Templates,Elements,Text,Photos,Background,Edit photo,Draw,AI tools,Apps,Layers', 'labels');
   for (const gone of ['design', 'uploads', 'adjust', 'filters', 'recipes', 'projects', 'fields']) h.assert(await page.locator('#sx-rail [data-panel-btn=' + gone + ']').count() === 0, gone + ' is not a rail item');
   h.assert.noErrors(page);
 };
@@ -107,9 +107,9 @@ cases['a link with an old ?tool= name opens its new home on load'] = async ({ br
 
 cases['header: logo menu, title with its menu and one status, Undo/Redo, Simple|Expert, Share, Download; the old buttons are in the menu'] = async ({ browser, base, h }) => {
   const page = await at(browser, base, 1440, 900, h);
-  const cmds = await page.evaluate(() => [...document.querySelectorAll('#sx-head button')].filter((b) => b.offsetParent).map((b) => b.dataset.cmd || (b.hasAttribute('data-theme-toggle') ? 'theme' : b.classList.contains('sx-pet-paw') ? 'petPaw' : '?')));
+  const cmds = await page.evaluate(() => [...document.querySelectorAll('#sx-head button')].filter((b) => b.offsetParent).map((b) => b.dataset.cmd || (b.hasAttribute('data-theme-toggle') ? 'theme' : b.classList.contains('sx-pet-paw') ? 'petPaw' : b.hasAttribute('data-search') ? 'search' : '?')));
   /* petPaw: "Add a pet companion" in the empty strip (le-studio-lazy.js), shown while no pet lives here */
-  h.assert.equal(cmds.join(' '), 'fileMenu titleMenu trustPanel yourDesigns petPaw undo redo mode:simple mode:expert share export', 'header controls in order');
+  h.assert.equal(cmds.join(' '), 'fileMenu titleMenu trustPanel yourDesigns petPaw search undo redo mode:simple mode:expert share export', 'header controls in order');   /* search: the quick search (le-studio-search.js) */
   h.assert(await page.locator('#sx-head .lt-badge, #sx-head .sx-start-btn, #sx-head [data-cmd=history], #sx-head [data-cmd=settings], #sx-head [data-cmd=shortcuts], #sx-head [data-theme-toggle]').count() === 0, 'no pill, Start, History, Performance, Shortcuts or Theme button');
   h.assert.equal((await page.textContent('#sx-save')).trim(), 'Saved on this device', 'the status');
   await page.click('#sx-head [data-cmd=fileMenu]');
@@ -254,14 +254,14 @@ cases['phone: five tabs, More has the rest; Expert is not offered under 768 px']
   await page.locator('#sx-tabs [data-panel-btn=more]').tap();
   await page.waitForTimeout(400);
   const more = await page.locator('#sx-panel-body .sx-more-item').evaluateAll((els) => els.map((e) => e.dataset.panelBtn || e.dataset.cmd));
-  h.assert.equal(more.join(), 'background,photo,draw,apps,layers,projects,animate,export', 'More sheet');   /* Animate: le-studio-animate.js */
+  h.assert.equal(more.join(), 'background,photo,draw,ai,apps,layers,projects,animate,export', 'More sheet');   /* Animate: le-studio-animate.js */
   await page.locator('#sx-panel-body [data-panel-btn=photo]').tap();
   await page.waitForTimeout(400);
   h.assert.equal(await page.evaluate(() => window.LEStudio.S.panel), 'photo', 'Edit photo from More');
   h.assert.equal(await page.getAttribute('#sx-tabs [data-panel-btn=more]', 'aria-pressed'), 'true', 'More stays pressed for Edit photo');
   /* header: menu, title, Undo, Download (icon) */
-  const head = await page.evaluate(() => [...document.querySelectorAll('#sx-head button, #sx-head input')].filter((b) => b.offsetParent).map((b) => b.dataset.cmd || b.id));
-  h.assert.equal(head.join(' '), 'fileMenu sx-name yourDesigns undo export', 'phone header');
+  const head = await page.evaluate(() => [...document.querySelectorAll('#sx-head button, #sx-head input')].filter((b) => b.offsetParent).map((b) => b.dataset.cmd || b.id || (b.hasAttribute('data-search') ? 'search' : '')));
+  h.assert.equal(head.join(' '), 'fileMenu sx-name yourDesigns search undo export', 'phone header');
   /* Expert: the menu says why; the switch does nothing */
   await page.evaluate(() => window.LEStudio.closePanel());
   await page.locator('#sx-head [data-cmd=fileMenu]').tap();

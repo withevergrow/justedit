@@ -955,8 +955,38 @@
   }
 
   var dialog;
+  /* In the Design Studio and the PDF Studio the search is the studio's own quick search (le-studio-search.js): only what
+     that studio can do, with templates, photos, vectors, fonts and help. It loads the first time it opens. */
+  var qsWait = null;
+  function inStudio() { return !!(document.getElementById('ps-app') && window.PS) || !!(window.LEStudio && document.getElementById('sx')); }
+  function loadStudioSearch() {
+    if (window.LEStudioSearch) return Promise.resolve(window.LEStudioSearch);
+    if (qsWait) return qsWait;
+    qsWait = new Promise(function (res, rej) {
+      if (!document.querySelector('link[data-le-qs]')) {
+        var css = document.createElement('link');
+        css.rel = 'stylesheet'; css.href = base() + 'assets/css/le-studio-search.css'; css.setAttribute('data-le-qs', '');
+        document.head.appendChild(css);
+      }
+      var sc = document.createElement('script');
+      sc.src = base() + 'assets/js/le-studio-search.js';
+      sc.onload = function () { if (window.LEStudioSearch) res(window.LEStudioSearch); else rej(new Error('le-studio-search')); };
+      sc.onerror = function () { qsWait = null; rej(new Error('le-studio-search')); };
+      document.head.appendChild(sc);
+    });
+    return qsWait;
+  }
+  IT.studioSearch = loadStudioSearch;
   function openSearch() {
     setMenu(false);
+    if (inStudio()) {
+      if (window.LEStudioSearch && window.LEStudioSearch.open()) return;
+      loadStudioSearch().then(function (S) { S.open(); }, function () { openSiteSearch(); });
+      return;
+    }
+    openSiteSearch();
+  }
+  function openSiteSearch() {
     if (!dialog) {
       dialog = document.createElement('dialog');
       /* le-sx: the visual browser layout (app.css). */
@@ -1236,4 +1266,52 @@
     js.async = true;
     document.head.appendChild(js);
   });
+})();
+
+/* Pictures load calmly (app.css, "Every picture the pages add"): each <img> a page adds waits hidden over a shimmer on its
+   tile until it loads, then fades in; one that fails hides and its tile shows a picture icon. One watcher for the site and
+   the studio, so cards need no code of their own. An image already loaded is left alone; data-noskel opts out. */
+(function () {
+  'use strict';
+  if (window.__leImgWait || !window.MutationObserver || !document.addEventListener) return;
+  window.__leImgWait = true;
+  /* The tile: the picture's own box when it sits nearly alone in it (a card's art, a grid cell), not a whole list. */
+  function tile(img) {
+    var p = img.parentNode;
+    if (p && p.tagName === 'PICTURE') p = p.parentNode;
+    return p && p.nodeType === 1 && p !== document.body && p.childElementCount <= 4 ? p : null;
+  }
+  function settle(img, bad) {
+    var t = tile(img);
+    if (img.classList.contains('le-iw') && !bad) img.classList.add('le-in');
+    img.classList.remove('le-iw');
+    img.classList.toggle('le-ib', bad);
+    if (t) { t.classList.remove('le-iwp'); t.classList.toggle('le-ibp', bad); }
+  }
+  function watch(img) {
+    if (img.__leIw || img.hasAttribute('data-noskel')) return;
+    img.__leIw = 1;
+    var src = img.getAttribute('src') || img.getAttribute('srcset');
+    if (src && img.complete) { if (!img.naturalWidth && !/\.svg(\?|#|$)/i.test(src)) settle(img, true); return; }
+    img.classList.add('le-iw');
+    var t = tile(img);
+    if (t) t.classList.add('le-iwp');
+  }
+  function scan(node) {
+    if (node.nodeType !== 1) return;
+    if (node.tagName === 'IMG') watch(node);
+    else if (node.firstElementChild) { var list = node.getElementsByTagName('img'); for (var i = 0; i < list.length; i++) watch(list[i]); }
+  }
+  /* load and error do not bubble; listening in the capture phase sees every picture's. A new src that loads clears a failure;
+     a new src on a picture that showed fine keeps it showing (live previews swap theirs often). */
+  document.addEventListener('load', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.__leIw) settle(t, false); }, true);
+  document.addEventListener('error', function (e) { var t = e.target; if (t && t.tagName === 'IMG' && t.__leIw && (t.getAttribute('src') || t.getAttribute('srcset'))) settle(t, true); }, true);
+  new MutationObserver(function (recs) {
+    for (var i = 0; i < recs.length; i++) {
+      var r = recs[i];
+      if (r.type === 'attributes') { var im = r.target; if (im.__leIw && !im.complete && im.classList.contains('le-ib')) { im.classList.remove('le-ib'); im.classList.add('le-iw'); var t = tile(im); if (t) t.classList.add('le-iwp'); } continue; }
+      for (var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+    }
+  }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  scan(document.documentElement);
 })();

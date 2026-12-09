@@ -40,6 +40,7 @@
       <span class="ps-saved" id="ps-saved" aria-live="polite"></span>
     </div>
     <div class="ps-top-acts">
+      <button class="ps-ib has-label le-qs-btn" type="button" data-search aria-label="Search the studio (/)" title="Search PDF tools, pages and help (/ or Ctrl+K)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></svg><span>Search</span><kbd aria-hidden="true">/</kbd></button>
       <button class="ps-ib ps-only-doc ps-hide-phone has-label" type="button" data-act="undo" aria-label="Undo" title="Undo (Ctrl+Z)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/></svg><span>Undo</span></button>
       <button class="ps-ib ps-only-doc ps-hide-phone has-label" type="button" data-act="redo" aria-label="Redo" title="Redo (Ctrl+Y)" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5"/><path d="M20 9H9.5a5.5 5.5 0 0 0 0 11H13"/></svg><span>Redo</span></button>
       <button class="ps-ib ps-only-doc has-label" type="button" data-act="find" aria-label="Find in document" title="Find (Ctrl+F)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span>Find</span></button>
@@ -202,5 +203,6 @@
 <script src="../assets/js/le-pdf-studio-office.js" defer></script>
 <script src="../assets/js/le-load.js" defer></script>
 <script src="../assets/js/le-pdf-studio-lazy.js" defer></script> <!-- the loader map: docs/LOADING.md -->
+<script src="../assets/js/le-welcome.js" data-studio="pdf" defer></script> <!-- the first-run welcome (once per device) -->
 </body>
 </html>

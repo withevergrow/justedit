@@ -562,4 +562,30 @@ cases['low-memory devices: smaller batches, far-off pictures let go and come bac
   h.assert.noErrors(page, [/404/]);
 };
 
+/* Card pictures load calmly (app.css + the watcher at the end of app.js): hidden over a shimmering tile until loaded, then
+   shown; a picture that fails hides and its tile shows a picture icon instead of the broken-image box. */
+['desktop', 'phone'].forEach((vp) => {
+  cases['template card pictures wait over a skeleton, then show; a failed one shows a calm icon (' + vp + ')'] = async ({ browser, base, h }) => {
+    const page = await h.open(browser, base, '/studio/', vp);
+    await page.waitForFunction(() => window.LEStudio && window.LEStudio.scene);
+    let release;
+    const gate = new Promise((r) => { release = r; });
+    await page.route(/templates\/gallery\/previews\/.*\.webp/, async (route) => { await gate; route.continue(); });
+    await page.evaluate(() => window.LEStudio.openPanel('templates'));
+    await page.waitForFunction(() => document.querySelector('.tpg-card img'), null, { timeout: 20000 });
+    await page.waitForTimeout(400);
+    const waiting = await page.evaluate(() => { const im = document.querySelector('.tpg-card img'); return { cls: im.className, op: getComputedStyle(im).opacity, tile: im.parentNode.classList.contains('le-iwp') }; });
+    h.assert(/le-iw/.test(waiting.cls) && waiting.op === '0' && waiting.tile, 'waiting picture hidden over a skeleton: ' + JSON.stringify(waiting));
+    release();
+    await page.waitForFunction(() => { const im = document.querySelector('.tpg-card img'); return im.complete && im.naturalWidth > 0 && !im.classList.contains('le-iw'); }, null, { timeout: 20000 });
+    await page.waitForTimeout(300);
+    const shown = await page.evaluate(() => { const im = document.querySelector('.tpg-card img'); return { op: getComputedStyle(im).opacity, tile: im.parentNode.classList.contains('le-iwp') }; });
+    h.assert(shown.op === '1' && !shown.tile, 'loaded picture shown: ' + JSON.stringify(shown));
+    await page.evaluate(() => { const b = document.createElement('div'); b.id = 'bk'; b.style.cssText = 'width:120px;height:90px'; b.innerHTML = '<img alt="Sample" src="/nope/missing.webp">'; document.body.appendChild(b); });
+    await page.waitForFunction(() => document.querySelector('#bk img').classList.contains('le-ib'), null, { timeout: 8000 });
+    const bad = await page.evaluate(() => ({ op: getComputedStyle(document.querySelector('#bk img')).opacity, icon: document.getElementById('bk').classList.contains('le-ibp') }));
+    h.assert(bad.op === '0' && bad.icon, 'failed picture hidden behind a calm icon: ' + JSON.stringify(bad));
+  };
+});
+
 module.exports = cases;

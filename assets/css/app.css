@@ -3198,6 +3198,15 @@ button.chip { min-height: 40px; padding: 0 16px; transition: background-color va
 .skel-cards { height: 150px; margin-top: var(--s-3); }
 .skel-line { height: 12px; margin: 6px 0; }
 @keyframes le-skel { to { background-position: -200% 0; } }
+/* Every picture the pages add (cards, grids, previews; the watcher at the end of app.js): hidden until its load event, over a
+   soft shimmer on its tile, then a short fade; one that fails shows a calm picture icon, never the broken-image box or its
+   alt text. data-noskel opts a picture out. */
+img.le-iw, img.le-ib { opacity: 0 !important; }   /* a state: wins over card rules such as img[src] { opacity: 1 } */
+img.le-in { animation: le-img-in 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+@keyframes le-img-in { from { opacity: 0; } }
+.le-iwp { background-image: linear-gradient(90deg, var(--fill) 0%, var(--fill-2) 50%, var(--fill) 100%); background-size: 200% 100%; animation: le-skel 1.3s linear infinite; }
+.le-ibp { background: var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238F8F8F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='m4 17 5-4.5 3.5 3 3-2.5 4.5 4'/%3E%3C/svg%3E") center / 28px no-repeat; }
+@media (prefers-reduced-motion: reduce) { .le-iwp { animation: none; background-image: none; background-color: var(--fill); } img.le-in { animation: none; } }
 
 /* Appearance picker (LE.appearance.picker): mode segments and theme cards with live miniatures. */
 .ap { display: grid; gap: var(--s-4); }
@@ -4162,3 +4171,8 @@ body:not(.sx-body):not(.ps-body) :is(.le-dialog input, .le-apps-find input, .xp-
 [dir="rtl"] .le-apps-list > a.item.le-sub { padding-left: 0; padding-right: var(--s-3); }
 [dir="rtl"] .le-side-foot .le-row { text-align: right; }
 [dir="rtl"] .le-nav a.item svg[data-flip], [dir="rtl"] .btn-link svg { transform: scaleX(-1); }
+
+/* The studios' Search button (le-studio.js header, pdf-studio/index.html): the "/" keycap on desktop only. */
+.le-qs-btn kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; margin-left: 2px; padding: 0 4px; border-radius: 5px;
+  font: 600 11px/1 var(--font, system-ui); color: var(--muted, #6B6778); border: 1px solid var(--line, rgba(0, 0, 0, 0.14)); background: transparent; }
+@media (hover: none) and (pointer: coarse), (max-width: 1100px) { .le-qs-btn kbd { display: none; } }

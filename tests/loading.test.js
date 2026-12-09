@@ -115,7 +115,8 @@ cases['studio: nothing deferred is requested before its trigger; few requests be
   const early = deferredFiles(STUDIO_MAP).filter((f) => page.reqs.indexOf(f) >= 0);
   h.assert(!early.filter((f) => allowed.indexOf(f) < 0).length, 'requested without a trigger: ' + early.filter((f) => allowed.indexOf(f) < 0).join(', '));
   /* 26: the file gate (le-files.js) must be there before any file is opened, and the brand wordmark face (assets/fonts/landing/playfair-wordmark.woff2) is drawn in the studio head from the first paint. */
-  h.assert(atReady <= 26, 'requests before the studio is interactive: ' + atReady + ' (' + before.join(', ') + ')');
+  /* 27: plus the small first-run welcome (le-welcome.js), which must be there on a first visit; its styles load only when it opens. */
+  h.assert(atReady <= 27, 'requests before the studio is interactive: ' + atReady + ' (' + before.join(', ') + ')');
   h.assert(!page.reqs.some((f) => /^assets\/vendor\//.test(f)), 'no vendor library on the first paint: ' + page.reqs.filter((f) => /vendor/.test(f)).join(', '));
   h.assert(await page.$('.mk-start'), 'the makers row (skeleton or cards) is on the start screen');
   await page.waitForSelector('.mk-start .mk-row-cards > :not(.skel)', { timeout: 15000 });

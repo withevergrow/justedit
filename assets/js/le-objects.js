@@ -1342,6 +1342,13 @@
     return { x: minX, y: minY, w: Math.max(1, maxX - minX), h: Math.max(1, maxY - minY) };
   }
 
+  /* Uniform scale for a ratio-locked corner drag: the pointer's offset (width and height growth along the box's own axes, outward
+     positive) projected onto the diagonal, never below 8 units on the short side, never flipped. */
+  function diagScale(w, h, gx, gy) {
+    w = Math.max(1, w); h = Math.max(1, h);
+    var k = 1 + (gx * w + gy * h) / (w * w + h * h);
+    return Math.max(8 / Math.min(w, h), k);
+  }
   function resizeLocal(start, handle, worldDx, worldDy, lock) {
     var rot = start.rotation || 0;
     var rad = -rot * Math.PI / 180;
@@ -1365,17 +1372,12 @@
     }
     var corner = handle.length === 2;
     if (lock && corner) {
-      var ratio = start.w / Math.max(1, start.h);
-      var nw = right - left, nh = bottom - top;
-      if (Math.abs(nw - start.w) >= Math.abs(nh * ratio - start.w)) {
-        nh = nw / ratio;
-        if (handle.indexOf('n') >= 0) top = bottom - nh;
-        else bottom = top + nh;
-      } else {
-        nw = nh * ratio;
-        if (handle.indexOf('w') >= 0) left = right - nw;
-        else right = left + nw;
-      }
+      /* Keep the ratio by projecting the pointer onto the box's diagonal. Picking the axis that changed more mixed units:
+         on a wide photo a little vertical drift outweighed a big inward pull, so a corner dragged inwards could grow. */
+      var k = diagScale(start.w, start.h, handle.indexOf('w') >= 0 ? -lx : lx, handle.indexOf('n') >= 0 ? -ly : ly);
+      var nw = start.w * k, nh = start.h * k;
+      if (handle.indexOf('w') >= 0) { right = start.w; left = right - nw; } else { left = 0; right = nw; }
+      if (handle.indexOf('n') >= 0) { bottom = start.h; top = bottom - nh; } else { top = 0; bottom = nh; }
     }
     var sw = Math.max(8, right - left);
     var sh = Math.max(8, bottom - top);
@@ -3207,6 +3209,9 @@
     if (cutPending) return;
     var clip = this._imageClip(layer);
     var empty = !bitmap && !node;
+    /* A photo still on its way (a template's pictures, a reopened design): a calm neutral box, not the empty frame's plus and
+       dashed outline, which read as a broken picture until the photo arrives and the scene repaints. */
+    var loading = empty && !!layer.src && !opts.bitmaps;
     var fxb = bitmap && bitmap._fx && !bitmap._fx.fallback ? bitmap._fx : null;
     ctx.save();
     if (clip && !fxb) ctx.clip(clip);
@@ -3216,11 +3221,15 @@
       var crop = layer.crop || { x: 0, y: 0, w: 1, h: 1 };
       var iw = node.naturalWidth || node.width, ih = node.naturalHeight || node.height;
       ctx.drawImage(node, crop.x * iw, crop.y * ih, Math.max(1, crop.w * iw), Math.max(1, crop.h * ih), 0, 0, layer.w, layer.h);
+    } else if (loading) {
+      ctx.shadowColor = 'transparent';
+      ctx.fillStyle = placeholderFill();
+      ctx.fillRect(0, 0, Math.max(1, layer.w), Math.max(1, layer.h));
     } else {
       paintPlaceholder(ctx, layer);
     }
     ctx.restore();
-    if (empty) {
+    if (empty && !loading) {
       ctx.save();
       ctx.shadowColor = 'transparent';
       ctx.setLineDash([6, 4]);
@@ -4204,8 +4213,9 @@
     var corner = g.handle.length === 2;
     var lockBox = this._boxLock(g.starts, e);
     if (lockBox && corner) {
-      if (Math.abs(sx - 1) >= Math.abs(sy - 1)) sy = sx;
-      else sx = sy;
+      /* Same diagonal projection as a single layer (resizeLocal), so a group corner follows the pointer too. */
+      var m = cAlt ? 2 : 1;
+      sx = sy = diagScale(box.w, box.h, (g.handle.indexOf('w') >= 0 ? -dx : dx) * m, (g.handle.indexOf('n') >= 0 ? -dy : dy) * m);
     }
     if (g.handle.indexOf('e') < 0 && g.handle.indexOf('w') < 0) sx = 1;
     if (g.handle.indexOf('n') < 0 && g.handle.indexOf('s') < 0) sy = 1;

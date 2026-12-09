@@ -384,7 +384,7 @@
     var at = opts.at == null ? S.pages.length : clamp(opts.at, 0, S.pages.length);
     commitPages(function () {
       S.pages.splice.apply(S.pages, [at, 0].concat(newRefs));
-    }, wasEmpty ? null : 'Add pages');
+    }, wasEmpty ? null : 'Add pages', wasEmpty);
     if (wasEmpty) {
       H.undo = [];
       H.redo = [];
@@ -401,7 +401,7 @@
       goTo(at);
     }
     if (opts.panel) { openPanel(opts.panel); if (opts.panel === PS.pendingPanel) runDeepJob(); }
-    markDirty();
+    markDirty(wasEmpty);   /* opening a file keeps it on the device without calling it "Edited" */
     return newRefs.length;
   }
   PS.addFiles = addFiles;
@@ -559,7 +559,7 @@
       return c;
     });
   }
-  function commitPages(fn, label) {
+  function commitPages(fn, label, quiet) {
     var before = snapPages();
     fn();
     if (label !== null) {
@@ -569,7 +569,7 @@
     }
     syncPages();
     updateHistory();
-    markDirty();
+    markDirty(quiet);
   }
   PS.commitPages = commitPages;
 
@@ -719,6 +719,8 @@
   function showWorkspace(on) {
     d.body.classList.toggle('ps-has-doc', !!on);
     E.empty.hidden = !!on;
+    /* The tool strip fills the band under the header as soon as the document shows (a phone opens no panel to do it). */
+    if (on && PS.renderCtx) PS.renderCtx();
   }
 
   function maxWidth() {
@@ -2192,9 +2194,10 @@
   var SESSION = 'pdfstudio-session';
   var autosaveTimer = 0;
   var savedDocs = {};
-  function markDirty() {
+  /* quiet: something to keep that is not an edit (a file just opened); the autosave runs, the status does not say Edited. */
+  function markDirty(quiet) {
     S.dirty = true;
-    if (E.saved) E.saved.textContent = 'Edited';
+    if (E.saved && quiet !== true) E.saved.textContent = 'Edited';
     clearTimeout(autosaveTimer);
     autosaveTimer = setTimeout(autosave, 2200);
   }

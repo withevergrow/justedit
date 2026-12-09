@@ -636,6 +636,10 @@ body[data-panel=""] .ps-panel, body:not([data-panel]) .ps-panel { display: none;
 body:not(.ps-has-doc) .ps-thumbs, body.ps-thumbs-off .ps-thumbs { display: none; }
 .ps-thumbs-head { display: flex; align-items: center; justify-content: space-between; padding: 8px 6px 6px 14px; font-size: 12px; font-weight: 700; color: var(--muted); flex: none; }
 .ps-thumbs-head b { color: var(--ink); font-weight: 750; margin-left: 2px; }
+/* "Pages 12" stays on one line beside Organize in the narrow column (the count used to drop under the word) */
+.ps-thumbs-head { gap: 6px; padding-left: 12px; }
+.ps-thumbs-head > span { white-space: nowrap; }
+:root .ps-thumbs-head .ps-ib.has-label { padding: 0 4px; gap: 4px; }
 .ps-thumbs-head .ps-ib { width: 32px; height: 32px; }
 .ps-thumbs-head .ps-ib svg { width: 16px; height: 16px; }
 .ps-thumb-list {
@@ -1246,10 +1250,16 @@ body.ps-drop .ps-dropveil { display: grid; }
   .ps-brand-text { display: none; }
   .ps-brand-mark { width: 28px; height: 28px; }
   .ps-doc { padding-left: 6px; margin-left: 0; gap: 6px; }
-  .ps-name { font-size: 14px; padding: 7px 6px; }
+  .ps-name { font-size: 14px; padding: 7px 4px; }
   .ps-saved { display: none; }
+  /* With a document open the file name needs the room: the logo gives way (Menu still leads home) and the header
+     buttons sit edge to edge, so a short name such as "Report.pdf" shows whole; only a long one is cut. */
+  body.ps-has-doc .ps-brand { display: none; }
+  body.ps-has-doc .ps-top .ps-name { padding-left: 4px; padding-right: 4px; }
+  .ps-top-acts { gap: 0; }
+  .ps-top .ps-trust { margin-right: 0; }
   .ps-top-acts .ps-ib { width: 36px; height: 36px; }
-  .ps-save { padding: 0 10px; min-height: 36px; margin-left: 2px; }
+  .ps-save { padding: 0 10px; min-height: 36px; margin-left: 0; }
   .ps-save span { display: inline; }
   .ps-save svg { margin: 0; }
   /* Phone: the word moves under the icon (it never disappears). */

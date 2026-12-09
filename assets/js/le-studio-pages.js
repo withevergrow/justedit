@@ -899,7 +899,8 @@
       var dup = C.h('<button type="button" class="sxp-barbtn">' + ic('copy') + '<span>Duplicate</span></button>');
       dup.addEventListener('click', function () { duplicate([activeKey()]); });
       var show = C.h('<button type="button" class="sxp-barbtn sxp-present" data-cmd="present" title="Show the pages full screen (' + (mac() ? '⌘⌥P' : 'Ctrl Alt P') + ')">' + ic('present') + '<span>Present</span></button>');
-      bar.appendChild(add); bar.appendChild(more); bar.appendChild(dup); bar.appendChild(show);
+      /* More (other ways to add a page) goes last, after the everyday actions. */
+      bar.appendChild(add); bar.appendChild(dup); bar.appendChild(show); bar.appendChild(more);
       bar.appendChild(C.h('<span class="sxp-count">' + total + ' page' + (total === 1 ? '' : 's') + '</span>'));
     }
   }

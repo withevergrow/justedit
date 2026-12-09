@@ -184,7 +184,84 @@ cases['Put text behind subject: a cut-out copy of the photo goes above the headl
   h.assert(r.above && r.cut && r.sameSrc, 'cut-out copy above the text: ' + JSON.stringify(r));
 };
 
-cases['Effects → Poster type: chips and toggles write tfx, one undo each'] = async ({ browser, base, h }) => {
+cases['Text behind subject dialog: preview, options, insert as one undo, reopen to edit (desktop and phone)'] = async ({ browser, base, h }) => {
+  for (const vp of ['desktop', 'phone']) {
+    const page = await studio(browser, base, h, vp);
+    /* No photo: the dialog asks for one first. */
+    await page.evaluate(() => { window.LEStudio.newDesign(1080, 1350, 'tb'); window.LEStudio.cmd('photoTextBehind'); });
+    await page.waitForSelector('.sx-modal .sxtb-pick', { timeout: 20000 });
+    h.assert(/Pick a photo first/.test(await page.textContent('.sxtb-pick')), 'asks for a photo first');
+    h.assert(await page.locator('.sx-modal-foot button', { hasText: 'Add a photo' }).count(), 'offers Add a photo');
+    await page.evaluate(() => window.LEStudio.closeModal());
+    /* With a photo: the dialog with a preview and every option; the subject is found on this device. */
+    await page.evaluate(async () => {
+      const b = await (await fetch('/assets/photos/collage/arch-01.jpg')).blob();
+      await window.LEStudio.newFromPhoto(new File([b], 'arch-01.jpg', { type: 'image/jpeg' }));
+      const l = window.LEStudio.scene.layers().find((x) => x.type === 'image');
+      window.LEStudio.scene.select([l.id]);
+      window.LEStudio.cmd('photoTextBehind');
+    });
+    await page.waitForSelector('.sx-modal .sxtb-stage', { timeout: 20000 });
+    const busy = await page.evaluate(() => ({ msg: document.querySelector('.sxtb-msg').textContent, go: document.querySelector('.sxtb-go').disabled }));
+    h.assert(/subject|photo/i.test(busy.msg) && busy.go, 'shows progress and holds Insert while finding the subject: ' + JSON.stringify(busy));
+    const opts = await page.evaluate(() => ({
+      words: document.querySelector('.sxtb-words').value,
+      fonts: document.querySelectorAll('.sxtb-font').length,
+      more: !!Array.from(document.querySelectorAll('.sxtb-font')).find((b) => /More fonts/.test(b.textContent)),
+      pos: Array.from(document.querySelectorAll('.sxtb-posbtn')).map((b) => b.textContent.trim()),
+      sliders: Array.from(document.querySelectorAll('.sxtb .sx-slider label')).map((l) => l.textContent),
+      colours: document.querySelectorAll('.sxtb-color').length,
+      cancel: !!Array.from(document.querySelectorAll('.sx-modal-foot button')).find((b) => b.textContent === 'Cancel'),
+      privacy: /never leaves this device/.test(document.querySelector('.sxtb').textContent),
+      dash: /—/.test(document.querySelector('.sx-modal').textContent)
+    }));
+    h.assert(opts.words === 'HELLO' && opts.fonts >= 6 && opts.more && opts.colours >= 6 && opts.cancel && opts.privacy && !opts.dash, 'options: ' + JSON.stringify(opts));
+    h.assert.equal(opts.pos.join('|'), 'Top|Centre|Bottom|Behind the head');
+    h.assert(opts.sliders.indexOf('Size') >= 0 && opts.sliders.indexOf('Letter spacing') >= 0, 'size and spacing sliders');
+    await page.waitForFunction(() => !document.querySelector('.sxtb-go').disabled, null, { timeout: 120000 });
+    h.assert(await page.evaluate(() => document.querySelector('.sxtb-stage').classList.contains('has-subject')), 'subject drawn in front in the preview');
+    await page.fill('.sxtb-words', 'WILD');
+    await page.locator('.sxtb-font', { hasText: 'Bebas Neue' }).click();
+    await page.locator('.sxtb-posbtn', { hasText: 'Bottom' }).click();
+    /* drag the words a little */
+    const tb = await page.locator('.sxtb-text').boundingBox();
+    await page.mouse.move(tb.x + tb.width / 2, tb.y + tb.height / 2);
+    await page.mouse.down();
+    await page.mouse.move(tb.x + tb.width / 2 + 20, tb.y + tb.height / 2 - 30, { steps: 4 });
+    await page.mouse.up();
+    if (vp === 'phone') await h.noOverflow(page);
+    const before = await page.evaluate(() => window.LEStudio.doc().layers.length);
+    await page.click('.sxtb-go');
+    await page.waitForFunction(() => document.querySelector('.sx-modal').hidden, null, { timeout: 20000 });
+    const r = await page.evaluate(() => {
+      const c = window.LEStudio, ls = c.doc().layers;
+      const iP = ls.findIndex((l) => l.type === 'image' && !l.cutout), iT = ls.findIndex((l) => l.type === 'text'), iC = ls.findIndex((l) => l.type === 'image' && l.cutout);
+      const t = ls[iT] || {};
+      return { n: ls.length, order: iP < iT && iT < iC, text: t.text, font: t.font, sel: c.sel()[0] === t.id, low: t.y + t.h / 2 > ls[iP].y + ls[iP].h * 0.5 };
+    });
+    h.assert.equal(r.n, before + 2, 'adds the text and the cut-out copy');
+    h.assert(r.order && r.text === 'WILD' && r.font === 'Bebas Neue' && r.sel && r.low, 'photo, text, subject in order: ' + JSON.stringify(r));
+    /* Selecting the text offers Edit text behind; it reopens with the words, Save changes patches in place. */
+    const tid = await page.evaluate(() => window.LEStudio.sel()[0]);
+    h.assert(await page.evaluate((id) => !!window.LE.studioTextFx.behindPair(id), tid), 'the pair is known');
+    await page.evaluate(() => window.LEStudio.cmd('photoTextBehind'));
+    await page.waitForSelector('.sx-modal .sxtb-words', { timeout: 20000 });
+    h.assert.equal(await page.inputValue('.sxtb-words'), 'WILD');
+    h.assert(/Edit text/.test(await page.textContent('.sx-modal-head h2')), 'edit title');
+    await page.waitForFunction(() => !document.querySelector('.sxtb-go').disabled, null, { timeout: 20000 });
+    await page.fill('.sxtb-words', 'FREE');
+    await page.click('.sxtb-go');
+    await page.waitForFunction(() => document.querySelector('.sx-modal').hidden, null, { timeout: 20000 });
+    const r2 = await page.evaluate((id) => ({ n: window.LEStudio.doc().layers.length, text: window.LEStudio.L(id).text }), tid);
+    h.assert.equal(r2.n, before + 2, 'editing adds nothing');
+    h.assert.equal(r2.text, 'FREE');
+    await page.evaluate(() => window.LEStudio.scene.undo());
+    h.assert.equal(await page.evaluate((id) => window.LEStudio.L(id).text, tid), 'WILD', 'one undo takes back the edit');
+    h.assert.noErrors(page);
+  }
+};
+
+cases['Effects → Poster type: chips and toggles write tfx, one undo each'] =async ({ browser, base, h }) => {
   for (const vp of ['desktop', 'phone']) {
     const page = await studio(browser, base, h, vp);
     const id = await page.evaluate(() => { const c = window.LEStudio; c.newDesign(1080, 1080, 'pt'); const id = c.scene.add({ type: 'text', text: 'SUMMER\nTIME', font: 'Anton', weight: 400, size: 120, x: 100, y: 300, w: 880, h: 300, color: '#111111' }); c.scene.select([id]); return id; });

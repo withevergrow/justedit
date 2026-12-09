@@ -2596,7 +2596,9 @@
       if (!pane || $('.po-forms-cta', pane)) return;
       var fields = PS.fieldsOnDoc ? PS.fieldsOnDoc() : [];
       var b = button('btn btn-sm po-forms-cta', ic('person') + '<span>' + (fields.length ? 'Fill from my details' : 'Stamp my details') + '</span>', function () { openJob('details'); }, { 'data-le-help': 'pdf.office.details', 'data-le-help-at': 'inline' });
-      pane.insertBefore(b, pane.firstChild);
+      /* under the Fill in / Build a form tabs, not above them (a button over the tabs read as part of the header) */
+      var tabs = $('.pfb-tabs', pane);
+      pane.insertBefore(b, tabs && tabs.parentNode === pane ? tabs.nextSibling : pane.firstChild);
     }
   });
   wrapPanel('edit', {

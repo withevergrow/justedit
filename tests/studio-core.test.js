@@ -743,6 +743,78 @@ cases['Alt+drag duplicates, Shift+drag keeps an axis, Ctrl+drag skips snapping']
   now = (await h.layers(page)).find((l) => l.id === a);
   h.assert(now.x === 0, 'without Ctrl it snaps to the page edge: x=' + now.x);
 };
+/* A wide photo: a corner pulled inwards with a little sideways drift must shrink, not grow. The old aspect rule picked the
+   axis that changed more in mixed units (height times the ratio), so on a 4:1 photo 20 px of drift beat a 60 px pull. */
+async function widePhoto(page, h, n) {
+  const ids = [];
+  for (let i = 0; i < (n || 1); i++) {
+    await h.addPhoto(page, h.PHOTO(i));
+    const id = (await h.layers(page)).slice(-1)[0].id;
+    await page.evaluate(([l, k]) => window.LEStudio.scene.update(l, { x: 340, y: 480 + k * 130, w: 400, h: 100, rotation: 0 }), [id, i]);
+    ids.push(id);
+  }
+  return ids;
+}
+cases['a photo corner follows the pointer: inwards shrinks, outwards grows, ratio kept, opposite corner fixed, at 0.3, 1 and 2'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  const [a] = await widePhoto(page, h);
+  for (const z of [0.3, 1, 2]) {
+    for (const [hd, dx, dy, grow] of [['se', -60, 20, false], ['se', 60, -20, true], ['nw', 60, -20, false], ['nw', -60, 20, true], ['ne', -60, -20, false], ['sw', -60, 20, true]]) {
+      await page.evaluate(([l, zz]) => { const s = window.LEStudio.scene; s.update(l, { x: 340, y: 480, w: 400, h: 100, rotation: 0 }); s.fit(); s.zoomTo(zz); s.select([l]); }, [a, z]);
+      await page.waitForTimeout(500);   /* apart from the last drag, so two drags never read as a double-click */
+      const hb = await h.handleBox(page, hd);
+      h.assert(hb, hd + ' handle at ' + z);
+      await h.drag(page, hb, { x: hb.x + dx, y: hb.y + dy }, 6);
+      const l = (await h.layers(page)).find((x) => x.id === a);
+      const tag = hd + ' ' + dx + ',' + dy + ' at ' + z + ': ' + [l.x, l.y, l.w, l.h].map(Math.round);
+      h.assert(grow ? l.w > 401 : l.w < 399, (grow ? 'grew ' : 'shrank ') + tag);
+      h.assert(Math.abs(l.w / l.h - 4) < 0.02, 'ratio kept ' + tag);
+      const fx = hd.indexOf('w') >= 0 ? l.x + l.w : l.x, fy = hd.indexOf('n') >= 0 ? l.y + l.h : l.y;
+      const ex = hd.indexOf('w') >= 0 ? 740 : 340, ey = hd.indexOf('n') >= 0 ? 580 : 480;
+      h.assert(Math.abs(fx - ex) < 1 && Math.abs(fy - ey) < 1, 'opposite corner fixed ' + tag);
+    }
+  }
+  /* Past zero: never flips, stops at a small size. */
+  await page.evaluate((l) => { const s = window.LEStudio.scene; s.update(l, { x: 340, y: 480, w: 400, h: 100 }); s.fit(); s.select([l]); }, a);
+  await page.waitForTimeout(500);
+  const hb = await h.handleBox(page, 'se');
+  await h.drag(page, hb, { x: hb.x - 600, y: hb.y - 300 }, 8);
+  const l = (await h.layers(page)).find((x) => x.id === a);
+  h.assert(l.w >= 8 && l.h >= 8 && Math.abs(l.x - 340) < 1 && Math.abs(l.y - 480) < 1, 'no flip past zero: ' + [l.x, l.y, l.w, l.h]);
+};
+cases['a rotated photo and a two-photo selection shrink from a corner dragged inwards'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  const [a, b] = await widePhoto(page, h, 2);
+  await page.evaluate((l) => { const s = window.LEStudio.scene; s.update(l, { rotation: 30 }); s.select([l]); }, a);
+  await page.waitForTimeout(500);
+  let hb = await h.handleBox(page, 'se');
+  /* Inwards along the rotated box: towards the centre, with a little drift. */
+  const c = await h.centerOf(page, a);
+  await h.drag(page, hb, { x: hb.x + (c.x - hb.x) * 0.4 + 8, y: hb.y + (c.y - hb.y) * 0.4 + 10 }, 6);
+  let l = (await h.layers(page)).find((x) => x.id === a);
+  h.assert(l.w < 399 && Math.abs(l.w / l.h - 4) < 0.02, 'rotated photo shrank, ratio kept: ' + [l.w, l.h]);
+  await page.evaluate(([x, y]) => { const s = window.LEStudio.scene; s.update(x, { x: 340, y: 480, w: 400, h: 100, rotation: 0 }); s.update(y, { x: 340, y: 610, w: 400, h: 100 }); s.select([x, y]); }, [a, b]);
+  await page.waitForTimeout(500);
+  hb = await h.handleBox(page, 'se');
+  await h.drag(page, hb, { x: hb.x - 60, y: hb.y + 15 }, 6);
+  const ls = await h.layers(page);
+  const la = ls.find((x) => x.id === a), lb = ls.find((x) => x.id === b);
+  h.assert(la.w < 399 && lb.w < 399, 'selection shrank: ' + [la.w, lb.w]);
+  h.assert(Math.abs(la.w / la.h - 4) < 0.02 && Math.abs(la.x - 340) < 1 && Math.abs(la.y - 480) < 1, 'ratio kept, top-left fixed: ' + [la.x, la.y, la.w, la.h]);
+};
+cases['two quick corner drags on a photo resize twice and do not open crop'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  const [a] = await widePhoto(page, h);
+  await h.select(page, [a]);
+  await page.waitForTimeout(300);
+  let hb = await h.handleBox(page, 'se');
+  await h.drag(page, hb, { x: hb.x + 30, y: hb.y + 8 }, 4);
+  hb = await h.handleBox(page, 'se');
+  await h.drag(page, hb, { x: hb.x + 30, y: hb.y + 8 }, 4);
+  const l = (await h.layers(page)).find((x) => x.id === a);
+  h.assert(!(await page.evaluate(() => !!window.LEStudio.scene._crop)), 'crop did not open');
+  h.assert(l.w > 440, 'both drags resized: ' + l.w);
+};
 cases['Alt+resize scales from the centre'] = async ({ browser, base, h }) => {
   const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
   const [a] = await twoShapes(page, h);

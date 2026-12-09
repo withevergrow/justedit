@@ -1484,6 +1484,6 @@
   P._u = {
     tabs: tabs, searchBox: searchBox, grid: grid, btn: btn, note: note, needProject: needProject, svgUrl: svgUrl, draggable: draggable,
     sec: sec, tile: tile, lazyGrid: lazyGrid, loading: loading, removeBg: removeBg, guessBg: guessBg, shapeThumb: shapeThumb, framePieces: framePieces, k: k, copy: copy,
-    sizeArt: sizeArt, when: when, projectCard: projectCard, noImage: noImage
+    sizeArt: sizeArt, when: when, projectCard: projectCard, noImage: noImage, autoEnhance: auto   /* autoEnhance: AI tools › Fix light and colour */
   };
 })();

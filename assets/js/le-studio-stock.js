@@ -2642,6 +2642,8 @@
     fullInfo: function (c, layerId) { return fullInfo(c || C(), layerId); },
     preview: function (it, c, list, fromNode) { studio = c || studio; return lightbox(it, { mode: 'add', opts: { c: c || C() } }, fromNode || null, list); },
     isFav: function (it) { return isFav(it); }, toggleFav: function (it) { return toggleFav(it); },
+    /* The quick search (le-studio-search.js): the colour filter's choices and test, the same ones the gallery uses. */
+    colors: function () { return COLORS.map(function (x) { return x.slice(); }); }, hasColor: function (it, color) { return !color || Search.color(it, color); },
     _justify: justify, _cropBox: cropBox, _sources: sources, _stem: Search.stem
   };
 })();

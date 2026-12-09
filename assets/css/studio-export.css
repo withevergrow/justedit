@@ -29,9 +29,11 @@
 .sxe-actions {
   position: sticky; bottom: 0; z-index: 2;
   display: grid; grid-template-columns: 1.4fr 1fr; gap: 8px;
-  margin: 16px -18px 0; padding: 12px 18px calc(12px + env(safe-area-inset-bottom));
+  margin: 16px -16px 0; padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
   background: var(--surface); border-top: 1px solid var(--line);
 }
+/* Edge to edge: the panel kit caps body rows at 100%, which cut the bar (and its buttons) short on the right. */
+#sx-panel-body > .sxe-actions { max-width: none; }
 .sxe-actions.has-print { grid-template-columns: 1fr 1fr; }
 .sxe-actions.has-print > :first-child { grid-column: 1 / -1; }
 .sxe-act { min-width: 0; white-space: nowrap; }

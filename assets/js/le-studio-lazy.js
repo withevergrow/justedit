@@ -35,6 +35,9 @@
   /* Apps → Upscale: AI (Real-ESRGAN, model downloaded on first use) or standard enlargement (le-upscale.js, its worker). */
   M.defer({ id: 'upscalelib', src: JS + 'le-upscale.js', label: 'upscaler' });
   M.defer({ id: 'upscale', src: JS + 'le-studio-upscale.js', css: CSS + 'studio-upscale.css', label: 'upscaler', deps: ['upscalelib'], wrap: { apps: function (o) { return o.app === 'upscale'; } } });
+  /* AI tools (le-studio-ai.js): every on-device AI tool in one panel; the rail item after Draw, the phone's More sheet. */
+  M.defer({ id: 'aitools', src: JS + 'le-studio-ai.js', css: CSS + 'studio-ai.css', label: 'AI tools', panels: { ai: 'AI tools' } });
+  (P._rail = P._rail || []).push({ id: 'ai', label: 'AI tools', icon: 'sparkle', order: 65 });
   M.defer({ id: 'stock', src: JS + 'le-stock.js', label: 'stock photos', rerender: ['apps', 'uploads'] /* (not Elements: it shows no stock photos; a redraw there lost the keyboard place) */, wrap: { uploads: function (o) { return o.tab === 'stock'; } }, idle: 9, features: ['studio.uploads'] });
   /* The stock gallery (le-studio-stock.js): the JustEdit collection, connected libraries, lightbox, connect guides. */
   M.defer({ id: 'stockui', src: JS + 'le-studio-stock.js', css: CSS + 'studio-stock.css', label: 'stock photos', deps: ['stock'], cmds: ['stockGallery', 'photoSetup'], wrap: { uploads: function (o) { return o.tab === 'stock'; } }, idle: 9, features: ['studio.uploads'] });
@@ -397,7 +400,7 @@
   /* Round 5, campaign posters: Poster type on text (le-text-fx.js draws it, le-studio-textfx.js edits it, plus "Put text
      behind subject"), and the Campaign kit in Elements (le-studio-campaign.js: stickers and editable components). */
   M.defer({ id: 'textfxlib', src: JS + 'le-text-fx.js', label: 'poster type' });
-  M.defer({ id: 'textfx', src: JS + 'le-studio-textfx.js', css: CSS + 'studio-textfx.css', label: 'poster type', deps: ['textfxlib'], cmds: ['textBehind'] });
+  M.defer({ id: 'textfx', src: JS + 'le-studio-textfx.js', css: CSS + 'studio-textfx.css', label: 'poster type', deps: ['textfxlib'], cmds: ['textBehind', 'textBehindOpen'] });
   (P._hooks.textEffects = P._hooks.textEffects || []).push(function (c, body) {
     if (M.loaded('textfx')) return;
     var sk = document.createElement('div');

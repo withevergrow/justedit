@@ -2377,6 +2377,7 @@
   var TOOL_JOBS = [
     { id: 'documents', icon: 'receipt', title: 'Business documents', sub: 'Invoices, quotes, receipts and payslips for your country.', kw: 'invoice quote receipt payslip tax gst vat estimate credit note bill', help: 'pdf.tools.documents', run: openIn('documents') },
     { id: 'resume', icon: 'file', title: 'CV and résumé', sub: '39 designs built for tracking systems, step by step or on the page.', kw: 'cv resume résumé curriculum vitae ats job application latex biodata', help: 'pdf.tools.resume', run: openIn('resume') },
+    { id: 'read-text', icon: 'ocr', title: 'Read text from scans (AI)', sub: 'Makes a scanned PDF searchable and copyable. Runs on this device, nothing is uploaded.', kw: 'ai ocr read text scan scanned searchable copy recognise recognize photo of a page', run: openIn('scan') },
     { id: 'compare', icon: 'compare', title: 'Compare two versions', sub: 'Every changed word, amount and date.', kw: 'diff changes versions', help: 'pdf.tools.compare', run: officeJob('compare') },
     { id: 'bulk', icon: 'bulk', title: 'Bulk and mail-merge', sub: 'Many files at once: protect, split, watermark, compress, personalise.', kw: 'batch many merge mail protect split watermark compress', help: 'pdf.tools.bulk', run: openIn('bulk') },
     { id: 'pack', icon: 'bundle', title: 'Build a pack', sub: 'Several files in one, with a cover, contents and page numbers.', kw: 'bundle combine cover contents bookmarks', help: 'pdf.tools.pack', run: officeJob('bundle') },
