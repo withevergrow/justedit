@@ -281,6 +281,82 @@
     return doc.save();
   }
 
+  /* ---------- split.pdf: IDs drawn as several text runs, the way browsers, Word and banks print them ---------- */
+
+  /* Draws one line as several runs. Strings are runs (the font alternates, so a reader cannot merge them back into one);
+     numbers are gaps in ems. Returns the left and right edge of each run. */
+  function drawRuns(page, fonts, x, y, size, parts, opts) {
+    var k = 0, edges = [];
+    parts.forEach(function (p) {
+      if (typeof p === 'number') { x += p * size; return; }
+      var font = fonts[opts && opts.sameFont ? 0 : k++ % 2];
+      var w = font.widthOfTextAtSize(p, size);
+      page.drawText(p, { x: x, y: y, size: size, font: font });
+      edges.push([x, x + w]);
+      x += w;
+    });
+    return edges;
+  }
+  async function splitRuns() {
+    var P = L();
+    var doc = await P.PDFDocument.create({ updateMetadata: false });
+    var fonts = [await doc.embedFont(P.StandardFonts.Helvetica), await doc.embedFont(P.StandardFonts.HelveticaBold)];
+    var p1 = doc.addPage([595.28, 841.89]), ad = aadhaar(true).replace(/\D/g, '');
+    var S = 0.28;   /* a word space */
+    var y = 800, spots = {};
+    [
+      ['pan', ['PAN', 5, 'ABCPM', '1234', 'F', 4, 'Date', S, 'of', S, 'joining']],
+      ['aadhaar', ['Aadhaar', S, 'no', S, ad.slice(0, 2), ad.slice(2, 4), S, ad.slice(4, 8), S, ad.slice(8)]],
+      ['phone', ['Phone', 5, '+', '91', S, '98765', S, '43', '210']],
+      ['account', ['Account', S, 'number', S, '5010', '0427', '316952']],
+      ['email', ['Email:', S, 'kavya', '.menon', '@', 'example.co.uk']],
+      ['iban', ['IBAN', S, 'GB82', S, 'WE', 'ST', S, '1234', S, '56', '98', S, '7654', S, '32']],
+      ['card', ['Card', S, '4111', S, '11', '11', S, '1111', S, '1111']],
+      ['ssn', ['SSN', S, '219', '-', '09', '-', '9999']],
+      ['dob', ['Date', S, 'of', S, 'birth:', S, '14', '/03/', '1987']],
+      ['passport', ['Passport', S, 'No:', S, 'K', '1234567']],
+      ['routing', ['Routing', S, 'number:', S, '021', '000021']],
+      ['url', ['Site', S, 'https://', 'www.example.org', '/path']],
+      ['label', ['PAN:', 'BCDPK', '4321', 'L', '.']]
+    ].forEach(function (row) {
+      spots[row[0]] = { edges: drawRuns(p1, fonts, 60, y, 11, row[1]), baseline: 841.89 - y, size: 11 };
+      y -= 24;
+    });
+    /* The same, running up the page. */
+    var up = 200;
+    ['DEFPL', '5678', 'M'].forEach(function (t, i) {
+      p1.drawText(t, { x: 560, y: up, size: 11, font: fonts[i % 2], rotate: P.degrees(90) });
+      up += fonts[i % 2].widthOfTextAtSize(t, 11);
+    });
+    spots.upright = { x: 560, top: 841.89 - up, bottom: 841.89 - 200 };
+    /* Page 2 has none of it, only a drawing that happens to contain the number 1234. */
+    var p2 = doc.addPage([595.28, 841.89]);
+    p2.drawText('Nothing private here.', { x: 60, y: 760, size: 11, font: fonts[0] });
+    addContent(doc, p2, 'q 0.5 w 0 1 m 1234 1 l S Q');
+    return { bytes: await doc.save(), spots: spots };
+  }
+  /* Words, columns and lines that sit close together but are separate: nothing here may be read as one ID. */
+  async function separateWords() {
+    var P = L();
+    var doc = await P.PDFDocument.create({ updateMetadata: false });
+    var fonts = [await doc.embedFont(P.StandardFonts.Helvetica), await doc.embedFont(P.StandardFonts.HelveticaBold)];
+    var p = doc.addPage([595.28, 841.89]), ad = aadhaar(true).replace(/\D/g, '');
+    function line(y, parts, opts) { return drawRuns(p, fonts, 60, y, 11, parts, opts); }
+    line(800, ['ABCPM', 0.28, '1234', 0.28, 'F']);          /* ordinary word spaces */
+    line(776, ['BCDPM', 0.18, '1234', 0.18, 'G']);          /* squeezed word spaces */
+    line(752, [ad.slice(0, 4), 1.2, ad.slice(4, 8), 1.2, ad.slice(8)]);                  /* table columns */
+    line(728, ['4111', 1.2, '1111', 1.2, '1111', 1.2, '1111']);
+    line(704, ['4111', 1.2, '1111', 1.2, '1111', 1.2, '1111'], { sameFont: true });
+    var e = line(680, ['CDEPM']);                           /* carries on, but on the next line */
+    p.drawText('1234H', { x: e[0][1], y: 667, size: 11, font: fonts[1] });
+    line(640, ['k.menon@example.com', 0.18, 'Next']);       /* only the address */
+    var n = line(616, ['DEFPM1234K']);                      /* a footnote mark must not hide the ID it follows */
+    p.drawText('2', { x: n[0][1], y: 620, size: 6.5, font: fonts[1] });
+    line(592, ['EFGPM1234P']);                              /* printed twice to look bold */
+    p.drawText('EFGPM1234P', { x: 60.3, y: 592, size: 11, font: fonts[0] });
+    return doc.save();
+  }
+
   /* ---------- redact.pdf: D1 ---------- */
   async function redact() {
     var P = L();
@@ -430,6 +506,7 @@
 
   global.SecFixtures = {
     all: all, reveal: reveal, revisions: revisions, active: active, sensitive: sensitive, redact: redact, hostile: hostile, locked: locked,
+    splitRuns: splitRuns, separateWords: separateWords,
     appendUpdate: appendUpdate, jpegWithExif: jpegWithExif, aadhaar: aadhaar, SENSITIVE_LINES: SENSITIVE_LINES, REDACT_BOXES: REDACT_BOXES
   };
 })(window);

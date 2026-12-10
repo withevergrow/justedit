@@ -136,6 +136,99 @@ cases['signature: a grey phone photo becomes a clean 140 × 60 JPG under 20 KB']
   h.assert.noErrors(page);
 };
 
+/* A signature photo for the stroke test: one unbroken thin pen line (joined loops, then a nearly level underline) on grey
+   paper. points are places along the middle of the line, in photo pixels. */
+async function thinSignature(page) {
+  const r = await page.evaluate(async () => {
+    const W = 1600, H = 1200, c = document.createElement('canvas'); c.width = W; c.height = H; const x = c.getContext('2d');
+    x.fillStyle = '#cfcabd'; x.fillRect(0, 0, W, H);
+    const points = [];
+    for (let t = 0; t <= 1; t += 1 / 3000) points.push([420 + 885 * t + 52 * Math.sin(t * 44), 645 - (112 - 45 * t) * Math.cos(t * 44) - 30 * t]);
+    const a = points[points.length - 1];
+    const bez = (p, q, u, v, t) => [0, 1].map((i) => (1 - t) ** 3 * p[i] + 3 * (1 - t) ** 2 * t * q[i] + 3 * (1 - t) * t * t * u[i] + t ** 3 * v[i]);
+    for (let t = 0; t <= 1; t += 1 / 1500) points.push(bez(a, [a[0] + 195, 750], [1125, 776], [390, 885], t));
+    x.strokeStyle = '#1f2a5a'; x.lineWidth = 3; x.lineCap = x.lineJoin = 'round';
+    x.beginPath(); points.forEach((p) => x.lineTo(p[0], p[1])); x.stroke();
+    const b = await new Promise((ok) => c.toBlob(ok, 'image/jpeg', 0.92));
+    const u = new Uint8Array(await b.arrayBuffer()); let s = ''; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+    return { b64: btoa(s), points: points.filter((p, i) => i % 3 === 0), W };
+  });
+  return { file: { name: 'thin.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(r.b64, 'base64') }, points: r.points, W: r.W };
+}
+/* How whole the pen line is in the finished JPG. pieces: separate bits of ink (1 = unbroken). faintest: the ink at the weakest
+   places along the line (5th percentile) against the middle value, 1 = perfectly even, 0 = gaps. oneStep: the pieces left
+   when the same cleaned signature is shrunk with a single drawImage, to tell whether this browser shows the bug at all. */
+function strokes(page, sig) {
+  return page.evaluate(async ({ points, W }) => {
+    const res = LESize._sig.result(), clean = LESize._sig.clean(), bx = clean.box, w = res.w, h = res.h;
+    function ink(pic) {
+      const c = document.createElement('canvas'); c.width = w; c.height = h;
+      const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(pic, 0, 0);
+      const d = x.getImageData(0, 0, w, h).data, o = new Float32Array(w * h);
+      for (let i = 0; i < o.length; i++) o[i] = 255 - (d[i * 4] * 0.299 + d[i * 4 + 1] * 0.587 + d[i * 4 + 2] * 0.114);
+      return o;
+    }
+    function pieces(o) {
+      const left = Uint8Array.from(o, (v) => (v > 24 ? 1 : 0)), todo = []; let n = 0;
+      for (let i = 0; i < left.length; i++) {
+        if (!left[i]) continue;
+        n++; left[i] = 0; todo.push(i);
+        while (todo.length) {
+          const k = todo.pop(), kx = k % w, ky = (k / w) | 0;
+          for (let y = Math.max(0, ky - 1); y <= Math.min(h - 1, ky + 1); y++) for (let x = Math.max(0, kx - 1); x <= Math.min(w - 1, kx + 1); x++) if (left[y * w + x]) { left[y * w + x] = 0; todo.push(y * w + x); }
+        }
+      }
+      return n;
+    }
+    const s = Math.min(w * 0.88 / bx.w, h * 0.88 / bx.h), dx = (w - bx.w * s) / 2, dy = (h - bx.h * s) / 2, k = clean.canvas.width / W;
+    const o = ink(await createImageBitmap(res.blob));
+    const along = points.map((p) => {
+      const px = Math.floor((p[0] * k - bx.x) * s + dx), py = Math.floor((p[1] * k - bx.y) * s + dy); let sum = 0;
+      for (let y = py - 1; y <= py + 1; y++) for (let x = px - 1; x <= px + 1; x++) if (x >= 0 && y >= 0 && x < w && y < h) sum += o[y * w + x];
+      return sum;
+    }).sort((a, b) => a - b);
+    const one = new OffscreenCanvas(w, h), ox = one.getContext('2d');
+    ox.imageSmoothingQuality = 'high'; ox.fillStyle = '#FFFFFF'; ox.fillRect(0, 0, w, h); ox.drawImage(clean.canvas, bx.x, bx.y, bx.w, bx.h, dx, dy, bx.w * s, bx.h * s);
+    return { w, h, size: res.blob.size, type: res.blob.type, ratio: +(1 / s).toFixed(2), pieces: pieces(o), faintest: +(along[Math.floor(along.length * 0.05)] / along[along.length >> 1]).toFixed(2), oneStep: pieces(ink(one)) };
+  }, { points: sig.points, W: sig.W });
+}
+/* Chromium that draws canvases on the GPU, as phones and most desktops do. SwiftShader stands in for the GPU, so it behaves
+   the same on a machine without one. The runner's own browser draws canvases in software, which hides the bug. */
+const GPU_CANVAS = ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--enable-gpu-rasterization', '--ignore-gpu-blocklist'];
+
+cases['signature: thin pen strokes stay unbroken on a GPU canvas, as on a software one'] = async ({ browser, base, h }) => {
+  async function measure(b, sig) {
+    const page = await tool(b, base, h, '/resize-signature/', 'small');
+    sig = sig || await thinSignature(page);
+    await page.setInputFiles('input[type=file]', sig.file);
+    await page.waitForFunction(() => !document.getElementById('dl').disabled);
+    const out = {};
+    for (const size of ['140x60', '280x120', '200x80']) {
+      if (size !== '140x60') {
+        const chip = page.locator('#sizes [data-v="' + size + '"]');
+        if (await chip.count()) await chip.click();
+        else { await page.click('#sizes [data-v="custom"]'); await page.fill('#pw', size.split('x')[0]); await page.fill('#ph', size.split('x')[1]); }
+        await page.waitForFunction((z) => { const r = LESize._sig.result(); return !document.getElementById('dl').disabled && r.w + 'x' + r.h === z; }, size);
+      }
+      out[size] = await strokes(page, sig);
+    }
+    h.assert.noErrors(page);
+    return { sig, out };
+  }
+  const soft = await measure(browser);
+  const gb = await h.chromium.launch({ args: GPU_CANVAS });
+  let gpu;
+  try { gpu = await measure(gb, soft.sig); } finally { await gb.close(); }
+  const said = JSON.stringify({ gpu: gpu.out, software: soft.out });
+  if (gpu.out['140x60'].oneStep < 8) { console.log('skip: this Chromium shrinks smoothly in one step on a GPU canvas, so it cannot show broken strokes: ' + said); return; }
+  for (const size of Object.keys(gpu.out)) {
+    const g = gpu.out[size], s = soft.out[size];
+    h.assert(g.w + 'x' + g.h === size && g.type === 'image/jpeg' && g.size <= 20000, size + ': exact size, JPEG, under 20 KB: ' + JSON.stringify(g));
+    h.assert(s.pieces === 1 && g.pieces === 1, size + ': the pen line is in one piece: ' + said);
+    h.assert(g.faintest >= 0.5 && g.faintest >= s.faintest - 0.1, size + ': no gaps along the pen line: ' + said);
+  }
+};
+
 cases['passport photo: 35 × 45 mm at 300 dpi, 2 × 2 in, and print sheets with the right count'] = async ({ browser, base, h }) => {
   const page = await tool(browser, base, h, '/passport-size-photo-maker/');
   await page.setInputFiles('input[type=file]', h.PHOTO(0));

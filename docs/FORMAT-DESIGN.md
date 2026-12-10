@@ -180,6 +180,8 @@ A recipe on an empty slot is fine: the look applies to the photo the person adds
 |---|---|---|
 | `d` | SVG path text | Commands `M L H V C S Q T A Z`, absolute or relative, numbers only (the path alphabet; anything else draws the box instead). At most 600,000 characters. Holes follow the even-odd rule. The studio writes absolute `M L C Z` with 2 decimals. |
 | `vw`, `vh` | numbers above 0 | The box `d` is written in (0..`vw` by 0..`vh`). The layer draws it scaled to its `w` by `h`. Missing, they default to `w` and `h`. |
+| `nodes`, `open` | points `{ x, y, ix, iy, ox, oy }`, true or false | What Expert mode's pen writes instead of `d`: up to 50,000 points in fractions of the layer box, handles relative to the point. `open: true` is a line that does not close. |
+| `polys` | lists of numbers | What Expert mode's combined shapes and outlined text write instead of `d`: loops `[x, y, x, y, ...]` in fractions of the layer box. |
 
 ```json
 { "type": "shape", "shape": "vector", "x": 120, "y": 80, "w": 200, "h": 160,
@@ -187,7 +189,7 @@ A recipe on an empty slot is fine: the look applies to the photo the person adds
   "fill": { "type": "solid", "color": "#5B4BDB" } }
 ```
 
-A vector shape is not checked against the shape catalogue (no `unknown-shape` warning), and a `radius` has no effect on it. `fill: none` with a `stroke` gives an open line. Details and the editing tools: `docs/VECTOR.md`.
+A vector shape is not checked against the shape catalogue (it gets an `unknown-shape` warning only when it has no outline), and a `radius` has no effect on it. `fill: none` with a `stroke` gives an open line. Details and the editing tools: `docs/VECTOR.md`.
 
 ### Icons and SVG
 
@@ -230,7 +232,7 @@ A line is a shape with `shape: "pathline"`, `fill` none and a `stroke` `{ width,
   "params": { "kind": "curve", "pts": [[0.05, 0.8], [0.3, 0.1], [0.7, 0.1], [0.95, 0.8]], "end": "arrow" } }
 ```
 
-Shape `params` may hold numbers, point lists and short words (`^[a-z][a-z0-9-]{0,23}$`). Drawn by `assets/js/le-lines.js` (`LE.lines`: `make`, `rebake`, `worldPts`, `svg`).
+Shape `params` may hold numbers, point lists and short words (`^[a-z][a-z0-9-]{0,23}$`); only a vector shape may hold more (above). Drawn by `assets/js/le-lines.js` (`LE.lines`: `make`, `rebake`, `worldPts`, `svg`).
 
 ### Group
 

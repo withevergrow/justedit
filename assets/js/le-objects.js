@@ -202,11 +202,13 @@
     { id: 'line', name: 'Line', strokeOnly: true, path: function (w, h) {
       return 'M0 ' + r2(h / 2) + 'L' + r2(w) + ' ' + r2(h / 2);
     } },
-    /* A vector shape (docs/VECTOR.md): params.d is an SVG path in a params.vw x params.vh box, drawn scaled to the layer.
-       Written by the pen tool, Combine shapes and Trace to vector (le-vector.js); holes follow the even-odd rule. */
+    /* A vector shape (docs/VECTOR.md). Two ways to write its outline, both drawn by this one entry; holes follow the
+       even-odd rule. The pen tool, Combine shapes and Trace to vector (le-vector.js): params.d, an SVG path in a params.vw x
+       params.vh box, drawn scaled to the layer. Expert's pen, combined shapes and outlined text (expert/tools/vector.js):
+       params.nodes, params.open and params.polys, see vectorD. With neither, the plain box. */
     { id: 'vector', name: 'Vector shape', fillRule: 'evenodd', path: function (w, h, p) {
       var d = p && typeof p.d === 'string' && p.d.length <= 600000 && !/[^MmLlCcSsQqTtAaZzHhVv0-9eE+.,\s-]/.test(p.d) ? p.d : '';
-      if (!d) return 'M0 0H' + r2(w) + 'V' + r2(h) + 'H0Z';
+      if (!d) return vectorD(w, h, p || {}) || 'M0 0H' + r2(w) + 'V' + r2(h) + 'H0Z';
       var vw = num(p.vw, 0) > 0 ? +p.vw : w, vh = num(p.vh, 0) > 0 ? +p.vh : h;
       if (Math.abs(vw - w) < 0.005 && Math.abs(vh - h) < 0.005) return d;
       var key = r2(w) + '|' + r2(h) + '|' + vw + '|' + vh, hit = VECTOR_PATHS.get(d);
@@ -222,12 +224,11 @@
       var shaft = Math.max(1, h * 0.28);
       var y1 = h / 2 - shaft / 2, y2 = h / 2 + shaft / 2, xh = Math.max(0, w - head);
       return 'M0 ' + r2(y1) + 'H' + r2(xh) + 'V0L' + r2(w) + ' ' + r2(h / 2) + 'L' + r2(xh) + ' ' + r2(h) + 'V' + r2(y2) + 'H0Z';
-    } },
-    /* Vector: Expert's pen, shape combining and outlined text (assets/js/expert/tools/vector.js). Coordinates are fractions
-       of the layer box, so the shape follows a resize. params.nodes: bezier anchors [{ x, y, ix, iy, ox, oy }] (handles
-       relative to the anchor), params.open: an open path; params.polys: [[x, y, x, y, ...], ...] filled even-odd (holes). */
-    { id: 'vector', name: 'Vector', fillRule: 'evenodd', evenodd: true, path: function (w, h, p) { return vectorD(w, h, p || {}); } }
+    } }
   ];
+  /* Expert's vector outlines as path text, '' when there is none. Coordinates are fractions of the layer box, so the shape
+     follows a resize. params.nodes: bezier anchors [{ x, y, ix, iy, ox, oy }] (handles relative to the anchor), params.open:
+     an open path; params.polys: [[x, y, x, y, ...], ...] filled even-odd (holes). */
   function vectorD(w, h, p) {
     var d = '', i, k;
     if (Array.isArray(p.nodes) && p.nodes.length) {
@@ -245,7 +246,7 @@
         d += 'Z';
       }
     }
-    return d || 'M0 0';
+    return d;
   }
 
   function shapeCatalog() {

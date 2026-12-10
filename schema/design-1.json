@@ -568,7 +568,10 @@
     "shapeLayer": {
       "properties": {
         "shape": { "description": "A shape id from the catalogue, e.g. rectangle, rounded-rectangle, ellipse, triangle, star, burst, heart, arch, arrow-right, line; or glyph, a letter or number (params.char = its Unicode code point, params.font = 0 bold sans or 1 serif).", "type": "string", "pattern": "^[\\w-]{1,40}$", "default": "rectangle" },
-        "params": { "type": "object", "maxProperties": 16, "additionalProperties": { "oneOf": [{ "type": "number" }, { "type": "array" }, { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,23}$" }] } },
+        "params": { "type": "object", "maxProperties": 16, "properties": {
+          "d": { "description": "Shape \"vector\" only: its outline as an SVG path (M L H V C S Q T A Z and numbers), in a box of params.vw by params.vh.", "type": "string", "maxLength": 600000, "pattern": "^[ \\t\\r\\n]*[Mm][MmLlHhVvCcSsQqTtAaZz0-9eE+., \\t\\r\\n-]*$" },
+          "open": { "description": "Shape \"vector\" drawn in Expert mode (params.nodes) only: true for a line that does not close.", "type": "boolean" }
+        }, "additionalProperties": { "oneOf": [{ "type": "number" }, { "type": "array" }, { "type": "string", "pattern": "^[a-z][a-z0-9-]{0,23}$" }] } },
         "radius": { "type": "number", "minimum": 0 },
         "fill": { "oneOf": [{ "$ref": "#/$defs/fill" }, { "$ref": "#/$defs/fieldToken" }] },
         "stroke": {

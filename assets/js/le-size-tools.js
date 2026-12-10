@@ -66,6 +66,25 @@
     return c;
   }
   S.paint = paint;
+  /* Draws the part r {x,y,w,h} of src into ctx at dx, dy, dw × dh, shrinking in steps. A GPU canvas (most phones and
+     desktops) reads four source pixels for each one it writes, whatever imageSmoothingQuality says, so one big shrink turns
+     thin pen strokes into dashes. The uneven part of the shrink comes first, on a grid 2, 4, 8... times finer than ctx's own
+     pixels; every step after it is an exact half, which averages each 2 × 2 block: even strokes, no gaps, no blur. */
+  function drawShrunk(ctx, src, r, dx, dy, dw, dh) {
+    var ratio = Math.max(r.w / dw, r.h / dh), z = 1;
+    while (z * 2 < ratio) z *= 2;
+    if (z === 1) { ctx.drawImage(src, r.x, r.y, r.w, r.h, dx, dy, dw, dh); return; }
+    var x = Math.floor(dx), y = Math.floor(dy), w = Math.ceil(dx + dw) - x, h = Math.ceil(dy + dh) - y;
+    var from = work(w * z, h * z), c = from.getContext('2d');
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(src, r.x, r.y, r.w, r.h, (dx - x) * z, (dy - y) * z, dw * z, dh * z);
+    for (z /= 2; z > 1; z /= 2) {
+      var half = work(w * z, h * z), m = half.getContext('2d');
+      m.imageSmoothingQuality = 'high'; m.drawImage(from, 0, 0, w * z, h * z);
+      from = half;
+    }
+    ctx.drawImage(from, x, y, w, h);
+  }
 
   S.encodeUnder = async function (src, o) {
     o = Object.assign({ type: 'image/jpeg', bg: '#FFFFFF', minQ: 0.5 }, o || {});
@@ -472,7 +491,7 @@
     return function (ctx, w, h) {
       var pad = 0.06, aw = w * (1 - pad * 2), ah = h * (1 - pad * 2), s = Math.min(aw / box.w, ah / box.h);
       var dw = box.w * s, dh = box.h * s;
-      ctx.drawImage(src, box.x, box.y, box.w, box.h, (w - dw) / 2, (h - dh) / 2, dw, dh);
+      drawShrunk(ctx, src, box, (w - dw) / 2, (h - dh) / 2, dw, dh);
     };
   }
   function mountSignature(root) {

@@ -26,8 +26,10 @@ A vector shape is an ordinary shape layer, so it moves, resizes, rotates, takes 
 |---|---|
 | `params.d` | An SVG path (commands `M L H V C S Q T A Z`, absolute or relative). Its box is 0..`vw` by 0..`vh`. Holes are even-odd. The drawer refuses a `d` longer than 600,000 characters or with any character outside the path alphabet, and draws the layer's box instead. |
 | `params.vw`, `params.vh` | The box `d` is written in. The layer draws it scaled to its own `w` by `h`. When missing or not above 0 they default to `w` and `h`. |
+| `params.nodes`, `params.open` | Expert mode's pen (`assets/js/expert/tools/vector.js`) instead of `d`: points `[{ x, y, ix, iy, ox, oy }]` in fractions of the layer box, handles relative to the point; `open: true` for a line that does not close. |
+| `params.polys` | Expert mode's combined shapes and outlined text instead of `d`: loops `[[x, y, x, y, ...], ...]` in fractions of the layer box. |
 
-The studio writes `d` as absolute `M L C Z` with 2 decimals. The design reader accepts the `vector` shape id without the unknown-shape warning and keeps `params` as given (`le-design.js`). See "Vector shapes" in `docs/FORMAT-DESIGN.md`.
+The studio writes `d` as absolute `M L C Z` with 2 decimals. The design reader accepts the `vector` shape id without the unknown-shape warning (`le-design.js`). Every file, link and agent edit goes through `LE.project.validate` (`vectorOutline` in `le-project.js`), which copies `d`, `nodes`, `polys` and `open` field by field: path letters and numbers only, up to 600,000 characters or 50,000 points. A shape left with no outline is drawn as a plain box, and the person (or `justedit check`) is told. A new kind of outline must be added there, or it is lost the first time a design is saved to a file. See "Vector shapes" in `docs/FORMAT-DESIGN.md`.
 
 ## Working form
 
@@ -250,6 +252,7 @@ The "Edit points" and "Trace" toolbar buttons are drawn from `le-studio-lazy.js`
 | `assets/js/le-objects.js` | Draws the `vector` shape |
 | `assets/js/le-studio-lazy.js` | Module entries, toolbar buttons, double-click to edit |
 | `assets/js/le-studio.js` | Palette entries, `?tool=pen` and `?tool=trace` |
+| `tests/vector-files.test.js` | Outlines keep through files, links and agent edits; hostile files |
 | `tests/vector-pen.test.js` | The pen tool and Edit points |
 | `tests/vector-combine.test.js` | Combine: the engine and the menu |
 | `tests/vector-trace.test.js` | Trace (named here; it may still be being written) |

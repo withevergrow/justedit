@@ -75,6 +75,36 @@ cases['engine: every family, preset and style mix draws clean SVG, the same twic
   h.assert.noErrors(page);
 };
 
+cases['engine: rounded corners are drawn whole, never sliced flat by the edge of the picture'] = async ({ browser, base, h }) => {
+  const page = await openStudio(browser, base, h);
+  const r = await page.evaluate(() => {
+    const S = LE.shapes, cut = [], host = document.createElement('div');
+    let n = 0;
+    host.style.cssText = 'position:absolute;left:0;top:0;width:400px;visibility:hidden';
+    document.body.appendChild(host);
+    S.families.forEach((fam) => {
+      const round = fam.params.find((x) => x.id === 'round');
+      if (!round) return;
+      const count = fam.params.find((x) => x.id === 'points' || x.id === 'sides');
+      (count ? [3, 4, 5, 6, 8, 11, 12] : [0]).forEach((k) => [0.3, 0.6, 1].forEach((share) => {
+        const p = { round: round.min + (round.max - round.min) * share };
+        if (count) p[count.id] = Math.max(count.min, Math.min(count.max, k));
+        const spec = S.spec(fam.id, { p });
+        host.innerHTML = S.svg(spec);
+        const svg = host.firstElementChild, vb = svg.viewBox.baseVal, b = svg.getBBox();
+        n++;
+        const over = Math.max(vb.x - b.x, vb.y - b.y, b.x + b.width - vb.x - vb.width, b.y + b.height - vb.y - vb.height);
+        if (over > 0.6) cut.push(fam.id + ' ' + JSON.stringify(p) + ' loses ' + over.toFixed(1) + ' of ' + vb.width.toFixed(0));
+      }));
+    });
+    host.remove();
+    return { cut, n };
+  });
+  h.assert(r.n > 20, 'shapes with rounded corners were checked: ' + r.n);
+  h.assert(!r.cut.length, r.cut.length + ' of ' + r.n + ' drawings cut off: ' + r.cut.slice(0, 4).join('; '));
+  await page.close();
+};
+
 cases['studio: library | stage | settings, the family picker with whole names and pictures, every option picture drawn'] = async ({ browser, base, h }) => {
   const page = await openStudio(browser, base, h, 'desktop', null, '?preset=pieces-set');
   const box = (s) => page.evaluate((q) => { const r = document.querySelector(q).getBoundingClientRect(); return { x: r.x, w: r.width, h: r.height }; }, s);

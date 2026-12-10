@@ -839,6 +839,45 @@
     if (/^#page-[\w:.-]{1,48}$/.test(u) || /^https?:\/\/[^\/?#@]+(?:[\/?#]|$)/i.test(u) || /^mailto:[^?]/i.test(u) || /^tel:[+\d(][\d().*#;=+a-z-]{1,63}$/i.test(u)) return { url: u };
     return null;
   }
+  /* A vector shape's outline (docs/VECTOR.md), the only params that may hold more than numbers, points and words:
+       d      an SVG path of path letters and numbers only (the pen tool, Combine shapes, Trace to vector: le-vector.js);
+       nodes  Expert's pen points [{ x, y, ix, iy, ox, oy }], and open: true for a line that does not close;
+       polys  Expert's combined shapes and outlined text, loops of numbers [[x, y, x, y, …], …].
+     Read field by field into a new object: whatever else is there is left behind. */
+  var VECTOR_KEYS = { d: 1, nodes: 1, polys: 1, open: 1 };
+  var VECTOR_D = 600000;        /* the longest path the studio writes (LE.vector.MAX_D) */
+  var VECTOR_POINTS = 50000;    /* points in one Expert outline */
+  function vectorOutline(p, errors) {
+    var out = {}, left = VECTOR_POINTS, cut = false;
+    function isNum(v) { return typeof v === 'number' && isFinite(v); }
+    function coord(v) { return clamp(v, -100000, 100000); }
+    function say(msg) { if (errors.indexOf(msg) < 0) errors.push(msg); }
+    if (typeof p.d === 'string' && p.d.length <= VECTOR_D && /^[ \t\r\n]*[Mm]/.test(p.d) && !/[^MmLlHhVvCcSsQqTtAaZz0-9eE+., \t\r\n-]/.test(p.d)) out.d = p.d;
+    if (Array.isArray(p.nodes)) {
+      var nodes = p.nodes.slice(0, VECTOR_POINTS).filter(function (n) { return n && isNum(n.x) && isNum(n.y); }).map(function (n) {
+        var o = { x: coord(n.x), y: coord(n.y) };
+        ['ix', 'iy', 'ox', 'oy'].forEach(function (k) { if (isNum(n[k])) o[k] = coord(n[k]); });
+        return o;
+      });
+      if (p.nodes.length > VECTOR_POINTS) cut = true;
+      if (nodes.length > 1) out.nodes = nodes;
+    }
+    if (Array.isArray(p.polys)) {
+      var polys = [];
+      p.polys.some(function (q) {
+        if (!Array.isArray(q) || q.length < 6) return false;
+        if (q.length / 2 > left) { cut = true; return true; }
+        left -= q.length / 2;
+        if (q.every(isNum)) polys.push(q.slice(0, q.length - q.length % 2).map(coord));
+        return false;
+      });
+      if (polys.length) out.polys = polys;
+    }
+    if (typeof p.open === 'boolean') out.open = p.open;
+    if (cut) say('A vector shape has too many points, so some were left out.');
+    if (!out.d && !out.nodes && !out.polys) say('A vector shape has no outline that can be read, so it shows as a plain box.');
+    return out;
+  }
   function sanitizeLayer(src, errors) {
     if (!src || typeof src !== 'object' || Array.isArray(src)) return null;
     var types = ['image', 'text', 'shape', 'svg', 'path', 'group', 'adjust'];
@@ -920,8 +959,10 @@
       l.shape = typeof src.shape === 'string' && /^[\w-]{1,40}$/.test(src.shape) ? src.shape : 'rect';
       l.params = {};
       var p = src.params && typeof src.params === 'object' ? src.params : {};
+      var outline = l.shape === 'vector' ? vectorOutline(p, errors) : null;
       Object.keys(p).slice(0, 16).forEach(function (k) {
         if (BAD_KEYS[k] || !/^[a-zA-Z]{1,24}$/.test(k)) return;
+        if (outline && VECTOR_KEYS[k]) { if (outline[k] !== undefined) l.params[k] = outline[k]; return; }
         if (typeof p[k] === 'number' && isFinite(p[k])) l.params[k] = clamp(p[k], -100000, 100000);
         else if (Array.isArray(p[k])) l.params[k] = p[k].slice(0, 256).map(function (pt) { return [clamp(num(pt && pt[0], 0), -100000, 100000), clamp(num(pt && pt[1], 0), -100000, 100000)]; });
         else if (typeof p[k] === 'string' && /^[a-z][a-z0-9-]{0,23}$/.test(p[k])) l.params[k] = p[k];   /* a word such as a line's kind or end ("curve", "arrow") */

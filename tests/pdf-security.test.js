@@ -299,6 +299,83 @@ module.exports = {
     h.assert.noErrors(page);
   },
 
+  'find: an ID split across text runs is found, with one box over all of it': async ({ browser, base, h }) => {
+    const page = await secPage(h, browser, base);
+    const res = await page.evaluate(async () => {
+      const S = LE.pdfSecurity, fx = await SecFixtures.splitRuns();
+      const pdf = await pdfjsLib.getDocument({ data: fx.bytes.slice(), isEvalSupported: false }).promise;
+      const runs = (await (await pdf.getPage(1)).getTextContent()).items.map((i) => i.str);
+      pdf.destroy();
+      const f = await S.findSensitive(fx.bytes);
+      const pan = f.matches.find((m) => m.text === 'ABCPM1234F');
+      const under = pan ? (await S.capture(fx.bytes, [{ page: 0, rects: pan.rects }])).strings : null;
+      return { runs, spots: fx.spots, aadhaar: SecFixtures.aadhaar(true).replace(/\D/g, ''), under,
+        matches: f.matches.map((m) => ({ page: m.page, kind: m.kind, text: m.text, rects: m.rects })) };
+    });
+    ['ABCPM', '1234', 'F'].forEach((r) => h.assert(res.runs.indexOf(r) >= 0, 'the fixture no longer splits the PAN: ' + JSON.stringify(res.runs.slice(0, 20))));
+    const got = (kind, text) => res.matches.filter((m) => m.kind === kind && (text instanceof RegExp ? text.test(m.text) : m.text === text));
+    const all = JSON.stringify(res.matches.map((m) => m.kind + ':' + m.text));
+    const want = { pan: 'ABCPM1234F', phone: '+91 98765 43210', bankPossible: '50100427316952', email: 'kavya.menon@example.co.uk', iban: 'GB82 WEST 1234 5698 7654 32',
+      card: '4111 1111 1111 1111', ssn: '219-09-9999', dob: '14/03/1987', idPossible: 'K1234567', routing: '021000021', url: 'https://www.example.org/path' };
+    const missed = Object.keys(want).filter((k) => got(k, want[k]).length !== 1);
+    const ad = res.matches.filter((m) => m.kind === 'aadhaar').map((m) => m.text.replace(/\D/g, ''));
+    if (ad.join() !== res.aadhaar) missed.push('aadhaar');
+    h.assert.equal(missed.join(', '), '', 'missed split IDs (found ' + all + ')');
+    /* One box each, over every run of the ID and nothing beside it. */
+    const boxOver = (kind, text, spot, from, to) => {
+      const m = got(kind, text)[0], x0 = spot.edges[from][0], x1 = spot.edges[to][1];
+      h.assert(m, kind + ' ' + text + ' not found in ' + all);
+      h.assert.equal(m.rects.length, 1, kind + ' boxes: ' + JSON.stringify(m.rects));
+      const r = m.rects[0], at = JSON.stringify(r) + ' for ' + x0 + ' to ' + x1;
+      h.assert(r.x <= x0 && r.x > x0 - 4 && r.x + r.w >= x1 && r.x + r.w < x1 + 4, kind + ' box sideways: ' + at);
+      h.assert(r.y < spot.baseline - 8 && r.y > spot.baseline - 16 && r.y + r.h > spot.baseline + 1 && r.y + r.h < spot.baseline + 8, kind + ' box height: ' + at);
+    };
+    boxOver('pan', 'ABCPM1234F', res.spots.pan, 1, 3);
+    boxOver('phone', '+91 98765 43210', res.spots.phone, 1, 5);
+    boxOver('ssn', '219-09-9999', res.spots.ssn, 1, 5);
+    boxOver('pan', 'BCDPK4321L', res.spots.label, 1, 3);   /* "PAN:" and the full stop touch it and stay clear */
+    h.assert.equal(res.under.join(' '), 'ABCPM1234F ABCPM', 'what is under the PAN box');
+    const u = got('pan', 'DEFPL5678M')[0], us = res.spots.upright;
+    h.assert(u && u.rects.length === 1, 'sideways text: ' + JSON.stringify(u));
+    h.assert(u.rects[0].y <= us.top && u.rects[0].y > us.top - 4 && u.rects[0].y + u.rects[0].h >= us.bottom && u.rects[0].w < 22, 'sideways box: ' + JSON.stringify(u.rects[0]) + ' ' + JSON.stringify(us));
+    h.assert(res.matches.every((m) => m.page === 0), 'page 2 has nothing to find');
+    h.assert.noErrors(page);
+  },
+
+  'find: a split ID is redacted and verified, as a picture and with text kept': async ({ browser, base, h }) => {
+    const page = await secPage(h, browser, base);
+    const res = await page.evaluate(async () => {
+      const S = LE.pdfSecurity, fx = await SecFixtures.splitRuns();
+      const f = await S.findSensitive(fx.bytes);
+      const marks = f.matches.filter((m) => m.kind === 'pan').map((m) => ({ page: m.page, rects: m.rects }));
+      const out = [];
+      for (const mode of ['image', 'searchable']) {
+        const r = marks.length ? await S.redact(fx.bytes, marks, { mode }) : { report: {} };
+        const ix = marks.length ? await S.textIndex(r) : { pages: [{ text: '' }] };
+        out.push({ mode: r.report.mode, modes: r.report.pageModes, ok: r.report.ok, verify: r.report.verify, retried: r.report.retried, text: ix.pages[0].text });
+      }
+      return { n: marks.length, out };
+    });
+    h.assert.equal(res.n, 3, 'PANs found');
+    res.out.forEach((o) => h.assert(o.ok && o.verify.ok && !o.retried, o.mode + ' not verified: ' + JSON.stringify(o.retried || o.verify.problems)));
+    h.assert.equal(res.out[0].text.trim(), '', 'picture page still has text');
+    const kept = res.out[1];
+    h.assert.equal(kept.modes[0], 'searchable', 'kept-text mode');
+    h.assert(/Date of joining/.test(kept.text) && /98765/.test(kept.text), 'kept text lost: ' + kept.text);
+    h.assert(!/ABCPM|1234F|BCDPK|4321(?!0)|DEFPL|5678/.test(kept.text), 'hidden text left: ' + JSON.stringify(kept.text));
+    h.assert.noErrors(page);
+  },
+
+  'find: separate words, columns and lines that sit close together stay separate': async ({ browser, base, h }) => {
+    const page = await secPage(h, browser, base);
+    const res = await page.evaluate(async () => {
+      const S = LE.pdfSecurity, b = await SecFixtures.separateWords();
+      return { matches: (await S.findSensitive(b, { terms: ['ABCPM 1234 F', 'Next'] })).matches.map((m) => m.kind + ':' + m.text), text: (await S.textIndex(b)).pages[0].text };
+    });
+    h.assert.equal(res.matches.sort().join(' | '), ['email:k.menon@example.com', 'pan:DEFPM1234K', 'pan:EFGPM1234P', 'pan:EFGPM1234P', 'term:ABCPM 1234 F', 'term:Next'].join(' | '), 'in ' + JSON.stringify(res.text));
+    h.assert.noErrors(page);
+  },
+
   'safe to send produces a clean, openable file': async ({ browser, base, h }) => {
     const page = await secPage(h, browser, base);
     const res = await page.evaluate(async () => {

@@ -1566,7 +1566,7 @@
       if (rep.errors.length) return done();
       var check = LE.project.validate(rawProject);
       if (!check.ok) { (check.errors || []).forEach(function (e) { rep.err('', e); }); return done(); }
-      (check.errors || []).forEach(function (e) { if (!/photo in this project is missing/.test(e)) rep.warn('', 'sanitised', e); });
+      (check.errors || []).forEach(function (e) { if (!/photo in this project is missing|vector shape has no outline/.test(e)) rep.warn('', 'sanitised', e); });   /* lint, below, names the layer for those two */
       var project = check.project;
       /* The sanitiser keeps an unknown variable list out; check that ours survived. */
       if (st.dropped.length) st.dropped.forEach(function (p) { rep.warn(p, 'link-image', 'Photos are not carried in template links; this one became an empty slot.'); });
@@ -1619,6 +1619,7 @@
         if (bb.x >= W || bb.y >= H || bb.x + bb.w <= 0 || bb.y + bb.h <= 0) rep.warn(path, 'off-page', 'Layer ' + label + ' is completely outside the page.', l.id);
         else if (l.type === 'text' && (bb.x < -2 || bb.y < -2 || bb.x + bb.w > W + 2 || bb.y + bb.h > H + 2)) rep.warn(path, 'clipped', 'Text ' + label + ' runs past the edge of the page.', l.id);
         if (l.type === 'image' && l.src && !assets[l.src]) rep.warn(path, 'missing-image', 'The photo for ' + label + ' is missing.', l.id);
+        if (l.type === 'shape' && l.shape === 'vector' && !(l.params && (l.params.d || l.params.nodes || l.params.polys))) rep.warn(path, 'unknown-shape', 'The vector shape ' + label + ' has no outline, so it is drawn as a plain box.', l.id);
         if (l.type === 'text') {
           if (l.font && !knownFont(l.font)) { var nf = closest(l.font, fontNames()); rep.warn(path + '/font', 'unknown-font', 'The font "' + l.font + '" does not ship with JustEdit; a fallback font is used.' + (nf ? ' Did you mean "' + nf + '"?' : ' Pick one from the font list.'), l.id); if (nf) rep.warnings[rep.warnings.length - 1].suggest = nf; }
           var m = String(l.text || '').indexOf('{{') >= 0 ? null : opts.measure ? opts.measure(l) : measureText(l);   /* template fields: LE.variables.lint measures the filled text */

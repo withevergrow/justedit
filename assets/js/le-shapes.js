@@ -88,6 +88,8 @@
     grow(cx - r, cy - r); grow(cx + r, cy + r);
     return 'M' + f(cx - r) + ' ' + f(cy) + 'a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(2 * r) + ' 0a' + f(r) + ' ' + f(r) + ' 0 1 0 ' + f(-2 * r) + ' 0Z';
   }
+  /* The furthest a quadratic from p to q (control b) reaches on one axis: its turning point, or p where it has none. */
+  function reach(p, b, q) { var t = (p - b) / (p - 2 * b + q); return t > 0 && t < 1 ? p * (1 - t) * (1 - t) + 2 * b * t * (1 - t) + q * t * t : p; }
   /* Rounded polygon: each corner cut by a quadratic whose legs are a share of the shorter neighbouring edge. */
   function rounded(pts, k) {
     if (!k || k <= 0) return poly(pts, true);
@@ -98,6 +100,7 @@
       var d = Math.min(la, lc) * 0.5 * clamp(k, 0, 1);
       var p = [b[0] + (a[0] - b[0]) * d / (la || 1), b[1] + (a[1] - b[1]) * d / (la || 1)];
       var q = [b[0] + (c[0] - b[0]) * d / (lc || 1), b[1] + (c[1] - b[1]) * d / (lc || 1)];
+      grow(reach(p[0], b[0], q[0]), reach(p[1], b[1], q[1]));   /* the corner's own tip, or the viewBox would slice it flat */
       s += (i ? 'L' : 'M') + pt(p[0], p[1]) + 'Q' + f(b[0]) + ' ' + f(b[1]) + ' ' + pt(q[0], q[1]);
     }
     return s + 'Z';

@@ -1950,7 +1950,7 @@
     var x0 = tx[4], y0 = tx[5];
     /* descent: extend a little below the baseline */
     var dx = -ux * 0.22, dy = -uy * 0.22;
-    return { x0: x0, y0: y0, ax: ax, ay: ay, ux: ux, uy: uy, dx: dx, dy: dy, horizontal: Math.abs(ay) < 0.01 * Math.abs(ax) + 0.01 };
+    return { x0: x0, y0: y0, ax: ax, ay: ay, ux: ux, uy: uy, dx: dx, dy: dy, cos: tx[0] / dir, sin: tx[1] / dir, em: dir, size: upLen, horizontal: Math.abs(ay) < 0.01 * Math.abs(ax) + 0.01 };
   }
   function sliceRect(g, from, to) {
     var xs = [], ys = [];
@@ -1963,6 +1963,29 @@
     return { x: x, y: y, w: Math.max.apply(null, xs) - x, h: Math.max.apply(null, ys) - y };
   }
 
+  /* A PDF may draw one word as several runs: Chromium, Word and many banks start a new run where the letters turn to digits,
+     so "ABCPM1234F" arrives as "ABCPM", "1234", "F". Whether two runs are one word is read from where they sit on the page. */
+  var WORD_GAP = 0.65;   /* ems: the widest gap between two words of a sentence; past it they are columns */
+  /* The gap from the end of run a to the start of run b, in ems; null when b does not carry on along the same line of
+     type (another line, direction or size, or a raised footnote mark). */
+  function runGap(a, b) {
+    var A = a.g, B = b.g;
+    if (!a.ltr || !b.ltr || A.cos * B.cos + A.sin * B.sin < 0.995) return null;
+    if (Math.max(A.size, B.size) > Math.min(A.size, B.size) * 1.2) return null;
+    var em = Math.min(A.em, B.em);
+    var dx = B.x0 - (A.x0 + A.ax), dy = B.y0 - (A.y0 + A.ay);
+    if (Math.abs(dy * A.cos - dx * A.sin) > em * 0.12) return null;
+    return (dx * A.cos + dy * A.sin) / em;
+  }
+  /* Do they touch, with no more than letter spacing between them? Measured against the wider run's average letter. */
+  function runsTouch(a, b) {
+    var gap = runGap(a, b);
+    if (gap == null) return false;
+    var em = Math.min(a.g.em, b.g.em);
+    var letter = Math.max(Math.hypot(a.g.ax, a.g.ay) / a.str.length, Math.hypot(b.g.ax, b.g.ay) / b.str.length) / em;
+    return gap <= Math.min(0.12, letter * 0.3) && gap >= -Math.min(0.2, letter * 0.5);
+  }
+
   async function indexDocument(pdf, opts) {
     opts = opts || {};
     var out = { pageCount: pdf.numPages, pages: [] };
@@ -1972,17 +1995,29 @@
       var vp = page.getViewport({ scale: 1 });
       var tc = await withTimeout(page.getTextContent(), 10000, 'Reading page ' + p);
       var text = '', map = [], items = [];
+      var last = null, blank = false;   /* the run before this one on the line, and whether pdf.js reported a gap after it */
       (tc.items || []).forEach(function (it) {
         if (!it || typeof it.str !== 'string') return;
-        if (it.str) {
-          var g = itemRect(it, vp);
+        if (/\S/.test(it.str)) {
+          var run = { str: it.str, g: itemRect(it, vp), edges: null, ltr: it.dir === 'ltr', joined: false };
+          if (last) {
+            /* Nothing between runs that touch, a space between words, two between columns: no ID spans two columns. */
+            run.joined = !blank && runsTouch(last, run);
+            var gap = runGap(last, run);
+            var sep = run.joined ? '' : blank && (gap == null || gap > WORD_GAP) ? '  ' : ' ';
+            if (/\s$/.test(text)) sep = sep.slice(1);
+            if (/^\s/.test(it.str)) sep = sep.slice(1);
+            text += sep;
+            for (var k = 0; k < sep.length; k++) map.push(null);
+          }
           var idx = items.length;
-          items.push({ str: it.str, g: g, edges: null });
+          items.push(run);
           for (var c = 0; c < it.str.length; c++) { map.push({ item: idx, ch: c }); }
           text += it.str;
-        }
-        if (it.hasEOL) { text += '\n'; map.push(null); }
-        else if (it.str && !/\s$/.test(it.str)) { text += ' '; map.push(null); }
+          last = run;
+          blank = false;
+        } else if (it.str) blank = true;
+        if (it.hasEOL) { text += '\n'; map.push(null); last = null; blank = false; }
       });
       var hasText = /\S/.test(text);
       var picture = false;
@@ -2010,12 +2045,21 @@
       cur = { item: m.item, from: m.ch, to: m.ch + 1 };
     }
     if (cur) rects.push(cur);
-    return rects.map(function (r) {
+    /* One box per run; the runs of one word or phrase on a straight line share a box. */
+    var out = [], before = null;
+    rects.forEach(function (r) {
       var it = pg.items[r.item];
       if (!it.edges) it.edges = charEdges(it.str);
       var rc = sliceRect(it.g, it.edges[r.from], it.edges[r.to]);
-      return { x: rc.x, y: rc.y, w: rc.w, h: rc.h };
+      var gap = before ? runGap(before, it) : null;
+      if (gap != null && Math.abs(gap) <= WORD_GAP && Math.min(Math.abs(it.g.cos), Math.abs(it.g.sin)) < 0.01) {
+        var b = out[out.length - 1];
+        var x1 = Math.max(b.x + b.w, rc.x + rc.w), y1 = Math.max(b.y + b.h, rc.y + rc.h);
+        b.x = Math.min(b.x, rc.x); b.y = Math.min(b.y, rc.y); b.w = x1 - b.x; b.h = y1 - b.y;
+      } else out.push({ x: rc.x, y: rc.y, w: rc.w, h: rc.h });
+      before = it;
     });
+    return out;
   }
 
   /* ---------- sensitive data (D2) ---------- */
@@ -2144,7 +2188,7 @@
       if (!pg.hasText) return;
       scanText(pg.text, opts).forEach(function (h) {
         var rects = rangeRects(pg, h.start, h.end).map(function (r) {
-          var pad = Math.max(1, r.h * 0.12);
+          var pad = Math.max(1, Math.min(r.w, r.h) * 0.12);   /* of the type's height, which is the box's width when the text runs up the page */
           return { x: r.x - pad, y: r.y - pad, w: r.w + pad * 2, h: r.h + pad * 2 };
         });
         if (!rects.length) return;
@@ -2182,20 +2226,28 @@
       var rects = byPage[k];
       var pg = index.pages[p];
       var found = [];
+      /* The pieces of one hidden word: one for each run it was drawn in. The whole word is what the check looks for, and
+         each longer piece; a short piece ("1234") alone is too common in a file to mean anything. */
+      var pieces = [];
+      var close = function () {
+        var whole = pieces.join('').trim();
+        if (whole.replace(/\s+/g, '').length >= 2) found.push(whole);
+        if (pieces.length > 1) pieces.forEach(function (s) { s = s.trim(); if (s.replace(/\s+/g, '').length >= 5) found.push(s); });
+        pieces = [];
+      };
       if (pg) {
         pg.items.forEach(function (it) {
           if (!it.edges) it.edges = charEdges(it.str);
+          if (!it.joined) close();
           var run = '';
-          for (var c = 0; c <= it.str.length; c++) {
-            var inside = false;
-            if (c < it.str.length) {
-              var rc = sliceRect(it.g, it.edges[c], it.edges[c + 1]);
-              inside = inRect(rects, rc.x + rc.w / 2, rc.y + rc.h / 2) >= 0;
-            }
-            if (inside) run += it.str[c];
-            else if (run) { if (run.replace(/\s+/g, '').length >= 2) found.push(run.trim()); run = ''; }
+          for (var c = 0; c < it.str.length; c++) {
+            var rc = sliceRect(it.g, it.edges[c], it.edges[c + 1]);
+            if (inRect(rects, rc.x + rc.w / 2, rc.y + rc.h / 2) >= 0) run += it.str[c];
+            else { if (run) pieces.push(run); run = ''; close(); }
           }
+          if (run) pieces.push(run);
         });
+        close();
       }
       found.forEach(function (s) { all.add(s); });
       plan.pages[p] = { rects: rects, strings: found };

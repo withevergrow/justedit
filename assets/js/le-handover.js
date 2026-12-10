@@ -27,7 +27,7 @@
   var MAIN = ['https://justedit.io', 'https://www.justedit.io'];
   var AGENTS = 'https://agents.justedit.io';
   var CAPS = {
-    json: 12 * 1024 * 1024, pages: 50, layersPerPage: 600, layers: 3000, string: 8000, keys: 200000,
+    json: 12 * 1024 * 1024, pages: 50, layersPerPage: 600, layers: 3000, string: 8000, outline: 600000, keys: 200000,
     assets: 400, assetBytes: 80 * 1024 * 1024, totalBytes: 200 * 1024 * 1024, windowMs: 60000, depth: 40
   };
   var MIME = {
@@ -169,7 +169,8 @@
         if (ps[q].maxLength != null && v.length > ps[q].maxLength) { R.changed.push({ path: path, why: 'text shortened to ' + ps[q].maxLength + ' characters' }); v = v.slice(0, ps[q].maxLength); }
         if (ps[q].pattern) { var re = reOf(ps[q].pattern); if (re && !re.test(v)) { R.removed.push({ path: path, why: 'not in the allowed form' }); return DROP; } }
       }
-      if (v.length > CAPS.string) { R.changed.push({ path: path, why: 'text shortened' }); v = v.slice(0, CAPS.string); }
+      var most = /\/params\/d$/.test(path) ? CAPS.outline : CAPS.string;   /* a vector shape's outline: path letters and numbers only (schema), cut short it would be another shape */
+      if (v.length > most) { R.changed.push({ path: path, why: 'text shortened' }); v = v.slice(0, most); }
       return v;
     }
     if (typeof v === 'number') {
