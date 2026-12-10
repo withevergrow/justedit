@@ -462,49 +462,31 @@ cases['landing: templates link to the gallery, every card has a name; touch targ
   h.assert.noErrors(page);
 };
 
-cases['alternative card: the Canva and iLovePDF line sits in its own card under the hero, with the where-your-file-goes picture'] = async ({ browser, base, h }) => {
+cases['the catch: the no-catch story sits in its own card under the hero, with the invitation demo; the alternative pages stay linked'] = async ({ browser, base, h }) => {
   for (const vp of ['desktop', 'small']) {
     const page = await h.open(browser, base, '/', vp);
     const r = await page.evaluate(() => {
-      const card = document.querySelector('.home > section.lh-vs');
-      const alt = card && card.querySelector('h2.lh-alt');
-      const art = card && card.querySelector('.lh-vs-art');
-      const c = card && card.querySelector('.lh-vs-card').getBoundingClientRect();
-      const a = art && art.getBoundingClientRect();
+      const card = document.querySelector('.home > section.nx-catch');
+      const title = card && card.querySelector('h2');
+      const demo = card && card.querySelector('[data-nx-demo]');
       return {
-        after: card && card.previousElementSibling && card.previousElementSibling.classList.contains('lh-hero'),
-        inHero: !!document.querySelector('.lh-hero .lh-alt'),
-        text: alt && alt.textContent.replace(/\s+/g, ' ').trim(),
-        links: alt ? [...alt.querySelectorAll('a')].map((x) => x.getAttribute('href')) : [],
-        label: card && card.getAttribute('aria-labelledby') === alt.id,
-        art: art && art.getAttribute('role') === 'img' && /their servers/.test(art.getAttribute('aria-label')),
-        rows: card ? card.querySelectorAll('.lh-vs-row').length : 0,
-        here: card && /On this device/.test(card.querySelector('.lh-vs-here').textContent),
-        side: c && a ? (a.left > c.left + c.width / 3 ? 'beside' : 'below') : '',
-        inside: c && a ? a.right <= c.right + 0.5 && a.left >= c.left - 0.5 : false,
-        bg: card && getComputedStyle(card.querySelector('.lh-vs-card')).backgroundImage !== 'none',
+        after: !!(card && card.previousElementSibling && card.previousElementSibling.classList.contains('lh-hero')),
+        label: !!(card && title && card.getAttribute('aria-labelledby') === title.id),
+        catches: card ? card.querySelectorAll('.nx-catches li').length : 0,
+        tabs: demo ? [...demo.querySelectorAll('[data-nx-show]')].map((b) => b.textContent.trim()).join(',') : '',
+        alts: [...document.querySelectorAll('.lh-pop-alt a')].map((a) => a.getAttribute('href')).join(','),
+        wide: document.documentElement.scrollWidth - innerWidth,
       };
     });
     h.assert(r.after, vp + ': the card comes right after the hero');
-    h.assert(!r.inHero, vp + ': the hero no longer carries the line');
-    h.assert.equal(r.text, 'A fast, private, local alternative to Canva and iLovePDF. Works offline. Your bills, IDs, and photos never leave your device.');
-    h.assert.equal(r.links.join(','), 'canva-alternative/,ilovepdf-alternative/', vp + ': both links kept');
-    h.assert(r.label && r.art && r.rows === 3 && r.here, vp + ': a named section, a described picture, three rows, ours on this device');
-    h.assert.equal(r.side, vp === 'desktop' ? 'beside' : 'below', vp + ': the picture sits beside the words on desktop, below them on phones');
-    h.assert(r.inside && r.bg, vp + ': the picture stays inside a card with its own wash');
-    h.assert(await h.noOverflow(page), vp + ': no sideways scroll');
-    h.assert.noErrors(page);
-  }
-  for (const [skin, theme] of [['aqua', 'dark'], ['lapis', 'light'], ['lapis', 'dark']]) {
-    const page = await h.open(browser, base, '/', 'desktop');
-    const bg = await page.evaluate(([s, t]) => { document.documentElement.setAttribute('data-skin', s); document.documentElement.setAttribute('data-theme', t); const e = document.querySelector('.lh-vs-card'); const k = getComputedStyle(e); const ink = getComputedStyle(e.querySelector('h2')).color; return { img: k.backgroundImage, ink }; }, [skin, theme]);
-    h.assert(bg.img !== 'none', skin + ' ' + theme + ': the card keeps a wash');
-    const lum = bg.ink.match(/\d+/g).slice(0, 3).reduce((a, b) => a + +b, 0) / 3;
-    h.assert(theme === 'dark' ? lum > 180 : lum < 80, skin + ' ' + theme + ': the heading reads against the card: ' + bg.ink);
-    await page.close();
+    h.assert(r.label, vp + ': a named section');
+    h.assert.equal(r.catches, 5, vp + ': five catches, struck through');
+    h.assert.equal(r.tabs, 'The usual way,JustEdit', vp + ': the demo compares the same invitation');
+    h.assert.equal(r.alts, 'canva-alternative/,photoshop-alternative/,ilovepdf-alternative/', vp + ': the alternative pages stay linked');
+    h.assert(r.wide <= 0, vp + ': no sideways scroll');
+    await page.context().close();
   }
 };
-
 cases['phones: a calmer home, more air between sections, fewer floating extras, short lists, the privacy promises in one swipe row'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/', 'phone');
   const r = await page.evaluate(() => {

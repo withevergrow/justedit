@@ -151,7 +151,7 @@ function validate(site) {
     if (e.launch && !launchExists(site, e.launch)) errs.push(e.id + ': launch ' + e.launch + ' does not resolve to a page');
     if (!site.hasPage(e)) continue;
     const dir = path.join(ROOT, e.url);
-    if (fs.existsSync(path.join(dir, 'index.html')) && !fs.readFileSync(path.join(dir, 'index.html'), 'utf8').includes(MARK)) {
+    if (!e.handmade && fs.existsSync(path.join(dir, 'index.html')) && !fs.readFileSync(path.join(dir, 'index.html'), 'utf8').includes(MARK)) {
       errs.push(e.id + ': ' + e.url + ' already holds a page this script did not write');
     }
     ['headline', 'metaTitle', 'description', 'summary', 'privacy'].forEach((k) => { if (!e[k]) errs.push(e.id + ': needs ' + k); });
@@ -2006,6 +2006,8 @@ function build(opts) {
     let html = e.redirect ? redirectPage(e) : e.kind === 'feature' ? featurePage(site, e) : hubPage(site, e);
     const cat = catOf(e);
     if (cat && !e.redirect) html = html.replace(/<body class="([^"]*)">/, '<body class="$1" data-cat="' + cat + '">');
+    /* A handmade page (site.json "handmade": true) keeps its own file: its entry still feeds menus, search and sitemaps. */
+    if (e.handmade) continue;
     if (write(path.join(ROOT, e.url, 'index.html'), movedLinks(site, html))) changed.push(e.url);
   }
   for (const c of site.comparisons) {

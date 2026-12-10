@@ -3,6 +3,9 @@
 .aq { min-width: 0; }
 .aq .aq-head { max-width: 760px; margin: 0 auto 24px; text-align: center; }
 .aq .aq-head h2 { margin: 0 0 8px; }
+.aq-facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 16px 0 0; padding: 0; list-style: none; }
+.aq-facts li { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; color: var(--muted); background: var(--surface); box-shadow: 0 0 0 1px var(--line); font-variant-numeric: tabular-nums; }
+.aq-facts b { color: var(--ink); font-weight: 750; }
 .aq-lead { margin: 0 auto; max-width: 62ch; color: var(--muted); font-size: 16px; line-height: 1.55; }
 .aq-box { max-width: 1120px; margin: 0 auto; display: grid; gap: 16px; min-width: 0; }
 

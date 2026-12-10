@@ -21,14 +21,14 @@ function data() { return JSON.parse(fs.readFileSync(path.join(ROOT, DATA), 'utf8
 
 /* The section as it sits in a page; rel is the path back to the site root ('' or '../'). */
 const PAGES = {
-  'index.html': { rel: '', cls: 'hp-section lh-agent', id: 'lh-agent', eyebrow: 'For AI coding agents', heading: 'Edit with your <em>AI agent</em>', more: ['ai-agents/', 'How agents work with JustEdit'] },
+  'index.html': { rel: '', cls: 'hp-section lh-agent', id: 'lh-agent', eyebrow: 'For AI coding agents', heading: 'Free for your AI agent. <em>No waiting.</em>', lead: 'JustEdit runs on your own computer, so your agent skips the upload, the queue and the bill. Copy your agent’s block into a new chat and start making.', facts: [['Free', 'No key, no bill per call'], ['Local', 'Files never leave your folder'], ['Fast', '0.25 to 0.6 s a step']], more: ['ai-agents/', 'How agents work with JustEdit'] },
   'recipes/index.html': { rel: '../', cls: 'rl-agent', id: 'rl-agent', eyebrow: 'For AI coding agents', heading: 'Edit photos with your AI agent', lead: 'Copy the block for your coding agent and paste it into a new chat. It can apply recipes, give many photos one look and remove backgrounds on your computer, and it asks what you want first. Nothing is uploaded.' }
 };
 
 function block(d, o) {
   return BEGIN + '\n' +
     '<link rel="stylesheet" href="' + o.rel + 'assets/css/le-agent-quick.css">\n' +
-    QUICK.sectionHtml(d, { cls: o.cls, id: o.id, eyebrow: o.eyebrow, heading: o.heading, lead: o.lead, src: o.rel + DATA, more: o.more }) + '\n' +
+    QUICK.sectionHtml(d, { cls: o.cls, id: o.id, eyebrow: o.eyebrow, heading: o.heading, lead: o.lead, facts: o.facts, src: o.rel + DATA, more: o.more }) + '\n' +
     '<script src="' + o.rel + 'assets/js/le-agent-quick.js" defer></script>\n' + END;
 }
 
