@@ -159,6 +159,7 @@ function validate(site) {
     if (e.description && e.description.length > 170) errs.push(e.id + ': description is over 170 characters');
     if (!Array.isArray(e.faq) || e.faq.length < 2 || e.faq.length > 5) errs.push(e.id + ': needs 2 to 5 FAQ entries');
     if (e.widget && !WIDGETS.includes(e.widget)) errs.push(e.id + ': unknown widget ' + e.widget);
+    if (e.tool && !INLINE_TOOLS[e.tool]) errs.push(e.id + ': unknown inline tool ' + e.tool);
     if (e.kind === 'feature') {
       if (!e.launch || !e.launchLabel) errs.push(e.id + ': needs launch and launchLabel');
       if (!Array.isArray(e.does) || e.does.length < 3 || e.does.length > 5) errs.push(e.id + ': needs 3 to 5 "does" bullets');
@@ -374,7 +375,7 @@ function tail(site, e, clip) {
   </div>
 </div>
 <button class="le-scrim" type="button" data-scrim hidden tabindex="-1" aria-label="Close menu"></button>
-<script src="../assets/js/app.js"></script>${widgetScripts(e)}
+<script src="../assets/js/app.js"></script>${widgetScripts(e)}${toolScripts(e)}
 <script src="../assets/js/le-footer.js" defer></script>${e.competitor ? (clip ? '\n' + ALT_CLIP_JS : '') + (e.showcase || e.expert ? '\n' + ALT_LZ_JS : '') : (clip ? '\n' + CLIP_JS : '') + (e.kind !== 'feature' ? '\n' + HX_JS : '')}
 ${REVEAL_JS}
 </body>
@@ -901,6 +902,19 @@ function featureHero(site, e, cta, trust) {
   const inner = still
     ? `<img class="pg-still" src="../${still.src}" width="${still.w}" height="${still.h}" alt="${esc(still.alt)}" decoding="async" fetchpriority="high">`
     : `<div class="pg-frame-art" aria-hidden="true">${art(e.art)}</div>`;
+  if (e.tool) {
+    return `<section class="pg-hero k-hero k-hue--photo k-texture pg-hero-feat pg-hero-tool" aria-labelledby="pg-title">
+          <div class="pg-hero-grid">
+            <div class="pg-hero-copy">
+              <p class="k-label pg-eyebrow">${esc(e.title)}${e.status === 'beta' ? ' · Beta' : ''}</p>
+              <h1 class="k-display" id="pg-title">${headline(e.headline)}</h1>
+              <p class="pg-answer">${esc(e.toolLead || answer(e))}</p>
+              ${cta}
+              ${trust}
+            </div>
+          </div>
+        </section>`;
+  }
   return `<section class="pg-hero k-hero k-hue--photo k-texture pg-hero-feat" aria-labelledby="pg-title">
           <div class="pg-hero-grid">
             <div class="pg-hero-copy">
@@ -1238,6 +1252,42 @@ function toolsPage(site, e) {
         </div>` + bottom;
 }
 
+/* ---------- Inline tools: a feature entry's "tool" puts the working tool on its page, under a compact hero ----------
+   The page loads the tool's scripts (deferred) and styles; the tool fills [data-tw-app]. "toolOpts" (an object) reaches the
+   tool as JSON in data-tw-opts, so one tool can serve several pages (a target size per page, say); data-launch is the
+   entry's own launch URL. Without JavaScript the section says
+   so and links to the studio. Each tool has "Open in Design Studio", which hands the work to the studio (docs/SITE.md,
+   "Inline tools"). Hero buttons: the gold one goes to the tool, the ghost one is the studio launch (tested as before). */
+const INLINE_TOOLS = {
+  remover: { title: 'Remove a background here', cta: 'Remove a background now', studio: 'Open the Design Studio', css: ['le-tool-pages.css'],
+    js: ['le-tool-kit.js', 'le-tool-remover.js'], loading: 'Getting the remover ready…' },
+  gradient: { title: 'Make a gradient here', cta: 'Make a gradient now', studio: 'Open the Design Studio', css: ['le-grad-editor.css', 'le-tool-pages.css'],
+    js: ['le-gradients.js', 'le-grad-editor.js', 'le-tool-gradient.js'], loading: 'Getting the gradient maker ready…' },
+  pdfsize: { title: 'Compress a PDF here', cta: 'Compress a PDF now', studio: 'Open the PDF Studio', css: ['le-tool-pages.css'],
+    js: ['le-tool-kit.js', 'le-tool-pdfsize.js'], loading: 'Getting the compressor ready…' },
+  upscale: { title: 'Upscale a photo here', cta: 'Upscale a photo now', studio: 'Open the Design Studio', css: ['le-tool-pages.css'],
+    js: ['le-tool-kit.js', 'le-tool-upscale.js'], loading: 'Getting the upscaler ready…' },
+  pdflock: { title: 'Password-protect a PDF here', cta: 'Protect a PDF now', studio: 'Open the PDF Studio', css: ['le-tool-pages.css'],
+    js: ['le-tool-kit.js', 'le-tool-pdflock.js'], loading: 'Getting the PDF lock ready…' },
+};
+function toolScripts(e) {
+  if (!e || !e.tool || !INLINE_TOOLS[e.tool]) return '';
+  return INLINE_TOOLS[e.tool].js.map((f) => `\n<script src="../assets/js/${f}" defer></script>`).join('');
+}
+function toolHTML(e) {
+  const t = e.tool && INLINE_TOOLS[e.tool];
+  if (!t) return '';
+  const opts = e.toolOpts ? ` data-tw-opts="${esc(JSON.stringify(e.toolOpts))}"` : '';
+  return `<section class="tw" id="tool" data-tw="${e.tool}" data-root="../" data-studio="../${e.launch.split('?')[0]}" data-launch="../${esc(e.launch)}"${opts} aria-labelledby="tw-title">
+          ${t.css.map((f) => `<link rel="stylesheet" href="../assets/css/${f}">`).join('')}
+          <div class="tw-app">
+            <div class="tw-head"><h2 class="tw-title" id="tw-title">${esc(t.title)}</h2><p class="tw-priv">${svg('lock')}Nothing is uploaded. It all happens on this device.</p></div>
+            <div data-tw-app><p class="tw-loading">${esc(t.loading)}</p><noscript><p class="tw-loading">This tool needs JavaScript. You can still ${launchEl(e, '', '../', 'open it in the studio')}.</p></noscript></div>
+          </div>
+        </section>
+        `;
+}
+
 /* ---------- Page widgets: a feature entry's "widget" adds a live part under its hero ----------
    trust-proof: the live request counter while the visitor edits a sample (assets/js/le-trust.js).
    it-kit: the IT kit essentials, written here from the trust data in assets/js/le-trust-brief.js, plus the brief button. */
@@ -1475,11 +1525,14 @@ function featurePage(site, e) {
   const second = e.secondary ? `<a class="btn btn-ghost btn-lg" href="../${e.secondary.href}">${esc(e.secondary.label)}</a>` : '';
   const clip = clipFor(e);
   return head(site, e, [page, app, howto, crumbsLD(trail), faqLD(e)].concat(e.showcase ? [showcaseLD(e)] : [])) + `        ${crumbs(trail)}
-        ${featureHero(site, e, `<div class="k-actions hp-cta">
+        ${featureHero(site, e, e.tool ? `<div class="k-actions hp-cta">
+              <a class="btn btn-gold btn-lg" href="#tool">${esc(INLINE_TOOLS[e.tool].cta)}${svg('arrow')}</a>
+              ${launchEl(e, 'btn btn-ghost btn-lg', '../', esc(INLINE_TOOLS[e.tool].studio))}
+            </div>` : `<div class="k-actions hp-cta">
               ${launchEl(e, 'btn btn-gold btn-lg', '../', esc(e.launchLabel) + svg('arrow'))}
               ${second}
             </div>`, `<ul class="k-trust pg-kicker"><li>${svg('check')}Free</li><li>${svg('check')}No account</li><li>${svg('check')}Works offline. Your bills, IDs, and photos never leave your device.</li></ul>`)}
-        ${widgetHTML(e)}${e.sample ? '\n        ' + sampleHTML(e) : ''}${e.showcase ? '\n        ' + showcaseHTML(e) : ''}${e.sizesTable ? '\n        ' + sizesTableHTML(e) : ''}
+        ${toolHTML(e)}${widgetHTML(e)}${e.sample ? '\n        ' + sampleHTML(e) : ''}${e.showcase ? '\n        ' + showcaseHTML(e) : ''}${e.sizesTable ? '\n        ' + sizesTableHTML(e) : ''}
         ${listHTML(site, e)}
         <section class="pg-sec pg-does" aria-labelledby="pg-does-title">
           ${sectionHead('pg-does-title', 'What it does', 'What can ' + plain(e.title).replace(/^[A-Z](?![A-Z])/, (c) => c.toLowerCase()) + ' do?', '')}

@@ -65,6 +65,7 @@ const SEARCH = [
   ['sign pdf', 'pdf-editor/'], ['compare pdf', 'compare-pdfs/'], ['dark mode', 'themes/'], ['fonts', 'font-library/'], ['ai agent', 'agent-mode/'], ['screenshot', 'screenshot-beautifier/'],
   ['photo booth', 'photobooth-strip/'], ['embed design', 'embed-a-design/'], ['brand file', 'brand-file/'], ['design as code', 'design-as-code/'], ['expert look', 'batch-edit/'], ['calendar', 'studio/?make=calendar'], ['zine', 'studio/?make=zine'], ['photographers', 'photographers/'], ['sell online', 'sellers/'],
   ['pdf to word', 'pdf-to-word/'], ['pdf to excel', 'pdf-to-excel/'], ['pdf to powerpoint', 'pdf-to-ppt/'], ['pdf to csv', 'pdf-tables-to-excel/'],
+  ['gradient generator', 'gradient-maker/'], ['mesh gradient', 'gradient-maker/'], ['css gradient', 'gradient-maker/'],
   /* roadmap items 1, 2, 3, 15 and 22 (SEO pages) */
   ['gst bill', 'gst-invoice-format/'], ['delivery challan', 'delivery-challan-format/'], ['quotation format', 'quotation-format/'], ['vat invoice', 'vat-invoice-uk/'],
   ['rent receipt', 'rent-receipt-generator/'], ['salary slip', 'payslip-maker/'], ['hra proof', 'hra-proof-pack/'], ['proforma', 'proforma-invoice/'],

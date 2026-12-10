@@ -1,7 +1,7 @@
 /* JustEdit: rich gradients (docs/FORMAT-DESIGN.md "Rich gradients"). Twenty gradient shapes (mesh, aurora, conic,
    liquid, grain, silk, holographic, glass orbs, dunes, arches, sunburst, rings, ribbons, glow edges, vignette frames,
    light leaks, clouds, metallic sheens, plus modern linear and radial), 100 curated palettes and 134 ready-made presets.
-   A gradient is plain data ({ kind: "rich", type, colors, angle, spread, soft, grain, scale, seed, points? }, checked by
+   A gradient is plain data ({ kind: "rich", type, colors, stops?, angle, spread, soft, grain, scale, seed, points? }, checked by
    LE.Scene.richOf in le-objects.js); this file only draws it. Colours mix in OKLab with their chroma kept, so midpoints
    never go muddy. Each shape is a colour field computed per pixel at a capped "field" resolution (cached, a small draft
    while something is being dragged), drawn scaled to the page, then film grain is laid over at the full output size.
@@ -84,7 +84,8 @@
   }
   /* A palette as a smooth ramp (N samples): eased between stops (no Mach bands at a stop), mixed with chroma kept. */
   var RN = 512;
-  function ramp(labs, cyclic) {
+  function ramp(labs, cyclic, stops) {
+    if (stops) { var m = labs.length; return rampAt(labs, cyclic ? stops.map(function (p) { return p * (m - 1) / m; }) : stops, cyclic); }
     var list = cyclic ? labs.concat([labs[0]]) : labs;
     var n = list.length, R = new Float32Array(RN * 3), o = [0, 0, 0];
     for (var i = 0; i < RN; i++) {
@@ -94,6 +95,60 @@
       R[i * 3] = o[0]; R[i * 3 + 1] = o[1]; R[i * 3 + 2] = o[2];
     }
     return R;
+  }
+  /* Colour stops (the optional `stops` of a gradient): one position (0..1) per colour, as in CSS. The ramp puts colour k
+     at pos[k] with the same eased, chroma-kept mixing between neighbours. Open ramp: flat colour before the first stop
+     and after the last. Cyclic ramp: the last stop blends back to the first across 1 to 0. ramp() scales the stops of a
+     cyclic ramp by (n-1)/n, which is where evenly spaced colours already sit, so the wrap keeps its share of the circle
+     and a stop that leaves its even place moves the picture smoothly, with no jump and no hard seam. */
+  function rampAt(list, pos, cyclic) {
+    var n = list.length, R = new Float32Array(RN * 3), o = [0, 0, 0];
+    for (var i = 0; i < RN; i++) {
+      var t = i / (RN - 1), k = -1, j;
+      if (cyclic && t < pos[0]) t += 1;
+      for (j = 0; j < n; j++) if (pos[j] <= t) k = j;
+      if (k < 0) setC(o, list[0]);
+      else if (k === n - 1 && !cyclic) setC(o, list[k]);
+      else {
+        var B = k === n - 1 ? list[0] : list[k + 1], span = (k === n - 1 ? pos[0] + 1 : pos[k + 1]) - pos[k], f = span > 1e-9 ? (t - pos[k]) / span : 0;
+        f = f < 0 ? 0 : f > 1 ? 1 : f;
+        f = f + (f * f * (3 - 2 * f) - f) * 0.55;
+        mixLab(list[k], B, f, o);
+      }
+      R[i * 3] = o[0]; R[i * 3 + 1] = o[1]; R[i * 3 + 2] = o[2];
+    }
+    return R;
+  }
+  function r4(v) { return Math.round(v * 1e4) / 1e4; }
+  function evenStops(n) { var o = []; for (var i = 0; i < n; i++) o.push(n > 1 ? r4(i / (n - 1)) : 0); return o; }
+  /* Colours and their stops checked together: null when the stops are unusable (not one finite number per colour,
+     fewer than two). Otherwise the colours in stop order with the stops clamped to 0..1 and rounded to 4 places;
+     stops that are exactly even come back as null, so an evenly spaced gradient is stored and drawn as it always was. */
+  function stopPairs(colors, stops) {
+    var n = colors.length, P = [], i, even = true;
+    if (!Array.isArray(stops) || n < 2 || stops.length !== n) return null;
+    for (i = 0; i < n; i++) {
+      if (typeof stops[i] !== 'number' || !isFinite(stops[i])) return null;
+      P.push({ c: colors[i], p: r4(clamp(stops[i], 0, 1)), i: i });
+    }
+    P.sort(function (a, b) { return a.p - b.p || a.i - b.i; });
+    for (i = 0; i < n; i++) if (Math.abs(P[i].p - i / (n - 1)) > 1.0001e-4) even = false;
+    return { colors: P.map(function (q) { return q.c; }), stops: even ? null : P.map(function (q) { return q.p; }) };
+  }
+  /* Stops for a ramp made of some of the palette in another order (sorted by lightness, only the bright ones...): the
+     positions of the colours it keeps, in rising order, so the spacing carries over by rank. */
+  function stopsFor(K, list) {
+    if (!K.stops) return null;
+    var out = [];
+    for (var i = 0; i < list.length; i++) { var j = K.labs.indexOf(list[i]); if (j < 0) return null; out.push(K.stops[j]); }
+    return out.sort(function (a, b) { return a - b; });
+  }
+  /* There and back (conic): the colours out to the half turn at half their positions, then mirrored home. */
+  function mirrorStops(items, p) {
+    var L = [], Q = [], n = items.length, k;
+    for (k = 0; k < n; k++) { L.push(items[k]); Q.push(p[k] / 2); }
+    for (k = n - 1; k >= 0; k--) { if (k === n - 1 && p[k] >= 1) continue; L.push(items[k]); Q.push(1 - p[k] / 2); }
+    return { list: L, pos: Q };
   }
   function samp(R, t, o) {
     t = t < 0 ? 0 : t > 1 ? 1 : t;
@@ -183,7 +238,7 @@
   function context(spec, fw, fh) {
     var colors = (spec.colors || []).slice(0, 9);
     if (colors.length < 2) colors = colors.length ? [colors[0], colors[0]] : ['#7457F0', '#E0668E'];
-    var labs = colors.map(lab);
+    var labs = colors.map(lab), st = Array.isArray(spec.stops) && spec.stops.length === labs.length ? spec.stops : null;
     var sorted = labs.slice().sort(function (a, b) { return a[0] - b[0]; });
     var byC = labs.slice().sort(function (a, b) { return chroma(b) - chroma(a); });
     var meanL = labs.reduce(function (s, c) { return s + c[0]; }, 0) / labs.length;
@@ -194,8 +249,9 @@
       fw: fw, fh: fh, ax: ax, ay: ay, FS: Math.sqrt(fw * fh), labs: labs, sorted: sorted, byC: byC, meanL: meanL,
       sp: clamp(num(spec.spread, 0.5), 0, 1), so: clamp(num(spec.soft, 0.5), 0, 1), sc: clamp(num(spec.scale, 1), 0.25, 4),
       seed: seed, ang: ang, ca: Math.cos(ang), sa: Math.sin(ang), rnd: rng(seed * 2654435761 + 97), nz: noise(seed),
-      R: ramp(labs), RS: ramp(sorted), RC: ramp(labs, true), points: spec.points
+      R: ramp(labs, false, st), RS: null, RC: ramp(labs, true, st), points: spec.points, stops: st
     };
+    K.RS = ramp(sorted, false, stopsFor(K, sorted));
     K.aa = 1.25 / K.FS;
     K.ext = 0.5 * (ax * Math.abs(K.ca) + ay * Math.abs(K.sa));
     K.rmax = 0.5 * Math.sqrt(ax * ax + ay * ay);
@@ -215,13 +271,15 @@
     };
   };
   FIELDS.radial = function (K) {
-    var R = K.RS, nz = K.nz, cx = K.ca * 0.36 * K.sp * K.ax, cy = K.sa * 0.36 * K.sp * K.ay;
+    /* With colour stops the colours keep their own order, the first at the centre (as CSS draws it); without, lightest at the centre. */
+    var R = K.stops ? K.R : K.RS, inv = !K.stops, q = 0, nz = K.nz, cx = K.ca * 0.36 * K.sp * K.ax, cy = K.sa * 0.36 * K.sp * K.ay;
     var rm = 0; [[-1, -1], [1, -1], [-1, 1], [1, 1]].forEach(function (q) { rm = Math.max(rm, Math.hypot(q[0] * K.ax / 2 - cx, q[1] * K.ay / 2 - cy)); });
     var pw = 0.55 + 0.9 * K.so, wf = 1.6 * K.sc;
     return function (X, Y, u, v, o) {
       var r = Math.hypot(X - cx, Y - cy) / rm;
       r += 0.03 * nz.fbm(X * wf, Y * wf, 2);
-      samp(R, 1 - Math.pow(clamp(r, 0, 1), pw), o);
+      q = Math.pow(clamp(r, 0, 1), pw);
+      samp(R, inv ? 1 - q : q, o);
     };
   };
   /* Mesh: 4–9 colour points blended by inverse distance (chroma kept), the space gently warped so it flows. */
@@ -289,7 +347,8 @@
   };
   FIELDS.conic = function (K) {
     var r0 = K.rnd(), cx = Math.cos(r0 * PI2) * 0.12 * K.ax, cy = Math.sin(r0 * PI2) * 0.12 * K.ay;
-    var swirl = (K.sp - 0.3) * 2.6, mid = [0, 0, 0], cb = 0.02 + 0.16 * K.so, RC = ramp(K.labs.concat(K.labs.slice(1, -1).reverse()), true), tmp = [0, 0, 0];
+    var swirl = (K.sp - 0.3) * 2.6, mid = [0, 0, 0], cb = 0.02 + 0.16 * K.so, ms = K.stops && mirrorStops(K.labs, K.stops), tmp = [0, 0, 0];
+    var RC = ms ? rampAt(ms.list, ms.pos, true) : ramp(K.labs.concat(K.labs.slice(1, -1).reverse()), true);
     var acc = [0, 0, 0]; for (var i = 0; i < 16; i++) { samp(RC, i / 16, tmp); acc[0] += tmp[0] / 16; acc[1] += tmp[1] / 16; acc[2] += tmp[2] / 16; }
     setC(mid, acc); mid[0] = Math.min(1, mid[0] + 0.06);
     return function (X, Y, u, v, o) {
@@ -375,7 +434,7 @@
   /* Holographic foil: an iridescent sweep through the palette, pearly, with soft creases catching the light. */
   FIELDS.holo = function (K) {
     var bright = K.labs.filter(function (c) { return c[0] > 0.45; });
-    var RC = bright.length >= 2 ? ramp(bright, true) : K.RC, nz = K.nz, pearl = 0.14 + 0.26 * K.so, sw = 0.25 + 0.6 * K.sp, f = 0.85 * K.sc;
+    var RC = bright.length >= 2 ? ramp(bright, true, stopsFor(K, bright)) : K.RC, nz = K.nz, pearl = 0.14 + 0.26 * K.so, sw = 0.25 + 0.6 * K.sp, f = 0.85 * K.sc;
     return function (X, Y, u, v, o) {
       var Xr = X * K.ca + Y * K.sa, Yr = -X * K.sa + Y * K.ca;
       var wx = nz.fbm(X * f + 5, Y * f - 2, 2), wy = nz.fbm(X * f - 3, Y * f + 7, 2);
@@ -541,7 +600,7 @@
   FIELDS.glow = function (K) {
     var base = K.dark ? K.sorted[0] : K.sorted[K.sorted.length - 1], base2 = darker(base, 0.82);
     var chrom = K.byC.filter(function (c) { return c !== base; });
-    var RC = ramp(chrom.length > 1 ? chrom : K.labs, true);
+    var gl = chrom.length > 1 ? chrom : K.labs, RC = ramp(gl, true, stopsFor(K, gl));
     var ins = 0.045 + 0.2 * K.sp, hx = K.ax / 2 - ins, hy = K.ay / 2 - ins, rad = 0.05 + 0.1 * K.so, w = 0.025 + 0.11 * K.so;
     var edge = [0, 0, 0], hot = [0, 0, 0], ctr = lighter(base, K.dark ? 0.05 : -0.03);
     return function (X, Y, u, v, o) {
@@ -698,14 +757,19 @@
   function normSpec(spec) {
     spec = spec || {};
     var t = TYPE[spec.type] ? spec.type : 'mesh', d = TYPE[t].defaults;
+    var cols = (Array.isArray(spec.colors) ? spec.colors : []).slice(0, 9), sp = stopPairs(cols, spec.stops);
     return {
-      type: t, colors: (Array.isArray(spec.colors) ? spec.colors : []).slice(0, 9), angle: num(spec.angle, d.angle), spread: clamp(num(spec.spread, d.spread), 0, 1),
+      type: t, colors: sp ? sp.colors : cols, stops: sp ? sp.stops : null, angle: num(spec.angle, d.angle), spread: clamp(num(spec.spread, d.spread), 0, 1),
       soft: clamp(num(spec.soft, d.soft), 0, 1), grain: clamp(num(spec.grain, d.grain), 0, 1), scale: clamp(num(spec.scale, d.scale), 0.25, 4), seed: clamp(Math.round(num(spec.seed, 1)), 1, 999999),
       warp: clamp(num(spec.warp, d.warp), 0, 1), vignette: clamp(num(spec.vignette, d.vignette), 0, 1), grainSize: clamp(num(spec.grainSize, 1), 0.5, 4), noise: spec.noise === 'color' ? 'color' : 'mono',
       points: Array.isArray(spec.points) ? spec.points.slice(0, MAXPTS).map(function (p) { return { x: num(p && p.x, 0.5), y: num(p && p.y, 0.5), color: p && p.color }; }) : null
     };
   }
-  function keyOf(spec) { var s = normSpec(spec); return JSON.stringify([s.type, s.colors, s.angle, s.spread, s.soft, s.scale, s.seed, s.points, s.warp, s.vignette]); }
+  function keyOf(spec) {
+    var s = normSpec(spec), k = [s.type, s.colors, s.angle, s.spread, s.soft, s.scale, s.seed, s.points, s.warp, s.vignette];
+    if (s.stops) k.push(s.stops);
+    return JSON.stringify(k);
+  }
   /* The colour field as RGBA bytes (fw × fh), with ordered dithering so smooth areas never band. Warp bends the space
      for every shape; the vignette darkens the edges. */
   function pixels(spec, fw, fh, out) {
@@ -1289,6 +1353,12 @@
     var pc = function (v) { return Math.round(v * 100) + '%'; };
     var stops = function (list) { return list.map(function (c, i) { return c + ' ' + pc(i / (list.length - 1)); }).join(', '); };
     var ang = Math.round(((s.angle + 90) % 360 + 360) % 360);
+    /* Colour stops: the colours at their own positions, in their own order. */
+    var at = function (list, pos) { return list.map(function (c, i) { return c + ' ' + Math.round(pos[i] * 1e4) / 100 + '%'; }).join(', '); };
+    var sp = s.stops && s.stops.length === n ? s.stops : null;
+    if (sp && s.type === 'linear') return 'background: linear-gradient(' + ang + 'deg, ' + at(cols, sp) + ');';
+    if (sp && s.type === 'radial') return 'background: radial-gradient(circle at 50% 50%, ' + at(cols, sp) + ');';
+    if (sp && s.type === 'conic') { var ms = mirrorStops(cols, sp); return 'background: conic-gradient(from ' + ang + 'deg at 50% 50%, ' + at(ms.list, ms.pos) + ');'; }
     if (s.type === 'linear') return 'background: linear-gradient(' + ang + 'deg, ' + stops(cols) + ');';
     if (s.type === 'radial') return 'background: radial-gradient(circle at 50% 50%, ' + stops(cols.slice().sort(function (a, b) { return lab(b)[0] - lab(a)[0]; })) + ');';
     if (s.type === 'conic') return 'background: conic-gradient(from ' + ang + 'deg at 50% 50%, ' + cols.concat(cols.slice(1, -1).reverse()).concat([cols[0]]).join(', ') + ');';
@@ -1326,6 +1396,7 @@
   function withPalette(spec, colors, paletteId) {
     var s = clone(spec) || {};
     s.colors = colors.slice(0, 9);
+    if (!Array.isArray(s.stops) || s.stops.length !== s.colors.length) delete s.stops;   /* stops stay only while there is one per colour */
     if (paletteId) s.palette = paletteId; else delete s.palette;
     if (Array.isArray(s.points)) s.points = s.points.map(function (p, i) { return { x: p.x, y: p.y, color: s.colors[i % s.colors.length] }; });
     delete s.id;
@@ -1344,6 +1415,57 @@
     s.angle = t.defaults.angle;
     if (type !== 'mesh') delete s.points;
     delete s.id;
+    return s;
+  }
+  /* ---- Colour stops, for an editor with a bar of draggable stops. Every one returns a new gradient; none changes its input. */
+  /* The position of each colour: the gradient's own stops, or evenly spaced ones. For a checked gradient (clean) they
+     line up with its colours one for one. */
+  function stopsOf(spec) { var s = normSpec(spec); return s.stops ? s.stops.slice() : evenStops(s.colors.length); }
+  /* The colour of the palette ramp at t (0..1) as hex: what the bar shows under the pointer. */
+  function colorAt(spec, t) {
+    var s = normSpec(spec), cols = s.colors.length > 1 ? s.colors : s.colors.length ? [s.colors[0], s.colors[0]] : ['#7457F0', '#E0668E'];
+    var o = samp(ramp(cols.map(lab), false, s.stops && s.stops.length === cols.length ? s.stops : null), clamp(num(t, 0), 0, 1), [0, 0, 0]);
+    return hexOf(o[0], o[1], o[2]);
+  }
+  function syncPoints(s) { if (Array.isArray(s.points)) s.points = s.points.map(function (p, i) { return { x: p.x, y: p.y, color: s.colors[i % s.colors.length] }; }); }
+  /* A new stop at t, in the colour the ramp has there (so the picture hardly changes until it is recoloured). Nine colours is the most. */
+  function addStop(spec, t) {
+    var s = clean(spec);
+    if (!s || s.colors.length >= 9) return s;
+    t = r4(clamp(num(t, 0.5), 0, 1));
+    var p = stopsOf(s), c = colorAt(s, t), k = 0;
+    while (k < p.length && p[k] <= t) k++;
+    s.colors.splice(k, 0, c); p.splice(k, 0, t); s.stops = p;
+    syncPoints(s); delete s.palette; delete s.id;
+    return clean(s);
+  }
+  /* Stop i taken out; the others stay where they are. Two colours is the least. */
+  function removeStop(spec, i) {
+    var s = clean(spec);
+    if (!s || s.colors.length <= 2 || i !== Math.floor(i) || i < 0 || i >= s.colors.length) return s;
+    var p = stopsOf(s);
+    s.colors.splice(i, 1); p.splice(i, 1); s.stops = p;
+    syncPoints(s); delete s.palette; delete s.id;
+    return clean(s);
+  }
+  /* Stop i moved to t. It is clamped between its neighbours (it never passes one), so the order of the colours, and
+     the index of the stop being dragged, stay the same for the whole drag. */
+  function moveStop(spec, i, t) {
+    var s = clean(spec);
+    if (!s || i !== Math.floor(i) || i < 0 || i >= s.colors.length) return s;
+    var p = stopsOf(s);
+    p[i] = r4(clamp(num(t, p[i]), i > 0 ? p[i - 1] : 0, i < p.length - 1 ? p[i + 1] : 1));
+    s.stops = p; delete s.id;
+    return clean(s);
+  }
+  /* The colours the other way round: stops mirrored (1 - x), mesh points recoloured in turn, the palette name dropped. */
+  function reverse(spec) {
+    var s = clone(spec) || {}, cols = Array.isArray(s.colors) ? s.colors : [], sp = stopPairs(cols, s.stops);
+    if (sp) cols = sp.colors;
+    s.colors = cols.slice().reverse();
+    if (sp && sp.stops) s.stops = sp.stops.map(function (x) { return r4(1 - x); }).reverse(); else delete s.stops;
+    if (s.colors.length) syncPoints(s);
+    delete s.palette;
     return s;
   }
   /* Mesh points as editable data (auto-placed ones written out). */
@@ -1381,6 +1503,10 @@
     var pts = (Array.isArray(s.points) ? s.points : []).slice(0, MAXPTS).filter(function (p) { return p && typeof p === 'object'; })
       .map(function (p, i) { return { x: r4n(p.x, 0.5, 0, 1), y: r4n(p.y, 0.5, 0, 1), color: col(p.color) || cs[i % cs.length] }; });
     if (pts.length > 1) o.points = pts;
+    /* Colour stops: only when one usable position per colour and not simply even, so gradients without them stay
+       byte-for-byte what they were. Out of order: the colours are put in stop order with them. */
+    var sp = Array.isArray(s.colors) && cs.length === s.colors.length ? stopPairs(cs, s.stops) : null;
+    if (sp) { o.colors = sp.colors; if (sp.stops) o.stops = sp.stops; }
     /* Studio fields: only when set, so classic gradients stay byte-for-byte what they were. */
     if (s.warp != null) o.warp = r4n(s.warp, 0, 0, 1);
     if (s.vignette != null) o.vignette = r4n(s.vignette, 0, 0, 1);
@@ -1416,7 +1542,9 @@
     /* Gradient Studio (round 3): its nine shapes, 47 grainy looks, taste-led shuffles, CSS, full-size pictures. */
     allTypes: TYPES.concat(MORE_TYPES), studioTypes: STUDIO_TYPES.map(function (id) { return TYPE[id]; }), studioPresets: SPRESETS, studioFeatured: SFEAT.slice(),
     maxPoints: MAXPTS, shuffle: shuffle, randomColors: randomColors, harmonyColors: harmonyColors, css: css, renderCanvas: renderCanvas,
-    draftSize: draftSize, fieldSize: fieldSize, drawGrain: drawGrain, normalize: normSpec
+    draftSize: draftSize, fieldSize: fieldSize, drawGrain: drawGrain, normalize: normSpec,
+    /* Colour stops: positions along the ramp, for an editor with draggable stops. */
+    stopsOf: stopsOf, colorAt: colorAt, addStop: addStop, removeStop: removeStop, moveStop: moveStop, reverse: reverse
   };
   if (typeof module === 'object' && module.exports) module.exports = LE.grad;
   /* As a worker (le-gradients.js loaded with new Worker): compute fields on request, hand the bytes back. */

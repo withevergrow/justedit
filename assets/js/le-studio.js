@@ -4551,7 +4551,7 @@
     stickers: ['elements', { tab: 'stickers' }], emoji: ['elements', { tab: 'emoji' }], text: 'text', fonts: 'fonts', meme: ['apps', { app: 'meme' }],
     watermark: ['apps', { app: 'watermark' }], collage: ['apps', { app: 'collage' }], contact: ['apps', { app: 'contact' }], palette: ['apps', { app: 'palette' }],
     metadata: ['apps', { app: 'metadata' }], compare: ['apps', { app: 'compare' }], batch: ['apps', { app: 'batch' }], upscale: ['apps', { app: 'upscale' }],
-    background: 'background', draw: 'draw', layers: 'layers', position: ['layers', { tab: 'arrange' }], export: 'export', download: 'export', bulk: 'bulk', chart: 'chart',
+    background: 'background', gradient: ['background', { tab: 'gradients' }], gradients: ['background', { tab: 'gradients' }], 'gradient-maker': ['background', { tab: 'gradients', edit: true }], draw: 'draw', layers: 'layers', position: ['layers', { tab: 'arrange' }], export: 'export', download: 'export', bulk: 'bulk', chart: 'chart',
     resize: ['design', { tab: 'sizes' }], social: ['design', { tab: 'sizes' }], 'earlier-sizes': ['design', { tab: 'history' }], history: 'history',
     apps: 'apps', settings: 'settings', edit: 'edit',
     brand: 'brand', cutout: 'cutout', 'remove-background': 'cutout', redact: 'redact', thumbnail: ['apps', { app: 'thumbnail' }],
@@ -4609,6 +4609,25 @@
       return 'ok';
     });
   }
+  /* A gradient handed over by a tool page (gradient-maker/, meta.kind 'gradient'): checked by LE.Scene.richOf (the full check
+     once le-gradients.js is here), then a NEW design of w x h with it as the page background, set the way the Gradient
+     editor sets it (bgOf in le-studio-gradients.js). The last design is left alone. Resolves null when the record is not usable. */
+  function addHandoffGradient(meta) {
+    var full = LE.gradBoot && !LE.grad ? LE.gradBoot.load(null).catch(function () {}) : Promise.resolve();
+    return full.then(function () {
+      var s = meta.spec && typeof meta.spec === 'object' && LE.Scene.richOf ? LE.Scene.richOf(meta.spec) : null;
+      if (!s || !Array.isArray(s.colors) || s.colors.length < 2) return null;
+      var side = function (v) { v = Math.round(Number(v)); return v >= 16 && v <= 8000 ? v : 1080; };
+      var w = side(meta.w), hh = side(meta.h);
+      cancelPreview();
+      var page = LE.project.blankPage(w, hh, { type: 'gradient', kind: 'linear', colors: s.colors.slice(0, 8), angle: Math.round(s.angle) || 0, color: s.colors[0], spec: s });
+      var name = (typeof meta.name === 'string' ? meta.name : '').replace(/[<>\u0000-\u001f]/g, '').trim().slice(0, 80) || 'Gradient';
+      setProject(LE.project.create({ name: name, pages: [page], studio: { originalSize: { w: w, h: hh }, fit: 'cover', focal: { x: 0.5, y: 0.5 }, scaleContent: true } }));
+      loadPage(0);
+      saveNow({ created: true });
+      return 'ok';
+    });
+  }
   /* How the page was opened decides whether the last design comes back (docs/HANDOFF.md "Fresh canvas"):
      - ?design=<id> opens that design;
      - a reload, Back/Forward, the installed app (?app=design alone), ?present= and agent links resume the last design;
@@ -4641,10 +4660,21 @@
   function boot() {
     var handoff = LE.handoff ? LE.handoff.take().catch(function () { return null; }) : Promise.resolve(null);
     return handoff.then(function (ho) {
+      /* An unusable gradient record falls through to the normal start below. */
+      if (ho && ho.meta && ho.meta.kind === 'gradient') return addHandoffGradient(ho.meta).then(function (r) { return r ? { done: r } : null; }, function () { return null; });
+      return ho;
+    }).then(function (ho) {
+      if (ho && ho.done) return ho.done;
       if (ho && ho.meta && ho.meta.kind === 'svg') return addHandoffSvg(ho.meta);
       if (ho && ho.blob) {
         var name = (ho.meta && ho.meta.name) || 'photo.png';
         return newFromPhoto(new File([ho.blob], name, { type: ho.blob.type || 'image/png' })).then(function () {
+          /* A cut-out made on the background remover page: kept for le-studio-cutout.js, which checks it and puts it on this photo. */
+          var hc = ho.meta && ho.meta.cutout;
+          if (hc && typeof hc === 'object' && hc.mask instanceof Blob && S.baseId) {
+            S.handoffCutout = { layerId: S.baseId, mask: hc.mask, model: hc.model, feather: hc.feather, backdrop: hc.backdrop };
+            if (LE.modules && LE.modules.need) LE.modules.need('cutout').catch(function () {});
+          }
           if (ho.meta && ho.meta.recipe) {
             var v = LE.recipes.validate(ho.meta.recipe);
             if (v.ok) { S.handoffRecipe = v.workflow; openPanel('recipes', { recipe: v.workflow.metadata.id }); return 'panel'; }

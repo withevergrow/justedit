@@ -819,6 +819,7 @@
         body.appendChild(c.ui.empty(c.S.project ? 'Select a photo' : 'Choose a photo', c.S.project ? 'Tap a photo on the canvas to remove its background.' : 'Pick a photo from this device to remove its background. It stays on this device.', [{ label: c.S.project ? 'Add a photo' : 'Choose a photo', gold: true, fn: function () { c.pickFiles('add'); } }]));
         return;
       }
+      if (ST.handoff === img.id) { body.appendChild(el(c, '<p class="sx-note sxc-handoff" role="status">Bringing in your cut-out…</p>')); return; }
       if (ST.run && ST.run.layerId === img.id) renderRunning(c, body);
       else if (img.cutout) renderDone(c, body, img);
       else renderStart(c, body, img);
@@ -1820,6 +1821,75 @@
     }, true);
     if (window.ResizeObserver) new ResizeObserver(function () { if (BR) sizeOverlay(); }).observe(c.E.sceneEl);
   });
+
+  /* ---------- a cut-out handed over by the background remover page ---------- */
+  /* le-studio.js boot() leaves S.handoffCutout = { layerId, mask, model, feather, backdrop } after it opened the photo. The
+     record comes from IndexedDB, so nothing in it is trusted: the mask must be a PNG that decodes, at most 8192 px a side,
+     of the photo's proportions and not empty; feather is 0…30 (pixels at a 1080 px long side); the backdrop colour is
+     #RRGGBB. A mask that fails is dropped without a word: the photo is open and the panel offers Remove background. */
+  var HAND_MAX = 8192, HAND_BYTES = 64 * 1024 * 1024;
+  function decodeMask(blob) {
+    if (!(blob instanceof Blob) || !blob.size || blob.size > HAND_BYTES || (blob.type && blob.type !== 'image/png')) return Promise.reject(new Error('mask'));
+    var draw = function (src, w, h, done) {
+      if (!(w >= 1 && h >= 1) || w > HAND_MAX || h > HAND_MAX) { done(); throw new Error('mask size'); }
+      var cv = document.createElement('canvas');
+      cv.width = w; cv.height = h;
+      cv.getContext('2d').drawImage(src, 0, 0);
+      done();
+      return maskWorkCopy(cv);   /* alpha = mask (an opaque greyscale mask is converted) */
+    };
+    if (window.createImageBitmap) return createImageBitmap(blob).then(function (bm) { return draw(bm, bm.width, bm.height, function () { if (bm.close) bm.close(); }); });
+    return new Promise(function (res, rej) {
+      var url = URL.createObjectURL(blob), im = new Image();
+      im.onload = function () { try { res(draw(im, im.naturalWidth, im.naturalHeight, function () { URL.revokeObjectURL(url); })); } catch (e) { rej(e); } };
+      im.onerror = function () { URL.revokeObjectURL(url); rej(new Error('mask')); };
+      im.src = url;
+    });
+  }
+  /* False for a mask that keeps nothing (the photo would vanish): looked at on a small copy. */
+  function maskKeeps(cv) {
+    var s = document.createElement('canvas');
+    s.width = Math.min(64, cv.width); s.height = Math.min(64, cv.height);
+    var x = s.getContext('2d');
+    x.drawImage(cv, 0, 0, s.width, s.height);
+    var d = x.getImageData(0, 0, s.width, s.height).data;
+    for (var i = 3; i < d.length; i += 4) if (d[i] > 16) return true;
+    return false;
+  }
+  function takeHandoff(c) {
+    var ho = c.S.handoffCutout;
+    if (!ho) return Promise.resolve(null);
+    c.S.handoffCutout = null;
+    var l = ho && typeof ho.layerId === 'string' ? c.L(ho.layerId) : null;
+    var mem = l && c.mem[l.src];
+    if (!l || l.type !== 'image' || l.cutout || !mem || !mem.canvas) return Promise.resolve(null);
+    var src = l.src, id = l.id;
+    ST.handoff = id;
+    var end = function (out) { if (ST.handoff === id) ST.handoff = null; refresh(c); return out; };
+    return decodeMask(ho.mask).then(function (mask) {
+      var pa = mem.canvas.width / mem.canvas.height, ma = mask.width / mask.height;
+      if (Math.abs(ma - pa) / pa > 0.05 || !maskKeeps(mask)) return null;
+      return storeMask(c, mask).then(function (assetId) {
+        var now = c.L(id);
+        if (!now || now.src !== src || now.cutout) return null;
+        var feather = clampN(typeof ho.feather === 'number' ? ho.feather : 0, 0, 30, 0) * kOf(c);
+        var model = typeof ho.model === 'string' && /^[\w.-]{1,40}$/.test(ho.model) ? ho.model : 'manual';
+        var bd = ho.backdrop && typeof ho.backdrop === 'object' ? ho.backdrop : null;
+        var kind = bd && (bd.kind === 'color' || bd.kind === 'blur') ? bd.kind : null;
+        var color = kind === 'color' && typeof bd.color === 'string' && /^#[0-9a-fA-F]{6}$/.test(bd.color) ? bd.color.toUpperCase() : null;
+        if (kind === 'color' && !color) kind = null;   /* a colour that is not #RRGGBB: no backdrop, the cut-out stays */
+        /* One undo step: the cut-out and its backdrop together. The photo itself is not changed. */
+        c.batch(function () {
+          c.patch(id, { cutout: cutoutSpec(null, { asset: assetId, enabled: true, model: model, feather: feather, refine: 'guided' }) });
+          if (kind) putOn(c, id, kind, color);
+        });
+        return assetId;
+      });
+    }).then(end, function () { return end(null); });
+  }
+  /* The module usually arrives after boot (its 'init' runs then); when it was here first, 'ready' follows the hand-off. */
+  hook('init', function (c) { takeHandoff(c); });
+  hook('ready', function (c) { takeHandoff(c); });
 
   /* =====================================================================================================================
    * Thumbnail kit (Apps -> Thumbnail): photo -> cut-out with outline -> one of eight 1280x720 layouts, as editable layers.

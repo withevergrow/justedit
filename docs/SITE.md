@@ -52,6 +52,9 @@ Short, lowercase, hyphenated, one level deep, never renamed once live.
   "launchCheck": "expert",           // studio launches without a panel or maker: expert (?mode=expert) | agent (?agent=1) | file (a published file answers 200) | page (a page with an h1) | appearance
   "secondary": { "href": "…", "label": "…" },          // optional ghost button
   "widget": "trust-proof",           // optional live part under the hero: trust-proof (/privacy-proof/) | it-kit (/it-teams/); see WIDGETS in build-pages.js
+  "tool": "remover",                 // optional working tool on the page: see "Inline tools" below and INLINE_TOOLS in build-pages.js
+  "toolOpts": { "target": "200kb" }, // optional settings for that tool on this page (reach the tool as JSON in data-tw-opts)
+  "toolLead": "…",                   // optional: the compact hero's one-line lead, instead of the summary's first sentence
   "art": "collage",                  // hero composition, see ART in build-pages.js
   "parents": ["photo"],              // category ids; the first live one is the breadcrumb
   "audiences": ["social"],           // audience hub ids ("Part of …")
@@ -74,7 +77,7 @@ Entries of kind `tool` that live in `site.json` (the quick makers, the studio qu
 
 A feature page is only useful if its button opens the feature itself, and `tests/pages.test.js` opens every launch URL in a browser and checks it. Add the deep link first, then the data.
 
-**Design Studio**: `studio/?tool=<id>`. `TOOL_MAP` in `assets/js/le-studio.js` maps an id to a panel id, or to `[panel, options]` (the options are what `openPanel(id, opts)` receives: `{ app }` for Apps, `{ tab }` for Design and Download). Current ids beyond the original set: `brand`, `cutout` (`remove-background`), `redact`, `thumbnail`, `make` (`makers`), `export-sizes`, `carousel` (`slides`), `replay`, `share`, `design-file`. Quick makers are not panels: `studio/?make=<id>` opens that maker's form (quote, review, receipt, milestone, palette, film).
+**Design Studio**: `studio/?tool=<id>`. `TOOL_MAP` in `assets/js/le-studio.js` maps an id to a panel id, or to `[panel, options]` (the options are what `openPanel(id, opts)` receives: `{ app }` for Apps, `{ tab }` for Design and Download). Current ids beyond the original set: `brand`, `cutout` (`remove-background`), `redact`, `thumbnail`, `make` (`makers`), `export-sizes`, `carousel` (`slides`), `replay`, `share`, `design-file`, `gradient` (`gradients`: Background on its Gradients tab), `gradient-maker` (the same tab, straight into the gradient editor when the page has a rich gradient). Quick makers are not panels: `studio/?make=<id>` opens that maker's form (quote, review, receipt, milestone, palette, film).
 
 **Expert mode**: `studio/?mode=expert` (the Expert workspace opens at once and the choice is remembered on that device; the parameter is removed from the address). There is no deep link to a tool or an effect inside Expert, so every Expert page launches here and its steps say which section to open. **Agent mode**: `studio/?agent=1` (shows the explanation sheet; the person must press Turn on agent mode. Without it, an agent's first begin() opens "Let an assistant edit?" with Allow / Not now).
 
@@ -119,6 +122,17 @@ Several of these share pixels with an existing size (Story / Reel is 1080 × 192
 - `launchCheck` launches (Expert, agent mode, published files, plain pages, the Appearance button) are opened and checked for an empty console;
 - titles are at most 75 characters with the suffix and descriptions 70 to 170, no hype words, no competitor or brand names;
 - a dozen layperson searches ("blur background", "remove spots", "scan to pdf", "raw", "wifi sign"…) find the page that answers them. When you add an entry, add the words people would type to its `keywords` and a row to `SEARCH` in that test.
+
+## Inline tools
+
+A feature entry with `"tool"` puts the working tool on its own page: a compact hero (no picture; the gold button goes to `#tool`, the ghost button is the entry's studio launch, checked as before), then `<section class="tw" id="tool" data-tw="…">`, which the tool script fills. The scripts load deferred, only on that page; heavy engines and models load when first used, exactly as in the studio. Nothing is uploaded and the tools add no storage keys.
+
+| Tool | Script | Pages | "Open in" |
+| --- | --- | --- | --- |
+| `remover` | le-tool-remover.js | background-remover/ | the photo and its mask go to studio/?tool=cutout, where the cut-out is applied (one undo step) |
+| `gradient` | le-tool-gradient.js + le-grad-editor.js | gradient-maker/ | a new design of the chosen size with the gradient as the page background, studio/?tool=gradient-maker opens its editor |
+
+Shared parts: le-tool-kit.js (`window.LETW`: drop zone with samples and paste, lazy script loader, the studio hand-off record, download, `busy()` so a site update never reloads a page with work on it) and le-tool-pages.css (`.tw-*`). The gradient controls (stop bar, angle dial, type switch, swatches, readability line) are le-grad-editor.js and .css, shared with the studio's Gradient maker. Each tool exposes a small hook for tests (`LERemoverPage`, `LEGradientPage`); tests/inline-tools.test.js covers them. Hand-off records are `{ blob, meta }` under IndexedDB "localeditor" / "kv" / "handoff"; the cut-out adds `meta.cutout { mask, model, feather, backdrop }`, the gradient sends `{ blob: null, meta: { kind: 'gradient', spec, w, h } }`.
 
 ## Adding a category or feature
 

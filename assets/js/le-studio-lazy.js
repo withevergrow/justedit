@@ -261,7 +261,9 @@
      Patterns tab or the maker is opened (le-studio-patterns.js asks for it). Never warmed up. */
   M.defer({ id: 'patternmaker', src: JS + 'le-pattern-maker.js', css: CSS + 'studio-pattern-maker.css', label: 'pattern maker', deps: ['patterns'] });
   /* Rich gradients (drawing: le-gradients.js through LE.gradBoot). */
-  M.defer({ id: 'gradients', src: JS + 'le-studio-gradients.js', css: CSS + 'studio-gradients.css', label: 'gradients', deps: ['background'], cmds: ['gradientEdit'], retool: true,
+  /* The gradient editor's controls (stop bar, angle dial, type switch, swatches, readability), shared with the /gradient-maker/ page. */
+  M.defer({ id: 'gradeditor', src: JS + 'le-grad-editor.js', css: CSS + 'le-grad-editor.css', label: 'gradients' });
+  M.defer({ id: 'gradients', src: JS + 'le-studio-gradients.js', css: CSS + 'studio-gradients.css', label: 'gradients', deps: ['background', 'gradeditor'], cmds: ['gradientEdit'], retool: true,
     doc: function (pages) { return anyLayer(pages, function (l) { return !!(l.fill && l.fill.type === 'rich'); }); }, idle: 9 });
   /* Gradients as shapes in Elements → Gradients (every background gradient as a tile; a tap adds a shape filled with it). Only when that page opens. */
   M.defer({ id: 'gradshapes', src: JS + 'le-studio-gradshapes.js', label: 'gradient shapes', deps: ['gradients'] });

@@ -50,7 +50,8 @@ const PLACE = {
   'password-generator/': 'text', 'hash-generator/': 'text', 'resume-builder/': 'makers', 'wedding-sneak-peek/': 'design', 'hra-proof-pack/': 'documents',
   'invoice-maker/': 'documents', 'quotation-format/': 'documents', 'gst-bill-format/': 'documents', 'gst-invoice-format/': 'documents', 'credit-note-format/': 'documents',
   'delivery-challan-format/': 'documents', 'salary-slip-format/': 'documents', 'payslip-maker/': 'documents', 'rent-receipt-generator/': 'documents',
-  'purchase-order-maker/': 'documents', 'proforma-invoice/': 'documents', 'vat-invoice-uk/': 'documents', 'packing-list-maker/': 'documents', 'printables/': 'makers', 'social-media-templates/': 'design', 'social-media-sizes/': 'design', 'export-every-size/': 'design'
+  'purchase-order-maker/': 'documents', 'proforma-invoice/': 'documents', 'vat-invoice-uk/': 'documents', 'packing-list-maker/': 'documents', 'printables/': 'makers', 'social-media-templates/': 'design', 'social-media-sizes/': 'design', 'export-every-size/': 'design',
+  'gradient-maker/': 'design'
 };
 const FORMAT = 'jpg|jpeg|png|webp|avif|heic|pdf|word|excel|ppt|powerpoint|csv|text|image|images|html';
 const CONVERT_RE = new RegExp('^(' + FORMAT + ')-to-(' + FORMAT + ')/$');
