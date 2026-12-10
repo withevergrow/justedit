@@ -32,12 +32,27 @@
     var plain = function (words) {
       return cards.filter(function (c) { var hay = c.getAttribute('data-search') || ''; return words.every(function (w) { return hay.indexOf(w) >= 0; }); });
     };
+    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    /* A match as a preview: the guide's first picture, its title, what it covers, and "area · 3 min · 5 steps". */
+    var preview = function (e, card) {
+      var a = doc.createElement('a');
+      a.className = 'hc-row hc-hit';
+      a.href = card.getAttribute('href');
+      a.innerHTML = '<span class="hc-hit-pic"' + (e.pic ? ' style="background-image:url(&quot;../' + esc(e.pic) + '&quot;)"' : '') + ' aria-hidden="true"></span>' +
+        '<span class="hc-row-t">' + esc(e.name) + '</span><span class="hc-row-s">' + esc(e.desc) + '</span><span class="hc-hit-meta">' + esc([e.catName, e.meta].filter(Boolean).join(' · ')) + '</span>';
+      return a;
+    };
+    var pins = [];
     var run = function () {
       var q = input.value.trim(), words = q.toLowerCase().split(/\s+/).filter(Boolean), hits = [];
+      pins = [];
       if (words.length) {
         loadFind();
-        if (FIND) hits = window.LEFind.search(FIND, q, { limit: 400 }).items.map(function (e) { return cardByHref[e.href]; }).filter(Boolean);
-        else hits = plain(words);
+        if (FIND) {
+          var r = window.LEFind.search(FIND, q, { limit: 400 });
+          pins = r.pins || [];
+          r.items.forEach(function (e) { var c = cardByHref[e.href]; if (c) hits.push(e.kind === 'guide' ? preview(e, c) : c); });
+        } else hits = plain(words);
       }
       if (!results) {
         results = doc.createElement('section');
@@ -47,8 +62,16 @@
       }
       var box = $('.hc-rows', results);
       box.innerHTML = '';
-      hits.forEach(function (c) { var k = c.cloneNode(true); k.hidden = false; k.removeAttribute('data-hc-card'); box.appendChild(k); });
-      results.hidden = !hits.length;
+      /* A subject's own maker first ("gradient": Open Gradient maker), then the guides. */
+      pins.forEach(function (p) {
+        var a = doc.createElement('a');
+        a.className = 'hc-row hc-pin';
+        a.href = '../' + p.href;
+        a.innerHTML = '<span class="hc-pin-art" aria-hidden="true"></span><span class="hc-row-t">' + esc(p.name) + '</span><span class="hc-row-s">' + esc(p.desc) + '</span>';
+        box.appendChild(a);
+      });
+      hits.forEach(function (c) { var k = c.hasAttribute('data-hc-card') ? c.cloneNode(true) : c; k.hidden = false; k.removeAttribute('data-hc-card'); box.appendChild(k); });
+      results.hidden = !hits.length && !pins.length;
       extras.forEach(function (e) { e.hidden = words.length > 0; });
       if (empty) empty.hidden = !words.length || hits.length > 0;
       if (count) count.textContent = words.length ? (hits.length === 1 ? '1 guide matches' : hits.length + ' guides match') : '';

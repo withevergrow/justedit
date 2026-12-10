@@ -3,6 +3,11 @@
    A query is read as a few "concepts": a phrase from the word table ("cut out", "make smaller") stands for every phrase in its
    group, other words stand for themselves. An app matches when every concept matches one of its words, allowing plurals,
    British or American spelling, a word still being typed, and a typo or two. No network beyond the one data file.
+   Speed: index() builds an inverted index (each word of the data, and the entries that carry it in the name or elsewhere),
+   so a search only touches the entries its words can reach. Scores per typed word and per concept are cached.
+   Results are ranked in steps: the exact name, then what the words usually mean (the "prefer" table and names that match
+   a known phrase), then other name matches, then keywords and descriptions. Expert mode features are entries of kind
+   'feature'; "pins" are shortcuts shown above the results ("gradient": Open Gradient maker).
    window.LEFind = { load(base), index(data), search(index, query, opts) }; in Node, module.exports is the same object. */
 (function (root, factory) {
   var api = factory();
@@ -11,7 +16,7 @@
 })(typeof self !== 'undefined' ? self : this, function () {
   'use strict';
 
-  var STOP = ' a an the to my me i of for in on at by with and or from into is it its this that these those please online free app apps tool tools how do does can could want need make makes making create get some your you use using way best easy quick quickly simple new file files online ';
+  var STOP = ' a an the to my me i of for in on at by with and or from into is it its this that these those please online free app apps tool tools how why what whats so do does can could want need make makes making create get some your you use using way best easy quick quickly simple new file files online ';
   var SAME = {};
 
   function norm(s) {
@@ -65,6 +70,16 @@
     return 0;
   }
 
+  /* How well a phrase from the word table fits a word of an app. The table is spelled right, so no typos here: a typo
+     match of a synonym only brings noise ("fade" is not "face"). The last line covers the stemmer's loose end
+     ("remove" in the table, "remov" from "removing" in the data). */
+  function altFit(q, w) {
+    if (q === w) return 1;
+    if (q.length >= 3 && w.length > q.length && w.indexOf(q) === 0) return 0.8;
+    if (w.length >= 4 && q.length === w.length + 1 && q[w.length] === 'e' && q.indexOf(w) === 0) return 0.8;
+    return 0;
+  }
+
   /* ---------- Index ---------- */
   function entry(t, kind, cat) {
     var e = { name: t[0], href: t[1], desc: t[2] || '', kind: kind, pic: t[4] || '', cat: cat ? cat.id : '', catName: cat ? cat.name : (t[5] || '') };
@@ -83,18 +98,46 @@
       c.items.forEach(function (t) { var e = entry(t, 'app', c); ce.items.push(e); list.push(e); });
     });
     (data.hubs || []).forEach(function (t) { list.push(entry(t, 'hub')); });
-    (data.guides || []).forEach(function (t) { list.push(entry(t, 'guide')); });
-    /* The word table: each phrase as stemmed words, and the groups each phrase belongs to. */
+    (data.guides || []).forEach(function (t) { var e = entry(t, 'guide'); e.meta = t[6] || ''; list.push(e); });
+    /* Expert mode: tools, panels and every photo effect. Their section ("Light", "Retouch tools") is the label. */
+    (data.features || []).forEach(function (t) { list.push(entry(t, 'feature')); });
+
+    /* The inverted index: for each word, the entries that carry it, as entry number * 2 (+ 1 when it is in the name).
+       Categories sit after the list so one pass scores both. */
+    var all = list.concat(cats), vocab = [], vid = Object.create(null), post = [];
+    function put(w, code) {
+      var v = vid[w];
+      if (v === undefined) { v = vid[w] = vocab.length; vocab.push(w); post.push([]); }
+      post[v].push(code);
+    }
+    all.forEach(function (e, i) {
+      var seen = Object.create(null), k, w;
+      e.i = i;
+      for (k = 0; k < e.nameW.length; k++) { w = e.nameW[k]; if (!seen[w]) { seen[w] = 1; put(w, i * 2 + 1); } }
+      for (k = 0; k < e.otherW.length; k++) { w = e.otherW[k]; if (!seen[w]) { seen[w] = 1; put(w, i * 2); } }
+    });
+
+    /* The word table: each phrase as stemmed words with the groups it belongs to, looked up by its first word. */
     var groups = (data.words || []).map(function (g) { return g.map(words).filter(function (p) { return p.length; }); });
-    var phrases = [];
-    groups.forEach(function (g, gi) { g.forEach(function (p) { phrases.push({ w: p, g: gi }); }); });
-    phrases.sort(function (a, b) { return b.w.length - a.w.length; });
-    var vocab = {};
-    list.concat(cats).forEach(function (e) { e.nameW.concat(e.otherW).forEach(function (w) { vocab[w] = 1; }); });
+    var flat = [];
+    groups.forEach(function (g, gi) { g.forEach(function (p) { flat.push({ w: p, g: gi }); }); });
+    flat.sort(function (a, b) { return b.w.length - a.w.length; });
+    var phrases = [], byKey = Object.create(null), first = Object.create(null), firsts = [];
+    flat.forEach(function (x) {
+      if (x.w.length === 1 && STOP.indexOf(' ' + x.w[0] + ' ') >= 0) return;
+      var key = x.w.join(' '), ph = byKey[key];
+      if (!ph) {
+        ph = byKey[key] = { w: x.w, key: key, gs: [], n: phrases.length };
+        phrases.push(ph);
+        if (!first[x.w[0]]) { first[x.w[0]] = []; firsts.push(x.w[0]); }
+        first[x.w[0]].push(ph);
+      }
+      if (ph.gs.indexOf(x.g) < 0) ph.gs.push(x.g);
+    });
     var prefer = {};
     Object.keys(data.prefer || {}).forEach(function (k) { prefer[words(k).join(' ')] = data.prefer[k]; });
     var fold = (data && data.fold) || {}, byHref = {};
-    list.forEach(function (e) { byHref[e.href] = e; });
+    list.forEach(function (e) { if (!byHref[e.href]) byHref[e.href] = e; });
     /* The sizes a main tool also comes in ("50 KB", "1 MB"), smallest first. */
     var sizes = {};
     Object.keys(fold).forEach(function (h) {
@@ -102,16 +145,42 @@
       if (m && p) (sizes[fold[h]] = sizes[fold[h]] || []).push({ n: +m[1] * (m[2] === 'mb' ? 1000 : 1), t: m[1] + ' ' + m[2].toUpperCase() });
     });
     Object.keys(sizes).forEach(function (h) { byHref[h].variants = sizes[h].sort(function (a, b) { return a.n - b.n; }).map(function (z) { return z.t; }); });
-    return { fold: fold, byHref: byHref, list: list, cats: cats, groups: groups, phrases: phrases, prefer: prefer, vocab: Object.keys(vocab), fits: {}, total: list.length };
+    /* Pins: shortcuts shown above the results when the query names them. */
+    var pins = (data.pins || []).map(function (p) {
+      return { pin: p, ph: (p.words || []).map(words).filter(function (x) { return x.length; }) };
+    });
+    return {
+      fold: fold, byHref: byHref, list: list, cats: cats, all: all, n: all.length, groups: groups, phrases: phrases,
+      first: first, firsts: firsts, prefer: prefer, vocab: vocab, post: post, pins: pins,
+      fits: Object.create(null), cons: Object.create(null), near: Object.create(null), kept: 0, total: list.length
+    };
   }
 
-  /* Every word of the index that q fits, with how well: { word: score }. Cached per word. */
-  function fitsOf(ix, q) {
-    if (ix.fits[q]) return ix.fits[q];
-    var m = {};
-    for (var i = 0; i < ix.vocab.length; i++) { var f = fit(q, ix.vocab[i]); if (f) m[ix.vocab[i]] = f; }
-    ix.fits[q] = m;
-    return m;
+  /* The caches hold one small table per word ever typed; a long session of typing starts them afresh. */
+  function keep(ix) {
+    if (++ix.kept > 1500) { ix.fits = Object.create(null); ix.cons = Object.create(null); ix.near = Object.create(null); ix.kept = 1; }
+  }
+
+  /* One word against every entry, through the inverted index: sc[i] is 3 x the fit for a word of the name, 1.5 x for a
+     word elsewhere (0 no match), nm[i] says the name matched (spelled right or still being typed), ids lists the entries that matched. Cached per word.
+     typed: the user's own word, so typos count; a word from the word table matches exactly or as the start of a word. */
+  function fitsOf(ix, q, typed) {
+    var key = (typed ? '~' : '=') + q, hit = ix.fits[key];
+    if (hit) return hit;
+    var sc = new Float64Array(ix.n), nm = new Uint8Array(ix.n), ids = [], vocab = ix.vocab;
+    for (var i = 0; i < vocab.length; i++) {
+      var f = typed ? fit(q, vocab[i]) : altFit(q, vocab[i]);
+      if (!f) continue;
+      var p = ix.post[i];
+      for (var j = 0; j < p.length; j++) {
+        var e = p[j] >> 1, s = (p[j] & 1) ? f * 3 : f * 1.5;
+        if (!sc[e]) ids.push(e);
+        if (s > sc[e]) sc[e] = s;
+        if ((p[j] & 1) && f >= 0.8) nm[e] = 1;   /* a typo in the name scores, but does not rank as a name match */
+      }
+    }
+    keep(ix);
+    return (ix.fits[key] = { sc: sc, nm: nm, ids: ids });
   }
   /* 3 the same word, 2 the start of it (still typing), 1 a typo away, 0 different. */
   function closeness(a, b) {
@@ -121,72 +190,154 @@
   }
   function same(a, b) { return a === b || (a.length >= 5 && b.length >= 5 && a[0] === b[0] && dist(a, b, 1) <= 1); }
 
-  /* The query as concepts: each a list of alternatives, each alternative a list of words (all must match). */
-  function concepts(ix, q) {
-    var w = words(q), out = [], i = 0;
+  /* The phrases of the word table that could start with this typed word, with how close the first word is. Cached. */
+  function nearPhrases(ix, w) {
+    var hit = ix.near[w];
+    if (hit) return hit;
+    hit = [];
+    for (var i = 0; i < ix.firsts.length; i++) {
+      var c = closeness(w, ix.firsts[i]);
+      if (!c) continue;
+      var ps = ix.first[ix.firsts[i]];
+      for (var j = 0; j < ps.length; j++) hit.push({ p: ps[j], q: c });
+    }
+    keep(ix);
+    return (ix.near[w] = hit);
+  }
+
+  /* The query (as stemmed words) as concepts: each a list of alternatives, each alternative a list of words (all must
+     match). The first alternative is what was typed. grp: the concept is a phrase of the word table; prefer: the pages
+     it usually means; key: its name in the cache. */
+  function concepts(ix, w) {
+    var out = [], i = 0, one, single = false;
     while (i < w.length) {
-      var hit = null, hitQ = 0;
-      /* The best phrase here: spelled right beats a word still being typed beats a typo ("compres" is compress, not compare). */
-      for (var p = 0; p < ix.phrases.length; p++) {
-        var ph = ix.phrases[p].w;
-        if (i + ph.length > w.length || (ph.length === 1 && STOP.indexOf(' ' + ph[0] + ' ') >= 0)) continue;
-        var q = 3;
-        for (var k = 0; k < ph.length && q; k++) q = Math.min(q, closeness(w[i + k], ph[k]));
-        if (q > hitQ || (q === hitQ && q && hit && ph.length > hit.length)) { hit = ph; hitQ = q; }
+      var hit = null, hitQ = 0, cand = nearPhrases(ix, w[i]);
+      /* The best phrase here: spelled right beats a word still being typed beats a typo ("compres" is compress, not
+         compare); then the longer phrase. */
+      for (var p = 0; p < cand.length; p++) {
+        var ph = cand[p].p, c = cand[p].q;
+        if (i + ph.w.length > w.length || (single && ph.w.length > 1)) continue;
+        for (var k = 1; k < ph.w.length && c; k++) c = Math.min(c, closeness(w[i + k], ph.w[k]));
+        if (c && (c > hitQ || (c === hitQ && (ph.w.length > hit.w.length || (ph.w.length === hit.w.length && ph.n < hit.n))))) { hit = ph; hitQ = c; }
       }
+      /* A phrase made of words that each name pages of their own ("gradient background") is read word by word, so the
+         pages for both words are found, not only the pages for the phrase's group. */
+      if (hit && hit.w.length > 1 && !single) {
+        var each = true;
+        for (var m = 0; m < hit.w.length; m++) if (!ix.prefer[hit.w[m]]) each = false;
+        if (each) { single = true; continue; }
+      }
+      single = false;
       if (hit) {
-        var own = w.slice(i, i + hit.length), alts = [{ w: own, k: 1 }], seen = {};
+        var own = w.slice(i, i + hit.w.length), alts = [{ w: own, k: 1 }], seen = {}, pref = [];
         seen[own.join(' ')] = 1;
-        ix.phrases.forEach(function (x) {
-          if (x.w.join(' ') !== hit.join(' ')) return;
-          ix.groups[x.g].forEach(function (alt) { var key = alt.join(' '); if (!seen[key]) { seen[key] = 1; alts.push({ w: alt, k: 0.85 }); } });
-        });
-        var pref = [];
-        alts.forEach(function (a) { (ix.prefer[a.w.join(' ')] || []).forEach(function (h) { if (pref.indexOf(h) < 0) pref.push(h); }); });
+        for (var g = 0; g < hit.gs.length; g++) {
+          var grp = ix.groups[hit.gs[g]];
+          for (var a = 0; a < grp.length; a++) { var key = grp[a].join(' '); if (!seen[key]) { seen[key] = 1; alts.push({ w: grp[a], k: 0.85 }); } }
+        }
+        for (a = 0; a < alts.length; a++) {
+          var hs = ix.prefer[alts[a].w.join(' ')] || [];
+          for (var h = 0; h < hs.length; h++) if (pref.indexOf(hs[h]) < 0) pref.push(hs[h]);
+        }
         if (pref.length) alts.prefer = pref;
+        alts.grp = true;
+        alts.key = own.join(' ') + '>' + hit.key;
         out.push(alts);
-        i += hit.length;
+        i += hit.w.length;
       } else {
-        if (STOP.indexOf(' ' + w[i] + ' ') < 0) { var one = [{ w: [w[i]], k: 1 }]; if (ix.prefer[w[i]]) one.prefer = ix.prefer[w[i]]; out.push(one); }
+        if (STOP.indexOf(' ' + w[i] + ' ') < 0) {
+          one = [{ w: [w[i]], k: 1 }];
+          if (ix.prefer[w[i]]) one.prefer = ix.prefer[w[i]];
+          one.key = w[i];
+          out.push(one);
+        }
         i++;
       }
     }
     /* A query of only small words ("how to"): search for them as typed. */
-    if (!out.length && w.length) out = w.map(function (x) { return [{ w: [x], k: 1 }]; });
+    if (!out.length && w.length) out = w.map(function (x) { var c = [{ w: [x], k: 1 }]; c.key = x; return c; });
     return out;
   }
 
-  function wordScore(ix, q, e) {
-    var m = fitsOf(ix, q), best = 0, i, f;
-    for (i = 0; i < e.nameW.length; i++) { f = m[e.nameW[i]]; if (f && f * 3 > best) best = f * 3; }
-    if (best >= 3) return best;
-    for (i = 0; i < e.otherW.length; i++) { f = m[e.otherW[i]]; if (f && f * 1.5 > best) best = f * 1.5; }
-    return best;
-  }
-  function conceptScore(ix, c, e) {
-    var best = 0;
-    for (var a = 0; a < c.length; a++) {
-      var alt = c[a], sum = 0, ok = true;
-      for (var j = 0; j < alt.w.length && ok; j++) { var s = wordScore(ix, alt.w[j], e); if (!s) ok = false; sum += s; }
-      if (ok) { var v = (sum / alt.w.length) * alt.k * (alt.w.length > 1 ? 1.15 : 1); if (v > best) best = v; }
+  /* One concept against every entry: sc[i] the best alternative's score, lv[i] how it matched (1 keywords or
+     description, 2 every word in the name, 3 the page this concept usually means), ids the entries reached. Cached. */
+  function conceptVec(ix, c) {
+    var hit = ix.cons[c.key];
+    if (hit) return hit;
+    var sc = new Float64Array(ix.n), lv = new Uint8Array(ix.n), ids = [], a, j, e;
+    for (a = 0; a < c.length; a++) {
+      var alt = c[a], vs = [], len = alt.w.length, least = 0;
+      for (j = 0; j < len; j++) { vs.push(fitsOf(ix, alt.w[j], a === 0)); if (vs[j].ids.length < vs[least].ids.length) least = j; }
+      var from = vs[least].ids, mult = alt.k * (len > 1 ? 1.15 : 1) / len;
+      for (var x = 0; x < from.length; x++) {
+        e = from[x];
+        var sum = 0, inName = 1;
+        for (j = 0; j < len; j++) { var s = vs[j].sc[e]; if (!s) { sum = 0; break; } sum += s; if (!vs[j].nm[e]) inName = 0; }
+        if (!sum) continue;
+        var v = sum * mult;
+        if (!sc[e]) ids.push(e);
+        if (v > sc[e]) sc[e] = v;
+        if (inName) lv[e] = 2; else if (!lv[e]) lv[e] = 1;
+      }
     }
-    return best;
+    /* The pages a word usually means are results even when they never use the word ("background": the Shape Studio). */
+    var pref = c.prefer || [];
+    for (j = 0; j < pref.length; j++) {
+      var pe = ix.byHref[pref[j]];
+      if (!pe) continue;
+      e = pe.i;
+      if (!sc[e]) ids.push(e);
+      if (sc[e] < 1.5) sc[e] = 1.5;
+      lv[e] = 3;
+    }
+    keep(ix);
+    return (ix.cons[c.key] = { sc: sc, lv: lv, ids: ids });
   }
-  var KIND = { studio: 1.1, app: 1, cat: 1.05, hub: 0.8, guide: 0.6 };
-  function scoreOf(ix, cs, e, qn) {
-    var sum = 0, got = 0;
-    for (var i = 0; i < cs.length; i++) { var s = conceptScore(ix, cs[i], e); if (s) { got++; sum += s; } }
-    if (!got) return { s: 0, got: 0 };
-    /* The words in the order typed: "word to pdf" before "PDF to Word". */
-    var name = e.nameS || (e.nameS = words(e.name).join(' ')), slug = e.slugS || (e.slugS = words(e.href).join(' '));
-    if (name === qn) sum += 4; else if (name.indexOf(qn) === 0) sum += 2; else if (qn.length > 3 && name.indexOf(qn) > 0) sum += 1;
-    if (qn.length > 3 && qn.indexOf(' ') > 0 && slug.indexOf(qn) >= 0) sum += 3;
-    var size = /(\d+(?:kb|mb))\b/.exec(qn);
-    if (size && (' ' + slug + ' ').indexOf(' ' + size[1] + ' ') >= 0) sum += 5;   /* "100kb": the page made for that size */
-    /* The app a word usually means ("logo": the brand kit, "shrink": the compressors). */
-    for (i = 0; i < cs.length; i++) if (cs[i].prefer && cs[i].prefer.indexOf(e.href) >= 0) sum += 3;
-    return { s: sum * (KIND[e.kind] || 1), got: got };
+
+  /* What the query asks for: 'question' ("how do I ...", "what is ...", "...?"), 'action' (a verb and its object:
+     "remove background", "convert jpg to pdf") or ''. A question may want a guide as much as a tool; an action wants
+     the tool, so its guides go below. */
+  var ASK = ' how hows why what whats where when which who whose can could should would will does do did is are am ';
+  var FILL = ' please pls i id we want wanna need needs to lets let me us just help would like gotta have trying try ';
+  var VERB = ' remove make create convert blur add compress resize crop merge split rotate edit sign cut erase delete change turn reduce shrink combine join fill scan protect lock unlock encrypt extract fix enhance sharpen upscale enlarge draw generate build write type put flip mirror straighten redact hide watermark compare open save export download print replace swap count organize organise reorder rearrange trim paste copy insert apply heal brighten darken lighten colorize colourize invert pixelate censor stamp number duplicate overlay stitch shorten optimize optimise minimize decrease increase scale stretch unblur deblur denoise vectorize trace frame view read share get clean restore retouch smooth whiten straighten recolor recolour annotate highlight flatten repair translate transform move set center centre align group mask select paint clone dodge burn develop grade tone relight design ';
+  function intentOf(q) {
+    var raw = String(q || ''), t = norm(raw).split(' '), i = 0;
+    if (!t[0]) return '';
+    if (/\?\s*$/.test(raw) || ASK.indexOf(' ' + t[0] + ' ') >= 0) return 'question';
+    while (i < t.length && FILL.indexOf(' ' + t[i] + ' ') >= 0) i++;
+    if (i < t.length - 1 && VERB.indexOf(' ' + t[i] + ' ') >= 0) return 'action';
+    return '';
   }
+
+  /* The pins whose words the query names: the same word, its plural, a typo, or the last word while still being typed. */
+  function pinsFor(ix, w) {
+    var out = [];
+    for (var p = 0; p < ix.pins.length; p++) {
+      var phs = ix.pins[p].ph, found = false;
+      for (var a = 0; a < phs.length && !found; a++) {
+        var ph = phs[a];
+        for (var i = 0; i + ph.length <= w.length && !found; i++) {
+          var ok = true;
+          for (var k = 0; k < ph.length && ok; k++) {
+            var c = closeness(w[i + k], ph[k]);
+            if (!c || (c === 2 && i + k < w.length - 1)) ok = false;   /* only the last word can be half typed */
+          }
+          found = ok;
+        }
+      }
+      if (found) out.push(ix.pins[p].pin);
+    }
+    return out;
+  }
+
+  /* How much each kind of result counts. Features (Expert mode) sit just under apps. */
+  var KIND = { studio: 1.1, app: 1, feature: 0.97, cat: 1.05, hub: 0.8, guide: 0.6 };
+  var KIND_ASK = { studio: 1.1, app: 1, feature: 0.97, cat: 1.05, hub: 0.85, guide: 0.95 };
+  var KIND_DO = { studio: 1.1, app: 1, feature: 0.97, cat: 1.05, hub: 0.7, guide: 0.5 };
+
+  /* Best first: for an action the tools before the guides; then the step (4 exact name, 3 what the words usually mean,
+     2 the name, 1 keywords); then the score; then the shorter name. */
+  function byRank(a, b) { return a.g - b.g || b.t - a.t || b.s - a.s || a.e.name.length - b.e.name.length; }
 
   /* "Compress PDF to 100 KB" and its sisters become one result: the main tool, which lists the sizes (e.variants) and
      takes the best score of the group. A main tool that did not match itself is brought in. */
@@ -200,39 +351,94 @@
     Object.keys(found).forEach(function (parent) {
       var p = ix.byHref[parent], kids = found[parent], best = kids[0], row;
       if (Object.prototype.hasOwnProperty.call(at, parent)) row = out[at[parent]];
-      else { row = { e: p, s: best.s, got: best.got }; at[parent] = out.length; out.push(row); }
-      row.s = Math.max(row.s, best.s);
+      else { row = { e: p, s: best.s, got: best.got, t: best.t, g: best.g }; at[parent] = out.length; out.push(row); }
+      kids.forEach(function (k) { if (k.s > row.s) row.s = k.s; if (k.t > row.t) row.t = k.t; });
     });
-    out.sort(function (a, b) { return b.s - a.s || a.e.name.length - b.e.name.length; });
+    out.sort(byRank);
     return out;
   }
 
-  /* Results, best first: { items: [entry...], cats: [category entry...], close: true when nothing matched every word }. */
+  /* Results, best first: { items: [entry...], cats: [category entry...], close: true when nothing matched every word,
+     pins: [pin...] shortcuts the query names, intent: 'action' | 'question' | '' }. */
   function search(ix, q, opts) {
     opts = opts || {};
-    var qn = words(q).join(' ');
-    if (!qn) return { items: [], cats: [], close: false };
-    var cs = concepts(ix, q), n = cs.length, all = [], cats = [];
-    ix.list.forEach(function (e) { var r = scoreOf(ix, cs, e, qn); if (r.got) all.push({ e: e, s: r.s, got: r.got }); });
-    ix.cats.forEach(function (c) { var r = scoreOf(ix, cs, c, qn); if (r.got === n) cats.push({ e: c, s: r.s }); });
+    var w = words(q), qn = w.join(' ');
+    if (!qn) return { items: [], cats: [], close: false, pins: [], intent: '' };
+    var intent = intentOf(q), doing = intent === 'action';
+    var kind = doing ? KIND_DO : intent === 'question' ? KIND_ASK : KIND;
+    var cs = concepts(ix, w), n = cs.length, N = ix.n, L = ix.list.length;
+    /* Add up the concepts over the entries they reach: the score, how many matched, the weakest step, the "usually means" hits. */
+    var sum = new Float64Array(N), got = new Uint8Array(N), low = new Uint8Array(N), pf = new Uint8Array(N), hot = [], i, j, e;
+    for (i = 0; i < n; i++) {
+      var v = conceptVec(ix, cs[i]), nameStep = cs[i].grp ? 3 : 2;
+      for (j = 0; j < v.ids.length; j++) {
+        e = v.ids[j];
+        var step = v.lv[e] === 3 ? 3 : v.lv[e] === 2 ? nameStep : 1;
+        if (!got[e]) { hot.push(e); low[e] = step; } else if (step < low[e]) low[e] = step;
+        got[e]++; sum[e] += v.sc[e];
+        if (v.lv[e] === 3) pf[e]++;
+      }
+    }
+    var size = /(\d+(?:kb|mb))\b/.exec(qn), phrase = qn.length > 3 && qn.indexOf(' ') > 0, all = [], cats = [];
+    for (j = 0; j < hot.length; j++) {
+      var en = ix.all[hot[j]], s = sum[hot[j]], t = pf[hot[j]] ? 3 : low[hot[j]];
+      /* The words in the order typed: "word to pdf" before "PDF to Word". */
+      var name = en.nameS || (en.nameS = en.nameW.join(' ')), slug = en.slugS || (en.slugS = words(en.href).join(' '));
+      if (name === qn) { s += 4; t = 4; }
+      else if (name.indexOf(qn) === 0) s += 2;
+      else if (qn.length > 3 && name.indexOf(qn) > 0) s += en.kind === 'studio' && name.slice(-qn.length) === qn ? 2 : 1;   /* "studio": the studios, named "... Studio" */
+      else if (phrase && en.nameW.length > 1 && (' ' + qn + ' ').indexOf(' ' + name + ' ') >= 0) {
+        /* "convert jpg to pdf" names "JPG to PDF" in full: for a tool that is as good as its exact name. */
+        s += 2;
+        if (en.kind !== 'guide' && en.kind !== 'hub') t = 4;
+      }
+      /* A page whose address is the query was made for it ("word to pdf" is word-to-pdf/, named "Convert to PDF"). */
+      if (phrase && slug.indexOf(qn) >= 0) { s += 3; if (slug === qn) t = 4; else if (t < 3) t = 3; }
+      if (size && (' ' + slug + ' ').indexOf(' ' + size[1] + ' ') >= 0) s += 5;   /* "100kb": the page made for that size */
+      /* The app a word usually means ("logo": the brand kit, "shrink": the compressors). */
+      s = (s + 3 * pf[hot[j]]) * (kind[en.kind] || 1);
+      if (hot[j] >= L) { if (got[hot[j]] === n) cats.push({ e: en, s: s }); }
+      else all.push({ e: en, s: s, got: got[hot[j]], t: t, g: doing && (en.kind === 'guide' || en.kind === 'hub') ? 1 : 0, pf: pf[hot[j]] });
+    }
     var full = all.filter(function (x) { return x.got === n; }), close = false;
-    /* A category that matches by name brings its apps along ("pdf", "makers"). */
+    /* A category that matches by name brings its apps along ("pdf", "makers"), ranked with the name matches. */
     var have = {};
-    full.forEach(function (x) { have[x.e.href] = 1; });
+    full.forEach(function (x) { have[x.e.href] = x; });
     cats.forEach(function (c) {
       if (c.s < 2.5 * n) return;
-      c.e.items.forEach(function (e) { if (!have[e.href]) { have[e.href] = 1; full.push({ e: e, s: c.s * 0.35, got: n }); } });
+      c.e.items.forEach(function (it) {
+        var x = have[it.href], s = c.s * 0.35;
+        if (!x) { have[it.href] = x = { e: it, s: s, got: n, t: 2, g: 0 }; full.push(x); }
+        else { if (x.t < 2) x.t = 2; if (x.s < s) x.s = s; }   /* found by a keyword only: its category's name lifts it */
+      });
     });
-    if (!full.length && n > 1) {
-      close = true;
+    if (n > 1) {
       var need = Math.max(1, Math.ceil(n / 2));
-      full = all.filter(function (x) { return x.got >= need; }).map(function (x) { return { e: x.e, s: x.s * x.got / n, got: x.got }; });
+      var part = all.filter(function (x) { return x.got < n && x.got >= need && !have[x.e.href]; });
+      /* Every word names pages of its own ("gradient background"): the query joins two wishes, and a page for either
+         is wanted as it stands. */
+      var joined = true;
+      for (i = 0; i < n; i++) if (!cs[i].prefer) joined = false;
+      part.forEach(function (x) { if (!(joined && x.pf)) x.s = x.s * x.got / n; });
+      if (!full.length) { close = true; full = part; }
+      else {
+        /* The page a word usually means stays in when another word misses ("menu card": the menu maker; "rotate pdf":
+           the image rotator, ranked as a keyword match). When little matches every word, the closest partial matches follow. */
+        var few = full.length < 6;
+        part.forEach(function (x) {
+          if (x.pf) { x.t = joined ? 3 : 1; full.push(x); }
+          else if (few) { x.g += 2; full.push(x); }
+        });
+      }
     }
-    full.sort(function (a, b) { return b.s - a.s || a.e.name.length - b.e.name.length; });
+    full.sort(byRank);
     if (!/\d(kb|mb)\b/.test(qn)) full = foldVariants(ix, full);   /* a size in the query asks for that size's own page */
     cats.sort(function (a, b) { return b.s - a.s; });
     var lim = opts.limit || 60;
-    return { items: full.slice(0, lim).map(function (x) { return x.e; }), cats: cats.map(function (x) { return x.e; }), close: close, concepts: cs };
+    return {
+      items: full.slice(0, lim).map(function (x) { return x.e; }), cats: cats.map(function (x) { return x.e; }),
+      close: close, concepts: cs, pins: pinsFor(ix, w), intent: intent
+    };
   }
 
   var ready = null;

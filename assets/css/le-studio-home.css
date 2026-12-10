@@ -283,6 +283,17 @@
 .sh-sr-fonts .sh-r-t b { font-size: 20px; font-weight: 400; line-height: 1.25; }
 .sh-sr-ext { display: grid; place-items: center; color: var(--faint); }
 .sh-sr-ext .sh-ic { width: 16px; height: 16px; }
+/* Search: a guide as a preview (its picture, what it covers, "Guide · area · 3 min · 5 steps"), and the shortcut a subject
+   asks for ("gradient": Open Gradient maker) above every group, with a gradient swatch. */
+.sh .sh-sr-guide { min-height: 72px; }
+.sh-sr-gpic { flex: none; display: grid; place-items: center; width: 76px; height: 52px; border-radius: 8px; background: var(--surface-2) center / cover no-repeat; box-shadow: inset 0 0 0 1px var(--line); color: var(--accent); }
+.sh-sr-gpic .sh-ic { width: 18px; height: 18px; }
+.sh-r-t .sh-sr-gmeta { color: var(--muted); }
+.sh-sr-guide .sh-r-t small:not(.sh-sr-gmeta) { color: var(--muted); font-size: 12.5px; }
+.sh-sr-pins { margin-top: 16px; }
+.sh .sh-sr-pin { background: color-mix(in srgb, var(--accent) 7%, var(--surface)); }
+.sh-r-ic.sh-pin-art { background: linear-gradient(135deg, #FF8A5B 0%, #FF4F8B 45%, #6B4EFF 100%); }
+.sh-sr-pin .sh-r-ic.sh-pin-art { width: 40px; height: 40px; border-radius: 10px; }
 .sh-sr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sh-sr-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
 .sh-sr-tiles.is-sq { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }

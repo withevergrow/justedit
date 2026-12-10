@@ -257,12 +257,16 @@
     it.n = n; it.th = th;
     return n * 100 + s - Math.min(title.length, 40) / 40;
   }
-  var CAPS = { design: 4, size: 4, job: 4, maker: 4, template: 5, tool: 4 };
-  var ORDER = ['design', 'size', 'job', 'maker', 'template', 'tool'];
+  var CAPS = { design: 4, size: 4, job: 4, maker: 4, template: 5, tool: 4, xtool: 3 };
+  var ORDER = ['design', 'size', 'job', 'maker', 'template', 'xtool', 'tool'];
   /* Which group leads when their best results match equally well: your designs, sizes, jobs, then templates (a template
      named for the thing comes before a quick maker) and makers. */
-  var LEAD = { design: 6, size: 5, job: 4, template: 3, maker: 2, tool: 1 };
-  var LABEL = { design: 'Your designs', size: 'Sizes', job: 'Jobs', maker: 'Quick makers', template: 'Templates', tool: 'Tools' };
+  var LEAD = { design: 6, size: 5, job: 4, xtool: 3.5, template: 3, maker: 2, tool: 1 };
+  var LABEL = { design: 'Your designs', size: 'Sizes', job: 'Jobs', maker: 'Quick makers', template: 'Templates', tool: 'Tools', xtool: 'Studio tools', pin: 'Best match' };
+  /* The Design Studio's tools, apps and Expert mode features, ranked by the quick search (le-studio-search.js quick(): its
+     word table, synonyms and typos), and the shortcut a subject asks for ("gradient": Open Gradient maker). Empty until the
+     quick search has loaded (the field's first focus loads it). */
+  function quick(q) { var S = window.LEStudioSearch; return S && S.quick ? S.quick(q, 6) : { pins: [], tools: [] }; }
   /* Your designs in the search, from the small design cards (never the designs themselves). Read again after a change. */
   function designsIndex(c, ix, tick) {
     ST.designsDirty = false;
@@ -326,6 +330,10 @@
     if (!ws.length) return { create: create, groups: [], ws: ws };
     /* Groups stay together; the group whose best result matches the most words (then the most title words) comes first. */
     var groups = ORDER.map(function (k) {
+      if (k === 'xtool') {
+        var xs = quick(q).tools.map(function (t) { return [t.score, { type: 'xtool', t: t.name, sub: t.desc, run: t.run }]; });
+        return { k: k, hits: xs, rank: xs.length ? ws.length * 100 + (xs[0][0] >= 18 ? 10 : 0) + LEAD[k] : -1 };
+      }
       var hits = [];
       ix[k].forEach(function (it) { var s = score(it, ws); if (s >= 0) hits.push([s, it]); });
       hits.sort(function (a, b) { return b[0] - a[0]; });
@@ -337,11 +345,13 @@
     return { create: create, groups: groups, ws: ws };
   }
   function runSearch(c, q) {
-    var sg = searchGroups(c, q), out = [];
+    var sg = searchGroups(c, q), out = [], named = {};
+    quick(q).pins.forEach(function (p) { named[nameKey(p.name.replace(/^Open /, ''))] = 1; out.push({ type: 'pin', t: p.name, sub: p.desc, run: p.run }); });
     if (sg.create) out.push(sg.create);
     sg.groups.forEach(function (g) {
       var k = g.k, hits = g.hits;
-      hits.slice(0, CAPS[k]).forEach(function (x) { out.push(x[1]); });
+      /* one row per name: "Remove a background" (a job) and "Remove background" (a studio tool) are the same */
+      hits.filter(function (x) { var n = nameKey(x[1].t); if (named[n] && k === 'xtool') return false; named[n] = 1; return true; }).slice(0, CAPS[k]).forEach(function (x) { out.push(x[1]); });
       /* More designs match than the search shows: the last row opens Your designs with the find field filled in. */
       if (k === 'design' && hits.length > CAPS[k]) {
         var qq = String(q).trim();
@@ -386,7 +396,7 @@
       items.forEach(function (it, i) {
         var g = it.all ? '' : it.type === 'size' && /^Create/.test(it.t) ? 'Create' : LABEL[it.type];
         if (g && g !== last) { html += '<li class="sh-group" role="presentation">' + esc(g) + '</li>'; last = g; }
-        var thumb = it.tpl ? '<span class="sh-r-art"><img alt="" loading="lazy" src="' + root() + 'assets/data/templates/gallery/previews/' + esc(it.tpl.id) + '.webp' + (it.tpl.rev ? '?v=' + esc(it.tpl.rev) : '') + '"></span>'
+        var thumb = it.type === 'pin' ? '<span class="sh-r-ic sh-pin-art" aria-hidden="true"></span>' : it.tpl ? '<span class="sh-r-art"><img alt="" loading="lazy" src="' + root() + 'assets/data/templates/gallery/previews/' + esc(it.tpl.id) + '.webp' + (it.tpl.rev ? '?v=' + esc(it.tpl.rev) : '') + '"></span>'
           : it.card ? '<span class="sh-r-art">' + (it.card.thumb ? '<img alt="" decoding="async" src="' + thumbUrl(it.card) + '">' : ic('folder')) + '</span>'
           : it.more ? '<span class="sh-r-ic">' + ic('folder') + '</span>'
           : it.all ? '<span class="sh-r-ic">' + ic('search') + '</span>'
@@ -403,7 +413,13 @@
       input.removeAttribute('aria-activedescendant');
     }
     ST.onIndex = function () { if (d.activeElement === input && input.value.trim()) paint(); };
-    input.addEventListener('focus', function () { ensureIndex(c); if (input.value.trim()) paint(); });
+    input.addEventListener('focus', function () {
+      ensureIndex(c);
+      if (input.value.trim()) paint();
+      /* the quick search's tools, Expert features and shortcuts join the list once loaded */
+      if (!window.LEStudioSearch && window.IT && IT.studioSearch) IT.studioSearch().then(function (S) { return S.ready && S.ready(); }).then(function () { if (d.activeElement === input && input.value.trim()) paint(); }, function () {});
+      else if (window.LEStudioSearch && LEStudioSearch.ready) LEStudioSearch.ready().then(function () { if (d.activeElement === input && input.value.trim()) paint(); });
+    });
     input.addEventListener('input', paint);
     input.addEventListener('keydown', function (e) {
       if (e.key === 'ArrowDown') { e.preventDefault(); if (list.hidden) paint(); else setActive(active + 1); }
@@ -1044,12 +1060,18 @@
     var seen = {}, tools = [];
     /* A quick maker is listed once, under Quick makers. */
     G.makers.items.forEach(function (it) { seen[nameKey(it.t)] = 1; });
+    (pal.pins || []).forEach(function (p) { seen[nameKey(p.name.replace(/^Open /, ''))] = 1; });   /* shown above every group */
     var add = function (row) { var k = nameKey(row.name); if (!k || seen[k]) return; seen[k] = 1; tools.push(row); };
     if (sg.create) add({ name: sg.create.t, desc: sg.create.sub, icon: 'size', run: sg.create.run });
-    (hits.job || []).forEach(function (it) { add({ name: it.t, desc: it.sub, icon: 'job', run: it.run }); });
-    (hits.size || []).forEach(function (it) { add({ name: it.t, desc: 'New design · ' + it.sub, icon: 'size', run: it.run }); });
+    /* Jobs and sizes that match every word lead; one that matches only some of them follows the studio's own tools. */
+    var whole = function (it) { return it.n >= sg.ws.length; };
+    var job = function (it) { add({ name: it.t, desc: it.sub, icon: 'job', run: it.run }); }, size = function (it) { add({ name: it.t, desc: 'New design · ' + it.sub, icon: 'size', run: it.run }); };
+    (hits.job || []).filter(whole).forEach(job);
+    (hits.size || []).filter(whole).forEach(size);
     var ptools = palDone('tools');
     (ptools || []).forEach(function (e) { if (!e.maker) add({ name: e.name, desc: e.desc, icon: e.icon === 'app' ? 'app' : 'tool', run: e.run }); });
+    (hits.job || []).forEach(job);
+    (hits.size || []).forEach(size);
     (hits.tool || []).forEach(function (it) { add({ name: it.t, desc: it.sub, icon: 'out', page: true, run: it.run }); });
     G.tools = { items: tools, done: !!got.tool && !!ptools };
     ['photos', 'vectors', 'fonts', 'help'].forEach(function (k) { var v = palDone(k); G[k] = { items: v, done: !!v }; });
@@ -1099,8 +1121,16 @@
       body.appendChild(sec);   /* in this view's order */
       srSection(sec, k, G[k], chip === 'all');
     });
+    /* A subject's own maker above every group ("gradient": Open Gradient maker). */
+    var pins = chip === 'all' || chip === 'tools' ? (R.pal && R.pal.pins) || [] : [], pb = body.querySelector('.sh-sr-pins');
+    if (pins.length) {
+      if (!pb) { pb = d.createElement('div'); pb.className = 'sh-sr-rows sh-sr-pins'; }
+      var psig = pins.map(function (p) { return p.key; }).join('|');
+      if (pb.__sig !== psig) { pb.__sig = psig; pb.innerHTML = pins.map(function (p) { return '<button type="button" class="sh-sr-row sh-sr-pin" data-act-k="' + srAct(p.run) + '"><span class="sh-r-ic sh-pin-art" aria-hidden="true"></span><span class="sh-r-t"><b>' + esc(p.name) + '</b><small>' + esc(p.desc) + '</small></span></button>'; }).join(''); }
+      if (body.firstChild !== pb) body.insertBefore(pb, body.firstChild);
+    } else if (pb) pb.remove();
     var empty = body.querySelector('.sh-sr-empty');
-    var none = allDone && !(chip === 'all' ? total : count(chip));
+    var none = allDone && !(chip === 'all' ? total : count(chip)) && !pins.length;
     if (none && !empty) body.appendChild(srEmpty());
     else if (!none && empty) empty.remove();
   }
@@ -1156,7 +1186,12 @@
     } else if (k === 'tools') {
       box.innerHTML = '<div class="sh-sr-rows">' + list.map(function (it) { return srRow(it.icon, it.name, it.desc, it.run, { ext: it.page }); }).join('') + '</div>';
     } else if (k === 'help') {
-      box.innerHTML = '<div class="sh-sr-rows">' + list.map(function (it) { return srRow('help', it.name, it.desc, it.run, { ext: it.ext }); }).join('') + '</div>';
+      /* a guide: its first picture, title, what it covers, and "Guide · area · 3 min · 5 steps" */
+      box.innerHTML = '<div class="sh-sr-rows">' + list.map(function (it) {
+        return '<button type="button" class="sh-sr-row sh-sr-guide" data-act-k="' + srAct(it.run) + '"><span class="sh-sr-gpic"' + (it.pic ? ' style="background-image:url(&quot;' + esc(it.pic) + '&quot;)"' : '') + ' aria-hidden="true">' + (it.pic ? '' : ic('help')) + '</span>' +
+          '<span class="sh-r-t"><b>' + esc(it.name) + '</b><small>' + esc(it.desc || '') + '</small><small class="sh-sr-gmeta">' + esc(['Guide', it.group, it.meta].filter(Boolean).join(' · ')) + '</small></span>' +
+          (it.ext ? '<span class="sh-sr-ext">' + ic('out') + '<span class="sh-sr-sr">Opens in a new tab</span></span>' : '') + '</button>';
+      }).join('') + '</div>';
     } else if (k === 'fonts') {
       /* The sample is the font's own name, drawn in it (the preview faces hold the letters of the name). */
       box.innerHTML = '<div class="sh-sr-rows sh-sr-fonts">' + list.map(function (f) { return srRow('text', f.family, 'Use on the selected text, or add a heading in it', f.run, { font: f.family }); }).join('') + '</div>';

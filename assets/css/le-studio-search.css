@@ -118,6 +118,15 @@
 @media (max-width: 900px) {
   .le-qs { width: calc(100vw - 32px); height: min(760px, calc(100dvh - 48px)); margin-top: 24px; }
 }
+/* Help guides: a picture of the guide, the title, what it covers in one line, then "Guide · section · 3 min · 5 steps". */
+.le-qs .qs-row.is-guide { grid-template-columns: 72px minmax(0, 1fr) auto auto; min-height: 64px; }
+.le-qs .qs-gpic { width: 72px; height: 48px; display: grid; place-items: center; overflow: hidden; border-radius: 8px; background: var(--surface-2, #F4F3F8); color: var(--qs-accent); box-shadow: inset 0 0 0 1px var(--line, rgba(0, 0, 0, 0.08)); }
+.le-qs .qs-gpic img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.le-qs .qs-gpic svg { width: 20px; height: 20px; }
+.le-qs .qs-gmeta { font-size: 12px; line-height: 1.3; color: var(--muted, #6B6778); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* The best match for a subject (a gradient search offers the Gradient maker): a gradient swatch, not an icon. */
+.le-qs .qs-row.is-pin { background: color-mix(in srgb, var(--qs-accent) 6%, transparent); }
+.le-qs .qs-pin-art, .le-qs .qs-row.is-active .qs-pin-art { background: linear-gradient(135deg, #FF8A5B 0%, #FF4F8B 45%, #6B4EFF 100%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
 /* Phones: a full-screen sheet with a big field. */
 @media (max-width: 640px) {
   .le-qs { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
@@ -130,6 +139,8 @@
   .le-qs .qs-chips button { height: 36px; padding: 0 14px; font-size: 14px; }
   .le-qs .qs-body { padding: 2px 6px max(16px, env(safe-area-inset-bottom)); }
   .le-qs .qs-row { min-height: 56px; }
+  .le-qs .qs-row.is-guide { grid-template-columns: 60px minmax(0, 1fr) auto auto; }
+  .le-qs .qs-gpic { width: 60px; height: 42px; }
   .le-qs .qs-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .le-qs .qs-vecs { grid-template-columns: repeat(4, minmax(0, 1fr)); }
   .le-qs .qs-foot { display: none; }

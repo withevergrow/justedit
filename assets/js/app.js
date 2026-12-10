@@ -917,9 +917,11 @@
   }
   IT.findApps = loadFind;
   function isGuide(e) { return e.kind === 'guide'; }
+  /* An Expert mode feature's label: "Expert mode · Light". */
+  function xpNote(e) { return 'Expert mode' + (e.catName && e.catName !== 'Expert mode' ? ' · ' + e.catName : ''); }
   var KIND_NOTE = { studio: 'Studio', hub: 'Browse by need', guide: 'Guide' };
   function appRow(e, withCat) {
-    var note = withCat ? (e.kind === 'guide' ? 'Guide · ' + (e.catName || '') : e.catName || KIND_NOTE[e.kind] || '') : '';
+    var note = withCat ? (e.kind === 'guide' ? 'Guide · ' + (e.catName || '') : e.kind === 'feature' ? xpNote(e) : e.catName || KIND_NOTE[e.kind] || '') : '';
     if (e.variants && e.variants.length) note = (note ? note + ' · ' : '') + 'also to ' + e.variants.slice(0, 3).join(', ') + (e.variants.length > 3 ? '…' : '');
     return '<a class="item le-sub" href="' + base() + e.href + '"' + (isCurrent(e.href) ? ' aria-current="page"' : '') + '><span>' + escapeHtml(e.name) + '</span>' + (note ? '<small>' + escapeHtml(note) + '</small>' : '') + '</a>';
   }
@@ -966,7 +968,8 @@
     var r = window.LEFind.search(FIND, q, { limit: 40 });
     /* Help guides after the apps. */
     var ordered = r.items.filter(function (e) { return !isGuide(e); }).concat(r.items.filter(isGuide));
-    var html = ordered.slice(0, 30).map(function (e) { return appRow(e, true); }).join('');
+    var html = (r.pins || []).map(function (p) { return '<a class="item le-sub le-pin" href="' + base() + p.href + '"><span>' + escapeHtml(p.name) + '</span><small>' + escapeHtml(p.desc) + '</small></a>'; }).join('') +
+      ordered.slice(0, 30).map(function (e) { return appRow(e, true); }).join('');
     if (r.cats.length) html += '<p class="le-apps-note">Categories</p>' + r.cats.slice(0, 4).map(function (c) { return catHTML(c, false); }).join('');
     if (!html) html = '<p class="le-apps-note">No app matches “' + escapeHtml(q.trim()) + '”. Try other words, or <a href="' + base() + 'tools/">see every tool</a>.</p>';
     else if (r.close) html = '<p class="le-apps-note">No exact match. The closest:</p>' + html;
@@ -1091,6 +1094,9 @@
     app: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>'
   };
   function sxRow(t) {
+    /* A help guide: title, what it covers, "Guide · area · 3 min · 5 steps" and its first picture (a book when it has none). */
+    if (t.kind === 'page' && t.meta != null) return '<li class="sx-row sx-guide sx-gprev"><a href="' + base() + t.href + '" data-kind="page"><b>' + escapeHtml(t.name) + '</b><span>' + escapeHtml(t.desc) + '</span><small>' + escapeHtml(t.meta) + '</small>' +
+      (t.pic ? '<i class="sx-gpic" style="background-image:url(&quot;' + base() + t.pic + '&quot;)"></i>' : '<i class="sx-gpic">' + GLYPH.guide + '</i>') + '</a></li>';
     if (t.kind === 'page') return '<li class="sx-row sx-guide"><a href="' + base() + t.href + '" data-kind="page">' + GLYPH.guide + '<b>' + escapeHtml(t.name) + '</b><span>' + escapeHtml(t.desc) + '</span></a></li>';
     return '<li class="sx-row"><a href="' + base() + t.href + '" data-kind="' + t.kind + '"><b>' + escapeHtml(t.name) + '</b><span>' + escapeHtml(t.desc) + '</span></a></li>';
   }
@@ -1116,12 +1122,15 @@
       /* The forgiving search: best match as a wide card, then every matching app (sub-apps of a category directly, with the
          category's name), then the categories themselves with their counts, then guides. */
       var r = window.LEFind.search(FIND, q, { limit: 60 });
-      var kindOf = { app: 'tool', guide: 'page' };
+      var kindOf = { app: 'tool', guide: 'page', feature: 'tool' };
       var res = r.items.map(function (e) {
         var more = e.variants && e.variants.length ? 'Also to ' + e.variants.slice(0, 3).join(', ') + (e.variants.length > 3 ? ' and more' : '') + '. ' : '';
-        return { name: e.name, href: e.href, desc: (e.catName ? e.catName + ' · ' : e.kind === 'hub' ? 'Category · ' : '') + more + e.desc, kind: kindOf[e.kind] || e.kind, pic: e.pic };
+        if (e.kind === 'guide') return { name: e.name, href: e.href, desc: e.desc, meta: ['Guide', e.catName, e.meta].filter(Boolean).join(' · '), kind: 'page', pic: e.pic };
+        return { name: e.name, href: e.href, desc: (e.kind === 'feature' ? xpNote(e) + ' · ' : e.catName ? e.catName + ' · ' : e.kind === 'hub' ? 'Category · ' : '') + more + e.desc, kind: kindOf[e.kind] || e.kind, pic: e.pic };
       });
       var apps = res.filter(function (t) { return t.kind !== 'page'; }), guides = res.filter(function (t) { return t.kind === 'page'; });
+      /* A subject's own maker first ("gradient": Open Gradient maker). */
+      if (r.pins && r.pins.length) html += '<ul class="sx-pins">' + r.pins.map(function (p) { return '<li class="sx-row sx-pin"><a href="' + base() + p.href + '" data-kind="pin"><i class="sx-pin-art" aria-hidden="true"></i><b>' + escapeHtml(p.name) + '</b><span>' + escapeHtml(p.desc) + '</span></a></li>'; }).join('') + '</ul>';
       if (r.close) html += '<p class="sx-close">No exact match. These come closest.</p>';
       if (apps.length) html += '<ul class="sx-lead">' + sxCard(apps[0], 'sx-hero') + '</ul>';
       html += sxSection('Apps', 'sx-tiles', apps.slice(1, 25).map(function (t) { return sxCard(t, t.kind === 'hub' ? 'sx-hub' : 'sx-tile'); }).join(''));
