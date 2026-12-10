@@ -312,7 +312,7 @@
       var side = o.preview ? Math.min(Math.max(w.width, w.height), Math.max(256, o.targetMax || 2400)) : Math.max(w.width, w.height);
       if (o.draft) side = Math.max(256, Math.round(side / 2));
       var s = reduce(w, side), full = raw.size ? [raw.size.w, raw.size.h] : (w.full || [w.width, w.height]);
-      var ctx = { asShot: raw.asShot ? [raw.asShot.temp, raw.asShot.tint] : (w.asShot || null), auto: raw.auto ? [raw.auto.temp, raw.auto.tint] : (w.auto || null), wb: wbFor(raw), extent: Math.max(full[0], full[1]), scene: true };
+      var ctx = { asShot: raw.asShot ? [raw.asShot.temp, raw.asShot.tint] : (w.asShot || null), auto: raw.auto ? [raw.auto.temp, raw.auto.tint] : (w.auto || null), wb: wbFor(raw), extent: Math.max(full[0], full[1]), scene: true, lens: raw.lensProfile || null, noise: raw.noise || null };
       var needCA = lens && lens.p && lens.p.autoCA;
       var ca = needCA ? caFor(raw.source.asset, w) : Promise.resolve(null);
       return ca.then(function (c) {
@@ -335,10 +335,17 @@
     var iso = info.iso || 100, l2 = Math.log2(Math.max(50, iso) / 100);
     var basic = { type: 'develop.basic', p: { profile: 'auto', wb: 'as-shot', temp: Math.round(clamp(info.asShot ? info.asShot[0] : 5500, 2000, 50000)), tint: Math.round(clamp(info.asShot ? info.asShot[1] : 0, -150, 150)), recovery: 'reconstruct' } };
     var detail = { type: 'develop.detail', p: { sharpen: iso >= 3200 ? 30 : 40, radius: 1, detail: 25, masking: iso >= 1600 ? 35 : 0, luminance: Math.round(clamp(9 * (l2 - 2), 0, 60)), color: Math.round(clamp(25 + 4 * Math.max(0, l2 - 3), 25, 50)), lumDetail: 50, colorDetail: 50 } };
-    return [basic, detail];
+    /* Noise measured in the photo (raw-work-worker.js stats.noise): when it is clearly visible (above 1.5 % at middle grey), the
+       noise reduction opens matched to it ("Match the photo's noise", luminance 50 = as measured). */
+    var nz = info.noise;
+    if (nz && nz.a >= 0 && nz.b >= 0 && Math.sqrt(nz.a * 0.18 + nz.b) / 0.18 > 0.015) { detail.p.auto = true; detail.p.luminance = Math.max(detail.p.luminance, 50); }
+    var out = [basic, detail];
+    /* A file that carries its lens corrections opens with them on: one switch (profile) the person can turn off. */
+    if (info.lensProfile) out.push({ type: 'develop.lens', p: { profile: true, fill: true } });
+    return out;
   }
-  var HIDDEN = { 'develop.basic': ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'], 'develop.lens': ['autoR', 'autoB', 'extent'], 'develop.tonemap': ['extent'] };
-  var DEV = ['develop.lens', 'develop.detail', 'develop.tonemap', 'develop.basic'];
+  var HIDDEN = { 'develop.basic': ['m0', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'm7', 'm8'], 'develop.lens': ['autoR', 'autoB', 'extent', 'pd', 'pr', 'pb', 'pv'], 'develop.detail': ['nA', 'nB', 'nS'], 'develop.tonemap': ['extent'], 'tone-equalizer': ['extent'] };
+  var DEV = ['develop.lens', 'develop.detail', 'develop.tonemap', 'tone-equalizer', 'develop.basic'];
   function cleanEntry(e) {
     var o = { type: e.type, on: e.on !== false, amount: e.amount == null ? 1 : e.amount, p: {} };
     Object.keys(e.p || {}).forEach(function (k) { if ((HIDDEN[e.type] || []).indexOf(k) < 0) o.p[k] = JSON.parse(JSON.stringify(e.p[k])); });
@@ -402,6 +409,13 @@
       whites: Math.round(clamp((-0.3 - top) * 18, -25, 25)), blacks: Math.round(-clamp((low + 9.5) * 4, 0, 15))
     };
   }
+  /* The exposure a RAW opens with: the camera's metering is kept unless the middle tones sit more than half a stop away from where
+     auto tone would put them; then half of the rest is corrected, at most one stop either way (a night scene stays a night scene). */
+  function defaultExposure(st) {
+    if (!st || typeof st.p50 !== 'number') return 0;
+    var ex = autoToneFrom(st).exposure || 0, over = Math.abs(ex) - 0.5;
+    return over > 0 ? round(clamp(0.5 * over * (ex < 0 ? -1 : 1), -1, 1), 2) : 0;
+  }
   function autoTone(layer) {
     if (!layer || !layer.raw) return Promise.reject(plain('Auto tone needs a RAW or HDR layer.'));
     var get = (layer.raw.kind === 'hdr' ? hdrWorkingCopy : workingCopy)(layer, {});
@@ -446,13 +460,80 @@
     var lens = meta.lensInfo && typeof meta.lensInfo === 'string' ? str(meta.lensInfo, 80) : null; if (lens) o.lens = lens;
     return o;
   }
+  /* What raw-lens.js read from the file: camera and lens facts (layer.raw.lens) and the embedded correction as plain knots
+     (layer.raw.lensProfile, the contract of develop.lens). Values are checked here again: the file is untrusted. */
+  function knots(a) { return Array.isArray(a) && a.length >= 33 && a.slice(0, 33).every(function (v) { return typeof v === 'number' && isFinite(v) && v > 0.25 && v < 16; }) ? a.slice(0, 33).map(function (v) { return round(v, 7); }) : null; }
+  function lensOf(d) {
+    if (!d) return null;
+    var L = d.lens || {}, o = {}, p = d.profile, prof = null;
+    ['make', 'model', 'spec'].forEach(function (k) { var v = str(L[k], 80); if (v) o[k] = v; });
+    if (num(d.focal35) != null && d.focal35 > 0) o.focal35 = round(d.focal35, 1);
+    if (num(d.crop) != null && d.crop > 0.2 && d.crop < 12) o.crop = round(d.crop, 3);
+    if (p) {
+      prof = { v: 1, source: str(p.source, 20) || 'file', dist: knots(p.dist), caR: knots(p.caR), caB: knots(p.caB), vig: knots(p.vig) };
+      ['dist', 'caR', 'caB', 'vig'].forEach(function (k) { if (!prof[k]) delete prof[k]; });
+      if (!prof.dist && !prof.caR && !prof.caB && !prof.vig) prof = null;
+      if (prof) o.source = prof.source;
+    }
+    return { lens: o, profile: prof, make: str(d.make, 60), model: str(d.model, 60), focalLength: num(d.focalLength), fNumber: num(d.fNumber), iso: num(d.iso), exposureTime: num(d.exposureTime) };
+  }
+  function readLens(bytes) { try { return global.LERawLens ? lensOf(global.LERawLens.read(bytes)) : null; } catch (e) { return null; } }
+
+  /* ------------------------------------------------------------------ the lens database
+     For a RAW file that carries no lens corrections of its own (most Canon, Nikon and Pentax files), the lensfun project's
+     database: CC BY-SA 3.0, an owner-approved exception to the licence rule (10 December 2026; /licenses/#lensfun,
+     assets/models/lensfun/README.md). A compact JSON built by tools/lensfun/build-db.js, fetched only then, through the shared
+     verified downloader (le-model-fetch.js: Hugging Face first when assets/data/models-mirror.json lists it, then this site and
+     agents.justedit.io; SHA-256 and size checked), and kept in Cache Storage for offline use (the storage manager lists it).
+     Never fatal and never more than a few seconds of the open: without it the manual sliders stay the way. */
+  var LENSFUN = {
+    id: 'lensfun-db', label: 'Lens correction database', key: 'assets/models/lensfun/lensfun-db.json', bytes: 1009925,
+    sha256: '9b7f093f0b3a481eacc630a7b3e4c7ca085084dd25eee03d023ad001f4b38fa0',
+    sources: [{ host: 'site', url: 'assets/models/lensfun/lensfun-db.json' }],
+    licence: 'CC BY-SA 3.0 (lensfun project database, adapted)'
+  };
+  var LENSFUN_WAIT = 8000;
+  /* phones, drones and action cameras: lensfun has none of their lenses, so no download for them */
+  var LENSFUN_SKIP = /^(apple|google|huawei|xiaomi|oneplus|dji|gopro|oppo|vivo|motorola|nothing|lg)/i;
+  var lfDb = null;
+  function modelFetch() {
+    if (LE.modelFetch) return Promise.resolve(LE.modelFetch);
+    return loadScript(BASE + '../le-model-fetch.js').then(function () { if (!LE.modelFetch) throw new Error('The downloader did not load.'); return LE.modelFetch; });
+  }
+  function lensDb() {
+    if (lfDb) return lfDb;
+    lfDb = modelFetch().then(function (MF) {
+      return MF.isCached(LENSFUN).then(function (have) {
+        if (have || !(LE.downloads && LE.downloads.request)) return { ok: true };
+        return LE.downloads.request({ id: 'raw.lensdb', name: LENSFUN.label, bytes: LENSFUN.bytes, kind: 'feature', reason: 'Corrects distortion, dark corners and colour fringes for camera RAW files that do not store this themselves.' });
+      }).then(function (a) {
+        if (a && a.ok === false) throw new Error('declined');
+        return MF.get(LENSFUN, {});
+      });
+    }).then(function (r) {
+      var db = JSON.parse(new TextDecoder().decode(r.buf));
+      if (!db || db.format !== 'justedit-lensfun 1' || !Array.isArray(db.lenses)) throw new Error('Not a lens database.');
+      return db;
+    });
+    lfDb.catch(function () { lfDb = null; });
+    return lfDb;
+  }
+  /* The full reading of the file, and the database when this file needs it (at most LENSFUN_WAIT ms; the download carries on). */
+  function lensfunFor(bytes) {
+    var d = null;
+    try { d = global.LERawLens ? global.LERawLens.read(bytes) : null; } catch (e) { d = null; }
+    var L = d && d.lens, wants = d && !d.profile && L && (L.model || L.spec) && d.focalLength > 0 && !LENSFUN_SKIP.test(d.make || '') && global.LERawLens.lensfun;
+    if (!wants) return Promise.resolve(null);
+    var timer, late = new Promise(function (res) { timer = setTimeout(function () { res(null); }, LENSFUN_WAIT); });
+    return Promise.race([lensDb().then(function (db) { return { det: d, db: db }; }, function () { return null; }), late]).then(function (x) { clearTimeout(timer); return x; });
+  }
 
   /* ------------------------------------------------------------------ open */
   function readBytes(file) { return file.arrayBuffer ? file.arrayBuffer() : Promise.resolve(file); }
   function open(file, o) {
     o = o || {};
     var name = (file && file.name) || 'photo.dng', prog = o.onProgress || function () { };
-    var bytes, rawId, wrapBlob, pr, w, warnings = [];
+    var bytes, rawId, wrapBlob, pr, w, warnings = [], lfP = Promise.resolve(null), lf = null;
     return ready().then(function () { return readBytes(file); }).then(function (b) {
       bytes = b; prog(0.02);
       return LE.raw.probe(new File([b], name));
@@ -460,6 +541,7 @@
       pr = p;
       if (!pr.supported && pr.decoder !== 'camera') throw plain(pr.why || 'This file is not a RAW photo JustEdit can open.', 'unsupported');
       if (pr.preview && o.onPreview) { try { o.onPreview(pr.preview); } catch (e) { } }
+      lfP = lensfunFor(bytes);   /* in parallel with the decode */
       var dm = DEMOSAIC[o.demosaic] || {};
       return decodeToWork(bytes, { cap: workCap(), recovery: 'reconstruct', estimate: true, name: name, quality: o.quality != null ? o.quality : dm.quality, method: dm.method, signal: o.signal, onProgress: function (x) { prog(0.05 + 0.75 * x); } }).catch(function (e) {
         if (e && e.name === 'AbortError') throw e;
@@ -468,11 +550,20 @@
         throw e.plain ? e : plain((e && (e.why || e.message)) || 'This RAW file could not be decoded.', 'decode');
       });
     }).then(function (work0) {
+      return lfP.then(function (x) { lf = x; return work0; }, function () { return work0; });
+    }).then(function (work0) {
       w = work0;
       var meta = w.meta || {};
       var size = { w: w.full ? w.full[0] : w.width, h: w.full ? w.full[1] : w.height };
       var cap = LE.project && LE.project.LIMITS ? LE.project.LIMITS.assetBytes : 80 * 1048576;
-      var info = { name: name, format: pr.format, decoder: meta.decoder || pr.decoder, iso: meta.iso, asShot: w.asShot, auto: w.auto };
+      var det = readLens(bytes);
+      if (det && !det.profile && lf && lf.db) {   /* no correction in the file: the lens database */
+        try {
+          var lr = global.LERawLens.lensfun(lf.db, lf.det, { imageAspect: Math.max(size.w, size.h) / Math.max(1, Math.min(size.w, size.h)) });
+          if (lr && lr.profile) { var det2 = lensOf(Object.assign({}, lf.det, { profile: lr.profile })); if (det2 && det2.profile) { det = det2; det.lens.match = str(lr.lens, 100); } }
+        } catch (e) { /* a database problem never stops the open */ }
+      }
+      var info = { name: name, format: pr.format, decoder: meta.decoder || pr.decoder, iso: meta.iso || (det && det.iso), asShot: w.asShot, auto: w.auto, lensProfile: det && det.profile };
       var raw = {
         v: 1, kind: 'raw',
         source: { asset: '', format: str(pr.format, 8) || 'RAW', decoder: meta.decoder === 'camera' ? 'camera' : 'builtin', name: str(name, 100), bytes: bytes.byteLength, stored: bytes.byteLength + 2e6 < cap },
@@ -481,10 +572,24 @@
         auto: w.auto ? { temp: Math.round(w.auto[0]), tint: round(w.auto[1], 1) } : undefined,
         baseline: round(w.baseline || 0, 3)
       };
+      if (det) {   /* camera facts the decoder did not give, and the lens */
+        ['make', 'model'].forEach(function (k) { if (!raw.camera[k] && det[k]) raw.camera[k] = det[k]; });
+        ['iso', 'exposureTime', 'fNumber', 'focalLength'].forEach(function (k) { if (raw.camera[k] == null && det[k] != null) raw.camera[k] = det[k]; });
+        if (det.lens.model || det.lens.spec) raw.camera.lens = det.lens.model || det.lens.spec;
+        if (Object.keys(det.lens).length) raw.lens = det.lens;
+        if (det.profile) raw.lensProfile = det.profile;
+      }
+      /* The noise measured on the whole working copy at open; scale: measured pixels per document pixel. */
+      var nz = w.stats && w.stats.noise;
+      if (nz && isFinite(nz.a) && isFinite(nz.b) && nz.a >= 0 && nz.b >= 0) {
+        raw.noise = { a: +nz.a.toPrecision(4), b: +nz.b.toPrecision(4), chroma: isFinite(nz.chroma) ? +Number(nz.chroma).toPrecision(4) : 0, scale: round(w.width / Math.max(1, size.w), 4) };
+        info.noise = raw.noise;
+      }
       if (!raw.source.stored) warnings.push('This RAW file is larger than the ' + Math.round(cap / 1048576) + ' MB a design can store; it is edited from its working copy on this device and the original is not saved in the design.');
       if (w.colorFallback) warnings.push('This file carries no colour matrix, so its colours are approximate.');
-      var fx = defaults(info);
-      var ctx = { asShot: w.asShot, auto: w.auto, wb: wbFor(raw), extent: Math.max(size.w, size.h), scene: true };
+      var fx = defaults(info), ex = defaultExposure(w.stats);
+      if (ex) fx[0].p.exposure = ex;
+      var ctx = { asShot: w.asShot, auto: w.auto, wb: wbFor(raw), extent: Math.max(size.w, size.h), scene: true, lens: raw.lensProfile || null, noise: raw.noise || null };
       prog(0.85);
       return renderDefault(w, fx, size, ctx).then(function (canvas) {
         return Promise.all([toBlob(canvas, 'image/jpeg', 0.92), wrap(bytes, { name: name, format: pr.format }, fit(canvas, 512))]).then(function (blobs) {
@@ -500,7 +605,7 @@
                 src: { id: ids[0], blob: blobs[0], type: 'image/jpeg', width: canvas.width, height: canvas.height, canvas: canvas, name: name.replace(/\.[^.]+$/, '') + '.jpg' },
                 raw: raw.source.stored ? { id: rawId, blob: wrapBlob, type: 'image/png', width: Math.min(512, canvas.width), height: Math.round(Math.min(512, canvas.width) * canvas.height / canvas.width), name: name } : null
               },
-              info: { format: pr.format, decoder: raw.source.decoder, size: size, working: [w.width, w.height], halfSize: !!w.half, asShot: raw.asShot, auto: raw.auto, clipped: w.clipped, warnings: warnings, module: pr.module || null }
+              info: { format: pr.format, decoder: raw.source.decoder, size: size, camera: raw.camera, lens: raw.lens || null, lensProfile: raw.lensProfile ? Object.keys(raw.lensProfile).filter(function (k) { return Array.isArray(raw.lensProfile[k]); }) : [], working: [w.width, w.height], halfSize: !!w.half, asShot: raw.asShot, auto: raw.auto, clipped: w.clipped, warnings: warnings, module: pr.module || null }
             };
           });
         });
@@ -583,17 +688,20 @@
   }
 
   /* ------------------------------------------------------------------ loading and attaching */
+  /* The lens and camera reader (raw-lens.js): metadata and the lens corrections a RAW file embeds. Optional: without it a RAW
+     still opens, with the manual lens sliders only. */
+  function lensLib() { return global.LERawLens ? Promise.resolve(global.LERawLens) : loadScript(BASE + 'raw-lens.js').then(function () { return global.LERawLens || null; }, function () { return null; }); }
   var readyP = null;
   function ready() {
     if (readyP) return readyP;
-    readyP = (LE.raw && LE.raw.decode ? Promise.resolve() : loadScript(BASE + 'raw.js')).then(function () { return LE.raw.ready(); }).then(function () { attach(); return LE.raw; });
+    readyP = (LE.raw && LE.raw.decode ? Promise.resolve() : loadScript(BASE + 'raw.js')).then(function () { return Promise.all([LE.raw.ready(), lensLib()]); }).then(function () { attach(); return LE.raw; });
     readyP.catch(function () { readyP = null; });
     return readyP;
   }
   function formats() { return Object.keys(EXT).map(function (e) { return { ext: e, format: EXT[e], decoder: EXT[e] === 'DNG' ? 'builtin' : 'camera' }; }); }
   function attach() {
     var R = LE.raw;
-    R.open = open; R.formats = formats; R.defaults = defaults; R.settings = settings; R.presets = presets; R.autoTone = autoTone; R.autoToneFrom = autoToneFrom;
+    R.open = open; R.formats = formats; R.defaults = defaults; R.settings = settings; R.presets = presets; R.autoTone = autoTone; R.autoToneFrom = autoToneFrom; R.defaultExposure = defaultExposure; R.readLens = readLens;
     R.wrap = wrap; R.unwrap = unwrap; R.isRawName = isRawName;
     R.work = {
       clear: function () { works = {}; workOrder = []; derived = {}; return global.caches ? caches.open(CACHE).then(function (c) { return c.keys().then(function (ks) { return Promise.all(ks.filter(function (r) { return /\/__work\//.test(r.url); }).map(function (r) { return c.delete(r); })); }); }) : Promise.resolve(); },

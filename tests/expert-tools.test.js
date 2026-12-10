@@ -432,4 +432,38 @@ cases['deep links: ?open=raw and ?open=hdr offer the file chooser after boot, in
   h.assert.noErrors(page);
 };
 
+cases['crop: Auto straighten levels a tilted horizon in one undo step; a second press changes nothing'] = async ({ browser, base, h }) => {
+  const page = await studio(browser, base, { photo: false });
+  /* sky over land, the horizon dropping to the right by 4 degrees, with speckle */
+  await page.evaluate(async () => {
+    const w = 900, hh = 600, c = document.createElement('canvas'); c.width = w; c.height = hh; const x = c.getContext('2d'), t = Math.tan(4 * Math.PI / 180);
+    x.fillStyle = '#8fb7e8'; x.fillRect(0, 0, w, hh); x.fillStyle = '#2b5a3a'; x.beginPath(); x.moveTo(0, hh / 2 - t * w / 2); x.lineTo(w, hh / 2 + t * w / 2); x.lineTo(w, hh); x.lineTo(0, hh); x.closePath(); x.fill();
+    let s = 7; const rnd = () => { s = (s * 1103515245 + 12345) & 0x7fffffff; return s / 0x7fffffff; };
+    for (let i = 0; i < 900; i++) { x.fillStyle = rnd() > 0.5 ? 'rgba(255,255,255,.18)' : 'rgba(0,0,0,.18)'; x.fillRect(rnd() * w, rnd() * hh, 2 + rnd() * 5, 2 + rnd() * 5); }
+    const b = await new Promise((r) => c.toBlob(r, 'image/png'));
+    await window.LEStudio.newFromPhoto(new File([b], 'horizon.png', { type: 'image/png' }));
+  });
+  await page.waitForTimeout(400);
+  await expert(page);
+  await page.evaluate(() => window.LE.expert.tools.activate('crop'));
+  await page.waitForTimeout(200);
+  const btn = page.locator('[data-action="auto-straighten"]');
+  h.assert(await btn.count() === 1 && /Auto straighten/.test(await btn.textContent()), 'the crop tool offers Auto straighten');
+  const rot = () => page.evaluate(() => window.LEStudio.targetImage().rotation || 0);
+  const u0 = await undoCount(page);
+  await btn.click();
+  await page.waitForFunction(() => Math.abs(window.LEStudio.targetImage().rotation || 0) > 0.5, null, { timeout: 15000 });
+  const r1 = await rot();
+  h.assert(Math.abs(r1 + 4) < 0.5, 'turned counter-clockwise by about 4 degrees: ' + r1);
+  h.assert.equal(await undoCount(page), u0 + 1, 'one undo step');
+  await page.waitForTimeout(300);
+  await btn.click();
+  await page.waitForTimeout(1500);
+  h.assert(Math.abs((await rot()) - r1) < 1e-6 && (await undoCount(page)) === u0 + 1, 'a second press leaves it alone (the answer is absolute, not added again)');
+  await page.evaluate(() => window.LEStudio.scene.undo());
+  await page.waitForTimeout(200);
+  h.assert(Math.abs(await rot()) < 1e-6, 'undo puts the rotation back: ' + (await rot()));
+  h.assert.equal(page.errors.length, 0, 'no console errors: ' + page.errors.join(' | '));
+};
+
 module.exports = cases;

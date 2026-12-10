@@ -60,7 +60,7 @@ const rowCount = sections.reduce((n, x) => n + x.blocks.filter((b) => b.k === 't
 /* ---- licence families ---- */
 const FAM = [
   ['mit', 'MIT', /\bMIT\b/], ['apache', 'Apache-2.0', /Apache/], ['bsd', 'BSD', /BSD/], ['isc', 'ISC', /\bISC\b/],
-  ['ofl', 'OFL-1.1', /OFL|Open Font License/], ['cc0', 'CC0', /CC0/], ['odbl', 'ODbL', /ODbL|Open Database/],
+  ['ofl', 'OFL-1.1', /OFL|Open Font License/], ['cc0', 'CC0', /CC0/], ['ccbysa', 'CC BY-SA', /CC BY-SA/], ['odbl', 'ODbL', /ODbL|Open Database/],
   ['lgpl', 'LGPL', /LGPL/], ['pixabay', 'Pixabay', /Pixabay Content License/], ['pexels', 'Pexels', /Pexels License/], ['own', 'Own work', /^(Own work|JustEdit|same terms|original artwork)/i]
 ];
 const LABEL = Object.fromEntries(FAM.map((f) => [f[0], f[1]]));
@@ -83,15 +83,15 @@ const GROUPS = [
   { id: 'g-models', name: 'AI models and language data', ic: 'cpu', secs: ['models'] },
   { id: 'g-art', name: 'Icons, illustrations and 3D', ic: 'image', secs: ['icons-emoji-stickers', 'illustrations', '3d-objects'] },
   { id: 'g-online', name: 'Online data', ic: 'map', secs: ['map-data'] },
-  { id: 'g-optional', name: 'Optional modules', ic: 'package', secs: ['libraw', 'libheif'] }
+  { id: 'g-optional', name: 'Optional modules', ic: 'package', secs: ['libraw', 'libheif', 'lensfun'] }
 ];
 const byId = Object.fromEntries(sections.map((x) => [x.id, x]));
 const used = new Set(GROUPS.flatMap((g) => g.secs));
 sections.forEach((x) => { if (!used.has(x.id)) throw new Error('section not grouped: ' + x.id); });
 GROUPS.forEach((g) => g.secs.forEach((id) => { if (!byId[id]) throw new Error('missing section ' + id); }));
-const SHORT = { 'raw-and-hdr-research-code-our-own-no-third-party-code': 'RAW and HDR research code', 'colour-profile-pdf-a-output-intent': 'Colour profile (PDF/A)', 'libraw': 'Camera RAW support (LibRaw)', 'libheif': 'HEIC photo support (libheif)', 'map-data': 'Map data', 'ui-fonts-site-chrome': 'UI fonts', 'models': 'Models' };
+const SHORT = { 'raw-and-hdr-research-code-our-own-no-third-party-code': 'RAW and HDR research code', 'colour-profile-pdf-a-output-intent': 'Colour profile (PDF/A)', 'libraw': 'Camera RAW support (LibRaw)', 'libheif': 'HEIC photo support (libheif)', 'lensfun': 'Lens correction database (lensfun)', 'map-data': 'Map data', 'ui-fonts-site-chrome': 'UI fonts', 'models': 'Models' };
 /* One icon per contents item (the shared contents list gives every item a number and an icon). */
-const ITEM_IC = { javascript: 'code', 'colour-profile-pdf-a-output-intent': 'palette', 'raw-and-hdr-research-code-our-own-no-third-party-code': 'aperture', 'ui-fonts-site-chrome': 'type', 'editor-font-library': 'book', models: 'cpu', 'icons-emoji-stickers': 'smile', illustrations: 'image', '3d-objects': 'cube', 'map-data': 'map', libraw: 'camera', libheif: 'image' };
+const ITEM_IC = { javascript: 'code', 'colour-profile-pdf-a-output-intent': 'palette', 'raw-and-hdr-research-code-our-own-no-third-party-code': 'aperture', 'ui-fonts-site-chrome': 'type', 'editor-font-library': 'book', models: 'cpu', 'icons-emoji-stickers': 'smile', illustrations: 'image', '3d-objects': 'cube', 'map-data': 'map', libraw: 'camera', libheif: 'image', lensfun: 'aperture' };
 const itemCount = (x) => { const r = x.blocks.filter((b) => b.k === 'table').reduce((a, b) => a + b.rows.length, 0); return r || 1; };
 
 /* ---- counts ---- */
@@ -199,7 +199,7 @@ ${rows}
 }
 function renderSection(x, g) {
   const tabs = x.blocks.filter((b) => b.k === 'table');
-  const isRaw = x.id === 'libraw' || x.id === 'libheif';
+  const isRaw = x.id === 'libraw' || x.id === 'libheif' || x.id === 'lensfun';
   const fams = tabs.length ? '' : ` data-lic="${(SEC_FAM[x.id] || []).join(' ')}"`;
   let out = '', firstP = true, notes = [];
   const flushNotes = () => {
@@ -242,7 +242,7 @@ const ld = { '@context': 'https://schema.org', '@graph': [
 const PIC = '../assets/photos/pages/hub/legal-hero-leaves-';
 const HERO_MEDIA = `<div class="le-fullhero-media" aria-hidden="true"><picture><source type="image/avif" srcset="${PIC}960.avif 960w, ${PIC}1920.avif 1920w" sizes="100vw"><img src="${PIC}1920.webp" srcset="${PIC}960.webp 960w, ${PIC}1920.webp 1920w" sizes="100vw" width="1920" height="1080" alt="" decoding="async" fetchpriority="high"></picture><span class="le-fullhero-drift"></span></div>`;
 const HERO_CREDIT = '<p class="le-fullhero-credit">Photo: <a href="https://www.pexels.com/photo/shadow-of-leaves-on-a-cream-wall-nature-s-art-33351396/" rel="noopener">Bruno Casttro</a> on Pexels</p>';
-const famOrder = ['mit', 'apache', 'bsd', 'isc', 'ofl', 'cc0', 'pixabay', 'pexels', 'odbl', 'own', 'lgpl'].filter((f) => famCount[f]);
+const famOrder = ['mit', 'apache', 'bsd', 'isc', 'ofl', 'cc0', 'pixabay', 'pexels', 'odbl', 'ccbysa', 'own', 'lgpl'].filter((f) => famCount[f]);
 const OPEN = famOrder.filter((f) => ['mit', 'apache', 'bsd', 'isc', 'ofl', 'cc0'].includes(f));
 const chips = `<button type="button" class="k-chip" aria-pressed="true" data-lg-fam="">All <span>${totalItems}</span></button>` +
   famOrder.map((f) => `<button type="button" class="k-chip" aria-pressed="false" data-lg-fam="${f}"><i class="lg-dot" data-lic="${f}" aria-hidden="true"></i>${LABEL[f]} <span>${famCount[f]}</span></button>`).join('');

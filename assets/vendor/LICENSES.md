@@ -199,6 +199,15 @@ Not included, by design: LibRaw-demosaic-pack-GPL2 and LibRaw-demosaic-pack-GPL3
 
 Not included, by design: AOM (AV1), OpenJPEG (JPEG 2000), x265 and every other optional codec. JustEdit uses the module only to read photos.
 
+## Optional data: lens correction database (owner-approved exception to the licence rule)
+
+**Exception.** On 10 December 2026 the owner approved the lensfun project's lens database as an optional, on-demand data file for Expert mode, limited to this file. The database is licensed CC BY-SA 3.0 (Creative Commons Attribution-ShareAlike), which is outside the MIT / ISC / BSD / Apache / OFL rule. Conditions, and where each is met: a separate data file in `assets/models/lensfun/` (no code), built from lensfun's XML by `tools/lensfun/build-db.js` (our own code); downloaded only when a camera RAW file without lens corrections of its own is opened, through `LE.downloads` (`raw.lensdb`) and the verified model downloader (`le-model-fetch.js`, SHA-256 and size checked; Hugging Face first once the copy is hosted there, then this site); cached in `le-models-v1` (`x-le-model: lensfun-db`, listed in the storage manager as "Lens correction database"); attribution in the file itself, in `assets/models/lensfun/README.md`, on the Optics card whenever a database profile is used, and here; the adapted file keeps the same licence (ShareAlike). Never precached.
+
+| Name | Version | License | Files | Source |
+|---|---|---|---|---|
+| lensfun lens database (distortion, lateral chromatic aberration and vignetting calibrations, cameras and mounts), adapted: compact JSON, rectilinear and calibrated lenses only, vignetting at the farthest focus distance | lensfun master, commit f6becae1fff2016dd4efeaef9373b4d43b995a4c | **CC BY-SA 3.0** (lensfun contributors; the adapted file under the same licence) | `assets/models/lensfun/lensfun-db.json`; licence text `assets/models/lensfun/LICENSE-CC-BY-SA-3.0.txt`; attribution `assets/models/lensfun/README.md` | https://github.com/lensfun/lensfun (data/db) · build: `tools/lensfun/build-db.js` |
+| Lens database reader and matcher | JustEdit's own code | same terms as the rest of JustEdit's code | `assets/js/raw/raw-lens.js` (`LERawLens.lensfun`), `assets/js/raw/le-raw-layer.js`, `tools/lensfun/build-db.js` | this repository |
+
 ## RAW and HDR research code (our own, no third-party code)
 
 `assets/js/raw/` (DNG reader, demosaic, colour, develop reference) and `labs/hdr/` are written from public specifications and papers only (TIFF 6.0, Adobe DNG 1.6, ITU T.81 lossless mode, Malvar-He-Cutler 2004, Hamilton-Adams 1997, Mertens-Kautz-Van Reeth 2007, Debevec-Malik 1997, Ward 2003, Kim et al. 2002 for the Planckian locus). No code was copied from LibRaw, dcraw, darktable, RawTherapee or any other project. `tools/dng-synth/` writes test files.

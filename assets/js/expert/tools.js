@@ -16,6 +16,9 @@
   var T = X.tools = X.tools || {};
   var REG = T._reg = T._reg || {};
   var cur = null, prev = 'move', api = null, switching = false;
+  /* The perspective pack measures "rotate" as the clockwise turn that levels the picture (a horizon that drops to the right by 3
+     degrees gives -3); the layer's rotation is clockwise on screen too. */
+  var STRAIGHTEN_SIGN = 1;
   var BRUSH = X.lsGet('le-expert-brush', { size: 80, hardness: 0.6, flow: 1, opacity: 1, smoothing: 0.35, spacing: 0.12, pressure: { size: true, flow: false }, mode: 'paint' });
 
   /* ---------- Registry ---------- */
@@ -198,7 +201,29 @@
       var l = a.ctx.targetImage(); if (!l) return null;
       var key = null;
       var wrap = h('<span class="xp-opts"></span>');
-      wrap.appendChild(opt('Straighten', Math.round((((l.rotation || 0) + 540) % 360 - 180) * 10) / 10, { min: -45, max: 45, step: 0.1, unit: '°' }, function (v) { if (!key) key = X.gesture(); a.ctx.patch(l.id, { rotation: v }, key); clearTimeout(wrap._t); wrap._t = setTimeout(function () { key = null; }, 600); }));
+      var st = opt('Straighten', Math.round((((l.rotation || 0) + 540) % 360 - 180) * 10) / 10, { min: -45, max: 45, step: 0.1, unit: '°' }, function (v) { if (!key) key = X.gesture(); a.ctx.patch(l.id, { rotation: v }, key); clearTimeout(wrap._t); wrap._t = setTimeout(function () { key = null; }, 600); });
+      wrap.appendChild(st);
+      /* Auto straighten: the horizon and verticals found by the perspective pack's line detection (LE.fx.perspective.analyze,
+         mode 'rotate') turn the layer, as one undo step. The picture itself is read, not the document. */
+      var auto = h('<button type="button" class="btn btn-sm xp-action" data-action="auto-straighten">' + esc('Auto straighten') + '</button>');
+      auto.addEventListener('click', function () {
+        var c = a.ctx, lay = c.targetImage(); if (!lay) return;
+        var rec = c.scene._assets && c.scene._assets[lay.src], img = rec && (rec.canvas || rec.image);
+        if (!img) { a.toast('The photo is still loading. Try again in a moment.'); return; }
+        auto.disabled = true;
+        (global.LE.fxBoot ? global.LE.fxBoot.load() : Promise.reject(new Error('no renderer'))).then(function (FX) {
+          var P = (FX || global.LE.fx).perspective;
+          var r = P && P.analyze ? P.analyze(img, 'rotate', lay.crop ? { crop: lay.crop } : undefined) : null;
+          auto.disabled = false;
+          var deg = r && r.p && typeof r.p.rotate === 'number' ? r.p.rotate * STRAIGHTEN_SIGN : null;
+          /* the source picture is read, unturned, so the answer is the whole rotation, not a change to the current one */
+          var now = (((lay.rotation || 0) + 540) % 360 - 180), v = deg == null || !isFinite(deg) ? null : X.roundTo(clamp(deg, -45, 45), 0.1);
+          if (v == null || Math.abs(v - now) < 0.05) { a.toast(v == null ? 'No straight lines found to straighten by.' : 'This photo is already straight.'); return; }
+          c.patch(lay.id, { rotation: v }, X.gesture()); st.set(v);
+          a.toast('Turned ' + Math.abs(X.roundTo(v - now, 0.1)) + '° to level the lines. Undo puts it back.');
+        }, function () { auto.disabled = false; a.toast('Auto straighten needs the Expert effects, which could not load.'); });
+      });
+      wrap.appendChild(auto);
       return wrap;   /* Done and Cancel are on the studio's mode bar */
     } });
 

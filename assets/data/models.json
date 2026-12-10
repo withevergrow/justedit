@@ -25,6 +25,24 @@
       "catalogue": "assets/js/le-pet-brain.js"
     },
     {
+      "id": "lensfun-db",
+      "key": "assets/models/lensfun/lensfun-db.json",
+      "sources": [
+        {
+          "host": "site",
+          "url": "assets/models/lensfun/lensfun-db.json"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/9b7f093f0b3a481eacc630a7b3e4c7ca085084dd25eee03d023ad001f4b38fa0/lensfun-db.json"
+        }
+      ],
+      "sha256": "9b7f093f0b3a481eacc630a7b3e4c7ca085084dd25eee03d023ad001f4b38fa0",
+      "bytes": 1009925,
+      "licence": "CC BY-SA 3.0 (lensfun project database, adapted)",
+      "catalogue": "assets/js/raw/le-raw-layer.js"
+    },
+    {
       "id": "depth_anything_v2_small_q4",
       "key": "assets/models/maps/depth_anything_v2_small_q4.onnx",
       "sources": [

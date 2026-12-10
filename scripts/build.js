@@ -1464,7 +1464,7 @@ function buildAgentsSW(files) {
    key that is code (.js, .mjs, .wasm): the model store only ever holds model payloads. Not precached (ON_DEMAND). */
 const MODELS_JSON = 'assets/data/models.json';
 const MODEL_CATALOGUES = ['assets/js/le-bgremove.js', 'assets/js/le-bgremove-pro.js', 'assets/js/le-detect.js', 'assets/js/le-maps.js',
-  'assets/js/le-pet-brain.js', 'assets/js/le-upscale.js', 'assets/js/le-pdf-ocr.js', 'assets/js/le-ocr-paddle.js'];
+  'assets/js/le-pet-brain.js', 'assets/js/le-upscale.js', 'assets/js/le-pdf-ocr.js', 'assets/js/le-ocr-paddle.js', 'assets/js/raw/le-raw-layer.js'];
 const MODEL_LICENCE_DEFAULT = { 'assets/js/le-pdf-ocr.js': 'Apache-2.0 (tessdata_fast)', 'assets/js/le-ocr-paddle.js': 'Apache-2.0 (PaddleOCR models, PaddlePaddle)' };
 const SHA_CACHE_FILE = path.join(ROOT, 'node_modules', '.cache', 'justedit', 'model-sha256.json');
 const isUrl = (u) => /^[a-z][a-z0-9+.-]*:/i.test(u) || /^\/\//.test(u);

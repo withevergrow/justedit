@@ -36,7 +36,7 @@ cases['registry: the starter set is registered, described and declared to LE.sup
     h.assert(UI.sections.indexOf(e.ui.section) >= 0, e.id + ' uses a workspace section name: ' + e.ui.section);
     (e.ui.controls || []).forEach((c) => {
       const has = (k) => !!e.params[k];
-      const ok = typeof c === 'string' ? has(c) : c.heading ? true : c.action ? r.schema.actions.some((a) => a.id === c.action) : c.row ? c.row.every((k) => has(typeof k === 'string' ? k : k.param)) :
+      const ok = typeof c === 'string' ? has(c) : c.heading || c.info ? true : c.action ? r.schema.actions.some((a) => a.id === c.action) : c.row ? c.row.every((k) => has(typeof k === 'string' ? k : k.param)) :
         c.control === 'mixer' ? Object.keys(c.rows || {}).every((row) => c.rows[row].every(has)) : UI.composite.indexOf(c.control) >= 0 ? (c.params || []).length > 0 && c.params.every(has) :
         has(c.param) && (!c.control || UI.controls.indexOf(c.control) >= 0);
       h.assert(ok, e.id + ' ui.controls follows docs/EXPERT-UI.md: ' + JSON.stringify(c));
@@ -209,7 +209,7 @@ cases['determinism: repeated renders are identical and the seed changes only the
   h.assert(d.over > 0.3 && d.mean < 25, 'another seed gives another pattern of the same strength: ' + JSON.stringify(d));
   /* Every control at its neutral value, through linear light and back, leaves the picture alone (one level of dither at most). */
   const src = await fx.render(page, Object.assign({ fx: [] }, CARD));
-  const neutral = await page.evaluate(() => window.LE.fx.list().filter((id) => ['gaussian-blur', 'grain', 'drop-shadow'].indexOf(id) < 0).map((id) => ({ type: id, p: window.LE.fx.defaults(id) })));
+  const neutral = await page.evaluate(() => window.LE.fx.list().filter((id) => ['gaussian-blur', 'grain', 'drop-shadow', 'film-negative'].indexOf(id) < 0).map((id) => ({ type: id, p: window.LE.fx.defaults(id) })));
   await fx.same(page, src, await fx.render(page, Object.assign({ fx: neutral }, CARD)), 'a neutral stack', { max: 1, over: 0 });
   await fx.same(page, src, await fx.render(page, Object.assign({ fx: [{ type: 'gaussian-blur', p: { radius: 0 } }, { type: 'grain', p: { amount: 0 } }, { type: 'exposure', p: { ev: 2 }, amount: 0 }] }, CARD)), 'zero-strength spatial effects', { max: 1, over: 0 });
   const srcNode = await page.evaluate(() => window.fxT.png(window.fxT.card(256, 192)));
