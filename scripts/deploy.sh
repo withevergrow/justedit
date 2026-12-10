@@ -293,7 +293,10 @@ echo "== Uploading to $DEST$([ "$DRY" = 1 ] && echo ' (dry run)')"
 # Photos, images and fonts are not hash-named and do change in place: a month, and invalidated below.
 pass "$CC_MONTH" "" "assets/fonts/*"
 images_up "$CC_MONTH" "assets/photos/*" "assets/img/*"
-pass "$CC_YEAR" "application/octet-stream" "*.onnx"
+# No *.onnx here: the AI models (assets/models/**/*.onnx) download from Hugging Face first, then agents.justedit.io, which
+# keeps the one S3 copy (--target agents). justedit.io kept a duplicate 985 MB until December 2026. The small files the
+# app reads straight from this site (OCR language data, the PaddleOCR dictionaries, the embedder's vocab.txt) still go
+# up in runtime_assets_up.
 pass "$CC_YEAR" "application/wasm" "*.wasm"
 pass "$CC_MONTH" "text/javascript; charset=utf-8" "*.mjs"
 # 2. Vendor libraries, icons and screenshots: a month (names are stable, so not immutable).

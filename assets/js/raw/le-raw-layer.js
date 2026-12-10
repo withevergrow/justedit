@@ -489,7 +489,7 @@
   var LENSFUN = {
     id: 'lensfun-db', label: 'Lens correction database', key: 'assets/models/lensfun/lensfun-db.json', bytes: 1009925,
     sha256: '9b7f093f0b3a481eacc630a7b3e4c7ca085084dd25eee03d023ad001f4b38fa0',
-    sources: [{ host: 'site', url: 'assets/models/lensfun/lensfun-db.json' }],
+    sources: [{ host: 'huggingface', url: 'https://huggingface.co/withevergrow/justedit-models/resolve/57b4645c524a7255d216a86e4add56c6b287a6e1/lensfun/lensfun-db.json' }, { host: 'site', url: 'assets/models/lensfun/lensfun-db.json' }],
     licence: 'CC BY-SA 3.0 (lensfun project database, adapted)'
   };
   var LENSFUN_WAIT = 8000;

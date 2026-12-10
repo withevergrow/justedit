@@ -6,9 +6,26 @@
 //    Once installed, the service worker answers that POST on the device and nothing reaches CloudFront.
 //    If it does reach us (worker not running yet), send people to the studio instead of an S3 error.
 //    This only runs if the behavior allows POST; see docs/DEPLOY.md.
+// 4. www.justedit.io -> 301 https://justedit.io with the same path and query: one address for search engines and links.
+function query(req) {
+  var qs = [];
+  var q = req.querystring || {};
+  for (var key in q) {
+    var v = q[key];
+    if (v.multiValue) { for (var i = 0; i < v.multiValue.length; i++) qs.push(key + (v.multiValue[i].value ? '=' + v.multiValue[i].value : '')); }
+    else qs.push(key + (v.value ? '=' + v.value : ''));
+  }
+  return qs.length ? '?' + qs.join('&') : '';
+}
 function handler(event) {
   var req = event.request;
   var uri = req.uri;
+
+  var host = req.headers.host ? req.headers.host.value.toLowerCase() : '';
+  if (host === 'www.justedit.io' && (req.method === 'GET' || req.method === 'HEAD')) {
+    /* One leading slash, so the path can never name another host. */
+    return { statusCode: 301, statusDescription: 'Moved Permanently', headers: { location: { value: 'https://justedit.io' + uri.replace(/^[\/\\]+/, '/') + query(req) }, 'cache-control': { value: 'public, max-age=86400' } } };
+  }
 
   if (req.method === 'POST') {
     if (uri === '/studio/' || uri === '/studio/index.html') {
