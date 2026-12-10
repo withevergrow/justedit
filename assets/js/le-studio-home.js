@@ -974,7 +974,7 @@
       '<form class="sh-sr-form" role="search" action="#"><label class="sh-search-box">' + ic('search', 'sh-ic sh-search-ic') +
         '<input type="search" autocomplete="off" spellcheck="false" enterkeyhint="search" maxlength="120" placeholder="Search templates, tools, photos and more" aria-label="Search templates, tools, photos, fonts and help"></label>' +
         '<button type="submit" class="sh-go sh-sr-go">' + ic('search') + '<span>Search</span></button></form>' +
-      '<div class="sh-sr-head"><h1 id="sh-sr-title" tabindex="-1"></h1><p class="sh-sr-n" role="status" aria-live="polite"></p></div>' +
+      '<div class="sh-sr-head"><h1 id="sh-sr-title" tabindex="-1"></h1><p class="sh-sr-n"></p><p class="sh-sr-say sr-only" role="status" aria-live="polite"></p></div>' +
       '<div class="sh-sr-chips"><div class="sh-chips" role="group" aria-label="Show only"></div></div>' +
       '<div class="sh-sr-body" role="region" aria-labelledby="sh-sr-title"></div></div>';
     var input = main.querySelector('.sh-sr-form input'), t = 0;
@@ -1112,7 +1112,11 @@
       var k = x[0], n = k === 'all' ? (allDone ? total : null) : G[k].done || count(k) ? count(k) : null;
       return '<button type="button" class="sh-chip" data-chip="' + k + '" aria-pressed="' + (k === chip) + '">' + esc(x[1]) + (n != null ? ' <span class="sh-chip-n">' + n + '</span>' : '') + '</button>';
     }).join('');
-    out.textContent = !allDone && !total ? 'Searching…' : total ? total + (total === 1 ? ' result' : ' results') + (allDone ? '' : ' so far') : 'No results';
+    var said = !allDone && !total ? 'Searching…' : total ? total + (total === 1 ? ' result' : ' results') + (allDone ? '' : ' so far') : 'No results';
+    if (out.textContent !== said) out.textContent = said;
+    /* Said aloud once, when every group has answered (not for each group that joins on the way). */
+    var say = host.querySelector('.sh-sr-say');
+    if (say && allDone && say.textContent !== said + ' for “' + R.q + '”') say.textContent = said + ' for “' + R.q + '”';
     /* Sections are kept and only redrawn when what they show changes (pictures already loaded stay put). */
     var show = chip === 'all' ? order : [chip];
     var html = '';
@@ -1162,6 +1166,15 @@
     if (k === 'templates' || k === 'designs') return '<div class="sh-grid sh-sr-grid" aria-busy="true">' + (k === 'templates' ? new Array(n + 1).join('<span class="sh-card sh-skel sh-tpl-skel" aria-hidden="true"><span class="sh-card-art"></span><b>&nbsp;</b></span>') : skelCards(n)) + '</div>';
     return '<div class="sh-sr-tiles' + (k === 'vectors' ? ' is-sq' : '') + '" aria-busy="true">' + new Array(n + 1).join('<span class="sh-sr-tile sh-sr-sk" aria-hidden="true"><span class="sh-sr-art"></span></span>') + '</div>';
   }
+  /* A picture that could not load takes its result away, and the counts (section, chip, total) drop with it. */
+  function srDrop(k, id) {
+    var R = ST.sr, pal = R && R.pal;
+    if (!pal || !Array.isArray(pal[k])) return;
+    var next = pal[k].filter(function (x) { return (x.key || x.id) !== id; });
+    if (next.length === pal[k].length) return;
+    pal[k] = next;
+    srSoon();
+  }
   var srN = 0;
   function srAct(fn) { var k = 'a' + (++srN); ST.sr.acts[k] = fn; return k; }
   function srRow(icon, name, desc, run, o) {
@@ -1180,7 +1193,7 @@
       list.forEach(function (t) {
         if (!ix || !ix.byId[t.size]) return;
         var card = tplCard(c, t, ix), img = card.querySelector('img');
-        if (img) img.onerror = function () { card.remove(); };
+        if (img) img.onerror = function () { card.remove(); srDrop('templates', 'tp:' + t.id); };
         tg.appendChild(card);
       });
       box.appendChild(tg);
@@ -1203,13 +1216,13 @@
         if (f) f.preview().then(function (css) { if (css) b.style.fontFamily = '"' + String(css).replace(/"/g, '') + '", system-ui'; });
       });
     } else if (k === 'photos') {
-      box.innerHTML = '<div class="sh-sr-tiles">' + list.map(function (it) {
-        return '<button type="button" class="sh-sr-tile" data-act-k="' + srAct(it.run) + '" aria-label="' + esc('Add photo: ' + it.name) + '"><span class="sh-sr-art"><img alt="" loading="lazy" decoding="async" data-src="' + esc(it.thumb) + '"></span></button>';
+      box.innerHTML = '<div class="sh-sr-tiles">' + list.map(function (it, i) {
+        return '<button type="button" class="sh-sr-tile" data-act-k="' + srAct(it.run) + '" data-pi="' + i + '" aria-label="' + esc('Add photo: ' + it.name) + '"><span class="sh-sr-art"><img alt="" loading="lazy" decoding="async" data-src="' + esc(it.thumb) + '"></span></button>';
       }).join('') + '</div>';
       [].forEach.call(box.querySelectorAll('img[data-src]'), function (im) {
-        var tile = im.closest('.sh-sr-tile');
+        var tile = im.closest('.sh-sr-tile'), it = list[+tile.getAttribute('data-pi')];
         im.onload = function () { tile.classList.add('is-ready'); };
-        im.onerror = function () { tile.remove(); };
+        im.onerror = function () { tile.remove(); if (it) srDrop('photos', it.key); };
         im.src = im.getAttribute('data-src');
         im.removeAttribute('data-src');
       });
@@ -1219,9 +1232,9 @@
       }).join('') + '</div>';
       [].forEach.call(box.querySelectorAll('[data-vi]'), function (tile) {
         var it = list[+tile.getAttribute('data-vi')], art = tile.querySelector('.sh-sr-art');
-        art.__gone = function () { tile.remove(); };
+        art.__gone = function () { tile.remove(); if (it) srDrop('vectors', it.key); };
         art.classList.add('is-ready-wait');
-        if (!it.paint || !it.paint(art)) tile.remove();
+        if (!it.paint || !it.paint(art)) art.__gone();
         else { var mo = new MutationObserver(function () { if (art.classList.contains('is-ready')) { tile.classList.add('is-ready'); mo.disconnect(); } }); mo.observe(art, { attributes: true, attributeFilter: ['class'] }); }
       });
     }

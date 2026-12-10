@@ -343,6 +343,8 @@ cases['in season the holiday tile leads and the shelf sits under the search'] = 
   await page.evaluate(() => { try { localStorage.removeItem('le-xmas-shelf'); } catch (e) {} });
   await home(h, page);
   await page.waitForSelector('.xm-shelf .xm-tile', { timeout: 20000 });
+  /* le-studio-xmas.js moves the shelf under the search on the next tick */
+  await page.waitForFunction(() => { const hd = document.querySelector('.el-head'); return hd && hd.nextElementSibling && hd.nextElementSibling.classList.contains('xm-shelf'); }, null, { timeout: 5000 }).catch(() => {});
   const r = await page.evaluate(() => ({ first: document.querySelector('.el-cat').getAttribute('data-cat'), shelf: document.querySelector('.el-head').nextElementSibling.classList.contains('xm-shelf') }));
   h.assert.equal(r.first, 'xmas', 'the holiday tile first');
   h.assert(r.shelf, 'the shelf right under the search');

@@ -1324,7 +1324,9 @@ body.ps-drop .ps-dropveil { display: grid; }
   /* pulled past its tallest size it rides up a little: this fills the strip under it; and no blur while it moves */
   .ps-panel.le-moving::after, .ps-panel.is-dragging::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 160px; background: inherit; pointer-events: none; }
   .ps-panel.le-moving, .ps-panel.is-dragging { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
-  .ps-panel[data-snap="half"], .ps-panel[data-snap="full"] { transform: none; visibility: visible; }
+  .ps-panel[data-snap="peek"], .ps-panel[data-snap="half"], .ps-panel[data-snap="full"] { transform: none; visibility: visible; }
+  /* a peek: the title and the first controls, with the page in view above (dragged to from half, by the grip or a flick) */
+  .ps-panel[data-snap="peek"] { height: min(32dvh, 280px); }
   .ps-panel[data-snap="full"] { height: calc(100dvh - var(--top) - var(--tab) - env(safe-area-inset-bottom, 0px) - 10px); }
   .ps-panel.is-dragging { transition: none; }
   .ps-sheet-handle {
@@ -1506,6 +1508,7 @@ body.ps-drop .ps-dropveil { display: grid; }
 .ps-cp.is-out { opacity: 0; transform: translateY(4px) scale(0.98); pointer-events: none; }
 .ps-cp.is-sheet { left: 0 !important; right: 0; bottom: 0; top: auto !important; width: auto; max-height: 78dvh; border-radius: 20px 20px 0 0; padding: 14px 16px calc(16px + env(safe-area-inset-bottom)); transform: translateY(24px); }
 .ps-cp.is-sheet.is-in { transform: none; }
+.ps-cp.is-sheet .ps-cp-head { touch-action: none; }
 .ps-cp-head { display: flex; align-items: center; justify-content: space-between; margin: -2px 0 10px; }
 .ps-cp-head strong { font-size: 13.5px; font-weight: 650; }
 .ps-cp-x { width: 30px; height: 30px; }
@@ -1861,6 +1864,8 @@ body.ps-signed .ps-place { background: var(--btn-bg, var(--surface)); color: var
     padding: 12px 12px 14px; border-radius: 22px 22px 0 0; background: var(--surface); box-shadow: 0 -18px 50px -18px rgba(16, 16, 16, 0.45), 0 0 0 1px var(--line);
     animation: ps-slide 200ms var(--ease-out, ease);
   }
+  .ps-more-grip { display: grid; place-items: center; height: 22px; margin: -10px 0 4px; cursor: grab; touch-action: none; }
+  .ps-more-grip i { width: 40px; height: 5px; border-radius: 99px; background: var(--border-hover); }
   .ps-more-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
   .ps-more-it { display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 10px; align-items: center; min-height: 64px; padding: 10px; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); color: var(--ink); text-align: left; }
   .ps-more-it small { grid-column: 2; font-size: 11.5px; line-height: 1.3; color: var(--muted); }

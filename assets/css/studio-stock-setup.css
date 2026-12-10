@@ -150,6 +150,7 @@
 @media (max-width: 640px) {
   .pls-ov { padding: 0; align-items: end; }
   .pls-sheet { width: 100%; max-height: none; height: calc(100dvh - 8px); border-radius: var(--sheet-radius, 22px) var(--sheet-radius, 22px) 0 0; border-bottom: 0; transform: translateY(24px); }
+  .pls-head { touch-action: none; }
   .pls-body { padding: 6px 16px 18px; }
   .pls-foot { padding: 12px 16px calc(14px + env(safe-area-inset-bottom, 0px)); }
   .pls-foot .btn { flex: 1 1 0; min-width: 0; }

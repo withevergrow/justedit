@@ -397,6 +397,8 @@
     d.body.appendChild(node);
     paint();
     place();
+    /* a phone: a sheet with a grip that follows the finger (IT.sheet, app.js) */
+    if (global.IT && IT.sheet) IT.sheet(node, { mq: '(max-width: 767px)', head: '.ps-cp-head', scrolls: true, close: function () { close(); } });
     if (anchor) anchor.setAttribute('aria-expanded', 'true');
     d.addEventListener('pointerdown', st.outside, true);
     d.addEventListener('keydown', st.key, true);

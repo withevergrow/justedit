@@ -18,6 +18,7 @@
 <meta property="og:image" content="https://justedit.io/assets/photos/pages/recipes/rcp-wedding-01-after.webp">
 <link rel="stylesheet" href="../../assets/css/app.css">
 <link rel="stylesheet" href="../../assets/css/le-skins.css">
+<link rel="stylesheet" href="../../assets/css/le-motion.css"> <!-- motion tokens and loading shapes (LE.motion) -->
 <link rel="stylesheet" href="../../assets/css/recipes.css">
 <!-- The look cards and the sample buttons draw from these small pictures (scripts/make-recipe-samples.js). -->
 <link rel="preload" as="image" type="image/webp" href="../../assets/photos/collage/small/people-07.webp">
@@ -183,10 +184,11 @@
   <main class="rx-stage" id="rx-stage" tabindex="-1">
     <div class="rx-shared" id="rx-shared" hidden aria-live="polite"></div>
     <div class="rx-empty" id="rx-empty">
-      <label class="rx-dropzone rx-filebtn">
+      <label class="rx-dropzone rx-filebtn" id="rx-dropzone">
+        <i class="le-sk rx-dz-sk" aria-hidden="true"></i>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.4"/><path d="m21 15-4.2-4.2a1.5 1.5 0 0 0-2.1 0L7 18"/></svg>
-        <b>Open a photo to start</b>
-        <span>Drop it here, paste it, or choose one. Every look is shown on it.</span>
+        <b id="rx-dz-title" aria-live="polite">Open a photo to start</b>
+        <span id="rx-dz-sub">Drop it here, paste it, or choose one. Every look is shown on it.</span>
         <span class="btn btn-gold">Choose a photo</span>
         <input type="file" id="rx-photo" accept="image/*,.heic,.heif">
       </label>
@@ -222,6 +224,7 @@
 <div class="rx-drop" id="rx-drop" hidden><div><b>Drop to open</b><span>A photo opens on the canvas. A .jerecipe file is checked before it is used.</span></div></div>
 
 <script src="../../assets/js/app.js"></script>
+<script src="../../assets/js/le-motion.js"></script> <!-- LE.motion: reveal and the loading shapes -->
 <script src="../../assets/js/le-files.js"></script>
 <script src="../../assets/js/le-engine.js"></script>
 <script src="../../assets/js/le-recipes-v2.js"></script>

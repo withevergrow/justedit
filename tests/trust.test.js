@@ -203,7 +203,11 @@ cases['counter: opening the panel makes no request; the panel shows the live num
     const page = await openQuiet(browser, base, h, url);
     await waitTrust(page);
     await page.waitForLoadState('networkidle');
-    await page.waitForTimeout(600);
+    /* The first tap anywhere loads the help texts (le-panelux.js), so that happens before the counting starts. */
+    await page.dispatchEvent('body', 'pointerdown');
+    await page.waitForTimeout(400);
+    await page.waitForLoadState('networkidle');
+    await page.waitForTimeout(1500);
     const reqs = [];
     page.on('request', (r) => reqs.push(r.url()));
     await page.click(url === '/studio/' ? '#sx-save' : '.lt-badge');   /* the studio's save status opens where-your-work-is-kept, which links to the privacy proof */

@@ -270,10 +270,22 @@
     html += '</div>';
     var side = $('ga-side');
     var y = side.scrollTop;
-    side.innerHTML = html;
+    side.innerHTML = '<div class="ga-side-grip" aria-hidden="true"></div>' + html;
     side.scrollTop = y;
   }
   app.renderSide = renderSide;
+  /* On a phone the sources are a sheet from the bottom edge: its grip drags it, and so does its list by the shared sheet
+     rules (LE.motion.drive, le-motion.js): it rests at its own height or at full, and pulled down it closes. */
+  function sideSheet() {
+    var side = $('ga-side');
+    if (!window.LE || !LE.motion || !LE.motion.drive || !window.matchMedia) return;
+    var mq = window.matchMedia('(max-width: 900px)');
+    LE.motion.drive(side, {
+      handle: function (t) { return !!(t.closest && t.closest('.ga-side-grip')); },
+      on: function () { return mq.matches && document.body.classList.contains('ga-side-open'); },
+      close: function () { document.body.classList.remove('ga-side-open'); }
+    });
+  }
 
   function setSource(s) {
     st.source = s;
@@ -728,7 +740,7 @@
     }
     var b = t.closest('[data-act]');
     if (b && !b.closest('#ga-dlg')) { act(b.getAttribute('data-act'), b); return; }
-    if (t.closest('[data-side-toggle]')) { document.body.classList.toggle('ga-side-open'); return; }
+    if (t.closest('[data-side-toggle]')) { if (document.body.classList.toggle('ga-side-open')) sideSheet(); return; }
     if (document.body.classList.contains('ga-side-open') && !t.closest('#ga-side')) document.body.classList.remove('ga-side-open');
   });
   var qT = 0;

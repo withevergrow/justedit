@@ -1492,6 +1492,10 @@ select.sx-input { padding-right: 28px; }
   .sx-pop.is-sheet { border-radius: 24px 24px 0 0; transform: translateY(100%); opacity: 1; transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1); padding-bottom: env(safe-area-inset-bottom); overscroll-behavior: contain; }
   .sx-pop.is-sheet.is-on { transform: none; }
   .sx-pop.is-sheet.is-dragging { transition: none; }
+  /* a dialog that rises from the bottom edge: a grab handle on its header, which drags it like the other sheets (le-studio.js
+     driveSheet: its own height, a peek when tall, the full screen when its content is taller; pulled or flicked down it closes) */
+  .sx-modal:not(.is-big) .sx-modal-head { padding-top: 26px; touch-action: none; cursor: grab; }
+  .sx-modal:not(.is-big) .sx-modal-head::before { content: ""; position: absolute; left: 50%; top: 9px; width: 44px; height: 5px; margin-left: -22px; border-radius: 99px; background: var(--border-hover); pointer-events: none; }
   /* colours: a shorter sheet (it scrolls inside), so the thing being coloured shows above it (le-studio.js popReveal) */
   .sx-pop.is-sheet.is-color { max-height: 56dvh; width: 100%; max-width: none; }   /* edge to edge: it stopped 16 px short */
   /* a finger-sized Close and Solid / Gradient / Palettes in every popover sheet */

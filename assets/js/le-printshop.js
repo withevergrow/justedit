@@ -657,6 +657,7 @@
     }
     paint();
     try { dl.showModal(); } catch (e) { dl.setAttribute('open', ''); }
+    if (window.IT && IT.sheet) IT.sheet(dl, { mq: '(max-width: 719px)', head: '.lp-head', close: function () { dl.close(); } });   /* a phone: grip and drag */
     var f = inner.querySelector('[data-lps-act="make"]'); if (f) f.focus();
     return dl;
   }

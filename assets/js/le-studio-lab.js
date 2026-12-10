@@ -42,6 +42,77 @@
     return b;
   }
 
+  /* Phone (760 px and narrower): the tabs and the Library | Settings pane are one bottom sheet over the stage, with a grip.
+     It rests at peek (the stage gets most of the screen), half (the stage on top, as before) or full (the whole dialog, for a
+     long list); it follows the finger and moves by the shared sheet rules (LE.motion.sheet and LE.motion.grab, le-motion.js):
+     below full a drag up on the list raises the sheet first, at full the list scrolls, and a drag down on a list at its top
+     lowers it. The stage fills what the sheet leaves (--lab-sheet-h, written when the sheet rests). On wider screens the panes
+     are the grid columns they always were (the sheet wrapper only exists on a phone, so the reading order there is unchanged).
+     A list that opens inside the pane (the font picker) sends sx-lab-expand: the sheet goes to full while it is open and back
+     when it closes. Returns { at(), go(name) }. */
+  function phoneSheet(root, lib, stage, tabs, insp, hasLib) {
+    var mq = window.matchMedia ? window.matchMedia('(max-width: 760px)') : null;
+    var wrap = el('div', 'sx-lab-sheet');
+    var grip = el('div', 'sx-lab-grip'); grip.innerHTML = '<i></i>';
+    grip.setAttribute('role', 'button'); grip.setAttribute('tabindex', '-1'); grip.setAttribute('aria-label', 'Resize panel');
+    var M = LE.motion, drv = null, at = 'half', back = null;
+    function on() { return !!mq && mq.matches && root.isConnected; }
+    function sizes() {
+      var L = root.clientHeight, top = Math.round(wrap.querySelector('.sx-lab-tabs').offsetHeight + grip.offsetHeight);
+      var stageH = Math.round(Math.min(window.innerHeight * 0.42, L * 0.55));
+      return { peek: Math.max(top + 120, Math.round(L * 0.3)), half: Math.max(top + 160, L - stageH + 20), full: L };
+    }
+    function go(name, fl) {
+      at = name;
+      root.setAttribute('data-sheet', name);
+      var px = sizes()[name];
+      if (drv) drv.snap(px, { velocity: fl && fl.velocity }); else root.style.setProperty('--lab-sheet-h', px + 'px');
+    }
+    function lay(phone) {
+      if (phone && wrap.parentNode !== root) {
+        wrap.appendChild(grip); wrap.appendChild(tabs); if (hasLib) wrap.appendChild(lib); wrap.appendChild(insp);
+        root.appendChild(wrap);
+        root.classList.add('is-sheet');
+        if (!drv && M && M.sheet && M.grab) {
+          drv = M.sheet(wrap, { root: root, prop: '--lab-sheet-h', max: function () { return sizes().full; } });
+          M.grab({
+            sheet: drv, handles: [grip, tabs], host: wrap,
+            body: function () { return root.getAttribute('data-tab') === 'library' && hasLib ? lib : insp; },
+            on: on, sizes: sizes, at: function () { return at; }, go: go
+          });
+        }
+        root.setAttribute('data-sheet', at);
+        if (drv) { drv.forget(); drv.jump(sizes()[at]); } else go(at);   /* it opens where it rests: no travel */
+      } else if (!phone && wrap.parentNode === root) {
+        if (hasLib) root.insertBefore(lib, root.firstChild);
+        root.appendChild(tabs); root.appendChild(insp);   /* the order they always had: library, stage, tabs, settings */
+        root.removeChild(wrap);
+        root.classList.remove('is-sheet');
+        root.removeAttribute('data-sheet');
+        root.style.removeProperty('--lab-sheet-h');
+      }
+    }
+    lay(on());
+    function changed() { if (!root.isConnected) { if (mq.removeEventListener) mq.removeEventListener('change', changed); else mq.removeListener(changed); return; } lay(mq.matches); }
+    if (mq) { if (mq.addEventListener) mq.addEventListener('change', changed); else mq.addListener(changed); }
+    /* the dialog's room changed (the footer filled in after opening, a turn of the phone, the keyboard): the same size,
+       measured again, at once */
+    var lastL = 0;
+    function refit() { var L = root.clientHeight; if (!on() || !drv || drv.moving() || Math.abs(L - lastL) < 1) return; lastL = L; drv.forget(); drv.jump(sizes()[at]); }
+    if (window.ResizeObserver) { var ro = new ResizeObserver(function () { if (!root.isConnected) { ro.disconnect(); return; } refit(); }); ro.observe(root); }
+    else window.addEventListener('resize', function fit() { if (!root.isConnected) { window.removeEventListener('resize', fit); return; } refit(); });
+    root.addEventListener('sx-lab-expand', function (e) {
+      if (!on()) return;
+      if (e.detail && e.detail.open) {
+        if (at !== 'full') { back = at; go('full'); }
+        /* the list's search to the top of the pane: the list fills the sheet under it */
+        var pane = e.target.closest('.sx-lab-lib, .sx-lab-insp'), to = e.target.querySelector('.sx-lab-search') || e.target;
+        if (pane) pane.scrollTop += to.getBoundingClientRect().top - pane.getBoundingClientRect().top - 8;
+      } else if (back) { var b = back; back = null; go(b); }
+    });
+    return { at: function () { return on() ? at : null; }, go: function (name) { if (on()) go(name); } };
+  }
+
   /* The dialog. Uses the studio's own modal (c.openModal) so focus, Escape and Close behave like every other dialog. */
   function open(c, o) {
     o = o || {};
@@ -85,11 +156,13 @@
     var foot = c.modalFoot ? c.modalFoot() : null;
     var footLeft = el('div', 'sx-lab-foot-left'), footRight = el('div', 'sx-lab-foot-right');
     if (foot && o.foot !== false) { foot.appendChild(footLeft); foot.appendChild(footRight); } else if (foot) foot.remove();
+    var sheet = phoneSheet(root, lib, stage, tabs, insp, o.lib !== false);
     return {
       card: card, body: body, root: root, lib: lib, stage: stage, canvas: canvas, stagebar: stagebar, insp: insp,
       foot: foot, footLeft: footLeft, footRight: footRight, head: head, actions: actions, primary: primary,
       setSub: function (t) { sub.textContent = t || ''; }, tab: tab,
       openLib: function (on) { root.classList.toggle('lib-open', on !== false); },
+      sheet: sheet,
       close: function () { var x = card.querySelector('[data-close]'); if (x) x.click(); }
     };
   }
@@ -202,7 +275,7 @@
           if (F && F.preview) Promise.resolve(F.preview(fam)).catch(function () {}).then(function () { en.target.firstChild.style.fontFamily = faceOf(fam); });
           else en.target.firstChild.style.fontFamily = faceOf(fam);
         });
-      }, { root: items, rootMargin: '120px' }) : null;
+      }, { root: getComputedStyle(items).overflowY === 'visible' ? null : items, rootMargin: '120px' }) : null;   /* on a phone sheet the list is not a box of its own */
       var res = list().slice(0, 600);
       if (!res.length) { items.appendChild(el('div', 'sx-lab-empty', 'No fonts match. Try another word.')); return; }
       res.forEach(function (f) {
@@ -232,8 +305,11 @@
       panel.hidden = !on; panel.style.display = on ? 'grid' : 'none'; cur.setAttribute('aria-expanded', String(on));
       if (on) {
         var F = LE.fonts;
-        Promise.resolve(F && F.ready ? F.ready() : null).then(function () { chipsDraw(); draw(); q.focus(); });
+        /* (no keyboard on a touch screen unasked: it would cover the list) */
+        Promise.resolve(F && F.ready ? F.ready() : null).then(function () { chipsDraw(); draw(); if (!(window.matchMedia && matchMedia('(pointer: coarse)').matches)) q.focus(); });
       }
+      /* a phone sheet gives the list the whole screen while it is open (phoneSheet) */
+      try { wrap.dispatchEvent(new CustomEvent('sx-lab-expand', { bubbles: true, detail: { open: !!on } })); } catch (e) {}
     }
     var t = 0;
     q.addEventListener('input', function () { clearTimeout(t); t = setTimeout(draw, 90); });

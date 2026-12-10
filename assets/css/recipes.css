@@ -91,7 +91,7 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
 .rx-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
 .rx-tile { display: grid; gap: 7px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; min-width: 0; }
 .rx-tile-art {
-  --s: 50%; position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; isolation: isolate;
+  --s: 50%; position: relative; display: block; aspect-ratio: var(--rx-card-ar, 4 / 3); border-radius: 12px; overflow: hidden; isolation: isolate;
   background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border);
   transition: transform 0.2s var(--ease-out, ease);
 }
@@ -118,9 +118,24 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
 .rx-tile-g { font-size: 12px; color: var(--muted); line-height: 1.3; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .rx-tile[aria-pressed="true"] .rx-tile-name { font-weight: 750; }
 .rx-xtag { position: absolute; left: 6px; top: 6px; z-index: 2; padding: 2px 7px; border-radius: 999px; background: rgba(23, 19, 31, 0.78); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; }
+/* Your photo: the cards take its shape (--rx-card-ar, set by le-recipes-ui.js) and show it whole, never cut to 4:3 */
+.rx-looks.is-photo .rx-tile-art img { object-fit: contain; }
+/* A look being applied: its card runs the skeleton sweep again, over the picture, until the look is on the photo */
+.rx-tile.is-busy .rx-tile-art::before { z-index: 3; opacity: 1; animation: rx-sweep 1.25s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+.rx-tile.is-busy { cursor: progress; }
+/* Press: the card, a sample and the bar buttons give under the pointer at once (UI-CRAFT 15) */
+.rx-tile:active .rx-tile-art, .rx-sample:active .rx-sample-pic { transform: var(--le-press, scale(0.98)); transition-duration: 60ms; }
+.rx-tb, .rx-chip, .rx-tab, .rx-sample-pic { transition: transform var(--le-dur-press, 120ms) var(--le-ease-out, ease), background-color var(--le-dur-press, 120ms), color var(--le-dur-press, 120ms); }
+.rx-tb:active:not(:disabled), .rx-chip:active, .rx-tab:active { transform: var(--le-press, scale(0.98)); transition-duration: 60ms; }
+.le-kbd .rx-tile:active .rx-tile-art, .le-kbd .rx-tb:active, .le-kbd .rx-chip:active, .le-kbd .rx-tab:active { transform: none; }
 @keyframes rx-shimmer { to { background-position: -150% 0; } }
 @keyframes rx-sweep { to { transform: translateX(100%); } }
-@media (prefers-reduced-motion: reduce) { .rx-tile-art, .rx-tile-art::before, .rx-sample-pic::before { animation: none; transition: none; } .rx-tile-art::before, .rx-sample-pic::before { transform: none; opacity: 0.5; } .rx-tile-art img.is-after, .rx-tile-line { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rx-tile-art, .rx-tile-art::before, .rx-sample-pic::before, .rx-tile.is-busy .rx-tile-art::before, .rx-sample.is-busy .rx-sample-pic::before { animation: none; transition: none; }
+  .rx-tile-art::before, .rx-sample-pic::before { transform: none; opacity: 0.5; }
+  .rx-tile-art img.is-after, .rx-tile-line, .rx-tb, .rx-chip, .rx-tab, .rx-sample-pic { transition: none; }
+  .rx-tile:active .rx-tile-art, .rx-sample:active .rx-sample-pic, .rx-tb:active, .rx-chip:active, .rx-tab:active { transform: none; }
+}
 
 /* Sliders (Adjust, strength) */
 .rx-sl { padding: 2px 0 4px; }
@@ -223,6 +238,8 @@ body.rx-has-photo .rx-empty { display: none; }
 .rx-sep { width: 1px; height: 24px; background: var(--border); margin: 0 6px; }
 .rx-notes { position: absolute; left: 50%; bottom: 64px; transform: translateX(-50%); max-width: min(560px, 90%); padding: 8px 12px; border-radius: 12px; background: var(--surface); border: 1px solid var(--border); font-size: 13px; box-shadow: var(--shadow, 0 4px 16px rgba(0, 0, 0, 0.12)); z-index: 2; }
 .rx-notes p { margin: 0; }
+/* The notice sits over the photo, clear of the zoom bar (desktop) and the tab bar (phone). */
+body.rx-app .toast { left: calc(50% + (var(--rx-rail-w) + var(--rx-panel-w)) / 2); bottom: 72px; }
 .rx-shared { position: absolute; left: 50%; top: 12px; transform: translateX(-50%); z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; max-width: min(640px, 92%); padding: 8px 8px 8px 14px; border-radius: 14px; background: var(--surface); border: 1px solid var(--border); box-shadow: var(--shadow, 0 4px 16px rgba(0, 0, 0, 0.12)); font-size: 13.5px; }
 .rx-shared span { color: var(--muted); }
 .rx-shared.is-bad { border-color: var(--err, #B42318); }
@@ -238,6 +255,14 @@ body.rx-has-photo .rx-empty { display: none; }
 .rx-dropzone b { font-size: 20px; }
 .rx-dropzone > span:not(.btn) { color: var(--muted); font-size: 14.5px; max-width: 40ch; }
 .rx-dropzone .btn { margin-top: 8px; pointer-events: none; }
+/* Opening a photo: the drop zone says so and runs the kit's skeleton sweep (le-motion.css) until the photo is on screen */
+.rx-dropzone { overflow: hidden; }
+.rx-dropzone > :not(.rx-dz-sk) { position: relative; }
+.rx-dz-sk { position: absolute; inset: 0; border-radius: 0; opacity: 0; transition: opacity var(--le-dur-ui, 160ms) var(--le-ease-out, ease); }
+.rx-dz-sk::after { animation-play-state: paused; }
+.rx-dropzone[aria-busy="true"] { cursor: progress; pointer-events: none; border-color: var(--ink); }
+.rx-dropzone[aria-busy="true"] .rx-dz-sk { opacity: 1; }
+.rx-dropzone[aria-busy="true"] .rx-dz-sk::after { animation-play-state: running; }
 .rx-empty-or { margin: 8px 0 0; font-size: 13px; font-weight: 650; color: var(--muted); }
 .rx-samples { display: grid; grid-template-columns: repeat(6, 84px); gap: 10px; }
 .rx-sample { display: grid; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); font: 600 12px var(--font); }
@@ -245,6 +270,10 @@ body.rx-has-photo .rx-empty { display: none; }
 .rx-sample-pic::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 25%, var(--rx-sheen, rgba(255, 255, 255, 0.75)) 50%, transparent 75%); transform: translateX(-100%); animation: rx-sweep 1.25s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
 :root[data-theme="dark"] .rx-sample-pic { --rx-sheen: rgba(255, 255, 255, 0.09); }
 .rx-sample-pic.is-in::before { animation: none; opacity: 0; }
+.rx-sample.is-busy .rx-sample-pic::before { z-index: 1; opacity: 1; animation: rx-sweep 1.25s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+.rx-sample.is-busy, .rx-sample[aria-busy="true"] { cursor: progress; }
+.rx-sample.is-busy .rx-sample-pic { outline: 2px solid var(--ink); outline-offset: 2px; }
+body.rx-opening .rx-sample:not(.is-busy) { opacity: 0.5; pointer-events: none; transition: opacity var(--le-dur-ui, 160ms); }
 .rx-sample img { display: block; width: 84px; height: 84px; object-fit: cover; border-radius: 12px; opacity: 0; transition: opacity 180ms var(--ease-out, ease); }
 .rx-sample-pic.is-in img { opacity: 1; }
 @media (hover: hover) { .rx-sample:hover .rx-sample-pic { outline: 2px solid var(--ink); outline-offset: 2px; } }
@@ -275,13 +304,18 @@ body.rx-has-photo .rx-empty { display: none; }
   .rx-top .rx-tb span, .rx-top .rx-filebtn span { display: none; }
   #rx-compare-btn { display: none; }
   .rx-top .btn-gold { min-height: 40px; padding: 0 12px; }
-  .rx-shell { display: flex; flex-direction: column; }
+  .rx-shell { display: flex; flex-direction: column; position: relative; }
   .rx-stage { order: 1; flex: 1; }
+  /* The sheet lies over the stage, above the tabs; the stage keeps the room it covers (less its rounded top). Its height is
+     --rx-sheet-h: unset it is half; the drag (LE.motion, le-recipes-ui.js) sets it when the sheet rests at another size. */
+  body.rx-sheet-on .rx-stage { margin-bottom: calc(var(--rx-sheet-h, min(46dvh, 420px)) - 18px); }
   .rx-panel {
-    order: 2; flex: none; height: min(46dvh, 420px); border-right: 0; border-top: 1px solid var(--border); border-radius: 18px 18px 0 0;
-    margin-top: -18px; position: relative; z-index: 3; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12); padding-top: 4px;
+    order: 2; flex: none; height: var(--rx-sheet-h, min(46dvh, 420px)); border-right: 0; border-top: 1px solid var(--border); border-radius: 18px 18px 0 0;
+    position: absolute; left: 0; right: 0; bottom: var(--rx-tabs-h); z-index: 3; box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12); padding-top: 4px;
     transition: transform 0.24s var(--ease-drawer, cubic-bezier(0.32, 0.72, 0, 1));
   }
+  /* pulled past full it rides up a little: this fills the strip under it */
+  .rx-panel.le-moving { box-shadow: 0 -8px 24px rgba(0, 0, 0, 0.12), 0 160px 0 0 var(--surface); }
   .rx-panel.is-dragging { transition: none; }
   body:not(.rx-sheet-on) .rx-panel { display: none; }
   /* The sheet slides up instead of popping in ("backwards" only, so a drag's inline transform still wins afterwards). */
@@ -289,6 +323,12 @@ body.rx-has-photo .rx-empty { display: none; }
   .rx-grab { display: flex; justify-content: center; align-items: center; width: calc(100% + 32px); margin: -4px -16px 4px; height: 28px; border: 0; background: none; cursor: grab; touch-action: none; position: sticky; top: -4px; z-index: 4; background: var(--surface); }
   .rx-grab i { width: 40px; height: 5px; border-radius: 999px; background: var(--border-strong, #B9B7C2); }
   .rx-strength { top: 24px; margin: 0 -16px 12px; padding-top: 4px; }
+  /* One line (name, slider, value) so the looks keep the room under it */
+  .rx-strength { display: grid; grid-template-columns: minmax(0, max-content) minmax(112px, 1fr) auto; align-items: center; column-gap: 12px; padding-bottom: 4px; }
+  .rx-strength .rx-sl-top { display: contents; }
+  .rx-strength label { order: 1; max-width: 42vw; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
+  .rx-strength input[type="range"] { order: 2; }
+  .rx-strength output { order: 3; }
   .rx-tabs {
     order: 3; flex: none; flex-direction: row; gap: 0; padding: 4px 4px env(safe-area-inset-bottom, 0px); height: var(--rx-tabs-h); box-sizing: border-box;
     border-right: 0; border-top: 1px solid var(--border); overflow: visible; position: relative; z-index: 4;
@@ -298,10 +338,18 @@ body.rx-has-photo .rx-empty { display: none; }
   body:not(.rx-sheet-on) .rx-tab[aria-selected="true"] { background: transparent; }
   .rx-looks { gap: 12px 10px; }
   .rx-tile-name { font-size: 13px; }
+  /* A portrait photo: three cards across, so a whole row (picture and name) fits in the sheet */
+  .rx-looks.is-tall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+  .rx-looks.is-tall .rx-ba { left: 4px; right: 4px; bottom: 4px; }
+  .rx-looks.is-tall .rx-ba span { padding: 2px 5px; }
+  .rx-looks.is-tall .rx-tile-name { font-size: 12.5px; }
   .rx-stagebar { padding: 6px; }
+  /* the sheet's rounded top overlaps the stage by 18 px: keep the zoom bar clear of it */
+  body.rx-sheet-on .rx-stagebar { padding-bottom: 24px; }
   .rx-stagebar .rx-tb { min-height: 44px; }
   .rx-zoom-val { min-width: 72px; }
   .rx-notes { bottom: 60px; }
+  body.rx-app .toast { left: 50%; bottom: calc(var(--rx-tabs-h) + 12px); }
   .rx-samples { grid-template-columns: repeat(3, 84px); }
   .rx-dropzone { padding: 28px 18px; }
   .rx-grip, .rx-ib { width: 40px; height: 44px; }
@@ -314,6 +362,10 @@ body.rx-has-photo .rx-nophoto-hint { display: none; }
 
 /* ---------- Working overlay: the spinner steps aside while the dotted overlay shows ---------- */
 .rx-view:has(.le-shim.is-on) .rx-spinner { opacity: 0 !important; }
+/* Download panel: a skeleton line while the full-size photo is drawn (the Download button shows the app's button spinner) */
+.rx-dl-est.is-wait { align-items: center; color: var(--muted); font-size: 13px; }
+.rx-dl-sk { display: block; width: 96px; height: 12px; border-radius: 6px; }
+.rx-dl-est:not(.is-wait) .rx-dl-sk { display: none; }
 .rx-batch-fmt { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 10px 0 12px; }
 .rx-batch-fmt .rx-muted-s { margin: 0; flex: 1 1 180px; }
 
@@ -359,6 +411,7 @@ body.rx-has-photo .rx-nophoto-hint { display: none; }
 @media (max-width: 760px) {
   .rx-dl { place-items: end stretch; padding: 0; }
   .rx-dl-box { width: 100%; max-height: 92dvh; border-radius: 20px 20px 0 0; transform: translateY(24px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .rx-dl-head { touch-action: none; }
   .rx-dl-acts .btn { flex: 1 1 auto; min-height: 44px; }
   .rx-dl-seg .rx-chip { min-height: 40px; }
 }

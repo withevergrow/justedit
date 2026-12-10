@@ -112,6 +112,8 @@
     layer.escape = function () { close(); };
     dlg.layer = layer;
     if (U().pushLayer) U().pushLayer(layer);
+    /* a phone: a sheet with a grip that follows the finger (le-motion.js) */
+    if (LE.motion && LE.motion.tall) LE.motion.tall(node.querySelector('.pls-sheet'), { head: node.querySelector('.pls-head'), on: function () { return !!dlg && dlg.node === node; }, close: function () { close(); } });
     node.querySelector('.pls-close').onclick = function () { close(); };
     node.querySelector('.pls-back').onclick = function () { if (dlg && dlg.back) dlg.back(); };
     node.addEventListener('mousedown', function (e) { if (e.target === node) close(); });

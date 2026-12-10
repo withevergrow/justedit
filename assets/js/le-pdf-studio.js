@@ -2183,7 +2183,7 @@
   }
   PS.openPanel = openPanel;
 
-  /* The phone sheet. Its sizes live in CSS (data-snap = closed | half | full). With LE.motion (le-motion.js) the change
+  /* The phone sheet. Its sizes live in CSS (data-snap = closed | peek | half | full). With LE.motion (le-motion.js) the change
      between them, and the finger on the grip, move the sheet by transform only: no height is animated and nothing is
      written per move but one transform. Without it the sheet still opens and closes (the CSS does it). */
   var sheet = { state: 'closed' };
@@ -2229,8 +2229,39 @@
   }
   PS.setSheet = setSheet;
 
+  /* The height each state gives the sheet in CSS (the box, before any transform), read with the state set for a moment. */
+  function sheetSize(state) {
+    var p = E.panel, was = p.getAttribute('data-snap'), hs = p.style.height;
+    p.style.height = '';
+    p.setAttribute('data-snap', state);
+    var hgt = p.offsetHeight;
+    p.setAttribute('data-snap', was);
+    p.style.height = hs;
+    return hgt;
+  }
   function bindSheet() {
     var handle = E.sheetHandle;
+    /* With LE.motion the grip, the header and the content move the sheet by the shared rules (LE.motion.grab): it rests at
+       a peek, at half or at full; the content scrolls at full, and a drag down from content at its top pulls the sheet. */
+    if (LE.motion && LE.motion.grab && LE.motion.sheet) {
+      LE.motion.grab({
+        sheet: { follow: function (px) { var drv = sheetDriver(); if (drv) drv.follow(px); }, visible: function () { var drv = sheetDriver(); return drv ? drv.visible() : E.panel.getBoundingClientRect().height; } },
+        handles: [handle, $('.ps-panel-head', E.panel)], host: E.panel, body: E.panelBody,
+        on: function () { return isPhone() && !!sheetDriver() && sheet.state !== 'closed'; },
+        sizes: function () {
+          var half = sheetSize('half'), full = sheetSize('full'), peek = sheetSize('peek'), out = { half: half };
+          if (full > half + 24) out.full = full;
+          if (half > peek + 64) out.peek = peek;
+          return out;
+        },
+        at: function () { return sheet.state; },
+        begin: function () { E.panel.classList.add('is-dragging'); },
+        go: function (name) { E.panel.classList.remove('is-dragging'); setSheet(name); },
+        close: function () { E.panel.classList.remove('is-dragging'); setSheet('closed'); },
+        tap: function () { E.panel.classList.remove('is-dragging'); setSheet(sheet.state === 'half' ? 'full' : 'half'); }
+      });
+      return;
+    }
     var st = null;
     handle.addEventListener('pointerdown', function (e) {
       if (!isPhone()) return;
@@ -2755,9 +2786,25 @@
   function buildMore() {
     var box = $('#ps-more');
     if (!box || box.firstChild) return;
-    box.innerHTML = '<div class="ps-more-grid">' + MORE.map(function (m) {
+    box.innerHTML = '<div class="ps-more-grip" aria-hidden="true"><i></i></div><div class="ps-more-grid">' + MORE.map(function (m) {
       return '<button type="button" class="ps-more-it" data-more-go="' + m[0] + '"><span class="ps-more-ic">' + pathIcon(MORE_ICON[m[0]]) + '</span><strong>' + m[1] + '</strong><small>' + m[2] + '</small></button>';
     }).join('') + '</div>';
+    /* Its grip and its tiles pull it down to close, by the shared sheet rules (LE.motion.grab); it is as tall as its tiles. */
+    if (LE.motion && LE.motion.grab && LE.motion.sheet) {
+      var drv = LE.motion.sheet(box, { onRest: function () { box.style.height = ''; drv.forget(); } });
+      var nat = function () { var hs = box.style.height; box.style.height = ''; var n = box.offsetHeight; box.style.height = hs; return n; };
+      var shut = function (v) { drv.snap(0, { velocity: v || 0, done: function () { closeMore(); var t = $('.ps-rail [data-more]'); if (t) t.classList.remove('is-on'); } }); };
+      LE.motion.grab({
+        sheet: drv, handles: [$('.ps-more-grip', box)], host: box, body: box,
+        on: function () { return isPhone() && !box.hidden; },
+        sizes: function () { return { half: nat() }; },
+        at: function () { return 'half'; },
+        shown: function () { if (!drv.moving()) drv.forget(); return drv.visible(); },
+        go: function () { drv.snap(nat()); },
+        close: function (fl) { shut(fl.velocity); },
+        tap: function () { shut(0); }
+      });
+    }
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-more-go]');
       if (!b) return;

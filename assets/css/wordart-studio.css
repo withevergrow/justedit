@@ -130,3 +130,5 @@
 .sxwa-tile:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
 @media (hover: hover) and (pointer: fine) { .sxwa-tile:hover { border-color: var(--border); } }
 @media (prefers-reduced-motion: reduce) { .sxwa-tile { transition: border-color 160ms ease; } }
+/* Phone: the shape list is part of the settings sheet's own scroll (studio-lab.css, the pane is a sheet there). */
+@media (max-width: 760px) { .sx-lab-sheet .sxwa-shapepick .sx-lab-shapes { max-height: none; overflow: visible; } }

@@ -236,6 +236,7 @@
       d = build();
       document.body.appendChild(d);
       try { d.showModal(); } catch (e) { d.setAttribute('open', ''); }
+      if (window.IT && IT.sheet) IT.sheet(d, { mq: '(max-width: 640px)', head: '.lw-head', close: function () { close(); } });   /* a phone: grip and drag */
       document.documentElement.classList.add('lw-open');
       show(opts.step || 0);
       requestAnimationFrame(function () { requestAnimationFrame(function () { if (d) d.classList.add('is-on'); }); });

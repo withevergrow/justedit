@@ -251,6 +251,7 @@
     paintOnline(g);
     if (!off) off = on(function (c) { paintStats(g, c); });
     if (!g.open) { try { g.showModal(); } catch (e) { g.setAttribute('open', ''); } }
+    if (window.IT && IT.sheet) IT.sheet(g, { mq: '(max-width: 560px)', head: '.lt-head', close: close });   /* a phone: grip and drag */
     var x = g.querySelector('[data-lt-close]');
     try { x.focus({ preventScroll: true }); } catch (e) {}
     return g;

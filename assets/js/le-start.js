@@ -230,6 +230,7 @@
     var g = dialog();
     g.innerHTML = '<div class="ls-sheet">' + html + '</div>';
     if (!g.open) { try { g.showModal(); } catch (e) { g.setAttribute('open', ''); } }
+    if (window.IT && IT.sheet) IT.sheet(g, { mq: '(max-width: 560px)', close: function () { remember({ seen: 1 }); closeAll(); } });   /* a phone: grip and drag */
     var f = g.querySelector(focusSel || '.ls-tile, .btn-gold, .btn-primary, button');
     if (f) try { f.focus({ preventScroll: true }); } catch (e) {}
     var x = g.querySelector('[data-ls-close]');

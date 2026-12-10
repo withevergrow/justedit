@@ -11,7 +11,7 @@
   var H = P._hooks = P._hooks || {};
   var ROW = 56;
   var OVERSCAN = 6;
-  var state = { style: '', feel: '', script: '', view: 'all', q: '', scroll: 0, intent: '' };
+  var state = { style: '', feel: '', script: '', view: 'all', q: '', scroll: 0, intent: '', cardOpen: false };
   var pv = null;
   var told = {};
   var offlineSet = null;
@@ -272,8 +272,8 @@
     var bar = c.h('<div class="sf-bar sx-sticky"></div>');
     var all = FX.list();
     bar.innerHTML = '<label class="sf-search"><span class="sr-only">Search fonts</span><input type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Search ' + all.length + ' fonts" value="' + esc(state.q) + '"></label>' +
-      '<div class="sf-filters" data-le-help="fonts.filters">' + select('style', 'Style', 'Style', FX.labels.style) + select('feel', 'Feel', 'Feel', FX.labels.feel) + select('script', 'Language', 'Language', scriptsInLibrary(FX)) + '</div>' +
-      '<div class="sf-views sx-chips is-scroll" role="group" aria-label="Show"></div>';
+      '<div class="sf-tools"><div class="sf-filters" data-le-help="fonts.filters">' + select('style', 'Style', 'Style', FX.labels.style) + select('feel', 'Feel', 'Feel', FX.labels.feel) + select('script', 'Language', 'Language', scriptsInLibrary(FX)) + '</div>' +
+      '<div class="sf-views sx-chips is-scroll" role="group" aria-label="Show"></div></div>';
     root.appendChild(bar);
     var views = [['all', 'All'], ['recent', 'Recent'], ['favourites', 'Favourites'], ['design', 'In this design'], ['saved', 'Saved on this device']];
     if (FX.list({ source: 'justedit' }).length) views.push(['originals', 'JustEdit originals']);
@@ -451,9 +451,19 @@
       card.innerHTML = '<p class="sf-note">This text uses <b>' + esc(l.font) + '</b>, which is not in the library. Pick a font below to replace it.</p>';
       return card;
     }
-    card.innerHTML = '<div class="sf-cur-head"><div><span class="sf-cur-name">' + esc(f.family) + '</span><small>' + esc(metaLine(f)) + '</small></div></div>' +
+    /* On a phone the card folds to its first line (the list gets the room): Font options opens the rest. */
+    card.innerHTML = '<div class="sf-cur-head"><div><span class="sf-cur-name">' + esc(f.family) + '</span><small>' + esc(metaLine(f)) + '</small></div>' +
+      '<button type="button" class="btn btn-ghost btn-sm sf-cur-more" aria-expanded="' + !!state.cardOpen + '">' + (state.cardOpen ? 'Hide options' : 'Font options') + '</button></div>' +
       '<div class="sf-cur-weight" data-le-help="fonts.weight"></div><div class="sf-pairs" hidden><span class="sf-label" data-le-help="fonts.pairs">Goes well with</span><div class="sf-pair-list"></div></div>' +
       '<div class="sf-cur-save"></div>';
+    card.classList.toggle('is-open', !!state.cardOpen);
+    var more = card.querySelector('.sf-cur-more');
+    more.onclick = function () {
+      state.cardOpen = !state.cardOpen;
+      card.classList.toggle('is-open', state.cardOpen);
+      more.setAttribute('aria-expanded', String(state.cardOpen));
+      more.textContent = state.cardOpen ? 'Hide options' : 'Font options';
+    };
     var name = card.querySelector('.sf-cur-name');
     name.style.fontFamily = FX.css(f.family);
     FX.load(f.family, { weights: [l.weight || 400], text: f.family }).then(function () { name.classList.add('is-ready'); }, function () {});
@@ -546,6 +556,9 @@
 
   P.fonts = {
     title: 'Fonts', eyebrow: 'Font library', select: true,
+    /* Phone: with text selected the sheet opens at half, so a font tried from the list shows on the words above it; a drag up
+       on the list gives it the whole sheet. With nothing selected (a font picked adds new text) it opens at full. */
+    sheet: function (c) { return textIds(c).length ? 'half' : 'full'; },
     render: function (c, body) { render(c, body); },
     close: function (c) { cancelPreview(c); }
   };

@@ -1015,8 +1015,17 @@
     d.documentElement.classList.add('pk-sheet-open');
     bind(body);
     var opener = d.activeElement, cur = o.detent || 'half';
+    /* With LE.motion (le-motion.js) the sheet moves by transform and by the shared sheet rules (LE.motion.grab): it follows
+       the finger from the grip or the header, and from the content (below full a drag up raises it before the content
+       scrolls; a drag down on content at its top lowers it); it rests at peek, half or full, and closes when pulled or flicked
+       down. Without it, the grip and the header drag it as before. */
+    var M = global.LE && global.LE.motion, drv = M && M.sheet && M.grab ? M.sheet(sh, { max: function () { return px('full'); } }) : null;
     function px(name) { var vh = innerHeight; return name === 'peek' ? 140 : name === 'full' ? Math.round(vh * 0.92) : Math.round(vh * 0.56); }
-    function snap(name) { cur = name; sh.setAttribute('data-detent', name); sh.style.setProperty('--pk-sheet-h', px(name) + 'px'); }
+    function snap(name, fl) {
+      cur = name; sh.setAttribute('data-detent', name);
+      if (drv && wrap.classList.contains('is-on')) drv.snap(px(name), { velocity: fl && fl.velocity });
+      else sh.style.setProperty('--pk-sheet-h', px(name) + 'px');
+    }
     function close() {
       wrap.classList.remove('is-on');
       d.removeEventListener('keydown', key, true);
@@ -1030,20 +1039,31 @@
     }
     x.onclick = close; scrim.onclick = close;
     d.addEventListener('keydown', key, true);
-    /* Dragging the grip or the header: the sheet follows the finger, then snaps to the nearest detent (or closes). */
-    var dg = null;
-    function down(e) { if (e.target.closest('button')) return; dg = { y: e.clientY, h: sh.getBoundingClientRect().height, t: Date.now() }; sh.classList.add('is-drag'); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} }
-    function move(e) { if (!dg) return; var hh = Math.max(60, Math.min(innerHeight * 0.92, dg.h - (e.clientY - dg.y))); sh.style.setProperty('--pk-sheet-h', hh + 'px'); }
-    function up(e) {
-      if (!dg) return;
-      var hh = sh.getBoundingClientRect().height, v = (e.clientY - dg.y) / Math.max(1, Date.now() - dg.t);
-      sh.classList.remove('is-drag'); dg = null;
-      if (hh < px('peek') - 50 || v > 1.2 && cur === 'peek') { close(); return; }
-      var names = ['peek', 'half', 'full'];
-      if (Math.abs(v) > 0.6) { var k = names.indexOf(cur) + (v < 0 ? 1 : -1); if (k < 0) { close(); return; } snap(names[Math.min(2, k)]); return; }
-      snap(names.reduce(function (a, b) { return Math.abs(px(b) - hh) < Math.abs(px(a) - hh) ? b : a; }));
+    if (drv) {
+      M.grab({
+        sheet: drv, handles: [grip, head], host: sh, body: body,
+        on: function () { return wrap.classList.contains('is-on'); },
+        sizes: function () { return { peek: px('peek'), half: px('half'), full: px('full') }; },
+        at: function () { return cur; },
+        go: function (name, fl) { snap(name, fl); },
+        close: function (fl) { drv.snap(0, { velocity: fl.velocity, done: close }); }
+      });
+    } else {
+      /* Dragging the grip or the header: the sheet follows the finger, then snaps to the nearest detent (or closes). */
+      var dg = null;
+      var down = function (e) { if (e.target.closest('button')) return; dg = { y: e.clientY, h: sh.getBoundingClientRect().height, t: Date.now() }; sh.classList.add('is-drag'); try { e.currentTarget.setPointerCapture(e.pointerId); } catch (er) {} };
+      var move = function (e) { if (!dg) return; var hh = Math.max(60, Math.min(innerHeight * 0.92, dg.h - (e.clientY - dg.y))); sh.style.setProperty('--pk-sheet-h', hh + 'px'); };
+      var up = function (e) {
+        if (!dg) return;
+        var hh = sh.getBoundingClientRect().height, v = (e.clientY - dg.y) / Math.max(1, Date.now() - dg.t);
+        sh.classList.remove('is-drag'); dg = null;
+        if (hh < px('peek') - 50 || v > 1.2 && cur === 'peek') { close(); return; }
+        var names = ['peek', 'half', 'full'];
+        if (Math.abs(v) > 0.6) { var k = names.indexOf(cur) + (v < 0 ? 1 : -1); if (k < 0) { close(); return; } snap(names[Math.min(2, k)]); return; }
+        snap(names.reduce(function (a, b) { return Math.abs(px(b) - hh) < Math.abs(px(a) - hh) ? b : a; }));
+      };
+      [grip, head].forEach(function (n) { n.addEventListener('pointerdown', down); n.addEventListener('pointermove', move); n.addEventListener('pointerup', up); n.addEventListener('pointercancel', up); });
     }
-    [grip, head].forEach(function (n) { n.addEventListener('pointerdown', down); n.addEventListener('pointermove', move); n.addEventListener('pointerup', up); n.addEventListener('pointercancel', up); });
     snap(cur);
     requestAnimationFrame(function () { requestAnimationFrame(function () { wrap.classList.add('is-on'); var f = focusables(body)[0]; try { (f || sh).focus({ preventScroll: true }); } catch (e) {} }); });
     return { el: sh, body: body, head: head, snap: snap, close: close };

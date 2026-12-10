@@ -992,6 +992,8 @@
     node.addEventListener('keydown', function (e) { e.stopPropagation(); });
     node.addEventListener('mousedown', function (e) { if (e.target === node) close(); });
     node.querySelector('.tpgx-close').onclick = function () { close(); };
+    /* a phone: a sheet with a grip that follows the finger (le-motion.js) */
+    if (LE.motion && LE.motion.tall) LE.motion.tall(node.querySelector('.tpgx-sheet'), { head: node.querySelector('.tpgx-head'), on: function () { return FULL === api; }, close: function () { close(); } });
     function close(applied) {
       if (FULL !== api) return;
       FULL = null;

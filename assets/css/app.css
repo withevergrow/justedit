@@ -4202,3 +4202,9 @@ body:not(.sx-body):not(.ps-body) :is(.le-dialog input, .le-apps-find input, .xp-
 .le-qs-btn kbd { display: inline-flex; align-items: center; justify-content: center; min-width: 18px; height: 18px; margin-left: 2px; padding: 0 4px; border-radius: 5px;
   font: 600 11px/1 var(--font, system-ui); color: var(--muted, #6B6778); border: 1px solid var(--line, rgba(0, 0, 0, 0.14)); background: transparent; }
 @media (hover: none) and (pointer: coarse), (max-width: 1100px) { .le-qs-btn kbd { display: none; } }
+
+/* Phone sheets made from a dialog (IT.sheet in app.js): the grip, and the header it shares the drag with. */
+.le-grip { display: none; }
+.le-is-sheet > .le-grip { display: block; position: absolute; z-index: 5; top: 0; left: 50%; width: 128px; height: 22px; margin-left: -64px; cursor: grab; touch-action: none; }
+.le-is-sheet > .le-grip::before { content: ""; display: block; width: 40px; height: 5px; margin: 8px auto 0; border-radius: 99px; background: var(--border-hover, var(--border)); }
+.le-is-sheet > .le-grip.is-in { position: sticky; left: auto; margin: -14px auto -6px; }

@@ -624,6 +624,13 @@
     LE.pk.chips(tools, cats.map(function (cat) { return { id: cat[0], label: cat[1] }; }), { value: ST.cat, label: 'Categories', onChange: function (id) { ST.cat = id; filter(); } });
 
     var grid = c.h('<div class="sxr-grid" role="list"></div>');
+    /* The cards show the selected photo whole, in its own shape (a portrait photo gets portrait cards), never cut to 4:3.
+       The frame follows the photo between 2:3 and 16:9; a taller or wider photo sits whole inside it. */
+    var shape = layer && layerSource(c, layer, 260);
+    if (shape) {
+      grid.classList.add('is-photo');
+      grid.style.setProperty('--sxr-card-ar', String(Math.round(Math.max(2 / 3, Math.min(16 / 9, shape.canvas.width / shape.canvas.height)) * 10000) / 10000));
+    }
     wrap.appendChild(grid);
     var empty = c.h('<p class="sxr-empty" hidden>No look matches. Try another word, or import one.</p>');
     wrap.appendChild(empty);

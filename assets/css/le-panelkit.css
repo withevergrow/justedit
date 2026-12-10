@@ -742,7 +742,8 @@ html:root .pk-slider.pk-slider > input[type="range"]::-webkit-slider-thumb {
 }
 .pk-sheet-wrap.is-on .pk-sheet { transform: none; }
 .pk-sheet.is-drag { transition: none; }
-.pk-sheet-grip { flex: none; width: 36px; height: 5px; margin: 6px auto 0; border-radius: 3px; background: var(--border-hover, var(--line)); }
+.pk-sheet-grip { position: relative; flex: none; width: 36px; height: 5px; margin: 6px auto 0; border-radius: 3px; background: var(--border-hover, var(--line)); touch-action: none; cursor: grab; }
+.pk-sheet-grip::before { content: ""; position: absolute; inset: -6px -24px; }   /* a finger-sized hit area around the 36 x 5 bar */
 .pk-sheet > .pk-head { min-height: var(--pk-head-h-sheet); touch-action: none; cursor: grab; padding-right: 4px; }
 .pk-sheet > .pk-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 0 var(--pk-pad) calc(var(--pk-pad-b) + env(safe-area-inset-bottom, 0px)); }
 .pk-iconbtn {

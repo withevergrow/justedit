@@ -494,6 +494,18 @@
         wait.remove();
         var shown = r.items.slice();
         var body = pk().section(freeW, { title: 'Free photos', count: r.total, help: 'photos-free', desc: chip ? view.chipName() + ' collection' : '', more: function () { view.onMore('free'); }, moreLabel: r.total ? null : 'See all' });
+        /* "All N" counts what See all can show: our collection's matches, then each online library's own count as it answers,
+           with "+" while one is still looking. A library that could not answer adds none, so the number drops again. */
+        var allBtn = body.parentNode && body.parentNode.querySelector('.pk-more'), libN = {};
+        var allLabel = function (looking) {
+          if (!allBtn) return;
+          var n = r.total;
+          Object.keys(libN).forEach(function (id) { n += libN[id]; });
+          var t = n ? 'All ' + n.toLocaleString() + (looking ? '+' : '') : 'See all';
+          if (allBtn.textContent !== t) allBtn.textContent = t;
+          allBtn.setAttribute('data-n', String(n));
+          if (looking) allBtn.setAttribute('data-looking', 'true'); else allBtn.removeAttribute('data-looking');
+        };
         if (r.fix && q && r.fix.toLowerCase() !== q.toLowerCase()) {
           var dym = document.createElement('p');
           dym.className = 'ph-note ph-dym';
@@ -536,9 +548,13 @@
         var lib = {};
         on.forEach(function (id) { lib[id] = { s: 'busy' }; });
         /* Try again asks only the library that failed; the photos already here stay. */
+        var looking = function () { return on.some(function (id) { return lib[id].s === 'busy' || lib[id].s === 'slow'; }); };
+        allLabel(true);
         var line = libStatus(body, lib, function (id) {
           if (my !== gen || !root.isConnected || !lib[id]) { draw(); return; }
           lib[id] = { s: 'busy' };
+          delete libN[id];
+          allLabel(true);
           line.paint();
           room = Math.max(room, cols(view.host));   /* its photos get a row of their own, even if the others filled theirs */
           ask([id]);
@@ -577,6 +593,7 @@
         var finish = function () {
           if (my !== gen || !root.isConnected) return;
           line.paint();
+          allLabel(looking());
           if (!shown.length) {
             var done = on.every(function (id) { return lib[id].s === 'done'; });
             counts.free = done ? 0 : null;
@@ -596,11 +613,13 @@
             onEach: function (items, id, res) {
               if (my !== gen || !root.isConnected) return;
               lib[id] = { s: 'done' };
+              libN[id] = Math.max(Number(res && res.total) || 0, (items || []).length);
               addOnline(items, id);
               finish();
             },
             onFail: function (err, id) {
               if (my !== gen || !root.isConnected) return;
+              delete libN[id];
               lib[id] = { s: err && err.offline ? 'offline' : err && err.status === 401 ? 'key' : err && err.status === 429 ? 'rest' : err && err.timeout ? 'timeout' : 'failed', left: err && err.retryAfter, budget: err && err.budget };
               finish();
             }

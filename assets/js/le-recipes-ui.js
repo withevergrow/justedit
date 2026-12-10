@@ -280,13 +280,88 @@
   function redo() { if (!ST.redo.length) return; ST.undo.push(lastSnap); restore(ST.redo.pop()); paintUndo(); }
   function paintUndo() { $('rx-undo').disabled = !ST.undo.length; $('rx-redo').disabled = !ST.redo.length; }
 
+  /* ---------- Busy feedback ----------
+     A control that starts something slow answers at once: aria-busy (a .btn swaps its label for the app's small spinner,
+     a look card runs its skeleton sweep again) until the change is on screen. */
+  function busyOn(el) {
+    if (!el) return function () {};
+    el.setAttribute('aria-busy', 'true');
+    el.classList.add('is-busy');
+    return function () { el.removeAttribute('aria-busy'); el.classList.remove('is-busy'); };
+  }
+  /* Opening a photo: the drop zone shows that it is working (no photo is on screen yet), or the working overlay covers the
+     photo it replaces. */
+  var opening = { n: 0, shim: null };
+  function openingOn() {
+    if (opening.n++) return;
+    document.body.classList.add('rx-opening');
+    $('rx-dropzone').setAttribute('aria-busy', 'true');
+    $('rx-dropzone').querySelector('.btn').classList.add('is-loading');
+    $('rx-dz-title').textContent = 'Opening your photo…';
+    $('rx-dz-sub').textContent = 'It opens on this device. Nothing is uploaded.';
+    if (ST.photo && document.body.classList.contains('rx-has-photo')) opening.shim = working('Opening your photo on this device', 120);
+  }
+  function openingOff(photoShown) {
+    /* the new photo is on screen: the overlay over the old one goes now, even while a sample's fetch is still counted */
+    if (photoShown && opening.shim) { opening.shim.stop(); opening.shim = null; }
+    if (!opening.n || --opening.n) return;
+    document.body.classList.remove('rx-opening');
+    $('rx-dropzone').removeAttribute('aria-busy');
+    $('rx-dropzone').querySelector('.btn').classList.remove('is-loading');
+    $('rx-dz-title').textContent = 'Open a photo to start';
+    $('rx-dz-sub').textContent = 'Drop it here, paste it, or choose one. Every look is shown on it.';
+    if (opening.shim) { opening.shim.stop(); opening.shim = null; }
+  }
+
   /* ---------- Photo ---------- */
+  /* Decodes a photo upright. Phone cameras store a portrait photo sideways with an EXIF orientation. Browsers now turn it
+     while decoding even when asked not to (the "none" option LE.load asks for is gone), and LE.load then turned it a
+     second time, so a portrait photo opened on its side, in landscape, and every card and the download followed it.
+     `from-image` is the standard way to ask for the upright picture. A one-time probe (a 2 x 1 JPEG marked "turn right")
+     checks that this browser honours it; where it does not, or for what it cannot read (HEIC, SVG), LE.load decodes. */
+  var orientJob = null;
+  function decoderTurns() {
+    if (!orientJob) {
+      orientJob = new Promise(function (ok) {
+        if (!window.createImageBitmap) { ok(false); return; }
+        var c = document.createElement('canvas'); c.width = 2; c.height = 1;
+        c.getContext('2d').fillRect(0, 0, 2, 1);
+        c.toBlob(function (b) {
+          if (!b) { ok(false); return; }
+          b.arrayBuffer().then(function (buf) {
+            var j = new Uint8Array(buf);
+            var app1 = new Uint8Array([0xFF, 0xE1, 0x00, 0x22, 0x45, 0x78, 0x69, 0x66, 0x00, 0x00, 0x4D, 0x4D, 0x00, 0x2A, 0x00, 0x00, 0x00, 0x08, 0x00, 0x01,
+              0x01, 0x12, 0x00, 0x03, 0x00, 0x00, 0x00, 0x01, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]);
+            var f = new Blob([j.subarray(0, 2), app1, j.subarray(2)], { type: 'image/jpeg' });
+            return createImageBitmap(f, { imageOrientation: 'from-image' }).then(function (bmp) {
+              var turned = bmp.height > bmp.width;
+              if (bmp.close) bmp.close();
+              ok(turned);
+            });
+          }).catch(function () { ok(false); });
+        }, 'image/jpeg', 0.9);
+      });
+    }
+    return orientJob;
+  }
+  function loadPhoto(file) {
+    return decoderTurns().then(function (turns) {
+      if (!turns) return LE.load(file);
+      return createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (bmp) {
+        var c = document.createElement('canvas'); c.width = bmp.width; c.height = bmp.height;
+        c.getContext('2d').drawImage(bmp, 0, 0);
+        if (bmp.close) bmp.close();
+        return c;
+      }, function () { return LE.load(file); });
+    });
+  }
   var PREVIEW_MAX = 1600;
   function usePhoto(file, opts) {
     opts = opts || {};
     if (!file || (file.type && !/^image\//.test(file.type))) { say('Choose an image file.'); return Promise.resolve(false); }
     stage.classList.add('is-busy');
-    return LE.load(file).then(function (cv) {
+    openingOn();
+    return loadPhoto(file).then(function (cv) {
       if (!cv || !cv.width || !cv.height) throw new Error('empty');
       var old = [ST.photo, ST.photoFull];
       ST.photoFull = Math.max(cv.width, cv.height) > 4096 ? LE.fit(cv, 4096) : cv;
@@ -299,23 +374,27 @@
       ST.sample = !!opts.sample;
       ST.zoom = 0;
       dropPhotoThumbs();
+      var first = !document.body.classList.contains('rx-has-photo');
       document.body.classList.add('rx-has-photo');
       $('rx-photo-name').textContent = ST.sample ? 'Sample photo' : ST.photoName;
-      renderBefore();
+      openingOff(true);
+      renderBefore({ fresh: true });
+      if (first && LE.motion) LE.motion.reveal(box);
       paintLooks();
       if (!opts.quiet) say(ST.sample ? 'Sample photo opened.' : 'Photo opened. It stays on this device.');
       /* Phone: the looks are why the photo was opened, so the Looks sheet comes up with it (it was closed, with the
          Looks tab still marked, and nothing said where the looks went). */
       if (phone() && !opts.quiet && !document.body.classList.contains('rx-sheet-on')) setTab(ST.tab === 'looks' || !ST.look ? 'looks' : ST.tab);
       return true;
-    }).catch(function () { stage.classList.remove('is-busy'); say('That image could not be read. Try a JPG, PNG or WebP photo.'); return false; });
+    }).catch(function () { openingOff(); stage.classList.remove('is-busy'); say('That image could not be read. Try a JPG, PNG or WebP photo.'); return false; });
   }
   function openSample(id, quiet) {
     stage.classList.add('is-busy');
+    openingOn();
     return fetchCover(id).then(function (f) { return usePhoto(f, { sample: true, quiet: quiet }); }, function () {
       var c = LE.sample('scene');
       return LE.toBlob(c, 'image/jpeg', 0.9).then(function (b) { return usePhoto(new File([b], 'sample.jpg', { type: 'image/jpeg' }), { sample: true, quiet: quiet }); });
-    });
+    }).then(function (ok) { openingOff(); return ok; }, function () { openingOff(); return false; });
   }
 
   /* ---------- Canvas, compare and zoom ---------- */
@@ -331,12 +410,15 @@
   var JS_DIR = ((document.querySelector('script[src*="le-recipes-ui.js"]') || {}).src || '').replace(/le-recipes-ui\.js.*$/, '');
   function working(text, delay) {
     var h = null, off = false, f = null, tx = null;
-    if (JS_DIR) LE.lazy(JS_DIR + 'le-ai-shimmer.js').then(function () {
+    function go() {
       if (off || !LE.aiShimmer) return;
       h = LE.aiShimmer.attach(box, { text: text, delay: delay == null ? 140 : delay });
       if (tx) h.setText(tx);
       if (f != null) h.setProgress(f);
-    }, function () {});
+    }
+    /* Once the overlay's script is here it attaches in the same moment (its own delay keeps quick jobs from flickering). */
+    if (LE.aiShimmer) go();
+    else if (JS_DIR) LE.lazy(JS_DIR + 'le-ai-shimmer.js').then(go, function () {});
     return {
       setProgress: function (v) { f = v; if (h) h.setProgress(v); },
       setText: function (t) { tx = t; if (h) h.setText(t); },
@@ -352,35 +434,48 @@
     target.getContext('2d').drawImage(src, 0, 0);
   }
   /* The original with this recipe's crop and rotation, so before and after line up. */
-  function renderBefore() {
-    if (!ST.photo) return;
+  function renderBefore(opts) {
+    if (!ST.photo) return Promise.resolve();
+    opts = opts || {};
     var t = ++tokens.before;
     stage.classList.add('is-busy');
     var g = geoSteps(ST.photo);
-    (g.length ? LE.applySteps(ST.photo, g) : Promise.resolve({ canvas: ST.photo })).then(function (res) {
+    return (g.length ? LE.applySteps(ST.photo, g) : Promise.resolve({ canvas: ST.photo })).then(function (res) {
       if (t !== tokens.before) return;
       if (beforeCanvas && beforeCanvas !== ST.photo && beforeCanvas !== res.canvas) { beforeCanvas.width = 0; beforeCanvas.height = 0; }
       beforeCanvas = res.canvas;
       drawTo(cvBefore, beforeCanvas);
+      /* A new photo, or a crop or turn that changes the shape: the "after" still holds the last picture, stretched to the
+         new shape until the look is drawn again. Show the new picture there at once, and the working overlay while the
+         look is applied to it. */
+      if (opts.fresh || cvAfter.width !== beforeCanvas.width || cvAfter.height !== beforeCanvas.height) {
+        drawTo(cvAfter, beforeCanvas);
+        if (hasEdits()) shimOn(ST.look ? 'Applying the look on this device' : 'Applying your changes on this device');
+      }
       box.style.setProperty('--ar', String(beforeCanvas.width / beforeCanvas.height));
       layout();
-      renderAfter();
+      return renderAfter();
     });
   }
+  /* Anything that changes the picture: a look, an adjustment, a step. */
+  function hasEdits() { return !!(ST.look || ST.rows.length || ST.fx.length || adjStep()); }
   var afterTimer = 0;
   function renderSoon() { clearTimeout(afterTimer); afterTimer = setTimeout(renderAfter, 50); }
+  /* Resolves when this picture is on screen, or when a newer render has replaced it. */
   function renderAfter() {
-    if (!ST.photo || !beforeCanvas) return;
+    if (!ST.photo || !beforeCanvas) return Promise.resolve();
     var t = ++tokens.after;
     stage.classList.add('is-busy');
+    box.setAttribute('aria-busy', 'true');
     var wf = compose(ST.photo);
     var noGeo = { metadata: wf.metadata, steps: wf.steps.filter(function (s) { return !/^my-(rotate|flip-h|flip-v|crop)$/.test(s.id); }), fx: wf.fx, compatibility: wf.compatibility };
-    render(beforeCanvas, noGeo).then(function (res) {
+    return render(beforeCanvas, noGeo).then(function (res) {
       if (t !== tokens.after) { release(res.canvas); return; }
       drawTo(cvAfter, res.canvas);
       release(res.canvas);
       shimOff();
       stage.classList.remove('is-busy');
+      box.removeAttribute('aria-busy');
       box.classList.add('is-ready');
       $('rx-notes').innerHTML = res.notes.map(function (n) { return '<p>' + esc(n) + '</p>'; }).join('');
       $('rx-notes').hidden = !res.notes.length;
@@ -473,6 +568,20 @@
      of the six sample photos, a different one card to card. Cards draw lazily (in view, one at a time, when the page is
      idle) on small canvases, cached per look and picture, so scrolling stays smooth. */
   var CARD_W = 360, CARD_H = 270;
+  /* With the person's photo open the cards take the photo's own shape (a portrait photo gets portrait cards), drawn whole,
+     never cut to 4:3. The card's frame follows the photo between 2:3 and 16:9; a taller or wider photo sits whole inside
+     that frame. Each card picture keeps about the pixels of a 4:3 card, so a portrait card costs no more to draw. */
+  var CARD_MIN_AR = 2 / 3, CARD_MAX_AR = 16 / 9;
+  function photoAr() { return ST.photo ? ST.photo.width / ST.photo.height : CARD_W / CARD_H; }
+  function cardAr() { return Math.max(CARD_MIN_AR, Math.min(CARD_MAX_AR, photoAr())); }
+  function fitCard(src) {
+    var ar = src.width / src.height, w = Math.round(Math.sqrt(CARD_W * CARD_H * ar)), h = Math.round(w / ar);
+    w = Math.max(1, Math.min(src.width, w)); h = Math.max(1, Math.min(src.height, h));
+    var c = document.createElement('canvas'); c.width = w; c.height = h;
+    var x = c.getContext('2d'); x.imageSmoothingQuality = 'high';
+    x.drawImage(src, 0, 0, w, h);
+    return c;
+  }
   var thumbs = {};     /* look key -> object URL of the look's picture */
   var bases = {};      /* picture key -> Promise<{ canvas, url }> (the "before") */
   var tq = [], tbusy = false;
@@ -500,7 +609,7 @@
         bases[key].catch(function () { delete bases[key]; });
         return bases[key];
       }
-      var made = Promise.resolve(coverCrop(ST.photo, CARD_W, CARD_H));
+      var made = Promise.resolve(fitCard(ST.photo));
       bases[key] = made.then(function (cv) { return blobUrl(cv).then(function (u) { return { canvas: cv, url: u }; }); });
       bases[key].catch(function () { delete bases[key]; });
     }
@@ -586,23 +695,55 @@
     if (LE.userRecipes.get(wf.metadata.id) && !R.isBuiltin(wf.metadata.id)) return 'Yours';
     return R.categoryLabel(wf.metadata.category) || 'Look';
   }
-  function paintLooks() {
+  /* The look being applied: its card is busy until the look is on the photo. By id, because the cards can be drawn again
+     meanwhile (a sample photo opening first). '' is the Original card. */
+  var pendingLook = null;
+  function lookBusy(id) {
+    pendingLook = id;
+    paintPending();
+    return function () { if (pendingLook === id) { pendingLook = null; paintPending(); } };
+  }
+  function paintPending() {
+    document.querySelectorAll('#rx-looks .rx-tile').forEach(function (x) {
+      var on = pendingLook != null && (x.dataset.id || '') === pendingLook;
+      if (on) { x.setAttribute('aria-busy', 'true'); x.classList.add('is-busy'); }
+      else if (x.hasAttribute('aria-busy')) { x.removeAttribute('aria-busy'); x.classList.remove('is-busy'); }
+    });
+  }
+  function paintPressed() {
+    document.querySelectorAll('#rx-looks .rx-tile').forEach(function (x) {
+      var id = x.dataset.id || '', want = pendingLook != null ? pendingLook : (ST.look ? ST.look.metadata.id : '');
+      x.setAttribute('aria-pressed', String(id === want));
+    });
+  }
+  var looksSig = '';
+  function paintLooks(force) {
     var grid = $('rx-looks');
-    grid.innerHTML = '';
-    if (tio) tio.disconnect();
-    tq.length = 0;
     var q = ST.q;
     var list = (q ? library().concat(LE.userRecipes.all()) : listFor(ST.group)).filter(function (wf) {
       if (!q) return true;
       return (wf.metadata.name + ' ' + (wf.metadata.description || '') + ' ' + (wf.metadata.tags || []).join(' ') + ' ' + R.categoryLabel(wf.metadata.category)).toLowerCase().indexOf(q) >= 0;
     });
+    /* The same cards on the same picture: only the marks change. Drawing them again made every card blink back to its
+       skeleton each time a look was chosen. */
+    var sig = baseKey(SAMPLES[0].id) + '#' + list.map(function (wf) { return lookKey(wf, ''); }).join(',');
+    if (!force && sig === looksSig && grid.children.length) { paintPressed(); paintPending(); paintStrength(); return; }
+    looksSig = sig;
+    grid.innerHTML = '';
+    /* The cards' shape: the photo's own (see cardAr), or 4:3 for the sample pictures. Set before the cards are added, so
+       their skeletons already have the shape of what arrives. */
+    grid.classList.toggle('is-photo', !!ST.photo);
+    if (ST.photo) grid.style.setProperty('--rx-card-ar', String(Math.round(cardAr() * 10000) / 10000)); else grid.style.removeProperty('--rx-card-ar');
+    grid.classList.toggle('is-tall', !!ST.photo && cardAr() < 0.95);
+    if (tio) tio.disconnect();
+    tq.length = 0;
     var none = document.createElement('button');
     none.type = 'button';
     none.className = 'rx-tile is-none';
     none.setAttribute('aria-pressed', String(!ST.look));
     none.innerHTML = '<span class="rx-tile-art"><img alt=""></span><span class="rx-tile-t"><span class="rx-tile-name">Original</span><span class="rx-tile-g">No look</span></span>';
     none._sample = SAMPLES[0].id;
-    none.addEventListener('click', function () { chooseLook(null); });
+    none.addEventListener('click', function () { var done = lookBusy(''); paintPressed(); chooseLook(null).then(done, done); });
     grid.appendChild(none);
     baseFor(none._sample).then(function (b) { if (none.isConnected) showThumb(none, b.url); }, function () { none.classList.add('is-failed'); });
     list.forEach(function (wf, i) {
@@ -617,13 +758,21 @@
         '<span class="rx-tile-t"><span class="rx-tile-name">' + esc(wf.metadata.name) + '</span><span class="rx-tile-g">' + esc(groupLabel(wf)) + '</span></span>';
       t._wf = wf;
       t._sample = SAMPLES[(i + 1) % SAMPLES.length].id;
-      t.addEventListener('click', function () { var m = LE.userRecipes.get(wf.metadata.id) && !R.isBuiltin(wf.metadata.id) ? 'mine' : 'builtin'; ensurePhoto(wf, t._sample).then(function () { chooseLook(wf, m); }); });
+      /* The card answers at once (pressed, then busy with its sweep) and stays busy until the look is on the photo. */
+      t.addEventListener('click', function () {
+        if (pendingLook === wf.metadata.id) return;
+        var m = LE.userRecipes.get(wf.metadata.id) && !R.isBuiltin(wf.metadata.id) ? 'mine' : 'builtin';
+        var done = lookBusy(wf.metadata.id);
+        paintPressed();
+        ensurePhoto(wf, t._sample).then(function () { return chooseLook(wf, m); }).then(done, done);
+      });
       wireSplit(t);
       grid.appendChild(t);
       if (tio) tio.observe(t); else thumbFor(t, wf);
     });
     $('rx-looks-empty').hidden = list.length > 0;
     $('rx-looks-count').textContent = list.length + (list.length === 1 ? ' look' : ' looks');
+    paintPending();
     paintStrength();
   }
   function paintStrength() {
@@ -643,8 +792,7 @@
     if (!wf) {
       ST.look = null; ST.mode = null; ST.rows = []; ST.fx = []; ST.strength = 100; ST.savedId = null;
       if (!opts.keepName) ST.name = '';
-      afterLook(opts);
-      return Promise.resolve();
+      return afterLook(opts);
     }
     stage.classList.add('is-busy');
     shimOn(isX(wf) ? 'Applying the Expert look on this device' : 'Applying the look on this device');
@@ -657,7 +805,7 @@
       ST.strength = opts.strength != null ? opts.strength : defaultStrength(full);
       ST.savedId = ST.mode === 'mine' ? full.metadata.id : null;
       if (!opts.keepName) ST.name = full.metadata.name;
-      afterLook(opts);
+      return afterLook(opts);
     }, function (err) {
       if (t !== lookToken) return;
       stage.classList.remove('is-busy');
@@ -668,9 +816,10 @@
   function afterLook(opts) {
     paintAll();
     if (!opts.noCommit) commit();
-    renderAfter();
+    var drawn = renderAfter();
     if (ST.look && (ST.mode === 'builtin' || ST.mode === 'mine')) history.replaceState(null, '', location.pathname + location.search + '#' + ST.look.metadata.id);
     else if (!ST.look && !/r=/.test(location.hash)) history.replaceState(null, '', location.pathname + location.search);
+    return drawn;
   }
 
   /* ---------- Adjust tab ---------- */
@@ -770,7 +919,7 @@
       li.className = 'rx-step' + (on ? '' : ' is-off');
       li.dataset.i = String(i);
       li.innerHTML =
-        '<button type="button" class="rx-grip" aria-label="Move ' + esc(s.label) + ' (drag, or use the arrow keys)">' + icon('grip') + '</button>' +
+        '<button type="button" class="rx-grip" data-sheet-nodrag aria-label="Move ' + esc(s.label) + ' (drag, or use the arrow keys)">' + icon('grip') + '</button>' +
         '<span class="rx-step-t"><b>' + esc(s.label) + '</b><span class="rx-step-v">' + esc(stepValue(s, r.k * lookStrength())) + '</span></span>' +
         '<span class="rx-step-ctl">' +
           '<button type="button" class="rx-ib rx-up" aria-label="Move ' + esc(s.label) + ' up"' + (i ? '' : ' disabled') + '>' + icon('up') + '</button>' +
@@ -937,7 +1086,9 @@
     cur.metadata.name = String($('rx-name').value || '').trim().slice(0, 80) || cur.metadata.name;
     box.hidden = false;
     box.innerHTML = '<p class="rx-muted">Making a private link…</p>';
+    var done = busyOn($('rx-share'));
     R.encodeLink(cur, { base: new URL(ROOT + 'recipes/studio/', location.href).href }).then(function (link) {
+      done();
       box.innerHTML = '<p class="rx-muted">The recipe travels after the <b>#</b>, which browsers never send to a server. No photo is included.</p>' +
         '<div class="rx-linkrow"><input class="input" readonly aria-label="Recipe link" value="' + esc(link.url) + '"><button type="button" class="btn btn-sm" id="rx-copy"><span>Copy link</span></button></div>' +
         (navigator.share ? '<div class="rx-row"><button type="button" class="btn btn-sm" id="rx-native"><span>Share with an app</span></button></div>' : '') +
@@ -955,17 +1106,20 @@
         if (navigator.canShare && navigator.canShare({ files: [file] })) data.files = [file]; else data.url = link.url;
         navigator.share(data).catch(function () {});
       });
-    }, function (err) { box.innerHTML = '<p class="rx-error">' + esc(err.message) + '</p>'; });
+    }, function (err) { done(); box.innerHTML = '<p class="rx-error">' + esc(err.message) + '</p>'; });
   }
   function openStudio() {
     var wf = current();
     if (!wf) return;
+    var btn = $('rx-studio-open');
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    var done = busyOn(btn);
     var src = ST.photoFull ? Promise.resolve(ST.photoFull) : Promise.resolve(LE.sample('scene'));
     var name = ST.photo && !ST.sample ? ST.photoName : 'sample.jpg';
     src.then(function (canvas) { return LE.toBlob(canvas, 'image/jpeg', 0.92); }).then(function (blob) {
       if (isX(wf)) { sessionStorage.setItem('le-recipe-v2', JSON.stringify(wf)); return LE.handoff.put(blob, { name: name }); }
       return LE.handoff.put(blob, { name: name, recipe: wf });
-    }).then(function () { location.href = ROOT + 'studio/?tool=recipes'; }, function () { say('The Design Studio could not be opened from here.'); });
+    }).then(function () { location.href = ROOT + 'studio/?tool=recipes'; }, function () { done(); say('The Design Studio could not be opened from here.'); });
   }
   function paintMine() {
     var ul = $('rx-mine');
@@ -1034,7 +1188,10 @@
   function downloadPhoto() {
     if (!ST.photoFull) { say('Open a photo first.'); return; }
     var btn = $('rx-download');
+    if (btn.getAttribute('aria-busy') === 'true') return;
+    var done = busyOn(btn);
     exportLib().then(function (X) {
+      done();
       X.open({
         base: ST.sample ? 'sample' : String(ST.photoName).replace(/\.[^.]+$/, ''),
         look: R.slug(ST.name || (ST.look && ST.look.metadata.name) || 'edited') || 'edited',
@@ -1051,7 +1208,7 @@
         },
         done: function (cv) { release(cv); }
       });
-    }, function () { say('The download options could not load. Check your connection and try again.'); });
+    }, function () { done(); say('The download options could not load. Check your connection and try again.'); });
   }
 
   /* ---------- Batch ---------- */
@@ -1076,6 +1233,7 @@
     var bar = $('rx-batch-bar'), txt = $('rx-batch-progress');
     $('rx-batch-run').hidden = false;
     $('rx-batch-go').disabled = true;
+    var goDone = busyOn($('rx-batch-go'));
     $('rx-batch-stop').hidden = false;
     var X = LE.recipesExport, o = X.prefs(), look = R.slug(ST.name || (ST.look && ST.look.metadata.name) || wf.metadata.name || 'edited') || 'edited';
     var used = {}, mime = 'image/jpeg';
@@ -1087,7 +1245,7 @@
       bar.style.setProperty('--p', ((i - 1) / files.length * 100) + '%');
       shim.setText('Editing photo ' + i + ' of ' + files.length + ' on this device');
       shim.setProgress((i - 1) / files.length);
-      return LE.load(f).then(function (cv) {
+      return loadPhoto(f).then(function (cv) {
         var src = Math.max(cv.width, cv.height) > 4096 ? LE.fit(cv, 4096) : cv;
         if (src !== cv) { cv.width = 0; cv.height = 0; }
         return render(src, compose(src)).then(function (res) {
@@ -1109,6 +1267,7 @@
     function finish() {
       bar.style.setProperty('--p', '100%');
       shim.stop();
+      goDone();
       batch.running = false;
       $('rx-batch-stop').hidden = true;
       var msg = (batch.cancel ? 'Stopped. ' : '') + out.length + (out.length === 1 ? ' photo is' : ' photos are') + ' ready' + (failed ? ', ' + failed + ' could not be read' : '') + '.';
@@ -1137,8 +1296,11 @@
     if (id === 'batch') paintBatch();
     if (phone() && opts.open !== false) openSheet();
   }
-  function openSheet() { document.body.classList.add('rx-sheet-on'); panel.style.transform = ''; setTimeout(layout, 260); }
-  function closeSheet() { document.body.classList.remove('rx-sheet-on'); panel.style.transform = ''; setTimeout(layout, 260); }
+  /* Each opening starts at half (the stylesheet's height); the drag driver, when there is one, is told to measure again. */
+  var sheetDrv = null, sheetAt = 'half', sheetMoved = 0;
+  function sheetRest() { sheetAt = 'half'; if (sheetDrv) { if (sheetDrv.moving()) sheetDrv.jump(0); sheetDrv.forget(); } document.body.style.removeProperty('--rx-sheet-h'); }
+  function openSheet() { if (!document.body.classList.contains('rx-sheet-on')) sheetRest(); document.body.classList.add('rx-sheet-on'); panel.style.transform = ''; setTimeout(layout, 260); }
+  function closeSheet() { document.body.classList.remove('rx-sheet-on'); sheetRest(); panel.style.transform = ''; setTimeout(layout, 260); }
   function wireTabs() {
     var tabs = [].slice.call(document.querySelectorAll('.rx-tab'));
     tabs.forEach(function (b, i) {
@@ -1154,8 +1316,30 @@
         n.focus(); setTab(n.dataset.tab);
       });
     });
+    var grab = $('rx-grab');
+    /* With LE.motion the sheet moves by the shared sheet rules (LE.motion.grab, le-motion.js): the handle drags it, and so
+       does the panel's own content (below full a drag up raises the sheet, at full it scrolls; a drag down from its top
+       lowers it). It rests at half or at full; pulled or flicked down it closes. A tap or Enter on the handle closes it. */
+    var M = window.LE && LE.motion;
+    if (M && M.sheet && M.grab) {
+      var shell = panel.parentElement, tabsEl = document.querySelector('.rx-tabs');
+      var room = function () { return shell.getBoundingClientRect().height - (tabsEl ? tabsEl.getBoundingClientRect().height : 0); };
+      var sizes = function () { return { half: Math.round(Math.min(innerHeight * 0.46, 420)), full: Math.round(room() - 8) }; };
+      sheetDrv = M.sheet(panel, { root: document.body, prop: '--rx-sheet-h', max: function () { return sizes().full; }, onReserve: function () { layout(); } });
+      M.grab({
+        sheet: sheetDrv, handles: [grab], host: panel, body: panel,
+        on: function () { return phone() && document.body.classList.contains('rx-sheet-on'); },
+        sizes: sizes, at: function () { return sheetAt; },
+        shown: function () { if (!sheetDrv.moving()) sheetDrv.forget(); return sheetDrv.visible(); },
+        go: function (name, fl) { sheetMoved = Date.now(); sheetAt = name; sheetDrv.snap(sizes()[name], { velocity: fl.velocity }); },
+        close: function (fl) { sheetMoved = Date.now(); sheetDrv.snap(0, { velocity: fl.velocity, done: closeSheet }); },
+        tap: function () {}   /* the click that follows closes it, as Enter does */
+      });
+      grab.addEventListener('click', function () { if (Date.now() - sheetMoved > 400) closeSheet(); });
+      return;
+    }
     /* Pull the sheet down by its handle to close it. */
-    var grab = $('rx-grab'), y0 = null, dy = 0;
+    var y0 = null, dy = 0;
     grab.addEventListener('pointerdown', function (e) { y0 = e.clientY; dy = 0; try { grab.setPointerCapture(e.pointerId); } catch (err) {} panel.classList.add('is-dragging'); });
     grab.addEventListener('pointermove', function (e) { if (y0 == null) return; dy = Math.max(0, e.clientY - y0); panel.style.transform = 'translateY(' + dy + 'px)'; });
     function end() {
@@ -1232,7 +1416,11 @@
       var shown = function () { pic.classList.add('is-in'); };
       if (img.complete && img.naturalWidth) shown(); else img.addEventListener('load', shown);
       img.addEventListener('error', function () { if (img.src.indexOf('/collage/small/') > 0) { img.src = coverUrl(b.dataset.sample); return; } b.hidden = true; });
-      b.addEventListener('click', function () { openSample(b.dataset.sample); });
+      b.addEventListener('click', function () {
+        if (b.getAttribute('aria-busy') === 'true') return;
+        var done = busyOn(b);
+        openSample(b.dataset.sample).then(done, done);
+      });
     });
     var sl = $('rx-strength');
     sl.addEventListener('input', function () { ST.strength = Number(sl.value); $('rx-strength-val').textContent = sl.value + '%'; renderSoon(); });

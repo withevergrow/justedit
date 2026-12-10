@@ -208,3 +208,27 @@
   .sx-lab-tabs > button { height: 40px; }
   .sx-lab-sec .sx-lab-reset { min-height: 40px; padding: 0 10px; margin-top: -10px; margin-bottom: -10px; }
 }
+
+/* ---------- Phone: the Library | Settings pane is a bottom sheet over the stage (le-studio-lab.js phoneSheet) ----------
+   A grip, the tabs and the pane move as one sheet: peek (the stage gets most of the screen), half (as the dialog opens) and
+   full (the whole dialog, for a long list). It moves by transform (LE.motion.sheet); --lab-sheet-h is the size it rests at,
+   written once per motion, and the stage fills what is left above it (it runs 20 px under the sheet's round corners). */
+@media (max-width: 760px) {
+  .sx-lab.is-sheet { --lab-sheet-h: 52%; position: relative; display: block; overflow: hidden; }
+  .sx-lab.is-sheet > .sx-lab-stage { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--lab-sheet-h) - 20px); height: auto; }
+  .sx-lab.is-sheet > .sx-lab-stage .sx-lab-stage-canvas { padding-bottom: 84px; }
+  .sx-lab.is-sheet > .sx-lab-stage .sx-lab-stagebar { bottom: 30px; }
+  .sx-lab-sheet { position: absolute; left: 0; right: 0; bottom: 0; z-index: 3; height: var(--lab-sheet-h); display: flex; flex-direction: column;
+    background: var(--surface); border-radius: 20px 20px 0 0; box-shadow: 0 -1px 0 var(--line), 0 -14px 32px -18px rgba(20, 24, 40, .4); }
+  /* pulled past full it rides up a little (friction): this fills the strip that would show under it */
+  .sx-lab-sheet.le-moving::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 120px; background: inherit; pointer-events: none; }
+  .sx-lab-grip { flex: none; display: flex; align-items: center; justify-content: center; height: 24px; touch-action: none; cursor: grab; }
+  .sx-lab-grip i { width: 44px; height: 5px; border-radius: 99px; background: var(--border-hover, var(--border)); }
+  .sx-lab-sheet > .sx-lab-tabs { padding-top: 0; touch-action: none; }
+  .sx-lab-sheet > .sx-lab-lib, .sx-lab-sheet > .sx-lab-insp { flex: 1 1 auto; min-height: 0; overscroll-behavior: contain; }
+  /* a long list inside the pane is part of the pane's own scroll (no box in a box): its search and filters stay on top */
+  .sx-lab-sheet .sx-lab-fontlist-items { max-height: none; overflow: visible; }
+  .sx-lab-sheet .sx-lab-fontlist > div > .sx-lab-search { position: sticky; top: 0; z-index: 3; margin: 0 -16px; padding: 8px 16px 4px; background: var(--surface); }
+  .sx-lab-sheet .sx-lab-fontlist > div > .sx-lab-search svg { left: 28px; top: calc(50% + 2px); }   /* inside the field, past the row's own padding */
+  .sx-lab-sheet .sx-lab-fontlist > div > .sx-lab-chips { position: sticky; top: 52px; z-index: 3; margin: 0 -16px; padding: 4px 16px 8px; background: var(--surface); box-shadow: 0 1px 0 var(--line); }
+}

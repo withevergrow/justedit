@@ -85,4 +85,31 @@
   .sf-filters { grid-template-columns: 1fr 1fr; }
   .sf-filters .sf-select:last-child { grid-column: span 2; }
 }
+
+/* The filters and the views: one wrapper that takes no box of its own on wide screens (the two rows are as they were). */
+.sf-tools { display: contents; }
+.sf-cur-more { display: none; }
+/* Phone: the font list gets the room (it was one row below the fold at 390 x 844 and none at 360 x 740).
+   - The sticky bar is two rows: the search, then one row that scrolls sideways with Style, Feel and Language and the views.
+   - The selected font's card folds to one line, its name in its own face; Font options opens the weight, the pairs and
+     saving for offline (the choice is kept while the panel is open). */
+@media (max-width: 767px) {
+  .sf-bar { gap: 8px; }
+  #sx-panel-body .sf-tools { display: flex; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin: 0 calc(-1 * var(--pk-pad, 16px)); padding: 0 var(--pk-pad, 16px); scroll-padding-inline: var(--pk-pad, 16px); }
+  #sx-panel-body .sf-tools::-webkit-scrollbar { display: none; }
+  #sx-panel-body .sf-tools > .sf-filters, #sx-panel-body .sf-tools > .sf-views { display: contents; }
+  .sf-tools .sf-select { flex: none; }
+  .sf-tools .sf-select select { width: auto; min-width: 108px; max-width: 168px; }
+  .sf-tools .sx-chip, .sf-tools .le-help-i { flex: none; align-self: center; }
+  .sf-tools .le-help-i { order: 1; }   /* the filters' "i" after the three filters, not between them */
+  .sf-tools .sx-chip { order: 2; }
+  .sf-current { gap: 10px; padding: 6px 6px 6px 12px; }
+  .sf-cur-head { display: flex; align-items: center; gap: 8px; }
+  .sf-cur-head > div { flex: 1 1 auto; min-width: 0; }
+  .sf-cur-name { font-size: 22px; }
+  .sf-cur-more { display: inline-flex; flex: none; min-height: 44px; }
+  .sf-current:not(.is-open) > :not(.sf-cur-head) { display: none; }
+  .sf-current.is-open { padding-bottom: 12px; }
+  .sf-count { margin: 4px 0 0; }
+}
 @media (prefers-reduced-motion: reduce) { .sf-name, .sf-pair { transition: none; } }

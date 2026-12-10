@@ -571,6 +571,10 @@
   function pagingOnline() {
     return Object.keys(st.online).some(function (id) { var o = st.online[id]; return o.more && !o.loading && !o.error && !o.sparse && o.page > 0; });
   }
+  /* Still answering this search (the grid shows skeletons and the count says "Searching…" or "N+"). */
+  function loadingNow() {
+    return !st.ready || (st.view === 'browse' && (pendingOnline() || (!st.items.length && pagingOnline())));
+  }
   /* next: the person asked for more (they scrolled this view, or a filter left nothing to show). Without it, a library
      that already shows a page asks for no other (owner, 20 Nov 2026: opening a view never sends a request on its own). */
   function canMore(next) {
@@ -1045,7 +1049,7 @@
       img.onload = function () { t.classList.add('is-in'); };
       img.onerror = function () {
         if (it.provider === 'folder') { broken(); return; }
-        if (it.local) { t.remove(); delete nodes[it.key]; st.items = st.items.filter(function (x) { return x.key !== it.key; }); st.lib = st.lib.filter(function (x) { return x.key !== it.key; }); layout(); return; }
+        if (it.local) { t.remove(); delete nodes[it.key]; st.items = st.items.filter(function (x) { return x.key !== it.key; }); st.lib = st.lib.filter(function (x) { return x.key !== it.key; }); layout(); count(loadingNow()); return; }
         /* Some hosts (Pixabay's pixabay.com/get/ links) refuse a plain <img> load but answer a fetch, which is how the
            large preview gets them: retry the thumbnail once that way. */
         var a = !img._viaBlob && api();
@@ -1348,6 +1352,12 @@
       var t = fi ? fnum(fn) + ' photo' + (fn === 1 ? '' : 's') + (st.q ? ' for “' + st.q + '”' : '') + ' in “' + fi.name + '”'
         : n ? n + (plus ? '+' : '') + (n === 1 && !plus ? ' photo' : ' photos') : loading ? 'Searching…' : '';
       if (cnt.textContent !== t) cnt.textContent = t;
+      /* Said aloud once a search or a page has settled (not for every library or page that joins on the way). */
+      var say = sh.querySelector('.lsg-count-say');
+      if (!say) return;
+      clearTimeout(say._t);
+      if (loading || !t) return;
+      say._t = setTimeout(function () { if (say.isConnected && say.textContent !== t) say.textContent = t; }, 700);
     }
     v.refocus = function (fk) {
       var n = fk ? root.querySelector('[data-fk="' + fk + '"]') : null;
@@ -1360,7 +1370,7 @@
     v.paint = function (light) {
       if (!root.isConnected) return;
       var browse = st.view === 'browse';
-      var loading = !st.ready || (browse && (pendingOnline() || (!st.items.length && pagingOnline())));
+      var loading = loadingNow();
       /* With nothing to show: which state the grid says (failed, a refused key, or nothing found), worked out first so the
          notes do not repeat it. */
       var kind = '', failed = [], keyed = [], restingNow = [], skip = {};
@@ -1659,7 +1669,8 @@
     if (opts.connect === 'setup') { setup(studio, consent() === 'allow' ? { step: 'libraries' } : { step: 'welcome' }); return null; }
     var node = el('<div class="sx-modal lsg-ov" role="dialog" aria-modal="true" aria-label="Photos">' +
       '<div class="lsg-sheet">' +
-        '<header class="lsg-head"><div class="lsg-title"><h2>Photos</h2><span class="lsg-count-live" aria-live="polite"></span></div>' +
+        '<div class="lsg-grip" aria-hidden="true"><i></i></div>' +
+        '<header class="lsg-head"><div class="lsg-title"><h2>Photos</h2><span class="lsg-count-live"></span><span class="lsg-count-say sr-only" role="status" aria-live="polite"></span></div>' +
           '<form class="sx-search lsg-search lsg-bigsearch" role="search">' + ic('search') + '<input type="search" enterkeyhint="search" aria-label="Search photos" placeholder="Search portraits, food, textures…" data-le-help="stock-search" data-le-help-at="none"></form>' +
           '<button type="button" class="btn btn-ghost btn-sm lsg-head-connect" data-le-help="stock-connect" data-le-help-at="none">' + svg('key') + '<span>Connect</span></button>' +
           '<button type="button" class="sx-iconbtn lsg-close has-label" aria-label="Close the gallery" title="Close the gallery">' + ic('x') + '<span>Close</span></button></header>' +
@@ -1691,12 +1702,25 @@
     layer.escape = close;
     pushLayer(layer);
     ov = { node: node, view: view, close: close, layer: layer };
+    dragSheet(node, close);
     requestAnimationFrame(function () { node.classList.add('is-on'); });
     setTimeout(function () { if (opts.connect == null && !window.__lePlsOpen) field.focus(); }, 40);
     boot();
     if (opts.connect != null) openConnect(opts.connect, view);
     else maybeSetup(studio);
     return ov;
+  }
+
+  /* On a phone the gallery is a sheet from the bottom edge. Its grip and title bar drag it, and so does the grid by the
+     shared sheet rules (LE.motion.grab, le-motion.js): it opens at full height, rests at full or at a little over half
+     (the page shows above it), the photos scroll at full, and pulled or flicked down it closes. */
+  function dragSheet(node, close) {
+    if (!LE.motion || !LE.motion.tall) return;
+    var sh = node.querySelector('.lsg-sheet');
+    LE.motion.tall(sh, {
+      grip: sh.querySelector('.lsg-grip'), head: sh.querySelector('.lsg-head'), close: close,
+      on: function () { return !!ov && ov.node === node && !sh.querySelector('.lsg-connect'); }
+    });
   }
 
   /* ---------- Connect a photo library ----------

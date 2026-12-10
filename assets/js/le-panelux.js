@@ -845,6 +845,7 @@
         else if (!ev.shiftKey && d.activeElement === last) { ev.preventDefault(); first.focus(); }
       }
     });
+    dragSheet(modal, sheet);
     var tryBtn = modal.querySelector('.le-help-try');
     if (tryBtn) tryBtn.addEventListener('click', function () { closeModal(true); tryIt(host, id); });
     requestAnimationFrame(function () { if (modal) modal.classList.add('is-in'); });
@@ -860,6 +861,36 @@
       });
     }
     global.dispatchEvent(new CustomEvent('le-help', { detail: { id: id, open: true } }));
+  }
+  /* Phones show the dialog as a bottom sheet with a grab handle. With LE.motion (le-motion.js) it moves like the studio's
+     sheets: from the handle and the header always, from the text by the iOS and Android rules (LE.motion.grab); it rests at
+     its own height, at a peek when that is tall, or at full height when the text is longer; pulled or flicked down it closes. */
+  function dragSheet(m, sh) {
+    var M = global.LE && global.LE.motion;
+    if (!M || !M.sheet || !M.grab || !global.matchMedia) return;
+    var mq = global.matchMedia('(max-width: 640px)'), at = 'half', drv = null;
+    function sizes() {
+      var hs = sh.style.height, ms = sh.style.maxHeight, vh = global.innerHeight;
+      sh.style.height = ''; sh.style.maxHeight = '';
+      var nat = sh.offsetHeight;
+      sh.style.maxHeight = 'none';
+      var all = sh.offsetHeight;
+      sh.style.height = hs; sh.style.maxHeight = ms;
+      var full = Math.min(all, vh - 12), half = Math.min(nat, full), out = { half: half };
+      if (full > half + 24) out.full = full;
+      if (half > vh * 0.3 + 64) out.peek = Math.round(vh * 0.3);
+      return out;
+    }
+    drv = M.sheet(sh, { onRest: function (px) { if (px && at === 'half') { sh.style.height = ''; sh.style.maxHeight = ''; drv.forget(); } } });
+    M.grab({
+      sheet: drv, handles: [sh.querySelector('.le-help-grab'), sh.querySelector('.le-help-head')], host: sh, body: sh.querySelector('.le-help-body'),
+      on: function () { return mq.matches && modal === m; },
+      sizes: sizes, at: function () { return at; },
+      shown: function () { if (!drv.moving()) drv.forget(); return drv.visible(); },
+      begin: function () { sh.style.maxHeight = 'none'; },
+      go: function (name, fl) { var s = sizes(); at = name; sh.style.maxHeight = 'none'; drv.snap(s[name] || s.half, { velocity: fl.velocity }); },
+      close: function (fl) { drv.snap(0, { velocity: fl.velocity, done: function () { if (modal === m) closeModal(); } }); }
+    });
   }
   function closeModal(silent) {
     if (!modal) return;

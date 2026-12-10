@@ -46,7 +46,7 @@
 }
 .sxr-card-main:focus-visible { outline: 2px solid var(--primary); outline-offset: 3px; }
 .sxr-art {
-  position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden;
+  position: relative; display: block; aspect-ratio: var(--sxr-card-ar, 4 / 3); border-radius: 12px; overflow: hidden;
   background: var(--surface-2);
   box-shadow: inset 0 0 0 1px var(--line, rgba(0, 0, 0, 0.06));
   margin-bottom: 6px;
@@ -54,6 +54,8 @@
 .sxr-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s var(--ease-out, ease), clip-path 0.3s var(--ease-out, ease); }
 .sxr-art img[src] { opacity: 1; }
 .sxr-art .is-after { clip-path: inset(0 0 0 50%); }
+/* the selected photo: its own shape (--sxr-card-ar, le-studio-recipes.js), shown whole */
+.sxr-grid.is-photo .sxr-art img { object-fit: contain; }
 .sxr-split { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15); transition: left 0.3s var(--ease-out, ease), opacity 0.2s; }
 .sxr-card:not(.has-art) .sxr-split { opacity: 0; }
 @media (hover: hover) and (pointer: fine) {

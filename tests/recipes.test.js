@@ -359,8 +359,9 @@ cases['/recipes/studio/ phone: tabs at the bottom edge, sheet, hold to compare a
   await page.mouse.down();
   await page.mouse.move(g.x + g.width / 2, g.y + 200, { steps: 6 });
   await page.mouse.up();
-  await wait(300);
+  await page.waitForFunction(() => !document.body.classList.contains('rx-sheet-on'), null, { timeout: 3000 }).catch(() => {});   /* it slides out first */
   h.assert(!(await page.isVisible('#rx-panel')), 'Pulling the sheet down closes it');
+  await wait(300);
   const box = await (await page.$('#rx-compare')).boundingBox();
   const cdp = await page.context().newCDPSession(page);
   const pt = { x: box.x + box.width / 2, y: box.y + box.height / 2 };

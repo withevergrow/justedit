@@ -482,6 +482,8 @@
     /* Under the search: every category as a chip (one tap opens it); while searching, the same row filters the results. */
     var jump = c.h('<div class="el-jump" data-le-help="el.categories" data-le-help-at="none"></div>');
     h.bar.appendChild(jump);
+    /* The search's count, said once its groups have answered (one region that stays, so each new search is heard). */
+    h.bar.appendChild(c.h('<p class="sr-only el-said" role="status" aria-live="polite"></p>'));
     body.appendChild(main);
     var tools = c.h('<div class="el-tools" data-el-slot="tools"></div>');
     body.appendChild(tools);
@@ -1105,7 +1107,7 @@
   }
   function groupedResults(c, main, q, only, chipHost, K) {
     var my = ++seq;
-    var box = c.h('<div class="el-results" aria-live="polite"></div>');
+    var box = c.h('<div class="el-results"></div>');
     box.setAttribute('data-q', q);
     main.appendChild(box);
     var note = c.h('<p class="el-fix" hidden></p>');
@@ -1253,12 +1255,21 @@
       }
     }
     var empty = null;
+    /* Said once, when every group has answered: the results shown (a group shows at most GROUP_MAX of its items). */
+    function sayCount(shown) {
+      var say = chipHost && chipHost.parentNode ? chipHost.parentNode.querySelector('.el-said') : null;
+      if (!say || only) return;
+      var n = shown.reduce(function (s, g) { return s + g.node.querySelectorAll('.el-item').length; }, 0);
+      var t = (n ? n + (n === 1 ? ' result' : ' results') : 'No results') + ' for “' + q + '”';
+      clearTimeout(say._t);
+      say._t = setTimeout(function () { if (say.isConnected && my === seq && say.textContent !== t) say.textContent = t; }, 250);
+    }
     function settle() {
       if (my !== seq) return;
       var pending = groups.some(function (g) { return g.node.classList.contains('is-loading'); });
       var shown = groups.filter(function (g) { return !g.node.hidden && !g.node.classList.contains('is-loading'); });
       /* Best group first, once they have all answered (no jumping while they arrive). */
-      if (!pending) { var sorted = shown.slice().sort(function (a, b) { return b.score - a.score; }); sorted.forEach(function (g) { box.appendChild(g.node); }); chipsFor(sorted); }
+      if (!pending) { var sorted = shown.slice().sort(function (a, b) { return b.score - a.score; }); sorted.forEach(function (g) { box.appendChild(g.node); }); chipsFor(sorted); sayCount(shown); }
       if (!pending && !shown.length && !box.querySelector('.el-cathit') && !empty) {
         empty = c.h('<div class="el-empty"><b>Nothing for “' + c.esc(q) + '”</b><p>Try a simpler word.</p><div class="el-try"></div></div>');
         ['star', 'heart', 'arrow', 'coffee', 'gift', 'sale'].forEach(function (w) {

@@ -282,6 +282,275 @@
     });
   }
 
+  /* ---------- Sheet gestures: one set of rules for every bottom sheet ----------
+     The studio panel, popover sheets (Menu, colours, options), LE.pk.sheet, dialogs that rise from the bottom and the lab
+     dialogs' Library | Settings pane all move by these rules, each through its own driver (sheet() above):
+
+       var g = LE.motion.grab({
+         sheet: sh,                              // the driver (sheet() above); or follow(px) and shown() below
+         handles: [grip, head],                  // a drag that starts here always moves the sheet (not on a button or field)
+         handle: function (target) {},           // optional: the same for handles drawn again with the content (a test)
+         host: el,                               // optional: the sheet element, where the content's presses are heard
+         body: el,                               // the content (a function may return it): see the rules below
+         on: function (e) { return true; },      // is the sheet live for this press (a phone, a sheet that is open)
+         sizes: function () { return { peek: px, half: px, full: px }; },   // the rest sizes, read once per drag
+         at: function () { return 'half'; },     // the size it rests at now
+         go: function (name, { velocity }) {},   // settle at a size (velocity: px per ms, down is positive)
+         close: function ({ velocity }) {},      // optional: pulled or flicked down past the smallest size. Without it the
+                                                 // sheet stays at its smallest size
+         tap: function () {},                    // optional: a tap on a handle (default: one size up, the tallest steps down)
+         begin: function (sizes) {},             // optional: a drag starts (the sheet will move)
+         follow: function (px) {}, shown: function () { return px; }   // optional: instead of sheet.follow / sheet.visible
+       });
+
+     A handle: the sheet follows the finger 1:1 (with friction past its tallest size); a flick carries on at the finger's
+     speed to the next size; a hard flick down closes it. A tap steps it up a size.
+     The content, as in iOS and Android sheets: below its tallest size a drag up raises the sheet instead of scrolling the
+     content; at its tallest size the content scrolls. A drag down moves the sheet only when what is under the finger is
+     scrolled to its top. Sideways drags, sliders, fields, and anything with touch-action none or pan-x keep their own gesture.
+     Touch and pen only on the content (a mouse selects and scrolls there as before). */
+  var FLICK_WIN = 80, FLICK_STALE = 100;
+  /* A drag from the content is followed on the window: the tile it started on may be drawn again while the finger moves
+     (its events would no longer reach the sheet). One set of listeners for every sheet; the drag in progress gets them. */
+  var liveGrab = null, liveOn = false;
+  function liveListen() {
+    if (liveOn) return;
+    liveOn = true;
+    global.addEventListener('pointermove', function (e) { if (liveGrab) liveGrab.move(e); }, true);
+    global.addEventListener('pointerup', function (e) { if (liveGrab) liveGrab.up(e); }, true);
+    global.addEventListener('pointercancel', function (e) { if (liveGrab) liveGrab.cancel(e); }, true);
+  }
+  var NOGRAB = 'input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="slider"], [data-sheet-nodrag]';
+  function grab(o) {
+    var st = null, eat = 0;
+    var handles = [].concat(o.handles || []).filter(Boolean);
+    function bodyEl() { return typeof o.body === 'function' ? o.body() : o.body; }
+    function stamp(e) { return e.timeStamp > 0 ? e.timeStamp : (global.performance ? global.performance.now() : Date.now()); }
+    /* The finger's speed when it lets go: px per ms (down is positive) over the last 60 to 80 ms of moves, from a short ring
+       of samples, so one late or doubled move event does not decide it. A finger that stopped before letting go has no flick. */
+    function sample(g, e) {
+      var ring = g.ring, t = stamp(e);
+      ring.push({ y: e.clientY, t: t });
+      while (ring.length > 2 && t - ring[0].t > FLICK_WIN * 2) ring.shift();
+    }
+    function speed(ring, now) {
+      var last = ring[ring.length - 1];
+      if (!last || now - last.t > FLICK_STALE) return 0;
+      var i = ring.length - 1;
+      while (i > 0 && last.t - ring[i - 1].t <= FLICK_WIN) i--;
+      if (last.t - ring[i].t < 16 && i > 0 && last.t - ring[i - 1].t <= FLICK_WIN * 2) i--;   /* sparse moves: one more sample */
+      var dt = last.t - ring[i].t;
+      return dt >= 8 ? (last.y - ring[i].y) / dt : 0;
+    }
+    function sizes() {
+      var s = (o.sizes && o.sizes()) || {}, out = {};
+      ['peek', 'half', 'full'].forEach(function (n) { if (s[n] > 0) out[n] = Math.round(s[n]); });
+      return out;
+    }
+    function order(s) { return Object.keys(s).sort(function (a, b) { return s[a] - s[b]; }); }
+    function shown() { return o.shown ? o.shown() : o.sheet.visible(); }
+    function follow(px) { if (o.follow) o.follow(px); else o.sheet.follow(px); }
+    function close(v) { if (o.close) o.close({ velocity: v }); else { var s = sizes(), n = order(s)[0]; if (n) o.go(n, { velocity: v }); } }
+    function start(e, mode) {
+      st = { y: e.clientY, x: e.clientX, h: 0, id: e.pointerId, ring: [], s: sizes(), mode: mode, on: mode === 'handle', t: e.target };
+      if (st.on) { st.h = shown(); if (o.begin) o.begin(st.s); }
+      sample(st, e);
+    }
+    function blocked(n, stop) {
+      for (; n && n.nodeType === 1; n = n.parentElement) {
+        if (n.matches(NOGRAB)) return true;
+        var ta = global.getComputedStyle(n).touchAction;
+        if (ta === 'none' || (/pan-x/.test(ta) && !/pan-y/.test(ta))) return true;
+        if (n === stop) break;
+      }
+      return false;
+    }
+    /* something between the finger and the content's edge is scrolled down: a drag down scrolls it back first */
+    function scrolled(n, stop) {
+      for (; n && n.nodeType === 1; n = n.parentElement) {
+        if (n.scrollTop > 0 && n.scrollHeight > n.clientHeight + 1) {
+          var oy = global.getComputedStyle(n).overflowY;
+          if (oy === 'auto' || oy === 'scroll') return true;
+        }
+        if (n === stop) break;
+      }
+      return false;
+    }
+    function onHandle(e) {
+      var ctl = e.target.closest('button, input, select, textarea, a');   /* a button on the handle (Close) is not a drag; a handle that is a button is */
+      if (st || !o.on(e) || (ctl && ctl !== e.currentTarget && e.currentTarget.contains(ctl))) return;
+      start(e, 'handle');
+      try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
+    }
+    function onBody(e) {
+      var b = bodyEl();
+      if (st || e.defaultPrevented || !e.isPrimary) return;
+      for (var i = 0; i < handles.length; i++) if (handles[i].contains(e.target)) return;
+      /* a handle drawn again with the content (o.handle says which): as a handle, its own target holds the pointer */
+      if (o.handle && o.handle(e.target)) {
+        if (!o.on(e) || e.target.closest('button, input, select, textarea, a')) return;
+        start(e, 'handle');
+        st.host = true; liveGrab = live; liveListen();
+        try { e.target.setPointerCapture(e.pointerId); } catch (err) {}
+        return;
+      }
+      if (!b || e.pointerType === 'mouse' || !o.on(e) || blocked(e.target, b)) return;
+      start(e, 'body');
+      st.host = true; liveGrab = live; liveListen();
+    }
+    function move(e) {
+      if (!st || e.pointerId !== st.id) return;
+      sample(st, e);
+      if (!st.on) {
+        var dx = e.clientX - st.x, dy = e.clientY - st.y;
+        if (Math.abs(dy) < 3 && Math.abs(dx) < 3) return;
+        var full = st.s.full || 0, now = shown();
+        if (Math.abs(dx) > Math.abs(dy)) { st = null; return; }                                     /* sideways: its own gesture */
+        if (dy < 0 && (o.at() === 'full' || !full || now >= full - 2)) { st = null; return; }   /* at full: the content scrolls */
+        if (dy > 0 && scrolled(st.t, bodyEl())) { st = null; return; }                           /* scrolled down: it scrolls back first */
+        st.on = true; st.y = e.clientY; st.h = now;                                              /* from here, without the slop */
+        if (o.begin) o.begin(st.s);
+      }
+      follow(st.h - (e.clientY - st.y));
+    }
+    function up(e) {
+      if (!st || e.pointerId !== st.id) return;
+      var s0 = st;
+      st = null;
+      if (s0.mode === 'handle') { try { if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {} }
+      if (!s0.on) return;
+      if (s0.mode === 'body') eat = Date.now();   /* the tap that a drag on a tile would end with is not a tap */
+      var hgt = s0.h - (e.clientY - s0.y), moved = Math.abs(e.clientY - s0.y);
+      if (e.type === 'pointerup' && e.clientY !== s0.ring[s0.ring.length - 1].y) sample(s0, e);
+      var v = e.type === 'pointerup' ? speed(s0.ring, stamp(e)) : 0;   /* px per ms, down is positive */
+      var s = sizes(), names = order(s), fl = { velocity: v };
+      if (!names.length) return;
+      if (s0.mode === 'handle' && moved < 6) {
+        if (o.tap) { o.tap(); return; }
+        var at = o.at(), k = names.indexOf(at);
+        o.go(k < 0 ? names[0] : k === names.length - 1 ? names[Math.max(0, k - 1)] : names[k + 1], {});
+        return;
+      }
+      /* a hard flick down on a handle closes from any height, in one go (it slides out at the finger's speed) */
+      if (v > 0.8 && s0.mode === 'handle' && o.close) { close(v); return; }
+      if (Math.abs(v) > 0.45) {
+        /* a flick: down, on to the next size below where the finger let go (below the smallest, it closes); up, to the tallest */
+        if (v > 0) {
+          var below = names.filter(function (n) { return s[n] < hgt - 4; });
+          if (!below.length) { close(v); return; }
+          o.go(below[below.length - 1], fl);
+        } else o.go(names[names.length - 1], fl);
+        return;
+      }
+      if (o.close && hgt < s[names[0]] * 0.7) { close(0); return; }
+      var best = names[0];
+      names.forEach(function (n) { if (Math.abs(hgt - s[n]) < Math.abs(hgt - s[best])) best = n; });
+      o.go(best, fl);
+    }
+    handles.forEach(function (n) {
+      n.addEventListener('pointerdown', onHandle);
+      n.addEventListener('pointermove', move);
+      n.addEventListener('pointerup', up);
+      n.addEventListener('pointercancel', up);
+    });
+    /* The content listens on the sheet (it can be drawn again inside); a drag that has taken the sheet keeps the page from
+       scrolling (touchmove is cancelled while it lasts), and the tap it would end with is dropped. */
+    function done() { if (!st && liveGrab === live) liveGrab = null; }
+    var live = {
+      move: function (e) { if (st && st.host) move(e); done(); },
+      up: function (e) { if (st && st.host) up(e); done(); },
+      cancel: function (e) { if (st && st.host && e.pointerId === st.id) { if (st.on) up(e); else st = null; } done(); }
+    };
+    var host = o.host || (handles[0] && handles[0].parentElement) || bodyEl();
+    if (host && (o.body || o.handle)) {
+      host.addEventListener('pointerdown', onBody);
+      host.addEventListener('touchmove', function (e) { if (st && st.on && st.mode === 'body' && e.cancelable) e.preventDefault(); }, { passive: false });
+      host.addEventListener('click', function (e) { if (eat && Date.now() - eat < 400) { eat = 0; e.preventDefault(); e.stopPropagation(); } }, true);
+    }
+    return { busy: function () { return !!(st && st.on); }, cancel: function () { st = null; } };
+  }
+
+  /* ---------- A sheet that sizes itself: its own height, a peek, full ----------
+     For a box that rises from the bottom and is as tall as its content (capped by its stylesheet max-height): popover
+     sheets, dialogs, pickers. It rests at its own height ('half'), at a peek when that is tall, or at full (all of its
+     content, up to the room) when it holds more; pulled or flicked down it closes. One driver per box; calling again on
+     the next open puts it back at its own height.
+
+       LE.motion.drive(el, {
+         handle: function (target) { return true; },   // the grip and the header: drags there always move the sheet
+         on: function () { return true; },              // is it a sheet now (a phone)
+         room: function () { return px; },              // optional: the most it may show (default: the window less 12px)
+         close: function () {}                          // close it (called once it has slid out)
+       });                                              // el._snap says where it rests: 'peek', 'half' or 'full' */
+  function sizes(el, o) {
+    var hs = el.style.height, ms = el.style.maxHeight, vh = o && o.room ? o.room() : global.innerHeight - 12;
+    el.style.height = ''; el.style.maxHeight = '';
+    var nat = el.offsetHeight;
+    el.style.maxHeight = 'none';
+    var all = el.offsetHeight;
+    el.style.height = hs; el.style.maxHeight = ms;
+    var full = Math.min(all, vh), half = Math.min(nat, full), out = { half: half };
+    if (full > half + 24) out.full = full;
+    var peek = Math.round(Math.min(global.innerHeight * 0.3, vh * 0.4));
+    if (half > peek + 64) out.peek = peek;
+    return out;
+  }
+  function drive(el, o) {
+    o = o || {};
+    el._snap = 'half';
+    if (el._sheetDrv) { if (el._sheetDrv.moving()) el._sheetDrv.jump(el._sheetDrv.visible()); el._sheetDrv.forget(); }
+    el.style.height = ''; el.style.maxHeight = '';
+    if (el._sheetDrv) return el._sheetDrv;
+    var drv = el._sheetDrv = sheet(el, {
+      max: function () { return sizes(el, o).full || sizes(el, o).half; },
+      /* at its own height the box sizes itself again (its content can change); other sizes are fixed */
+      onRest: function (px) { if (!px || (el._snap === 'half' && Math.abs(px - sizes(el, o).half) < 2)) { el.style.height = ''; el.style.maxHeight = ''; drv.forget(); } }
+    });
+    grab({
+      sheet: drv, host: el, body: el, handle: o.handle,
+      on: function () { return !el.hidden && el.isConnected && (!o.on || o.on()); },
+      sizes: function () { return sizes(el, o); },
+      at: function () { return el._snap || 'half'; },
+      shown: function () { if (!drv.moving()) drv.forget(); return drv.visible(); },
+      begin: function () { el.style.maxHeight = 'none'; },
+      go: function (name, fl) { var s = sizes(el, o); el._snap = name; el.style.maxHeight = 'none'; drv.snap(s[name] || s.half, { velocity: fl.velocity }); },
+      close: function (fl) { drv.snap(0, { velocity: fl.velocity, done: o.close }); }
+    });
+    return drv;
+  }
+
+  /* ---------- A full-height sheet: a gallery or a set-up that opens over the page on a phone ----------
+     It opens at the height its stylesheet gives it (the window less 8px), rests there or at a little over half, its
+     content scrolls at full, and pulled or flicked down it closes. Adds the grip (.le-grip, app.css) unless given one.
+       LE.motion.tall(el, { mq: '(max-width: 760px)', grip: node, head: node, on: function () {}, close: function () {} }) */
+  function tall(el, o) {
+    if (!global.matchMedia) return;
+    var mq = global.matchMedia(o.mq || '(max-width: 760px)'), at = 'full', grip = o.grip;
+    if (!grip) {
+      grip = document.createElement('div');
+      grip.className = 'le-grip';
+      grip.setAttribute('aria-hidden', 'true');
+      el.appendChild(grip);
+    }
+    function sizes() { var vh = global.innerHeight; return { half: Math.round(vh * 0.6), full: vh - 8 }; }
+    var drv = sheet(el, {
+      max: function () { return sizes().full; },
+      onRest: function (px) { if (px && at === 'full') { el.style.height = ''; drv.forget(); } }   /* at full the stylesheet sizes it (a turned phone) */
+    });
+    function fit() { el.classList.toggle('le-is-sheet', mq.matches); if (!mq.matches) { at = 'full'; el.style.height = ''; drv.forget(); } }
+    fit();
+    if (mq.addEventListener) mq.addEventListener('change', fit);
+    grab({
+      sheet: drv, handles: [grip, o.head], host: el, body: el,
+      on: function () { return mq.matches && el.isConnected && (!o.on || o.on()); },
+      sizes: sizes,
+      at: function () { return at; },
+      shown: function () { if (!drv.moving()) drv.forget(); return drv.visible(); },
+      go: function (name, fl) { at = name; drv.snap(sizes()[name], { velocity: fl.velocity }); },
+      close: function (fl) { drv.snap(0, { velocity: fl.velocity, done: function () { el.style.visibility = 'hidden'; o.close(); } }); }
+    });
+  }
+
   /* ---------- Skeletons: the shape of what arrives (assets/css/le-motion.css) ---------- */
   var KINDS = { rows: 4, cards: 6, tiles: 9, thumbs: 6, pages: 2, start: 1 };
   function node(cls, html) { var n = d.createElement('div'); n.className = cls; if (html) n.innerHTML = html; return n; }
@@ -348,6 +617,6 @@
 
   LE.motion = {
     ease: EASE, dur: DUR, reduced: reduced, still: still, keyboard: function () { return keyboard; },
-    sheet: sheet, settle: settle, skeleton: skeleton, reveal: reveal, arrive: arrive, progress: progress, during: during
+    sheet: sheet, grab: grab, drive: drive, tall: tall, settle: settle, skeleton: skeleton, reveal: reveal, arrive: arrive, progress: progress, during: during
   };
 })(typeof window !== 'undefined' ? window : this);

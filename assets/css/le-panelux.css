@@ -194,8 +194,9 @@ summary .le-help-i { margin-left: 4px; }
     border-left: 0; border-right: 0; border-bottom: 0; transform: translateY(24px);
   }
   .le-help-modal.is-out .le-help-sheet { transform: translateY(24px); }
-  .le-help-grab { display: block; width: 36px; height: 5px; border-radius: 3px; background: var(--border-hover, var(--line)); margin: 8px auto 0; }
-  .le-help-head { padding: 10px 12px 8px 18px; }
+  .le-help-grab { display: block; position: relative; width: 36px; height: 5px; border-radius: 3px; background: var(--border-hover, var(--line)); margin: 8px auto 0; touch-action: none; cursor: grab; }
+  .le-help-grab::before { content: ""; position: absolute; inset: -8px -24px -4px; }   /* a finger-sized hit area around the bar */
+  .le-help-head { padding: 10px 12px 8px 18px; touch-action: none; }   /* the handle and the header drag the sheet (le-panelux.js dragSheet) */
   .le-help-head h2 { font-size: 19px; }
   .le-help-body { padding: 2px 18px 8px; }
   .le-help-foot { padding: 10px 18px; padding-bottom: max(12px, env(safe-area-inset-bottom)); }

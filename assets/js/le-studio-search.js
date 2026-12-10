@@ -629,10 +629,18 @@
     /* The best match leads until the person moves (keys or pointer); after that a redraw keeps their place. */
     var keep = ST.moved && prev && opts.filter(function (o) { return o.getAttribute('data-k') === prev; })[0];
     setActive(keep || opts[0] || null, false);
-    var n = opts.length;
-    live.textContent = q ? (n ? n + (n === 1 ? ' result' : ' results') : 'No results') : '';
+    /* The count is said once the groups still loading (photos, elements, fonts, templates) have answered, not for each
+       one that joins, and not while a group still shows placeholders. */
+    var n = opts.length, busy = /qs-skel/.test(h);
+    clearTimeout(liveT);
+    if (!q) live.textContent = '';
+    else if (!busy) {
+      var said = n ? n + (n === 1 ? ' result' : ' results') : 'No results';
+      liveT = setTimeout(function () { if (dlg && dlg.open && live.textContent !== said) live.textContent = said; }, 250);
+    }
     edge();
   }
+  var liveT = 0;
   var repaintT = 0;
   function repaint() { if (repaintT) return; repaintT = setTimeout(function () { repaintT = 0; if (dlg && dlg.open) paint(); }, 30); }
 

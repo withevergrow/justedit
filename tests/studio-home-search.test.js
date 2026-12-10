@@ -26,12 +26,13 @@ cases['Enter opens the results page in place, with ?q= in the address; Back retu
   await page.waitForFunction(() => /^\d+ results?$/.test(document.querySelector('.sh-sr-n').textContent));
   const r = await page.evaluate(() => ({
     heads: [...document.querySelectorAll('.sh-sr-sec:not([hidden]) h2')].map((x) => x.textContent),
-    live: document.querySelector('.sh-sr-n').getAttribute('aria-live'), n: document.querySelector('.sh-sr-n').textContent,
+    live: document.querySelector('.sh-sr-say').getAttribute('aria-live'), said: document.querySelector('.sh-sr-say').textContent, n: document.querySelector('.sh-sr-n').textContent,
     region: document.querySelector('.sh-sr-body').getAttribute('role'), tpl: document.querySelectorAll('.sh-sr-sec[data-g="templates"] .sh-tpl').length
   }));
   h.assert(/^Templates/.test(r.heads[0]), 'templates lead for launch: ' + r.heads);
   h.assert(r.heads.length >= 3, 'several groups: ' + r.heads);
   h.assert.equal(r.live, 'polite');
+  h.assert(/^\d+ results? for “launch”$/.test(r.said), 'said once every group answered: ' + r.said);
   h.assert(/^\d+ results?$/.test(r.n), 'a count: ' + r.n);
   h.assert.equal(r.region, 'region');
   h.assert.equal(r.tpl, 6, 'a few templates on All');

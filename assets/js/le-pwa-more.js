@@ -117,8 +117,9 @@
     return d;
   }
   function showModal(d) {
-    if (typeof d.showModal === 'function') { try { d.showModal(); return; } catch (e) {} }
-    d.setAttribute('open', '');
+    if (typeof d.showModal === 'function') { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
+    else d.setAttribute('open', '');
+    if (window.IT && IT.sheet) IT.sheet(d, { mq: '(max-width: 719px)', head: '.lp-head', close: function () { d.close(); } });
   }
   function headHTML(title, sub) {
     return '<header class="lp-head"><div><h2>' + title + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div><button type="button" class="lp-x" data-lp-close aria-label="Close">' + ICON.close + '</button></header>';

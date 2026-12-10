@@ -65,6 +65,7 @@
       }
       if (d.open) return;
       if (d.showModal) d.showModal(); else d.setAttribute('open', '');
+      if (window.IT && IT.sheet) IT.sheet(d, { mq: '(max-width: 559px)', head: '.ap-head', scrolls: true, close: function () { d.close(); } });   /* a phone: grip and drag */
       var on = d.querySelector('.ap-card[aria-checked="true"]');
       if (on) on.focus();
     };

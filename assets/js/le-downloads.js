@@ -126,7 +126,7 @@
     document.body.appendChild(d);
     return d;
   }
-  function showModal(d) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } }
+  function showModal(d) { try { d.showModal(); } catch (e) { d.setAttribute('open', ''); } if (window.IT && IT.sheet) IT.sheet(d, { mq: '(max-width: 719px)', head: '.lp-head', close: function () { d.close(); } }); }
   function ask(item, why) {
     return new Promise(function (resolve) {
       var k = kindOf(item);

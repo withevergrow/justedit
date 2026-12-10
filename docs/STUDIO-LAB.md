@@ -20,7 +20,12 @@ and each one feels as considered as a professional design tool.
 ```
 
 - 761 to 900 px wide: the library becomes a slide-over (`api.openLib()`), settings stay.
-- Phone (760 px and under): full-screen; the stage on top (42% of the height), then two tabs, **Library | Settings**.
+- Phone (760 px and under): full-screen; the stage on top, and a bottom sheet with a grip, two tabs, **Library | Settings**
+  and the pane (`.sx-lab-sheet`). The sheet rests at peek, half (the stage takes 42% of the height, as the dialog opens) or
+  full (the whole dialog), follows the finger and moves by the shared sheet rules (`LE.motion.grab` in le-motion.js): below
+  full a drag up on the pane raises the sheet before the pane scrolls. A font list opened in the pane takes the sheet to full
+  and scrolls with the pane (its search and filters stay on top); picking a font brings the sheet back. `api.sheet.go(name)`
+  moves it from code. The wrapper only exists on a phone: wider screens keep the columns and their reading order.
 
 ## Rules
 

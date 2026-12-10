@@ -126,11 +126,12 @@
           '<p class="rx-dl-note">Colours are saved in sRGB, the standard for screens, phones and the web.</p>' +
         '</div>' +
         '<footer class="rx-dl-foot">' +
-          (batch ? '' : '<p class="rx-dl-est" id="rx-dl-est" aria-live="polite">Preparing…</p>') +
+          (batch ? '' : '<p class="rx-dl-est is-wait" id="rx-dl-est" aria-live="polite"><i class="le-sk rx-dl-sk" aria-hidden="true"></i><span>Preparing your photo at full size…</span></p>') +
           '<div class="rx-dl-acts">' +
             (batch ? '<button type="button" class="btn btn-gold" id="rx-dl-use">Use these settings</button>' :
-            '<button type="button" class="btn btn-sm" id="rx-dl-copy" hidden>Copy image</button><button type="button" class="btn btn-sm" id="rx-dl-share" hidden>Share</button>' +
-            '<button type="button" class="btn btn-gold" id="rx-dl-go" disabled>Download</button>') +
+            '<button type="button" class="btn btn-sm" id="rx-dl-copy" hidden disabled>Copy image</button><button type="button" class="btn btn-sm" id="rx-dl-share" hidden disabled>Share</button>' +
+            /* busy (the app's button spinner) while the full-size photo is drawn, then ready */
+            '<button type="button" class="btn btn-gold" id="rx-dl-go" disabled aria-busy="true">Download</button>') +
           '</div>' +
           '<p class="rx-dl-privacy">Works offline. Your bills, IDs, and photos never leave your device.</p>' +
         '</footer>' +
@@ -149,6 +150,8 @@
     document.addEventListener('keydown', c.onKey, true);
     [].forEach.call(root.querySelectorAll('[data-close]'), function (b) { b.addEventListener('click', close); });
     requestAnimationFrame(function () { root.classList.add('is-on'); });
+    /* a phone: a sheet with a grip that follows the finger (IT.sheet, app.js) */
+    if (window.IT && IT.sheet) IT.sheet(root.querySelector('.rx-dl-box'), { mq: '(max-width: 760px)', head: '.rx-dl-head', close: close });
     return c;
   }
   function seg(host, items, value, onPick) {
@@ -268,9 +271,15 @@
       return ctx.source().then(function (canvas) {
         if (cur !== c) { if (ctx.done) ctx.done(canvas); return; }
         c.canvas = canvas;
-        $('rx-dl-go').disabled = false;
+        ['rx-dl-go', 'rx-dl-copy', 'rx-dl-share'].forEach(function (id) { $(id).disabled = false; $(id).removeAttribute('aria-busy'); });
+        $('rx-dl-est').classList.remove('is-wait');
         c.paint(); c.estimate();
-      }, function () { if (cur === c) $('rx-dl-est').textContent = 'That photo could not be prepared.'; });
+      }, function () {
+        if (cur !== c) return;
+        $('rx-dl-go').removeAttribute('aria-busy');
+        $('rx-dl-est').classList.remove('is-wait');
+        $('rx-dl-est').textContent = 'That photo could not be prepared.';
+      });
     });
   }
   function openBatch(ctx) {

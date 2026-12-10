@@ -206,6 +206,40 @@
 
   var IT = window.IT = window.IT || {};
 
+  /* A dialog that is a sheet from the bottom edge on a phone gets a grip, and it follows the finger by the shared sheet
+     rules (LE.motion.drive in le-motion.js, loaded here the first time a sheet opens on a page without it): it rests at
+     its own height, goes to full when it holds more, and pulled or flicked down it closes. Call on every opening.
+       IT.sheet(dialog, { mq: '(max-width: 560px)', head: '.x-head', close: function () {} })
+     The grip is added last and drawn over the top edge (code that fills the dialog's first child keeps working);
+     scrolls: true when the box scrolls itself: the grip comes first and stays at the top. */
+  var motionJob = null;
+  IT.sheet = function (el, o) {
+    if (!el || !window.matchMedia) return;
+    var mq = window.matchMedia(o.mq);
+    el.style.visibility = '';
+    el.classList.toggle('le-is-sheet', mq.matches);
+    if (!el.querySelector(':scope > .le-grip')) { var g = document.createElement('div'); g.className = 'le-grip'; g.setAttribute('aria-hidden', 'true'); if (o.scrolls) { g.classList.add('is-in'); el.insertBefore(g, el.firstChild); } else el.appendChild(g); }
+    if (!mq.matches && !el._leSheetMq) return;
+    if (!el._leSheetMq) { el._leSheetMq = mq; if (mq.addEventListener) mq.addEventListener('change', function () { el.classList.toggle('le-is-sheet', mq.matches); }); }
+    function bind() {
+      LE.motion.drive(el, {
+        handle: function (t) { return !!(t.closest && t.closest('.le-grip' + (o.head ? ', ' + o.head : ''))); },
+        on: function () { return mq.matches && el.isConnected && (el.open !== false); },
+        close: function () { el.style.visibility = 'hidden'; o.close(); }
+      });
+    }
+    if (window.LE && LE.motion && LE.motion.drive) return bind();
+    if (!motionJob) motionJob = new Promise(function (res) {
+      var r = document.documentElement.getAttribute('data-root') || '';
+      if (r && r.charAt(r.length - 1) !== '/') r += '/';
+      var sc = document.createElement('script');
+      sc.src = r + 'assets/js/le-motion.js';
+      sc.onload = res; sc.onerror = function () { motionJob = null; };
+      document.head.appendChild(sc);
+    });
+    motionJob.then(function () { if (window.LE && LE.motion && LE.motion.drive) bind(); });
+  };
+
   IT.toast = function (msg, ms) {
     var el = document.querySelector('.toast');
     if (!el) {

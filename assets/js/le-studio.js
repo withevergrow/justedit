@@ -589,6 +589,15 @@
     requestAnimationFrame(function () { m.classList.add('is-on'); });
     m.querySelector('[data-close]').onclick = closeModal;
     m.onclick = function (e) { if (e.target === m) closeModal(); };
+    /* a phone shows a dialog as a sheet from the bottom edge (studio.css): it moves like the other sheets, by its header */
+    if (!opts.big) {
+      var card = m.querySelector('.sx-modal-card');
+      driveSheet(card, {
+        handle: function (t) { return !!(t.closest && t.closest('.sx-modal-head')); },
+        on: function () { return isPhone() && !card.classList.contains('is-big'); },
+        close: function () { if (card.isConnected) closeModal(); }
+      });
+    }
     var f = m.querySelector('.sx-modal-body button, .sx-modal-body input') || m.querySelector('button, input');
     if (f) setTimeout(function () { if (!m.hidden && !m.contains(document.activeElement)) f.focus(); }, 30);
     return body;
@@ -1660,7 +1669,45 @@
     return isPhone() && S.panel ? S.sheet : null;
   }
   function peekSheet() { if (isPhone() && S.panel && S.sheet !== 'peek' && !(S.panelSpec && S.panelSpec.keepSheet)) openSheet('peek'); }
+  /* Dragging the sheet (LE.motion.grab, le-motion.js): from the grip and the header always; from the content by the iOS and
+     Android sheet rules (below full, a drag up raises the sheet before the content scrolls; a drag down moves it once the
+     content is at its top). Peek, half and full; a hard flick down closes it. Without le-motion.js the grip and the header
+     drag it as before (the content scrolls). */
   (function bindSheet() {
+    E.grip.setAttribute('role', 'button');
+    E.grip.setAttribute('tabindex', '-1');
+    E.grip.setAttribute('aria-label', 'Resize panel');
+    function step() { openSheet(S.sheet === 'peek' ? 'half' : S.sheet === 'half' ? 'full' : 'half'); }
+    if (LE.motion && LE.motion.grab) {
+      LE.motion.grab({
+        sheet: sheetDrv, handles: [E.grip, E.panelHead], host: E.panel, body: E.panelBody,
+        on: function () { return isPhone() && !!S.panel && !S.scrub && !S.panelDrag && root.classList.contains('sheet-open'); },
+        sizes: sheetSnaps,
+        at: function () { return S.sheet; },
+        /* (with the driver the box can be taller than what shows; the tallest size is read once per drag, not per move) */
+        shown: function () { return sheetOn() ? sheetDrv.visible() : E.panel.offsetHeight; },
+        begin: function (s) { S.sheetMax = s.full; },
+        follow: function (px) {
+          /* past the tallest size it slows down (friction), it does not hit a wall (the driver does that itself) */
+          var max = S.sheetMax || sheetSnaps().full;
+          if (px > max && !sheetOn()) px = max + Math.sqrt(px - max) * 4;
+          setSheet(Math.max(40, px), false);
+        },
+        go: function (name, fl) { openSheet(name, fl); },
+        close: function (fl) { S.sheetFlick = fl.velocity || 0; closePanel(); S.sheetFlick = 0; },
+        tap: step
+      });
+      /* A long list that opens inside the sheet (LE.lab.fontPicker in Text effects): the sheet goes to full while it is open,
+         and back to where it was when it closes. */
+      var back = null;
+      E.panelBody.addEventListener('sx-lab-expand', function (e) {
+        if (!isPhone() || !S.panel) return;
+        if (e.detail && e.detail.open) { if (S.sheet !== 'full') { back = S.sheet; openSheet('full'); } }
+        else if (back) { var b = back; back = null; if (S.sheet === 'full') openSheet(b); }
+      });
+      return;
+    }
+    /* Without le-motion.js (the file did not arrive): the grip and the header drag the sheet as they always did. */
     var start = null;
     /* The finger's speed when it lets go: px per ms (down is positive) over the last 60 to 80 ms of moves, from a short ring of
        samples, so one late or doubled move event does not decide it. A finger that stopped before letting go has no flick. */
@@ -1731,60 +1778,28 @@
       n.addEventListener('pointerup', up);
       n.addEventListener('pointercancel', up);
     });
-    E.grip.setAttribute('role', 'button');
-    E.grip.setAttribute('tabindex', '-1');
-    E.grip.setAttribute('aria-label', 'Resize panel');
   })();
-  /* Phone sheets made from a popover (the Menu, colour and option sheets): a grab handle and a Close button, and they follow
-     the finger down and close when pulled or flicked down. */
+  /* A sheet that sizes itself (a popover sheet, a dialog that rises from the bottom): it rests at its own height (its content,
+     up to the cap in studio.css), a smaller peek when that is tall, and the full screen when its content is taller.
+     driveSheet(el, { handle, close }) binds it once (el is reused: call it again on every opening to start at its own height);
+     handle(target) says whether a press is on its grip or header; close(done) closes it. */
+  function driveSheet(el, o) {
+    if (LE.motion && LE.motion.drive) return LE.motion.drive(el, o);
+    el._snap = 'half'; el.style.height = ''; el.style.maxHeight = '';   /* without le-motion.js its Close still closes */
+  }
+  /* Phone sheets made from a popover (the Menu, colour and option sheets): a grab handle and a Close button; they move as
+     driveSheet says. */
   function bindPopSheet(p) {
     if (!p.classList.contains('is-sheet') || p.querySelector(':scope > .sx-pop-grip')) return;
     var grip = h('<div class="sx-pop-grip"><i aria-hidden="true"></i>' + (p.querySelector('.sx-pop-x') ? '' : '<button type="button" class="sx-pop-gx" aria-label="Close" title="Close">' + ic('x') + '<span>Close</span></button>') + '</div>');
     p.insertBefore(grip, p.firstChild);
     var gx = grip.querySelector('.sx-pop-gx');
     if (gx) gx.onclick = function () { closePop(); };
-    if (p._sheetBound) return;   /* the listeners live on the pop itself, which is reused: bind them once */
-    p._sheetBound = true;
-    var st = null;
-    function down(e) {
-      if (st || e.target.closest('button, input, select, a, textarea')) return;
-      /* the body scrolls first: a drag only moves the sheet from the handle and header, or when the body is at its top */
-      if (!p.classList.contains('is-sheet')) return;
-      var body = p.querySelector('.sx-pop-body');
-      var fromHead = !!e.target.closest('.sx-pop-grip, .sx-pop-head');
-      if (!fromHead && body && body.scrollTop > 0) return;
-      if (!fromHead && p.scrollTop > 0) return;
-      st = { id: e.pointerId, y: e.clientY, t: Date.now(), ly: e.clientY, lt: Date.now(), v: 0, on: false, head: fromHead };
-    }
-    function move(e) {
-      if (!st || e.pointerId !== st.id) return;
-      var dy = e.clientY - st.y;
-      if (!st.on) {
-        if (Math.abs(dy) < 6) return;
-        if (dy < 0 && !st.head) { st = null; return; }   /* pulling up scrolls the content */
-        st.on = true;
-        p.classList.add('is-dragging');   /* (no capture moved to the sheet: the touch keeps its own target, or the browser drops the next tap) */
-      }
-      var now = Date.now();
-      if (now > st.lt) { st.v = (e.clientY - st.ly) / (now - st.lt); st.ly = e.clientY; st.lt = now; }
-      p.style.transform = 'translateY(' + (dy > 0 ? dy : -Math.sqrt(-dy) * 2) + 'px)';
-    }
-    function up(e) {
-      if (!st || e.pointerId !== st.id) return;
-      var s0 = st; st = null;
-      /* let go of the finger before the sheet hides, or the next tap goes to the hidden sheet and is lost */
-      if (!s0.on) return;
-      p.classList.remove('is-dragging');
-      var dy = e.clientY - s0.y, v = Date.now() - s0.lt < 120 ? s0.v : 0;
-      if (dy > p.offsetHeight * 0.3 || v > 0.45) {
-        p.style.transform = 'translateY(100%)';
-        setTimeout(function () { p.style.transform = ''; closePop(); }, reduced() ? 0 : 200);
-      } else p.style.transform = '';
-    }
-    p.addEventListener('pointerdown', down);
-    p.addEventListener('pointermove', move);
-    p.addEventListener('pointerup', up);
-    p.addEventListener('pointercancel', up);
+    driveSheet(p, {
+      handle: function (t) { return !!(t.closest && t.closest('.sx-pop-grip, .sx-pop-head')); },
+      on: function () { return p.classList.contains('is-sheet'); },
+      close: function () { closePop(); }
+    });
   }
   /* Dragging a slider in the sheet: the sheet shrinks to that slider (it stays under the finger) and the canvas gets the room. */
   (function bindScrub() {

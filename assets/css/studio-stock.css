@@ -169,6 +169,7 @@ html.lsg-locked .sx-coach { display: none; }
   overflow: hidden; transform: translateY(14px) scale(0.985); transition: transform var(--dur-3, 0.3s) var(--ease-out);
 }
 .lsg-ov.is-on .lsg-sheet { transform: none; }
+.lsg-grip { display: none; }
 .lsg-head { display: flex; align-items: center; gap: 14px; padding: 14px 16px 14px 24px; border-bottom: 1px solid var(--line); flex: none; }
 .lsg-title { display: grid; flex: none; min-width: 120px; }
 .lsg-title h2 { margin: 0; font-size: 22px; font-weight: var(--h2-weight, 720); letter-spacing: -0.02em; }
@@ -353,7 +354,10 @@ html.lsg-locked .sx-coach { display: none; }
 @media (max-width: 760px) {
   .lsg-ov { padding: 0; align-items: end; }
   .lsg-sheet { width: 100%; height: calc(100dvh - 8px); border-radius: var(--sheet-radius, 24px) var(--sheet-radius, 24px) 0 0; border-bottom: 0; transform: translateY(24px); }
-  .lsg-head { flex-wrap: wrap; gap: 8px 10px; padding: 12px 12px 10px 16px; }
+  .lsg-grip { position: relative; display: grid; place-items: center; height: 18px; flex: none; margin-bottom: -8px; cursor: grab; touch-action: none; }
+  .lsg-grip::before { content: ""; position: absolute; left: 50%; top: -4px; width: 120px; height: 30px; transform: translateX(-50%); }
+  .lsg-grip i { width: 36px; height: 5px; border-radius: 99px; background: var(--border-hover, var(--line)); }
+  .lsg-head { flex-wrap: wrap; gap: 8px 10px; padding: 12px 12px 10px 16px; touch-action: none; }
   .lsg-title { min-width: 0; flex: 1 1 auto; }
   .lsg-title h2 { font-size: 20px; }
   .lsg-bigsearch { order: 3; flex: 1 1 100%; max-width: none; }

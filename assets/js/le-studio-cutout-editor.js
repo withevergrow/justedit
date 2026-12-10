@@ -64,6 +64,7 @@
     '.cxe-tip p{margin:0 0 8px}.cxe-tip p:last-child{margin:0}',
     '.cxe-tip[hidden],.cxe-ask[hidden]{display:none}',
     '.cxe-acts{display:flex;flex-wrap:wrap;gap:6px}',
+    '.cxe-grip{display:none}',
     '.cxe-main{flex:1;display:flex;min-height:0}',
     '.cxe-stagewrap{flex:1;position:relative;min-width:0;display:flex;flex-direction:column}',
     '.cxe-stage{flex:1;position:relative;overflow:hidden;touch-action:none;cursor:grab;outline:none}',
@@ -123,10 +124,12 @@
     '.cxe-ask[hidden]{display:none}',
     '.cxe-warn{color:#B3261E}',
     '@media (max-width:767px){',
-    ' .cxe-main{flex-direction:column}',
-    ' .cxe-stagewrap{flex:1 1 auto;min-height:56%}',
-    ' .cxe-side{width:auto;border-left:0;border-top:1px solid var(--line,rgba(60,60,67,.16));max-height:36vh;border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.08);padding:6px 16px calc(16px + env(safe-area-inset-bottom))}',
-    ' .cxe-side::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--fill-2,rgba(120,120,128,.3));margin:2px auto 6px;flex:none}',
+    ' .cxe-main{flex-direction:column;position:relative;overflow:hidden}',
+    /* the settings lie over the bottom of the preview, which keeps that room (less the rounded top); a drag sets the height */
+    ' .cxe-stagewrap{flex:1 1 auto;min-height:0;margin-bottom:calc(var(--cxe-sheet-h,36vh) - 16px);padding-bottom:16px}',
+    ' .cxe-side{position:absolute;left:0;right:0;bottom:0;z-index:2;height:var(--cxe-sheet-h,36vh);box-sizing:border-box;overscroll-behavior:contain;width:auto;border-left:0;border-top:1px solid var(--line,rgba(60,60,67,.16));border-radius:16px 16px 0 0;box-shadow:0 -8px 24px rgba(0,0,0,.08);padding:6px 16px calc(16px + env(safe-area-inset-bottom))}',
+    ' .cxe-grip{display:block;position:sticky;top:-6px;z-index:2;flex:none;height:26px;margin:-6px -16px -14px;background:inherit;cursor:grab;touch-action:none}',
+    ' .cxe-grip::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--fill-2,rgba(120,120,128,.3));margin:0 auto;transform:translateY(9px)}',
     ' .cxe-title small{display:none}',
     ' .cxe-top .cxe-hide-sm{display:none}',
     ' .cxe-view{padding:4px 12px;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}',
@@ -557,6 +560,7 @@
           '</div>' +
         '</div>' +
         '<aside class="cxe-side" aria-label="Cut-out settings">' +
+          '<div class="cxe-grip" aria-hidden="true"></div>' +
           '<p class="cxe-note cxe-status" aria-live="polite">Getting ready…</p>' +
           '<div class="cxe-ask" hidden></div>' +
           '<div class="cxe-tip" role="status" hidden></div>' +
@@ -574,6 +578,26 @@
         '</aside>' +
       '</div>';
     return root;
+  }
+  /* On a phone the settings are a sheet over the bottom of the preview: the grip and the settings drag it (LE.motion.grab,
+     le-motion.js) to a peek, a third of the screen, or full; the settings scroll at full. Cancel closes the editor. */
+  function dragSide(R) {
+    var M = window.LE && LE.motion, side = R.querySelector('.cxe-side'), main = R.querySelector('.cxe-main');
+    if (!M || !M.sheet || !M.grab || !window.matchMedia) return;
+    var mq = matchMedia('(max-width:767px)'), at = 'half';
+    function sizes() {
+      var L = main.clientHeight, half = Math.round(innerHeight * 0.36), out = { half: half, full: L - 8 };
+      if (half > 190) out.peek = 110;
+      return out;
+    }
+    var drv = M.sheet(side, { root: R, prop: '--cxe-sheet-h', max: function () { return sizes().full; }, onReserve: function () { if (E && E.root === R) draw(); } });
+    M.grab({
+      sheet: drv, handles: [R.querySelector('.cxe-grip')], host: side, body: side,
+      on: function () { return mq.matches; },
+      sizes: sizes, at: function () { return at; },
+      shown: function () { if (!drv.moving()) drv.forget(); return drv.visible(); },
+      go: function (name, fl) { at = name; drv.snap(sizes()[name], { velocity: fl.velocity }); }
+    });
   }
   function wire() {
     var R = E.root;
@@ -610,6 +634,7 @@
     });
     E.onResize = function () { draw(); };
     window.addEventListener('resize', E.onResize);
+    dragSide(R);
     /* the studio's own shortcuts stay off while the editor is open; Escape cancels */
     E.onKey = function (e) { if (!E || !E.root.contains(e.target) && e.target !== document.body) return; if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); cancel(); return; } if (!E.root.contains(e.target)) e.stopPropagation(); };
     document.addEventListener('keydown', E.onKey, true);

@@ -2319,17 +2319,70 @@
     return c;
   }
 
+  /* Decoders and EXIF orientation. Phone cameras store a portrait photo sideways with an orientation tag. Browsers now
+     turn the picture while decoding, even when asked for imageOrientation 'none' (that value was retired from the
+     standard; Chromium treats it as 'from-image'), and an <img> turns it too. Turning it again here laid portrait photos
+     on their side. So each way of decoding is probed once with a 2 x 1 JPEG marked "turn right": a decoder that already
+     turns needs no turn from drawOriented. */
+  var ORIENT_PROBE = null, orientProbes = {};
+  function probeJpeg() {
+    if (!ORIENT_PROBE) {
+      ORIENT_PROBE = new Promise(function (ok) {
+        var d = global.document;
+        if (!d) { ok(null); return; }
+        var c = d.createElement('canvas'); c.width = 2; c.height = 1;
+        var x = c.getContext('2d'); if (!x) { ok(null); return; }
+        x.fillRect(0, 0, 2, 1);
+        if (!c.toBlob) { ok(null); return; }
+        c.toBlob(function (b) {
+          if (!b) { ok(null); return; }
+          new Response(b).arrayBuffer().then(function (buf) {
+            var j = new Uint8Array(buf);
+            /* APP1 Exif, big-endian TIFF, one IFD entry: Orientation (0x0112) = 6. */
+            var app1 = new Uint8Array([0xFF, 0xE1, 0x00, 0x22, 0x45, 0x78, 0x69, 0x66, 0x00, 0x00, 0x4D, 0x4D, 0x00, 0x2A, 0x00, 0x00, 0x00, 0x08, 0x00, 0x01,
+              0x01, 0x12, 0x00, 0x03, 0x00, 0x00, 0x00, 0x01, 0x00, 0x06, 0x00, 0x00, 0x00, 0x00, 0x00, 0x00]);
+            ok(new Blob([j.subarray(0, 2), app1, j.subarray(2)], { type: 'image/jpeg' }));
+          }, function () { ok(null); });
+        }, 'image/jpeg', 0.9);
+      });
+    }
+    return ORIENT_PROBE;
+  }
+  /* Does this way of decoding ('bitmap' or 'img') already turn the picture upright? Resolves true or false, once. */
+  function decoderTurns(way) {
+    if (!orientProbes[way]) {
+      orientProbes[way] = probeJpeg().then(function (blob) {
+        if (!blob) return way === 'img';
+        var job = way === 'bitmap' ? createImageBitmap(blob, { imageOrientation: 'from-image' }) : decodeWithImg(blob);
+        return job.then(function (pic) {
+          var turned = (pic.naturalHeight || pic.height) > (pic.naturalWidth || pic.width);
+          if (pic.close) pic.close();
+          return turned;
+        });
+      }).catch(function () { return way === 'img'; });
+    }
+    return orientProbes[way];
+  }
+
+  /* -> Promise<{ pic, turned }>: the decoded picture and whether it is already upright. */
   function decodeFile(file) {
     /* createImageBitmap first; an <img> element second (it also reads SVG and ICO, which createImageBitmap refuses from a
        Blob in some browsers). An <img> never runs a picture's scripts. */
+    function viaImg() {
+      return decodeWithImg(file).then(function (img) {
+        return decoderTurns('img').then(function (t) { return { pic: img, turned: t }; });
+      });
+    }
     if (global.createImageBitmap) {
       try {
-        return createImageBitmap(file, { imageOrientation: 'none' })
+        return createImageBitmap(file, { imageOrientation: 'from-image' })
           .catch(function () { return createImageBitmap(file); })
-          .catch(function () { return decodeWithImg(file); });
+          .then(function (bmp) {
+            return decoderTurns('bitmap').then(function (t) { return { pic: bmp, turned: t }; });
+          }, viaImg);
       } catch (e) {}
     }
-    return decodeWithImg(file);
+    return viaImg();
   }
   function decodeWithImg(file) {
     return new Promise(function (res, rej) {
@@ -2434,8 +2487,8 @@
       decodeFile(file)
     ]).then(function (pair) {
       var orientation = pair[0].orientation || 1;
-      if (orientation < 2 || orientation > 8) orientation = 1;
-      return drawOriented(pair[1], orientation);
+      if (orientation < 2 || orientation > 8 || pair[1].turned) orientation = 1;
+      return drawOriented(pair[1].pic, orientation);
     });
   };
 

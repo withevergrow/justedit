@@ -826,7 +826,7 @@
     var c = F.c;
     var menu = F.node.querySelector('.mk-picker');
     if (menu) menu.remove();
-    menu = el('<div class="mk-picker" role="dialog" aria-label="Choose a photo"><div class="mk-picker-head"><b>Choose a photo</b><button type="button" class="sx-iconbtn has-label" aria-label="Close" title="Close">' + c.ic('x') + '<span>Close</span></button></div><div class="mk-picker-grid"></div>' +
+    menu = el('<div class="mk-picker" role="dialog" aria-label="Choose a photo"><div class="mk-picker-grip" aria-hidden="true"><i></i></div><div class="mk-picker-head"><b>Choose a photo</b><button type="button" class="sx-iconbtn has-label" aria-label="Close" title="Close">' + c.ic('x') + '<span>Close</span></button></div><div class="mk-picker-grid"></div>' +
       '<label class="btn btn-ink mk-device">' + c.ic('plus') + '<span>From this device</span><input type="file" accept="image/*"' + (inp.type === 'photos' ? ' multiple' : '') + ' hidden></label></div>');
     var grid = menu.querySelector('.mk-picker-grid');
     var ids = c.S && c.S.project ? Object.keys(c.S.project.assets || {}) : Object.keys(c.mem || {});
@@ -853,7 +853,19 @@
       });
       chain.then(function () { menu.remove(); if (out.length) done(out); });
     };
-    F.node.querySelector('.mk-card-sheet').appendChild(menu);
+    var card = F.node.querySelector('.mk-card-sheet');
+    card.appendChild(menu);
+    /* On a phone it is a bottom sheet: its grip and title drag it (LE.motion.drive, le-motion.js); it rests at its own
+       height, goes to full for a long list of photos, and pulled down it closes. */
+    if (LE.motion && LE.motion.drive && window.matchMedia) {
+      var mq = window.matchMedia('(max-width: 899px)');
+      LE.motion.drive(menu, {
+        handle: function (t) { return !!(t.closest && t.closest('.mk-picker-grip, .mk-picker-head')); },
+        on: function () { return mq.matches; },
+        room: function () { return card.clientHeight - 12; },
+        close: function () { menu.remove(); anchor.focus(); }
+      });
+    }
     var first = menu.querySelector('button');
     if (first) first.focus();
   }

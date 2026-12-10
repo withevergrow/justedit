@@ -17,6 +17,7 @@
     d.className = 'ga-dlg' + (o.wide ? ' is-wide' : '') + (o.cls ? ' ' + o.cls : '');
     d.innerHTML =
       '<form method="dialog" class="ga-dlg-in" novalidate>' +
+        '<div class="ga-dlg-grip" aria-hidden="true"></div>' +
         '<header class="ga-dlg-head"><h2 id="ga-dlg-title">' + esc(o.title) + '</h2>' +
           '<button type="button" class="ga-ib has-label" data-close aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg><span>Close</span></button></header>' +
         '<div class="ga-dlg-body"></div>' +
@@ -38,6 +39,16 @@
       if (p && !p.disabled && !p.classList.contains('btn-danger')) p.click();
     };
     d.showModal();
+    /* On a phone the dialog rises from the bottom edge: its grip and title drag it by the shared sheet rules
+       (LE.motion.drive, le-motion.js): its own height, full for long content, pulled down it closes (not while it works). */
+    if (window.LE && LE.motion && LE.motion.drive && window.matchMedia) {
+      var mq = window.matchMedia('(max-width: 720px)');
+      LE.motion.drive(d, {
+        handle: function (t) { return !!(t.closest && t.closest('.ga-dlg-grip, .ga-dlg-head')); },
+        on: function () { return mq.matches && d.open && !(o.busy && o.busy()); },
+        close: function () { close(); }
+      });
+    }
     if (o.ready) o.ready(body, d);
     /* Dialogs that destroy something start on Cancel, so Enter or a stray tap does no harm. */
     var f = (o.focus === 'cancel' && d.querySelector('.ga-dlg-foot .btn:not([data-primary])')) ||
