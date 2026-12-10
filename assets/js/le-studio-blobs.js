@@ -225,6 +225,10 @@
       var ed = U().btn(c, 'Edit', 'edit', 'btn btn-ghost btn-sm sxb-cur-edit', function () { ST.id = bg.id; ST.view = 'edit'; c.renderPanel(true); });
       ed.setAttribute('data-le-help', 'blobs.edit');
       card.appendChild(ed);
+      var rm = U().btn(c, 'Remove', 'trash', 'btn btn-ghost btn-sm sxb-cur-rm', function () { if (c.removeBackground && c.removeBackground()) { ST.id = null; c.renderPanel(true); } });
+      rm.setAttribute('aria-label', 'Remove background');
+      rm.title = 'Remove background';
+      card.appendChild(rm);
       host.appendChild(card);
     }
     browser(c, host, { q: 'q', g: 'group', sticky: body, onPick: function (p) {
@@ -519,13 +523,13 @@
     var useSec = c.ui.section('Use it');
     useSec.setAttribute('data-le-help', 'blobs.output');
     var use = c.h('<div class="sxb-use"></div>');
-    var asBg = U().btn(c, s0.role === 'bg' ? 'This is the background' : 'Use as background', 'background', 'btn btn-sm btn-ghost sxb-asbg', function () {
-      if (cur().role === 'bg') return;
+    /* As the background, the first button takes it away again (the page keeps its plain colour), one undo step. */
+    var asBg = U().btn(c, s0.role === 'bg' ? 'Remove background' : 'Use as background', s0.role === 'bg' ? 'trash' : 'background', 'btn btn-sm btn-ghost sxb-asbg' + (s0.role === 'bg' ? ' sxb-rmbg' : ''), function () {
+      if (cur().role === 'bg') { if (c.removeBackground && c.removeBackground()) { ST.id = null; ST.view = 'gallery'; if (c.S.panel === 'blobs') c.renderPanel(true); } return; }
       useAsBackground(c, cur()); c.toast('Set as the page background'); ST.view = 'edit'; ST.force = true;
       if (inEdit) c.openPanel('blobs'); else c.renderPanel(true);
     });
     asBg.setAttribute('data-le-help', 'blobs.asBackground');
-    if (s0.role === 'bg') asBg.setAttribute('aria-disabled', 'true');
     var asEl = U().btn(c, s0.role === 'bg' ? 'Add as element' : 'Add a copy', 'layer', 'btn btn-sm btn-ghost sxb-asel', function () {
       var x = c.L(id), nid = addElement(c, cur(), x ? { opacity: x.opacity, blend: x.blend } : null);
       if (c.scene.select) c.scene.select([nid]);
@@ -654,7 +658,8 @@
     insert: function (preset, c) { c = c || window.LEStudio; return typeof preset === 'string' || (preset && preset.spec) ? insertPreset(c, preset, false) : addElement(c, preset); },
     apply: function (preset, id, c) { c = c || window.LEStudio; if (id) ST.id = id; return insertPreset(c, preset, true); },
     randomise: function (id, mode, c) { randomise(c || window.LEStudio, id || ST.id, mode || 'all'); },
-    useAsBackground: function (spec, c) { return useAsBackground(c || window.LEStudio, spec); },
+    /* id: an element on the page that becomes the background itself (Set as background on it) */
+    useAsBackground: function (spec, c, id) { c = c || window.LEStudio; if (id && isBlob(c.L(id))) ST.id = id; return useAsBackground(c, spec); },
     write: function (id, spec, key, c) { write(c || window.LEStudio, id, spec, key); },
     edit: function (id, c) { c = c || window.LEStudio; ST.id = id || (bgLayer(c) || {}).id || null; ST.view = 'edit'; ST.force = true; if (c.S.panel === 'blobs') c.renderPanel(true); else c.openPanel('blobs'); },
     background: function (c) { var b = bgLayer(c || window.LEStudio); return b ? b.id : null; },

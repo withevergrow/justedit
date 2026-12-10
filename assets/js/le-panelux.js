@@ -439,7 +439,14 @@
     loaded = get(HELP + 'index.json').then(function (ix) {
       /* "present" (written by scripts/build.js) lists the shipped files: a missing one is never requested. */
       var files = (ix && Array.isArray(ix.present) ? ix.present : ['core.json']).filter(function (f) { return typeof f === 'string' && /^[\w-]+\.json$/.test(f); });
-      return Promise.all(files.map(function (f) { return get(HELP + f).then(add, function () { /* not shipped yet: skipped */ }); }));
+      /* six at a time: about 1.7 MB in all; the page's own files still get room on a slow link */
+      var at = 0;
+      var lane = function () {
+        if (at >= files.length) return Promise.resolve();
+        var f = files[at++];
+        return get(HELP + f).then(add, function () { /* not shipped yet: skipped */ }).then(lane);
+      };
+      return Promise.all([lane(), lane(), lane(), lane(), lane(), lane()]);
     }).catch(function () {}).then(function () { scan(d.body); return DATA; });
     return loaded;
   }
@@ -1128,8 +1135,35 @@
     scan(d.body);
     markAll();
     watch();
+    /* The explainers' words load once the page has gone quiet: no file of its own finished for 2 s (at most 20 s), then at
+       the next idle moment. Asked for sooner (an "i" opened, a search), they load at once. Loading them as soon as this
+       module ran held a slow link just as Expert mode and deep links fetched their own files. */
     var idle = global.requestIdleCallback || function (f) { return setTimeout(f, 200); };
-    idle(function () { loadHelp(); }, { timeout: 2500 });
+    (function () {
+      var fired = false, t = 0, cap = 0, po = null;
+      var go = function () {
+        if (fired) return;
+        fired = true;
+        clearTimeout(t); clearTimeout(cap);
+        if (po) try { po.disconnect(); } catch (e) {}
+        idle(function () { loadHelp(); }, { timeout: 2500 });
+      };
+      var arm = function () { if (fired) return; clearTimeout(t); t = setTimeout(go, 2000); };
+      cap = setTimeout(go, 20000);
+      try { po = new PerformanceObserver(arm); po.observe({ type: 'resource' }); } catch (e) { po = null; }
+      /* someone using the page wants the "i" marks: the first tap or key starts them at once */
+      var use = function () {
+        d.removeEventListener('pointerdown', use, true); d.removeEventListener('keydown', use, true);
+        if (fired) return;
+        fired = true;
+        clearTimeout(t); clearTimeout(cap);
+        if (po) try { po.disconnect(); } catch (e) {}
+        loadHelp();   /* at once: the person may hover a button for its card in a moment */
+      };
+      d.addEventListener('pointerdown', use, true);
+      d.addEventListener('keydown', use, true);
+      arm();
+    })();
     return api;
   }
 

@@ -1,0 +1,83 @@
+/* JustEdit motion: the tokens, the loading shapes and the small helpers that assets/js/le-motion.js uses.
+   Rules (docs/UI-CRAFT.md section 4): only transform and opacity move; 120 to 200 ms for interface changes, sheets up to
+   340 ms on the drawer curve; nothing starts from scale(0); reduced motion keeps every state and removes the travel. */
+:root {
+  --le-ease-out: cubic-bezier(0.23, 1, 0.32, 1);        /* things that arrive: panels, popovers, press release */
+  --le-ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);     /* sheets and drawers */
+  --le-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);    /* things that move from one place to another on screen */
+  --le-dur-press: 120ms;
+  --le-dur-fade: 120ms;
+  --le-dur-ui: 160ms;
+  --le-dur-panel: 200ms;
+  --le-dur-sheet: 340ms;
+  --le-press-scale: 0.98;   /* (app.css has --le-press: scale(0.98) as a whole transform) */
+}
+
+/* ---------- Loading shapes (LE.motion.skeleton) ----------
+   Each is the size of what arrives, so nothing shifts when it does. One soft band slides across by transform (the
+   compositor moves it; nothing is painted again per frame). It pauses off screen (.is-off) and stays still under reduced motion. */
+.le-skel { display: grid; gap: 12px; pointer-events: none; }
+/* tints of the ink colour, so the shapes read on any surface, light or dark */
+.le-sk { display: block; position: relative; overflow: hidden; border-radius: 8px; background: rgba(127, 127, 127, 0.14); background: color-mix(in srgb, var(--ink, #151515) 8%, transparent); }
+.le-sk::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(100deg, transparent 25%, rgba(127, 127, 127, 0.12) 50%, transparent 75%);
+  background: linear-gradient(100deg, transparent 25%, color-mix(in srgb, var(--ink, #151515) 7%, transparent) 50%, transparent 75%);
+  transform: translateX(-100%); animation: le-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes le-sweep { to { transform: translateX(100%); } }
+.le-skel.is-off .le-sk::after { animation-play-state: paused; }
+
+/* panel rows: an icon tile and two lines, the height of a panel row (56 px) */
+.le-skel-rows { gap: 8px; }
+.le-skel-row { display: flex; align-items: center; gap: 12px; height: 56px; }
+.le-skel-row > span { flex: 1; display: grid; gap: 8px; min-width: 0; }
+.le-sk-ic { width: 40px; height: 40px; border-radius: 10px; flex: none; }
+.le-sk-l1 { height: 12px; width: 62%; border-radius: 6px; }
+.le-sk-l2 { height: 10px; width: 38%; border-radius: 6px; }
+.le-sk-h { height: 20px; width: 46%; border-radius: 8px; }
+/* template cards: the art at the card's own ratio, then a name and a size line */
+.le-skel-cards { grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 12px; }
+.le-skel-card { display: grid; gap: 8px; }
+.le-sk-art { aspect-ratio: var(--le-skel-ratio, 4 / 5); border-radius: 12px; }
+/* photo and element tiles, thumbnails */
+.le-skel-tiles { grid-template-columns: repeat(var(--le-skel-cols, 3), minmax(0, 1fr)); gap: 8px; }
+.le-skel-thumbs { grid-auto-flow: column; grid-auto-columns: 72px; gap: 8px; overflow: hidden; }
+.le-sk-tile { aspect-ratio: var(--le-skel-ratio, 1); border-radius: 10px; }
+/* PDF pages: a sheet of paper at A4 ratio with lines of text */
+.le-skel-pages { justify-items: center; gap: 16px; }
+.le-skel-page { box-sizing: border-box; width: min(100%, var(--le-skel-page-w, 560px)); aspect-ratio: 210 / 297; display: grid; align-content: start; gap: 12px; padding: 9% 9% 0; border-radius: 4px; background: #fff; box-shadow: 0 0 0 1px rgba(21, 21, 21, 0.08), 0 6px 18px -8px rgba(21, 21, 21, 0.25); }
+.le-skel-page .le-sk { background: #EFEFEF; }
+.le-skel-page .le-sk::after { background: linear-gradient(100deg, transparent 25%, #E2E2E2 50%, transparent 75%); }
+.le-skel-page .le-sk-l1 { width: 100%; }
+.le-skel-page .le-sk-l2 { width: 70%; }
+.le-sk-block { aspect-ratio: 16 / 7; border-radius: 6px; }
+/* studio start: a heading, the four start actions, a row of recent designs */
+.le-skel-start { gap: 20px; }
+.le-skel-acts { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.le-sk-act { height: 88px; border-radius: 14px; }
+.le-skel-start .le-skel-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 767px) { .le-skel-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); } .le-skel-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+/* ---------- Content that arrives: a 120 ms fade, no movement (LE.motion.reveal) ---------- */
+.le-reveal { animation: le-reveal var(--le-dur-fade) var(--le-ease-out); }
+@keyframes le-reveal { from { opacity: 0; } }
+
+/* ---------- A thin line for work that knows how far it is (LE.motion.progress) ---------- */
+.le-prog { position: relative; height: 3px; border-radius: 3px; overflow: hidden; background: var(--surface-2, rgba(127, 127, 127, 0.18)); }
+.le-prog i { position: absolute; inset: 0; border-radius: inherit; background: var(--primary, currentColor); transform: translateX(-100%); transition: transform 200ms var(--le-ease-out); }
+
+/* ---------- Press: a control answers the finger at once ----------
+   .le-press on anything that should give under a press. It scales by 2 % (never more), only for pointers (not for the
+   keyboard), and springs back on release. Not for a control that sits under a finger about to tap again on a phone sheet
+   (studio.css says why), so the studios opt in per control. */
+.le-press { transition: transform var(--le-dur-press) var(--le-ease-out); }
+.le-press:active { transform: scale(var(--le-press-scale)); transition-duration: 60ms; }
+.le-kbd .le-press:active { transform: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .le-sk::after { animation: none; opacity: 0; }
+  .le-reveal { animation: none; }
+  .le-prog i, .le-press { transition: none; }
+  .le-press:active { transform: none; }
+}

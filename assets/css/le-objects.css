@@ -28,7 +28,25 @@
   position: absolute;
   inset: 0;
   max-width: none;
+  contain: layout;   /* a handle box that changes size lays out this layer only */
 }
+/* The view's size is written inline by le-objects.js when a frame for that size is drawn (important, so it wins over the
+   100% above): the last frame is never stretched or squashed by a host that is changing size. */
+/* A zoom or pan preview (le-objects.js, _viewMoved): a small picture of the whole page under the view, and what the preview
+   showed fading out over the sharp frame. Moved by transform and opacity only. */
+.le-scene .le-back,
+.le-scene .le-fade {
+  position: absolute;
+  left: 0;
+  top: 0;
+  max-width: none !important;
+  pointer-events: none;
+  transform-origin: 0 0;
+}
+.le-scene .le-back { visibility: hidden; will-change: transform; }
+.le-scene .le-fade { display: none; opacity: 0; }
+/* Layer caches of a gesture (le-objects.js): canvases kept in the scene so their text is set like the view's, never shown. */
+.le-scene .le-gc { display: none !important; }
 .le-scene[data-tool="pen"] .le-overlay,
 .le-scene[data-tool="marker"] .le-overlay,
 .le-scene[data-tool="highlighter"] .le-overlay,
@@ -44,6 +62,8 @@
 .le-crop,
 .le-marquee {
   position: absolute;
+  left: 0;
+  top: 0;   /* placed by transform (le-objects.js), so following a drag costs no layout */
   box-sizing: border-box;
   pointer-events: none;
 }

@@ -1,6 +1,23 @@
 'use strict';
 /* Phone studio at 390x844 and 360x740 with touch: tab bar, sheets, touch editing, tap targets, no sideways scroll. */
 const cases = {};
+
+/* A finger that drags and stops before it lets go (a hard flick down closes the sheet from any height, le-studio.js bindSheet):
+   touch moves 30 ms apart, then a rest, then the end. */
+async function slowDrag(page, from, to, steps) {
+  const cdp = await page.context().newCDPSession(page);
+  const pt = (p) => [{ x: p.x, y: p.y, id: 1 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(from) });
+  const n = steps || 8;
+  for (let i = 1; i <= n; i++) {
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt({ x: from.x + (to.x - from.x) * i / n, y: from.y + (to.y - from.y) * i / n }) });
+    await page.waitForTimeout(30);
+  }
+  await page.waitForTimeout(160);
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach().catch(() => {});
+  await page.waitForTimeout(100);
+}
 /* WP1 (spec §5.1, §10): the rail ids; Edit photo opens Adjust, Templates opens Design, Photos opens Uploads (ctx.homeOf). */
 const PANELS = ['templates', 'elements', 'text', 'photos', 'background', 'photo', 'draw', 'apps', 'layers', 'projects'];
 
@@ -94,12 +111,12 @@ const PANELS = ['templates', 'elements', 'text', 'photos', 'background', 'photo'
     const h1 = await height();
     h.assert(h1 > h0 + 100 && (await snap()) === 'full', 'snapped tall: ' + h0 + ' -> ' + h1);
     g = await page.locator('#sx-grip').boundingBox();
-    await h.touchDrag(page, { x: g.x + g.width / 2, y: g.y + 8 }, { x: g.x + g.width / 2, y: g.y + 330 }, 10);
+    await slowDrag(page, { x: g.x + g.width / 2, y: g.y + 8 }, { x: g.x + g.width / 2, y: g.y + 330 }, 10);
     await page.waitForTimeout(500);
     const h2 = await height();
     h.assert(h2 < h1 - 100 && (await snap()) !== 'full', 'snapped back down: ' + h1 + ' -> ' + h2);
     g = await page.locator('#sx-grip').boundingBox();
-    await h.touchDrag(page, { x: g.x + g.width / 2, y: g.y + 8 }, { x: g.x + g.width / 2, y: g.y + 380 }, 10);
+    await slowDrag(page, { x: g.x + g.width / 2, y: g.y + 8 }, { x: g.x + g.width / 2, y: g.y + 380 }, 10);
     await page.waitForTimeout(500);
     h.assert(await page.locator('#sx-panel').isHidden(), 'dragging far down closes the sheet');
   };

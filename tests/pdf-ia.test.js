@@ -251,6 +251,8 @@ cases['Fill and Protect: the rail items open the Fill and Protect pages; Protect
 cases['section titles never split across the panel: the help "i" sits right after the last word, in every rail panel'] = async ({ browser, base, h }) => {
   const page = await studio(h, browser, base, 'desktop');
   await page.evaluate(() => LE.modules.need('panelux').catch(() => {}));
+  /* the explainers' words load once the page is quiet or at the first tap (le-panelux.js); panels opened by script ask for them */
+  await page.evaluate(() => window.LE.panelux && window.LE.panelux.ready ? window.LE.panelux.ready() : null);
   await page.evaluate(() => Promise.all(['security', 'office', 'forms'].map((m) => LE.modules.need(m).catch(() => {}))));
   for (const id of RAIL) {
     await page.evaluate((i) => PS.openPanel(i), id);

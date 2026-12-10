@@ -777,9 +777,23 @@
         });
       }, { root: E.panelBody, rootMargin: '200px 0px' });
       container.querySelectorAll('[data-lazy]').forEach(function (n) { io.observe(n); });
+      LAZY.push({ io: io, c: container, at: Date.now() });
       return io;
     }
   };
+  /* Observers made by ui.lazy hang off the panel body, which never goes away: one whose tiles never scrolled into view
+     kept its whole old panel in memory (the tiles, and whatever its callback can reach). They are disconnected once their
+     container has left the page (speed plan E5). A kept panel is still in the page, so its observers keep working. */
+  var LAZY = [];
+  function lazySweep() {
+    if (!LAZY.length) return;
+    var now = Date.now();
+    LAZY = LAZY.filter(function (z) {
+      if (z.c.isConnected || now - z.at < 3000) return true;   /* (a container just made may not be in the page yet) */
+      try { z.io.disconnect(); } catch (e) {}
+      return false;
+    });
+  }
   /* A sticky footer for a panel's primary action: stays at the bottom of the side panel or phone sheet while the rest scrolls. */
   ui.actions = function (nodes) {
     var bar = h('<div class="sx-sheet-actions"></div>');
@@ -958,6 +972,8 @@
   function paintSave(state) {
     var n = byId('sx-save');
     if (!n) return;
+    if (n._st === state) return;   /* the same state again (every change of a drag says "dirty"): nothing to write */
+    n._st = state;
     n.setAttribute('data-state', state);
     n.lastChild.textContent = saveText(state);
     n.setAttribute('aria-label', saveText(state) + '. Private by design: see what this page has sent');
@@ -1011,10 +1027,13 @@
       html += railBtn(it);
       last = it.group;
     });
-    E.rail.innerHTML = html +
+    var railHtml = html +
       '<button type="button" class="sx-rail-btn sx-rail-more" data-cmd="railMore" aria-label="More tools" title="More tools" aria-haspopup="menu" aria-expanded="false" hidden><span class="sx-rail-ic">' + ic('more') + '</span><span class="sx-rail-lb">More</span></button>' + pinned;
-    E.tabs.innerHTML = PRIMARY.map(function (id) { return items.filter(function (it) { return it.id === id; })[0]; }).filter(Boolean).map(function (it) { return railBtn(it); }).join('') +
+    var tabsHtml = PRIMARY.map(function (id) { return items.filter(function (it) { return it.id === id; })[0]; }).filter(Boolean).map(function (it) { return railBtn(it); }).join('') +
       railBtn({ id: 'more', label: 'More', icon: 'grid' }, 'sx-tab-more');
+    /* same buttons as last time: keep the nodes, so a tap that is half way through (pointerdown, then click) still lands */
+    if (E.rail._html !== railHtml || !E.rail.firstChild) { E.rail.innerHTML = railHtml; E.rail._html = railHtml; }
+    if (E.tabs._html !== tabsHtml || !E.tabs.firstChild) { E.tabs.innerHTML = tabsHtml; E.tabs._html = tabsHtml; }
     markRail();
     fitRail();
   }
@@ -1113,7 +1132,7 @@
     if (was === 'draw' && id !== 'draw') stopDraw();
     /* Download exports what is on the canvas: a text edit in progress is committed first (on a phone the editor would stay open under the sheet). */
     if (id === 'export' && scene && scene._commitEdit) scene._commitEdit(true);
-    if (was) fire('panel-close', was);
+    if (was) { keepNote(); fire('panel-close', was); }
     S.panel = id;
     S.panelOpts = opts || {};
     /* Opened by a selection while no panel was open: it floats over the canvas, so the canvas does not move (autoPanel). */
@@ -1121,11 +1140,15 @@
     if (typeof AUTO !== 'undefined' && AUTO) AUTO.floatNext = false;
     root.setAttribute('data-panel', id);
     if (S.panelOut) S.panelOut(true);   /* reopened while sliding out: it stays */
-    else if (!was && !root.classList.contains('panel-float')) glideMark();
+    else if (!was && !root.classList.contains('panel-float')) { glideMark(); panelHold(); }
     E.panel.hidden = false;
     root.classList.add('has-panel');
     markRail();
-    renderPanel();
+    renderPanel(false, true);
+    /* The frame comes in with its contents on its first frame: the contents do not fade in a second time inside it (the class
+       stays until the panel is drawn again, so the fade never starts late either). */
+    if (!was) E.panel.classList.add('is-swift');
+    if (!was && !isPhone() && !root.classList.contains('panel-float')) panelCanvasTo(false);   /* (opened again mid-close: from where it is) */
     if (isPhone()) openSheet(prefSnap(id, S.panelOpts));
     try {
       var url = new URL(location.href);
@@ -1138,6 +1161,7 @@
   function closePanel() {
     if (!S.panel) return;
     if (S.panel === 'draw') stopDraw();
+    keepNote();
     fire('panel-close', S.panel);
     if (S.panelSpec && S.panelSpec.close) S.panelSpec.close(ctx);
     var restore = E.panel.contains(document.activeElement);
@@ -1151,7 +1175,8 @@
     root.classList.remove('has-panel');
     hidePanelFrame();
     markRail();
-    closeSheet();
+    var out = S.sheetOut;
+    closeSheet(out);
     try {
       var url = new URL(location.href);
       url.searchParams.delete('tool');
@@ -1176,25 +1201,84 @@
       p.classList.remove('is-closing');
       root.classList.remove('panel-float');
       p.hidden = true;
+      if (p._back) { p._back.cancel(); p._back = null; }
+      p.style.animation = '';   /* hidden first: the slide in is ready for the next open and does not start now */
+      keepStash();
       E.panelBody.innerHTML = '';
+      lazySweep();
     }
     if (S.panelOut) S.panelOut(true);
     if (p.hidden) return gone();
-    if (!root.classList.contains('panel-float')) glideMark();
-    if (isPhone() || reduced() || document.hidden) return gone();
+    if (!root.classList.contains('panel-float')) { glideMark(); panelHold(); }
+    /* Phone, with the sheet driver: the sheet slides out (closeSheet), then it is hidden. Opened again meanwhile, it stays. */
+    if (isPhone() && typeof sheetOn === 'function' && sheetOn() && !reduced() && !document.hidden) {
+      var live = true;
+      S.panelOut = function (keep) { if (!live) return; live = false; S.panelOut = null; S.sheetOut = null; if (!keep) gone(); };
+      S.sheetOut = function () { if (live) S.panelOut(false); };
+      return;
+    }
+    if (isPhone() || reduced() || document.hidden) { panelFree(); return gone(); }
+    if (p._back) { p._back.cancel(); p._back = null; }
+    p.style.animation = '';   /* (left off by panelBack) the leave below takes over */
     p.classList.add('is-closing');
-    if (getComputedStyle(p).animationName !== 'sx-panel-leave') return gone();
+    if (getComputedStyle(p).animationName !== 'sx-panel-leave') { panelFree(); return gone(); }
+    panelCanvasTo(true);
     function onEnd(e) { if (e.target === p && e.animationName === 'sx-panel-leave') done(false); }
     function done(keep) {
       clearTimeout(t);
       p.removeEventListener('animationend', onEnd);
       S.panelOut = null;
-      if (keep) { p.classList.remove('is-closing'); return; }
+      if (keep) { panelBack(p); return; }
       gone();
     }
     var t = setTimeout(function () { done(false); }, 260);
     p.addEventListener('animationend', onEnd);
     S.panelOut = done;
+  }
+  /* Opened again while it slides out: it turns around from where it shows (opacity and offset as they are this frame), not
+     from the start of the slide in. The stylesheet slide stays off (inline) until the frame is hidden, so it does not start
+     over when this ends; closing again takes it back (hidePanelFrame). */
+  function panelBack(p) {
+    var cs = getComputedStyle(p), o = +cs.opacity, tf = cs.transform;
+    p.classList.remove('is-closing');
+    if (!(o < 0.99) || typeof p.animate !== 'function' || reduced()) return;
+    p.style.animation = 'none';
+    try {
+      p._back = p.animate([{ opacity: o, transform: tf && tf !== 'none' ? tf : 'none' }, { opacity: 1, transform: 'none' }],
+        { duration: Math.max(120, Math.round(200 * (1 - o))), easing: (LE.motion && LE.motion.ease && LE.motion.ease.out) || 'cubic-bezier(0.23, 1, 0.32, 1)' });
+    } catch (e) { p._back = null; }
+  }
+  /* Desktop: the canvas frame moves with the panel, on the panel's time and curve (canvasTo, with the sheet code). Held
+     before the layout changes (where glideMark marks the page), moved once the new layout is in place (the panel shown, or
+     lifted out of the layout to leave), let go when the motion ends. With it the glide is not needed (GLIDE goes); without
+     holdTo, or when nothing should travel, nothing here runs and glideFit moves the page as before.
+     PANEL_HOLD: while a holdTo runs the scene's view(), screenRect(), pageRect() and pointer input all use the view it goes
+     to (le-objects.js), so reads made during the move agree with each other and with where the page lands; a press during
+     the move stops it where the page is seen (canvasStop reads scene.shownView()). */
+  var PANEL_HOLD = false;
+  function panelHold() {
+    if (!PANEL_HOLD || !canvasMoves() || isPhone() || isTablet() || reduced() || document.hidden || !S.project || !scene._doc || xpOn()) return;
+    if (LE.motion && LE.motion.still && LE.motion.still()) return;
+    if (!CM.held) { scene.hold(true); CM.held = true; }
+    clearTimeout(CM.t);
+    CM.t = setTimeout(panelFree, 1000);   /* never left held */
+  }
+  function panelCanvasTo(closing) {
+    if (!CM.held) return;
+    var el = E.sceneEl, r = el.getBoundingClientRect(), ms = closing ? 150 : 200;
+    var to = canvasTarget(el.clientWidth, el.clientHeight);
+    to.left = r.left; to.top = r.top;
+    if (canvasTo(to, ms, (LE.motion && LE.motion.ease && LE.motion.ease.out) || 'cubic-bezier(0.23, 1, 0.32, 1)')) GLIDE = null;
+    clearTimeout(CM.t);
+    CM.t = setTimeout(panelFree, ms + 20);
+  }
+  function panelFree() {
+    clearTimeout(CM.t); CM.t = 0;
+    if (!CM.held) return;
+    CM.held = false;
+    var moved = CM.moving;
+    canvasRelease();
+    if (moved) refitSoon(0);
   }
   /* The canvas moves once when a panel opens or closes. The page is fitted in its new space at once (the stage observer, not a
      timer) and then glides there from where it was: a transform on the scene, so the compositor does the frames and the scene
@@ -1203,6 +1287,7 @@
   /* hold: a press mid-glide keeps the page where the person sees it (so the click lands on what is under the pointer). */
   function glideStop(hold) {
     var el = E.sceneEl, m = null;
+    if (hold) canvasStop();
     if (!el.style.transform && !el.style.transition) return;
     if (hold && el.style.transform && scene.setView) {
       try { m = new DOMMatrixReadOnly(getComputedStyle(el).transform); } catch (e) { m = null; }
@@ -1224,6 +1309,7 @@
     GLIDE = null;
     glideStop();
     if (isPhone() || isTablet() || reduced() || !S.project || !S.autoFit || !scene.view || !scene._doc || xpOn()) return;
+    if (LE.motion && LE.motion.keyboard && LE.motion.keyboard()) return;   /* opened or closed from the keyboard: the page goes there at once, as the panel does */
     var r = E.sceneEl.getBoundingClientRect(), v = scene.view();
     GLIDE = { x: r.left + v.panX, y: r.top + v.panY, z: v.zoom, at: Date.now() };
   }
@@ -1246,7 +1332,86 @@
       S.glideT = setTimeout(function () { el.style.transition = ''; el.style.transformOrigin = ''; }, 260);
     });
   }
-  function renderPanel(keepScroll) {
+  /* ---------- Panels kept, not rebuilt (speed plan S3) ----------
+     Building a panel is the slow part of opening it. A panel that is left (closed, or another one opened) while nothing
+     it could depend on has changed is not thrown away: its contents move, still in the document but hidden, to a holder at
+     the end of the page, and come back as they are when the same panel is asked for again with the same options.
+     "Nothing has changed" is strict, so a kept panel can never show something a fresh one would not:
+       - KEEP.epoch moves on every change of the design, the selection, the tool or the history, on every command, on
+         anything typed or picked anywhere, on any click or key inside the panel, a popover or a dialog, on every save and
+         on every project start. One step and every kept panel is dropped.
+       - the options the panel was opened with must be plain values and still be what they were (a panel that changed
+         its own options has moved on); the panel's spec and render function must be the ones that built it (a module that
+         arrived later builds a different panel); the same screen class, project and loaded modules.
+       - a panel still loading (aria-busy) is not kept, nor one with a close() of its own or `keep: false`
+         (`keep: true` on a spec opts a panel with close() in).
+     ctx.renderPanel() always builds: that is how modules refresh. Only opening a panel may reuse. */
+  var KEEP = { epoch: 0, built: null, list: [], holder: null, max: 3, dropT: 0 };
+  function keepBump() {
+    KEEP.epoch++;
+    if (KEEP.list.length && !KEEP.dropT) KEEP.dropT = setTimeout(function () { KEEP.dropT = 0; keepSweep(); }, 400);
+  }
+  function keepMods() { try { return LE.modules && LE.modules.list ? LE.modules.list().filter(function (m) { return m.loaded; }).length : 0; } catch (e) { return 0; } }
+  function keepKey(id, o) {
+    var parts = [];
+    var ks = Object.keys(o || {}).sort();
+    for (var i = 0; i < ks.length; i++) {
+      var v = o[ks[i]];
+      var plain = function (x) { return x == null || typeof x === 'string' || typeof x === 'number' || typeof x === 'boolean'; };
+      if (Array.isArray(v) && v.every(plain)) { parts.push(ks[i] + '=[' + JSON.stringify(v) + ']'); continue; }
+      if (!plain(v)) return null;   /* a callback, a node, an object: not comparable */
+      parts.push(ks[i] + '=' + typeof v + ':' + v);
+    }
+    return [id, isPhone() ? 'p' : isTablet() ? 't' : 'd', S.project ? S.project.id : '', S.tool, S.preview ? 1 : 0, xpOn() ? 1 : 0, keepMods(), parts.join('&')].join('|');
+  }
+  function keepDrop(k) { if (k.box && k.box.parentNode) k.box.parentNode.removeChild(k.box); k.box = null; lazySweep(); }
+  function keepSweep() {
+    KEEP.list = KEEP.list.filter(function (k) { if (k.epoch === KEEP.epoch) return true; keepDrop(k); return false; });
+    while (KEEP.list.length > KEEP.max) keepDrop(KEEP.list.shift());
+  }
+  /* What the body looks like just before its panel is told it is closing (modules take their body classes off then). */
+  function keepNote() { var b = KEEP.built; if (b) { b.cls = E.panelBody.className; b.top = E.panelBody.scrollTop; } }
+  /* The body is about to be emptied: its contents are kept when they qualify. */
+  function keepStash() {
+    var b = KEEP.built, body = E.panelBody;
+    KEEP.built = null;
+    if (!b || !body.firstChild) return;
+    var spec = b.spec;
+    KEEP.why = '';
+    if (spec.keep === false || (spec.close && spec.keep !== true)) { KEEP.why = b.id + ': has close'; return; }
+    if (b.epoch !== KEEP.epoch) { KEEP.why = b.id + ': something changed'; return; }
+    if (b.key == null || b.key !== keepKey(b.id, b.opts)) { KEEP.why = b.id + ': options moved'; return; }
+    if (PANELS[b.id] !== spec || spec.render !== b.render) { KEEP.why = b.id + ': another builder'; return; }
+    if (body.querySelector('[aria-busy="true"]')) {   /* (rows that load when scrolled to keep their placeholders: those are fine) */ KEEP.why = b.id + ': still loading'; return; }
+    KEEP.list = KEEP.list.filter(function (k) { if (k.id !== b.id) return true; keepDrop(k); return false; });   /* one kept copy per panel */
+    if (!KEEP.holder) {
+      KEEP.holder = document.createElement('div');
+      KEEP.holder.id = 'sx-panel-keep'; KEEP.holder.hidden = true; KEEP.holder.setAttribute('aria-hidden', 'true');
+      document.body.appendChild(KEEP.holder);
+    }
+    var box = document.createElement('div');
+    box.setAttribute('data-kept', b.id);
+    while (body.firstChild) box.appendChild(body.firstChild);
+    KEEP.holder.appendChild(box);
+    b.box = box;
+    if (b.cls == null) { b.cls = body.className; b.top = 0; }
+    KEEP.list.push(b);
+    keepSweep();
+  }
+  /* The kept contents for this panel and these options, if they still stand. */
+  function keepTake(id, opts, spec) {
+    var key = keepKey(id, opts);
+    if (key == null) return null;
+    for (var i = KEEP.list.length - 1; i >= 0; i--) {
+      var k = KEEP.list[i];
+      if (k.ask !== key) continue;
+      KEEP.list.splice(i, 1);
+      if (k.epoch !== KEEP.epoch || k.spec !== spec || k.render !== spec.render || !k.box) { keepDrop(k); return null; }
+      return k;
+    }
+    return null;
+  }
+  function renderPanel(keepScroll, reuse) {
     var spec = PANELS[S.panel];
     if (!spec) return;
     var now = Date.now();
@@ -1262,13 +1427,37 @@
       '<button type="button" class="sx-iconbtn sx-pin has-label" data-cmd="pinPanel" aria-pressed="' + (S.pinned === S.panel) + '" aria-label="Keep this panel open" title="Keep this panel open when you select things">' + ic('pin') + '<span>Keep open</span></button>' +
       '<button type="button" class="sx-iconbtn has-label" data-cmd="closePanel" aria-label="Close panel" title="Close panel">' + ic('x') + '<span>Close</span></button>';
     E.panel.setAttribute('aria-label', String(title || 'Tool panel'));
+    var same = KEEP.built && KEEP.built.id === S.panel && KEEP.built.opts === S.panelOpts;   /* drawn again in place: nothing to keep */
+    if (same) KEEP.built = null; else keepStash();
+    var kept = reuse === true && !keepScroll ? keepTake(S.panel, S.panelOpts, spec) : null;
     E.panelBody.innerHTML = '';
-    photoTabs();
-    try { spec.render(ctx, E.panelBody, S.panelOpts); } catch (err) {
-      console.error(err);
-      E.panelBody.appendChild(ui.empty('Something went wrong', 'This panel could not open. Your design is safe.'));
+    lazySweep();
+    if (kept) {
+      /* The panel's own code holds the options object it was built with: that one stays the panel's options. */
+      if (typeof AUTO !== 'undefined' && AUTO && AUTO.opts === S.panelOpts) AUTO.opts = kept.opts;
+      S.panelOpts = kept.opts;
+      E.panelBody.className = kept.cls;
+      while (kept.box.firstChild) E.panelBody.appendChild(kept.box.firstChild);
+      keepDrop(kept);
+      top = spec.keepScroll ? kept.top || 0 : 0;
+      kept.cls = null;
+      KEEP.built = kept;
+      E.panel.setAttribute('data-kept', '1');
+    } else {
+      E.panel.removeAttribute('data-kept');
+      /* ask: the options as asked for; key: as the panel left them once built (many fill in their defaults) */
+      var ask = keepKey(S.panel, S.panelOpts), bkey = ask;
+      photoTabs();
+      try { spec.render(ctx, E.panelBody, S.panelOpts); } catch (err) {
+        console.error(err);
+        bkey = null;
+        E.panelBody.appendChild(ui.empty('Something went wrong', 'This panel could not open. Your design is safe.'));
+      }
+      if (bkey != null) bkey = keepKey(S.panel, S.panelOpts);
+      KEEP.built = { id: S.panel, ask: ask, key: bkey, opts: S.panelOpts, spec: spec, render: spec.render, epoch: KEEP.epoch, cls: null, top: 0, box: null };
     }
     E.panelBody.scrollTop = top;
+    if (kept) { if (typeof spec.reopen === 'function') { try { spec.reopen(ctx, E.panelBody, S.panelOpts); } catch (err) { console.error(err); } } fire('panel-reopen', S.panel); }
     markRail();
     markScrollers();
     setTimeout(markScrollers, 400);
@@ -1316,30 +1505,153 @@
   /* ---------- Phone sheet: peek / half / full ---------- */
   function sheetSnaps() {
     var tabsH = E.tabs.offsetHeight || 64, headH = E.head.offsetHeight || 52;
+    tabsRow = E.tabs.offsetHeight;   /* the tab bar's row, for the tool strip that rides on the sheet (sheetTabsH) */
     var avail = innerHeight - tabsH - headH;
     /* spec §6.17: half is 56 % (add panels show their first row of tiles), full 92 %. The sheet rises from the bottom edge,
        over the tab bar (as the big mobile editors do), so each size adds the tab bar's height and its top stays where it was.
        With no design open yet (the start screen) full means the whole screen under the header: a page of its own. */
     return { peek: Math.round(Math.min(avail * 0.3, 148)) + tabsH, half: Math.round(avail * 0.56) + tabsH, full: S.project ? Math.round(avail * 0.92) + tabsH : innerHeight - headH };
   }
-  function setSheet(px, animate) {
-    root.classList.toggle('sheet-drag', !animate);
-    root.style.setProperty('--sheet-h', px + 'px');
+  /* Speed plan M1 (the seam with le-motion.js). With the sheet driver the sheet keeps one box height while it moves and
+     is carried by `transform` on the panel alone: the finger writes one property per frame, `--sheet-h` on the root is
+     written once per motion (so the canvas area is laid out once), and the scene holds its last frame meanwhile
+     (scene.hold) and is fitted once. Without the driver (the file did not arrive) the sheet works as it always did. */
+  var sheetDrv = null, sheetHeld = 0;
+  function sheetHold() {
+    if (!scene.hold) return;
+    if (!sheetHeld) scene.hold(true);
+    clearTimeout(sheetHeld);
+    sheetHeld = setTimeout(sheetFree, 1500);   /* never left held: a motion that reports no end lets go by itself */
   }
-  function openSheet(name) {
+  function sheetFree() {
+    if (!sheetHeld) return;
+    clearTimeout(sheetHeld); sheetHeld = 0;
+    canvasRelease();
+  }
+  try {
+    sheetDrv = LE.motion && LE.motion.sheet ? LE.motion.sheet(E.panel, {
+      root: root, prop: '--sheet-h',
+      max: function () { return S.sheetMax || (S.sheetMax = sheetSnaps().full); },
+      /* the canvas area has its new size: one fit (moving with the sheet, the canvas lets go when the sheet rests instead) */
+      onReserve: function () { if (CM && CM.moving) return; sheetFree(); refitSoon(0); },
+      onRest: function () { var moved = !!CM && CM.moving; S.sheetMax = 0; sheetFree(); if (moved) refitSoon(0); placeToast(); },
+      /* a settle starts: the held canvas frame goes where the page will be, on the sheet's time and curve (canvasTo) */
+      onMove: function (px, ms, ease) { sheetCanvasTo(px, ms, ease); },
+      /* the tool strip sits on the sheet's top edge at rest (the room the sheet keeps, studio.css .sheet-open .sx-main):
+         it travels with the sheet instead of waiting below it and jumping up when the sheet rests */
+      ride: { el: E.tool, y: function (px) { var t = sheetTabsH(); return Math.max(t, sheetRoom()) - Math.max(t, px); } }
+    }) : null;
+  } catch (e) { sheetDrv = null; }
+  /* The room the page keeps for the sheet now (0 while it is not open: the class goes first when it closes) and the tab
+     bar's row, read once per motion (sheetSnaps), never per frame. */
+  var tabsRow = -1;
+  function sheetTabsH() { if (tabsRow < 0) tabsRow = E.tabs.offsetHeight; return tabsRow; }
+  function sheetRoom() { return root.classList.contains('sheet-open') ? parseFloat(root.style.getPropertyValue('--sheet-h')) || 0 : 0; }
+  /* ---------- The canvas moves with the sheet and the panel (scene.holdTo, le-objects.js) ----------
+     The scene is held before the layout changes (sheetHold, panelHold); canvasTo then moves and scales the held frame by
+     transform to where the page will be at rest, over the motion's own time and curve, and the hold is let go when the
+     motion ends (the view it went to is set and drawn once). The page rests where a fit puts it (fitViewFor, the same sums
+     as fit()), so the fit after is no change. No fit may run while it moves (it would draw the held frame again under its
+     transform): S.autoFit is off for that time and comes back when it lets go (canvasLet). A scene without holdTo keeps the
+     plain hold and the glide. */
+  var CM = { moving: false, fit: false, held: false, t: 0 };
+  function canvasMoves() { return !!scene && typeof scene.holdTo === 'function' && typeof scene.hold === 'function'; }
+  function canvasTo(to, ms, ease) {
+    if (!canvasMoves() || !to) return false;
+    if (!CM.moving) { CM.moving = true; CM.fit = !!S.autoFit; }
+    S.autoFit = false;
+    try { scene.holdTo(to, ms, ease); return true; } catch (e) { canvasLet(); return false; }
+  }
+  /* Let go of the hold. After a move to a fitted view that view is set as a fit (S.fitting: the zoom it reports is not the
+     person's own, so the page stays fitted and no Fit button comes up). */
+  function canvasRelease() {
+    var fitted = !!CM && CM.moving && CM.fit;
+    canvasLet();   /* first: what the zoom report repaints (the Fit button) sees a fitted page */
+    if (fitted) S.fitting = true;
+    try { if (scene.hold) scene.hold(false); } finally { if (fitted) S.fitting = false; }
+  }
+  /* A press while the canvas frame moves (scene.holdTo): the move ends where the person sees the page, as glideStop does for
+     the glide, so the press lands on what is under the pointer and a drag measures from there. The hold is let go now (the
+     view is the one on screen this frame); a fitted page is fitted again, with a glide, once the press is over. */
+  function canvasStop() {
+    if (!CM || !CM.moving || !scene.view || !scene.setView) return;
+    var cv = E.sceneEl.querySelector('canvas.le-view'), v = scene.view(), now = null;
+    try {
+      var host = E.sceneEl.getBoundingClientRect(), r = cv.getBoundingClientRect(), k = cv.offsetWidth ? r.width / cv.offsetWidth : 1;
+      if (k > 0 && isFinite(k)) now = scene.shownView ? scene.shownView() : { zoom: v.zoom * k, panX: r.left + k * v.panX - host.left, panY: r.top + k * v.panY - host.top };
+    } catch (e) { now = null; }
+    var fitted = CM.fit;
+    clearTimeout(CM.t); CM.t = 0; CM.held = false;
+    if (sheetHeld) { clearTimeout(sheetHeld); sheetHeld = 0; }
+    S.fitting = true;
+    try { scene.hold(false); if (now) scene.setView(now.zoom, now.panX, now.panY); } finally { S.fitting = false; }
+    canvasLet();
+    if (fitted && !isPhone()) window.addEventListener('pointerup', function done() {
+      window.removeEventListener('pointerup', done, true);
+      setTimeout(function () { if (!S.autoFit || S.pointer) return; glideMark(); if (GLIDE) glideFit(); }, 0);
+    }, true);
+  }
+  function canvasLet() {
+    if (!CM || !CM.moving) return;
+    CM.moving = false;
+    if (CM.fit) S.autoFit = true;
+  }
+  /* the view fit() gives for a box of cw x ch (keep the two the same) */
+  function fitViewFor(cw, ch) {
+    var d = scene._doc || null;
+    if (!d || !(cw > 8) || !(ch > 8)) return null;
+    var pad = isPhone() ? 24 : Math.max(16, Math.min(48, cw * 0.04));
+    var top = pad, bottom = pad;
+    if (E.bar && !E.bar.hidden && E.bar.offsetHeight) {
+      if (isPhone()) top = Math.max(top, E.bar.offsetHeight + 16);
+      else bottom = Math.max(bottom, E.bar.offsetHeight + 28);
+    }
+    if (MODE.bar && !MODE.bar.hidden && MODE.bar.offsetHeight) top = Math.max(top, MODE.bar.offsetTop + MODE.bar.offsetHeight + 12);
+    var aw = Math.max(8, cw - pad * 2), ah = Math.max(8, ch - top - bottom);
+    var z = clamp(Math.min(aw / d.width, ah / d.height), 0.05, 8);
+    return { zoom: z, panX: pad + (aw - d.width * z) / 2, panY: top + (ah - d.height * z) / 2 };
+  }
+  function canvasTarget(cw, ch) { return ((CM.moving ? CM.fit : S.autoFit) && fitViewFor(cw, ch)) || { width: cw, height: ch }; }
+  /* phone: the sheet settles at px; the canvas area will be shorter (or taller) by what the sheet keeps more (or less) */
+  function sheetCanvasTo(px, ms, ease) {
+    if (!sheetHeld || !canvasMoves() || !S.project) return;
+    var el = E.sceneEl, t = sheetTabsH();
+    var grow = Math.max(t, root.classList.contains('sheet-open') ? px : 0) - Math.max(t, sheetRoom());
+    /* the sheet going to its peek over a selection: holdView keeps what was tapped where it is, with the plain hold */
+    if (S.sheet === 'peek' && scene.selection && scene.selection().length) return;
+    canvasTo(canvasTarget(el.clientWidth, Math.max(1, el.clientHeight - grow)), ms, ease);
+  }
+  function sheetOn() { return !!sheetDrv && isPhone(); }
+  function setSheet(px, animate, opt) {
+    if (!sheetOn()) { root.classList.toggle('sheet-drag', !animate); root.style.setProperty('--sheet-h', px + 'px'); return; }
+    root.classList.toggle('sheet-drag', !animate);
+    sheetHold();
+    if (animate) sheetDrv.snap(px, opt || {}); else sheetDrv.follow(px);
+  }
+  function openSheet(name, opt) {
     if (typeof name === 'number') name = name ? 'full' : 'half';
     if (SNAPS.indexOf(name) < 0) name = 'half';
     S.sheet = name;
     root.classList.add('sheet-open');
     root.setAttribute('data-sheet', name);
-    setSheet(sheetSnaps()[name], true);
+    setSheet(sheetSnaps()[name], true, opt);
+    if (sheetOn()) return;
     refitSoon(320);
     setTimeout(placeToast, 330);
   }
-  function closeSheet() {
+  /* done: with the driver the sheet slides out first, then done() hides the panel (hidePanelFrame). */
+  function closeSheet(done) {
+    if (sheetOn() && !E.panel.hidden && root.classList.contains('sheet-open')) sheetHold();   /* held before the page gets its room back */
     root.classList.remove('sheet-open', 'sheet-drag');
     root.removeAttribute('data-sheet');
+    if (sheetDrv && root.style.getPropertyValue('--sheet-h') && (isPhone() || parseFloat(root.style.getPropertyValue('--sheet-h')) > 0)) {
+      if (isPhone() && !E.panel.hidden) { sheetHold(); sheetDrv.snap(0, { done: done, velocity: S.sheetFlick || 0 }); return; }   /* flicked shut: at the finger's speed */
+      sheetDrv.jump(0);
+      if (done) done();
+      return;
+    }
     root.style.setProperty('--sheet-h', '0px');
+    if (done) done();
     setTimeout(placeToast, 330);
   }
   /* Panels and modules: ctx.sheet('peek' | 'half' | 'full') moves the phone sheet; ctx.sheet() reads it. No-op on desktop. */
@@ -1350,19 +1662,39 @@
   function peekSheet() { if (isPhone() && S.panel && S.sheet !== 'peek' && !(S.panelSpec && S.panelSpec.keepSheet)) openSheet('peek'); }
   (function bindSheet() {
     var start = null;
+    /* The finger's speed when it lets go: px per ms (down is positive) over the last 60 to 80 ms of moves, from a short ring of
+       samples, so one late or doubled move event does not decide it. A finger that stopped before letting go has no flick. */
+    var FLICK_WIN = 80, FLICK_STALE = 100;
+    function stamp(e) { return e.timeStamp > 0 ? e.timeStamp : (window.performance ? performance.now() : Date.now()); }
+    function sample(e) {
+      var ring = start.ring, t = stamp(e);
+      ring.push({ y: e.clientY, t: t });
+      while (ring.length > 2 && t - ring[0].t > FLICK_WIN * 2) ring.shift();
+    }
+    function speed(ring, now) {
+      var last = ring[ring.length - 1];
+      if (!last || now - last.t > FLICK_STALE) return 0;
+      var i = ring.length - 1;
+      while (i > 0 && last.t - ring[i - 1].t <= FLICK_WIN) i--;
+      if (last.t - ring[i].t < 16 && i > 0 && last.t - ring[i - 1].t <= FLICK_WIN * 2) i--;   /* sparse moves: one more sample */
+      var dt = last.t - ring[i].t;
+      return dt >= 8 ? (last.y - ring[i].y) / dt : 0;
+    }
     function down(e) {
       if (!isPhone() || !S.panel || start) return;   /* one finger: a second touch never takes over the drag */
       if (e.target.closest('button, input, select, a')) return;
-      start = { y: e.clientY, h: E.panel.offsetHeight, id: e.pointerId, t: Date.now(), ly: e.clientY, lt: Date.now(), v: 0 };
+      /* (with the driver the box can be taller than what shows; the tallest size is read once per drag, not per move) */
+      start = { y: e.clientY, h: sheetOn() ? sheetDrv.visible() : E.panel.offsetHeight, id: e.pointerId, ring: [], max: sheetSnaps().full };
+      sample(e);
+      S.sheetMax = start.max;
       try { e.currentTarget.setPointerCapture(e.pointerId); } catch (err) {}
     }
     function move(e) {
       if (!start || e.pointerId !== start.id) return;
-      var now = Date.now();
-      if (now > start.lt) { start.v = (e.clientY - start.ly) / (now - start.lt); start.ly = e.clientY; start.lt = now; }
-      var max = sheetSnaps().full, hgt = start.h - (e.clientY - start.y);
-      /* past the tallest size it slows down (friction), it does not hit a wall */
-      if (hgt > max) hgt = max + Math.sqrt(hgt - max) * 4;
+      sample(e);
+      var max = start.max, hgt = start.h - (e.clientY - start.y);
+      /* past the tallest size it slows down (friction), it does not hit a wall (the driver does that itself) */
+      if (hgt > max && !sheetOn()) hgt = max + Math.sqrt(hgt - max) * 4;
       setSheet(Math.max(40, hgt), false);
     }
     function up(e) {
@@ -1370,27 +1702,28 @@
       try { if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {}
       var hgt = start.h - (e.clientY - start.y);
       var moved = Math.abs(e.clientY - start.y);
-      var v = Date.now() - start.lt < 120 ? start.v : 0;   /* px per ms, down is positive; a finger that stopped has no flick */
+      if (e.type === 'pointerup' && e.clientY !== start.ring[start.ring.length - 1].y) sample(e);
+      var v = e.type === 'pointerup' ? speed(start.ring, stamp(e)) : 0;   /* px per ms, down is positive */
       start = null;
       var snaps = sheetSnaps();
+      var fl = { velocity: v };   /* the settle carries on at the finger's speed */
       if (moved < 6) { openSheet(S.sheet === 'peek' ? 'half' : S.sheet === 'half' ? 'full' : 'half'); return; }
       var order = SNAPS.slice().sort(function (a, b) { return snaps[a] - snaps[b]; });
+      /* a hard flick down closes from any height, in one go (it slides out at the finger's speed) */
+      if (v > 0.8) { S.sheetFlick = v; closePanel(); S.sheetFlick = 0; return; }
       if (Math.abs(v) > 0.45) {
-        /* a flick: on to the next size in its direction from where the finger let go; flicked down below the smallest, it closes */
+        /* a flick: down, on to the next size below where the finger let go (below the smallest, it closes); up, to full */
         if (v > 0) {
           var below = order.filter(function (n) { return snaps[n] < hgt - 4; });
-          if (!below.length) { closePanel(); return; }
-          openSheet(below[below.length - 1]);
-        } else {
-          var above = order.filter(function (n) { return snaps[n] > hgt + 4; });
-          openSheet(above.length ? above[0] : order[order.length - 1]);
-        }
+          if (!below.length) { S.sheetFlick = v; closePanel(); S.sheetFlick = 0; return; }
+          openSheet(below[below.length - 1], fl);
+        } else openSheet('full', fl);
         return;
       }
       if (hgt < snaps.peek * 0.7) { closePanel(); return; }
       var best = order[0];
       SNAPS.forEach(function (n) { if (Math.abs(hgt - snaps[n]) < Math.abs(hgt - snaps[best])) best = n; });
-      openSheet(best);
+      openSheet(best, fl);
     }
     [E.grip, E.panelHead].forEach(function (n) {
       n.addEventListener('pointerdown', down);
@@ -1463,7 +1796,7 @@
       S.scrub = false;
       s0.row.classList.remove('is-scrub');
       root.classList.remove('is-scrubbing');
-      if (S.panel && isPhone()) { openSheet(s0.snap); E.panelBody.scrollTop = s0.scroll; }
+      if (S.panel && isPhone()) { if (sheetOn()) { root.classList.remove('sheet-drag'); S.sheet = s0.snap; root.setAttribute('data-sheet', s0.snap); sheetDrv.jump(sheetSnaps()[s0.snap]); } else openSheet(s0.snap); E.panelBody.scrollTop = s0.scroll; }
     }
     E.panelBody.addEventListener('pointerdown', function (e) {
       var inp = e.target.closest && e.target.closest('input[type="range"]');
@@ -1476,7 +1809,8 @@
       S.scrub = true;
       row.classList.add('is-scrub');
       root.classList.add('is-scrubbing');
-      setSheet(Math.round(pr.bottom - r0.top + 10), false);
+      if (sheetOn()) { root.classList.add('sheet-drag'); sheetDrv.jump(Math.round(pr.bottom - r0.top + 10)); }   /* here the box itself shrinks, at once */
+      else setSheet(Math.round(pr.bottom - r0.top + 10), false);
       var r1 = row.getBoundingClientRect();
       E.panelBody.scrollTop += r1.top - r0.top;
       refitSoon(30);
@@ -1613,7 +1947,8 @@
     } else {
       var bg = doc().background || {};
       /* Nothing selected: page actions (spec §5.2). Adding things lives in the rail, not here. */
-      html = S.project ? tb('resize', 'resize', 'Resize', { text: true, pri: 1 }) + swatch('pageBg', bg.type === 'gradient' ? { type: 'gradient', kind: bg.kind, colors: bg.colors, angle: bg.angle } : (bg.color || '#ffffff'), 'Background color', 1, 'Background') + (fire('toolbar', 'page') || '') + SEP +
+      html = S.project ? tb('resize', 'resize', 'Resize', { text: true, pri: 1 }) + swatch('pageBg', bg.type === 'gradient' ? { type: 'gradient', kind: bg.kind, colors: bg.colors, angle: bg.angle } : (bg.color || '#ffffff'), 'Background color', 1, 'Background') + (fire('toolbar', 'page') || '') +
+        (bgRemovable() && !ph ? tb('bgRemove', 'trash', 'Remove background', { text: true, pri: 2 }) : '') + SEP +
         tb('replaceAll', 'swap', 'Swap colours & fonts', { text: ph ? 'Swap' : true, pri: 2 }) + tb('pagesPanel', 'pages', 'Pages', { text: true, pri: 2 }) + '<span class="sx-grow"></span>' +
         tb('tbMore', 'more', 'More', { text: !ph, short: 'More', pri: 0, hidden: true, popup: 'menu' }) : '';
     }
@@ -1637,24 +1972,51 @@
       if (twin) try { twin.focus({ preventScroll: true }); } catch (e) {}
     }
   }
+  /* Speed plan S2. Fitting used to ask the browser "does it overflow?" after every single hide: one full layout per item,
+     on every change of the design. Now: (1) the same buttons in the same room are not fitted again; (2) the widths are
+     read in one pass and what goes into More is worked out by arithmetic, then written once. The measured loops stay as
+     the check when the sums come within 2 px of the edge, and as the fallback when the row does not add up. */
+  function tbFitKey(t) {
+    var cs = getComputedStyle(t), de = document.documentElement;
+    return [t.clientWidth, cs.paddingLeft, cs.paddingRight, root.className, de.getAttribute('data-skin'), de.getAttribute('data-theme')].join('|');
+  }
   function fitToolbar() {
     var t = E.tool;
+    if (root.classList.contains('is-start')) { S.tbOverflow = []; S.tbFit = null; S.fitDue = true; return; }   /* hidden under the start screen (see fitRail) */
+    if (!t.offsetParent) { S.tbOverflow = []; S.tbFit = null; return; }
+    var f = S.tbFit, key = tbFitKey(t);
+    if (f && f.key === key && f.html === S.tbHtml && f.first === t.firstElementChild && f.n === t.childElementCount) return;
     S.tbOverflow = [];
-    if (root.classList.contains('is-start')) { S.fitDue = true; return; }   /* hidden under the start screen (see fitRail) */
-    if (!t.offsetParent) return;
     var items = [].slice.call(t.querySelectorAll(':scope > [data-pri], :scope > button'));
     var more = t.querySelector(':scope > [data-cmd="more"], :scope > [data-cmd="tbMore"]');
     /* a page toolbar's More only appears when something overflowed; a selection's More is always there */
     var onDemand = more && more.getAttribute('data-cmd') === 'tbMore' && t.getAttribute('data-kind') === 'page';
     t.classList.remove('is-compact', 'is-tight');
     items.forEach(function (n) { n.hidden = false; n.classList.remove('is-bare'); });
-    if (onDemand) more.hidden = true;
     t.querySelectorAll(':scope > .sx-tb-sep').forEach(function (n) { n.hidden = false; });
     function over() { return t.scrollWidth > t.clientWidth + 1; }
     function pri(n) { return Number(n.getAttribute('data-pri') == null ? 2 : n.getAttribute('data-pri')); }
-    if (over()) {
-      if (more) more.hidden = false;
-      var gone = [];
+    var gone = [];
+    /* Measured with More showing (it is there whenever anything has to go). */
+    var m = tbMeasure(t), still;
+    if (m && !m.over) {
+      /* everything fits, More included: so it fits without it too */
+      if (onDemand) more.hidden = true;
+      still = false;
+    } else if (m && onDemand && m.total - m.width(more) - m.gap <= m.room) {
+      more.hidden = true;
+      still = false;
+    } else if (m) {
+      var left = tbSolve(m, items, more, gone, pri);
+      /* within 2 px of the edge the page decides, not the sums */
+      still = Math.abs(left - m.room) <= 2 ? over() : left > m.room;
+      if (still && left <= m.room) tbLoops();
+    } else {
+      if (onDemand) more.hidden = true;
+      still = over();
+      if (still) { if (more) more.hidden = false; tbLoops(); }
+    }
+    function tbLoops() {
       /* 1) priority 3, then 2, into More (from the right) */
       [3, 2].forEach(function (p) {
         for (var i = items.length - 1; i >= 0 && over(); i--) {
@@ -1669,8 +2031,11 @@
         n.hidden = false;
         if (over()) n.hidden = true;
       });
+      still = over();
+    }
+    if (still) {
       /* 2) the font button narrows before any word goes (a touch tablet with a panel open has about 440 px of toolbar) */
-      if (over()) t.classList.add('is-tight');
+      t.classList.add('is-tight');
       /* 3) only then labels go, one priority-1 button at a time from the right (never all at once) */
       if (!isPhone()) {
         for (var j = items.length - 1; j >= 0 && over(); j--) {
@@ -1685,6 +2050,53 @@
     /* tidy separators next to hidden items */
     var vis = [].slice.call(t.children).filter(function (n) { return !n.hidden && !n.classList.contains('sx-grow'); });
     vis.forEach(function (n, i) { if (n.classList.contains('sx-tb-sep') && (i === 0 || i === vis.length - 1 || vis[i - 1].classList.contains('sx-tb-sep'))) n.hidden = true; });
+    S.tbFit = { key: key, html: S.tbHtml, first: t.firstElementChild, n: t.childElementCount };
+  }
+  /* One read pass over the row, More showing. Items are measured while the row overflows, so anything that can shrink is
+     already at its smallest. null when the row does not add up (an item with margins of its own, a wrapped row). */
+  function tbMeasure(t) {
+    var more = t.querySelector(':scope > [data-cmd="more"], :scope > [data-cmd="tbMore"]');
+    if (more) more.hidden = false;
+    var kids = [].slice.call(t.children).filter(function (n) { return !n.hidden; });
+    if (!kids.length) return null;
+    var room = t.clientWidth + 1, full = t.scrollWidth;
+    if (full <= room) return { over: false };
+    var cs = getComputedStyle(t), gap = parseFloat(cs.columnGap) || 0;
+    var pad = (parseFloat(cs.paddingLeft) || 0) + (parseFloat(cs.paddingRight) || 0);
+    var sepM = null, sum = 0, w = [];
+    kids.forEach(function (n) {
+      var x = n.getBoundingClientRect().width;
+      if (n.classList.contains('sx-tb-sep')) {
+        if (sepM == null) { var ss = getComputedStyle(n); sepM = (parseFloat(ss.marginLeft) || 0) + (parseFloat(ss.marginRight) || 0); }
+        x += sepM;
+      }
+      w.push(x); sum += x;
+    });
+    /* what the row adds around its items (its padding, as this browser counts it in the scroll width) */
+    var base = full - sum - gap * (kids.length - 1);
+    if (!(base > -1.5 && base < pad + 1.5)) return null;
+    return { over: true, kids: kids, w: w, gap: gap, room: room, total: full, shown: kids.length, width: function (n) { var i = kids.indexOf(n); return i < 0 ? null : w[i]; } };
+  }
+  /* The same two steps as the measured loops (priority 3 then 2 go, from the right; then whatever fits again comes back,
+     most important first), on the numbers. Writes the result once; returns the width the row then needs. */
+  function tbSolve(m, items, more, gone, pri) {
+    var total = m.total, shown = m.shown, gap = m.gap, room = m.room;
+    function hide(n) { var x = m.width(n); if (x == null) return false; total -= x + (shown > 1 ? gap : 0); shown--; return true; }
+    function show(n) { total += m.width(n) + (shown > 0 ? gap : 0); shown++; }
+    var out = [];
+    [3, 2].forEach(function (p) {
+      for (var i = items.length - 1; i >= 0 && total > room; i--) {
+        var n = items[i];
+        if (pri(n) !== p || n === more || out.indexOf(n) >= 0) continue;
+        if (hide(n)) out.push(n);
+      }
+    });
+    out.slice().sort(function (a, b) { return pri(a) - pri(b) || items.indexOf(a) - items.indexOf(b); }).forEach(function (n) {
+      show(n);
+      if (total > room) hide(n); else out.splice(out.indexOf(n), 1);
+    });
+    out.forEach(function (n) { n.hidden = true; gone.push(n); });
+    return total;
   }
   var fitToolbarSoon = debounce(fitToolbar, 80);
   function overflowHtml() {
@@ -1698,7 +2110,8 @@
   /* The selection's rarer properties, listed in the toolbar's More (spec §8 "More: …"). They act as if pressed on More. */
   function extrasHtml() {
     var ids = sel();
-    if (!ids.length) return '';
+    /* the page: Remove background with its label (a phone's page toolbar has no room to name it, so it lives here) */
+    if (!ids.length) return bgRemovable() && !E.tool.querySelector('[data-cmd="bgRemove"]') ? '<button type="button" data-cmd="bgRemove">' + ic('trash') + 'Remove background</button>' : '';
     var l = ids.length === 1 ? L(ids[0]) : null;
     var t = l ? l.type : 'multi';
     /* skipped when the toolbar has it (on the bar, or already listed above as overflow) */
@@ -1709,6 +2122,7 @@
     if (t === 'text' && l && scene.layers().slice(scene.layers().findIndex(function (x) { return x.id === l.id; }) + 1).some(function (x) { return x.type === 'image' && x.cutout && /^Subject \(in front/.test(x.name || ''); })) out += it('photoTextBehind', 'text', 'Edit text behind');
     if (t === 'image') out += it('photoPage:adjust', 'adjust', 'Adjust') + it('photoPage:effects', 'sparkle', 'Effects') + it('photoTextBehind', 'text', 'Text behind subject') + it('tool:upscale', 'upscale', 'Upscale') + it('redactStart', 'shield', 'Hide parts') + it('setBg', 'background', 'Set as background') + it('resetLayer', 'reset', 'Reset edits') + it('tool:metadata', 'metadata', 'Photo details');
     if (t === 'shape' || t === 'svg' || t === 'path' || t === 'group') out += it('flipMenu', 'flip', 'Flip…');
+    if (l && t !== 'image' && bgSource(l) && !l.locked) out += it('setBg', 'background', 'Set as background');
     return out;
   }
   /* Object actions: in the mini bar on desktop; in the toolbar's More on a phone or whenever the mini bar cannot show.
@@ -1748,9 +2162,9 @@
     });
     if (!rect) { m.hidden = true; return; }
     var l = ids.length === 1 ? L(ids[0]) : null;
-    var key = ids.join(',') + (l && l.locked ? 'L' : '');
+    var key = ids.join(',') + (l && l.locked ? 'L' : '') + (bgSelected(ids) ? 'B' : '');
     if (m._key !== key) {
-      m.innerHTML = tb('miniGrip', 'hand', 'Drag to move this bar') + tb('dup', 'copy', 'Duplicate (Ctrl+D)', { text: 'Duplicate' }) + tb('del', 'trash', 'Delete (Del)', { cls: 'is-danger', text: 'Delete' }) + tb(l && l.locked ? 'unlock' : 'lock', l && l.locked ? 'lock' : 'unlock', l && l.locked ? 'Unlock' : 'Lock', { pressed: !!(l && l.locked), text: true }) + tb('more', 'more', 'More: order, align, copy style', { popup: 'menu', text: 'More' }) + tb('miniHide', 'x', 'Hide this bar (show it again from More)');
+      m.innerHTML = tb('miniGrip', 'hand', 'Drag to move this bar') + tb('dup', 'copy', 'Duplicate (Ctrl+D)', { text: 'Duplicate' }) + (bgSelected(ids) ? tb('bgRemove', 'trash', 'Remove background (Del)', { cls: 'is-danger', text: 'Remove background' }) : tb('del', 'trash', 'Delete (Del)', { cls: 'is-danger', text: 'Delete' })) + tb(l && l.locked ? 'unlock' : 'lock', l && l.locked ? 'lock' : 'unlock', l && l.locked ? 'Unlock' : 'Lock', { pressed: !!(l && l.locked), text: true }) + tb('more', 'more', 'More: order, align, copy style', { popup: 'menu', text: 'More' }) + tb('miniHide', 'x', 'Hide this bar (show it again from More)');
 
       var grip = m.querySelector('[data-cmd="miniGrip"]');
       if (grip) grip.addEventListener('pointerdown', function (e) {
@@ -1899,7 +2313,56 @@
       return { file: next, canvas: c };
     });
   }
+  /* ---------- The photo store gives memory back (speed plan E5) ----------
+     S.mem keeps a full-size canvas for every photo opened in this tab; nothing ever left it, so a long session held every
+     photo of every design it had shown (about 115 MB after eight designs). Now a photo that belongs to no open work is let
+     go, which leaves the store exactly as it is after a reload of the open design: every path that needs a photo already
+     reads it from the saved copy then (ensureAssets when a design or a version opens, loadStored when one is added again).
+     Never let go: a photo the open design lists (project.assets holds every photo it ever used, so Undo and its versions
+     are covered) or shows on any page, on the canvas now, in a preview or in the undo history; one that is not in the
+     store (`saved`); one that arrived a moment ago or while photos are still being read in. */
+  function photosInUse() {
+    var keep = {}, add = function (id) { keep[id] = 1; };
+    var of = function (d) { if (d) LE.project.assetIds(d.pages ? d : { pages: [d] }).forEach(add); };
+    try {
+      if (S.project) of(S.project);
+      of(doc());
+      if (S.preview) { of(S.preview.pre); of(S.preview.version && S.preview.version.doc); }
+    } catch (e) { return null; }   /* cannot tell: nothing goes */
+    return keep;
+  }
+  function releasePhotos() {
+    if (S.ingesting > 0 || busy()) return -1;
+    var keep = photosInUse();
+    if (!keep) return 0;
+    var hist = '';
+    try { hist = JSON.stringify(scene._hist || '') + JSON.stringify((S.pageHist && S.pageHist.state && S.pageHist.state()) || ''); } catch (e) { return 0; }
+    var now = Date.now(), fresh = S.project ? 2000 : 60000, n = 0;
+    Object.keys(S.mem).forEach(function (id) {
+      var m = S.mem[id];
+      if (!m || !m.saved || keep[id] || now - (m.at || 0) < fresh || hist.indexOf(id) >= 0) return;
+      delete S.mem[id];
+      if (scene.removeAsset) scene.removeAsset(id);
+      else if (scene._assets && scene._assets[id]) { if (scene._assets[id].url) { try { URL.revokeObjectURL(scene._assets[id].url); } catch (e) {} } delete scene._assets[id]; }
+      n++;
+    });
+    return n;
+  }
+  function releasePhotosSoon(ms) {
+    clearTimeout(S.relT);
+    S.relT = setTimeout(function () {
+      var run = function () { if (releasePhotos() < 0) releasePhotosSoon(1500); };
+      if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 800 }); else run();
+    }, ms || 1200);
+  }
   function ingest(file) {
+    S.ingesting = (S.ingesting || 0) + 1;
+    var settle = function () { S.ingesting = Math.max(0, (S.ingesting || 1) - 1); };
+    var p = ingestFile(file);
+    p.then(settle, settle);
+    return p;
+  }
+  function ingestFile(file) {
     if (!file) return Promise.reject(new Error('No file'));
     if (file.type && !/^image\//.test(file.type)) return Promise.reject(new Error('Choose an image file.'));
     var cap = LE.project.LIMITS.assetBytes;
@@ -1952,7 +2415,7 @@
         if (source) info.source = source;
         return LE.project.putAsset(info);
       }).then(function (meta) {
-        S.mem[meta.id] = { meta: meta, canvas: pair.canvas };
+        S.mem[meta.id] = { meta: meta, canvas: pair.canvas, saved: true, at: Date.now() };   /* saved: it is in the store, so it can be let go and read again (releasePhotos) */
         scene.addAsset(meta.id, pair.canvas);
         if (S.project) S.project.assets[meta.id] = meta;
         if (large && LE.support) LE.support.reportSuccess('studio.large-photos');
@@ -1984,7 +2447,7 @@
       return LE.project.assetRecord(id).then(function (rec) {
         if (!rec) return 'missing';
         return decode(rec.blob, rec.name).then(function (canvas) {
-          S.mem[id] = { meta: assetMeta(rec, canvas), canvas: canvas };
+          S.mem[id] = { meta: assetMeta(rec, canvas), canvas: canvas, saved: true, at: Date.now() };
           scene.addAsset(id, canvas);
           return null;
         });
@@ -2127,7 +2590,7 @@
       if (!rec || !rec.blob) throw new Error('That photo is not on this device.');
       return decode(rec.blob, rec.name).then(function (canvas) {
         var meta = assetMeta(rec, canvas);
-        S.mem[id] = { meta: meta, canvas: canvas };
+        S.mem[id] = { meta: meta, canvas: canvas, saved: true, at: Date.now() };
         scene.addAsset(id, canvas);
         if (S.project) S.project.assets[id] = Object.assign({}, S.project.assets[id] || {}, meta);
         return meta;
@@ -2432,7 +2895,7 @@
 
   /* ---------- Project lifecycle ---------- */
   function setProject(p) {
-    if (S.project && (!p || S.project.id !== p.id)) releaseUrls();
+    if (S.project && (!p || S.project.id !== p.id)) { releaseUrls(); releasePhotosSoon(); }
     S.project = p;
     S.baseId = (p.meta && p.meta.studio && p.meta.studio.baseId) || null;
     S.known = {};
@@ -2588,7 +3051,22 @@
     S.dirty = true;
     setSave('dirty');
     clearTimeout(S.saveTimer);
-    S.saveTimer = setTimeout(saveNow, 700);
+    S.saveTimer = setTimeout(autoSave, 700);
+  }
+  /* Autosave draws a thumbnail and encodes it on the main thread. It never starts while a finger or the mouse is working
+     on the canvas (drag, pause, drag): it waits for the release, then for an idle moment. A change is never left unsaved
+     for long: after 5 s of waiting it saves anyway, and leaving the page saves at once (flushSave). */
+  function autoSave() {
+    if (!S.dirty) { S.saveWait = 0; return; }
+    if (busy() && Date.now() - (S.saveWait || (S.saveWait = Date.now())) < 5000) { S.saveDue = true; clearTimeout(S.saveTimer); S.saveTimer = setTimeout(autoSave, 700); return; }
+    S.saveDue = false;
+    var run = function () {
+      if (!S.dirty) { S.saveWait = 0; return; }
+      if (busy() && Date.now() - (S.saveWait || (S.saveWait = Date.now())) < 5000) { clearTimeout(S.saveTimer); S.saveTimer = setTimeout(autoSave, 300); return; }
+      S.saveWait = 0;
+      saveNow();
+    };
+    if (window.requestIdleCallback) requestIdleCallback(run, { timeout: 600 }); else setTimeout(run, 0);
   }
   function saveNow(opts) {
     opts = opts || {};
@@ -2601,6 +3079,7 @@
     return tp.then(function (thumb) {
       if (thumb) S.thumbs[p.id] = thumb;
       return LE.project.save(p, { thumb: thumb, created: opts.created }).then(function () {
+        keepBump();   /* a panel that lists saved work (designs, versions, storage) is built again after a save */
         if (S.project !== p) return;
         S.dirty = false;
         setSave('saved');
@@ -2649,6 +3128,7 @@
     }).catch(function (err) { toast(err.message || 'Could not restore.'); });
   }
   function showStart() {
+    keepBump();
     E.start.hidden = false;
     root.classList.add('is-start');
     markNoDesign();
@@ -2660,6 +3140,7 @@
     /* The page starts in the start screen's layout (studio/index.html: no rail, no editing actions, so nothing moves when
        the start screen appears); a design opened straight away (the last one, a hand-off) leaves it here. */
     if (E.start.hidden && !root.classList.contains('is-start')) return;
+    keepBump();
     E.start.hidden = true;
     root.classList.remove('is-start');
     markNoDesign();
@@ -2950,15 +3431,70 @@
     scene.setBackground(bg);
     renderToolbarSoon();
   }
-  function setAsBackground() {
-    var l = one();
-    if (!l || l.type !== 'image') return;
-    if (window.LEStudioBackground && LEStudioBackground.fromLayer) { LEStudioBackground.fromLayer(ctx, l.id); return; }
+  /* ---------- The page background: what can become it, and taking it away ----------
+     A background is doc.background (photo, texture, pattern, gradient) or a page-sized "Background · …" layer made by
+     Waves & shapes or Blurry blobs (gen.role 'bg', locked so it is not dragged by accident). */
+  function isBgLayer(l) { return !!(l && l.type === 'svg' && l.gen && l.gen.role === 'bg'); }
+  function bgLayers() { return scene.layers().filter(isBgLayer); }
+  /* What a layer turns into as the page background: 'photo', 'pattern', 'gradient', 'art' (waves, blobs) or 'graphic'
+     (any other drawing: icons, illustrations, stickers). null: it cannot be one (text, plain shapes, the background itself). */
+  function bgSource(l) {
+    if (!l || l.groupId) return null;
+    var f = l.fill;
+    if (l.type === 'image') return l.src ? 'photo' : null;
+    if (l.type === 'shape' && f && typeof f === 'object') {
+      if (f.type === 'pattern' && f.pattern) return 'pattern';
+      if ((f.type === 'linear' || f.type === 'radial') && f.colors && f.colors.length > 1) return 'gradient';
+      if (f.type === 'rich' && f.gradient) return 'gradient';
+      return null;
+    }
+    if (l.type === 'svg') return isBgLayer(l) ? null : l.gen && (l.gen.kind === 'gen' || l.gen.kind === 'blob') ? 'art' : (l.svg || l.assetId) ? 'graphic' : null;
+    return null;
+  }
+  /* Something to take away: anything but a plain colour (a plain colour stays: there is nothing under it). */
+  function bgRemovable() {
+    if (!S.project) return false;
+    var bg = doc().background || {};
+    return bg.type === 'image' || bg.type === 'gradient' || !!bg.spec || bgLayers().length > 0;
+  }
+  function plainOf(bg) {
+    bg = bg || {};
+    var clear = function (v) { return !v || /^rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(String(v)) || v === 'transparent'; };
+    if (bg.type === 'gradient') return '#ffffff';
+    if (bg.spec && bg.spec.kind === 'motif' && !clear(bg.spec.bg)) return bg.spec.bg;
+    if (bg.spec && bg.spec.kind === 'texture' && !clear(bg.spec.bg)) return bg.spec.bg;
+    return clear(bg.color) ? '#ffffff' : bg.color;
+  }
+  /* Removes the background picture, pattern, gradient or background layer: the page keeps its plain colour. One undo step. */
+  function removeBackground() {
+    if (!bgRemovable()) return false;
+    var bg = doc().background || {}, layersBg = bgLayers().map(function (l) { return l.id; });
+    var plain = !(bg.type === 'image' || bg.type === 'gradient' || bg.spec);
+    batch(function () {
+      if (layersBg.length) scene.remove(layersBg);
+      if (!plain) scene.setBackground({ type: 'color', color: plainOf(bg) });
+    });
+    if (S.baseId && layersBg.indexOf(S.baseId) >= 0) S.baseId = null;
+    S.pageBg = false;
+    closePop();
+    renderToolbar();
+    if (S.panel === 'background' || S.panel === 'layers') renderPanel(true);
+    toast('Background removed', { action: { label: 'Undo', fn: function () { scene.undo(); } } });
+    return true;
+  }
+  /* The selection is the background layer (Waves & shapes, Blurry blobs): Delete removes the background. */
+  function bgSelected(ids) { ids = ids || sel(); return ids.length > 0 && ids.every(function (id) { return isBgLayer(L(id)); }); }
+  function setAsBackground(id) {
+    var l = typeof id === 'string' ? L(id) : one();
+    if (!l || !bgSource(l) || l.locked) return null;
+    if (window.LEStudioBackground && LEStudioBackground.fromLayer) return LEStudioBackground.fromLayer(ctx, l.id);
+    if (l.type !== 'image') return null;
     batch(function () {
       scene.setBackground({ type: 'image', src: l.src, fit: 'cover', color: '#ffffff' });
       scene.remove([l.id]);
     });
     toast('Set as page background');
+    return null;
   }
 
   /* ---------- Looks (adjust + filter) ---------- */
@@ -3148,6 +3684,7 @@
     var arg = '';
     var i = name.indexOf(':');
     if (i > 0) { arg = name.slice(i + 1); name = name.slice(0, i); }
+    if (!/^(openPanel|closePanel|panelBack|pinPanel)$/.test(name)) keepBump();   /* a command may change what a kept panel was built from */
     if (name === 'trustPanel' && el && el.id === 'sx-save') {   /* the save status explains where work is kept first, then links to the privacy proof */
       try { localStorage.setItem('le-saveinfo-seen', '1'); } catch (er) { /* the note is optional */ }
       var tt = window.IT && IT.tt ? IT.tt : function (k, en) { return en; }, te = function (k, en) { var v = tt(k, en); return v === en ? en : esc(v); };
@@ -3196,7 +3733,8 @@
       case 'miniHide': lsSet('le-studio-mini-off', true); placeMini(); toast('Floating bar hidden. Show it again from the More menu.'); break;
       case 'miniShow': lsSet('le-studio-mini-off', false); S.miniShift = null; closePop(); placeMini(); break;
       case 'selSame': selectSame(arg); closePop(); break;
-      case 'del': if (ids.length) scene.remove(ids.filter(function (id) { var x = L(id); return x && !x.locked; })); closePop(); break;
+      case 'del': if (bgSelected(ids)) { removeBackground(); break; } if (ids.length) scene.remove(ids.filter(function (id) { var x = L(id); return x && !x.locked; })); closePop(); break;
+      case 'bgRemove': closePop(); removeBackground(); break;
       case 'lock': if (E.pop.contains(el)) closePop(); ids.forEach(function (id) { scene.lock(id, true); }); renderToolbar(); placeMini(); break;
       case 'unlock': if (E.pop.contains(el)) closePop(); ids.forEach(function (id) { scene.lock(id, false); }); renderToolbar(); placeMini(); break;
       case 'flipMenu':
@@ -3257,7 +3795,7 @@
       case 'versionRestore': restoreVersion(); break;
       case 'yourDesigns': openPanel('projects'); break;
       case 'versionCancel': cancelPreview(); break;
-      case 'newDesign': closePop(); flushSave(); releaseUrls(); S.project = null; scene.load(LE.Scene.blank(1080, 1080)); renderHead(); showStart(); break;
+      case 'newDesign': closePop(); flushSave(); releaseUrls(); releasePhotosSoon(); S.project = null; scene.load(LE.Scene.blank(1080, 1080)); renderHead(); showStart(); break;
       case 'openPhoto': closePop(); pickFiles('add'); break;
       case 'importProject': closePop(); pickFiles('project'); break;
       case 'exportProject': closePop(); exportProject(); break;
@@ -3428,7 +3966,7 @@
     if (!ids.length) {
       if (!S.project) return groups;
       g('edit', 'Edit', [{ cmd: 'paste', icon: 'paste', label: 'Paste', kbd: 'Ctrl V', disabled: !clip }, { cmd: 'selectAll', icon: 'selectAll', label: 'Select all', kbd: 'Ctrl A', disabled: !scene.layers().length }]);
-      g('page', 'Page', [{ cmd: 'pageBg', icon: 'background', label: 'Background colour…', pop: true }, { cmd: 'addPage', icon: 'plus', label: 'Add page' },
+      g('page', 'Page', [{ cmd: 'pageBg', icon: 'background', label: 'Background colour…', pop: true }, bgRemovable() ? { cmd: 'bgRemove', icon: 'trash', label: 'Remove background', kbd: 'Del' } : null, { cmd: 'addPage', icon: 'plus', label: 'Add page' },
         { cmd: 'replaceAll', icon: 'swap', label: 'Swap colours & fonts…' }, { cmd: 'findText', icon: 'search', label: 'Find and replace text…', kbd: 'Ctrl H' }, { cmd: 'fit', icon: 'fit', label: 'Fit to screen', kbd: 'Ctrl 0' }]);
       return groups;
     }
@@ -3452,8 +3990,12 @@
         { cmd: 'photoPage:effects', icon: 'sparkle', label: 'Effects' }, { cmd: 'crop', icon: 'crop', label: 'Crop' },
         { cmd: 'tool:upscale', icon: 'upscale', label: 'Upscale' }, { cmd: 'photoTextBehind', icon: 'text', label: 'Text behind subject' },
         { cmd: 'redactStart', icon: 'shield', label: 'Hide parts' }] },
-      { cmd: 'replace', icon: 'replace', label: (l.slot || !l.src) ? 'Replace photo' : 'Replace…', ctx: true }, { cmd: 'setBg', icon: 'background', label: 'Set as background' },
+      { cmd: 'replace', icon: 'replace', label: (l.slot || !l.src) ? 'Replace photo' : 'Replace…', ctx: true }, l.src ? { cmd: 'setBg', icon: 'background', label: 'Set as background', disabled: lk } : null,
       { cmd: 'removeBg', icon: 'pipette', label: 'Remove a plain colour' }, { cmd: 'resetLayer', icon: 'reset', label: 'Reset edits' }, { cmd: 'tool:metadata', icon: 'metadata', label: 'Photo details' }]);
+    /* Patterns, gradients, waves, blobs, icons, illustrations and stickers become the page background the same way. */
+    var bgBg = l && t !== 'image' && bgSource(l);
+    if (bgBg) g('bg', 'Background', [{ cmd: 'setBg', icon: 'background', label: 'Set as background', disabled: lk }]);
+    var bgSel = bgSelected(ids);
     g('arrange', 'Arrange', [
       { icon: 'front', label: 'Order', sub: orderItems() },
       { cmd: 'alignMenu', icon: 'alC', label: ids.length > 1 ? 'Align' : 'Align to page', sub: aligns, pop: true }
@@ -3477,7 +4019,9 @@
       t === 'text' ? { cmd: 'selSame:font', icon: 'text', label: 'Select same font' } : null,
       lsGet('le-studio-mini-off', false) ? { cmd: 'miniShow', icon: 'eye', label: 'Show the floating bar' } : null
     ]);
-    g('delete', '', [{ cmd: 'del', icon: 'trash', label: 'Delete', kbd: 'Del', danger: true, obj: true, disabled: lk }]);
+    /* The background layer is locked so it is not dragged by accident, not to keep it: it is removed as the background. */
+    g('delete', '', [bgSel ? { cmd: 'bgRemove', icon: 'trash', label: 'Remove background', kbd: 'Del', danger: true, obj: true }
+      : { cmd: 'del', icon: 'trash', label: 'Delete', kbd: 'Del', danger: true, obj: true, disabled: lk }]);
     return groups;
   }
   function actionHtml(it) {
@@ -3852,6 +4396,7 @@
   /* ---------- Events ---------- */
   function onSelect() {
     var ids = sel();
+    if (ids.length) S.pageBg = false;
     var key = ids.join(',');
     renderToolbar();
     placeMini();
@@ -3968,6 +4513,36 @@
     toast(S.pinned ? 'Panel pinned: selecting on the canvas keeps it open.' : 'Panel unpinned.', { ms: 2200 });
   }
   function layerCount() { return scene._doc && scene._doc.layers ? scene._doc.layers.length : 0; }
+  /* ---------- Quiet chrome during a gesture (speed plan S1) ----------
+     While a finger or the mouse is working on the canvas (a move, resize, rotate, pinch, wheel zoom or pan), the toolbar,
+     the swatches, the panel and the mini bar are not redrawn for every step: the scene keeps drawing, modules still hear
+     every change, and the chrome catches up in one pass when the gesture ends (settle). S.pointer is a press on the canvas;
+     QUIET.n counts the gestures the scene itself reports (scene.on('gesture'), where the scene has it). */
+  var QUIET = { n: 0, due: false, at: 0, raf: 0 };
+  /* A gesture report with no end (a lost event) stops counting after 4 s, so the chrome can never stay asleep. */
+  function busy() { return !!(S.pointer || (QUIET.n > 0 && Date.now() - QUIET.at < 4000)); }
+  function paintDims() {
+    var dims = byId('sx-dims');
+    if (!dims) return;
+    var d = doc(), t = d.width + ' × ' + d.height + ' px';
+    if (dims._t !== t || dims.textContent !== t) { dims._t = t; dims.textContent = t; }
+  }
+  function settle() {
+    if (busy()) return;
+    QUIET.n = 0;
+    placeMini();
+    renderToolbar();
+    if (QUIET.due) { QUIET.due = false; syncSwatches(); paintDims(); }
+    refreshPanelSoon();
+    if (S.saveDue && S.dirty) { S.saveDue = false; clearTimeout(S.saveTimer); S.saveTimer = setTimeout(autoSave, 700); }
+  }
+  function onGesture(e) {
+    if (!e) return;
+    /* .le-gesture on the studio root while the scene reports a gesture: the skins stop blurring the bars over the canvas
+       (le-skins.css; the rule is scoped to the bars). Off again at rest, and by the 4 s guard below at the latest. */
+    if (e.phase === 'start') { QUIET.n++; QUIET.at = Date.now(); root.classList.add('le-gesture'); clearTimeout(QUIET.gT); QUIET.gT = setTimeout(function () { if (!busy()) root.classList.remove('le-gesture'); }, 4200); }
+    else if (e.phase === 'end') { QUIET.n = Math.max(0, QUIET.n - 1); if (!QUIET.n) { clearTimeout(QUIET.gT); root.classList.remove('le-gesture'); } if (!busy()) setTimeout(settle, 0); }
+  }
   function onChange() {
     if (S.silent || S.preview) return;
     /* Something was added: lower the phone sheet so the new thing is in view (and selected) above it. */
@@ -3976,12 +4551,12 @@
     S.layerCount = n;
     styleNewPaths();
     markDirty();
+    if (busy()) { QUIET.due = true; if (QUIET.n > 0) QUIET.at = Date.now(); fire('change'); return; }
     renderToolbarSoon();
     syncSwatches();
-    if (!S.pointer) placeMini();
+    placeMini();
     refreshPanelSoon();
-    var dims = byId('sx-dims');
-    if (dims) { var d = doc(); dims.textContent = d.width + ' × ' + d.height + ' px'; }
+    paintDims();
     fire('change');
   }
   function onHistory(e) {
@@ -3996,8 +4571,11 @@
   function onZoom(e) {
     S.view = { zoom: e.zoom, panX: e.panX, panY: e.panY };
     if (!S.fitting) S.autoFit = false;
-    paintZoom();
-    placeMini();
+    /* A pinch or a wheel zoom reports many steps per frame: the zoom readout and the mini bar follow once per frame. */
+    if (busy()) {
+      if (QUIET.n > 0) QUIET.at = Date.now();
+      if (!QUIET.raf) QUIET.raf = requestAnimationFrame(function () { QUIET.raf = 0; paintZoom(); placeMini(); });
+    } else { paintZoom(); placeMini(); }
     fire('zoom', e);
   }
   function onTool(e) {
@@ -4021,9 +4599,26 @@
   /* Undo and redo are marked, so a panel that follows the selection redraws its controls to the restored values. */
   ['undo', 'redo'].forEach(function (n) { var f = scene[n]; scene[n] = function () { S.jumpAt = Date.now(); return f.apply(scene, arguments); }; });
   scene.on('select', onSelect);
+  /* A click on an empty part of the page picks the page (its toolbar shows): Delete then removes its background. A selection,
+     or a click off the page, drops it. */
+  E.sceneEl.addEventListener('pointerdown', function (e) {
+    var x = e.clientX, y = e.clientY;
+    S.pageBg = false;
+    setTimeout(function () {
+      var r = S.project && !sel().length ? scene.pageRect() : null;
+      S.pageBg = !!r && x >= r.left && x <= r.right && y >= r.top && y <= r.bottom;
+    }, 0);
+  });
   scene.on('change', onChange);
   scene.on('history', onHistory);
   scene.on('zoom', onZoom);
+  scene.on('gesture', onGesture);
+  /* Anything a panel could have been built from moves the keep epoch (see KEEP above). */
+  ['change', 'select', 'history', 'tool', 'edit-text'].forEach(function (n) { scene.on(n, keepBump); });
+  document.addEventListener('input', keepBump, true);
+  document.addEventListener('change', keepBump, true);
+  [E.panelBody, E.pop, E.modal].forEach(function (n) { if (!n) return; n.addEventListener('click', keepBump, true); n.addEventListener('keydown', keepBump, true); });
+  window.addEventListener('storage', keepBump);
   scene.on('tool', onTool);
   scene.on('edit-text', function (e) { S.editing = !!e.editing; placeMini(); renderToolbar(); textFocus(e); });
   /* Phone: editing words zooms in on them, above the keyboard, like the big mobile editors (the page never shrinks to make room).
@@ -4098,11 +4693,11 @@
   window.addEventListener('pointerup', function () {
     if (!S.pointer) return;
     S.pointer = false;
-    setTimeout(function () { placeMini(); renderToolbar(); refreshPanelSoon(); }, 0);
+    setTimeout(settle, 0);
     /* Working on the canvas lowers the phone sheet to a peek, so the person sees what they touched. */
     if (S.tool !== 'crop') setTimeout(peekSheet, 0);
   });
-  window.addEventListener('pointercancel', function () { S.pointer = false; });
+  window.addEventListener('pointercancel', function () { if (!S.pointer) return; S.pointer = false; setTimeout(settle, 0); });
 
   /* The logo and the menu's "JustEdit home" (a plain click; a new-tab click leaves this page as it is). */
   document.addEventListener('click', function (e) {
@@ -4232,6 +4827,9 @@
     }
     if (!E.modal.hidden) return;
     if (fire('key', e)) return;
+    /* Delete with the background layer selected, or with the page itself picked (a click on an empty part of it): the
+       background picture, pattern or gradient goes and the plain colour stays. A held key never reaches past a layer. */
+    if ((k === 'Delete' || k === 'Backspace') && !mod && !e.repeat && !MODE.cur && !(t && t.closest && t.closest('.sx-panel')) && (bgSelected() || (!sel().length && S.pageBg)) && bgRemovable()) { e.preventDefault(); removeBackground(); return; }
     if (k === 'Enter' && MODE.cur && !mod && MODE.cur.o.enter !== false && MODE.cur.o.done && !(t && t.closest && t.closest('button, a'))) { e.preventDefault(); modeLeave(MODE.cur.id, 'done'); return; }
     if (mod && (k === 's' || k === 'S')) { e.preventDefault(); checkpoint(); return; }
     if (mod && e.shiftKey && (k === 'e' || k === 'E')) { e.preventDefault(); setMode(xpOn() ? 'simple' : 'expert'); return; }
@@ -4327,8 +4925,10 @@
     placeMini(); placePop();
   }).observe(E.stage);
   if (window.ResizeObserver) new ResizeObserver(function () { fitToolbarSoon(); }).observe(E.tool);
+  /* A font that arrives changes button widths (the font button shows its own face): fit once more. */
+  try { if (document.fonts && document.fonts.addEventListener) document.fonts.addEventListener('loadingdone', function () { S.tbFit = null; fitToolbarSoon(); }); } catch (e) {}
   window.addEventListener('resize', debounce(function () {
-    if (S.panel && isPhone()) openSheet(S.sheet || 'half'); else if (!isPhone()) closeSheet();
+    if (S.panel && isPhone()) { if (sheetOn()) { S.sheet = S.sheet || 'half'; root.classList.add('sheet-open'); root.setAttribute('data-sheet', S.sheet); sheetDrv.jump(sheetSnaps()[S.sheet]); } else openSheet(S.sheet || 'half'); } else if (!isPhone()) closeSheet();
     placePop(); fitRail(); fitToolbar(); placeToast();
   }, 150));
 
@@ -4468,7 +5068,9 @@
     openPanel: openPanel, closePanel: closePanel, renderPanel: renderPanel, editPhoto: editPhoto, renderToolbar: renderToolbar, toast: toast, openPop: openPop, closePop: closePop,
     openModal: openModal, modalFoot: modalFoot, closeModal: closeModal, shortcuts: shortcuts, colorPop: colorPop, cmd: cmd, docColors: docColors, addRecent: addRecent,
     addText: addText, addLayers: addLayers, addShape: addShape, addSvg: addSvg, shapeList: shapeList, shapeSpec: shapeSpec, isOpenShape: isOpenShape,
-    placeImage: placeImage, applyMask: applyMask, setBackground: setBackground, setAsBackground: setAsBackground, coverCrop: coverCrop, rememberEl: rememberEl,
+    placeImage: placeImage, applyMask: applyMask, setBackground: setBackground, setAsBackground: setAsBackground, removeBackground: removeBackground, bgRemovable: bgRemovable, bgSource: bgSource, isBgLayer: isBgLayer, coverCrop: coverCrop, rememberEl: rememberEl,
+    releasePhotos: releasePhotos,
+    keptPanels: function () { return { epoch: KEEP.epoch, kept: KEEP.list.map(function (k) { return k.id; }), why: KEEP.why || '' }; },   /* tests and the bench read this */
     pickFiles: pickFiles, addFiles: addFiles, ingest: ingest, isUserPhoto: isUserPhoto, replaceImage: replaceImage, openReplace: openReplace, thumbUrl: thumbUrl, mem: S.mem, startCrop: startCrop, cropRatio: cropRatio, startTextEdit: startTextEdit,
     size: {
       preview: previewSize, commit: commitSize, cancel: cancelPreview, apply: applySizeNow, reset: resetSize, revert: revertSize, compare: compareSizes, compute: computeResize,
@@ -4702,7 +5304,7 @@
       isBusy: function () { return !!S.project; },
       save: function () { return S.dirty ? saveNow() : null; },
       discard: function () { clearTimeout(S.saveTimer); S.dirty = false; try { localStorage.removeItem('le-studio-last'); } catch (e) {} },
-      release: function () { if (scene._clearBitmaps) scene._clearBitmaps(); },
+      release: function () { if (scene._clearBitmaps) scene._clearBitmaps(); releasePhotos(); },
       restore: function () { if (scene._mark) scene._mark(); },
       stats: function () {
         var n = 0, px = 0;

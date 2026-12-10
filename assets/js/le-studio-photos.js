@@ -634,7 +634,7 @@
       clearTimeout(foT);
       foT = setTimeout(function () { if (root.isConnected) drawMine(false); }, 120);
     }
-    window.addEventListener('le-folders', onFolders);
+    winOn('le-folders', onFolders, root);
     draw();
     return { draw: draw, mine: function () { return drawMine(false); }, node: root };
   }
@@ -680,7 +680,7 @@
       if (!fo.isConnected) { window.removeEventListener('le-folders', notes); return; }
       if (F()) F().notices(c, fo);
     }
-    window.addEventListener('le-folders', notes);
+    winOn('le-folders', notes, fo);
     if (F()) F().notices(c, fo);
     else if (hasFolders()) withFolders(function () {});
     return z;
@@ -727,7 +727,7 @@
       clearTimeout(onF.t);
       onF.t = setTimeout(function () { paint(cur, true); }, 150);
     };
-    window.addEventListener('le-folders', onF);
+    winOn('le-folders', onF, null, function () { return host; });
     return pk().drill(body, {
       id: 'mine', title: 'Your photos',
       search: { placeholder: 'Search your photos and folders', label: 'Search your photos and folders', value: q || '', onInput: function (v) { cur = v; pages = {}; paint(v); } },
@@ -881,6 +881,21 @@
   }
   /* While host is on the page: the shared search changed (kind "search") or the online libraries did (an answer, a key, a
      library switched on or off: kind "libs"). */
+  /* A window listener that belongs to a piece of the panel. Each one already takes itself off the first time its event
+     arrives after its node left the page; until then it held the whole old panel in memory (one more copy per time the
+     panel was drawn, about 330 nodes and 150 listeners each). So every new registration first clears out the ones whose
+     node has gone. */
+  var WIN = [];
+  function winOn(type, h, node, nodeOf) {
+    WIN = WIN.filter(function (w) {
+      var n = w.node || (w.nodeOf && w.nodeOf());
+      if ((n && n.isConnected) || Date.now() - w.at < 5000) return true;   /* (a node just made may not be on the page yet) */
+      window.removeEventListener(w.type, w.h);
+      return false;
+    });
+    window.addEventListener(type, h);
+    WIN.push({ type: type, h: h, node: node || null, nodeOf: nodeOf || null, at: Date.now() });
+  }
   function listen(host, fn) {
     var on = {
       'le-photo-search': function (e) { fn('search', (e && e.detail) || {}); },
@@ -888,7 +903,7 @@
     };
     Object.keys(on).forEach(function (k) {
       var h = function (e) { if (!host.isConnected) { window.removeEventListener(k, h); return; } on[k](e); };
-      window.addEventListener(k, h);
+      winOn(k, h, host);
     });
   }
   /* The design changed: a photo was added or removed, so "Your photos" may differ (redrawn only when it does). */

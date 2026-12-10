@@ -559,7 +559,7 @@
   padding: 8px 6px;
 }
 :root[data-skin="aqua"] .sx-rail-btn { min-height: 52px; border-radius: 8px; font-size: 10px !important; font-weight: 500; letter-spacing: 0; gap: 3px; }
-:root[data-skin="aqua"] .sx-rail-ic { width: 36px; height: 28px; border-radius: 7px; transition: background var(--dur-1) var(--ease), transform var(--dur-3) var(--ease-spring); }
+:root[data-skin="aqua"] .sx-rail-ic { width: 36px; height: 28px; border-radius: 7px; transition: background-color var(--dur-1) var(--ease), transform var(--dur-3) var(--ease-spring); }
 :root[data-skin="aqua"] .sx-rail-btn:hover .sx-rail-ic { background: var(--side-hover); }
 :root[data-skin="aqua"] .sx-rail-btn:active .sx-rail-ic { transform: scale(0.9); }
 :root[data-skin="aqua"] .sx-rail-btn[aria-pressed="true"] { color: var(--side-accent) !important; font-weight: 600; }
@@ -852,7 +852,7 @@
 :root[data-skin="lumen"] .sx-head, :root[data-skin="lumen"] .ps-top, :root[data-skin="lumen"][data-theme="dark"] .ps-top { background: transparent; border-bottom: 0; -webkit-backdrop-filter: none; backdrop-filter: none; }
 :root[data-skin="lumen"] .sx-head::after { display: none; }
 :root[data-skin="lumen"] .sx-rail-btn { font-weight: 560; border-radius: 22px; }
-:root[data-skin="lumen"] .sx-rail-ic { width: 42px; height: 42px; border-radius: 50%; transition: background var(--dur-2) var(--ease), transform var(--dur-3) var(--ease-spring), box-shadow var(--dur-2) var(--ease); }
+:root[data-skin="lumen"] .sx-rail-ic { width: 42px; height: 42px; border-radius: 50%; transition: background-color var(--dur-2) var(--ease), transform var(--dur-3) var(--ease-spring); }
 :root[data-skin="lumen"] .sx-rail-btn:hover .sx-rail-ic { transform: scale(1.08); background: var(--fill); }
 :root[data-skin="lumen"] .sx-rail-btn[aria-pressed="true"] .sx-rail-ic { background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--primary) 70%, #fff), var(--primary)); color: #fff !important; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35) inset, 0 6px 18px -4px color-mix(in srgb, var(--primary) 70%, transparent), 0 0 24px -2px color-mix(in srgb, var(--primary) 45%, transparent); }
 :root[data-skin="lumen"] .sx-rail-btn[aria-pressed="true"]::before { display: none; }
@@ -994,7 +994,7 @@
 [data-skin-preview="folio"].ap-mock .ap-rail i { border-radius: 0; }
 [data-skin-preview="folio"].ap-mock .ap-rail i:first-child { background: var(--accent); border-color: var(--accent); }
 [data-skin-preview="folio"].ap-mock .ap-title { font-size: 19px; border-bottom: 1px solid var(--rule); padding-bottom: 2px; }
-.ap-card { transition: border-color var(--dur-1) var(--ease), box-shadow var(--dur-1) var(--ease), transform var(--dur-2) var(--ease-spring); }
+.ap-card { transition: border-color var(--dur-1) var(--ease), transform var(--dur-2) var(--ease-spring); }
 @media (hover: hover) { .ap-card:hover { transform: translateY(-1px); } }
 .ap-card[aria-checked="true"] { box-shadow: 0 0 0 1px var(--selected-edge), 0 6px 18px -10px var(--selected-edge); }
 
@@ -1011,6 +1011,17 @@
   :root[data-skin="lumen"] { --lm-glass: var(--surface); --bar-filter: none; --sheet-filter: none; }
   :root[data-skin="aqua"] body:not(.sx-body):not(.ps-body), :root[data-skin="lumen"] body { background-image: none; }
 }
+/* A surface does not blur what is behind it while it moves, and not at all on the low tier (app.js sets data-perf="low" on
+   <html> when LE.perf.level() is 'low'). The solid stand-ins are the ones the no-backdrop-filter block above uses. */
+:is(.sx-panel, .ps-panel, .sx-pop, .pk-sheet, .pk-pop, .le-side).le-moving,
+#sx-panel.is-closing, .sx-pop.is-dragging, .ps-panel.is-dragging, .sx.sheet-drag .sx-panel {
+  --sheet-filter: none; --bar-filter: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+:root[data-perf="low"][data-skin="aqua"] { --aq-glass: var(--bar-solid); --aq-vibrancy: var(--side); --aq-sheet: var(--surface); --bar-filter: none; --sheet-filter: none; }
+:root[data-perf="low"][data-skin="lumen"] { --lm-glass: var(--surface); --bar-filter: none; --sheet-filter: none; }
+/* During a canvas gesture (.le-gesture on .sx / .ps-app, set by the studio at gesture start and removed at rest) the bars
+   over the canvas stop blurring it. Scoped to the bars, so the class costs no page-wide restyle. */
+:is(.sx, .ps-app).le-gesture :is(.sx-head, .sx-tool, .sx-foot, .sx-tabs, .sx-mini, .ps-top, .ps-ctx, .ps-status, .ps-rail) { -webkit-backdrop-filter: none; backdrop-filter: none; }
 @media (prefers-reduced-motion: reduce) {
   :root[data-skin] { --ease-spring: var(--ease); }
   :root[data-skin] .sx-panel, :root[data-skin] .ps-panel { animation: none !important; }

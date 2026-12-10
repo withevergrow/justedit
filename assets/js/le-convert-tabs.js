@@ -40,18 +40,28 @@
     var from = null;
     try { from = global.sessionStorage.getItem(KEY); global.sessionStorage.removeItem(KEY); } catch (e) {}
     var start = from && tabs.filter(function (a) { return a.getAttribute('data-tab') === from && a !== current; })[0];
-    if (start && !reduced()) {
-      clipTo(start);
-      nav.classList.add('is-live');
-      void on.offsetWidth;   /* commit the start position, then slide */
-      global.requestAnimationFrame(function () {
-        on.classList.add('is-moving');
+    /* The first placement needs the tab widths. Asking for them here, while the page's scripts are still starting, makes
+       the browser lay out the whole page inside this script (one long task on a slow phone). The ResizeObserver below
+       reports once right after the browser's own first layout, so the first placement is done there, for free. */
+    var placed = false;
+    function place() {
+      if (placed) return;
+      if (!nav.clientWidth) return;   /* not laid out (hidden): the observer calls again when it is */
+      placed = true;
+      if (start && !reduced()) {
+        clipTo(start);
+        nav.classList.add('is-live');
+        void on.offsetWidth;   /* commit the start position, then slide */
+        global.requestAnimationFrame(function () {
+          on.classList.add('is-moving');
+          clipTo(current);
+        });
+      } else {
         clipTo(current);
-      });
-    } else {
-      clipTo(current);
-      nav.classList.add('is-live');
+        nav.classList.add('is-live');
+      }
     }
+    if (!global.ResizeObserver) place();
     on.addEventListener('transitionend', function () { on.classList.remove('is-moving'); });
 
     nav.addEventListener('click', function (e) {
@@ -64,10 +74,10 @@
     });
 
     /* widths change with the font loading, the viewport and the phone labels */
-    var settle = function () { if (!on.classList.contains('is-moving')) clipTo(current); };
+    var settle = function () { if (!placed) { place(); return; } if (!on.classList.contains('is-moving')) clipTo(current); };
     if (global.ResizeObserver) new global.ResizeObserver(settle).observe(nav);
     else global.addEventListener('resize', settle);
-    if (d.fonts && d.fonts.ready) d.fonts.ready.then(settle, function () {});
+    if (d.fonts && d.fonts.ready) d.fonts.ready.then(function () { if (placed || !global.ResizeObserver) settle(); }, function () {});
     /* back/forward cache: the page comes back as it was left (mid-slide toward the other tab) */
     global.addEventListener('pageshow', function (e) { if (e.persisted) { on.classList.remove('is-moving'); clipTo(current); } });
   }

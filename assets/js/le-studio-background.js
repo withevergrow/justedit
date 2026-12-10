@@ -168,10 +168,83 @@
     c.scene.setBackground({ type: 'color', color: col });
     c.toast('Background photo removed', { action: { label: 'Undo', fn: function () { c.scene.undo(); } } });
   }
-  /* Image layer → background, keeping its crop, adjustments, filter, flips, rotation and opacity. */
+  /* A layer → the page background, in one undo step (the layer goes in the same step). A photo keeps its crop, adjustments,
+     filter, flips, rotation and opacity; a patterned shape gives its pattern; a gradient fill its gradient; waves and blobs
+     become the background layer their own panels make; any other drawing (icons, illustrations, stickers) is drawn into a
+     picture that fills the page, so Fit, Tile, blur and dim work on it like on a photo. Locked layers stay as they are. */
+  function sourceOf(c, l) {
+    if (!l || l.locked) return null;
+    if (c.bgSource) return c.bgSource(l);
+    return l.type === 'image' && l.src ? 'photo' : null;
+  }
+  function swapIn(c, id, bg, msg, action) {
+    c.batch(function () {
+      c.scene.setBackground(bg);
+      c.scene.remove([id]);
+    });
+    if (c.S.baseId === id) c.S.baseId = null;
+    c.toast(msg, action ? { action: action } : undefined);
+    if (c.S.panel === 'background') c.renderPanel(true);
+    return bg;
+  }
+  /* The colour a new background sits on: the page's own plain colour (white when it had none). */
+  function baseColour(c) {
+    var prev = curBg(c);
+    var v = prev.spec && prev.spec.kind === 'motif' ? prev.spec.bg : prev.type === 'gradient' ? '' : prev.color;
+    return v && !/^rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(v) ? v : '#ffffff';
+  }
+  function fromPattern(c, l) {
+    var d = c.doc();
+    var s = LE.Scene.motifOf ? LE.Scene.motifOf(clone(l.fill.pattern)) : null;
+    if (!s) return null;
+    /* In a shape the motif size is a share of the shape's shorter side; on the page, of the page's. */
+    s.size = r4(clamp(s.size * Math.min(l.w, l.h) / Math.min(d.width, d.height), 0.02, 0.6));
+    return swapIn(c, l.id, { type: 'color', color: s.bg, spec: s }, 'Pattern is now the background', { label: 'Edit pattern', fn: function () { c.openPanel('background', { tab: 'patterns' }); } });
+  }
+  function fromGradient(c, l) {
+    var f = l.fill, bg;
+    if (f.type === 'rich') {
+      var g = clone(f.gradient);
+      if (!g || !g.colors || g.colors.length < 2) return null;
+      bg = { type: 'gradient', kind: 'linear', colors: g.colors.slice(0, 8), angle: Math.round(num(g.angle, 0)), color: g.colors[0], spec: g };
+    } else bg = { type: 'gradient', kind: f.type === 'radial' ? 'radial' : 'linear', colors: f.colors.slice(0, 8), angle: num(f.angle, 0), color: f.colors[0] };
+    return swapIn(c, l.id, bg, 'Gradient is now the background', { label: 'Edit gradient', fn: function () { c.openPanel('background', { tab: 'gradients' }); } });
+  }
+  function fromArt(c, l) {
+    var blob = l.gen.kind === 'blob', M = LE.modules;
+    var mod = blob ? 'blobs' : 'generators';
+    return Promise.resolve(M && M.need ? M.need(mod) : null).then(function () {
+      var A = blob ? window.LEStudioBlobs : window.LEStudioGenerators;
+      if (!A || !A.useAsBackground || A.__leStub || !c.L(l.id)) return null;
+      var id = A.useAsBackground(clone(l.gen), c, l.id);
+      c.toast('Set as the page background', { action: { label: 'Fine-tune', fn: function () { if (A.edit) A.edit(id, c); } } });
+      return id;
+    }).catch(function () { c.toast('That did not load. Check your connection and try again.'); return null; });
+  }
+  function fromGraphic(c, l) {
+    var d = c.doc();
+    var k = Math.max(d.width / Math.max(1, l.w), d.height / Math.max(1, l.h)) * 1.5;
+    k = Math.max(0.05, Math.min(k, 4096 / Math.max(1, l.w, l.h)));
+    var id = l.id, rot = num(l.rotation, 0);
+    return c.scene.exportLayer(id, k).then(function (cv) {
+      if (!cv) throw new Error('empty');
+      return LE.toBlob(cv, 'image/png');
+    }).then(function (b) {
+      return c.ingest(new File([b], 'background-graphic.png', { type: 'image/png' }));
+    }).then(function (meta) {
+      if (!meta || !meta.id || !c.L(id)) return null;
+      var next = { type: 'image', src: meta.id, fit: 'cover', color: baseColour(c), x: 0, y: 0, scale: 1, rotation: rot };
+      return swapIn(c, id, next, 'Graphic is now the background', { label: 'Adjust position', fn: function () { enter(c); } });
+    }).catch(function () { c.toast('Could not turn that graphic into a background.'); return null; });
+  }
   function fromLayer(c, id) {
     var l = c.L(id);
-    if (!l || l.type !== 'image' || !l.src) return null;
+    var kind = sourceOf(c, l);
+    if (kind === 'pattern') return fromPattern(c, l);
+    if (kind === 'gradient') return fromGradient(c, l);
+    if (kind === 'art') return fromArt(c, l);
+    if (kind === 'graphic') return fromGraphic(c, l);
+    if (kind !== 'photo') return null;
     var prev = curBg(c);
     var next = {
       type: 'image', src: l.src, fit: 'cover',
@@ -670,6 +743,8 @@
     return 'solid';
   }
   function rootSig(bg) { try { return JSON.stringify(bg || null); } catch (e) { return String(Math.random()); } }
+  /* The root page also changes when a waves or blobs background comes or goes (its Remove background button). */
+  function rootKey(c, bg) { return rootSig(bg) + (c.bgRemovable && c.bgRemovable() ? '+' : ''); }
   function sw(css) { var n = document.createElement('span'); n.className = 'bgp'; n.style.background = css; return n; }
   function swImg(url) { var n = document.createElement('span'); n.className = 'bgp'; n.style.background = 'center / cover no-repeat url("' + url + '")'; return n; }
   function colorPreviews(c) {
@@ -756,6 +831,14 @@
     }
     var rowEl = pk.row(now, { thumb: rowThumb(c, bg, kind), name: TYPE_NAMES[kind], meta: meta, help: 'background.current', onClick: function () { goPage(c, kind); } });
     rowEl.classList.add('sxb-now');
+    /* A photo, texture, pattern, gradient or background layer can be taken away: the plain colour stays. */
+    if (c.bgRemovable && c.bgRemovable()) {
+      var rmRow = c.h('<div class="sxb-row2 sxb-remove-row"></div>');
+      var rmBtn = U().btn(c, 'Remove background', 'trash', 'btn btn-ghost btn-sm sxb-remove', function () { c.removeBackground(); });
+      rmBtn.setAttribute('data-le-help', 'background.current');
+      rmRow.appendChild(rmBtn);
+      now.appendChild(rmRow);
+    }
     var browse = pk.section(host, { title: 'Choose a type' });
     var tiles = [
       { id: 'solid', label: 'Colour', previews: function () { return colorPreviews(c); }, help: 'background.tab.solid' },
@@ -783,7 +866,7 @@
       if (u.needProject && u.needProject(c, body)) return;
       var bg = c.doc().background || { type: 'color', color: '#ffffff' };
       /* No type asked for: the panel opens on the current background and five tiles. A type opens its page, with Back. */
-      if (!o.tab && o.section !== 'remove') { ROOT = rootSig(bg); rootPage(c, body, bg); return; }
+      if (!o.tab && o.section !== 'remove') { ROOT = rootKey(c, bg); rootPage(c, body, bg); return; }
       ROOT = null;
       var tab = o.section === 'remove' ? 'photos' : (o.tab === 'solid' || o.tab === 'gradients' || o.tab === 'patterns' || o.tab === 'textures' ? o.tab : 'photos');
       pageHeader(c, body, tab);
@@ -808,7 +891,7 @@
       if (u.removeBg) u.removeBg(c, host, o);
     },
     doc: function (c) {
-      if (!VIEW) { if (ROOT && ROOT !== rootSig(c.doc().background)) c.renderPanel(true); return; }
+      if (!VIEW) { if (ROOT && ROOT !== rootKey(c, c.doc().background)) c.renderPanel(true); return; }
       var bg = c.doc().background;
       if (viewKey(bg) !== VIEW.key) { c.renderPanel(true); return; }
       if (VIEW.tab === 'patterns' || VIEW.tab === 'gradients') { VIEW.sync.forEach(function (f) { try { f(bg); } catch (e) { /* stale node */ } }); return; }
@@ -1379,7 +1462,8 @@
     Object.keys(ICONS).forEach(function (k) { if (c.I && !c.I[k]) c.I[k] = ICONS[k]; });
     bindEntry(c);
   });
-  hook('toolbar', function (c, kind) {
+  /* Added to the page toolbar (toolbar-add), so Resize, the background colour and Remove background stay beside it. */
+  hook('toolbar-add', function (c, kind) {
     if (kind !== 'page' || !c.S.project || !isPhoto(c.doc().background)) return '';
     return '<button type="button" class="sx-tb has-text sxb-tb" data-cmd="bgEdit" aria-label="Edit background photo" title="Edit background, or double-click the page"' + (ED ? ' aria-pressed="true"' : '') + '>' + c.ic('move') + '<span>Edit background</span></button>';
   });

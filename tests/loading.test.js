@@ -107,7 +107,8 @@ cases['studio: nothing deferred is requested before its trigger; few requests be
   await studioReady(page);
   /* Idle extras (icon motion, install prompt, support, downloads) start on the load event's idle callback and can race
      the ready signal, so they are not counted (nor the studio home's idle rows below, which can start first on a busy machine); everything that blocks the studio still is. */
-  const IDLE = /^assets\/(css|js)\/le-(icon-motion|pwa|support|downloads)\.(css|js)$/;
+  /* (packs.json is le-downloads.js's own first fetch: on a busy machine it too can land before the ready signal) */
+  const IDLE = /^assets\/(css|js)\/le-(icon-motion|pwa|support|downloads)\.(css|js)$|^assets\/data\/packs\.json$/;
   /* The studio home draws the makers row and the template row (WP5), the deferred views on screen: it loads once the studio is interactive and idle. So does the Powered by Evergrow mark in its menu. */
   const allowed = ['assets/js/le-studio-templates.js', 'assets/js/le-template-catalog.js', 'assets/css/studio-templates.css', 'assets/js/le-makers.js', 'assets/js/le-studio-makers.js', 'assets/css/studio-makers.css', 'assets/js/le-fonts.js', 'assets/js/le-fonts-originals.js', 'assets/js/le-assets.js', 'assets/js/le-panelux.js', 'assets/css/le-panelux.css', 'assets/js/le-panel-resize.js', 'assets/js/le-trust-brief.js', 'assets/js/le-trust.js', 'assets/css/le-trust.css', 'assets/img/evergrow/evergrow-mark-64.webp'];
   const before = page.reqs.filter((f) => !IDLE.test(f) && allowed.indexOf(f) < 0), atReady = before.length;
@@ -116,7 +117,8 @@ cases['studio: nothing deferred is requested before its trigger; few requests be
   h.assert(!early.filter((f) => allowed.indexOf(f) < 0).length, 'requested without a trigger: ' + early.filter((f) => allowed.indexOf(f) < 0).join(', '));
   /* 26: the file gate (le-files.js) must be there before any file is opened, and the brand wordmark face (assets/fonts/landing/playfair-wordmark.woff2) is drawn in the studio head from the first paint. */
   /* 27: plus the small first-run welcome (le-welcome.js), which must be there on a first visit; its styles load only when it opens. */
-  h.assert(atReady <= 27, 'requests before the studio is interactive: ' + atReady + ' (' + before.join(', ') + ')');
+  /* 29: plus the motion helpers (le-motion.css, le-motion.js: the phone sheet's driver and the loading shapes, speed plan WS5). */
+  h.assert(atReady <= 29, 'requests before the studio is interactive: ' + atReady + ' (' + before.join(', ') + ')');
   h.assert(!page.reqs.some((f) => /^assets\/vendor\//.test(f)), 'no vendor library on the first paint: ' + page.reqs.filter((f) => /vendor/.test(f)).join(', '));
   h.assert(await page.$('.mk-start'), 'the makers row (skeleton or cards) is on the start screen');
   await page.waitForSelector('.mk-start .mk-row-cards > :not(.skel)', { timeout: 15000 });
@@ -212,7 +214,9 @@ cases['studio triggers: a panel, a command, the first selection and Download eac
   before = await loadedIds(page);
   await page.evaluate(() => LEStudio.openPanel('export'));
   await page.waitForFunction(() => LE.modules.loaded('export') && !document.querySelector('#sx-panel-body .le-load-wait'), null, { timeout: 15000 });
-  h.assert.equal(JSON.stringify(newIds(before, await loadedIds(page))), JSON.stringify(['export']), 'Download and nothing else');
+  /* The Download panel asks for sharing as soon as it is drawn (its Share button, le-studio-export.js), so `share` may or
+     may not have landed by now; with side-by-side downloads it usually has. Nothing else may. */
+  h.assert.equal(JSON.stringify(newIds(before, await loadedIds(page)).filter((x) => x !== 'share')), JSON.stringify(['export']), 'Download (and the sharing it warms) and nothing else');
   h.assert.noErrors(page);
 };
 
@@ -277,6 +281,144 @@ cases['a module that fails to download shows plain words and Try again, and load
   });
   h.assert(lazy.a === 'failed' && lazy.retried, 'LE.lazy does not keep a failure: ' + JSON.stringify(lazy));
   h.assert.noErrors(page, [/Failed to load resource|ERR_FAILED|Could not load/]);
+};
+
+/* ---------- Side-by-side downloads (speed plan L1) ---------- */
+cases['a module and its dependencies download side by side, run in order, and each file is fetched once'] = async ({ browser, base, h }) => {
+  /* The dependency's script is held back: the dependent module's file must be asked for meanwhile, not after it. */
+  const seen = [];
+  let release;
+  const held = new Promise((r) => { release = r; });
+  const page = await openPage(browser, base, h, '/studio/', { route: async (p) => {
+    await p.route('**/assets/js/le-share.js', async (r) => { seen.push('share:asked'); await held; seen.push('share:sent'); await r.continue(); });
+    await p.route('**/assets/js/le-printshop.js', async (r) => { seen.push('printshop:asked'); await r.continue(); });
+  } });
+  await studioReady(page);
+  h.assert(await page.evaluate(() => !LE.modules.loaded('share') && !LE.modules.loaded('printshop')), 'neither is loaded before it is asked for');
+  /* A first tap also brings the help and panel modules (le-studio-lazy.js); let those arrive first, so the hints seen below
+     are the ones this case asks for, not theirs holding the four places of the download window. */
+  await page.evaluate(() => { document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true })); document.body.dispatchEvent(new PointerEvent('pointerup', { bubbles: true })); });
+  await page.waitForFunction(() => !document.querySelector('link[data-le-hint]') && !LE.modules.list().some((m) => m.state === 'loading'), null, { timeout: 20000 }).catch(() => {});
+  const order = page.evaluate(() => new Promise((resolve) => {
+    const got = [];
+    LE.modules.on((d) => { if (d.state === 'loaded' && (d.id === 'share' || d.id === 'printshop')) { got.push(d.id); if (got.length === 2) resolve(got); } });
+    /* asked for by a tap: only a module someone is waiting for downloads side by side (a background need keeps the old pace) */
+    document.body.dispatchEvent(new PointerEvent('pointerdown', { bubbles: true }));
+    document.body.dispatchEvent(new PointerEvent('pointerup', { bubbles: true }));
+    LE.modules.need('printshop');
+  }));
+  await h.waitForAsync(page, () => Promise.resolve(document.querySelectorAll('link[data-le-hint]').length >= 2), null, 10000).catch(() => {});
+  const hints = await page.$$eval('link[data-le-hint]', (n) => n.map((l) => l.getAttribute('as') + ' ' + l.getAttribute('href').split('/').pop()).sort());
+  for (let i = 0; i < 50 && seen.indexOf('printshop:asked') < 0; i++) await page.waitForTimeout(100);
+  h.assert(seen.indexOf('printshop:asked') >= 0 && seen.indexOf('share:sent') < 0, 'the dependent file was requested while its dependency was still downloading: ' + seen.join(', '));
+  h.assert(hints.indexOf('script le-share.js') >= 0 && hints.indexOf('script le-printshop.js') >= 0, 'both files were hinted at once: ' + hints.join(', '));
+  release();
+  h.assert.equal(JSON.stringify(await order), JSON.stringify(['share', 'printshop']), 'the dependency still runs first');
+  h.assert.equal(await page.$$eval('link[data-le-hint]', (n) => n.length), 0, 'hints are removed once their files have run');
+  const count = (f) => page.reqs.filter((r) => r === f).length;
+  h.assert.equal(count('assets/js/le-share.js'), 1, 'le-share.js fetched once (the tag used the hinted download)');
+  h.assert.equal(count('assets/js/le-printshop.js'), 1, 'le-printshop.js fetched once');
+  h.assert.noErrors(page);
+};
+
+cases['a module fetched in the background (no tap, no link) is not hinted, so it never takes the line from what the person opened'] = async ({ browser, base, h }) => {
+  const page = await openPage(browser, base, h, '/studio/');
+  await studioReady(page);
+  await page.waitForTimeout(2200);   /* past the 2 s after any tap the page itself made */
+  const hinted = await page.evaluate(() => new Promise((resolve) => {
+    let seen = false;
+    const mo = new MutationObserver((list) => list.forEach((m) => [].forEach.call(m.addedNodes, (n) => { if (n.nodeType === 1 && n.matches('link[data-le-hint]')) seen = true; })));
+    mo.observe(document.head, { childList: true });
+    LE.modules.need('printshop').then(() => { mo.disconnect(); resolve(seen); }, () => { mo.disconnect(); resolve(seen); });
+  }));
+  h.assert(!hinted, 'a background need added no preload hint');
+  h.assert(await page.evaluate(() => LE.modules.loaded('printshop')), 'and the module still loaded');
+  h.assert.noErrors(page);
+};
+
+cases['a link that opens a panel starts its module downloading while the map is read'] = async ({ browser, base, h }) => {
+  /* Every hint is noted as it is added, with whether the studio had booted by then. */
+  const page = await openPage(browser, base, h, '/studio/?tool=collage', { waitUntil: 'commit', route: (p) => p.addInitScript(() => {
+    window.__hints = [];
+    new MutationObserver((list) => list.forEach((m) => [].forEach.call(m.addedNodes, (n) => {
+      if (n.nodeType === 1 && n.matches('link[data-le-hint]')) window.__hints.push({ file: n.getAttribute('href').split('/').pop(), booted: !!(window.LEStudio && window.LEStudio.scene) });
+    }))).observe(document, { childList: true, subtree: true });
+  }) });
+  await page.waitForSelector('#sx-panel-body .sx-cl-root', { timeout: 60000 });
+  const hints = await page.evaluate(() => window.__hints);
+  ['le-studio-collage.js', 'le-collage.js', 'studio-collage.css'].forEach((f) => {
+    const x = hints.find((k) => k.file === f);
+    h.assert(x && !x.booted, f + ' was hinted when the map entry was read, before the studio booted: ' + JSON.stringify(hints.slice(0, 12)));
+  });
+  await page.waitForFunction(() => !document.querySelector('link[data-le-hint]'), null, { timeout: 30000 }).catch(() => {});
+  h.assert.equal((await page.$$eval('link[data-le-hint]', (n) => n.map((l) => l.getAttribute('href').split('/').pop()))).join(' '), '', 'no hint is left once everything asked for has run');
+  h.assert.noErrors(page);
+};
+
+/* ---------- The offline worker yields to the person (speed plan L5) ---------- */
+cases['the worker downloads on two lanes while a page says it is busy, six otherwise, and fetches the open studio first'] = async ({ h }) => {
+  const vm = require('vm');
+  const files = ['./', './offline.html', './studio/', './pdf-studio/', './assets/js/app.js', './assets/css/app.css'];
+  for (let i = 0; i < 40; i++) files.push('./tools/t' + i + '.js');
+  for (let i = 0; i < 6; i++) files.push('./assets/js/pdf' + i + '.js');
+  const parts = { parts: { core: ['./', './assets/js/app.js', './assets/css/app.css'], design: ['./studio/'], pdf: ['./pdf-studio/'].concat(files.filter((f) => /pdf\d/.test(f))), tools: files.filter((f) => /tools/.test(f)) }, bytes: {}, full: true, limit: 40e6 };
+  const src = build.swSource({ version: 'pace-1', files, critical: ['./', './offline.html'], expert: [], parts });
+  const handlers = {};
+  const asked = [];
+  let active = 0, peak = 0;
+  const waiting = [];
+  const store = new Map();
+  const cache = { match: async () => undefined, put: async (k, v) => { store.set(String(k.url || k), v); }, keys: async () => [], delete: async () => true };
+  const self = {
+    location: { href: 'https://x.test/sw.js', origin: 'https://x.test' },
+    registration: { active: null },
+    clients: { matchAll: async () => [{ url: 'https://x.test/pdf-studio/', id: 'a', postMessage() {} }], claim: async () => {} },
+    addEventListener: (n, fn) => { handlers[n] = fn; },
+    skipWaiting: () => {}
+  };
+  const sandbox = {
+    self, URL, Promise, Date, Math, JSON, Object, Array, String, Error, setTimeout, clearTimeout, console,
+    caches: { open: async () => cache, keys: async () => [], delete: async () => true, match: async () => undefined },
+    Request: function (u) { this.url = typeof u === 'string' ? u : u.url; },
+    Response: function (b, o) { this.body = b; this.status = (o && o.status) || 200; this.ok = true; this.headers = (o && o.headers) || {}; },
+    MessageChannel: function () { this.port1 = {}; this.port2 = {}; },
+    fetch: (req) => new Promise((resolve) => {
+      asked.push(req.url); active++; peak = Math.max(peak, active);
+      waiting.push(() => { active--; resolve({ ok: true, status: 200, statusText: 'OK', headers: {}, redirected: false, blob: async () => ({ size: 1 }) }); });
+    })
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(src, sandbox);
+  const tick = () => new Promise((r) => setTimeout(r, 15));
+  const say = (data) => new Promise((resolve) => handlers.message({ data, ports: [{ postMessage: resolve }], waitUntil() {} }));
+  let installed = null;
+  handlers.install({ waitUntil: (p) => { installed = installed || p; } });
+  await tick(); await tick();
+  h.assert.equal(active, 6, 'six lanes when no page has spoken');
+  h.assert.equal(JSON.stringify(asked.slice(0, 2).sort()), JSON.stringify(['./', './offline.html']), 'the must-have files first: ' + asked.slice(0, 6).join(' '));
+  const firstTools = asked.length;
+  h.assert(asked.every((u) => !/tools/.test(u)), 'core and the open studio before the rest');
+  /* A page says it is busy: running requests finish, and no more than two run from then on. */
+  const r1 = await say({ type: 'le-pace', busy: true, ms: 5000 });
+  h.assert.equal(r1.lanes, 2, 'the worker answers with its pace');
+  while (active > 2) { waiting.shift()(); await tick(); }
+  peak = 0;
+  for (let i = 0; i < 8; i++) { waiting.shift()(); await tick(); peak = Math.max(peak, active); }
+  h.assert(peak <= 2 && active === 2, 'two lanes while the page is busy: peak ' + peak + ', active ' + active);
+  const pdfAt = asked.findIndex((u) => /pdf\d/.test(u)), toolAt = asked.findIndex((u) => /tools/.test(u));
+  h.assert(pdfAt >= 0 && (toolAt < 0 || pdfAt < toolAt), 'the open studio (PDF) is fetched before other parts: ' + asked.slice(firstTools, firstTools + 8).join(' '));
+  /* The page goes quiet: back to six without waiting. */
+  const r2 = await say({ type: 'le-pace', busy: false });
+  h.assert.equal(r2.lanes, 6, 'six again');
+  await tick();
+  h.assert.equal(active, 6, 'the lanes fill up again at once: ' + active);
+  /* A busy word that is never taken back runs out by itself. */
+  await say({ type: 'le-pace', busy: true, ms: 500 });
+  while (waiting.length || active) { while (waiting.length) waiting.shift()(); await tick(); }
+  const done = await Promise.race([installed, new Promise((r) => setTimeout(() => r('timeout'), 5000))]);
+  h.assert(done !== 'timeout', 'the install finishes');
+  h.assert.equal(new Set(asked).size, files.length, 'every file was fetched exactly once: ' + asked.length + ' of ' + files.length);
+  h.assert.equal(asked.length, files.length, 'no file twice');
 };
 
 /* ---------- Warm-up ---------- */

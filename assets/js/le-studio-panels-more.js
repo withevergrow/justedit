@@ -436,6 +436,15 @@
     if (!d.layers.length) body.appendChild(note(c, 'Nothing on this page yet.'));
     body.appendChild(ul);
     reorder(c, ul);
+    /* The page itself, under every layer: what its background is, and the way to take a picture, pattern or gradient away. */
+    var pb = d.background || {}, sp = pb.spec && pb.spec.kind;
+    var hasArt = d.layers.some(function (l) { return c.isBgLayer && c.isBgLayer(l); });
+    var what = hasArt ? 'Waves or blobs' : pb.type === 'image' ? (sp === 'texture' ? 'Texture' : 'Photo') : sp === 'motif' || sp === 'pattern' ? 'Pattern' : pb.type === 'gradient' || sp ? 'Gradient' : 'Plain colour';
+    var pageRow = c.h('<div class="sx-row-between sx-layers-bg"><span class="sx-note">Page background: <b></b></span></div>');
+    pageRow.querySelector('b').textContent = what;
+    if (c.bgRemovable && c.bgRemovable()) pageRow.appendChild(btn(c, 'Remove background', 'trash', 'btn btn-ghost btn-sm sx-layers-bgrm', function () { c.removeBackground(); }));
+    else pageRow.appendChild(btn(c, 'Change background', 'background', 'btn btn-ghost btn-sm', function () { c.openPanel('background'); }));
+    body.appendChild(pageRow);
     var tools = c.h('<div class="sx-row-between"></div>');
     if (selIds.length > 1) tools.appendChild(hp(btn(c, 'Group', 'group', 'btn btn-ghost btn-sm', function () { c.scene.group(selIds); }), 'layers.group'));
     var one = c.one();
@@ -503,7 +512,7 @@
 
   /* ---------- Projects ---------- */
   P.projects = {
-    title: 'Your designs', eyebrow: 'Saved on this device',
+    title: 'Your designs', eyebrow: 'Saved on this device', keep: false,   /* lists what is stored: always built fresh (le-studio.js KEEP) */
     render: function (c, body) {
       var top = c.h('<div class="sx-row-between"></div>');
       top.appendChild(btn(c, 'New design', 'plus', 'btn btn-gold btn-sm', function () { c.cmd('newDesign'); }));
@@ -620,7 +629,7 @@
 
   /* ---------- History (versions) ---------- */
   P.history = {
-    title: 'Version history', eyebrow: 'Autosaves & checkpoints',
+    title: 'Version history', eyebrow: 'Autosaves & checkpoints', keep: false,   /* lists what is stored: always built fresh (le-studio.js KEEP) */
     render: function (c, body) {
       if (needProject(c, body)) return;
       var id = c.S.project.id;
@@ -674,7 +683,7 @@
 
   /* ---------- Settings ---------- */
   P.settings = {
-    title: 'Settings', eyebrow: 'Appearance, speed and storage',
+    title: 'Settings', eyebrow: 'Appearance, speed and storage', keep: false,   /* lists what is stored: always built fresh (le-studio.js KEEP) */
     render: function (c, body) {
       var mode = LE.perf ? LE.perf.mode() : 'auto';
       var s = hp(c.ui.section('Mode'), 'settings.mode');

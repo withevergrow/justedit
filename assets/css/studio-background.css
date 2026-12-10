@@ -174,3 +174,4 @@
 .pk-tile.is-feature .pk-tile-pv > .bgp { height: 40px; }
 .sxb-now .pk-row-th .bgp, .sxb-basephoto .pk-row-th .bgp { border-radius: inherit; }
 .sxb-hint { margin: 16px 0 0; }
+.sxb-remove-row { margin-top: 8px; }

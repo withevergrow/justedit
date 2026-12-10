@@ -42,6 +42,7 @@ Prefer asserting on the scene document (`h.doc(page)`) over pixels. Test at desk
 | `brand.test.js` | identity tokens: AA text pairs in both themes, primary contrast, focus rings, neutral editor chrome, no gold literals, icons and manifest |
 | `tools.test.js` | one happy path per representative tool, PDF Studio, convert-to-PDF |
 | `pdf-ia.test.js` | PDF Studio information architecture: one rail of seven and no right rail, the legacy panel-id and deep-link map, Sign opens on the pad, no rail before a file, five phone tabs, one filled button, plain names, whole section titles |
+| `pdf-viewer-perf.test.js` | PDF Studio viewer speed: page positions by arithmetic, zoom as one transform with one layout at rest, first page before pdf-lib and fontkit, canvases kept near the viewport, nothing drawn in a fast scroll, the phone sheet by transform, convert tabs with no layout read at start |
 
 `node tests/run.js <area>` runs one file (`node tests/run.js studio-phone`). `TEST_CASE="text"` narrows to cases whose name contains the text.
 `TEST_JOBS=3` sets the number of workers; `TEST_JOBS=1` is strictly serial, with no second try. `TEST_RETRY=0` turns the second try off.

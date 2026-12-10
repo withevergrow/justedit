@@ -267,7 +267,17 @@
   PS.progress = progress;
 
   var filePicker;
+  /* The PDF reader (pdf.js) is fetched and parsed while the person is still choosing a file (the chooser is open, a file
+     is being dragged in), so opening starts with it already there. Only the reader: the writers come after the first page. */
+  var warmed = false;
+  function warmReader() {
+    if (warmed) return;
+    warmed = true;
+    try { if (LE.pdf && LE.pdf.readyView) LE.pdf.readyView().catch(function () { warmed = false; }); } catch (e) { warmed = false; }
+  }
+  PS.warmReader = warmReader;
   function pickFiles(accept, multiple) {
+    warmReader();
     return new Promise(function (resolve) {
       if (!filePicker) {
         filePicker = d.createElement('input');
@@ -299,7 +309,8 @@
     var password = null;
     for (var tries = 0; tries < 6; tries++) {
       try {
-        return await LE.pdf.open(src, { name: name, password: password || undefined });
+        /* The first page draws before pdf-lib and fontkit are parsed: the writer's own check of the file follows (le-pdf.js). */
+        return await LE.pdf.open(src, { name: name, password: password || undefined, deferCheck: true });
       } catch (err) {
         if (err && err.code === 'password') {
           password = await askPassword(name, tries ? 'incorrect' : err.reason);
@@ -330,7 +341,10 @@
   function registerDoc(doc, displayName) {
     S.docs[doc.id] = doc;
     S.docNames[doc.id] = displayName || doc.name;
-    if (doc.encrypted) say('This PDF is encrypted. Its pages are flattened to images when you save.', 4200);
+    var toldLocked = !!doc.encrypted;
+    if (toldLocked) say('This PDF is encrypted. Its pages are flattened to images when you save.', 4200);
+    /* The answer above came from the reader; the writer's own check lands a moment later and has the last word. */
+    else if (doc.settled) doc.settled.then(function () { if (doc.encrypted && S.docs[doc.id] === doc) say('This PDF is encrypted. Its pages are flattened to images when you save.', 4200); });
     loadFields(doc);
     return doc;
   }
@@ -353,7 +367,7 @@
       await sup.gate(supId, { title: supId === 'pdf.open' ? 'Open PDF' : 'Convert to PDF', run: function () { goOn = true; } });
       if (!goOn) return 0;
     }
-    await LE.pdf.ready();
+    await (LE.pdf.readyView ? LE.pdf.readyView() : LE.pdf.ready());
     var pr = files.length > 1 || !isPdfFile(files[0]) ? progress(files.length > 1 ? 'Adding files' : 'Opening ' + files[0].name, false) : null;
     var newRefs = [];
     var firstName = null;
@@ -382,6 +396,7 @@
     if (!newRefs.length) return 0;
     var wasEmpty = !S.pages.length;
     var at = opts.at == null ? S.pages.length : clamp(opts.at, 0, S.pages.length);
+    if (wasEmpty) expectFirstPage();
     commitPages(function () {
       S.pages.splice.apply(S.pages, [at, 0].concat(newRefs));
     }, wasEmpty ? null : 'Add pages', wasEmpty);
@@ -393,9 +408,10 @@
       S.autoName = S.name;
       E.name.value = S.name;
       showWorkspace(true);
-      fitTo('width');
       if (!opts.panel && PS.pendingPanel && PS.panels[PS.pendingPanel]) opts.panel = PS.pendingPanel; /* ?panel= link waiting for a file */
+      /* The Pages panel takes its place first, so the pages are sized to the room that is left once, not twice. */
       if (!opts.panel && !isPhone()) openPanel('pages');
+      fitTo('width');
     } else {
       say(newRefs.length + ' page' + (newRefs.length === 1 ? '' : 's') + ' added');
       goTo(at);
@@ -663,7 +679,21 @@
     return p;
   }
 
+  /* Which pages are near the screen, worked out from the geometry, for the moment before the observer has spoken (it
+     answers a frame later): the first page of a new file starts drawing at once. The observer has the last word. */
+  function seedNear() {
+    if (!S.pages.length || !d.body.classList.contains('ps-has-doc')) return;
+    var vh = viewH();
+    if (!vh) return;
+    var top = E.viewer.scrollTop, a = top - vh * 1.2, b = top + vh * 2.2;
+    for (var i = 0; i < S.pages.length; i++) {
+      if (lay.tops[i] > b) break;
+      if (lay.tops[i] + lay.hs[i] >= a) near[S.pages[i].uid] = 1;
+    }
+  }
+
   function syncPages() {
+    commitZoom();
     var keep = {};
     var stack = E.stack;
     var z = S.zoom;
@@ -696,12 +726,15 @@
     });
     Object.keys(S.sel).forEach(function (k) { if (!keep[k]) delete S.sel[k]; });
     E.stack.style.setProperty('--z', z);
+    vbox.ok = false;
+    geo.at = '';
     measure();
     S.current = clamp(S.current, 0, Math.max(0, S.pages.length - 1));
     thumbs.sync();
     if (organizer) organizer.sync();
     updateStatus();
     showWorkspace(S.pages.length > 0);
+    seedNear();
     scheduleRender();
     refreshScenes();
     refreshOverlays();
@@ -709,14 +742,68 @@
   }
   PS.syncPages = syncPages;
 
-  function measure() {
-    tops = S.pages.map(function (ref) {
-      var p = pageEls[ref.uid];
-      return p ? p.offsetTop : 0;
-    });
+  /* Page geometry by arithmetic. The stack is a centred column (pdf-studio.css: padding, gap, pages of a known size), so
+     where each page sits follows from the page sizes and the zoom: no page is asked for its offsetTop. One computed-style
+     read gives the padding and the gap (they differ on a phone); tests/pdf-viewer-perf.test.js checks this against the page. */
+  var geo = { padX: PAD, padTop: PAD, padBottom: PAD, gap: GAP, at: '' };
+  var lay = { tops: [], lefts: [], ws: [], hs: [], W: 0, H: 0, z: 1 };
+  function readGeo() {
+    var key = isPhone() ? 'p' : 'd';
+    if (geo.at === key) return;
+    var cs = global.getComputedStyle(E.stack);
+    var n = function (v, dflt) { v = parseFloat(v); return isFinite(v) ? v : dflt; };
+    geo.padTop = n(cs.paddingTop, viewerPad());
+    geo.padBottom = n(cs.paddingBottom, viewerPad());
+    geo.padX = n(cs.paddingLeft, viewerPad());
+    geo.gap = n(cs.rowGap, GAP);
+    geo.at = key;
   }
+  function layoutAt(z, vw) {
+    var tops = [], lefts = [], ws = [], hs = [];
+    var y = geo.padTop, maxW = 0, i, n = S.pages.length;
+    for (i = 0; i < n; i++) {
+      var ref = S.pages[i], p = pageEls[ref.uid];
+      var size = (p && p._size) || refSize(ref);
+      var w = Math.round(size.w * z), h = Math.round(size.h * z);
+      ws.push(w); hs.push(h); tops.push(y);
+      y += h + geo.gap;
+      if (w > maxW) maxW = w;
+    }
+    var W = Math.max(vw || 0, maxW + geo.padX * 2);
+    for (i = 0; i < n; i++) lefts.push((W - ws[i]) / 2);
+    return { tops: tops, lefts: lefts, ws: ws, hs: hs, W: W, H: n ? y - geo.gap + geo.padBottom : geo.padTop + geo.padBottom, z: z };
+  }
+  function measure() {
+    if (!E.stack) return;
+    readGeo();
+    lay = layoutAt(zp ? zp.z0 : S.zoom, viewW());
+    tops = lay.tops;
+  }
+  /* The viewer's inner size, read once per layout change and kept (ResizeObserver, a zoom at rest, a new set of pages). */
+  var vbox = { w: 0, h: 0, ok: false };
+  function viewW() { if (!vbox.ok) readView(); return vbox.w; }
+  function viewH() { if (!vbox.ok) readView(); return vbox.h; }
+  function readView() {
+    vbox.w = E.viewer.clientWidth;
+    vbox.h = E.viewer.clientHeight;
+    vbox.ok = vbox.w > 0;
+  }
+  PS.pageTops = function () { return tops.slice(); };
 
+  /* Start screen to document (and back) is a change of view: the rail and the panel take their place and the stage moves
+     over. The stage is redrawn from nothing in that same frame (start screen out, pages in), so it sits out one painted
+     frame instead of being seen to jump sideways: the frame shows the new chrome, the next one the pages. */
+  function holdStage() {
+    var st = E.stage || (E.stage = $('#ps-stage'));
+    if (!st || st._held) return;
+    st._held = true;
+    st.style.visibility = 'hidden';
+    var back = function () { if (!st._held) return; st._held = false; st.style.visibility = ''; clearTimeout(t); };
+    var t = setTimeout(back, 250);   /* a tab in the background draws no frames */
+    requestAnimationFrame(function () { requestAnimationFrame(back); });
+  }
   function showWorkspace(on) {
+    if (d.body.classList.contains('ps-has-doc') !== !!on && d.body.classList.contains('ps-ready')) holdStage();
     d.body.classList.toggle('ps-has-doc', !!on);
     E.empty.hidden = !!on;
     /* The tool strip fills the band under the header as soon as the document shows (a phone opens no panel to do it). */
@@ -728,8 +815,9 @@
     return ws.length ? ws[Math.floor((ws.length - 1) / 2)] : 595;
   }
   function fitZoom(mode) {
-    var vw = E.viewer.clientWidth - viewerPad() * 2 - 4;
-    var vh = E.viewer.clientHeight - viewerPad() * 2;
+    readView();
+    var vw = vbox.w - viewerPad() * 2 - 4;
+    var vh = vbox.h - viewerPad() * 2;
     var ref = S.pages[S.current] || S.pages[0];
     var size = ref ? refSize(ref) : { w: 595, h: 842 };
     if (mode === 'page') return clamp(Math.min(vw / size.w, vh / size.h), 0.1, 6);
@@ -742,34 +830,128 @@
   }
   PS.fitTo = fitTo;
 
+  /* Zoom. A wheel or pinch step only moves and scales the stack with one CSS transform (no page changes size, nothing
+     is laid out, nothing is drawn again). When the gesture rests the pages take their real size once, the scroll lands
+     where the transform had put it, and the visible pages are drawn sharp. setZoom() (buttons, keys, fit, other
+     modules) does the same two steps in one go, so the page is laid out when it returns.
+
+     zp = the preview in progress: z0 is the zoom the pages are laid out at; the stack shows at translate(tx, ty) scale(r). */
+  var zp = null;
+  /* While a zoom or a drag on a page is in progress the app carries .le-gesture (pdf-studio.css and the skins stop
+     blurring the bars over the pages for that time). Counted, so two overlapping gestures end it once. */
+  var quietN = 0;
+  function quiet(on) {
+    quietN = Math.max(0, quietN + (on ? 1 : -1));
+    if (E.app) E.app.classList.toggle('le-gesture', quietN > 0);
+  }
+  function locate(L, x, y) {
+    var t = L.tops, lo = 0, hi = t.length - 1;
+    if (hi < 0) return null;
+    while (lo < hi) { var mid = (lo + hi + 1) >> 1; if (t[mid] <= y) lo = mid; else hi = mid - 1; }
+    return { i: lo, fx: (x - L.lefts[lo]) / Math.max(1, L.ws[lo]), fy: (y - t[lo]) / Math.max(1, L.hs[lo]) };
+  }
+  /* Where the stack must show so that the point under the anchor stays under it at zoom z, and the scroll that gives
+     the same picture once the pages are laid out at z. */
+  function planZoom(z, anchor, atTop) {
+    var v = E.viewer;
+    if (!zp.fresh) { zp.sl = v.scrollLeft; zp.st = v.scrollTop; zp.fresh = true; }
+    var vw = viewW(), vh = viewH();
+    var ax = anchor ? anchor.x : vw / 2, ay = anchor ? anchor.y : vh / 2;
+    var qx = (ax + zp.sl - zp.tx) / zp.r, qy = (ay + zp.st - zp.ty) / zp.r;
+    var at = locate(zp.lay0, qx, qy);
+    var L = layoutAt(z, vw);
+    var fsl = 0, fst = 0, fx = ax, fy = ay;
+    if (at) {
+      var px = L.lefts[at.i] + at.fx * L.ws[at.i], py = L.tops[at.i] + at.fy * L.hs[at.i];
+      fsl = clamp(px - ax, 0, Math.max(0, L.W - vw));
+      fst = atTop ? 0 : clamp(py - ay, 0, Math.max(0, L.H - vh));
+      fx = px - fsl;
+      fy = py - fst;
+    }
+    zp.r = z / zp.z0;
+    zp.tx = fx + zp.sl - zp.r * qx;
+    zp.ty = fy + zp.st - zp.r * qy;
+    zp.z = z;
+    zp.anchor = anchor ? { x: ax, y: ay } : null;
+    zp.atTop = !!atTop;
+    zp.sl1 = fsl;
+    zp.st1 = fst;
+    zp.lay1 = L;
+  }
+  function beginZoom() {
+    if (zp) return;
+    readGeo();
+    zp = { z0: S.zoom, z: S.zoom, r: 1, tx: 0, ty: 0, fresh: false, lay0: layoutAt(S.zoom, viewW()), shown: false, timer: 0 };
+  }
+  /* One step of a zoom gesture: a transform, and nothing else. */
+  function zoomStep(z, anchor) {
+    z = clamp(z, 0.1, 6);
+    S.fit = null;
+    if (!S.pages.length) { setZoom(z, anchor); return; }
+    beginZoom();
+    planZoom(z, anchor, false);
+    S.zoom = z;
+    var st = E.stack.style;
+    if (!zp.shown) { zp.shown = true; st.transformOrigin = '0 0'; st.willChange = 'transform'; E.viewer.classList.add('is-zooming'); quiet(true); }
+    st.transform = 'translate(' + zp.tx.toFixed(2) + 'px,' + zp.ty.toFixed(2) + 'px) scale(' + zp.r.toFixed(5) + ')';
+    updateZoomLabel();
+    clearTimeout(zp.timer);
+    zp.timer = setTimeout(commitZoom, 140);
+  }
+  /* The gesture rests: real sizes, one layout, the scroll the preview promised, then sharp pages. */
+  function commitZoom() {
+    if (!zp) return;
+    var q = zp, v = E.viewer, z = q.z;
+    clearTimeout(q.timer);
+    /* the scroll moved since the last step (a wheel scroll between two zoom steps): plan again from where it is now */
+    if (!q.fresh) planZoom(z, q.anchor, q.atTop);
+    zp = null;
+    if (q.shown) {
+      var st = E.stack.style;
+      st.transform = '';
+      st.transformOrigin = '';
+      st.willChange = '';
+      v.classList.remove('is-zooming');
+      quiet(false);
+    }
+    S.zoom = z;
+    if (z !== q.z0) {
+      for (var i = 0; i < S.pages.length; i++) {
+        var p = pageEls[S.pages[i].uid];
+        if (!p) continue;
+        p.style.width = q.lay1.ws[i] + 'px';
+        p.style.height = q.lay1.hs[i] + 'px';
+      }
+      E.stack.style.setProperty('--z', z);
+    }
+    lay = q.lay1;
+    tops = lay.tops;
+    if (z !== q.z0 || q.shown) {
+      v.scrollLeft = q.sl1;
+      v.scrollTop = q.st1;
+      /* a scrollbar came or went: the width changed under the plan, so the page tops stay right but the centring is read again */
+      vbox.ok = false;
+    }
+    if (z !== q.z0) Object.keys(scenes).forEach(function (k) { scenes[k].fit(); });
+    updateZoomLabel();
+    var c = currentFromScroll();
+    if (c !== S.current && q.shown) { S.current = c; updateStatus(); }
+    clearTimeout(setZoom._t);
+    if (q.shown) scheduleRender();
+    else setZoom._t = setTimeout(scheduleRender, 140);
+  }
+  PS.flushZoom = commitZoom;
+
   function setZoom(z, anchor, keepFit) {
     z = clamp(z, 0.1, 6);
     if (!keepFit) S.fit = null;
-    var v = E.viewer;
-    var old = S.zoom;
-    var ax = anchor ? anchor.x : v.clientWidth / 2;
-    var ay = anchor ? anchor.y : v.clientHeight / 2;
-    var cx = v.scrollLeft + ax, cy = v.scrollTop + ay;
-    var atTop = v.scrollTop <= 1 && !anchor;
-    S.zoom = z;
-    S.pages.forEach(function (ref) {
-      var p = pageEls[ref.uid];
-      if (!p) return;
-      var size = p._size || refSize(ref);
-      p.style.width = Math.round(size.w * z) + 'px';
-      p.style.height = Math.round(size.h * z) + 'px';
-    });
-    E.stack.style.setProperty('--z', z);
-    measure();
-    var ratio = z / old;
-    v.scrollLeft = Math.max(0, cx * ratio - ax);
-    v.scrollTop = atTop ? 0 : Math.max(0, (cy - viewerPad()) * ratio + viewerPad() - ay);
-    Object.keys(scenes).forEach(function (k) { scenes[k].fit(); });
-    updateZoomLabel();
-    clearTimeout(setZoom._t);
-    setZoom._t = setTimeout(scheduleRender, 140);
+    var atTop = !zp && !anchor && E.viewer.scrollTop <= 1;
+    beginZoom();
+    planZoom(z, anchor || zp.anchor, atTop);
+    commitZoom();
   }
   PS.setZoom = setZoom;
+  PS.zoomStep = zoomStep;
 
   function updateZoomLabel() {
     $$('[data-zoom-label]').forEach(function (n) { n.textContent = Math.round(S.zoom * 100) + '%'; });
@@ -777,6 +959,7 @@
 
   function goTo(i, instant) {
     if (!S.pages.length) return;
+    commitZoom();
     i = clamp(i | 0, 0, S.pages.length - 1);
     var t = tops[i] != null ? tops[i] : 0;
     E.viewer.scrollTo({ top: Math.max(0, t - viewerPad() + 2), behavior: instant || perfLevel() === 'low' ? 'auto' : 'smooth' });
@@ -785,9 +968,9 @@
   }
   PS.goTo = goTo;
 
-  function currentFromScroll() {
+  function currentFromScroll(top) {
     if (!tops.length) return 0;
-    var y = E.viewer.scrollTop + E.viewer.clientHeight * 0.35;
+    var y = (top == null ? E.viewer.scrollTop : top) + viewH() * 0.35;
     var lo = 0, hi = tops.length - 1;
     while (lo < hi) {
       var mid = (lo + hi + 1) >> 1;
@@ -796,18 +979,46 @@
     return lo;
   }
 
+  /* Scrolling. The listener is passive and does its work once per frame: one scrollTop read (layout is clean right
+     after a scroll), and writes only when the page number changes. It also tells a flight from a read: while the pages
+     go by faster than anyone can read (a hard flick, a held wheel, a jump: more than six screens a second), no page is
+     drawn, because a page that takes 20 ms to draw and is gone in 50 ms only makes the scroll stutter and keeps the page
+     the person lands on waiting. Drawing starts again the moment the scroll slows or rests. */
   var scrollRaf = 0;
+  var flight = { on: false, y: 0, t: 0, timer: 0, slow: 0 };
+  function flightSpeed() { return Math.max(3000, viewH() * 6); }   /* px per second: six screens a second, a page gone in under 200 ms */
+  function landed() {
+    flight.timer = 0;
+    if (!flight.on) return;
+    flight.on = false;
+    scheduleRender();
+    if (thumbs) thumbs.pump();
+    if (organizer) organizer.pump();
+  }
   function onScroll() {
+    if (zp) zp.fresh = false;
     if (scrollRaf) return;
-    scrollRaf = requestAnimationFrame(function () {
+    scrollRaf = requestAnimationFrame(function (now) {
       scrollRaf = 0;
-      var c = currentFromScroll();
+      var top = E.viewer.scrollTop;
+      var dt = now - flight.t;
+      if (flight.t && dt > 0 && dt < 120) {
+        var v = Math.abs(top - flight.y) / dt * 1000;
+        if (v > flightSpeed()) { flight.on = true; flight.slow = 0; }
+        else if (flight.on && v < flightSpeed() * 0.5 && ++flight.slow >= 3) landed();   /* three slow frames: it has really slowed */
+      }
+      flight.y = top;
+      flight.t = now;
+      if (flight.on) { clearTimeout(flight.timer); flight.timer = setTimeout(landed, 90); }
+      if (zp) return;
+      var c = currentFromScroll(top);
       if (c !== S.current) {
         S.current = c;
         updateStatus();
       }
     });
   }
+  PS.flying = function () { return flight.on; };
 
   function updateStatus() {
     var n = S.pages.length;
@@ -823,8 +1034,8 @@
   /* render queue */
   var RQ = { busy: false, timer: 0 };
   function scheduleRender() {
-    if (RQ.timer) return;
-    RQ.timer = setTimeout(pumpRender, 24);
+    if (RQ.timer || zp || flight.on) return;   /* a zoom at rest and a landed scroll both call this again */
+    RQ.timer = setTimeout(pumpRender, RQ.first ? 0 : 24);
   }
   PS.scheduleRender = scheduleRender;
   function wantScale() {
@@ -839,7 +1050,7 @@
     return Math.abs(p._scale - cap) / cap > 0.18;
   }
   function pickNext() {
-    var vTop = E.viewer.scrollTop, vMid = vTop + E.viewer.clientHeight / 2;
+    var vTop = E.viewer.scrollTop, vMid = vTop + viewH() / 2;
     var scale = wantScale();
     var best = null, bestD = Infinity;
     S.pages.forEach(function (ref, i) {
@@ -847,7 +1058,7 @@
       var p = pageEls[ref.uid];
       if (!p || p._busy || p._failed === renderKey(ref)) return;
       if (!needsRender(p, ref, scale)) return;
-      var dist = Math.abs((tops[i] || 0) + p.offsetHeight / 2 - vMid);
+      var dist = Math.abs((tops[i] || 0) + (lay.hs[i] || 0) / 2 - vMid);
       if (dist < bestD) { bestD = dist; best = { p: p, ref: ref }; }
     });
     return best;
@@ -858,6 +1069,7 @@
     RQ.busy = true;
     try {
       for (var guard = 0; guard < 400; guard++) {
+        if (zp || flight.on) break;
         var next = pickNext();
         if (!next) break;
         var p = next.p, ref = next.ref;
@@ -877,30 +1089,58 @@
         p._key = key;
         var sc = scenes[ref.uid];
         if (sc && !ref.blank) sc.addAsset('__page', c);
+        if (RQ.first) firstPageDrawn();
         await frame();
         if (perfLevel() === 'low') await wait(16);
       }
-      releaseFar();
+      if (!zp && !flight.on) releaseFar();
     } finally {
       RQ.busy = false;
     }
   }
+  /* Opening a file: the first page comes before everything that is not needed to see it. Thumbnails wait for it, and
+     pdf-lib and fontkit (needed to save, not to read) are parsed after it, when the page is idle. */
+  function expectFirstPage() {
+    if (RQ.first) return;
+    RQ.first = true;
+    RQ.firstTimer = setTimeout(firstPageDrawn, 2500);
+  }
+  function firstPageDrawn() {
+    if (!RQ.first) return;
+    RQ.first = false;
+    clearTimeout(RQ.firstTimer);
+    if (thumbs) thumbs.pump();
+    if (organizer) organizer.pump();
+    var warm = function () { if (LE.pdf && LE.pdf.ready) LE.pdf.ready().catch(function () {}); };
+    if (global.requestIdleCallback) global.requestIdleCallback(warm, { timeout: 1500 }); else setTimeout(warm, 300);
+  }
+  /* Page canvases are kept near the viewport only: the pages the observer calls near (the screen and a bit over one
+     screen either side) and one or two beyond, so a short scroll back is instant. Every other page gives its pixels
+     back, and so does a kept page that was drawn for another zoom (a 600% canvas is 14 times a 160% one). */
   function releaseFar() {
     var cur = S.current;
-    var keepSpan = perfLevel() === 'low' ? 4 : perfLevel() === 'mid' ? 8 : 14;
+    var keepSpan = perfLevel() === 'high' ? 2 : 1;
+    var cap = Math.min(wantScale(), pdfScaleCap());
     S.pages.forEach(function (ref, i) {
-      if (near[ref.uid] || Math.abs(i - cur) <= keepSpan) return;
+      if (near[ref.uid]) return;
       var p = pageEls[ref.uid];
-      if (!p || !p._scale) return;
+      if (!p || !p._scale || p._busy) return;
+      var stale = !ref.blank && Math.abs(p._scale - cap) / cap > 0.18;
+      if (Math.abs(i - cur) <= keepSpan && !stale) return;
+      var sc = scenes[ref.uid];
+      if (sc) return;   /* a page with a selected mark far away keeps its picture: its scene draws from it */
+      var old = p._canvas;
       var c = d.createElement('canvas');
       c.className = 'pv-img';
       c.width = 1;
       c.height = 1;
-      p.replaceChild(c, p._canvas);
+      p.replaceChild(c, old);
       p._canvas = c;
       p._scale = 0;
+      try { old.width = 1; old.height = 1; } catch (e) {}
     });
   }
+  PS.releaseFar = releaseFar;
 
   function onIntersect(entries) {
     entries.forEach(function (en) {
@@ -1016,6 +1256,8 @@
       if (PS.renderCtx) PS.renderCtx();
     });
     sc.on('edit-text', function () { if (PS.renderCtx) PS.renderCtx(); });
+    /* le-objects.js reports each move, resize, rotate and draw: exactly one end for every start */
+    sc.on('gesture', function (g) { if (g && (g.phase === 'start' || g.phase === 'end')) { sc._psBusy = g.phase === 'start'; quiet(sc._psBusy); } });
     scenes[uidv] = sc;
     p.classList.add('has-scene');
     known[uidv] = {};
@@ -1028,6 +1270,7 @@
     var sc = scenes[uidv];
     if (!sc) return;
     try { if (sc._editing) sc._commitEdit(true); } catch (e) {}
+    if (sc._psBusy) { sc._psBusy = false; quiet(false); }
     sc.destroy();
     if (sc.el && sc.el.parentNode) sc.el.parentNode.removeChild(sc.el);
     delete scenes[uidv];
@@ -1179,6 +1422,7 @@
   PS.pagePoint = pagePoint;
 
   function onDownCapture(e) {
+    if (zp && !pinch) commitZoom();   /* a press lands on pages that are really where they look */
     if (e.pointerType === 'touch') {
       touchIds[e.pointerId] = { x: e.clientX, y: e.clientY };
       if (Object.keys(touchIds).length >= 2) {
@@ -1276,10 +1520,14 @@
     holdTouch = false;
     if (e.touches.length === 2) {
       var a = e.touches[0], b = e.touches[1];
+      commitZoom();
+      var vr = E.viewer.getBoundingClientRect();   /* once per pinch: the viewer does not move under two fingers */
       pinch = {
         dist: Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1,
         zoom: S.zoom,
-        mid: { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 }
+        mid: { x: (a.clientX + b.clientX) / 2, y: (a.clientY + b.clientY) / 2 },
+        left: vr.left,
+        top: vr.top
       };
       e.preventDefault();
     }
@@ -1289,21 +1537,27 @@
     e.preventDefault();
     var a = e.touches[0], b = e.touches[1];
     var dist = Math.hypot(a.clientX - b.clientX, a.clientY - b.clientY) || 1;
-    var r = E.viewer.getBoundingClientRect();
     var z = clamp(pinch.zoom * dist / pinch.dist, 0.2, 5);
-    if (Math.abs(z - S.zoom) / S.zoom > 0.02) setZoom(z, { x: pinch.mid.x - r.left, y: pinch.mid.y - r.top });
+    if (Math.abs(z - S.zoom) / S.zoom > 0.02) {
+      zoomStep(z, { x: pinch.mid.x - pinch.left, y: pinch.mid.y - pinch.top });
+      /* two fingers held still for a moment: the pages take their size and sharpen, and the pinch goes on from there */
+      if (zp) { clearTimeout(zp.timer); zp.timer = setTimeout(commitZoom, 300); }
+    }
   }
   function onTouchEnd(e) {
-    if (pinch && e.touches.length < 2) { pinch = null; scheduleRender(); }
+    if (pinch && e.touches.length < 2) { pinch = null; commitZoom(); scheduleRender(); }
   }
 
+  var wheelAt = { left: 0, top: 0 };
   function onWheelCapture(e) {
     if (e.ctrlKey || e.metaKey) {
       e.preventDefault();
       e.stopPropagation();
-      var r = E.viewer.getBoundingClientRect();
+      /* the viewer's corner is read at the first step of a zoom and kept until it rests */
+      if (!zp || zp.left == null) { var r = E.viewer.getBoundingClientRect(); wheelAt.left = r.left; wheelAt.top = r.top; }
       var dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY;
-      setZoom(S.zoom * Math.exp(-dy * 0.0022), { x: e.clientX - r.left, y: e.clientY - r.top });
+      zoomStep(S.zoom * Math.exp(-dy * 0.0022), { x: e.clientX - wheelAt.left, y: e.clientY - wheelAt.top });
+      if (zp) zp.left = wheelAt.left;
       return;
     }
     if (e.target.closest && e.target.closest('.le-scene')) e.stopPropagation();
@@ -1409,6 +1663,10 @@
     var self = this;
     this.io = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
+        en.target._vis = en.isIntersecting;
+        /* a waiting tile's shimmer runs only where it can be seen: twenty of them off screen cost a style pass every frame */
+        var sk = en.target.firstChild && en.target.firstChild.firstChild;
+        if (sk && sk.className === 'th-sk') sk.hidden = !en.isIntersecting;
         if (!en.isIntersecting) return;
         self.paint(en.target);
       });
@@ -1464,34 +1722,48 @@
     var ref = refByUid(u);
     if (it && ref) this.badge(it, ref);
   };
+  /* Tiles that are on screen and lost their picture (a rotation, a new file under the same tile). What is on screen is
+     what the observer last said: no tile is measured here. A tile that has just come into view is painted by the observer. */
   ThumbList.prototype.repaintVisible = function () {
     var self = this;
-    var r = this.box.getBoundingClientRect();
     Object.keys(this.items).forEach(function (k) {
       var it = self.items[k];
-      if (it._painted) return;
-      var b = it.getBoundingClientRect();
-      if (b.bottom > r.top - 300 && b.top < r.bottom + 300 && b.right > r.left - 300 && b.left < r.right + 300) self.paint(it);
+      if (it._vis && !it._painted) self.paint(it);
     });
   };
+  /* Thumbnails are drawn one after another, each in its own frame, and they wait while a file's first page is on its
+     way or the document is flying by: the page the person is looking at comes first. */
   ThumbList.prototype.paint = function (it) {
-    if (it._painted || it._painting) return;
-    var ref = refByUid(it.getAttribute('data-uid'));
-    if (!ref) return;
+    if (it._painted || it._painting || it._queued) return;
+    it._queued = true;
+    (this.queue = this.queue || []).push(it);
+    this.pump();
+  };
+  ThumbList.prototype.pump = function () {
+    var self = this;
+    if (self._pumping || !self.queue || !self.queue.length || RQ.first || flight.on) return;
+    var it = self.queue.shift();
+    it._queued = false;
+    var ref = it.isConnected ? refByUid(it.getAttribute('data-uid')) : null;
+    if (!ref || it._painted) { self.pump(); return; }
+    self._pumping = true;
     it._painting = true;
     var key = renderKey(ref);
+    var next = function () { self._pumping = false; frame().then(function () { self.pump(); }); };
     thumbFor(ref, this.px()).then(function (c) {
       it._painting = false;
-      if (it._key !== key) return;
-      var img = $('.th-img', it);
-      var copy = d.createElement('canvas');
-      copy.width = c.width;
-      copy.height = c.height;
-      copy.getContext('2d').drawImage(c, 0, 0);
-      img.innerHTML = '';
-      img.appendChild(copy);
-      it._painted = true;
-    }, function () { it._painting = false; });
+      if (it._key === key) {
+        var img = $('.th-img', it);
+        var copy = d.createElement('canvas');
+        copy.width = c.width;
+        copy.height = c.height;
+        copy.getContext('2d').drawImage(c, 0, 0);
+        img.innerHTML = '';
+        img.appendChild(copy);
+        it._painted = true;
+      }
+      next();
+    }, function () { it._painting = false; next(); });
   };
   ThumbList.prototype.setCurrent = function (i) {
     var self = this;
@@ -1911,12 +2183,40 @@
   }
   PS.openPanel = openPanel;
 
+  /* The phone sheet. Its sizes live in CSS (data-snap = closed | half | full). With LE.motion (le-motion.js) the change
+     between them, and the finger on the grip, move the sheet by transform only: no height is animated and nothing is
+     written per move but one transform. Without it the sheet still opens and closes (the CSS does it). */
   var sheet = { state: 'closed' };
+  var sheetDrv = null;
+  function sheetDriver() {
+    if (sheetDrv === null) {
+      sheetDrv = false;
+      try { if (LE.motion && LE.motion.sheet) sheetDrv = LE.motion.sheet(E.panel, { css: true, max: function () { return global.innerHeight * 0.9; } }); } catch (e) { sheetDrv = false; }
+    }
+    return sheetDrv;
+  }
   function setSheet(state) {
-    sheet.state = state;
-    E.panel.setAttribute('data-snap', state);
-    E.panel.style.transform = '';
-    d.body.classList.toggle('ps-sheet-open', state !== 'closed');
+    var apply = function () {
+      sheet.state = state;
+      E.panel.setAttribute('data-snap', state);
+      d.body.classList.toggle('ps-sheet-open', state !== 'closed');
+    };
+    var drv = isPhone() ? sheetDriver() : null;
+    /* A sheet that is getting smaller (or closing) still covers the page for the moment it travels. What it uncovers
+       answers at once, as it did when the sheet jumped to its new size: touches pass through it until it has arrived.
+       Smaller is judged from where the sheet is seen now (it may be mid-way), not from the state it was last given. */
+    clearTimeout(setSheet._pe);
+    var arrived = function () { clearTimeout(setSheet._pe); setSheet._pe = 0; E.panel.style.pointerEvents = ''; };
+    if (drv) {
+      var seenTop = E.panel.getBoundingClientRect().top, done = false, turn = setSheet._n = (setSheet._n || 0) + 1;
+      var newTop = seenTop;
+      /* read where the driver reads it: right after the state has changed, before anything moves (the same layout) */
+      drv.flip(function () { apply(); newTop = E.panel.getBoundingClientRect().top; }, { done: function () { if (turn !== setSheet._n) return; done = true; arrived(); } });   /* an earlier move ending late does not count */
+      if (!done && (state === 'closed' || newTop > seenTop + 1)) {
+        E.panel.style.pointerEvents = 'none';
+        setSheet._pe = setTimeout(arrived, 450);
+      } else arrived();
+    } else { apply(); E.panel.style.transform = ''; arrived(); }
     if (state === 'closed' && S.panel && isPhone()) {
       var P = PS.panels[S.panel];
       if (P && P.hide) P.hide();
@@ -1934,13 +2234,15 @@
     var st = null;
     handle.addEventListener('pointerdown', function (e) {
       if (!isPhone()) return;
-      st = { y: e.clientY, h: E.panel.getBoundingClientRect().height, t: Date.now() };
+      var drv = sheetDriver();
+      st = { y: e.clientY, h: drv ? drv.visible() : E.panel.getBoundingClientRect().height, t: Date.now(), drv: drv };
       try { handle.setPointerCapture(e.pointerId); } catch (err) {}
       E.panel.classList.add('is-dragging');
     });
     handle.addEventListener('pointermove', function (e) {
       if (!st) return;
       var dy = e.clientY - st.y;
+      if (st.drv) { st.drv.follow(st.h - dy); return; }
       E.panel.style.transform = dy > 0 ? 'translateY(' + dy + 'px)' : '';
       if (dy < 0) E.panel.style.height = Math.min(global.innerHeight * 0.9, st.h - dy) + 'px';
     });
@@ -1949,7 +2251,7 @@
       var dy = e.clientY - st.y;
       var v = dy / Math.max(1, Date.now() - st.t);
       E.panel.classList.remove('is-dragging');
-      E.panel.style.height = '';
+      if (!st.drv) E.panel.style.height = '';
       var cur = sheet.state;
       if (dy > 80 || v > 0.6) setSheet(cur === 'full' && dy < 260 ? 'half' : 'closed');
       else if (dy < -40 || v < -0.5) setSheet('full');
@@ -2598,10 +2900,14 @@
     E.viewer.addEventListener('pointermove', onMoveCapture, true);
     E.viewer.addEventListener('pointerup', onUpCapture, true);
     E.viewer.addEventListener('pointercancel', onUpCapture, true);
+    /* This one listener cannot be passive: a trackpad pinch reaches the page as ctrl+wheel with no key press before it,
+       and unless the very first event is cancelled the browser zooms the whole page instead of the document. The browser
+       only waits for the first wheel event of a scroll; the handler does nothing for a plain wheel but one closest(). */
     E.viewer.addEventListener('wheel', onWheelCapture, { capture: true, passive: false });
     E.viewer.addEventListener('touchstart', onTouchStart, { passive: false });
     E.viewer.addEventListener('touchmove', onTouchMove, { passive: false });
     E.viewer.addEventListener('touchend', onTouchEnd);
+    E.viewer.addEventListener('touchcancel', onTouchEnd);
     E.viewer.addEventListener('pointerdown', function (e) {
       if (e.target === E.viewer || e.target === E.stack) {
         Object.keys(scenes).forEach(function (k) { if (scenes[k].selection().length) scenes[k].select([]); });
@@ -2613,6 +2919,7 @@
       dropTarget.addEventListener(n, function (e) {
         if (!e.dataTransfer || [].indexOf.call(e.dataTransfer.types || [], 'Files') < 0) return;
         e.preventDefault();
+        warmReader();
         d.body.classList.add('ps-drop');
       });
     });
@@ -2639,13 +2946,16 @@
     });
     if (global.ResizeObserver) {
       var ro = new ResizeObserver(function () {
+        vbox.ok = false;
         if (S.fit && !pinch) { clearTimeout(ro._t); ro._t = setTimeout(function () { fitTo(S.fit); }, 60); }
-        measure();
+        if (!zp) measure();
       });
       ro.observe(E.viewer);
     }
     var mq = global.matchMedia('(max-width: 767px)');
     var onMq = function () {
+      if (sheetDrv && sheetDrv.forget) sheetDrv.forget();
+      geo.at = '';
       if (!isPhone()) {
         E.panel.style.transform = '';
         d.body.classList.remove('ps-sheet-open');
@@ -2742,6 +3052,8 @@
       }
     }
     d.body.classList.add('ps-ready');
+    /* The reader is not brought in on an idle page: nothing a PDF needs is asked for before the person reaches for a file
+       (tests/loading.test.js). It starts at the file picker and at a drag over the window: warmReader(). */
   }
 
   if (d.readyState === 'loading') d.addEventListener('DOMContentLoaded', boot);

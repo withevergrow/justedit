@@ -61,8 +61,13 @@ the home page's only preload is its hero picture.
 
 ## The mechanism: `LE.modules` (`assets/js/le-load.js`)
 
-A page's loader map declares each deferred module with `LE.modules.defer({...})`. Modules load one after another on one chain (a
-dependency always runs first), CSS before script, so a panel is never drawn unstyled. A failed download is never cached: the tag is
+A page's loader map declares each deferred module with `LE.modules.defer({...})`. Modules run one after another on one chain (a
+dependency always runs first), CSS before script, so a panel is never drawn unstyled. Their files download side by side
+(10 Dec 2026): the moment a module is asked for, `need()` adds a `<link rel="preload" data-le-hint>` for its script and
+stylesheet and for every dependency's, and the chain's own tags then use those downloads (each file is still fetched once;
+a hint is removed when its file has run or failed). Before, a file was requested only when the one before it had run, so
+five modules paid five round trips in a row. A link that opens a panel (`?tool=collage`, `?panel=documents`) hints the
+module that owns the panel while the map is read, before the studio has booted; it still runs only when the panel opens. A failed download is never cached: the tag is
 removed and the next request (Try again, the next tap) asks the network again. `LE.lazy` (in `le-objects.js`) and `le-pdf.js`'s
 script loader now do the same.
 
@@ -71,7 +76,10 @@ When a module arrives after the studio booted:
 - `init` hooks it added run once with the studio context; `ready` hooks run once with the boot result if the studio was already ready;
 - calls to hooks listed in `replay` (a shortcut pressed before it arrived) are replayed to the module's own hooks;
 - the rail is redrawn; the toolbar too when `retool` is set; the open panel re-renders when it belongs to the module (`panels`,
-  `wrap`, `rerender`); `after(ctx)` runs.
+  `wrap`, `rerender`); `after(ctx)` runs. The rail and toolbar redraw once per burst of modules (10 Dec 2026): at once for
+  a module that arrives alone, otherwise after a 120 ms gap (400 ms at most), and never between a pointer going down and
+  its click. Opening Text used to redraw the rail 16 times in 1.5 s (one per module), which could take the button from
+  under a tap; it is now 2.
 
 | Option | Meaning |
 |---|---|
@@ -255,6 +263,25 @@ What the worker keeps besides the precache (Dec 2026): the `/help/` front page i
 offline. When the worker becomes active, `le-pwa.js` sends it a `le-keep` message with what the page already loaded before the
 worker took over (at most 400 files), and shows "Ready to use offline." once per device.
 
+## The worker yields to the person (10 Dec 2026)
+
+A first visit downloads the whole editor for offline use (about 900 files, 12 MB gzip). On a slow link that used to start
+30 ms after the studio was usable and hold the connection for about a minute, just when the first taps need their own files.
+
+- **A first visit registers the worker when the page has gone quiet** (`app.js`): no file of its own finished and no tap or
+  key for 3 s, at most 15 s after the load event, or at once when the tab is hidden. A page the worker already serves
+  registers at the first idle moment as before, so update checks are not later. `window.LE_SW_NOW = true` skips the wait.
+- **The open studio's files come first** (`swMain` in `scripts/build.js`, `ordered`): the must-have files, then the shared
+  core and the part of the studio an open page shows, then everything else in its usual order.
+- **Two lanes while the page needs the link, six otherwise.** `app.js` sends an installing worker `le-pace`
+  (`{ busy: true, ms }`) while an `LE.modules` file is loading and for 4 s after a tap or key. The word runs out by itself
+  (15 s at most), so a closed tab never holds the download back.
+
+Nothing in "Updates reach everyone" (docs/HANDOFF.md) changed: the same files, `cache: 'reload'`, the install still fails
+only on a missing must-have file, the first install still takes over at once, later versions still ask open tabs.
+`tests/loading.test.js` runs the generated worker with a counted `fetch` (lanes, order, every file once); `tests/pwa.test.js`
+and `tests/install.test.js` cover install, offline and updates as before.
+
 ## How to add a deferred module
 
 Take its `<script>` (and `<link>`) out of the page and add one `M.defer({...})` line to the page's loader map. Then make sure nothing
@@ -369,7 +396,53 @@ need a build step every agent's help edits go through); render-blocking CSS is s
 Filters previews still render in one go; the Elements panel still grows the heap by about 1 MB per open (code and strings,
 not detached nodes: no fix found yet).
 
+## Speed plan, loading stream (10 December 2026)
+
+Bench: `scripts/perf/bench.js load` (its own gzip server, cold = no cache and no worker). Phone 390 x 844, CPU 4x.
+
+| Median of 3, before and after run turn about | Before | After |
+|---|---|---|
+| `/studio/?tool=collage`, Fast 3G cold, usable | 10.5 s | 5.7 s |
+| `/pdf-studio/?panel=documents`, Fast 3G cold, usable | 6.1 s | 5.1 s |
+| Design, Fast 3G cold, first paint / usable | 3.4 / 4.2 s | 3.4 / 3.8 s |
+| PDF Studio, Fast 3G cold, first paint / usable | 1.8 / 3.0 s | 1.5 / 3.0 s |
+| Design, Slow 4G warm (worker installed, after a build), usable | 1.05 s (1.03 to 1.43) | 1.25 s (1.07 to 1.35) |
+| PDF Studio, Slow 4G warm, usable | 1.13 s | 1.15 s |
+
+(The machine was busy with other runs, so the absolute numbers are higher than `BASELINE.md`; the two columns were
+measured under the same load. A warm visit is only as fast as before once `scripts/build.js` has put `le-motion.css` in
+the worker's cache: against an old worker it is one more stylesheet over the network.)
+
+Done: side-by-side module downloads, deep-link hints and one rail redraw per burst (`le-load.js`); the worker yields
+(above); `app.js` no longer reads the scroll position while the page's scripts run (the forced layout in `lift()`); `.skel`
+sweeps by `transform`; no glass blur on a moving surface or on the low tier (`le-skins.css`, `data-perf="low"`); no
+transition in `app.css` or `le-skins.css` lists `box-shadow` or `background` any more (colour, `transform`, `opacity` only).
+
+Not done, with the measurements that say why:
+
+- **Start screen painted from HTML.** With a stand-in text node in `studio/index.html` the first paint is 1.1 to 1.4 s on
+  Fast 3G (the nine stylesheets arrive at about 1.0 s) and 2.4 s on Slow 4G. The 1.2 s / 1.8 s budgets need the shell's
+  rules inline in the head and the stylesheet links below the shell in the body. That waits for the shell markup.
+- **Usable at 2.6 s.** The link is full from 0.2 s to 3.0 s (113 KB gzip of CSS, 370 KB of script, 200 KB/s). A per-skin
+  `le-skins.css` and per-theme tokens would give back about 20 KB gzip (0.1 s). The rest must come out of the studio's
+  blocking scripts.
+- **Per-skin and per-theme CSS.** Design worked out, not built: a generator in `scripts/build.js` writes
+  `assets/css/skins/<skin>.css` (the rules of `le-skins.css` that can match under that skin, in the same order; a rule is
+  dropped only when every selector names another skin or a `data-skin-preview`), the head script links the stored skin's
+  file, and `app.js` swaps in the full file (inserted at the same place, so the cascade does not move) before the
+  Appearance picker opens or a skin is set. It needs a computed-style comparison across 8 skins and 2 modes on the studio
+  pages before it ships. Two things stand in the way: `LE.appearance.setSkin` is synchronous today and tests rely on it
+  (`tests/panelkit.test.js`, `tests/skins.test.js` set a skin and read styles in the same step), and
+  `tests/skins.test.js` asserts that every page links `app.css` then `le-skins.css`. The gain is about 13 KB gzip of
+  blocking CSS on the studio pages (65 ms on Fast 3G), so it was left for a pass that can change those too.
+- **Convert from PDF, longest task.** The forced layout is gone, but the page's first layout itself is about 500 ms at 4x
+  and does not shrink when `main` and the footer are hidden (trace: Layout 480 to 590 ms with or without them), so it is
+  not the amount of content. Unexplained; check on a real phone before spending more here.
+
 ## Budget changes
+
+- 10 Dec 2026: requests before the studio is interactive 27 → 29 (`le-motion.css`, `le-motion.js`: the phone sheet's
+  transform driver and the loading shapes).
 
 - 13 Nov 2026: studio JS 214 → 217 KB and PDF Studio JS 248 → 250 KB. `le-objects.js` grew 1.6 KB gzip for template fields (the detector that loads `le-variables.js` and the seam that draws a filled copy of a layer). The studio now blocks on about 257 KB against the 250 KB target; splitting `le-studio-panels.js` (20 to 25 KB) is the way back under.
 - Template fields (`le-studio-variables.js` + `studio-variables.css`) are in the studio's loader map: first selection, the Fields and Create many panels, or a document with fields or values.

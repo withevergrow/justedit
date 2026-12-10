@@ -80,15 +80,30 @@ cases['desktop: the canvas glides to its new place once and ends fitted, with no
   h.assert.noErrors(page);
 };
 
-cases['reduced motion and phones: closing hides the panel at once'] = async ({ browser, base, h }) => {
+cases['reduced motion: closing hides the panel at once; phones: the sheet slides out by transform, then it is hidden'] = async ({ browser, base, h }) => {
   const a = await h.studioWithSample(browser, base, 'desktop', { reducedMotion: 'reduce' });
   await h.openPanel(a, 'layers');
   await a.evaluate(() => window.LEStudio.closePanel());
   h.assert((await panelState(a)).hidden, 'reduced motion: hidden at once');
   const b = await h.studioWithSample(browser, base, 'phone');
   await h.openPanel(b, 'layers');
-  await b.evaluate(() => window.LEStudio.closePanel());
-  h.assert((await panelState(b)).hidden, 'phone: the sheet closes as before');
+  await b.waitForTimeout(500);
+  /* the sheet leaves by transform (le-motion.js): the studio counts the panel closed at once, the frame is hidden when it has left */
+  const out = await b.evaluate(() => {
+    window.LEStudio.closePanel();
+    const p = document.getElementById('sx-panel');
+    return { panel: window.LEStudio.S.panel, driven: !!p._leSheet, hidden: p.hidden, moving: p.classList.contains('le-moving'), tr: p.style.transition };
+  });
+  h.assert.equal(out.panel, null, 'phone: the studio counts it closed at once');
+  if (out.driven) h.assert(!out.hidden && out.moving && /^transform/.test(out.tr), 'phone: the sheet slides out by transform: ' + JSON.stringify(out));
+  await b.waitForFunction(() => document.getElementById('sx-panel').hidden, null, { timeout: 3000 });
+  const after = await b.evaluate(() => { const p = document.getElementById('sx-panel'); return { hidden: p.hidden, moving: p.classList.contains('le-moving'), inline: p.style.transform + p.style.height + p.style.willChange, h: document.getElementById('sx').style.getPropertyValue('--sheet-h') }; });
+  h.assert(after.hidden && !after.moving && after.inline === '' && after.h === '0px', 'phone: hidden after, nothing left behind: ' + JSON.stringify(after));
+  /* under reduced motion a phone sheet closes at once */
+  const c = await h.studioWithSample(browser, base, 'phone', { reducedMotion: 'reduce' });
+  await h.openPanel(c, 'layers');
+  await c.evaluate(() => window.LEStudio.closePanel());
+  h.assert((await panelState(c)).hidden, 'phone, reduced motion: hidden at once');
   h.assert.noErrors(a); h.assert.noErrors(b);
 };
 module.exports = cases;

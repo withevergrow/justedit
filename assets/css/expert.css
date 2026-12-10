@@ -10,7 +10,7 @@
 button.xp-ib {
   width: 28px; height: 28px; flex: none; display: inline-grid; place-items: center; padding: 0;
   border: 0; border-radius: 8px; background: transparent; color: var(--muted); cursor: pointer;
-  transition: background var(--dur-1, .12s), color var(--dur-1, .12s);
+  transition: background-color var(--dur-1, .12s), color var(--dur-1, .12s);
 }
 button.xp-ib .xp-ic { width: 17px; height: 17px; }
 @media (hover: hover) { button.xp-ib:hover:not(:disabled) { background: var(--surface-2); color: var(--ink); } }
@@ -65,7 +65,7 @@ button.xp-rst .xp-ic { width: 14px; height: 14px; }
 /* Toggle */
 .xp-toggle { grid-template-columns: minmax(0, 1fr) auto; cursor: pointer; }
 .xp-toggle input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-.xp-toggle i { width: 32px; height: 18px; border-radius: 99px; background: var(--surface-3, var(--bg-2)); position: relative; transition: background var(--dur-2, .2s); box-shadow: inset 0 0 0 1px var(--border); }
+.xp-toggle i { width: 32px; height: 18px; border-radius: 99px; background: var(--surface-3, var(--bg-2)); position: relative; transition: background-color var(--dur-2, .2s); box-shadow: inset 0 0 0 1px var(--border); }
 .xp-toggle i::after { content: ""; position: absolute; top: 2px; left: 2px; width: 14px; height: 14px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgba(0, 0, 0, .25); transition: transform var(--dur-2, .2s); }
 .xp-toggle input:checked + i { background: var(--primary); box-shadow: none; }
 .xp-toggle input:checked + i::after { transform: translateX(14px); }
@@ -341,7 +341,7 @@ button.xp-lay-fxbtn .xp-ic { width: 14px; height: 14px; }
 .xp-lay.is-armed > .xp-lay-row { background: var(--accent-soft); }
 .is-drop-above { box-shadow: 0 -2px 0 var(--primary); }
 .is-drop-below { box-shadow: 0 2px 0 var(--primary); }
-.xp-layers.is-sorting .xp-lay, .xp-layers.is-sorting .xp-fx { transition: box-shadow var(--dur-1, .12s); }
+.xp-layers.is-sorting .xp-lay, .xp-layers.is-sorting .xp-fx { transition: none; }
 .xp-fxrows { list-style: none; margin: 0 0 4px 30px; padding: 0 0 0 8px; border-left: 1px solid var(--line); display: grid; gap: 1px; }
 .xp-fx-row { display: flex; align-items: center; gap: 4px; min-height: 32px; border-radius: 7px; }
 @media (hover: hover) { .xp-fx-row:hover { background: var(--surface-2); } }
@@ -385,7 +385,7 @@ button.xp-linkbtn .xp-ic { width: 15px; height: 15px; }
 .xp-strip::-webkit-scrollbar { display: none; }
 .xp-strip-in { display: flex; flex-direction: column; gap: 2px; align-items: center; }
 .xp-strip-sep { display: block; width: 24px; height: 1px; margin: 5px 0; background: color-mix(in srgb, var(--side-strong) 10%, transparent); flex: none; }
-button.xp-tool { position: relative; width: 40px; height: 38px; flex: none; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--side-dim); cursor: pointer; transition: background var(--dur-1, .12s), color var(--dur-1, .12s); }
+button.xp-tool { position: relative; width: 40px; height: 38px; flex: none; display: grid; place-items: center; border: 0; border-radius: 10px; background: transparent; color: var(--side-dim); cursor: pointer; transition: background-color var(--dur-1, .12s), color var(--dur-1, .12s); }
 button.xp-tool .xp-ic { width: 20px; height: 20px; }
 @media (hover: hover) { button.xp-tool:hover { color: var(--side-strong); background: color-mix(in srgb, var(--side-strong) 7%, transparent); } }
 button.xp-tool[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); box-shadow: none; }
@@ -503,7 +503,7 @@ button.xp-pane-tog h2 { margin: 0; font-size: 11px; font-weight: 780; letter-spa
 .xp-rail-sep { flex: none; display: block; width: 28px; height: 1px; margin: 8px auto; background: color-mix(in srgb, var(--side-strong) 12%, transparent); }
 .xp-rail-panes { margin-top: auto; }
 button.xp-cat { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px; min-height: 56px; padding: 6px 2px; border: 0; border-radius: 14px; background: transparent; color: var(--side-dim); cursor: pointer; font: 650 10.5px var(--font, sans-serif); letter-spacing: .01em; flex: none; transition: color var(--dur-1, .15s) var(--ease, ease); }
-.xp-cat-ic { position: relative; width: 38px; height: 30px; display: grid; place-items: center; border-radius: 10px; transition: background var(--dur-1, .15s) var(--ease, ease), transform var(--dur-1, .15s) var(--ease, ease); }
+.xp-cat-ic { position: relative; width: 38px; height: 30px; display: grid; place-items: center; border-radius: 10px; transition: background-color var(--dur-1, .15s) var(--ease, ease), transform var(--dur-1, .15s) var(--ease, ease); }
 .xp-cat-ic .xp-ic { width: 20px; height: 20px; }
 .xp-cat-lb { white-space: nowrap; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
 @media (hover: hover) { button.xp-cat:hover { color: var(--side-strong); } }
@@ -610,11 +610,11 @@ button.xp-stk-name { flex: 1; min-width: 0; display: flex; align-items: center; 
 .xp-more[open] > .xp-tiles { margin-top: 6px; }
 
 /* Cards: a tile when closed, a full-width panel when open */
-.xp-card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color var(--dur-1, .15s) var(--ease, ease), box-shadow var(--dur-2, 200ms) var(--ease, ease), transform var(--dur-1, .15s) var(--ease, ease); }
+.xp-card { position: relative; min-width: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--surface); transition: border-color var(--dur-1, .15s) var(--ease, ease), transform var(--dur-1, .15s) var(--ease, ease); }
 .xp-card-head { display: flex; align-items: center; min-width: 0; }
 button.xp-card-tog { flex: 1; min-width: 0; display: flex; align-items: center; gap: 10px; padding: 10px 6px 10px 12px; border: 0; background: transparent; color: var(--ink); text-align: left; cursor: pointer; border-radius: 13px; font: inherit; }
 button.xp-card-tog:focus-visible { outline: none; box-shadow: inset 0 0 0 2px var(--focus-ring); }
-.xp-card-ic { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); transition: background var(--dur-1, .15s), color var(--dur-1, .15s); }
+.xp-card-ic { width: 34px; height: 34px; flex: none; display: grid; place-items: center; border-radius: 10px; background: var(--accent-soft); color: var(--accent); transition: background-color var(--dur-1, .15s), color var(--dur-1, .15s); }
 .xp-card-ic .xp-ic { width: 19px; height: 19px; }
 .xp-card-txt { flex: 1; min-width: 0; display: grid; gap: 2px; }
 .xp-card-txt strong { font-size: 13.5px; font-weight: 720; line-height: 1.25; letter-spacing: -.005em; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
@@ -667,7 +667,7 @@ button.xp-card-tog:focus-visible { outline: none; box-shadow: inset 0 0 0 2px va
 .xp-hsec-t .xp-ic { width: 15px; height: 15px; color: var(--faint); }
 .xp-shorts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
 .xp-res-list { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-button.xp-short { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 56px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font: inherit; transition: border-color var(--dur-1, .15s), box-shadow var(--dur-2, 200ms), transform var(--dur-1, .15s); }
+button.xp-short { position: relative; display: flex; align-items: center; gap: 10px; min-width: 0; min-height: 56px; padding: 9px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font: inherit; transition: border-color var(--dur-1, .15s), transform var(--dur-1, .15s); }
 button.xp-short .xp-card-ic { width: 32px; height: 32px; }
 button.xp-short .xp-card-txt strong { font-size: 13px; }
 button.xp-short .xp-card-txt small { font-size: 11.5px; -webkit-line-clamp: 1; line-clamp: 1; }
@@ -676,7 +676,7 @@ button.xp-short .xp-card-txt small { font-size: 11.5px; -webkit-line-clamp: 1; l
 button.xp-short:focus-visible, button.xp-catcard:focus-visible, button.xp-hist-step:focus-visible, button.xp-chip:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-ring); }
 button.xp-short.is-on .xp-card-ic { background: var(--primary); color: var(--on-primary); }
 .xp-catcards { display: grid; grid-template-columns: repeat(auto-fill, minmax(146px, 1fr)); gap: 10px; }
-button.xp-catcard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; min-height: 150px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font: inherit; transition: border-color var(--dur-1, .15s), box-shadow var(--dur-2, 200ms), transform var(--dur-1, .15s); }
+button.xp-catcard { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; min-width: 0; min-height: 150px; padding: 14px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); color: var(--ink); text-align: left; cursor: pointer; font: inherit; transition: border-color var(--dur-1, .15s), transform var(--dur-1, .15s); }
 @media (hover: hover) { button.xp-catcard:hover { border-color: var(--border-hover); box-shadow: var(--shadow-sm); transform: translateY(-1px); } }
 .xp-catcard-ic { width: 40px; height: 40px; margin-bottom: 4px; display: grid; place-items: center; border-radius: 12px; background: var(--accent-soft); color: var(--accent); }
 .xp-catcard-ic .xp-ic { width: 22px; height: 22px; }

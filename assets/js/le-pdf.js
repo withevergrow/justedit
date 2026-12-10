@@ -1,4 +1,8 @@
-/* JustEdit PDF engine. Vendored pdf.js, pdf-lib, and fontkit load on first use. */
+/* JustEdit PDF engine. Vendored pdf.js, pdf-lib, and fontkit load on first use.
+   LE.pdf.ready() brings all three. LE.pdf.readyView() brings pdf.js only (enough to show a file).
+   LE.pdf.open(file, { deferCheck: true }) opens with pdf.js alone when pdf-lib is not in yet: doc.encrypted then holds
+   pdf.js's answer until pdf-lib's own check has run (ready() and doc.checked() run it and wait; doc.settled resolves when
+   it has run). Without deferCheck, open() is as it always was. */
 (function (global) {
   'use strict';
 
@@ -36,6 +40,10 @@
     return (prefix || 'id') + '-' + Date.now().toString(36) + '-' + Math.random().toString(36).slice(2, 8);
   }
 
+  function nowMs() { return (global.performance && performance.now) ? performance.now() : Date.now(); }
+  function slowTier() {
+    try { return !!(LE.perf && typeof LE.perf.level === 'function' && LE.perf.level() !== 'high'); } catch (e) { return false; }
+  }
   function yieldNow() {
     return new Promise(function (resolve) {
       var level = 'high';
@@ -88,19 +96,41 @@
     LE.lazy._lePdf = true;
   }
 
-  function ready() {
+  /* Loading in two steps. Showing a PDF needs pdf.js only; writing one needs pdf-lib and fontkit as well. readyView()
+     brings the reader, so the first page of a file can draw before the two writers are parsed. ready() means what it
+     always did (all three are in), and it also waits for any encryption check that open(..., { deferCheck: true }) put off. */
+  var viewReady = null;
+  var pendingChecks = [];
+  function readyView() {
+    if (viewReady) return viewReady;
+    viewReady = (async function () {
+      if (!global.pdfjsLib) await loadScript(asset('assets/vendor/pdf.min.js'));
+      if (!global.pdfjsLib) throw new Error('PDF libraries failed to load');
+      global.pdfjsLib.GlobalWorkerOptions.workerSrc = asset('assets/vendor/pdf.worker.min.js');
+    })();
+    viewReady = viewReady.catch(function (err) { viewReady = null; throw err; });
+    return viewReady;
+  }
+  function loadWriter() {
+    if (global.PDFLib) return Promise.resolve();
+    return loadScript(asset('assets/vendor/pdf-lib.min.js'));
+  }
+  function loadLibs() {
     if (libsReady) return libsReady;
     libsReady = (async function () {
-      var jobs = [];
-      if (!global.pdfjsLib) jobs.push(loadScript(asset('assets/vendor/pdf.min.js')));
-      if (!global.PDFLib) jobs.push(loadScript(asset('assets/vendor/pdf-lib.min.js')));
+      var jobs = [readyView(), loadWriter()];
       if (!global.fontkit) jobs.push(loadScript(asset('assets/vendor/fontkit.umd.min.js')));
       await Promise.all(jobs);
       if (!global.pdfjsLib || !global.PDFLib) throw new Error('PDF libraries failed to load');
-      global.pdfjsLib.GlobalWorkerOptions.workerSrc = asset('assets/vendor/pdf.worker.min.js');
     })();
     libsReady = libsReady.catch(function (err) { libsReady = null; throw err; });
     return libsReady;
+  }
+  function ready() {
+    if (!pendingChecks.length) return loadLibs();
+    return loadLibs().then(function () {
+      return Promise.all(pendingChecks.map(function (run) { return run(); }));
+    }).then(function () {});
   }
 
   function perfScaleCap() {
@@ -1691,7 +1721,7 @@
 
   async function open(fileOrBytes, opts) {
     opts = opts || {};
-    await ready();
+    if (opts.deferCheck) await readyView(); else await ready();
     var name = (fileOrBytes && fileOrBytes.name) || opts.name || 'document.pdf';
     var bytes = await readBytes(fileOrBytes);
     var pdfjs;
@@ -1702,15 +1732,23 @@
       throw e;
     }
     var encrypted = false;
-    try { await global.PDFLib.PDFDocument.load(bytes.slice(0), { updateMetadata: false }); }
-    catch (e) {
-      if (isEncryptedError(e)) encrypted = true;
-    }
+    /* The check that says whether pdf-lib can write this file (it cannot decrypt). With deferCheck and pdf-lib not in
+       yet, the answer pdf.js gives stands in until pdf-lib has loaded: ready() and doc.checked() wait for the real one. */
+    var checkJob = null;
+    var checkPdfLib = async function () {
+      try { await global.PDFLib.PDFDocument.load(bytes.slice(0), { updateMetadata: false }); return false; }
+      catch (e) { return !!isEncryptedError(e); }
+    };
+    var deferred = !!(opts.deferCheck && !global.PDFLib);
+    if (deferred) {
+      try { encrypted = !!(await pdfjs.getPermissions()); } catch (e) { encrypted = false; }
+    } else encrypted = await checkPdfLib();
     if (pdfjs.numPages > 500) {
       try { pdfjs.destroy(); } catch (e2) {}
       throw new Error('PDF has too many pages');
     }
     var pages = [];
+    var lastYield = nowMs();
     for (var i = 1; i <= pdfjs.numPages; i++) {
       var page = await pdfjs.getPage(i);
       var vp = page.getViewport({ scale: 1 });
@@ -1726,7 +1764,10 @@
         rotation: page.rotate || 0
       });
       page.cleanup();
-      if (i % 4 === 0) await yieldNow();
+      /* Every getPage is a round trip to the reader's worker, so this loop never holds the main thread; the pause is for
+         a frame to be drawn in between. One every four pages as before, but not more often than every 50 ms: waiting
+         for a frame after each four pages made a 30-page file wait seven frames it did not need on a busy phone. */
+      if (i % 4 === 0 && (slowTier() || nowMs() - lastYield > 50)) { await yieldNow(); lastYield = nowMs(); }
     }
     var doc = {
       id: uid('doc'),
@@ -1737,6 +1778,29 @@
     };
     var thumbs = Object.create(null);
     var thumbOrder = [];
+    if (deferred) {
+      var tellSettled;
+      /* doc.settled: resolves when the writer's check has run, without starting it (doc.checked() and ready() start it). */
+      doc.settled = new Promise(function (res) { tellSettled = res; });
+      var runCheck = function () {
+        if (!checkJob) {
+          checkJob = loadWriter().then(checkPdfLib).then(function (enc) { doc.encrypted = enc; }, function () {}).then(function () {
+            var at = pendingChecks.indexOf(runCheck);
+            if (at >= 0) pendingChecks.splice(at, 1);
+            clearTimeout(checkTimer);
+            tellSettled(doc);
+          });
+        }
+        return checkJob;
+      };
+      pendingChecks.push(runCheck);
+      /* Nobody asked: check anyway once the page has had time to draw. */
+      var checkTimer = setTimeout(runCheck, 4000);
+      doc.checked = function () { return runCheck().then(function () { return doc; }); };
+    } else {
+      doc.checked = function () { return Promise.resolve(doc); };
+      doc.settled = Promise.resolve(doc);
+    }
     doc._pdfjs = pdfjs;
     doc._bytes = bytes;
     doc.bytes = function () { return bytes.slice(0); };
@@ -3029,6 +3093,7 @@
 
   LE.pdf = {
     ready: ready,
+    readyView: readyView,
     open: open,
     build: build,
     split: split,

@@ -115,6 +115,57 @@
     });
   };
 
+  /* LE.fitAsync(canvas, max) -> Promise of a canvas: LE.fit with the scaling done in a worker, for big pictures (a 12 MP
+     photo scaled on the main thread is one long task). The worker draws with the same smoothing on an OffscreenCanvas.
+     Where a worker canvas is missing, or the worker fails, this is LE.fit itself. The worker is made from text (no extra
+     file to fetch, so it works offline from the first visit) and is let go after 20 s without work. */
+  var FIT_WORKER = 'self.onmessage=function(e){var d=e.data;try{var c=new OffscreenCanvas(d.w,d.h),x=c.getContext("2d");' +
+    'x.imageSmoothingEnabled=true;x.imageSmoothingQuality="high";x.drawImage(d.bmp,0,0,d.w,d.h);d.bmp.close();' +
+    'var o=c.transferToImageBitmap();self.postMessage({id:d.id,bmp:o},[o]);}catch(err){self.postMessage({id:d.id,error:String(err)});}};';
+  var fitW = null, fitDead = false, fitSeq = 0, fitJobs = {}, fitIdle = 0;
+  function fitWorker() {
+    if (fitW || fitDead) return fitW;
+    try {
+      var url = URL.createObjectURL(new Blob([FIT_WORKER], { type: 'text/javascript' }));
+      fitW = new Worker(url);
+      URL.revokeObjectURL(url);
+      fitW.onmessage = function (e) { var j = fitJobs[e.data.id]; if (j) { delete fitJobs[e.data.id]; j(e.data); } };
+      fitW.onerror = function () { fitDead = true; fitStop(); };
+    } catch (err) { fitDead = true; fitW = null; }
+    return fitW;
+  }
+  function fitStop() {
+    if (fitW) { try { fitW.terminate(); } catch (e) {} fitW = null; }
+    var jobs = fitJobs; fitJobs = {};
+    Object.keys(jobs).forEach(function (k) { jobs[k]({ error: 'stopped' }); });
+  }
+  LE.fitAsync = function (canvas, max) {
+    var scale = Math.min(1, max / Math.max(canvas.width, canvas.height));
+    var ok = scale < 0.999 && canvas.width * canvas.height >= 3000000 && !fitDead && global.Worker && global.OffscreenCanvas &&
+      global.createImageBitmap && global.URL && URL.createObjectURL;
+    if (!ok) { try { return Promise.resolve(LE.fit(canvas, max)); } catch (e) { return Promise.reject(e); } }
+    var w = Math.max(1, Math.round(canvas.width * scale)), h = Math.max(1, Math.round(canvas.height * scale));
+    return createImageBitmap(canvas).then(function (bmp) {
+      var wk = fitWorker();
+      if (!wk) { if (bmp.close) bmp.close(); throw new Error('no worker'); }
+      return new Promise(function (res, rej) {
+        var id = ++fitSeq;
+        var timer = setTimeout(function () { if (fitJobs[id]) { fitDead = true; fitStop(); } }, 15000);
+        fitJobs[id] = function (d) { clearTimeout(timer); if (d.error || !d.bmp) rej(new Error(d.error || 'no bitmap')); else res(d.bmp); };
+        clearTimeout(fitIdle);
+        wk.postMessage({ id: id, bmp: bmp, w: w, h: h }, [bmp]);
+      });
+    }).then(function (out) {
+      var c = document.createElement('canvas');
+      c.width = w; c.height = h;
+      ctx2(c).drawImage(out, 0, 0);
+      if (out.close) out.close();
+      clearTimeout(fitIdle);
+      fitIdle = setTimeout(function () { if (!Object.keys(fitJobs).length) fitStop(); }, 20000);
+      return c;
+    }).catch(function () { return LE.fit(canvas, max); });
+  };
+
   function resize(canvas, p) {
     var w = p.width, h = p.height;
     if (p.percent) {

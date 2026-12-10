@@ -901,22 +901,74 @@ function swMain(VERSION, ASSETS, CRITICAL, EXPERT_FILES, PARTS) {
     }).catch(function () {}).then(function () { expertBusy = null; });
     return expertBusy;
   }
+  /* The download yields to the person (docs/LOADING.md, "The worker yields"). Six lanes when nobody is waiting; two while
+     an open page says it has requests of its own in flight or was just tapped ('le-pace', sent by app.js). The page's word
+     lasts a few seconds and is renewed while it stays true, so a closed or crashed tab can never hold the download back.
+     Only the pace changes: the same files, the same cache: 'reload', the same result. */
+  var PACE = { full: 6, slow: 2, until: 0, wake: [] };
+  function laneCount() { return Date.now() < PACE.until ? PACE.slow : PACE.full; }
+  function setPace(busy, ms) {
+    PACE.until = busy ? Date.now() + Math.max(500, Math.min(+ms || 4000, 15000)) : 0;
+    if (!busy) PACE.wake.slice().forEach(function (fn) { fn(); });
+  }
+  /* The open studio's own files first: what must be there (CRITICAL), then the shared core and the part of the studio a
+     page is showing, then everything else in its usual order. A first visit that ends early keeps the most useful part
+     of the HTTP cache warm, and the first taps find their files already asked for. */
+  function openParts() {
+    return self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
+      var ids = {};
+      list.forEach(function (cl) {
+        var p = '';
+        try { p = new URL(cl.url).pathname; } catch (e) {}
+        if (/\/pdf-studio\//.test(p)) ids.pdf = 1;
+        else if (/\/studio\//.test(p)) ids.design = 1;
+      });
+      return Object.keys(ids);
+    }, function () { return []; });
+  }
+  function ordered(LIST, open) {
+    if (!PARTS || !PARTS.parts) return LIST.slice();
+    var rank = {};
+    (PARTS.parts.core || []).forEach(function (u) { rank[u] = 1; });
+    open.forEach(function (id) { (PARTS.parts[id] || []).forEach(function (u) { rank[u] = 1; }); });
+    CRITICAL.forEach(function (u) { rank[u] = 0; });
+    return LIST.map(function (u, i) { return { u: u, i: i, r: rank[u] === undefined ? 2 : rank[u] }; })
+      .sort(function (a, b) { return a.r - b.r || a.i - b.i; }).map(function (x) { return x.u; });
+  }
   function precache(name) {
-    return Promise.all([caches.open(name), appFiles()]).then(function (r) {
+    return Promise.all([caches.open(name), appFiles(), openParts()]).then(function (r) {
       var c = r[0], LIST = r[1];
-      var queue = LIST.slice();
+      var queue = ordered(LIST, r[2]);
       var failed = [];
-      function lane() {
-        var u = queue.shift();
-        if (!u) return Promise.resolve();
-        return fetch(new Request(u, { cache: 'reload', credentials: 'same-origin' })).then(function (res) {
-          if (!res.ok) throw new Error(String(res.status));
-          return plain(res).then(function (r) { return c.put(u, r); });
-        }).catch(function () { failed.push(u); }).then(lane);
-      }
-      var lanes = [];
-      for (var i = 0; i < 6; i++) lanes.push(lane());
-      return Promise.all(lanes).then(function () { return { count: LIST.length - failed.length, failed: failed }; });
+      return new Promise(function (resolve) {
+        var active = 0, timer = 0, over = false;
+        function finish() {
+          if (over) return;
+          over = true;
+          clearTimeout(timer);
+          PACE.wake = PACE.wake.filter(function (fn) { return fn !== pump; });
+          resolve({ count: LIST.length - failed.length, failed: failed });
+        }
+        function one(u) {
+          active++;
+          fetch(new Request(u, { cache: 'reload', credentials: 'same-origin' })).then(function (res) {
+            if (!res.ok) throw new Error(String(res.status));
+            return plain(res).then(function (r) { return c.put(u, r); });
+          }).catch(function () { failed.push(u); }).then(function () { active--; pump(); });
+        }
+        function pump() {
+          if (over) return;
+          var n = laneCount();
+          PACE.lanes = n;
+          while (queue.length && active < n) one(queue.shift());
+          if (!queue.length && !active) { finish(); return; }
+          /* Back to full speed by itself when the page's word runs out. */
+          clearTimeout(timer);
+          if (queue.length && n < PACE.full) timer = setTimeout(pump, Math.max(50, PACE.until - Date.now() + 20));
+        }
+        PACE.wake.push(pump);
+        pump();
+      });
     });
   }
 
@@ -1326,6 +1378,7 @@ function swMain(VERSION, ASSETS, CRITICAL, EXPERT_FILES, PARTS) {
     function reply(v) { if (port) port.postMessage(v); }
     if (d.type === 'le-skip-waiting') { self.skipWaiting(); reply({ ok: true }); }
     else if (d.type === 'le-version') reply({ version: VERSION, cache: CACHE, files: ASSETS.length });
+    else if (d.type === 'le-pace') { setPace(!!d.busy, d.ms); reply({ lanes: laneCount() }); }
     else if (d.type === 'le-apply-if-idle') {
       e.waitUntil(self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then(function (list) {
         /* The tab that asked has already said it is idle (it may be leaving). */

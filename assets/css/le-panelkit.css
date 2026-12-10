@@ -99,7 +99,7 @@
 #sx-panel-head, .ps-panel-head, .pk-head {
   display: flex; align-items: center; gap: 4px; box-sizing: border-box;
   min-height: var(--pk-head-h); padding: 0 8px 0 var(--pk-pad); margin-bottom: 0;
-  transition: box-shadow var(--pk-dur) var(--pk-ease);
+  transition: none;
 }
 /* No eyebrow or subtitle under the title: the panel's purpose is in its empty state and its help. */
 #sx-panel-head .sx-eyebrow { display: none; }
@@ -141,7 +141,7 @@
   background: var(--pk-sticky-layer), var(--pk-sticky-bg);
   -webkit-backdrop-filter: none; backdrop-filter: none;
   box-shadow: none; border-bottom: 0;
-  transition: box-shadow var(--pk-dur) var(--pk-ease);
+  transition: none;
 }
 #sx-panel-body > .pk-sticky, #sx-panel-body > .pk-page > .pk-sticky, #sx-panel-body > .pk-footer { max-width: none; }
 #sx-panel-body > .sx-sticky > * + *, .pk-sticky > * + * { margin-top: 10px; }
@@ -182,7 +182,7 @@
   padding: 0 34px 0 34px; border-radius: var(--field-radius, 10px);
   border: var(--hair-w, 1px) solid var(--line); background-color: var(--surface-2); box-shadow: none;
   font: 500 14px/1.2 var(--font); color: var(--ink);
-  transition: border-color var(--pk-dur-fast) var(--pk-ease), box-shadow var(--pk-dur-fast) var(--pk-ease), background-color var(--pk-dur-fast) var(--pk-ease);
+  transition: border-color var(--pk-dur-fast) var(--pk-ease), background-color var(--pk-dur-fast) var(--pk-ease);
 }
 .sx-panel .sx-search input::placeholder, .pk-search input::placeholder, .ps-panel input.ps-search::placeholder { color: var(--faint); opacity: 1; }
 .ps-panel input.ps-search { background-position: 10px 50%; background-size: 16px; }
@@ -219,7 +219,7 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 0; border-radius: var(--seg-inner-radius, calc(var(--seg-radius, 9px) - 2px)); background: transparent; cursor: pointer;
   font: 560 12.5px/1 var(--font); letter-spacing: 0; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
-  transition: color var(--pk-dur-fast) var(--pk-ease), background-color var(--pk-dur) var(--pk-ease-out), box-shadow var(--pk-dur) var(--pk-ease-out);
+  transition: color var(--pk-dur-fast) var(--pk-ease), background-color var(--pk-dur) var(--pk-ease-out);
 }
 .pk-seg > button:hover, .sx-panel .sx-seg > button:hover, .ps-panel .ps-seg > button:hover { color: var(--ink); }
 .pk-seg > button[aria-selected="true"], .sx-panel .sx-seg > button[aria-pressed="true"], .ps-panel .ps-seg > button[aria-pressed="true"] {
@@ -348,7 +348,7 @@
 .pk-cell-art {
   position: relative; display: grid; place-items: center; aspect-ratio: var(--r, 1); overflow: hidden; border-radius: var(--pk-thumb-r);
   background: var(--surface-2); box-shadow: inset 0 0 0 var(--hair-w, 1px) transparent;
-  transition: box-shadow var(--pk-dur-fast) var(--pk-ease), transform var(--pk-dur-fast) var(--pk-ease);
+  transition: transform var(--pk-dur-fast) var(--pk-ease);
 }
 .pk-cell.is-port .pk-cell-art { aspect-ratio: 4 / 5; }
 .pk-cell-art > img, .pk-cell-art > canvas { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -632,7 +632,7 @@ html:root .pk-slider.pk-slider > input[type="range"]::-webkit-slider-thumb {
 .pk-sw {
   position: relative; width: var(--pk-sw); height: var(--pk-sw); margin: 0; padding: 0; border: 0; border-radius: var(--pk-sw-r); cursor: pointer;
   background: var(--c, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 14%, transparent);
-  transition: transform var(--pk-dur-fast) var(--pk-ease), box-shadow var(--pk-dur-fast) var(--pk-ease);
+  transition: transform var(--pk-dur-fast) var(--pk-ease);
 }
 .pk-sw:hover { transform: scale(1.08); }
 .pk-sw:active { transform: scale(var(--pk-press)); }
@@ -737,7 +737,7 @@ html:root .pk-slider.pk-slider > input[type="range"]::-webkit-slider-thumb {
   display: flex; flex-direction: column; box-sizing: border-box; pointer-events: auto; outline: none; overflow: hidden;
   border-radius: var(--sheet-radius, 16px) var(--sheet-radius, 16px) 0 0; background: var(--pk-panel-bg); color: var(--ink);
   box-shadow: 0 -0.5px 0 var(--line), 0 -16px 40px rgba(0, 0, 0, 0.18);
-  transform: translateY(100%); transition: transform var(--pk-dur-slow) var(--pk-ease-out), height var(--pk-dur-slow) var(--pk-ease-out);
+  transform: translateY(100%); transition: transform var(--pk-dur-slow) var(--pk-ease-out);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
 .pk-sheet-wrap.is-on .pk-sheet { transform: none; }
@@ -825,7 +825,7 @@ html.pk-sheet-open, html.pk-sheet-open body { overflow: hidden; }
 .sx-pop-head { background: var(--pop-bg, var(--surface)); }
 .sx-menu button, .sx-menu a { font-weight: 500; }
 /* Progress and loading use the tint, not a hard-coded violet. */
-.sx-progress i { background: var(--primary); }
+.sx-progress { --sx-prog: var(--primary); }
 .sx-loading .sx-ic { color: var(--muted); }
 /* Touch screens: the corner "i" stays on option cards in the panels (it is the only way to the explanation there), small and
    quiet; on toolbar chips and header buttons it covered the label or the icon, so it goes. */

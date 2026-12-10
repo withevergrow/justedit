@@ -479,7 +479,7 @@
   /* The lists the Elements home and its categories (le-studio-elements.js) draw from. */
   P._elData = { ICON_TOPICS: ICON_TOPICS, EMOJI_TOPICS: EMOJI_TOPICS, STICKERS: STICKERS, MASKS: MASKS, FRAME_GROUPS: FRAME_GROUPS, framesIn: framesIn };
   P.elements = {
-    title: 'Elements', eyebrow: 'Shapes, graphics, stickers',
+    title: 'Elements', eyebrow: 'Shapes, graphics, stickers', keepScroll: true,   /* shown again as it was left (le-studio.js KEEP): Elements remembers its scroll */
     render: function (c, body, o) {
       /* The home (search, recently used, recommended, categories) and every category: le-studio-elements.js, which loads
          with the panel. What follows is the plain fallback, kept for a module that did not arrive. */

@@ -1,4 +1,49 @@
-/* JustEdit layered scene. Document units stay independent of zoom. */
+/* JustEdit layered scene. Document units stay independent of zoom.
+
+   Calls for hosts that want to stay out of the way of a gesture (all additive):
+
+   scene.on('gesture', fn)   fn({ phase: 'start' | 'end', type }). type is 'move', 'resize', 'rotate', 'pan', 'pinch'
+                             (two-finger zoom), 'wheel' (wheel zoom or scroll; ends 120 ms after the last wheel event),
+                             'crop', 'draw' (pen, eraser, new shape) or 'marquee'. A two-finger resize of one object
+                             reports 'resize'. Every start is followed by exactly one end, and the end comes after the
+                             last 'change' and 'select' of that gesture. A plain tap reports nothing.
+   scene.hold(true | false)  While held, a change of the host element's size neither reallocates nor redraws the canvas:
+                             the last frame keeps its size in pixels (CSS never stretches or squashes canvas.le-view,
+                             held or not) and its place in the window: when the host's box moves as it changes size,
+                             the frame is shifted back, so the page stays still. Call hold(true) before changing the
+                             layout. Changes to the document still draw, at the held size. hold(false) measures the
+                             host, places the handles and draws once, in the same task. After a plain hold it does not
+                             change zoom or pan: call fit() after it if wanted. Not counted: two hold(true) need one
+                             hold(false).
+   scene.holdTo(to, ms, easing)  Moves and scales the held frame (and the handles with it) by transform alone, in step
+                             with the host's own motion, to where the page will be at release. Holds first if not held.
+                             `to` is either the view the host will show at release, { zoom, panX, panY } (as view()
+                             gives, in the host box as it will be then: exact, the host computes it with its own fit),
+                             or the host's box at release, { width, height } (the scene keeps the page in it: a page
+                             that is wholly in view is fitted again with the margin it has now, a zoomed-in page keeps
+                             its zoom and its centre). Add { left, top } (window coordinates, as viewRect() gives) when
+                             the box will not be where it is at the time of the call. ms and easing are the host's own
+                             (a CSS easing; ms 0 or none jumps, for a motion the host drives frame by frame). A new
+                             call starts from where the frame is at that moment. From the call on, view(), zoom(),
+                             screenRect(), pageRect() and pointer input use the view of release, in the host's box as
+                             it is (so they are right as soon as the box has its final place, and agree with each
+                             other throughout; for the length of the move they are ahead of the picture). hold(false)
+                             sizes the canvas and draws that view once in the same task, so nothing snaps; it reports
+                             the view by a 'zoom' event (one, at release). scene.shownView() gives the view that is
+                             on screen at this moment (part way through the move), for a host that stops the move at a
+                             press: v = scene.shownView(); scene.hold(false); scene.setView(v.zoom, v.panX, v.panY). The scene does not look at prefers-reduced-motion here: pass ms 0 when the
+                             host itself does not travel.
+                             Example, a phone sheet growing by n px over 320 ms:
+                               var r = scene.viewRect(true);
+                               scene.hold(true);                                 // before the layout changes
+                               scene.holdTo(fitView(r.width, r.height - n), 320, 'cubic-bezier(.2,.8,.2,1)');
+                               ... at the end of the motion: scene.hold(false);
+                             The view preview (below) and its helpers free their bitmaps as the gesture caches do: at
+                             once on the low tier, after 8 s of rest elsewhere, and when the tab is hidden.
+   scene.viewRect(fresh)     The host element's rectangle in the viewport: { x, y, left, top, width, height, right,
+                             bottom }. It is measured again after a resize of the host, any scroll, a window resize and
+                             at every pointer down; between those, during a gesture, the kept copy is returned with no
+                             layout read. A caller that has just changed layout itself passes true to measure now. */
 (function (global) {
   'use strict';
 
@@ -1545,6 +1590,7 @@
     }
     handles(sel, true);
     handles(crop, false);
+    [hover, marquee, sel, crop].forEach(function (n) { n.style.left = '0'; n.style.top = '0'; });
     overlay.appendChild(hover);
     overlay.appendChild(marquee);
     overlay.appendChild(guides);
@@ -1577,7 +1623,7 @@
     this.el.addEventListener('pointermove', function (e) { self._move(e); });
     this.el.addEventListener('pointerup', function (e) { self._up(e); });
     this.el.addEventListener('pointercancel', function (e) { self._up(e); });
-    this.el.addEventListener('pointerleave', function () { if (!self._gesture) self._setHover(null); });
+    this.el.addEventListener('pointerleave', function () { if (!self._gesture) { self._pend = null; self._setHover(null); } });
     this.el.addEventListener('wheel', function (e) { self._wheel(e); }, { passive: false });
     this.el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
     this.el.addEventListener('dblclick', function (e) { self._double(e); });
@@ -1587,21 +1633,197 @@
     this._editor.addEventListener('blur', function () { self._commitEdit(false); });
     if (window.ResizeObserver) {
       /* The view's height is kept here so the handles can fit without forcing a layout on every edit (_fitHandles). */
-      this._ro = new ResizeObserver(function () { self._vh = self.el.clientHeight; self._mark(); self._layout(); });
+      this._ro = new ResizeObserver(function () { self._resized(); });
       this._ro.observe(this.el);
     }
+    this._onView = function () { self._vr = null; };
+    window.addEventListener('scroll', this._onView, { capture: true, passive: true });
+    window.addEventListener('resize', this._onView);
+    /* A tab in the background gives its gesture caches back. */
+    this._onHide = function () { if (document.hidden && !self._gesture) { self._gcDrop(); if (!self._viewOn) self._pvDrop(); } };
+    document.addEventListener('visibilitychange', this._onHide);
+  };
+
+  /* The host's size, kept so that drawing and handle placement read no layout. */
+  P._measure = function () {
+    this._vw = this.el.clientWidth;
+    this._vh = this.el.clientHeight;
+  };
+  P._resized = function () {
+    this._vr = null;
+    if (this._dead) return;
+    if (this._held) { this._holdAnchor(); return; }
+    this._measure();
+    this._mark();
+    this._layout();
+  };
+  P.hold = function (on) {
+    on = !!on;
+    if (this._dead || on === !!this._held) return;
+    var st = this._canvas.style, h;
+    if (on) {
+      if (this._vw == null) this._measure();
+      /* A zoom or pan preview ends first: the held frame is a whole one, with no transform of its own. */
+      if (this._pv && !this._paused) this._drawNow();
+      this._fadeEnd();
+      var b = this.el.getBoundingClientRect();
+      this._held = { x: b.left, y: b.top };   /* where the frame is in the window: kept there (_holdAnchor) */
+      /* The stylesheet sizes the canvas to its box (100%, important): only an important inline size keeps the frame as it is. */
+      st.setProperty('width', this._vw + 'px', 'important');
+      st.setProperty('height', this._vh + 'px', 'important');
+      return;
+    }
+    h = this._held;
+    this._held = false;
+    this._holdClear(h);
+    this._vr = null;
+    this._measure();
+    this._cssKey = null;   /* the canvas takes the host's size in the draw below, not before: no stretched frame between */
+    this._layout();
+    this._drawNow();
+    if (h.to) this._emit('zoom', { zoom: this._zoom, panX: this._panX, panY: this._panY });
+  };
+  /* The view that is on screen at this moment, in the host's box as it is: the frame under holdTo's transform, part way.
+     Outside a holdTo it is view(). One layout read. */
+  P.shownView = function () {
+    var h = this._held, f = h && h.from;
+    if (!f || !this._vw) return this.view();
+    var b = this.el.getBoundingClientRect(), r = this._canvas.getBoundingClientRect(), k = r.width / this._vw;
+    if (!(k > 0) || !isFinite(k)) return this.view();
+    return { zoom: f.zoom * k, panX: r.left - b.left + k * f.panX, panY: r.top - b.top + k * f.panY };
+  };
+  /* Held: the host's box moved in the window (a panel opened beside it), so the frame and the handles are shifted back. */
+  P._holdAnchor = function () {
+    var h = this._held, b = this.el.getBoundingClientRect();
+    var dx = h.x - b.left, dy = h.y - b.top, key = dx + ',' + dy;
+    if (h.key !== key && (h.key || dx || dy)) {
+      h.key = key;
+      [this._canvas, this._overlay].forEach(function (n) { n.style.left = dx + 'px'; n.style.top = dy + 'px'; });
+    }
+    return b;
+  };
+  P._holdClear = function (h) {
+    if (h.anims) h.anims.forEach(function (a) { try { a.cancel(); } catch (e) { /* gone */ } });
+    h.anims = null;
+    if (!h.key && !h.moved) return;
+    [this._canvas, this._overlay].forEach(function (n) { n.style.left = ''; n.style.top = ''; n.style.transform = ''; n.style.transformOrigin = ''; });
+  };
+  P.holdTo = function (to, ms, easing) {
+    if (this._dead || !to || typeof to !== 'object') return;
+    if (!this._held) this.hold(true);
+    var h = this._held, b = this._holdAnchor(), d = this._doc;
+    var z0 = this._dz, x0 = this._dpx, y0 = this._dpy, vw = this._vw, vh = this._vh;
+    if (h.from) { z0 = h.from.zoom; x0 = h.from.panX; y0 = h.from.panY; }
+    else if (z0 == null) { z0 = this._zoom; x0 = this._panX; y0 = this._panY; }
+    var z, px, py;
+    if (to.zoom != null) {
+      z = clamp(num(to.zoom, z0), 0.05, 8); px = num(to.panX, x0); py = num(to.panY, y0);
+    } else {
+      var w1 = num(to.width, b.width), h1 = num(to.height, b.height);
+      var pad = Math.min(x0, y0, vw - x0 - d.width * z0, vh - y0 - d.height * z0);
+      if (pad >= 0) {
+        /* the whole page is in view: fitted again, with the margin it has now */
+        z = clamp(Math.min(Math.max(8, w1 - pad * 2) / d.width, Math.max(8, h1 - pad * 2) / d.height), 0.05, 8);
+        px = (w1 - d.width * z) / 2; py = (h1 - d.height * z) / 2;
+      } else { z = z0; px = x0 + (w1 - vw) / 2; py = y0 + (h1 - vh) / 2; }
+    }
+    if (this._pend) this._flushInput();
+    if (!h.from) h.from = { zoom: z0, panX: x0, panY: y0 };
+    h.to = { zoom: z, panX: px, panY: py };
+    this._zoom = z; this._panX = px; this._panY = py;   /* view(), screenRect(), pageRect() and pointer input: the view of release */
+    /* The frame shows the drawn view at h.x, h.y in the window; the page is to be where the new view puts it in the box at release. */
+    var k = z / z0;
+    var tx = num(to.left, b.left) - h.x + px - k * x0, ty = num(to.top, b.top) - h.y + py - k * y0;
+    var t = 'translate(' + tx + 'px,' + ty + 'px) scale(' + k + ')';
+    var nodes = [this._canvas, this._overlay], from = null;
+    if (h.anims) {
+      try { from = getComputedStyle(this._canvas).transform; } catch (e) { /* keep null */ }
+      h.anims.forEach(function (a) { try { a.cancel(); } catch (e2) { /* gone */ } });
+      h.anims = null;
+    } else from = this._canvas.style.transform || 'none';
+    h.moved = true;
+    nodes.forEach(function (n) { n.style.transformOrigin = '0 0'; n.style.transform = t; });
+    ms = num(ms, 0);
+    if (!(ms > 0) || !from || from === t || !this._canvas.animate) return;
+    function run(ease) { return nodes.map(function (n) { return n.animate([{ transform: from }, { transform: t }], { duration: ms, easing: ease }); }); }
+    try { h.anims = run(easing || 'ease'); } catch (e3) {
+      try { h.anims = run('ease'); } catch (e4) { h.anims = null; }   /* an easing this browser does not know */
+    }
+  };
+  /* The host's rectangle. Kept for the length of a gesture; between gestures for one frame at most. */
+  P._rect = function (fresh) {
+    if (fresh || !this._vr) {
+      var b = this.el.getBoundingClientRect();
+      this._vr = { left: b.left, top: b.top, width: b.width, height: b.height };
+      if (!this._gesture && !this._vrRaf) {
+        var self = this;
+        this._vrRaf = requestAnimationFrame(function () { self._vrRaf = 0; if (!self._gesture) self._vr = null; });
+      }
+    }
+    return this._vr;
+  };
+  P.viewRect = function (fresh) {
+    var r = this._rect(!!fresh);
+    return { x: r.left, y: r.top, left: r.left, top: r.top, width: r.width, height: r.height, right: r.left + r.width, bottom: r.top + r.height };
+  };
+  /* What a gesture is called outside (scene.on('gesture')). */
+  var GESTURES = { move: 'move', resize: 'resize', rotate: 'rotate', objpinch: 'resize', pan: 'pan', pinch: 'pinch', crop: 'crop', croppan: 'crop', croppinch: 'crop',
+    path: 'draw', erase: 'draw', shape: 'draw', marquee: 'marquee' };
+  P._gestureSync = function () {
+    var g = this._gesture;
+    var type = (g && GESTURES[g.type]) || (this._wheelT ? 'wheel' : null);
+    var was = this._gPub || null;
+    if (type === was) return;
+    this._gPub = type;
+    if (was) this._emit('gesture', { phase: 'end', type: was });
+    if (type) this._emit('gesture', { phase: 'start', type: type });
+  };
+  P._wheelNote = function () {
+    var self = this;
+    if (this._wheelT) clearTimeout(this._wheelT);
+    else this._vr = null;
+    this._wheelT = setTimeout(function () { self._wheelT = 0; self._gestureSync(); }, 120);
+    this._gestureSync();
+  };
+  P._drawNow = function () {
+    if (this._dead) return;
+    if (this._paused) { this._mark(); return; }
+    if (this._raf) { cancelAnimationFrame(this._raf); this._raf = 0; }
+    this._dirty = false;
+    this._lastDraw = global.performance && performance.now ? performance.now() : 0;
+    this._draw();
+    if (this._dirty) this._arm();
   };
 
   P._mark = function () {
     if (this._dead) return;
     this._dirty = true;
-    if (this._raf) return;
+    this._gcStale = true;   /* anything may have changed: the gesture's layer caches are drawn again */
+    this._bkStale = true;   /* and so is the picture of the whole page kept for a zoom or pan (_bkBuild) */
+    this._arm();
+  };
+  /* The mark of a gesture's own step: only the layers being moved changed, so the caches of the others stay. */
+  P._markOwn = function () {
+    if (this._dead) return;
+    this._dirty = true;
+    this._bkStale = true;
+    this._arm();
+  };
+  /* The mark of a zoom or pan: the view moved, the document did not. */
+  P._markView = function () {
+    if (this._dead) return;
+    this._dirty = true;
+    this._arm();
+  };
+  P._arm = function () {
+    if (this._raf || this._dead) return;
     var self = this;
     this._raf = requestAnimationFrame(function (t) { self._loop(t); });
   };
   /* Paused while something covers the canvas (the studio's start screen): changes keep it dirty and it draws on resume. */
   P.pause = function (on) {
     this._paused = !!on;
+    if (on) { this._gcDrop(); this._pvDrop(); }
     if (!on && this._dirty) this._mark();
   };
   P._loop = function (t) {
@@ -1609,13 +1831,13 @@
     if (this._dead || !this._dirty || this._paused) return;
     var min = 1000 / this._fps();
     if (this._lastDraw && t - this._lastDraw < min - 0.5) {
-      this._mark();
+      this._arm();
       return;
     }
     this._lastDraw = t;
     this._dirty = false;
     this._draw();
-    if (this._dirty) this._mark();
+    if (this._dirty) this._arm();
   };
 
   P.on = function (event, fn) {
@@ -1670,6 +1892,8 @@
     while (h.undo.length > cap) { h.undo.shift(); h.uSel.shift(); }
   };
   P._after = function () {
+    var own = this._gcOwn;
+    this._gcOwn = false;
     var now = this._snapshot();
     if (this._hist.base != null && now !== this._hist.base && !this._hist.pushed) {
       this._pushUndo(this._hist.base, this._hist.baseSel);
@@ -1680,7 +1904,7 @@
       this._lastSnap = now;
       this._emit('change', { doc: this.toJSON() });
     }
-    this._mark();
+    if (own) this._markOwn(); else this._mark();
     this._layout();
   };
   P._endHist = function () { this._hist.key = null; };
@@ -1728,6 +1952,7 @@
   };
 
   P.undo = function () {
+    if (this._pend) this._flushInput();
     if (this._crop) { this._cancelCrop(); return; }
     if (this._editing) this._commitEdit(true);
     if (!this._hist.undo.length) return;
@@ -1742,6 +1967,7 @@
     this._restore(prev, false, prevSel);
   };
   P.redo = function () {
+    if (this._pend) this._flushInput();
     if (this._crop) this._applyCrop();
     if (this._editing) this._commitEdit(true);
     if (!this._hist.redo.length) return;
@@ -1759,6 +1985,7 @@
   P.canRedo = function () { return this._hist.redo.length > 0; };
 
   P.toJSON = function () {
+    if (this._pend) this._flushInput();
     return JSON.parse(this._snapshot());
   };
   P.load = function (doc) {
@@ -1806,10 +2033,11 @@
     return -1;
   };
   P.layer = function (id) {
+    if (this._pend) this._flushInput();
     var layer = this._find(id);
     return layer ? JSON.parse(JSON.stringify(layer)) : null;
   };
-  P.layers = function () { return JSON.parse(JSON.stringify(this._doc.layers)); };
+  P.layers = function () { if (this._pend) this._flushInput(); return JSON.parse(JSON.stringify(this._doc.layers)); };
 
   P._direct = function (gid) {
     var out = [];
@@ -1982,6 +2210,7 @@
     return layer;
   };
   P.update = function (id, patch, opts) {
+    if (this._pend) this._flushInput();
     var key = opts && opts.coalesce ? String(opts.coalesce) : null;
     this._before(key);
     this._patch(id, patch || {});
@@ -2068,6 +2297,7 @@
   };
 
   P.select = function (ids) {
+    if (this._pend) this._flushInput();
     var self = this;
     var next = [];
     asIds(ids).forEach(function (id) {
@@ -2077,7 +2307,7 @@
     this._layout();
     this._emitSelect();
   };
-  P.selection = function () { return this._sel.slice(); };
+  P.selection = function () { if (this._pend) this._flushInput(); return this._sel.slice(); };
   P._emitSelect = function () {
     this._emit('select', { ids: this._sel.slice(), rect: this._selectionRect() });
   };
@@ -2237,7 +2467,7 @@
     this._mark();
   };
   P.pageRect = function () { return this._rectToScreen({ x: 0, y: 0, w: this._doc.width, h: this._doc.height }); };
-  P.view = function () { return { zoom: this._zoom, panX: this._panX, panY: this._panY }; };
+  P.view = function () { if (this._pend) this._flushInput(); return { zoom: this._zoom, panX: this._panX, panY: this._panY }; };
   P.setView = function (zoom, panX, panY) {
     this._zoom = clamp(num(zoom, this._zoom), 0.05, 8);
     this._panX = num(panX, this._panX);
@@ -2323,6 +2553,29 @@
     return key;
   };
 
+  /* Forget a stored picture: its record, its object URL and the drawn copies made from it. For a picture no layer and
+     no undo step uses any more (ask historyUses first); a layer that still names it draws as a missing picture. */
+  P.removeAsset = function (key) {
+    var rec = this._assets[key], self = this, head = JSON.stringify(key);
+    if (!rec) return false;
+    if (rec.url) { try { URL.revokeObjectURL(rec.url); } catch (e) {} }
+    this._dropCanvas(rec._prev);
+    rec._prev = rec._prevJob = null;
+    delete this._assets[key];
+    Object.keys(this._imageCache || {}).forEach(function (id) {
+      var c = self._imageCache[id];
+      if (c && typeof c.key === 'string' && c.key.indexOf(head) === 1) { self._dropCanvas(c.canvas); delete self._imageCache[id]; }
+    });
+    this._mark();
+    return true;
+  };
+  /* True when an undo or redo step (or the step being recorded) still names this picture. */
+  P.historyUses = function (key) {
+    var h = this._hist, q = JSON.stringify(key);
+    function has(x) { return typeof x === 'string' ? x.indexOf(q) >= 0 : x != null && JSON.stringify(x).indexOf(q) >= 0; }
+    return h.undo.some(has) || h.redo.some(has) || has(h.base);
+  };
+
   P._imageBucket = function (layer) {
     var mul = this._level() === 'high' ? 2 : this._level() === 'mid' ? 1.5 : 1;
     var target = Math.max(64, Math.min(this._previewMax(), Math.ceil(Math.max(layer.w, layer.h) * mul)));
@@ -2394,6 +2647,18 @@
     var cut = layer.cutout && layer.cutout.enabled !== false ? layer.cutout : null;
     var mrec = cut ? this._assets[cut.asset] : null;
     return Promise.all([rec ? rec.ready : null, mrec ? Promise.resolve(mrec.ready).catch(function () { return null; }) : null, m3]).then(function (got) {
+      /* Preview of a big original: its one shrink to preview size is done off the main thread (LE.fitAsync), then kept. */
+      var src0 = got[2] || (rec && assetCanvas(rec));
+      var pm0 = preview && src0 && rec && LE.fit && LE.fitAsync ? self._previewMax() : 0;
+      if (!pm0 || !(Math.max(src0.width, src0.height) > targetMax) || !(Math.max(src0.width, src0.height) > pm0 * 1.5 && targetMax <= pm0) || (rec._prev && rec._prevFor === src0)) return got;
+      if (!rec._prevJob || rec._prevJobFor !== src0) {
+        rec._prevJobFor = src0;
+        rec._prevJob = LE.fitAsync(src0, pm0).then(function (c) {
+          if (rec._prevJobFor === src0) { rec._prev = c; rec._prevFor = src0; rec._prevJob = null; }
+        }, function () { if (rec._prevJobFor === src0) rec._prevJob = null; });
+      }
+      return rec._prevJob.then(function () { return got; });
+    }).then(function (got) {
       var src = got[2] || (rec && assetCanvas(rec));
       if (!src) return null;
       var base = src;
@@ -2610,6 +2875,7 @@
     return null;   /* drawn as soon as the filler arrives, so a {{field}} never flashes */
   };
   P.render = function (scale, opts) {
+    if (this._pend) this._flushInput();
     opts = opts || {};
     scale = num(scale, 1);
     if (!(scale > 0)) scale = 1;
@@ -2675,9 +2941,26 @@
     });
   };
 
-  P._draw = function () {
-    var cssW = this.el.clientWidth, cssH = this.el.clientHeight;
-    if (cssW < 2 || cssH < 2) return;
+  /* While holdTo is moving the held frame, the scene's view is already the one of release (reads and pointer input agree
+     with it), but the frame and the handles are still those of the view that was drawn, under a transform: they are drawn
+     and placed with that view. */
+  P._asDrawn = function (fn) {
+    var h = this._held, f = h && h.from;
+    if (!f || h.swap) return fn.call(this);
+    var z = this._zoom, x = this._panX, y = this._panY;
+    h.swap = true;
+    this._zoom = f.zoom; this._panX = f.panX; this._panY = f.panY;
+    try { return fn.call(this); } finally {
+      h.swap = false;
+      /* a view set from inside (none is, today) would be kept */
+      if (this._zoom === f.zoom && this._panX === f.panX && this._panY === f.panY) { this._zoom = z; this._panX = x; this._panY = y; }
+    }
+  };
+  P._draw = function () { return this._asDrawn(this._drawFrame); };
+  P._drawFrame = function () {
+    if (!this._held && (this._vw == null || !this._ro)) this._measure();
+    var cssW = this._vw, cssH = this._vh;
+    if (!(cssW >= 2) || !(cssH >= 2)) return;
     var dpr = Math.min(global.devicePixelRatio || 1, this._dprCap());
     var bw = cssW * dpr, bh = cssH * dpr;
     var maxEdge = Math.max(bw, bh);
@@ -2688,17 +2971,347 @@
     }
     var canvas = this._canvas;
     var pw = Math.max(1, Math.round(bw)), ph = Math.max(1, Math.round(bh));
+    var level = this._level();
+    /* This frame is the view as it is now: a zoom or pan preview (CSS transform on the canvas) ends here. What the preview
+       showed is kept over the new frame for a moment and fades out (_fadeFrom), so the sharp frame arrives without a pop. */
+    if (this._pv) {
+      if (!this._fadeFrom(pw, ph, dpr, level)) this._fadeEnd();
+      this._pv = false; canvas.style.transform = ''; canvas.style.willChange = '';
+      var bk = this._bk;
+      if (bk && bk.on) { bk.on = false; bk.c.style.visibility = 'hidden'; }
+      if (bk && level === 'low' && !this._viewOn) this._pvDrop();
+    }
+    if (this._bk && this._bk.hole) this._bkMend();   /* while the canvas still holds the frame that is being replaced */
     if (canvas.width !== pw || canvas.height !== ph) {
       canvas.width = pw;
       canvas.height = ph;
     }
-    canvas.style.width = cssW + 'px';
-    canvas.style.height = cssH + 'px';
+    /* The stylesheet sizes the canvas to its box (100%, important). The size is written here, important, at the moment the
+       frame for that size is drawn: between a change of the host's size and this draw the last frame keeps its own size, so
+       it is never stretched or squashed. */
+    if (!this._held && this._cssKey !== cssW + 'x' + cssH) {
+      this._cssKey = cssW + 'x' + cssH;
+      canvas.style.setProperty('width', cssW + 'px', 'important');
+      canvas.style.setProperty('height', cssH + 'px', 'important');
+    }
     this._dpr = dpr;
+    this._seq = (this._seq || 0) + 1;
     var ctx = this._ctx;
-    var level = this._level();
+    this._dz = this._zoom; this._dpx = this._panX; this._dpy = this._panY;
+    /* Plain smoothing while the view is moving (the frame is at the view's full resolution all the same); the frame at
+       rest is drawn at the tier's quality. */
+    this._drewLow = !!this._viewOn && level !== 'low';
+    var q = this._viewOn || level === 'low' ? 'low' : level === 'mid' ? 'medium' : 'high';
+    if (this._viewOn) this._viewTimed();
     ctx.imageSmoothingEnabled = true;
-    ctx.imageSmoothingQuality = level === 'low' ? 'low' : level === 'mid' ? 'medium' : 'high';
+    ctx.imageSmoothingQuality = q;
+    var span = this._gcSpan();
+    if (span && this._drawSplit(ctx, span, level, q)) return;
+    this._drawUnder(ctx, level);
+    this._drawDocument(ctx, { preview: true, includeBackground: true });
+    this._drawOver(ctx);
+  };
+
+  /* Layer caches for a move, resize or rotate. The layers under the moving ones (with the workspace, the page shadow and the
+     background) are drawn once into one bitmap, the layers over them (with the page outline) into another; a frame is then
+     bitmap, moving layers, bitmap. A layer over the moving ones that reads what is under it (a blend mode, a blur or
+     pixelate redaction, an Expert effect, a clip) is drawn with the moving ones, every frame. Anything else that marks
+     the scene makes the caches stale. The frame after the gesture is a whole redraw. */
+  P._gcSpan = function () {
+    var g = this._gesture;
+    if (!g || !(g.type === 'move' || g.type === 'resize' || g.type === 'rotate' || g.type === 'objpinch')) return null;
+    if (this._crop || this._bgEdit || this._viewOn || (this._gc && this._gc.off === g)) return null;
+    var layers = this._doc.layers, moving = {}, self = this, i, n = layers.length;
+    this._sel.forEach(function (id) {
+      moving[id] = 1;
+      var l = self._find(id);
+      if (l && l.type === 'group') self._descendants(id, []).forEach(function (m) { moving[m.id] = 1; });
+    });
+    var a = -1, b = -1;
+    for (i = 0; i < n; i++) if (moving[layers[i].id] && layers[i].type !== 'group') { if (a < 0) a = i; b = i; }
+    if (a < 0) return null;
+    for (i = n - 1; i > b; i--) {
+      var l = layers[i];
+      if (blendOf(l.blend) !== 'source-over' || l.redact || l.clip || l.type === 'adjust' || (LE.fxBoot && LE.fxBoot.needs(l))) { b = i; break; }
+    }
+    return { a: a, b: b, n: n };
+  };
+  P._drawSplit = function (ctx, span, level, q) {
+    var canvas = this._canvas, g = this._gesture, d = this._dpr;
+    var gc = this._gc || (this._gc = {});
+    if (gc.g !== g) { gc.g = g; gc.builds = 0; gc.frames = 0; }
+    gc.frames++;
+    var key = [canvas.width, canvas.height, d, this._zoom, this._panX, this._panY, level, q, span.a, span.b, span.n, this._workspace, this._fontEpoch, this._doc.width, this._doc.height].join('|');
+    var top = span.b < span.n - 1;
+    if (gc.key !== key || this._gcStale || !gc.below) {
+      /* The caches pay only if they last: when something keeps redrawing the rest (a paint that marks the scene, a zoom
+         during the drag), this gesture goes back to whole redraws. Two builds are free, then one in eight frames. */
+      if (gc.builds >= 2 && gc.builds * 8 > gc.frames) { gc.off = g; return false; }
+      gc.builds++;
+      this._gcStale = false;
+      if (this._gcT) { clearTimeout(this._gcT); this._gcT = 0; }
+      var B = gc.below || (gc.below = this._gcCanvas(gc));
+      if (B.width !== canvas.width || B.height !== canvas.height) { B.width = canvas.width; B.height = canvas.height; }
+      var bx = B.getContext('2d');
+      bx.imageSmoothingEnabled = true;
+      bx.imageSmoothingQuality = q;
+      this._drawUnder(bx, level);
+      this._drawDocument(bx, { preview: true, includeBackground: true, from: 0, to: span.a });
+      if (top) {
+        var A = gc.above || (gc.above = this._gcCanvas(gc));
+        if (A.width !== canvas.width || A.height !== canvas.height) { A.width = canvas.width; A.height = canvas.height; }
+        var ax = A.getContext('2d');
+        ax.setTransform(1, 0, 0, 1, 0, 0);
+        ax.clearRect(0, 0, A.width, A.height);
+        ax.imageSmoothingEnabled = true;
+        ax.imageSmoothingQuality = q;
+        ax.setTransform(d * this._zoom, 0, 0, d * this._zoom, this._panX * d, this._panY * d);
+        this._drawDocument(ax, { preview: true, includeBackground: false, from: span.b + 1 });
+        this._drawOver(ax);
+      }
+      gc.key = key;
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, canvas.width, canvas.height);   /* a cleared canvas: the copy below is exact, and nothing older is kept */
+    ctx.drawImage(gc.below, 0, 0);
+    ctx.setTransform(d * this._zoom, 0, 0, d * this._zoom, this._panX * d, this._panY * d);
+    this._drawDocument(ctx, { preview: true, includeBackground: false, from: span.a, to: span.b + 1 });
+    if (top) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.drawImage(gc.above, 0, 0);
+    } else this._drawOver(ctx);
+    gc.used = true;
+    return true;
+  };
+  /* A cache canvas sits in the scene element, not shown: canvas text takes its letter spacing and text rendering from the
+     element's CSS, and a canvas outside the document would set words a little differently from the view. */
+  P._gcCanvas = function (gc) {
+    if (!gc.box) {
+      gc.box = document.createElement('div');
+      gc.box.className = 'le-gc';
+      gc.box.setAttribute('aria-hidden', 'true');
+      gc.box.style.display = 'none';
+      this.el.appendChild(gc.box);
+    }
+    return gc.box.appendChild(document.createElement('canvas'));
+  };
+  /* The caches are two bitmaps the size of the view: given back at once on the low tier, a little later elsewhere. */
+  P._gcDrop = function () {
+    if (this._gcT) { clearTimeout(this._gcT); this._gcT = 0; }
+    var gc = this._gc;
+    if (!gc) return;
+    this._gc = null;
+    [gc.below, gc.above].forEach(function (c) { if (c) { try { c.width = 0; c.height = 0; } catch (e) { /* ignore */ } } });
+    if (gc.box && gc.box.parentNode) gc.box.parentNode.removeChild(gc.box);
+  };
+  P._gcRest = function () {
+    var gc = this._gc, self = this;
+    if (!gc) return;
+    if (gc.used) { gc.used = false; this._mark(); }
+    gc.off = gc.g = null;
+    if (this._level() === 'low') { this._gcDrop(); return; }
+    if (this._gcT) clearTimeout(this._gcT);
+    this._gcT = setTimeout(function () { self._gcT = 0; if (!self._gesture) self._gcDrop(); }, 8000);
+  };
+
+  /* Zoom and pan by wheel, pinch or drag: the last frame is moved and scaled by a CSS transform on the canvas (no drawing),
+     the page is drawn again when the gesture rests for 120 ms, and about every 150 ms while it goes on (less often when a
+     draw is slow). Two more canvases, both moved by transform and opacity only:
+     - canvas.le-back, under the view: a small picture of the whole page, shown where the last frame does not reach, so
+       zooming out or panning shows the page at once and not only the part that was on screen (_bkBuild);
+     - canvas.le-fade, over the view: what the preview showed, fading out over the sharp frame that replaces it (_fadeFrom).
+     Both are given back like the gesture caches (_pvDrop). */
+  P._viewMoved = function () {
+    var self = this, now = global.performance && performance.now ? performance.now() : Date.now();
+    if (this._dz == null || this._paused || this._dirty || this._held) { this._markView(); return; }
+    if (!this._viewOn) { this._viewOn = true; this._viewAt = now; if (this._pvT) { clearTimeout(this._pvT); this._pvT = 0; } }
+    if (this._viewT) clearTimeout(this._viewT);
+    this._viewT = setTimeout(function () { self._viewT = 0; self._viewRest(); }, 120);
+    if (now - this._viewAt > Math.max(150, 8 * (this._viewCost || 0))) { this._viewAt = now; this._markView(); return; }
+    var k = this._zoom / this._dz, x = this._panX - k * this._dpx, y = this._panY - k * this._dpy;
+    var st = this._canvas.style, t = 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')';
+    if (!this._pv) { this._pv = true; st.transformOrigin = '0 0'; st.willChange = 'transform'; }
+    st.transform = t;
+    if (this._fd && this._fd.a) this._fd.c.style.transform = t;   /* a fade still running is in the frame's own space: it goes with it */
+    this._bkShow();
+  };
+  P._viewRest = function () {
+    var self = this;
+    if (this._viewT) { clearTimeout(this._viewT); this._viewT = 0; }
+    if (!this._viewOn) return;
+    this._viewOn = false;
+    if (this._pv || this._drewLow) this._markView();
+    if (this._pvT) clearTimeout(this._pvT);
+    this._pvT = setTimeout(function () { self._pvT = 0; if (!self._viewOn) self._pvDrop(); }, 8000);
+  };
+  /* Is a part of the page outside the frame that is on screen? Only then is there anything the frame cannot show. */
+  P._bkNeed = function () {
+    var z = this._dz, d = this._doc;
+    return this._dpx < -0.5 || this._dpy < -0.5 || this._dpx + d.width * z > this._vw + 0.5 || this._dpy + d.height * z > this._vh + 0.5;
+  };
+  /* The whole page with some workspace around it (48 px or more, for its shadow), drawn small: never more pixels than the
+     view has, and at most 1.2 MP (0.8 on the middle tier, 0.4 on the low one). Drawn when a zoom or pan first needs it and
+     kept until the document changes; one draw of the page, at a fraction of the view's resolution. */
+  P._bkBuild = function () {
+    var d = this._doc, level = this._level(), bk = this._bk || (this._bk = {}), c = bk.c;
+    var z = this._dz, m = Math.max(48, Math.round(Math.max(d.width, d.height) * z * 0.04)), cw = d.width * z + m * 2, ch = d.height * z + m * 2;
+    var cap = Math.min(this._canvas.width * this._canvas.height, level === 'low' ? 4e5 : level === 'mid' ? 8e5 : 12e5);
+    var r = Math.min(this._dpr, Math.sqrt(cap / (cw * ch)));
+    if (!c) {
+      c = bk.c = document.createElement('canvas');
+      c.className = 'le-back';
+      c.setAttribute('aria-hidden', 'true');
+      this.el.insertBefore(c, this._canvas);   /* under the view; in the scene, so its text is set like the view's */
+    }
+    var w = Math.max(1, Math.round(cw * r)), h = Math.max(1, Math.round(ch * r));
+    if (c.width !== w || c.height !== h) { c.width = w; c.height = h; }
+    c.style.width = cw + 'px'; c.style.height = ch + 'px';
+    var x = c.getContext('2d'), keep = [this._dpr, this._zoom, this._panX, this._panY];
+    x.imageSmoothingEnabled = true;
+    x.imageSmoothingQuality = 'low';
+    this._bkStale = false;   /* before the draw: a draw that marks the scene (a picture still loading) leaves it stale */
+    bk.seq = this._seq; bk.z = z; bk.m = m; bk.r = r; bk.hole = null; bk.dead = false; bk.on = false;
+    /* The page lands at m, m at z * r bitmap pixels a unit. The page's shadow is set in bitmap pixels over the zoom
+       (_drawUnder), so zoom and pixel ratio are shared out to make it as wide, on screen, as the frame's own. */
+    var dp = keep[0] || 1;
+    this._zoom = z * dp / r; this._dpr = r * r / dp; this._panX = m * dp / r; this._panY = m * dp / r;
+    try {
+      this._drawUnder(x, level);
+      this._drawDocument(x, { preview: true, includeBackground: true });
+      this._drawOver(x);
+    } finally { this._dpr = keep[0]; this._zoom = keep[1]; this._panX = keep[2]; this._panY = keep[3]; }
+    c.style.visibility = 'hidden';
+  };
+  P._bkShow = function () {
+    var bk = this._bk;
+    if (!this._bkNeed()) { if (bk && bk.on) { bk.on = false; bk.c.style.visibility = 'hidden'; } return; }
+    /* stale and a frame was drawn since: the document changed. (Stale with no frame since is a page that marks itself.) */
+    if (!bk || !bk.c || bk.dead || (this._bkStale && bk.seq !== this._seq)) { this._bkBuild(); bk = this._bk; }
+    var st = bk.c.style, k = this._zoom / bk.z;
+    if (!bk.hole) this._bkCut();
+    st.transform = 'translate(' + (this._panX - k * bk.m) + 'px,' + (this._panY - k * bk.m) + 'px) scale(' + k + ')';
+    if (!bk.on) { bk.on = true; st.visibility = 'visible'; }
+  };
+  /* The frame's box is cut out of the picture, in the picture's own bitmap (whole pixels, one frame pixel inside the box so
+     no seam shows): under the frame nothing translucent, the page's shadow, is seen twice, and the compositor has no clip
+     to apply. When that frame is replaced the cut is mended from it (_bkMend), so the picture stays whole for the next. */
+  P._bkCut = function () {
+    var bk = this._bk, c = bk.c, f = bk.z / this._dz * bk.r, d = this._dpr;
+    var ax = (bk.m - this._dpx * bk.z / this._dz) * bk.r, ay = (bk.m - this._dpy * bk.z / this._dz) * bk.r;
+    var x0 = Math.max(0, Math.ceil(ax + f)), y0 = Math.max(0, Math.ceil(ay + f));
+    var x1 = Math.min(c.width, Math.floor(ax + (this._vw - 1) * f)), y1 = Math.min(c.height, Math.floor(ay + (this._vh - 1) * f));
+    var x = c.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    if (!(x1 > x0) || !(y1 > y0)) { bk.hole = [0, 0, 0, 0]; return; }
+    x.clearRect(x0, y0, x1 - x0, y1 - y0);
+    /* the same box in the frame's bitmap, for mending */
+    bk.hole = [x0, y0, x1 - x0, y1 - y0, (x0 - ax) / f * d, (y0 - ay) / f * d, (x1 - x0) / f * d, (y1 - y0) / f * d];
+  };
+  P._bkMend = function () {
+    var bk = this._bk, o = bk.hole;
+    bk.hole = null;
+    if (this._bkStale) { bk.dead = true; return; }   /* the document changed: the picture is drawn again when next needed */
+    if (!o[2]) return;
+    var x = bk.c.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.imageSmoothingEnabled = true;
+    x.imageSmoothingQuality = 'low';
+    try { x.drawImage(this._canvas, o[4], o[5], o[6], o[7], o[0], o[1], o[2], o[3]); } catch (e) { bk.dead = true; }
+  };
+  /* The page as the preview shows it now (the last frame under its transform, the small picture around it), copied into
+     canvas.le-fade in the new frame's own pixels and faded out over the new frame in 120 ms. Only the page is copied: it
+     is opaque on these tiers (white under the document), so the fade never shows anything twice. Not on the low tier, not
+     under reduced motion, not for a pan that showed nothing scaled, and not for the redraws while the view is still moving
+     (they come about every 150 ms, so each replaces a picture that is hardly scaled, and a copy and a fade at each would
+     cost frames): the fade is for the frame at rest. Returns whether a fade began. */
+  var CALM = global.matchMedia ? global.matchMedia('(prefers-reduced-motion: reduce)') : null;
+  P._fadeFrom = function (pw, ph, dpr, level) {
+    var canvas = this._canvas, bk = this._bk, d = this._doc, self = this;
+    var k = this._zoom / this._dz, back = !!(bk && bk.on);
+    if (level === 'low' || this._paused || this._held || !canvas.animate || (CALM && CALM.matches) || document.hidden) return false;
+    if (Math.abs(k - 1) < 0.004 && !back) return false;
+    if (this._viewOn) return false;
+    if (!canvas.width || !this._vw) return false;
+    var fd = this._fd || (this._fd = {}), c = fd.c;
+    if (!c) {
+      c = fd.c = document.createElement('canvas');
+      c.className = 'le-fade';
+      c.setAttribute('aria-hidden', 'true');
+      this.el.insertBefore(c, this._overlay);   /* over the view, under the handles */
+    }
+    if (fd.a) { fd.a.onfinish = null; try { fd.a.cancel(); } catch (e) { /* gone */ } }
+    if (c.width !== pw || c.height !== ph) { c.width = pw; c.height = ph; }
+    var x = c.getContext('2d');
+    x.setTransform(1, 0, 0, 1, 0, 0);
+    x.clearRect(0, 0, pw, ph);
+    x.save();
+    x.beginPath();
+    x.rect(this._panX * dpr, this._panY * dpr, d.width * this._zoom * dpr, d.height * this._zoom * dpr);
+    x.clip();
+    x.imageSmoothingEnabled = true;
+    x.imageSmoothingQuality = 'low';
+    if (back) {
+      var kb = this._zoom / bk.z, bw = parseFloat(bk.c.style.width), bh = parseFloat(bk.c.style.height);
+      x.drawImage(bk.c, (this._panX - kb * bk.m) * dpr, (this._panY - kb * bk.m) * dpr, bw * kb * dpr, bh * kb * dpr);
+    }
+    x.drawImage(canvas, (this._panX - k * this._dpx) * dpr, (this._panY - k * this._dpy) * dpr, this._vw * k * dpr, this._vh * k * dpr);
+    x.restore();
+    var st = c.style;
+    st.width = this._vw + 'px'; st.height = this._vh + 'px';
+    st.transform = '';
+    st.display = 'block';
+    try { fd.a = c.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 120, easing: 'linear' }); } catch (e2) { fd.a = null; }
+    if (!fd.a) { st.display = ''; return false; }
+    fd.a.onfinish = function () { if (self._fd === fd) self._fadeEnd(); };
+    return true;
+  };
+  P._fadeEnd = function () {
+    var fd = this._fd;
+    if (!fd || !fd.c) return;
+    if (fd.a) { fd.a.onfinish = null; try { fd.a.cancel(); } catch (e) { /* gone */ } fd.a = null; }
+    fd.c.style.display = '';
+    fd.c.style.transform = '';
+  };
+  /* The preview's two bitmaps are given back: at once on the low tier, 8 s after the view rests elsewhere, when the tab is
+     hidden, when the scene is paused or destroyed. */
+  P._pvDrop = function () {
+    var bk = this._bk, fd = this._fd;
+    this._bk = this._fd = null;
+    if (fd && fd.a) { fd.a.onfinish = null; try { fd.a.cancel(); } catch (e) { /* gone */ } }
+    [bk && bk.c, fd && fd.c].forEach(function (c) {
+      if (!c) return;
+      try { c.width = 0; c.height = 0; } catch (e) { /* ignore */ }
+      if (c.parentNode) c.parentNode.removeChild(c);
+    });
+  };
+  /* What a redraw costs while the view moves (to the next frame, so the browser's own part counts): slow pages redraw less often. */
+  P._viewTimed = function () {
+    var self = this, t0 = performance.now();
+    requestAnimationFrame(function (t) { self._viewCost = Math.max(0, t - t0 - 17); });
+  };
+  /* A view change from the wheel: applied to the screen once per frame (the first at once), listeners told then. */
+  P._viewSoon = function (sel) {
+    if (sel) this._viewSel = true;
+    if (this._viewRaf) { this._viewPend = true; return; }
+    var self = this;
+    this._viewRaf = requestAnimationFrame(function () {
+      self._viewRaf = 0;
+      if (self._viewPend && !self._dead) self._viewSoon();
+    });
+    this._viewApply();
+  };
+  P._viewApply = function () {
+    var sel = this._viewSel;
+    this._viewSel = this._viewPend = false;
+    this._viewMoved();
+    this._layout();
+    this._emit('zoom', { zoom: this._zoom, panX: this._panX, panY: this._panY });
+    if (sel && this._sel.length) this._emitSelect();
+  };
+
+  /* Under the page: the workspace, the ghosts of background and crop editing, the page's shadow. */
+  P._drawUnder = function (ctx, level) {
+    var canvas = ctx.canvas, dpr = this._dpr;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.fillStyle = this._workspace;
@@ -2717,7 +3330,9 @@
       ctx.fillRect(0, 0, this._doc.width, this._doc.height);
       ctx.restore();
     }
-    this._drawDocument(ctx, { preview: true, includeBackground: true });
+  };
+  /* Over the page: its outline, carousel slide lines, the background editing frame. */
+  P._drawOver = function (ctx) {
     ctx.save();
     ctx.shadowColor = 'transparent';
     ctx.strokeStyle = 'rgba(23,19,31,.16)';
@@ -2743,7 +3358,9 @@
     ctx.clip();
     if (opts.includeBackground !== false) this._drawBackground(ctx, opts);
     var self = this;
-    this._doc.layers.forEach(function (layer) {
+    var from = opts.from || 0, to = opts.to == null ? this._doc.layers.length : opts.to;   /* a part of the stack, for the gesture caches */
+    this._doc.layers.forEach(function (layer, li) {
+      if (li < from || li >= to) return;
       if (opts.preview && self._bgEdit && self._bgEdit.peek) return;
       if (opts.preview && self._crop && self._crop.id === layer.id) self._drawCropGhost(ctx, layer);
       layer = self._filled(layer);   /* template fields: the filled-in copy, or null while hidden (le-variables.js) */
@@ -3557,12 +4174,12 @@
     return { x: (x - this._panX) / this._zoom, y: (y - this._panY) / this._zoom };
   };
   P._localFromEvent = function (e) {
-    var r = this.el.getBoundingClientRect();
+    var r = this._rect();
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
   P._rectToScreen = function (box) {
     if (!box) return null;
-    var r = this.el.getBoundingClientRect();
+    var r = this._rect(!this._gesture);   /* hosts ask right after their own layout changes: measured, except in a gesture */
     var p = this._docToCss(box.x, box.y);
     var q = this._docToCss(box.x + box.w, box.y + box.h);
     return {
@@ -3577,6 +4194,7 @@
     };
   };
   P.screenRect = function (id) {
+    if (this._pend) this._flushInput();
     var layer = this._find(id);
     if (!layer) return null;
     if (layer.type === 'group') return this._rectToScreen({ x: layer.x, y: layer.y, w: layer.w, h: layer.h });
@@ -3588,20 +4206,23 @@
     return this._rectToScreen(this._union(this._sel));
   };
 
-  P.zoom = function () { return this._zoom; };
-  P._zoomAt = function (z, cssX, cssY) {
+  P.zoom = function () { if (this._pend) this._flushInput(); return this._zoom; };
+  P._zoomAt = function (z, cssX, cssY, wheel) {
     z = clamp(z, 0.05, 8);
     var doc = this._cssToDoc(cssX, cssY);
     this._zoom = z;
     this._panX = cssX - doc.x * z;
     this._panY = cssY - doc.y * z;
+    if (wheel) { this._viewSoon(true); return; }
     this._mark();
     this._layout();
     this._emit('zoom', { zoom: this._zoom, panX: this._panX, panY: this._panY });
     if (this._sel.length) this._emitSelect();
   };
   P.zoomTo = function (z) {
-    this._zoomAt(z, this.el.clientWidth / 2, this.el.clientHeight / 2);
+    var cw = this.el.clientWidth, ch = this.el.clientHeight;
+    if (!this._held) { this._vw = cw; this._vh = ch; }
+    this._zoomAt(z, cw / 2, ch / 2);
   };
   /* Zoom so the selection fills the view (the whole page when nothing is selected). */
   P.zoomToSelection = function () {
@@ -3609,6 +4230,7 @@
     if (!roots.length) { this.fit(); return; }
     var b = this._union(roots);
     var cw = this.el.clientWidth, ch = this.el.clientHeight;
+    if (!this._held) { this._vw = cw; this._vh = ch; }
     if (cw < 8 || ch < 8 || !(b.w > 0) || !(b.h > 0)) return;
     var pad = Math.max(24, Math.min(64, cw * 0.06));
     this._zoom = clamp(Math.min((cw - pad * 2) / b.w, (ch - pad * 2) / b.h), 0.05, 8);
@@ -3621,6 +4243,7 @@
   };
   P.fit = function () {
     var cw = this.el.clientWidth, ch = this.el.clientHeight;
+    if (!this._held) { this._vw = cw; this._vh = ch; }
     if (cw < 8 || ch < 8) return;
     var pad = Math.max(16, Math.min(48, cw * 0.04));
     var z = Math.min((cw - pad * 2) / this._doc.width, (ch - pad * 2) / this._doc.height);
@@ -3636,21 +4259,35 @@
   P._place = function (el, layer) {
     var c = this._docToCss(layer.x + layer.w / 2, layer.y + layer.h / 2);
     var w = layer.w * this._zoom, h = layer.h * this._zoom;
+    this._box(el, c.x - w / 2, c.y - h / 2, w, h, layer.rotation || 0);
+  };
+  P._placeRect = function (el, box) {
+    var p = this._docToCss(box.x, box.y);
+    this._box(el, p.x, p.y, box.w * this._zoom, box.h * this._zoom, 0);
+  };
+  /* Selection, hover, crop and marquee boxes sit at 0,0 and are moved by transform, so following a drag costs no layout;
+     the size is written only when it changes. Whole device pixels, as the layout engine snapped left and top. */
+  P._box = function (el, x, y, w, h, rot) {
+    var b = el._leBox || (el._leBox = {});
+    var r = global.devicePixelRatio || 1;
+    b.x = x; b.y = y;
+    if (b.w !== w) { b.w = w; el.style.width = w + 'px'; }
+    if (b.h !== h) { b.h = h; el.style.height = h + 'px'; }
+    var t = 'translate(' + (Math.round(x * r) / r) + 'px,' + (Math.round(y * r) / r) + 'px)' + (rot ? ' rotate(' + rot + 'deg)' : '');
+    if (b.t !== t) { b.t = t; el.style.transform = t; }
+  };
+  /* The text editor keeps left and top: it is placed once per edit, and its width is adjusted after. */
+  P._placeAbs = function (el, layer) {
+    var c = this._docToCss(layer.x + layer.w / 2, layer.y + layer.h / 2);
+    var w = layer.w * this._zoom, h = layer.h * this._zoom;
     el.style.width = w + 'px';
     el.style.height = h + 'px';
     el.style.left = (c.x - w / 2) + 'px';
     el.style.top = (c.y - h / 2) + 'px';
     el.style.transform = 'rotate(' + (layer.rotation || 0) + 'deg)';
   };
-  P._placeRect = function (el, box) {
-    var p = this._docToCss(box.x, box.y);
-    el.style.left = p.x + 'px';
-    el.style.top = p.y + 'px';
-    el.style.width = (box.w * this._zoom) + 'px';
-    el.style.height = (box.h * this._zoom) + 'px';
-    el.style.transform = 'none';
-  };
-  P._layout = function () {
+  P._layout = function () { return this._asDrawn(this._layoutNow); };
+  P._layoutNow = function () {
     if (this._dead) return;
     var showSel = this._tool === 'select' && this._sel.length && !this._crop;
     this._selEl.classList.toggle('is-on', !!showSel);
@@ -3682,13 +4319,15 @@
      hit areas move outward on tiny objects, and the rotate knob flips below (or inside) when the top of the view would clip it. */
   P._fitHandles = function () {
     var el = this._selEl;
-    var w = parseFloat(el.style.width) || el.offsetWidth, hh = parseFloat(el.style.height) || el.offsetHeight;
-    var touch = !!(window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
+    var bx = el._leBox || {};
+    var w = bx.w || el.offsetWidth, hh = bx.h || el.offsetHeight;
+    var mq = this._coarseMq || (this._coarseMq = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false });
+    var touch = !!mq.matches;
     var room = touch ? 104 : 44;
     el.classList.toggle('no-ns', hh < room || w < room * 0.75);
     el.classList.toggle('no-ew', w < room || hh < room * 0.4);
     el.classList.toggle('is-tiny', w < (touch ? 64 : 24) || hh < (touch ? 64 : 24));
-    var top = parseFloat(el.style.top) || 0, vh = this._vh || (this._vh = this.el.clientHeight);
+    var top = bx.y || 0, vh = this._vh || (this._vh = this.el.clientHeight);
     var need = touch ? 62 : 44;
     el.classList.toggle('rot-below', top < need && top + hh + need <= vh);
     el.classList.toggle('rot-inside', top < need && top + hh + need > vh);
@@ -3699,6 +4338,8 @@
       var l = this._find(this._sel[0]);
       if (l && l.type !== 'group') rot = l.rotation || 0;
     }
+    if (this._curRot === rot) return;
+    this._curRot = rot;
     var nodes = this._selEl.querySelectorAll('.le-h');
     for (var i = 0; i < nodes.length; i++) {
       var h = nodes[i].getAttribute('data-h');
@@ -3720,6 +4361,9 @@
   }
   P._paintGuides = function () {
     var svg = this._guidesEl;
+    var key = this._guides.length ? JSON.stringify(this._guides) + '@' + this._zoom + ',' + this._panX + ',' + this._panY : '';
+    if (key === (this._guidesKey || '')) return;
+    this._guidesKey = key;
     while (svg.firstChild) svg.removeChild(svg.firstChild);
     var self = this;
     this._guides.forEach(function (ln) {
@@ -3749,6 +4393,12 @@
   };
 
   P._down = function (e) {
+    this._flushInput();
+    this._vr = null;
+    this._downNow(e);
+    this._gestureSync();
+  };
+  P._downNow = function (e) {
     if (this._dead) return;
     if (e.button != null && e.button !== 0) return;
     if (this._editor && this._editing && (e.target === this._editor || this._editor.contains(e.target))) return;
@@ -3804,6 +4454,7 @@
     if (this._tool === 'eraser') {
       this._before('pointer');
       this._gesture = { type: 'erase', last: doc, ids: {} };
+      this._gestureSync();
       this._erase(doc, doc);
       return;
     }
@@ -3863,7 +4514,45 @@
     }
   };
 
+  /* Moves that need only the latest position are applied once per frame: the first at once, the rest at the next frame.
+     Strokes (pen, eraser, new shape) and crop keep every event. */
+  var PACED = { hover: 1, pending: 1, move: 1, resize: 1, rotate: 1, pan: 1, marquee: 1, pinch: 1, objpinch: 1 };
   P._move = function (e) {
+    if (this._dead) return;
+    if (this._pointers[e.pointerId]) this._pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    if (PACED[this._gesture ? this._gesture.type : 'hover']) {
+      if (this._paceRaf) { this._pend = e; return; }
+      this._paceArm();
+    } else this._flushInput();
+    this._moveNow(e);
+    this._gestureSync();
+  };
+  P._paceArm = function () {
+    var self = this;
+    this._paceRaf = requestAnimationFrame(function (t) {
+      self._paceRaf = 0;
+      var e = self._pend;
+      if (!e || self._dead) return;
+      self._pend = null;
+      self._paceArm();
+      self._moveNow(e);
+      self._gestureSync();
+      /* drawn in this frame, not the next */
+      if (self._dirty && !self._paused) {
+        if (self._raf) cancelAnimationFrame(self._raf);
+        self._loop(t);
+      }
+    });
+  };
+  /* The move that is waiting for its frame, applied now: before a pointer goes up or down, a key, and any read of the scene. */
+  P._flushInput = function () {
+    var e = this._pend;
+    if (!e) return;
+    this._pend = null;
+    this._moveNow(e);
+    this._gestureSync();
+  };
+  P._moveNow = function (e) {
     if (this._dead) return;
     if (this._pointers[e.pointerId]) this._pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
     if (Object.keys(this._pointers).length >= 2 && this._gesture && this._gesture.type === 'pinch') {
@@ -3892,12 +4581,11 @@
       this._beginMove(g.doc, !!e.altKey && !g.long);
       g = this._gesture;
     }
+    this._gestureSync();   /* hosts hear the start before the first change */
     if (g.type === 'pan') {
       this._panX = g.panX + (local.x - g.x);
       this._panY = g.panY + (local.y - g.y);
-      this._mark();
-      this._layout();
-      this._emit('zoom', { zoom: this._zoom, panX: this._panX, panY: this._panY });
+      this._viewApply();
       return;
     }
     if (g.type === 'marquee') {
@@ -3927,6 +4615,12 @@
   };
 
   P._up = function (e) {
+    this._flushInput();
+    this._upNow(e);
+    if (!this._gesture) this._vr = null;
+    this._gestureSync();
+  };
+  P._upNow = function (e) {
     if (this._pointers[e.pointerId]) delete this._pointers[e.pointerId];
     if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
     var g = this._gesture;
@@ -3934,7 +4628,7 @@
     if (Object.keys(this._pointers).length >= 1 && g.type === 'pinch') return;
     /* One finger of a two-finger resize lifts: the change is done (one undo); the finger left behind does nothing. */
     if (Object.keys(this._pointers).length >= 1 && g.type === 'objpinch') {
-      this._endHist(); this._lastSnap = this._snapshot(); this._gesture = { type: 'idle' }; this._layout(); this._emitSelect();
+      this._endHist(); this._lastSnap = this._snapshot(); this._gesture = { type: 'idle' }; this._gcRest(); this._layout(); this._emitSelect();
       return;
     }
     /* Touch: a tap on words that were already selected (on their own) starts typing, as in the big mobile editors; waiting
@@ -3968,12 +4662,15 @@
     this._lastSnap = this._snapshot();
     this._gesture = null;
     this.el.classList.remove('is-panning');
+    if (g.type === 'pan' || g.type === 'pinch') this._viewRest();
+    this._gcRest();
     this._layout();
     if (g.type === 'move' || g.type === 'resize' || g.type === 'rotate' || g.type === 'objpinch') this._emitSelect();
     if (typeIn && this._sel.length === 1 && this._sel[0] === typeIn.id) this._startEdit(typeIn);
   };
 
   P._double = function (e) {
+    this._flushInput();
     /* Double-click while cropping applies it (not the double-click that opened crop a moment ago). */
     if (this._crop) { if (Date.now() - (this._crop.t || 0) > 450) this._applyCrop(); return; }
     if (this._tool !== 'select') return;
@@ -3990,7 +4687,7 @@
     var ids = Object.keys(this._pointers);
     if (ids.length < 2) return;
     var a = this._pointers[ids[0]], b = this._pointers[ids[1]];
-    var rect = this.el.getBoundingClientRect();
+    var rect = this._rect();
     var mid = { x: (a.x + b.x) / 2 - rect.left, y: (a.y + b.y) / 2 - rect.top };
     var held = this._crop && this._crop.pan ? this._find(this._crop.id) : null;
     if (held) {
@@ -4023,21 +4720,21 @@
     var ids = Object.keys(this._pointers);
     if (ids.length < 2 || !this._gesture) return;
     var a = this._pointers[ids[0]], b = this._pointers[ids[1]];
-    var rect = this.el.getBoundingClientRect();
+    var rect = this._rect();
     var mid = { x: (a.x + b.x) / 2 - rect.left, y: (a.y + b.y) / 2 - rect.top };
     var dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
     var z = clamp(this._gesture.zoom * (dist / this._gesture.dist), 0.05, 8);
     this._zoom = z;
     this._panX = mid.x - this._gesture.doc.x * z;
     this._panY = mid.y - this._gesture.doc.y * z;
-    this._mark();
-    this._layout();
-    this._emit('zoom', { zoom: z, panX: this._panX, panY: this._panY });
+    this._viewApply();
   };
 
   P._wheel = function (e) {
     if (this._dead) return;
     e.preventDefault();
+    this._flushInput();
+    this._wheelNote();
     var local = this._localFromEvent(e);
     var dy = e.deltaY, dx = e.deltaX;
     if (e.deltaMode === 1) { dx *= 16; dy *= 16; }
@@ -4047,14 +4744,12 @@
       if (held) this._zoomSlotCrop(held, held.crop, Math.exp(-dy * 0.002), this._cssToDoc(local.x, local.y));
       return;
     }
-    if (e.ctrlKey || e.metaKey) this._zoomAt(this._zoom * Math.exp(-dy * 0.0015), local.x, local.y);
+    if (e.ctrlKey || e.metaKey) this._zoomAt(this._zoom * Math.exp(-dy * 0.0015), local.x, local.y, true);
     else {
       if (e.shiftKey && !dx) { dx = dy; dy = 0; }
       this._panX -= dx;
       this._panY -= dy;
-      this._mark();
-      this._layout();
-      this._emit('zoom', { zoom: this._zoom, panX: this._panX, panY: this._panY });
+      this._viewSoon(false);
     }
   };
 
@@ -4102,6 +4797,7 @@
       self._shiftTree(l, ddx, ddy);
     });
     this._guides = snapped.guides;
+    this._gcOwn = true;
     this._after();
     this._slotDropCheck(doc);
   };
@@ -4258,6 +4954,7 @@
         layer.width = start.width * ((Math.abs(sx) + Math.abs(sy)) / 2);
       }
       if (layer.groupId) this._syncGroup(layer.groupId);
+      this._gcOwn = true;
       this._after();
       return;
     }
@@ -4301,6 +4998,7 @@
         l.width = s.width * ((Math.abs(sx) + Math.abs(sy)) / 2);
       }
     });
+    this._gcOwn = true;
     this._after();
   };
   P._aspectLock = function (layer, e) {
@@ -4356,6 +5054,7 @@
         if (l && l.type === 'group') self._syncGroup(l.id);
       });
     }
+    this._gcOwn = true;
     this._after();
   };
 
@@ -4539,7 +5238,7 @@
   P._placeEditor = function () {
     var layer = this._find(this._editing);
     if (!layer) return;
-    this._place(this._editor, layer);
+    this._placeAbs(this._editor, layer);
     var ed = this._editor;
     /* a little slack each side: the browser measures some fonts a hair wider than the page does, and a word must not wrap here
        when it does not wrap on the page */
@@ -4814,7 +5513,7 @@
     var l = this._find(g.id);
     if (!l) return;
     var a = this._pointers[ids[0]], b = this._pointers[ids[1]], s = g.start;
-    var rect = this.el.getBoundingClientRect();
+    var rect = this._rect();
     var k = (Math.hypot(a.x - b.x, a.y - b.y) || 1) / g.dist;
     k = clamp(k, 8 / Math.max(1, Math.min(Math.abs(s.w), Math.abs(s.h))), 40);
     var turn = (Math.atan2(b.y - a.y, b.x - a.x) - g.angle) * 180 / Math.PI;
@@ -4833,6 +5532,7 @@
       l.width = s.width * k;
     }
     if (l.groupId) this._syncGroup(l.groupId);
+    this._gcOwn = true;
     this._after();
   };
   P._applyCropPinch = function () {
@@ -4933,6 +5633,7 @@
 
   P._key = function (e, up) {
     if (this._dead) return;
+    this._flushInput();
     var t = e.target;
     if (t && t !== window && t !== document && t !== document.body && t !== document.documentElement && t !== this.el && t !== this._editor && !(this.el && this.el.contains(t))) return;
     var tag = t && t.tagName;
@@ -5065,6 +5766,18 @@
     if (this._raf) cancelAnimationFrame(this._raf);
     if (this._longTimer) clearTimeout(this._longTimer);
     if (this._ro) this._ro.disconnect();
+    if (this._wheelT) clearTimeout(this._wheelT);
+    if (this._viewT) clearTimeout(this._viewT);
+    if (this._paceRaf) cancelAnimationFrame(this._paceRaf);
+    if (this._viewRaf) cancelAnimationFrame(this._viewRaf);
+    this._pend = null;
+    this._gcDrop();
+    this._pvDrop();
+    if (this._pvT) clearTimeout(this._pvT);
+    if (this._vrRaf) cancelAnimationFrame(this._vrRaf);
+    window.removeEventListener('scroll', this._onView, { capture: true });
+    window.removeEventListener('resize', this._onView);
+    document.removeEventListener('visibilitychange', this._onHide);
     window.removeEventListener('keydown', this._onKey);
     window.removeEventListener('keyup', this._onKeyUp);
     var self = this;

@@ -51,7 +51,7 @@
 
 /* ---------- Search or create ---------- */
 .sh-search { position: relative; z-index: 5; }
-.sh-search-box { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--faint); cursor: text; transition: border-color 160ms var(--ease-out, ease), box-shadow 160ms var(--ease-out, ease); }
+.sh-search-box { display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--faint); cursor: text; transition: border-color 160ms var(--ease-out, ease); }
 .sh-search-box:hover { border-color: var(--border-hover, var(--border)); }
 .sh-search-box:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 18%, transparent); }
 .sh-search-box input { flex: 1; min-width: 0; height: 100%; border: 0; outline: 0; background: transparent; color: var(--ink); font: 450 15px var(--font); }
@@ -83,7 +83,7 @@
 .sh .sh-start {
   position: relative; display: grid; align-content: start; gap: 2px; min-height: 120px; padding: 12px; border: 1px solid var(--line); border-radius: 12px;
   background: var(--surface); color: var(--ink); font: inherit; text-align: left; text-decoration: none; cursor: pointer;
-  transition: transform 160ms var(--ease-out, ease), box-shadow 160ms var(--ease-out, ease), border-color 160ms var(--ease-out, ease);
+  transition: transform 160ms var(--ease-out, ease), border-color 160ms var(--ease-out, ease);
 }
 .sh-start:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); border-color: var(--border-hover, var(--border)); text-decoration: none; }
 .sh-start:active { transform: scale(0.98); }
@@ -104,9 +104,11 @@
 .sh-card-art {
   position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; border: 1px solid var(--line); border-radius: var(--r-md, 12px); background: var(--surface-2);
   overflow: hidden; padding: 0; color: var(--faint); cursor: pointer; text-decoration: none;
-  transition: transform 160ms var(--ease-out, ease), box-shadow 160ms var(--ease-out, ease);
+  transition: transform 160ms var(--ease-out, ease);
 }
 .sh-card:hover .sh-card-art, .sh-card-art:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+/* press: the card gives under the pointer at once (mouse and pen; a finger gets the opening ring instead) */
+@media (hover: hover) and (pointer: fine) { .sh-card:active .sh-card-art { transform: scale(0.98); transition-duration: 80ms; } }
 .sh-card-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .sh-tpl .sh-card-art { aspect-ratio: 4 / 5; padding: 8px; }
 .sh-tpl .sh-card-art img { position: static; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 4px; box-shadow: 0 1px 6px color-mix(in srgb, var(--ink) 18%, transparent); }
@@ -124,7 +126,7 @@
 /* ---------- Chips ---------- */
 .sh-chips { display: flex; gap: 8px; margin: 0 0 12px; overflow-x: auto; scrollbar-width: none; padding: 2px; }
 .sh-chips::-webkit-scrollbar { display: none; }
-.sh .sh-chip { flex: none; height: 32px; padding: 0 14px; border: 1px solid transparent; border-radius: 999px; background: var(--surface-2); color: var(--ink); font: 560 12.5px var(--font); cursor: pointer; transition: background 160ms var(--ease-out, ease), color 160ms var(--ease-out, ease); }
+.sh .sh-chip { flex: none; height: 32px; padding: 0 14px; border: 1px solid transparent; border-radius: 999px; background: var(--surface-2); color: var(--ink); font: 560 12.5px var(--font); cursor: pointer; transition: background-color 160ms var(--ease-out, ease), color 160ms var(--ease-out, ease); }
 .sh-chip:hover { background: var(--surface-3, var(--surface-2)); }
 .sh-chip[aria-pressed="true"] { background: var(--selected-bg); border-color: var(--accent); color: var(--accent); }
 
@@ -215,10 +217,13 @@
 /* Placeholder cards: the same classes and text lines as a real card (so the same height), shimmering until it arrives. */
 .sh .sh-skel { pointer-events: none; cursor: default; }
 .sh-skel-more { position: absolute; top: 0; right: 0; }   /* stands in for the card's menu button (it takes part in the grid the same way) */
-.sh-skel .sh-card-art, .sh-skel b, .sh-skel small {
-  background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3, var(--surface-2)) 50%, var(--surface-2) 70%);
-  background-size: 300% 100%; animation: sh-shimmer 1.2s linear infinite;
+.sh-skel .sh-card-art, .sh-skel b, .sh-skel small { position: relative; overflow: hidden; background: var(--surface-2); }
+/* one soft band slides across each block by transform: nothing is painted again per frame, and it stays still under reduced motion */
+.sh-skel .sh-card-art::after, .sh-skel b::after, .sh-skel small::after, .sh-sr-sk::after, .sh-sr-tile:not(.is-ready) .sh-sr-art::after {
+  content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, var(--surface-3, var(--surface)) 50%, transparent 75%);
+  transform: translateX(-100%); animation: sh-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; pointer-events: none;
 }
+@keyframes sh-sweep { to { transform: translateX(100%); } }
 .sh-skel .sh-card-art { border-color: transparent; }
 .sh-skel b, .sh-skel small { width: 70%; color: transparent; border-radius: 6px; background-clip: content-box; }
 .sh-skel small { width: 45%; }
@@ -244,12 +249,12 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .sh-design .sh-card-art img { transition: none; }
-  .sh-skel .sh-card-art, .sh-skel b, .sh-skel small { animation: none; }
+  .sh-skel .sh-card-art::after, .sh-skel b::after, .sh-skel small::after, .sh-sr-sk::after, .sh-sr-tile:not(.is-ready) .sh-sr-art::after { animation: none; opacity: 0; }
   .sh-card.is-slow .sh-card-art::before, .sh-r.is-slow .sh-r-art::after { animation: none; width: 100%; opacity: 0.6; }
 }
 
 /* ---------- The search's Search button and the results page (le-studio-home.js "The results page") ---------- */
-.sh .sh-go { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--ink); font: 600 13px var(--font); cursor: pointer; transition: background 160ms var(--ease-out, ease), border-color 160ms var(--ease-out, ease); }
+.sh .sh-go { flex: none; display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface-2); color: var(--ink); font: 600 13px var(--font); cursor: pointer; transition: background-color 160ms var(--ease-out, ease), border-color 160ms var(--ease-out, ease); }
 .sh .sh-go:hover { border-color: var(--accent); color: var(--accent); }
 .sh .sh-go:focus-visible, .sh-sr-back:focus-visible, .sh-sr-row:focus-visible, .sh-sr-tile:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 .sh-go .sh-ic { width: 16px; height: 16px; }
@@ -277,7 +282,7 @@
 .sh-sr-c { margin-left: 4px; font-weight: 500; color: var(--faint); }
 .sh-sr-grid { grid-template-columns: repeat(auto-fill, minmax(156px, 1fr)); }
 .sh-sr-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 8px; }
-.sh .sh-sr-row { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 56px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color 160ms var(--ease-out, ease), box-shadow 160ms var(--ease-out, ease); }
+.sh .sh-sr-row { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 56px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); color: var(--ink); font: inherit; text-align: left; cursor: pointer; transition: border-color 160ms var(--ease-out, ease); }
 .sh .sh-sr-row:hover { border-color: var(--border-hover, var(--border)); box-shadow: var(--shadow-sm); }
 .sh-sr-row .sh-r-ic { color: var(--ink); }
 .sh-sr-fonts .sh-r-t b { font-size: 20px; font-weight: 400; line-height: 1.25; }
@@ -286,8 +291,9 @@
 .sh-sr-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .sh-sr-tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(132px, 1fr)); gap: 10px; }
 .sh-sr-tiles.is-sq { grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); }
-.sh .sh-sr-tile { position: relative; display: block; min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); overflow: hidden; cursor: pointer; transition: transform 160ms var(--ease-out, ease), box-shadow 160ms var(--ease-out, ease); }
+.sh .sh-sr-tile { position: relative; display: block; min-width: 0; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--surface-2); overflow: hidden; cursor: pointer; transition: transform 160ms var(--ease-out, ease); }
 .sh .sh-sr-tile:hover { transform: translateY(-2px); box-shadow: var(--shadow-sm); }
+@media (hover: hover) and (pointer: fine) { .sh .sh-sr-tile:active { transform: scale(0.98); transition-duration: 80ms; } }
 .sh-sr-art { position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; }
 .is-sq .sh-sr-art { aspect-ratio: 1; padding: 16px; }
 .sh-sr-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 200ms var(--ease-out, ease); }
@@ -295,10 +301,9 @@
 .is-sq .sh-sr-art svg, .is-sq .sh-sr-art img { position: static; width: 100%; height: 100%; object-fit: contain; opacity: 1; }
 .is-sq .sh-sr-tile { background: var(--surface); }
 /* Skeletons: the tiles and rows shimmer until their results arrive (and a picture until it has loaded). */
-.sh-sr-sk, .sh-sr-tile:not(.is-ready) .sh-sr-art, .sh-sr-sk .sh-r-ic, .sh-sr-sk b, .sh-sr-sk small {
-  background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3, var(--surface-2)) 50%, var(--surface-2) 70%);
-  background-size: 300% 100%; animation: sh-shimmer 1.2s linear infinite;
-}
+.sh-sr-sk, .sh-sr-tile:not(.is-ready) .sh-sr-art, .sh-sr-sk .sh-r-ic, .sh-sr-sk b, .sh-sr-sk small { background: var(--surface-2); }
+.sh-sr-sk { position: relative; overflow: hidden; }
+.sh-sr-sk .sh-r-ic, .sh-sr-sk b, .sh-sr-sk small { background: var(--surface-3, var(--surface-2)); }
 .sh .sh-sr-sk { pointer-events: none; border-color: transparent; }
 .sh-sr-sk.sh-sr-row { background: var(--surface); border-color: var(--line); animation: none; }
 .sh-sr-sk b, .sh-sr-sk small { width: 60%; border-radius: 6px; color: transparent; }

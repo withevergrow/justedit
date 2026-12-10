@@ -1715,6 +1715,10 @@
 
   /* ---------- Canvas chrome: replace chip, empty-cell tap, drops, crop toolbar ---------- */
   function coarse() { return window.matchMedia && window.matchMedia('(pointer: coarse)').matches; }
+  /* Zooming reports every wheel and pinch step, twice (the scene and the studio): the chip is placed once per frame
+     (placing it reads layout). */
+  var chipRaf = 0;
+  function placeChipSoon(c) { if (chipRaf) return; chipRaf = requestAnimationFrame(function () { chipRaf = 0; placeChip(c); }); }
   function placeChip(c) {
     if (!chipEl || !c || !c.E) return;
     var show = null, mode = 'hover';
@@ -1764,7 +1768,7 @@
     c.E.stage.appendChild(attrEl);
     if (c.scene && c.scene.on) {
       c.scene.on('hover', function (e) { hoverId = e && e.id; placeChip(c); });
-      c.scene.on('zoom', function () { placeChip(c); });
+      c.scene.on('zoom', function () { placeChipSoon(c); });
       c.scene.on('tool', function () { setTimeout(function () { placeChip(c); placeAttr(c); }, 0); });
       c.scene.on('slot-swap', function () { c.toast('Photos swapped'); refreshSoon(c); });
     }
@@ -1798,7 +1802,7 @@
 
   hook('init', function (c) { studio = c; bindChrome(c); });
   hook('select', function (c) { placeChip(c); placeAttr(c); });
-  hook('zoom', function (c) { placeChip(c); });
+  hook('zoom', function (c) { placeChipSoon(c); });
   hook('change', function (c) { placeAttr(c); });
   hook('history', function (c) { if (inApp(c) && !sliding) refreshSoon(c); });
   hook('page', function (c) { if (inApp(c)) refreshSoon(c); placeAttr(c); });

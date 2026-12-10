@@ -708,7 +708,9 @@
     var egImg = host.querySelector('.sh-nav-eg img[data-src]');
     if (egImg) { var egGo = function () { if (egImg.hasAttribute('data-src')) { egImg.src = egImg.getAttribute('data-src'); egImg.removeAttribute('data-src'); } }; if (window.requestIdleCallback) window.requestIdleCallback(egGo, { timeout: 3000 }); else setTimeout(egGo, 1500); }
     wireStarts(c, host);
-    if (view !== 'search' && urlQ()) { try { history.replaceState(null, '', urlWith('')); } catch (e) {} }
+    /* ?tool=templates&q=word is the template gallery's search word (le-studio-templates.js linkFilter reads and removes it):
+       it stays in the address until the gallery has drawn, however late that module arrives. */
+    if (view !== 'search' && urlQ() && !/[?&]tool=(templates|design)(&|$)/.test(location.search)) { try { history.replaceState(null, '', urlWith('')); } catch (e) {} }
     if (ST.title0 == null) ST.title0 = d.title;
     if (view !== 'search') d.title = ST.title0;
     if (view === 'home') drawHome(c, main);

@@ -48,6 +48,23 @@
     if (savedSkin !== 'clear' && /^[a-z]+$/.test(savedSkin)) root.setAttribute('data-skin', savedSkin); else root.removeAttribute('data-skin');
   } catch (e) {}
   document.body.classList.add('le-ready');
+  /* The low preview level (LE.perf, le-objects.js: a small device, or "Battery saver" chosen) is also an attribute, so
+     styles can drop what is costly there (le-skins.css turns the glass blur off). Set once the page's scripts have run,
+     and again when the person changes the setting. */
+  (function () {
+    function mark() {
+      var P = window.LE && window.LE.perf, low = false;
+      try { low = !!(P && P.level && P.level() === 'low'); } catch (e) {}
+      if (low) root.setAttribute('data-perf', 'low'); else root.removeAttribute('data-perf');
+      if (P && P.set && !P.set.__leAttr) {
+        var set = P.set;
+        P.set = function () { var r = set.apply(this, arguments); mark(); return r; };
+        P.set.__leAttr = true;
+      }
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mark); else setTimeout(mark, 0);
+    window.addEventListener('load', mark);
+  })();
 
   /* Canvas surround for the editors: light, mid or dark grey around the page, or follow the theme.
      Neutral greys only, so people judge their own colours fairly (docs/DESIGN.md, "Neutral chrome"). */
@@ -1166,10 +1183,62 @@
   if ('serviceWorker' in navigator && location.protocol !== 'file:') {
     /* After the load event and the first idle moment: the offline download (the whole editor on a first visit) starts once
        the page has finished starting, not while it still is. */
+    var swReg = null;
     window.addEventListener('load', function () {
-      var go = function () { navigator.serviceWorker.register(base() + 'sw.js', { scope: base() || './', updateViaCache: 'none' }).catch(function () {}); };
-      if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 1000);
+      var go = function () { navigator.serviceWorker.register(base() + 'sw.js', { scope: base() || './', updateViaCache: 'none' }).then(function (r) { swReg = r; }).catch(function () {}); };
+      var idle = function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 4000 }); else setTimeout(go, 1000); };
+      /* A page the worker already serves registers as before (that is only the check for a new version). A first visit
+         waits until the page has gone quiet: no file of its own finished and no tap or key for 3 s, at most 15 s, or at
+         once when the tab is hidden. On a slow link the whole-editor download would otherwise hold the connection just
+         when the first taps need their own files. window.LE_SW_NOW = true skips the wait. */
+      if (navigator.serviceWorker.controller || window.LE_SW_NOW) { idle(); return; }
+      var done = false, t = 0, cap = 0, po = null;
+      var evs = ['pointerdown', 'keydown'];
+      var fire = function () {
+        if (done) return;
+        done = true;
+        clearTimeout(t); clearTimeout(cap);
+        if (po) try { po.disconnect(); } catch (e) {}
+        document.removeEventListener('visibilitychange', vis);
+        evs.forEach(function (n) { window.removeEventListener(n, arm, true); });
+        idle();
+      };
+      var arm = function () { if (done) return; clearTimeout(t); t = setTimeout(fire, 3000); };
+      var vis = function () { if (document.visibilityState === 'hidden') fire(); };
+      cap = setTimeout(fire, 15000);
+      try { po = new PerformanceObserver(arm); po.observe({ type: 'resource' }); } catch (e) { po = null; }
+      document.addEventListener('visibilitychange', vis);
+      evs.forEach(function (n) { window.addEventListener(n, arm, true); });
+      if (document.visibilityState === 'hidden') fire(); else arm();
     });
+    /* While a version downloads (a first visit, or an update behind an open page), say when this page needs the
+       connection: a module is loading, or the person just tapped or typed. The worker then downloads on two lanes
+       instead of six for the few seconds named (sw.js 'le-pace'); it is back to six by itself. */
+    (function () {
+      var loading = 0, last = 0, again = 0;
+      function pace(ms) {
+        var w = swReg && swReg.installing;
+        if (!w) return;
+        try { w.postMessage({ type: 'le-pace', busy: true, ms: ms }); } catch (e) {}
+      }
+      function tell() {
+        clearTimeout(again);
+        if (loading > 0) { pace(6000); again = setTimeout(tell, 4000); } else pace(1500);
+      }
+      window.addEventListener('le-load', function (e) {
+        var st = e.detail && e.detail.state;
+        if (st === 'loading') loading++; else if (loading > 0) loading--;
+        tell();
+      });
+      ['pointerdown', 'keydown'].forEach(function (n) {
+        window.addEventListener(n, function () {
+          var now = Date.now();
+          if (loading || now - last < 1500) return;
+          last = now;
+          pace(4000);
+        }, true);
+      });
+    })();
   }
 
   window.addEventListener('offline', function () { IT.say('You are offline. Tools on this device keep working.'); });
@@ -1190,7 +1259,9 @@
     var lifted = false;
     var lift = function () { var on = (window.scrollY || document.documentElement.scrollTop) > 2; if (on !== lifted) { lifted = on; bar.classList.toggle('is-scrolled', on); } };
     window.addEventListener('scroll', lift, { passive: true });
-    lift();
+    /* Reading the scroll position here, while the page's scripts still run, made the browser lay the whole page out at
+       once (one long task on long pages). In a frame callback the layout is the one the frame needs anyway. */
+    if (window.requestAnimationFrame) requestAnimationFrame(lift); else lift();
     if (!h1 || !bar.classList.contains('le-top') || !window.IntersectionObserver || document.querySelector('.hp-hero')) return;
     /* The title sits in the pill's own flow (beside the logo, before search and menu), so it can never cover them. */
     var t = bar.querySelector('.le-top-title');

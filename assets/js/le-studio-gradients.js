@@ -973,7 +973,7 @@
     if (!LE.pk || !LE.pk.menu || !LE.pk.popover) return;
     LE.pk.popover(anchor, LE.pk.menu([
       { label: 'Add as a shape', icon: 'plus', onClick: function () { addShape(c, p.spec, { name: p.name }); } },
-      { label: 'Use as the page background', onClick: function () { pick(c, G, p, true); } }
+      { label: 'Use as the page background', icon: c.ic ? c.ic('background') : 'plus', onClick: function () { pick(c, G, p, true); } }
     ]), { title: p.name });
   }
 

@@ -564,7 +564,15 @@ body[data-panel=""] .ps-panel, body:not([data-panel]) .ps-panel { display: none;
 /* forms */
 .ps-formhead { display: flex; align-items: center; gap: 10px; padding: 14px 0 8px; font-size: 12.5px; font-weight: 650; color: var(--muted); }
 .ps-meter { flex: 1; height: 6px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-.ps-meter i { display: block; height: 100%; background: linear-gradient(90deg, #3CCB9C, #17A37A); border-radius: inherit; transition: width 240ms ease; }
+.ps-meter i { display: block; height: 100%; background: linear-gradient(90deg, #3CCB9C, #17A37A); border-radius: inherit; }
+/* Progress fills move by transform. The script still sets the fill's width (one layout per update, none per frame); the
+   colour sits on a pseudo-element placed by that width (100cqw of the fill) and the compositor eases it there. Browsers
+   without container units show the plain fill, stepping. */
+@supports (width: 1cqw) {
+  .ps-meter i { container-type: inline-size; background: none; }
+  .ps-meter i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 200vw; border-radius: inherit; background: linear-gradient(90deg, #3CCB9C, #17A37A) right / 100cqw 100% no-repeat; transform: translateX(calc(100cqw - 100%)); transition: transform 240ms ease; }
+  @media (prefers-reduced-motion: reduce) { .ps-meter i::before { transition: none; } }
+}
 .ps-formlist { display: grid; gap: 12px; padding: 6px 0 14px; }
 .ps-formrow { display: grid; gap: 5px; }
 .ps-formrow label { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; font-weight: 650; text-transform: capitalize; }
@@ -572,7 +580,7 @@ body[data-panel=""] .ps-panel, body:not([data-panel]) .ps-panel { display: none;
 .ps-formrow input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--jade); }
 
 /* tools */
-.ps-card { border: 1px solid var(--border); border-radius: 16px; margin-top: 10px; background: var(--surface); transition: border-color 160ms ease, box-shadow 160ms ease; }
+.ps-card { border: 1px solid var(--border); border-radius: 16px; margin-top: 10px; background: var(--surface); transition: border-color 160ms ease; }
 .ps-card.is-on { border-color: rgba(63, 103, 217, 0.4); box-shadow: 0 6px 18px -12px rgba(46, 81, 182, 0.5); }
 .ps-card-head { display: flex; align-items: center; gap: 10px; padding: 10px 10px 10px 12px; font-size: 14px; }
 .ps-card-head strong { flex: 1; font-weight: 700; }
@@ -676,11 +684,13 @@ body:not(.ps-has-doc) .ps-thumbs, body.ps-thumbs-off .ps-thumbs { display: none;
   border-radius: 4px;
   overflow: hidden;
   box-shadow: 0 0 0 1px rgba(21, 21, 21, 0.1), 0 4px 10px -4px rgba(21, 21, 21, 0.25);
-  transition: box-shadow 140ms ease, transform 140ms ease;
+  transition: transform 140ms ease;
 }
 .th-img canvas { display: block; width: 100%; height: 100%; object-fit: contain; }
-.th-sk { position: absolute; inset: 0; background: linear-gradient(100deg, #F3F3F3 30%, #EAEAEA 50%, #F3F3F3 70%) 0 0 / 300% 100%; animation: ps-sheen 1.4s linear infinite; }
-@keyframes ps-sheen { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+/* page placeholder: a flat sheet with one soft band sliding across by transform (no repaint per frame) */
+.th-sk { position: absolute; inset: 0; background: #F3F3F3; overflow: hidden; }
+.th-sk::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, #E6E6E6 50%, transparent 75%); transform: translateX(-100%); animation: ps-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+@keyframes ps-sweep { to { transform: translateX(100%); } }
 .th-n { font-size: 11.5px; font-weight: 700; color: var(--muted); font-variant-numeric: tabular-nums; padding: 1px 8px; border-radius: 99px; }
 .th:hover .th-img { box-shadow: 0 0 0 1px rgba(21, 21, 21, 0.2), 0 8px 18px -6px rgba(21, 21, 21, 0.3); }
 .th.is-current .th-img { box-shadow: 0 0 0 2px var(--amethyst), 0 8px 18px -6px rgba(46, 81, 182, 0.45); }
@@ -852,7 +862,7 @@ body[data-tool="sticker"] .ps-viewer.is-placing .pv-page { cursor: crosshair; }
   margin: 0;
   color: #0B1A3A;
   font-family: Helvetica, Arial, sans-serif;
-  transition: box-shadow 140ms ease, background-color 140ms ease;
+  transition: background-color 140ms ease;
 }
 .pv-field:hover { border-color: #2F6BFF; }
 .pv-field:focus, .pv-field.is-focus { outline: none; border-color: #2F6BFF; box-shadow: 0 0 0 3px rgba(47, 107, 255, 0.25); background: #fff; }
@@ -928,7 +938,7 @@ textarea.pv-text { padding-top: calc(var(--z, 1) * 2px); }
   font-family: var(--font);
   cursor: pointer;
   box-shadow: var(--shadow);
-  transition: border-color 180ms ease, transform 180ms var(--ease-out, ease), box-shadow 180ms ease;
+  transition: border-color 180ms ease, transform 180ms var(--ease-out, ease);
 }
 :root[data-theme="dark"] .ps-dropzone { background: rgba(22, 22, 22, 0.8); }
 .ps-dropzone:hover { border-color: var(--amethyst); transform: translateY(-2px); }
@@ -1155,7 +1165,12 @@ body.ps-drop .ps-dropveil { display: grid; }
 }
 .ps-prog-label { font-weight: 720; font-size: 15px; }
 .ps-prog-bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
-.ps-prog-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--aurora); transition: width 200ms ease; }
+.ps-prog-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--aurora); }
+@supports (width: 1cqw) {
+  .ps-prog-bar i { container-type: inline-size; background: none; }
+  .ps-prog-bar i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 200vw; border-radius: inherit; background: var(--aurora); transform: translateX(calc(100cqw - 100%)); transition: transform 200ms ease; }
+  @media (prefers-reduced-motion: reduce) { .ps-prog-bar i::before { transition: none; } }
+}
 .ps-prog-sub { font-size: 12.5px; color: var(--muted); min-height: 1em; }
 .ps-prog-cancel { justify-self: end; }
 .ps-prog-cancel[hidden] { display: none; }
@@ -1300,9 +1315,15 @@ body.ps-drop .ps-dropveil { display: grid; }
     border: 0;
     box-shadow: 0 -18px 50px -18px rgba(16, 16, 16, 0.45), 0 0 0 1px var(--line);
     transform: translateY(calc(100% + 80px));
-    transition: transform 300ms var(--ease-out, ease), height 300ms var(--ease-out, ease);
+    /* Transform only (docs/UI-CRAFT.md section 4): the sheet slides in and out; visibility rides along for the same time, so a
+       closing sheet stays in view until it has left. Half to full is a change of height: LE.motion.sheet().flip turns it into
+       a slide (one layout, at the start); without the driver it changes at once. */
+    transition: transform 320ms cubic-bezier(0.32, 0.72, 0, 1), visibility 320ms linear;
     visibility: hidden;
   }
+  /* pulled past its tallest size it rides up a little: this fills the strip under it; and no blur while it moves */
+  .ps-panel.le-moving::after, .ps-panel.is-dragging::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 160px; background: inherit; pointer-events: none; }
+  .ps-panel.le-moving, .ps-panel.is-dragging { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
   .ps-panel[data-snap="half"], .ps-panel[data-snap="full"] { transform: none; visibility: visible; }
   .ps-panel[data-snap="full"] { height: calc(100dvh - var(--top) - var(--tab) - env(safe-area-inset-bottom, 0px) - 10px); }
   .ps-panel.is-dragging { transition: none; }
@@ -1392,7 +1413,7 @@ body.ps-drop .ps-dropveil { display: grid; }
 .ps-sub > * + * { margin-top: 8px; }
 .ps-sub[hidden] { display: none; }
 
-.ps-card { border-radius: 12px; border-color: var(--hair-2); box-shadow: 0 1px 0 var(--hair); transition: border-color 160ms ease, box-shadow 200ms var(--ease-panel), transform 200ms var(--ease-panel); }
+.ps-card { border-radius: 12px; border-color: var(--hair-2); box-shadow: 0 1px 0 var(--hair); transition: border-color 160ms ease, transform 200ms var(--ease-panel); }
 .ps-card.is-on { border-color: rgba(63, 103, 217, 0.36); box-shadow: 0 10px 24px -18px rgba(46, 81, 182, 0.55), 0 1px 0 var(--hair); }
 .ps-card-head { padding: 12px 12px 12px 14px; }
 .ps-card-head strong { font-weight: 650; font-size: 14px; letter-spacing: -0.01em; }
@@ -1400,7 +1421,7 @@ body.ps-drop .ps-dropveil { display: grid; }
 .ps-card-body > .ps-eyebrow + * { margin-top: -4px; }
 .ps-card-ic { border-radius: 9px; }
 
-.ps-tile, .ps-stamp, .ps-asset, .ps-style, .ps-pen, .ps-pal, .ps-sigfont, .ps-savedsig-use, .ps-cta, .ps-shape { transition: transform 160ms var(--ease-panel), box-shadow 160ms var(--ease-panel), border-color 140ms ease, background-color 140ms ease; }
+.ps-tile, .ps-stamp, .ps-asset, .ps-style, .ps-pen, .ps-pal, .ps-sigfont, .ps-savedsig-use, .ps-cta, .ps-shape { transition: transform 160ms var(--ease-panel), border-color 140ms ease, background-color 140ms ease; }
 @media (hover: hover) and (pointer: fine) {
   .ps-tile:hover, .ps-stamp:hover, .ps-asset:hover, .ps-style:hover, .ps-pen:hover, .ps-pal:hover, .ps-sigfont:hover, .ps-savedsig-use:hover, .ps-cta:hover { transform: translateY(-1px); box-shadow: 0 6px 14px -10px rgba(16, 16, 16, 0.35); }
 }
@@ -1419,7 +1440,7 @@ body.ps-drop .ps-dropveil { display: grid; }
 .ps-app .btn-ghost:disabled, .ps-app .btn:not(.btn-gold):disabled { color: var(--faint); }
 
 .ps-seg { padding: 3px; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--hair); gap: 2px; flex-wrap: nowrap; }
-.ps-seg button { min-height: 32px; border-radius: 9px; font: 620 13px/1 var(--font); color: var(--muted); transition: background-color 220ms var(--ease-panel), color 160ms ease, box-shadow 220ms var(--ease-panel); }
+.ps-seg button { min-height: 32px; border-radius: 9px; font: 620 13px/1 var(--font); color: var(--muted); transition: background-color 220ms var(--ease-panel), color 160ms ease; }
 .ps-seg button:hover { color: var(--ink); }
 .ps-seg button[aria-pressed="true"] { background: var(--surface); color: var(--ink); box-shadow: 0 1px 2px rgba(16, 16, 16, 0.12), 0 0 0 1px var(--hair-2); }
 :root[data-theme="dark"] .ps-seg button[aria-pressed="true"] { background: #2D2D2D; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--hair-2); }
@@ -1444,7 +1465,7 @@ body.ps-drop .ps-dropveil { display: grid; }
 .ps-panel .ps-slider input[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: var(--ring), 0 2px 6px rgba(16, 16, 16, 0.25); }
 
 .ps-swatches { gap: 6px; }
-.ps-sw { width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(16, 16, 16, 0.14); transition: transform 120ms ease, box-shadow 140ms ease; }
+.ps-sw { width: 28px; height: 28px; border-radius: 8px; box-shadow: inset 0 0 0 1px rgba(16, 16, 16, 0.14); transition: transform 120ms ease; }
 :root[data-theme="dark"] .ps-sw { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16); }
 .ps-sw[aria-checked="true"] { box-shadow: inset 0 0 0 1px rgba(16, 16, 16, 0.14), 0 0 0 2px var(--surface), 0 0 0 4px var(--amethyst); }
 .ps-sw[aria-checked="true"]::after { content: ""; position: absolute; inset: 0; background: center / 14px no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
@@ -1595,7 +1616,9 @@ body.ps-drop .ps-dropveil { display: grid; }
 .ps-gfx-grid .ps-asset:focus-visible { border-color: var(--amethyst); }
 .ps-gfx-empty { grid-column: 1 / -1; padding: 12px 2px; }
 .ps-gfx-more { width: 100%; justify-content: center; }
-.ps-skel { display: block; border-radius: 10px; background: linear-gradient(90deg, var(--surface-2) 25%, var(--hair) 37%, var(--surface-2) 63%) 0 0 / 400% 100%; animation: ps-shimmer 1.3s ease infinite; }
+.ps-skel { display: block; border-radius: 10px; background: var(--surface-2); overflow: hidden; }
+:where(.ps-skel) { position: relative; }
+.ps-skel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, var(--hair) 50%, transparent 75%); transform: translateX(-100%); animation: ps-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; pointer-events: none; }
 .ps-asset.ps-skel { aspect-ratio: 1; border: 0; }
 .ps-stamp-art .ps-skel { width: 80%; height: 26px; }
 .ps-skel-line { height: 30px; margin-top: 6px; }
@@ -1683,6 +1706,8 @@ body.ps-drop .ps-dropveil { display: grid; }
 
 @media (prefers-reduced-motion: reduce) {
   .ps-app *, .ps-panel, .ps-hint, .ps-cp, .ps-palpop, .ps-skel { animation: none !important; transition: none !important; }
+  .ps-app *::before, .ps-app *::after, .ps-panel *::before, .ps-panel *::after { animation: none !important; transition: none !important; }
+  .ps-skel::after, .th-sk::after { opacity: 0; }
 }
 
 /* Start-screen links of the modules that load on demand (docs/LOADING.md). The same rules live in their own files;

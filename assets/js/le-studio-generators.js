@@ -195,6 +195,10 @@
       var ed = U().btn(c, 'Edit', 'edit', 'btn btn-gold btn-sm sxw-cur-edit', function () { ST.id = bg.id; ST.view = 'edit'; c.renderPanel(true); });
       ed.setAttribute('data-le-help', 'gen.edit');
       card.appendChild(ed);
+      var rm = U().btn(c, 'Remove', 'trash', 'btn btn-ghost btn-sm sxw-cur-rm', function () { if (c.removeBackground && c.removeBackground()) { ST.id = null; c.renderPanel(true); } });
+      rm.setAttribute('aria-label', 'Remove background');
+      rm.title = 'Remove background';
+      card.appendChild(rm);
       host.appendChild(card);
     } else host.appendChild(c.h('<div class="sxg-intro"><strong>Waves &amp; shapes</strong><p>Thirteen generators for backgrounds and graphics. Tap one to put it on the page, then shape it with a few sliders.</p></div>'));
     tapSeg(c, host);
@@ -311,9 +315,11 @@
     var useSec = c.ui.section('Use it');
     useSec.setAttribute('data-le-help', 'gen.output');
     var use = c.h('<div class="sxg-use sxw-use"></div>');
-    var asBg = U().btn(c, 'Use as background', 'background', 'btn btn-sm ' + (s0.role === 'bg' ? 'btn-ghost' : 'btn-gold') + ' sxw-asbg', function () { useAsBackground(c, cur()); c.toast('Set as the page background'); ST.view = 'edit'; c.openPanel('generate'); });
+    /* As the background, the first button takes it away again (the page keeps its plain colour), one undo step. */
+    var asBg = s0.role === 'bg'
+      ? U().btn(c, 'Remove background', 'trash', 'btn btn-sm btn-ghost sxw-asbg sxw-rmbg', function () { if (c.removeBackground && c.removeBackground()) { ST.id = null; ST.view = 'gallery'; if (c.S.panel === 'generate') c.renderPanel(true); } })
+      : U().btn(c, 'Use as background', 'background', 'btn btn-sm btn-gold sxw-asbg', function () { useAsBackground(c, cur()); c.toast('Set as the page background'); ST.view = 'edit'; c.openPanel('generate'); });
     asBg.setAttribute('data-le-help', 'gen.asBackground');
-    if (s0.role === 'bg') { asBg.setAttribute('aria-disabled', 'true'); asBg.querySelector('span').textContent = 'This is the background'; }
     var asEl = U().btn(c, 'Add as element', 'layer', 'btn btn-sm ' + (s0.role === 'bg' ? 'btn-gold' : 'btn-ghost') + ' sxw-asel', function () { addElement(c, cur()); c.toast('Added as an element: move and resize it like any graphic'); });
     asEl.setAttribute('data-le-help', 'gen.asElement');
     var svgDl = U().btn(c, 'SVG', 'download', 'btn btn-ghost btn-sm sxw-svg', function () {
@@ -375,7 +381,8 @@
   window.LEStudioGenerators = {
     state: function () { return clone(ST); },
     apply: function (type, c) { return applyType(c || window.LEStudio, type); },
-    useAsBackground: function (spec, c) { return useAsBackground(c || window.LEStudio, spec); },
+    /* id: an element on the page that becomes the background itself (Set as background on it) */
+    useAsBackground: function (spec, c, id) { c = c || window.LEStudio; if (id && isGen(c.L(id))) ST.id = id; return useAsBackground(c, spec); },
     addElement: function (spec, c) { return addElement(c || window.LEStudio, spec); },
     tap: function (v) { if (v === 'bg' || v === 'el') TAP = v; return TAP; },
     write: function (id, spec, key, c) { write(c || window.LEStudio, id, spec, key); },

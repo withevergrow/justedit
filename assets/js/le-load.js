@@ -18,15 +18,91 @@
     listeners.slice().forEach(function (fn) { try { fn(d); } catch (e) {} });
     try { window.dispatchEvent(new CustomEvent('le-load', { detail: d })); } catch (e) {}
   }
+  /* Downloads side by side, runs in order. The moment a module is asked for, its files (and its dependencies' files) start
+     downloading together as preload hints; the chain below still runs them one after another, each from the copy that
+     has already arrived. Without the hints a file was requested only when the one before it had run, so a set of five
+     paid five round trips in a row (docs/LOADING.md, "The mechanism"). A hint that fails is dropped: the real tag then
+     asks the network itself and reports the error as before. */
+  var hints = {};
+  var canHint = (function () {
+    try { var l = document.createElement('link'); return !!(l.relList && l.relList.supports && l.relList.supports('preload')); } catch (e) { return false; }
+  })();
+  /* At most HINT_AHEAD hinted files download at once, taken in the order they were asked for (a module's dependencies
+     first). A page that asks for many modules together (Expert mode brings dozens) would otherwise start every file at
+     once, and on a slow link the ones it needs first would share the line with all the rest: Expert's first load went
+     from 5.1 to 9.1 s on Fast 3G that way. A window of four still removes the one-after-another wait. */
+  var HINT_AHEAD = 4, hintQ = [], hintBusy = 0;
+  function hintDone(l) {
+    if (!l || l._leDone) return;
+    l._leDone = true;
+    if (l._leOn) { hintBusy--; pumpHints(); }
+  }
+  function startHint(l) {
+    l._leOn = true;
+    hintBusy++;
+    document.head.appendChild(l);
+  }
+  function pumpHints() {
+    while (hintBusy < HINT_AHEAD && hintQ.length) {
+      var l = hintQ.shift();
+      if (l._leDone || hints[l.href0] !== l) continue;
+      startHint(l);
+    }
+  }
+  function unhint(href) {
+    var l = hints[href];
+    if (!l) return;
+    delete hints[href];
+    hintDone(l);
+    if (l.parentNode) l.parentNode.removeChild(l);
+  }
+  /* now: start at once, outside the window (the files of a linked panel, which the person is waiting for) */
+  function hint(href, as, now) {
+    if (!canHint || !href || hints[href] || !document.head) return;
+    var l = document.createElement('link');
+    l.rel = 'preload';
+    l.as = as;
+    l.href = href;
+    l.href0 = href;
+    l.setAttribute('data-le-hint', '1');
+    l.onload = function () { hintDone(l); };
+    l.onerror = function () { hintDone(l); unhint(href); };
+    hints[href] = l;
+    if (now) startHint(l); else { hintQ.push(l); pumpHints(); }
+  }
+  /* Side by side only when someone is waiting: a module the page asked for as it started (a ?param, #hash or when()), or
+     one asked for within 2 s of a tap or key. A module fetched in the background (at idle, ahead of use) keeps the old
+     one-after-another pace, so a burst of them never takes the line, or the main thread, from what the person opened. */
+  var bootNow = 0, lastInput = 0;
+  ['pointerdown', 'keydown'].forEach(function (n) { window.addEventListener(n, function () { lastInput = Date.now(); }, true); });
+  function urgent() { return bootNow > 0 || Date.now() - lastInput < 2000; }
+  function hintModule(m, seen, now) {
+    seen = seen || {};
+    if (!m || m.loaded || seen[m.id]) return;
+    seen[m.id] = 1;
+    m.deps.forEach(function (d) { hintModule(byId[d], seen, now); });
+    if (m.css && !document.querySelector('link[data-le-css="' + m.css.replace(/"/g, '') + '"]')) hint(m.css, 'style', now);
+    hint(m.src, 'script', now);
+  }
+  /* A link that opens a panel (/studio/?tool=collage, /pdf-studio/?panel=documents): the panel's module starts downloading
+     while the map is read, not when the studio has booted and opens the panel. It still runs only when asked for. */
+  var linked = (function () {
+    try { var q = new URLSearchParams(location.search); return q.get('tool') || q.get('panel') || ''; } catch (e) { return ''; }
+  })();
+  /* The module that owns the linked panel, or that draws the linked app inside the Apps panel (wrap: { apps: fn }). */
+  function linksTo(m) {
+    if (Object.prototype.hasOwnProperty.call(m.panels, linked)) return true;
+    try { return typeof m.wrap.apps === 'function' && !!m.wrap.apps({ app: linked }, null); } catch (e) { return false; }
+  }
   function script(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
       s.src = src;
       s.async = false;
       s.setAttribute('data-le-deferred', '1');
-      s.onload = function () { resolve(); };
+      s.onload = function () { unhint(src); resolve(); };
       /* A failed tag is removed, so the next try asks the network again instead of reusing the error. */
-      s.onerror = function () { if (s.parentNode) s.parentNode.removeChild(s); reject(new Error('Could not load ' + src)); };
+      s.onerror = function () { unhint(src); if (s.parentNode) s.parentNode.removeChild(s); reject(new Error('Could not load ' + src)); };
       document.body.appendChild(s);
     });
   }
@@ -39,8 +115,8 @@
       l.rel = 'stylesheet';
       l.href = href;
       l.setAttribute('data-le-css', href);
-      l.onload = function () { l.setAttribute('data-le-ok', '1'); resolve(); };
-      l.onerror = function () { if (l.parentNode) l.parentNode.removeChild(l); reject(new Error('Could not load ' + href)); };
+      l.onload = function () { unhint(href); l.setAttribute('data-le-ok', '1'); resolve(); };
+      l.onerror = function () { unhint(href); if (l.parentNode) l.parentNode.removeChild(l); reject(new Error('Could not load ' + href)); };
       document.head.appendChild(l);
     });
   }
@@ -51,12 +127,49 @@
     (hooks()[name] || []).slice(before[name] || 0).forEach(function (fn) { try { fn.apply(null, args); } catch (e) { console.error(e); } });
   }
 
-  /* Loads one module and its deps. Files run in the order they were asked for (one chain), so a dependency always runs first. */
+  /* The rail (and the toolbar, for modules with retool) is redrawn once for a burst of arriving modules, not once per
+     module: opening a panel or the first selection brings a dozen or more, one after another, and each redraw replaces
+     the rail's buttons, so a tap that landed between two of them had no target. A module that arrives alone redraws at
+     once, as before. Inside a burst (another module still loading, or a redraw less than 250 ms ago) the redraw waits
+     for a 120 ms gap, at most 400 ms, and never happens between a finger going down and coming up. */
+  var chrome = { rail: false, tool: false, t: 0, down: false, at: 0, last: 0, first: 0 };
+  function flushChrome() {
+    clearTimeout(chrome.t);
+    chrome.t = 0;
+    /* (a press held for more than 1.5 s is a drag or a long press, not a tap: no longer waited for) */
+    if (chrome.down && Date.now() - chrome.at < 1500) { chrome.t = setTimeout(flushChrome, 60); return; }
+    var c = ctx();
+    var rail = chrome.rail, tool = chrome.tool;
+    chrome.rail = chrome.tool = false;
+    chrome.last = Date.now();
+    chrome.first = 0;
+    if (!c) return;
+    if (rail && c.renderRail) try { c.renderRail(); } catch (e) {}
+    if (tool && c.renderToolbar) try { c.renderToolbar(); } catch (e) {}
+  }
+  function chromeSoon(m) {
+    chrome.rail = true;
+    if (m.retool) chrome.tool = true;
+    var now = Date.now();
+    var busy = mods.some(function (x) { return x !== m && x.state === 'loading'; });
+    if (!busy && now - chrome.last > 250 && !chrome.t) { flushChrome(); return; }
+    if (!chrome.first) chrome.first = now;
+    clearTimeout(chrome.t);
+    chrome.t = setTimeout(flushChrome, now - chrome.first >= 400 ? 0 : 120);
+  }
+  window.addEventListener('pointerdown', function () { chrome.down = true; chrome.at = Date.now(); }, true);
+  ['pointerup', 'pointercancel'].forEach(function (n) {
+    /* After the click that follows the release. */
+    window.addEventListener(n, function () { setTimeout(function () { chrome.down = false; }, 0); }, true);
+  });
+  /* Loads one module and its deps. Files run in the order they were asked for (one chain), so a dependency always runs first;
+     their downloads all start now (hint), side by side. */
   function need(id) {
     var m = byId[id];
     if (!m) return Promise.reject(new Error('Unknown module ' + id));
     if (m.p) return m.p;
     var deps = m.deps.map(function (d) { return need(d); });
+    if (urgent()) hintModule(m);
     m.state = 'loading';
     m.tries = (m.tries || 0) + 1;
     emit(m.id, 'loading');
@@ -78,8 +191,7 @@
               var q = (m.buffered && m.buffered[name]) || [];
               q.forEach(function (args) { runNew(name, before, [c].concat(args)); });
             });
-            if (c.renderRail) try { c.renderRail(); } catch (e) {}
-            if (m.retool && c.renderToolbar) try { c.renderToolbar(); } catch (e) {}
+            chromeSoon(m);
             var open = c.S && c.S.panel;
             if (open && (m.panels[open] || m.rerender.indexOf(open) >= 0 || m.wrap[open]) && c.renderPanel) try { c.renderPanel(true); } catch (e) { console.error(e); }
           }
@@ -310,7 +422,12 @@
       hookTriggers(m);
       var now = false;
       try { now = (m.param && param(list(m.param))) || (m.hash && m.hash.test(location.hash || '')) || (typeof m.when === 'function' && m.when()); } catch (e) {}
-      if (now) need(m.id).catch(function () {});
+      if (now) { bootNow++; try { need(m.id).catch(function () {}); } finally { bootNow--; } }
+      else if (linked && linksTo(m)) {
+        hintModule(m, null, true);
+        /* The studio did not open that panel after all (a tool this screen does not offer): take the hints away. */
+        setTimeout(function () { if (!m.loaded && !m.p) { unhint(m.src); if (m.css) unhint(m.css); } }, 20000);
+      }
     },
     need: need,
     /* need(ids...) for several; resolves when all are there. */

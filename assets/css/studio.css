@@ -30,6 +30,11 @@
   color: var(--ink);
   font-size: 14px;
 }
+/* --sheet-h (the room kept for the phone sheet) is read by two elements only: the canvas area and the sheet. Registered as
+   not inherited and handed to those two, a write on the root restyles the root and them, not every element of the studio
+   (that restyle was the largest single cost of a sheet coming to rest). Browsers without @property inherit it as before. */
+@property --sheet-h { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.sx > .sx-main, .sx > .sx-panel { --sheet-h: inherit; }
 .sx button { font: inherit; color: inherit; }
 .sx, .sx-pop, .sx-modal { --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-ring); }
 .sx :focus-visible, .sx-pop :focus-visible, .sx-modal :focus-visible { outline: none; box-shadow: var(--ring); }
@@ -114,7 +119,7 @@
   width: 38px; height: 38px; flex: none;
   display: inline-grid; place-items: center;
   border-radius: 11px; border: 0; background: transparent; cursor: pointer; color: var(--ink);
-  transition: background 0.15s var(--ease), transform 0.15s var(--ease), opacity 0.15s;
+  transition: background-color 0.15s var(--ease), transform 0.15s var(--ease), opacity 0.15s;
 }
 @media (hover: hover) { .sx-iconbtn:hover:not(:disabled) { background: var(--surface-2); } }
 .sx-iconbtn:active:not(:disabled) { transform: scale(0.98); }
@@ -145,10 +150,10 @@
   background: transparent; border: 0; cursor: pointer;
   color: var(--side-dim) !important;
   font-size: 10.5px !important; font-weight: 650; letter-spacing: 0.01em;
-  transition: color 0.18s var(--ease), background 0.18s var(--ease);
+  transition: color 0.18s var(--ease), background-color 0.18s var(--ease);
   flex: none;
 }
-.sx-rail-ic { width: 38px; height: 30px; display: grid; place-items: center; border-radius: 10px; transition: background 0.2s var(--ease), transform 0.2s var(--ease); }
+.sx-rail-ic { width: 38px; height: 30px; display: grid; place-items: center; border-radius: 10px; transition: background-color 0.2s var(--ease), transform 0.2s var(--ease); }
 @media (hover: hover) { .sx-rail-btn:hover { color: var(--side-strong) !important; } }
 @media (hover: hover) { .sx-rail-btn:hover .sx-rail-ic { background: color-mix(in srgb, var(--side-strong) 7%, transparent); } }
 .sx-rail-btn:active .sx-rail-ic { transform: scale(0.98); }
@@ -170,19 +175,26 @@
   background: var(--surface);
   border-right: 1px solid var(--border);
   z-index: 4;
-  animation: sx-panel-slide 0.2s cubic-bezier(0.23, 1, 0.32, 1);
+  /* -32 ms: the first frame on screen is already a frame or two in, so the panel shows with its contents at once (with a
+     strong ease-out that is about half way), not as an empty frame that fades up while the page is busy */
+  animation: sx-panel-slide var(--le-dur-panel, 200ms) var(--le-ease-out, cubic-bezier(0.23, 1, 0.32, 1)) -32ms;
 }
 .sx-panel[hidden] { display: none; }
 /* Opening slides and fades the panel in; closing plays it back, quicker (le-studio.js hidePanelFrame hides it when that
    ends). Transform and opacity only, so no frame lays the page out again. Switching panels keeps the frame still: only the
-   contents fade (sx-panel-fade below). Phones have their own sheet motion; reduced motion turns all of it off. */
-@keyframes sx-panel-slide { from { opacity: 0; transform: translateX(-12px); } }
-#sx-panel.is-closing { animation: sx-panel-leave 0.15s cubic-bezier(0.4, 0, 1, 1) forwards; }
+   contents fade (sx-panel-fade below; not when the frame itself comes in, le-studio.js openPanel). Phones have their own sheet motion; reduced
+   motion turns all of it off. */
+@keyframes sx-panel-slide { from { opacity: 0; transform: translate3d(-12px, 0, 0); } }
+#sx-panel.is-closing { animation: sx-panel-leave 150ms var(--le-ease-out, cubic-bezier(0.23, 1, 0.32, 1)) forwards; pointer-events: none; }
 @media (min-width: 1024px) {
-  /* out of the layout while it leaves: the canvas takes the room back at once and glides there under it */
-  #sx-panel.is-closing { position: absolute; left: var(--rail-w); top: var(--head-h); bottom: 0; z-index: 9; }
+  /* Out of the layout while it leaves, so the canvas takes the room back at once and glides there under it; it stays in
+     its own grid cell: a placed grid item's containing block is its grid area, so 0 is the cell's own edge (the rail and the
+     head are not counted again), and its width is the panel's own, so nothing inside it reflows. */
+  #sx-panel.is-closing { position: absolute; left: 0; top: 0; bottom: 0; width: var(--panel-w); z-index: 9; }
 }
-@keyframes sx-panel-leave { to { opacity: 0; transform: translateX(-12px); } }
+@keyframes sx-panel-leave { to { opacity: 0; transform: translate3d(-12px, 0, 0); } }
+/* opened or closed from the keyboard: at once, no slide (le-motion.js marks the page while a key was the last input) */
+:root.le-kbd .sx .sx-panel, :root.le-kbd #sx-panel.is-closing { animation: none; }
 .sx-sheet-grip { display: none; }
 .sx-panel-head {
   display: flex; align-items: center; gap: 6px;
@@ -236,7 +248,7 @@
   border-radius: 11px; border: 0; background: transparent; cursor: pointer;
   font-size: 13.5px; font-weight: 650; color: var(--ink);
   flex: none;
-  transition: background 0.15s var(--ease), color 0.15s, transform 0.12s var(--ease);
+  transition: background-color 0.15s var(--ease), color 0.15s, transform 0.12s var(--ease);
 }
 .sx-tb .sx-ic { width: 19px; height: 19px; }
 @media (hover: hover) { .sx-tb:hover:not(:disabled) { background: var(--surface-2); } }
@@ -361,7 +373,7 @@
   width: 100%; min-height: 40px; box-sizing: border-box;
   border-radius: 11px; border: 1px solid var(--border); background: var(--surface);
   color: var(--ink); font: 500 14px var(--font); padding: 0 12px;
-  transition: border-color 0.15s, box-shadow 0.15s;
+  transition: border-color 0.15s;
 }
 .sx-input:hover { border-color: var(--border-hover); }
 .sx-input:focus { outline: none; border-color: var(--amethyst); box-shadow: 0 0 0 3px rgba(63, 103, 217, 0.18); }
@@ -382,7 +394,7 @@ select.sx-input { padding-right: 28px; }
 .sx-seg button {
   flex: 1 1 0; min-width: 0; min-height: 36px; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
   border: 0; border-radius: 9px; background: transparent; cursor: pointer; font-size: 13px; font-weight: 650; color: var(--muted);
-  white-space: nowrap; padding: 0 8px; transition: background 0.15s, color 0.15s, box-shadow 0.15s;
+  white-space: nowrap; padding: 0 8px; transition: background-color 0.15s, color 0.15s;
 }
 .sx-seg button .sx-ic { width: 16px; height: 16px; }
 .sx-seg button:hover { color: var(--ink); }
@@ -394,7 +406,7 @@ select.sx-input { padding-right: 28px; }
 .sx-toggle b { font-size: 13.5px; font-weight: 650; }
 .sx-toggle small { font-size: 12px; color: var(--muted); line-height: 1.4; }
 .sx-toggle input { position: absolute; right: 8px; top: 50%; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
-.sx-toggle i { width: 40px; height: 24px; border-radius: 99px; background: var(--surface-3); position: relative; flex: none; transition: background 0.2s var(--ease); }
+.sx-toggle i { width: 40px; height: 24px; border-radius: 99px; background: var(--surface-3); position: relative; flex: none; transition: background-color 0.2s var(--ease); }
 .sx-toggle i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 0.22s var(--ease-out); }
 .sx-toggle input:checked + i { background: var(--amethyst); }
 .sx-toggle input:checked + i::after { transform: translateX(16px); }
@@ -440,7 +452,7 @@ select.sx-input { padding-right: 28px; }
 .sx-grid-6 { grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; }
 .sx-tile {
   aspect-ratio: 1; display: grid; place-items: center; padding: 10px; border-radius: 12px; border: 1px solid transparent; background: var(--surface-2);
-  cursor: pointer; color: var(--amethyst); min-width: 0; transition: transform 0.15s var(--ease), background 0.15s, border-color 0.15s;
+  cursor: pointer; color: var(--amethyst); min-width: 0; transition: transform 0.15s var(--ease), background-color 0.15s, border-color 0.15s;
 }
 .sx-tile:hover { background: var(--surface-3); transform: translateY(-1px); }
 .sx-tile:active { transform: scale(0.98); }
@@ -461,7 +473,7 @@ select.sx-input { padding-right: 28px; }
 .sx-pieces-plan { display: grid; gap: 4px; }
 .sx-piece {
   min-width: 0; min-height: 40px; padding: 0; border-radius: 4px; border: 1.5px dashed var(--border-hover); background: var(--surface);
-  cursor: pointer; user-select: none; transition: background 0.15s, border-color 0.15s, transform 0.15s var(--ease);
+  cursor: pointer; user-select: none; transition: background-color 0.15s, border-color 0.15s, transform 0.15s var(--ease);
 }
 .sx-piece[aria-pressed="true"] { border: 1.5px solid var(--copper); background: var(--copper); }
 .sx-piece:active { transform: scale(0.98); }
@@ -641,13 +653,14 @@ select.sx-input { padding-right: 28px; }
 .sx-photo-wait {
   position: absolute; z-index: 8; display: grid; place-items: end center; padding-bottom: 10px; box-sizing: border-box; pointer-events: none;
   border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
-  background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface) 50%, var(--surface-2) 70%); background-size: 300% 100%;
-  animation: sx-photo-wait 1.2s linear infinite, sx-photo-wait-in 160ms ease-out;
+  background: var(--surface-2); overflow: hidden;
+  animation: sx-photo-wait-in 160ms cubic-bezier(0.23, 1, 0.32, 1);
 }
-.sx-photo-wait span { padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 560; }
-@keyframes sx-photo-wait { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+/* the sweep is a layer that slides across (transform), not a moving background: nothing is painted again per frame */
+.sx-photo-wait::before { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, var(--surface) 50%, transparent 75%); transform: translateX(-100%); animation: sx-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.sx-photo-wait span { position: relative; padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 560; }
 @keyframes sx-photo-wait-in { from { opacity: 0; transform: scale(0.96); } }
-@media (prefers-reduced-motion: reduce) { .sx-photo-wait { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .sx-photo-wait { animation: none; } .sx-photo-wait::before { animation: none; opacity: 0; } }
 .sx-drop.is-swap > div { padding: 12px 20px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-lg); }
 .sx-drop strong { display: block; font-size: 20px; font-weight: 800; }
 .sx-drop span { font-size: 13px; color: var(--muted); }
@@ -689,7 +702,7 @@ select.sx-input { padding-right: 28px; }
 .sx-size-row { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 10px; }
 .sx-size-card {
   display: grid; gap: 4px; justify-items: start; padding: 12px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface);
-  cursor: pointer; text-align: left; transition: transform 0.18s var(--ease), box-shadow 0.18s var(--ease), border-color 0.18s;
+  cursor: pointer; text-align: left; transition: transform 0.18s var(--ease), border-color 0.18s;
 }
 .sx-size-card:hover { transform: translateY(-2px); box-shadow: var(--shadow); border-color: var(--border-hover); }
 .sx-size-card b { font-size: 13px; font-weight: 700; line-height: 1.25; }
@@ -702,7 +715,7 @@ select.sx-input { padding-right: 28px; }
 .sx-proj { position: relative; display: grid; gap: 8px; min-width: 0; }
 .sx-proj-art {
   aspect-ratio: 4 / 3; width: 100%; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); overflow: hidden; padding: 0;
-  display: grid; place-items: center; cursor: pointer; transition: transform 0.18s var(--ease), box-shadow 0.18s;
+  display: grid; place-items: center; cursor: pointer; transition: transform 0.18s var(--ease);
 }
 .sx-proj-art:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .sx-proj-art img { width: 100%; height: 100%; object-fit: contain; grid-area: 1 / 1; background: var(--surface-2); }
@@ -719,7 +732,7 @@ select.sx-input { padding-right: 28px; }
 .sx-ledger-deleted { background: var(--rose) !important; }
 .sx-size-mini {
   display: flex; align-items: center; gap: 10px; padding: 8px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface);
-  cursor: pointer; text-align: left; min-width: 0; transition: border-color 0.15s, background 0.15s, transform 0.15s var(--ease);
+  cursor: pointer; text-align: left; min-width: 0; transition: border-color 0.15s, background-color 0.15s, transform 0.15s var(--ease);
 }
 .sx-size-mini:hover { border-color: var(--border-hover); background: var(--surface-2); }
 .sx-size-mini:active { transform: scale(0.98); }
@@ -729,7 +742,7 @@ select.sx-input { padding-right: 28px; }
 .sx-size-mini small { font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .sx-size-mini.is-current { border-color: rgba(23, 163, 122, 0.55); }
 .sx-size-mini.is-pinned { border-color: var(--gold); background: var(--brand-soft); box-shadow: 0 0 0 1px var(--gold); }
-.sx-tpl { display: grid; gap: 8px; padding: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: left; transition: transform 0.18s var(--ease), box-shadow 0.18s; }
+.sx-tpl { display: grid; gap: 8px; padding: 8px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: left; transition: transform 0.18s var(--ease); }
 .sx-tpl:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .sx-tpl b { font-size: 12.5px; font-weight: 700; padding: 0 2px 2px; }
 .sx-tpl-art { position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden; background: linear-gradient(160deg, #7EA0C4, #E7C59A 60%, #6E8A62); }
@@ -764,7 +777,7 @@ select.sx-input { padding-right: 28px; }
 
 /* ---------- Text panel ---------- */
 .sx-text-add { display: grid; gap: 8px; }
-.sx-ta { display: block; width: 100%; text-align: left; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); cursor: pointer; padding: 12px 14px; color: var(--ink); transition: background 0.15s, border-color 0.15s, transform 0.12s var(--ease); }
+.sx-ta { display: block; width: 100%; text-align: left; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-2); cursor: pointer; padding: 12px 14px; color: var(--ink); transition: background-color 0.15s, border-color 0.15s, transform 0.12s var(--ease); }
 .sx-ta:hover { border-color: var(--border-hover); background: var(--surface-3); }
 .sx-ta:active { transform: scale(0.985); }
 .sx-ta-h { font-size: 24px !important; font-weight: 800 !important; letter-spacing: -0.03em; }
@@ -772,7 +785,7 @@ select.sx-input { padding-right: 28px; }
 .sx-ta-b { font-size: 13.5px !important; font-weight: 400 !important; }
 .sx-combo {
   display: grid; gap: 6px; padding: 0; border: 1px solid var(--border); border-radius: 14px; background: var(--surface); cursor: pointer; overflow: hidden; text-align: center;
-  transition: transform 0.18s var(--ease), box-shadow 0.18s;
+  transition: transform 0.18s var(--ease);
 }
 .sx-combo:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .sx-combo-art { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; aspect-ratio: 4 / 3; background: #F8F8F8; color: #151515; padding: 8px; overflow: hidden; line-height: 1.05; }
@@ -785,7 +798,7 @@ select.sx-input { padding-right: 28px; }
 /* fonts */
 .sx-font {
   position: relative; display: grid; gap: 2px; width: 100%; padding: 10px 36px 10px 12px; border: 0; border-radius: 12px; background: transparent; cursor: pointer; text-align: left;
-  transition: background 0.12s;
+  transition: background-color 0.12s;
 }
 .sx-font:hover { background: var(--surface-2); }
 .sx-font.is-on { background: var(--brand-soft); }
@@ -818,13 +831,13 @@ select.sx-input { padding-right: 28px; }
 .sx-quick-btn .sx-ic { width: 20px; height: 20px; color: var(--amethyst); }
 .sx-filters { gap: 10px 8px; }
 .sx-filter { display: grid; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; text-align: center; min-width: 0; }
-.sx-filter-art { display: block; aspect-ratio: 1; border-radius: 12px; background: var(--surface-3) center / cover no-repeat; transition: transform 0.15s var(--ease), box-shadow 0.15s; }
+.sx-filter-art { display: block; aspect-ratio: 1; border-radius: 12px; background: var(--surface-3) center / cover no-repeat; transition: transform 0.15s var(--ease); }
 .sx-filter:hover .sx-filter-art { transform: scale(1.03); }
 .sx-filter[aria-pressed="true"] .sx-filter-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
 .sx-filter small { font-size: 11.5px; font-weight: 650; color: var(--muted); }
 .sx-filter[aria-pressed="true"] small { color: var(--ink); }
 .sx-fx { display: grid; gap: 6px; padding: 0; border: 0; background: none; cursor: pointer; }
-.sx-fx-art { display: grid; place-items: center; aspect-ratio: 1.3; border-radius: 12px; background: var(--surface-2); font: 800 22px var(--font); color: var(--ink); transition: box-shadow 0.15s; }
+.sx-fx-art { display: grid; place-items: center; aspect-ratio: 1.3; border-radius: 12px; background: var(--surface-2); font: 800 22px var(--font); color: var(--ink); transition: transform 0.15s var(--ease); }
 .sx-fx[aria-pressed="true"] .sx-fx-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold); }
 .sx-fx small { font-size: 11.5px; font-weight: 650; color: var(--muted); }
 .sx-fx-soft i { text-shadow: 0 4px 10px rgba(21, 21, 21, 0.3); }
@@ -858,7 +871,7 @@ select.sx-input { padding-right: 28px; }
 
 /* apps */
 .sx-apps { gap: 10px; }
-.sx-app { display: grid; gap: 4px; justify-items: start; padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: left; transition: transform 0.18s var(--ease), box-shadow 0.18s; }
+.sx-app { display: grid; gap: 4px; justify-items: start; padding: 14px; border-radius: 16px; border: 1px solid var(--border); background: var(--surface); cursor: pointer; text-align: left; transition: transform 0.18s var(--ease); }
 .sx-app:hover { transform: translateY(-2px); box-shadow: var(--shadow); }
 .sx-app .ic { margin-bottom: 6px; }
 .sx-app .ic .sx-ic { width: 18px; height: 18px; }
@@ -871,7 +884,7 @@ select.sx-input { padding-right: 28px; }
 .sx-layout small { font-size: 11px; font-weight: 650; color: var(--muted); }
 .sx-progress { display: grid; gap: 6px; }
 .sx-progress[hidden] { display: none; }
-.sx-progress i { display: block; height: 6px; width: 0; border-radius: 99px; background: var(--amethyst); transition: width 0.2s; }
+.sx-progress i { display: block; height: 6px; width: 0; border-radius: 99px; background: var(--sx-prog, var(--amethyst)); }
 .sx-progress span { font-size: 12px; color: var(--muted); }
 
 /* page strip */
@@ -950,8 +963,7 @@ select.sx-input { padding-right: 28px; }
   .sx-head .sx-iconbtn { width: 40px; height: 40px; }
   .sx-rail { display: none; }
   .sx-main { grid-template-rows: minmax(0, 1fr) auto; padding-bottom: 0; }
-  .sheet-open .sx-main { padding-bottom: var(--sheet-h); transition: padding-bottom 0.28s var(--ease-out); }
-  .sheet-drag .sx-main { transition: none; }
+  .sheet-open .sx-main { padding-bottom: var(--sheet-h); }   /* not eased: the canvas area changes size once, when the sheet rests */
   .sx-stage { order: 1; }
   .sx-tool { order: 2; border-bottom: 0; border-top: 1px solid var(--border); height: 56px; padding: 0 8px; gap: 2px; }
   .sx-tool[data-kind="page"] .sx-hold, .sx-tool .sx-tb-sep { display: none; }
@@ -973,9 +985,8 @@ select.sx-input { padding-right: 28px; }
   .sx-panel {
     position: fixed; left: 0; right: 0; bottom: var(--tabs-h); width: auto; height: var(--sheet-h);
     border-radius: 22px 22px 0 0; border: 0; border-top: 1px solid var(--border); box-shadow: 0 -18px 40px rgba(16, 16, 16, 0.18);
-    z-index: 11; transition: height 0.28s var(--ease-out); animation: sx-sheet-in 0.28s var(--ease-out);
+    z-index: 11; animation: sx-sheet-in 0.28s var(--ease-out);
   }
-  .sheet-drag .sx-panel { transition: none; }
   @keyframes sx-sheet-in { from { transform: translateY(40%); opacity: 0; } }
   .sx-sheet-grip { display: grid; place-items: center; height: 18px; flex: none; touch-action: none; cursor: grab; }
   .sx-sheet-grip i { width: 40px; height: 5px; border-radius: 99px; background: var(--border-hover); }
@@ -1047,7 +1058,7 @@ select.sx-input { padding-right: 28px; }
 
 /* segmented control with sliding thumb */
 .sx-seg { position: relative; isolation: isolate; }
-.sx-seg-thumb { position: absolute; left: 0; top: 3px; width: 0; border-radius: 9px; background: var(--surface); box-shadow: 0 1px 3px rgba(21, 21, 21, 0.14), 0 0 0 1px var(--hair); z-index: -1; opacity: 0; transition: transform 0.22s var(--ease-tb), width 0.22s var(--ease-tb); pointer-events: none; }
+.sx-seg-thumb { position: absolute; left: 0; top: 3px; width: 0; border-radius: 9px; background: var(--surface); box-shadow: 0 1px 3px rgba(21, 21, 21, 0.14), 0 0 0 1px var(--hair); z-index: -1; opacity: 0; transition: transform 0.22s var(--ease-tb); pointer-events: none; }
 .sx-seg.has-thumb .sx-seg-thumb { opacity: 1; }
 .sx-seg.has-thumb button[aria-pressed="true"] { background: transparent; box-shadow: none; }
 .sx-seg-fill { width: 100%; }
@@ -1069,14 +1080,35 @@ select.sx-input { padding-right: 28px; }
 
 /* tiles & hover lift */
 .sx-tile:hover, .sx-grad:hover, .sx-pat:hover, .sx-wi-style:hover, .sx-ipal:hover { transform: translateY(-1px); box-shadow: 0 6px 14px rgba(16, 16, 16, 0.08); }
+/* Press: a tile gives under the pointer at once (2 %, never more) and comes back on release. These sit after the hover
+   lift, so the press wins while the pointer is over the tile. Cards get it for mouse and pen only: under a finger a card
+   that changes size can lose the tap that follows (see the phone sheet notes at the end of this file). */
+.sx-tile:active, .sx-grad:active, .sx-pat:active, .sx-wi-style:active, .sx-ipal:active { transform: scale(0.98); box-shadow: none; transition-duration: 80ms; }
+@media (hover: hover) and (pointer: fine) {
+  .sx-tpl:active, .sx-app:active, .sx-combo:active, .sx-size-card:active, .sx-filter:active .sx-filter-art, .sx-fx:active .sx-fx-art, .sx-proj:active .sx-proj-art { transform: scale(0.98); transition-duration: 80ms; }
+}
 @keyframes sx-fade { from { opacity: 0; } }
 .sx-tile img { animation: sx-fade 0.22s var(--ease-tb); }
 
 /* skeleton shimmer */
-.sx-skel { display: block; background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3) 50%, var(--surface-2) 70%); background-size: 300% 100%; animation: sx-shimmer 1.2s linear infinite; border-radius: 10px; }
-@keyframes sx-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+/* A placeholder is a flat block in the shape of what arrives; one soft band slides across it by transform (the compositor
+   moves it, nothing is painted again per frame). Under reduced motion the block stays still. */
+.sx-skel { display: block; background: var(--surface-2); border-radius: 10px; overflow: hidden; }
+.sx-skel.sx-skel { background: var(--surface-2); animation: none; }   /* studio-collage.css still carries an older moving-background copy of this rule: this one wins wherever it loads */
+:where(.sx-skel) { position: relative; }
+.sx-skel::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 25%, var(--surface-3) 50%, transparent 75%); transform: translateX(-100%); animation: sx-sweep 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite; pointer-events: none; }
+@keyframes sx-sweep { to { transform: translateX(100%); } }
+@keyframes sx-shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }   /* still used by studio-textfx.css */
 .sx-progress { height: 6px; border-radius: 99px; background: var(--surface-3); overflow: hidden; }
-.sx-progress i { display: block; height: 100%; width: 4%; background: var(--amethyst); border-radius: inherit; transition: width 0.2s var(--ease-tb); }
+.sx-progress i { display: block; height: 100%; width: 4%; background: var(--sx-prog, var(--amethyst)); border-radius: inherit; }
+/* Progress fills move by transform. The script still sets the fill's width (one layout per update, none per frame); the
+   colour sits on a pseudo-element placed by that width (100cqw of the fill) and the compositor eases it there. Browsers
+   without container units show the plain fill, stepping. */
+@supports (width: 1cqw) {
+  .sx-progress i { container-type: inline-size; background: none; }
+  .sx-progress i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 200vw; border-radius: inherit; background: var(--sx-prog, var(--amethyst)); transform: translateX(calc(100cqw - 100%)); transition: transform 0.2s var(--ease-tb); }
+  @media (prefers-reduced-motion: reduce) { .sx-progress i::before { transition: none; } }
+}
 
 .sx-panel-body { overflow-x: hidden; }
 
@@ -1117,6 +1149,8 @@ select.sx-input { padding-right: 28px; }
 /* ---------- Motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .sx-skel { animation: none !important; }
+  .sx-skel::after { animation: none !important; opacity: 0; }
+  .sx *::before, .sx *::after, .sx-pop *::before, .sx-pop *::after, .sx-modal *::before, .sx-modal *::after { animation: none !important; transition: none !important; }
   .sx *, .sx-pop, .sx-modal, .sx-modal-card, .sx-toast { animation: none !important; transition: none !important; }
 }
 .sx-cg-chips, .sx-stock-provs { display: flex; gap: 6px; overflow-x: auto; scrollbar-width: none; max-width: 100%; padding-bottom: 2px; }
@@ -1417,17 +1451,29 @@ select.sx-input { padding-right: 28px; }
    and comes back when the sheet closes), sheets follow the finger and close when pulled or flicked down, and while words are
    being typed the page zooms in on them with the sheet out of the way. Motion uses the iOS drawer curve. */
 @media (max-width: 767px) {
-  .sx { --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); }
+  .sx { --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1); --sheet-dur: 0.34s; }
   .sx .sx-panel {
     bottom: 0; border-radius: 24px 24px 0 0; z-index: 13;
-    transition: height 0.36s var(--ease-drawer); animation: sx-sheet-rise 0.36s var(--ease-drawer);
+    transition: transform var(--sheet-dur) var(--ease-drawer); animation: sx-sheet-rise var(--sheet-dur) var(--ease-drawer);
   }
   @keyframes sx-sheet-rise { from { transform: translateY(100%); } }
+  /* The sheet moves by transform only (docs/UI-CRAFT.md section 4). Its box keeps one height while it moves; --sheet-h on the
+     studio root is the height at rest and is written once, when it rests, so the canvas area is laid out once.
+     Two ways in, the same result:
+     - LE.motion.sheet (assets/js/le-motion.js) writes the transform on the panel itself, one write per frame under the finger,
+       and a transition it can catch mid-flight. The panel has .le-sheet, and .le-moving while it moves.
+     - or --sheet-y (px, down is positive) on the panel's own style: it moves that far, eased unless .sheet-drag is on the root. */
+  .sx .sx-panel[style*="--sheet-y"] { transform: translate3d(0, var(--sheet-y), 0); }
   .sx.sheet-drag .sx-panel { transition: none; }
+  .sx .sx-panel.le-sheet { animation: none; }   /* the driver slides it in itself, from where it is */
+  /* pulled past its tallest size it rides up a little (friction): this fills the strip that would show under it */
+  .sx .sx-panel.le-moving::after, .sx.sheet-drag .sx-panel::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 160px; background: inherit; pointer-events: none; }
+  /* nothing expensive rides along: no backdrop blur while it moves (a see-through skin gets its solid surface for that
+     time, so the canvas does not show through), and the shadow is the layer's own picture, so it costs nothing to move */
+  .sx .sx-panel.le-moving, .sx.sheet-drag .sx-panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
   .sx .sx-tabs { transition: transform 0.3s var(--ease-drawer), visibility 0s linear 0s; }
   .sx.sheet-open .sx-tabs { transform: translateY(100%); visibility: hidden; transition: transform 0.3s var(--ease-drawer), visibility 0s linear 0.3s; }
-  .sx.sheet-open .sx-main { padding-bottom: max(0px, calc(var(--sheet-h) - var(--tabs-h))); transition: padding-bottom 0.36s var(--ease-drawer); }
-  .sx.sheet-drag .sx-main { transition: none; }
+  .sx.sheet-open .sx-main { padding-bottom: max(0px, calc(var(--sheet-h) - var(--tabs-h))); }
   /* a bigger grab handle area and more air around the sheet's content */
   .sx .sx-sheet-grip { height: 24px; }
   .sx .sx-sheet-grip i { width: 44px; height: 5px; background: var(--border-hover); opacity: 0.9; }
@@ -1468,5 +1514,5 @@ select.sx-input { padding-right: 28px; }
   .sx-panel-body .xm-hide { min-height: 40px; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
-  .sx .sx-panel, .sx .sx-tabs, .sx.sheet-open .sx-main, .sx-pop.is-sheet { transition: none; animation: none; }
+  .sx .sx-panel, .sx .sx-tabs, .sx-pop.is-sheet { transition: none; animation: none; }
 }

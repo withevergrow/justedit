@@ -363,7 +363,7 @@
         },
         {
           "title": "Keep it or move it",
-          "text": "Under **Use it**, the first button shows what it is now, for example **This is the background**. **Add as element** adds a copy as a graphic you can move and resize. **SVG** downloads it as a vector file.",
+          "text": "Under **Use it**, the first button is **Use as background**. Once it is the background, that button reads **Remove background**: it takes the waves away and leaves the plain page colour. **Add as element** adds a copy as a graphic you can move and resize. **SVG** downloads it as a vector file.",
           "shot": {
             "name": "waves-result",
             "alt": "A portrait page filled with layered mountain ridges in cream, peach, rose and deep purple.",
