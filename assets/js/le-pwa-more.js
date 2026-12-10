@@ -466,6 +466,8 @@
     [/^le-pwa/, 'Install and storage reminders'],
     [/^le-downloads-usage$/, 'What you use, for offline downloads', 'Counts of the features you open, kept on this device to decide what to download next.'],
     [/^le-downloads$/, 'Offline download choices'],
+    [/^le-gallery$/, 'Gallery view (sort, photo size)'],
+    [/^le-gallery-bulk$/, 'Gallery bulk edit choices', 'The edits you picked last time in the Gallery, such as the size and the watermark text.'],
     [/^le-downloads-keep$/, 'Which parts are kept offline', 'Which studios this device keeps for offline use (set when you install one on its own). The offline files themselves are listed under App files.']
   ];
   function settingsRows() {
@@ -496,15 +498,39 @@
     if (Object.keys(raw).length) lsSet('le-stock-keys', raw); else { try { localStorage.removeItem('le-stock-keys'); } catch (e) {} }
   }
 
+  /* Gallery (/gallery/, IndexedDB le-gallery, docs/GALLERY.md): thumbnails, and photos kept in a browser that cannot keep
+     folder access. Opened without a version so a visit here never creates it; null when the Gallery was never used. */
+  function galleryUse(clear) {
+    return new Promise(function (resolve) {
+      if (!window.indexedDB) { resolve(null); return; }
+      var req, made = false;
+      try { req = indexedDB.open('le-gallery'); } catch (e) { resolve(null); return; }
+      req.onupgradeneeded = function () { made = true; };
+      req.onerror = function () { resolve(null); };
+      req.onsuccess = function () {
+        var d = req.result;
+        if (made || !d.objectStoreNames.contains('thumbs') || !d.objectStoreNames.contains('blobs')) { d.close(); if (made) { try { indexedDB.deleteDatabase('le-gallery'); } catch (e) {} } resolve(null); return; }
+        var t = d.transaction(['thumbs', 'blobs'], clear ? 'readwrite' : 'readonly'), out = { thumbs: 0, thumbCount: 0, kept: 0, keptCount: 0 };
+        if (clear) t.objectStore('thumbs').clear();
+        else {
+          t.objectStore('thumbs').getAll().onsuccess = function (ev) { (ev.target.result || []).forEach(function (r) { out.thumbCount++; out.thumbs += (r.blob && r.blob.size) || 0; }); };
+          t.objectStore('blobs').getAll().onsuccess = function (ev) { (ev.target.result || []).forEach(function (r) { out.keptCount++; out.kept += (r.blob && r.blob.size) || 0; }); };
+        }
+        t.oncomplete = function () { d.close(); resolve(out); };
+        t.onerror = t.onabort = function () { d.close(); resolve(null); };
+      };
+    });
+  }
+
   /* ---------- The report: every place JustEdit stores something ---------- */
-  var COLORS = { app: '#9E9E9E', fonts: '#4C6FD8', packs: '#7C5CD6', photos: '#D45D79', models: '#0E8A93', projects: '#3F67D9', versions: '#81A6FE', unused: '#D9822B', settings: '#5B8C9A', other: '#C7C7C7' };
+  var COLORS = { gallery: '#3A9D7A', app: '#9E9E9E', fonts: '#4C6FD8', packs: '#7C5CD6', photos: '#D45D79', models: '#0E8A93', projects: '#3F67D9', versions: '#81A6FE', unused: '#D9822B', settings: '#5B8C9A', other: '#C7C7C7' };
   function report() {
     var est = navigator.storage && navigator.storage.estimate ? navigator.storage.estimate().catch(function () { return {}; }) : Promise.resolve({});
     var pers = navigator.storage && navigator.storage.persisted ? navigator.storage.persisted().catch(function () { return false; }) : Promise.resolve(null);
     var appP = Promise.all([versions(), appCacheNames()]).then(function (r) {
       return Promise.all(r[1].map(function (n) { return entries(n).then(function (list) { return { name: n, list: list }; }); })).then(function (all) { return { v: r[0], caches: all }; });
     });
-    return Promise.all([est, pers, appP, fontEntries(), entries(CACHES.assets), entries(CACHES.photos), entries(CACHES.models), entries(CACHES.share), designs(), packNames()]).then(function (r) {
+    return Promise.all([est, pers, appP, fontEntries(), entries(CACHES.assets), entries(CACHES.photos), entries(CACHES.models), entries(CACHES.share), designs(), packNames(), galleryUse()]).then(function (r) {
       var e = r[0] || {}, app = r[2], fonts = r[3], assets = r[4], photos = r[5], models = r[6], share = r[7], d = r[8], names = r[9];
       var packsUsed = lsGet(KEY.packs, {}) || {};
       var cats = [];
@@ -569,6 +595,15 @@
         })
       });
 
+      var gal = r[10];
+      if (gal) {
+        cats.push({
+          id: 'gallery', name: 'Gallery', color: COLORS.gallery, bytes: gal.thumbs + gal.kept, count: gal.thumbCount, unit: 'thumbnail',
+          about: 'Small thumbnails of the photos in folders you added to the Gallery. Clearing them is safe: they are made again as you look. Photos the Gallery keeps in this browser are removed from the Gallery itself.',
+          items: [{ id: 'thumbs', name: 'Thumbnails', detail: plural(gal.thumbCount, 'photo'), bytes: gal.thumbs }].concat(gal.keptCount ? [{ id: 'kept', name: 'Photos kept in this browser', detail: plural(gal.keptCount, 'photo') + ' · remove them in the Gallery', bytes: gal.kept }] : [])
+        });
+      }
+
       if (d) {
         cats.push({
           id: 'projects', name: 'Your designs', color: COLORS.projects, bytes: d.projectBytes, count: d.projects.length, unit: 'design', precious: true,
@@ -629,6 +664,7 @@
     }
     if (id === 'packs') return entries(CACHES.assets).then(function (a) { return removeEntries(a.filter(function (x) { return x.path.indexOf('/assets/data/collages/') < 0; })); }).then(function (n) { forgetPacks(); return n; }).then(done);
     if (id === 'models') return entries(CACHES.models).then(removeEntries).then(done);
+    if (id === 'gallery') return galleryUse(false).then(function (g) { return galleryUse(true).then(function () { return g ? g.thumbs : 0; }); }).then(done);
     if (id === 'app') return appCacheNames().then(function (names) { return Promise.all(names.map(function (n) { return caches.delete(n); })); }).then(function () { return 0; }).then(done);
     if (id === 'unused') return clearUnusedImages().then(function (r) { return r ? r.freed : 0; }).then(done);
     if (id === 'versions') return trimVersions(opts.keep == null ? limits().versions : opts.keep).then(function (r) { return r.bytes; }).then(done);

@@ -46,7 +46,7 @@ cases['/about/ keeps #install, the install steps, a dated policy and a table of 
     return {
       install: !!ins, steps: ins ? /Android[\s\S]*iPhone[\s\S]*Desktop/.test(ins.textContent) : false,
       tocOk: toc.length >= 8 && toc.every((id) => !!document.getElementById(id)), hasInstallInToc: toc.indexOf('install') >= 0,
-      date: (document.querySelector('time[datetime="2026-12-08"]') || {}).textContent,
+      date: (document.querySelector('time[datetime="2026-12-10"]') || {}).textContent,
       ld: JSON.parse(document.querySelector('script[type="application/ld+json"]').textContent)['@graph'][0],
       proof: !!document.querySelector('a[href="../privacy-proof/"]'),
       stale: /33 utilities/.test(document.body.textContent)
@@ -54,8 +54,8 @@ cases['/about/ keeps #install, the install steps, a dated policy and a table of 
   });
   h.assert(r.install && r.steps, '#install with the three install steps');
   h.assert(r.tocOk && r.hasInstallInToc, 'every contents link has a target');
-  h.assert(r.date === '8 December 2026', 'last updated date: ' + r.date);
-  h.assert(r.ld['@type'] === 'AboutPage' && r.ld.dateModified === '2026-12-08', 'AboutPage JSON-LD: ' + JSON.stringify(r.ld));
+  h.assert(r.date === '10 December 2026', 'last updated date: ' + r.date);
+  h.assert(r.ld['@type'] === 'AboutPage' && r.ld.dateModified === '2026-12-10', 'AboutPage JSON-LD: ' + JSON.stringify(r.ld));
   h.assert(r.proof, 'links to privacy proof');
   h.assert(!r.stale, 'no stale tool count');
   await page.context().close();

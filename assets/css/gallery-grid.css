@@ -1,0 +1,87 @@
+/* JustEdit Gallery: the virtualised grid (assets/js/gallery/gallery-grid.js). Grid styles only, prefix gg-.
+   Colours come from the theme tokens in app.css. The page may set --gg-bg (behind the sticky header) and
+   --gg-ph (the tint a tile shows while its thumbnail is on the way). */
+
+/* The scroll element belongs to the page; these are the parts the grid depends on. Pinch is handled in script
+   (tile size), so the browser only pans up and down. Scroll anchoring is ours too: the grid keeps the photo in place. */
+.gg-scroll { overflow-y: auto; overflow-x: hidden; touch-action: pan-y; overflow-anchor: none; overscroll-behavior: contain; -webkit-tap-highlight-color: transparent; }
+
+.gg-sizer { position: relative; contain: strict; outline: none; --gg-r: 8px; --gg-cap: 0px;
+  -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+
+/* ---- tiles ---- */
+.gg-tile { position: absolute; left: 0; top: 0; contain: strict; border-radius: var(--gg-r); -webkit-user-select: none; user-select: none; -webkit-touch-callout: none; }
+.gg-tile[aria-selected="true"] { background: var(--accent-soft); }
+.gg-pic { position: absolute; left: 0; right: 0; top: 0; bottom: var(--gg-cap); overflow: hidden; border-radius: var(--gg-r);
+  background: var(--gg-ph, var(--bg-2)); transition: transform 160ms var(--le-ease-ui, ease-out); }
+/* Selected: the picture steps back inside its tile, as in a phone gallery. The smaller inner radius keeps the
+   two corners concentric (8 px outside, about 4 px of tint showing around the picture). */
+.gg-tile[aria-selected="true"] .gg-pic { transform: scale(0.92); border-radius: 4px; }
+.gg-img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; pointer-events: none;
+  transition: opacity 140ms linear; -webkit-user-drag: none; }
+.gg-img.is-in { opacity: 1; }
+.gg-img.gg-now { transition: none; }
+.gg-fit-contain .gg-img { object-fit: contain; }
+
+/* Rings are drawn inside the tile (the tile clips its own paint) and follow its radius. */
+.gg-tile::after { content: ""; position: absolute; left: 0; right: 0; top: 0; bottom: var(--gg-cap); border-radius: var(--gg-r); pointer-events: none; }
+.gg-tile[aria-selected="true"]::after { box-shadow: inset 0 0 0 2px var(--primary); }
+.gg-sizer.gg-kb:focus .gg-tile.gg-active::after { box-shadow: inset 0 0 0 2px var(--focus-ring), inset 0 0 0 4px var(--surface); }
+
+/* A photo the browser cannot draw: plain words, no broken-picture icon. */
+.gg-ph { position: absolute; left: 0; top: 0; width: 100%; height: 100%; display: none; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 4px; text-align: center; color: var(--muted); font-family: var(--font); }
+.gg-failed .gg-ph { display: flex; }
+.gg-ph b { font-size: 13px; font-weight: 600; line-height: 16px; letter-spacing: 0.02em; color: var(--ink); }
+.gg-ph i { font-size: 11px; font-style: normal; line-height: 12px; letter-spacing: 0.04em; }
+
+/* ---- the round tick ---- */
+.gg-check { position: absolute; left: 0; top: 0; width: 36px; height: 36px; opacity: 0; pointer-events: none; transition: opacity 120ms linear; }
+.gg-check::before { content: ""; position: absolute; left: 6px; top: 6px; width: 22px; height: 22px; box-sizing: border-box; border-radius: 50%;
+  border: 2px solid var(--n-0); background: var(--n-800); background: color-mix(in srgb, var(--n-975) 35%, transparent);
+  box-shadow: 0 0 0 1px var(--le-hairline-strong, var(--line)); }
+.gg-check::after { content: ""; position: absolute; left: 14px; top: 11px; width: 5px; height: 9px; box-sizing: content-box;
+  border: solid var(--on-primary); border-width: 0 2px 2px 0; transform: rotate(45deg); opacity: 0; }
+.gg-tile[aria-selected="true"] .gg-check::before { background: var(--primary); border-color: var(--on-primary); box-shadow: none; }
+.gg-tile[aria-selected="true"] .gg-check::after { opacity: 1; }
+.gg-selecting .gg-check, .gg-tile[aria-selected="true"] .gg-check { opacity: 1; pointer-events: auto; }
+@media (hover: hover) {
+  .gg-tile:hover .gg-check { opacity: 1; pointer-events: auto; }
+  .gg-check:hover::before { background: var(--n-800); background: color-mix(in srgb, var(--n-975) 60%, transparent); }
+  .gg-tile[aria-selected="true"] .gg-check:hover::before { background: var(--primary-hover); }
+}
+/* Fingers get the full 44 px. */
+@media (pointer: coarse) {
+  .gg-check { width: 44px; height: 44px; }
+}
+
+/* ---- badges and caption ---- */
+.gg-badges { position: absolute; left: 4px; right: 4px; bottom: 4px; display: flex; gap: 4px; overflow: hidden; pointer-events: none; }
+.gg-badge { flex: none; padding: 0 6px; border-radius: 4px; font: 600 11px/16px var(--font); letter-spacing: 0.02em; white-space: nowrap; font-variant-numeric: tabular-nums;
+  color: var(--n-0); background: var(--n-800); background: color-mix(in srgb, var(--n-975) 62%, transparent); }
+.gg-badge-fav, .gg-badge-accent { color: var(--on-primary); background: var(--primary); }
+.gg-badge-warn { color: var(--amber-950); background: var(--amber-200); }
+.gg-badge-bad, .gg-badge-error { color: var(--red-950); background: var(--red-200); }
+.gg-badge-ok, .gg-badge-done { color: var(--green-950); background: var(--green-200); }
+.gg-cap { position: absolute; left: 0; right: 0; bottom: 0; height: 24px; padding: 0 4px; display: none; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  text-align: center; font: 12px/24px var(--font); color: var(--muted); }
+.gg-caps .gg-cap { display: block; }
+.gg-tile[aria-selected="true"] .gg-cap { color: var(--ink); }
+
+/* ---- section headers ---- */
+.gg-head { position: absolute; left: 0; top: 0; width: 100%; height: 44px; box-sizing: border-box; contain: strict; display: flex; align-items: center; gap: 8px; padding: 0 4px;
+  font-family: var(--font); pointer-events: none; }
+.gg-head-t { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; font-weight: 600; line-height: 20px; color: var(--ink); }
+.gg-head-s { flex: none; font-size: 13px; line-height: 20px; color: var(--muted); font-variant-numeric: tabular-nums; }
+/* The one overlay header: a zero-height sticky holder, so it takes no room and nothing shifts. */
+.gg-stick { position: sticky; top: 0; height: 0; z-index: 3; pointer-events: none; }
+.gg-stick-in { visibility: hidden; background: var(--gg-bg, var(--bg)); }
+.gg-stick-in.is-on { visibility: visible; }
+
+/* ---- rubber band ---- */
+.gg-marquee { position: absolute; left: 0; top: 0; z-index: 2; display: none; box-sizing: border-box; border: 1px solid var(--primary); border-radius: 2px;
+  background: var(--accent-soft); pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .gg-pic, .gg-img, .gg-check { transition: none; }
+}

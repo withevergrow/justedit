@@ -50,7 +50,8 @@ const PLACE = {
   'password-generator/': 'text', 'hash-generator/': 'text', 'resume-builder/': 'makers', 'wedding-sneak-peek/': 'design', 'hra-proof-pack/': 'documents',
   'invoice-maker/': 'documents', 'quotation-format/': 'documents', 'gst-bill-format/': 'documents', 'gst-invoice-format/': 'documents', 'credit-note-format/': 'documents',
   'delivery-challan-format/': 'documents', 'salary-slip-format/': 'documents', 'payslip-maker/': 'documents', 'rent-receipt-generator/': 'documents',
-  'purchase-order-maker/': 'documents', 'proforma-invoice/': 'documents', 'vat-invoice-uk/': 'documents', 'packing-list-maker/': 'documents', 'printables/': 'makers', 'social-media-templates/': 'design', 'social-media-sizes/': 'design', 'export-every-size/': 'design'
+  'purchase-order-maker/': 'documents', 'proforma-invoice/': 'documents', 'vat-invoice-uk/': 'documents', 'packing-list-maker/': 'documents', 'printables/': 'makers', 'social-media-templates/': 'design', 'social-media-sizes/': 'design', 'export-every-size/': 'design',
+  'gallery/': 'photo-tools'
 };
 /* The Gradient maker: /gradient-maker/ when that page is in the repo, else the Design Studio's gradient backgrounds. */
 const GRADIENT = fs.existsSync(path.join(ROOT, 'gradient-maker', 'index.html')) ? 'gradient-maker/' : 'studio/?tool=gradients';
