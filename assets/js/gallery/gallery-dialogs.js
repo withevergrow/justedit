@@ -29,6 +29,14 @@
     d.querySelector('[data-close]').onclick = function () { if (!o.busy || !o.busy()) close(); };
     d.oncancel = function (e) { if (o.busy && o.busy()) { e.preventDefault(); return; } e.preventDefault(); close(); };
     d.querySelector('form').onsubmit = function (e) { e.preventDefault(); var p = d.querySelector('.ga-dlg-foot [data-primary]'); if (p && !p.disabled) p.click(); };
+    /* Enter in a text or number field does the main action. A form with several fields and no submit button never
+       submits by itself, and a danger action (Delete, Replace) still needs its button pressed. */
+    d.querySelector('form').onkeydown = function (e) {
+      if (e.key !== 'Enter' || e.shiftKey || e.isComposing || !e.target.matches('input[type="text"], input[type="number"], input[type="search"], input:not([type])')) return;
+      var p = d.querySelector('.ga-dlg-foot [data-primary]');
+      e.preventDefault();
+      if (p && !p.disabled && !p.classList.contains('btn-danger')) p.click();
+    };
     d.showModal();
     if (o.ready) o.ready(body, d);
     /* Dialogs that destroy something start on Cancel, so Enter or a stray tap does no harm. */
@@ -119,7 +127,7 @@
   function rename(items) {
     var one = items.length === 1;
     var it0 = items[0];
-    var presets = G.rename.PRESETS.map(function (p) { return '<button type="button" class="ga-chip" data-pattern="' + esc(p.pattern) + '">' + esc(p.label) + '</button>'; }).join('');
+    var presets = G.rename.PRESETS.map(function (p) { return '<button type="button" class="ga-chip" aria-pressed="false" data-pattern="' + esc(p.pattern) + '">' + esc(p.label) + '</button>'; }).join('');
     var tokens = [['{name}', 'Name'], ['{n}', 'Number'], ['{date}', 'Date taken'], ['{time}', 'Time'], ['{folder}', 'Folder'], ['{camera}', 'Camera']]
       .map(function (t) { return '<button type="button" class="ga-token" data-token="' + t[0] + '" title="Adds ' + t[0] + '">' + esc(t[1]) + '</button>'; }).join('');
     var running = false;
@@ -130,7 +138,7 @@
       body: one
         ? '<label class="ga-field"><span>New name</span><input id="ga-rn-one" type="text" value="' + esc(it0.name) + '" autocomplete="off" spellcheck="false" autofocus></label><p class="ga-field-err" id="ga-rn-err" aria-live="polite"></p>' + progressBox()
         : '<div class="ga-chips ga-rn-presets" role="group" aria-label="Start from">' + presets + '</div>' +
-          '<label class="ga-field"><span>Pattern</span><input id="ga-rn-pat" type="text" value="{date}_{n}" autocomplete="off" spellcheck="false" autofocus></label>' +
+          '<label class="ga-field"><span>New names</span><input id="ga-rn-pat" type="text" value="{date}_{n}" autocomplete="off" spellcheck="false" autofocus></label>' +
           '<div class="ga-tokens" role="group" aria-label="Add to the pattern">' + tokens + '</div>' +
           '<div class="ga-row">' +
             '<label class="ga-field ga-field-sm"><span>Start at</span><input id="ga-rn-start" type="number" value="1" min="0" inputmode="numeric"></label>' +
@@ -140,7 +148,7 @@
           '<details class="ga-more"><summary>Find and replace</summary><div class="ga-row">' +
             '<label class="ga-field"><span>Find</span><input id="ga-rn-find" type="text" autocomplete="off" spellcheck="false"></label>' +
             '<label class="ga-field"><span>Replace with</span><input id="ga-rn-repl" type="text" autocomplete="off" spellcheck="false"></label></div></details>' +
-          '<p class="ga-help">The extension stays as it is. {n:3} gives 001, 002. {date:YYYYMMDD} changes the date layout.</p>' +
+          '<p class="ga-help">Words in braces are filled in for each photo: {date} is the day it was taken, {n} counts up (write {n:3} for 001, 002). Everything else is kept as you type it, and the .jpg or .png ending stays the same.</p>' +
           '<div class="ga-preview" id="ga-rn-prev" aria-live="polite"></div>' + progressBox(),
       actions: [{ label: 'Cancel', close: true }, { label: one ? 'Rename' : 'Rename ' + plural(items.length, 'photo'), primary: true, id: 'ga-rn-go', fn: go }],
       ready: function (b) {
@@ -186,6 +194,8 @@
         start: +sel('#ga-rn-start').value || 0, case: sel('#ga-rn-case').value,
         find: sel('#ga-rn-find').value, replace: sel('#ga-rn-repl').value
       }, namesIn);
+      var patNow = sel('#ga-rn-pat').value;
+      [].forEach.call(body().querySelectorAll('[data-pattern]'), function (c) { c.setAttribute('aria-pressed', c.getAttribute('data-pattern') === patNow ? 'true' : 'false'); });
       var bad = rows.filter(function (r) { return r.error; }).length;
       var change = rows.filter(function (r) { return !r.error && !r.same; }).length;
       var shown = rows.slice(0, 120);
@@ -213,6 +223,17 @@
         var bad = res.filter(function (r) { return !r.ok; });
         if (!bad.length) {
           close();
+          /* The renamed photos stay selected (under their new keys) so the next step, an edit or a move, needs no re-picking.
+             The grid redraws on the next frame; select after it. */
+          var moved = {}; ok.forEach(function (r) { if (r.item) moved[r.key] = r.item.key; });
+          var newKeys = items.map(function (it) { return moved[it.key] || it.key; });
+          if (!one && newKeys.length) (function reselect(tries) {
+            /* The index hears about the new names a moment later (events are batched), then the grid redraws on a frame. */
+            var g = A().grid, inGrid = {};
+            if (g) g.items().forEach(function (it) { inGrid[it.key] = 1; });
+            if (!g || !newKeys.every(function (k) { return inGrid[k]; })) { if (tries < 60) setTimeout(function () { reselect(tries + 1); }, 50); return; }
+            g.selection.set(newKeys);
+          })(0);
           /* Undo renames back to the old names, by the new keys. */
           var back = ok.map(function (r) { var u = undo.filter(function (x) { return x.from === r.key; })[0]; return u && r.item ? { key: r.item.key, name: u.name } : null; }).filter(Boolean);
           A().toast('Renamed ' + plural(ok.length, 'photo') + '.', { action: back.length ? { label: 'Undo', fn: function () { G.files.renameMany(back).then(function () { A().toast('Names put back.'); }); } } : null });
@@ -335,6 +356,10 @@
       var problem = !s.ops.length ? 'Pick at least one change.' : (mode === 'folder' && !s.output.folder) ? 'Pick a folder to save into.' : (mode === 'replace' && !s.confirmed) ? 'Tick the box to replace the originals.' : '';
       go.disabled = !!problem;
       go.title = problem;
+      /* Say why the button waits, next to it: a tooltip never shows on a phone. */
+      var why = $('ga-b-why');
+      if (!why) { why = document.createElement('span'); why.id = 'ga-b-why'; why.className = 'ga-dlg-note'; why.setAttribute('aria-live', 'polite'); go.parentNode.insertBefore(why, go.parentNode.firstChild); }
+      why.textContent = problem;
       go.textContent = mode === 'replace' ? 'Replace ' + plural(items.length, 'photo') : mode === 'download' ? 'Edit and download' : 'Edit ' + plural(items.length, 'photo');
       go.className = 'btn ' + (mode === 'replace' ? 'btn-danger' : 'btn-primary');
     }
@@ -614,7 +639,7 @@
       title: 'View',
       body: '<label class="ga-field"><span>Photo size</span><input type="range" id="ga-v-size" min="72" max="360" step="4" value="' + (p.tile || 176) + '"></label>' +
         '<div class="ga-seg" role="radiogroup" aria-label="Show photos"><label><input type="radio" name="ga-v-fit" value="cover"' + (p.fit !== 'contain' ? ' checked' : '') + '><span>Fill squares</span></label><label><input type="radio" name="ga-v-fit" value="contain"' + (p.fit === 'contain' ? ' checked' : '') + '><span>Whole photo</span></label></div>' +
-        '<label class="ga-check"><input type="checkbox" id="ga-v-names"' + (p.captions ? ' checked' : '') + '><span>Show file names</span></label>' +
+        '<label class="ga-check"><input type="checkbox" id="ga-v-names"' + (A().captionsOn() ? ' checked' : '') + '><span>Show file names</span></label>' +
         '<h3 class="ga-sub-h">Kept on this device</h3><p class="ga-help" id="ga-v-use">Working it out…</p>' +
         '<p class="ga-help">' + esc(app.PRIVACY) + '</p>',
       actions: [{ label: 'Remove thumbnails', fn: function () { G.db.clear('thumbs').then(function () { if (G.thumbs.forget) G.thumbs.forget(G.index.all().map(function (it) { return it.key; })); app.refresh(); usage(); app.toast('Thumbnails removed. They are made again as you look.'); }); } }, { label: 'Done', primary: true, close: true }],

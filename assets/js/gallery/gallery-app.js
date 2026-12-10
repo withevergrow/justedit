@@ -137,7 +137,11 @@
     var bytes = 0; shown.forEach(function (it) { bytes += it.size || 0; });
     $('ga-count').textContent = shown.length ? shown.length.toLocaleString() + (shown.length === 1 ? ' photo' : ' photos') + ', ' + U.fmtBytes(bytes) : '';
     var sections = G.query.group(shown, st.sort);
-    if (grid) grid.setData(sections);
+    if (grid) {
+      grid.setCaptions(captionsOn()); grid.setData(sections);
+      /* The caption says the sorted value (size, dimensions): a new sort redraws the names on tiles already shown. */
+      if (st.sort !== labelSort) { labelSort = st.sort; grid.refresh(); }
+    }
     renderKinds(all);
     renderEmpty(all.length, shown.length);
     var d = sortDir(), s = st.sort;
@@ -161,15 +165,18 @@
 
   function renderEmpty(total, shown) {
     var e = $('ga-empty'), g = $('ga-grid');
+    var start = !total && !st.folders.length;
+    /* Nothing to sort, filter, search or select yet: the start card is the whole page. */
+    document.body.classList.toggle('ga-is-start', start);
     if (shown) { e.hidden = true; g.hidden = false; return; }
     g.hidden = false;
     e.hidden = false;
-    if (!total && !st.folders.length) {
+    if (start) {
       g.hidden = true;
       e.className = 'ga-empty is-start';
       e.innerHTML =
         '<div class="ga-start">' +
-          '<div class="ga-start-art" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>' +
+          '<div class="ga-start-art" aria-hidden="true">' + ICON.photos + '</div>' +
           '<h2>All your photo folders, in one fast gallery</h2>' +
           '<p>Add the folders where your photos live. Sort them, rename many at once, make albums and edit them in bulk. ' + esc(PRIVACY) + '</p>' +
           '<div class="ga-start-acts">' +
@@ -200,7 +207,7 @@
   function navBtn(attrs, icon, label, count, on, extra) {
     return '<li class="ga-nav-row">' +
       '<button type="button" class="ga-nav' + (on ? ' is-on' : '') + '" ' + attrs + (on ? ' aria-current="true"' : '') + '>' + icon +
-      '<span class="ga-nav-l">' + esc(label) + '</span>' + (count != null ? '<span class="ga-nav-n">' + count.toLocaleString() + '</span>' : '') + '</button>' +
+      '<span class="ga-nav-l">' + esc(label) + '</span>' + (count ? '<span class="ga-nav-n">' + count.toLocaleString() + '</span>' : '') + '</button>' +
       (extra || '') + '</li>';
   }
   function isSrc(kind, id, dir) { var s = st.source; return s.kind === kind && (id == null || s.id === id || s.name === id) && (dir == null || (s.dir || '') === dir); }
@@ -222,6 +229,8 @@
     });
     return out ? '<ul class="ga-subs">' + out + '</ul>' : '';
   }
+  /* Sub folders show without a click while there are only a few folders; the folder menu can still hide them. */
+  function subsOpen(id) { return st.openDirs[id] != null ? !!st.openDirs[id] : st.folders.length <= 3; }
   function renderSide() {
     var all = G.index.all();
     var html = '<div class="ga-side-in">';
@@ -239,7 +248,7 @@
       html += navBtn('data-src="folder" data-id="' + esc(f.id) + '" data-dir=""', f.kind === 'fs' ? ICON.folder : ICON.box, f.name, allow ? null : n, isSrc('folder', f.id, ''), more);
       if (allow) html += '<li class="ga-allow"><button type="button" class="btn btn-sm btn-primary" data-allow="' + esc(f.id) + '">' + ICON.lock + '<span>Allow access again</span></button></li>';
       else if (f.kind === 'stored') html += '<li class="ga-stored-note">Copies kept in this browser</li>';
-      if (!allow && (isSrc('folder', f.id) || st.openDirs[f.id])) html += dirTree(f);
+      if (!allow && (isSrc('folder', f.id) || subsOpen(f.id))) html += dirTree(f);
     });
     html += '<li class="ga-nav-row"><button type="button" class="ga-nav ga-nav-add" data-act="' + (caps.fs ? 'add' : 'pick') + '">' + ICON.plus + '<span class="ga-nav-l">' + (caps.fs ? 'Add a folder' : 'Add photos') + '</span></button></li>';
     html += '</ul></div>';
@@ -290,11 +299,12 @@
     });
   }
   app.addFolder = addFolder;
-  function addPicked(files, name) {
+  /* Photos picked while a stored folder is open join it; a whole folder picked becomes its own folder in the list. */
+  function addPicked(files, name, asNew) {
     files = [].slice.call(files || []).filter(function (f) { return U.isPhoto(f.name); });
     if (!files.length) { toast('No photos in what you picked.'); return; }
-    progress('Keeping ' + files.length + ' photos in this browser', 0.1);
-    var target = st.source.kind === 'folder' && folderById(st.source.id) && folderById(st.source.id).kind === 'stored' ? folderById(st.source.id) : null;
+    progress('Keeping ' + files.length.toLocaleString() + (files.length === 1 ? ' photo' : ' photos') + ' in this browser…', 0.1);
+    var target = !asNew && st.source.kind === 'folder' && folderById(st.source.id) && folderById(st.source.id).kind === 'stored' ? folderById(st.source.id) : null;
     var p = target ? G.folders.addToStored(target.id, files).then(function () { return target; }) : G.folders.addFiles(files, name || 'Added photos');
     p.then(function (f) {
       progress(null);
@@ -313,6 +323,15 @@
   }
 
   /* ---------- the grid ---------- */
+  /* Sorted by name, size or dimensions, each photo says the value it is sorted by (unless names are switched off in View). */
+  function captionsOn() { return prefs.captions != null ? !!prefs.captions : /^(name|size|dims)$/.test(st.sort); }
+  app.captionsOn = captionsOn;
+  var labelSort = null;
+  function tileLabel(it) {
+    if (st.sort === 'size' && it.size) return it.name + ' · ' + U.fmtBytes(it.size);
+    if (st.sort === 'dims' && it.w) return it.name + ' · ' + it.w + ' × ' + it.h;
+    return it.name;
+  }
   function badges(it) {
     var b = [];
     var m = st.meta[it.key];
@@ -327,9 +346,9 @@
       tile: prefs.tile || (matchMedia('(max-width: 600px)').matches ? 112 : 176),
       gap: matchMedia('(max-width: 600px)').matches ? 2 : 4,
       fit: prefs.fit === 'contain' ? 'contain' : 'cover',
-      captions: !!prefs.captions,
+      captions: captionsOn(),
       thumb: function (it, cb) { return G.thumbs.load(it, cb); },
-      label: function (it) { return it.name; },
+      label: tileLabel,
       badges: badges,
       onOpen: function (it) { openViewer(it.key); },
       onSelect: updateSelbar,
@@ -348,6 +367,10 @@
     bar.hidden = !n;
     document.body.classList.toggle('ga-selecting', !!n);
     $('ga-selcount').textContent = n ? n.toLocaleString() + ' selected' : '';
+    /* Editing a whole folder starts with one click, not a hundred. */
+    var allBtn = $('ga-selall'), shownN = st.shown.length;
+    allBtn.hidden = !n || n >= shownN;
+    allBtn.textContent = 'Select all ' + shownN.toLocaleString();
     var sel = $('ga-select');
     sel.setAttribute('aria-pressed', n || grid.inSelectMode ? 'true' : 'false');
     var allFav = n && selected().every(function (it) { var m = st.meta[it.key]; return m && m.fav; });
@@ -428,6 +451,7 @@
       case 'search': document.body.classList.add('ga-searching'); $('ga-q').focus(); break;
       case 'settings': D.view(el); break;
       case 'select': if (grid.selection.size || grid.inSelectMode) { grid.selection.clear(); grid.selectMode(false); } else grid.selectMode(true); updateSelbar(); break;
+      case 'select-all': grid.selection.all(); updateSelbar(); break;
       case 'clear': grid.selection.clear(); grid.selectMode(false); updateSelbar(); break;
       case 'edit': if (need()) D.bulk(selected()); break;
       case 'rename': if (need()) D.rename(selected()); break;
@@ -671,6 +695,8 @@
     if (!typing && e.key === '/' && !e.ctrlKey && !e.metaKey) { e.preventDefault(); act('search'); return; }
     if (typing) { if (e.key === 'Escape' && e.target.id === 'ga-q') { if (e.target.value) { e.target.value = ''; st.q = ''; refresh(); } else { e.target.blur(); document.body.classList.remove('ga-searching'); } } return; }
     if (!grid || !grid.selection.size) return;
+    /* Esc clears the selection wherever focus is (the Clear button says so), not only inside the grid. */
+    if (e.key === 'Escape' && !$('ga-menu').contains(document.activeElement) && $('ga-menu').hidden) { e.preventDefault(); act('clear'); return; }
     if (e.key === 'Delete' || (e.key === 'Backspace' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); act('delete'); }
     else if (e.key === 'F2') { e.preventDefault(); act('rename'); }
   });
@@ -686,7 +712,7 @@
       var id = fm.getAttribute('data-folder-menu'), f = folderById(id);
       openMenu(fm, [
         { label: 'Read again', sub: 'Look for new and changed photos', fn: function () { syncOne(id, true); } },
-        { label: st.openDirs[id] ? 'Hide sub folders' : 'Show sub folders', fn: function () { st.openDirs[id] = !st.openDirs[id]; renderSide(); } },
+        { label: subsOpen(id) ? 'Hide sub folders' : 'Show sub folders', fn: function () { st.openDirs[id] = !subsOpen(id); renderSide(); } },
         f && f.kind === 'stored' ? { label: 'Add more photos', fn: function () { setSource({ kind: 'folder', id: id, dir: '' }); $('ga-pick').click(); } } : null,
         { label: f && f.kind === 'stored' ? 'Remove from this browser' : 'Forget this folder', sub: f && f.kind === 'stored' ? 'Deletes the copies kept here' : 'The photos stay in the folder', danger: f && f.kind === 'stored', fn: function () { G.dialogs.forget(f); } }
       ].filter(Boolean));
@@ -714,7 +740,7 @@
   $('ga-pickdir').addEventListener('change', function () {
     var fs = [].slice.call(this.files || []);
     var name = fs.length && fs[0].webkitRelativePath ? fs[0].webkitRelativePath.split('/')[0] : 'Added photos';
-    addPicked(fs, name); this.value = '';
+    addPicked(fs, name, true); this.value = '';
   });
   /* Drop a folder (Chrome and Edge give its handle) or photos anywhere on the page. */
   document.addEventListener('dragover', function (e) { if (e.dataTransfer && [].indexOf.call(e.dataTransfer.types || [], 'Files') >= 0) { e.preventDefault(); document.body.classList.add('ga-drop'); } });

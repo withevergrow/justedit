@@ -303,4 +303,151 @@ cases['phone, a browser without folder access: it says photos are kept in its ow
   h.assert.noErrors(page);
 };
 
+/* ---------- ease of use: the flows a first-time person goes through ---------- */
+
+cases['before the first photo the page is only the start card; after it, sort and Select appear and the sidebar has no zero counts'] = async ({ browser, base, h }) => {
+  const page = await openGallery(browser, base, h, 'desktop');
+  const before = await page.evaluate(() => ({
+    tools: getComputedStyle(document.querySelector('.ga-bar-tools')).visibility,
+    search: getComputedStyle(document.querySelector('.ga-search')).visibility,
+    zeros: [...document.querySelectorAll('#ga-side .ga-nav-n')].map((n) => n.textContent),
+    art: !!document.querySelector('.ga-start-art svg')
+  }));
+  h.assert.equal(before.tools, 'hidden', 'nothing to sort or select yet');
+  h.assert.equal(before.search, 'hidden', 'nothing to search yet');
+  h.assert.equal(before.zeros.length, 0, 'no "0" counts in the sidebar: ' + before.zeros);
+  h.assert(before.art, 'the start card shows the photo mark, not placeholder tiles');
+  await addFolder(page, 'First', 6);
+  const after = await page.evaluate(() => ({
+    tools: getComputedStyle(document.querySelector('.ga-bar-tools')).visibility,
+    start: document.body.classList.contains('ga-is-start')
+  }));
+  h.assert(after.tools === 'visible' && !after.start, 'sort and Select show once there are photos');
+  h.assert.noErrors(page);
+};
+
+cases['sub folders are listed without a click; sorted by size or dimensions each photo says its value; View can switch names off'] = async ({ browser, base, h }) => {
+  const page = await openGallery(browser, base, h, 'desktop');
+  await addFolder(page, 'Trip', 9, true);
+  await page.click('#ga-side [data-src="all"]');
+  await page.waitForFunction(() => /Day 2/.test(document.getElementById('ga-side').textContent), null, { timeout: 11000 });
+  await page.selectOption('#ga-sort', 'size');
+  await page.waitForFunction(() => /· \d+(\.\d+)? (KB|bytes|B)/.test((document.querySelector('#ga-grid .gg-cap') || {}).textContent || ''), null, { timeout: 12000 });
+  await page.selectOption('#ga-sort', 'dims');
+  await page.waitForFunction(() => /· \d+ × \d+/.test((document.querySelector('#ga-grid .gg-cap') || {}).textContent || ''), null, { timeout: 13000 });
+  const capVisible = () => page.evaluate(() => { const c = document.querySelector('#ga-grid .gg-cap'); return !!c && getComputedStyle(c).display !== 'none' && c.getBoundingClientRect().height > 0; });
+  h.assert(await capVisible(), 'the value is on screen under each photo');
+  /* Sorted by date the names stay out of the way. */
+  await page.selectOption('#ga-sort', 'taken');
+  await page.waitForFunction(() => { const c = document.querySelector('#ga-grid .gg-cap'); return !c || getComputedStyle(c).display === 'none' || c.getBoundingClientRect().height === 0; }, null, { timeout: 14000 });
+  /* A choice in View wins over the automatic one. */
+  await page.selectOption('#ga-sort', 'size');
+  await page.click('.ga-top [data-act="settings"]');
+  await page.waitForSelector('#ga-dlg[open] #ga-v-names');
+  h.assert(await page.isChecked('#ga-v-names'), 'View shows names as on while sorted by size');
+  await page.uncheck('#ga-v-names');
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => { const c = document.querySelector('#ga-grid .gg-cap'); return !c || getComputedStyle(c).display === 'none' || c.getBoundingClientRect().height === 0; }, null, { timeout: 15000 });
+  h.assert.noErrors(page);
+};
+
+cases['selection bar: Select all picks every photo shown; Escape clears; renamed photos stay selected for the next step'] = async ({ browser, base, h }) => {
+  const page = await openGallery(browser, base, h, 'desktop');
+  await addFolder(page, 'Pick', 14);
+  await page.selectOption('#ga-sort', 'name');
+  await select(page, 2);
+  h.assert.equal((await page.textContent('#ga-selall')).trim(), 'Select all 14');
+  await page.click('#ga-selall');
+  await page.waitForFunction(() => /^14 selected/.test(document.getElementById('ga-selcount').textContent));
+  h.assert(await page.isHidden('#ga-selall'), 'Select all goes away once everything is selected');
+  await page.keyboard.press('Escape');
+  await page.waitForSelector('#ga-selbar', { state: 'hidden' });
+  /* Rename four with the keyboard: Enter in the field does it; the four stay selected under their new names. */
+  await select(page, 4);
+  await page.click('#ga-selbar [data-act="rename"]');
+  await page.waitForSelector('#ga-dlg[open] #ga-rn-pat');
+  h.assert.equal(await page.getAttribute('#ga-dlg [data-pattern="{date}_{n}"]', 'aria-pressed'), 'true', 'the preset in use is marked');
+  await page.fill('#ga-rn-pat', 'Pick {n:2}');
+  h.assert.equal(await page.getAttribute('#ga-dlg [data-pattern="{date}_{n}"]', 'aria-pressed'), 'false', 'a typed pattern unmarks it');
+  await page.press('#ga-rn-pat', 'Enter');
+  await page.waitForFunction(() => /Renamed 4 photos/.test(document.getElementById('ga-toast').textContent));
+  /* The count read "4 selected" before too: wait for the new names to be the ones selected. */
+  await page.waitForFunction(() => { const s = window.LEGallery.app.selected(); return s.length === 4 && s.every((it) => /^Pick /.test(it.name)); }, null, { timeout: 8000 }).catch(() => {});
+  const sel = await page.evaluate(() => window.LEGallery.app.selected().map((it) => it.name).sort());
+  h.assert.equal(JSON.stringify(sel), JSON.stringify(['Pick 01.jpg', 'Pick 02.jpg', 'Pick 03.jpg', 'Pick 04.jpg']), 'the renamed photos are still selected');
+  /* Find and replace opens from a summary that looks like it opens, and is a 44px target. */
+  await page.click('#ga-selbar [data-act="rename"]');
+  await page.waitForSelector('#ga-dlg[open] .ga-more summary');
+  const sumH = await page.evaluate(() => document.querySelector('#ga-dlg .ga-more summary').offsetHeight); /* layout size: the dialog may still be scaling in */
+  h.assert(sumH >= 44, 'Find and replace is easy to hit: ' + sumH);
+  await page.click('#ga-dlg .ga-more summary');
+  await page.fill('#ga-rn-pat', '{name}');
+  await page.fill('#ga-rn-find', 'PICK');
+  await page.fill('#ga-rn-repl', 'Beach');
+  await page.waitForFunction(() => /Beach 01\.jpg/.test(document.getElementById('ga-rn-prev').textContent));
+  const prevH = await page.evaluate(() => document.getElementById('ga-rn-prev').getBoundingClientRect().height);
+  h.assert(prevH > 100, 'the preview keeps its height when Find and replace is open: ' + prevH);
+  h.assert.noErrors(page);
+};
+
+cases['bulk edit says in words why it cannot start yet, and Enter never replaces originals'] = async ({ browser, base, h }) => {
+  const page = await openGallery(browser, base, h, 'desktop');
+  await addFolder(page, 'Why', 3);
+  await select(page, 2);
+  await page.click('#ga-selbar [data-act="edit"]');
+  await page.waitForSelector('#ga-dlg[open] #ga-b-go');
+  h.assert(await page.isDisabled('#ga-b-go'), 'nothing chosen yet');
+  h.assert.equal((await page.textContent('#ga-b-why')).trim(), 'Pick at least one change.');
+  await page.check('[data-op-on="resize"]');
+  await page.waitForFunction(() => document.getElementById('ga-b-why').textContent === '');
+  await page.check('input[name="ga-b-out"][value="replace"]');
+  h.assert.equal((await page.textContent('#ga-b-why')).trim(), 'Tick the box to replace the originals.');
+  await page.check('#ga-b-sure');
+  h.assert(await page.isEnabled('#ga-b-go'), 'ticked: the button works');
+  /* Enter in a field does not press a danger button. */
+  await page.focus('#ga-b-edge');
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(300);
+  h.assert(await page.isVisible('#ga-dlg[open] #ga-b-go'), 'still asking: nothing was replaced by a stray Enter');
+  h.assert.noErrors(page);
+};
+
+cases['phone: the page is exactly the phone wide, Select stays in reach, the selection bar is on screen, and every control is 44px'] = async ({ browser, base, h }) => {
+  const page = await openGallery(browser, base, h, 'phone', { noFolders: true });
+  await page.setInputFiles('#ga-pick', [h.PHOTO(0), h.PHOTO(1), h.PHOTO(2)]);
+  await page.waitForFunction(() => /^3 photos/.test(document.getElementById('ga-count').textContent), null, { timeout: 30000 });
+  await page.tap('#ga-select');
+  await page.tap('#ga-grid .gg-tile');
+  await page.waitForSelector('#ga-selbar:not([hidden])');
+  /* Measured once the bar has slid in. */
+  await page.waitForFunction(() => document.getAnimations().every((a) => a.playState !== 'running'), null, { timeout: 5000 }).catch(() => {});
+  await page.waitForTimeout(350);
+  const r = await page.evaluate(() => {
+    const vw = document.documentElement.clientWidth;
+    const sel = document.getElementById('ga-select').getBoundingClientRect();
+    const bar = document.getElementById('ga-selbar').getBoundingClientRect();
+    const small = [];
+    document.querySelectorAll('.ga-top button, .ga-bar button, .ga-bar select, #ga-selbar button').forEach((e) => {
+      if (e.closest('[hidden]')) return;
+      const b = e.getBoundingClientRect();
+      if (b.width && b.height && getComputedStyle(e).visibility !== 'hidden' && (b.height < 44 || b.width < 44)) small.push((e.id || e.className) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height));
+    });
+    return { inner: innerWidth, vw, selIn: sel.left >= 0 && sel.right <= vw + 1, barBottom: bar.bottom, ih: innerHeight, small };
+  });
+  h.assert.equal(r.inner, r.vw, 'the layout viewport is not widened by anything off screen');
+  h.assert(r.selIn, 'the Select button is on screen');
+  h.assert(r.barBottom <= r.ih + 1, 'the selection bar is on screen: ' + r.barBottom + ' of ' + r.ih);
+  h.assert.equal(r.small.length, 0, 'controls under 44px: ' + r.small.join(', '));
+  /* A whole folder picked while a stored folder is open becomes its own folder. */
+  await page.evaluate(async () => {
+    const c = document.createElement('canvas'); c.width = 64; c.height = 48; c.getContext('2d').fillRect(0, 0, 64, 48);
+    const blob = await new Promise((r) => c.toBlob(r, 'image/jpeg', 0.8));
+    const files = ['a.jpg', 'b.jpg'].map((n) => { const f = new File([blob], n, { type: 'image/jpeg' }); Object.defineProperty(f, 'webkitRelativePath', { value: 'Camera roll/' + n }); return f; });
+    const i = document.getElementById('ga-pickdir'); Object.defineProperty(i, 'files', { value: files, configurable: true }); i.dispatchEvent(new Event('change'));
+  });
+  await page.waitForFunction(() => window.LEGallery.app.st.folders.length === 2, null, { timeout: 15000 });
+  h.assert(await page.evaluate(() => window.LEGallery.app.st.folders.some((f) => f.name === 'Camera roll')), 'named after the folder');
+  h.assert.noErrors(page);
+};
+
 module.exports = cases;
