@@ -3006,23 +3006,27 @@
     syncPages();
     if (PS.renderCtx) PS.renderCtx();
     var params = new URLSearchParams(location.search);
+    var handed = null;   /* a file handed over from a tool page: the ?panel= job opens once it is in (so the job lists it) */
     if (params.get('from') === 'convert' && LE.handoff) {
-      LE.handoff.take().then(function (v) {
+      handed = LE.handoff.take().then(function (v) {
         /* one PDF (Convert), or several files from a tool page ({ files: [{ blob, name, type }] }: images become pages) */
         var list = v && v.meta && Array.isArray(v.meta.files) ? v.meta.files.filter(function (x) { return x && x.blob && /^(application\/pdf|image\/(jpeg|png|webp|gif|bmp|avif))$/.test(x.type || x.blob.type || ''); }).slice(0, 200) : null;
         if (list && list.length) {
-          addFiles(list.map(function (x) { return new File([x.blob], String(x.name || 'file').slice(0, 120), { type: x.type || x.blob.type }); }));
+          return addFiles(list.map(function (x) { return new File([x.blob], String(x.name || 'file').slice(0, 120), { type: x.type || x.blob.type }); }));
         } else if (v && v.blob) {
           var name = (v.meta && v.meta.name) || 'converted.pdf';
           var f = new File([v.blob], name, { type: 'application/pdf' });
-          addFiles([f]);
+          return addFiles([f]);
         } else offerRestore();
       }).catch(offerRestore);
     } else offerRestore();
     var p = params.get('panel');
     /* The Protect and Bulk panels come from scripts that run after this one, so wait until every script has run. */
     var job = (params.get('job') || '').replace(/[^a-z-]/g, '');
-    if (p) { if (d.readyState === 'complete') applyDeepLink(p, job); else global.addEventListener('load', function () { applyDeepLink(p, job); }); }
+    if (p) {
+      var deep = function () { if (handed) handed.then(function () { applyDeepLink(p, job); }, function () { applyDeepLink(p, job); }); else applyDeepLink(p, job); };
+      if (d.readyState === 'complete') deep(); else global.addEventListener('load', deep);
+    }
     /* Start screen (WP5): when its file is merged it exposes window.LEPdfHome(host, PS) and draws into #ps-empty (the drop zone,
        six job tiles, recent files). Until then the start screen in pdf-studio/index.html stays as it is. */
     if (typeof global.LEPdfHome === 'function') { try { global.LEPdfHome(E.empty, PS); } catch (e) { if (global.console) console.error(e); } }

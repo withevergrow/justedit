@@ -779,7 +779,7 @@
   };
 
   /* Rich gradients: LE.grad.clean once le-gradients.js is here; until then known keys, safe colours, plain words. */
-  var RICH_K = /^(\d|kind|type|colors|angle|spread|soft|grain|scale|seed|points|x|y|color|id|palette|name|warp|vignette|grainSize|noise)$/;   /* warp…noise: Gradient Studio */
+  var RICH_K = /^(\d|kind|type|colors|stops|angle|spread|soft|grain|scale|seed|points|x|y|color|id|palette|name|warp|vignette|grainSize|noise)$/;   /* warp…noise: Gradient Studio */
   function richOf(s) {
     if (LE.grad) return LE.grad.clean(s);
     var o = s && typeof s == 'object' && Array.isArray(s.colors) && JSON.parse(JSON.stringify(s, function (k, v) {

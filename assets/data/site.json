@@ -25,7 +25,7 @@
         {"title": "Templates, invitations and print", "items": ["template-gallery", "invitation-maker", "wedding-invitations", "birthday-invitations", "menu-maker", "bulk-certificates", "upi-shop-display", "upscale-image"]},
         {"title": "Expert mode", "items": ["expert", "colour-grading", "creative-effects", "portrait-retouching", "raw-develop", "hdr-merge", "product-shadows"]},
         {"title": "Share and keep", "items": ["carousel-maker", "process-replay", "template-links", "embed-design", "open-design-format"]},
-        {"title": "Quick fixes in the studio", "items": ["meme", "frames", "upscale", "compare", "redact-photo"]},
+        {"title": "Quick fixes in the studio", "items": ["meme", "frames", "upscale", "compare", "redact-photo", "gradient-maker"]},
         {"title": "Quick makers: posts and photos", "items": ["quote-cards", "review-cards", "receipt-lists", "milestone-cards", "palette-poster", "film-looks", "movie-poster", "album-cover", "front-page", "screenshot-beautifier", "photobooth-strip", "recap-collage", "link-preview-cards", "app-store-screenshots"]},
         {"title": "Quick makers: print, events and business", "items": ["printables", "calendar-planner", "chore-charts", "labels-tags", "sticker-sheets", "photo-books", "mini-zines", "event-kit", "invitations-qr", "qr-posters", "wifi-sign", "pay-poster", "catalogue-maker", "menu-maker"]},
         {"title": "Sizes and formats for online forms", "items": ["compress-image-to-10kb", "compress-image-to-20kb", "compress-image-to-50kb", "compress-image-to-100kb", "compress-image-to-200kb", "resize-signature", "passport-size-photo-maker", "png-to-jpg", "jpg-to-png", "webp-to-png", "webp-to-jpg", "png-to-webp", "jpg-to-webp", "avif-to-jpg"]},
@@ -855,9 +855,10 @@
       "launch": "studio/?tool=cutout",
       "launchLabel": "Remove a background",
       "panel": "cutout",
+      "tool": "remover",
       "art": "background",
       "does": ["Quality options: Quick (about 5 MB), More detail and People and portraits (about 44 MB each), and on a computer with a recent graphics card, larger and sharper ones", "Recommends the best option this device can run, and says whether each one will run before you use it", "Brush to erase or restore edges, or to cut a subject out by hand", "Put the subject on a transparent, colour or blurred backdrop, with an optional outline", "Your original photo is kept: show it again at any time"],
-      "steps": ["Open a photo in the studio, then choose Remove background.", "Check the option the panel recommends. The first time, its model is fetched to this device: a small one downloads quietly with a progress chip, and a large one asks first.", "Touch up the edges with the brush, choose a backdrop and download."],
+      "steps": ["Drop a photo on this page, or open one in the studio and choose Remove background.", "Check the option it recommends. The first time, its model is fetched to this device: a small one downloads quietly with a progress chip, and a large one asks first.", "Touch up the edges with the brush, choose a backdrop and download."],
       "privacy": "The model is downloaded from this site to this browser once and runs on this device. Your photo is never sent to a server. Models are listed in the storage manager, where you can delete them.",
       "faq": [
         ["Why is it labelled Beta?", "Results depend on the photo. It works best on one clear subject that stands out from its background. Crowded scenes, fine hair and glass can need touching up with the brush."],
@@ -1327,10 +1328,11 @@
       "launch": "pdf-studio/?panel=bulk&job=protect",
       "launchLabel": "Protect a PDF",
       "panel": "bulk",
+      "tool": "pdflock",
       "job": "protect",
       "art": "office",
       "does": ["AES-256 encryption, with AES-128 for older apps", "Set what readers may do: printing, copying, changing, comments and forms. These are requests that some apps ignore", "A password suggestion and strength meter", "Lock or unlock several PDFs at once and get a zip", "Remove a password you know"],
-      "steps": ["Open Bulk, then Password-protect or unlock, and choose the PDFs.", "Type a password twice, or tap Suggest.", "Protect, then download the locked copy and test it once with the password."],
+      "steps": ["Drop a PDF on this page, or open Bulk in the PDF Studio and choose Password-protect or unlock.", "Type a password twice. The page says how strong it is.", "Protect, then download the locked copy and test it once with the password."],
       "privacy": "The file and the password stay on this device. Passwords are not stored or sent anywhere, and your original file is not changed.",
       "faq": [
         ["What if I forget the password?", "It cannot be recovered, not by JustEdit and not by anyone else. Keep the password safe, and keep your original."],
@@ -1450,10 +1452,11 @@
       "launch": "pdf-studio/?panel=bulk&job=compress",
       "launchLabel": "Compress a PDF",
       "panel": "bulk",
+      "tool": "pdfsize",
       "job": "compress",
       "art": "doc",
       "does": ["Targets: Email (10 MB), under 2 MB, under 500 KB, or a size you type", "Tidies the file first, with no change in quality", "Then makes photos lighter, one step at a time; text and drawings stay sharp", "Several PDFs at once, as a zip", "Optionally removes document details such as author and dates"],
-      "steps": ["Open Bulk, then Compress to a size, and choose the PDFs.", "Pick a target size.", "Compress, and download the result."],
+      "steps": ["Drop a PDF on this page, or open several in the PDF Studio.", "Pick a target size.", "Compress, check the size it reached, and download the result."],
       "privacy": "Compression runs on this device. Nothing is uploaded.",
       "faq": [
         ["Will text stay sharp?", "Yes, by default. Only photos are made lighter, and some images, such as CMYK and scans, are left exactly as they are."],
@@ -3837,10 +3840,12 @@
       "launch": "pdf-studio/?panel=bulk&job=compress&target=100kb",
       "launchLabel": "Compress to 100 KB",
       "panel": "bulk",
+      "tool": "pdfsize",
+      "toolOpts": {"target": "100kb"},
       "job": "compress",
       "art": "office",
       "does": ["Aims under 100,000 bytes, so the file also passes a site that counts 1 KB as 1,024 bytes", "Tidies the file first without any change in quality", "Then lowers the resolution and quality of photos and scans one step at a time, stopping at the first that fits", "Text and drawings stay sharp and selectable", "If text-only compression cannot reach 100 KB, it says so and offers to turn pages into pictures, only if you choose"],
-      "steps": ["Open the compressor: Under 100 KB is already chosen.", "Choose the PDF (or several).", "Press Compress, check the size and the note, and download."],
+      "steps": ["Drop the PDF on this page: Under 100 KB is already chosen.", "It is compressed at once. Check the size it reached and the note.", "Download the smaller PDF, or open it in the PDF Studio to do several at once."],
       "privacy": "The PDF is read and rewritten by your browser on this device. It is never uploaded, so it is fine for payslips, ID copies and signed contracts. Once the app is installed it works offline.",
       "faq": [
         ["Will a 10-page scan fit in 100 KB?", "Sometimes. A scan is all picture, so it can only get lighter by losing detail. The result shows the size it reached; if it is still too big, you can let pages become pictures at a lower resolution, or send fewer pages."],
@@ -3868,10 +3873,12 @@
       "launch": "pdf-studio/?panel=bulk&job=compress&target=200kb",
       "launchLabel": "Compress to 200 KB",
       "panel": "bulk",
+      "tool": "pdfsize",
+      "toolOpts": {"target": "200kb"},
       "job": "compress",
       "art": "office",
       "does": ["Aims under 200,000 bytes, which passes either way a portal counts a kilobyte", "Lossless clean-up first: duplicates, unused parts and thumbnails removed", "Photos and scans resized and saved lighter, one step at a time", "Text stays selectable and searchable", "Several PDFs at once, downloaded as a zip"],
-      "steps": ["Open the compressor: Under 200 KB is already chosen.", "Choose one PDF or several.", "Press Compress and download the result."],
+      "steps": ["Drop the PDF on this page: Under 200 KB is already chosen.", "It is compressed at once. Check the size it reached and the note.", "Download the smaller PDF, or open it in the PDF Studio to do several at once."],
       "privacy": "The PDF is read and rewritten by your browser on this device. It is never uploaded, so it is fine for payslips, ID copies and signed contracts. Once the app is installed it works offline.",
       "faq": [
         ["What if it cannot reach 200 KB?", "It tells you, and offers to turn pages into pictures, which makes them smaller but means text can no longer be selected. You choose."],
@@ -3898,10 +3905,12 @@
       "launch": "pdf-studio/?panel=bulk&job=compress&target=500kb",
       "launchLabel": "Compress to 500 KB",
       "panel": "bulk",
+      "tool": "pdfsize",
+      "toolOpts": {"target": "500kb"},
       "job": "compress",
       "art": "office",
       "does": ["Aims under 500,000 bytes", "Tidies first, without any change in quality", "Makes photos and scans lighter step by step, stopping at the first that fits", "Leaves CMYK, masked and JPEG 2000 images exactly as they are", "Text and links keep working"],
-      "steps": ["Open the compressor: Under 500 KB is already chosen.", "Choose the PDF.", "Press Compress, read the result and download."],
+      "steps": ["Drop the PDF on this page: Under 500 KB is already chosen.", "It is compressed at once. Check the size it reached and the note.", "Download the smaller PDF, or open it in the PDF Studio to do several at once."],
       "privacy": "The PDF is read and rewritten by your browser on this device. It is never uploaded, so it is fine for payslips, ID copies and signed contracts. Once the app is installed it works offline.",
       "faq": [
         ["Can I merge files first?", "Yes. Merge them in the PDF Studio, then compress the one file, so the whole set fits the limit."],
@@ -3928,10 +3937,12 @@
       "launch": "pdf-studio/?panel=bulk&job=compress&target=1mb",
       "launchLabel": "Compress to 1 MB",
       "panel": "bulk",
+      "tool": "pdfsize",
+      "toolOpts": {"target": "1mb"},
       "job": "compress",
       "art": "office",
       "does": ["Aims under 1,000,000 bytes", "Stops at the highest quality that fits", "Text and drawings untouched", "One PDF or many at once", "Optional: remove author, software and dates"],
-      "steps": ["Open the compressor: Under 1 MB is already chosen.", "Choose the PDF or PDFs.", "Press Compress and download."],
+      "steps": ["Drop the PDF on this page: Under 1 MB is already chosen.", "It is compressed at once. Check the size it reached and the note.", "Download the smaller PDF, or open it in the PDF Studio to do several at once."],
       "privacy": "The PDF is read and rewritten by your browser on this device. It is never uploaded, so it is fine for payslips, ID copies and signed contracts. Once the app is installed it works offline.",
       "faq": [
         ["How small can a PDF get?", "It depends on what is inside. Text-only PDFs are already small; scans and photos can shrink a lot. The result says what it did."],
@@ -3958,10 +3969,12 @@
       "launch": "pdf-studio/?panel=bulk&job=compress&target=2mb",
       "launchLabel": "Compress to 2 MB",
       "panel": "bulk",
+      "tool": "pdfsize",
+      "toolOpts": {"target": "2mb"},
       "job": "compress",
       "art": "office",
       "does": ["Aims under 2,000,000 bytes", "Lossless clean-up, then lighter photos and scans one step at a time", "Text stays selectable and searchable", "Several PDFs at once, downloaded as a zip", "Pages become pictures only if you choose"],
-      "steps": ["Open the compressor: Under 2 MB is already chosen.", "Choose the PDFs.", "Press Compress and download the PDF or the zip."],
+      "steps": ["Drop the PDF on this page: Under 2 MB is already chosen.", "It is compressed at once. Check the size it reached and the note.", "Download the smaller PDF, or open it in the PDF Studio to do several at once."],
       "privacy": "The PDF is read and rewritten by your browser on this device. It is never uploaded, so it is fine for payslips, ID copies and signed contracts. Once the app is installed it works offline.",
       "faq": [
         ["Do I need an account or an install?", "No. It runs in the browser. Install it if you want it to work offline."],
@@ -4166,10 +4179,11 @@
       "launch": "studio/?tool=upscale",
       "launchLabel": "Upscale a photo",
       "panel": "apps",
+      "tool": "upscale",
       "panelOpts": {"app": "upscale"},
       "art": "edit",
       "does": ["2× or 4× bigger", "AI detail with a model of about 5 MB, downloaded once when you first use it, then offline", "Standard method with no download, for a quick enlargement", "Shows how long this photo will take on this device before it starts", "Keeps your crop and edits; download the design or just the enlarged photo"],
-      "steps": ["Open a photo in the studio and select it.", "Open Upscale, choose 2× or 4× and the method.", "Wait for the result, compare, and download."],
+      "steps": ["Drop a photo on this page, or open one in the studio and choose Upscale.", "Choose 2× or 4× and the method.", "Wait for the result, compare it with the original, and download."],
       "privacy": "Your photo never leaves this device. The AI model is downloaded once, when you ask for it, and then runs offline in your browser.",
       "faq": [
         ["How big a photo can it upscale?", "It depends on the device. The panel says when a photo is too large for the AI method here and offers Standard instead."],
@@ -4627,10 +4641,12 @@
       "launch": "pdf-studio/?panel=bulk&job=compress&target=50kb",
       "launchLabel": "Compress to 50 KB",
       "panel": "bulk",
+      "tool": "pdfsize",
+      "toolOpts": {"target": "50kb"},
       "job": "compress",
       "art": "office",
       "does": ["Aims under 50,000 bytes, so the file also passes a site that counts 1 KB as 1,024 bytes", "Tidies the file first without any change in quality", "Then lowers the resolution and quality of photos and scans one step at a time, stopping at the first that fits", "Text and drawings stay sharp and selectable", "If text-only compression cannot reach 50 KB, it says so and offers to turn pages into pictures, only if you choose"],
-      "steps": ["Open the compressor: Under 50 KB is already chosen.", "Choose the PDF (or several).", "Press Compress, check the size and the note, and download."],
+      "steps": ["Drop the PDF on this page: Under 50 KB is already chosen.", "It is compressed at once. Check the size it reached and the note.", "Download the smaller PDF, or open it in the PDF Studio to do several at once."],
       "privacy": "The PDF is read and rewritten by your browser on this device. It is never uploaded, so it is fine for payslips, ID copies and signed contracts. Once the app is installed it works offline.",
       "faq": [
         ["Will a scanned page fit in 50 KB?","Sometimes. A scan is all picture, so it can only get lighter by losing detail. The result shows the size it reached; if it is still too big, you can let pages become pictures at a lower resolution, or send fewer pages."],
@@ -4658,10 +4674,12 @@
       "launch": "pdf-studio/?panel=bulk&job=compress&target=300kb",
       "launchLabel": "Compress to 300 KB",
       "panel": "bulk",
+      "tool": "pdfsize",
+      "toolOpts": {"target": "300kb"},
       "job": "compress",
       "art": "office",
       "does": ["Aims under 300,000 bytes, so the file also passes a site that counts 1 KB as 1,024 bytes", "Tidies the file first without any change in quality", "Then lowers the resolution and quality of photos and scans one step at a time, stopping at the first that fits", "Text and drawings stay sharp and selectable", "If text-only compression cannot reach 300 KB, it says so and offers to turn pages into pictures, only if you choose"],
-      "steps": ["Open the compressor: Under 300 KB is already chosen.", "Choose the PDF (or several).", "Press Compress, check the size and the note, and download."],
+      "steps": ["Drop the PDF on this page: Under 300 KB is already chosen.", "It is compressed at once. Check the size it reached and the note.", "Download the smaller PDF, or open it in the PDF Studio to do several at once."],
       "privacy": "The PDF is read and rewritten by your browser on this device. It is never uploaded, so it is fine for payslips, ID copies and signed contracts. Once the app is installed it works offline.",
       "faq": [
         ["Will a 10-page scan fit in 300 KB?","Sometimes. A scan is all picture, so it can only get lighter by losing detail. The result shows the size it reached; if it is still too big, you can let pages become pictures at a lower resolution, or send fewer pages."],
@@ -4879,6 +4897,84 @@
       ],
       "related": ["pdf-to-word", "pdf-to-excel", "tool:pdf-to-jpg", "word-to-pdf"],
       "keywords": ["pdf to powerpoint", "pdf to ppt", "pdf to pptx", "convert pdf to powerpoint", "pdf to slides", "pdf to presentation"]
+    },
+    {
+      "id": "gradient-maker",
+      "kind": "feature",
+      "status": "live",
+      "updated": "2026-12-10",
+      "url": "gradient-maker/",
+      "title": "Gradient maker",
+      "icon": "palette",
+      "parents": [
+        "photo"
+      ],
+      "audiences": [
+        "social",
+        "business"
+      ],
+      "headline": "Make a gradient {in seconds, free.}",
+      "metaTitle": "Gradient maker: mesh, grainy, wavy and linear gradients, free",
+      "description": "Make mesh, grainy, wavy, linear, radial and conic gradients, 24 shapes in all, with colour stops and presets. Download PNG or SVG, or copy the CSS.",
+      "tagline": "Mesh, grainy, wavy and 21 more gradient shapes, as PNG, SVG or CSS",
+      "summary": "Make a gradient right on this page. Add, drag and remove colour stops, turn the angle dial, and switch between 24 shapes: linear, radial, conic and mesh, grainy blobs, waves and dunes, silk, holographic, light leaks and more. Add grain, warp and a vignette. Start from a ready-made preset or press Surprise me. Download it as a PNG at any size or as an SVG, copy the CSS, or open it in the Design Studio to put text and photos on top.",
+      "toolLead": "Pick a shape, from smooth linear to grainy blobs and waves, drag the colour stops, and download a PNG or SVG or copy the CSS. It all happens on this device.",
+      "launch": "studio/?tool=gradient-maker",
+      "launchLabel": "Make a gradient",
+      "panel": "background",
+      "panelOpts": {
+        "tab": "gradients"
+      },
+      "tool": "gradient",
+      "art": "background",
+      "does": [
+        "Linear, radial, conic and mesh, plus more shapes such as aurora, silk and grain",
+        "Colour stops you can add, drag and remove, with a hex box for exact colours",
+        "An angle dial with quick buttons for right, down, left and up",
+        "16 ready-made presets and a Surprise me button",
+        "Download a PNG at social and wallpaper sizes, an SVG, or copy the CSS"
+      ],
+      "steps": [
+        "Pick a shape and a preset, or press Surprise me.",
+        "Drag the colour stops and turn the dial until it looks right.",
+        "Download a PNG or SVG, copy the CSS, or open it in the Design Studio."
+      ],
+      "privacy": "The gradient is drawn by your browser on this device. Nothing is uploaded, and the page keeps working offline.",
+      "faq": [
+        [
+          "Can I use the gradient in my own website?",
+          "Yes. Copy CSS gives you a background you can paste into a style sheet. Linear, radial and conic gradients copy exactly; mesh and the other shapes copy as a close match, so download a PNG when you need the exact look."
+        ],
+        [
+          "Why is SVG not offered for every shape?",
+          "SVG suits linear and radial gradients. Conic, mesh and the textured shapes are drawn pixel by pixel, so download them as a PNG."
+        ],
+        [
+          "How do I add or remove a colour?",
+          "Click or tap the colour bar to add a stop with the colour under it. Drag a stop to move it, or drag it off the bar to remove it. You can also select a stop and press Remove or Delete."
+        ],
+        [
+          "What does Open in Design Studio do?",
+          "It opens the same gradient as the page background of a new design in the Design Studio, where you can add text, photos and shapes, and edit the gradient again."
+        ]
+      ],
+      "related": [
+        "photo-backgrounds",
+        "background-remover",
+        "brand-kit",
+        "text-on-photos"
+      ],
+      "keywords": [
+        "gradient maker",
+        "gradient generator",
+        "css gradient",
+        "mesh gradient",
+        "gradient background",
+        "linear gradient",
+        "radial gradient",
+        "conic gradient",
+        "gradient wallpaper"
+      ]
     }
   ],
   "comparisons": [

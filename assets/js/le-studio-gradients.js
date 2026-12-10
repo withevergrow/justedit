@@ -4,7 +4,11 @@
    gradients. The editor: shape, a dropdown of 100 palettes plus the brand kit, colours you can add, remove, reorder or take
    from a photo, the shape's controls, warp, grain (amount, size, mono or colour), vignette, mesh points dragged on the
    page, and the outputs (page, layer, fill, PNG, JPG, CSS). Live previews are drawn by the real engine in a worker. A
-   gradient is plain data (LE.Scene.richOf, le-objects.js) drawn by le-gradients.js; see docs/FORMAT-DESIGN.md. */
+   gradient is plain data (LE.Scene.richOf, le-objects.js) drawn by le-gradients.js; see docs/FORMAT-DESIGN.md.
+   The editor's controls come from le-grad-editor.js (shared with the /gradient-maker/ page): a Linear · Radial · Conic ·
+   Mesh switch above every other shape, a stop bar (click to add, drag to move, pull off to remove, keys and touch),
+   swatches from the design and the brand kit, an angle dial, and a line that says whether text on it will read well.
+   Background → Gradient opened with { edit: true } (studio/?tool=gradient-maker) goes straight to the editor. */
 (function () {
   'use strict';
   var LE = window.LE;
@@ -36,7 +40,7 @@
 
   /* view: the gallery or the editor; mode: what the editor edits (the page, or the fill of ids); target: what a tile tap
      applies to when shapes or text are selected; stype: the studio looks' filter. */
-  var ST = { view: 'gallery', mode: 'page', ids: null, target: 'page', palOpen: false, palCat: '', palQ: '', points: false, stype: '', allStudio: false };
+  var ST = { view: 'gallery', mode: 'page', ids: null, target: 'page', palOpen: false, palCat: '', palQ: '', points: false, stype: '', allStudio: false, shapesOpen: false };
 
   /* ---------- Applying ---------- */
   function fillable(l) { return !!l && !l.locked && ((l.type === 'shape' && l.shape !== 'line' && l.shape !== 'dashed-line') || l.type === 'text'); }
@@ -105,8 +109,10 @@
   function aspect(c) { var d = c.doc(); return clamp(d.height / Math.max(1, d.width), 0.5, 1.6); }
 
   /* ---------- The gallery ---------- */
-  P._bgGradients = function (c, host, bg, view) {
+  P._bgGradients = function (c, host, bg, view, o) {
     icons(c);
+    /* studio/?tool=gradient-maker (and the /gradient-maker/ page's hand-off): the editor for the page's gradient, once. */
+    if (o && o.edit && !o._editTaken) { o._editTaken = true; if (pageSpec(c)) { ST.view = 'edit'; ST.mode = 'page'; ST.ids = null; } }
     host.appendChild(c.h('<div class="le-load-wait" aria-busy="true"><span class="skel skel-cards"></span></div>'));
     engine().then(function (G) {
       if (!host.isConnected) return;
@@ -415,6 +421,35 @@
     return Promise.resolve(p).then(function (k) { kitCache = (k && Array.isArray(k.colors) ? k.colors : []).filter(function (x) { return typeof x === 'string'; }).slice(0, 9); return kitCache; }, function () { return []; });
   }
   P._kitColors = function () { kitCache = null; return kitColors(); };
+  /* Swatches for the stop bar: the colours already in the design (layers, text, a plain page colour), the brand kit,
+     then recently used colours. Hex only, no repeats, 16 at most. */
+  function designColors(c) {
+    var out = [], seen = {};
+    function add(v) {
+      if (typeof v !== 'string') return;
+      var m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(v.trim());
+      if (!m) return;
+      var x = m[1].length === 3 ? m[1].replace(/./g, '$&$&') : m[1];
+      x = '#' + x.toUpperCase();
+      if (!seen[x]) { seen[x] = 1; out.push(x); }
+    }
+    var d = c.doc();
+    (d.layers || []).forEach(function (l) {
+      if (!l || l.hidden) return;
+      var f = l.fill;
+      if (typeof f === 'string') add(f);
+      else if (f && f.type !== 'rich') { add(f.color); if (Array.isArray(f.colors)) f.colors.forEach(add); }
+      add(l.color);
+      if (l.stroke) add(typeof l.stroke === 'string' ? l.stroke : l.stroke.color);
+    });
+    var bg = d.background;
+    if (bg && !bg.spec) add(bg.color);
+    return kitColors().then(function (kit) { return kit; }, function () { return []; }).then(function (kit) {
+      kit.forEach(add);
+      ((c.S && c.S.recentColors) || []).forEach(add);
+      return out.slice(0, 16);
+    });
+  }
 
   /* ---------- The editor ---------- */
   var SL = {
@@ -448,10 +483,21 @@
       paintArt(head.querySelector('.sxg-cur-art'), x, 112, 112);
     }
     headInfo(s);
+    var GE = window.LEGradEditor;
+    /* Will text on it read well? Worked out on the real render, said in plain words, with "Aa" samples on the gradient. */
+    var read = GE ? GE.readable({ G: G }) : null;
+    if (read) { read.el.classList.add('sxg-read'); read.el.setAttribute('data-le-help', 'gradients.readable'); host.appendChild(read.el); read.update(s); }
 
-    /* Shape: the studio's nine, then the earlier styles, each drawn in the current colours. */
+    /* Shape: Linear · Radial · Conic · Mesh as a switch; every shape (the studio's nine, then the earlier styles, each drawn
+       in the current colours) in a fold below it, open when the gradient is one of those. */
+    var MAIN = [['linear', 'Linear'], ['radial', 'Radial'], ['conic', 'Conic'], ['mesh', 'Mesh']];
+    function isMain(id) { return MAIN.some(function (m) { return m[0] === id; }); }
     var shapeSec = c.ui.section('Shape');
     shapeSec.setAttribute('data-le-help', 'gradients.shape');
+    var sbody = shapeSec.querySelector('.sx-sec-body');
+    var tsw = GE ? GE.typeSwitch({ value: s.type, items: MAIN, label: 'Gradient type', onChange: function (id) { var cur = current(c); if (cur && cur.type !== id) put(c, G.withType(cur, id)); } }) : null;
+    if (tsw) { tsw.el.classList.add('sxg-switch'); sbody.appendChild(tsw.el); }
+    var fold = c.h('<details class="sxg-shapes"><summary><span>All shapes</span><span class="sx-count"></span>' + c.ic('chevDown') + '</summary></details>');
     var types = c.h('<div class="sxg-types" role="radiogroup" aria-label="Gradient shape"></div>');
     var studioIds = (G.studioTypes || []).map(function (t) { return t.id; });
     var order = (G.studioTypes || []).concat(G.types.filter(function (t) { return studioIds.indexOf(t.id) < 0; }));
@@ -463,38 +509,85 @@
       b.onclick = function () { var cur = current(c); if (cur.type === t.id) return; put(c, G.withType(cur, t.id)); };
       types.appendChild(b);
     });
-    shapeSec.querySelector('.sx-sec-body').appendChild(types);
+    fold.querySelector('.sx-count').textContent = order.length;
+    fold.appendChild(types);
     var arrange = c.h('<button type="button" class="sx-chip sxg-rearrange" data-le-help="gradients.rearrange">' + c.ic('dice') + '<span>New arrangement</span></button>');
     arrange.onclick = function () { var n = clone(current(c)); n.seed = rnd(); delete n.points; delete n.id; put(c, n); };
-    shapeSec.querySelector('.sx-sec-body').appendChild(arrange);
+    sbody.appendChild(fold);
+    sbody.appendChild(arrange);
     host.appendChild(shapeSec);
     function paintTypes(x) {
+      types.querySelectorAll('.sxg-type').forEach(function (b) { b.setAttribute('aria-checked', String(b.getAttribute('data-type') === x.type)); });
+      if (!fold.open) return;
       var k = dpr();
       types.querySelectorAll('.sxg-type').forEach(function (b) {
         var id = b.getAttribute('data-type');
-        b.setAttribute('aria-checked', String(id === x.type));
         var v = G.withType(x, id);
         if (id === x.type) v = x;
         paintArt(b.querySelector('.sxg-art'), v, Math.round(76 * k), Math.round(57 * k));
       });
+      /* The chosen shape is in view in the row (a hand-over or a preset can pick one far along it), without moving the panel. */
+      requestAnimationFrame(function () {
+        var on = types.querySelector('.sxg-type[aria-checked="true"]');
+        if (!on || types.scrollWidth <= types.clientWidth) return;
+        var r = on.getBoundingClientRect(), box = types.getBoundingClientRect();
+        if (r.left < box.left || r.right > box.right) types.scrollLeft += (r.left + r.width / 2) - (box.left + box.width / 2);
+      });
     }
+    fold.open = !tsw || ST.shapesOpen || !isMain(s.type);
+    fold.addEventListener('toggle', function () { ST.shapesOpen = fold.open; if (fold.open) paintTypes(current(c) || s); });
     paintTypes(s);
 
-    /* Palette: the dropdown. */
-    var palSec = c.ui.section('Palette', '<span class="sx-count">' + G.palettes.length + '</span>');
-    var pal = palettePicker(c, G, function () { return current(c); }, function (colors, id) { put(c, G.withPalette(current(c), colors, id)); });
-    palSec.querySelector('.sx-sec-body').appendChild(pal);
-    host.appendChild(palSec);
-
-    /* Colours: change, add, remove, reorder; from a photo, the brand kit, reversed, or new ones with taste. */
+    /* Colours: the stop bar (click to add the colour under the pointer, drag to move, pull off to remove; the shapes that
+       ignore positions keep even slots and drag to reorder), swatches from the design, then the quick actions. */
     var colSec = c.ui.section('Colours');
     colSec.setAttribute('data-le-help', 'gradients.colors');
     var cols = c.h('<div class="sxg-cols"></div>');
-    var row = P._colorRow(c, {
-      get: function () { var x = current(c); return x ? x.colors.slice() : []; }, min: 2, max: 6, help: 'gradients.colors',
-      set: function (list, key) { put(c, G.withPalette(current(c), list, null), key ? 'gcol' + key : null); }
-    });
-    cols.appendChild(row);
+    var SLOTS = ['mesh', 'aurora', 'liquid', 'orbs', 'ribbons', 'blobs', 'stripes', 'spot'];
+    var gk = 0, live = false, pk = null, bar = null, row = null;
+    /* The bar's colours and stops on top of the gradient as it is now (an angle or slider change since is kept). */
+    function merged(x) {
+      var now = current(c), cur = clone(now);
+      if (!cur || !x || !x.colors) return null;
+      cur.colors = x.colors.slice();
+      if (Array.isArray(x.stops)) cur.stops = x.stops.slice(); else delete cur.stops;
+      if (Array.isArray(cur.points)) cur.points.forEach(function (q, k) { q.color = cur.colors[k % cur.colors.length]; });
+      if (cur.colors.join() !== now.colors.join()) delete cur.palette;
+      return cur;
+    }
+    function makeBar(x) {
+      return GE.stopBar({
+        G: G, spec: x, max: 9, slots: SLOTS.indexOf(x.type) >= 0,
+        onInput: function (n) { if (!live) { live = true; gk++; } G.drag(true); put(c, merged(n), 'gstop' + gk); },
+        onCommit: function (n) { var k = pk ? 'gpick' + pk : live ? 'gstop' + gk : null; live = false; pk = null; G.drag(false); put(c, merged(n), k); },
+        pickColor: function (anchor, value, cb) {
+          var pop = P._colorPop || function (cc, a, oo) { cc.colorPop(a, oo); };
+          pop(c, anchor, { value: value, title: 'Colour', onChange: function (v, key) { if (typeof v !== 'string') return; pk = key || null; cb(v, false); } });
+        }
+      });
+    }
+    var sw = null;
+    if (GE) {
+      bar = makeBar(s);
+      bar.el.setAttribute('data-le-help', 'gradients.stops');
+      cols.appendChild(bar.el);
+      sw = GE.swatches({ label: 'From your design: tap for the selected colour, or drag onto the bar', colors: [], onPick: function (col) { if (bar) bar.apply(col); }, dropTarget: function () { return bar; } });
+      sw.el.hidden = true;
+      cols.appendChild(sw.el);
+      /* A design with no colours of its own yet gets a few basics, so a swatch is always one tap away. */
+      designColors(c).then(function (list) {
+        var basics = !list.length;
+        if (basics) list = ['#FFFFFF', '#111113', '#FF5E7E', '#FFB36B', '#FFE27A', '#6EE7B7', '#38BDF8', '#7A3CFF'];
+        sw.el.querySelector('.lge-sw-l').textContent = basics ? 'Tap a colour for the selected stop, or drag it onto the bar' : 'From your design: tap for the selected colour, or drag onto the bar';
+        sw.set(list); sw.el.hidden = false;
+      });
+    } else {
+      row = P._colorRow(c, {
+        get: function () { var x = current(c); return x ? x.colors.slice() : []; }, min: 2, max: 6, help: 'gradients.colors',
+        set: function (list, key) { put(c, G.withPalette(current(c), list, null), key ? 'gcol' + key : null); }
+      });
+      cols.appendChild(row);
+    }
     var acts = c.h('<div class="sx-chips sxg-col-acts"></div>');
     function act(label, icon, help, fn) { var b = c.h('<button type="button" class="sx-chip" data-le-help="' + help + '" data-le-help-at="none">' + c.ic(icon) + '<span>' + c.esc(label) + '</span></button>'); b.onclick = fn; acts.appendChild(b); return b; }
     act('Random colours', 'dice', 'gradients.randomColors', function () { put(c, G.randomColors(current(c), rnd())); });
@@ -507,11 +600,32 @@
         put(c, G.withPalette(current(c), kit.slice(0, 6), null));
       });
     });
-    act('Reverse', 'swap', 'gradients.reverse', function () { var n = clone(current(c)); n.colors.reverse(); if (Array.isArray(n.points)) n.points.forEach(function (p, j) { p.color = n.colors[j % n.colors.length]; }); delete n.palette; put(c, n); });
+    /* Reverse: the colours run the other way, their stops mirrored (a stop at 20% moves to 80%). */
+    act('Reverse', 'swap', 'gradients.reverse', function () {
+      var cur = current(c);
+      if (G.reverse) { put(c, G.reverse(cur)); return; }
+      var n = clone(cur); n.colors.reverse(); if (Array.isArray(n.points)) n.points.forEach(function (p, j) { p.color = n.colors[j % n.colors.length]; }); delete n.palette; put(c, n);
+    });
     cols.appendChild(acts);
     colSec.querySelector('.sx-sec-body').appendChild(cols);
     host.appendChild(colSec);
-    function drawCols() { row._sync(); }
+    function drawCols(x) {
+      if (row) { row._sync(); return; }
+      if (!bar) return;
+      var slots = SLOTS.indexOf(x.type) >= 0;
+      if (slots !== bar.el.classList.contains('is-slots')) {
+        var keep = bar.selected(), nb = makeBar(x);
+        nb.el.setAttribute('data-le-help', 'gradients.stops');
+        bar.el.replaceWith(nb.el); bar = nb;
+        bar.select(Math.min(keep, x.colors.length - 1));
+      } else bar.set(x);
+    }
+
+    /* Palette: the dropdown. */
+    var palSec = c.ui.section('Palette', '<span class="sx-count">' + G.palettes.length + '</span>');
+    var pal = palettePicker(c, G, function () { return current(c); }, function (colors, id) { put(c, G.withPalette(current(c), colors, id)); });
+    palSec.querySelector('.sx-sec-body').appendChild(pal);
+    host.appendChild(palSec);
 
     /* Controls: the type's own names for them, then warp. */
     var adj = c.ui.section('Adjust');
@@ -522,8 +636,20 @@
     var fb = fin.querySelector('.sx-sec-body');
     host.appendChild(fin);
     var sliders = {};
+    var ak = 0, alive = false;
     function slider(k, label, parent) {
       var d = SL[k], x = current(c), t = G.type(x.type);
+      /* The angle: a dial you drag round (snaps to the 45 degree marks), quick directions, or a number. */
+      if (k === 'angle' && GE) {
+        var wrap = c.h('<div class="sxg-dial" data-le-help="gradients.control.angle"></div>');
+        var dl = GE.angleDial({ value: valOf(G, x, 'angle'), label: label,
+          onInput: function (v) { if (!alive) { alive = true; ak++; } var cur = clone(current(c)); cur.angle = v; G.drag(true); put(c, cur, 'gangle' + ak); },
+          onCommit: function (v) { var cur = clone(current(c)); cur.angle = v; G.drag(false); put(c, cur, alive ? 'gangle' + ak : null); alive = false; } });
+        wrap.appendChild(dl.el);
+        parent.appendChild(wrap);
+        sliders[k] = { set: dl.set };
+        return;
+      }
       var dflt = k === 'angle' ? (t.defaults.angle || 0) : k === 'grainSize' ? 100 : k === 'grain' ? Math.round((t.defaults.grain || 0) * 100) : Math.round((t.defaults[k] || 0) * d[4]);
       var n = c.ui.slider({
         label: label, min: d[0], max: d[1], step: d[2], value: valOf(G, x, k), reset: dflt, fmt: function (v) { return v + d[3]; },
@@ -626,20 +752,26 @@
     }
     drawUse();
 
-    var lastType = s.type, lastPal = s.palette + '|' + s.colors.join(), lastNoise = s.noise, t1 = 0;
+    var lastType = s.type, lastPal = s.palette + '|' + s.colors.join() + '|' + (s.stops || []).join(), lastNoise = s.noise, t1 = 0;
     view.sync.push(function () {
       var x = current(c);
       if (!x) { ST.view = 'gallery'; points(c, false); redraw(c); return; }
-      if (x.type !== lastType) { lastType = x.type; drawSliders(x); drawMesh(x); paintTypes(x); drawUse(); }
+      if (x.type !== lastType) {
+        lastType = x.type; drawSliders(x); drawMesh(x); drawUse();
+        if (tsw) tsw.set(x.type);
+        if (!isMain(x.type) && !fold.open) fold.open = true;
+        paintTypes(x);
+      }
       else {
         Object.keys(sliders).forEach(function (k) { sliders[k].set(valOf(G, x, k)); });
         if (x.noise !== lastNoise) { lastNoise = x.noise; drawSliders(x); }
         if (ST.points) placePoints(c);
       }
-      var pk = x.palette + '|' + x.colors.join();
-      if (pk !== lastPal) { lastPal = pk; drawCols(); pal._sync(); clearTimeout(t1); t1 = setTimeout(function () { if (types.isConnected) paintTypes(current(c) || x); }, 200); }
+      var pkey = x.palette + '|' + x.colors.join() + '|' + (x.stops || []).join();
+      if (pkey !== lastPal) { lastPal = pkey; pal._sync(); clearTimeout(t1); t1 = setTimeout(function () { if (types.isConnected) paintTypes(current(c) || x); }, 200); }
+      drawCols(x);
       clearTimeout(headInfo._t);
-      headInfo._t = setTimeout(function () { var y = current(c); if (y && head.isConnected) headInfo(y); }, 180);
+      headInfo._t = setTimeout(function () { var y = current(c); if (y && head.isConnected) { headInfo(y); if (read) read.update(y); } }, 180);
     });
   }
   /* The gradient as a layer of its own (a page-sized shape filled with it): selecting it later reopens this editor. */

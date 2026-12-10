@@ -133,6 +133,7 @@
         "kind": { "const": "rich" },
         "type": { "enum": ["mesh", "aurora", "conic", "liquid", "grainy", "silk", "holo", "orbs", "dunes", "arch", "sunburst", "rings", "ribbons", "glow", "vignette", "leak", "clouds", "metal", "linear", "radial"] },
         "colors": { "type": "array", "minItems": 2, "maxItems": 9, "items": { "$ref": "#/$defs/color" } },
+        "stops": { "description": "Optional colour stops: one position (0-1) per colour, in rising order, as in a CSS gradient. Left out, the colours are evenly spaced.", "type": "array", "minItems": 2, "maxItems": 9, "items": { "type": "number", "minimum": 0, "maximum": 1 } },
         "angle": { "description": "Rotation or direction, degrees.", "type": "number", "minimum": -360, "maximum": 360, "default": 0 },
         "spread": { "description": "0-1; what it does depends on the type (flow, swirl, height, offset...).", "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 },
         "soft": { "description": "0-1: softness of edges and blends.", "type": "number", "minimum": 0, "maximum": 1, "default": 0.5 },

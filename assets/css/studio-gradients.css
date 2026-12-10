@@ -218,3 +218,18 @@
 .gs-tile:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: 2px; }
 .gs-more { min-height: 44px; }
 @media (prefers-reduced-motion: reduce) { .gs-art.is-wait { animation: none; } }
+
+/* ---------- The editor's shared controls (le-grad-editor.js / .css) in the panel ---------- */
+.sxg-read { margin: 10px 0 2px; }
+.sxg-switch { margin-bottom: 8px; }
+.sxg-shapes { margin: 0 0 4px; }
+.sxg-shapes > summary { display: flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 2px; list-style: none; cursor: pointer; border-radius: 10px; font-size: var(--text-sm, 0.875rem); font-weight: 600; color: var(--ink); }
+.sxg-shapes > summary::-webkit-details-marker { display: none; }
+.sxg-shapes > summary .sx-ic { width: 16px; height: 16px; margin-left: auto; color: var(--muted); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1); }
+.sxg-shapes[open] > summary .sx-ic { transform: rotate(180deg); }
+.sxg-shapes > summary:focus-visible { outline: 2px solid var(--focus-ring, #0369da); outline-offset: 2px; }
+.sxg-shapes > .sxg-types { margin-top: 4px; }
+.sxg-cols { display: grid; gap: 10px; }
+.sxg-cols > .sxg-col-acts { margin-top: 2px; }
+.sxg-dial { padding: 4px 0 6px; }
+@media (prefers-reduced-motion: reduce) { .sxg-shapes > summary .sx-ic { transition: none; } }
