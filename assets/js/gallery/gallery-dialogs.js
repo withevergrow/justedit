@@ -227,9 +227,12 @@
              The grid redraws on the next frame; select after it. */
           var moved = {}; ok.forEach(function (r) { if (r.item) moved[r.key] = r.item.key; });
           var newKeys = items.map(function (it) { return moved[it.key] || it.key; });
+          var g0 = A().grid, picks0 = g0 && g0.selection.picks;
           if (!one && newKeys.length) (function reselect(tries) {
-            /* The index hears about the new names a moment later (events are batched), then the grid redraws on a frame. */
+            /* The index hears about the new names a moment later (events are batched), then the grid redraws on a frame.
+               Someone who picks other photos in the meantime keeps their pick. */
             var g = A().grid, inGrid = {};
+            if (g && g === g0 && g.selection.picks !== picks0) return;
             if (g) g.items().forEach(function (it) { inGrid[it.key] = 1; });
             if (!g || !newKeys.every(function (k) { return inGrid[k]; })) { if (tries < 60) setTimeout(function () { reselect(tries + 1); }, 50); return; }
             g.selection.set(newKeys);

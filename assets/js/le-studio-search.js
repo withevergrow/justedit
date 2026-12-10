@@ -353,6 +353,8 @@
   }
   /* A studio link runs here (?tool=x opens that tool), a page opens in this tab. */
   function openHref(href) {
+    /* inside the studio, a tool that also has its own page opens here (the gradient pin's gradient-maker/ is the Gradient maker) */
+    if (href === 'gradient-maker/') href = 'studio/?tool=gradient-maker';
     var c = studio(), m = /^studio\/\?tool=([\w-]+)$/.exec(href || '');
     if (m && c && c.openTool) { c.openTool(m[1]); return; }
     location.href = ROOT + href;

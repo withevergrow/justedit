@@ -1147,7 +1147,7 @@
     renderPanel(false, true);
     /* The frame comes in with its contents on its first frame: the contents do not fade in a second time inside it (the class
        stays until the panel is drawn again, so the fade never starts late either). */
-    if (!was) E.panel.classList.add('is-swift');
+    if (!was && !isPhone()) E.panel.classList.add('is-swift');   /* desktop only: on a phone the contents' 4 px rise is what keeps a drilled panelkit page from scrolling sideways (studio.css) */
     if (!was && !isPhone() && !root.classList.contains('panel-float')) panelCanvasTo(false);   /* (opened again mid-close: from where it is) */
     if (isPhone()) openSheet(prefSnap(id, S.panelOpts));
     try {
@@ -5179,6 +5179,8 @@
     if (t === 'rebus-designer') { cmd('wordArt:rebus'); return; }
     if (/^word-art(-[a-z0-9]+)?$/.test(t || '')) { cmd(t === 'word-art' ? 'wordArt' : 'wordArt:' + t.slice(9)); return; }   /* the Word art studio dialog, or one of its styles (le-studio-wordartlab.js) */
     if (!t || !TOOL_MAP[t]) return;
+    /* in Expert mode ?tool=gradient is the Gradient mask tool (expert/links.js), not the page's gradient background */
+    if (t === 'gradient' && new URLSearchParams(location.search).get('mode') === 'expert') return;
     var m = TOOL_MAP[t];
     var id = typeof m === 'string' ? m : m[0];
     var opts = typeof m === 'string' ? {} : m[1];

@@ -439,14 +439,19 @@
     loaded = get(HELP + 'index.json').then(function (ix) {
       /* "present" (written by scripts/build.js) lists the shipped files: a missing one is never requested. */
       var files = (ix && Array.isArray(ix.present) ? ix.present : ['core.json']).filter(function (f) { return typeof f === 'string' && /^[\w-]+\.json$/.test(f); });
-      /* six at a time: about 1.7 MB in all; the page's own files still get room on a slow link */
+      /* The studio's own controls first (core: the toolbar and panels; shell: the rail and header), shown at once; the rest six
+         at a time (about 1.7 MB in all, so the page's own files still get room on a slow link), then shown together. */
+      var FIRST = ['core.json', 'shell.json'];
+      var first = Promise.all(FIRST.filter(function (f) { return files.indexOf(f) >= 0; }).map(function (f) { return get(HELP + f).then(add, function () {}); }))
+        .then(function () { scan(d.body); });
+      files = files.filter(function (f) { return FIRST.indexOf(f) < 0; });
       var at = 0;
       var lane = function () {
         if (at >= files.length) return Promise.resolve();
         var f = files[at++];
         return get(HELP + f).then(add, function () { /* not shipped yet: skipped */ }).then(lane);
       };
-      return Promise.all([lane(), lane(), lane(), lane(), lane(), lane()]);
+      return first.then(function () { return Promise.all([lane(), lane(), lane(), lane(), lane(), lane()]); });
     }).catch(function () {}).then(function () { scan(d.body); return DATA; });
     return loaded;
   }

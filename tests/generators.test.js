@@ -216,22 +216,22 @@ cases['panels: Gradients & generators opens on live tiles; every control explain
   h.assert.equal((await h.doc(page)).background.spec.id, 'st-aur-forest', 'look on the page');
   await page.evaluate(() => document.querySelector('.sxs-grid .sxg-tile[data-id="st-aur-forest"]').click());
   await page.waitForFunction(() => !!document.querySelector('#sx-panel-body .sxg-ed-top'), null, { timeout: 8000 });
-  /* Colours: add, remove and reorder are one undo step each. */
+  /* Colours on the stop bar: tapping the bar adds one, Delete on a stop removes it; one undo step each. */
+  await page.waitForSelector('#sx-panel-body .lge-track');
   const before = (await h.doc(page)).background.spec.colors;
   let u0 = await undoN(page);
-  await page.evaluate(() => document.querySelector('.sxc-add') && document.querySelector('.sxc-add').click());
-  await page.waitForTimeout(200);
-  await page.evaluate(() => { document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' })); const p = document.querySelector('#sx-pop'); if (p && window.LEStudio.closePop) window.LEStudio.closePop(); });
-  let cols = (await h.doc(page)).background.spec.colors;
+  const tb = await page.locator('#sx-panel-body .lge-track').boundingBox();
+  await page.mouse.click(tb.x + tb.width * 0.5, tb.y + tb.height / 2);   /* between two of the four stops */
+  await page.waitForTimeout(250);
+  await page.evaluate(() => { const p = document.querySelector('#sx-pop'); if (p && window.LEStudio.closePop) window.LEStudio.closePop(); });
+  const cols = (await h.doc(page)).background.spec.colors;
   h.assert.equal(cols.length, before.length + 1, 'a colour added');
   h.assert.equal(await undoN(page), u0 + 1, 'adding is one undo step');
-  await page.evaluate(() => { const sw = document.querySelectorAll('.sxc-sw')[0]; sw.focus(); sw.dispatchEvent(new KeyboardEvent('keydown', { key: 'ArrowRight', altKey: true, bubbles: true })); });
-  await page.waitForTimeout(150);
-  const moved = (await h.doc(page)).background.spec.colors;
-  h.assert(moved[1] === cols[0] && moved[0] === cols[1], 'Alt+arrow reorders: ' + JSON.stringify([cols.slice(0, 2), moved.slice(0, 2)]));
-  await page.evaluate(() => document.querySelectorAll('.sxc-x')[0].click());
-  await page.waitForTimeout(150);
+  u0 = await undoN(page);
+  await page.evaluate(() => { const b = document.querySelectorAll('#sx-panel-body .lge-stops > *'); const x = b[b.length - 1]; x.focus(); x.dispatchEvent(new KeyboardEvent('keydown', { key: 'Delete', bubbles: true })); });
+  await page.waitForTimeout(200);
   h.assert.equal((await h.doc(page)).background.spec.colors.length, cols.length - 1, 'a colour removed');
+  h.assert.equal(await undoN(page), u0 + 1, 'removing is one undo step');
   /* Shuffle and random colours. */
   const s0 = (await h.doc(page)).background.spec;
   await page.evaluate(() => [...document.querySelectorAll('.sxg-col-acts .sx-chip')].find((b) => /Random colours/.test(b.textContent)).click());

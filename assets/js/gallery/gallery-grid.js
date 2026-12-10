@@ -400,7 +400,8 @@
     }
 
     /* ---------- selection ---------- */
-    function emit() {
+    function emit(pruned) {
+      if (!pruned) selection.picks++;   /* a change someone asked for; pruning after a refresh does not count */
       if (autoMode && !sel.size) { autoMode = false; modeChanged(); }
       sync();
       if (o.onSelect) o.onSelect(sel);
@@ -417,6 +418,8 @@
     var selection = {
       keys: sel,
       has: function (k) { return sel.has(k); },
+      /* picks counts every change asked for (a click, a key, a script), not the pruning after a refresh */
+      picks: 0,
       set: function (keys) { sel.clear(); (keys || []).forEach(function (k) { if (keyIndex.has(k)) sel.add(k); }); emit(); },
       add: function (keys) { (keys || []).forEach(function (k) { if (keyIndex.has(k)) sel.add(k); }); emit(); },
       toggle: function (k) { if (!keyIndex.has(k)) return; toggle(k); anchorKey = k; emit(); },
@@ -722,7 +725,7 @@
       fi = nf == null ? -1 : nf; if (fi < 0) focusKey = null;
       cancelPress(); mq = null; marquee.style.display = '';
       layout(); restore(a); render(true);
-      if (dropped) emit();
+      if (dropped) emit(true);
     };
     self.setTile = function (px) {
       px = clamp(+px || tile, MIN_TILE, MAX_TILE);
