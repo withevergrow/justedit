@@ -13,7 +13,7 @@
   var CACHES = { app: 'le-app-', fonts: 'le-fonts-v1', savedFonts: 'le-fonts-saved-v1', assets: 'le-assets-v1', photos: 'le-photos-v1', models: 'le-models-v1', share: 'le-share-v1' };
   var DOWNLOADS = [CACHES.fonts, CACHES.assets, CACHES.photos];
   var KEY = { state: 'le-pwa', limits: 'le-pwa-limits', packs: 'le-pwa-packs' };
-  var DATABASES = ['le-projects', 'le-project-cards', 'justedit', 'le-signatures', 'le-stock-cache'];
+  var DATABASES = ['le-projects', 'le-project-cards', 'justedit', 'le-signatures', 'le-stock-cache', 'le-gallery'];
   /* Photo search answers kept on this device (le-stock.js, IndexedDB le-stock-cache): their size, and clearing them. The
      storage manager lists them; "Forget what I use" and "Free up space" clear them. Works whether or not le-stock.js is
      loaded on this page. */
