@@ -29,12 +29,7 @@ const TEXT_SHARE = 0.30;
 const DECOR = { svg: 1, shape: 1, icon: 1, path: 1 };
 
 /* template id -> layer ids the rule leaves in place (see the note at the top). */
-const KEEP = {
-  /* An opaque footer band hides a row of words in these layouts; moving it would show dark words on the dark band.
-     The layout needs fixing in its source (scripts/design-templates/) instead. */
-  'lt-open-house': ['band'],
-  'tr-move-out-clean-flyer': ['foot-bg']
-};
+const KEEP = {};
 
 function box(l) {
   const w = Number(l.w) || 0, h = Number(l.h) || 0, x = Number(l.x) || 0, y = Number(l.y) || 0;

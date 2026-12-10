@@ -234,7 +234,9 @@ cases['cancel mid-run leaves the document untouched'] = async ({ browser, base, 
 
 cases['download failure and out-of-memory are explained, nothing changes'] = async ({ browser, base, h }) => {
   const page = await studioWithPhoto(browser, base, h, 'desktop', 'arch-01');
-  await page.route('**/assets/models/u2netp.onnx', (r) => r.abort('internetdisconnected'));
+  /* Every source of the file fails: Hugging Face first, then this site, then agents.justedit.io (assets/data/models.json).
+     Blocking only this site's copy let the Hugging Face download succeed over the real network, so nothing failed. */
+  await page.route(/\/u2netp\.onnx(?:[?#]|$)/, (r) => r.abort('internetdisconnected'));
   const before = JSON.stringify(await h.doc(page));
   await page.evaluate(() => LEStudio.openPanel('cutout'));
   await page.evaluate(() => LEStudioCutout.run(null, { quiet: true, model: 'u2netp' }));

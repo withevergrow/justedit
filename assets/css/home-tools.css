@@ -378,21 +378,33 @@
 }
 @media (max-width: 639px) {
   [data-tool-dir] [data-dir-cat="all"], [data-tool-dir] .hp-dir-more-wrap { display: none; }
-  /* The bar lets go of its children so the tab row can stick for the whole section, not just the bar. */
-  .lh-home .lh-tools .hp-dir-bar { display: contents; }
-  .lh-home .lh-tools .hp-dir-search { margin: 0 0 12px; }
-  .lh-home .lh-tools .hp-chips {
-    position: sticky; top: calc(var(--header-h, 64px) + 10px); z-index: 6; gap: 4px; margin: 0 0 22px; padding: 5px;
-    border-radius: 999px; background: rgba(255, 255, 255, 0.82); -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
-    box-shadow: 0 12px 28px -18px rgba(20, 16, 40, 0.5), inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(20, 16, 40, 0.06);
-    scroll-padding-inline: 5px; scroll-snap-type: x proximity;
+  /* One dock holds the search and the tabs. It sticks to the top for the whole list, and while it is stuck the site
+     header slides away (app.js sets data-dir-dock on the root), so the phone screen goes to the tools. */
+  .lh-home .lh-tools .hp-dir-bar {
+    position: sticky; top: calc(8px + env(safe-area-inset-top, 0px)); z-index: 31; display: grid; gap: 6px; margin: 0 0 22px; padding: 6px;
+    border-radius: 26px; background: rgba(255, 255, 255, 0.84); -webkit-backdrop-filter: blur(18px) saturate(1.4); backdrop-filter: blur(18px) saturate(1.4);
+    box-shadow: 0 14px 30px -20px rgba(20, 16, 40, 0.55), inset 0 0 0 1px rgba(255, 255, 255, 0.7), 0 0 0 1px rgba(20, 16, 40, 0.06);
   }
+  .lh-home .lh-tools .hp-dir-search { margin: 0; max-width: none; }
+  .lh-home .lh-tools .hp-dir-search input { height: 46px; min-height: 46px; border-radius: 999px; font-size: 16px; box-shadow: none; }
+  .lh-home .lh-tools .hp-chips {
+    position: relative; display: flex; flex-wrap: nowrap; gap: 4px; margin: 0; padding: 0 2px; overflow-x: auto; overscroll-behavior-x: contain;
+    scrollbar-width: none; scroll-padding-inline: 2px; scroll-snap-type: x proximity;
+    -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 28px), transparent);
+  }
+  .lh-home .lh-tools .hp-chips::-webkit-scrollbar { display: none; }
+  .lh-home .lh-tools .hp-chips.is-end { -webkit-mask-image: none; mask-image: none; }
+  .lh-home .lh-tools .hp-chips .chip { flex: none; }
+  /* The site header steps aside while the dock is stuck, and comes back above or below the list. */
+  .le-top { transition: box-shadow var(--dur-2) var(--ease), transform 0.22s cubic-bezier(0.23, 1, 0.32, 1), opacity 0.22s ease; }
+  :root[data-dir-dock] .le-top { transform: translateY(calc(-100% - 16px)); opacity: 0; pointer-events: none; }
+  :root[data-theme="dark"] .lh-home .lh-tools .hp-dir-bar { background: rgba(26, 28, 40, 0.88); box-shadow: 0 14px 30px -20px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
+  :root[data-skin="contrast"][data-skin] .lh-home .lh-tools .hp-dir-bar { background: var(--bg); box-shadow: inset 0 0 0 2px var(--ink); -webkit-backdrop-filter: none; backdrop-filter: none; }
+  @media (prefers-reduced-motion: reduce) { .le-top { transition: none; } }
   .lh-home .lh-tools .hp-chips .chip { min-height: 40px; padding: 0 15px; border: 0; border-radius: 999px; background: transparent; color: var(--ink, #16131F); font-weight: 650; box-shadow: none; scroll-snap-align: start; }
   .lh-home .lh-tools .hp-chips .chip[aria-pressed="true"] { background: #16131F; color: #fff; }
-  :root[data-theme="dark"] .lh-home .lh-tools .hp-chips { background: rgba(26, 28, 40, 0.86); box-shadow: 0 12px 28px -18px rgba(0, 0, 0, 0.8), inset 0 0 0 1px rgba(255, 255, 255, 0.1); }
   :root[data-theme="dark"] .lh-home .lh-tools .hp-chips .chip { color: #F2F0F7; }
   :root[data-theme="dark"] .lh-home .lh-tools .hp-chips .chip[aria-pressed="true"] { background: #F2F0F7; color: #16131F; }
-  :root[data-skin="contrast"][data-skin] .lh-home .lh-tools .hp-chips { background: var(--bg); box-shadow: inset 0 0 0 2px var(--ink); }
   :root[data-skin="contrast"][data-skin] .lh-home .lh-tools .hp-chips .chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
 
   /* Popular: a short list of rows, icon, words and an arrow. */

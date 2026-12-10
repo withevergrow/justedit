@@ -11,13 +11,19 @@ function property(W, H, p) {
   const k = W / 1080, m = 70 * k;
   const bg = p.bg || '#FBF9F5', ink = p.ink || '#1F2421', accent = p.accent || '#9C7A3C', band = p.band || '#1F2A24';
   const L = [];
-  const heroH = H * 0.46;
+  const gap = 16 * k;
+  const by = H - 190 * k;
+  let heroH = H * 0.46, sh = H * 0.16;
+  /* The words under the photos need their full height above the agent band (a squat page, like US Letter, has less):
+     when they would reach the band, the photos get shorter instead. */
+  const words = 56 * k + th(p.area, 20 * k) + 12 * k + th(p.title, 74 * k, 1.04) + 24 * k + th(p.body, 23 * k, 1.55) + 34 * k + 70 * k + 48 * k;
+  const room = by - words - gap;
+  if (heroH + sh > room) { const f = room / (heroH + sh); heroH *= f; sh *= f; }
   L.push(IMG('hero', p.photos[0], 0, 0, W, heroH, { name: 'Main photo' }));
   L.push(R('tag-box', m, m, 330 * k, 64 * k, accent, { name: 'Tag' }));
   L.push(T('tag', p.tag, m, m + 32 * k - 12 * k, 330 * k, { s: 21 * k, f: 'Inter', wt: 800, c: '#FFFFFF', al: 'center', ls: 0.24 }));
-  const gap = 16 * k;
   const sy = heroH + gap;
-  const sw = (W - gap) / 2, sh = H * 0.16;
+  const sw = (W - gap) / 2;
   L.push(IMG('detail-1', p.photos[1], 0, sy, sw, sh, { name: 'Photo 2' }));
   L.push(IMG('detail-2', p.photos[2], sw + gap, sy, sw, sh, { name: 'Photo 3' }));
   let y = sy + sh + 56 * k;
@@ -37,7 +43,6 @@ function property(W, H, p) {
     L.push(ICON('feat-icon-' + (i + 1), 'lucide:' + f[0], fx, y + 30 * k, 40 * k, accent, { sw: 1.6 }));
     L.push(T('feat-' + (i + 1), f[1], fx + 54 * k, y + 32 * k, fw - 60 * k, { s: 22 * k, f: 'Inter', wt: 600, c: ink }));
   });
-  const by = H - 190 * k;
   L.push(R('band', 0, by, W, H - by, band, { name: 'Agent band' }));
   L.push(IMG('agent', p.agentPhoto, m, by + 35 * k, 120 * k, 120 * k, { mask: 'ellipse', name: 'Agent photo' }));
   L.push(T('agent-name', p.agent, m + 150 * k, by + 48 * k, W * 0.4, { s: 30 * k, f: 'Inter', wt: 700, c: '#FFFFFF' }));

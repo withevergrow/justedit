@@ -860,7 +860,8 @@
           if (row.scrollTo) row.scrollTo({ left: Math.max(0, c.offsetLeft - 24), behavior: 'smooth' });
           var first = groups.filter(function (g) { return !g.hidden; })[0];
           var top = first ? first.getBoundingClientRect().top : 0;
-          var under = row.getBoundingClientRect().bottom + 12;
+          var dock = dir.querySelector('.hp-dir-bar') || row;
+          var under = dock.getBoundingClientRect().bottom + 12;
           if (first && top < under) window.scrollTo(0, window.pageYOffset + top - under);
         }
       });
@@ -877,6 +878,24 @@
     }
     press();
     apply();
+    /* Phones: while the search-and-tabs dock is stuck at the top of the list, the site header steps aside. */
+    var bar = dir.querySelector('.hp-dir-bar'), rowEl = chips.length ? chips[0].parentNode : null, raf = 0, root = document.documentElement;
+    function dock() {
+      raf = 0;
+      var on = false;
+      if (phone && phone.matches && bar && getComputedStyle(bar).position === 'sticky') {
+        var b = bar.getBoundingClientRect(), d = dir.getBoundingClientRect(), top = parseFloat(getComputedStyle(bar).top) || 0;
+        on = b.top <= top + 1 && d.bottom > b.bottom + 24;
+      }
+      if (on !== root.hasAttribute('data-dir-dock')) { if (on) root.setAttribute('data-dir-dock', ''); else root.removeAttribute('data-dir-dock'); }
+    }
+    function edge() { if (rowEl) rowEl.classList.toggle('is-end', rowEl.scrollLeft + rowEl.clientWidth >= rowEl.scrollWidth - 4); }
+    if (bar) {
+      window.addEventListener('scroll', function () { if (!raf) raf = requestAnimationFrame(dock); }, { passive: true });
+      window.addEventListener('resize', function () { if (!raf) raf = requestAnimationFrame(dock); edge(); });
+      dock();
+    }
+    if (rowEl) { rowEl.addEventListener('scroll', edge, { passive: true }); edge(); }
   }
 
   /* ---------- Apps: the catalogue and its forgiving search (assets/js/le-find.js reads assets/data/apps.json) ----------

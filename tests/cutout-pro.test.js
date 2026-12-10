@@ -94,7 +94,8 @@ cases['pro options load only when the options are opened, and speak plainly'] = 
   h.assert.equal(list.filter((c) => c.on === 'true').map((c) => c.id).join(','), rec, 'Recommended option pre-selected');
   h.assert(list.find((c) => c.id === rec).text.includes('Recommended for this device'), 'Badge on the pick');
   const lite = list.find((c) => c.id === 'birefnet-lite');
-  h.assert(/Large one-time download \(about \d+ MB\)\. Best on Wi-Fi\. Stays on this device and works offline\./.test(lite.text), 'Download line: ' + lite.text);
+  /* Every large option downloads from Hugging Face first (pinned commit, checked against its sha256), and the line says so. */
+  h.assert(/Large one-time download \(about \d+ MB\) from Hugging Face, checked before use\. Best on Wi-Fi\. Stays on this device and works offline\./.test(lite.text), 'Download line: ' + lite.text);
   h.assert(/hair and fine edges/.test(lite.text), 'Purpose line: ' + lite.text);
   /* Technical facts stay behind "About this option". */
   const about = await page.evaluate(() => document.querySelector('.sxc-opt[data-model="birefnet"] .sxc-about').textContent);
@@ -144,20 +145,31 @@ cases['device classes: ladder, folds and "Try anyway" follow what the device can
 
 cases['a copy of the app without the large files says so instead of failing'] = async ({ browser, base, h }) => {
   const page = await studio(browser, base, h, { pro: 'absent' });
+  /* All three large options download from Hugging Face first (pinned, hash checked; docs/DEPLOY.md "Model downloads"), so a
+     copy published without their files still offers them. An option whose only copy is this site's own file is the one a
+     copy can lack: this stand-in (queued for the registry like a plug-in option) has no public source. */
+  await page.evaluate(() => {
+    const d = { id: 'site-only', label: 'Site only', bestFor: 'Best for testing', level: 'best', rank: 1, quality: 3, speed: 'slow', tier: 'pro', runtime: 'webgpu', fp16: true,
+      supportId: 'cutout.site-only', path: 'assets/models/pro/site-only.onnx', bytes: 120000000, memoryMB: 800, warmup: false, about: { model: 'Test' } };
+    if (window.LE && LE.bgRemove && LE.bgRemove.register) LE.bgRemove.register(d);
+    else (window.LE_BGREMOVE_MODELS = window.LE_BGREMOVE_MODELS || []).push(d);
+  });
   await openOptions(page);
   const list = await cards(page);
-  /* BEN2 also downloads from Hugging Face (pinned, hash checked; docs/DEPLOY.md "Model downloads"), so a copy without the
-     file still offers it; only the two BiRefNet files exist on this site alone. */
-  h.assert.equal(byGroup(list, 'missing').sort().join(','), 'birefnet,birefnet-lite');
-  const ben2 = list.filter((c) => c.id === 'ben2')[0];
-  h.assert(ben2 && ben2.group !== 'missing', 'BEN2 offered: ' + JSON.stringify(ben2));
-  if (ben2.group === 'ladder' || ben2.group === 'more') h.assert(/from Hugging Face/.test(ben2.text), 'source named: ' + ben2.text);
+  h.assert.equal(byGroup(list, 'missing').join(','), 'site-only', 'Only the option with no public source is missing: ' + JSON.stringify(list.map((c) => [c.id, c.group])));
+  PRO.forEach((id) => {
+    const c = list.filter((x) => x.id === id)[0];
+    h.assert(c && c.group !== 'missing', id + ' offered: ' + JSON.stringify(c));
+    if (c.group === 'ladder' || c.group === 'more') h.assert(/from Hugging Face/.test(c.text), 'source named: ' + c.text);
+  });
   h.assert.equal(page.hfHits.length, 0, 'nothing asked of Hugging Face before a click');
   list.filter((c) => c.group === 'missing').forEach((c) => {
     h.assert(/Not available on this copy of the app/.test(c.text) && !c.tryAnyway && c.on === null, 'Missing card: ' + JSON.stringify(c));
   });
-  h.assert.equal(byGroup(list, 'ladder').join(','), 'u2netp,u2net-int8,ben2');   /* "Best" is BEN2, from Hugging Face */
-  h.assert(page.proHits.every((x) => /^HEAD /.test(x)), 'Only HEAD probes: ' + page.proHits.join(', '));
+  const ladder = byGroup(list, 'ladder');
+  h.assert(ladder[0] === 'u2netp' && ladder[2] === 'birefnet', '"Best" is BiRefNet, from Hugging Face: ' + ladder);
+  /* The options with a public source are not probed at all; only the site-only one gets a HEAD request. */
+  h.assert.equal(page.proHits.join(','), 'HEAD site-only.onnx', 'Only one HEAD probe');
   h.assert.noErrors(page);
 };
 

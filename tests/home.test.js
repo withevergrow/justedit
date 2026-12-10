@@ -93,11 +93,25 @@ cases['phone: Popular first, other groups behind sticky pill tabs, search covers
     h.assert(s.groups.join(',') === 'pdf' && s.tools.includes('Split PDF'), vp + ': the PDF tab shows the PDF tools');
     h.assert.equal(s.pressed.join(','), 'pdf');
 
-    /* The tab row sticks under the header while its group scrolls past. */
+    /* The search and the tabs share one dock that sticks to the top while the list scrolls; the site header steps aside
+       then, and comes back once the list is behind. The tabs still scroll sideways inside the dock. */
     await page.evaluate(() => { const g = document.querySelector('[data-dir-group="pdf"]'); window.scrollTo(0, g.getBoundingClientRect().top + window.pageYOffset + 200); });
-    await page.waitForTimeout(150);
-    const stick = await page.evaluate(() => { const r = document.querySelector('[data-tool-dir] .hp-chips').getBoundingClientRect(); return { top: Math.round(r.top), pos: getComputedStyle(document.querySelector('[data-tool-dir] .hp-chips')).position }; });
-    h.assert(stick.pos === 'sticky' && stick.top >= 56 && stick.top <= 96, vp + ': the tabs stay under the header, top ' + stick.top);
+    await page.waitForTimeout(400);
+    const stick = await page.evaluate(() => {
+      const bar = document.querySelector('[data-tool-dir] .hp-dir-bar'), r = bar.getBoundingClientRect(), row = document.querySelector('[data-tool-dir] .hp-chips');
+      const q = document.querySelector('[data-dir-search]').getBoundingClientRect(), top = document.querySelector('.le-top').getBoundingClientRect();
+      return { top: Math.round(r.top), pos: getComputedStyle(bar).position, search: q.top >= r.top && q.bottom <= r.bottom, chips: row.getBoundingClientRect().bottom <= r.bottom + 1,
+        dock: document.documentElement.hasAttribute('data-dir-dock'), header: Math.round(top.bottom), scrolls: getComputedStyle(row).overflowX === 'auto' && row.scrollWidth >= row.clientWidth };
+    });
+    h.assert(stick.pos === 'sticky' && stick.top >= 4 && stick.top <= 20 && stick.search && stick.chips, vp + ': search and tabs stick together at the top: ' + JSON.stringify(stick));
+    h.assert(stick.dock && stick.header <= 0, vp + ': the site header steps aside while the dock is stuck: ' + JSON.stringify(stick));
+    h.assert(stick.scrolls, vp + ': the tabs still scroll sideways');
+    await page.evaluate(() => { const d = document.querySelector('[data-tool-dir]'); window.scrollTo(0, d.getBoundingClientRect().bottom + window.pageYOffset + 200); });
+    await page.waitForTimeout(400);
+    h.assert(!(await page.evaluate(() => document.documentElement.hasAttribute('data-dir-dock'))), vp + ': past the list the header comes back');
+    await page.evaluate(() => { const d = document.querySelector('[data-tool-dir]'); window.scrollTo(0, d.getBoundingClientRect().top + window.pageYOffset - 400); });
+    await page.waitForTimeout(400);
+    h.assert(!(await page.evaluate(() => document.documentElement.hasAttribute('data-dir-dock'))), vp + ': above the list the header is back');
 
     /* A search looks through every group, and Popular's copies never double a result. */
     await page.click('[data-dir-cat="popular"]');

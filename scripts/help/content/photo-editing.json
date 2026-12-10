@@ -1458,6 +1458,110 @@
         "photo-metadata",
         "redact-a-photo"
       ]
+    },
+    {
+      "slug": "text-behind-a-photo",
+      "title": "Put text behind the person in a photo",
+      "summary": "Place big words behind the person, pet or object in a photo, so the subject stands in front of the text. The subject is found on your device.",
+      "time": "2 min",
+      "keywords": [
+        "text behind image",
+        "text behind photo",
+        "text behind subject",
+        "words behind person",
+        "depth effect",
+        "pop out text",
+        "layered text",
+        "magazine cover text"
+      ],
+      "launch": {
+        "href": "studio/",
+        "label": "Open the Design Studio"
+      },
+      "steps": [
+        {
+          "title": "Select a photo and open Text behind",
+          "text": "Click the photo on the page. In **Edit photo**, scroll down to **More for this photo** and choose **Text behind**. You can also right-click the photo and choose **Photo tools**, then **Text behind subject**.",
+          "shot": {
+            "name": "text-behind-open",
+            "alt": "The Edit photo panel with the Text behind tile ringed under More for this photo, next to a family photo on the page.",
+            "caption": "**Text behind** is under **More for this photo**."
+          }
+        },
+        {
+          "title": "Wait while it finds the subject",
+          "text": "The **Text behind subject** window opens with a preview of your photo. It starts finding the subject straight away. The first time, it downloads the subject finder once and shows the size and progress. After that it works offline. **Insert** is ready once the subject is found, and the note at the bottom says **Found on this device.**",
+          "shot": {
+            "name": "text-behind-finding",
+            "alt": "The Text behind subject window with HELLO over the photo and a progress bar: Downloading the subject finder, 2 of 4 MB, once only.",
+            "caption": "The first time, the subject finder downloads once."
+          }
+        },
+        {
+          "title": "Type your words and pick a font",
+          "text": "Type in **Your words**. Short and bold works best: one or two words. Pick a font under **Font**, or choose **More fonts** to search the full list. The preview shows the words behind the people as you type.",
+          "shot": {
+            "name": "text-behind-words",
+            "alt": "The word WEEKEND typed in Your words, with Bebas Neue chosen. In the preview the white letters sit behind the family.",
+            "caption": "The subject stays in front of the words."
+          }
+        },
+        {
+          "title": "Adjust the size, colour and position",
+          "text": "Use **Size** or **Fit to width**, then **Weight**, **Letter spacing**, **Colour** and **All capitals**. Under **Position**, choose **Top**, **Centre**, **Bottom** or **Behind the head**, or drag the words in the preview to place them.",
+          "shot": {
+            "name": "text-behind-adjust",
+            "alt": "The Position choices Top, Centre, Bottom and Behind the head ringed, with Behind the head chosen and the gold word WEEKEND behind the heads in the preview.",
+            "caption": "**Behind the head** puts the words just above the top of the subject."
+          }
+        },
+        {
+          "title": "Insert, then download",
+          "text": "Press **Insert**. The words go into your design behind the subject, as one step you can undo. Press **Download** at the top right to save the picture.",
+          "shot": {
+            "name": "text-behind-result",
+            "alt": "The design on the page with the gold word WEEKEND behind the family, and the Download button ringed at the top right.",
+            "caption": "The finished look, ready to download."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "What Insert adds",
+          "text": "Insert adds two layers above your photo: a normal text layer named **Text behind**, and a cut-out copy of the photo named **Subject (in front of the text)** on top of it. You can move, resize and restyle the words like any other text. To remove the look, delete the **Subject** layer."
+        },
+        {
+          "title": "Change it later",
+          "text": "Select the words and choose **Edit text behind** from **More** on the bar. The same window opens with your settings, and **Insert** becomes **Save changes**."
+        },
+        {
+          "title": "When no subject is found",
+          "text": "It works best with one person, pet or object that stands out from the background. If no clear subject is found, the window offers **Try again**, **Pick another photo**, or **Cut out by hand**, which opens Remove background so you can mark the subject yourself."
+        },
+        {
+          "title": "No photo selected",
+          "text": "If nothing is selected, the window asks you to pick one of the photos on the page, or to choose **Add a photo**."
+        }
+      ],
+      "tips": [
+        "Big, heavy fonts such as Anton or Bebas Neue read best behind a person.",
+        "Pick a text colour that stands out from the sky or wall behind the subject."
+      ],
+      "faq": [
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. The subject is found on this device. The only download is the subject finder itself, the first time."
+        },
+        {
+          "q": "Does it work offline?",
+          "a": "Yes, once the subject finder has been downloaded. If you are offline before that, the window says so."
+        }
+      ],
+      "related": [
+        "remove-a-background",
+        "add-and-style-text",
+        "photo-backgrounds"
+      ]
     }
   ]
 }

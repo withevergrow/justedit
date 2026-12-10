@@ -127,7 +127,7 @@ addC({ id: 'tr-new-year-deep-clean', name: 'New Year deep clean', size: 'ig-post
 /* Move-out clean flyer: the empty flat and the boxes by the door, a white panel, the guarantee seal riding the seam */
 addC({ id: 'tr-move-out-clean-flyer', name: 'Move-out cleaning flyer', size: 'a5', style: 'minimal', cats: ['sale', 'real-estate'],
   tags: ['house cleaning', 'move out', 'move-out cleaning', 'end of tenancy', 'deposit back', 'guarantee', 'moving', 'rental', 'apartment', 'local business', 'flyer', 'print'], brand: 'Keyturn Cleaning',
-  build: (W, H) => { const k = W / 1080, x = 80 * k, top = H * 0.54, INK = '#1C2430', BL = '#2E5B8A';
+  build: (W, H) => { const k = W / 1080, x = 80 * k, top = H * 0.48, INK = '#1C2430', BL = '#2E5B8A';
     return { bg: '#FFFFFF', layers: [PIMG('photo', 'trades-30', 0, 0, W, top, { crop: COVER(W, top, 933 / 1400, 0.5, 0.45) }),
       R('panel', 0, top, W, H - top, '#FFFFFF', { name: 'Panel' }),
       SEAL('seal', W - x - 260 * k, top - 130 * k, 260 * k, 'Deposit back guarantee  •  Deposit back  •  ', '100%', { bg: BL, ink: '#FFFFFF', rs: 18, cs: 58, cf: 'Inter Tight', cw: 800 }),
