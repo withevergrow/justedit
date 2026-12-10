@@ -1,0 +1,103 @@
+/* Home page: the "no catch" story (docs/POSITIONING.md).
+   New sections only: the catch story, what the catch costs, key facts.
+   Everything else reuses home.css. */
+
+.nx-eyebrow { margin: 0; font-size: 13px; font-weight: 750; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); }
+:root .lh-hero h1.nx-title { max-width: 17ch; }
+
+/* ---------- The catch ---------- */
+.lh-home .nx-catch { position: relative; isolation: isolate; padding: var(--s-16) 0 0; }
+.nx-catch-card {
+  position: relative; isolation: isolate; overflow: hidden; display: grid; gap: var(--s-8); align-items: center;
+  grid-template-columns: minmax(0, 1fr); padding: clamp(28px, 4vw, 56px); border-radius: 36px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 9%, var(--surface)), var(--surface) 55%, color-mix(in srgb, var(--accent) 5%, var(--surface)));
+  border: var(--hair-w, 1px) solid var(--line); box-shadow: var(--card-shadow, 0 18px 40px -26px rgba(20, 16, 40, 0.35));
+}
+.nx-catch-copy { display: grid; gap: var(--s-4); align-content: start; }
+.lh-home .nx-catch h2 { margin: 0; max-width: 16ch; font-size: clamp(1.9rem, 1.1rem + 2.6vw, 3.2rem); font-weight: 720; line-height: 1.05; letter-spacing: -0.035em; color: var(--ink); text-wrap: balance; }
+.lh-home .nx-catch h2 em { font-style: italic; color: var(--accent); }
+.nx-catch-lead { margin: 0; max-width: 46ch; font-size: 17px; line-height: 1.55; color: var(--muted); }
+.nx-catches { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--s-2) 0 0; padding: 0; list-style: none; }
+.nx-catches li { position: relative; display: inline-flex; align-items: center; min-height: 36px; padding: 0 14px; border-radius: 999px; font-size: 14px; font-weight: 650; color: var(--muted); background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.nx-catches li span { position: relative; }
+.nx-catches li span::after { content: ""; position: absolute; left: -3px; right: -3px; top: 52%; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left center; transition: transform 420ms cubic-bezier(0.2, 0.7, 0.2, 1); }
+.nx-catch.nx-in .nx-catches li span::after { transform: scaleX(1); }
+.nx-catch.nx-in .nx-catches li:nth-child(2) span::after { transition-delay: 120ms; }
+.nx-catch.nx-in .nx-catches li:nth-child(3) span::after { transition-delay: 240ms; }
+.nx-catch.nx-in .nx-catches li:nth-child(4) span::after { transition-delay: 360ms; }
+.nx-catch.nx-in .nx-catches li:nth-child(5) span::after { transition-delay: 480ms; }
+
+/* The demo: the same invite, the usual way and here */
+.nx-demo { margin: 0; justify-self: center; width: min(100%, 380px); display: grid; gap: 12px; padding: 14px; border-radius: 28px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 24px 50px -30px rgba(20, 16, 40, 0.45); }
+.nx-demo-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; border-radius: 16px; background: color-mix(in srgb, var(--ink) 5%, transparent); }
+.nx-demo-tabs button { min-height: 44px; border: 0; border-radius: 12px; font: inherit; font-size: 14px; font-weight: 700; color: var(--muted); background: transparent; cursor: pointer; user-select: none; transition: background-color 160ms ease, color 160ms ease, box-shadow 160ms ease; }
+.nx-demo-tabs button[aria-pressed="true"] { color: var(--ink); background: var(--surface); box-shadow: 0 1px 2px rgba(20, 16, 40, 0.1), 0 0 0 1px var(--line); }
+.nx-demo-tabs button:focus-visible { outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); }
+.nx-demo-art { position: relative; overflow: hidden; aspect-ratio: 286 / 400; border-radius: 16px; background: color-mix(in srgb, var(--ink) 4%, transparent); }
+.nx-demo-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.nx-wm { position: absolute; inset: -20%; display: grid; grid-template-columns: 1fr 1fr; align-content: space-evenly; justify-items: center; transform: rotate(-28deg); pointer-events: none; transition: opacity 260ms ease; }
+.nx-wm i { font-style: normal; font-size: clamp(18px, 5vw, 26px); font-weight: 900; letter-spacing: 0.12em; color: rgba(255, 255, 255, 0.78); text-shadow: 0 1px 6px rgba(0, 0, 0, 0.35); }
+.nx-sweep { position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 0 35%, rgba(255, 255, 255, 0.85) 50%, transparent 65% 100%); transform: translateX(-120%); }
+.nx-badge { position: absolute; top: 12px; right: 12px; }
+.nx-badge b { display: inline-flex; align-items: center; gap: 5px; min-height: 30px; padding: 0 11px 0 9px; border-radius: 999px; font-size: 13px; font-weight: 800; transition: opacity 200ms ease, transform 200ms ease; }
+.nx-badge svg { width: 15px; height: 15px; }
+.nx-b-pro { color: #5A3B00; background: linear-gradient(135deg, #FFE08A, #F5B93A); box-shadow: 0 6px 14px -8px rgba(90, 59, 0, 0.7); }
+.nx-b-free { position: absolute; top: 0; right: 0; white-space: nowrap; color: #fff; background: #16A34A; box-shadow: 0 6px 14px -8px rgba(22, 163, 74, 0.8); opacity: 0; transform: scale(0.9); }
+.nx-demo-bar { display: grid; }
+.nx-dl { grid-area: 1 / 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; border-radius: 14px; font-size: 15px; font-weight: 750; transition: opacity 200ms ease, transform 200ms ease; }
+.nx-dl svg { width: 18px; height: 18px; }
+.nx-dl-catch { color: var(--muted); background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.nx-dl-free { color: var(--on-primary, #fff); background: var(--primary, var(--accent)); opacity: 0; transform: scale(0.97); }
+.nx-demo-cap { display: grid; min-height: 42px; font-size: 14px; line-height: 1.45; color: var(--muted); text-align: center; }
+.nx-demo-cap > span { grid-area: 1 / 1; transition: opacity 200ms ease; }
+.nx-cap-free { opacity: 0; color: var(--ink); font-weight: 650; }
+
+.nx-demo[data-state="free"] .nx-wm { opacity: 0; transition-delay: 220ms; }
+.nx-demo[data-state="free"] .nx-sweep { animation: nx-sweep 700ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+.nx-demo[data-state="free"] .nx-b-pro { opacity: 0; transform: scale(0.9); }
+.nx-demo[data-state="free"] .nx-b-free { opacity: 1; transform: none; transition-delay: 300ms; }
+.nx-demo[data-state="free"] .nx-dl-catch { opacity: 0; }
+.nx-demo[data-state="free"] .nx-dl-free { opacity: 1; transform: none; transition-delay: 380ms; }
+.nx-demo[data-state="free"] .nx-cap-catch { opacity: 0; }
+.nx-demo[data-state="free"] .nx-cap-free { opacity: 1; }
+@keyframes nx-sweep { to { transform: translateX(120%); } }
+
+@media (min-width: 900px) {
+  .nx-catch-card { grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: var(--s-12); }
+}
+@media (min-width: 720px) { .lh-home .nx-catch { padding-top: var(--s-20); } }
+@media (max-width: 479px) { .nx-catch-card { border-radius: 28px; padding: 26px 16px 16px; gap: var(--s-6); } .nx-catch-lead { font-size: 16px; } }
+
+/* ---------- What the catch costs ---------- */
+.nx-cost-grid { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
+.nx-cost-card { display: grid; gap: 10px; align-content: start; padding: 12px 12px 22px; border-radius: 28px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -30px rgba(20, 16, 40, 0.4); }
+.nx-cost-img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 18px; object-fit: cover; }
+.nx-cost-card h3 { margin: 8px 10px 0; font-size: 20px; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); }
+.nx-cost-card p { margin: 0 10px; font-size: 15px; line-height: 1.55; color: var(--muted); }
+.lh-home .nx-cost-card .nx-cost-fix { display: flex; gap: 8px; align-items: flex-start; margin-top: 4px; padding: 10px 12px; border-radius: 14px; font-weight: 650; color: var(--ink); background: color-mix(in srgb, #16A34A 10%, var(--surface)); }
+.nx-cost-fix svg { flex: none; width: 18px; height: 18px; margin-top: 2px; color: #16A34A; }
+@media (min-width: 760px) { .nx-cost-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .nx-cost-img { aspect-ratio: 4 / 3; } }
+.lh-home .nx-cost .hp-head h2 em { font-style: italic; }
+
+/* ---------- Key facts (quotable block above the FAQ) ---------- */
+.nx-keyfacts { display: grid; gap: var(--s-4); margin: 0 0 var(--s-6); padding: clamp(18px, 3vw, 28px); border-radius: 24px; background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.nx-entity { margin: 0; max-width: 70ch; font-size: 17px; line-height: 1.6; color: var(--ink); }
+.nx-kf { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 8px; margin: 0; padding: 0; list-style: none; }
+.nx-kf li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 14px; background: color-mix(in srgb, var(--ink) 3.5%, transparent); }
+.nx-kf b { font-size: 12px; font-weight: 750; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); }
+.nx-kf span { font-size: 15px; font-weight: 600; color: var(--ink); }
+
+/* Motion off: show end states. */
+.lh-still .nx-catches li span::after, .lh-still .nx-sweep { transition: none !important; animation: none !important; }
+@media (prefers-reduced-motion: reduce) {
+  .nx-catches li span::after { transition: none !important; }
+  .nx-sweep { display: none; }
+}
+
+.nx-faq-col { display: grid; gap: 0; min-width: 0; }
+
+/* Small phones: the three promises stay on one line, so the demo still starts in the first screen. */
+@media (max-width: 400px) {
+  .lh-hero .lh-kicker { gap: 4px; }
+  .lh-hero .lh-kicker > span { padding-left: 6px; padding-right: 8px; font-size: 12.5px; }
+}

@@ -131,6 +131,7 @@
       (opts.eyebrow ? '<p class="eyebrow">' + esc(opts.eyebrow) + '</p>' : '') +
       '<h2 id="' + id + '-title">' + (opts.heading || 'Edit with your AI agent') + '</h2>' +
       '<p class="aq-lead">' + esc(opts.lead || 'Pick your coding agent, copy its block and paste it into a new chat. It connects JustEdit, explains the tools and files, then asks what you want to make. Open a card to read the block first. Nothing is uploaded.') + '</p>' +
+      (opts.facts ? '<ul class="aq-facts" aria-label="' + esc(opts.factsLabel || 'Why agents use JustEdit') + '">' + opts.facts.map(function (f) { return '<li><b>' + esc(f[0]) + '</b> ' + esc(f[1]) + '</li>'; }).join('') + '</ul>' : '') +
       (opts.steps ? '<ol class="aq-steps">' + opts.steps.map(function (s, i) { return '<li><b><span class="aq-step-n" aria-hidden="true">' + (i + 1) + '</span>' + esc(s[0]) + '</b>' + esc(s[1]) + '</li>'; }).join('') + '</ol>' : '') +
       '</div>' +
       '<div class="aq-box">' +
