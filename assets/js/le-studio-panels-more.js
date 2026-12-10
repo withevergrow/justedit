@@ -448,7 +448,8 @@
     return ({ image: 'Photo', shape: 'Shape', svg: 'Graphic', path: 'Drawing', group: 'Group' })[l.type] || 'Layer';
   }
   function shownName(l) {
-    if (l.type === 'text' && (!l.name || /^Text \d+$/.test(l.name))) return labelOf(l);
+    /* A template's slot name ("headline", "sub") means nothing to people: its words are shown instead. */
+    if (l.type === 'text' && (!l.name || /^Text \d+$/.test(l.name) || l.name === l.id)) return labelOf(l);
     return l.name || labelOf(l);
   }
   function reorder(c, ul) {

@@ -783,6 +783,8 @@
       if (build.picking) go.textContent = build.pick.length ? 'Add ' + build.pick.length + ' photo' + (build.pick.length === 1 ? '' : 's') : 'Pick photos to add';
       else go.textContent = build.pick.length ? 'Make collage · ' + build.pick.length + ' photo' + (build.pick.length === 1 ? '' : 's') : 'Make the collage grid';
       go.disabled = !!build.picking && !build.pick.length;
+      /* empty cells are the other way in: with photos picked, a "4" there only raises the question of which count wins */
+      if (em && em.el) em.el.style.display = build.pick.length ? 'none' : '';
     }
     function make() {
       go.disabled = true;

@@ -880,7 +880,7 @@
     /* No hover card on a touch screen: a tap's leftover hover would open it over the controls. */
     if (!i && ev.pointerType !== 'touch' && !touchOnly() && ev.target.closest) {
       var q = ev.target.closest('[data-le-help-at="none"]');
-      if (q && q.__leHelpQuiet && cardFor !== q) {
+      if (q && q.__leHelpQuiet && !q.__leHelpPressed && cardFor !== q) {
         clearTimeout(hideT); clearTimeout(showT);
         /* not while the button's own menu is open: the card would sit on top of the menu it describes */
         showT = setTimeout(function () { if (q.matches(':hover') && q.getAttribute('aria-expanded') !== 'true') showCard(q, q, true); }, 900);
@@ -898,7 +898,7 @@
     var i = ev.target.closest && ev.target.closest('.le-help-i');
     if (!i) {
       var q = ev.target.closest && ev.target.closest('[data-le-help-at="none"]');
-      if (q && !(ev.relatedTarget && q.contains(ev.relatedTarget))) { clearTimeout(showT); if (cardFor === q) scheduleHide(); }
+      if (q && !(ev.relatedTarget && q.contains(ev.relatedTarget))) { q.__leHelpPressed = false; clearTimeout(showT); if (cardFor === q) scheduleHide(); }
       return;
     }
     var to = ev.relatedTarget;
@@ -906,6 +906,9 @@
     scheduleHide();
   }
   function onDown(ev) {
+    /* A pressed button has done its job: its quiet card stays away until the pointer leaves (it covered the panel just opened). */
+    var q0 = ev.target.closest && ev.target.closest('[data-le-help-at="none"]');
+    if (q0) { q0.__leHelpPressed = true; clearTimeout(showT); if (cardFor === q0) hideCard(); }
     var i = ev.target.closest && ev.target.closest('.le-help-i');
     if (!i) return;
     ev.stopPropagation();   /* not a drag of the tile, not a press of the option */

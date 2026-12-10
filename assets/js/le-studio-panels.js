@@ -1237,7 +1237,10 @@
 
   /* ---------- Edit (type-specific properties) ---------- */
   var EDIT_SIG = { id: null, sig: '' };
-  function editSig(l) { return l && l.type === 'shape' ? JSON.stringify([l.shape, l.fill, l.stroke, l.params, l.radius]) : ''; }
+  function editSig(l) {
+    if (l && l.type === 'text') return JSON.stringify([Math.round(l.size), l.font, l.align, l.letterSpacing, l.lineHeight]);   /* toolbar, corner drag */
+    return l && l.type === 'shape' ? JSON.stringify([l.shape, l.fill, l.stroke, l.params, l.radius]) : '';
+  }
   P.edit = {
     title: function (c) { var l = c.one(); return l ? ({ shape: 'Edit shape', svg: 'Edit graphic', path: 'Edit drawing', text: 'Edit text', image: 'Edit photo', group: 'Group' })[l.type] || 'Edit' : 'Edit'; }, eyebrow: 'Properties', select: true,
     /* A shape changed from outside the panel (the toolbar, undo, redo, another panel): its controls are drawn again with the
@@ -1245,7 +1248,7 @@
     doc: function (c) {
       var l = c.one();
       var sig = editSig(l);
-      if (!l || l.type !== 'shape' || sig === EDIT_SIG.sig || EDIT_SIG.id !== l.id) { if (c.syncSwatches) c.syncSwatches(); return; }
+      if (!l || (l.type !== 'shape' && l.type !== 'text') || sig === EDIT_SIG.sig || EDIT_SIG.id !== l.id) { if (c.syncSwatches) c.syncSwatches(); return; }
       var here = c.E.panel.contains(document.activeElement) || !c.E.pop.hidden;
       if (here && Date.now() - (c.S.jumpAt || 0) > 1500) { EDIT_SIG.sig = sig; if (c.syncSwatches) c.syncSwatches(); return; }
       c.renderPanel(true);

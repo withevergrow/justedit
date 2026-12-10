@@ -37,7 +37,12 @@
   T.active = function () { return cur; };
 
   /* ---------- Tool runtime (the workspace calls T.mount(env)) ---------- */
-  var env = null, layerEl = null, optsHost = null;
+  var env = null, layerEl = null, optsHost = null, tip = null;
+  /* Take a message off the screen if it is still the one showing (a tool's tip must not linger over the next tool). */
+  T.dropToast = function (msg) {
+    var t = document.querySelector('.sx-toast.is-on');
+    if (t && msg && t.textContent.indexOf(String(msg)) === 0) t.click();
+  };
   T.mount = function (e) {
     env = e;
     layerEl = h('<div class="xp-toollayer" aria-hidden="true"></div>');
@@ -47,7 +52,7 @@
       capture: function (on, cursor) { layerEl.classList.toggle('is-on', !!on); layerEl.style.cursor = cursor || ''; },
       toDoc: env.toDoc, zoom: env.zoom, target: env.target,
       brush: function () { return BRUSH; },
-      toast: function (m) { env.ctx.toast(m); },
+      toast: function (m) { env.ctx.toast(m); tip = { by: cur, msg: String(m) }; },
       sample: sample
     };
     T.activate(cur || 'move', { silent: true });
@@ -72,6 +77,7 @@
     switching = true;
     try { if (cur && REG[cur] && cur !== id && REG[cur].deactivate) REG[cur].deactivate(api); } finally { switching = false; }
     if (cur && cur !== id) prev = cur;
+    if (tip && tip.by !== id) { T.dropToast(tip.msg); tip = null; }
     cur = id;
     api.capture(false);
     if (t.activate) t.activate(api, o);

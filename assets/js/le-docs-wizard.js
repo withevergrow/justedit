@@ -103,8 +103,11 @@
     var activeId = null;
     try { var a = P && P.active ? P.active() : null; activeId = typeof a === 'string' ? a : a && (a.id || a.key) || null; /* LE.profile.active() is the id */ } catch (e) { activeId = null; }
     var opts = [];
+    /* a business with no name yet (the empty profile every device starts with) is not something to pick */
+    list = list.filter(function (p) { return p && !p.empty && (p.name || p.legal); });
+    if (activeId && !list.some(function (p) { return p.id === activeId; })) activeId = null;
     list.forEach(function (p) {
-      var nm = p.name || p.legal || 'Business';
+      var nm = p.name || p.legal;
       opts.push({ v: 'p:' + (p.id || nm), t: nm, s: [p.city, p.country].filter(Boolean).join(' · ') || 'Business profile', icon: 'shield', id: p.id });
     });
     var mine = dc.seller && dc.seller.name && !dc.sampleMark;
@@ -471,8 +474,15 @@
   function intro(main, dc) {
     var t = D.kindTitle(dc.kind, dc.country), s = st();
     var card = h('section', 'pdm-wz pdm-wz-intro', null, { 'aria-labelledby': 'pdm-wz-h' });
-    card.appendChild(h('p', 'pdm-wz-kicker', esc(s.source === 'previous' ? 'Started from your last ' + t.toLowerCase() : s.source === 'sample' ? 'Ready to make your own' : 'Ready')));
-    card.appendChild(h('h3', 'pdm-wz-h', esc('Your ' + t.toLowerCase() + ' is ready to fill in'), { id: 'pdm-wz-h', tabindex: '-1' }));
+    var resumed = s.source === 'resume';
+    card.appendChild(h('p', 'pdm-wz-kicker', esc(resumed ? 'Picked up where you left off' : s.source === 'previous' ? 'Started from your last ' + t.toLowerCase() : s.source === 'sample' ? 'Ready to make your own' : 'Ready')));
+    card.appendChild(h('h3', 'pdm-wz-h', esc(resumed ? 'Your ' + t.toLowerCase() + ' is as you left it' : 'Your ' + t.toLowerCase() + ' is ready to fill in'), { id: 'pdm-wz-h', tabindex: '-1' }));
+    if (resumed) {
+      var rs = h('div', 'pdm-wz-resume');
+      rs.appendChild(h('p', 'pdm-wz-sub', 'Your changes were saved on this device' + (dc.number ? ', as ' + esc(dc.number) : '') + '.'));
+      rs.appendChild(btn('btn btn-sm btn-ghost', 'Start a new one', function () { if (A.startOver) A.startOver(); }, { 'data-act': 'wz-start-over' }));
+      card.appendChild(rs);
+    }
     var facts = [];
     if (dc.seller && dc.seller.name) facts.push((dc.sampleMark && !s.ownSeller ? 'Sample business' : 'From ' + dc.seller.name));
     if (s.source === 'previous') facts.push('client, lines and terms from last time');

@@ -112,3 +112,10 @@
 
 /* The swap detail card waits hidden until a colour is picked (an empty card showed as a stray pill). */
 .sx-rp-detail[hidden] { display: none; }
+
+/* Brand kit: labelled add and remove, with tap-to-remove for phones (no right-click there) */
+.sx-kit-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+.sx-sws.is-removing .sx-sw { position: relative; }
+.sx-sws.is-removing .sx-sw::after { content: "\00D7"; position: absolute; top: -6px; right: -6px; width: 20px; height: 20px; border-radius: 50%; display: grid; place-items: center; font-size: 14px; line-height: 1; color: #fff; background: var(--danger, #c62828); box-shadow: 0 0 0 2px var(--surface, #fff); pointer-events: none; }
+.sx-kit-font .sx-eyebrow { text-transform: none; }
+.sx-kit-acts .le-help-host { padding-right: 24px; } /* room for the corner (i), so it never sits on the words */

@@ -210,16 +210,17 @@ cases['home page: eight sections, each tool group a full bento until See all, SE
   const page = await h.open(browser, base, '/', 'desktop');
   await page.waitForTimeout(400);
   const r = await page.evaluate(() => {
-    const secs = [...document.querySelectorAll('.home > section.hp-hero, .home > section.lh-vs, .home > section.hp-section')].map((s) => s.id || s.className.split(' ').filter((c) => /^lh-(?!off$)|^hp-faq|^eg-strip$/.test(c))[0]);   /* lh-off is added to sections out of view */
+    const secs = [...document.querySelectorAll('.home > section.hp-hero, .home > section.nx-catch, .home > section.hp-section')].map((s) => (s.id && s.id !== 'no-catch' ? s.id : '') || s.className.split(' ').filter((c) => /^lh-(?!off$)|^nx-|^hp-faq|^eg-strip$/.test(c))[0]);   /* lh-off is added to sections out of view */
     return { secs, h1: document.querySelector('h1').textContent, text: document.body.innerText, starts: [...document.querySelectorAll('.hp-start b')].map((b) => b.textContent), jobs: document.querySelectorAll('.hp-alljobs .ls-tile').length, tools: [...document.querySelectorAll('[data-tool-dir] .hp-tool')].filter((a) => a.offsetParent).length, height: document.documentElement.scrollHeight, faq: document.querySelectorAll('.faq details').length };
   });
-  h.assert.equal(r.secs.join(','), 'lh-hero,lh-vs,lh-tpl,lh-make,lh-agent,lh-feats,lh-priv,eg-strip,lh-pop,tools,hp-faq,lh-dev,lh-close', 'hero, the alternative card, templates, making, edit with your AI agent, studios, privacy, the sponsor strip, popular tools, tools, questions, developers, closing call');
-  h.assert(/stays on your/.test(r.h1), 'the headline is kept');
+  /* Dec 2026: the coding-agent block sits with the developer section after the questions; everyday visitors meet templates, jobs, studios and tools first. */
+  h.assert.equal(r.secs.join(','), 'lh-hero,nx-catch,nx-cost,lh-tpl,lh-make,lh-feats,lh-priv,eg-strip,lh-pop,tools,hp-faq,lh-agent,lh-dev,lh-close', 'hero, the catch, what it costs, templates, making, studios, privacy, the sponsor strip, popular tools, tools, questions, the agent blocks, developers, closing call');
+  h.assert(/no\s+catch/.test(r.h1), 'the headline is kept: ' + r.h1);
   h.assert.equal(r.starts.join(','), 'Open a photo,Invitation or card,Social post,Remove a background,Invoice or quote,Sign a PDF,Custom size');
   h.assert.equal(r.jobs, 8, 'the eight jobs stay behind All jobs');
-  h.assert.equal(r.tools, 34, 'each group starts as a full bento (featured tools plus one row): 34 tools before See all');
-  h.assert.equal(r.faq, 7, 'seven questions, matching the FAQPage data');
-  h.assert(r.height < 16800, 'about 14,000 to 16,500 px at 1440 with the demo, templates, the agent section, studios, job cards and the footer stage: ' + r.height);
+  h.assert.equal(r.tools, 35, 'each group starts as a full bento (featured tools plus one row): 35 tools before See all (Compress PDF joined the PDF row)');
+  h.assert.equal(r.faq, 9, 'nine questions, matching the FAQPage data (the catch homepage added two)');
+  h.assert(r.height < 19000, 'about 18,000 px at 1440 with the demo, the catch card and its costs, templates, studios, job cards, the agent section and the footer stage: ' + r.height);
   ['Nothing is uploaded', 'without a connection', 'Works offline', 'quick makers'].forEach((t) => h.assert(new RegExp(t, 'i').test(r.text), 'text kept: ' + t));
   h.assert.noErrors(page);
 };

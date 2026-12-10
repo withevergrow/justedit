@@ -313,3 +313,12 @@
 .mk-clip video { display: block; width: 100%; max-height: 200px; object-fit: contain; border-radius: 0 0 12px 12px; background: #000; }
 .mk-wiz-choice.is-main { border-color: var(--border); box-shadow: none; }
 .mk-wiz-choice.is-main .mk-wiz-ic { background: var(--surface-2); color: var(--ink); }
+
+/* Phones: the main action runs the full width at the bottom, under thumbs; the quieter ones share the row above it.
+   Cancel goes: Close in the header does the same, and three buttons fought for one row. */
+@media (max-width: 599px) {
+  .mk-foot .mk-make { flex: 1 1 100%; max-width: none; order: 10; }
+  .mk-foot .mk-many { flex: 1 1 auto; }
+  .mk-foot .mk-many:not([hidden]) ~ .mk-cancel,
+  .mk-foot .mk-cancel:has(~ .mk-many:not([hidden])) { display: none; }
+}

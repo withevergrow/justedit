@@ -357,6 +357,7 @@
     if (!kitReady) kitReady = (LE.project && LE.project.brandKit ? LE.project.brandKit() : Promise.resolve(kit)).then(function (k) { kit = k || kit; return kit; }).catch(function () { return kit; });
     return kitReady;
   }
+  var kitRemoving = false;
   function saveKit(c, next) {
     kit = next;
     var p = LE.project && LE.project.saveBrandKit ? LE.project.saveBrandKit(next) : Promise.resolve(next);
@@ -1468,11 +1469,17 @@
       loadKit().then(function () { host.innerHTML = ''; drawKit(c, host); });
     }
   };
+  /* leaving the panel ends "Remove colours", so the next visit starts with taps that use a colour */
+  hook('panel-close', function (c, id) { if (id === 'brand') kitRemoving = false; });
   function drawKit(c, host) {
     var s1 = hpc(c.ui.section('Brand colours', '<span class="sx-count">' + kit.colors.length + '</span>'), 'brand.colors');
     var row = c.h('<div class="sx-sws is-lg"></div>');
+    /* Removing works by tapping too (a phone has no right-click): "Remove colours" turns taps into removals until Done. */
+    if (!kit.colors.length) kitRemoving = false;
+    row.classList.toggle('is-removing', kitRemoving);
     kit.colors.forEach(function (col, i) {
-      var b = swatch(c, col, col + ': click to apply, right-click to remove', false, function () {
+      var b = swatch(c, col, kitRemoving ? 'Remove ' + col + ' from your brand kit' : col + ': tap to use it', false, function () {
+        if (kitRemoving) { saveKit(c, Object.assign({}, kit, { colors: kit.colors.filter(function (x, j) { return j !== i; }) })).then(function () { c.toast('Removed ' + col); }); return; }
         var l = c.one();
         if (l && (l.type === 'text' || l.type === 'svg' || l.type === 'path')) c.patch(l.id, { color: col });
         else if (l && l.type === 'shape') c.patch(l.id, { fill: { type: 'solid', color: col } });
@@ -1482,7 +1489,7 @@
       b.oncontextmenu = function (e) { e.preventDefault(); var next = Object.assign({}, kit, { colors: kit.colors.filter(function (x, j) { return j !== i; }) }); saveKit(c, next); };
       row.appendChild(b);
     });
-    var add = c.h('<button type="button" class="sx-sw is-add" aria-label="Add a brand colour" title="Add a brand colour">' + c.ic('plus') + '</button>');
+    var add = c.h('<button type="button" class="btn btn-ghost btn-sm sx-kit-add">' + c.ic('plus') + '<span>Add a colour</span></button>');
     add.onclick = function () {
       var nv = '#7457f0';
       pop(c, add, { value: nv, title: 'Add a brand colour', alpha: false, onChange: function (v) { nv = v; } });
@@ -1490,9 +1497,13 @@
       done.onclick = function () { c.closePop(); addKitColor(c, nv); };
       c.E.pop.querySelector('.sx-cp-body').appendChild(done);
     };
-    row.appendChild(add);
     s1.querySelector('.sx-sec-body').appendChild(row);
-    s1.querySelector('.sx-sec-body').appendChild(hpc(U.btn(c, 'Add all colours from this design', 'palette', 'btn btn-ghost btn-sm', function () {
+    if (kitRemoving) s1.querySelector('.sx-sec-body').appendChild(U.note(c, 'Tap a colour to remove it from your brand kit.', 'is-muted'));
+    var acts = c.h('<div class="sx-row sx-kit-acts"></div>');
+    if (!kitRemoving) acts.appendChild(add);
+    if (kit.colors.length) acts.appendChild(U.btn(c, kitRemoving ? 'Done' : 'Remove colours', kitRemoving ? 'check' : 'x', 'btn btn-ghost btn-sm', function () { kitRemoving = !kitRemoving; c.renderPanel(true); }));
+    s1.querySelector('.sx-sec-body').appendChild(acts);
+    if (!kitRemoving) acts.appendChild(hpc(U.btn(c, 'Add all colours from this design', 'palette', 'btn btn-ghost btn-sm', function () {
       var cols = c.S.project ? scanColors(c).map(function (e) { return e.color; }) : [];
       if (!cols.length) { c.toast('Open a design first.'); return; }
       var merged = kit.colors.concat(cols.filter(function (x) { return kit.colors.indexOf(x) < 0; })).slice(0, 40);
@@ -1501,9 +1512,10 @@
     host.appendChild(s1);
     var s2 = hpc(c.ui.section('Brand fonts'), 'brand.fonts');
     var all = LE.fonts && LE.fonts.list ? LE.fonts.list() : [];
+    var ROLE_NAME = { heading: 'Headings', subheading: 'Subheadings', body: 'Body text' };
     ['heading', 'subheading', 'body'].forEach(function (role) {
       var f = kit.fonts.filter(function (x) { return x.role === role; })[0];
-      var r = c.h('<div class="sx-kit-font"><span class="sx-eyebrow">' + role + '</span><select class="sx-input" aria-label="' + role + ' font"><option value="">Not set</option>' + all.map(function (x) { return '<option' + (f && f.family === x.family ? ' selected' : '') + '>' + c.esc(x.family) + '</option>'; }).join('') + '</select><button type="button" class="btn btn-ghost btn-sm" aria-label="Add ' + role + ' text in the brand font"' + (f ? '' : ' disabled') + '>' + c.ic('plus') + '<span>Add</span></button></div>');
+      var r = c.h('<div class="sx-kit-font"><span class="sx-eyebrow">' + ROLE_NAME[role] + '</span><select class="sx-input" aria-label="' + ROLE_NAME[role] + ' font"><option value="">Not set</option>' + all.map(function (x) { return '<option' + (f && f.family === x.family ? ' selected' : '') + '>' + c.esc(x.family) + '</option>'; }).join('') + '</select><button type="button" class="btn btn-ghost btn-sm" aria-label="Add ' + role + ' text in the brand font"' + (f ? '' : ' disabled') + '>' + c.ic('plus') + '<span>Add text</span></button></div>');
       if (f) r.querySelector('select').style.fontFamily = c.fontCss(f.family);
       r.querySelector('select').onchange = function (e) {
         var fam = e.target.value;
@@ -1570,7 +1582,7 @@
     s4.querySelector('.sx-sec-body').appendChild(brandIn);
     s4.querySelector('.sx-sec-body').appendChild(U.note(c, 'A brand file (brand.jebrand.json) holds these colours, fonts and logos as plain data, so an assistant or a script can follow the same brand.', 'is-muted'));
     host.appendChild(s4);
-    host.appendChild(U.note(c, 'Your brand kit is stored in this browser’s project ledger and appears in every colour picker and in Swap colours & fonts.', 'is-muted'));
+    host.appendChild(U.note(c, 'Your brand kit is saved on this device. Its colours show first in every colour picker, and Swap colours & fonts can put your brand on any design.', 'is-muted'));
   }
 
   window.LEStudioColor = {

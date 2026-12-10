@@ -1003,7 +1003,7 @@
         },
         {
           "title": "See your colours",
-          "text": "Your colours appear as squares. The number at the top right of the section counts them. Click a square to use it; right-click one to remove it.",
+          "text": "Your colours appear as squares. The number at the top right of the section counts them. Tap or click a square to use it. To take colours out, press Remove colours, tap each one to remove, then press Done.",
           "shot": {
             "name": "brand-colours",
             "alt": "The Brand colours section with four squares ringed and the Add all colours from this design button ringed.",

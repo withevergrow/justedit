@@ -303,8 +303,11 @@
 
   PS.placers.text = function (pt, ref) {
     var size = STYLE.size, w = Math.max(120, size * 14), h = Math.round(size * 1.5);
+    /* Starts where the finger tapped, and stays on the page: near the right edge the box moves left instead of running off. */
+    var pw = PS.refSize(ref).w;
+    w = Math.min(w, Math.max(60, pw - 8));
     var at = within(pt, ref, w, h);
-    at.x = clamp(pt.x - 4, 0, PS.refSize(ref).w - 40);
+    at.x = clamp(pt.x - 4, 0, Math.max(0, pw - w));
     return { layer: { type: 'text', name: 'Text', text: 'Type here', x: at.x, y: at.y, w: w, h: h, size: size, font: STYLE.font, weight: STYLE.bold ? 700 : 400, italic: STYLE.italic, color: STYLE.textColor, align: STYLE.align, lineHeight: 1.25 }, edit: true };
   };
   PS.placers.note = function (pt, ref) {
@@ -479,7 +482,7 @@
     }
     if (S.tool !== 'select') {
       var done = btn('ps-chip ps-chip-done', icon('check') + '<span>Done</span>');
-      done.addEventListener('click', function () { PS.setTool('select'); });
+      done.addEventListener('click', function () { PS.clearSelection(); });
       row.appendChild(done);
     }
     box.appendChild(row);
@@ -597,7 +600,7 @@
       row.appendChild(warn);
     }
     var done = btn('ps-chip ps-chip-done', icon('check') + '<span>Done</span>');
-    done.addEventListener('click', function () { var cur = selLayers(); if (cur) cur.sc.select([]); });
+    done.addEventListener('click', function () { PS.clearSelection(); });
     row.appendChild(done);
     box.appendChild(row);
   }
@@ -1200,11 +1203,18 @@
   }
   PS.composeSignature = composeDrawn;
 
+  /* Saves to the device's signature list once: the same picture saved again (Save signature, then Place) is not a second copy.
+     The one saved last is the one picked in the Saved tab. */
   function saveSig(canvas, kind) {
-    if (!LE.pdf.signatures) return Promise.resolve();
-    return LE.pdf.signatures.save({ name: sig.kind === 'initials' ? 'Initials' : 'Signature', kind: kind, canvas: canvas }).then(function () {
+    if (!LE.pdf.signatures) return Promise.resolve(null);
+    var png = canvas.toDataURL('image/png');
+    if (sig.savedPng === png && sig.savedPick) return Promise.resolve({ id: sig.savedPick, again: true });
+    return LE.pdf.signatures.save({ name: sig.kind === 'initials' ? 'Initials' : 'Signature', kind: kind, png: png }).then(function (item) {
+      sig.savedPng = png;
+      sig.savedPick = item.id;
       if (PS.panels.sign._refreshSaved) PS.panels.sign._refreshSaved();
-    }).catch(function () {});
+      return item;
+    }).catch(function () { return null; });
   }
 
   function isSigLayer(l) {
@@ -1532,7 +1542,7 @@
       sv.appendChild(tintSeg);
       var grid = el('div', 'ps-sigsaved');
       sv.appendChild(grid);
-      var savedCanvases = {};
+      var savedCanvases = {}, savedRows = [];
       function savedCanvas(r) {
         if (savedCanvases[r.id]) return Promise.resolve(savedCanvases[r.id]);
         return dataUrlCanvas(r.png).then(function (c) { if (c) savedCanvases[r.id] = c; return c; });
@@ -1542,9 +1552,12 @@
         LE.pdf.signatures.list().then(function (rows) {
           grid.innerHTML = '';
           if (!rows.length) { grid.appendChild(el('p', 'ps-note', 'Signatures you save appear here, ready to place with one tap.')); return; }
+          savedRows = rows;
+          if (!rows.some(function (r) { return r.id === sig.savedPick; })) sig.savedPick = rows[0].id;
           rows.forEach(function (r) {
-            var card = el('div', 'ps-savedsig');
-            var use = btn('ps-savedsig-use', '', { 'aria-label': 'Place ' + r.name });
+            var picked = r.id === sig.savedPick;
+            var card = el('div', 'ps-savedsig' + (picked ? ' is-picked' : ''));
+            var use = btn('ps-savedsig-use', '', { 'aria-label': 'Choose ' + r.name, 'aria-pressed': String(picked), 'data-sig-id': r.id });
             var img = new Image();
             img.alt = '';
             img.src = r.png;
@@ -1553,11 +1566,14 @@
             if (sig.savedTint === 'ink') {
               savedCanvas(r).then(function (c) { if (c) img.src = tintCanvas(c, sig.color).toDataURL('image/png'); });
             }
+            /* A tap picks it; Place signature or Place on every page below then uses it. */
             use.addEventListener('click', function () {
-              savedCanvas(r).then(function (c) {
-                if (!c) return;
-                sig.kind = /initial/i.test(r.name) ? 'initials' : 'signature';
-                placeSignature(sig.savedTint === 'ink' ? tintCanvas(c, sig.color) : c, r.name, sig.savedTint === 'ink' ? sig.color : null);
+              sig.savedPick = r.id;
+              $$('.ps-savedsig', grid).forEach(function (x) {
+                var b = x.querySelector('[data-sig-id]');
+                var on = b.getAttribute('data-sig-id') === r.id;
+                x.classList.toggle('is-picked', on);
+                b.setAttribute('aria-pressed', String(on));
               });
             });
             var rm = btn('ps-ib', icon('trash'), { 'aria-label': 'Delete ' + r.name, title: 'Delete' });
@@ -1592,11 +1608,48 @@
       pane.appendChild(drawExtra);
       if (PS.buildEveryPage) pane.appendChild(PS.buildEveryPage());
 
-      /* One filled button for the whole panel: it places whatever the open tab made. */
+      /* What the open tab made, as a picture: the drawing, the typed name, the cleaned photo or the picked saved one. */
+      var keepFor = { draw: keep1, type: keep2, upload: keep3 };
+      function currentSource() {
+        if (activeTab === 'draw') {
+          var c = composeDrawn();
+          if (!c) { say('Draw your signature first'); return Promise.resolve(null); }
+          return Promise.resolve({ canvas: c, how: 'draw' });
+        }
+        if (activeTab === 'type') {
+          if (!nameIn.value.trim()) { say('Type your name first'); nameIn.focus(); return Promise.resolve(null); }
+          return LE.pdf.signatureFromText(typedText(), sig.family, sig.color).then(function (c) { return { canvas: c, how: 'type' }; });
+        }
+        if (activeTab === 'upload') {
+          if (!cleaned) { say('Choose a photo of your signature first'); return Promise.resolve(null); }
+          return Promise.resolve({ canvas: cleaned, how: 'upload', ink: sig.uploadInk ? sig.color : null });
+        }
+        var row = savedRows.filter(function (r) { return r.id === sig.savedPick; })[0];
+        if (!row) { say('Save a signature first'); return Promise.resolve(null); }
+        return savedCanvas(row).then(function (c) {
+          if (!c) return null;
+          sig.kind = /initial/i.test(row.name) ? 'initials' : 'signature';
+          kindSeg.setValue(sig.kind);
+          var tint = sig.savedTint === 'ink';
+          return { canvas: tint ? tintCanvas(c, sig.color) : c, how: 'saved', name: row.name, ink: tint ? sig.color : null };
+        });
+      }
+
+      /* One filled button for the whole panel: it places whatever the open tab made. Above it, right after drawing,
+         typing or uploading: keep it in the device's list, or put it on every page at once. */
       var foot = el('div', 'ps-sticky-foot');
+      var more = el('div', 'ps-sign-more');
+      var saveB = btn('btn btn-sm ps-sign-save', icon('bookmark') + '<span>Save signature</span>');
+      var everyB = btn('btn btn-sm ps-sign-every', icon('allPages') + '<span>Place on every page</span>');
+      more.appendChild(saveB);
+      more.appendChild(everyB);
+      foot.appendChild(more);
       var place = btn('btn btn-gold btn-block ps-place', icon('sign') + '<span>Place signature</span>', { 'data-le-help': 'pdf.sign.place' });
       place.addEventListener('click', function () {
-        if (activeTab === 'saved') { say('Tap a saved signature to place it'); return; }
+        if (activeTab === 'saved') {
+          currentSource().then(function (src) { if (src) placeSignature(src.canvas, src.name, src.ink); });
+          return;
+        }
         if (activeTab === 'upload' && !sig.upload) { say('Choose a photo of your signature first'); return; }
         var src = $('.ps-place-src', panes[activeTab]);
         if (src) src.click();
@@ -1606,9 +1659,37 @@
       after.hidden = true;
       foot.appendChild(after);
       pane.appendChild(foot);
+      saveB.addEventListener('click', function () {
+        currentSource().then(function (src) {
+          if (!src) return null;
+          return saveSig(src.canvas, src.how).then(function (item) {
+            if (!item) { say('Saved signatures are not available in this browser mode'); return; }
+            sig.last[sig.kind === 'initials' ? 'initials' : 'signature'] = src.canvas;
+            var what = sig.kind === 'initials' ? 'Initials' : 'Signature';
+            after.hidden = false;
+            after.textContent = what + (item.again ? ' is already saved' : ' saved') + ' on this device. It is picked in Saved.';
+            say(item.again ? what + ' is already saved' : what + ' saved');
+          });
+        });
+      });
+      everyB.addEventListener('click', function () {
+        currentSource().then(function (src) {
+          if (!src) return null;
+          var kind = sig.kind === 'initials' ? 'initials' : 'signature';
+          if (keepFor[src.how] && keepFor[src.how].input.checked) saveSig(src.canvas, src.how);
+          sig.last[kind] = src.canvas;
+          PS.everyPage.what = kind;
+          if (PS.everyPage.sync) PS.everyPage.sync();
+          return Promise.resolve(PS.applyEveryPage(after)).then(function () {
+            after.hidden = false;
+            d.body.classList.add('ps-signed');
+            if (PS.isPhone()) PS.setSheet('closed');
+          });
+        });
+      });
       self._place = place;
       self._placed = after;
-      tabs.addEventListener('click', function () { place.hidden = activeTab === 'saved'; drawExtra.hidden = activeTab !== 'draw'; });
+      tabs.addEventListener('click', function () { saveB.hidden = activeTab === 'saved'; drawExtra.hidden = activeTab !== 'draw'; });
     },
     show: function () {
       d.body.classList.remove('ps-signed');

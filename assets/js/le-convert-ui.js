@@ -15,7 +15,7 @@
   };
   function isPicture(kind, o) { return kind === 'pptx' || (!!DOCS[kind] && (o || readOpts()).output === 'picture'); }
 
-  var S = { files: [], sel: null, tok: 0, buildTok: 0, cache: [], built: null };
+  var S = { files: [], sel: null, tok: 0, buildTok: 0, cache: [], built: null, warnBy: {}, warnOpen: false };
   var E = {};
 
   function $(s, r) { return (r || d).querySelector(s); }
@@ -129,6 +129,7 @@
     $('#cv-q-out').textContent = $('#cv-q').value + '%';
   }
   function saveOpts() {
+    S.warnBy = {};
     try { localStorage.setItem('le-convert-opts', JSON.stringify(readOpts())); } catch (e) {}
   }
   function loadOpts() {
@@ -239,12 +240,35 @@
     if (again && !again.disabled) again.focus();
   }
   function remove(id) {
+    delete S.warnBy[id];
     S.files = S.files.filter(function (f) { return f.id !== id; });
     if (S.sel === id) S.sel = S.files.length ? S.files[0].id : null;
     S.built = null;
     render();
     if (S.files.length) schedule(0);
     else { S.tok++; E.pages.innerHTML = ''; E.warn.hidden = true; }
+  }
+  /* Start over: back to the start screen. The first tap only arms it (a slip of the thumb next to Add costs nothing). */
+  var clearArm = 0;
+  function clearAll(b) {
+    if (!clearArm) {
+      b.textContent = 'Tap again to clear';
+      clearArm = setTimeout(function () { clearArm = 0; b.textContent = 'Start over'; }, 3000);
+      return;
+    }
+    clearTimeout(clearArm);
+    clearArm = 0;
+    b.textContent = 'Start over';
+    S.files = [];
+    S.sel = null;
+    S.built = null;
+    S.warnBy = {};
+    S.tok++;
+    E.pages.innerHTML = '';
+    E.warn.hidden = true;
+    render();
+    var drop = $('.cv-drop');
+    if (drop) drop.focus({ preventScroll: true });
   }
   function selected() { return S.files.filter(function (f) { return f.id === S.sel; })[0] || null; }
 
@@ -356,7 +380,9 @@
     if (!f) return;
     var o = readOpts();
     var kind = f.det ? f.det.kind : 'unsupported';
-    E.prevName.textContent = f.file.name || 'Preview';
+    var at = S.files.indexOf(f);
+    E.prevName.textContent = (S.files.length > 1 ? (at + 1) + ' of ' + S.files.length + ': ' : '') + (f.file.name || 'Preview');
+    E.prevName.title = f.file.name || '';
     showWarnings(f, null);
     if (kind === 'unsupported') {
       E.pages.innerHTML = '';
@@ -434,6 +460,7 @@
   function showWarnings(f, extra, res) {
     var box = E.warn;
     box.innerHTML = '';
+    if (!extra && S.warnBy[f.id]) extra = S.warnBy[f.id];
     var kind = f.det ? f.det.kind : '';
     var lines = [];
     if (f.det && f.det.note && kind !== 'unsupported') lines.push(f.det.note);
@@ -446,10 +473,22 @@
     var raster = isPicture(kind, null) || !!fallback;
     if (!lines.length && !raster) { box.hidden = true; return; }
     box.hidden = false;
-    var head = el('div', 'cv-warn-head');
+    /* A fold: on a phone it starts closed so the pages keep their room (the title still says what matters); open on a desktop. */
+    var fold = el('details', 'cv-warn-fold');
+    fold.open = !isPhone() || S.warnOpen;
+    var head = el('summary', 'cv-warn-head');
     head.innerHTML = IC.alert;
     head.appendChild(el('strong', null, fallback ? 'Saved as pictures' : raster ? (kind === 'pptx' ? 'Slides are saved as pictures' : 'Pages are pictures of the document') : 'Good to know'));
-    box.appendChild(head);
+    var more = el('span', 'cv-warn-more');
+    more.setAttribute('aria-hidden', 'true');
+    head.appendChild(more);
+    head.addEventListener('click', function (e) { if (!isPhone()) e.preventDefault(); });
+    fold.addEventListener('toggle', function () { if (isPhone()) S.warnOpen = fold.open; });
+    fold.appendChild(head);
+    var bodyBox = el('div', 'cv-warn-body');
+    fold.appendChild(bodyBox);
+    box.appendChild(fold);
+    box = bodyBox;
     if (fallback) box.appendChild(el('p', null, fallback.replace(/^Saved as pictures:\s*/, '').replace(/^./, function (c) { return c.toUpperCase(); }) + ' The pages look right, but their text can’t be selected or searched.'));
     else if (raster && kind === 'pptx') box.appendChild(el('p', null, 'Each slide is a picture, so its text can’t be selected or searched. For selectable text, print to PDF from the browser instead.'));
     else if (raster) box.appendChild(el('p', null, 'They look exactly like the preview, but the text can’t be selected or searched. Choose “Searchable text” for a smaller file with real text.'));
@@ -484,11 +523,19 @@
     $('.cv-prog-label', box).textContent = label;
     $('.cv-prog-sub', box).textContent = '';
     $('.cv-prog-bar', box).classList.add('is-indet');
+    $('.cv-prog-bar i', box).style.width = '';
     var t = ++prog.tok;
     var st = { cancelled: false };
     $('.cv-prog-cancel', box).onclick = function () { st.cancelled = true; box.hidden = true; say('Stopped'); };
     return {
       sub: function (s) { if (t === prog.tok) $('.cv-prog-sub', box).textContent = s; },
+      /* a real fraction once it is known (file 2 of 4), instead of the endless sweep */
+      part: function (done, total) {
+        if (t !== prog.tok) return;
+        var bar = $('.cv-prog-bar', box);
+        bar.classList.remove('is-indet');
+        $('i', bar).style.width = Math.max(6, Math.round(100 * done / Math.max(1, total))) + '%';
+      },
       cancelled: function () { return st.cancelled; },
       end: function () { if (t === prog.tok) box.hidden = true; }
     };
@@ -509,7 +556,13 @@
     var mixed = list.some(function (f) { return f.det.kind !== list[0].det.kind; });
     var job = lib().then(function (C) {
       if (list.length === 1) return C.toPDF(list[0].file, engineOpts(o, list[0].det.kind));
-      return C.many(list.map(function (f) { return f.file; }), engineOpts(o, mixed ? '' : list[0].det.kind));
+      var eo = engineOpts(o, mixed ? '' : list[0].det.kind);
+      eo.onFile = function (i, n, name) {
+        if (pr.cancelled()) return false;
+        pr.sub('File ' + (i + 1) + ' of ' + n + ': ' + name);
+        pr.part(i + 0.5, n);
+      };
+      return C.many(list.map(function (f) { return f.file; }), eo);
     });
     return job.then(function (res) {
       if (pr.cancelled()) { var e = new Error('Cancelled'); e.cancelled = true; throw e; }
@@ -517,8 +570,14 @@
       var pictures = res.parts ? res.parts.some(function (p) { return p.mode === 'picture'; }) : res.mode === 'picture';
       list.forEach(function (x) { if (isPicture(x.det.kind, o)) pictures = true; });
       S.built = { key: key, bytes: res.bytes, pageCount: res.pageCount, warnings: res.warnings || [], name: outName(), mode: pictures ? 'picture' : 'text', mixed: list.length > 1 };
+      /* each file keeps its own notes, so the preview of one file never lists another file's warnings */
+      S.warnBy = {};
+      list.forEach(function (x) {
+        var mine = list.length === 1 ? S.built.warnings : S.built.warnings.filter(function (w) { return w.indexOf(x.file.name + ': ') === 0; });
+        if (mine.length) S.warnBy[x.id] = mine.map(function (w) { return list.length === 1 ? w : w.slice(x.file.name.length + 2); });
+      });
       var f = selected();
-      if (f && S.built.warnings.length) showWarnings(f, S.built.warnings.map(function (w) { return w.replace(/^[^:]+\.[a-z0-9]+:\s*/i, ''); }), list.length === 1 ? res : null);
+      if (f && S.warnBy[f.id]) showWarnings(f, S.warnBy[f.id], list.length === 1 ? res : null);
       updateMeta();
       return S.built;
     }, function (err) {
@@ -528,8 +587,16 @@
   }
   function download() {
     build().then(function (b) {
-      IT.download(new Blob([b.bytes], { type: 'application/pdf' }), b.name);
-      say('PDF ready · ' + b.pageCount + ' page' + (b.pageCount === 1 ? '' : 's'));
+      var blob = new Blob([b.bytes], { type: 'application/pdf' });
+      var n = usable().length;
+      var note = b.pageCount + ' page' + (b.pageCount === 1 ? '' : 's') + (n > 1 ? ', made from ' + n + ' files in the order shown' : '') + '. ' +
+        (b.mode === 'picture' ? (b.mixed ? 'Some pages are pictures.' : 'Pages are pictures.') : 'Text can be selected and searched.');
+      /* one message: the done card (where it went, Download again, Share) carries the page count; no second toast over the bar */
+      IT.download(blob, b.name, { quiet: true });
+      IT.loadDone(function () {
+        if (LE.done) LE.done.show({ name: b.name, blob: blob, note: note });
+        else say('PDF saved · ' + b.pageCount + ' page' + (b.pageCount === 1 ? '' : 's'));
+      });
     }, function (err) { if (!(err && err.cancelled)) failCard('Could not make the PDF', err); });
   }
   function toStudio() {
@@ -551,6 +618,8 @@
       E.barMeta.appendChild(el('span', 'cv-result' + (pic ? ' is-picture' : ''), pic ? (S.built.mixed ? 'Some pages are pictures' : 'Pages are pictures') : 'Text can be selected and searched'));
     }
     $$('[data-cv="download"], [data-cv="studio"]').forEach(function (b) { b.disabled = !list.length; });
+    var dl = $('#cv-dl-label');
+    if (dl) dl.innerHTML = list.length > 1 ? 'Download <span class="cv-dl-merged">merged </span>PDF' : 'Download PDF';
   }
 
   /* ---------- settings ---------- */
@@ -637,6 +706,7 @@
       else if (a === 'download') download();
       else if (a === 'studio') toStudio();
       else if (a === 'settings') openSettings(b);
+      else if (a === 'clear') clearAll(b);
       else if (a === 'reset') { writeOpts(DEFAULTS); saveOpts(); syncKindFields(); schedule(0); }
     });
     E.side.addEventListener('click', function (e) {

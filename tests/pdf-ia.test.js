@@ -159,7 +159,7 @@ cases['phone: five tabs (Pages, Edit, Sign, Fill, More); More holds Protect, Con
   h.assert.equal(small, 0, 'tabs are 44 px or more');
   await page.click('#ps-rail [data-more]');
   const more = await page.evaluate(() => [...document.querySelectorAll('#ps-more [data-more-go]')].map((b) => b.getAttribute('data-more-go') + ':' + b.querySelector('strong').textContent));
-  h.assert.equal(more.join(','), 'protect:Protect,convert:Convert,tools:Tools,export:Save options', 'More: ' + more);
+  h.assert.equal(more.join(','), 'protect:Protect,convert:Convert,tools:Tools,export:Save options,find:Find,settings:Settings', 'More: ' + more);
   await page.click('#ps-more [data-more-go="convert"]');
   await page.waitForFunction(() => PS.S.panel === 'convert');
   h.assert(await page.evaluate(() => document.getElementById('ps-more').hidden), 'More closes');

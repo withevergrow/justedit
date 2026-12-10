@@ -1048,7 +1048,7 @@
     known[uidv] = {};
     docJ.layers.forEach(function (l) { known[uidv][l.id] = 1; });
     var p = pageEls[uidv];
-    if (p) p.classList.remove('has-sel');
+    if (p) p.classList.toggle('has-sel', sc.selection().length > 0);
   }
   PS.reloadScene = reloadScene;
 
@@ -1108,9 +1108,22 @@
     for (var i = 0; i < keys.length; i++) if (scenes[keys[i]].selection().length) return scenes[keys[i]];
     return null;
   }
+  /* The scene with a selection: the last page touched may hold none while another page still does. */
   PS.activeScene = function () {
     var sc = activeScene();
-    return sc && sc.selection().length ? sc : null;
+    if (sc && sc.selection().length) return sc;
+    var keys = Object.keys(scenes);
+    for (var i = 0; i < keys.length; i++) if (scenes[keys[i]].selection().length) return scenes[keys[i]];
+    return null;
+  };
+  /* Done: nothing stays selected on any page, and the tool is Select again. */
+  PS.clearSelection = function () {
+    Object.keys(scenes).forEach(function (k) {
+      if (scenes[k].selection().length) scenes[k].select([]);
+      if (pageEls[k]) pageEls[k].classList.remove('has-sel');
+    });
+    if (S.tool !== 'select') setTool('select');
+    else if (PS.renderCtx) PS.renderCtx();
   };
   PS.sceneForCurrent = function () {
     var ref = S.pages[S.current];
@@ -1156,6 +1169,7 @@
   var touchIds = {};
   var pinch = null;
   var manualScroll = null;
+  var holdTouch = false;
 
   function pagePoint(p, e) {
     var r = p.getBoundingClientRect();
@@ -1214,13 +1228,21 @@
     }
     S.active = u;
     var sc2 = scenes[u];
-    if (sc2 && e.pointerType === 'touch' && sc2.tool() === 'select' && !(e.target.closest && e.target.closest('.le-h'))) {
+    holdTouch = false;
+    if (sc2 && e.pointerType === 'touch' && sc2.tool() === 'select') {
+      var onHandle = e.target.closest && e.target.closest('.le-h');
       var dp = pagePoint(p, e);
-      var hit = sc2.hitTest(dp.x, dp.y);
-      if (!hit) {
+      var hit = onHandle || sc2.hitTest(dp.x, dp.y);
+      /* A finger on a mark drags it: the touchstart that follows keeps the page still. */
+      if (hit) holdTouch = true;
+      else {
         e.stopPropagation();
-        if (sc2.selection().length) sc2.select([]);
-        manualScroll = { id: e.pointerId, y: e.clientY, x: e.clientX, top: E.viewer.scrollTop, left: E.viewer.scrollLeft };
+        /* With a mark selected the page was held still for this touch (touch-action: none), so it scrolls by hand;
+           otherwise the browser scrolls it natively, with momentum. */
+        if (sc2.selection().length) {
+          sc2.select([]);
+          manualScroll = { id: e.pointerId, y: e.clientY, x: e.clientX, top: E.viewer.scrollTop, left: E.viewer.scrollLeft };
+        }
       }
     }
   }
@@ -1250,6 +1272,8 @@
   PS.editTextLayer = editTextLayer;
 
   function onTouchStart(e) {
+    if (e.touches.length === 1 && holdTouch && e.cancelable) e.preventDefault();
+    holdTouch = false;
     if (e.touches.length === 2) {
       var a = e.touches[0], b = e.touches[1];
       pinch = {
@@ -2412,23 +2436,87 @@
 
   /* ---------- phone: the fifth tab ("More": Protect, Convert, Tools, Save options) ---------- */
 
-  var MORE = [['protect', 'Protect', 'Passwords, redact, safe to send'], ['convert', 'Convert', 'Word, images, scans, compress'], ['tools', 'Tools', 'Compare, bulk, documents'], ['export', 'Save options', 'Images, split, close']];
+  /* Find in document and Settings live here on a phone, so the top bar keeps Menu, the name, Search and Save PDF. */
+  var MORE = [['protect', 'Protect', 'Passwords, redact, safe to send'], ['convert', 'Convert', 'Word, images, scans, compress'], ['tools', 'Tools', 'Compare, bulk, documents'], ['export', 'Save options', 'Images, split, close'], ['find', 'Find', 'Words in this document'], ['settings', 'Settings', 'Quality and theme']];
   var MORE_ICON = {
     protect: '<path d="M12 3 5 6v5c0 4.5 3 8.2 7 10 4-1.8 7-5.5 7-10V6z"/><path d="m9 12 2 2 4-4"/>',
     convert: '<path d="M4 7h12l-3.5-3.5M20 17H8l3.5 3.5"/>',
     tools: '<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/>',
-    export: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>'
+    export: '<path d="M12 3v12M7 10l5 5 5-5M5 21h14"/>',
+    find: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+    settings: '<path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/>'
   };
+  /* icon() takes a name from ICON; these are drawn from their own paths. */
+  function pathIcon(paths) {
+    return '<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+  }
   function buildMore() {
     var box = $('#ps-more');
     if (!box || box.firstChild) return;
     box.innerHTML = '<div class="ps-more-grid">' + MORE.map(function (m) {
-      return '<button type="button" class="ps-more-it" data-more-go="' + m[0] + '"><span class="ps-more-ic">' + icon(MORE_ICON[m[0]]) + '</span><strong>' + m[1] + '</strong><small>' + m[2] + '</small></button>';
+      return '<button type="button" class="ps-more-it" data-more-go="' + m[0] + '"><span class="ps-more-ic">' + pathIcon(MORE_ICON[m[0]]) + '</span><strong>' + m[1] + '</strong><small>' + m[2] + '</small></button>';
     }).join('') + '</div>';
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-more-go]');
-      if (b) openPanel(b.getAttribute('data-more-go'));
+      if (!b) return;
+      var go = b.getAttribute('data-more-go');
+      if (go === 'find' || go === 'settings') {
+        closeMore();
+        var tab = $('.ps-rail [data-more]');
+        if (tab) tab.classList.remove('is-on');
+        if (go === 'find') { if (PS.openFind) PS.openFind(); }
+        else if (PS.openSettings) PS.openSettings(tab || b);
+        return;
+      }
+      openPanel(go);
     });
+  }
+
+  /* Search on a phone: one button in the top bar, and inside it a switch between tools and help and the words in this
+     document, so Find stays one tap away. The dialog is the shared studio search (le-studio-search.js); the switch is
+     added to it here, only on this page. */
+  function findWords(q) {
+    if (PS.openFind) PS.openFind();
+    if (!q) return;
+    var tries = 0;
+    (function fill() {
+      var f = $('#ps-find-input'), bar = $('#ps-find');
+      if (!f || !bar || bar.hidden || !PS.find) { if (++tries < 60) setTimeout(fill, 50); return; }
+      f.value = q;
+      f.dispatchEvent(new Event('input', { bubbles: true }));
+    })();
+  }
+  PS.findWords = findWords;
+  function searchModes(dlg) {
+    if (!dlg || dlg._psModes) return;
+    dlg._psModes = true;
+    var row = el('div', 'ps-qs-modes');
+    row.setAttribute('role', 'group');
+    row.setAttribute('aria-label', 'Search in');
+    row.innerHTML = '<button type="button" data-qs-mode="tools" aria-pressed="true">' + pathIcon('<rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><path d="M16.75 13.5v6.5M13.5 16.75H20"/>') + '<span>Tools and help</span></button>' +
+      '<button type="button" data-qs-mode="find" aria-pressed="false">' + pathIcon('<path d="M7 3h7l5 5v13H7z"/><circle cx="12" cy="14" r="3"/><path d="m16.5 18.5-2.4-2.4"/>') + '<span>Find in document</span></button>';
+    var top = dlg.querySelector('.qs-top');
+    if (top && top.nextSibling) dlg.insertBefore(row, top.nextSibling);
+    else dlg.insertBefore(row, dlg.firstChild);
+    row.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-qs-mode="find"]');
+      if (!b) return;
+      var inp = dlg.querySelector('.qs-top input');
+      var q = inp ? inp.value.trim() : '';
+      if (global.LEStudioSearch) global.LEStudioSearch.close();
+      else if (dlg.close) dlg.close();
+      findWords(q);
+    });
+    function sync() { row.hidden = !S.pages.length; }
+    sync();
+    new MutationObserver(sync).observe(dlg, { attributes: true, attributeFilter: ['open'] });
+  }
+  if (global.MutationObserver) {
+    new MutationObserver(function (list) {
+      list.forEach(function (m) {
+        [].forEach.call(m.addedNodes, function (n) { if (n.nodeType === 1 && n.classList.contains('le-qs')) searchModes(n); });
+      });
+    }).observe(d.body, { childList: true });
   }
   function closeMore() {
     var box = $('#ps-more'), btn = $('.ps-rail [data-more]');

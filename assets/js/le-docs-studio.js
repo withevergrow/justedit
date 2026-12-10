@@ -144,6 +144,7 @@
   function close() {
     if (!W) return;
     if (st && st.dirty) saveDraft(true);
+    forgetOpen();
     st = null;
     W.hidden = true;
     d.body.classList.remove('pdm-open');
@@ -163,17 +164,44 @@
     if (PS.isPhone && PS.isPhone() && PS.setSheet) PS.setSheet('closed');
     renderForm();
     schedule(0);
-    setTimeout(function () { var f = $('.pdm-close', w); if (f) f.focus(); }, 30);
+    setTimeout(function () { var f = $('.pdm-close', w); if (f) try { f.focus({ preventScroll: true, focusVisible: !coarse() }); } catch (e) { f.focus(); } }, 30);
     return st;
+  }
+  function coarse() { try { return global.matchMedia('(pointer: coarse)').matches; } catch (e) { return false; } }
+  /* The document being edited is remembered, so a reload, a closed tab or a phone that dropped the page in the background
+     brings the person back to it instead of a fresh sample. Pressing Back or downloading forgets it. */
+  var RESUME_MS = 3 * 24 * 3600 * 1000;
+  function forgetOpen() { try { if (D.store.prefs().openDraft) D.store.prefs({ openDraft: '' }); } catch (e) {} }
+  function unfinished(kind, country) {
+    var id = ''; try { id = D.store.prefs().openDraft || ''; } catch (e) { id = ''; }
+    var dr = id ? D.store.draft(id) : null;
+    if (!dr || dr.kind !== kind || dr.country !== country || !(Date.now() - (dr.updated || 0) < RESUME_MS)) return null;
+    return dr;
   }
   /* A new document that already looks finished: the active business, plus the previous document of this kind (client,
      lines, terms), else sample data marked "Sample". Opens in the person's last mode (the wizard the first time). */
-  function openNew(kind, country, mode) {
+  function openNew(kind, country, mode, fresh) {
     var cc = country || (function () { var p = D.store.prefs(); return D.COUNTRIES[p.country] ? p.country : D.suggestCountry(); })();
     var pre = D.prefill(D.kindsFor(cc).indexOf(kind) >= 0 ? kind : 'invoice', cc);
     try { D.store.prefs({ country: cc }); } catch (e) {} /* the country used last is the one offered next time */
     var m = mode || D.store.prefs().mode || 'wizard';
+    /* only on a fresh visit: "Make another" (an editor already open) always means a new document */
+    var dr = fresh === false || st ? null : unfinished(pre.doc.kind, cc);
+    if (dr) {
+      var s1 = openEditor(dr, false, { mode: m, source: 'resume' });
+      /* the guided intro says so itself; a toast there would sit on the Start button */
+      if (m !== 'wizard') say('Picked up where you left off. Your changes were saved on this device.', 4000);
+      return s1;
+    }
     return openEditor(pre.doc, true, { mode: m, source: pre.source, ownSeller: pre.source === 'previous' ? true : !!pre.ownSeller });
+  }
+  /* "Start a new one" from a resumed document: the draft stays in the list, a new document opens */
+  function startOver() {
+    if (!st) return;
+    var k = st.doc.kind, cc = st.doc.country, m = st.mode;
+    if (st.dirty) saveDraft(true);
+    forgetOpen();
+    return openNew(k, cc, m, false);
   }
   function lazyLoad(path) {
     var root = ''; try { root = d.documentElement.getAttribute('data-root') || ''; } catch (e) {}
@@ -1165,6 +1193,7 @@
     var saved = D.store.saveDraft(st.doc);
     if (!saved) { say('This browser’s storage is full. Remove old drafts or the logo, then save again.', 5000); return null; }
     st.dirty = false;
+    try { D.store.prefs({ openDraft: saved.id }); } catch (e) {}
     if (!quiet) say('Saved on this device.', 2500);
     return saved;
   }
@@ -1231,6 +1260,7 @@
       D.store.useNumber(doc.kind, doc.number, doc.date);
       if (doc.buyer && doc.buyer.name && D.KINDS[doc.kind].items !== 'payslip') D.store.saveClient(Object.assign({}, doc.buyer, { country: doc.country }));
       saveDraft(true);
+      forgetOpen();
       rememberDoc(doc);
       say('Downloaded ' + out.name + (out.warnings.length ? '. ' + out.warnings[0].text : ''), 4000);
     }).catch(function (e) {
@@ -1255,11 +1285,14 @@
     lineTerms: lineTerms,     st: function () { return st; }, W: function () { return W; }, changed: changed, schedule: schedule, setMode: setMode, renderForm: renderForm,
     h: h, btn: btn, ic: ic, esc: esc, field: field, check: check, need: need, say: say, unsample: unsample, stateOptions: stateOptions,
     download: downloadAsked, openInStudio: openInStudio, share: function (b) { return shareAsked(b); }, todo: todoBlock, checks: allChecks, goToField: goToField, canShare: function () { return !!PS.shareFiles; }, saveDraft: saveDraft, remember: rememberDoc,
-    gallery: openGallery, close: close, openNew: openNew, PAY_METHOD: PAY_METHOD, PAY_KINDS: PAY_KINDS, imageRow: imageRow, payForm: payForm, lazy: lazyLoad
+    gallery: openGallery, close: close, openNew: openNew, startOver: startOver, PAY_METHOD: PAY_METHOD, PAY_KINDS: PAY_KINDS, imageRow: imageRow, payForm: payForm, lazy: lazyLoad
   };
-  PS.docs3 = { open: openEditor, openNew: openNew, close: close, state: function () { return st; }, gallery: openGallery, download: download, preview: function () { schedule(0); }, einvoice: exportEinvoice,
+  PS.docs3 = { open: openEditor, openNew: openNew, startOver: startOver, close: close, state: function () { return st; }, gallery: openGallery, download: download, preview: function () { schedule(0); }, einvoice: exportEinvoice,
     setMode: setMode, need: need, fallbackNeed: function (k) { return st ? fallbackNeed(k, st.doc) : null; }, api: wizApi };
   /* the payment-code module is small; load it now so the form and the check know about it */
   if (R.payReady) R.payReady().then(function () { if (st && W && !W.hidden) { renderForm(); schedule(0); } }).catch(function () {});
+  function flush() { if (st && st.dirty) { clearTimeout(st.autosave); saveDraft(true); } }
+  d.addEventListener('visibilitychange', function () { if (d.visibilityState === 'hidden') flush(); });
+  global.addEventListener('pagehide', flush);
   deepLink();
 })(window);

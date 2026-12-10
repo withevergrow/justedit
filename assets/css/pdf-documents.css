@@ -347,3 +347,7 @@ body.pdm-open { overflow: hidden; }
 .pdm-country-row .pdm-country { width: 100%; }
 .pdm-more-btn { margin: 12px 0 0; min-height: 44px; }
 .pdm-chip-more { border-style: dashed; color: var(--muted); }
+
+/* A resumed document: the note and the way to start again, under the heading */
+.pdm-wz-resume { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 4px 0 12px; }
+.pdm-wz-resume .pdm-wz-sub { margin: 0; flex: 1 1 220px; }

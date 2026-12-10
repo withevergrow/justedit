@@ -706,6 +706,10 @@ html.hs-nav-off .le-top { transform: translateY(calc(-100% - 16px)); }
   .hs-page .pg-endwrap { padding-top: 120px; }
   .hs-quilt { height: 20px; }
   .hs .hs-meta { padding: 6px 12px; }
+  /* When the privacy line wraps, the pill becomes a rounded card and the tick stays beside the words it belongs to. */
+  .hs .hs-meta { border-radius: 20px; }
+  .hs .hs-meta li { align-items: flex-start; text-align: left; }
+  .hs .hs-meta li > svg { flex: none; margin-top: 3px; }
 }
 
 @media (prefers-reduced-motion: reduce) {

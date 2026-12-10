@@ -321,4 +321,25 @@ cases['change all: Change all recolours text, fills and borders in one undo step
   h.assert.noErrors(page);
 };
 
+/* Desktop UX pass (Dec 2026): a full menu fits a laptop window, so Delete (the last row) is not hidden in a scroll; a window
+   too short for it fades the bottom edge while there is more below. */
+cases['the menu fits a 900px window whole; in a short window its bottom fades while more is below'] = async ({ browser, base, h }) => {
+  const { page, text } = await studio(browser, base, h);
+  await rightClick(page, h, text);
+  let m = await page.evaluate(() => { const e = document.getElementById('sx-ctx'); const r = e.getBoundingClientRect(); return { sh: e.scrollHeight, ch: e.clientHeight, top: r.top, bottom: r.bottom, more: e.classList.contains('is-more') }; });
+  h.assert(m.sh <= m.ch + 2, 'no hidden rows at 1440x900: ' + JSON.stringify(m));
+  h.assert(!m.more && m.top >= 0 && m.bottom <= 900, 'inside the window, no fade: ' + JSON.stringify(m));
+  await page.keyboard.press('Escape');
+  await page.setViewportSize({ width: 1280, height: 520 });
+  await page.waitForTimeout(400);
+  await rightClick(page, h, text);
+  m = await page.evaluate(() => { const e = document.getElementById('sx-ctx'); return { sh: e.scrollHeight, ch: e.clientHeight, more: e.classList.contains('is-more') }; });
+  h.assert(m.sh > m.ch && m.more, 'short window: scrolls and says so: ' + JSON.stringify(m));
+  await page.evaluate(() => { const e = document.getElementById('sx-ctx'); e.scrollTop = e.scrollHeight; e.dispatchEvent(new Event('scroll')); });
+  await page.waitForTimeout(100);
+  h.assert(!(await page.evaluate(() => document.getElementById('sx-ctx').classList.contains('is-more'))), 'at the end the fade goes');
+  h.assert.noErrors(page);
+};
+
+
 module.exports = cases;

@@ -40,6 +40,7 @@
         <strong>Choose files</strong>
         <span><span class="cv-hide-phone">or drop them anywhere. </span>Pick several to merge them into one PDF.</span>
       </button>
+      <p class="cv-privacy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Works offline. Your bills, IDs, and photos never leave your device.</p>
       <ul class="cv-kinds" aria-label="Supported formats">
         <li><b class="k-docx">DOCX</b>Word</li>
         <li><b class="k-pptx">PPTX</b>PowerPoint</li>
@@ -57,14 +58,15 @@
     <section class="cv-card cv-files">
       <header class="cv-card-head">
         <h2>Files <span class="cv-count" id="cv-count"></span></h2>
+        <button class="cv-reset" type="button" data-cv="clear">Start over</button>
         <button class="btn btn-sm btn-ghost" type="button" data-cv="pick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>Add</button>
       </header>
       <ol class="cv-list" id="cv-list" aria-label="Files to convert, in order"></ol>
-      <p class="cv-hint" id="cv-order-hint" hidden>Drag or use the arrows to set the order. Files merge top to bottom.</p>
+      <p class="cv-hint" id="cv-order-hint" hidden><span class="cv-fine-only">Drag or use the arrows to set the order. </span><span class="cv-touch-only">Use the arrows to set the order. </span>Files merge top to bottom. Tap a file to preview it.</p>
     </section>
 
     <section class="cv-card cv-opts" id="cv-opts" aria-label="Page options">
-      <header class="cv-card-head"><h2>Page setup</h2><button class="cv-reset" type="button" data-cv="reset">Reset</button></header>
+      <header class="cv-card-head"><h2>Page setup</h2><span class="cv-head-acts"><button class="cv-reset cv-set-phone" type="button" data-cv="settings">Preview quality</button><button class="cv-reset" type="button" data-cv="reset">Reset</button></span></header>
       <div class="cv-field" data-kinds="docx odt html markdown epub">
         <span class="cv-label" id="cv-out-l">Save as</span>
         <div class="seg cv-seg cv-out" role="group" aria-labelledby="cv-out-l" aria-describedby="cv-out-hint" data-opt="output">
@@ -165,9 +167,9 @@
 
   <footer class="cv-bar cv-only-files">
     <span class="cv-bar-meta" id="cv-bar-meta"></span>
-    <button class="cv-ib cv-bar-set" type="button" data-cv="settings" aria-label="Preview quality" title="Preview quality"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg></button>
-    <button class="btn btn-sm btn-ghost" type="button" data-cv="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span>Open in the PDF Studio</span></button>
-    <button class="btn btn-gold cv-bar-dl" type="button" data-cv="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span>Download PDF</span></button>
+    <button class="btn btn-sm btn-ghost cv-bar-set" type="button" data-cv="settings"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"/><path d="M3.34 19a10 10 0 1 1 17.32 0"/></svg><span>Preview quality</span></button>
+    <button class="btn btn-sm btn-ghost cv-bar-studio" type="button" data-cv="studio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4z"/></svg><span class="cv-tab-full">Open in the PDF Studio</span><span class="cv-tab-short">Edit or sign</span></button>
+    <button class="btn btn-gold cv-bar-dl" type="button" data-cv="download"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg><span id="cv-dl-label">Download PDF</span></button>
   </footer>
 </div>
 

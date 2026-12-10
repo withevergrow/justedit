@@ -3149,6 +3149,8 @@ function captureHtml(layout, scale) {
         files.forEach(function (file, i) {
           chain = chain.then(function () {
             var label = file && file.name ? file.name : ('File ' + (i + 1));
+            /* opts.onFile(index, total, name): progress for the page; returning false stops before the next file */
+            if (typeof opts.onFile === 'function' && opts.onFile(i, files.length, label) === false) { var stop = new Error('Cancelled'); stop.cancelled = true; throw stop; }
             return toPDF(file, opts).then(function (res) {
               parts.push({ name: label, mode: res.mode || null });
               (res.warnings || []).forEach(function (w) { warnings.push(label + ': ' + w); });
@@ -3160,6 +3162,7 @@ function captureHtml(layout, scale) {
                 });
               });
             }).catch(function (err) {
+              if (err && err.cancelled) throw err;
               throw new Error(label + ': ' + (err && err.message ? err.message : 'could not convert'));
             });
           });

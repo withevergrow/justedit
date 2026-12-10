@@ -147,3 +147,15 @@
 .vx-pick .btn[hidden] { display: none; }
 /* Step 1 for a design with a name field: the question as a heading. */
 .vx-names-h { margin: 0 0 4px; font-size: 16px; font-weight: 650; color: var(--ink); }
+
+/* A list that was read: said in plain words, with a quiet tick, right where the file was chosen */
+.vx-status.is-ok { font-weight: 600; }
+.vx-status.is-ok::before { content: ""; display: inline-block; width: 8px; height: 8px; margin-right: 8px; border-radius: 50%; background: var(--ok, #1f8a4c); vertical-align: middle; }
+/* Change one row from the preview */
+.vx-edit-row { margin-top: 8px; }
+.vx-edit-row[hidden] { display: none; }
+.vx-edit-box:empty { display: none; }
+.vx-edit-box { padding: 12px; border: 1px solid var(--line, rgba(0,0,0,.08)); border-radius: 16px; background: var(--surface-2, transparent); }
+.vx-edit-box .vx-row { gap: 8px; }
+.vx-drop > .vx-status:empty { display: none; }
+.vx-drop > .vx-status { margin: 0 0 8px; }

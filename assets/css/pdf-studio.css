@@ -814,7 +814,11 @@ body:not(.ps-has-doc) .ps-viewer { display: none; }
 .pv-img { position: absolute; inset: 0; width: 100% !important; height: 100% !important; max-width: none; display: block; }
 .pv-scene { position: absolute; inset: 0; }
 .pv-scene .le-scene { background: transparent; touch-action: pan-x pan-y; }
-.ps-viewer.is-drawing .pv-scene .le-scene, .pv-page.has-sel .pv-scene .le-scene { touch-action: none; }
+/* The scene sits on .pv-scene itself (le-objects.css makes every scene touch-action: none). A page with marks on it
+   must still scroll under a finger, so only drawing and a selected mark keep the page still. */
+.pv-scene.le-scene { touch-action: pan-x pan-y; }
+.ps-viewer.is-drawing .pv-scene .le-scene, .pv-page.has-sel .pv-scene .le-scene,
+.ps-viewer.is-drawing .pv-scene.le-scene, .pv-page.has-sel .pv-scene.le-scene { touch-action: none; }
 .pv-marks { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
 .pv-ov { position: absolute; inset: 0; }
 .pv-ov-chrome { z-index: 1; }
@@ -1808,6 +1812,13 @@ body:not(.ps-has-doc) .ps-app { --rail: 0px; --tab: 0px; }
 .ps-sticky-foot::before { content: ""; position: absolute; left: 0; right: 0; top: -17px; height: 16px; background: linear-gradient(180deg, transparent, var(--surface)); pointer-events: none; }
 .ps-sticky-foot .btn[hidden] { display: none; }
 .ps-placed { text-align: center; font-weight: 600; color: var(--ok, #147A60); }
+/* Sign: Save signature and Place on every page, side by side above Place signature, from the first stroke. */
+.ps-sign-more { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ps-sign-more .btn { min-height: 44px; height: auto; justify-content: center; gap: 6px; padding: 4px 8px; white-space: normal; text-align: center; line-height: 1.15; font-size: 13px; }
+.ps-sign-more .btn svg { flex: none; width: 18px; height: 18px; }
+.ps-sign-more .btn[hidden] { display: none; }
+.ps-sign-more:has(> .btn[hidden]) { grid-template-columns: 1fr; }
+.ps-savedsig.is-picked .ps-savedsig-use { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary); color: var(--ink); }
 /* One filled button per state: while the Sign panel waits to place, Save PDF is grey; once placed, Save PDF is the main button again. */
 body[data-panel="sign"]:not(.ps-signed) .ps-save, body[data-panel="sign"]:not(.ps-signed) .ps-save-more { background: var(--btn-bg, var(--surface)); color: var(--ink); border-color: var(--border); box-shadow: none; background-image: none; }
 body[data-panel="sign"]:not(.ps-signed) .ps-save svg, body[data-panel="sign"]:not(.ps-signed) .ps-save-more svg { color: var(--ink); stroke: currentColor; }
@@ -1852,9 +1863,23 @@ body.ps-signed .ps-place { background: var(--btn-bg, var(--surface)); color: var
   }
 }
 .ps-draw-extra .ps-toggle { display: flex; width: 100%; align-items: center; gap: 10px; }
-.ps-ctx.is-fade-r { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 36px), transparent); }
-.ps-ctx.is-fade-l { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); }
-.ps-ctx.is-fade-l.is-fade-r { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 36px), transparent); }
+/* The quick-tools row scrolls sideways: its edges fade where there is more, and a More button sits over the right end. */
+.ps-ctx { position: relative; }
+.ps-ctx-row { scroll-snap-type: x proximity; scroll-padding: 0 8px; }
+.ps-ctx-row > * { scroll-snap-align: start; }
+.ps-ctx.is-fade-r .ps-ctx-row { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent calc(100% - 20px)); mask-image: linear-gradient(90deg, #000 calc(100% - 72px), transparent calc(100% - 20px)); padding-right: 64px; }
+.ps-ctx.is-fade-l .ps-ctx-row { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 36px), transparent); }
+.ps-ctx.is-fade-l.is-fade-r .ps-ctx-row { -webkit-mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 72px), transparent calc(100% - 20px)); mask-image: linear-gradient(90deg, transparent, #000 36px, #000 calc(100% - 72px), transparent calc(100% - 20px)); }
+.ps-ctx-next {
+  position: absolute; top: 50%; right: 4px; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0;
+  min-width: 44px; height: 44px; padding: 0 4px; transform: translateY(-50%); border: 0; border-radius: 12px; background: var(--surface);
+  color: var(--ink); font: 650 10.5px/1 var(--font); cursor: pointer; box-shadow: -10px 0 12px -6px var(--surface);
+  transition: opacity 160ms ease-out, transform 160ms ease-out;
+}
+.ps-ctx-next svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ps-ctx-next[hidden] { display: none; }
+.ps-ctx-next:active { transform: translateY(-50%) scale(0.96); }
+.ps-ctx-next:focus-visible { outline: 2px solid var(--primary); outline-offset: -2px; }
 /* The panel kit draws plain inputs 46px wide; a switch keeps its real box off to the side (legal and bulk panels did this with !important). */
 .ps-panel .ps-toggle > input[type="checkbox"] { position: absolute; opacity: 0; width: 1px; height: 1px; margin: 0; padding: 0; }
 
@@ -1990,3 +2015,21 @@ body.ps-signed .ps-place { background: var(--btn-bg, var(--surface)); color: var
 /* The start screen's job tiles (le-start.js): eight tiles, four across on wider screens so the grid stays even
    (two across on a phone, from le-start.css). */
 @media (min-width: 768px) { .ps-empty .pst-jobs { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* Search: a switch at the top between tools and help, and words in this document (le-pdf-studio.js, searchModes). */
+.le-qs .ps-qs-modes { flex: none; display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin: 0 14px 10px; padding: 4px; border-radius: 12px; background: var(--surface-2, #F1F0F5); }
+.le-qs .ps-qs-modes[hidden] { display: none; }
+.le-qs .ps-qs-modes button { display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; padding: 0 8px; border: 0; border-radius: 9px; background: transparent; color: var(--muted, #5F5B6B); font: 600 13.5px/1.1 var(--font, sans-serif); cursor: pointer; transition: background-color 160ms ease-out, color 160ms ease-out; }
+.le-qs .ps-qs-modes button svg { width: 18px; height: 18px; flex: none; }
+.le-qs .ps-qs-modes button[aria-pressed="true"] { background: var(--surface, #fff); color: var(--ink, #151515); box-shadow: 0 1px 2px rgba(16, 16, 16, 0.12); }
+.le-qs .ps-qs-modes button:focus-visible { outline: 2px solid var(--primary); outline-offset: 1px; }
+
+/* Phone: every control in a panel is at least 44 px tall (app.css leaves the PDF Studio's small buttons at 36),
+   the page count never breaks over two lines, and swatches take a finger a little outside their circle. */
+@media (max-width: 767px) {
+  .ps-panel .btn-sm, .ps-panel .ps-tab, .ps-panel .pfb-tab, .ps-panel .ps-chip { min-height: 44px; }
+  .ps-panel .ps-linkbtn { min-height: 44px; display: inline-flex; align-items: center; padding: 0 4px; }
+  .ps-pageno > span { white-space: nowrap; }
+  .ps-panel .ps-sw:not(.ps-sw-custom) { position: relative; }
+  .ps-panel .ps-sw:not(.ps-sw-custom)::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
+}

@@ -71,7 +71,8 @@
 /* ---------- What the catch costs ---------- */
 .nx-cost-grid { display: grid; gap: var(--s-4); grid-template-columns: minmax(0, 1fr); }
 .nx-cost-card { display: grid; gap: 10px; align-content: start; padding: 12px 12px 22px; border-radius: 28px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 18px 40px -30px rgba(20, 16, 40, 0.4); }
-.nx-cost-img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 18px; object-fit: cover; }
+/* Phones: a 16:10 picture (a square one made each card a full screen tall); the subject stays centred. */
+.nx-cost-img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 10; border-radius: 18px; object-fit: cover; }
 .nx-cost-card h3 { margin: 8px 10px 0; font-size: 20px; font-weight: 750; letter-spacing: -0.02em; color: var(--ink); }
 .nx-cost-card p { margin: 0 10px; font-size: 15px; line-height: 1.55; color: var(--muted); }
 .lh-home .nx-cost-card .nx-cost-fix { display: flex; gap: 8px; align-items: flex-start; margin-top: 4px; padding: 10px 12px; border-radius: 14px; font-weight: 650; color: var(--ink); background: color-mix(in srgb, #16A34A 10%, var(--surface)); }

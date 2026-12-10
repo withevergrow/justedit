@@ -295,7 +295,8 @@ function differs(page) {
 ['desktop', 'phone', 'small'].forEach((vp) => {
   cases['/recipes/studio/ renders looks on the photo (' + vp + ')'] = async ({ browser, base, h }) => {
     const page = await studioWithSample(browser, base, h, vp);
-    if (vp !== 'desktop') await page.click('.rx-tab[data-tab="looks"]');
+    /* Phones: opening a photo brings the Looks sheet up by itself. */
+    if (vp !== 'desktop') h.assert(await page.evaluate(() => document.body.classList.contains('rx-sheet-on') && document.querySelector('.rx-tab[aria-selected="true"]').dataset.tab === 'looks'), 'the Looks sheet opens with the photo');
     await page.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile.is-ready').length >= 4, null, { timeout: 25000 });
     h.assert(await page.evaluate(() => ![...document.querySelectorAll('#rx-looks .rx-tile img')].some((i) => i.getAttribute('src') && i.complete && !i.naturalWidth)), 'No broken thumbnails');
     await page.click('#rx-looks .rx-tile[data-id]');
@@ -506,7 +507,7 @@ cases['/recipes/studio/ look cards are large before and after previews, with and
   h.assert(s2.diff > 4, 'the photo card shows a real after half: ' + s2.diff.toFixed(1));
   /* Phone: two cards per row. */
   const ph = await studioWithSample(browser, base, h, 'phone');
-  await ph.click('.rx-tab[data-tab="looks"]');
+  if (!(await ph.evaluate(() => document.body.classList.contains('rx-sheet-on')))) await ph.click('.rx-tab[data-tab="looks"]');
   await ph.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]').length >= 2, null, { timeout: 30000 });
   const tops = await ph.$$eval('#rx-looks .rx-tile', (t) => t.slice(0, 3).map((e) => Math.round(e.getBoundingClientRect().top)));
   h.assert(tops[0] === tops[1] && tops[2] > tops[1], 'two cards per row on a phone: ' + tops);
@@ -619,6 +620,83 @@ cases['/recipes/studio/ Download panel: formats, quality and size, size presets,
   await page.click('#rx-dl-fmt [data-v="png"]');
   await page.click('#rx-dl-use');
   await page.waitForFunction(() => /^Saved as PNG/.test(document.getElementById('rx-batch-fmt').textContent));
+  h.assert.noErrors(page);
+};
+
+/* UX pass: no hidden sideways rows, iPhone photos in the pickers, and on a phone the looks come up with the photo. */
+['desktop', 'phone'].forEach((vp) => {
+  cases['/recipes/studio/ every group of looks is in sight (no hidden sideways row); pickers list iPhone photos (' + vp + ')'] = async ({ browser, base, h }) => {
+    const page = await h.open(browser, base, '/recipes/studio/', vp);
+    await page.waitForFunction(() => window.LERecipesPage && document.querySelectorAll('#rx-groups > *').length >= 5);
+    if (vp === 'phone') { await page.tap('.rx-tab[data-tab="looks"]'); await wait(300); }
+    const g = await page.$eval('#rx-groups', (e) => ({ sw: e.scrollWidth, cw: e.clientWidth, out: [...e.children].filter((c) => { const r = c.getBoundingClientRect(), b = e.getBoundingClientRect(); return r.right > b.right + 1 || r.left < b.left - 1; }).length }));
+    h.assert(g.sw <= g.cw + 1 && g.out === 0, 'all group chips fit without scrolling sideways: ' + JSON.stringify(g));
+    for (const id of ['rx-photo', 'rx-photo-2', 'rx-batch-files']) h.assert(/\.heic/.test(await page.getAttribute('#' + id, 'accept')), id + ' lists .heic');
+    h.assert.noErrors(page);
+  };
+});
+cases['/recipes/studio/ phone: your own photo opens with the Looks sheet up and the photo above it'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/recipes/studio/', 'phone');
+  await page.waitForFunction(() => window.LERecipesPage);
+  h.assert(!(await page.evaluate(() => document.body.classList.contains('rx-sheet-on'))), 'no sheet before a photo');
+  await page.setInputFiles('#rx-photo', require('path').join(__dirname, '..', 'assets/photos/collage/arch-03.jpg'));
+  await page.waitForFunction(() => document.body.classList.contains('rx-has-photo') && window.LERecipesPage.idle(), null, { timeout: 20000 });
+  await page.waitForFunction(() => document.body.classList.contains('rx-sheet-on'), null, { timeout: 3000 });
+  await page.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]').length >= 2, null, { timeout: 25000 });
+  await wait(400);
+  const r = await page.evaluate(() => { const s = document.querySelector('#rx-panel').getBoundingClientRect(), c = document.querySelector('#rx-compare').getBoundingClientRect(), t = document.querySelector('#rx-looks .rx-tile[data-id]').getBoundingClientRect(); return { sheetTop: s.top, photoBottom: c.bottom, photoH: c.height, tileTop: t.top, vh: innerHeight }; });
+  h.assert(r.photoH > 150 && r.photoBottom <= r.sheetTop + 20, 'the photo stays in sight above the sheet: ' + JSON.stringify(r));
+  h.assert(r.tileTop < r.vh - 60, 'a look is in sight: ' + JSON.stringify(r));
+  /* Tapping the open tab still closes the sheet. */
+  await page.tap('.rx-tab[data-tab="looks"]');
+  await wait(300);
+  h.assert(!(await page.evaluate(() => document.body.classList.contains('rx-sheet-on'))), 'tapping Looks again closes the sheet');
+  h.assert.noErrors(page);
+};
+
+/* Loading: every look card and sample button shows an animated skeleton until its picture is drawn, the cards draw from
+   the small sample pictures (not the 110 KB photos), and no card stays blank once it is marked drawn. */
+cases['/recipes/studio/ look cards and sample buttons show a skeleton until drawn, then never stay blank'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/recipes/studio/', 'desktop');
+  const ctx = page.context();
+  const p2 = await ctx.newPage();
+  p2.errors = [];
+  p2.on('console', (m) => { if (m.type() === 'error') p2.errors.push(m.text()); });
+  /* Hold the small sample pictures back for a moment, as a slow connection would. */
+  let held = 0;
+  await p2.route('**/assets/photos/collage/small/*.webp', async (route) => { held++; await wait(1500); await route.continue(); });
+  const big = [];
+  p2.on('request', (r) => { if (/photos\/collage\/[a-z]+-\d+\.jpg/.test(r.url())) big.push(r.url()); });
+  await p2.goto(base + '/recipes/studio/', { waitUntil: 'domcontentloaded' });
+  await p2.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile[data-id]').length >= 4 && document.querySelectorAll('.rx-sample-pic').length === 6);
+  const early = await p2.evaluate(() => {
+    const t = document.querySelector('#rx-looks .rx-tile[data-id]:not(.is-ready)');
+    const a = t && getComputedStyle(t.querySelector('.rx-tile-art'), '::before');
+    const sp = document.querySelector('.rx-sample-pic:not(.is-in)');
+    const sb = sp && getComputedStyle(sp, '::before');
+    return { tile: a && a.animationName, tileOp: a && a.opacity, sample: sb && sb.animationName, img: sp && getComputedStyle(sp.querySelector('img')).opacity };
+  });
+  h.assert(early.tile === 'rx-sweep' && early.tileOp === '1', 'a card waiting for its picture shows the moving skeleton: ' + JSON.stringify(early));
+  h.assert(early.sample === 'rx-sweep' && early.img === '0', 'a sample button shows the skeleton until its picture arrives: ' + JSON.stringify(early));
+  await p2.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]').length >= 4 && document.querySelectorAll('.rx-sample-pic.is-in').length === 6, null, { timeout: 30000 });
+  /* The cards drawn by now, checked once their 180 ms fade has finished (cards still drawing are not counted). */
+  const drawnIds = await p2.$$eval('#rx-looks .rx-tile.is-ready', (t) => t.map((e) => e.dataset.id || 'none'));
+  await wait(400);
+  const after = await p2.evaluate((ids) => [...document.querySelectorAll('#rx-looks .rx-tile.is-ready')].filter((t) => ids.includes(t.dataset.id || 'none')).map((t) => {
+    const imgs = [...t.querySelectorAll('.rx-tile-art img')];
+    return { id: t.dataset.id || 'none', drawn: imgs.every((i) => i.complete && i.naturalWidth > 0 && getComputedStyle(i).opacity === '1'), sweep: getComputedStyle(t.querySelector('.rx-tile-art'), '::before').opacity };
+  }), drawnIds);
+  h.assert(after.length >= 5, 'cards drawn: ' + after.length);
+  h.assert(after.every((a) => a.drawn && a.sweep === '0'), 'no drawn card is blank or still shimmering: ' + JSON.stringify(after.filter((a) => !a.drawn || a.sweep !== '0')));
+  h.assert(held >= 1, 'the cards and samples use the small pictures');
+  h.assert.equal(big.length, 0, 'no full-size sample photo is fetched before one is chosen: ' + big.join(', '));
+  const srcs = await p2.$$eval('#rx-looks .rx-tile.is-ready[data-id] img.is-before', (x) => x.slice(0, 4).map((i) => i.getAttribute('src')));
+  h.assert(srcs.every((u) => /collage\/small\/[a-z]+-\d+\.webp$/.test(u)), 'a card\'s before is the small picture itself: ' + srcs);
+  h.assert(!p2.errors.length, 'console clean: ' + p2.errors.join(' | '));
+  /* Choosing a sample still opens the full photo. */
+  await p2.click('.rx-sample');
+  await p2.waitForFunction(() => document.body.classList.contains('rx-has-photo'), null, { timeout: 20000 });
+  h.assert(big.length >= 1, 'the chosen sample opens at full size');
   h.assert.noErrors(page);
 };
 

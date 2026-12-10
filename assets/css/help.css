@@ -25,6 +25,9 @@ body:not(.sx-body):not(.ps-body) :is(.hc-search, .hc-nav-search) input:focus-vis
 .hc-count { min-height: 20px; margin: 0; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; }
 .hc-privacy { display: inline-flex; align-items: center; gap: var(--s-2); margin: 0; font-size: var(--text-sm); color: var(--muted); }
 .hc-privacy svg { color: var(--private, var(--ok)); }
+/* When the line wraps on a phone, the shield stays beside the first line instead of floating at the far left. */
+.hc-privacy { align-items: flex-start; text-align: left; }
+.hc-privacy svg { flex: none; margin-top: 1px; }
 
 .hc-area-ic { display: grid; place-items: center; width: 40px; height: 40px; flex: none; border-radius: 12px; background: var(--hc-tint); color: var(--hc-ink); }
 .hc-area-ic svg { width: 20px; height: 20px; }

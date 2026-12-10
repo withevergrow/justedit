@@ -3,6 +3,7 @@
  *   /studio/?mode=expert&tab=develop|mask|layers|scopes     bring that panel forward (a pane on desktop, a tab elsewhere)
  *   /studio/?mode=expert&tool=heal|clone|patch|redeye|dodge|liquify|light|brush|gradient
  *   /studio/?mode=expert&add=<effect id>                    add that effect to the photo
+ *   /studio/?mode=expert&tab=develop&cat=<category id>       show that page of the develop panel (light, colour, creative, composite...)
  * A tool or an effect needs a photo: with none open the link waits for the first one (the effect says so in one line).
  * Unknown values are ignored without a message. Nothing here is remembered. */
 (function (global) {
@@ -10,7 +11,7 @@
   var X = global.LE && global.LE.expert;
   if (!X) return;
   var TOOLS = ['heal', 'clone', 'patch', 'redeye', 'dodge', 'liquify', 'light', 'brush', 'gradient'];
-  var pending = null, timer = 0;
+  var pending = null, timer = 0, hint = '';
 
   function photo() {
     var c = global.LEStudio, W = X.workspace, id = W && W.target && W.target(), l = id && X.doc.layer(id);
@@ -22,6 +23,9 @@
     var p = pending, l = photo();
     if (!p || !l || !X.workspace.active()) return;
     pending = null;
+    /* The photo is open: the "Open a photo" line has done its job and would otherwise sit over the canvas for seconds. */
+    if (hint && X.tools.dropToast) X.tools.dropToast(hint);
+    hint = '';
     if (p.add) {
       var d = X.def(p.add), fxId = X.doc.addFx(l.id, p.add, { append: true }, X.gesture());
       var dev = X.workspace.components().develop;
@@ -46,13 +50,17 @@
     return ready.then(function () {
       if (!W.active()) return;
       if (o.tab) W.show(String(o.tab));
+      /* &cat=<category id> shows that page of the develop panel (a page about shadows lands on Composite, not on Light). */
+      var dev = o.cat && W.components().develop;
+      if (dev && dev.cats && dev.cats().indexOf(String(o.cat)) >= 0) dev.cat(String(o.cat));
       var d = o.add ? X.def(String(o.add)) : null;
       if (!d && !tool) return;
       pending = { add: d ? d.id : null, tool: tool };
       if (photo()) { run(); return; }
       wait();
-      if (d && c && c.toast) c.toast('Open a photo: “' + (d.name || d.id) + '” will be added to it.', { ms: 7000 });
-      else if (tool && c && c.toast) c.toast('Open a photo: the ' + ((X.tools.get(tool) || {}).label || (X.tools.get(tool) || {}).name || tool) + ' tool will be ready on it.', { ms: 7000 });
+      if (d) hint = 'Open a photo: “' + (d.name || d.id) + '” will be added to it.';
+      else if (tool) hint = 'Open a photo: the ' + ((X.tools.get(tool) || {}).label || (X.tools.get(tool) || {}).name || tool) + ' tool will be ready on it.';
+      if (hint && c && c.toast) c.toast(hint, { ms: 7000 });
     });
   };
   X.on('leave', function () { pending = null; });

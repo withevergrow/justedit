@@ -121,9 +121,11 @@
 
   function css(el, name, fb) { var v = getComputedStyle(el).getPropertyValue(name); return v && v.trim() ? v.trim() : fb; }
   function drawHist(cv, data, cx, W, H) {
-    var hist = data.hist, max = 1, k;
+    /* Counts (the worker) or shares that sum to 1 (the renderer's LE.fx.analyze): a floor of 1 flattened the shares to a
+       line along the bottom after the first edit, so the floor is only for an empty histogram. */
+    var hist = data.hist, max = 0, k;
     ['r', 'g', 'b'].forEach(function (c) { for (k = 2; k < 254; k++) max = Math.max(max, hist[c][k]); });
-    max = Math.max(1, max);
+    if (!(max > 0)) max = 1;
     function path(arr, col, fill) {
       cx.beginPath(); cx.moveTo(0, H);
       for (var i = 0; i < 256; i++) cx.lineTo(i / 255 * W, H - Math.min(1, Math.sqrt(arr[i] / max)) * (H - 4));

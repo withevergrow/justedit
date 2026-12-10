@@ -40,10 +40,10 @@ cases['tool search and chips filter the directory'] = async ({ browser, base, h 
   const page = await h.open(browser, base, '/', 'desktop');
   const visible = () => page.evaluate(() => [...document.querySelectorAll('[data-tool-dir] .hp-tool')].filter((a) => a.offsetParent !== null).map((a) => a.querySelector('b').textContent));
   const first = await visible();
-  h.assert(first.length === 34, 'Studios, PDF, Text and Utilities show every tool (bento, carousels, squares); Image shows its six-card 70/30 view, got ' + first.length);
+  h.assert(first.length === 35, 'Studios, PDF, Text and Utilities show every tool (bento, carousels, squares); Image shows its six-card 70/30 view, got ' + first.length);
   await page.click('[data-dir-group="image"] .lh-gmore');
   const image = await page.evaluate(() => [...document.querySelectorAll('[data-dir-group="image"] .hp-tool')].filter((a) => a.offsetParent !== null).length);
-  h.assert.equal(image, 13, 'See all opens just that group');
+  h.assert.equal(image, 14, 'See all opens just that group (Background remover joined it in Dec 2026)');
   h.assert.equal(await page.getAttribute('[data-dir-group="image"] .lh-gmore', 'aria-expanded'), 'true');
   await page.click('[data-dir-group="image"] .lh-gmore');
   await page.click('[data-dir-toggle]');
@@ -59,7 +59,7 @@ cases['tool search and chips filter the directory'] = async ({ browser, base, h 
   await page.fill('[data-dir-search]', '');
   await page.click('[data-dir-cat="pdf"]');
   shown = await visible();
-  h.assert(shown.length === 9 && shown.includes('Split PDF'), 'PDF chip shows the 9 PDF tools, got ' + shown.length);
+  h.assert(shown.length === 10 && shown.includes('Split PDF') && shown.includes('Compress PDF'), 'PDF chip shows the 10 PDF tools, got ' + shown.length);
   h.assert.equal(await page.getAttribute('[data-dir-cat="pdf"]', 'aria-pressed'), 'true');
   h.assert.noErrors(page);
 };
@@ -499,7 +499,8 @@ cases['phones: a calmer home, more air between sections, fewer floating extras, 
   });
   h.assert(r.pad >= 96, 'sections have room between them: ' + r.pad);
   h.assert.equal(r.deco, 0, 'the small floating decorations step aside on phones');
-  h.assert(r.popShown === 6 && r.popAll === 12, 'popular free tools show their first six (all twelve stay in the page): ' + r.popShown + '/' + r.popAll);
+  /* Dec 2026: the directory below opens on its own Popular tab on phones, so this list steps aside (it stays in the page). */
+  h.assert(r.popShown === 0 && r.popAll === 12, 'popular free tools give way to the directory\'s Popular tab (all twelve stay in the page): ' + r.popShown + '/' + r.popAll);
   h.assert(!r.alt, 'the extra "switching from another app" line gives way to the card under the hero');
   h.assert(r.row && r.scroll && /x/.test(r.snap), 'the three privacy promises sit in one swipe row');
   h.assert(await h.noOverflow(page), 'no sideways scroll');

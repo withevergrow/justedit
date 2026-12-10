@@ -586,6 +586,8 @@ select.sx-input { padding-right: 28px; }
 .sx-wh > span { padding-bottom: 10px; color: var(--faint); }
 .sx-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2px 18px; }
 .sx-keys div { display: flex; justify-content: space-between; gap: 10px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px; }
+.sx-keys div > span:first-child { flex: 1 1 auto; min-width: 8em; }
+.sx-keys .sx-keys-k { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: flex-start; gap: 4px; min-width: 0; }   /* one chip per key, wrapping */
 .sx-keys kbd { font: 600 11.5px var(--mono); background: var(--surface-2); border: 1px solid var(--border); border-radius: 7px; padding: 2px 7px; white-space: nowrap; color: var(--ink); }
 .sx-keys-switch { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
 .sx-keys-switch [aria-pressed="true"] { background: var(--ink); color: var(--surface, #fff); }
@@ -634,6 +636,19 @@ select.sx-input { padding-right: 28px; }
   background: color-mix(in srgb, var(--surface) 82%, transparent); backdrop-filter: blur(4px); text-align: center; pointer-events: none;
 }
 .sx-drop[hidden] { display: none; }
+.sx-drop.is-swap { background: color-mix(in srgb, var(--surface) 38%, transparent); backdrop-filter: none; }   /* the photo stays in view */
+/* A photo decoding for the canvas (addFiles): a soft shimmering stand-in where it will land. */
+.sx-photo-wait {
+  position: absolute; z-index: 8; display: grid; place-items: end center; padding-bottom: 10px; box-sizing: border-box; pointer-events: none;
+  border-radius: 12px; border: 1px solid var(--line); box-shadow: var(--shadow-sm);
+  background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface) 50%, var(--surface-2) 70%); background-size: 300% 100%;
+  animation: sx-photo-wait 1.2s linear infinite, sx-photo-wait-in 160ms ease-out;
+}
+.sx-photo-wait span { padding: 4px 10px; border-radius: 999px; background: var(--surface); color: var(--muted); font-size: 12px; font-weight: 560; }
+@keyframes sx-photo-wait { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+@keyframes sx-photo-wait-in { from { opacity: 0; transform: scale(0.96); } }
+@media (prefers-reduced-motion: reduce) { .sx-photo-wait { animation: none; } }
+.sx-drop.is-swap > div { padding: 12px 20px; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow-lg); }
 .sx-drop strong { display: block; font-size: 20px; font-weight: 800; }
 .sx-drop span { font-size: 13px; color: var(--muted); }
 .sx-pick { position: absolute; inset: 0; z-index: 9; cursor: crosshair; }
@@ -1250,11 +1265,15 @@ select.sx-input { padding-right: 28px; }
 /* Tablet: the floating panel covers the left of the main area; toolbar and footer start beside it. */
 @media (max-width: 1023px) and (min-width: 768px) {
   .has-panel .sx-tool, .has-panel .sx-foot { padding-left: calc(var(--panel-w) + 12px); }
+  /* the id: studio-shell.css pads #sx-tool by id, which hid Font, Size, Colour and Bold under the open panel */
+  .has-panel #sx-tool, .has-panel #sx-foot { padding-left: calc(var(--panel-w) + 12px); }
   .has-panel .sx-foot .sx-hold, .has-panel #sx-zoom, .has-panel .sx-foot [data-cmd="zoomIn"], .has-panel .sx-foot [data-cmd="zoomOut"] { display: none; }
 }
 .sx-tool.is-compact .sx-tb-font { min-width: 96px; max-width: 132px; }
 .sx-tool.is-tight .sx-tb-font { min-width: 56px; max-width: 72px; }
 .sx-tool.is-tight .sx-tb-font .sx-ic { display: none; }
+/* tight (a tablet with a panel open): the size is one field to tap and type, as on phones, so Effects and More keep their words */
+#sx-tool.is-tight .sx-tb-size > .sx-tb { display: none; }
 
 @media (max-width: 767px) {
   .sx-head { gap: 4px; padding: env(safe-area-inset-top) 6px 0 6px; }
@@ -1427,6 +1446,11 @@ select.sx-input { padding-right: 28px; }
   .sx-pop.is-sheet { border-radius: 24px 24px 0 0; transform: translateY(100%); opacity: 1; transition: transform 0.36s cubic-bezier(0.32, 0.72, 0, 1); padding-bottom: env(safe-area-inset-bottom); overscroll-behavior: contain; }
   .sx-pop.is-sheet.is-on { transform: none; }
   .sx-pop.is-sheet.is-dragging { transition: none; }
+  /* colours: a shorter sheet (it scrolls inside), so the thing being coloured shows above it (le-studio.js popReveal) */
+  .sx-pop.is-sheet.is-color { max-height: 56dvh; width: 100%; max-width: none; }   /* edge to edge: it stopped 16 px short */
+  /* a finger-sized Close and Solid / Gradient / Palettes in every popover sheet */
+  .sx-pop.is-sheet .sx-pop-head .sx-pop-x { min-height: 44px; height: auto; width: auto; padding: 0 12px; }
+  .sx-pop.is-sheet .sx-cp-tabs button { min-height: 40px; }
   .sx-pop-grip { position: sticky; top: 0; z-index: 4; display: flex; align-items: center; justify-content: center; height: 30px; background: var(--surface); touch-action: none; cursor: grab; }
   .sx-pop-grip i { width: 44px; height: 5px; border-radius: 99px; background: var(--border-hover, rgba(0, 0, 0, 0.2)); }
   .sx-pop-gx { position: absolute; right: 8px; top: 4px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--hover, rgba(0, 0, 0, 0.05)); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
@@ -1436,6 +1460,12 @@ select.sx-input { padding-right: 28px; }
   .sx-pop.is-sheet.sx-pop-app .sx-pop-grip { height: 52px; }
   .sx-pop.is-sheet.sx-pop-app .sx-pop-grip i { margin-top: -18px; }
   /* (no scale-on-press here: a button that changes size under the finger made the browser drop the next tap's click) */
+  /* finger-sized small controls in sheets: "See all" links were 28 px tall, Hide, chips and Download sizes 36 px */
+  #sx-panel-body button.sx-link, #sx-panel-body .pk-more { min-height: 44px; padding-left: 6px; padding-right: 6px; }
+  #sx-panel-body .tpg-full { height: 40px; }
+  /* chips through panelkit's own size (a panel that asks for taller chips, like Find and replace at 44 px, keeps them) */
+  .sx-panel-body { --pk-chip-h: 40px; }
+  .sx-panel-body .xm-hide { min-height: 40px; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   .sx .sx-panel, .sx .sx-tabs, .sx.sheet-open .sx-main, .sx-pop.is-sheet { transition: none; animation: none; }

@@ -2,7 +2,11 @@
    Load after app.js (it uses window.IT). Exposes window.LETool. ES2018, no dependencies.
 
    LETool.app(el)            -> a controller for one .tl-app: state(), step(), status(), progress(), done(), error(), clear()
-   LETool.drop(zone, opts)   -> IT.dropzone on a .tl-drop, plus a drop anywhere on the page; returns the <input type=file>
+   LETool.drop(zone, opts)   -> IT.dropzone on a .tl-drop, plus a drop anywhere on the page; returns the <input type=file>.
+                                A file the tool cannot take gets a message in the zone with a link to the tool that can;
+                                files it takes scroll the work area into view (LETool.reveal). Touch screens read "Add", not "Drop".
+   LETool.accepts(acc, t, n) -> does a file type/name fit an accept list
+   LETool.shareRecent(btn)   -> the files saved in the last minute to the system share sheet (done cards add the button)
    LETool.prefs(key, defs)   -> { get(), set(patch) } remembered on this device as localStorage "le-tool-<key>" (JSON)
    LETool.chips(group, cb)   -> one-of-many chips (role=radiogroup, aria-checked) with arrow keys; returns { get, set }
    LETool.copy(btn, text)    -> copies, the button label morphs to "Copied" for 1.5 s
@@ -140,7 +144,25 @@
   /* opts: accept, multiple, paste, onFiles(files), app (the .tl-app, gets .is-drag while files hover the page). */
   T.drop = function (zone, opts) {
     opts = opts || {};
+    var app0 = opts.app || zone.closest('.tl-app');
+    /* Every way in (choose, drop, paste, hand-off) passes here: a file this tool cannot take gets a message that stays
+       in the drop zone and points to the tool that can; files it takes bring the work area into view. */
+    var given = opts.onFiles;
+    if (given) {
+      opts = Object.assign({}, opts, {
+        onFiles: function (list) {
+          var acc = input ? input.accept : (opts.accept || '');
+          var fit = list.filter(function (f) { return T.accepts(acc, f.type || '', f.name || '') || (!f.type && !/\.[a-z0-9]{2,5}$/i.test(f.name || '')); });
+          if (!fit.length) { wrongFile(zone, list[0], acc); return; }
+          wrongFile(zone, null);
+          var before = app0 && app0.getAttribute('data-state');
+          given(list);
+          if (app0) setTimeout(function () { if (app0.getAttribute('data-state') !== 'empty' || before !== 'empty') T.reveal(app0); }, 80);
+        }
+      });
+    }
     var input = IT.dropzone(zone, { accept: opts.accept, multiple: opts.multiple, paste: opts.paste, onFiles: opts.onFiles, heic: opts.heic });
+    touchWords(zone);
     /* IT.dropzone makes the zone itself a button; with a real button inside, the zone is a plain region instead. */
     var inner = zone.querySelector('[data-tl-choose]');
     if (inner) {
@@ -177,6 +199,97 @@
     }
     return input;
   };
+
+  /* Does a file fit an accept list ("image/*,.heic", "application/pdf,.pdf")? An empty list takes anything. */
+  T.accepts = function (accept, type, name) {
+    var a = String(accept || '').toLowerCase();
+    if (!a) return true;
+    type = String(type || '').toLowerCase(); name = String(name || '').toLowerCase();
+    return a.split(',').some(function (p) {
+      p = p.trim();
+      if (!p) return false;
+      if (p.charAt(0) === '.') return name.slice(-p.length) === p;
+      if (/\/\*$/.test(p)) return type.indexOf(p.slice(0, -1)) === 0;
+      return type === p;
+    });
+  };
+
+  /* Bring the work area into view after files arrive, when it starts below the middle of the screen or above it
+     (a phone shows the hero first, so the result would otherwise be out of sight). */
+  T.reveal = function (app) {
+    if (!app || !app.getBoundingClientRect) return;
+    var top = app.getBoundingClientRect().top, vh = global.innerHeight || 800;
+    if (top >= 0 && top < vh * 0.3) return;
+    var head = doc.querySelector('.lh-nav, .site-header, header');
+    var off = head && getComputedStyle(head).position.match(/fixed|sticky/) ? head.getBoundingClientRect().bottom + 8 : 12;
+    var y = Math.max(0, top + (global.scrollY || global.pageYOffset || 0) - off);
+    try { global.scrollTo({ top: y, behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) { global.scrollTo(0, y); }
+  };
+
+  /* What kind of file is it, in plain words, and which tool takes it. */
+  function kindOf(f) {
+    var t = String(f && f.type || '').toLowerCase(), n = String(f && f.name || '').toLowerCase();
+    if (t === 'application/pdf' || /\.pdf$/.test(n)) return 'pdf';
+    if (/^image\//.test(t) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif|svg|tiff?)$/.test(n)) return 'image';
+    if (/word|msword/.test(t) || /\.(docx?|odt|rtf)$/.test(n)) return 'word';
+    if (/sheet|excel|presentation|powerpoint/.test(t) || /\.(xlsx?|ods|csv|pptx?|odp)$/.test(n)) return 'office';
+    if (/^video\//.test(t)) return 'video';
+    return 'other';
+  }
+  var KIND_WORDS = { pdf: 'a PDF', image: 'a picture', word: 'a Word document', office: 'an office document', video: 'a video', other: '' };
+  function wrongFile(zone, f, accept) {
+    var box = zone.querySelector('.tl-drop-err');
+    if (!f) { if (box) box.remove(); return; }
+    var takesPdf = /pdf/.test(accept || ''), takesImg = /image\//.test(accept || '');
+    var kind = kindOf(f), base = root(), slug = (location.pathname.match(/\/([^\/]+)\/?$/) || [])[1] || '';
+    var go = null;
+    if (kind === 'pdf' && takesImg) go = /compress/.test(slug) ? ['compress-pdf/', 'Compress a PDF instead'] : ['pdf-to-jpg/', 'Turn PDF pages into pictures'];
+    else if (kind === 'image' && takesPdf) go = ['jpg-to-pdf/', 'Turn photos into a PDF'];
+    else if (kind === 'word' && takesPdf) go = ['word-to-pdf/', 'Turn Word into a PDF first'];
+    else if (kind === 'office' && takesPdf) go = ['convert-to-pdf/', 'Turn it into a PDF first'];
+    if (!box) {
+      box = doc.createElement('div'); box.className = 'tl-drop-err'; box.setAttribute('role', 'alert');
+      /* Right under the button that was just pressed, where the eyes are. */
+      var btn = zone.querySelector('[data-tl-choose]');
+      if (btn && btn.parentNode === zone) zone.insertBefore(box, btn.nextSibling); else zone.appendChild(box);
+    }
+    box.innerHTML = '';
+    var p = doc.createElement('p');
+    var b = doc.createElement('b'); b.textContent = String(f.name || 'That file').slice(0, 60);
+    p.appendChild(b);
+    var wants = takesPdf && !takesImg ? 'This tool takes PDF files.' : takesImg && !takesPdf ? 'This tool takes pictures.' : 'This tool cannot open it.';
+    p.appendChild(doc.createTextNode((kind === 'other' ? ' cannot be opened here. ' : ' is ' + KIND_WORDS[kind] + '. ') + wants));
+    box.appendChild(p);
+    if (go) {
+      var a = doc.createElement('a');
+      a.className = 'btn btn-sm'; a.href = base + go[0]; a.textContent = go[1];
+      box.appendChild(a);
+    }
+    /* A tap on the message is not a tap on the drop zone (that would open the file picker again). */
+    box.onclick = function (e) { e.stopPropagation(); };
+    try { box.scrollIntoView({ block: 'nearest', behavior: reduced() ? 'auto' : 'smooth' }); } catch (e) {}
+  }
+
+  /* Phones and tablets cannot drag files: say "Add", not "Drop", and drop the keyboard paste hint. Macs paste with ⌘ V. */
+  function touchWords(zone) {
+    var touch = !!(global.matchMedia && matchMedia('(hover: none) and (pointer: coarse)').matches);
+    var title = zone.querySelector('.tl-drop-title'), hint = zone.querySelector('.tl-drop-hint');
+    if (touch) {
+      if (title && /^Drop /.test(title.textContent)) title.textContent = title.textContent.replace(/^Drop /, 'Add ').replace(/ here$/, '');
+      if (hint) {
+        var k = hint.querySelector('kbd');
+        if (k) {
+          /* "… · paste with <kbd>Ctrl</kbd> <kbd>V</kbd>": remove the text from the last " · " before the keys to the end of the keys. */
+          var html = hint.innerHTML.replace(/\s*·\s*paste with\s*<kbd>[^<]*<\/kbd>\s*<kbd>[^<]*<\/kbd>/i, '');
+          hint.innerHTML = html;
+        }
+      }
+      var more = zone.querySelector('.tl-drop-more');
+      if (more && /drop/i.test(more.textContent)) more.textContent = more.textContent.replace(/^or drop more/i, 'or add more').replace(/ here$/, '');
+    } else if (/Mac|iPhone|iPad/.test(navigator.platform || '') && hint) {
+      Array.prototype.forEach.call(hint.querySelectorAll('kbd'), function (k) { if (k.textContent === 'Ctrl') { k.textContent = '⌘'; k.setAttribute('title', 'Command'); } });
+    }
+  }
 
   /* The hand-off store the studios use (LE.handoff in le-engine.js: IndexedDB "localeditor", store "kv", key "handoff"),
      read without the engine: the files that match accept, as File objects; the entry is removed once read. */
@@ -254,14 +367,63 @@
     return c;
   };
 
-  /* A done or error card: { kind: 'done'|'error', title, text, actions: [{ label, primary, onClick, href }] } */
+  /* ---------- Share what was just saved (phones: WhatsApp, Mail, Save to Photos) ----------
+     Every download on a tool page goes through IT.download, so the files of the last minute are kept here; a done card
+     offers them to the system share sheet where the device can share files. */
+  var recent = [];
+  if (IT.download && !IT._tlRecent) {
+    IT._tlRecent = true;
+    var dl0 = IT.download;
+    IT.download = function (blob, name) {
+      if (blob && typeof blob !== 'string' && global.File) {
+        var now = Date.now();
+        recent = recent.filter(function (r) { return now - r.at < 60000; });
+        try { recent.push({ at: now, file: blob instanceof File && blob.name === name ? blob : new File([blob], name || 'download', { type: blob.type || '' }) }); } catch (e) {}
+        if (recent.length > 20) recent = recent.slice(-20);
+      }
+      return dl0.apply(IT, arguments);
+    };
+  }
+  function recentFiles(since) {
+    var now = Date.now(), seen = {};
+    return recent.filter(function (r) { return now - r.at < 60000 && r.at >= (since || 0); }).map(function (r) { return r.file; })
+      .filter(function (f) { if (seen[f.name]) return false; seen[f.name] = 1; return true; }).slice(-10);
+  }
+  var shareProbe = null;
+  T.canShareFiles = function () {
+    if (shareProbe !== null) return shareProbe;
+    try { shareProbe = !!(navigator.share && navigator.canShare && global.File && navigator.canShare({ files: [new File(['x'], 'x.jpg', { type: 'image/jpeg' })] })); } catch (e) { shareProbe = false; }
+    return shareProbe;
+  };
+  T.shareRecent = function (btn, since) {
+    var files = recentFiles(since);
+    if (!files.length) { if (IT.say) IT.say('Download the file first, then share it'); return Promise.resolve(false); }
+    var ok = false;
+    try { ok = navigator.canShare({ files: files }); } catch (e) { ok = false; }
+    if (!ok) { if (IT.say) IT.say('This device cannot share these files. They are in your Downloads.'); return Promise.resolve(false); }
+    if (btn) btn.disabled = true;
+    return navigator.share({ files: files }).then(function () { return true; }, function (e) {
+      if (e && e.name !== 'AbortError' && IT.say) IT.say('Sharing did not work here. The files are in your Downloads.');
+      return false;
+    }).then(function (r) { if (btn) btn.disabled = false; return r; });
+  };
+
+  /* A done or error card: { kind: 'done'|'error', title, text, actions: [{ label, primary, onClick, href }], share }.
+     Done cards also offer "Share or save to Photos" where the device can share files (share: false leaves it out). */
   var ICONS = {
     done: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>',
     error: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7.5v5.5M12 16.5h.01"/></svg>'
   };
+  var doneAt = 0;
   T.notice = function (host, o) {
     host.innerHTML = '';
     if (!o) { host.hidden = true; return null; }
+    if (o.kind !== 'error') {
+      doneAt = Date.now();
+      /* A "done" toast shown just before the card goes away; the card says the same thing. */
+      var tst = doc.querySelector('.toast.is-done.show');
+      if (tst) tst.classList.remove('show');
+    }
     var box = doc.createElement('div');
     box.className = o.kind === 'error' ? 'tl-error' : 'tl-done';
     box.setAttribute('role', o.kind === 'error' ? 'alert' : 'status');
@@ -286,6 +448,23 @@
         acts.appendChild(b);
       });
       box.appendChild(acts);
+    }
+    if (o.kind !== 'error' && o.share !== false && T.canShareFiles()) {
+      var row = box.querySelector('.tl-done-actions');
+      if (!row) { row = doc.createElement('div'); row.className = 'tl-done-actions'; box.appendChild(row); }
+      /* Only files saved with this card (from 5 s before it): a card for copied text gets no Share button. */
+      var since = Date.now() - 5000;
+      var sh = doc.createElement('button');
+      sh.type = 'button'; sh.className = 'btn tl-share-btn'; sh.hidden = true;
+      sh.addEventListener('click', function () { T.shareRecent(sh, since); });
+      row.insertBefore(sh, row.firstChild);
+      var check = function () {
+        var r = recentFiles(since);
+        if (!r.length || !sh.isConnected) return;
+        sh.hidden = false;
+        sh.textContent = r.every(function (f) { return /^image\//.test(f.type); }) ? 'Share or save to Photos' : 'Share';
+      };
+      check(); setTimeout(check, 60); setTimeout(check, 1500);
     }
     host.appendChild(box);
     host.hidden = false;
@@ -375,7 +554,9 @@
     IT._tlShort = true;
     var say = IT.say, cel = IT.celebrate;
     IT.say = function (msg, ms) { return say.call(IT, msg, ms || 2000); };
-    if (cel) IT.celebrate = function (msg, ms) { return cel.call(IT, msg, ms || 2000); };
+    /* A done card already says it where the person is looking: no second "Downloaded" toast over the page header
+       (UI-CRAFT 18). Screen readers still hear it. */
+    if (cel) IT.celebrate = function (msg, ms) { if (Date.now() - doneAt < 600) { T.announce(msg); return; } return cel.call(IT, msg, ms || 2000); };
   }
 
   /* ---------- Start ---------- */

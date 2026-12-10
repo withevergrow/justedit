@@ -480,7 +480,7 @@
   function placePop() {
     var p = E.pop;
     if (p.hidden) return;
-    if (isPhone() || !popAnchor) { p.classList.add('is-sheet'); p.style.left = p.style.top = ''; return; }
+    if (isPhone() || !popAnchor) { p.classList.add('is-sheet'); p.style.left = p.style.top = ''; if (isPhone()) popReveal(p); return; }
     p.classList.remove('is-sheet');
     var r = popAnchor.getBoundingClientRect();
     var pw = p.offsetWidth, ph = p.offsetHeight;
@@ -502,9 +502,33 @@
     if (twin && twin.offsetParent !== null) return twin;
     return E.tool.querySelector('[data-cmd="more"]:not([hidden]), [data-cmd="tbMore"]:not([hidden])');
   }
+  /* Phone: the colour sheet covered the very thing being coloured. While it is open the page slides up (same size) so the
+     selection shows above it, and slides back when it closes. */
+  function popReveal(p) {
+    if (S.popShift || !p.classList.contains('is-color') || !S.project || S.editing || !scene.selection || !scene.selection().length) return;
+    var top = Infinity, bottom = -Infinity;
+    scene.selection().forEach(function (id) { var r = scene.screenRect && scene.screenRect(id); if (r && r.height) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); } });
+    if (top === Infinity) return;
+    var limit = innerHeight - p.offsetHeight - 12, head = E.head.getBoundingClientRect().bottom + 8;
+    if (bottom <= limit) return;
+    var dy = Math.max(limit - bottom, head - top);
+    if (dy >= 0) return;
+    var v = scene.view();
+    S.popShift = { zoom: v.zoom, panX: v.panX, panY: v.panY, to: v.panY + dy };
+    animView(v.zoom, v.panX, v.panY + dy, 240);
+  }
+  function popUnreveal() {
+    var b = S.popShift;
+    S.popShift = null;
+    if (!b) return;
+    var v = scene.view();
+    /* only if the person did not zoom or pan meanwhile */
+    if (Math.abs(v.zoom - b.zoom) < 1e-6 && Math.abs(v.panY - b.to) < 1) animView(b.zoom, b.panX, b.panY, 240);
+  }
   function closePop(o) {
     o = o || {};
     if (E.pop.hidden) return;
+    popUnreveal();
     var had = E.pop.contains(document.activeElement);
     var a = popAnchor;
     E.pop.classList.remove('is-on');
@@ -1462,8 +1486,25 @@
   })();
   var refitSoon = function (ms) {
     clearTimeout(refitSoon.t);
-    refitSoon.t = setTimeout(function () { if (S.autoFit) fit(); placeMini(); placeToast(); }, ms || 60);
+    refitSoon.t = setTimeout(function () { if (S.autoFit && !holdView()) fit(); placeMini(); placeToast(); }, ms || 60);
   };
+  /* Phone: what the person just tapped stays under their finger. When the stage gets shorter with something selected (the
+     sheet rising to its peek), the page keeps its size and place while the selection is still in view, and slides up only
+     as far as needed when it would be covered. Fitting again moved the page about 75 px, so a second tap (to type, or on
+     the next thing) landed on another layer. A taller stage, a half or full sheet, or nothing selected fit as before. */
+  function holdView() {
+    var hgt = E.sceneEl.clientHeight, prev = S.stageH || hgt;
+    S.stageH = hgt;
+    if (!isPhone() || !S.project || S.editing || hgt > prev || (S.panel && S.sheet !== 'peek') || !scene.selection || !scene.selection().length) return (S.held = false);
+    if (hgt === prev) return !!S.held;
+    var st = E.sceneEl.getBoundingClientRect(), top = Infinity, bottom = -Infinity, m = 12;
+    scene.selection().forEach(function (id) { var r = scene.screenRect && scene.screenRect(id); if (r && r.height) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); } });
+    if (top === Infinity) return (S.held = false);
+    var dy = Math.min(0, st.bottom - m - bottom);
+    if (top + dy < st.top + m) return (S.held = false);   /* too tall to keep whole above the sheet: fit as before */
+    if (dy) { var v = scene.view(); S.fitting = true; scene.setView(v.zoom, v.panX, v.panY + dy); S.fitting = false; }
+    return (S.held = true);
+  }
 
   /* ---------- Toolbar (spec §8) ----------
      The top toolbar holds PROPERTIES of the selection only; object actions (Duplicate, Delete, Lock, Order, Copy style) live in
@@ -1534,7 +1575,8 @@
         tb('flipMenu', 'flip', 'Flip', { text: true, pri: 3, popup: 'menu' }) + common();
     } else if (kind === 'text') {
       var fam = l.font || 'Plus Jakarta Sans';
-      html = (S.editing && ph ? tb('textDone', 'check', 'Done', { text: true, cls: 'is-primary', pri: 0 }) : '') +
+      /* Done while typing: phones, and touch tablets (with the on-screen keyboard up there is no Esc and no obvious way out) */
+      html = (S.editing && (ph || (isTablet() && coarse())) ? tb('textDone', 'check', 'Done', { text: true, cls: 'is-primary', pri: 0 }) : '') +
         '<button type="button" class="sx-tb sx-tb-font' + (ph ? ' has-text' : '') + '" data-cmd="font" data-pri="1" aria-label="Font: ' + esc(fam) + '" title="Font"><span style="font-family:' + esc(fontCss(fam)) + '">' + esc(ph ? 'Aa' : fam) + '</span>' + ic('chev') + (ph ? '<small>Font</small>' : '') + '</button>' +
         '<span class="sx-tb-size" data-pri="1"><button type="button" class="sx-tb" data-cmd="size:-" aria-label="Smaller text" title="Smaller">' + ic('minus') + '</button><input type="number" id="sx-fsize" min="4" max="2000" value="' + Math.round(l.size) + '" aria-label="Font size"><button type="button" class="sx-tb" data-cmd="size:+" aria-label="Bigger text" title="Bigger">' + ic('plus') + '</button></span>' +
         swatch('textColor', l.fill || l.color, 'Text color', 1, 'Colour') + SEP +
@@ -1627,7 +1669,9 @@
         n.hidden = false;
         if (over()) n.hidden = true;
       });
-      /* 2) only then labels go, one priority-1 button at a time from the right (never all at once) */
+      /* 2) the font button narrows before any word goes (a touch tablet with a panel open has about 440 px of toolbar) */
+      if (over()) t.classList.add('is-tight');
+      /* 3) only then labels go, one priority-1 button at a time from the right (never all at once) */
       if (!isPhone()) {
         for (var j = items.length - 1; j >= 0 && over(); j--) {
           var b = items[j];
@@ -1636,8 +1680,6 @@
         }
         if (over() && more) more.classList.add('is-bare');
       }
-      /* 3) still too wide with only the essentials: narrow the font button too */
-      if (over()) t.classList.add('is-tight');
     }
     items.forEach(function (n) { if (n.hidden && n !== more && n.tagName === 'BUTTON' && n.getAttribute('data-cmd')) S.tbOverflow.push(n); });
     /* tidy separators next to hidden items */
@@ -2000,6 +2042,21 @@
     /* One picture chosen while a photo frame is selected goes into the frame, as a stock photo does. */
     var frame = !opts.trayOnly && !opts.at && S.project && imgs.length === 1 ? frameTarget() : null;
     var said = '';
+    /* A photo still decoding shows a shimmering stand-in on the canvas (at the drop point, else the middle) after 150 ms,
+       so a big phone picture never looks like nothing happened. */
+    var wait = null, waitT = S.project && !opts.trayOnly && imgs.length ? setTimeout(function () {
+      var sr = E.stage.getBoundingClientRect(), sc = E.sceneEl.getBoundingClientRect(), d = doc();
+      var side = Math.max(72, Math.min(220, d.width * S.view.zoom * 0.3));
+      var cx = opts.at ? sc.left + S.view.panX + opts.at.x * S.view.zoom : sc.left + sc.width / 2;
+      var cy = opts.at ? sc.top + S.view.panY + opts.at.y * S.view.zoom : sc.top + sc.height / 2;
+      wait = document.createElement('div');
+      wait.className = 'sx-photo-wait';
+      wait.setAttribute('role', 'status');
+      wait.innerHTML = '<span>' + (imgs.length > 1 ? 'Adding ' + imgs.length + ' photos…' : 'Adding photo…') + '</span>';
+      wait.style.cssText = 'left:' + Math.round(cx - sr.left - side / 2) + 'px;top:' + Math.round(cy - sr.top - side * 0.4) + 'px;width:' + Math.round(side) + 'px;height:' + Math.round(side * 0.8) + 'px';
+      E.stage.appendChild(wait);
+    }, 150) : 0;
+    var unwait = function () { clearTimeout(waitT); if (wait && wait.parentNode) wait.parentNode.removeChild(wait); wait = null; };
     imgs.forEach(function (f) {
       chain = chain.then(function () {
         return ingest(f).then(function (meta) {
@@ -2018,6 +2075,7 @@
         });
       }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
     });
+    chain = chain.then(unwait, function (err) { unwait(); throw err; });
     return chain.then(function () {
       if (added.length > 1) scene.select(added);
       if (said) toast(said);
@@ -3785,9 +3843,9 @@
       ['Finish text or crop', 'Esc · Enter'], ['Pan', 'Space + drag · scroll'], ['Zoom', 'Ctrl + scroll · pinch'], ['Fit to screen', 'Ctrl 0 · Shift 1'], ['Zoom to 100%', 'Ctrl 1'], ['Zoom to selection', 'Shift 2'],
       ['Add text', 'T'], ['Rectangle', 'R · U'], ['Ellipse', 'C · O · E'], ['Line', 'L'], ['Draw', 'P'], ['Compare with original', 'Hold \\'],
       ['Save a version', 'Ctrl S'], ['Download', 'Ctrl E'], ['Add photos', 'Ctrl O'], ['Copy / paste style', 'Ctrl Alt C · Ctrl Alt V'],
-      ['Find text', 'Ctrl F'], ['Find and replace text', 'Ctrl H'], ['Link', 'Ctrl K'], ['Rulers & guides', 'Shift R'], ['Grid', "Shift '"], ['Lock aspect while resizing', 'Shift + drag corner'], ['Next / previous page', 'Alt ↓ · Alt ↑'], ['Present full screen', 'Ctrl Alt P'], ['This sheet', '?']
+      ['Find text', 'Ctrl F'], ['Find and replace text', 'Ctrl H'], ['Link', 'Ctrl K'], ['Rulers & guides', 'Shift R'], ['Grid', "Shift '"], ['Stretch a photo or words, or keep a shape’s proportions', 'Shift + drag corner'], ['Next / previous page', 'Alt ↓ · Alt ↑'], ['Present full screen', 'Ctrl Alt P'], ['This sheet', '?']
     ];
-    openModal('Keyboard <em>shortcuts</em>', '<div class="sx-keys-wrap"><div class="sx-keys">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><kbd>' + esc(r[1]) + '</kbd></div>'; }).join('') + '</div></div>');
+    openModal('Keyboard <em>shortcuts</em>', '<div class="sx-keys-wrap"><div class="sx-keys">' + rows.map(function (r) { return '<div><span>' + esc(r[0]) + '</span><span class="sx-keys-k">' + String(r[1]).split(' · ').map(function (k) { return '<kbd>' + esc(k) + '</kbd>'; }).join('') + '</span></div>'; }).join('') + '</div></div>', { wide: true });
     var wrap = E.modal.querySelector('.sx-keys-wrap'); if (wrap) wrap.prepend(sheetSwitch('simple'));
   }
 
@@ -4101,7 +4159,19 @@
     dragDepth++;
     if (types.indexOf('Files') >= 0) E.drop.hidden = false;
   });
-  E.stage.addEventListener('dragover', function (e) { e.preventDefault(); e.dataTransfer.dropEffect = 'copy'; });
+  E.stage.addEventListener('dragover', function (e) {
+    e.preventDefault(); e.dataTransfer.dropEffect = 'copy';
+    /* Over a template's photo a dropped picture takes its place (le-studio-collage.js drop hook): say so before the drop. */
+    if (E.drop.hidden || !S.project) return;
+    var at = docPoint(e.clientX, e.clientY), hit = scene.hitTest(at.x, at.y), l = hit && L(hit);
+    var swap = !!(l && l.type === 'image' && l.slot);
+    if (E.drop._swap === swap) return;
+    E.drop._swap = swap;
+    E.drop.classList.toggle('is-swap', swap);
+    var t = E.drop.querySelector('strong'), s = E.drop.querySelector('span');
+    if (t) t.textContent = swap ? 'Drop to replace this photo' : 'Drop to add';
+    if (s) s.textContent = swap ? 'It takes the photo’s place and size. Undo brings the old one back.' : 'Photos become layers. A design pack (.jepack) opens as a design.';
+  });
   E.stage.addEventListener('dragleave', function () { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) E.drop.hidden = true; });
   E.stage.addEventListener('drop', function (e) {
     e.preventDefault();
@@ -4197,7 +4267,7 @@
     if (k.length === 1) keyBurst.last = at;
     if (keyBurst.timer && k.length === 1) { clearTimeout(keyBurst.timer); keyBurst.timer = 0; burst = true; }
     if (burst || e.repeat) {
-      if (/^[trclpuoe]$/.test(lk) && !keyBurst.told) { keyBurst.told = true; toast('To type, double-click a text box first, or press T for a new one.'); }
+      if (/^[trclpuoe]$/.test(lk) && !keyBurst.told) { keyBurst.told = true; toast(coarse() ? 'To type, tap words twice first, or press T for a new text box.' : 'To type, double-click a text box first, or press T for a new one.'); }
       return;
     }
     if (lk === 't') { e.preventDefault(); addText({ text: 'Your text', size: 64 }); setTimeout(function () { var o = one(); if (o) startTextEdit(o.id); }, 0); return; }
@@ -4252,7 +4322,7 @@
   if (window.ResizeObserver) new ResizeObserver(function () {
     if (!anchorView() && S.autoFit) {
       if (GLIDE && Date.now() - GLIDE.at < 600) glideFit();   /* a panel opened or closed: fit now and glide (glideMark) */
-      else { GLIDE = null; clearTimeout(S.roT); S.roT = setTimeout(fit, 30); }
+      else { GLIDE = null; clearTimeout(S.roT); S.roT = setTimeout(function () { if (!holdView()) fit(); }, 30); }
     }
     placeMini(); placePop();
   }).observe(E.stage);
@@ -4447,7 +4517,7 @@
   (HOOKS.ready = HOOKS.ready || []).push(function () {
     var u = new URL(location.href), q = u.searchParams.get('mode'), dl = {}, had = !!q;
     /* Deep links (docs/EXPERT-UI.md "Links"): &tab, &tool, &add belong to ?mode=expert; ?open=raw|hdr works in both workspaces. Read once. */
-    ['tab', 'tool', 'add', 'open'].forEach(function (k) {
+    ['tab', 'tool', 'add', 'cat', 'open'].forEach(function (k) {
       var v = u.searchParams.get(k);
       if (v && (k === 'open' ? /^(raw|hdr)$/.test(v) : q === 'expert' && !(k === 'tool' && TOOL_MAP[v]))) { dl[k] = v; u.searchParams.delete(k); had = true; }
     });
@@ -4459,7 +4529,9 @@
       else toast(dl.open === 'raw' ? 'Open a camera RAW photo.' : 'Merge 2 to 9 bracketed photos into one HDR picture.', { action: { label: dl.open === 'raw' ? 'Choose a photo' : 'Choose photos', fn: oc }, ms: 15000 });
     }
     /* A link (?mode=expert) opens Expert for this visit; only the person's own switch is remembered. */
-    if ((q || lsGet('le-studio-mode', 'simple')) === 'expert') Promise.resolve(setMode('expert', true)).then(function () { if ((dl.tab || dl.tool || dl.add) && LE.expert && LE.expert.links) LE.expert.links(dl); });
+    /* A phone stays in Simple: say so, or a person who tapped "Reshape a photo" on a guide page lands with no word why. */
+    if (q === 'expert' && !xpAllowed() && !dl.open) toast('Expert mode needs a tablet or computer, so the simple editor is open. Edit photo has the everyday fixes.', { ms: 9000 });
+    if ((q || lsGet('le-studio-mode', 'simple')) === 'expert') Promise.resolve(setMode('expert', true)).then(function () { if ((dl.tab || dl.tool || dl.add || dl.cat) && LE.expert && LE.expert.links) LE.expert.links(dl); });
     else if (S.project && scene.layers().some(xpData)) toast('This design has Expert edits.', { action: { label: 'Open in Expert', fn: function () { setMode('expert'); } }, ms: 6000 });
   });
 

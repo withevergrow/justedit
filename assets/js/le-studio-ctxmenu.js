@@ -171,6 +171,9 @@
     m.style.left = Math.round(left) + 'px';
     m.style.top = Math.round(top) + 'px';
     m.style.setProperty('--pk-origin', (top < y ? 'bottom ' : 'top ') + (left < x ? 'right' : 'left'));
+    var more = function () { m.classList.toggle('is-more', m.scrollTop + m.clientHeight < m.scrollHeight - 2); };
+    more();
+    if (!m._moreOn) { m._moreOn = true; m.addEventListener('scroll', more, { passive: true }); }
   }
   function show(m) {
     document.body.appendChild(m);

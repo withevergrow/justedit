@@ -92,13 +92,15 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
 .rx-tile { display: grid; gap: 7px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; min-width: 0; }
 .rx-tile-art {
   --s: 50%; position: relative; display: block; aspect-ratio: 4 / 3; border-radius: 12px; overflow: hidden; isolation: isolate;
-  background: linear-gradient(100deg, var(--surface-2) 30%, var(--surface-3, #E2E1E8) 50%, var(--surface-2) 70%) 0 0 / 300% 100%;
-  animation: rx-shimmer 1.4s linear infinite; box-shadow: inset 0 0 0 1px var(--border);
+  background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border);
   transition: box-shadow 0.2s var(--ease-out, ease), transform 0.2s var(--ease-out, ease);
 }
-.rx-tile.is-ready .rx-tile-art, .rx-tile.is-failed .rx-tile-art { animation: none; }
-.rx-tile-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.3s var(--ease-out, ease); }
-.rx-tile-art img.is-after { clip-path: inset(0 0 0 var(--s)); transition: opacity 0.3s var(--ease-out, ease), clip-path 0.18s var(--ease-out, ease); }
+/* Skeleton: a soft light sweep across the card until its before and after are drawn (never a flat grey box). */
+.rx-tile-art::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(100deg, transparent 25%, var(--rx-sheen, rgba(255, 255, 255, 0.75)) 50%, transparent 75%); transform: translateX(-100%); animation: rx-sweep 1.25s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+:root[data-theme="dark"] .rx-tile-art { --rx-sheen: rgba(255, 255, 255, 0.09); }
+.rx-tile.is-ready .rx-tile-art::before, .rx-tile.is-failed .rx-tile-art::before { animation: none; opacity: 0; }
+.rx-tile-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 180ms var(--ease-out, ease); }
+.rx-tile-art img.is-after { clip-path: inset(0 0 0 var(--s)); transition: opacity 180ms var(--ease-out, ease), clip-path 0.18s var(--ease-out, ease); }
 .rx-tile.is-ready .rx-tile-art img { opacity: 1; }
 .rx-tile-line { position: absolute; top: 0; bottom: 0; left: var(--s); width: 2px; margin-left: -1px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25), 0 0 8px rgba(0, 0, 0, 0.25); opacity: 0; transition: opacity 0.3s, left 0.18s var(--ease-out, ease); z-index: 1; }
 .rx-tile.is-ready .rx-tile-line { opacity: 1; }
@@ -115,7 +117,8 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
 .rx-tile[aria-pressed="true"] .rx-tile-name { font-weight: 750; }
 .rx-xtag { position: absolute; left: 6px; top: 6px; z-index: 2; padding: 2px 7px; border-radius: 999px; background: rgba(23, 19, 31, 0.78); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; }
 @keyframes rx-shimmer { to { background-position: -150% 0; } }
-@media (prefers-reduced-motion: reduce) { .rx-tile-art { animation: none; transition: none; } .rx-tile-art img.is-after, .rx-tile-line { transition: none; } }
+@keyframes rx-sweep { to { transform: translateX(100%); } }
+@media (prefers-reduced-motion: reduce) { .rx-tile-art, .rx-tile-art::before, .rx-sample-pic::before { animation: none; transition: none; } .rx-tile-art::before, .rx-sample-pic::before { transform: none; opacity: 0.5; } .rx-tile-art img.is-after, .rx-tile-line { transition: none; } }
 
 /* Sliders (Adjust, strength) */
 .rx-sl { padding: 2px 0 4px; }
@@ -228,8 +231,13 @@ body.rx-has-photo .rx-empty { display: none; }
 .rx-empty-or { margin: 8px 0 0; font-size: 13px; font-weight: 650; color: var(--muted); }
 .rx-samples { display: grid; grid-template-columns: repeat(6, 84px); gap: 10px; }
 .rx-sample { display: grid; gap: 4px; padding: 0; border: 0; background: none; cursor: pointer; color: var(--ink); font: 600 12px var(--font); }
-.rx-sample img { width: 84px; height: 84px; object-fit: cover; border-radius: 12px; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
-@media (hover: hover) { .rx-sample:hover img { outline: 2px solid var(--ink); outline-offset: 2px; } }
+.rx-sample-pic { position: relative; display: block; width: 84px; height: 84px; border-radius: 12px; overflow: hidden; background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border); }
+.rx-sample-pic::before { content: ""; position: absolute; inset: 0; pointer-events: none; background: linear-gradient(100deg, transparent 25%, var(--rx-sheen, rgba(255, 255, 255, 0.75)) 50%, transparent 75%); transform: translateX(-100%); animation: rx-sweep 1.25s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
+:root[data-theme="dark"] .rx-sample-pic { --rx-sheen: rgba(255, 255, 255, 0.09); }
+.rx-sample-pic.is-in::before { animation: none; opacity: 0; }
+.rx-sample img { display: block; width: 84px; height: 84px; object-fit: cover; border-radius: 12px; opacity: 0; transition: opacity 180ms var(--ease-out, ease); }
+.rx-sample-pic.is-in img { opacity: 1; }
+@media (hover: hover) { .rx-sample:hover .rx-sample-pic { outline: 2px solid var(--ink); outline-offset: 2px; } }
 .rx-privacy { margin: 10px 0 0; color: var(--muted); font-size: 13px; text-align: center; }
 
 /* Drop overlay */
@@ -266,6 +274,8 @@ body.rx-has-photo .rx-empty { display: none; }
   }
   .rx-panel.is-dragging { transition: none; }
   body:not(.rx-sheet-on) .rx-panel { display: none; }
+  /* The sheet slides up instead of popping in ("backwards" only, so a drag's inline transform still wins afterwards). */
+  body.rx-sheet-on .rx-panel { animation: rx-sheet-in 220ms var(--ease-drawer, cubic-bezier(0.32, 0.72, 0, 1)) backwards; }
   .rx-grab { display: flex; justify-content: center; align-items: center; width: calc(100% + 32px); margin: -4px -16px 4px; height: 28px; border: 0; background: none; cursor: grab; touch-action: none; position: sticky; top: -4px; z-index: 4; background: var(--surface); }
   .rx-grab i { width: 40px; height: 5px; border-radius: 999px; background: var(--border-strong, #B9B7C2); }
   .rx-strength { top: 24px; margin: 0 -16px 12px; padding-top: 4px; }
@@ -343,3 +353,5 @@ body.rx-has-photo .rx-nophoto-hint { display: none; }
   .rx-dl-seg .rx-chip { min-height: 40px; }
 }
 @media (prefers-reduced-motion: reduce) { .rx-dl-box, .rx-dl-scrim { transition-duration: 0.01s; } }
+@keyframes rx-sheet-in { from { transform: translateY(40%); opacity: 0.4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { body.rx-sheet-on .rx-panel { animation: none; } }

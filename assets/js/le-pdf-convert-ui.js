@@ -155,8 +155,8 @@
   function choose(file) {
     if (!file || S.busy) return;
     var isPdf = /\.pdf$/i.test(file.name || '') || file.type === 'application/pdf';
-    if (!isPdf) { say('That is not a PDF. To turn it into a PDF, use Convert to PDF.', 4200); return; }
-    if (file.size > MAX_BYTES) { say('That PDF is larger than ' + size(MAX_BYTES) + ', too large to convert here.', 4200); return; }
+    if (!isPdf) { notPdf(file); return; }
+    if (file.size > MAX_BYTES) { showError('That PDF is ' + size(file.size) + '. Files up to ' + size(MAX_BYTES) + ' convert here.', true); return; }
     var old = S.pdf;
     S.file = file; S.bytes = null; S.pdf = null; S.pages = 0; S.last = null;
     if (old) { try { old.destroy(); } catch (e) {} }
@@ -195,13 +195,22 @@
     var f = total ? Math.max(0.04, Math.min(1, done / total)) : 0.08;
     E.bar.style.transform = 'scaleX(' + f.toFixed(3) + ')';
   }
+  /* Keep what just changed in sight: on a phone the status and the result sit below the Convert button, off screen. */
+  function reveal(node) {
+    if (!node || node.hidden || !node.scrollIntoView) return;
+    var r = node.getBoundingClientRect();
+    var top = parseFloat(global.getComputedStyle(d.documentElement).scrollPaddingTop) || 72;
+    if (r.top >= top && r.bottom <= global.innerHeight - 8) return;
+    var calm = global.matchMedia && global.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    node.scrollIntoView({ block: r.height > global.innerHeight * 0.6 ? 'start' : 'nearest', behavior: calm ? 'auto' : 'smooth' });
+  }
   function busy(on) {
     S.busy = on;
     E.go.disabled = on || !S.pdf;
     E.status.hidden = !on;
     E.tool.classList.toggle('is-busy', on);
     $$('input[name="cvf-to"], [data-cvf="pick"], .cvf-opts button', E.tool).forEach(function (x) { x.disabled = on; });
-    if (on) progress(0, 0, 'Converting…');
+    if (on) { progress(0, 0, 'Converting…'); reveal(E.status); }
   }
 
   function toOffice(t) {
@@ -344,21 +353,69 @@
     tx.appendChild(el('strong', null, res.name));
     tx.appendChild(el('small', null, size(res.blob.size) + ' · saved to your downloads'));
     head.appendChild(tx);
+    box.appendChild(head);
+    var acts = el('div', 'cvf-result-acts');
+    var file = null;
+    try { file = new File([res.blob], res.name, { type: res.blob.type }); } catch (e) {}
+    if (file && global.navigator.share && global.navigator.canShare && global.navigator.canShare({ files: [file] })) {
+      var share = el('button', 'btn btn-sm btn-primary', 'Share');
+      share.type = 'button';
+      share.setAttribute('data-cvf', 'share');
+      acts.appendChild(share);
+    }
     var again = el('button', 'btn btn-sm', 'Download again');
     again.type = 'button';
     again.setAttribute('data-cvf', 'again');
-    head.appendChild(again);
-    box.appendChild(head);
+    acts.appendChild(again);
+    var next = el('button', 'btn btn-sm btn-ghost', 'Convert another PDF');
+    next.type = 'button';
+    next.setAttribute('data-cvf', 'pick');
+    acts.appendChild(next);
+    box.appendChild(acts);
     (res.notes || []).forEach(function (n) { box.appendChild(el('p', 'cvf-note', n)); });
     if (res.scanned) {
       var p = el('p', 'cvf-note cvf-note-warn');
-      p.appendChild(d.createTextNode((t === 'text' ? '' : plural(res.scanned, 'page') + ' look scanned: their words came across as pictures. ') + 'To read scanned words as text, use '));
+      p.appendChild(d.createTextNode((t === 'text' ? '' : plural(res.scanned, 'page') + (res.scanned === 1 ? ' looks' : ' look') + ' scanned: ' + (res.scanned === 1 ? 'its' : 'their') + ' words came across as pictures. ') + 'To read scanned words as text, use '));
       p.appendChild(studioLink('Scan and read text', null, 'scan'));
       p.appendChild(d.createTextNode(' in the PDF Studio.'));
       box.appendChild(p);
     }
     box.hidden = false;
     if (ms > 1500 || !box.contains(d.activeElement)) box.focus({ preventScroll: true });
+    reveal(box);
+  }
+  /* a button that takes this PDF on to the PDF Studio (the scan reader or the full converter) */
+  function studioButton(text, panel, job) {
+    var b = el('button', 'btn btn-sm btn-primary', text);
+    b.type = 'button';
+    b.setAttribute('data-cvf', 'studio-go');
+    b.setAttribute('data-panel', panel);
+    if (job) b.setAttribute('data-job', job);
+    return b;
+  }
+  function boxActs(box, nodes) {
+    var acts = el('div', 'cvf-result-acts');
+    nodes.forEach(function (n) { if (n) acts.appendChild(n); });
+    box.appendChild(acts);
+  }
+  /* Not a PDF: say what it is and offer the other direction, with the file carried over. */
+  function notPdf(file) {
+    var box = E.result;
+    box.innerHTML = '';
+    box.className = 'cvf-result is-warn';
+    var ext = (/\.([a-z0-9]{1,5})$/i.exec(file.name || '') || [])[1];
+    box.appendChild(el('strong', null, (file.name || 'That file') + ' is not a PDF'));
+    box.appendChild(el('p', 'cvf-note', 'This page turns a PDF into other files. To turn ' + (ext ? 'a ' + ext.toUpperCase() + ' file' : 'this file') + ' into a PDF, use Convert to PDF. Your file comes along, nothing is uploaded.'));
+    var go = el('button', 'btn btn-sm btn-primary', 'Turn it into a PDF');
+    go.type = 'button';
+    go.addEventListener('click', function () { handTo(root() + 'convert-to-pdf/?from=hub', file, file.name, root() + 'convert-to-pdf/'); });
+    var other = el('button', 'btn btn-sm btn-ghost', 'Choose a PDF instead');
+    other.type = 'button';
+    other.setAttribute('data-cvf', 'pick');
+    boxActs(box, [go, other]);
+    box.hidden = false;
+    box.focus({ preventScroll: true });
+    reveal(box);
   }
   function showNoText() {
     var box = E.result;
@@ -366,21 +423,36 @@
     box.className = 'cvf-result is-warn';
     box.appendChild(el('strong', null, 'This PDF has no text to take'));
     var p = el('p', 'cvf-note');
-    p.appendChild(d.createTextNode('Its pages are probably scans or pictures. The PDF Studio can read the words on this device: open '));
-    p.appendChild(studioLink('Scan and read text', null, 'scan'));
-    p.appendChild(d.createTextNode('.'));
+    p.appendChild(d.createTextNode('Its pages are probably scans or photos. The PDF Studio can read the words on this device, nothing is uploaded.'));
     box.appendChild(p);
+    boxActs(box, [studioButton('Read the scanned words', 'scan')]);
     box.hidden = false;
     box.focus({ preventScroll: true });
+    reveal(box);
   }
-  function showError(msg) {
+  function showError(msg, tooBig) {
     var box = E.result;
     box.innerHTML = '';
     box.className = 'cvf-result is-warn';
-    box.appendChild(el('strong', null, 'This PDF could not be converted here'));
-    box.appendChild(el('p', 'cvf-note', (msg && msg.length < 160 ? msg + ' ' : '') + 'Try it in the PDF Studio, which has more ways to read a difficult file.'));
+    if (tooBig) {
+      box.appendChild(el('strong', null, 'This PDF is too large to convert here'));
+      box.appendChild(el('p', 'cvf-note', msg + ' Split it into smaller PDFs first, then convert each part.'));
+      var split = el('a', 'btn btn-sm btn-primary', 'Split the PDF');
+      split.href = root() + 'split-pdf/';
+      var other = el('button', 'btn btn-sm btn-ghost', 'Choose another PDF');
+      other.type = 'button';
+      other.setAttribute('data-cvf', 'pick');
+      boxActs(box, [split, other]);
+    } else {
+      var t = target();
+      var scan = /scan|no text|No tables or text/i.test(msg || '');
+      box.appendChild(el('strong', null, scan ? 'No text could be taken from this PDF' : 'This PDF could not be converted here'));
+      box.appendChild(el('p', 'cvf-note', (msg && msg.length < 160 ? msg + ' ' : '') + (scan ? 'If its pages are scans or photos, the PDF Studio can read the words first, on this device.' : 'The PDF Studio has more ways to read a difficult file. Your PDF comes along, nothing is uploaded.')));
+      boxActs(box, [scan ? studioButton('Read the scanned words', 'scan') : studioButton('Open it in the PDF Studio', 'export-office', TARGETS[t] && TARGETS[t].job)]);
+    }
     box.hidden = false;
     box.focus({ preventScroll: true });
+    reveal(box);
   }
 
   /* "All options in the PDF Studio": take the chosen PDF along (Convert to PDF's hand-off), else a plain deep link */
@@ -388,12 +460,26 @@
     var job = /[?&]job=(word|excel|ppt)\b/.exec(a.getAttribute('href') || '');
     if (!S.bytes || !job || e.ctrlKey || e.metaKey || e.shiftKey || e.button) return;
     e.preventDefault();
-    var go = root() + 'pdf-studio/?from=convert&panel=export-office&job=' + job[1];
+    handTo(root() + 'pdf-studio/?from=convert&panel=export-office&job=' + job[1], new Blob([S.bytes], { type: 'application/pdf' }), S.file.name, a.href);
+  }
+  /* carry a file to another page of this site (LE.handoff, on this device) and go there; without it, the plain page */
+  function handTo(go, blob, name, fallback) {
     var put = LE.handoff ? Promise.resolve() : load('assets/js/le-engine.js');
     put.then(function () {
       if (!LE.handoff) throw new Error('no handoff');
-      return LE.handoff.put(new Blob([S.bytes], { type: 'application/pdf' }), { name: S.file.name, from: 'convert-pdf' });
-    }).then(function () { global.location.href = go; }, function () { global.location.href = a.href; });
+      return LE.handoff.put(blob, { name: name, from: 'convert-pdf' });
+    }).then(function () { global.location.href = go; }, function () { global.location.href = fallback; });
+  }
+  function studioGo(b) {
+    var panel = b.getAttribute('data-panel') || 'export-office', job = b.getAttribute('data-job');
+    var url = root() + 'pdf-studio/?panel=' + panel + (job ? '&job=' + job : '');
+    if (!S.bytes) { global.location.href = url; return; }
+    handTo(root() + 'pdf-studio/?from=convert&panel=' + panel + (job ? '&job=' + job : ''), new Blob([S.bytes], { type: 'application/pdf' }), S.file.name, url);
+  }
+  function share() {
+    if (!S.last) return;
+    var f = new File([S.last.blob], S.last.name, { type: S.last.blob.type });
+    global.navigator.share({ files: [f], title: S.last.name }).catch(function () {});
   }
 
   /* ---------- boot ---------- */
@@ -447,6 +533,8 @@
       else if (a === 'cancel') { if (S.signal) S.signal.aborted = true; E.statusL.textContent = 'Stopping…'; }
       else if (a === 'again' && S.last && global.IT && IT.download) IT.download(S.last.blob, S.last.name, { quiet: true });
       else if (a === 'studio') toStudio(b, e);
+      else if (a === 'studio-go') studioGo(b);
+      else if (a === 'share') share();
     });
 
     var depth = 0;

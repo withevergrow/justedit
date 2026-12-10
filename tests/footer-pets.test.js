@@ -51,8 +51,9 @@ function contrasts() {
 
 const landReqs = (page) => page.evaluate(() => performance.getEntriesByType('resource').filter((e) => /img\/footer\/scene\//.test(e.name)).length);
 /* Everything in the scene except the clouds, the bird and the butterflies: no transform and no animation. */
+/* le-img-in is the site-wide 180 ms fade as a lazy picture arrives (app.css, img.le-in): a one-time load fade, not motion. */
 const stillParts = (page) => page.evaluate(() => [].filter.call(document.querySelectorAll('.lh-land .lh-sc-l, .lh-land img:not(.lh-sc-cloud):not(.lh-sc-critter), .lh-land .lh-sc-tile, .lh-land .lh-sc-word'),
-  (el) => (el.style.transform && el.style.transform !== 'none') || getComputedStyle(el).animationName !== 'none').map((el) => el.className + ' ' + el.style.transform + ' ' + getComputedStyle(el).animationName));
+  (el) => (el.style.transform && el.style.transform !== 'none') || !/^(none|le-img-in)$/.test(getComputedStyle(el).animationName)).map((el) => el.className + ' ' + el.style.transform + ' ' + getComputedStyle(el).animationName));
 
 module.exports = {
   'footer on a phone: tabs over the four link cards, which swipe sideways with the next one peeking in; desktop keeps the grid': async ({ browser, base, h }) => {
@@ -230,6 +231,51 @@ module.exports = {
       h.assert.noErrors(page);
       await page.context().close();
     }
+  },
+  'footer on phones (Dec 2026): one compact block under the meadow; support as three tiles in a row; language and appearance side by side; credits and Evergrow last; every target 44px': async ({ browser, base, h }) => {
+    for (const vp of ['phone', 'small']) for (const theme of ['light', 'dark']) {
+      const page = await h.open(browser, base, '/', vp, { colorScheme: theme });
+      await page.evaluate((t) => document.documentElement.setAttribute('data-theme', t), theme);
+      await page.evaluate(() => document.querySelector('.lh-foot-base').scrollIntoView());
+      await page.waitForSelector('.lh-fb-lang select');
+      const r = await page.evaluate(() => {
+        const b = (s) => document.querySelector(s).getBoundingClientRect();
+        const base = b('.lh-foot-base');
+        const tiles = [...document.querySelectorAll('.lh-support-btn')].map((a) => { const x = a.getBoundingClientRect(); const c = a.cloneNode(true); c.querySelectorAll('.lh-sb-x').forEach((s) => s.remove()); return { top: Math.round(x.top), h: x.height, w: x.width, label: c.textContent.replace(/\s+/g, ' ').trim() }; });
+        const targets = [...document.querySelectorAll('.lh-foot-base :is(a, button, select, summary)')].filter((e) => e.offsetParent && !e.closest('.hp-credits'))
+          .map((e) => ({ t: (e.innerText || e.getAttribute('aria-label') || '').trim().slice(0, 24), h: Math.round(e.getBoundingClientRect().height) })).filter((x) => x.h < 44);
+        const lang = b('.lh-fb-lang select'), ap = b('.lh-fb-ap'), cr = b('.lh-credits summary'), eg = b('.lh-fb-eg'), sup = b('.lh-support'), links = b('.lh-fb-links');
+        return {
+          height: Math.round(base.height), tiles, targets,
+          row: tiles.every((t) => t.top === tiles[0].top), labels: tiles.map((t) => t.label).join('|'),
+          side: Math.abs(lang.top + lang.height / 2 - (ap.top + ap.height / 2)) < 4 && ap.left > lang.right,
+          order: links.bottom <= sup.top && sup.bottom <= Math.min(lang.top, ap.top) && Math.max(lang.bottom, ap.bottom) <= Math.min(cr.top, eg.top),
+          last: Math.abs(cr.top + cr.height / 2 - (eg.top + eg.height / 2)) < 4 && eg.right <= innerWidth,
+          name: document.querySelectorAll('.lh-support-btn')[2].textContent.replace(/\s+/g, ' ').trim(),
+          apName: document.querySelector('.lh-fb-ap').textContent.trim(),
+          pad: parseFloat(getComputedStyle(document.querySelector('.lh-foot-base')).paddingBottom)
+        };
+      });
+      const tag = vp + ' ' + theme + ': ';
+      h.assert(r.height < 600, tag + 'the block under the meadow is compact (was about 760px): ' + r.height);
+      h.assert(r.row && r.tiles.length === 3 && r.labels === 'Buy us a coffee|Star on GitHub|Share an idea', tag + 'support is one row of three short labelled tiles: ' + JSON.stringify(r.tiles));
+      h.assert.equal(r.name, 'Share an idea or report a problem', tag + 'the full name stays for screen readers');
+      h.assert(r.side && r.apName === 'Appearance', tag + 'language and appearance share a row');
+      h.assert(r.order && r.last, tag + 'links, support, settings, then the small print: ' + JSON.stringify(r));
+      h.assert(!r.targets.length, tag + 'every control is 44px or taller: ' + JSON.stringify(r.targets));
+      h.assert(r.pad >= 16, tag + 'room at the bottom: ' + r.pad);
+      h.assert(await h.noOverflow(page), tag + 'no sideways scroll');
+      h.assert.noErrors(page);
+      await page.context().close();
+    }
+    /* The footer's Appearance opens the appearance picker. */
+    const p = await h.open(browser, base, '/', 'phone');
+    await p.evaluate(() => document.querySelector('.lh-foot-base').scrollIntoView());
+    await p.click('.lh-fb-ap');
+    await p.waitForTimeout(300);
+    h.assert(await p.evaluate(() => !!document.querySelector('dialog[open]')), 'Appearance opens its picker');
+    const d = await h.open(browser, base, '/', 'desktop');
+    h.assert(await d.evaluate(() => getComputedStyle(document.querySelector('.lh-fb-ap')).display === 'none' && getComputedStyle(document.querySelector('.lh-support-more')).display !== 'none'), 'desktop keeps its footer: no second appearance button, the full support line');
   },
   'footer meadow: words read at 4.5:1 or better in Aqua and Lapis, light and dark; the meadow art is drawn': async ({ browser, base, h }) => {
     const bad = [];

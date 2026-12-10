@@ -3874,6 +3874,7 @@
       this._applyCropPinch();
       return;
     }
+    if (this._gesture && this._gesture.type === 'objpinch') { this._applyObjPinch(); return; }
     var local = this._localFromEvent(e);
     var doc = this._cssToDoc(local.x, local.y);
     var g = this._gesture;
@@ -3931,13 +3932,26 @@
     var g = this._gesture;
     if (!g) return;
     if (Object.keys(this._pointers).length >= 1 && g.type === 'pinch') return;
+    /* One finger of a two-finger resize lifts: the change is done (one undo); the finger left behind does nothing. */
+    if (Object.keys(this._pointers).length >= 1 && g.type === 'objpinch') {
+      this._endHist(); this._lastSnap = this._snapshot(); this._gesture = { type: 'idle' }; this._layout(); this._emitSelect();
+      return;
+    }
+    /* Touch: a tap on words that were already selected (on their own) starts typing, as in the big mobile editors; waiting
+       for a double tap made people tap again and again. A tap that picks a decoration under the words (clickSid) does not. */
+    var typeIn = null;
     if (g.type === 'pending' && !g.moved && !g.long) {
       if (g.additive) {
         var set = this._sel.slice();
         var i = set.indexOf(g.sid);
         if (i >= 0) set.splice(i, 1); else set.push(g.sid);
         this.select(set);
-      } else this.select([g.clickSid || g.sid]);
+      } else {
+        var tl = g.pointerType === 'touch' && this._tool === 'select' && g.leaf === g.sid && (g.clickSid || g.sid) === g.sid &&
+          g.startSel.length === 1 && g.startSel[0] === g.sid ? this._find(g.sid) : null;
+        if (tl && tl.type === 'text' && !this._locked(tl)) typeIn = tl;
+        this.select([g.clickSid || g.sid]);
+      }
     }
     if (g.type === 'marquee') {
       this._marqueeEl.classList.remove('is-on');
@@ -3955,7 +3969,8 @@
     this._gesture = null;
     this.el.classList.remove('is-panning');
     this._layout();
-    if (g.type === 'move' || g.type === 'resize' || g.type === 'rotate') this._emitSelect();
+    if (g.type === 'move' || g.type === 'resize' || g.type === 'rotate' || g.type === 'objpinch') this._emitSelect();
+    if (typeIn && this._sel.length === 1 && this._sel[0] === typeIn.id) this._startEdit(typeIn);
   };
 
   P._double = function (e) {
@@ -3980,6 +3995,21 @@
     var held = this._crop && this._crop.pan ? this._find(this._crop.id) : null;
     if (held) {
       this._gesture = { type: 'croppinch', dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, crop: clone(held.crop), at: this._cssToDoc(mid.x, mid.y) };
+      return;
+    }
+    /* Touch: two fingers on the one selected thing (the first finger landed on it) resize and turn it, as in the big mobile
+       editors; two fingers anywhere else zoom the page. */
+    var g0 = this._gesture, oid = null;
+    if (g0 && this._tool === 'select' && !this._editing && this._sel.length === 1) {
+      if (g0.type === 'pending' && !g0.additive && g0.sid === this._sel[0] && g0.startSel.length === 1 && g0.startSel[0] === g0.sid) oid = g0.sid;
+      else if (g0.type === 'move') oid = this._sel[0];
+    }
+    var ol = oid ? this._find(oid) : null;
+    if (ol && ol.type !== 'group' && !this._locked(ol) && ol.w && ol.h) {
+      if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
+      this._before('pointer');
+      this._gesture = { type: 'objpinch', id: ol.id, start: clone(ol), dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, angle: Math.atan2(b.y - a.y, b.x - a.x),
+        mid: this._cssToDoc(mid.x, mid.y), cx: ol.x + ol.w / 2, cy: ol.y + ol.h / 2 };
       return;
     }
     this._gesture = {
@@ -4220,6 +4250,7 @@
       layer.x = next.x; layer.y = next.y; layer.w = next.w; layer.h = next.h;
       if (layer.type === 'text' && (g.handle.indexOf('n') >= 0 || g.handle.indexOf('s') >= 0)) {
         layer.size = Math.max(4, start.size * (next.h / start.h));
+        if (start.letterSpacing) layer.letterSpacing = start.letterSpacing * (layer.size / start.size);   /* same look, bigger */
       }
       if (layer.type === 'path' && start.points) {
         var sx = next.w / start.w, sy = next.h / start.h;
@@ -4261,7 +4292,10 @@
       l.y = oy + (s.y - oy) * sy;
       l.w = Math.max(1, s.w * Math.abs(sx));
       l.h = Math.max(1, s.h * Math.abs(sy));
-      if (l.type === 'text' && sy !== 1) l.size = Math.max(4, s.size * Math.abs(sy));
+      if (l.type === 'text' && sy !== 1) {
+        l.size = Math.max(4, s.size * Math.abs(sy));
+        if (s.letterSpacing) l.letterSpacing = s.letterSpacing * (l.size / s.size);
+      }
       if (l.type === 'path' && s.points) {
         l.points = s.points.map(function (p) { return [p[0] * sx, p[1] * sy, p[2]]; });
         l.width = s.width * ((Math.abs(sx) + Math.abs(sy)) / 2);
@@ -4270,7 +4304,9 @@
     this._after();
   };
   P._aspectLock = function (layer, e) {
-    var kind = layer.type === 'image' || layer.type === 'svg';
+    /* Words too: a corner scales them evenly (Shift frees it). Free, a thin line of text took its new size from the height
+       alone, so a small downward nudge tripled the font. The side handles still change only the width. */
+    var kind = layer.type === 'image' || layer.type === 'svg' || layer.type === 'text';
     if (kind) return !(e && e.shiftKey);
     return !!(e && e.shiftKey);
   };
@@ -4279,7 +4315,7 @@
     var kind = true;
     for (var i = 0; i < ids.length; i++) {
       var t = starts[ids[i]].type;
-      if (t !== 'image' && t !== 'svg' && t !== 'group') kind = false;
+      if (t !== 'image' && t !== 'svg' && t !== 'group' && t !== 'text') kind = false;
     }
     if (kind) return !(e && e.shiftKey);
     return !!(e && e.shiftKey);
@@ -4768,6 +4804,36 @@
     var u = clamp(p.x / layer.w, 0, 1), v = clamp(p.y / layer.h, 0, 1);
     var ix = from.x + u * from.w, iy = from.y + v * from.h;
     this._slotCropSet(layer, { x: clamp(ix - u * w, 0, 1 - w), y: clamp(iy - v * h, 0, 1 - h), w: w, h: h });
+  };
+  /* Two fingers on the selected layer (see _beginPinch): the spread scales it about its middle (ratio kept, words grow with
+     it), the turn rotates it with a gentle snap to every 15 degrees (so a plain pinch never tilts it), and the pair of
+     fingers carries it along. */
+  P._applyObjPinch = function () {
+    var ids = Object.keys(this._pointers), g = this._gesture;
+    if (ids.length < 2 || !g) return;
+    var l = this._find(g.id);
+    if (!l) return;
+    var a = this._pointers[ids[0]], b = this._pointers[ids[1]], s = g.start;
+    var rect = this.el.getBoundingClientRect();
+    var k = (Math.hypot(a.x - b.x, a.y - b.y) || 1) / g.dist;
+    k = clamp(k, 8 / Math.max(1, Math.min(Math.abs(s.w), Math.abs(s.h))), 40);
+    var turn = (Math.atan2(b.y - a.y, b.x - a.x) - g.angle) * 180 / Math.PI;
+    turn = ((turn % 360) + 540) % 360 - 180;
+    var rot = (s.rotation || 0) + turn, snap = Math.round(rot / 15) * 15;
+    if (Math.abs(snap - rot) <= 4) rot = snap;
+    var mid = this._cssToDoc((a.x + b.x) / 2 - rect.left, (a.y + b.y) / 2 - rect.top);
+    var cx = g.cx + (mid.x - g.mid.x), cy = g.cy + (mid.y - g.mid.y);
+    l.w = s.w * k; l.h = s.h * k; l.x = cx - l.w / 2; l.y = cy - l.h / 2; l.rotation = rot;
+    if (l.type === 'text' && s.size) {
+      l.size = Math.max(4, s.size * k);
+      if (s.letterSpacing) l.letterSpacing = s.letterSpacing * k;
+    }
+    if (l.type === 'path' && s.points) {
+      l.points = s.points.map(function (p) { return [p[0] * k, p[1] * k, p[2]]; });
+      l.width = s.width * k;
+    }
+    if (l.groupId) this._syncGroup(l.groupId);
+    this._after();
   };
   P._applyCropPinch = function () {
     var ids = Object.keys(this._pointers);

@@ -210,6 +210,11 @@
 /* The zone sits on the theme field (Folio halftone, Graphite grid, hue pictures): only full ink is guaranteed 4.5:1 there. */
 .tl-drop-hint { margin: 0; color: var(--ink); font-size: var(--text-sm); max-width: 40ch; }
 .tl-drop .btn { pointer-events: auto; }
+/* A file this tool cannot take (le-tool-ui.js): the message stays in the zone, with the tool that can. */
+.tl-drop.is-compact:has(.tl-drop-err) { grid-auto-flow: row; justify-items: center; }
+.tl-drop-err { --c: var(--k-err, var(--err)); display: grid; justify-items: center; gap: var(--s-2); max-width: 44ch; padding: var(--s-3) var(--s-4); border-radius: var(--k-r-sm, 12px); border: var(--tl-bw, 1px) solid color-mix(in srgb, var(--c) 40%, var(--tl-line)); background: color-mix(in srgb, var(--c) 8%, var(--tl-card)); color: var(--ink); cursor: default; animation: tl-in 180ms var(--tl-ease) both; }
+.tl-drop-err p { margin: 0; font-size: var(--text-sm); overflow-wrap: anywhere; }
+.tl-drop-err .btn { min-height: 44px; }
 .tl-drop kbd { font: 600 12px/1 var(--mono); padding: 3px 6px; border-radius: var(--k-r-xs, 6px); background: var(--tl-card); border: var(--tl-bw) solid var(--tl-line); }
 /* A fanned stack of three cards: the "files" illustration, drawn from tokens so every theme owns it. */
 .tl-stack { position: relative; width: 120px; height: 92px; margin-bottom: var(--s-2); }
@@ -374,6 +379,8 @@ label.tl-chip { position: relative; user-select: none; }
   .tl-rows > .tl-card { grid-template-rows: none; grid-template-columns: 92px minmax(0, 1fr); }
   .tl-rows > .tl-card .tl-card-media { aspect-ratio: auto; min-height: 112px; padding: 8px; }
   .tl-rows > .tl-card .tl-num { left: 6px; top: 6px; min-width: 24px; height: 24px; font-size: 12px; }
+  /* One file per row: "earlier" and "later" point up and down, the way the list runs. */
+  .tl-rows [data-a="up"] svg, .tl-rows [data-a="down"] svg { transform: rotate(90deg); }
 }
 
 /* The saving: the payoff, so it is the loudest thing on the card. */

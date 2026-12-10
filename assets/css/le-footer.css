@@ -983,6 +983,13 @@ html { overflow-x: clip; }
 :root:is([data-skin="aqua"], [data-skin="lapis"]) body .lh-mega.lh-mega .lh-stage.has-scene .lh-stage-mid { top: auto; bottom: calc(9% - var(--pet) * 0.04); }
 @media (max-width: 640px) {
 :root:is([data-skin="aqua"], [data-skin="lapis"]) body .lh-mega.lh-mega .lh-stage.has-scene { --pet: 40vw; height: max(440px, 116vw); }
+/* The stage keeps that height before the meadow is built (it is drawn as the footer comes near), so the bar under it
+   does not jump about 70px while someone is reading it (CLS was about 0.09 on every page on a phone). */
+:root:is([data-skin="aqua"], [data-skin="lapis"]) body .lh-mega.lh-mega .lh-stage { --pet: 40vw; height: max(440px, 116vw); }
+/* ...and the pet, its name and the arrows stand where the finished meadow puts them (the later has-scene rules below). */
+:root:is([data-skin="aqua"], [data-skin="lapis"]) body .lh-mega.lh-mega .lh-stage .lh-stage-mid { top: auto; bottom: calc(14.5% - var(--pet) * 0.04); }
+:root:is([data-skin="aqua"], [data-skin="lapis"]) body .lh-mega.lh-mega .lh-stage .lh-stage-head { top: auto; bottom: calc(100% + 6px); }
+:root:is([data-skin="aqua"], [data-skin="lapis"]) body .lh-mega.lh-mega .lh-stage .lh-stage-nav { top: 30%; bottom: auto; }
 :root:is([data-skin="aqua"], [data-skin="lapis"]) body .lh-mega.lh-mega .lh-stage.has-scene .lh-sc-word { --w-base: 57cqh; }
 :root:is([data-skin="aqua"], [data-skin="lapis"]) body .lh-mega.lh-mega .lh-stage.has-scene .lh-sc-meadow { top: 81%; height: 23cqh; }
 :root:is([data-skin="aqua"], [data-skin="lapis"]) body .lh-mega.lh-mega .lh-stage.has-scene .lh-stage-head { top: calc(100% + 8px); bottom: auto; }
@@ -1136,3 +1143,46 @@ html { overflow-x: clip; }
 .lh-mega .lh-support-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg, #fff), 0 0 0 4px #2F6FEB; }
 @media (hover: hover) { .lh-mega .lh-support-btn:hover { background: color-mix(in srgb, currentColor 16%, transparent); } .lh-mega .lh-support-coffee:hover { background: #FFE94D; } }
 @media (max-width: 640px) { .lh-mega .lh-support { padding: 16px; } .lh-mega .lh-support-btn { width: 100%; } }
+
+/* ---------- Appearance next to the language (Dec 2026) ---------- */
+/* Phones have no theme button in the header, so the footer offers it beside the language. Desktop has one up top: hidden there. */
+.lh-mega .lh-fb-ap { display: none; }
+.lh-mega .lh-support-short { display: none; }
+
+/* ---------- Phones: the bar under the meadow, compact (Dec 2026) ---------- */
+/* The meadow stays the hero; under it one tight block in a clear order: who we are and the privacy line, the links in a
+   3 by 2 grid, support as three labelled tiles in one row, language and appearance side by side, then the small print
+   (image credits and Powered by Evergrow) at the very end, above the home indicator. Every target is 44px or more.
+   The brand column steps aside (display: contents) so its pieces join the one grid. Nothing is removed. */
+@media (max-width: 640px) {
+:root:not([data-lh-plain]) body .lh-mega.lh-mega .lh-foot-base { grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "id id" "safe safe" "links links" "support support" "lang ap" "credits eg"; gap: 16px 8px; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+:root:not([data-lh-plain]) body .lh-mega.lh-mega .lh-fb-brand { display: contents; }
+:root:not([data-lh-plain]) body .lh-mega.lh-mega .lh-fb-id { grid-area: id; }
+:root:not([data-lh-plain]) body .lh-mega.lh-mega .lh-fb-id p { font-size: 13px; }
+:root:not([data-lh-plain]) body .lh-mega.lh-mega .lh-fb-safe { grid-area: safe; justify-self: stretch; margin: 0; }
+:root:not([data-lh-plain]) body .lh-mega.lh-mega .lh-fb-links { grid-area: links; margin: -4px -8px 0; }
+/* Support: one short line, then three equal tiles (icon over a short label) instead of a tall card of full-width buttons. */
+.lh-mega.lh-mega .lh-support { grid-area: support; margin: 0; padding: 0; gap: 10px; background: none; box-shadow: none; border-radius: 0; }
+.lh-mega.lh-mega .lh-support-t { font-size: 13px; line-height: 1.5; }
+.lh-mega.lh-mega .lh-support-more { display: none; }
+.lh-mega.lh-mega .lh-support-short { display: inline; }
+.lh-mega.lh-mega .lh-support-links { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.lh-mega.lh-mega .lh-support-btn { width: auto; flex-direction: column; justify-content: center; gap: 6px; min-height: 72px; padding: 10px 6px; border-radius: 16px; font-size: 12.5px; line-height: 1.25; text-align: center; }
+.lh-mega.lh-mega .lh-support-btn svg { width: 20px; height: 20px; }
+.lh-mega.lh-mega .lh-sb-x { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+/* Language and appearance: two small controls on one row. */
+.lh-mega.lh-mega .lh-fb-lang { grid-area: lang; margin: 0; min-width: 0; }
+.lh-mega.lh-mega .lh-fb-lang .le-lang { display: flex; align-items: center; gap: 8px; min-width: 0; font-size: 13px; }
+.lh-mega.lh-mega .lh-fb-lang select { min-height: 44px; min-width: 0; max-width: 100%; font-size: 14px; }
+.lh-mega.lh-mega .lh-fb-ap { grid-area: ap; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 999px; font: 500 14px/1 var(--font, inherit); color: inherit; background: color-mix(in srgb, currentColor 8%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 18%, transparent); cursor: pointer; user-select: none; transition: background-color 150ms ease, transform 150ms ease; }
+.lh-mega.lh-mega .lh-fb-ap svg { width: 18px; height: 18px; flex: none; }
+.lh-mega.lh-mega .lh-fb-ap:active { transform: scale(0.98); }
+.lh-mega.lh-mega .lh-fb-ap:focus-visible { outline: none; box-shadow: 0 0 0 2px var(--focus-ring, #2F6FEB); }
+/* The small print: image credits on the left, Powered by Evergrow as quiet text on the right. */
+:root:not([data-lh-plain]) body .lh-mega.lh-mega .lh-foot-base .lh-credits { grid-area: credits; align-self: center; }
+:root:not([data-lh-plain]) body .lh-mega.lh-mega .lh-foot-base .lh-credits[open] { grid-column: 1 / -1; grid-row: 7; }
+:root body .lh-mega.lh-mega .lh-fb-eg { grid-area: eg; justify-self: end; align-self: center; min-height: 44px; padding: 0 8px; margin-right: -8px; gap: 6px; font-size: 12px; font-weight: 400; background: none; box-shadow: none; opacity: 0.9; }
+:root body .lh-mega.lh-mega .lh-fb-eg img { width: 18px; height: 18px; }
+:root body .lh-mega.lh-mega .lh-fb-eg b { font-weight: 600; }
+}
+@media (max-width: 640px) and (hover: hover) { .lh-mega.lh-mega .lh-fb-ap:hover { background: color-mix(in srgb, currentColor 14%, transparent); } }

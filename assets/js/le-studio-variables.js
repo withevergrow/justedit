@@ -520,6 +520,8 @@
       '<button type="button" class="btn btn-ghost" data-a="type" data-le-help="bulk.type" data-le-help-at="inline">Type it here</button><button type="button" class="btn btn-ghost" data-a="sample" data-le-help="bulk.example" data-le-help-at="inline"' + (exampleOn ? ' hidden' : '') + '>Try the example list</button></div>' +
       '<p class="mk-hint">CSV, TSV or Excel. Drop a file here too.' + (exampleOn ? ' The example list is loaded: replace it with your own.' : ' <b>Try the example list</b> fills in a few made-up people so you can see how it works.') + '</p><p class="vx-status" role="status" aria-live="polite"></p></div>');
     var ta = area.querySelector('textarea'), status = area.querySelector('.vx-status');
+    /* What was read shows above the box, where a phone's sticky Next button cannot hide it. */
+    area.insertBefore(status, ta);
     /* One name per line, no commas or tabs and no "name" title: the title is added so every line is a name. */
     function namesFirst(text) {
       if (!names || /[,\t;]/.test(text)) return text;
@@ -527,10 +529,12 @@
       return /^(names?|full names?|students?|student names?|recipients?)$/.test(first) ? text : 'name\n' + text;
     }
     ta.placeholder = names ? 'Amara Okafor\nLeo Fernandes\nMei Tanaka' : sampleCsv(c, list).split('\n').slice(0, 3).join('\n').replace(/,/g, '\t');
-    function show() {
+    function show(seen) {
       if (!b.table) { status.textContent = ''; return; }
-      status.textContent = plural(b.table.rows.length, 'row') + ' · ' + plural(b.table.columns.length, 'column') + (b.table.source === 'xlsx' && b.table.sheet ? ' · sheet “' + b.table.sheet + '”' : '') + (b.table.warnings.length ? ' · ' + b.table.warnings.join(' ') : '');
+      status.textContent = (b.fileName && b.table.source !== 'example' && b.table.source !== 'typed' && !ta.value.trim() ? 'Read ' + b.fileName + ': ' : '') + plural(b.table.rows.length, 'row') + ' · ' + plural(b.table.columns.length, 'column') + (b.table.source === 'xlsx' && b.table.sheet ? ' · sheet “' + b.table.sheet + '”' : '') + (b.table.warnings.length ? ' · ' + b.table.warnings.join(' ') : '');
       if (btn) btn.disabled = !b.table.rows.length;
+      status.classList.toggle('is-ok', !!b.table.rows.length);
+      if (seen) try { status.scrollIntoView({ block: 'center' }); } catch (e) {}
     }
     var pasteT = 0;
     ta.addEventListener('input', function () {
@@ -538,13 +542,15 @@
       pasteT = setTimeout(function () {
         if (!ta.value.trim()) { b.table = null; show(); if (btn) btn.disabled = true; return; }
         if (ta.value.length > V().LIMITS.pasteChars) { status.textContent = 'That is too much to paste here. Save it as a CSV file and choose it instead.'; return; }
-        setTable(c, b, V().parseCSV(namesFirst(ta.value)), list); show();
+        b.fileName = ''; setTable(c, b, V().parseCSV(namesFirst(ta.value)), list); show();
       }, 200);
     });
     function file(f) {
       if (!f) return;
+      ta.value = '';
       status.textContent = 'Reading ' + f.name + '…';
-      V().parseFile(f, { progress: function (p) { status.textContent = 'Reading ' + f.name + '… ' + Math.round(p * 100) + '%'; } }).then(function (t) { setTable(c, b, t, list); b.fileName = f.name; show(); if (t.sheets && t.sheets.length > 1) sheetPick(f, t); }, function (e) { status.textContent = e && e.message || 'That file could not be read.'; });
+      try { status.scrollIntoView({ block: 'center' }); } catch (e) {}
+      V().parseFile(f, { progress: function (p) { status.textContent = 'Reading ' + f.name + '… ' + Math.round(p * 100) + '%'; } }).then(function (t) { setTable(c, b, t, list); b.fileName = f.name; show(true); if (t.sheets && t.sheets.length > 1) sheetPick(f, t); }, function (e) { status.textContent = e && e.message || 'That file could not be read.'; });
     }
     function sheetPick(f, t) {
       var s = el('<label class="vx-mini">Sheet<select class="sx-input"></select></label>');
@@ -577,6 +583,8 @@
     if (b.grid && b.table) view.appendChild(grid(c, b, list));
     var btn = primary(c, view, next === 'match' ? 'Next: which column is which' : 'Next', function () { go(c, next); }, !(b.table && b.table.rows.length));
     show();
+    /* On a phone a focused box opens the keyboard over the sheet before the person has chosen to type or pick a file. */
+    if (b.focusList && c.isPhone()) b.focusList = false;
     if (b.focusList) { b.focusList = false; setTimeout(function () { if (ta.isConnected) try { ta.focus({ preventScroll: false }); } catch (e) {} }, 60); }
   }
   /* A small grid to type rows: a table on wide screens, one card per row on a phone. */
@@ -700,10 +708,10 @@
       }
     });
   }
-  function rowTitle(b, list, r) {
+  function rowTitle(b, list, r, n) {
     var first = list.filter(function (d) { return d.type === 'text'; })[0];
     var v = first ? r.values[first.key] : '';
-    return 'Row ' + (r.index + 1) + (v ? ' · ' + String(v).slice(0, 40) : '');
+    return 'Row ' + (r.index + 1) + (n ? ' of ' + n : '') + (v ? ' · ' + String(v).slice(0, 40) : '');
   }
   function problemCard(c, b, list, r) {
     var card = el('<div class="vx-prob"><div class="vx-prob-head"><b></b><button type="button" class="btn btn-sm btn-ghost">Fix here</button></div><ul></ul></div>');
@@ -775,7 +783,8 @@
     var out = bar.querySelector('output');
     function paint() {
       var r = rows[b.preview];
-      out.textContent = rowTitle(b, list, r) + ' of ' + n + (r.problems.length ? ' · needs a look' : '');
+      out.textContent = rowTitle(b, list, r, n) + (r.problems.length ? ' · needs a look' : '');
+      if (editBox.firstChild && editBox._row !== b.preview) closeEdit();
       bar.querySelector('[data-d="-1"]').disabled = b.preview <= 0;
       bar.querySelector('[data-d="1"]').disabled = b.preview >= n - 1;
       sheet.querySelectorAll('.vx-thumb').forEach(function (t, i) { t.setAttribute('aria-current', i === b.preview ? 'true' : 'false'); });
@@ -784,6 +793,46 @@
     bar.querySelectorAll('button').forEach(function (x) { x.onclick = function () { b.preview = Math.max(0, Math.min(n - 1, b.preview + Number(x.getAttribute('data-d')))); paint(); }; });
     view.appendChild(el('<p class="vx-lead" data-le-help="bulk.preview">Each row on the real page. Step through them, or tap a thumbnail.</p>'));
     view.appendChild(bar);
+    /* A typo spotted here is fixed here: the row's words, saved back into the list. */
+    var editRow = el('<div class="vx-row vx-edit-row"><button type="button" class="btn btn-sm btn-ghost" data-a="edit-row">Change this row</button></div>');
+    var editBox = el('<div class="vx-fix vx-edit-box"></div>');
+    function closeEdit() { editBox.innerHTML = ''; editBox._row = -1; editRow.hidden = false; }
+    editRow.querySelector('button').onclick = function () {
+      var r = rows[b.preview];
+      if (!r) return;
+      editBox.innerHTML = ''; editBox._row = b.preview; editRow.hidden = true;
+      var keys = list.filter(function (d) { return d.type === 'text' && b.mapping[d.key] >= 0; });
+      if (!keys.length) { editBox.appendChild(el('<p class="mk-hint">This design takes no words from your list.</p>')); }
+      keys.forEach(function (d) {
+        var ci = b.mapping[d.key];
+        var lab = el('<label class="vx-mini">' + esc(d.label || d.key) + '<input class="sx-input" type="text" autocomplete="off"></label>');
+        var inp = lab.querySelector('input');
+        inp.value = b.table.rows[r.index][ci] || '';
+        inp.setAttribute('data-col', String(ci));
+        editBox.appendChild(lab);
+      });
+      var acts = el('<div class="vx-row"><button type="button" class="btn btn-sm" data-a="save-row">Save this row</button><button type="button" class="btn btn-sm btn-ghost" data-a="cancel-row">Cancel</button></div>');
+      acts.querySelector('[data-a=cancel-row]').onclick = closeEdit;
+      acts.querySelector('[data-a=save-row]').onclick = function () {
+        var save = this;
+        save.disabled = true;
+        editBox.querySelectorAll('input[data-col]').forEach(function (inp) { b.table.rows[r.index][Number(inp.getAttribute('data-col'))] = inp.value.slice(0, 2000); });
+        var one = { columns: b.table.columns, rows: [b.table.rows[r.index]] };
+        var conv = V().rowsToValues(one, b.mapping, list, { photos: needsPhotos(list) ? (b.photos || V().photoIndex([])) : null, fixed: b.fixed }).rows[0];
+        conv.index = r.index; conv.values['#'] = r.index + 1; conv.values['#total'] = b.table.rows.length;
+        V().checkRows(c.scene.toJSON(), [conv]).then(function () {
+          rows[b.preview] = conv;
+          closeEdit();
+          token = b.sheetToken = (b.sheetToken || 0) + 1;
+          drawSheet();
+          if (c.toast) c.toast('Row ' + (r.index + 1) + ' saved');
+        }, function () { save.disabled = false; });
+      };
+      editBox.appendChild(acts);
+      if (!c.isPhone()) { var f0 = editBox.querySelector('input'); if (f0) f0.focus(); }
+    };
+    view.appendChild(editRow);
+    view.appendChild(editBox);
     var only = el('<div class="vx-row"></div>');
     var flagged = rows.filter(function (r) { return r.problems.length; }).length;
     if (flagged) only.appendChild(c.ui.toggle('Only rows that need a look (' + flagged + ')', !!b.onlyBad, function (on) { b.onlyBad = on; drawSheet(); }));

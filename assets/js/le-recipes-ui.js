@@ -73,6 +73,18 @@
     { id: 'people-07', label: 'Portrait' }, { id: 'travel-05', label: 'Travel' }, { id: 'street-03', label: 'Street' },
     { id: 'nature-02', label: 'Landscape' }, { id: 'garden-05', label: 'Garden' }, { id: 'arch-03', label: 'City' }
   ];
+  /* The small 360 x 270 WebP of a sample (scripts/make-recipe-samples.js): the look cards and the sample buttons draw from
+     it, about 15 KB instead of the 110 KB photo. The full photo opens only when a sample is chosen. */
+  function sampleUrl(id) { return ROOT + 'assets/photos/collage/small/' + id + '.webp'; }
+  function loadImg(url) {
+    return new Promise(function (ok, no) {
+      var img = new Image();
+      img.decoding = 'async';
+      img.onload = function () { (img.decode ? img.decode().catch(function () {}) : Promise.resolve()).then(function () { ok(img); }); };
+      img.onerror = no;
+      img.src = url;
+    });
+  }
   function fetchCover(id) {
     return fetch(coverUrl(id)).then(function (r) { if (!r.ok) throw new Error('missing'); return r.blob(); })
       .then(function (b) { return new File([b], id + (b.type === 'image/webp' ? '.webp' : '.jpg'), { type: b.type || 'image/jpeg' }); });
@@ -292,6 +304,9 @@
       renderBefore();
       paintLooks();
       if (!opts.quiet) say(ST.sample ? 'Sample photo opened.' : 'Photo opened. It stays on this device.');
+      /* Phone: the looks are why the photo was opened, so the Looks sheet comes up with it (it was closed, with the
+         Looks tab still marked, and nothing said where the looks went). */
+      if (phone() && !opts.quiet && !document.body.classList.contains('rx-sheet-on')) setTab(ST.tab === 'looks' || !ST.look ? 'looks' : ST.tab);
       return true;
     }).catch(function () { stage.classList.remove('is-busy'); say('That image could not be read. Try a JPG, PNG or WebP photo.'); return false; });
   }
@@ -475,7 +490,17 @@
   function baseFor(sampleId) {
     var key = baseKey(sampleId);
     if (!bases[key]) {
-      var made = ST.photo ? Promise.resolve(coverCrop(ST.photo, CARD_W, CARD_H)) : fetchCover(sampleId).then(function (f) { return LE.load(f); }).then(function (cv) { var c = coverCrop(cv, CARD_W, CARD_H); cv.width = 0; cv.height = 0; return c; });
+      if (!ST.photo) {
+        /* A sample: the small picture is already the card's size and is its own "before" (no re-encode). The browser's
+           image cache shares it with the sample buttons and the preload in the page head. */
+        var small = sampleUrl(sampleId);
+        bases[key] = loadImg(small).then(function (img) { return { canvas: coverCrop(img, CARD_W, CARD_H), url: small }; }, function () {
+          return fetchCover(sampleId).then(function (f) { return LE.load(f); }).then(function (cv) { var c = coverCrop(cv, CARD_W, CARD_H); cv.width = 0; cv.height = 0; return blobUrl(c).then(function (u) { return { canvas: c, url: u }; }); });
+        });
+        bases[key].catch(function () { delete bases[key]; });
+        return bases[key];
+      }
+      var made = Promise.resolve(coverCrop(ST.photo, CARD_W, CARD_H));
       bases[key] = made.then(function (cv) { return blobUrl(cv).then(function (u) { return { canvas: cv, url: u }; }); });
       bases[key].catch(function () { delete bases[key]; });
     }
@@ -491,7 +516,9 @@
     var job = tq.shift();
     if (!job) return;
     tbusy = true;
-    var next = function () { tbusy = false; idleRun(pumpThumbs); };
+    /* The next card follows at the next idle moment, or within 40 ms (the 250 ms wait of the page idle timer left
+       visible cards blank for seconds on a busy phone). */
+    var next = function () { tbusy = false; if (window.requestIdleCallback) requestIdleCallback(pumpThumbs, { timeout: 40 }); else setTimeout(pumpThumbs, 0); };
     job().then(next, next);
   }
   function lookKey(wf, bk) { return bk + '|' + wf.metadata.id + '|' + JSON.stringify(wf.steps).length + '|' + (wf.fx ? JSON.stringify(wf.fx).length : 0); }
@@ -541,7 +568,9 @@
   }
   var tio = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { tio.unobserve(e.target); thumbFor(e.target, e.target._wf); } });
-  }, { root: null, rootMargin: '240px 0px' }) : null;
+  /* Root: the panel that scrolls the cards. With the page as root the panel's edge clips them first, so the margin never
+     reached the next row and the cards just under the edge (on a phone, the whole second row) stayed blank until scrolled. */
+  }, { root: $('rx-panel'), rootMargin: '240px 0px' }) : null;
   function paintGroups() {
     var g = $('rx-groups');
     var mineN = LE.userRecipes.all().length;
@@ -1095,6 +1124,8 @@
   var panel = $('rx-panel');
   function setTab(id, opts) {
     opts = opts || {};
+    /* A new tab starts at its top (the panel kept the last tab's scroll, so Save opened half way down, past its buttons). */
+    if (ST.tab !== id) panel.scrollTop = 0;
     ST.tab = id;
     panel.dataset.tab = id;
     document.querySelectorAll('.rx-tab').forEach(function (b) { var on = b.dataset.tab === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
@@ -1192,12 +1223,15 @@
     [$('rx-photo'), $('rx-photo-2')].forEach(function (inp) {
       inp.addEventListener('change', function (e) { var f = e.target.files && e.target.files[0]; e.target.value = ''; if (f) usePhoto(f); });
     });
+    /* Small pictures (the same files the cards use), a skeleton until each arrives, then a short fade in. */
     $('rx-samples').innerHTML = SAMPLES.map(function (s) {
-      return '<button type="button" class="rx-sample" data-sample="' + s.id + '"><img alt="" loading="lazy" src="' + esc(coverUrl(s.id)) + '"><span>' + esc(s.label) + '</span></button>';
+      return '<button type="button" class="rx-sample" data-sample="' + s.id + '"><span class="rx-sample-pic"><img alt="" width="84" height="84" decoding="async" fetchpriority="high" src="' + esc(sampleUrl(s.id)) + '"></span><span>' + esc(s.label) + '</span></button>';
     }).join('');
     $('rx-samples').querySelectorAll('button').forEach(function (b) {
-      var img = b.querySelector('img');
-      img.addEventListener('error', function () { b.hidden = true; });
+      var img = b.querySelector('img'), pic = b.querySelector('.rx-sample-pic');
+      var shown = function () { pic.classList.add('is-in'); };
+      if (img.complete && img.naturalWidth) shown(); else img.addEventListener('load', shown);
+      img.addEventListener('error', function () { if (img.src.indexOf('/collage/small/') > 0) { img.src = coverUrl(b.dataset.sample); return; } b.hidden = true; });
       b.addEventListener('click', function () { openSample(b.dataset.sample); });
     });
     var sl = $('rx-strength');
@@ -1250,7 +1284,7 @@
       var files = [].slice.call(e.dataTransfer.files || []);
       var rec = files.filter(function (f) { return LE.files.kindOfName(f.name) || /\.json$/i.test(f.name) || f.type === 'application/json'; })[0];
       if (rec) { importFile(rec); return; }
-      var img = files.filter(function (f) { return /^image\//.test(f.type); })[0];
+      var img = files.filter(function (f) { return /^image\//.test(f.type) || /\.(heic|heif|jpe?g|png|webp|avif)$/i.test(f.name || ''); })[0];
       if (img) usePhoto(img); else say('Drop a photo or a recipe file.');
     });
     document.addEventListener('paste', function (e) {

@@ -1039,6 +1039,10 @@
           e.preventDefault();
           if (i < 0 && links.length) i = 0;
           if (i >= 0) links[i].click();
+        } else if (e.key === 'Escape') {
+          /* A search field's own Escape only empties it; one press closes the search, as it does everywhere else. */
+          e.preventDefault();
+          dialog.close();
         }
       });
     }

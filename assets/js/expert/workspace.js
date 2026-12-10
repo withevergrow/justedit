@@ -251,7 +251,9 @@
     lay.style.flex = layout.lay === false ? '0 0 auto' : both ? ((1 - layout.split) + ' 1 0') : '1 1 0';
     /* Room for the header, layer properties, two rows and the sticky foot: at the default split on a 900 px screen
        the second layer sat under the foot and could not be grabbed. */
-    lay.style.minHeight = layout.lay === false ? '' : '240px';
+    /* 240 px from a 900 px tall window up; on a short one (1280 x 720) that left the develop cards about 110 px, so there the
+       layers keep their header, properties, one row and the foot (214 px). */
+    lay.style.minHeight = layout.lay === false ? '' : 'clamp(214px, calc(14.4vh + 110px), 240px)';
     split.setAttribute('aria-valuenow', String(Math.round(layout.split * 100)));
   }
 

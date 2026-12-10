@@ -469,8 +469,13 @@ button.xp-pane-tog h2 { margin: 0; font-size: 11px; font-weight: 780; letter-spa
   .xp-lay-lock:not(.is-on) { opacity: 1; }
 }
 
+/* While a canvas tool paints (heal, clone, liquify, dodge, a mask brush...) the selection's Duplicate / Delete / Lock bar is not
+   needed and sat on the photo's lower edge, where a stroke that ends on it could press Delete. Esc or Done brings it back. */
+#sx[data-mode^="expert:"] #sx-mini { display: none; }
+
 /* Touch: bigger targets everywhere the kit is used */
 @media (pointer: coarse) {
+  button.xp-tool kbd { display: none; }   /* keyboard letters mean nothing to a finger; the names stay in the tooltips */
   .xp-row, .xp-slider.is-compact { min-height: 44px; }
   .xp-track { height: 44px; }
   .xp-thumb { width: 20px; height: 20px; margin: -10px 0 0 -10px; }
@@ -550,6 +555,12 @@ button.xp-cat[aria-selected="true"] .xp-cat-dot { background: var(--on-primary);
 .xp-insp-search kbd { flex: none; min-width: 20px; height: 20px; display: grid; place-items: center; padding: 0 5px; border-radius: 6px; border: 1px solid var(--border); background: var(--surface); color: var(--faint); font: 700 11px var(--font, sans-serif); box-shadow: none; }
 .xp-insp-search:focus-within kbd { visibility: hidden; }
 .xp-develop.is-empty .xp-insp-search, .xp-develop.is-empty .xp-insp-desc { display: none; }
+/* A short laptop screen (1280 x 720, 1366 x 768): the cards get the height the category's description took. */
+@media (max-height: 800px) and (min-width: 1024px) {
+  #xp-right .xp-insp-head { padding: 10px 16px; }
+  #xp-right .xp-insp-desc { display: none; }
+  #xp-right .xp-insp-search { margin-top: 10px; }
+}
 .xp-develop > .xp-dev-target { padding: 0 16px; }
 .xp-develop > .xp-dev-target:empty { display: none; }
 .xp-dev-secs, .xp-results { padding: 4px 16px 24px; }
@@ -617,6 +628,16 @@ button.xp-card-tog:focus-visible { outline: none; box-shadow: inset 0 0 0 2px va
 .xp-card-fav[aria-pressed="true"] { color: var(--primary) !important; background: transparent !important; }
 .xp-card-body { padding: 4px 14px 14px; border-top: 1px solid var(--line); margin-top: 0; }
 .xp-card-body > .xp-fxpanel { padding-top: 8px; }
+/* A narrow card puts the label and value on one line and gives the track the full width below them: inline, Exposure's
+   -5 to +5 EV sat on a 110 px track (85 px on a tablet), so a small drag jumped two stops. A wide panel keeps rows inline. */
+.xp-card-body { container: xp-card / inline-size; }
+@container xp-card (max-width: 440px) {
+  .xp-row.xp-slider:not(.is-compact):not(.xp-wheel .xp-slider) { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "l n r" "c c c"; row-gap: 0; }
+  .xp-row.xp-slider:not(.is-compact):not(.xp-wheel .xp-slider) > .xp-lbl { grid-area: l; }
+  .xp-row.xp-slider:not(.is-compact):not(.xp-wheel .xp-slider) > .xp-ctl { grid-area: c; }
+  .xp-row.xp-slider:not(.is-compact):not(.xp-wheel .xp-slider) > .xp-num { grid-area: n; min-width: 0; }
+  .xp-row.xp-slider:not(.is-compact):not(.xp-wheel .xp-slider) > .xp-rst { grid-area: r; }
+}
 .xp-card.is-open { border-color: var(--border); box-shadow: var(--shadow-xs); }
 .xp-card.is-open .xp-chev { transform: none; }
 .xp-card.is-off .xp-card-body { opacity: .55; }

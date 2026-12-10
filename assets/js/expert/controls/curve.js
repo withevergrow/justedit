@@ -81,7 +81,8 @@
       if (!hist) return;
       var arr = hist[ch === 'master' ? 'l' : ch];
       if (!arr) return;
-      var max = 1; for (var i = 1; i < 255; i++) max = Math.max(max, arr[i]);
+      var max = 0; for (var i = 1; i < 255; i++) max = Math.max(max, arr[i]);
+      if (!(max > 0)) max = 1;   /* counts or shares that sum to 1 (see scopes.js drawHist) */
       c2.fillStyle = ch === 'master' ? 'rgba(128,128,128,.28)' : CH.filter(function (c) { return c[0] === ch; })[0][2];
       if (ch !== 'master') c2.globalAlpha = 0.22;
       c2.beginPath(); c2.moveTo(0, hh);

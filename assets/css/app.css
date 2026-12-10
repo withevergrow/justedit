@@ -2743,6 +2743,13 @@ body.le-menu-open .le-side {
 .le-side-foot .le-row small { color: var(--faint); font-size: var(--text-xs); font-weight: 500; }
 /* Powered by Evergrow: Evergrow's gold mark on its deep green, the size of the row icons. */
 .le-side-foot .le-eg-row img { width: 20px; height: 20px; padding: 2px; border-radius: 6px; background: #14352A; flex: none; }
+/* Short screens (phones, small laptops): the six rows of the foot pinned at the bottom left the menu itself a window of
+   one or two rows. Here the whole drawer scrolls as one list, the foot after the apps; the header stays on top. */
+@media (max-height: 900px) {
+  .le-side { overflow-y: auto; overscroll-behavior: contain; }
+  .le-side .le-side-head { position: sticky; top: 0; z-index: 1; background: var(--sheet-bg); -webkit-backdrop-filter: var(--sheet-filter); backdrop-filter: var(--sheet-filter); }
+  .le-side .le-nav { flex: none; overflow: visible; }
+}
 /* Apps in the drawer: a find field, then each category as a fold with a count pill (assets/js/app.js, assets/data/apps.json). */
 .le-apps-find {
   display: flex; align-items: center; gap: var(--s-2);
@@ -3204,9 +3211,10 @@ button.chip { min-height: 40px; padding: 0 16px; transition: background-color va
 img.le-iw, img.le-ib { opacity: 0 !important; }   /* a state: wins over card rules such as img[src] { opacity: 1 } */
 img.le-in { animation: le-img-in 180ms cubic-bezier(0.23, 1, 0.32, 1); }
 @keyframes le-img-in { from { opacity: 0; } }
-.le-iwp { background-image: linear-gradient(90deg, var(--fill) 0%, var(--fill-2) 50%, var(--fill) 100%); background-size: 200% 100%; animation: le-skel 1.3s linear infinite; }
+/* A state over the tile's own look: a card's background shorthand (background: var(--surface-2)) used to wipe the shimmer, leaving a flat box. */
+.le-iwp { background-image: linear-gradient(90deg, var(--fill) 0%, var(--fill-2) 50%, var(--fill) 100%) !important; background-size: 200% 100% !important; animation: le-skel 1.3s linear infinite; }
 .le-ibp { background: var(--fill) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%238F8F8F' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3.5' y='4.5' width='17' height='15' rx='2.5'/%3E%3Ccircle cx='9' cy='10' r='1.6'/%3E%3Cpath d='m4 17 5-4.5 3.5 3 3-2.5 4.5 4'/%3E%3C/svg%3E") center / 28px no-repeat; }
-@media (prefers-reduced-motion: reduce) { .le-iwp { animation: none; background-image: none; background-color: var(--fill); } img.le-in { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .le-iwp { animation: none; background-image: none !important; background-color: var(--fill); } img.le-in { animation: none; } }
 
 /* Appearance picker (LE.appearance.picker): mode segments and theme cards with live miniatures. */
 .ap { display: grid; gap: var(--s-4); }

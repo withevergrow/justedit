@@ -901,3 +901,46 @@ body:not(.cv-has-files) .cv-start { grid-row: 1 / -1; grid-column: 1 / -1; place
   body:not(.cv-has-files) .cv-start { padding-top: calc(var(--top) + 26px); }
   .cvf-hero { padding-top: calc(26px + var(--header-h, 64px)); }
 }
+
+/* ---------- touch and clarity pass (convert-ux test) ----------
+   The privacy line under the drop zone, "Start over", labelled bar buttons, warnings that fold on phones instead of
+   scrolling inside a small box, arrows big enough for a thumb, and no "drag" wording or grip where drag cannot work. */
+.cv-privacy { display: block; margin: 12px auto 0; font-size: 13px; line-height: 1.4; color: var(--muted); text-align: center; text-wrap: balance; }
+.cv-privacy svg { display: inline-block; vertical-align: -3px; margin-right: 6px; width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.cv-card-head .cv-reset[data-cv="clear"] { margin-left: auto; }
+.cv-head-acts { display: inline-flex; align-items: center; gap: 4px; }
+.cv-set-phone { display: none; }
+.cv-touch-only { display: none; }
+@media (pointer: coarse) {
+  .cv-touch-only { display: inline; }
+  .cv-fine-only { display: none; }
+  .cv-item { grid-template-columns: auto minmax(0, 1fr) auto; }
+  .cv-grip { display: none; }
+  .cv-item-acts .cv-ib-sm { width: 40px; height: 40px; border-radius: 12px; }
+  .cv-item-meta { white-space: normal; }
+}
+@media (max-width: 380px) { .cv-dl-merged { display: none; } }
+.cv-warn-fold { display: grid; gap: 6px; }
+.cv-warn-fold > summary { list-style: none; cursor: default; }
+.cv-warn-fold > summary::-webkit-details-marker { display: none; }
+.cv-warn-more { display: none; margin-left: auto; font-size: 12.5px; font-weight: 650; color: var(--primary); white-space: nowrap; }
+.cv-warn-body { display: grid; gap: 6px; }
+.cv-bar-dl span { font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .cv-set-phone { display: inline-block; }
+  .cv-bar .cv-bar-set { display: none; }
+  .cv-bar .cv-bar-dl { flex: 1.4 1 0; }
+  .cv-bar .btn { min-height: 44px; }
+  .cv-warn { max-height: none; overflow: visible; }
+  .cv-warn-fold { display: block; }
+  .cv-warn-fold > summary { cursor: pointer; min-height: 32px; }
+  .cv-warn-fold > summary .cv-warn-more { display: inline; }
+  .cv-warn-fold[open] > summary .cv-warn-more::before { content: "Hide"; }
+  .cv-warn-fold:not([open]) > summary .cv-warn-more::before { content: "Show"; }
+  .cv-warn-fold > .cv-warn-body { margin-top: 6px; max-height: 30vh; overflow-y: auto; }
+  .cv-privacy { font-size: 12.5px; }
+  .cvf-target-t small { white-space: normal; overflow: visible; text-overflow: clip; }
+}
+.cvf-result-acts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 4px; }
+.cvf-result-acts .btn { min-height: 40px; }
+.cvf-result-head .cvf-result-acts { margin-top: 0; }

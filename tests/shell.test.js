@@ -570,4 +570,41 @@ cases['phone: opening Download commits the text being edited'] = async ({ browse
   h.assert.equal(await page.evaluate((id) => window.LEStudio.scene._find(id).text, t), 'Hello there', 'the typed text was kept');
 };
 
+/* Desktop UX pass (Dec 2026). */
+cases['keyboard shortcuts sheet: every key chip sits inside the sheet, one chip per key'] = async ({ browser, base, h }) => {
+  const page = await h.studioWithSample(browser, base, 'desktop');
+  await page.evaluate(() => window.LEStudio.cmd('shortcuts'));
+  await page.waitForSelector('#sx-modal:not([hidden]) .sx-keys');
+  await page.waitForTimeout(300);
+  const r = await page.evaluate(() => {
+    const card = document.querySelector('#sx-modal .sx-modal-card').getBoundingClientRect();
+    const out = [];
+    document.querySelectorAll('.sx-keys kbd').forEach((k) => { const b = k.getBoundingClientRect(); if (b.right > card.right - 4 || b.left < card.left + 4) out.push(k.textContent); });
+    const lay = [...document.querySelectorAll('.sx-keys > div')].find((d) => /Layer order/.test(d.textContent));
+    return { out, chips: lay ? lay.querySelectorAll('kbd').length : 0 };
+  });
+  h.assert.equal(r.out.length, 0, 'chips past the edge: ' + r.out.join(', '));
+  h.assert.equal(r.chips, 4, 'Layer order has one chip per key');
+  h.assert.noErrors(page);
+};
+
+cases['a rail button that was clicked does not pop its hover card over the panel it opened'] = async ({ browser, base, h }) => {
+  const page = await h.studioWithSample(browser, base, 'desktop');
+  await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); });
+  const btn = page.locator('.sx-rail button:has-text("Templates")').first();
+  const q = await btn.getAttribute('data-le-help-at');
+  await btn.click();
+  await page.waitForTimeout(1600);
+  const card = await page.evaluate(() => { const c = document.querySelector('.le-help-card'); return !!(c && !c.hidden && c.getBoundingClientRect().width); });
+  h.assert(!card, 'no hover card after the click (help-at ' + q + ')');
+  /* Leaving and coming back still shows it (the card is not switched off for good). */
+  await page.mouse.move(700, 450);
+  await page.waitForTimeout(600);
+  await btn.hover();
+  await page.waitForTimeout(1500);
+  if (q === 'none') h.assert(await page.evaluate(() => { const c = document.querySelector('.le-help-card'); return !!(c && !c.hidden); }), 'hovering again shows the card');
+  h.assert.noErrors(page);
+};
+
+
 module.exports = cases;

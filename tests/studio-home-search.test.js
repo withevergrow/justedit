@@ -179,4 +179,36 @@ cases['phone: full width, chips scroll sideways, 44 px targets, no sideways scro
   h.assert.noErrors(page);
 };
 
+/* Desktop UX pass (Dec 2026). */
+cases['a laptop-narrow start screen keeps the words under its navigation icons'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/studio/', 'desktop');
+  await page.setViewportSize({ width: 1024, height: 768 });
+  await homeReady(page);
+  await page.waitForTimeout(300);
+  const bad = await page.evaluate(() => [...document.querySelectorAll('.sh-side .sh-nav-it')].filter((b) => b.offsetParent).filter((b) => {
+    const s = b.querySelector('span'); const r = s && s.getBoundingClientRect(); const br = b.getBoundingClientRect();
+    return !s || !r.width || getComputedStyle(s).display === 'none' || r.left < br.left - 1 || r.right > br.right + 1;
+  }).map((b) => b.getAttribute('aria-label') || b.textContent.trim()));
+  h.assert.equal(bad.length, 0, 'items without visible words: ' + bad.join(', '));
+  h.assert(await h.noOverflow(page), 'no sideways scroll');
+};
+
+cases['template cards shimmer until their preview arrives'] = async ({ browser, base, h }) => {
+  const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, serviceWorkers: 'block' });
+  const page = await ctx.newPage();
+  let release; const gate = new Promise((r) => { release = r; });
+  await page.route(/templates\/gallery\/previews\/.*\.webp/, async (r) => { await gate; r.continue(); });
+  await page.goto(base + '/studio/');
+  await page.waitForSelector('.sh-tpl .sh-card-art');
+  /* The site-wide picture watcher (app.js) marks the tile; its shimmer must survive the card's own background. */
+  await page.waitForSelector('.sh-tpl .sh-card-art.le-iwp');
+  const st = await page.evaluate(() => { const t = document.querySelector('.sh-tpl .sh-card-art.le-iwp'); const cs = getComputedStyle(t); return { anim: cs.animationName, bg: cs.backgroundImage, img: getComputedStyle(t.querySelector('img')).opacity }; });
+  h.assert(st.anim === 'le-skel' && /gradient/.test(st.bg), 'waiting cards shimmer: ' + JSON.stringify(st));
+  h.assert.equal(st.img, '0', 'the picture waits hidden (no broken or half-drawn image)');
+  release();
+  await page.waitForFunction(() => !document.querySelector('.sh-tpl .sh-card-art.le-iwp') && document.querySelector('.sh-tpl img.le-in'), null, { timeout: 15000 });   /* then fades in */
+  await ctx.close();
+};
+
+
 module.exports = cases;

@@ -134,4 +134,62 @@ cases['dialog accessible names are plain text, not HTML source (QA-002)'] = asyn
   const label = await page.locator('#sx-modal [role=dialog]').getAttribute('aria-label');
   h.assert(!/[<>]/.test(label), 'aria-label is ' + JSON.stringify(label));
 };
+/* Desktop UX pass (Dec 2026): the Edit text panel shows a size changed somewhere else (toolbar, a corner drag). */
+cases['Edit text panel follows a size changed on the canvas or the toolbar'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  const [t] = await h.addLayers(page, [{ type: 'text', text: 'Hello there', x: 100, y: 400, w: 700, h: 100, size: 60, font: 'Inter' }]);
+  await h.select(page, [t]);
+  await h.openPanel(page, 'edit');
+  const shown = () => page.evaluate(() => { const i = document.querySelector('#sx-panel-body input[aria-label="Size"]'); return i ? Number(i.value) : null; });
+  h.assert.equal(await shown(), 60, 'starts at 60');
+  const hb = await h.handleBox(page, 'se');
+  await h.drag(page, hb, { x: hb.x + 80, y: hb.y + 20 });
+  await page.waitForTimeout(700);
+  const size = await page.evaluate((id) => window.LEStudio.scene.layers().find((l) => l.id === id).size, t);
+  h.assert(size > 62, 'the drag changed the size: ' + size);
+  h.assert.equal(await shown(), Math.round(size), 'the panel shows the new size');
+  await page.evaluate((id) => window.LEStudio.scene.update(id, { size: 30 }), t);
+  await page.waitForTimeout(700);
+  h.assert.equal(await shown(), 30, 'a change from outside the panel shows too');
+  h.assert.noErrors(page);
+};
+
+
+/* Owner rule: a loader wherever pictures load. Photos and Elements tiles shimmer (not a flat box) until each picture arrives,
+   then it fades in; a photo still decoding for the canvas shows a stand-in there. */
+cases['Photos and Elements tiles shimmer while their pictures load on a slow line, then fade in'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  let open = false;
+  await page.route(/\.(webp|jpe?g|png)(\?.*)?$/, async (r) => { while (!open) await new Promise((x) => setTimeout(x, 50)); r.continue(); });
+  for (const id of ['photos', 'elements']) {
+    await page.evaluate((p) => window.LEStudio.openPanel(p), id);
+    await page.waitForSelector('#sx-panel-body .le-iwp', { timeout: 20000 });
+    const st = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .le-iwp')].slice(0, 6).map((t) => { const cs = getComputedStyle(t); const im = t.querySelector('img'); return { anim: cs.animationName, grad: /gradient/.test(cs.backgroundImage), hidden: !im || getComputedStyle(im).opacity === '0' }; }));
+    h.assert(st.length && st.every((x) => x.anim === 'le-skel' && x.grad && x.hidden), id + ': every waiting tile shimmers with its picture hidden: ' + JSON.stringify(st));
+  }
+  open = true;
+  await page.waitForFunction(() => !document.querySelector('#sx-panel-body .le-iwp'), null, { timeout: 20000 });
+  h.assert(!(await page.$('#sx-panel-body img.le-ib')), 'no broken pictures');
+  h.assert.noErrors(page, [/Failed to load resource/]);
+};
+
+cases['a photo still decoding shows a shimmering stand-in on the canvas, gone once it is placed'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  /* Hold the decode so the wait is visible. */
+  await page.evaluate(() => { const L = window.LE, d = L.load; window.__hold = new Promise((r) => { window.__go = r; }); L.load = function () { const a = arguments; return window.__hold.then(() => d.apply(L, a)); }; });
+  const before = (await h.layers(page)).length;
+  const [fc] = await Promise.all([page.waitForEvent('filechooser'), page.evaluate(() => window.LEStudio.pickFiles('add'))]);
+  await fc.setFiles(h.PHOTO(0));
+  await page.waitForTimeout(500);
+  const w = await page.evaluate(() => { const e = document.querySelector('.sx-photo-wait'); if (!e) return null; const cs = getComputedStyle(e); return { text: e.textContent, anim: cs.animationName, w: e.getBoundingClientRect().width }; });
+  h.assert.equal((await h.layers(page)).length, before, 'still decoding');
+  h.assert(w && /Adding photo/.test(w.text) && /sx-photo-wait/.test(w.anim) && w.w > 40, 'stand-in shown while decoding: ' + JSON.stringify(w));
+  await page.evaluate(() => window.__go());
+  await page.waitForFunction((n) => window.LEStudio.scene.layers().length > n, before, { timeout: 15000 });
+  await page.waitForTimeout(200);
+  h.assert(!(await page.$('.sx-photo-wait')), 'stand-in removed once placed');
+  h.assert.noErrors(page);
+};
+
+
 module.exports = cases;

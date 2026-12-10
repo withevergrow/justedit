@@ -881,4 +881,68 @@ cases['Simple layers panel: group children are indented, fold with the chevron, 
   h.assert.equal(await page.locator('.sx-layer[data-id="' + a + '"]').count(), 1, 'unfolded: children back');
 };
 
+/* Desktop UX pass (Dec 2026). */
+cases['a corner drag on words scales them evenly (size and spacing), Shift stretches them'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  const [t] = await h.addLayers(page, [{ type: 'text', text: 'GIFT BOXES FROM 18', x: 60, y: 600, w: 960, h: 38, size: 28, letterSpacing: 4, font: 'Inter' }]);
+  await h.select(page, [t]);
+  await page.waitForTimeout(400);
+  let hb = await h.handleBox(page, 'se');
+  /* A thin, wide line: a little downward drift used to triple the font (its size followed the height alone). */
+  await h.drag(page, hb, { x: hb.x + 60, y: hb.y + 30 });
+  let l = (await h.layers(page)).find((x) => x.id === t);
+  const k = l.w / 960;
+  h.assert(k > 1.05 && k < 1.4, 'grew a little with the pointer: ' + l.w);
+  h.assert(Math.abs(l.size / 28 - k) < 0.02, 'font follows the width: ' + [l.size, l.w]);
+  h.assert(Math.abs(l.letterSpacing / 4 - k) < 0.02, 'letter spacing scales too, so the words look the same: ' + l.letterSpacing);
+  h.assert(Math.abs(l.h / 38 - k) < 0.02, 'height follows: ' + l.h);
+  /* Shift frees it: width and height move apart. */
+  await page.evaluate((id) => { const s = window.LEStudio.scene; s.update(id, { w: 960, h: 38, size: 28, letterSpacing: 4 }); s.select([id]); }, t);
+  await page.waitForTimeout(400);
+  hb = await h.handleBox(page, 'se');
+  await page.keyboard.down('Shift');
+  await h.drag(page, hb, { x: hb.x + 4, y: hb.y + 30 });
+  await page.keyboard.up('Shift');
+  l = (await h.layers(page)).find((x) => x.id === t);
+  h.assert(l.h / 38 > (l.w / 960) * 1.3, 'Shift: taller without getting wider: ' + [l.w, l.h]);
+  h.assert.noErrors(page);
+};
+
+cases['the Layers panel names template words by what they say, not by their slot name'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  const [slot] = await h.addLayers(page, [{ type: 'text', text: 'Winter sale', x: 100, y: 100, w: 600, h: 120, size: 80 }, { type: 'text', name: 'Price tag', text: 'Only 9', x: 100, y: 300, w: 400, h: 80, size: 50 }]);
+  await page.evaluate((id) => window.LEStudio.scene.update(id, { name: id }), slot);   /* a template's slot: its name is its id */
+  await h.openPanel(page, 'layers');
+  await page.waitForSelector('.sx-layer-name');
+  const names = await page.locator('.sx-layer-name').allTextContents();
+  h.assert(names.indexOf('Winter sale') >= 0, 'slot name "headline" shows the words: ' + names);
+  h.assert(names.indexOf(slot) < 0, 'no slot name: ' + names);
+  h.assert(names.indexOf('Price tag') >= 0, 'a name someone gave is kept: ' + names);
+};
+
+cases['dragging a picture over a template photo says it will replace that photo'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  await h.addPhoto(page);
+  const id = await page.evaluate(() => { const s = window.LEStudio.scene; const l = s.layers().filter((x) => x.type === 'image').pop(); s.update(l.id, { slot: { id: 'photo', label: 'Photo' }, x: 0, y: 0, w: s.toJSON().width / 2, h: s.toJSON().height / 2 }); s.select([]); return l.id; });
+  await page.waitForTimeout(300);
+  const r = await h.rect(page, id);
+  const say = async (x, y) => {
+    const dt = await page.evaluateHandle(() => { const t = new DataTransfer(); t.items.add(new File([new Uint8Array(8)], 'a.jpg', { type: 'image/jpeg' })); return t; });
+    const stage = await page.$('#sx-stage');
+    await stage.dispatchEvent('dragenter', { dataTransfer: dt, clientX: x, clientY: y });
+    await stage.dispatchEvent('dragover', { dataTransfer: dt, clientX: x, clientY: y });
+    await page.waitForTimeout(80);
+    const out = await page.evaluate(() => { const e = document.getElementById('sx-drop'); return { shown: !e.hidden, text: e.querySelector('strong').textContent, swap: e.classList.contains('is-swap') }; });
+    await stage.dispatchEvent('dragleave', { dataTransfer: dt });
+    return out;
+  };
+  const over = await say(r.left + r.width / 2, r.top + r.height / 2);
+  h.assert(over.shown && over.swap && /replace this photo/.test(over.text), 'over the photo: ' + JSON.stringify(over));
+  const page2 = await h.rect(page, id);
+  const off = await say(page2.left + page2.width * 1.6, page2.top + page2.height * 1.6);
+  h.assert(off.shown && !off.swap && off.text === 'Drop to add', 'over empty page: ' + JSON.stringify(off));
+  h.assert.noErrors(page);
+};
+
+
 module.exports = cases;

@@ -51,13 +51,15 @@
     return { x: clamp(x, 0, size.w - w), y: clamp(y, 0, size.h - h) };
   }
   function applyEveryPage(note) {
-    epSource().then(function (canvas) {
+    return epSource().then(function (canvas) {
       if (canvas === false) { say(EP.what === 'initials' ? 'Type your name in the Type tab, or place your initials once first' : 'Create a signature above first'); return; }
       var key = null;
       if (canvas) { key = PS.uid('sig'); S.assets[key] = canvas; }
       var picked = Object.keys(S.sel).length;
       var targets = EP.onlySel && picked ? S.pages.filter(function (r) { return S.sel[r.uid]; }) : S.pages.slice();
       var n = 0;
+      /* A mark placed by hand a moment ago stays selected otherwise, with its handles over the page. */
+      if (PS.clearSelection) PS.clearSelection();
       PS.commitPages(function () {
         targets.forEach(function (ref) {
           if (EP.skip && PS.refIndex(ref.uid) === 0) return;
@@ -88,6 +90,7 @@
   PS.buildEveryPage = function () {
     var sec = ui.fold ? ui.fold('Every page: initials, date or signature', 'pdf.sign.everypage', { help: 'pdf.sign.everypage' }) : ui.section('Every page', 'initials, date or signature');
     var what = ui.seg([['initials', 'Initials'], ['date', 'Date'], ['signature', 'Signature']], EP.what, function (v) { EP.what = v; hint(); });
+    EP.sync = function () { if (what.setValue) what.setValue(EP.what); hint(); };
     sec.appendChild(what);
     sec.appendChild(el('div', 'ps-eyebrow', 'Position'));
     sec.appendChild(ui.posPicker(EP.pos, function (v) { EP.pos = v; }));

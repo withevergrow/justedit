@@ -498,18 +498,40 @@
     if (!e.detail || e.detail.id !== 'inspector' || e.detail.state !== 'loaded' || !PS.inspector || !PS.inspector.add) return;
     PS.inspector.add({ id: 'edit-text', cat: 'annotate', sec: 'Tools', title: 'Edit text', desc: 'Change the words already in the PDF.', icon: 'text', k: 'edit existing text typo replace change words find fix correct', run: function () { PS.editText.start(); } });
   });
-  /* The quick-tools bar scrolls sideways when it is wider than the stage: a fade shows there is more on that side. */
+  /* The quick-tools bar scrolls sideways when it is wider than the stage. Its row (.ps-ctx-row, built again on every
+     selection) is what scrolls: a fade shows there is more on that side, and a More button at the end slides it on. */
   function ctxFade() {
     var c = $('#ps-ctx');
     if (!c) return;
+    var next = d.createElement('button');
+    next.type = 'button';
+    next.className = 'ps-ctx-next';
+    next.setAttribute('aria-label', 'More tools');
+    next.title = 'More tools';
+    next.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg><span>More</span>';
+    next.addEventListener('click', function () {
+      var row = c.querySelector('.ps-ctx-row');
+      if (!row) return;
+      var by = Math.max(120, row.clientWidth * 0.7);
+      try { row.scrollBy({ left: by, behavior: 'smooth' }); } catch (e) { row.scrollLeft += by; }
+    });
+    var busy = false;
     var upd = function () {
-      var max = c.scrollWidth - c.clientWidth;
-      c.classList.toggle('is-fade-r', max > 2 && c.scrollLeft < max - 2);
-      c.classList.toggle('is-fade-l', c.scrollLeft > 2);
+      if (busy) return;
+      busy = true;
+      var row = c.querySelector('.ps-ctx-row');
+      var max = row ? row.scrollWidth - row.clientWidth : 0;
+      var right = max > 2 && row.scrollLeft < max - 2;
+      c.classList.toggle('is-fade-r', right);
+      c.classList.toggle('is-fade-l', !!row && row.scrollLeft > 2);
+      if (next.parentNode !== c) c.appendChild(next);
+      next.hidden = !right;
+      busy = false;
     };
-    c.addEventListener('scroll', upd, { passive: true });
+    /* scroll does not bubble; listening in the capture phase hears the row's. */
+    c.addEventListener('scroll', upd, { passive: true, capture: true });
     if (global.ResizeObserver) new ResizeObserver(upd).observe(c);
-    if (global.MutationObserver) new MutationObserver(upd).observe(c, { childList: true, subtree: true });
+    if (global.MutationObserver) new MutationObserver(function () { setTimeout(upd, 0); }).observe(c, { childList: true });
     upd();
   }
   function boot() { starts(); watchDocs(); watchInspector(); trustBits(); ctxFade(); }

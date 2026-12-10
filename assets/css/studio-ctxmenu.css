@@ -2,7 +2,9 @@
    menu (.pk-pop, .pk-menu-row in le-panelkit.css), so every theme's tokens apply; only what a context menu adds is here. */
 
 /* ---------- Menu ---------- */
-.sx-ctx { min-width: 232px; max-width: min(300px, calc(100vw - 16px)); z-index: 1150; }
+.sx-ctx { min-width: 232px; max-width: min(300px, calc(100vw - 16px)); max-height: calc(100vh - 16px); z-index: 1150; }
+/* Taller than the window: the bottom fades while there is more below (Delete is the last row), so the scroll shows. */
+.sx-ctx.is-more { -webkit-mask-image: linear-gradient(#000 calc(100% - 36px), rgba(0, 0, 0, 0.15)); mask-image: linear-gradient(#000 calc(100% - 36px), rgba(0, 0, 0, 0.15)); }
 .sx-ctx.is-sub { min-width: 196px; z-index: 1151; }
 .sx-ctx .pk-menu-row:focus { outline: none; }
 .sx-ctx .pk-menu-row:focus-visible { box-shadow: inset 0 0 0 2px var(--focus-ring, var(--accent)); }

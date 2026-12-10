@@ -282,7 +282,7 @@
       var done = items.filter(function (it) { return it.blob && it.ver === ver; });
       var busy = pending || (running && items.some(function (it) { return it.ver !== ver; }));
       var btn = $('#dl-all', root); btn.disabled = busy || !done.length;
-      btn.textContent = done.length > 1 ? 'Download all ' + done.length : 'Download';
+      btn.textContent = done.length > 1 ? 'Download ' + done.length + ' photos' : 'Download';
       var tp = studioButton(root, function () { return items.filter(function (it) { return it.blob && it.ver === ver; }).map(function (it) { return { blob: it.blob, name: outName(it), type: it.blob.type || 'image/jpeg' }; }); });
       if (tp) tp.disabled = btn.disabled;
       var sum = $('#sum', root), n = items.length;
@@ -404,7 +404,7 @@
       var done = items.filter(function (it) { return it.blob && it.ver === ver; });
       var busy = pending || (running && items.some(function (it) { return it.ver !== ver; }));
       var btn = $('#dl-all', root); btn.disabled = busy || !done.length;
-      btn.textContent = (done.length > 1 ? 'Download all ' + done.length : 'Download ' + EXT[to].toUpperCase());
+      btn.textContent = (done.length > 1 ? 'Download ' + done.length + ' files' : 'Download ' + EXT[to].toUpperCase());
       var tp = studioButton(root, function () { return items.filter(function (it) { return it.blob && it.ver === ver; }).map(function (it) { return { blob: it.blob, name: outName(it), type: it.blob.type }; }); });
       if (tp) tp.disabled = btn.disabled;
       var n = items.length, sum = $('#sum', root);
