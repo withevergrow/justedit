@@ -2383,7 +2383,9 @@ path to white. The output gamut is sRGB (the studio compositor is sRGB).
 
 ### `develop.basic` — Develop (section Light, first)
 
-The basic panel of a RAW developer: profile, white balance, tone, presence. One merged colour pass.
+The basic panel of a RAW developer: profile, white balance, tone, presence. One merged colour pass. The Tone heading carries the
+action `develop.auto-tone` (button "Auto tone"): exposure, highlights, shadows, whites and blacks from the picture's statistics, as
+one undo step.
 
 | Param | Type | Range | Default | Notes |
 |---|---|---|---|---|
@@ -2422,9 +2424,19 @@ resolution, blurs separable). Needs half-float targets; does nothing without the
 | `color` | 0–100 | 0 | luminance-weighted chromaticity averaging |
 | `colorDetail` | 0–100 | 50 | narrows the colour radius |
 | `demosaic` | auto, fast, detail, smooth | auto | demosaic method for the layer's next decode (built-in: edge-directed / MHC; camera module: AHD, PPG, DHT, VNG) |
+| `method` | guided, nlmeans | guided | luminance noise: the edge-keeping filter, or non-local means (5×5 patches projected on six DCT functions, a 9×9 search; about 3.5 times the cost, 1 to 7 dB better on the test scenes) |
+| `auto` | bool | false | "Match the photo's noise": strength from the noise measured in this RAW (`luminance` 50 = as measured); without a measurement it is the slider as before |
+| `nA`, `nB`, `nS` | hidden | | the measured noise (variance = a·Y + b, measured pixels per document pixel), injected by RAW layers; never write them |
+
+Noise measurement (`raw-work-worker.js`, at open): sampled 8×8 blocks of the working copy, smooth ones chosen by their
+coarse-to-fine energy ratio, the median variance per brightness bin, and a robust line var(Y) = a·Y + b (after Foi et al.'s
+Poissonian-Gaussian model; darktable's profiled denoise uses the same model with lab-measured profiles). Stored as `layer.raw.noise`.
+With `method: 'guided'`, `auto: false` the effect is bit for bit the version before this round (tested).
 
 Familiar equivalent: the "Detail" panel (sharpening amount, radius, detail, masking; luminance and colour noise reduction with
-their detail sliders). A RAW layer opens with values from its ISO (sharpen 40, colour 25, luminance rising above ISO 400).
+their detail sliders), darktable's "denoise (profiled)" for the measured strength. A RAW layer opens with values from its ISO
+(sharpen 40, colour 25, luminance rising above ISO 400); when the measured noise is above 1.5 % at middle grey it opens with
+`auto: true` and `luminance` at least 50.
 
 ```json
 { "type": "develop.detail", "p": { "sharpen": 40, "radius": 1, "detail": 25, "masking": 30, "luminance": 20, "color": 25 } }
@@ -2441,9 +2453,19 @@ One resampling pass (distortion, lateral CA, vignetting) plus a defringe pass wh
 | `vignette`, `midpoint` | −100–100, 0–100 | 0, 50 | + lightens corners, in linear light |
 | `caRed`, `caBlue` | −100–100 | 0 | red/cyan and blue/yellow edge scale, up to 0.3 % |
 | `defringePurple`, `defringeGreen` | 0–20 | 0 | removes purple / green fringes near high-contrast edges |
+| `profile` | bool | false | applies the correction the camera embedded in the RAW file (`layer.raw.lensProfile`, injected as `pd`, `pr`, `pb`, `pv`); a RAW that carries one opens with it on |
+| `profDist`, `profVig`, `profCA` | 0–100 | 100 | strength of the profile's distortion, vignetting (as a power of the gain) and colour fringes |
+| `fill` | bool | true | zooms in just enough that no corner is empty; off, samples from outside the picture are transparent |
+| `pd`, `pr`, `pb`, `pv` | hidden | | the profile knots, injected by RAW layers; never write them |
 
-Familiar equivalent: "Lens corrections" (profile tab's chromatic-aberration switch, manual distortion and vignetting, defringe
-with purple and green amounts). No lens-profile database is used (lensfun's data is CC-BY-SA; see `docs/RAW-HDR.md`).
+The profile is applied in the same resampling pass, after the manual distortion; with `profile` off (or no profile on the layer)
+the pass is exactly the version 1 one. Version 2 of the effect.
+
+Familiar equivalent: "Lens corrections" (the profile tab with its "enable profile corrections" switch and distortion and
+vignetting amounts, the chromatic-aberration switch, manual distortion and vignetting, defringe with purple and green amounts).
+Profiles come from the file itself (Sony, Fujifilm, Panasonic, OM System / Olympus, DNG); for a RAW file without one, from the
+lensfun database (CC BY-SA 3.0, downloaded on demand; `raw.lensProfile.source` is then `'lensfun'` and `raw.lens.match` names the
+lens). The effect's params are the same either way; see `docs/RAW-HDR.md`.
 
 ```json
 { "type": "develop.lens", "p": { "distortion": 12, "vignette": 30, "midpoint": 50, "autoCA": true, "defringePurple": 6 } }
@@ -2483,3 +2505,103 @@ control") and of exposure-fusion tools. Halo at a 10-stop step edge with halo 80
 | Landscape with sky | profile landscape, highlights −50, whites +15, shadows +20, vibrance +20 | sharpen 45 | optional local 35–50 |
 
 Presets with these values are built in: `LE.raw.presets.list()`.
+
+## Pack `perspective` (`assets/js/fx/le-fx-perspective.js`)
+
+### `perspective` — Rotate and perspective (section Geometry)
+
+One homography in box fractions (the same parameters give the same picture at any size), sampled with a clamped Catmull-Rom
+filter (bilinear while dragging); outside the source is transparent. Defaults are an exact no-op.
+
+| Param | Range | Default | Notes |
+|---|---|---|---|
+| `rotate` | −45–45 ° | 0 | about the centre, positive clockwise |
+| `vertical` | −100–100 | 0 | camera tilt; + widens the top (a building photographed from below); 100 is 40° |
+| `horizontal` | −100–100 | 0 | camera pan; + widens the left side |
+| `shear` | −100–100 | 0 | slants verticals against horizontals |
+| `focal` | 10–300 mm | 28 | 35 mm equivalent the tilt model assumes; the auto action uses the RAW file's own when the entry is at the default |
+| `fit` | none, auto, keep | none | auto: the largest centred box-shaped area fills the frame (no gaps); keep: the whole picture stays in |
+| `aspect` | 0.5–2 | 1 | stretch, folded in before the fit |
+
+Action `perspective.auto` (`needs: ['image']`, `args.mode`: vertical, horizontal, full, rotate): line segments from region growing on
+gradient direction, a robust fit of the simplest model that explains them, and a consensus threshold, so a photo without real
+structure answers "No straight lines found to straighten." instead of a wild tilt. 15 to 250 ms on a 1000-pixel copy.
+`LE.fx.perspective = { matrix(p, box), analyze(image, mode, { box, crop, focal, maxSide }) }`. The crop tool's Auto straighten
+uses `analyze(…, 'rotate')` to set the layer's own rotation.
+
+Familiar equivalent: the "Transform" or "Upright" panel of raw developers (auto vertical, level, full, guided), darktable's
+"rotate and perspective".
+
+```json
+{ "type": "perspective", "p": { "rotate": -1.2, "vertical": 34, "focal": 24, "fit": "auto" } }
+```
+
+## Pack `darkroom` (`assets/js/fx/le-fx-darkroom.js`)
+
+### `tone-equalizer` — Tone equalizer (section Light)
+
+Exposure per brightness band, like dodging and burning by zone: a gain in EV is read from a smooth, edge-aware mask of the
+picture's luminance and multiplied into R, G and B, so hue and local contrast are kept. On RAW and HDR layers it runs in the
+develop stage between `develop.tonemap` and `develop.basic` (`source: { order: 35 }`).
+
+| Param | Range | Default | Notes |
+|---|---|---|---|
+| `b0` … `b8` | −2–2 EV | 0 | the bands at mask −8 … 0 EV |
+| `smoothing` | 0–100 | 50 | how gently the curve passes between bands (Gaussian RBF); the curve is kept monotonic |
+| `detail` | eigf, guided, none | eigf | edge-aware mask on log luminance (same at any exposure), on linear light, or off (a plain tone curve) |
+| `radius` | 0.5–10 % | 2 | mask smoothing, of the long side (the RAW's own size, else the layer box) |
+| `feather` | 0–100 | 50 | edge refinement: higher follows edges more closely |
+| `maskExposure`, `maskContrast` | −4–4 EV, 0.25–4 | 0, 1 | place the picture's tones on the bands; "Fit mask to photo" sets them |
+| `quantize` | 0–2 EV | 0 | posterises the mask input |
+| `extent` | hidden | | injected by RAW and HDR layers |
+
+Actions: `tone-equalizer.auto` ("Fit mask to photo": the 5th and 95th percentiles of luminance land on −7 and −1 EV),
+`tone-equalizer.compress`, `.lift`, `.recover` (presets for the bands). `LE.fx.darkroom.toneEqualizer = { curve, fit, presets, … }`.
+Passes: four at quarter resolution plus three blurs, then one at full size; one colour pass with `detail: none`.
+
+Familiar equivalent: darktable's "tone equalizer"; the zone-based dodge and burn of other raw developers.
+
+```json
+{ "type": "tone-equalizer", "p": { "b1": 1, "b2": 0.9, "b3": 0.7, "b4": 0.4, "b5": 0.1, "b7": -0.3, "b8": -0.5, "maskExposure": 1.2, "maskContrast": 1.3 } }
+```
+
+### `film-negative` — Film negative (section Colour)
+
+Turns a photographed or scanned negative into a positive by film density, like a darkroom print: transmittance against the film
+base, density, then `y = 2^exposure · 10^((d − dmax) · contrast / 0.6)`. One merged colour pass in linear light. Not neutral at its
+defaults (it is an inversion), so add it only to a negative.
+
+| Param | Range | Default | Notes |
+|---|---|---|---|
+| `mode` | color, bw | color | black and white gives grey |
+| `base` | colour | #d79a6c | the clear film between frames (the orange mask) |
+| `dmax` | 0.2–4 | 1.6 | density range: the densest part becomes white |
+| `contrast` | 0.3–3 | 1 | print contrast; 1 gives back the scene's own contrast for colour film |
+| `exposure` | −4–4 EV | 0 | print exposure |
+| `black` | −20–20 | 0 | black level |
+| `red`, `green`, `blue` | −100–100 | 0 | density offsets, like enlarger filtration |
+
+Action `film-negative.auto` ("Fit to photo", `needs: ['image']`): base from the brightest 0.3 % of each channel, density range from the
+densest 0.5 %, balance so each channel's median density matches green's. `LE.fx.negative = { plan, fit }`.
+
+Familiar equivalent: darktable's "negadoctor", the negative conversion of scanning software.
+
+```json
+{ "type": "film-negative", "p": { "mode": "color", "base": "#d89c6e", "dmax": 1.7, "contrast": 1.1, "exposure": 0.2, "green": 4, "blue": -6 } }
+```
+
+### `hot-pixels` — Hot pixels (section Detail)
+
+Removes hot and stuck pixels: a value above the maximum of the 16-pixel ring at distance 2 by more than `threshold` moves to the
+ring's mean by `strength`. Points up to about 3 pixels wide go; stars and highlights wider than that stay. One pass, reach 3 pixels.
+
+| Param | Range | Default | Notes |
+|---|---|---|---|
+| `strength` | 0–100 % | 0 | 0 is off |
+| `threshold` | 5–300 % | 50 | raise it if faint small stars fade |
+
+Familiar equivalent: darktable's "hot pixels"; the hot pixel removal of long-exposure noise reduction.
+
+```json
+{ "type": "hot-pixels", "p": { "strength": 100, "threshold": 50 } }
+```

@@ -24,11 +24,18 @@ while (i < md.length) {
   const line = md[i];
   if (/^## /.test(line) || /^### /.test(line)) {
     const lvl = line.startsWith('### ') ? 3 : 2, text = line.replace(/^#+ /, '');
-    const isRaw = /Camera RAW support/.test(text), isHeic = lvl === 2 && /HEIC photo support/.test(text);
+    const isRaw = /Camera RAW support/.test(text), isHeic = lvl === 2 && /HEIC photo support/.test(text), isLens = lvl === 2 && /lens correction database/.test(text);
     if (lvl === 2 && open) { html += '</section>\n'; open = false; inRaw = false; }
     if (lvl === 2) open = true;
-    if (lvl === 2) html += '<section class="card' + (isRaw || isHeic ? ' raw-exception' : '') + '" id="' + (isRaw ? 'libraw' : isHeic ? 'libheif' : slug(text)) + '">\n';
+    if (lvl === 2) html += '<section class="card' + (isRaw || isHeic || isLens ? ' raw-exception' : '') + '" id="' + (isRaw ? 'libraw' : isHeic ? 'libheif' : isLens ? 'lensfun' : slug(text)) + '">\n';
     html += '<h' + lvl + '>' + inline(text) + '</h' + lvl + '>\n';
+    if (isLens) {
+      html += '<p class="exception"><b>Owner-approved exception.</b> This optional data file is licensed under Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0), which is outside the permissive-only rule the rest of the site follows. It is data, not code: a lens-correction database that is downloaded only when you open a camera RAW file that does not carry its own lens corrections, and it can be removed from the storage manager at any time.</p>\n';
+      html += '<h3 id="lensfun-source">Where to get the licence and the source</h3><ul>' +
+        '<li>Licence text: <a href="../assets/models/lensfun/LICENSE-CC-BY-SA-3.0.txt">CC BY-SA 3.0</a> (<a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="noopener">https://creativecommons.org/licenses/by-sa/3.0/</a>).</li>' +
+        '<li>Attribution: lens data from the lensfun project database, by the lensfun contributors, <a href="https://github.com/lensfun/lensfun" rel="noopener">https://github.com/lensfun/lensfun</a> (data/db, commit f6becae1fff2016dd4efeaef9373b4d43b995a4c).</li>' +
+        '<li>Changes: converted to a compact JSON file; fisheye and other non-rectilinear lenses and lenses without calibration data removed; vignetting kept at the farthest focus distance. The adapted file, <code>assets/models/lensfun/lensfun-db.json</code>, is under the same licence, and <code>tools/lensfun/build-db.js</code> rebuilds it from lensfun\'s files.</li></ul>\n';
+    }
     if (isHeic) {
       html += '<p class="exception"><b>Owner-approved exception.</b> This optional component is licensed under the GNU Lesser General Public License, version 3, which is outside the permissive-only rule the rest of the site follows. It is a separate download that is fetched only when you open an iPhone photo (HEIC) in a browser that cannot open it by itself (Safari never needs it), runs in its own Web Worker, and can be removed from the storage manager at any time.</p>\n';
       html += '<h3 id="libheif-source">Where to get the licence and the source</h3><ul>' +

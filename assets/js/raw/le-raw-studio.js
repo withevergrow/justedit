@@ -70,7 +70,8 @@
           return Promise.resolve(placed).then(function (pid) { return place(res, at, pid || null); }).then(function (id) {
             out.push(id);
             var warn = res.info.warnings && res.info.warnings[0];
-            say(warn || ('Opened ' + f.name + (res.info.halfSize ? ' (working at half size; export uses the full file)' : '')), { ms: warn ? 8000 : 2600 });
+            var LI = res.info.lens, lensSaid = res.info.lensProfile && res.info.lensProfile.length && LI ? ' Lens corrections ' + (LI.source === 'lensfun' ? 'from the lensfun database' : 'from the file') + ' applied' + (LI.match || LI.model ? ' (' + (LI.match || LI.model) + ')' : '') + '. Turn them off in Optics, Lens corrections.' : '';
+            say(warn || ('Opened ' + f.name + (res.info.halfSize ? ' (working at half size; export uses the full file)' : '') + '.' + lensSaid), { ms: warn ? 8000 : lensSaid ? 5000 : 2600 });
           });
         }).catch(function (err) {
           if (err && err.name === 'AbortError') return;

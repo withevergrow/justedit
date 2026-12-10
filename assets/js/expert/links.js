@@ -5,12 +5,33 @@
  *   /studio/?mode=expert&add=<effect id>                    add that effect to the photo
  *   /studio/?mode=expert&tab=develop&cat=<category id>       show that page of the develop panel (light, colour, creative, composite...)
  * A tool or an effect needs a photo: with none open the link waits for the first one (the effect says so in one line).
- * Unknown values are ignored without a message. Nothing here is remembered. */
+ * Unknown values are ignored without a message. Nothing here is remembered.
+ *
+ * X.links.entries: the named features a link opens, as plain data for the site search ({ id, name, about, keywords, url }).
+ * A develop effect a RAW photo already has (Lens corrections, Develop) is shown, not added a second time. */
 (function (global) {
   'use strict';
   var X = global.LE && global.LE.expert;
   if (!X) return;
   var TOOLS = ['heal', 'clone', 'patch', 'redeye', 'dodge', 'liquify', 'light', 'brush', 'gradient'];
+  /* Named Expert features for camera RAW work (Dec 2026 round), each with the link that opens it. */
+  function E(id, name, about, keywords, q) { return { id: id, name: name, about: about, keywords: keywords, url: '/studio/?mode=expert&' + q }; }
+  var ENTRIES = [
+    E('lens-profile', 'Automatic lens corrections', 'Fixes distortion, dark corners and colour fringes with the lens data your camera stores in the RAW file.',
+      ['lens correction', 'lens profile', 'distortion', 'barrel distortion', 'pincushion', 'vignetting', 'dark corners', 'chromatic aberration', 'colour fringes', 'purple fringing', 'defringe', 'camera raw', 'raw lens'], 'tab=develop&add=develop.lens'),
+    E('raw-auto-tone', 'Auto tone for RAW photos', 'Sets exposure, highlights, shadows, whites and blacks from the RAW photo itself.',
+      ['auto tone', 'auto exposure', 'raw exposure', 'develop raw', 'white balance as shot', 'camera raw', 'tone curve'], 'tab=develop&add=develop.basic'),
+    E('perspective', 'Perspective and keystone correction', 'Straightens converging lines of buildings, tilted horizons and documents shot at an angle, automatically or by hand.',
+      ['perspective correction', 'keystone', 'converging lines', 'straighten buildings', 'upright', 'architecture', 'straighten horizon', 'horizon', 'rotate', 'tilt', 'shear'], 'tab=develop&add=perspective'),
+    E('tone-equalizer', 'Tone equalizer', 'Brightens or darkens each band of brightness separately while keeping local contrast, for backlit and high-contrast scenes.',
+      ['tone equalizer', 'zones', 'shadows', 'highlights', 'backlit', 'high contrast', 'dynamic range', 'dodge and burn by tone', 'ev bands'], 'tab=develop&add=tone-equalizer'),
+    E('film-negative', 'Film negative to positive', 'Turns a photographed or scanned film negative into a natural positive, with the film base and colour balance read for you.',
+      ['film negative', 'invert negative', 'negative scan', 'film scanning', 'negadoctor', 'orange mask', 'colour negative', 'black and white negative'], 'tab=develop&add=film-negative'),
+    E('hot-pixels', 'Hot pixel removal', 'Removes single bright or coloured points left by long exposures, high ISO or a warm sensor, and keeps small stars.',
+      ['hot pixels', 'stuck pixels', 'dead pixels', 'long exposure dots', 'sensor dots', 'night sky specks', 'astro'], 'tab=develop&add=hot-pixels'),
+    E('raw-noise', 'Noise reduction matched to the photo', 'Measures the noise in a camera RAW and sets the noise reduction to match, with a slower best-quality method.',
+      ['noise reduction', 'denoise', 'profiled denoise', 'high iso', 'grain', 'non-local means', 'noisy photo', 'night photo noise'], 'tab=develop&add=develop.detail')
+  ];
   var pending = null, timer = 0, hint = '';
 
   function photo() {
@@ -27,7 +48,9 @@
     if (hint && X.tools.dropToast) X.tools.dropToast(hint);
     hint = '';
     if (p.add) {
-      var d = X.def(p.add), fxId = X.doc.addFx(l.id, p.add, { append: true }, X.gesture());
+      /* A develop entry a RAW photo already has is shown rather than added twice (they run once, in a fixed order). */
+      var have = /^develop\./.test(p.add) && X.doc.firstOfType ? X.doc.firstOfType(l.id, p.add) : null;
+      var d = X.def(p.add), fxId = have ? have.id : X.doc.addFx(l.id, p.add, { append: true }, X.gesture());
       var dev = X.workspace.components().develop;
       if (dev && d) { if (dev.reveal) dev.syncNow(); if (!(dev.reveal && dev.reveal(d.id, false))) dev.open(d.section, true); }
       X.emit('fx-select', { layerId: l.id, type: p.add, fxId: fxId });
@@ -63,5 +86,6 @@
       if (hint && c && c.toast) c.toast(hint, { ms: 7000 });
     });
   };
+  X.links.entries = ENTRIES.map(function (e) { return { id: e.id, name: e.name, about: e.about, keywords: e.keywords.slice(), url: e.url }; });
   X.on('leave', function () { pending = null; });
 })(window);

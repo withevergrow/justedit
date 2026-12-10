@@ -266,7 +266,7 @@
     ui: {
       section: 'Light', order: 1, controls: [
         'profile', { heading: 'White balance' }, 'wb', { param: 'temp', gradient: 'temperature', when: { wb: 'custom' } }, { param: 'tint', gradient: 'tint', when: { wb: 'custom' } },
-        { heading: 'Tone' }, 'exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks', 'recovery', { heading: 'Presence' }, 'vibrance', 'saturation'
+        { heading: 'Tone' }, { action: 'develop.auto-tone', label: 'Auto tone' }, 'exposure', 'contrast', 'highlights', 'shadows', 'whites', 'blacks', 'recovery', { heading: 'Presence' }, 'vibrance', 'saturation'
       ]
     },
     agent: {
@@ -283,6 +283,17 @@
     }
   });
 
+  /* Auto tone for RAW and HDR layers: exposure, highlights, shadows, whites and blacks from the working copy's own luminance
+     statistics (LE.raw.autoTone, assets/js/raw/le-raw-layer.js), as one patch of develop.basic. */
+  if (FX.actions) FX.actions.register({
+    id: 'develop.auto-tone', label: 'Auto tone', summary: 'Sets exposure, highlights, shadows, whites and blacks from the RAW or HDR picture itself.',
+    run: function (ctx) {
+      var R = LE.raw, l = ctx.layer;
+      if (!l || !l.raw || !l.raw.source || !R || !R.autoTone) return { ok: false, message: 'Auto tone works on RAW and HDR photos. For other photos, use Auto in the Colour section.' };
+      return R.autoTone(l).then(function (v) { return { p: v, message: 'Tone set from the photo. Undo puts it back.' }; }, function () { return { ok: false, message: 'Auto tone could not read this photo.' }; });
+    }
+  });
+
   /* ================================================================== develop.detail */
   /* Model. Works on scene-linear RGB (before the tone curve on RAW layers).
    *   A = sqrt(Y + 1e-4): luminance in a variance-stabilising domain (photon noise has a variance proportional to the signal, so its
@@ -291,7 +302,21 @@
    *   it removed. Colour NR: luminance-weighted local chromaticity, Y * blur(rgb) / luma(blur(rgb)), radius 1.5-9 px; Colour detail
    *   narrows the radius. Sharpening: unsharp mask on A with the given radius; Detail lowers the threshold below which the difference is
    *   treated as noise; Masking keeps only edges (a larger-scale difference above a level).
-   *   Demosaic chooses the decoder's demosaic method for this layer's next decode (no pixels change here). */
+   *   Demosaic chooses the decoder's demosaic method for this layer's next decode (no pixels change here).
+   * Method "nlmeans" replaces the guided filter by non-local means (Buades, Coll, Morel 2005) on luminance; colour NR is unchanged.
+   *   Domain: sensor noise has var(Y) = a Y + b (photon plus read noise). A RAW layer measures a and b from the picture
+   *   (raw-work-worker.js, stats.noise) and injects them (nA, nB; nS = measured pixels per document pixel, 0 = no measurement; both are
+   *   scaled by (render pixels per measured pixel)^2, since averaging pixels divides the variance). G = sqrt(Y + b / a) is the
+   *   generalised Anscombe transform (Makitalo and Foi 2013) up to a factor: its noise is sigma = sqrt(a) / 2 at every brightness.
+   *   The inverse is the asymptotically unbiased one, Y = G^2 - b / a + a / 4. Without a measurement G = sqrt(Y + 1e-4), as above.
+   *   Patches: a pixel is described by its 5 x 5 neighbourhood projected on the six lowest two-dimensional DCT functions (orders
+   *   00, 10, 01, 11, 20, 02; orthonormal, so each carries noise sigma); distances between
+   *   such short descriptors stand in for full patch distances (the idea of Tasdizen 2009, with a fixed basis), which makes one
+   *   search pass affordable: every pixel of a 9 x 9 window weighs exp(-max(d^2 / K - 2 tau sigma^2, 0) / (kappa sigma)^2) with tau = 2.5 and
+   *   kappa = 1.6 (K descriptors; values that gave the best PSNR on synthetic RAWs with white and with demosaiced noise), the centre
+   *   as much as its best match. While a control is dragged: the first three descriptors and a 5 x 5 window.
+   *   Strength: sigma = 1.6 (0.0009 + 0.012 n) from the slider (n = 0.5 suits ISO 3200 to 6400); with "auto" and a measurement, sigma = measured * (luminance / 50),
+   *   and the guided method then takes eps = (2 sigma)^2 and its radius from the same value. */
   var NR_PASS1 = 'vec4 fx(){ vec4 s = texture(u_src, v_uv); float Y = max(dot(s.rgb, vec3(0.2126, 0.7152, 0.0722)), 0.0); float A = sqrt(Y + 1e-4); return vec4(A, A * A, 0.0, 1.0); }';
   var NR_PASS2 = 'uniform float u_eps; vec4 fx(){ vec4 m = texture(u_src, v_uv); float v = max(m.y - m.x * m.x, 0.0); float a = v / (v + u_eps); return vec4(a, m.x - a * m.x, 0.0, 1.0); }';
   var DETAIL_FINAL = [
@@ -308,19 +333,63 @@
     '  vec3 o = Y > 1e-6 ? chroma * Yn : c + (Yn - Y);',
     '  return vec4(o * s.a, s.a); }'
   ].join('\n');
-  function detailPlan(p, draft) {
+  var NL_LUMA = 'uniform vec4 u_v; const float K1[5] = float[5](0.6015009, 0.3717481, 0.0, -0.3717481, -0.6015009); const float K2[5] = float[5](0.5116673, -0.1954395, -0.6324555, -0.1954395, 0.5116673);\n' +
+    'float nlA(vec2 uv){ vec3 s = textureLod(u_src, uv, 0.0).rgb; return sqrt(max(dot(s, vec3(0.2126, 0.7152, 0.0722)), 0.0) + u_v.x); }\n';
+  /* descriptors: F1 = (G, mean of 5 x 5, c10, c01), F2 = (c11, c20, c02, -); the mean is c00 / 5, kept small for half floats */
+  var NL_F1 = NL_LUMA + 'vec4 fx(){ float A0 = 0.0, m = 0.0, c10 = 0.0, c01 = 0.0;\n' +
+    '  for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) { float a = nlA(v_uv + vec2(float(i), float(j)) * u_texel); m += a; c10 += K1[i + 2] * a; c01 += K1[j + 2] * a; if (i == 0 && j == 0) A0 = a; }\n' +
+    '  return vec4(A0, m / 25.0, c10 * 0.4472136, c01 * 0.4472136); }';
+  var NL_F2 = NL_LUMA + 'vec4 fx(){ float c11 = 0.0, c20 = 0.0, c02 = 0.0;\n' +
+    '  for (int j = -2; j <= 2; j++) for (int i = -2; i <= 2; i++) { float a = nlA(v_uv + vec2(float(i), float(j)) * u_texel); c11 += K1[i + 2] * K1[j + 2] * a; c20 += K2[i + 2] * a; c02 += K2[j + 2] * a; }\n' +
+    '  return vec4(c11, c20 * 0.4472136, c02 * 0.4472136, 0.0); }';
+  /* u_n: 1 / (K (kappa sigma)^2), 2 tau sigma^2 K, search radius, use F2; u_v: root offset c, inverse bias a / 4, -, least centre weight.
+     Writes (0, A) with A = sqrt(Y + 1e-4), the pair DETAIL_FINAL reads as "a * A + b" of the guided filter. */
+  var NL_MEANS = [
+    'uniform sampler2D u_f2; uniform vec4 u_n; uniform vec4 u_v;',
+    'vec4 fx(){ vec4 p1 = textureLod(u_src, v_uv, 0.0); vec4 p2 = textureLod(u_f2, v_uv, 0.0); float acc = 0.0, ws = 0.0, wm = 0.0;',
+    '  for (int j = -4; j <= 4; j++) for (int i = -4; i <= 4; i++) {',
+    '    if ((i == 0 && j == 0) || float(max(abs(i), abs(j))) > u_n.z) continue;',
+    '    vec2 q = v_uv + vec2(float(i), float(j)) * u_texel; vec4 a1 = textureLod(u_src, q, 0.0); vec3 d1 = (a1.yzw - p1.yzw) * vec3(5.0, 1.0, 1.0); float d = dot(d1, d1);',
+    '    if (u_n.w > 0.5) { vec3 d2 = textureLod(u_f2, q, 0.0).xyz - p2.xyz; d += dot(d2, d2); }',
+    '    float w = exp(-max(d - u_n.y, 0.0) * u_n.x); acc += w * a1.x; ws += w; wm = max(wm, w); }',
+    '  wm = max(wm, u_v.w); float G = (acc + wm * p1.x) / (ws + wm);',
+    '  float Y = max(G * G - u_v.x + u_v.y, 0.0); return vec4(0.0, sqrt(Y + 1e-4), 0.0, 1.0); }'
+  ].join('\n');
+  var NL_GAIN = 1.6, NL_KAPPA = 1.6, NL_TAU = 2.5, NL_FLOOR = 0.05;
+  /* The measured noise at this render's pixel size: { a, c = b / a, sigma } in the root domain, or null without a measurement. */
+  function detailNoise(p, sc) {
+    if (!(p.nS > 0)) return null;
+    var k = (sc > 0 ? sc : 1) / p.nS, f = Math.min(4, Math.max(1 / 256, k * k)), a = Math.max(0, p.nA) * f, b = Math.max(0, p.nB) * f;
+    if (a + b < 1e-12) return { a: 0, c: 1e-4, sigma: 0 };
+    a = Math.max(a, b / 0.25);           /* read noise alone: the root would turn linear; a floor keeps it a root and errs on the smooth side in highlights */
+    return { a: a, c: Math.max(b / a, 1e-6), sigma: Math.sqrt(a) / 2 };
+  }
+  function detailPlan(p, sc) {
     var lum = p.luminance / 100, col = p.color / 100, sh = p.sharpen / 100;
     if (!lum && !col && !sh) return null;
-    return {
+    var q = {
       lum: lum, col: col, sh: sh,
       sNR: 1.2 + 2.0 * lum, eps: Math.pow(0.0009 + 0.012 * lum, 2), keep: (p.lumDetail / 100) * 0.35,
       sC: (1.5 + 7.5 * col) * (1 - 0.6 * p.colorDetail / 100), sS: p.radius, sM: p.radius * 3,
       thr: 0.0035 * (1 - p.detail / 100) + 0.0002, mask: p.masking / 100 * 0.02, amt: sh * 1.6
     };
+    var nl = p.method === 'nlmeans', nz = (nl || p.auto) && lum ? detailNoise(p, sc) : null;
+    if (!nl && !(p.auto && nz)) return q;          /* today's path, untouched */
+    var sig = p.auto && nz ? nz.sigma * lum * 2 : NL_GAIN * (0.0009 + 0.012 * lum);
+    if (p.auto && nz && !nl) { var n = Math.min(1, Math.max(0, (2 * sig - 0.0009) / 0.012)); q.sNR = 1.2 + 2.0 * n; q.eps = 4 * sig * sig; }
+    if (!(sig > 1e-7)) { q.lum = 0; return q.col || q.sh ? q : null; }     /* nothing measured: nothing to remove */
+    if (nl) { q.nl = true; q.sig = sig; q.c = nz ? nz.c : 1e-4; q.back = nz ? nz.a / 4 : 0; }
+    return q;
   }
+  var NL_REACH = 6;   /* 4 pixels of search plus 2 of patch, in render pixels at any scale */
   FX.register({
     id: 'develop.detail', name: 'Detail (RAW)', group: 'detail', version: 1, space: 'linear',
     source: { order: 20 },
+    inject: function (p, ctx) {
+      var n = ctx && ctx.noise;
+      if (n && n.a >= 0 && n.b >= 0 && isFinite(n.a) && isFinite(n.b)) { p.nA = Math.min(4, n.a); p.nB = Math.min(4, n.b); p.nS = n.scale > 0 && isFinite(n.scale) ? Math.min(64, n.scale) : 1; }
+      return p;
+    },
     params: {
       sharpen: { type: 'number', min: 0, max: 150, default: 0, step: 1, label: 'Sharpening amount' },
       radius: { type: 'number', min: 0.5, max: 3, default: 1, step: 0.1, unit: 'px', label: 'Radius' },
@@ -330,20 +399,30 @@
       lumDetail: { type: 'number', min: 0, max: 100, default: 50, step: 1, label: 'Luminance detail' },
       color: { type: 'number', min: 0, max: 100, default: 0, step: 1, label: 'Colour noise' },
       colorDetail: { type: 'number', min: 0, max: 100, default: 50, step: 1, label: 'Colour detail' },
+      method: { type: 'choice', default: 'guided', label: 'Method', help: 'Fast smooths with an edge-keeping filter. Best quality compares small patches across the neighbourhood and keeps more texture at high ISO.', options: [{ value: 'guided', label: 'Fast' }, { value: 'nlmeans', label: 'Best quality' }] },
+      auto: { type: 'bool', default: false, label: 'Match the photo\'s noise', help: 'Sets the strength from the noise measured in this RAW photo. Luminance noise then scales it: 50 is as measured.' },
+      nA: { type: 'number', min: 0, max: 4, default: 0, step: 1e-9, label: 'nA', help: 'Set by a RAW layer (measured noise: variance per unit of signal); leave it out.', ui: { hidden: true } },
+      nB: { type: 'number', min: 0, max: 4, default: 0, step: 1e-12, label: 'nB', help: 'Set by a RAW layer (measured noise: variance at black); leave it out.', ui: { hidden: true } },
+      nS: { type: 'number', min: 0, max: 64, default: 0, step: 1e-6, label: 'nS', help: 'Set by a RAW layer (measured pixels per document pixel; 0: no measurement); leave it out.', ui: { hidden: true } },
       demosaic: { type: 'choice', default: 'auto', label: 'Demosaic', help: 'Interpolation of the sensor pattern when a RAW layer is decoded. Auto: edge-directed for DNG, AHD in the camera module.', options: [{ value: 'auto', label: 'Auto' }, { value: 'fast', label: 'Fast' }, { value: 'detail', label: 'Fine detail' }, { value: 'smooth', label: 'Smooth' }] }
     },
     radius: function (p, sc) {
-      var q = detailPlan(p); if (!q) return 0;
+      var q = detailPlan(p, sc); if (!q) return 0;
       var r = 0, R2 = M.blurReach;
-      if (q.lum) r = 2 * R2(q.sNR * sc);
+      if (q.lum) r = q.nl ? NL_REACH : 2 * R2(q.sNR * sc);
       return Math.ceil(r + Math.max(q.col ? R2(q.sC * sc) : 0, q.sh ? R2(q.sM * sc) : 0)) + 2;
     },
     draft: function (p) { var o = {}; Object.keys(p).forEach(function (k) { o[k] = p[k]; }); o.masking = 0; return o; },
     passes: function (g, p) {
-      var q = detailPlan(p);
+      var q = detailPlan(p, g.scale);
       if (!q || !g.float) return;    /* the packed intermediates need float targets */
       var src = g.source, a = g.pass(NR_PASS1, { u_src: src }), ab = null, c = null, s = null, mk = null;
-      if (q.lum) { var m1 = g.blur(q.sNR, { source: a }), ab0 = g.pass(NR_PASS2, { u_src: m1, u_eps: q.eps }); g.release(m1); ab = g.blur(q.sNR, { source: ab0 }); g.release(ab0); }
+      if (q.lum && q.nl) {
+        var fast = !!g.draft, K = fast ? 3 : 6, v = [q.c, q.back, 0, NL_FLOOR], h = NL_KAPPA * q.sig;
+        var f1 = g.pass(NL_F1, { u_src: src, u_v: v }), f2 = fast ? null : g.pass(NL_F2, { u_src: src, u_v: v });
+        ab = g.pass(NL_MEANS, { u_src: f1, u_f2: f2 || f1, u_n: [1 / (K * h * h), 2 * NL_TAU * q.sig * q.sig * K, fast ? 2 : 4, fast ? 0 : 1], u_v: v });
+        g.release(f1); if (f2) g.release(f2);
+      } else if (q.lum) { var m1 = g.blur(q.sNR, { source: a }), ab0 = g.pass(NR_PASS2, { u_src: m1, u_eps: q.eps }); g.release(m1); ab = g.blur(q.sNR, { source: ab0 }); g.release(ab0); }
       if (q.col) c = g.blur(q.sC, { source: src });
       if (q.sh) { s = g.blur(q.sS, { source: a }); mk = q.mask > 0 ? g.blur(q.sM, { source: a }) : s; }
       var out = g.pass(DETAIL_FINAL, { u_src: src, u_a: a, u_ab: ab || a, u_c: c || src, u_s: s || a, u_m: mk || a, u_k: [q.lum ? 1 : 0, q.keep, q.col, q.amt], u_q: [q.thr, q.mask, q.lum ? 1 : 0, q.sh ? 1 : 0] });
@@ -351,12 +430,12 @@
       return out;
     },
     support: { needs: ['webgl2', 'webgl-float'], wants: [], memoryMB: 160 },
-    ui: { section: 'Detail', order: 5, controls: [{ heading: 'Sharpening' }, 'sharpen', 'radius', 'detail', 'masking', { heading: 'Noise reduction' }, 'luminance', 'lumDetail', 'color', 'colorDetail', { heading: 'Raw' }, 'demosaic'] },
+    ui: { section: 'Detail', order: 5, controls: [{ heading: 'Sharpening' }, 'sharpen', 'radius', 'detail', 'masking', { heading: 'Noise reduction' }, 'method', 'auto', 'luminance', 'lumDetail', 'color', 'colorDetail', { heading: 'Raw' }, 'demosaic'] },
     agent: {
-      summary: 'Capture sharpening and noise reduction for RAW and HDR layers, on linear light before the tone response (the creative pack has the generic sharpen and denoise for finished pictures). Luminance noise uses an edge-preserving guided filter in a variance-stabilised domain; colour noise averages chromaticity weighted by brightness; sharpening is an unsharp mask with a noise threshold (Detail) and an edge mask (Masking). A RAW layer opens with values chosen from its ISO.',
+      summary: 'Capture sharpening and noise reduction for RAW and HDR layers, on linear light before the tone response (the creative pack has the generic sharpen and denoise for finished pictures). Luminance noise uses an edge-preserving guided filter in a variance-stabilised domain (method "guided", fast) or non-local means (method "nlmeans", best quality, keeps more texture at high ISO); auto: true sets the strength from the noise measured in the RAW photo, with luminance as a multiplier (50 = as measured); colour noise averages chromaticity weighted by brightness; sharpening is an unsharp mask with a noise threshold (Detail) and an edge mask (Masking). A RAW layer opens with values chosen from its ISO.',
       tips: [
         'Typical for a clean base-ISO RAW: sharpen 40, radius 1.0, detail 25, masking 0, luminance 0, colour 25.',
-        'High-ISO indoor (ISO 3200-6400): luminance 35-55, lumDetail 40-50, colour 30-45, sharpen 25-35 with masking 40-60 so flat walls stay smooth.',
+        'High-ISO indoor (ISO 3200-6400): luminance 35-55, lumDetail 40-50, colour 30-45, sharpen 25-35 with masking 40-60 so flat walls stay smooth. For the cleanest result: method "nlmeans", auto true, luminance 50.',
         'Night city: colour 35 (coloured blotches in the sky), luminance 25-40, sharpen 30, masking 30.',
         'Backlit portrait: sharpen 30-40, radius 1.0-1.2, masking 50-70 (skin stays soft, eyes and hair stay crisp), luminance 10-20.',
         'Pitfalls: radius above 1.5 makes halos at preview size; noise reduction above 70 smears texture; this effect needs half-float GPU targets and does nothing without them.'
@@ -372,7 +451,15 @@
    *   vignetting v: gain 2^(1.6 v w(r)), w = smoothstep(m, 1.25, r) with m = 0.55 * midpoint (+ lightens the corners)
    *   defringe: near an edge (local luminance range in a 3 px window above 0.12 of the local maximum), purple (or green) pixels lose
    *   their chroma towards neutral by amount/20, within the hue band of the colour.
-   * Auto CA: when autoCA is on, a RAW layer injects the estimate made when it was opened (LERawDevelop.estimateCA on a 1 MP copy). */
+   * Auto CA: when autoCA is on, a RAW layer injects the estimate made when it was opened (LERawDevelop.estimateCA on a 1 MP copy).
+   *
+   * Lens profile (profile: true). A RAW layer carries the correction its file embeds (or a database entry) as radial functions,
+   * `layer.raw.lensProfile` = { dist, caR, caB, vig } sampled at 33 knots r_i = i / 32 (assets/js/raw/raw-lens.js), injected here
+   * as the hidden data params pd, pr, pb, pv. Per output pixel, with e = d / s (s: the fill zoom, so no empty corners show):
+   *   m = e (1 + kd |e|^2 / hd^2)               manual distortion, on top of the profile
+   *   green  = m * D(|m|),  red = green * R(|m|) (1 + caR),  blue = green * B(|m|) (1 + caB)
+   *   gain   = V(|m|)^amount                    vignetting is a property of the sensor position, so it is read where green is
+   * D, R, B blend towards 1 by profDist / profCA (0..100 %). Without a profile the original shader runs, unchanged. */
   var LENS_GLSL = [
     'uniform vec4 u_k; uniform vec4 u_v; uniform vec2 u_df;',
     /* u_k: kd, caR, caB, halfDiag (doc px); u_v: vignette amount, midpoint, useWarp, useDefringe */
@@ -387,17 +474,93 @@
     '  if (u_v.x != 0.0) { vec2 d = docPos() - u_box * 0.5; float rn = length(d) / u_k.w; c *= exp2(1.6 * u_v.x * smoothstep(u_v.y, 1.25, rn)); }',
     '  return vec4(c * s0.a, s0.a); }'
   ].join('\n');
-  function lensPlan(p) {
-    var kd = -0.15 * p.distortion / 100, cr = 0.003 * p.caRed / 100 + (p.autoCA ? p.autoR : 0), cb = 0.003 * p.caBlue / 100 + (p.autoCA ? p.autoB : 0);
-    var warp = kd !== 0 || cr !== 0 || cb !== 0, df = p.defringePurple > 0 || p.defringeGreen > 0, vig = p.vignette !== 0;
-    if (!warp && !df && !vig) return null;
-    return { kd: kd, cr: cr, cb: cb, warp: warp, df: df, vig: p.vignette / 100, mid: 0.55 * p.midpoint / 100, dfp: p.defringePurple / 20, dfg: p.defringeGreen / 20 };
+  /* The profile variant: the same defringe and manual vignette, the profile warp and gain first. */
+  var LENS_PROF_GLSL = [
+    'uniform vec4 u_k; uniform vec4 u_v; uniform vec2 u_df; uniform vec4 u_pp;',
+    /* u_pp: fill zoom s, has warp (D, R or B not identity), has gain, - */
+    'uniform vec4 u_pd[9]; uniform vec4 u_pr[9]; uniform vec4 u_pb[9]; uniform vec4 u_pv[9];',
+    'float pick(vec4 v, int c){ return c == 0 ? v.x : c == 1 ? v.y : c == 2 ? v.z : v.w; }',
+    'float prof(vec4 t[9], float r){ float x = clamp(r, 0.0, 1.0) * 32.0; int i = int(min(floor(x), 31.0)); float f = x - float(i); int j = i + 1;',
+    '  float a = pick(t[i >> 2], i & 3), b = pick(t[j >> 2], j & 3); float v = mix(a, b, f);',
+    '  return r > 1.0 ? v + (b - a) * (r - 1.0) * 32.0 : v; }',
+    'vec2 sensor(out float rm){ vec2 d = docPos() - u_box * 0.5; vec2 e = d / u_pp.x; float re = length(e) / u_k.w; vec2 m = e * (1.0 + u_k.x * re * re); rm = length(m) / u_k.w; return m; }',
+    'vec3 fetch(vec2 off, vec2 d, vec2 m, float rm){ float D = prof(u_pd, rm); vec2 g = m * D, r = g * prof(u_pr, rm) * (1.0 + u_k.y), b = g * prof(u_pb, rm) * (1.0 + u_k.z);',
+    '  vec2 o = docToUV(off); return vec3(src(v_uv + o + docToUV(r - d)).r, src(v_uv + o + docToUV(g - d)).g, src(v_uv + o + docToUV(b - d)).b); }',
+    'vec4 fx(){ vec2 d = docPos() - u_box * 0.5; float rm; vec2 m = sensor(rm); vec4 s0 = src(v_uv); vec2 gpos = m * prof(u_pd, rm);',
+    '  float alpha = u_pp.y > 0.5 ? src(v_uv + docToUV(gpos - d)).a : s0.a;',
+    /* a sample from outside the picture is empty (fill off shows it), not a smeared edge pixel */
+    '  if (u_pp.y > 0.5 && any(greaterThan(abs(gpos), u_box * 0.5 + 0.5))) alpha = 0.0; float a = alpha > 0.0 ? alpha : 1.0;',
+    '  vec3 c = u_pp.y > 0.5 ? fetch(vec2(0.0), d, m, rm) / a : s0.rgb / a;',
+    '  if (u_pp.z > 0.5) c *= prof(u_pv, rm);',
+    '  if (u_v.w > 0.5) { float lmin = 1e9, lmax = 0.0; for (int y = -3; y <= 3; y += 1) for (int x = -3; x <= 3; x += 1) { vec2 off = vec2(float(x), float(y)) / u_scale; float l = dot(src(v_uv + docToUV(off)).rgb, vec3(0.2126, 0.7152, 0.0722)); lmin = min(lmin, l); lmax = max(lmax, l); }',
+    '    float edge = smoothstep(0.08, 0.25, (lmax - lmin) / max(lmax, 1e-4)); float Y = dot(c, vec3(0.2126, 0.7152, 0.0722));',
+    '    float purple = clamp(min(c.b - c.g, c.r - c.g) / max(Y, 1e-4), 0.0, 1.0) * step(c.g, c.b); float green = clamp(min(c.g - c.r, c.g - c.b) / max(Y, 1e-4), 0.0, 1.0);',
+    '    float k = edge * clamp(u_df.x * smoothstep(0.02, 0.25, purple) + u_df.y * smoothstep(0.02, 0.25, green), 0.0, 1.0); c = mix(c, vec3(Y), k); }',
+    '  if (u_v.x != 0.0) { float rn = length(d) / u_k.w; c *= exp2(1.6 * u_v.x * smoothstep(u_v.y, 1.25, rn)); }',
+    '  return vec4(c * alpha, alpha); }'
+  ].join('\n');
+  var KN = 33;
+  function knotsOk(a) { return Array.isArray(a) && a.length >= KN && a.slice(0, KN).every(function (v) { return typeof v === 'number' && isFinite(v) && v > 0.25 && v < 16; }); }
+  /* Profile functions blended by their amounts (0..1): warp factors towards 1 linearly, the vignetting gain as a power (even in stops). */
+  function blendKnots(a, amt, gain) {
+    if (!knotsOk(a) || !(amt > 0)) return null;
+    var o = new Array(KN), any = false;
+    for (var i = 0; i < KN; i++) { o[i] = gain ? Math.pow(a[i], amt) : 1 + (a[i] - 1) * amt; if (Math.abs(o[i] - 1) > 1e-7) any = true; }
+    return any ? o : null;
   }
+  function knotAt(t, r) { if (!t) return 1; var x = clamp(r, 0, 1) * (KN - 1), i = Math.min(Math.floor(x), KN - 2), f = x - i, v = t[i] + (t[i + 1] - t[i]) * f; return r > 1 ? v + (t[i + 1] - t[i]) * (r - 1) * (KN - 1) : v; }
+  function profPlan(p) {
+    if (!p.profile) return null;
+    var D = blendKnots(p.pd, p.profDist / 100), R = blendKnots(p.pr, p.profCA / 100), B = blendKnots(p.pb, p.profCA / 100), V = blendKnots(p.pv, p.profVig / 100, true);
+    if (!D && !R && !B && !V) return null;
+    return { D: D, R: R, B: B, V: V };
+  }
+  /* Where the output point (dx, dy) (doc px from the centre) samples the source, for the green, red and blue planes, with fill zoom s. */
+  function profMap(q, pr, dx, dy, hd, s) {
+    var ex = dx / s, ey = dy / s, re = Math.sqrt(ex * ex + ey * ey) / hd, k = 1 + q.kd * re * re, mx = ex * k, my = ey * k, rm = Math.sqrt(mx * mx + my * my) / hd;
+    var D = knotAt(pr.D, rm), r = knotAt(pr.R, rm) * (1 + q.cr), b = knotAt(pr.B, rm) * (1 + q.cb);
+    return [mx * D, my * D, mx * D * r, my * D * r, mx * D * b, my * D * b];
+  }
+  /* Border samples of a w x h box, relative to its centre. */
+  function border(w, h) { var o = [], i, n = 48; for (i = 0; i <= n; i++) { var t = i / n - 0.5; o.push([t * w, -h / 2], [t * w, h / 2], [-w / 2, t * h], [w / 2, t * h]); } return o; }
+  /* The smallest zoom (>= 1) at which every border point of the output samples inside the source (bisection). */
+  function fillZoom(q, pr, w, h) {
+    var hd = 0.5 * Math.sqrt(w * w + h * h), pts = border(w, h);
+    function inside(s) { for (var i = 0; i < pts.length; i++) { var m = profMap(q, pr, pts[i][0], pts[i][1], hd, s); for (var c = 0; c < 6; c += 2) if (Math.abs(m[c]) > w / 2 + 0.5 || Math.abs(m[c + 1]) > h / 2 + 0.5) return false; } return true; }
+    if (inside(1)) return 1;
+    var lo = 1, hi = 1.5; if (!inside(hi)) return hi;
+    for (var it = 0; it < 24; it++) { var mid = (lo + hi) / 2; if (inside(mid)) hi = mid; else lo = mid; }
+    return hi;
+  }
+  function lensPlan(p, box) {
+    var kd = -0.15 * p.distortion / 100, cr = 0.003 * p.caRed / 100 + (p.autoCA ? p.autoR : 0), cb = 0.003 * p.caBlue / 100 + (p.autoCA ? p.autoB : 0);
+    var warp = kd !== 0 || cr !== 0 || cb !== 0, df = p.defringePurple > 0 || p.defringeGreen > 0, vig = p.vignette !== 0, pr = profPlan(p);
+    if (!warp && !df && !vig && !pr) return null;
+    var q = { kd: kd, cr: cr, cb: cb, warp: warp, df: df, vig: p.vignette / 100, mid: 0.55 * p.midpoint / 100, dfp: p.defringePurple / 20, dfg: p.defringeGreen / 20, prof: pr };
+    if (pr) {
+      q.pwarp = !!(pr.D || pr.R || pr.B || warp);
+      var w = box && box.w > 0 ? box.w : (p.extent || 6000), h = box && box.h > 0 ? box.h : (p.extent || 6000) * 2 / 3;
+      q.s = p.fill && q.pwarp ? fillZoom(q, pr, w, h) : 1;
+    }
+    return q;
+  }
+  function vec4s(a, fill) { var o = new Float32Array(36); for (var i = 0; i < 36; i++) o[i] = a && i < KN ? a[i] : fill; return o; }
   FX.register({
-    id: 'develop.lens', name: 'Lens corrections', group: 'optics', version: 1, space: 'linear',
+    id: 'develop.lens', name: 'Lens corrections', group: 'optics', version: 2, space: 'linear',
     source: { order: 10 },
-    inject: function (p, ctx) { if (p.autoCA && ctx.ca) { p.autoR = ctx.ca.r; p.autoB = ctx.ca.b; } if (ctx.extent) p.extent = ctx.extent; return p; },
+    inject: function (p, ctx) {
+      if (p.autoCA && ctx.ca) { p.autoR = ctx.ca.r; p.autoB = ctx.ca.b; }
+      if (ctx.extent) p.extent = ctx.extent;
+      var L = ctx.lens;   /* layer.raw.lensProfile, when the file (or a database) gave one */
+      if (p.profile && L) { p.pd = knotsOk(L.dist) ? L.dist.slice(0, KN) : []; p.pr = knotsOk(L.caR) ? L.caR.slice(0, KN) : []; p.pb = knotsOk(L.caB) ? L.caB.slice(0, KN) : []; p.pv = knotsOk(L.vig) ? L.vig.slice(0, KN) : []; }
+      return p;
+    },
     params: {
+      profile: { type: 'bool', default: false, label: 'Lens profile corrections', help: 'Corrects distortion, vignetting and colour fringes with the data the camera stored for this lens. Found automatically when a RAW file carries it.' },
+      profDist: { type: 'number', min: 0, max: 100, default: 100, step: 1, unit: '%', label: 'Distortion', help: 'How much of the profile\'s distortion correction to apply.' },
+      profVig: { type: 'number', min: 0, max: 100, default: 100, step: 1, unit: '%', label: 'Vignetting', help: 'How much of the profile\'s corner brightening to apply.' },
+      profCA: { type: 'number', min: 0, max: 100, default: 100, step: 1, unit: '%', label: 'Colour fringes', help: 'How much of the profile\'s chromatic aberration correction to apply.' },
+      fill: { type: 'bool', default: true, label: 'Fill the frame', help: 'Zooms in just enough that no empty corners show after the distortion correction.' },
       distortion: { type: 'number', min: -100, max: 100, default: 0, step: 1, label: 'Distortion' },
       vignette: { type: 'number', min: -100, max: 100, default: 0, step: 1, label: 'Vignetting' },
       midpoint: { type: 'number', min: 0, max: 100, default: 50, step: 1, label: 'Midpoint' },
@@ -408,37 +571,55 @@
       defringeGreen: { type: 'number', min: 0, max: 20, default: 0, step: 1, label: 'Green amount' },
       extent: { type: 'number', min: 0, max: 100000, default: 0, step: 1, label: 'extent', help: 'Set by a RAW or HDR layer (long side in document pixels); leave it out.', ui: { hidden: true } },
       autoR: { type: 'number', min: -0.02, max: 0.02, default: 0, step: 1e-6, label: 'autoR', help: 'Set by a RAW layer (estimated red magnification); leave it out.', ui: { hidden: true } },
-      autoB: { type: 'number', min: -0.02, max: 0.02, default: 0, step: 1e-6, label: 'autoB', help: 'Set by a RAW layer (estimated blue magnification); leave it out.', ui: { hidden: true } }
+      autoB: { type: 'number', min: -0.02, max: 0.02, default: 0, step: 1e-6, label: 'autoB', help: 'Set by a RAW layer (estimated blue magnification); leave it out.', ui: { hidden: true } },
+      pd: { type: 'data', max: 36, range: [0, 16], step: 1e-7, label: 'pd', help: 'Set by a RAW layer from its lens profile (distortion, 33 knots); leave it out.', ui: { hidden: true } },
+      pr: { type: 'data', max: 36, range: [0, 16], step: 1e-7, label: 'pr', help: 'Set by a RAW layer from its lens profile (red scale, 33 knots); leave it out.', ui: { hidden: true } },
+      pb: { type: 'data', max: 36, range: [0, 16], step: 1e-7, label: 'pb', help: 'Set by a RAW layer from its lens profile (blue scale, 33 knots); leave it out.', ui: { hidden: true } },
+      pv: { type: 'data', max: 36, range: [0, 16], step: 1e-7, label: 'pv', help: 'Set by a RAW layer from its lens profile (vignetting gain, 33 knots); leave it out.', ui: { hidden: true } }
     },
-    radius: function (p, sc) {
-      var q = lensPlan(p); if (!q) return 0;
-      /* the largest displacement, at the corners, needs the box size: at most 15 % + 0.6 % of the half-diagonal; 3 px for defringe */
+    radius: function (p, sc, box) {
+      var q = lensPlan(p, box); if (!q) return 0;
+      if (q.prof && box && box.w > 0 && box.h > 0) {   /* exact: the largest displacement over the frame border and the half-axes */
+        var hd = 0.5 * Math.sqrt(box.w * box.w + box.h * box.h), pts = border(box.w, box.h).concat([[box.w * 0.25, 0], [0, box.h * 0.25]]), mx = 0;
+        pts.forEach(function (pt) { var m = profMap(q, q.prof, pt[0], pt[1], hd, q.s); for (var c = 0; c < 6; c += 2) mx = Math.max(mx, Math.abs(m[c] - pt[0]), Math.abs(m[c + 1] - pt[1])); });
+        return Math.ceil(mx * 1.05 * sc + (q.df ? 4 * sc + 1 : 0)) + 2;
+      }
       /* the largest displacement is at the corners: the half-diagonal, from the injected extent or a generous 6000-pixel picture */
-      var hd = (p.extent || 6000) * 0.71;
-      return Math.ceil((q.warp ? (Math.abs(q.kd) + Math.abs(q.cr) + Math.abs(q.cb)) * 1.05 * hd * sc : 0) + (q.df ? 4 * sc + 1 : 0)) + 2;
+      var hd0 = (p.extent || 6000) * 0.71;
+      return Math.ceil((q.warp ? (Math.abs(q.kd) + Math.abs(q.cr) + Math.abs(q.cb)) * 1.05 * hd0 * sc : 0) + (q.prof ? 0.12 * hd0 * sc : 0) + (q.df ? 4 * sc + 1 : 0)) + 2;
     },
     passes: function (g, p) {
-      var q = lensPlan(p);
+      var q = lensPlan(p, g.box);
       if (!q) return;
       var hd = 0.5 * Math.sqrt(g.box.w * g.box.w + g.box.h * g.box.h);
-      return g.pass(LENS_GLSL, { u_k: [q.kd, q.cr, q.cb, hd], u_v: [q.vig, q.mid, q.warp ? 1 : 0, q.df ? 1 : 0], u_df: [q.dfp, q.dfg] });
+      if (!q.prof) return g.pass(LENS_GLSL, { u_k: [q.kd, q.cr, q.cb, hd], u_v: [q.vig, q.mid, q.warp ? 1 : 0, q.df ? 1 : 0], u_df: [q.dfp, q.dfg] });
+      return g.pass(LENS_PROF_GLSL, {
+        u_k: [q.kd, q.cr, q.cb, hd], u_v: [q.vig, q.mid, 1, q.df ? 1 : 0], u_df: [q.dfp, q.dfg], u_pp: [q.s, q.pwarp ? 1 : 0, q.prof.V ? 1 : 0, 0],
+        u_pd: vec4s(q.prof.D, 1), u_pr: vec4s(q.prof.R, 1), u_pb: vec4s(q.prof.B, 1), u_pv: vec4s(q.prof.V, 1)
+      });
     },
     support: GPU,
-    ui: { section: 'Optics', order: 5, controls: [{ heading: 'Profile' }, 'autoCA', { heading: 'Manual' }, 'distortion', 'vignette', 'midpoint', 'caRed', 'caBlue', { heading: 'Defringe' }, 'defringePurple', 'defringeGreen'] },
+    ui: { section: 'Optics', order: 5, controls: [{ heading: 'Profile' }, { info: 'lens' }, 'profile', { param: 'profDist', when: { profile: true } }, { param: 'profVig', when: { profile: true } }, { param: 'profCA', when: { profile: true } }, { param: 'fill', when: { profile: true } }, 'autoCA', { heading: 'Manual' }, 'distortion', 'vignette', 'midpoint', 'caRed', 'caBlue', { heading: 'Defringe' }, 'defringePurple', 'defringeGreen'] },
     agent: {
-      summary: 'Lens corrections in linear light, centred on the picture: barrel or pincushion distortion, corner darkening (vignetting) with a midpoint, lateral chromatic aberration (red/cyan and blue/yellow edges) and defringe (purple or green fringes along high-contrast edges). On a RAW layer the automatic CA estimate from the file can be switched on; DNG gain-map and vignette opcodes are already applied by the decoder. No lens database is used.',
+      summary: 'Lens corrections in linear light, centred on the picture: the lens profile the RAW file carries (distortion, vignetting and colour fringes measured by the camera maker, found automatically; one switch, "profile", with strengths), plus manual barrel or pincushion distortion, corner darkening (vignetting) with a midpoint, lateral chromatic aberration (red/cyan and blue/yellow edges) and defringe (purple or green fringes along high-contrast edges). On a RAW layer the automatic CA estimate from the picture can be switched on; DNG gain-map opcodes are applied by the decoder. Without a profile in the file (most Canon and Nikon bodies) use the manual sliders.',
       tips: [
-        'Wide-angle barrel distortion: distortion +5 to +25; a fisheye-like look is beyond this model.',
+        'A RAW layer from a camera that stores lens corrections (Sony, Fujifilm, Panasonic, OM System / Olympus, phones and DNG) opens with profile true; read layer.raw.lens for the camera, lens, focal length and what the profile holds.',
+        'Keep the profile and lower profVig to 50-70 when the corners should stay a little darker (portraits, moody scenes).',
+        'fill true zooms in just enough to hide the empty corners the distortion correction leaves; set it false to keep every pixel and crop by hand.',
+        'Wide-angle barrel distortion without a profile: distortion +5 to +25; a fisheye-like look is beyond this model.',
         'Corner darkening of a fast prime wide open: vignetting +20 to +45, midpoint 40-60.',
         'Purple fringes on branches against a bright sky or on backlit hair: defringePurple 4-10; green fringes behind the focus plane: defringeGreen 2-6.',
         'Night city lights with coloured edges: autoCA true, then caRed or caBlue +-10 to +-30 by eye; vignetting 0 (dark corners suit night scenes).',
         'Backlit portrait: defringePurple 4-8 along the backlit hair, vignetting +10 to +20 at most so the face stays the brightest area.',
         'High-ISO indoor: vignetting correction lifts noisy corners too: keep it under +25 and add luminance noise reduction in develop.detail.',
-        'Pitfalls: distortion moves the picture edges inward, so crop after it; defringe can grey out genuinely purple objects at edges.'
+        'Pitfalls: distortion moves the picture edges inward, so crop after it (or keep fill on); defringe can grey out genuinely purple objects at edges.'
       ],
-      example: { type: 'develop.lens', p: { distortion: 12, vignette: 30, midpoint: 50, autoCA: true, defringePurple: 6 } }
+      example: { type: 'develop.lens', p: { profile: true, profVig: 80, distortion: 0, defringePurple: 6 } }
     }
   });
+
+  /* Shared with the RAW layer and tests: the fill zoom and the mapping of a profile at given settings. */
+  FX.lensProfile = { knots: KN, at: knotAt, plan: function (p, box) { return lensPlan(Object.assign(FX.defaults('develop.lens'), p), box); }, map: profMap };
 
   /* ================================================================== develop.tonemap */
   /* Model (scene-linear in, scene-linear out, so develop.basic's filmic curve still comes last):

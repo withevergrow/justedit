@@ -60,7 +60,7 @@ cases['registry: four develop effects, described for agents and the workspace, d
     h.assert(e.agent.summary.length > 80 && e.agent.tips.length >= 4 && e.agent.example.type === e.id, e.id + ' agent description');
     h.assert(/backlit portrait/i.test(e.agent.tips.join(' ')) && /night city/i.test(e.agent.tips.join(' ')) && /high-iso/i.test(e.agent.tips.join(' ')), e.id + ' typical values per situation');
     Object.keys(e.params).forEach((k) => { const p = e.params[k]; h.assert(p.label && (p.type !== 'number' || (p.step > 0 && p.default >= p.min && p.default <= p.max)), e.id + '.' + k + ' schema'); });
-    (e.ui.controls || []).forEach((c) => h.assert(typeof c === 'string' ? !!e.params[c] : (c.heading || !!e.params[c.param]), e.id + ' control ' + JSON.stringify(c)));
+    (e.ui.controls || []).forEach((c) => h.assert(typeof c === 'string' ? !!e.params[c] : (c.heading || c.action || c.info || !!e.params[c.param]), e.id + ' control ' + JSON.stringify(c)));
     h.assert(Object.keys(e.params).length <= 24, e.id + ' has at most 24 parameters');
   });
   h.assert(r.support.every(Boolean), 'LE.support definitions: ' + r.support);

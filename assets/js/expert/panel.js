@@ -20,6 +20,26 @@
   /* Gradient tracks by parameter name, so a registration gets them without saying so. */
   var GRAD_BY_NAME = { temperature: 'temperature', temp: 'temperature', warmth: 'temperature', tint: 'tint', hue: 'hue' };
 
+  /* Read-only lines a registration can place with { info: name }: function (layer, entry) -> HTML (escaped here). */
+  function fmtNum(v, d) { return Math.round(v * Math.pow(10, d)) / Math.pow(10, d); }
+  var INFOS = {
+    lens: function (l, e) {
+      var raw = l && l.raw, cam = raw && raw.camera || {}, L = raw && raw.lens || {}, out = [];
+      if (!raw) return esc('Lens profiles come from camera RAW files. For this photo, use the manual sliders below.');
+      var who = [cam.make, cam.model].filter(Boolean).join(' ');
+      if (who) out.push('<b>' + esc('Camera') + '</b> ' + esc(who) + (L.crop && Math.abs(L.crop - 1) > 0.05 ? esc(', crop ' + fmtNum(L.crop, 2) + 'x') : ''));
+      var lens = L.model || L.spec || cam.lens, shot = [];
+      if (cam.focalLength) shot.push(fmtNum(cam.focalLength, 1) + ' mm' + (L.focal35 && Math.abs(L.focal35 - cam.focalLength) > 0.5 ? ' (' + Math.round(L.focal35) + ' mm full frame)' : ''));
+      if (cam.fNumber) shot.push('f/' + fmtNum(cam.fNumber, 1));
+      if (lens || shot.length) out.push('<b>' + esc('Lens') + '</b> ' + esc([lens || 'Unknown lens'].concat(shot).join(', ')));
+      var P = raw.lensProfile, has = P ? ['dist', 'vig', 'caR'].filter(function (k) { return P[k]; }).map(function (k) { return { dist: 'distortion', vig: 'vignetting', caR: 'colour fringes' }[k]; }) : [];
+      var on = e && e.p && e.p.profile, db = P && P.source === 'lensfun';
+      if (P && has.length && db) out.push(esc((on ? 'Corrected with the lensfun database profile for ' : 'The lensfun database has a profile for ') + (L.match || 'this lens') + ': ' + has.join(', ') + '.') + ' <a href="../licenses/#lensfun" target="_blank" rel="noopener">' + esc('Lens data: lensfun, CC BY-SA 3.0') + '</a>');
+      else if (P && has.length) out.push(esc((on ? 'Corrected with the profile stored in the file: ' : 'The file has a lens profile: ') + has.join(', ') + '.'));
+      else out.push(esc('This file has no lens profile. Use the manual sliders below.'));
+      return out.join('<br>');
+    }
+  };
   function labelOf(key, ps) { return (ps && ps.label) || key.charAt(0).toUpperCase() + key.slice(1).replace(/([A-Z])/g, ' $1').toLowerCase(); }
   function val(entry, key, ps) { var p = entry && entry.p; return p && p[key] !== undefined ? p[key] : X.paramDefault(ps); }
 
@@ -109,7 +129,18 @@
       });
       el.appendChild(btn);
     }
+    /* { info: 'lens' }: a read-only line about the layer (INFOS below), kept current like a control. */
+    function info(it) {
+      var fn = INFOS[it.info]; if (!fn) return;
+      var box = h('<div class="xp-note xp-info" data-info="' + esc(it.info) + '" aria-live="polite"></div>'), last = null;
+      var ctl = { el: box, set: function (v) { if (v !== last) { last = v; box.innerHTML = v; } } };
+      var read = function () { var id = B.layerId(), l = id && X.doc && X.doc.layer ? X.doc.layer(id) : null; try { return fn(l, entry()); } catch (e) { return ''; } };
+      ctl.set(read());
+      items.push({ keys: [], ctl: ctl, read: read });
+      el.appendChild(box);
+    }
     function group(it) {
+      if (it.info) { info(it); return; }
       if (it.action) { action(it); return; }
       if (it.heading) { el.appendChild(h('<h4 class="xp-subhead">' + esc(it.heading) + '</h4>')); return; }
       if (it.row) { it.row.forEach(function (k) { single(k); }); return; }

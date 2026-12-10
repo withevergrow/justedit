@@ -1156,6 +1156,7 @@
     if (P.describeModel) {
       P.describeModel('ocr-engine', { name: 'Text recognition engine', about: 'Reads text in scans and photos' });
       P.describeModel('ocr-eng', { name: 'Text recognition: English', about: 'Language data for reading English text' });
+      P.describeModel('lensfun-db', { name: 'Lens correction database', about: 'Lens data for camera RAW files that do not store their own corrections (lensfun, CC BY-SA 3.0)' });
     }
     if (P.on) {
       P.on('erased', function () { eraseGen++; lastItems = {}; packState = {}; partState = {}; budgetUse.at = 0; });
