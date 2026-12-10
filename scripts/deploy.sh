@@ -157,6 +157,27 @@ CC_POINTER="public, max-age=60, s-maxage=60, must-revalidate"
 TPL="assets/data/templates/gallery"
 CATALOG_EX=(--exclude "$TPL/catalog.json" --exclude "$TPL/catalog/*")
 
+# What to upload is worked out once (scripts/deploy-changed.js): the bucket is listed one time and each pass then uploads
+# only its own changed files. --full and dry runs use the AWS CLI's own comparison instead, pass by pass.
+CHANGED=""; STAGE=""
+find_changed() {
+  if [ "$FULL" = 1 ] || [ "$DRY" = 1 ] || [ "$HAVE_AWS" = 0 ]; then return 0; fi
+  STAGE="$(mktemp -d)"; trap 'rm -rf "$STAGE"' EXIT
+  echo "== Comparing with $DEST"
+  "${AWS[@]}" s3api list-objects-v2 --bucket "$BUCKET" --query 'Contents[].[Key,Size,ETag,LastModified]' --output json > "$STAGE/bucket.json"
+  node scripts/deploy-changed.js compare "$STAGE/bucket.json" "$STAGE/changed.json"
+  CHANGED="$STAGE/changed.json"
+}
+# tree_up <aws s3 filter and header arguments...>: the repository's files the filters select, to the bucket.
+tree_up() {
+  if [ -z "$CHANGED" ]; then run "${AWS[@]}" "${VERB[@]}" . "$DEST" "$@"; return; fi
+  local n hdr=()
+  n="$(node scripts/deploy-changed.js stage "$CHANGED" "$STAGE/files" "$@")"
+  [ "$n" = 0 ] && return 0
+  while [ $# -gt 0 ]; do case "$1" in --exclude|--include) shift 2 ;; *) hdr+=("$1"); shift ;; esac; done
+  echo "   $n changed"
+  run "${AWS[@]}" s3 cp --recursive "$STAGE/files" "$DEST" "${hdr[@]}"
+}
 # pass <cache-control> <content-type or ""> <include patterns...>
 pass() {
   local cc="$1" ct="$2"; shift 2
@@ -168,7 +189,7 @@ pass() {
   local own=()
   case "$*" in *.wasm*|*.onnx*|*.mjs*) ;; *) own=(--exclude "*.wasm" --exclude "*.onnx" --exclude "*.mjs") ;; esac
   echo "-- $cc ${ct:+($ct)}: $*"
-  run "${AWS[@]}" "${VERB[@]}" . "$DEST" --exclude "*" "${inc[@]}" "${own[@]}" "${PASS_EX[@]}" "${NEVER[@]}" "${CATALOG_EX[@]}" --cache-control "$cc" "${typ[@]}" "${COMMON[@]}"
+  tree_up --exclude "*" "${inc[@]}" "${own[@]}" "${PASS_EX[@]}" "${NEVER[@]}" "${CATALOG_EX[@]}" --cache-control "$cc" "${typ[@]}" "${COMMON[@]}"
 }
 PASS_EX=()
 # Pictures go up with their type stated, never guessed: the AWS CLI guesses from the uploading machine's own type table,
@@ -220,6 +241,7 @@ catalog_up() {
 if [ "$TARGET" != templates ]; then
   node scripts/check-deploy-assets.js
 fi
+find_changed
 
 if [ "$TARGET" = agents ]; then
   # agents.justedit.io: only what agents load. Same cache classes and NEVER excludes as the site.
@@ -243,7 +265,7 @@ if [ "$TARGET" = agents ]; then
   pass "$CC_PAGE" "application/schema+json" "schema/*.json"
   pass "$CC_PAGE" "" "agent-kit/*" "studio/*" "llms.txt" "robots.txt"
   # Includes after NEVER on purpose (as in the site pass 6b): only these Markdown files get through.
-  run "${AWS[@]}" "${VERB[@]}" . "$DEST" --exclude "*" "${NEVER[@]}" "${DOC_INCLUDES[@]}" --include "agent-kit/*.md" --cache-control "$CC_PAGE" --content-type "text/markdown; charset=utf-8" "${COMMON[@]}"
+  tree_up --exclude "*" "${NEVER[@]}" "${DOC_INCLUDES[@]}" --include "agent-kit/*.md" --cache-control "$CC_PAGE" --content-type "text/markdown; charset=utf-8" "${COMMON[@]}"
   # Downloads: CLI package tarball (npm pack tools/le-cli), agent-kit zip, MCP config. Built into dist/agent-downloads/
   # by node scripts/build-agent-downloads.js (or node scripts/build.js --agent-downloads).
   AD="dist/agent-downloads"
@@ -293,10 +315,11 @@ echo "== Uploading to $DEST$([ "$DRY" = 1 ] && echo ' (dry run)')"
 # Photos, images and fonts are not hash-named and do change in place: a month, and invalidated below.
 pass "$CC_MONTH" "" "assets/fonts/*"
 images_up "$CC_MONTH" "assets/photos/*" "assets/img/*"
-# No *.onnx here: the AI models (assets/models/**/*.onnx) download from Hugging Face first, then agents.justedit.io, which
-# keeps the one S3 copy (--target agents). justedit.io kept a duplicate 985 MB until December 2026. The small files the
-# app reads straight from this site (OCR language data, the PaddleOCR dictionaries, the embedder's vocab.txt) still go
-# up in runtime_assets_up.
+# AI models. The offline downloads (assets/data/packs.json) fetch these small ones from this site, so they stay. The large
+# ones (cut-out "pro", object finder, word search; 830 MB) download from Hugging Face, then from agents.justedit.io,
+# which keeps the one S3 copy (--target agents): never a second copy here. The OCR data, the PaddleOCR dictionaries and
+# the embedder's vocab.txt go up in runtime_assets_up. tests/infra-deploy.test.js checks nothing a pack needs is missing.
+pass "$CC_YEAR" "application/octet-stream" "assets/models/u2net*.onnx" "assets/models/maps/*.onnx" "assets/models/upscale/*.onnx"
 pass "$CC_YEAR" "application/wasm" "*.wasm"
 pass "$CC_MONTH" "text/javascript; charset=utf-8" "*.mjs"
 # 2. Vendor libraries, icons and screenshots: a month (names are stable, so not immutable).
@@ -321,7 +344,7 @@ pass "$CC_PAGE" "" "*.html" "robots.txt" "sitemap.xml" "llms.txt" "*.ico"
 #     format specs and the agent kit as plain Markdown, and the JSON Schema at its $id URL. The includes come after
 #     NEVER on purpose, so only these Markdown files are let through; every other docs/ and *.md file stays private.
 echo "-- $CC_PAGE (text/markdown): agent guide, format specs, agent kit"
-run "${AWS[@]}" "${VERB[@]}" . "$DEST" --exclude "*" "${NEVER[@]}" "${DOC_INCLUDES[@]}" --include "agent-kit/*.md" \
+tree_up --exclude "*" "${NEVER[@]}" "${DOC_INCLUDES[@]}" --include "agent-kit/*.md" \
   --cache-control "$CC_PAGE" --content-type "text/markdown; charset=utf-8" "${COMMON[@]}"
 #     The same guides as web pages (/docs/ and /docs/<slug>/, scripts/build-docs.js). NEVER excludes docs/*, so each
 #     generated page is let through by name after it; nothing else in docs/ goes up this way.
@@ -330,7 +353,7 @@ for u in $(node -e "require('./scripts/build-docs.js').pages().forEach((u) => co
   [ "$u" = "docs/" ] || DOC_PAGES+=(--include "${u}index.html")
 done
 echo "-- $CC_PAGE (text/html): docs pages"
-run "${AWS[@]}" "${VERB[@]}" . "$DEST" --exclude "*" "${NEVER[@]}" "${DOC_PAGES[@]}" \
+tree_up --exclude "*" "${NEVER[@]}" "${DOC_PAGES[@]}" \
   --cache-control "$CC_PAGE" --content-type "text/html; charset=utf-8" "${COMMON[@]}"
 pass "$CC_PAGE" "" "agent-kit/*"
 pass "$CC_PAGE" "application/schema+json" "schema/*.json"
