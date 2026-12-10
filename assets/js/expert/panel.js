@@ -34,8 +34,10 @@
       if (lens || shot.length) out.push('<b>' + esc('Lens') + '</b> ' + esc([lens || 'Unknown lens'].concat(shot).join(', ')));
       var P = raw.lensProfile, has = P ? ['dist', 'vig', 'caR'].filter(function (k) { return P[k]; }).map(function (k) { return { dist: 'distortion', vig: 'vignetting', caR: 'colour fringes' }[k]; }) : [];
       var on = e && e.p && e.p.profile, db = P && P.source === 'lensfun';
-      if (P && has.length && db) out.push(esc((on ? 'Corrected with the lensfun database profile for ' : 'The lensfun database has a profile for ') + (L.match || 'this lens') + ': ' + has.join(', ') + '.') + ' <a href="../licenses/#lensfun" target="_blank" rel="noopener">' + esc('Lens data: lensfun, CC BY-SA 3.0') + '</a>');
-      else if (P && has.length) out.push(esc((on ? 'Corrected with the profile stored in the file: ' : 'The file has a lens profile: ') + has.join(', ') + '.'));
+      if (P && has.length) {
+        out.push(esc((on ? 'Corrects ' : 'Can correct ') + has.join(', ').replace(/, ([^,]*)$/, ' and $1') + '.'));
+        out.push('<b>' + esc('Profile') + '</b> ' + (db ? esc('lensfun database, ' + (L.match || 'this lens')) + ' <a href="../licenses/#lensfun" target="_blank" rel="noopener">' + esc('(CC BY-SA 3.0)') + '</a>' : esc('stored in the file')));
+      }
       else out.push(esc('This file has no lens profile. Use the manual sliders below.'));
       return out.join('<br>');
     }

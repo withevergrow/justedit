@@ -59,8 +59,16 @@
         /* E7: the device check (with "Try anyway") before the optional camera module is fetched and run; DNG opens with our own reader
            and needs no question (it works at half size on small devices). */
         var gate = !/\.dng$/i.test(f.name) && LE.support && LE.support.gate ? function (run) { return LE.support.gate('raw.camera', { title: 'Camera RAW support', run: run, onCancel: function () { } }); } : function (run) { return run(); };
-        return gate(module).then(function () {
+        /* The module first: raw.js describes what 'raw.camera' needs, so the check knows the feature (before, a first open asked
+           "This feature has not described what it needs yet"). Loading it fetches no decoder. */
+        return module().then(function () { return gate(function () { }); }).then(function () {
+          var shown = -1;
           return LE.raw.open(f, {
+            /* a camera RAW takes seconds to develop: the toast counts up in steps of 5 % so the wait reads as progress */
+            onProgress: function (x) {
+              var pc = Math.max(0, Math.min(99, Math.floor((+x || 0) * 20) * 5)); if (pc <= shown) return; shown = pc;
+              say('Opening ' + f.name + ': ' + (pc < 80 ? 'developing the RAW' : 'applying the corrections') + ', ' + pc + ' %', { ms: 60000 });
+            },
             onPreview: function (pv) {
               var c = ctx(); if (!c || !c.S.project || !pv || Math.max(pv.width, pv.height) < 800) return;
               placed = c.ingest(fileOf(pv.blob, f.name.replace(/\.[^.]+$/, '') + ' preview.jpg', 'image/jpeg')).then(function (m) { return c.placeImage(m.id, at); }).catch(function () { return null; });

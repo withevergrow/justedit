@@ -167,6 +167,59 @@ cases['studio: the Optics panel names the camera and lens; switching the profile
   h.assert.noErrors(pg);
 };
 
+cases['studio, as a photographer: a camera RAW is checked against a known feature, the open counts up, the lensfun profile is named and applied, export follows, off and undo'] = async ({ browser, base, h }) => {
+  const pg = await h.open(browser, base, '/studio/?mode=expert', 'desktop');
+  await pg.waitForFunction(() => window.LEStudio && window.LE.rawStudio && window.LE.expert && window.LE.expert.workspace && window.LE.expert.workspace.active());
+  await pg.addScriptTag({ url: base + '/tools/dng-synth/dng-synth.js' });
+  await pg.evaluate(PREP);
+  await fx.attach(pg);
+  const r = await pg.evaluate(async () => {
+    const c = window.LEStudio, X = window.LE.expert, said = [], gates = [];
+    window.LE.downloads = Object.assign(window.LE.downloads || {}, { request: () => Promise.resolve({ ok: true }) });
+    const toast = c.toast; c.toast = function (m, o) { said.push(String(m)); return toast.apply(this, arguments); };
+    /* 1. a camera RAW name: the device check must know 'raw.camera' when it asks (a first open used to read "has not described") */
+    const gate = LE.support.gate;
+    LE.support.gate = function (id, o) { gates.push({ id, status: LE.support.check(id).status, reasons: LE.support.check(id).reasons }); return Promise.resolve(o && o.run ? o.run() : null); };
+    try { await LE.rawStudio.open([__dngLens({ name: 'probe.nef', W: 192, H: 128 }).file]); } catch (e) { }
+    LE.support.gate = gate;
+    c.scene.select([]); (c.scene.layers ? c.scene.layers() : []).slice().forEach((l) => { try { c.scene.remove && c.scene.remove(l.id); } catch (e) { } });
+    /* 2. a file without its own correction, from a Nikon Z 6 with the 24-70 f/4: lensfun's profile */
+    const orig = LERawLens.read;
+    LERawLens.read = function (b) { const o = orig(b); o.make = 'Nikon'; o.model = 'Z 6'; o.lens = { make: 'NIKON', model: 'NIKKOR Z 24-70mm f/4 S', spec: '24-70mm f/4' }; o.focalLength = 24; o.fNumber = 4; o.crop = 1; return o; };
+    said.length = 0;
+    let ids; try { ids = await LE.rawStudio.open([__dngLens({ ops: [], W: 480, H: 320 }).file]); } finally { LERawLens.read = orig; }
+    const id = ids[0]; c.scene.select([id]);
+    await new Promise((res) => setTimeout(res, 2500));
+    const l = c.scene.layer(id), e = X.doc.firstOfType(id, 'develop.lens');
+    const W = X.workspace, dev = W.components().develop; if (dev && dev.reveal) { dev.syncNow && dev.syncNow(); dev.reveal('develop.lens', false); }
+    await new Promise((res) => setTimeout(res, 800));
+    const card = document.querySelector('[data-fx="develop.lens"] [data-info="lens"]'), link = card && card.querySelector('a[href*="licenses/#lensfun"]');
+    const on = (await c.scene.render(0.5)).toDataURL('image/png');
+    X.doc.setParams(id, e.id, { profile: false }, X.gesture());
+    await new Promise((res) => setTimeout(res, 2000));
+    const off = (await c.scene.render(0.5)).toDataURL('image/png');
+    const cardOff = card ? document.querySelector('[data-fx="develop.lens"] [data-info="lens"]').textContent : null;
+    c.scene.undo();
+    await new Promise((res) => setTimeout(res, 2000));
+    const back = (await c.scene.render(0.5)).toDataURL('image/png');
+    return { gates, said: said.slice(), src: l.raw.lensProfile && l.raw.lensProfile.source, p: e && e.p, card: card && card.textContent, link: !!link, cardOff, on, off, back, backOn: X.doc.firstOfType(id, 'develop.lens').p.profile };
+  });
+  const g = r.gates.filter((x) => x.id === 'raw.camera')[0];
+  h.assert(g && g.status !== 'unknown' && !/not described/.test((g.reasons || []).join(' ')), 'the device check knows Camera RAW support when it asks: ' + JSON.stringify(g));
+  const steps = r.said.filter((m) => /Opening .*%/.test(m));
+  h.assert(steps.length >= 3 && /\b\d+ %/.test(steps[steps.length - 1]), 'the open counts up in the toast: ' + steps.join(' | '));
+  h.assert(r.said.some((m) => /lensfun database/.test(m) && /Turn them off in Optics/.test(m)), 'the toast says the lensfun profile was applied and where to turn it off: ' + r.said.slice(-1));
+  h.assert(!r.said.concat(r.card || '').some((m) => /\u2014/.test(m)), 'no em dashes in what the person reads');
+  h.assert(r.src === 'lensfun' && r.p && r.p.profile === true, 'the lensfun profile is on: ' + r.src + ' ' + JSON.stringify(r.p));
+  h.assert(/Corrects distortion/.test(r.card || '') && /lensfun database, Nikon Nikkor Z 24-70mm f\/4 S/.test(r.card || '') && r.link, 'the card says what it corrects, which profile, and links the licence: ' + r.card);
+  h.assert(/Can correct/.test(r.cardOff || ''), 'switched off, the card says what it can correct: ' + r.cardOff);
+  const d = await fx.diff(pg, png(r.on), png(r.off));
+  h.assert(d.mean > 0.5, 'the export follows the switch: ' + d.mean);
+  h.assert(r.backOn === true, 'undo turns the profile back on');
+  await fx.same(pg, png(r.on), png(r.back), 'undo brings back the corrected export', { max: 3, over: 0.002 });
+  h.assert.noErrors(pg);
+};
+
 /* The lensfun database (assets/models/lensfun/lensfun-db.json, CC BY-SA 3.0): matching on real lens names, agreement with the
    corrections cameras embed, and the open path. */
 const LFQ = [
