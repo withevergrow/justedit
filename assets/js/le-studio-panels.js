@@ -1447,7 +1447,7 @@
   var APPS = P._apps = [
     ['collage', 'Collage', 'grid', 'Layouts, spacing & styles'], ['watermark', 'Watermark', 'stamp', 'Text or logo, tiled'], ['meme', 'Meme', 'meme', 'Top & bottom captions'],
     ['palette', 'Palette', 'palette', 'Extract brand colors'], ['metadata', 'Metadata', 'metadata', 'EXIF & location'], ['compare', 'Before / after', 'compare', 'Side-by-side image'],
-    ['batch', 'Batch', 'batch', 'Apply a look to many'], ['upscale', 'Upscale', 'upscale', 'Bigger exports'], ['contact', 'Contact sheet', 'sheet', 'All uploads on one page'],
+    ['batch', 'Batch', 'batch', 'Apply a look to many'], ['upscale', 'Upscale', 'upscale', 'Bigger exports'], ['erase', 'Remove objects', 'eraser', 'Take things out of a photo'], ['enhance', 'Enhance photo', 'wand', 'Clearer, brighter, sharper'], ['contact', 'Contact sheet', 'sheet', 'All uploads on one page'],
     ['make', 'Make', 'wand', 'A form in, a finished design out']
   ];
   var APPS_TOP = P._appsTop = { make: 1, collage: 1, thumbnail: 1, chart: 1, watermark: 1, batch: 1 };

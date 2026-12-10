@@ -13,6 +13,7 @@
    LETool.saving(a, b)       -> { pct, smaller, text } for a before/after byte size
    LETool.countUp(el, to, f) -> a number that counts up (instant under reduced motion)
    LETool.compare(el)        -> wires a .tl-compare slider
+   LETool.saveAll(files, zip)-> saves [{ blob, name }]: one by one, or as one ZIP called `zip` from LETool.ZIP_FROM files up
    LETool.announce(msg)      -> one polite sentence for screen readers
    LETool.media()            -> loads published pictures and clips (assets/photos/tools/media.json); runs on its own */
 (function (global) {
@@ -129,6 +130,45 @@
       btn.classList.add('is-morphing');
       setTimeout(function () { lab.textContent = btn._label; btn.classList.remove('is-morphing'); }, 90);
     }, 1500);
+  };
+
+  /* ---------- Saving a batch ----------
+     Browsers ask about, or block, a long run of separate downloads, so five files or more become one ZIP (LE.zip in
+     le-engine.js, loaded then). If the ZIP cannot be made, the files are saved one by one as before. */
+  T.ZIP_FROM = 5;
+  T.zips = function (n) { return n >= T.ZIP_FROM; };
+  var zipJob = null;
+  function zipper() {
+    if (global.LE && global.LE.zip) return Promise.resolve(global.LE.zip);
+    if (!zipJob) {
+      zipJob = new Promise(function (res, rej) {
+        var r = root(), s = doc.createElement('script');
+        s.src = (r && r.charAt(r.length - 1) !== '/' ? r + '/' : r) + 'assets/js/le-engine.js';
+        s.onload = function () { if (global.LE && global.LE.zip) res(global.LE.zip); else rej(new Error('zip')); };
+        s.onerror = function () { rej(new Error('zip')); };
+        doc.head.appendChild(s);
+      }).catch(function (e) { zipJob = null; throw e; });
+    }
+    return zipJob;
+  }
+  T.saveAll = function (files, zipName) {
+    files = (files || []).filter(function (f) { return f && f.blob; });
+    var one = function () {
+      files.forEach(function (f, i) { setTimeout(function () { IT.download(f.blob, f.name, { quiet: true }); }, i * 350); });
+      return { zip: false };
+    };
+    var total = files.reduce(function (n, f) { return n + f.blob.size; }, 0);
+    if (!T.zips(files.length) || total > 1e9) return Promise.resolve(one());
+    var used = {};
+    return zipper().then(function (zip) {
+      return Promise.all(files.map(function (f) {
+        /* two photos may share a name (IMG_0001 from two phones): the second becomes "IMG_0001 (2)" */
+        var name = f.name, k = name.toLowerCase(), n = 1;
+        while (used[k]) { n++; name = f.name.replace(/(\.[^.]+)?$/, ' (' + n + ')$1'); k = name.toLowerCase(); }
+        used[k] = 1;
+        return f.blob.arrayBuffer().then(function (b) { return { name: name, data: new Uint8Array(b) }; });
+      })).then(function (list) { IT.download(zip(list), zipName || 'pictures.zip', { quiet: true }); return { zip: true }; });
+    }).catch(one);
   };
 
   /* ---------- Before/after compare ---------- */
@@ -497,7 +537,7 @@
     };
     Array.prototype.forEach.call(doc.querySelectorAll('img[data-tl-src]'), function (img) {
       var f = img.getAttribute('data-tl-src');
-      if (!has[f]) return;
+      if (!has[f]) { img.classList.remove('le-iw'); if (img.parentNode) img.parentNode.classList.remove('le-iwp'); return; }   /* no picture coming: the drawing under it shows, without the loading shimmer (app.js) */
       var go = function () {
         img.addEventListener('load', function () { img.parentNode.classList.add('has-img'); }, { once: true });
         img.src = base + f;

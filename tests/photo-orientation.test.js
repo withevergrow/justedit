@@ -92,4 +92,22 @@ cases['Design Studio: an EXIF 6 photo added through the Uploads path is placed p
   await page.context().close();
 };
 
+cases['Remove objects and Enhance photo open an EXIF 6 photo upright'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'desktop', 'Instagram post');
+  await page.evaluate(MK);
+  const arr = await page.evaluate(async () => Array.from(new Uint8Array(await (await window.__mk(1600, 1080, 6)).arrayBuffer())));
+  await h.addPhoto(page, { name: 'phone.jpg', mimeType: 'image/jpeg', buffer: Buffer.from(arr) });
+  await page.evaluate(() => { const L = window.LEStudio.scene.layers().slice(-1)[0]; window.LEStudio.scene.select([L.id]); window.LEStudio.cmd('eraseObjects'); });
+  await page.waitForFunction(() => window.LEStudioEraser && window.LEStudioEraser.state().open, null, { timeout: 30000 });
+  const e = await page.evaluate(() => { const cv = window.LEStudioEraser.pixels(), p = cv.getContext('2d').getImageData(cv.width - 60, 60, 1, 1).data; return { w: cv.width, h: cv.height, tr: p[0] > 200 && p[1] < 80 }; });
+  h.assert(e.h > e.w && e.tr, 'the object remover has it upright: ' + JSON.stringify(e));
+  await page.click('.bench [data-act="cancel"]');
+  await page.waitForFunction(() => !document.querySelector('.bench'));
+  await page.evaluate(() => { const L = window.LEStudio.scene.layers().slice(-1)[0]; window.LEStudio.scene.select([L.id]); window.LEStudio.cmd('enhancePhoto'); });
+  await page.waitForFunction(() => window.LEStudioEnhance && window.LEStudioEnhance.state().open, null, { timeout: 30000 });
+  const n = await page.evaluate(() => window.LEStudioEnhance.state());
+  h.assert(n.height > n.width, 'the photo enhancer has it upright: ' + n.width + ' x ' + n.height);
+  await page.context().close();
+};
+
 module.exports = cases;

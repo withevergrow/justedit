@@ -57,7 +57,7 @@ const CATS = [
 const TOOLS = [
   ['image', 'image-compressor', 'Image Compressor', 'Shrink JPG, PNG & WebP file size without visible quality loss.', 'compress'],
   ['image', 'image-resizer', 'Image Resizer', 'Resize photos to exact pixels, percent or social presets.', 'resize'],
-  ['image', 'image-converter', 'Image Converter', 'Convert between JPG, PNG and WebP in bulk.', 'convert'],
+  ['image', 'image-converter', 'Image Converter', 'Convert HEIC, JPG, PNG and WebP in bulk.', 'convert'],
   ['image', 'image-cropper', 'Image Cropper', 'Crop to any size or aspect ratio like 1:1 or 16:9.', 'crop'],
   ['image', 'rotate-flip-image', 'Rotate & Flip Image', 'Rotate by any angle and mirror horizontally or vertically.', 'rotate'],
   ['image', 'watermark-image', 'Watermark Image', 'Stamp text or a logo on photos, once or tiled.', 'stamp'],
@@ -585,10 +585,11 @@ function asUrl(f) { return './' + (f.endsWith('index.html') ? f.replace(/index\.
    binaries (models, .wasm, images, fonts), because CloudFront only compresses the content types on its list. */
 const EXPERT = /^assets\/js\/(fx|expert)\/|^assets\/css\/expert\.css$/;
 /* assets/models/pro/ (100-480 MB each) is left out: each large background remover downloads only when the person picks it
-   (le-bgremove-pro.js), never as part of a pack. */
+   (le-bgremove-pro.js), never as part of a pack. The same goes for the object remover (assets/models/inpaint/, 28 and
+   208 MB) and the photo enhancer (assets/models/enhance/). */
 /* The text reader's models likewise: High accuracy (about 139 MB), the per-script readers and the line-orientation model
    download only when a read needs them. Only the Standard reader (about 31 MB) is part of the model packs. */
-const MODELS = /^assets\/models\/(?!pro\/|ocr\/paddle\/)|^assets\/models\/ocr\/paddle\/ppocr6-small-(?:det|rec)\.onnx$|^assets\/models\/ocr\/paddle\/ppocr6-small-rec\.dict\.txt$|^assets\/vendor\/ort\/|^assets\/vendor\/tesseract\//;
+const MODELS = /^assets\/models\/(?!pro\/|inpaint\/|enhance\/|ocr\/paddle\/)|^assets\/models\/ocr\/paddle\/ppocr6-small-(?:det|rec)\.onnx$|^assets\/models\/ocr\/paddle\/ppocr6-small-rec\.dict\.txt$|^assets\/vendor\/ort\/|^assets\/vendor\/tesseract\//;
 const FONT_LIBRARY = /^assets\/fonts\/library\//;
 const ICON_PACKS = /^assets\/data\/withicons\//;
 const PACK_MB = 1024 * 1024;
@@ -1464,7 +1465,7 @@ function buildAgentsSW(files) {
    key that is code (.js, .mjs, .wasm): the model store only ever holds model payloads. Not precached (ON_DEMAND). */
 const MODELS_JSON = 'assets/data/models.json';
 const MODEL_CATALOGUES = ['assets/js/le-bgremove.js', 'assets/js/le-bgremove-pro.js', 'assets/js/le-detect.js', 'assets/js/le-maps.js',
-  'assets/js/le-pet-brain.js', 'assets/js/le-upscale.js', 'assets/js/le-pdf-ocr.js', 'assets/js/le-ocr-paddle.js', 'assets/js/raw/le-raw-layer.js'];
+  'assets/js/le-pet-brain.js', 'assets/js/le-upscale.js', 'assets/js/le-pdf-ocr.js', 'assets/js/le-ocr-paddle.js', 'assets/js/le-inpaint.js', 'assets/js/le-enhance.js', 'assets/js/raw/le-raw-layer.js'];
 const MODEL_LICENCE_DEFAULT = { 'assets/js/le-pdf-ocr.js': 'Apache-2.0 (tessdata_fast)', 'assets/js/le-ocr-paddle.js': 'Apache-2.0 (PaddleOCR models, PaddlePaddle)' };
 const SHA_CACHE_FILE = path.join(ROOT, 'node_modules', '.cache', 'justedit', 'model-sha256.json');
 const isUrl = (u) => /^[a-z][a-z0-9+.-]*:/i.test(u) || /^\/\//.test(u);

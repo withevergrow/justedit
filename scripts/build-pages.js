@@ -55,6 +55,7 @@ const ICONS = {
   link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
   code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
   spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/>',
+  eraser: '<path d="M9 20h11"/><path d="m4.6 14.2 9-9a2 2 0 0 1 2.8 0l3 3a2 2 0 0 1 0 2.8L12.3 18 9 20l-4.4-4.4a1 1 0 0 1 0-1.4z"/><path d="m9.6 9.2 5.4 5.4"/>',
   eye: '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
   send: '<path d="m22 2-7 20-4-9-9-4z"/><path d="M22 2 11 13"/>',
   search: '<circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/>',
@@ -257,7 +258,11 @@ const FAM_ALT = {
   class: 'The certificate maker with a finished certificate',
   invoice: 'A GST tax invoice ready to fill in',
 };
-function stillFor(e) { const f = fam(e); const rel = f && pick(['assets/photos/pages/fam/fam-' + f + '.webp']); return rel ? Object.assign(media(rel), { alt: FAM_ALT[f] || '' }) : null; }
+function stillFor(e) {
+  const own = 'assets/photos/pages/still/' + e.id + '.webp';   /* a page's own picture (data: stillAlt says what it shows) */
+  if (has(own)) return Object.assign(media(own), { alt: e.stillAlt || e.title });
+  const f = fam(e); const rel = f && pick(['assets/photos/pages/fam/fam-' + f + '.webp']); return rel ? Object.assign(media(rel), { alt: FAM_ALT[f] || '' }) : null;
+}
 function clipFor(e) {
   const names = e.clip ? [e.clip] : e.kind === 'feature' ? FAM_CLIP[fam(e)] : HUB_CLIP[e.id];
   for (const n of names || []) {
@@ -679,11 +684,11 @@ const HS = {
     cats: [['popular', 'Popular'], ['edit', 'Edit & Retouch'], ['crop', 'Crop & Resize'], ['effects', 'Effects'], ['convert', 'Convert'], ['make', 'Templates & makers']],
     /* Kinds by entry id (an entry may have several). Anything in a "Templates" or "Quick makers" group is also "make". */
     tags: {
-      popular: ['background-remover', 'photo-editor', 'collage-maker', 'social-sizes', 'template-gallery', 'text-on-photos', 'upscale-image', 'passport-size-photo-maker', 'tool:image-compressor', 'tool:image-resizer', 'tool:image-cropper', 'compress-image-to-50kb'],
-      edit: ['photo-editor', 'photo-backgrounds', 'text-on-photos', 'background-remover', 'font-library', 'brand-kit', 'expert', 'colour-grading', 'portrait-retouching', 'raw-develop', 'hdr-merge', 'product-shadows', 'upscale-image', 'upscale', 'compare', 'redact-photo', 'meme', 'tool:image-filters', 'tool:watermark-image', 'tool:color-picker', 'tool:photo-privacy'],
+      popular: ['background-remover', 'photo-editor', 'photo-enhancer', 'object-remover', 'collage-maker', 'social-sizes', 'template-gallery', 'text-on-photos', 'upscale-image', 'passport-size-photo-maker', 'tool:image-compressor', 'tool:image-resizer', 'tool:image-cropper', 'compress-image-to-50kb'],
+      edit: ['photo-editor', 'photo-enhancer', 'object-remover', 'photo-backgrounds', 'text-on-photos', 'background-remover', 'font-library', 'brand-kit', 'expert', 'colour-grading', 'portrait-retouching', 'raw-develop', 'hdr-merge', 'product-shadows', 'upscale-image', 'upscale', 'compare', 'redact-photo', 'meme', 'tool:image-filters', 'tool:watermark-image', 'tool:color-picker', 'tool:photo-privacy'],
       crop: ['social-sizes', 'export-every-size', 'thumbnail-maker', 'carousel-maker', 'passport-size-photo-maker', 'resize-signature', 'compress-image-to-10kb', 'compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb', 'tool:image-compressor', 'tool:image-resizer', 'tool:image-cropper', 'tool:rotate-flip-image', 'upscale'],
       effects: ['batch-edit', 'colour-grading', 'creative-effects', 'film-looks', 'photo-backgrounds', 'product-shadows', 'frames', 'collage-maker', 'recap-collage', 'photobooth-strip', 'tool:image-filters', 'tool:svg-shape-generator'],
-      convert: ['png-to-jpg', 'jpg-to-png', 'webp-to-png', 'webp-to-jpg', 'png-to-webp', 'jpg-to-webp', 'avif-to-jpg', 'tool:image-converter', 'tool:image-to-base64', 'tool:favicon-generator', 'export-every-size', 'open-design-format', 'embed-design', 'template-links'],
+      convert: ['heic-to-jpg', 'png-to-jpg', 'jpg-to-png', 'webp-to-png', 'webp-to-jpg', 'png-to-webp', 'jpg-to-webp', 'avif-to-jpg', 'tool:image-converter', 'tool:image-to-base64', 'tool:favicon-generator', 'export-every-size', 'open-design-format', 'embed-design', 'template-links'],
     },
     tagGroups: { make: /templates|makers/i },
     studio: ['../studio/', 'Edit a photo in the studio'], second: ['../recipes/', 'Browse photo recipes'],
@@ -1067,8 +1072,8 @@ const TL_FAMILIES = [
   { id: 'image', title: 'Images', icon: 'image', sections: [
     { id: 'resize', title: 'Resize and shrink', icon: 'resize', line: 'Make a photo lighter, smaller or a new shape.', items: ['tool:image-compressor', 'tool:image-resizer', 'tool:image-cropper', 'tool:rotate-flip-image', 'upscale'] },
     { id: 'forms', title: 'Exact sizes for forms', icon: 'compress', line: 'Meet the file size or photo size an online form asks for.', items: ['compress-image-to-10kb', 'compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb', 'resize-signature', 'passport-size-photo-maker'] },
-    { id: 'formats', title: 'Change the format', icon: 'convert', convert: true, line: 'Turn one kind of picture file into another.', items: ['tool:image-converter', 'png-to-jpg', 'jpg-to-png', 'webp-to-png', 'webp-to-jpg', 'png-to-webp', 'jpg-to-webp', 'avif-to-jpg', 'tool:image-to-base64', 'tool:favicon-generator'] },
-    { id: 'edit', title: 'Edit and decorate', icon: 'sliders', line: 'Adjust, caption, frame, compare and sample colours.', items: ['tool:image-filters', 'tool:watermark-image', 'meme', 'frames', 'compare', 'tool:color-picker', 'tool:mockup-generator'] },
+    { id: 'formats', title: 'Change the format', icon: 'convert', convert: true, line: 'Turn one kind of picture file into another.', items: ['tool:image-converter', 'heic-to-jpg', 'png-to-jpg', 'jpg-to-png', 'webp-to-png', 'webp-to-jpg', 'png-to-webp', 'jpg-to-webp', 'avif-to-jpg', 'tool:image-to-base64', 'tool:favicon-generator'] },
+    { id: 'edit', title: 'Edit and decorate', icon: 'sliders', line: 'Enhance, clean up, caption, frame and compare.', items: ['photo-enhancer', 'object-remover', 'tool:image-filters', 'tool:watermark-image', 'meme', 'frames', 'compare', 'tool:color-picker', 'tool:mockup-generator'] },
     { id: 'make-shapes', title: 'Make shapes', icon: 'shapes', line: 'Vector shapes and patterns drawn from mathematics, physics and nature.', items: ['tool:svg-shape-generator'] },
     { id: 'photo-safety', title: 'Photo privacy', icon: 'shield', line: 'See and remove what a photo gives away before you share it.', items: ['tool:photo-privacy', 'metadata', 'redact-photo'] },
   ] },

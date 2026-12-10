@@ -424,6 +424,8 @@
 
   /* ---------- HEIC (iPhone photos) on every page ----------
      IT.isHeic(file)      -> Promise<boolean>, from the file's first bytes (ISO "ftyp" with a HEIC/HEIF brand), else its name
+     IT.heicCanvas(file)  -> Promise<canvas> the photo's own pixels (rotation applied)
+     IT.loadPixels(file)  -> Promise<img|canvas> like IT.loadImage, but a HEIC photo is not squeezed through a JPEG first
      IT.heicToJpeg(file)  -> Promise<File> a JPEG of the photo (rotation applied), named like the original with .jpg
      IT.heicReady(files)  -> Promise<files>: HEIC files this browser cannot decode become JPEGs, the rest pass through */
   var HEIC_BRAND = /^(heic|heix|heim|heis|hevc|hevx|hevm|hevs|mif1|msf1|mif2)$/, AVIF_BRAND = /^(avif|avis)$/;
@@ -456,8 +458,14 @@
     }
     return heicJob;
   }
+  IT.heicCanvas = function (file) { return heicModule().then(function (H) { return H.decode(file); }); };
+  IT.loadPixels = function (file) {
+    return IT.isHeic(file).then(function (yes) {
+      return yes ? imgFrom(file).catch(function () { return IT.heicCanvas(file); }) : IT.loadImage(file);
+    });
+  };
   IT.heicToJpeg = function (file) {
-    return heicModule().then(function (H) { return H.decode(file); }).then(function (cv) {
+    return IT.heicCanvas(file).then(function (cv) {
       return new Promise(function (res, rej) {
         cv.toBlob(function (b) {
           if (!b) { rej(new Error('Could not convert that HEIC photo.')); return; }

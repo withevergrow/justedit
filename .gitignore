@@ -8,6 +8,9 @@ node_modules/
 /assets/models/pro/
 # AI upscaler model built by `node scripts/fetch-models.js upscale` (5 MB; uploaded to S3 by scripts/deploy.sh)
 /assets/models/upscale/
+# object remover (28 and 208 MB) and photo enhancer models, for tests: `node scripts/fetch-models.js inpaint` and `... enhance`
+/assets/models/inpaint/
+/assets/models/enhance/
 __pycache__/
 
 # maps lab: larger depth candidates fetched by scripts/fetch-maps-models.js

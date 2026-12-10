@@ -10,7 +10,7 @@
  *   - A running tool shows its progress on its own card (download in MB, then "Working on this device"), with Cancel.
  *     The result is ordinary undo history; a toast offers Undo for all of it at once.
  * The tools themselves live in their modules: le-studio-cutout.js (LEStudioCutout: run, putOn, refine, editor),
- * le-studio-photo.js (photoTextBehind, which opens the Text behind dialog), le-studio-upscale.js (Apps > Upscale), le-studio-panels.js (auto-enhance),
+ * le-studio-eraser.js (eraseObjects), le-studio-enhance.js (enhancePhoto), le-studio-photo.js (photoTextBehind, which opens the Text behind dialog), le-studio-upscale.js (Apps > Upscale), le-studio-panels.js (auto-enhance),
  * le-recommend.js (suggestFor), Expert mode (Light tool, face-aware liquify) and the PDF Studio's Scan panel.
  *
  * window.LEStudioAI: { tools() -> [{ id, name, group, status }], run(toolId, layerId?) -> Promise, cancel(), state() }
@@ -36,6 +36,8 @@
     'yolos_tiny_q8': ['assets/models/pro/detect/yolos_tiny_q8.onnx', 9661148],
     'realesr-general-x4v3': ['assets/models/upscale/realesr-general-x4v3.onnx', 4866420],
     'depth_anything_v2_small_q4': ['assets/models/maps/depth_anything_v2_small_q4.onnx', 15737423],
+    'migan-512': ['assets/models/inpaint/migan-512.onnx', 28079181],
+    'lama-512': ['assets/models/inpaint/lama-512.onnx', 208044816],
     'face_detector': ['assets/models/maps/face_detector.onnx', 228409],
     'face_landmarks': ['assets/models/maps/face_landmarks.onnx', 2557688],
     'face_blendshapes': ['assets/models/maps/face_blendshapes.onnx', 992811]
@@ -56,6 +58,10 @@
       kw: 'text behind headline poster magazine cover depth word', run: runTextBehind },
     { id: 'pick', group: 'photos', name: 'Choose what to keep', desc: 'Finds people, pets and objects. Keep the ones you want.', icon: 'grid', art: 'pick', photo: true, need: [['yolos_tiny_q8'], CUT], opens: true,
       kw: 'detect objects subjects select magic several people pets keep remove', run: openPick },
+    { id: 'erase', group: 'photos', name: 'Remove objects', desc: 'Paint over a person, sign or mark and it is gone.', icon: 'eraser', art: 'icon', photo: true, need: [['migan-512', 'lama-512']], opens: true,
+      kw: 'object remover erase eraser people person photobomber text date stamp wire blemish clean up inpaint delete magic', run: function (c) { c.cmd('eraseObjects'); return Promise.resolve({ opened: true }); } },
+    { id: 'photofix', group: 'photos', name: 'Enhance a photo', desc: 'Clears up dark, grainy, blurry and old photos.', icon: 'wand', art: 'enhance', photo: true, need: [['realesr-general-x4v3']], opens: true,
+      kw: 'enhance enhancer improve quality sharpen unblur deblur denoise noise grain restore old face clear dark', run: function (c) { c.cmd('enhancePhoto'); return Promise.resolve({ opened: true }); } },
     { id: 'upscale', group: 'photos', name: 'Make it bigger and sharper', desc: 'Up to 4 times the pixels, for print or a large screen.', icon: 'upscale', art: 'up', photo: true, need: [['realesr-general-x4v3']], opens: true,
       kw: 'upscale enlarge resolution sharpen hd bigger quality print', run: openUpscale },
     { id: 'enhance', group: 'photos', name: 'Fix light and colour', desc: 'One tap evens out a dark or dull photo.', icon: 'adjust', art: 'enhance', photo: true, need: null,

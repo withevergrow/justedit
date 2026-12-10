@@ -552,6 +552,13 @@
 
     cards.crop.head.classList.toggle('is-on', isCropped(img));
 
+    /* Row 2: the two AI jobs, each a full-screen editor (le-studio-eraser.js, le-studio-enhance.js). */
+    var row2 = el('div', 'ph-cards-2');
+    wrap.appendChild(row2);
+    var ai = function (cmd) { return function () { mine(c, id); withFull(c, id).then(function () { if (c.L(id)) { mine(c, id); c.cmd(cmd); } }); }; };
+    card(c, row2, { id: 'erase', title: 'Remove objects', icon: 'eraser', half: true, action: true, help: 'apps.erase', sub: 'People, text, marks', onOpen: ai('eraseObjects') });
+    card(c, row2, { id: 'enhance', title: 'Enhance photo', icon: 'wand', half: true, action: true, help: 'apps.enhance', sub: 'Clearer and sharper', onOpen: ai('enhancePhoto') });
+
     /* Adjust, with four one-tap fixes. */
     var n = adjustCount(img);
     cards.adjust = card(c, wrap, {

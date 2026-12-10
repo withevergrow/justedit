@@ -10,6 +10,9 @@
  *   node scripts/fetch-models.js pro --only=ben2 # one of birefnet-lite, birefnet, ben2
  *   node scripts/fetch-models.js upscale         # the AI upscaler into assets/models/upscale/ (5 MB, pinned Hugging Face file, hash checked)
  *   node scripts/fetch-models.js upscale --build # or export it from the official weights (needs Python with torch and onnx)
+ *   node scripts/fetch-models.js inpaint         # the object remover's two models into assets/models/inpaint/ (236 MB)
+ *   node scripts/fetch-models.js enhance         # the photo enhancer's Best model into assets/models/enhance/ (67 MB)
+ *   node scripts/fetch-models.js faces           # its face model, exported from Tencent's weights (349 MB download; Python with torch and onnx)
  *   node scripts/fetch-models.js --webgpu        # re-fetch the onnxruntime-web WebGPU build (already vendored in assets/vendor/ort-webgpu/)
  *
  * "pro" downloads the sources into assets/models/local/pro-src/, checks their SHA-256, then runs
@@ -159,6 +162,49 @@ async function fetchUpscale() {
   fs.renameSync(out + '.dl', out);
   console.log('ok      ' + UPSCALE_OUT.file + ' ' + UPSCALE_HF.bytes + ' bytes ' + sum);
 }
+/* The object remover (assets/js/le-inpaint.js) and the photo enhancer (assets/js/le-enhance.js): the very files the app downloads. */
+const SETS = {
+  inpaint: [
+    { file: 'migan-512.onnx', url: HF + 'andraniksargsyan/migan/resolve/406830d0fa60666da0071c342ad2fbc8f30c5c64/migan_pipeline_v2.onnx', bytes: 28079181, sha256: '6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b', licence: 'MIT' },
+    { file: 'lama-512.onnx', url: HF + 'Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx', bytes: 208044816, sha256: '1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6', licence: 'Apache-2.0' }
+  ],
+  enhance: [
+    { file: 'realesrgan-x4plus.onnx', url: HF + 'jonathanst29/tinier-upscale-models/resolve/899dc1e4b22bbf1955c2f1739c085edc080cb366/realesrgan-x4plus.onnx', bytes: 67051618, sha256: '4ed6a45a8185bde6c8d7c7790a6e80e3c5b9f608946f634021068dd0fd0473c8', licence: 'BSD-3-Clause' }
+  ]
+};
+async function fetchSet(name) {
+  const outDir = path.join(ROOT, 'assets', 'models', name);
+  fs.mkdirSync(outDir, { recursive: true });
+  for (const m of SETS[name]) {
+    const out = path.join(outDir, m.file);
+    if (fs.existsSync(out) && await sha256(out) === m.sha256) { console.log(m.file + ': already present'); continue; }
+    console.log(m.file + ': ' + Math.round(m.bytes / 1e6) + ' MB from Hugging Face (pinned), ' + m.licence);
+    await get(m.url, out + '.dl');
+    const sum = await sha256(out + '.dl');
+    if (sum !== m.sha256 || fs.statSync(out + '.dl').size !== m.bytes) { fs.unlinkSync(out + '.dl'); throw new Error(m.file + ': SHA-256 ' + sum + ' does not match ' + m.sha256); }
+    fs.renameSync(out + '.dl', out);
+    console.log('ok      ' + m.file + ' ' + m.bytes + ' bytes ' + sum);
+  }
+}
+/* The enhancer's face model (owner exception, assets/vendor/LICENSES.md): exported from the official weights. What the export gave here
+   (torch 2.x cpu, opset 17) must match FACES in assets/js/le-enhance.js, which the app checks after download; a different
+   toolchain may give different bytes, and then both change together. */
+const FACES_SRC = { file: 'GFPGANv1.4.pth', url: 'https://github.com/TencentARC/GFPGAN/releases/download/v1.3.0/GFPGANv1.4.pth', bytes: 348632874, sha256: 'e2cd4703ab14f4d01fd1383a8a8b266f9a5833dacee8e6a79d3bf21a1b6be5ad' };
+const FACES_OUT = { file: 'gfpgan-1.4.onnx', bytes: 170276140, sha256: '7fae344a1f62c8d01e3f7d19becec7a5e91e0f0dccac1933a00b52fbff82ef73' };
+async function buildFaces() {
+  const srcDir = path.join(ROOT, 'assets', 'models', 'local', 'faces-src'), outDir = path.join(ROOT, 'assets', 'models', 'enhance');
+  fs.mkdirSync(srcDir, { recursive: true });
+  fs.mkdirSync(outDir, { recursive: true });
+  const out = path.join(outDir, FACES_OUT.file), src = path.join(srcDir, FACES_SRC.file);
+  if (fs.existsSync(out) && await sha256(out) === FACES_OUT.sha256) { console.log(FACES_OUT.file + ': already present'); return; }
+  if (!(fs.existsSync(src) && fs.statSync(src).size === FACES_SRC.bytes)) { console.log('faces source: 349 MB from GitHub (TencentARC/GFPGAN v1.3.0)'); await get(FACES_SRC.url, src); }
+  const got = await sha256(src);
+  if (got !== FACES_SRC.sha256) throw new Error(FACES_SRC.file + ': SHA-256 ' + got + ' does not match ' + FACES_SRC.sha256 + '. Delete it and try again.');
+  const py = process.env.PYTHON || (process.platform === 'win32' ? 'python' : 'python3');
+  cp.execFileSync(py, [path.join(__dirname, 'models', 'export_gfpgan.py'), '--weights', src, '--out', out], { stdio: 'inherit' });
+  const size = fs.statSync(out).size, sum = await sha256(out);
+  console.log((size === FACES_OUT.bytes && sum === FACES_OUT.sha256 ? 'ok      ' : 'DIFFERS ') + FACES_OUT.file + ' ' + size + ' bytes ' + sum);
+}
 async function buildUpscale() {
   const srcDir = path.join(ROOT, 'assets', 'models', 'local', 'upscale-src');
   const outDir = path.join(ROOT, 'assets', 'models', 'upscale');
@@ -179,6 +225,11 @@ async function buildUpscale() {
   const args = process.argv.slice(2);
   const want = args.filter((a) => !a.startsWith('--'));
   if (want.includes('upscale')) { await (args.includes('--build') ? buildUpscale() : fetchUpscale()); if (want.length === 1) return; }
+  const sets = want.filter((w) => SETS[w] || w === 'faces');
+  if (sets.length) {
+    for (const w of sets) await (w === 'faces' ? buildFaces() : fetchSet(w));
+    if (sets.length === want.length) return;
+  }
   if (want.includes('pro')) {
     const only = (args.find((a) => a.startsWith('--only=')) || '--only=').slice(7).split(',').filter(Boolean);
     await buildPro(only);

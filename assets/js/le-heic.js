@@ -152,10 +152,33 @@
     delete pending[m.id];
     if (m.ok) p.res(m); else p.rej(new Error(m.why || m.error || 'This HEIC photo could not be opened.'));
   }
+  /* iPhone photos are saved in the wider Display P3 colours, and the decoder hands back those numbers as they are. Read as
+     plain sRGB they look washed out, so the file's colour box ('colr') decides how the pixels are labelled: nclx with
+     primaries 12, or an ICC profile named "Display P3". The canvas then converts them. */
+  function isP3(buf) {
+    var b = new Uint8Array(buf, 0, Math.min(buf.byteLength, 262144)), i, j, n = b.length - 12;
+    for (i = 4; i < n; i++) {
+      if (b[i] !== 0x63 || b[i + 1] !== 0x6F || b[i + 2] !== 0x6C || b[i + 3] !== 0x72) continue;   /* colr */
+      var kind = String.fromCharCode(b[i + 4], b[i + 5], b[i + 6], b[i + 7]);
+      if (kind === 'nclx' && b[i + 8] === 0 && b[i + 9] === 12) return true;
+      if (kind !== 'prof' && kind !== 'rICC') continue;
+      var end = Math.min(b.length, i + ((b[i - 4] << 24 | b[i - 3] << 16 | b[i - 2] << 8 | b[i - 1]) >>> 0)), s = '';
+      for (j = i + 8; j < end; j++) if (b[j] > 31 && b[j] < 127) s += String.fromCharCode(b[j]);
+      if (/Display P3/.test(s)) return true;
+    }
+    return false;
+  }
+  function pixels(r, p3) {
+    var px = new Uint8ClampedArray(r.data);
+    if (p3) { try { return new ImageData(px, r.width, r.height, { colorSpace: 'display-p3' }); } catch (e) { /* an older browser: plain colours */ } }
+    return new ImageData(px, r.width, r.height);
+  }
   function decode(blob) {
+    var p3 = false;
     return load().then(function (m) {
       return (blob.arrayBuffer ? blob.arrayBuffer() : new Response(blob).arrayBuffer()).then(function (buf) {
         var id = ++seq;
+        p3 = isP3(buf);
         return new Promise(function (res, rej) {
           pending[id] = { res: res, rej: rej };
           m.worker.postMessage({ id: id, cmd: 'decode', buf: buf }, [buf]);
@@ -164,7 +187,7 @@
     }).then(function (r) {
       var cv = document.createElement('canvas');
       cv.width = r.width; cv.height = r.height;
-      cv.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(r.data), r.width, r.height), 0, 0);
+      cv.getContext('2d').putImageData(pixels(r, p3), 0, 0);
       return cv;
     });
   }
@@ -174,6 +197,7 @@
     decode: decode,
     load: load,
     isCached: cached,
+    _isP3: isP3,   /* for tests */
     info: function () { return MODULE; },
     licenceNotice: licenceNotice,
     unload: function () { if (mod) { mod.worker.terminate(); mod = null; } },

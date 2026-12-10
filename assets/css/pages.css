@@ -515,7 +515,7 @@
 .pg-kit .pg-chip { position: absolute; left: calc(var(--k-frame-pad) + 12px); bottom: calc(var(--k-frame-pad) + 12px); z-index: 3; display: inline-flex; align-items: center; gap: 7px; padding: 7px 12px; border-radius: var(--k-r-chip); background: var(--k-ink); color: var(--k-page); font: 650 var(--k-fs-xs)/1.2 var(--k-font-label); box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.6); }
 .pg-kit .pg-chip i { width: 7px; height: 7px; border-radius: 50%; background: var(--k-ok); box-shadow: 0 0 0 2px color-mix(in srgb, var(--k-page) 40%, transparent); }
 .pg-kit .pg-cut { position: absolute; z-index: 2; right: -3%; top: -12%; width: 26%; max-width: 200px; height: auto; transform: rotate(8deg); }
-@media (max-width: 899px) { .pg-kit .pg-stage { max-width: 640px; } .pg-kit .pg-cut { width: 22%; top: -9%; } }
+@media (max-width: 899px) { .pg-kit .pg-stage { max-width: 640px; } .pg-kit .pg-cut { width: 22%; top: 2%; /* stacked: the trust line is right above */ } }
 @media (max-width: 559px) { .pg-kit .pg-frame-art { aspect-ratio: 1 / 0.86; } }
 
 /* Every tool and any hub without a job photo keep a clean field. */

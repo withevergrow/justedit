@@ -104,6 +104,75 @@ module.exports = {
     await page.close();
   },
 
+  'HEIC to JPG page: one photo saves as a JPG at its real size, read once (no JPEG in between)': async ({ browser, base, h }) => {
+    const page = await h.open(browser, base, '/heic-to-jpg/', 'desktop');
+    await page.waitForFunction(() => window.IT && window.IT.loadPixels && window.LETool && window.LE && window.LE.downloads);
+    await allowDownload(page);
+    h.assert(/\.heic/.test(await page.getAttribute('input[type=file]', 'accept') || ''), 'the picker lists .heic');
+    await page.evaluate(() => { const j = IT.heicToJpeg; window.__viaJpeg = 0; IT.heicToJpeg = (f) => { window.__viaJpeg++; return j(f); }; });
+    await page.setInputFiles('input[type=file]', HEIC);
+    await page.waitForFunction(() => !document.getElementById('dl-all').disabled, null, { timeout: 20000 });
+    const r = await page.evaluate(() => ({ meta: document.querySelector('.tl-card-meta').textContent, badge: document.querySelector('.tl-save').textContent, via: window.__viaJpeg, dl: document.getElementById('dl-all').textContent }));
+    h.assert(/160\s*×\s*120/.test(r.meta), 'real size: ' + r.meta);
+    h.assert.equal(r.badge, 'JPG', 'the card says JPG');
+    h.assert.equal(r.via, 0, 'the photo was not squeezed through a JPEG first');
+    const d = await h.capture(page, () => page.click('#dl-all'));
+    const i = h.imageInfo(d.buf);
+    h.assert(i.type === 'jpeg' && i.w === 160 && i.h === 120 && /\.jpg$/.test(d.name), 'downloaded ' + JSON.stringify(i) + ' ' + d.name);
+    h.assert(!/—/.test(await page.textContent('main')), 'no em dash on the page');
+    await cleanUp(page);
+    h.assert.noErrors(page);
+    await page.close();
+  },
+
+  'HEIC to JPG page: five or more photos come as one ZIP, with two of the same name kept apart': async ({ browser, base, h }) => {
+    const page = await h.open(browser, base, '/heic-to-jpg/', 'desktop');
+    await page.waitForFunction(() => window.IT && window.IT.loadPixels && window.LETool && window.LE && window.LE.downloads);
+    await allowDownload(page);
+    const buf = fs.readFileSync(HEIC);
+    const names = ['IMG_1.HEIC', 'IMG_2.HEIC', 'IMG_3.HEIC', 'IMG_4.HEIC', 'photo é.heic', 'IMG_1.heic'];
+    await page.setInputFiles('input[type=file]', names.map((name) => ({ name, mimeType: 'image/heic', buffer: buf })));
+    await page.waitForFunction(() => /Download 6 files \(ZIP\)/.test(document.getElementById('dl-all').textContent) && !document.getElementById('dl-all').disabled, null, { timeout: 30000 });
+    const d = await h.capture(page, () => page.click('#dl-all'));
+    h.assert(/\.zip$/.test(d.name), 'a zip: ' + d.name);
+    const got = await page.evaluate(async (arr) => {
+      const u = new Uint8Array(arr), dv = new DataView(u.buffer), out = [];
+      for (let o = 0; dv.getUint32(o, true) === 0x04034b50;) {
+        const len = dv.getUint32(o + 18, true), nl = dv.getUint16(o + 26, true);
+        out.push({ name: new TextDecoder().decode(u.slice(o + 30, o + 30 + nl)), utf8: !!(dv.getUint16(o + 6, true) & 0x800), jpg: u[o + 30 + nl] === 0xFF && u[o + 31 + nl] === 0xD8 });
+        o += 30 + nl + len;
+      }
+      return out;
+    }, Array.from(d.buf));
+    h.assert.equal(got.map((x) => x.name).sort().join(), ['IMG_1 (2).jpg', 'IMG_1.jpg', 'IMG_2.jpg', 'IMG_3.jpg', 'IMG_4.jpg', 'photo é.jpg'].sort().join(), 'every photo is in it under its own name');
+    h.assert(got.every((x) => x.jpg && x.utf8), 'each one is a JPEG and the names are marked UTF-8');
+    await cleanUp(page);
+    h.assert.noErrors(page);
+    await page.close();
+  },
+
+  'iPhone colours: a Display P3 photo is converted, so its red is not dulled': async ({ browser, base, h }) => {
+    const page = await h.open(browser, base, '/heic-to-jpg/', 'desktop');
+    await page.waitForFunction(() => window.IT && window.IT.heicCanvas && window.LE && window.LE.downloads);
+    await allowDownload(page);
+    const r = await page.evaluate(async (b) => {
+      const px = async (bytes) => { const cv = await IT.heicCanvas(new File([bytes], 'IMG_5.HEIC')); const d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let s = 0; for (let i = 0; i < d.length; i += 4) s += Math.max(d[i], d[i + 1], d[i + 2]) - Math.min(d[i], d[i + 1], d[i + 2]); return s / (d.length / 4); };
+      const plain = new Uint8Array(b), p3 = new Uint8Array(b);
+      let at = -1;
+      for (let i = 0; i < p3.length - 10; i++) if (String.fromCharCode(...p3.slice(i, i + 8)) === 'colrnclx') at = i;
+      if (at >= 0) { p3[at + 8] = 0; p3[at + 9] = 12; }
+      const icc = new Uint8Array(64); icc.set([0, 0, 0, 60], 0); icc.set(Array.from('colrprof').map((c) => c.charCodeAt(0)), 4);
+      Array.from('Display P3').forEach((c, i) => { icc[20 + i * 2 + 1] = c.charCodeAt(0); });
+      const a = await px(plain), q = at >= 0 ? await px(p3) : null;
+      return { at, plain: a, p3: q, icc: LE.heic._isP3(icc.buffer), none: LE.heic._isP3(new Uint8Array(64).buffer) };
+    }, bytes());
+    h.assert.equal(r.icc, true, 'an ICC profile named Display P3 is recognised');
+    h.assert.equal(r.none, false, 'a file without a colour box is left alone');
+    if (r.at >= 0) h.assert(r.p3 !== r.plain, 'a photo tagged Display P3 is converted: ' + r.plain.toFixed(1) + ' to ' + r.p3.toFixed(1));
+    await cleanUp(page);
+    await page.close();
+  },
+
   'a "no" to the HEIC download says so plainly and fetches nothing': async ({ browser, base, h }) => {
     const page = await h.open(browser, base, '/image-cropper/', 'desktop');
     const reqs = [];

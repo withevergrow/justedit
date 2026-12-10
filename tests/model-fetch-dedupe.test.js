@@ -137,6 +137,9 @@ cases['an absent backup copy (404) fails gracefully as missing'] = async ({ brow
 cases['every model starts with Hugging Face (app-shipped reader data with this site) and ends with the backup at https://agents.justedit.io/models/<sha256>/<file>'] = async ({ h }) => {
   const j = require('../assets/data/models.json');
   const remote = j.models.filter((m) => m.sources.some((s) => /^https:/.test(s.url)));
+  /* Our own export with no public copy (docs/DEPLOY.md "Model downloads"): agents.justedit.io is its only source. Add nothing
+     here that has a Hugging Face copy. */
+  const NO_PUBLIC_COPY = ['gfpgan-1.4'];
   h.assert(remote.length >= 4, 'remote entries: ' + remote.length);
   remote.forEach((m) => {
     const last = m.sources[m.sources.length - 1];
@@ -145,6 +148,7 @@ cases['every model starts with Hugging Face (app-shipped reader data with this s
        English reading needs no outside request: those start with this site's own copy. */
     const appShipped = m.key === 'assets/models/ocr/eng.traineddata' || /\.dict\.txt$/.test(m.key);
     if (appShipped) h.assert(m.sources[0].host === 'site' && !/^https:/.test(m.sources[0].url), m.id + ' starts with this site');
+    else if (NO_PUBLIC_COPY.includes(m.id)) h.assert(m.sources.length === 1, m.id + ' has agents.justedit.io only; if it now has a public copy, take it out of NO_PUBLIC_COPY');
     else h.assert.equal(m.sources[0].host, 'huggingface', m.id + ' first source');
   });
 };

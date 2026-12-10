@@ -77,7 +77,7 @@ const SEARCH = [
   /* upload sizes, one page per conversion, Indian formats (keyword research, 22 Nov 2026) */
   ['compress image to 20kb', 'compress-image-to-20kb/'], ['resize image to 50kb', 'compress-image-to-50kb/'], ['image 100kb', 'compress-image-to-100kb/'],
   ['resize signature', 'resize-signature/'], ['passport size photo', 'passport-size-photo-maker/'], ['png to jpg', 'png-to-jpg/'], ['webp to png', 'webp-to-png/'],
-  ['jpg to webp', 'jpg-to-webp/'], ['avif', 'avif-to-jpg/'], ['compress pdf to 50kb', 'compress-pdf-to-50kb/'], ['pdf 300kb', 'compress-pdf-to-300kb/'],
+  ['jpg to webp', 'jpg-to-webp/'], ['avif', 'avif-to-jpg/'], ['heic to jpg', 'heic-to-jpg/'], ['iphone photo', 'heic-to-jpg/'], ['compress pdf to 50kb', 'compress-pdf-to-50kb/'], ['pdf 300kb', 'compress-pdf-to-300kb/'],
   ['gst bill format', 'gst-bill-format/'], ['salary slip format', 'salary-slip-format/'], ['credit note', 'credit-note-format/'],
 ];
 

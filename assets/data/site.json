@@ -21,14 +21,14 @@
       "launchLabel": "Edit a photo",
       "art": "collage",
       "sections": [
-        {"title": "Design in the studio", "items": ["photo-editor", "photo-backgrounds", "text-on-photos", "collage-maker", "social-sizes", "background-remover", "font-library", "brand-kit", "batch-edit", "thumbnail-maker", "quick-makers", "export-every-size"]},
+        {"title": "Design in the studio", "items": ["photo-editor", "photo-backgrounds", "text-on-photos", "collage-maker", "social-sizes", "background-remover", "object-remover", "photo-enhancer", "font-library", "brand-kit", "batch-edit", "thumbnail-maker"]},
         {"title": "Templates, invitations and print", "items": ["template-gallery", "invitation-maker", "wedding-invitations", "birthday-invitations", "menu-maker", "bulk-certificates", "upi-shop-display", "upscale-image"]},
         {"title": "Expert mode", "items": ["expert", "colour-grading", "creative-effects", "portrait-retouching", "raw-develop", "hdr-merge", "product-shadows"]},
-        {"title": "Share and keep", "items": ["carousel-maker", "process-replay", "template-links", "embed-design", "open-design-format"]},
+        {"title": "Share and keep", "items": ["export-every-size", "carousel-maker", "process-replay", "template-links", "embed-design", "open-design-format"]},
         {"title": "Quick fixes in the studio", "items": ["meme", "frames", "upscale", "compare", "redact-photo", "gradient-maker"]},
-        {"title": "Quick makers: posts and photos", "items": ["quote-cards", "review-cards", "receipt-lists", "milestone-cards", "palette-poster", "film-looks", "movie-poster", "album-cover", "front-page", "screenshot-beautifier", "photobooth-strip", "recap-collage", "link-preview-cards", "app-store-screenshots"]},
+        {"title": "Quick makers: posts and photos", "items": ["quick-makers", "quote-cards", "review-cards", "receipt-lists", "milestone-cards", "palette-poster", "film-looks", "movie-poster", "album-cover", "front-page", "screenshot-beautifier", "photobooth-strip", "recap-collage", "link-preview-cards", "app-store-screenshots"]},
         {"title": "Quick makers: print, events and business", "items": ["printables", "calendar-planner", "chore-charts", "labels-tags", "sticker-sheets", "photo-books", "mini-zines", "event-kit", "invitations-qr", "qr-posters", "wifi-sign", "pay-poster", "catalogue-maker", "menu-maker"]},
-        {"title": "Sizes and formats for online forms", "items": ["compress-image-to-10kb", "compress-image-to-20kb", "compress-image-to-50kb", "compress-image-to-100kb", "compress-image-to-200kb", "resize-signature", "passport-size-photo-maker", "png-to-jpg", "jpg-to-png", "webp-to-png", "webp-to-jpg", "png-to-webp", "jpg-to-webp", "avif-to-jpg"]},
+        {"title": "Sizes and formats for online forms", "items": ["compress-image-to-10kb", "compress-image-to-20kb", "compress-image-to-50kb", "compress-image-to-100kb", "compress-image-to-200kb", "resize-signature", "passport-size-photo-maker", "heic-to-jpg", "png-to-jpg", "jpg-to-png", "webp-to-png", "webp-to-jpg", "png-to-webp", "jpg-to-webp", "avif-to-jpg"]},
         {"title": "One-step image tools", "items": ["tool:image-compressor", "tool:image-resizer", "tool:image-converter", "tool:image-cropper", "tool:rotate-flip-image", "tool:image-filters", "tool:watermark-image", "tool:color-picker", "tool:favicon-generator", "tool:svg-shape-generator", "tool:mockup-generator", "tool:image-to-base64", "tool:photo-privacy"]}
       ],
       "privacy": "Photos are opened, edited and saved by your browser on this device. They are not sent to a server, so there is nothing for us to keep, scan or lose. The studio only reaches the internet when you ask it to, for example to search a stock photo library.",
@@ -133,7 +133,7 @@
       "art": "edit",
       "sections": [
         {"title": "Develop and grade", "items": ["raw-develop", "hdr-merge", "colour-grading", "creative-effects"]},
-        {"title": "Retouch and light", "items": ["portrait-retouching", "liquify", "relight", "compositing"]},
+        {"title": "Retouch and light", "items": ["portrait-retouching", "photo-enhancer", "object-remover", "liquify", "relight", "compositing"]},
         {"title": "Deliver", "items": ["export-every-size", "batch-edit", "photo-editor", "process-replay", "tool:image-compressor"]},
         {"title": "Weddings and events", "items": ["sneak-peek-kit", "upscale-image", "wedding-invitations"]},
         {"title": "Before you share", "items": ["photo-privacy", "metadata", "redact-photo", "tool:watermark-image"]}
@@ -170,7 +170,7 @@
         {"title": "Keep your look", "items": ["batch-edit", "brand-kit", "template-links", "export-every-size", "process-replay"]},
         {"title": "Templates and invitations", "items": ["social-media-templates", "template-gallery", "invitation-maker", "wedding-invitations", "birthday-invitations", "upscale-image"]},
         {"title": "Make something quick", "items": ["quote-cards", "review-cards", "receipt-lists", "milestone-cards", "palette-poster", "film-looks", "photobooth-strip", "movie-poster", "album-cover", "front-page", "quick-makers", "ticket-maker", "flyer-maker", "greeting-card-maker"]},
-        {"title": "Quick extras", "items": ["meme", "frames", "tool:image-compressor", "tool:qr-code-generator"]}
+        {"title": "Quick extras", "items": ["photo-enhancer", "object-remover", "meme", "frames", "tool:image-compressor", "tool:qr-code-generator"]}
       ],
       "privacy": "Drafts and unposted photos stay on your device until you choose to post them. Nothing is uploaded while you edit, there is no account to link, and no watermark is added to what you export.",
       "faq": [
@@ -201,7 +201,7 @@
       "panel": "cutout",
       "art": "shop",
       "sections": [
-        {"title": "Product photos", "items": ["background-remover", "product-shadows", "photo-backgrounds", "compositing", "batch-edit", "export-every-size"]},
+        {"title": "Product photos", "items": ["background-remover", "object-remover", "photo-enhancer", "product-shadows", "photo-backgrounds", "compositing", "batch-edit", "export-every-size"]},
         {"title": "Catalogue, labels and signs", "items": ["catalogue-maker", "printables", "labels-tags", "sticker-sheets", "qr-posters", "pay-poster", "wifi-sign", "business-card-maker", "gift-voucher-maker", "loyalty-card-maker"]},
         {"title": "Sell and post", "items": ["social-sizes", "collage-maker", "brand-kit", "thumbnail-maker", "review-cards", "quote-cards"]},
         {"title": "Paperwork", "items": ["invoice-maker", "pdf-editor", "compress-to-size", "tool:qr-code-generator"]},
@@ -406,8 +406,8 @@
       "directory": true,
       "art": "tools",
       "sections": [
-        {"title": "Sizes and formats for online forms", "items": ["compress-image-to-10kb", "compress-image-to-20kb", "compress-image-to-50kb", "compress-image-to-100kb", "compress-image-to-200kb", "resize-signature", "passport-size-photo-maker", "png-to-jpg", "jpg-to-png", "webp-to-png", "webp-to-jpg", "png-to-webp", "jpg-to-webp", "avif-to-jpg"]},
-        {"title": "Studio tools", "items": ["meme", "frames", "upscale", "compare", "metadata", "redact-photo"]}
+        {"title": "Sizes and formats for online forms", "items": ["compress-image-to-10kb", "compress-image-to-20kb", "compress-image-to-50kb", "compress-image-to-100kb", "compress-image-to-200kb", "resize-signature", "passport-size-photo-maker", "heic-to-jpg", "png-to-jpg", "jpg-to-png", "webp-to-png", "webp-to-jpg", "png-to-webp", "jpg-to-webp", "avif-to-jpg"]},
+        {"title": "Studio tools", "items": ["photo-enhancer", "object-remover", "meme", "frames", "upscale", "compare", "metadata", "redact-photo"]}
       ],
       "privacy": "Each tool runs in your browser. Text you paste and files you open are not sent anywhere, including passwords and hashes, which use the browser's own cryptography.",
       "faq": [
@@ -4190,8 +4190,74 @@
         ["Does it work without a graphics card?", "Yes, more slowly, on the processor. The panel estimates the time first."],
         ["Will it fix a blurry photo?", "It sharpens edges and adds plausible detail when enlarging. It cannot recover what the camera never captured."]
       ],
-      "related": ["upscale", "background-remover", "photo-editor", "product-shadows"],
+      "related": ["photo-enhancer", "upscale", "background-remover", "photo-editor"],
       "keywords": ["upscale image", "ai upscaler", "enlarge photo", "image upscaler", "increase resolution", "enhance photo", "make image bigger", "super resolution"]
+    },
+    {
+      "id": "object-remover",
+      "stillAlt": "Before and after: a person painted red on a salt flat, then the same photo with the person gone",
+      "kind": "feature",
+      "status": "live",
+      "updated": "2026-12-11",
+      "url": "object-remover/",
+      "title": "Object remover",
+      "icon": "eraser",
+      "parents": ["photo"],
+      "audiences": ["sellers", "photographers", "social"],
+      "headline": "Take anything out of a photo, {like it was never there.}",
+      "metaTitle": "Remove objects from photos: free, no upload, no watermark",
+      "description": "Remove people, wires, bins, text and other unwanted things from a photo. Paint over it and press Remove. Free, with no watermark, and your photo stays on your device.",
+      "tagline": "Paint over a person, a wire or a sign and it disappears",
+      "summary": "Open a photo, paint over what you do not want, and press Remove. An AI model on your own device fills the space with what would be behind it. Only the part you painted changes, so the rest of your photo keeps its full quality.",
+      "launch": "studio/?tool=object-remover",
+      "launchLabel": "Remove objects from a photo",
+      "panel": "apps",
+      "panelOpts": {"app": "erase"},
+      "art": "edit",
+      "does": ["Paint with a brush, or let it find the people and things in the photo and tap the one to remove", "Only the painted part changes; every other pixel stays exactly as it was", "Quick (about 30 MB, downloaded once) works on any phone or computer", "Best (about 215 MB, downloaded once) gives a cleaner fill on computers with a graphics card", "Undo any step, compare before and after, then download or keep designing"],
+      "steps": ["Open a photo in the studio and choose Remove objects.", "Paint over what should go, or tap something it found.", "Press Remove, then use the photo in your design or download it."],
+      "privacy": "Your photo never leaves this device. The AI model is downloaded once, when you press Remove for the first time, and then runs offline in your browser.",
+      "faq": [
+        ["Is it free, and is there a watermark?", "Free, with no watermark, no sign-up and no limit on the number of photos."],
+        ["What can it remove?", "People in the background, power lines, bins, signs, dates, spots and scratches. Things in front of a simple background, like sky, grass, sand or a wall, come out best."],
+        ["Will it lower the quality of my photo?", "No. Only the part you paint over is redrawn. The rest of the picture keeps every pixel it had."],
+        ["Can I remove a watermark or a logo?", "It will remove what you paint over. Please use it on your own photos, or on photos you have permission to change."]
+      ],
+      "related": ["photo-enhancer", "background-remover", "portrait-retouching", "redact-photo"],
+      "keywords": ["remove object from photo", "object remover", "erase object", "remove person from photo", "magic eraser", "remove unwanted objects", "clean up photo", "remove text from photo", "remove people from picture", "photo cleanup", "inpaint"]
+    },
+    {
+      "id": "photo-enhancer",
+      "stillAlt": "The photo enhancer comparing a dark, grainy family photo with the clear one it made",
+      "kind": "feature",
+      "status": "live",
+      "updated": "2026-12-11",
+      "url": "photo-enhancer/",
+      "title": "Photo enhancer",
+      "icon": "spark",
+      "parents": ["photo"],
+      "audiences": ["sellers", "photographers", "social"],
+      "headline": "Make a dark, blurry or grainy photo {clear again.}",
+      "metaTitle": "Photo enhancer: fix blurry, dark and old photos for free",
+      "description": "Make a photo clearer in one press: fix the light, take out grain and blur, sharpen faces and enlarge it up to 4×. Free, no watermark, and nothing is uploaded.",
+      "tagline": "Fix dark, blurry, grainy and small photos in one press",
+      "summary": "Open a photo and it tells you what is wrong: dark, grainy, soft, small. One press fixes it with AI that runs on your own device. Then move a slider to make any part stronger or weaker, and drag the line to compare before and after.",
+      "launch": "studio/?tool=photo-enhancer",
+      "launchLabel": "Enhance a photo",
+      "panel": "apps",
+      "panelOpts": {"app": "enhance"},
+      "art": "edit",
+      "does": ["Looks at your photo and says what it found, such as dark, grainy, blurry or small", "Fixes light and colour at once, with no download", "Takes out grain, blur and blocky squares with AI on your device", "Makes faces clear again in old and blurry photos (Best quality, on computers with a graphics card)", "Keeps the size, or makes the photo 2× or 4× bigger"],
+      "steps": ["Open a photo in the studio and choose Enhance photo.", "Press Enhance and wait while it works on your device.", "Change any strength, compare, and use or download the photo."],
+      "privacy": "Your photo never leaves this device. The AI models are downloaded once, when you ask for them, and then run offline in your browser.",
+      "faq": [
+        ["Is it free, and is there a watermark?", "Free, with no watermark, no sign-up and no limit on the number of photos."],
+        ["Can it fix an old family photo?", "Yes. It takes out the grain and the softness, and in Best it makes faces clear. It does not add colour to black and white photos or fill in tears."],
+        ["How long does it take?", "From a few seconds to about a minute, depending on your device and the size of the photo. Light and colour are fixed at once."],
+        ["Is the face it draws the real one?", "It is the AI’s best guess from the blurry photo. It is usually close, but when a face is very blurred some details are invented, so do not use it to identify someone."]
+      ],
+      "related": ["object-remover", "upscale-image", "portrait-retouching", "photo-editor"],
+      "keywords": ["photo enhancer", "enhance photo", "ai photo enhancer", "fix blurry photo", "unblur photo", "sharpen photo", "improve photo quality", "restore old photo", "denoise photo", "face enhancer", "make photo clear", "hd photo converter", "low light photo fix"]
     },
     {
       "id": "upi-shop-display",
@@ -4611,6 +4677,17 @@
       "launch": "jpg-to-webp/",
       "launchCheck": "page",
       "keywords": ["jpg to webp", "jpeg to webp", "convert jpg to webp"]
+    },
+    {
+      "id": "heic-to-jpg",
+      "kind": "tool",
+      "status": "live",
+      "title": "HEIC to JPG",
+      "icon": "convert",
+      "tagline": "Turn iPhone photos into JPG that opens anywhere",
+      "launch": "heic-to-jpg/",
+      "launchCheck": "page",
+      "keywords": ["heic to jpg", "heic to jpeg", "convert heic", "heic converter", "iphone photo to jpg", "iphone photos", "open heic file", "heif to jpg", "heic to png", "heic"]
     },
     {
       "id": "avif-to-jpg",

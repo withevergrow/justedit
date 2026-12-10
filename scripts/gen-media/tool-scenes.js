@@ -92,6 +92,8 @@ const S = {
     `<path class="ao" d="M118 30a30 30 0 0 1 4 34"/><path class="ao" d="M116 60l6 5 4-7"/>` +
     `<path class="o dash" d="M80 14V88"/>`,
   upscale: () => photo(20, 52, 30, 22) + arrow(56, 62, 70) + photo(76, 18, 66, 56) + sparkle(138, 20, 6) + sparkle(128, 84, 4),
+  'photo-enhancer': () => photo(32, 18, 96, 64) + `<path class="o" d="M80 14V86"/><rect class="veil" x="32" y="18" width="48" height="64" rx="3"/><circle class="p" cx="80" cy="50" r="8"/><path class="o" d="M77.5 47l-3 3 3 3M82.5 47l3 3-3 3"/>` + sparkle(140, 24, 6) + sparkle(138, 78, 4),
+  'object-remover': () => photo(28, 18, 84, 64, { sun: false }) + `<circle class="o dash" cx="88" cy="42" r="15"/><path class="o" d="M88 48v-9M84 34a4 4 0 1 1 8 0 4 4 0 0 1-8 0z" opacity=".45"/><g transform="rotate(-40 120 62)"><rect class="p" x="104" y="52" width="36" height="20" rx="4"/><path class="a" d="M108 53h7v18h-7a3 3 0 0 1-3-3V56a3 3 0 0 1 3-3z"/><path class="o" d="M116 52v20"/></g>`,
 
   /* Images: exact sizes for forms */
   'compress-image-to-10kb': () => kb(10),
@@ -115,6 +117,7 @@ const S = {
   'webp-to-jpg': () => convert('WEBP', 'JPG'),
   'png-to-webp': () => convert('PNG', 'WEBP'),
   'jpg-to-webp': () => convert('JPG', 'WEBP'),
+  'heic-to-jpg': () => convert('HEIC', 'JPG'),
   'avif-to-jpg': () => convert('AVIF', 'JPG'),
   'image-to-base64': () => photo(18, 26, 50, 40) + arrow(74, 46, 88) +
     `<rect class="p" x="92" y="18" width="52" height="58" rx="3"/>` + text(98, 32, 'data:', 't') +

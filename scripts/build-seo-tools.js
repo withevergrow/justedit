@@ -52,6 +52,7 @@ const REL = {
   'webp-to-jpg': ['WebP to JPG', 'Turn WebP pictures into JPG.', 'convert'],
   'png-to-webp': ['PNG to WebP', 'Smaller files that keep transparency.', 'convert'],
   'jpg-to-webp': ['JPG to WebP', 'Smaller photos for the web.', 'convert'],
+  'heic-to-jpg': ['HEIC to JPG', 'Open iPhone photos anywhere.', 'convert'],
 };
 function relCard(slug) {
   const r = REL[slug];
@@ -506,6 +507,28 @@ for (const kb of [10, 20, 50, 100, 200]) {
 
 /* 2. Format converters */
 const CONV = [
+  { a: 'heic', b: 'jpg', to: 'image/jpeg', A: 'HEIC', B: 'JPG', why: 'iPhones save photos as HEIC, which many Windows apps, websites and upload forms cannot open. JPG opens everywhere.', note: 'It works on Windows, Mac, Android and iPhone.', keep: 'The JPG is usually a little bigger than the HEIC, because JPG is an older format that squeezes less.',
+    page: {
+      desc: 'Convert iPhone HEIC photos to JPG in your browser, one or a whole batch, at full size. Free, no account, nothing uploaded, and it works offline.',
+      keywords: ['heic to jpg', 'convert heic to jpg', 'heic to jpg converter', 'heic to jpeg', 'iphone photo to jpg', 'heic converter', 'open heic file', 'heic to png', 'change heic to jpg', 'heif to jpg'],
+      features: ['HEIC and HEIF photos to JPG in one step', 'A whole batch at once, saved as one ZIP', 'Full size, with the colours as they looked on the iPhone', 'JPG, PNG or WebP output', 'Quality slider for JPG and WebP', 'Location and camera details are left out', 'Works offline', 'No upload: photos stay on your device'],
+      h1: 'HEIC to JPG, <em>for every iPhone photo.</em>',
+      promise: 'Turn iPhone photos into <strong>JPG</strong> that opens anywhere, one or hundreds at a time, at full size. Nothing is uploaded.',
+      dropHint: 'HEIC or HEIF photos, or any picture · as many as you like · paste with <kbd>Ctrl</kbd> <kbd>V</kbd>',
+      howA: '<strong>Drop your iPhone photos above: each one is saved as a JPG at once.</strong> Then download one, or all of them in a ZIP.',
+      steps: [['Add your iPhone photos', 'Drop HEIC photos onto the page, paste them, or press Choose HEIC files. On an iPhone or Android phone, pick them from your gallery.'], ['Check the format', 'JPG is already picked. Change the quality, or choose PNG or WebP instead.'], ['Download', 'Download one photo, or all of them. Five or more come together in one ZIP file.']],
+      what: ['<strong>iPhones save photos as HEIC because it takes about half the space of JPG.</strong> The catch is that many Windows apps, older phones, websites and upload forms cannot open it. JPG opens everywhere.',
+        'Safari opens HEIC by itself. Chrome, Edge and Firefox cannot, so the first time they ask to download a small HEIC reader (1.4 MB), which is kept for next time. The photo is then read on your device at its full size and saved as JPG once, so it is not squeezed twice.',
+        'Nothing is uploaded. Location and camera details are left out of the JPG, which is safer for photos you post or send to a form.'],
+      faq: [['Is converting HEIC to JPG free?', 'Yes, with no sign-up, no watermark and no daily limit. The conversion runs on your device, so your photos are never uploaded.'],
+        ['Will my photos lose quality?', 'You will not see a difference at the normal 92% setting. The photo keeps its full width and height. Choose 100%, or PNG, if you plan to edit it again later.'],
+        ['Can I convert many HEIC photos at once?', 'Yes. Drop a whole folder of photos. Five or more are saved together as one ZIP file, so your browser does not ask about every single download.'],
+        ['How do I stop my iPhone saving HEIC?', 'On the iPhone, open Settings, then Camera, then Formats, and choose Most Compatible. New photos will be JPG. Photos you already took stay HEIC, so convert those here.'],
+        ['What happens to the date and location?', 'They are left out of the new JPG, along with the camera details. Keep your HEIC originals if you need them.'],
+        ['What about Live Photos?', 'You get the still picture. The short video part of a Live Photo is a separate file, and it is not converted.'],
+        ['My HEIC photo will not open. Why?', 'The first time, Chrome, Edge and Firefox need your OK to download the HEIC reader. If you said no, add the photo again. A photo that is still in iCloud and not fully on your device cannot be opened either.']],
+      related: ['image-converter', 'compress-image-to-100kb', 'jpg-to-pdf', 'photo-privacy'],
+    } },
   { a: 'png', b: 'jpg', to: 'image/jpeg', A: 'PNG', B: 'JPG', why: 'JPG files are much smaller for photos and open everywhere, including forms that refuse PNG.', note: 'JPG has no transparency, so clear parts are filled with white, or the colour you pick.', keep: 'Photos usually get much smaller. Screenshots and logos with flat colours can get bigger or blur at the edges: keep those as PNG.' },
   { a: 'jpg', b: 'png', to: 'image/png', A: 'JPG', B: 'PNG', why: 'PNG is lossless: what you save is what you get, every time, which suits editing and printing.', note: 'The file is usually bigger than the JPG, because PNG keeps every pixel exactly.', keep: 'Converting does not bring back detail the JPG already lost; it stops any further loss from here on.' },
   { a: 'webp', b: 'png', to: 'image/png', A: 'WebP', B: 'PNG', why: 'Some apps, older software and upload forms cannot open WebP. PNG opens everywhere and keeps transparency.', note: 'Transparency is kept.', keep: 'The PNG is usually bigger than the WebP.' },
@@ -520,7 +543,7 @@ for (const c of CONV) {
   if (rel.length < 3) rel.push('jpg-to-pdf');
   rel.push('compress-image-to-100kb');
   if (!REL[slug]) REL[slug] = [`${c.A} to ${c.B}`, `Turn ${c.A} pictures into ${c.B}.`, 'convert'];
-  PAGES.push({
+  PAGES.push(Object.assign({
     slug, kind: 'convert', icon: 'convert',
     name: `${c.A} to ${c.B}`,
     title: `${c.A} to ${c.B} converter: free, on your device`,
@@ -546,12 +569,12 @@ for (const c of CONV) {
     faq: [[`Is converting ${c.A} to ${c.B} free?`, 'Yes, with no sign-up, no watermark and no daily limit. The conversion runs in your browser, so your pictures are never uploaded.'],
       ['Does the size in pixels change?', 'No. The picture keeps its width and height. To make it smaller in pixels or in kilobytes, use the Image Resizer or Compress Image to 100 KB.'],
       [c.to === 'image/jpeg' ? 'What happens to transparent parts?' : 'Is transparency kept?', c.to === 'image/jpeg' ? 'JPG cannot store transparency, so clear parts are filled with white. Pick another fill colour in the settings.' : c.a === 'jpg' ? 'A JPG has no transparency to keep. To remove a background, use the background remover in the Design Studio.' : 'Yes. Clear parts stay clear.'],
-      ['Can I convert many at once?', 'Yes. Drop as many as you like; they are converted one after another, then Download all saves them.'],
-      [`My ${c.A} will not open. Why?`, c.a === 'avif' ? 'Your browser may not show AVIF. Current Chrome, Edge, Firefox and Safari do. HEIC photos from iPhones are a different format: save them as JPEG in the Photos app first.' : 'The file may be damaged, or be a different format with the wrong name. HEIC photos from iPhones do not open in most browsers: save them as JPEG first.']],
+      ['Can I convert many at once?', 'Yes. Drop as many as you like; they are converted one after another, then one button downloads them all. Five or more come in one ZIP file.'],
+      [`My ${c.A} will not open. Why?`, c.a === 'avif' ? 'Your browser may not show AVIF. Current Chrome, Edge, Firefox and Safari do. For HEIC photos from an iPhone, use HEIC to JPG.' : 'The file may be damaged, or be a different format with the wrong name. For HEIC photos from an iPhone, use <a href="../heic-to-jpg/">HEIC to JPG</a>.']],
     related: rel.slice(0, 4),
     moreQ: 'What else can I do with my pictures?',
     ctaT: 'Need more than a new format?', ctaP: 'Crop, retouch, add text or remove the background in the Design Studio. Free, no account, and it keeps working offline.',
-  });
+  }, c.page));
 }
 
 /* 3. Signature */

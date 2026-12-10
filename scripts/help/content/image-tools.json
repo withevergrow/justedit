@@ -199,7 +199,7 @@
           "title": "Single-purpose pages",
           "text": [
             "If you only ever do one conversion, there is a page for it with the right format already chosen. They do the same job as the converter:",
-            "[PNG to JPG](png-to-jpg/), [JPG to PNG](jpg-to-png/), [WebP to PNG](webp-to-png/), [WebP to JPG](webp-to-jpg/), [PNG to WebP](png-to-webp/), [JPG to WebP](jpg-to-webp/) and [AVIF to JPG](avif-to-jpg/)."
+            "[HEIC to JPG](heic-to-jpg/) for iPhone photos, [PNG to JPG](png-to-jpg/), [JPG to PNG](jpg-to-png/), [WebP to PNG](webp-to-png/), [WebP to JPG](webp-to-jpg/), [PNG to WebP](png-to-webp/), [JPG to WebP](jpg-to-webp/) and [AVIF to JPG](avif-to-jpg/)."
           ],
           "shot": { "name": "convert-pngtojpg", "alt": "The PNG to JPG page with one picture marked JPG, a Save as setting set to JPG, and the Make a PDF and Download JPG buttons ringed.", "caption": "A single-purpose page. The format is already set, and the buttons say what they do." }
         },

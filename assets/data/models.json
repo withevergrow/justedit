@@ -25,9 +25,81 @@
       "catalogue": "assets/js/le-pet-brain.js"
     },
     {
+      "id": "gfpgan-1.4",
+      "key": "assets/models/enhance/gfpgan-1.4.onnx",
+      "sources": [
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/7fae344a1f62c8d01e3f7d19becec7a5e91e0f0dccac1933a00b52fbff82ef73/gfpgan-1.4.onnx"
+        }
+      ],
+      "sha256": "7fae344a1f62c8d01e3f7d19becec7a5e91e0f0dccac1933a00b52fbff82ef73",
+      "bytes": 170276140,
+      "licence": "Apache-2.0 with non-commercial parts (GFPGAN, Tencent ARC): owner exception",
+      "catalogue": "assets/js/le-enhance.js"
+    },
+    {
+      "id": "realesrgan-x4plus",
+      "key": "assets/models/enhance/realesrgan-x4plus.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/jonathanst29/tinier-upscale-models/resolve/899dc1e4b22bbf1955c2f1739c085edc080cb366/realesrgan-x4plus.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/4ed6a45a8185bde6c8d7c7790a6e80e3c5b9f608946f634021068dd0fd0473c8/realesrgan-x4plus.onnx"
+        }
+      ],
+      "sha256": "4ed6a45a8185bde6c8d7c7790a6e80e3c5b9f608946f634021068dd0fd0473c8",
+      "bytes": 67051618,
+      "licence": "BSD-3-Clause (Real-ESRGAN, Xintao Wang)",
+      "catalogue": "assets/js/le-enhance.js"
+    },
+    {
+      "id": "lama-512",
+      "key": "assets/models/inpaint/lama-512.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/Carve/LaMa-ONNX/resolve/c3c0c9e468934d62e79c329e35d82dd09ff8c444/lama_fp32.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6/lama-512.onnx"
+        }
+      ],
+      "sha256": "1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6",
+      "bytes": 208044816,
+      "licence": "Apache-2.0 (LaMa, Samsung AI Center)",
+      "catalogue": "assets/js/le-inpaint.js"
+    },
+    {
+      "id": "migan-512",
+      "key": "assets/models/inpaint/migan-512.onnx",
+      "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/andraniksargsyan/migan/resolve/406830d0fa60666da0071c342ad2fbc8f30c5c64/migan_pipeline_v2.onnx"
+        },
+        {
+          "host": "site",
+          "url": "https://agents.justedit.io/models/6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b/migan-512.onnx"
+        }
+      ],
+      "sha256": "6f1f3530a1a2324b19752018ce756088b07973cda8d7d890034ace5c8a48c40b",
+      "bytes": 28079181,
+      "licence": "MIT (MI-GAN, Picsart AI Research)",
+      "catalogue": "assets/js/le-inpaint.js"
+    },
+    {
       "id": "lensfun-db",
       "key": "assets/models/lensfun/lensfun-db.json",
       "sources": [
+        {
+          "host": "huggingface",
+          "url": "https://huggingface.co/withevergrow/justedit-models/resolve/57b4645c524a7255d216a86e4add56c6b287a6e1/lensfun/lensfun-db.json"
+        },
         {
           "host": "site",
           "url": "assets/models/lensfun/lensfun-db.json"

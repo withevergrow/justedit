@@ -153,7 +153,8 @@
       "related": [
         "photo-backgrounds",
         "crop-and-rotate",
-        "adjust-a-photo"
+        "adjust-a-photo",
+        "remove-objects"
       ]
     },
     {
@@ -808,7 +809,223 @@
       "related": [
         "blur-and-sharpen",
         "crop-and-rotate",
+        "adjust-a-photo",
+        "enhance-a-photo",
+        "remove-objects"
+      ]
+    },
+    {
+      "slug": "remove-objects",
+      "title": "Remove objects from a photo",
+      "summary": "Paint over a person, sign, mark or anything else you do not want, press Remove, and the AI fills in what would be behind it. Only the painted area changes.",
+      "time": "3 min",
+      "keywords": [
+        "remove objects",
+        "object remover",
+        "remove person from photo",
+        "erase",
+        "remove text from photo",
+        "remove watermark",
+        "clean up photo",
+        "inpainting",
+        "magic eraser",
+        "photobomb"
+      ],
+      "launch": {
+        "href": "studio/?tool=object-remover",
+        "label": "Open Remove objects"
+      },
+      "steps": [
+        {
+          "title": "Select a photo and open Remove objects",
+          "text": "Click the photo, then open **Edit photo** on the left. Press the **Remove objects** card (it says \"People, text, marks\"). You can also choose **Apps** on the left and then **Remove objects** under **For this photo**. A full-screen editor opens with your photo.",
+          "shot": {
+            "name": "remove-objects-card",
+            "alt": "The Edit photo panel with the Remove objects card ringed, next to the Enhance photo card.",
+            "caption": "**Remove objects** is in **Edit photo**."
+          }
+        },
+        {
+          "title": "Look at the controls",
+          "text": "Your photo is on the left. On the right, **Pick what to remove** has six choices: **Brush**, **Draw around**, **Box**, **Tap a thing**, **Rub out** and **Find text**. A line above them tells you what the chosen one does. Under **Quality**, pick **Quick** or **Best**.",
+          "shot": {
+            "name": "remove-objects-editor",
+            "alt": "The Remove objects editor with a garden photo, the six pick tools, the Brush size slider, the Remove button and the Quick and Best choices.",
+            "caption": "The **Remove objects** editor."
+          }
+        },
+        {
+          "title": "Paint over what you want gone",
+          "text": "With the **Brush**, paint over the thing. It turns red. Include its shadow so no dark patch is left behind. Change **Brush size** if you need to. If you paint too much, press **Undo** under the photo, or **Clear paint** to start the painting again.",
+          "shot": {
+            "name": "remove-objects-painted",
+            "alt": "A footbridge on the left of a photo of a house by a canal, painted red, with the Remove button ringed. The button says it downloads 31 MB once.",
+            "caption": "Paint over the thing, then press **Remove**."
+          }
+        },
+        {
+          "title": "Press Remove",
+          "text": "Press the blue **Remove** button. The first time, it also says how much it will download (about 30 MB for **Quick**), once, and the AI model is then kept on your device. When it finishes the line says \"Done.\" and **Use photo** and **Download** turn on. Press **Before and after** and drag the line to compare. Only the area you painted changes. The rest of the photo stays exactly as it was.",
+          "shot": {
+            "name": "remove-objects-result",
+            "alt": "Before and after of the garden photo: on the Before side a footbridge stands at the left edge, on the After side it is gone and the water and bank continue.",
+            "caption": "After a Quick removal the footbridge is gone."
+          }
+        },
+        {
+          "title": "Use it or download it",
+          "text": "Press **Use photo** to put the result in your design. It is one step, so a single **Undo** brings the original back. Press **Download** to save just the photo as a file instead. If a trace is left, paint over it and press **Remove** again."
+        }
+      ],
+      "sections": [
+        {
+          "title": "Other ways to pick",
+          "bullets": [
+            "**Draw around**: draw a line around the thing, then press **Remove**.",
+            "**Box**: drag a box around it.",
+            "**Tap a thing**: first press **Find people and things**. The first time it downloads a small finder once. Then tap one of the outlined things to pick it. It still helps to paint over its shadow.",
+            "**Rub out**: rub over the red to keep that part of the photo.",
+            "**Find text**: finds lines of writing in the photo so you can remove them. It also needs a one-time download, and it asks you first. Tap a line to keep it."
+          ],
+          "text": "Keys work too: `B` brush, `L` draw around, `M` box, `T` tap, `R` rub out, `Enter` removes, plus and minus zoom."
+        },
+        {
+          "title": "Quick or Best",
+          "text": "**Quick** is good for small things and plain backgrounds and runs on any device. It downloads about 30 MB once. **Best** is cleaner on big things, people and busy backgrounds. It downloads 208 MB once and needs a graphics card that your browser can use. If this device has none, the **Best** choice is greyed out and says so. Each choice says how big its download is, or \"Ready. Works offline.\" once it is on your device.",
+          "note": "Both work offline after the download. Your photo is not uploaded."
+        },
+        {
+          "title": "If it goes wrong",
+          "text": "Press **Undo** under the photo to step back, or **Stop** while it is working. If the **Best** setting stops on your device, the editor offers **Use Quick** instead."
+        }
+      ],
+      "tips": [
+        "Paint a little past the edge of the thing, and include its shadow.",
+        "For a big object on a busy background, try removing it in two or three smaller goes.",
+        "A very small area is the easiest thing for it to fill in well."
+      ],
+      "faq": [
+        {
+          "q": "Does it change the rest of my photo?",
+          "a": "No. Only the area you painted changes."
+        },
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. It runs on this device. Only the model file is downloaded, once."
+        },
+        {
+          "q": "Can I use it on a photo of a person?",
+          "a": "Yes, but the filled-in area is the AI's best guess at what could be there. It is not a record of what was really behind."
+        }
+      ],
+      "related": [
+        "remove-a-background",
+        "enhance-a-photo",
+        "redact-a-photo",
         "adjust-a-photo"
+      ]
+    },
+    {
+      "slug": "enhance-a-photo",
+      "title": "Enhance a photo",
+      "summary": "Fix a dark, grainy or soft photo in one press. It tells you what it found, fixes light and colour at once, and can clean up, sharpen and make the photo bigger.",
+      "time": "3 min",
+      "keywords": [
+        "enhance photo",
+        "improve photo quality",
+        "fix blurry photo",
+        "sharpen",
+        "denoise",
+        "remove grain",
+        "brighten dark photo",
+        "unblur",
+        "restore old photo",
+        "face restore",
+        "ai enhance"
+      ],
+      "launch": {
+        "href": "studio/?tool=photo-enhancer",
+        "label": "Open Enhance photo"
+      },
+      "steps": [
+        {
+          "title": "Select a photo and open Enhance photo",
+          "text": "Click the photo, then open **Edit photo** on the left and press the **Enhance photo** card (it says \"Clearer and sharper\"). You can also choose **Apps** on the left and then **Enhance photo** under **For this photo**. A full-screen editor opens.",
+          "shot": {
+            "name": "enhance-card",
+            "alt": "The Edit photo panel with the Enhance photo card ringed, next to Remove objects.",
+            "caption": "**Enhance photo** is in **Edit photo**."
+          }
+        },
+        {
+          "title": "Read what it found",
+          "text": "Under **What we found** it lists what is wrong with the photo, with the size in pixels. For the dark, soft, grainy sample here it says **A little dark**, **Washed out** and **Grainy**. A photo that is already fine says \"Looks good already\". Light and colour are fixed at once, with no download, so you can see that straight away with **Before and after**.",
+          "shot": {
+            "name": "enhance-editor",
+            "alt": "The Enhance photo editor with a dark, soft, grainy photo of a family in a park. The What we found box is ringed and lists A little dark, Washed out and Grainy, 900 by 600 px. Below are the Enhance photo button, three How strong sliders, the Size choices and Quality.",
+            "caption": "The **Enhance photo** editor."
+          }
+        },
+        {
+          "title": "Choose size and quality",
+          "text": "Under **Size**, choose **Same size**, **2× bigger** or **4× bigger**. Each shows the new size in pixels. Under **Quality**, **Quick** cleans and sharpens and runs on any device. **Best** draws finer detail and makes faces clear, but takes longer and needs a graphics card your browser can use."
+        },
+        {
+          "title": "Press Enhance photo",
+          "text": "Press the blue **Enhance photo** button. The first time it also says how much it will download, once. **Quick** downloads about 5 to 12 MB. When it finishes, press **Before and after** or drag the line across the photo to compare.",
+          "shot": {
+            "name": "enhance-result",
+            "alt": "Before and after of the grainy family photo: on the left the Before side is dark, flat and noisy, on the right the After side is brighter, cleaner and has stronger colour. The Use photo button is ringed.",
+            "caption": "**Before** and **After**: lighter, cleaner and more colourful."
+          }
+        },
+        {
+          "title": "Use it or download it",
+          "text": "Press **Use photo** to put it in your design. One **Undo** brings the original back. Press **Download** to save just the photo as a file."
+        }
+      ],
+      "sections": [
+        {
+          "title": "How strong",
+          "text": "Three sliders set how much is done: **Light and colour** (fixes dark, dull and tinted photos), **Clean up and sharpen** (takes out grain and blur) and **Faces** (makes eyes, skin and hair clear again). Each can go to **Off**. After a run you can change any strength and the photo updates without running the AI again. The **Faces** slider is only on with **Best**, and only when the photo has faces."
+        },
+        {
+          "title": "Best and faces",
+          "text": "**Best** downloads 67 MB plus a small engine once, and the button shows the total. If your photo has faces, it first says how many it found and asks before a further 170 MB download, once. Press **Skip faces** to enhance the rest without it. If this device has no graphics card the browser can use, the **Best** choice is greyed out and says why.",
+          "note": "Both qualities work offline after the download. Your photo is not uploaded."
+        },
+        {
+          "title": "Bigger photos",
+          "text": "**2× bigger** and **4× bigger** make the photo larger as well as cleaner. A size that would be too large for this device says \"Too big here\"."
+        },
+        {
+          "title": "What it cannot do",
+          "text": "A very blurred face is redrawn as the AI's best guess. It may not look like the real person, so do not use it to identify someone. Very small faces are left alone."
+        }
+      ],
+      "tips": [
+        "Start with the default strengths, then change one slider at a time after the first run.",
+        "Use **Before and after** to check the faces and the skin carefully."
+      ],
+      "faq": [
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. It runs on this device. Only the model files are downloaded, once."
+        },
+        {
+          "q": "Why does it say \"Looks good already\"?",
+          "a": "It checked the light, colour, grain and sharpness and found nothing to fix. You can still press **Enhance photo** to make it crisper."
+        },
+        {
+          "q": "What is the difference from Upscale?",
+          "a": "[Upscale](help:upscale-a-photo) only makes a photo bigger. **Enhance photo** also fixes light and colour, grain and blur, and faces."
+        }
+      ],
+      "related": [
+        "upscale-a-photo",
+        "blur-and-sharpen",
+        "adjust-a-photo",
+        "remove-objects"
       ]
     },
     {
