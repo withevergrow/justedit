@@ -58,12 +58,32 @@
   function pre(list, w) { for (var i = 0; i < list.length; i++) if (list[i].indexOf(w) === 0) return true; return false; }
   function near(list, w) {
     if (w.length < 4) return false;
-    var max = w.length >= 7 ? 2 : 1;
+    var max = w.length >= 8 ? 2 : 1;   /* as the site search: "invoice" is not "invite" */
     for (var i = 0; i < list.length; i++) if (list[i].length >= 3 && list[i].charAt(0) === w.charAt(0) && dist(w, list[i], max) <= max) return true;
     return false;
   }
+  /* Everyday words for the same job, from the site's word table (assets/data/apps.json "words", scripts/build-apps.js):
+     ALT[word] lists the other single words of its groups, so "backdrop" or "wallpaper" also reach a background maker. A
+     word reached this way counts a little less than the word itself. Filled when apps.json arrives (loadGuides). */
+  var ALT = {};
+  function altsOf(w) { return ALT[w] || null; }
+  function setWords(groups) {
+    var out = {};
+    (groups || []).forEach(function (g) {
+      if (!Array.isArray(g)) return;
+      var one = g.map(function (p) { var t = toks(p); return t.length === 1 ? t[0] : ''; }).filter(function (w) { return w && w.length > 1; });
+      one.forEach(function (w) {
+        var l = out[w] || (out[w] = []);
+        one.forEach(function (x) { if (x !== w && l.indexOf(x) < 0 && l.length < 16) l.push(x); });
+      });
+    });
+    ALT = out;
+  }
+  function inSet(set, list) { for (var i = 0; i < list.length; i++) if (set[list[i]]) return true; return false; }
   function prep(e) {
     e.tn = toks(e.name); e.tw = toks(e.words || ''); e.td = toks(e.desc || '');
+    e.sn = {}; e.sw = {}; e.sd = {};
+    e.tn.forEach(function (w) { e.sn[w] = 1; }); e.tw.forEach(function (w) { e.sw[w] = 1; }); e.td.forEach(function (w) { e.sd[w] = 1; });
     e.ph = ' ' + norm(e.name + ' ' + (e.words || '')) + ' ';
     e.all = ' ' + e.tn.concat(e.tw).join(' ') + ' ';
     e.nn = norm(e.name);
@@ -85,6 +105,11 @@
       else if (last && w.length >= 3 && (pre(e.tw, w) || pre(e.td, w))) b = 3;
       else if (near(e.tn, w)) b = 6;
       else if (near(e.tw, w)) b = 3;
+      else {
+        /* the same job in other words: a name word 7, a search word 4, a description word 2 */
+        var alt = altsOf(w);
+        if (alt) { if (inSet(e.sn, alt)) b = 7; else if (inSet(e.sw, alt)) b = 4; else if (inSet(e.sd, alt)) b = 2; }
+      }
       if (b) hit++;
       s += b;
     });
@@ -122,7 +147,8 @@
     spark: '<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6"/>',
     page: '<path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5"/>',
     out: '<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>',
-    close: '<path d="M6 6l12 12M18 6 6 18"/>'
+    close: '<path d="M6 6l12 12M18 6 6 18"/>',
+    sliders: '<path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/>'
   };
   function ic(n) { return SV + (IC[n] || IC.tool) + '</svg>'; }
 
@@ -136,6 +162,7 @@
     ['photos', 'Photos', 'Your photos and the free photo library', 'upload photo image picture add my photo'],
     ['free-photos', 'Free photos', 'Search the free photo library', 'stock photo free picture library'],
     ['background', 'Background', 'Page colour, gradients and textures', 'background page color gradient texture fill'],
+    ['gradients', 'Gradient maker', 'Linear, radial and mesh gradients for a background', 'gradient maker gradient backgrounds generator ombre mesh linear radial background wallpaper backdrop colour blend fade'],
     ['photo', 'Edit photo', 'Adjust, filters and looks for a photo', 'edit photo adjust filter look enhance'],
     ['adjust', 'Adjust', 'Brightness, contrast, colour and blur', 'brightness contrast exposure saturation warmth sharpen blur adjust'],
     ['filters', 'Filters', 'One-tap moods for a photo', 'filter vintage black white mono moody'],
@@ -203,12 +230,16 @@
     DATA.design = DESIGN_TOOLS.map(toolEntry);
     return DATA.design;
   }
+  /* Apps rows that a tool above already opens (Gradient maker is the Gradient backgrounds app). */
+  var SAME_AS_TOOL = { gradient: 1 };
+  /* Words people use for what an Apps row makes, beyond its own (the Shape generator is the Shape studio). */
+  var APP_WORDS = { shapes: 'shape studio pattern texture background wallpaper backdrop geometric' };
   function appEntries() {
     if (SRC.apps) return SRC.apps;
     var A = window.LEStudioApps;
     if (!A || !A.rows) return [];
-    SRC.apps = A.rows().filter(function (r) { return !DESIGN_TOOLS.some(function (t) { return t[1] === r.name; }); }).map(function (r) {
-      return prep({ key: 'a:' + r.id, kind: 'tool', icon: r.group === 'Quick makers' ? 'wand' : 'app', name: r.name, desc: r.group + ' · ' + r.desc, words: r.words, run: function () { r.run(studio()); } });
+    SRC.apps = A.rows().filter(function (r) { return !SAME_AS_TOOL[r.id] && !DESIGN_TOOLS.some(function (t) { return t[1] === r.name; }); }).map(function (r) {
+      return prep({ key: 'a:' + r.id, kind: 'tool', icon: r.group === 'Quick makers' ? 'wand' : 'app', name: r.name, desc: r.group + ' · ' + r.desc, words: r.words + (APP_WORDS[r.id] ? ' ' + APP_WORDS[r.id] : ''), run: function () { r.run(studio()); } });
     });
     return SRC.apps;
   }
@@ -235,20 +266,96 @@
     organize: 'reorder sort move pages organise', split: 'split separate', extract: 'extract pull out pages', export: 'compress smaller jpg png images',
     watermark: 'watermark draft confidential stamp', convert: 'word docx excel powerpoint office', images: 'jpg png photos to pdf', delete: 'remove pages' };
 
+  /* assets/data/apps.json (one file, the site search's own): the help guides with their picture and "3 min · 5 steps",
+     the word table, the shortcuts shown first (pins) and the Expert mode features. */
+  var siteWait = null;
   function loadGuides() {
     if (SRC.guides) return Promise.resolve(SRC.guides);
-    return fetch(ROOT + 'assets/data/apps.json', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+    if (siteWait) return siteWait;
+    siteWait = fetch(ROOT + 'assets/data/apps.json', { credentials: 'same-origin' }).then(function (r) { return r.ok ? r.json() : {}; }).then(function (j) {
+      setWords(j.words);
+      SRC.pins = (Array.isArray(j.pins) ? j.pins : []).filter(function (p) { return p && p.name && p.href && Array.isArray(p.words); });
+      SRC.features = (Array.isArray(j.features) ? j.features : []).filter(function (f) { return f && f[0] && /^studio\/\?mode=expert/.test(f[1] || ''); });
+      /* The site's own tools (invoices, converters, compressors): offered when the studio has nothing as close. */
+      SRC.site = [];
+      (Array.isArray(j.cats) ? j.cats : []).forEach(function (c) {
+        (c.items || []).forEach(function (t) { if (t && t[0] && t[1] && !/^(studio|pdf-studio|help)\//.test(t[1]) && !(j.fold && j.fold[t[1]])) SRC.site.push({ href: t[1], name: t[0], desc: c.name + ' · ' + (t[2] || ''), words: t[3] || '' }); });
+      });
       SRC.guides = (Array.isArray(j.guides) ? j.guides : []).filter(function (g) { return /^help\//.test(g[1] || '') && g[5]; }).map(function (g) {
-        return { href: g[1], name: g[0], desc: g[2], words: g[3], group: g[5] };
+        return { href: g[1], name: g[0], desc: g[2], words: g[3], group: g[5], pic: g[4] || '', meta: g[6] || '' };
       });
       return SRC.guides;
-    }).catch(function () { SRC.guides = []; return []; });
+    }).catch(function () { SRC.guides = []; SRC.pins = []; SRC.features = []; SRC.site = []; return []; });
+    return siteWait;
+  }
+  function siteEntries() {
+    var seen = {};
+    return (SRC.site || []).filter(function (t) { if (seen[t.href]) return false; seen[t.href] = 1; return true; }).map(function (t) {
+      if (!t._e) t._e = prep({ key: 's:' + t.href, kind: 'tool', icon: 'app', name: t.name, desc: t.desc, words: t.words, ext: true, run: function () { window.open(ROOT + t.href, '_blank', 'noopener'); } });
+      return t._e;
+    });
   }
   function guideEntries() {
     return (SRC.guides || []).filter(function (g) { return GUIDE_GROUPS[ST.sc].test(g.group); }).map(function (g) {
-      if (!g._e) g._e = prep({ key: 'g:' + g.href, kind: 'help', icon: 'help', name: g.name, desc: g.desc, words: g.words, ext: true, boost: 1, run: function () { window.open(ROOT + g.href, '_blank', 'noopener'); } });
+      if (!g._e) g._e = prep({ key: 'g:' + g.href, kind: 'help', icon: 'help', name: g.name, desc: g.desc, words: g.words, ext: true, boost: 1, guide: g, run: function () { window.open(ROOT + g.href, '_blank', 'noopener'); } });
       return g._e;
     });
+  }
+  /* Expert mode features (Curves, Levels, the Healing brush, Scopes...): they open Expert with that tool, panel or effect,
+     in place, as the studio's own ?mode=expert links do (assets/js/expert/links.js). Expert needs a tablet or a computer, so
+     a phone does not list them. */
+  function phone() { return !!(window.matchMedia && matchMedia('(max-width: 767px)').matches); }
+  function expertLink(href) {
+    var u, dl = {};
+    try { u = new URL(href, 'https://x/'); } catch (e) { return dl; }
+    ['tab', 'tool', 'add', 'cat', 'open'].forEach(function (k) { var v = u.searchParams.get(k); if (v) dl[k] = v; });
+    return dl;
+  }
+  function openExpert(href) {
+    var c = studio(), dl = expertLink(href);
+    if (!c || !c.mode) { location.href = ROOT + href; return; }
+    if (dl.open && c.cmd) { c.cmd(dl.open === 'raw' ? 'rawOpen' : 'hdrMerge'); return; }
+    Promise.resolve(c.mode('expert')).then(function () {
+      if ((dl.tab || dl.tool || dl.add || dl.cat) && LE.expert && LE.expert.links) LE.expert.links(dl);
+    });
+  }
+  function featureEntries() {
+    if (ST.sc !== 'design' || phone()) return [];
+    return (SRC.features || []).map(function (f) {
+      if (!f._e) {
+        var sec = f[5] && f[5] !== 'Expert mode' ? 'Expert mode · ' + f[5] : 'Expert mode';
+        f._e = prep({ key: 'x:' + f[1], kind: 'tool', icon: 'sliders', name: f[0], desc: sec + ' · ' + f[2], words: f[3], expert: true, run: function () { openExpert(f[1]); } });
+      }
+      return f._e;
+    });
+  }
+  /* Shortcuts above every result when the query names their subject: a search about gradients offers the Gradient maker
+     first. A word matches a pin word as typed, as a plural, while still being typed (four letters on) or one slip away. */
+  function pinWord(q, w) {
+    if (q === w) return true;
+    if (q.length >= 4 && w.indexOf(q) === 0) return true;
+    return q.length >= 5 && w.length >= 5 && q.charAt(0) === w.charAt(0) && dist(q, w, 1) <= 1;
+  }
+  function pinsFor(q) {
+    var qt = toks(q);
+    if (!qt.length || ST.sc === 'pdf') return [];
+    return (SRC.pins || []).filter(function (p) {
+      var pw = p._w || (p._w = p.words.map(function (x) { return toks(x); }));
+      return pw.some(function (ph) {
+        /* a one-word phrase: any typed word; a longer phrase: its words in a row */
+        if (ph.length === 1) return qt.some(function (w) { return pinWord(w, ph[0]); });
+        for (var i = 0; i + ph.length <= qt.length; i++) { var ok = true; for (var k = 0; k < ph.length && ok; k++) ok = pinWord(qt[i + k], ph[k]); if (ok) return true; }
+        return false;
+      });
+    }).map(function (p) {
+      return { key: 'pin:' + p.id, kind: 'pin', icon: 'spark', pin: p.id, name: p.name, desc: p.desc, run: function () { openHref(p.href); } };
+    });
+  }
+  /* A studio link runs here (?tool=x opens that tool), a page opens in this tab. */
+  function openHref(href) {
+    var c = studio(), m = /^studio\/\?tool=([\w-]+)$/.exec(href || '');
+    if (m && c && c.openTool) { c.openTool(m[1]); return; }
+    location.href = ROOT + href;
   }
   function loadTips() {
     if (SRC.tips) return Promise.resolve(SRC.tips);
@@ -356,7 +463,21 @@
     var id = 'qs-o' + (++uid);
     return '<div class="' + cls + '" role="option" id="' + id + '" data-k="' + esc(key) + '" aria-selected="false">' + html + '</div>';
   }
+  /* A help guide: its first picture, the title, one line of what it covers, then "Guide · section · 3 min · 5 steps". */
+  function guideRow(e, extra) {
+    var g = e.guide, kbd = '<kbd class="qs-enter" aria-hidden="true">Enter</kbd>';
+    var meta = ['Guide', g.group, g.meta].filter(Boolean).join(' · ');
+    var html = '<span class="qs-gpic">' + (g.pic ? '<img alt="" loading="lazy" decoding="async" src="' + esc(ROOT + g.pic) + '">' : ic('help')) + '</span>' +
+      '<span class="qs-txt"><b>' + esc(e.name) + '</b><span>' + esc(e.desc || '') + '</span><small class="qs-gmeta">' + esc(meta) + '</small></span>' +
+      '<span class="qs-ext" title="Opens in a new tab">' + ic('out') + '<span class="sr">Opens in a new tab</span></span>' + kbd;
+    return opt(e.key, html, 'qs-row is-guide' + (extra || ''), { run: e.run });
+  }
+  function pinRow(e) {
+    var html = '<span class="qs-ic qs-pin-art" data-pin="' + esc(e.pin) + '" aria-hidden="true"></span><span class="qs-txt"><b>' + esc(e.name) + '</b><span>' + esc(e.desc || '') + '</span></span><kbd class="qs-enter" aria-hidden="true">Enter</kbd>';
+    return opt(e.key, html, 'qs-row is-pin', { run: e.run });
+  }
   function row(e, extra) {
+    if (e.guide) return guideRow(e, extra);
     var kbd = '<kbd class="qs-enter" aria-hidden="true">Enter</kbd>';
     var html = '<span class="qs-ic">' + ic(e.icon || 'tool') + '</span><span class="qs-txt"><b>' + esc(e.name) + '</b><span>' + esc(e.desc || '') + '</span></span>' +
       (e.ext ? '<span class="qs-ext" title="Opens in a new tab">' + ic('out') + '<span class="sr">Opens in a new tab</span></span>' : '') + kbd;
@@ -425,17 +546,19 @@
 
   function staticResults() {
     if (ST.sc === 'pdf') return { tools: rank(DATA.pdf = DATA.pdf && DATA.pdf.length ? DATA.pdf : pdfStatic(), ST.q, 40) };
-    return { tools: rank(designStatic().concat(appEntries()), ST.q, 40) };
+    return { tools: rank(designStatic().concat(appEntries(), featureEntries()), ST.q, 40) };
   }
   /* Help centre guides and the studio's "i" explainers, one row per title (a guide wins a tie: it has pictures). */
+  /* Guides (whole articles with pictures) before the one-line "i" explainers, each list in its own best-first order. */
+  function guidesFirst(list) { return list.filter(function (e) { return e.guide; }).concat(list.filter(function (e) { return !e.guide; })); }
   function helpResults() {
     var seen = {};
-    return rank(guideEntries().concat(tipEntries()), ST.q, 60).filter(function (e) {
+    return guidesFirst(rank(guideEntries().concat(tipEntries()), ST.q, 60).filter(function (e) {
       var k = e.nn;
       if (seen[k]) return false;
       seen[k] = 1;
       return true;
-    }).slice(0, 30);
+    })).slice(0, 30);
   }
 
   function emptyView() {
@@ -476,6 +599,14 @@
     } else {
       var all = chip === 'all';
       var tools = staticResults().tools;
+      /* the pin leads; the same tool is not listed again just below it */
+      var pins = all || chip === 'tools' ? pinsFor(q) : [];
+      if (pins.length) { h += sec('Best match', pins.map(pinRow).join('')); tools = tools.filter(function (e) { return !pins.some(function (p) { return 'Open ' + e.name === p.name; }); }); }
+      /* A job the studio does not do itself ("invoice"): the site's own tool, when it fits better than any studio tool. */
+      if (all) {
+        var site = rank(siteEntries(), q, 3), top = tools[0] ? tools[0]._s || 0 : 0;
+        if (site.length && site[0]._s > top) h += sec('Elsewhere in JustEdit', site.filter(function (e) { return e._s > top * 0.6; }).map(function (e) { return row(e); }).join(''));
+      }
       if (all || chip === 'tools') h += sec(all ? 'Tools and apps' : 'Tools', tools.slice(0, all ? 7 : 40).map(function (e) { return row(e); }).join(''), all && tools.length > 7 ? ['tools', 'See all ' + tools.length] : null);
       if (all || chip === 'templates') {
         var tp = SRC.templates ? rank(SRC.templates, q, all ? 6 : 48) : null;
@@ -505,6 +636,7 @@
 
   /* Images appear when they arrive; a picture that cannot load takes its tile away, never a broken image. */
   function hydrate() {
+    [].forEach.call(body.querySelectorAll('.qs-gpic img'), function (im) { im.onerror = function () { var p = im.parentNode; if (p) p.innerHTML = ic('help'); }; });
     [].forEach.call(body.querySelectorAll('img[data-src]'), function (im) {
       var tile = im.closest('.qs-tile');
       im.onload = function () { tile.classList.add('is-ready'); };
@@ -791,12 +923,13 @@
     if (!ST.sc) ST.sc = 'design';
     if (!q || scope() !== 'design') { kinds.forEach(function (k) { out[k] = none; }); return out; }
     if (want('tools')) {
-      out.tools = (window.LEStudioApps ? Promise.resolve() : need('panels2').catch(function () {})).then(function () {
+      out.tools = Promise.all([window.LEStudioApps ? Promise.resolve() : need('panels2').catch(function () {}), loadGuides()]).then(function () {
         if (window.LEStudioApps) SRC.apps = null;
-        return rank(designStatic().concat(appEntries()), q, 60).map(function (e) {
-          return { key: e.key, name: e.name, desc: e.desc, icon: e.icon, ext: !!e.ext, maker: /^a:maker-/.test(e.key), run: e.run };
+        return rank(designStatic().concat(appEntries(), featureEntries()), q, 60).map(function (e) {
+          return { key: e.key, name: e.name, desc: e.desc, icon: e.icon, ext: !!e.ext, maker: /^a:maker-/.test(e.key), expert: !!e.expert, run: e.run };
         });
       });
+      out.pins = loadGuides().then(function () { return pinsFor(q).map(function (e) { return { key: e.key, pin: e.pin, name: e.name, desc: e.desc, run: e.run }; }); });
     }
     if (want('templates')) {
       out.templates = loadTemplates().then(function (list) {
@@ -843,7 +976,7 @@
     }
     if (want('help')) {
       out.help = loadGuides().then(function () {
-        return helpResults_(q).filter(function (e) { return !e.tip; }).map(function (e) { return { key: e.key, name: e.name, desc: e.desc, icon: e.icon, ext: !!e.ext, run: e.run }; });
+        return helpResults_(q).filter(function (e) { return !e.tip; }).map(function (e) { var g = e.guide || {}; return { key: e.key, name: e.name, desc: e.desc, icon: e.icon, ext: !!e.ext, pic: g.pic ? ROOT + g.pic : '', group: g.group || '', meta: g.meta || '', run: e.run }; });
       });
     }
     return out;
@@ -851,11 +984,24 @@
   /* helpResults for any query (the quick search's own uses ST.q). */
   function helpResults_(q) {
     var seen = {};
-    return rank(guideEntries().concat(tipEntries()), q, 60).filter(function (e) { if (seen[e.nn]) return false; seen[e.nn] = 1; return true; }).slice(0, 30);
+    return guidesFirst(rank(guideEntries().concat(tipEntries()), q, 60).filter(function (e) { if (seen[e.nn]) return false; seen[e.nn] = 1; return true; })).slice(0, 30);
   }
 
   window.LEStudioSearch = {
     open: open, close: close, scope: scope, query: query,
+    /* The word table, pins and Expert features (apps.json), for quick() below. */
+    ready: function () { if (!ST.sc) ST.sc = scope() || 'design'; return loadGuides(); },
+    /* At once, for a type-ahead (the studio home): { pins, tools } with the tools and apps of the Design Studio, Expert
+       features included, best first. Empty until ready() has answered. */
+    quick: function (q, n) {
+      q = String(q == null ? '' : q).trim();
+      if (!q || scope() !== 'design') return { pins: [], tools: [] };
+      ST.sc = 'design';
+      return {
+        pins: pinsFor(q).map(function (e) { return { key: e.key, pin: e.pin, name: e.name, desc: e.desc, run: e.run }; }),
+        tools: rank(designStatic().concat(appEntries(), featureEntries()), q, n || 8).map(function (e) { return { key: e.key, name: e.name, desc: e.desc, icon: e.icon, expert: !!e.expert, score: e._s, run: e.run }; })
+      };
+    },
     /* The free online photo libraries, searched for q (the stock gallery; it asks before anything leaves the device). */
     online: function (q) {
       return need('stockui').then(function () { var S = window.LEStudioStock; S.set({ q: q || '' }); S.open({ c: studio(), mode: 'add' }); });

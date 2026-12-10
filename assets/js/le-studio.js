@@ -5153,6 +5153,7 @@
     stickers: ['elements', { tab: 'stickers' }], emoji: ['elements', { tab: 'emoji' }], text: 'text', fonts: 'fonts', meme: ['apps', { app: 'meme' }],
     watermark: ['apps', { app: 'watermark' }], collage: ['apps', { app: 'collage' }], contact: ['apps', { app: 'contact' }], palette: ['apps', { app: 'palette' }],
     metadata: ['apps', { app: 'metadata' }], compare: ['apps', { app: 'compare' }], batch: ['apps', { app: 'batch' }], upscale: ['apps', { app: 'upscale' }],
+    gradients: ['background', { tab: 'gradients' }],
     background: 'background', draw: 'draw', layers: 'layers', position: ['layers', { tab: 'arrange' }], export: 'export', download: 'export', bulk: 'bulk', chart: 'chart',
     resize: ['design', { tab: 'sizes' }], social: ['design', { tab: 'sizes' }], 'earlier-sizes': ['design', { tab: 'history' }], history: 'history',
     apps: 'apps', settings: 'settings', edit: 'edit',
