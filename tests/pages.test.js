@@ -25,7 +25,7 @@ cases['the generator is idempotent and only live or beta entries get a page'] = 
   const second = pages.build({ quiet: true });
   h.assert.equal(second.changed.length, 0, 'A second run changed files: ' + second.changed.join(', '));
   h.assert(site.hubs.length >= 8, 'Eight hubs, got ' + site.hubs.length);
-  site.pages.forEach((e) => h.assert(read(e.url).includes(pages.MARK), e.url + ' was not written by the generator'));
+  site.pages.forEach((e) => h.assert(read(e.url).includes(pages.MARK) === !e.handmade, e.url + (e.handmade ? ' is handmade, so the generator must leave it alone' : ' was not written by the generator')));
   soon.filter((e) => e.url).forEach((e) => {
     const f = path.join(ROOT, e.url, 'index.html');
     h.assert(!fs.existsSync(f) || !fs.readFileSync(f, 'utf8').includes(pages.MARK), 'A page was generated for a soon entry: ' + e.url);
@@ -110,7 +110,10 @@ cases['each page has one h1, a unique title and description, and valid JSON-LD']
     h.assert(types.includes('BreadcrumbList') && types.includes('FAQPage'), e.url + ' JSON-LD types: ' + types);
     if (e.kind === 'feature') h.assert(types.includes('SoftwareApplication'), e.url + ' SoftwareApplication');
     const faq = blocks[0]['@graph'].find((g) => g['@type'] === 'FAQPage');
-    h.assert(faq.mainEntity.length === e.faq.length, e.url + ' FAQ entries');
+    if (e.handmade) {   /* written by hand (ai-agents/): its FAQ data must match the questions shown on the page */
+      const shown = faq.mainEntity.filter((q) => html.includes(q.name.replace(/&/g, '&amp;')) || html.includes(q.name));
+      h.assert(faq.mainEntity.length >= 3 && shown.length === faq.mainEntity.length, e.url + ' FAQ data matches the page: ' + shown.length + '/' + faq.mainEntity.length);
+    } else h.assert(faq.mainEntity.length === e.faq.length, e.url + ' FAQ entries');
   }
 };
 
