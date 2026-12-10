@@ -270,6 +270,12 @@ function linkEntries() {
   const L = sb.LE.expert.links;
   return L && Array.isArray(L.entries) ? L.entries : [];
 }
+/* An effect's summary as one plain line: the first clause, without asides in brackets. */
+function fxLine(t) {
+  let x = String(t || '').replace(/\s*\([^)]*\)/g, '').split(/[.:;]\s/)[0].replace(/[.:;]$/, '').trim();
+  if (x.length > 90) x = x.slice(0, 90).replace(/[\s,]+\S*$/, '') + '…';
+  return x || 'An effect in Expert mode';
+}
 function expertFeatures() {
   const src = JSON.parse(read('assets/data/expert-features.json')).features || [];
   const href = (link) => 'studio/?mode=expert' + (link ? '&' + link : '');
@@ -290,11 +296,12 @@ function expertFeatures() {
     const link = String(e.url).replace(/^[^?]*\?/, '').replace(/(^|&)mode=expert(&|$)/, '$1').replace(/^&|&$/g, '');
     out.push([e.name, href(link), e.about || 'Add it to a photo in Expert mode', clean([].concat(e.keywords || []).concat([String(e.id || '').replace(/-/g, ' '), 'expert mode']).join(' ')).toLowerCase(), picOf(e.section), e.section || 'Expert mode']);
   }
+  const named = new Set(out.map((t) => t[0].toLowerCase()));
   for (const d of fxCatalog()) {
-    if (listed.has(d.id)) continue;
+    if (listed.has(d.id) || named.has(d.name.toLowerCase())) continue;   /* one row per name: the curated one wins */
     listed.add(d.id);
     const section = d.section || 'Expert mode';
-    out.push([d.name, href('add=' + d.id), 'Add it to a photo in Expert mode', clean([d.id.replace(/-/g, ' '), d.group, section, 'effect expert mode'].join(' ')).toLowerCase(), picOf(section), section]);
+    out.push([d.name, href('add=' + d.id), fxLine(d.summary), clean([d.id.replace(/-/g, ' '), d.group, section, 'effect expert mode'].join(' ')).toLowerCase(), picOf(section), section]);
   }
   return out;
 }
@@ -400,7 +407,7 @@ const WORDS = [
   ['hdr', 'bracket', 'bracketed', 'merge exposures', 'high dynamic range'],
   ['relight', 'lighting', 'add light', 'rim light', 'studio light', 'light direction'],
   ['sharpen', 'sharpness', 'crisp', 'unblur', 'deblur', 'blurry photo'],
-  ['expert', 'expert mode', 'pro', 'professional', 'advanced', 'lightroom', 'photoshop']
+  ['expert', 'expert mode', 'professional', 'advanced', 'lightroom', 'photoshop', 'pro editor', 'pro mode']
 ];
 
 /* Spelling the search treats as the same word. */

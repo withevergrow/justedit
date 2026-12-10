@@ -84,7 +84,8 @@
   function entry(t, kind, cat) {
     var e = { name: t[0], href: t[1], desc: t[2] || '', kind: kind, pic: t[4] || '', cat: cat ? cat.id : '', catName: cat ? cat.name : (t[5] || '') };
     e.nameW = words(t[0]);
-    e.otherW = words([t[2], t[3], t[1].replace(/[?=&/_-]+/g, ' '), cat ? cat.name : (t[5] || '')].join(' '));
+    /* An address names the page ("word-to-pdf/"); an Expert link ("studio/?mode=expert&add=texture") is settings, not words. */
+    e.otherW = words([t[2], t[3], kind === 'feature' ? '' : t[1].replace(/[?=&/_-]+/g, ' '), cat ? cat.name : (t[5] || '')].join(' '));
     return e;
   }
   function index(data) {
@@ -134,6 +135,9 @@
       }
       if (ph.gs.indexOf(x.g) < 0) ph.gs.push(x.g);
     });
+    var byFirst = Object.create(null), firstsBy = Object.create(null);
+    vocab.forEach(function (v, i) { (byFirst[v.charAt(0)] = byFirst[v.charAt(0)] || []).push(i); });
+    firsts.forEach(function (v) { (firstsBy[v.charAt(0)] = firstsBy[v.charAt(0)] || []).push(v); });
     var prefer = {};
     Object.keys(data.prefer || {}).forEach(function (k) { prefer[words(k).join(' ')] = data.prefer[k]; });
     var fold = (data && data.fold) || {}, byHref = {};
@@ -151,7 +155,7 @@
     });
     return {
       fold: fold, byHref: byHref, list: list, cats: cats, all: all, n: all.length, groups: groups, phrases: phrases,
-      first: first, firsts: firsts, prefer: prefer, vocab: vocab, post: post, pins: pins,
+      first: first, firsts: firsts, prefer: prefer, vocab: vocab, vid: vid, byFirst: byFirst, firstsBy: firstsBy, post: post, pins: pins,
       fits: Object.create(null), cons: Object.create(null), near: Object.create(null), kept: 0, total: list.length
     };
   }
@@ -164,13 +168,20 @@
   /* One word against every entry, through the inverted index: sc[i] is 3 x the fit for a word of the name, 1.5 x for a
      word elsewhere (0 no match), nm[i] says the name matched (spelled right or still being typed), ids lists the entries that matched. Cached per word.
      typed: the user's own word, so typos count; a word from the word table matches exactly or as the start of a word. */
-  function fitsOf(ix, q, typed) {
-    var key = (typed ? '~' : '=') + q, hit = ix.fits[key];
+  function fitsOf(ix, q, typed, whole) {
+    /* whole: in a query of several words, a typed word that is a word of its own means itself ("instagram post" is not
+       a poster, "add text" not a texture): longer words and near spellings still count, but only as keywords. */
+    var exact = whole && ix.vid[q] !== undefined;
+    var key = (typed ? '~' : '=') + (exact ? '!' : '') + q, hit = ix.fits[key];
     if (hit) return hit;
     var sc = new Float64Array(ix.n), nm = new Uint8Array(ix.n), ids = [], vocab = ix.vocab;
-    for (var i = 0; i < vocab.length; i++) {
+    /* Only words with the same first letter can match, except a long typed word, whose two slips may include it. */
+    var look = typed && q.length >= 8 ? null : ix.byFirst[q.charAt(0)] || [];
+    for (var o = 0, end = look ? look.length : vocab.length; o < end; o++) {
+      var i = look ? look[o] : o;
       var f = typed ? fit(q, vocab[i]) : altFit(q, vocab[i]);
       if (!f) continue;
+      if (exact && f < 1) f = 0.5;
       var p = ix.post[i];
       for (var j = 0; j < p.length; j++) {
         var e = p[j] >> 1, s = (p[j] & 1) ? f * 3 : f * 1.5;
@@ -195,10 +206,11 @@
     var hit = ix.near[w];
     if (hit) return hit;
     hit = [];
-    for (var i = 0; i < ix.firsts.length; i++) {
-      var c = closeness(w, ix.firsts[i]);
+    var fs = ix.firstsBy[w.charAt(0)] || [];   /* closeness needs the same first letter */
+    for (var i = 0; i < fs.length; i++) {
+      var c = closeness(w, fs[i]);
       if (!c) continue;
-      var ps = ix.first[ix.firsts[i]];
+      var ps = ix.first[fs[i]];
       for (var j = 0; j < ps.length; j++) hit.push({ p: ps[j], q: c });
     }
     keep(ix);
@@ -256,6 +268,7 @@
     }
     /* A query of only small words ("how to"): search for them as typed. */
     if (!out.length && w.length) out = w.map(function (x) { var c = [{ w: [x], k: 1 }]; c.key = x; return c; });
+    if (w.length > 1) out.forEach(function (c) { c.whole = true; c.key += '|w'; });
     return out;
   }
 
@@ -267,7 +280,7 @@
     var sc = new Float64Array(ix.n), lv = new Uint8Array(ix.n), ids = [], a, j, e;
     for (a = 0; a < c.length; a++) {
       var alt = c[a], vs = [], len = alt.w.length, least = 0;
-      for (j = 0; j < len; j++) { vs.push(fitsOf(ix, alt.w[j], a === 0)); if (vs[j].ids.length < vs[least].ids.length) least = j; }
+      for (j = 0; j < len; j++) { vs.push(fitsOf(ix, alt.w[j], a === 0, c.whole)); if (vs[j].ids.length < vs[least].ids.length) least = j; }
       var from = vs[least].ids, mult = alt.k * (len > 1 ? 1.15 : 1) / len;
       for (var x = 0; x < from.length; x++) {
         e = from[x];
@@ -441,12 +454,21 @@
     };
   }
 
+  /* While the page is idle, a few everyday searches run once so the first keystrokes find the code compiled and their
+     words already scored (a phone at a quarter speed otherwise spends tens of milliseconds on the first ones). */
+  function warm(ix) {
+    var list = ['pdf', 'photo', 'image', 'background', 'remove background', 'compress pdf', 'resize image', 'gradient', 'merge pdf', 'convert', 'make', 'sign', 'curves'];
+    var idle = typeof requestIdleCallback === 'function' ? requestIdleCallback : function (f) { return setTimeout(f, 30); };
+    var next = function () { if (!list.length) return; search(ix, list.shift(), { limit: 12 }); idle(next); };
+    if (typeof window === 'object') idle(next);
+  }
+
   var ready = null;
   function load(base) {
     if (ready) return ready;
     ready = fetch((base || '') + 'assets/data/apps.json', { credentials: 'same-origin' })
       .then(function (r) { if (!r.ok) throw new Error('apps.json ' + r.status); return r.json(); })
-      .then(function (j) { var ix = index(j); ix.data = j; return ix; })
+      .then(function (j) { var ix = index(j); ix.data = j; warm(ix); return ix; })
       .catch(function (e) { ready = null; throw e; });
     return ready;
   }

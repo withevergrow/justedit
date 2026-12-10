@@ -1083,9 +1083,10 @@
     if (!ix.__byTpl) { ix.__byTpl = {}; ix.templates.forEach(function (t) { ix.__byTpl[t.id] = t; }); }
     return ix.__byTpl;
   }
-  /* The order of the groups on All: Tools first when a tool or job is named exactly ("remove background"). */
+  /* The order of the groups on All: Tools first when a tool or job is named by the words ("remove background"), or its
+     name starts with them ("invoice": Invoice or quote). */
   function srOrder(G) {
-    var q = nameKey(ST.sr.q), lead = (G.tools.items || []).slice(0, 3).some(function (t) { return nameKey(t.name) === q; });
+    var q = nameKey(ST.sr.q), lead = (G.tools.items || []).slice(0, 3).some(function (t) { var n = nameKey(t.name); return n === q || (q.length >= 4 && n.indexOf(q) === 0); });
     var o = ['designs', 'templates', 'makers', 'tools', 'photos', 'vectors', 'fonts', 'help'];
     if (lead) o = ['designs', 'tools', 'templates', 'makers', 'photos', 'vectors', 'fonts', 'help'];
     return o;

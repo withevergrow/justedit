@@ -58,7 +58,7 @@
   function pre(list, w) { for (var i = 0; i < list.length; i++) if (list[i].indexOf(w) === 0) return true; return false; }
   function near(list, w) {
     if (w.length < 4) return false;
-    var max = w.length >= 7 ? 2 : 1;
+    var max = w.length >= 8 ? 2 : 1;   /* as the site search: "invoice" is not "invite" */
     for (var i = 0; i < list.length; i++) if (list[i].length >= 3 && list[i].charAt(0) === w.charAt(0) && dist(w, list[i], max) <= max) return true;
     return false;
   }
@@ -276,12 +276,24 @@
       setWords(j.words);
       SRC.pins = (Array.isArray(j.pins) ? j.pins : []).filter(function (p) { return p && p.name && p.href && Array.isArray(p.words); });
       SRC.features = (Array.isArray(j.features) ? j.features : []).filter(function (f) { return f && f[0] && /^studio\/\?mode=expert/.test(f[1] || ''); });
+      /* The site's own tools (invoices, converters, compressors): offered when the studio has nothing as close. */
+      SRC.site = [];
+      (Array.isArray(j.cats) ? j.cats : []).forEach(function (c) {
+        (c.items || []).forEach(function (t) { if (t && t[0] && t[1] && !/^(studio|pdf-studio|help)\//.test(t[1]) && !(j.fold && j.fold[t[1]])) SRC.site.push({ href: t[1], name: t[0], desc: c.name + ' · ' + (t[2] || ''), words: t[3] || '' }); });
+      });
       SRC.guides = (Array.isArray(j.guides) ? j.guides : []).filter(function (g) { return /^help\//.test(g[1] || '') && g[5]; }).map(function (g) {
         return { href: g[1], name: g[0], desc: g[2], words: g[3], group: g[5], pic: g[4] || '', meta: g[6] || '' };
       });
       return SRC.guides;
-    }).catch(function () { SRC.guides = []; SRC.pins = []; SRC.features = []; return []; });
+    }).catch(function () { SRC.guides = []; SRC.pins = []; SRC.features = []; SRC.site = []; return []; });
     return siteWait;
+  }
+  function siteEntries() {
+    var seen = {};
+    return (SRC.site || []).filter(function (t) { if (seen[t.href]) return false; seen[t.href] = 1; return true; }).map(function (t) {
+      if (!t._e) t._e = prep({ key: 's:' + t.href, kind: 'tool', icon: 'app', name: t.name, desc: t.desc, words: t.words, ext: true, run: function () { window.open(ROOT + t.href, '_blank', 'noopener'); } });
+      return t._e;
+    });
   }
   function guideEntries() {
     return (SRC.guides || []).filter(function (g) { return GUIDE_GROUPS[ST.sc].test(g.group); }).map(function (g) {
@@ -590,6 +602,11 @@
       /* the pin leads; the same tool is not listed again just below it */
       var pins = all || chip === 'tools' ? pinsFor(q) : [];
       if (pins.length) { h += sec('Best match', pins.map(pinRow).join('')); tools = tools.filter(function (e) { return !pins.some(function (p) { return 'Open ' + e.name === p.name; }); }); }
+      /* A job the studio does not do itself ("invoice"): the site's own tool, when it fits better than any studio tool. */
+      if (all) {
+        var site = rank(siteEntries(), q, 3), top = tools[0] ? tools[0]._s || 0 : 0;
+        if (site.length && site[0]._s > top) h += sec('Elsewhere in JustEdit', site.filter(function (e) { return e._s > top * 0.6; }).map(function (e) { return row(e); }).join(''));
+      }
       if (all || chip === 'tools') h += sec(all ? 'Tools and apps' : 'Tools', tools.slice(0, all ? 7 : 40).map(function (e) { return row(e); }).join(''), all && tools.length > 7 ? ['tools', 'See all ' + tools.length] : null);
       if (all || chip === 'templates') {
         var tp = SRC.templates ? rank(SRC.templates, q, all ? 6 : 48) : null;

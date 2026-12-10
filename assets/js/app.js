@@ -1129,8 +1129,10 @@
         return { name: e.name, href: e.href, desc: (e.kind === 'feature' ? xpNote(e) + ' · ' : e.catName ? e.catName + ' · ' : e.kind === 'hub' ? 'Category · ' : '') + more + e.desc, kind: kindOf[e.kind] || e.kind, pic: e.pic };
       });
       var apps = res.filter(function (t) { return t.kind !== 'page'; }), guides = res.filter(function (t) { return t.kind === 'page'; });
-      /* A subject's own maker first ("gradient": Open Gradient maker). */
-      if (r.pins && r.pins.length) html += '<ul class="sx-pins">' + r.pins.map(function (p) { return '<li class="sx-row sx-pin"><a href="' + base() + p.href + '" data-kind="pin"><i class="sx-pin-art" aria-hidden="true"></i><b>' + escapeHtml(p.name) + '</b><span>' + escapeHtml(p.desc) + '</span></a></li>'; }).join('') + '</ul>';
+      /* A subject's own maker first ("gradient": Open Gradient maker). When it is the best match too, the wide card carries
+         its name instead of saying it twice. */
+      var pins = (r.pins || []).filter(function (p) { if (apps[0] && apps[0].href === p.href) { apps[0].name = p.name; return false; } return true; });
+      if (pins.length) html += '<ul class="sx-pins">' + pins.map(function (p) { return '<li class="sx-row sx-pin"><a href="' + base() + p.href + '" data-kind="pin"><i class="sx-pin-art" aria-hidden="true"></i><b>' + escapeHtml(p.name) + '</b><span>' + escapeHtml(p.desc) + '</span></a></li>'; }).join('') + '</ul>';
       if (r.close) html += '<p class="sx-close">No exact match. These come closest.</p>';
       if (apps.length) html += '<ul class="sx-lead">' + sxCard(apps[0], 'sx-hero') + '</ul>';
       html += sxSection('Apps', 'sx-tiles', apps.slice(1, 25).map(function (t) { return sxCard(t, t.kind === 'hub' ? 'sx-hub' : 'sx-tile'); }).join(''));

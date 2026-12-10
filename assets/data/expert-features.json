@@ -1,7 +1,7 @@
 {
   "$comment": "Expert mode features for search (scripts/build-apps.js copies them into assets/data/apps.json as 'features'). One entry per feature: name, desc (one plain line), words (what people type), link (the Expert deep link after studio/?mode=expert&, see assets/js/expert/links.js), section (the label shown beside it). Every registered effect (assets/js/fx) is listed too without an entry here; an entry whose link is add=<effect id> replaces that effect's plain row. To list a new feature, add an entry. Optional: pic (a card picture under assets/photos/).",
   "features": [
-    { "name": "Expert mode", "desc": "The full photo workspace: develop panel, masks, layers and scopes", "words": "expert pro professional advanced lightroom photoshop workspace develop", "link": "", "section": "Expert mode" },
+    { "name": "Open Expert mode", "desc": "The full photo workspace in the Design Studio: develop panel, masks, layers and scopes", "words": "expert mode expert pro professional advanced lightroom photoshop workspace develop", "link": "", "section": "Expert mode" },
     { "name": "Open a camera RAW photo", "desc": "Develop a RAW file from your camera: DNG, CR2, CR3, NEF, ARW and more", "words": "raw camera raw dng cr2 cr3 nef arw raf orf develop raw photo", "link": "open=raw", "section": "Expert mode", "pic": "assets/photos/pages/card/raw-develop.webp" },
     { "name": "Merge photos to HDR", "desc": "Combine 2 to 9 bracketed photos into one with detail in sky and shadow", "words": "hdr bracket brackets merge exposures high dynamic range exposure bracketing", "link": "open=hdr", "section": "Expert mode", "pic": "assets/photos/pages/card/hdr-merge.webp" },
 

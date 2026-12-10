@@ -168,10 +168,19 @@ cases['header search: the gradient pin first, Expert features, guide previews wi
   const page = await h.open(browser, base, '/', 'desktop');
   await page.click('[data-search]');
   await page.fill('.le-sx input[type=search]', 'gradient');
-  await page.waitForSelector('.le-sx .sx-pins a', { timeout: 10000 });
-  const pin = await page.evaluate(() => { const a = document.querySelector('.le-sx .sx-pins a'); const first = document.querySelector('.le-sx .sx-body a'); return { t: a.textContent, href: a.getAttribute('href'), first: first === a }; });
-  h.assert(/Open Gradient maker/.test(pin.t) && /(gradient-maker\/|studio\/\?tool=gradients)$/.test(pin.href), 'the pin: ' + JSON.stringify(pin));
-  h.assert(pin.first, 'the pin is the first link');
+  /* The first link is "Open Gradient maker": a pin row, or the wide best-match card named so when it is the same page. */
+  const firstPin = () => page.waitForFunction(() => { const a = document.querySelector('.le-sx .sx-body a'); return a && /Open Gradient maker/.test(a.textContent); }, null, { timeout: 10000 });
+  await firstPin();
+  const pin = await page.evaluate(() => { const a = document.querySelector('.le-sx .sx-body a'); return { href: a.getAttribute('href'), n: [...document.querySelectorAll('.le-sx .sx-body a')].filter((x) => /Gradient maker/.test(x.querySelector('b') ? x.querySelector('b').textContent : '')).length }; });
+  h.assert(/(gradient-maker\/|studio\/\?tool=gradients)$/.test(pin.href), 'it opens Gradient maker: ' + pin.href);
+  h.assert.equal(pin.n, 1, 'Gradient maker is listed once');
+  /* Down picks it, Enter would open it */
+  await page.press('.le-sx input[type=search]', 'ArrowDown');
+  h.assert(await page.evaluate(() => { const s = document.querySelector('.le-sx [aria-selected="true"]'); return !!s && /Open Gradient maker/.test(s.textContent); }), 'the arrow key picks the top answer');
+  for (const q of ['ombre wallpaper', 'mesh gradient']) {
+    await page.fill('.le-sx input[type=search]', q);
+    await firstPin();
+  }
 
   await page.fill('.le-sx input[type=search]', 'curves');
   await page.waitForFunction(() => [...document.querySelectorAll('.le-sx .sx-body a')].some((a) => /mode=expert&add=curves/.test(a.getAttribute('href'))), null, { timeout: 10000 });
@@ -232,7 +241,7 @@ cases['phone: quick search and the header search keep the pin, no Expert feature
   const site = await h.open(browser, base, '/', 'phone');
   await site.click('[data-search]');
   await site.fill('.le-sx input[type=search]', 'ombre');
-  await site.waitForSelector('.le-sx .sx-pins a', { timeout: 10000 });
+  await site.waitForFunction(() => { const a = document.querySelector('.le-sx .sx-body a'); return a && /Open Gradient maker/.test(a.textContent); }, null, { timeout: 10000 });
   await site.fill('.le-sx input[type=search]', 'how to remove a background');
   await site.waitForSelector('.le-sx .sx-gprev', { timeout: 10000 });
   const w = await site.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1 && [...document.querySelectorAll('.le-sx .sx-row')].every((e) => e.getBoundingClientRect().right <= innerWidth + 1));
@@ -269,8 +278,9 @@ cases['speed: a keystroke stays under one frame with the CPU slowed to a quarter
   const cdp2 = await site.context().newCDPSession(site);
   await cdp2.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const f = await site.evaluate(async () => {
-    const data = await (await fetch(document.querySelector('script[src*="app.js"]').src.replace(/js\/app\.js.*$/, 'data/apps.json'))).json();
-    const F = window.LEFind, ix = F.index(data);
+    /* the page's own index (LEFind.load), warmed while idle as a visitor's would be by the time they type */
+    const F = window.LEFind, ix = await F.load(document.querySelector('script[src*="app.js"]').src.replace(/assets\/js\/app\.js.*$/, ''));
+    await new Promise((r) => setTimeout(r, 1500));
     const words = ['b', 'ba', 'bac', 'back', 'backgr', 'background', 'g', 'gra', 'grad', 'gradient', 'cur', 'curves', 'levls', 'make my pdf smaller', 'remove background from photo', 'white balance'];
     F.search(ix, 'warm up', { limit: 12 });
     const ms = [];
@@ -291,6 +301,105 @@ cases['links: ?tool=gradients opens the Gradients tab; Expert\'s ?mode=expert&to
   page = await h.open(browser, base, '/studio/?mode=expert&tool=gradient', 'desktop');
   await page.waitForFunction(() => window.LE && window.LE.expert && window.LE.expert.active && window.LE.expert.active(), null, { timeout: 30000 });
   h.assert(await page.evaluate(() => window.LEStudio.S.panel !== 'background'), 'the Expert link does not open the Background panel');
+  h.assert.noErrors(page);
+  await page.close();
+};
+
+/* The ranking order for everyday searches, on the shared matcher behind the header, drawer and help centre searches
+   (le-find.js over apps.json). first: the top result; top: [name, within the first n]; before: [a, b] a ranks above b;
+   not: names that must not appear in the first 8. */
+const RANK = [
+  { q: 'invoice', first: 'Invoices, quotes and receipts', top: [['UK VAT invoice', 4], ['GST invoice format', 4]] },
+  { q: 'invoce', first: 'Invoices, quotes and receipts' },
+  { q: 'resize image', first: 'Image Resizer' },
+  { q: 'merge pdf', first: 'Merge PDF', before: [['Merge PDF', 'Merge PDFs into one file']] },
+  { q: 'make my pdf smaller', first: 'Compress PDF', top: [['Compress a PDF to a size you choose', 5]] },
+  { q: 'convert jpg to pdf', first: 'JPG to PDF', before: [['JPG to PDF', 'PDF to JPG']] },
+  { q: 'heic to jpg', first: 'Image Converter' },
+  { q: 'sign pdf', first: 'Sign and fill PDFs', top: [['Sign a PDF', 6]] },
+  { q: 'qr code', first: 'QR Code Generator' },
+  { q: 'remove background', first: 'Background remover', top: [['Remove the background from a photo', 7]] },
+  { q: 'remvoe bg', first: 'Background remover' },
+  { q: 'background', first: 'Background remover', top: [['Photo backgrounds', 3], ['Shape Studio', 4], ['Gradient maker', 4]] },
+  { q: 'wallpaper', top: [['Photo backgrounds', 2], ['Shape Studio', 4], ['Gradient maker', 4]] },
+  { q: 'gradient', first: 'Gradient maker', pin: true, before: [['Gradient maker', 'Gradient map']] },
+  { q: 'gradient background', first: 'Gradient maker', pin: true, top: [['Photo backgrounds', 3], ['Shape Studio', 6]] },
+  { q: 'curves', first: 'Curves', before: [['Curves', 'Grade colour with curves, wheels and LUTs']] },
+  { q: 'levls', first: 'Levels' },
+  { q: 'white balance', first: 'White balance' },
+  { q: 'raw', first: 'Camera RAW develop', top: [['Open a camera RAW photo', 4], ['Develop a RAW photo', 7]] },
+  { q: 'hdr', first: 'HDR merge', top: [['Merge photos to HDR', 4]] },
+  { q: 'heal', first: 'Healing brush', top: [['Remove spots and objects with Heal, Clone and Patch', 5]] },
+  { q: 'add text', first: 'Text and fonts', not: ['Texture', 'Texture overlay'] },
+  { q: 'instagram post', first: 'Social media templates', not: ['Chart poster', 'Movie poster'] },
+  { q: 'how do i remove a background?', first: 'Background remover', top: [['Remove the background from a photo', 2]] },
+  { q: 'expert', first: 'Open Expert mode', top: [['Expert mode', 2]], not: ['Privacy proof', 'Process replay'] },
+  { q: 'collage', first: 'Collage maker' },
+  { q: 'dodge and burn', first: 'Dodge and burn' }
+];
+cases['ranking: the order for 27 everyday searches (header, drawer and help centre matcher)'] = async ({ h }) => {
+  const path = require('path');
+  const F = require(path.join(__dirname, '..', 'assets', 'js', 'le-find.js'));
+  const ix = F.index(require(path.join(__dirname, '..', 'assets', 'data', 'apps.json')));
+  const bad = [];
+  for (const t of RANK) {
+    const r = F.search(ix, t.q, { limit: 12 }), names = r.items.map((e) => e.name), at = (n) => names.indexOf(n);
+    const show = t.q + ' → ' + names.slice(0, 8).join(' | ');
+    if (t.first && names[0] !== t.first) bad.push('first ' + t.first + ': ' + show);
+    (t.top || []).forEach(([n, k]) => { if (at(n) < 0 || at(n) >= k) bad.push(n + ' in the first ' + k + ': ' + show); });
+    (t.before || []).forEach(([a, b]) => { if (at(a) < 0 || (at(b) >= 0 && at(b) < at(a))) bad.push(a + ' before ' + b + ': ' + show); });
+    (t.not || []).forEach((n) => { if (at(n) >= 0 && at(n) < 8) bad.push('not ' + n + ': ' + show); });
+    if (t.pin !== undefined && !!(r.pins && r.pins.length) !== t.pin) bad.push('pin ' + t.pin + ': ' + t.q);
+    if (t.pin === undefined && r.pins && r.pins.length) bad.push('no pin: ' + t.q);
+  }
+  /* Every Expert feature has a description of its own, not the same line on all of them. */
+  const feats = ix.list.filter((e) => e.kind === 'feature'), descs = new Set(feats.map((e) => e.desc));
+  if (descs.size < feats.length * 0.9) bad.push('Expert feature descriptions repeat: ' + descs.size + ' of ' + feats.length);
+  const names = feats.map((e) => e.name.toLowerCase());
+  if (new Set(names).size !== names.length) bad.push('two Expert features share a name');
+  h.assert(!bad.length, bad.join('\n'));
+};
+
+cases['studio quick search: ranking for everyday searches, and the site\'s own tools when the studio has none'] = async ({ browser, base, h }) => {
+  const page = await studio(browser, base, h);
+  await quickOpen(page);
+  const T = [
+    ['remove background', 'Remove background'], ['remvoe backgorund', 'Remove background'], ['curves', 'Curves'], ['levls', 'Levels'],
+    ['white balance', 'White balance'], ['raw', 'Open a camera RAW photo'], ['qr code', 'QR code'], ['pattern', 'Pattern maker'],
+    ['shape generator', 'Shape generator'], ['background', 'Background']
+  ];
+  for (const [q, first] of T) {
+    const r = await ask(page, q, first);
+    h.assert.equal(r[0] && r[0].name, first, q + ': ' + show(r));
+  }
+  /* "invoice": the Design Studio has no invoice maker; the site's invoice pages lead, opening in a new tab; no invite templates */
+  let r = await ask(page, 'invoice', 'Invoices, quotes and receipts');
+  h.assert.equal(r[0].section, 'Elsewhere in JustEdit', 'invoice: ' + show(r));
+  h.assert(!r.some((x) => /invite/i.test(x.name)), 'invoice is not invite: ' + show(r));
+  h.assert(await page.evaluate(() => !!document.querySelector('dialog.le-qs .qs-row[data-k^="s:"] .qs-ext')), 'says it opens in a new tab');
+  /* "compress pdf": the main tool, not its size pages */
+  r = await ask(page, 'compress pdf', 'Compress PDF');
+  h.assert(!r.some((x) => /Compress PDF to \d/.test(x.name)), 'size pages folded: ' + show(r));
+  /* a studio job keeps the studio's own tools first: no site section for "background" */
+  r = await ask(page, 'background', 'Background');
+  h.assert(!r.some((x) => x.section === 'Elsewhere in JustEdit'), 'background stays in the studio: ' + show(r));
+  /* nothing found: a clear line, not an empty box */
+  await page.fill('dialog.le-qs input', 'qwxyzzy');
+  await page.waitForSelector('dialog.le-qs .qs-none', { timeout: 10000 });
+  h.assert(/Nothing matches/.test(await page.textContent('dialog.le-qs .qs-none')), 'the no-result line');
+  h.assert.noErrors(page);
+  await page.close();
+};
+
+cases['studio home results: a tool named by the words leads ("invoice": Invoice or quote)'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/studio/?q=invoice', 'desktop');
+  await page.waitForSelector('.sh-sr');
+  await page.waitForFunction(() => { const g = window.LE.home.resultGroups(); return g && Object.values(g).every((x) => x.done); }, null, { timeout: 30000 });
+  await page.waitForTimeout(300);
+  const heads = await page.evaluate(() => [...document.querySelectorAll('.sh-sr-sec:not([hidden]) h2')].map((x) => x.textContent));
+  h.assert(/^Tools/.test(heads[0]), 'Tools lead for invoice: ' + heads);
+  const first = await page.evaluate(() => document.querySelector('.sh-sr-sec:not([hidden]) .sh-sr-row b').textContent);
+  h.assert(/invoice/i.test(first), 'an invoice tool first: ' + first);
   h.assert.noErrors(page);
   await page.close();
 };
