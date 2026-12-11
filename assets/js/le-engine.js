@@ -2521,7 +2521,7 @@
     },
     write: function (list) {
       try { localStorage.setItem(this.key, JSON.stringify(list.slice(0, this.max))); }
-      catch (e) { throw new Error('This device has no room left for more recipes. Delete one and try again.'); }
+      catch (e) { throw new Error(LE.safe && !LE.safe.isQuota(e) ? 'This browser is not saving recipes right now. Private windows and blocked site data do that.' : 'This device has no room left for more recipes. Delete one and try again.'); }
     },
     /* Validates, stores (newest first, replacing the same id) and returns the stored recipe. Throws on invalid input. */
     save: function (workflow) {
@@ -2561,7 +2561,7 @@
     rate: function (id, score) {
       var votes = this.votes();
       votes[id] = score;
-      localStorage.setItem('le-recipe-votes', JSON.stringify(votes));
+      try { localStorage.setItem('le-recipe-votes', JSON.stringify(votes)); } catch (e) { /* not kept: the recipe still runs */ }
     },
     savedIds: function () {
       try { return JSON.parse(localStorage.getItem('le-recipe-saved') || '{}'); } catch (e) { return {}; }
@@ -2569,7 +2569,7 @@
     bookmark: function (id) {
       var saved = this.savedIds();
       if (saved[id]) delete saved[id]; else saved[id] = true;
-      localStorage.setItem('le-recipe-saved', JSON.stringify(saved));
+      try { localStorage.setItem('le-recipe-saved', JSON.stringify(saved)); } catch (e) { return false; }
       return !!saved[id];
     }
   };

@@ -488,7 +488,7 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    if (typeof blobOrUrl !== 'string') setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    if (typeof blobOrUrl !== 'string') setTimeout(function () { URL.revokeObjectURL(url); }, 60000);   /* iPhone asks before it saves a file: the address has to live until the person answers */
     if (!(opts && opts.quiet)) {
       /* The done card (le-done.js, loaded on the first download): where the file went, Download again, Share. The toast stays the fallback. */
       if (typeof blobOrUrl === 'string' || !window.LE || !LE.done) {

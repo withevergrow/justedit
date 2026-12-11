@@ -99,7 +99,7 @@
   function save(blob, name) {
     var a = document.createElement('a'), u = URL.createObjectURL(blob);
     a.href = u; a.download = name; document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    setTimeout(function () { URL.revokeObjectURL(u); }, 60000);
   }
   function busy(name, isBusy) {
     var reg = function (P) { if (P && P.registerEditor) P.registerEditor({ name: name, isBusy: isBusy }); };

@@ -460,6 +460,20 @@
       return rows.filter(function (r) { var n = String(r.name || '').toLowerCase(); return ws.every(function (w) { return n.indexOf(w) >= 0; }); });
     });
   }
+  /* Replaces a design's list picture only (record and card): the design, its date and its place in the lists stay. */
+  function setThumb(id, thumb) {
+    if (!id || !thumb || removed[id]) return Promise.resolve(false);
+    return get('projects', id).then(function (rec) {
+      if (!rec || removed[id]) return false;
+      rec.thumb = thumb;
+      return put('projects', rec).then(function () { return get('cards', id).catch(function () { return null; }); }).then(function (c) {
+        c = c || cardOf(rec);
+        c.thumb = thumb;
+        delete pending.cards[id];
+        return put('cards', c).catch(function () {});
+      }).then(function () { changed('saved', id); return true; });
+    });
+  }
   function cardById(id) { return get('cards', id).then(function (c) { return c ? slim(c) : null; }); }
   function open(id) {
     return get('projects', id).then(function (rec) {
@@ -1566,7 +1580,7 @@
   LE.project = {
     gate: gate, SCHEMA: SCHEMA, VERSION: VERSION, LIMITS: LIMITS,
     create: create, blankPage: blankPage, hash: hash, fingerprint: fingerprint, assetIds: assetIds,
-    list: list, search: search, card: cardById, knownCount: knownCount, open: open, save: save, rename: rename, duplicate: duplicate, remove: remove,
+    list: list, search: search, card: cardById, setThumb: setThumb, knownCount: knownCount, open: open, save: save, rename: rename, duplicate: duplicate, remove: remove,
     DB_NAME: DB_NAME, CARDS_DB: CARDS_DB, upgrade: upgrade, migrate: migrate,
     /* For the storage manager (le-pwa-more.js): every card of a store ('cards' or 'vcards'), and dropping some. */
     cardRows: function (store) { return CARD_STORES[store] ? all(store) : Promise.reject(new Error('Not a card store.')); },
