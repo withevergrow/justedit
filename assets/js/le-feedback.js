@@ -7,7 +7,7 @@
   var d = w.document, LE = w.LE = w.LE || {};
   if (LE.fb || !d || !d.addEventListener || !w.Promise || !w.performance) return;
   var TAP = 'button,a[href],summary,label,[role="button"],[role="tab"],[role="menuitem"],[role="menuitemradio"],[role="option"],[role="switch"],[data-cmd],[data-act],[data-fb],input[type="button"],input[type="submit"]';
-  var WAIT = 150, WORDS = 1000, LONG = 8000, DOG = 30000, DOG_X = 120000, GRACE = 90, TICK = 900;
+  var WAIT = 120, MIN = 300, WORDS = 450, LONG = 8000, DOG = 30000, DOG_X = 120000, GRACE = 90, TICK = 900;
   var SAY = { tool: 'Getting this ready', code: 'Getting this ready', net: 'Loading', file: 'Reading your file', save: 'Preparing your file', go: 'Opening the page' };
   var live = [], cur = null, last = null, down = null, note = null, noteFor = null, beatId = 0, touch = false;
   var stats = { busy: 0, dog: 0, land: 0, eaten: 0 }, OWN = /\bis-(busy|loading|wait|working)\b/;
@@ -53,11 +53,28 @@
     var cs = getComputedStyle(el);
     if (o) o.remove();
     o = P.o = d.createElement('div');
-    o.className = 'le-fb' + (cls || P.cls ? ' ' + (cls || P.cls) : '');
-    o.innerHTML = '<i></i>';
+    cls = cls || P.cls;
+    /* a card (a tile, a picture, a wide row) or a button: where the spinner goes */
+    var card = r.height >= 64 && r.width >= 64, css = '';
+    o.className = 'le-fb' + (cls ? ' ' + cls : card ? ' is-card' + (Math.min(r.width, r.height) < 100 ? ' is-sm' : '') : '');
+    o.innerHTML = cls ? '<i></i>' : '<i></i><s></s>';
     if (cs.direction === 'rtl') o.dir = 'rtl';
-    o.style.cssText = 'border-radius:' + cs.borderRadius + ';color:' + cs.color + ';--d:' + Math.max(0, Math.round(delay)) + 'ms';
-    if (/is-stale/.test(o.className)) {
+    if (!cls && card && r.width > r.height * 2.5) css = ';--x:' + (o.dir ? 32 : r.width - 32) + 'px';
+    else if (!cls && !card) {
+      var ic = el.querySelector('svg, img'), q = ic && ic.getBoundingClientRect(), x = r.width - 13, y = r.height / 2, t;
+      if (q && q.width >= 10 && q.width <= 40 && q.height <= 40) { x = q.left + q.width / 2 - r.left; y = q.top + q.height / 2 - r.top; }
+      else try {
+        t = d.createRange(); t.selectNodeContents(el); t = t.getBoundingClientRect();
+        if (t.width) x = t.left - r.left >= 26 ? t.left - r.left - 14 : r.right - t.right >= 26 ? t.right - r.left + 14 : 0;
+        if (!x) { x = r.width / 2; o.className += ' is-mid'; }
+      } catch (e) {}
+      css = ';--x:' + x + 'px;--y:' + y + 'px;--c:' + paper(el);
+    }
+    o.style.cssText = 'border-radius:' + cs.borderRadius + ';color:' + cs.color + ';--d:' + Math.max(0, Math.round(delay)) + 'ms' + css;
+    P.at = now() + Math.max(0, delay);
+    if (!cls && (P.th = P.th || !!el.closest('.ai-card,[data-fb-think]'))) think(o.lastChild.appendChild(d.createElement('span')), '', card ? (r.height < 100 ? 22 : 28) : 16);
+    if (/is-stale|is-sweep/.test(o.className)) {
+      dress(o, r.width < 200);
       o.style.position = 'absolute';
       o.style.zIndex = /^-?\d+$/.test(cs.zIndex) ? cs.zIndex : 'auto';
       (el.parentElement.tagName === 'PICTURE' ? el.parentElement : el).insertAdjacentElement('afterend', o);
@@ -65,13 +82,32 @@
     place(P);
     return o;
   }
+  /* The colour behind a control's label: the disc under a button's spinner takes it, so the spinner reads on any button. */
+  function paper(el) {
+    for (var n = el, c, m; n && n.nodeType === 1; n = n.parentElement) {
+      c = getComputedStyle(n).backgroundColor;
+      m = /^rgba?\(([^)]+)\)/.exec(c);
+      m = m && m[1].split(/[\s,\/]+/);
+      if (m && (m.length < 4 || +m[3] > 0.5)) return c;
+    }
+    return 'transparent';
+  }
   function clear(P) {
     var i = live.indexOf(P), o = P.o;
     if (i >= 0) live.splice(i, 1);
     P.dead = 1;
     P.o = null;
-    if (o) { o.classList.add('is-out'); setTimeout(function () { o.remove(); }, 120); }
+    if (P.sw) { clear(P.sw); P.sw.el.remove(); P.sw = null; }
+    if (P.an) P.an.remove();
+    if (o) {
+      /* once seen, it stays at least 300 ms: a flash reads as a fault */
+      var seenFor = now() - P.at, hold = P.b && seenFor > 0 && seenFor < MIN && !P.tk ? MIN - seenFor : 0;
+      var q = P.el.isConnected && !P.an && P.el.getBoundingClientRect(), z = q && o.getBoundingClientRect();
+      if (seenFor <= 0 || P.pz || !q || Math.abs(q.top - z.top) + Math.abs(q.left - z.left) > 4) o.remove();
+      else setTimeout(function () { o.classList.add('is-out'); setTimeout(function () { o.remove(); }, 120); }, hold);
+    }
     if (P.aria) { P.el.removeAttribute('aria-busy'); P.el.removeAttribute('data-le-fb'); }
+    if (P.tn) { if (P.tn.nodeValue === P.tx) P.tn.nodeValue = P.tv; P.el.style.minWidth = P.mw; P.tn = 0; }
     if (cur === P) cur = null;
     if (down === P) down = null;
     if (noteFor === P) words(null);
@@ -86,8 +122,10 @@
       n.setAttribute('aria-live', 'polite');
       n.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON' && n.fn) { e.stopPropagation(); n.fn(); } });
     }
-    n.className = 'le-fb-note' + (P === 1 ? ' is-sr' : '');
+    var pill = P !== 1 && P.b && !P.dead, st = pill && stage(P);
+    n.className = 'le-fb-note' + (P === 1 ? ' is-sr' : pill ? ' is-pill' : '');
     n.textContent = '';
+    if (pill) { var sp = n.appendChild(d.createElement('s')); if (P.th) think(sp.appendChild(d.createElement('span')), '', 18); }
     n.appendChild(d.createElement('span')).textContent = text;
     if (more) n.appendChild(d.createElement('small')).textContent = more;
     if (btn) { var b = n.appendChild(d.createElement('button')); b.type = 'button'; b.textContent = btn; b.setAttribute('data-fb', 'off'); }
@@ -96,17 +134,76 @@
     try { n.hidePopover(); } catch (e) {}
     put(n, P === 1 ? d.body : P.el);
     if (P === 1) { setTimeout(function () { if (noteFor === 1) words(null); }, 4000); return; }
-    var r = P.el.getBoundingClientRect(), nw = n.offsetWidth, nh = n.offsetHeight, vw = d.documentElement.clientWidth, vh = w.innerHeight;
+    spot(P, st);
+  }
+  function spot(P, st) {
+    var n = note, r = P.el.getBoundingClientRect(), nw = n.offsetWidth, nh = n.offsetHeight, vw = d.documentElement.clientWidth, vh = w.innerHeight;
     var y = r.height > 140 ? r.bottom - nh - 12 : r.bottom + 8;
     if (y + nh > vh - 8) y = r.top - nh - 8;
+    if (st) { r = { left: st.x, width: 0 }; y = st.y - nh - 6; sweep(P); }
     n.style.left = Math.max(8, Math.min(vw - nw - 8, r.left + r.width / 2 - nw / 2)) + 'px';
     n.style.top = Math.max(8, y) + 'px';
   }
-  function label(P) { return (P.label || SAY[P.kind] || 'Working on it') + '…'; }
+  /* In a studio the words go to the foot of the canvas and a sweep lies on the layer or the page the work is for. */
+  function stage(P) {
+    var el = d.querySelector('#sx-stage,#ps-stage,[data-fb="stage"]');
+    if (!el || P.go || P.el.closest('#sx-rail,#sx-tabs,#ps-rail')) return null;
+    for (var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = Math.min(r.bottom, w.innerHeight) - 6, t; y > r.top + 60; y -= 20) {
+      t = d.elementFromPoint(x, y);
+      if (t && el.contains(t)) return { x: x, y: y };
+    }
+    return null;
+  }
+  function at(P, sel) {
+    var c = w.LEStudio, sc = c && c.scene, r = null, id, n;
+    if (!sc || !sc.el || !c.S || !c.S.project) return null;
+    try { id = sc.selection()[0]; r = id && sel && P.el.closest('#sx-panel,#sx-tool,#sx-mini') ? sc.screenRect(id) : sc.pageRect(); } catch (e) {}
+    if (!r || !(r.width > 40)) return null;
+    n = d.createElement('div');
+    n.className = 'le-fb-at';
+    n.style.pointerEvents = 'none';
+    sc.el.appendChild(n);
+    pin(n, r);
+    return n;
+  }
+  function sweep(P) {
+    var n = !P.sw && !P.cls && !d.querySelector('.le-fb.is-stale,.le-shim') && at(P, 1);
+    if (n) show(P.sw = { el: n }, 0, 'is-sweep');
+  }
+  /* The pressed control left the page (its sheet closed) with work still going: the wait moves to the canvas. */
+  function move(P) {
+    var n = P.b && P.n > (P.pn || 0) && !P.cls && !P.go && at(P);
+    if (!n) return 0;
+    if (P.o) P.o.remove();
+    if (P.sw) { clear(P.sw); P.sw.el.remove(); P.sw = null; }
+    P.o = null; P.aria = P.w = 0; P.el = P.an = n; P.cls = 'is-sweep'; P.say = 1;
+    show(P, 0);
+    return 1;
+  }
+  /* The thinking orb and the wave (le-orb.js, le-orb.css) are asked for the first time one is wanted; until they are
+     here the ring turns and the plain sweep runs. */
+  var tq = [];
+  function kit(fn) {
+    var l = d.querySelector('link[data-le-feedback]'), css, sc;
+    if (LE.orb) return fn();
+    tq.push(fn);
+    if (tq.length > 1 || !l) return;
+    css = d.createElement('link'); css.rel = 'stylesheet'; css.href = l.href.replace('le-feedback', 'le-orb');
+    sc = d.createElement('script'); sc.async = true; sc.src = css.href.replace('/css/', '/js/').replace('.css', '.js');
+    sc.onload = function () { tq.splice(0).forEach(function (f) { f(); }); };
+    if (!d.querySelector('link[href*="le-orb.css"]')) d.head.appendChild(css);
+    d.head.appendChild(sc);
+  }
+  function think(el, state, size) {
+    kit(function () { if (el.parentNode) { LE.orb(el, state, size); if (el.parentNode.tagName === 'S') el.parentNode.className = 'is-orb'; } });
+  }
+  function dress(o, sm) { kit(function () { LE.wave.dress(o, sm); }); }
+  function label(P) { var t = P.pt || (P.label || SAY[P.kind] || 'Working on it') + '…'; return P.pv == null || /\d ?%/.test(t) ? t : t + ' ' + Math.round(P.pv * 100) + '%'; }
   function add(P, p, kind, mine, soft) {
     if (!P || P.dead || !p || typeof p.then !== 'function') return p;
     if (soft && P.pick) return p;
     P.n++;
+    if (P.pz) { P.pz = 0; if (P.o) { P.o.style.animationPlayState = ''; P.at = now() + WAIT; } }
     if (soft) P.pn = (P.pn || 0) + 1;
     P.life = now();
     if (kind && (!P.kind || mine)) P.kind = kind;
@@ -119,14 +216,15 @@
       stats.busy++;
       if (!seenT) seenT = setTimeout(look, 30);
       /* A control that draws its own spinner keeps it; the wait is still followed. */
-      if (P.el.hasAttribute('aria-busy') || OWN.test(P.el.className)) { if (P.o) P.o.remove(); P.o = null; }
-      else { P.aria = 1; P.el.setAttribute('data-le-fb', ''); P.el.setAttribute('aria-busy', 'true'); show(P, WAIT - (now() - P.t0)); }
+      if (OWN.test(P.el.className) || (P.el.hasAttribute('aria-busy') && P.el.matches('.btn'))) { if (P.o) P.o.remove(); P.o = null; }
+      else { P.aria = 1; P.el.setAttribute('data-le-fb', ''); P.el.setAttribute('aria-busy', 'true'); show(P, WAIT - (now() - P.t0)); if (P.late && P.o && P.at > now()) again0(P, 0); if (P.o && /is-card/.test(P.o.className)) dress(P.o, 1); }
     }
     var end = function (bad) {
       return function (e) {
         P.life = now();
         if (soft) P.pn--;
         if (bad && mine && !(e && e.name === 'AbortError')) P.bad = e || 1;
+        if (P.n <= 1 && P.o && now() < P.at) { P.o.style.animationPlayState = 'paused'; P.pz = 1; }
         if (--P.n <= 0) setTimeout(function () { if (P.n <= 0 && !P.dead) finish(P); }, P.quick ? 0 : GRACE);
       };
     };
@@ -195,8 +293,10 @@
     if (o) {
       var r = el.getBoundingClientRect(), ic = el.querySelector('svg, img'), q = ic && ic.getBoundingClientRect(), b = d.createElement('b');
       var onIcon = q && q.width >= 10 && q.width <= 40 && q.height <= 40;
-      b.style.left = (onIcon ? q.left + q.width / 2 - r.left : o.dir === 'rtl' ? 8 : r.width - 8) + 'px';
-      b.style.top = (onIcon ? q.top + q.height / 2 - r.top : 6) + 'px';
+      var mid = !onIcon && r.height >= 64 && r.width >= 64;
+      if (mid) b.className = 'is-big';
+      b.style.left = (onIcon ? q.left + q.width / 2 - r.left : mid ? r.width / 2 : o.dir === 'rtl' ? 8 : r.width - 8) + 'px';
+      b.style.top = (onIcon ? q.top + q.height / 2 - r.top : mid ? r.height / 2 : 6) + 'px';
       b.innerHTML = '<svg viewBox="0 0 20 20"><path d="M6 10.4l2.7 2.7L14 7.4"/></svg>';
       o.appendChild(b);
     }
@@ -236,7 +336,7 @@
         var el = P.el;
         if (!el.isConnected) {
           var c = P.b && (el.id || el.getAttribute('data-cmd')), twin = c && (el.id ? d.getElementById(c) : d.querySelector('[data-cmd="' + c.replace(/"/g, '') + '"]'));
-          if (!twin || find(twin)) return clear(P);
+          if (!twin || find(twin)) { if (!move(P)) clear(P); return; }
           P.el = twin;
           if (P.aria) { twin.setAttribute('data-le-fb', ''); twin.setAttribute('aria-busy', 'true'); }
         }
@@ -244,11 +344,11 @@
         if (t - P.life > (P.x ? DOG_X : DOG)) { stats.dog++; if (w.console) console.warn('le-feedback: gave up waiting on', el); return clear(P); }
         if (P.o && OWN.test(el.className)) { P.o.remove(); P.o = null; }
         if (P.o) place(P);
-        var age = P.cls ? 0 : t - P.b;
+        var age = P.cls && !P.say ? 0 : t - P.b;
         if (age > LONG && P.w !== 2 && P.n !== P.pn) {
           P.w = 2;
-          words(P, P.pt || label(P), 'Still working. A slow connection or an older phone takes longer.', P.stop ? 'Stop' : '', function () { var s = P.stop; clear(P); if (s) s(); });
-        } else if (age > WORDS && !P.w) { P.w = 1; words(P, P.pt || label(P)); }
+          words(P, label(P), 'Still working. A slow connection or an older phone takes longer.', P.stop ? 'Stop' : '', function () { var s = P.stop; clear(P); if (s) s(); });
+        } else if (age > WORDS && !P.w) { P.w = 1; words(P, label(P)); }
       });
     }, 250);
   }
@@ -274,8 +374,22 @@
        30 ms later (a delay in the stylesheet, so a busy page cannot hold it up). */
     /* (a link in a line of text cannot be scaled: it dims) */
     t.setAttribute('data-le-down', getComputedStyle(t).display === 'inline' ? 'i' : t.offsetHeight < 200 && t.offsetWidth < w.innerWidth * 0.7 ? '' : 'w');
-    P.h = setTimeout(function () { if (down === P && !P.c && P.o) P.o.style.animationPlayState = 'paused'; }, 120);
+    /* Still held at 120 ms: the fade is put off to 400 ms; a hold that outlasts that pauses it (docs/FEEDBACK.md). */
+    P.h = setTimeout(function () {
+      if (down !== P || P.c || !P.o) return;
+      again0(P, 280);
+      P.h = setTimeout(function () { if (down === P && !P.c && P.o) P.o.style.animationPlayState = 'paused'; }, 280);
+    }, WAIT);
   }, cap);
+  function again0(P, ms) {
+    var o = P.o;
+    o.style.setProperty('--d', ms + 'ms');
+    o.style.animation = 'none';
+    void o.offsetWidth;
+    o.style.animation = '';
+    P.at = now() + ms;
+    P.late = ms > 0;
+  }
   function soft(t) { all(function (P) { if (P.b && P.el !== t && P.n > 0 && P.n === P.pn) clear(P); }); }
   d.addEventListener('keydown', function () { soft(); }, cap);
   function up(e) {
@@ -491,7 +605,8 @@
   if (SP) ((SP._hooks = SP._hooks || {}).history = SP._hooks.history || []).push(function (c) {
     var sc = c && c.scene, n = sc && sc._doc && sc._doc.layers ? sc._doc.layers.length : -1, was = layers;
     layers = n;
-    if (was < 0 || n !== was + 1 || !last || now() - last.t0 > 4000) return;
+    if (was < 0 || n !== was + 1 || !last || (now() - last.t0 > 4000 && (last.dead || !last.b))) return;
+    if (last.b && last.el.isConnected) ok(last.el);   /* the card or button that waited: its result is on the canvas */
     setTimeout(function () { try { var id = sc.selection()[0], r = id && sc.screenRect(id); if (r && r.width > 4) LE.fb.ring(r); } catch (e) {} }, 60);
   });
   function ok(el, msg) {
@@ -512,6 +627,7 @@
     if (o.now) P.t0 = now() - WAIT;
     if (o.once !== false) P.once = 1;
     if (o.keep) P.keep = 1;
+    if (o.think) P.th = 1;
     return add(P, p, o.kind, 1);
   }
   function frame() { return new Promise(function (res) { w.requestAnimationFrame(function () { setTimeout(res, 0); }); setTimeout(res, 120); }); }
@@ -547,8 +663,27 @@
       if (!P || !P.o || P.dead) return;
       P.life = now();
       if (v != null) { P.o.classList.add('is-p'); P.o.style.setProperty('--p', Math.max(0, Math.min(1, v))); } else P.o.classList.remove('is-p');
-      if (text && text !== P.pt) { P.pt = text; if (P.w && noteFor === P) note.firstChild.textContent = text; }
+      if (text) P.pt = text;
+      P.pv = v;
+      if (P.w && noteFor === P) { note.querySelector('span').textContent = label(P); spot(P, /is-pill/.test(note.className) && stage(P)); }
+      if (v != null && P.tn !== 0 && !/is-card/.test(P.o.className)) {
+        if (!P.tn) {
+          var tw = d.createTreeWalker(P.el, 4), t, n = 0;
+          while ((t = tw.nextNode())) if (t.nodeValue.trim()) { P.tn = t; n++; }
+          if (n !== 1) { P.tn = 0; return; }
+          P.tv = P.tx = P.tn.nodeValue; P.mw = P.el.style.minWidth;
+          P.el.style.minWidth = P.el.getBoundingClientRect().width + 'px';
+        }
+        if (P.tn.nodeValue !== P.tx) P.tn = 0;
+        else {
+          P.tn.nodeValue = P.tx = Math.round(v * 100) + '%';
+          if (/is-mid/.test(P.o.className)) { t = d.createRange(); t.selectNode(P.tn); P.o.classList.remove('is-mid'); P.o.style.setProperty('--x', Math.max(13, t.getBoundingClientRect().left - P.el.getBoundingClientRect().left - 14) + 'px'); }
+        }
+      }
     },
+    label: function (t) { var P = cur || (last && !last.dead && now() - last.t0 < 3000 ? last : null); if (P) P.label = P.lx = t; return !!P; },
+    think: think,
+    kit: kit,
     ok: ok,
     fail: fail,
     stale: stale,

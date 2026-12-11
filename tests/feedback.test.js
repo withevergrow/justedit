@@ -33,7 +33,7 @@ const overlay = (page) => page.evaluate(() => { const o = document.querySelector
 cases['never a tag in a page, within its size budget, and there on every kind of page'] = async ({ browser, base, h }) => {
   const js = fs.readFileSync(path.join(ROOT, 'assets/js/le-feedback.js')), css = fs.readFileSync(path.join(ROOT, 'assets/css/le-feedback.css'));
   const gz = (b) => zlib.gzipSync(b, { level: 9 }).length;
-  h.assert(gz(js) <= 11 * 1024, 'le-feedback.js is ' + gz(js) + ' bytes gzip (aim 6 KB, never past 11: previews, 11 December)');
+  h.assert(gz(js) <= 13 * 1024, 'le-feedback.js is ' + gz(js) + ' bytes gzip (never past 13 KB: 11 for previews, plus 2 on 11 December for the spinner, the canvas pill and sweep, and the minimum time on screen)');
   h.assert(gz(css) <= 4 * 1024, 'le-feedback.css is ' + gz(css) + ' bytes gzip (budget 4 KB)');
   ['index.html', 'studio/index.html', 'pdf-studio/index.html', 'image-compressor/index.html', 'recipes/index.html'].forEach((f) => {
     h.assert(!/le-feedback\.(js|css)/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' loads le-feedback as a tag');
@@ -102,7 +102,7 @@ cases['work started by a press is followed without help: a slow fetch, and a job
   await page.waitForTimeout(60);
   /* the overlay is already in the page, its fade held back, before the click runs */
   const armed = await page.evaluate(() => { const o = document.querySelector('.le-fb'); return o ? { d: o.style.getPropertyValue('--d'), op: +getComputedStyle(o).opacity } : null; });
-  h.assert(armed && armed.d === '150ms' && armed.op < 0.1, 'the overlay is laid at pointerdown with a 150 ms hold: ' + JSON.stringify(armed));
+  h.assert(armed && armed.d === '120ms' && armed.op < 0.1, 'the overlay is laid at pointerdown with a 120 ms hold: ' + JSON.stringify(armed));
   await page.mouse.up();
   await page.waitForTimeout(400);
   const o = await overlay(page);
