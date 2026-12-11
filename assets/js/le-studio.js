@@ -655,7 +655,9 @@
     if (!vv || !vv.addEventListener) return;
     function reveal() {
       var f = document.activeElement;
-      if (!f || !f.closest || !f.closest('.sx-modal, .sx-pop') || !/INPUT|TEXTAREA|SELECT/.test(f.tagName)) return;
+      if (!f || !f.closest || !f.closest('.sx-modal, .sx-pop, .pk-pop') || !/INPUT|TEXTAREA|SELECT/.test(f.tagName)) return;
+      var pp = f.closest('.pk-pop');   /* a small popover beside its control (Width): it moves up above the keyboard */
+      if (pp) { var q0 = f.getBoundingClientRect(), lo = vv.offsetTop + vv.height - 12; if (q0.bottom > lo) { pp.style.transform = 'translateY(' + Math.round(lo - q0.bottom) + 'px)'; pp.setAttribute('data-kb-moved', ''); } return; }
       for (var n = f.parentElement; n && n !== document.body; n = n.parentElement) {
         if (n.scrollHeight <= n.clientHeight + 4 || !/auto|scroll/.test(getComputedStyle(n).overflowY)) continue;
         var r = f.getBoundingClientRect(), b = n.getBoundingClientRect(), low = Math.min(b.bottom, vv.offsetTop + vv.height) - 12;
@@ -666,7 +668,7 @@
     function fitKb() {
       var h0 = de.clientHeight || innerHeight, on = coarse() && (vv.scale || 1) < 1.05 && h0 - vv.height > 120;
       de.classList.toggle('sx-kb', on);
-      if (!on) return;
+      if (!on) { [].forEach.call(document.querySelectorAll('[data-kb-moved]'), function (n) { n.style.transform = ''; n.removeAttribute('data-kb-moved'); }); return; }
       de.style.setProperty('--vv-top', Math.round(vv.offsetTop) + 'px');
       de.style.setProperty('--vv-h', Math.round(vv.height) + 'px');
       de.style.setProperty('--vv-b', Math.max(0, Math.round(h0 - vv.offsetTop - vv.height)) + 'px');
