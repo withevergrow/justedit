@@ -323,7 +323,7 @@
     global.addEventListener('pointerup', function (e) { if (liveGrab) liveGrab.up(e); }, true);
     global.addEventListener('pointercancel', function (e) { if (liveGrab) liveGrab.cancel(e); }, true);
   }
-  var NOGRAB = 'input, textarea, select, [contenteditable=""], [contenteditable="true"], [role="slider"], [data-sheet-nodrag]';
+  var NOGRAB = 'input, textarea, [contenteditable=""], [contenteditable="true"], [role="slider"], [data-sheet-nodrag]';
   function grab(o) {
     var st = null, eat = 0;
     var handles = [].concat(o.handles || []).filter(Boolean);
