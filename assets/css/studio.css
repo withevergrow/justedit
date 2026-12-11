@@ -534,7 +534,7 @@ select.sx-input { padding-right: 28px; }
 
 /* ---------- Popover ---------- */
 .sx-pop {
-  position: fixed; z-index: 70; min-width: 230px; max-width: min(340px, calc(100vw - 16px)); max-height: min(560px, calc(100vh - 24px));
+  position: fixed; z-index: 70; min-width: 230px; max-width: min(340px, calc(100vw - 16px)); max-height: min(560px, calc(100vh - 24px)); max-height: min(560px, calc(100dvh - 24px));
   overflow: auto; background: var(--pop-bg, var(--surface)); -webkit-backdrop-filter: var(--sheet-filter); backdrop-filter: var(--sheet-filter); color: var(--ink); border: var(--hair-w) solid var(--pop-border, var(--border)); border-radius: var(--pop-radius, 16px);
   box-shadow: var(--shadow-lg), 0 0 0 1px rgba(0, 0, 0, 0.02); font-family: var(--font); font-size: 14px;
   opacity: 0; transform: scale(0.96); transform-origin: top center; transition: opacity 0.16s var(--ease-out), transform 0.16s var(--ease-out);

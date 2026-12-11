@@ -131,6 +131,8 @@
     ' .cxe-grip{display:block;position:sticky;top:-6px;z-index:2;flex:none;height:26px;margin:-6px -16px -14px;background:inherit;cursor:grab;touch-action:none}',
     ' .cxe-grip::before{content:"";display:block;width:36px;height:5px;border-radius:3px;background:var(--fill-2,rgba(120,120,128,.3));margin:0 auto;transform:translateY(9px)}',
     ' .cxe-title small{display:none}',
+    /* the name is read whole between Cancel and the blue button: two short lines, not "Remove backgrou..." */
+    ' .cxe-title{white-space:normal;font-size:.875rem;line-height:1.2;min-width:0;text-wrap:balance}',
     ' .cxe-top .cxe-hide-sm{display:none}',
     ' .cxe-view{padding:4px 12px;gap:2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}',
     ' .cxe-view .cxe-sp{flex:0 0 4px}',

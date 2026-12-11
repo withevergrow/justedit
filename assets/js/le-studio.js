@@ -1212,12 +1212,13 @@
     if (id && E.panel.hidden) E.panel.hidden = false;
     guard('highlights', markRail);
     guard('handles', panelClear);
+    backSoon();
   }
   function panelUrl(id) {
     try {
       var url = new URL(location.href);
       if (id) url.searchParams.set('tool', id); else url.searchParams.delete('tool');
-      history.replaceState(null, '', url.pathname + url.search + url.hash);   /* the hash too: a #d= design link is read after the first panel opens */
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);   /* the hash too: a #d= design link is read after the first panel opens */
     } catch (e) {}
   }
   function openPanel(id, opts) {
@@ -1844,6 +1845,14 @@
     sheetTopAway(dy > 0);
   }, { passive: true });
   E.panelBody.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.sx-sticky, .el-head, .sxe-tabs, .s3-bar')) sheetTopAway(false); });
+  /* A field to type in, on a touch phone: the keyboard takes the lower half of the screen, which is where a sheet at half
+     or at peek is. The sheet goes to full, so the field and what it finds are above the keys. */
+  E.panelBody.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (!t || !isPhone() || !coarse() || !S.panel || S.sheet === 'full') return;
+    var typed = t.tagName === 'TEXTAREA' || t.isContentEditable || (t.tagName === 'INPUT' && !/^(range|checkbox|radio|file|color|button|submit|image|reset|hidden)$/.test(t.type));
+    if (typed) guard('sheet for typing', function () { openSheet('full'); });
+  });
   var refreshPanelSoon = debounce(function () {
     var spec = PANELS[S.panel];
     if (!spec || !spec.doc || S.pointer || S.preview) return;
@@ -5524,6 +5533,7 @@
   function paintModeBarIn(b, m) {
     root.toggleAttribute('data-mode', !!m);
     if (m) root.setAttribute('data-mode', m.id);
+    backSoon();
     if (!m || m.o.bar === false) { b.hidden = true; b.innerHTML = ''; return; }
     var o = m.o;
     b.setAttribute('aria-label', (o.label || 'Mode') + ': finish or cancel');
@@ -5594,6 +5604,96 @@
     else if (/^(pen|marker|highlighter|eraser)$/.test(t)) modeEnter('draw', { label: 'Draw', icon: 'pen', done: function () { cmd('drawDone'); } });
   });
 
+  /* ---------- Back closes what is open (touch screens) ----------
+     The phone's Back (Android's button and gesture, Safari's edge swipe, the installed app's) used to leave the studio
+     with a sheet or a dialog still open. While anything lies over the editor (the sheet on a phone, a popover, a dialog,
+     a mode on the canvas, a tool's own full-screen box, words being typed) one extra history entry is kept; Back takes that
+     entry and closes the top thing the way Escape does, and the entry is put back while something is still open. When
+     everything was closed another way the entry is taken back quietly, so the next Back leaves as it always did.
+     One entry at most; the address never changes; nothing else that listens for Back hears these steps. */
+  var BACK = { n: 0, id: 0, armed: false, undo: false, t: 0, idle: 0, closes: 0 };
+  function backOn() { return isPhone() || coarse(); }
+  function overBoxes() {
+    var out = [], kids = [].slice.call(document.body.children).concat([].slice.call(root.children));
+    for (var i = 0; i < kids.length; i++) {
+      var n = kids[i];
+      if (n === root || n === E.panel || n === E.pop || n === E.modal || n === E.toast || n.hidden || n.id === 'sx-panel-keep') continue;
+      if (/^(SCRIPT|STYLE|LINK|INPUT|HEADER|NAV|MAIN|A)$/.test(n.tagName) || /(^|\s)(le-fb|le-wave|le-orb|sx-coach|skip|le-first)/.test(n.className || '')) continue;
+      var cs = getComputedStyle(n);
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility !== 'visible' || cs.pointerEvents === 'none') continue;
+      var r = n.getBoundingClientRect();
+      if (r.width * r.height < innerWidth * innerHeight * 0.08) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function overDialog() { var l = document.querySelectorAll('dialog[open]'); return l.length ? l[l.length - 1] : null; }
+  function overSig() {
+    return [S.panel && isPhone() ? S.panel : '', E.pop.hidden ? 0 : 1, E.modal.hidden ? 0 : 1, MODE.cur ? MODE.cur.id : '', S.editing ? 1 : 0, document.querySelectorAll('dialog[open]').length, overBoxes().length].join('|');
+  }
+  function overAny() { return overSig() !== '|0|0||0|0|0'; }
+  function backSync() {
+    if (!backOn() || BACK.undo) return;
+    var open = overAny();
+    if (open && BACK.dead === overSig()) open = false;   /* Back could not close this: it is not held on to */
+    else if (!open) BACK.dead = '';
+    clearTimeout(BACK.idle);
+    if (open && !BACK.armed) {
+      try { BACK.id = Date.now() + '.' + (++BACK.n); history.pushState({ leLayer: BACK.id }, '', location.href); BACK.armed = true; } catch (e) {}
+    } else if (!open && BACK.armed) {
+      /* closed another way: the entry goes too, once the page has been quiet for a moment (a tab changed is close, then open) */
+      BACK.idle = setTimeout(function () {
+        if (!BACK.armed || BACK.undo || overAny()) return;
+        if (!(history.state && history.state.leLayer === BACK.id)) { BACK.armed = false; return; }   /* something else is on top of it: leave it */
+        BACK.armed = false; BACK.undo = true;
+        try { history.back(); } catch (e) { BACK.undo = false; }
+        setTimeout(function () { BACK.undo = false; }, 1500);   /* never left waiting for a popstate that does not come */
+      }, 1200);
+    }
+  }
+  function backSoon() { if (!BACK) return; clearTimeout(BACK.t); BACK.t = setTimeout(function () { backSync(); BACK.t = setTimeout(backSync, 700); }, 80); }
+  /* The top thing closes as Escape closes it; where a box has no Escape of its own, its Close button; then what the studio knows. */
+  function backClose() {
+    var before = overSig(), dlg = overDialog(), boxes = overBoxes(), top = boxes[boxes.length - 1];
+    BACK.closes++;
+    if (dlg) {
+      var cv = new Event('cancel', { cancelable: true });
+      dlg.dispatchEvent(cv);
+      if (!cv.defaultPrevented && dlg.open) { try { dlg.close(); } catch (e) {} }
+      if (overSig() !== before) return;
+    }
+    var target = !E.modal.hidden ? E.modal : !E.pop.hidden ? E.pop : top || document.body;
+    try { target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true })); } catch (e) {}
+    if (overSig() !== before) return;
+    if (!E.modal.hidden) { closeModal(); return; }
+    if (!E.pop.hidden) { closePop(); return; }
+    if (top) {
+      var x = top.querySelector('[data-close], [data-act="close"], [data-act="cancel"], [aria-label="Close"], [aria-label="Cancel"], .sx-pop-x, .pk-close');
+      if (!x) x = [].slice.call(top.querySelectorAll('button')).filter(function (b) { return /^(close|cancel|back|done)$/i.test((b.textContent || '').trim()); })[0];
+      if (x) { x.click(); return; }
+    }
+    if (MODE.cur) { modeLeave(MODE.cur.id, 'cancel'); return; }
+    if (S.editing && scene._commitEdit) { scene._commitEdit(true); return; }
+    if (S.panel && isPhone()) closePanel();
+  }
+  window.addEventListener('popstate', function (e) {
+    var here = e.state && e.state.leLayer;
+    if (BACK.undo) { BACK.undo = false; e.stopImmediatePropagation(); panelUrl(S.panel); backSoon(); return; }   /* our own step back */
+    if (!BACK.armed) { if (here) { BACK.armed = true; BACK.id = here; } return; }                /* forward onto the entry again */
+    if (here === BACK.id) return;                                                               /* a step above ours */
+    BACK.armed = false;
+    e.stopImmediatePropagation();
+    if (overAny()) {
+      var sig0 = overSig();
+      guard('back', backClose);
+      setTimeout(function () { if (overSig() === sig0) BACK.dead = sig0; panelUrl(S.panel); }, 400);
+    }
+    backSoon();
+  });
+  if (history.state && history.state.leLayer) { BACK.armed = true; BACK.id = history.state.leLayer; }   /* reloaded on the entry */
+  ['click', 'keyup', 'pointerup'].forEach(function (n) { document.addEventListener(n, backSoon, true); });
+  var BACK_API = { state: function () { return { armed: BACK.armed, open: overAny(), sig: overSig(), closes: BACK.closes }; }, sync: backSync };
+
   /* ---------- Context for panels ---------- */
   var ctx = {
     S: S, scene: scene, LE: LE, E: E, ic: ic, esc: esc, h: h, ui: ui, clamp: clamp, clone: clone, debounce: debounce, fmtBytes: fmtBytes,
@@ -5609,6 +5709,7 @@
     /* The panel state machine, for tests and for fault finding (docs/PANELS.md): check(rest) lists what on the page
        disagrees with the state; state() is the state and its counters; live(gen) says whether a request is still the
        current one (for work that comes back later). */
+    backLayer: BACK_API,
     panels: {
       check: function (rest) { return panelCheck(rest !== false); },
       state: function () { return { panel: S.panel, sheet: isPhone() && S.panel ? S.sheet : null, gen: PM.gen, pending: PM.pending, busy: panelBusy(), times: PM.times.slice(), repairs: PM.repairs, errors: PM.errors, log: PM.log.slice() }; },

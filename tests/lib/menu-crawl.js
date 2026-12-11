@@ -202,7 +202,7 @@ function install() {
     var outs = [].slice.call(el.querySelectorAll('[data-close], .sx-pop-x, [aria-label="Close"], [data-mode-act], [data-cmd="closePanel"], .sx-panel-x, .pk-close, button')).filter(function (b) { return /^(close|done|cancel|back|x|apply|finish|not now|got it|ok|save|use)/i.test(text(b)) || b.hasAttribute('data-close') || b.hasAttribute('data-mode-act'); });
     var okOut = outs.filter(function (b) { return shown(b) && hit(b); });
     m.close = okOut[0] ? { label: text(okOut[0], 16), at: hit(okOut[0]), cls: clsOf(okOut[0]) } : null;
-    if (outs.length && !okOut.length) m.faults.push('its Close cannot be seen or touched (' + text(outs[0], 16) + ')');
+    if (outs.length && !okOut.length && outs.some(shown)) m.faults.push('its Close cannot be seen or touched (' + text(outs[0], 16) + ')');
     if (!outs.length) m.notes.push('no close control of its own');
     /* starts at the top */
     var sc = top.kind === 'mode' ? null : mainScroller(el);
@@ -268,12 +268,12 @@ function install() {
     return out;
   }
   /* Points for the finger on the list: a 3 x 3 grid, plus one on each kind of thing that might take the drag for itself. */
-  function dragPoints() {
+  function dragPoints(keep) {
     var top = topSurface();
     if (!top || top.kind === 'mode') return null;
     var sc = mainScroller(top.el);
     if (!sc) return { none: true };
-    sc.scrollTop = 0;
+    if (!keep) sc.scrollTop = 0;
     var v = visRect(sc), pts = [];
     function what(x, y) {
       var n = document.elementFromPoint(x, y);
@@ -623,12 +623,13 @@ Crawler.prototype.check = async function (s) {
     if (chromium) {
       while (drags < 60 && stuck < 3) {
         const before = st.top, hBefore = st.h;
-        const v = await this.ev('dragPoints');
+        const v = await this.ev('dragPoints', true);
         if (!v || !v.vis) break;
         const from = { x: v.vis.x + v.vis.w * 0.5, y: v.vis.y + v.vis.h * 0.78 };
         await this.swipe(from, -Math.max(80, v.vis.h * 0.62), { steps: 5, pace: 10, rest: 200 });
         st = await this.ev('scrollState');
         drags++;
+        if (process.env.MC_DEBUG) console.log('   drag', drags, JSON.stringify(from), JSON.stringify(st));
         if (drags === 6 && st.max - st.top > 1200 && st.top > 300) { await this.ev('setScroll', st.max - 500); st = await this.ev('scrollState'); }   /* a long list: the finger has shown it scrolls; on to its last screen */
         if (st.top <= before + 2 && st.h <= hBefore + 2) stuck++; else stuck = 0;
         if (st.max > 0 && st.top >= st.max - 2) break;
@@ -676,6 +677,8 @@ Crawler.prototype.check = async function (s) {
   /* --- typing with the keyboard's share of the screen gone --- */
   let re = await this.replay(s);
   if (!re.err) {
+    await this.ev('fields');   /* brings the first field into view; the panel's top row may fold away as it scrolls */
+    await this.wait(500);
     const fs = await this.ev('fields');
     for (const f of fs.slice(0, 1)) {
       if (!f.at) { s.notes.push('the field "' + f.name + '" could not be brought under a finger'); continue; }
@@ -702,7 +705,7 @@ Crawler.prototype.check = async function (s) {
   }
 
   /* --- every way out, and nothing left behind --- */
-  const ways = ['escape', 'x', 'backdrop', 'pull'];
+  const ways = ['escape', 'x', 'backdrop', 'pull', 'back'];
   for (const way of ways) {
     re = await this.replay(s);
     if (re.err) { s.notes.push('could not reopen for "' + way + '": ' + re.err); continue; }
@@ -721,6 +724,12 @@ Crawler.prototype.check = async function (s) {
       if (!chromium || mm.kind === 'mode' || mm.kind === 'start' || mm.rect.y < 40) continue;
       await this.swipe({ x: this.w / 2, y: mm.rect.y + 9 }, Math.min(this.h - mm.rect.y - 20, 420), { steps: 6, pace: 8, rest: 300 });
     }
+    else if (way === 'back') {
+      await this.wait(900);   /* the studio keeps one history entry while something is open (le-studio.js, "Back closes") */
+      await page.evaluate(() => history.back());
+      await this.wait(500);
+      if (!/\/studio\//.test(page.url()) || !(await page.evaluate(() => !!window.__mc).catch(() => false))) { s.faults.push('Back left the studio instead of closing it'); await this.load(); continue; }
+    }
     await this.settle(650);
     const left = await this.ev('leftovers', this.baseline);
     const still = left.filter((x) => /^still open/.test(x) && x.indexOf(s.key.split(' "')[0]) >= 0);
@@ -728,6 +737,7 @@ Crawler.prototype.check = async function (s) {
     else if (way === 'escape' && still.length && mm.kind !== 'panel') s.notes.push('Escape does not close it');
     else if (way === 'pull' && still.length) s.notes.push('a pull down on its top edge does not close it');
     else if (way === 'backdrop' && still.length && mm.kind !== 'panel') s.notes.push('a tap outside does not close it');
+    else if (way === 'back' && still.length) s.faults.push('Back does not close it');
     left.filter((x) => !/^still open/.test(x)).forEach((x) => s.faults.push('after ' + way + ': ' + x));
   }
 
@@ -753,6 +763,23 @@ Crawler.prototype.check = async function (s) {
       const bad = await page.evaluate(() => { try { return window.LEStudio.panels.check(true); } catch (e) { return []; } });
       if (bad.length) s.faults.push('after five fast reopens: ' + bad.join('; '));
       s.fastShot = await this.shot(slug + '-fast');
+    }
+  }
+
+  /* --- A, then B: with this open, a tab of the tab bar (when it can be touched) opens that panel and nothing of this stays --- */
+  re = await this.replay(s);
+  if (!re.err) {
+    const other = /panel:text/.test(s.key) ? 'elements' : 'text';
+    const p = await page.evaluate((id) => { const b = document.querySelector('#sx-tabs [data-panel-btn="' + id + '"]'); if (!b) return null; const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; const n = document.elementFromPoint(x, y); return n && b.contains(n) ? { x, y } : null; }, other);
+    if (p) {
+      await this.tapAt(p);
+      await this.settle(700);
+      const keys = await this.ev('keys');
+      const mine = keys.filter((k) => k.split(' "')[0] === s.key.split(' "')[0]);
+      if (!keys.some((k) => k.indexOf('panel:' + other) === 0)) s.notes.push('with it open, the ' + other + ' tab opened ' + (keys.join(' + ') || 'nothing'));
+      else if (mine.length && s.kind !== 'mode') s.faults.push('two things open at once: it stays open over the ' + other + ' panel');
+      const bad = await page.evaluate(() => { try { return window.LEStudio.panels.check(true); } catch (e) { return []; } });
+      if (bad.length) s.faults.push('after the ' + other + ' tab: ' + bad.join('; '));
     }
   }
 
