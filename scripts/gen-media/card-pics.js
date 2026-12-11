@@ -56,6 +56,8 @@ const SC = {
   // Before and after: the left part is the plain photo, the right part the result.
   split: (o) => `${img(o.p, 'bg', `filter:${o.a || 'none'}`)}<div class="after" style="clip-path:inset(0 0 0 ${o.at || 48}%)">${img(o.p, 'bg', `filter:${o.b || 'none'}`)}</div><span class="handle" style="left:${o.at || 48}%"><i></i></span><span class="tag l">${o.l || 'Before'}</span><span class="tag r">${o.r || 'After'}</span>${o.extra || ''}`,
   // A cut-out lifted off its photo onto a colour, with the checkerboard showing what was removed.
+  /* Photo to art (docs/ART.md): the photo on the left, the same photo drawn by the real engine (le-art.js) on the right. */
+  art: (o) => `${img(o.p, 'bg', `object-position:${o.pos || '50% 50%'}`)}<div class="after" style="clip-path:inset(0 0 0 ${o.at || 46}%)"><canvas class="bg" style="object-position:${o.pos || '50% 50%'}" data-wait></canvas></div><span class="handle" style="left:${o.at || 46}%"><i></i></span><span class="tag l">Photo</span><span class="tag r">${o.r}</span><script src="${BASE}assets/js/le-art.js"></script><script>(function(){var im=new Image();im.onload=function(){LE.art.open(im).then(function(s){return s.preview(${JSON.stringify(o.o)},{size:960});}).then(function(d){var c=document.querySelector('canvas');c.width=d.width;c.height=d.height;c.getContext('2d').putImageData(d,0,0);c.removeAttribute('data-wait');});};im.src=${JSON.stringify(BASE + o.p)};})();</script>`,
   cutout: (o) => `<div class="bg" style="background:${o.bg}"></div><div class="checker" style="clip-path:inset(0 ${100 - (o.at || 42)}% 0 0)"></div>${img(o.c, 'cut', o.cs || '')}<span class="handle" style="left:${o.at || 42}%"><i></i></span>${o.extra || ''}`,
   text: (o) => `${img(o.p, 'bg', o.f ? `filter:${o.f}` : '')}<div class="shade"></div><div class="ttl" style="${o.ts || ''}"><span class="${o.serif === false ? 'sans' : 'serif'}">${o.t}</span>${o.sub ? `<small>${o.sub}</small>` : ''}</div>${o.chips ? `<div class="chips">${o.chips.map((c, i) => `<span class="${i === 0 ? 'on' : ''}" style="font-family:${c[1]}">${c[0]}</span>`).join('')}</div>` : ''}`,
   sizes: (o) => `<div class="bg" style="background:${o.bg}"></div><div class="sizes">${o.r.map((r) => `<figure style="aspect-ratio:${r[0]};--h:${r[3] || 100}%">${img(o.p, '', `object-position:${r[2] || '50% 40%'}`)}<figcaption>${r[1]}</figcaption></figure>`).join('')}</div>${o.extra || ''}`,
@@ -84,6 +86,9 @@ const SPECS = {
   'invitation-maker': { k: 'photo', p: S('events-celebration-027'), f: 'brightness(.8)', extra: `<div class="inv"><small>You are invited</small><span class="serif">Nora turns 30</span><i></i><small>Saturday · 7 pm · The Glasshouse</small></div>` },
   'wedding-invitations': { k: 'photo', p: S('wedding-206'), extra: `<div class="inv wed"><small>Together with their families</small><span class="serif">Asha &amp; Daniel</span><i></i><small>12 · 04 · 2027 · Udaipur</small></div>` },
   'birthday-invitations': { k: 'photo', p: S('events-celebration-006'), extra: `<div class="inv bday"><b>Leo is 5!</b><small>Come play · Sunday 3 pm</small></div>` },
+  'photo-to-sketch': { k: 'art', p: S('portrait-lifestyle-010'), o: { style: 'pencil' }, r: 'Pencil sketch', at: 18, pos: '50% 12%' },
+  'photo-to-painting': { k: 'art', p: S('people-photo-09'), o: { style: 'oil' }, r: 'Oil painting', at: 30 },
+  'photo-to-cartoon': { k: 'art', p: S('pets-003'), o: { style: 'cartoon' }, r: 'Cartoon', at: 30 },
   'upscale-image': { k: 'split', p: S('pets-006'), a: 'blur(2.2px) contrast(.9)', b: 'contrast(1.06) saturate(1.1)', l: 'Original', r: '4× AI', at: 50 },
   'photo-enhancer': { k: 'split', p: S('people-photo-25'), a: 'blur(2px) brightness(.62) saturate(.55) contrast(.9)', b: 'contrast(1.05) saturate(1.08)', l: 'Before', r: 'Enhanced', at: 50 },
   'object-remover': { k: 'photo', p: S('travel-landscape-035'), extra: '<svg class="warp" viewBox="0 0 480 300" style="opacity:1"><rect x="212" y="118" width="50" height="104" rx="25" fill="rgba(26,115,232,.5)" stroke="#fff" stroke-width="2" stroke-dasharray="5 5"/></svg><span class="pill tl">' + ic('wand') + 'Remove objects</span>' },
@@ -582,6 +587,7 @@ function html(spec) {
     await p.setContent(html(SPECS[id]), { waitUntil: 'networkidle' });
     await p.evaluate(() => document.fonts.ready);
     await p.evaluate(() => Promise.all([...document.images].map((i) => i.decode().catch(() => {}))));
+    await p.waitForFunction(() => !document.querySelector('[data-wait]'), null, { timeout: 60000 });   /* a card that draws itself (photo to art) */
     await p.screenshot({ path: path.join(TMP, id + '.png'), clip: { x: 0, y: 0, width: 480, height: 300 } });
     process.stdout.write(id + ' ');
   }

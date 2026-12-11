@@ -23,6 +23,7 @@
       "sections": [
         {"title": "Design in the studio", "items": ["photo-editor", "photo-backgrounds", "text-on-photos", "collage-maker", "social-sizes", "background-remover", "object-remover", "photo-enhancer", "font-library", "brand-kit", "batch-edit", "thumbnail-maker"]},
         {"title": "Templates, invitations and print", "items": ["template-gallery", "invitation-maker", "wedding-invitations", "birthday-invitations", "menu-maker", "bulk-certificates", "upi-shop-display", "upscale-image"]},
+        {"title": "Turn a photo into art", "items": ["photo-to-sketch", "photo-to-painting", "photo-to-cartoon"]},
         {"title": "Expert mode", "items": ["expert", "colour-grading", "creative-effects", "portrait-retouching", "raw-develop", "hdr-merge", "product-shadows"]},
         {"title": "Share and keep", "items": ["export-every-size", "carousel-maker", "process-replay", "template-links", "embed-design", "open-design-format"]},
         {"title": "Quick fixes in the studio", "items": ["meme", "frames", "upscale", "compare", "redact-photo", "gradient-maker"]},
@@ -4160,6 +4161,249 @@
       ],
       "related": ["invitation-maker", "event-kit", "photobooth-strip", "sticker-sheets"],
       "keywords": ["birthday invitation", "birthday invite", "kids party invitation", "birthday card invitation", "30th birthday", "50th birthday invitation", "party invite"]
+    },
+    {
+      "id": "photo-to-sketch",
+      "kind": "feature",
+      "status": "live",
+      "updated": "2026-12-11",
+      "url": "photo-to-sketch/",
+      "title": "Photo to sketch",
+      "icon": "sparkle",
+      "parents": [
+        "photo"
+      ],
+      "audiences": [
+        "social",
+        "photographers",
+        "sellers"
+      ],
+      "headline": "Turn a photo into a {pencil sketch.}",
+      "metaTitle": "Photo to sketch: free pencil drawing from any photo",
+      "description": "Turn a photo into a pencil sketch, ink drawing, charcoal or a colouring page. Free, no sign-up, full size. Works offline and nothing is uploaded.",
+      "tagline": "A pencil sketch, ink drawing or colouring page from your photo",
+      "summary": "Choose a photo and tap a style: pencil, coloured pencil, charcoal, ink, pen and cross-hatch, a colouring page or a blueprint. Each small picture is made from your own photo, so you see the result before you choose. Strength, Detail and Line thickness change it as you move them, and the download is the full size of your photo.",
+      "launch": "studio/?tool=sketch",
+      "launchLabel": "Sketch a photo in the studio",
+      "panel": "art",
+      "tool": "art",
+      "toolOpts": {
+        "group": "sketch"
+      },
+      "panelOpts": {
+        "group": "sketch"
+      },
+      "art": "edit",
+      "does": [
+        "Seven drawing styles, from a soft pencil to a clean colouring page you can print",
+        "Lines that follow the shapes in the photo, with real shading strokes and paper grain",
+        "Keep faces clearer, so eyes and smiles stay readable",
+        "Full-size download as JPG or PNG, with no watermark",
+        "Several photos at once, all in the same style"
+      ],
+      "steps": [
+        "Drop a photo on this page, or choose one.",
+        "Tap a style and move Strength, Detail or Line thickness until you like it.",
+        "Download it, or open it in the Design Studio to add words or a frame."
+      ],
+      "privacy": "Your photo never leaves this device. The art is worked out in your browser, with no upload and no model to download, so it also works offline.",
+      "faq": [
+        [
+          "How do I make a colouring page from a photo?",
+          "Choose the Colouring page style. It keeps clean outlines on white with no shading, ready to print. Turn Detail down for simpler shapes for small children, or up for more to colour in."
+        ],
+        [
+          "Is the sketch the full size of my photo?",
+          "Yes. The picture you see is a quick preview. The download is drawn again at the full size of your photo, up to what this device can hold, and it looks the same as the preview."
+        ],
+        [
+          "Does it use AI or upload my photo?",
+          "No. The drawing is worked out on your device by the page itself. Nothing is uploaded and there is no model to download, so it starts at once and works offline."
+        ],
+        [
+          "Can I use the sketch for a gift, a tattoo idea or a print?",
+          "Yes. The result is yours to use, with no watermark. For a print, start from the largest photo you have."
+        ]
+      ],
+      "related": [
+        "photo-to-painting",
+        "photo-to-cartoon",
+        "photo-editor",
+        "upscale-image"
+      ],
+      "keywords": [
+        "photo to sketch",
+        "pencil sketch from photo",
+        "photo to drawing",
+        "picture to line art",
+        "photo to colouring page",
+        "photo to coloring page",
+        "charcoal drawing from photo",
+        "ink drawing from photo",
+        "sketch filter"
+      ]
+    },
+    {
+      "id": "photo-to-painting",
+      "kind": "feature",
+      "status": "live",
+      "updated": "2026-12-11",
+      "url": "photo-to-painting/",
+      "title": "Photo to painting",
+      "icon": "brush",
+      "parents": [
+        "photo"
+      ],
+      "audiences": [
+        "social",
+        "photographers",
+        "sellers"
+      ],
+      "headline": "Turn a photo into a {painting.}",
+      "metaTitle": "Photo to painting: oil, watercolour and more, free",
+      "description": "Turn a photo into an oil painting, a watercolour, thick paint, poster paint or dots of paint. Free, full size. Works offline and nothing is uploaded.",
+      "tagline": "An oil painting, a watercolour or poster paint from your photo",
+      "summary": "Choose a photo and tap a style: oil painting, thick paint, impressionist, watercolour, poster paint or dots of paint. The brush strokes follow the shapes in your photo and catch the light like real paint. Strength, Detail and Brush size change it as you move them, and the download is the full size of your photo.",
+      "launch": "studio/?tool=painting",
+      "launchLabel": "Paint a photo in the studio",
+      "panel": "art",
+      "tool": "art",
+      "toolOpts": {
+        "group": "painting"
+      },
+      "panelOpts": {
+        "group": "painting"
+      },
+      "art": "edit",
+      "does": [
+        "Six painting styles, each made of real brush strokes, not a blur",
+        "Watercolour with wet edges, pigment grain and paper",
+        "Thick paint that catches the light on a canvas weave",
+        "Full colour, soft colour or black and white",
+        "Full-size download as JPG or PNG, with no watermark"
+      ],
+      "steps": [
+        "Drop a photo on this page, or choose one.",
+        "Tap a style and move Strength, Detail or Brush size until you like it.",
+        "Download it, or open it in the Design Studio to frame it or put it on a card."
+      ],
+      "privacy": "Your photo never leaves this device. The art is worked out in your browser, with no upload and no model to download, so it also works offline.",
+      "faq": [
+        [
+          "Which style suits a portrait?",
+          "Oil painting and Poster paint keep faces clear. Leave Keep faces clearer on: it uses finer strokes on skin, so eyes and smiles stay readable. Watercolour is gentle on skin and good for children and pets."
+        ],
+        [
+          "Can I print it on canvas?",
+          "Yes. The download is the full size of your photo, so start from the largest one you have. If it is small, enlarge the photo first with the photo upscaler."
+        ],
+        [
+          "Does it use AI or upload my photo?",
+          "No. The painting is worked out on your device by the page itself. Nothing is uploaded and there is no model to download."
+        ],
+        [
+          "Why does Shuffle change the picture?",
+          "Shuffle lays the strokes in a different order and places, like painting it again. The style and your settings stay the same."
+        ]
+      ],
+      "related": [
+        "photo-to-sketch",
+        "photo-to-cartoon",
+        "photo-editor",
+        "upscale-image"
+      ],
+      "keywords": [
+        "photo to painting",
+        "photo to oil painting",
+        "photo to watercolour",
+        "photo to watercolor",
+        "turn picture into painting",
+        "painting effect",
+        "oil paint filter",
+        "impressionist photo"
+      ]
+    },
+    {
+      "id": "photo-to-cartoon",
+      "kind": "feature",
+      "status": "live",
+      "updated": "2026-12-11",
+      "url": "photo-to-cartoon/",
+      "title": "Photo to cartoon",
+      "icon": "sparkle",
+      "parents": [
+        "photo"
+      ],
+      "audiences": [
+        "social",
+        "photographers",
+        "sellers"
+      ],
+      "headline": "Turn a photo into a {cartoon.}",
+      "metaTitle": "Photo to cartoon: comic, pop art and poster styles, free",
+      "description": "Turn a photo into a cartoon, pop art, a halftone print, low poly, a linocut or pixel art. Free. Nothing is uploaded.",
+      "tagline": "A cartoon, pop art, low poly or pixel art from your photo",
+      "summary": "Choose a photo and tap a style: cartoon, pop art, halftone print, low poly, linocut print or pixel art. The cartoon keeps flat colours and bold outlines, which makes a good profile picture. Each small picture is made from your own photo, and the download is the full size of your photo.",
+      "launch": "studio/?tool=cartoon",
+      "launchLabel": "Cartoon a photo in the studio",
+      "panel": "art",
+      "tool": "art",
+      "toolOpts": {
+        "group": "more"
+      },
+      "panelOpts": {
+        "group": "more"
+      },
+      "art": "edit",
+      "does": [
+        "Cartoon with flat colours and bold outlines, good for a profile picture",
+        "Pop art and halftone prints in several colour sets: tap Shuffle for the next one",
+        "Low poly with smaller triangles where the detail is",
+        "Linocut prints and pixel art",
+        "Full-size download as JPG or PNG, with no watermark"
+      ],
+      "steps": [
+        "Drop a photo on this page, or choose one.",
+        "Tap a style and move Strength and Detail until you like it.",
+        "Download it, or open it in the Design Studio to add a name or a background."
+      ],
+      "privacy": "Your photo never leaves this device. The art is worked out in your browser, with no upload and no model to download, so it also works offline.",
+      "faq": [
+        [
+          "Is this an AI cartoon or anime maker?",
+          "No. It redraws your own photo with flat colours and outlines, so it still looks like you. It does not invent a new face the way an AI avatar or anime maker does, and it needs no upload."
+        ],
+        [
+          "How do I make a cartoon profile picture?",
+          "Choose a clear photo of your face, tap Cartoon, then download. To crop it to a circle or add a plain background, open it in the Design Studio."
+        ],
+        [
+          "Can I change the colours of the pop art?",
+          "Yes. Tap Shuffle to step through the colour sets. Strength changes how bold it is."
+        ],
+        [
+          "Does it work on pets and products?",
+          "Yes. It works on any photo. Photos with one clear subject and a plain background give the cleanest result."
+        ]
+      ],
+      "related": [
+        "photo-to-sketch",
+        "photo-to-painting",
+        "background-remover",
+        "photo-editor"
+      ],
+      "keywords": [
+        "photo to cartoon",
+        "cartoon yourself",
+        "cartoon filter",
+        "photo to pop art",
+        "cartoon avatar from photo",
+        "caricature from photo",
+        "photo to pixel art",
+        "low poly photo",
+        "halftone photo",
+        "comic effect"
+      ]
     },
     {
       "id": "upscale-image",

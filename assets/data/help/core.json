@@ -451,6 +451,25 @@
    "A small picture you want to print"
   ]
  },
+ "apps.art": {
+  "title": "Turn into art",
+  "short": "Makes a sketch, a painting or a cartoon from your photo.",
+  "long": "Tap a style to see it on your own photo, then change Strength and Detail. Use this puts the art in place of the photo at full size; the photo is kept, so you can edit the art again or go back. It is drawn on this device, with nothing to download.",
+  "where": [
+   "A pencil portrait for a card or a gift",
+   "A colouring page from a family photo",
+   "A cartoon profile picture"
+  ]
+ },
+ "art": {
+  "title": "Turn into art",
+  "short": "Makes a sketch, a painting or a cartoon from your photo.",
+  "long": "Each small picture is made from your own photo. Strength and Detail change the result as you move them. Use this keeps the photo inside the design, so Edit art and Back to the photo work later. It is drawn on this device.",
+  "where": [
+   "Posters and cards with a hand-made look",
+   "A printable colouring page"
+  ]
+ },
  "apps.upscale": {
   "title": "Upscale",
   "short": "Makes a photo 2× or 4× bigger.",

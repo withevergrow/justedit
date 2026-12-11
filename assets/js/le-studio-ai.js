@@ -70,6 +70,8 @@
       kw: 'upscale enlarge resolution sharpen hd bigger quality print', run: openUpscale },
     { id: 'enhance', group: 'photos', name: 'Fix light and colour', desc: 'One tap evens out a dark or dull photo.', icon: 'adjust', art: 'enhance', photo: true, need: null,
       kw: 'auto enhance brighten fix exposure colour color dull dark improve', run: runEnhance },
+    { id: 'art', group: 'photos', name: 'Turn into art', desc: 'A sketch, a painting or a cartoon from your photo. No download.', icon: 'sparkle', art: 'icon', need: null, opens: true,
+      kw: 'art sketch drawing pencil painting oil watercolour watercolor cartoon comic anime avatar caricature line art colouring coloring page', run: function (c) { c.cmd('art'); return Promise.resolve({ opened: true }); } },
     { id: 'person', group: 'people', name: 'Cut out a person', desc: 'Tuned for selfies, portraits and groups of people.', icon: 'wand', art: 'cut', photo: true, need: [['u2net_human_seg-int8']],
       kw: 'person people portrait selfie human hair cut out background', run: runPerson },
     { id: 'light', group: 'people', name: 'Add light', desc: 'Light a face or subject from any side. Opens Expert mode.', icon: 'sun', art: 'light', photo: true, expert: true, opens: true, need: [['depth_anything_v2_small_q4']],

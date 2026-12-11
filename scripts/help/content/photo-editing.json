@@ -1779,6 +1779,108 @@
         "add-and-style-text",
         "photo-backgrounds"
       ]
+    },
+    {
+      "slug": "turn-a-photo-into-art",
+      "title": "Turn a photo into a sketch, a painting or a cartoon",
+      "summary": "Make a pencil sketch, a watercolour, an oil painting, a cartoon or a colouring page from any photo. It is drawn on your device, and the photo itself is kept.",
+      "time": "2 min",
+      "keywords": [
+        "photo to sketch",
+        "photo to painting",
+        "photo to cartoon",
+        "pencil drawing",
+        "watercolour",
+        "watercolor",
+        "oil painting",
+        "colouring page",
+        "coloring page",
+        "line art",
+        "pop art",
+        "pixel art",
+        "turn into art"
+      ],
+      "launch": {
+        "href": "studio/?tool=art",
+        "label": "Open Turn into art"
+      },
+      "steps": [
+        {
+          "title": "Select a photo and open Turn into art",
+          "text": "Click the photo on the page. In **Edit photo**, choose **Turn into art**. It is also in **Apps**, under **For this photo**, and in **AI tools**."
+        },
+        {
+          "title": "Tap a style",
+          "text": "Choose **Sketch**, **Painting** or **More styles**. Each small picture is made from your own photo, so you see the result before you choose. The large picture at the top shows the style you tapped.",
+          "shot": {
+            "name": "art-panel",
+            "alt": "The Turn into art panel with seven sketch styles, each a small picture of the dog photo, and Pencil sketch ringed.",
+            "caption": "Each small picture is made from your own photo."
+          }
+        },
+        {
+          "title": "Make it yours",
+          "text": "Move **Strength** and **Detail**. Some styles add **Line thickness**, **Brush size**, **Colour** or **Paper**. **Shuffle** draws another version of the same style, and **Reset** goes back to how the style starts. Hold **Hold to see the photo** to compare.",
+          "shot": {
+            "name": "art-style",
+            "alt": "The Painting tab with Watercolour ringed, the preview at the top, and the Strength and Detail sliders below.",
+            "caption": "Tap a style, then move **Strength** and **Detail**."
+          }
+        },
+        {
+          "title": "Use it",
+          "text": "Press **Use this**. The art is drawn at the full size of your photo and takes its place, with the same crop and shape. **Undo** takes it back in one step. **Download picture** saves just the art as a file.",
+          "shot": {
+            "name": "art-result",
+            "alt": "The dog photo on the page as a watercolour, with the panel beside it.",
+            "caption": "The art takes the place of the photo."
+          }
+        }
+      ],
+      "sections": [
+        {
+          "title": "Change it later, or go back to the photo",
+          "text": "The photo itself is kept inside the design. Select the art and choose **Edit art** on the toolbar, or open **Turn into art** again: your settings are still there. Change them and press **Update the art**, or press **Back to the photo** to have the photo as it was. This still works after you save, close and open the design again.",
+          "shot": {
+            "name": "art-again",
+            "alt": "The panel on a photo that is already art, with the Back to the photo button ringed.",
+            "caption": "**Back to the photo** brings the photo back."
+          }
+        },
+        {
+          "title": "A colouring page to print",
+          "text": "Under **Sketch**, choose **Colouring page**. It keeps clean outlines on white with no shading. Turn **Detail** down for simple shapes for small children, or up for more to colour in. Download the picture and print it."
+        },
+        {
+          "title": "Without opening the studio",
+          "text": "The pages **Photo to sketch**, **Photo to painting** and **Photo to cartoon** do the same on one page: drop a photo, tap a style and download. You can drop several photos and convert them all in the same style."
+        }
+      ],
+      "tips": [
+        "Leave **Keep faces clearer** on for portraits: it uses finer marks on skin, so eyes and smiles stay readable.",
+        "A photo with one clear subject and a plain background gives the cleanest drawing.",
+        "For a large print, start from the largest photo you have."
+      ],
+      "faq": [
+        {
+          "q": "Is my photo uploaded?",
+          "a": "No. The art is worked out on this device. Nothing is uploaded and there is no model to download, so it also works offline."
+        },
+        {
+          "q": "Is this an AI image generator?",
+          "a": "No. It redraws your own photo with lines, strokes and flat colours. It does not invent new people or objects."
+        },
+        {
+          "q": "Does it work with a cut-out or a cropped photo?",
+          "a": "Yes. The art is the same size as the photo, so the crop, the shape and a removed background all still fit."
+        }
+      ],
+      "related": [
+        "photo-filters-and-looks",
+        "adjust-a-photo",
+        "upscale-a-photo",
+        "remove-a-background"
+      ]
     }
   ]
 }

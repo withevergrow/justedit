@@ -849,6 +849,20 @@
     if (col(m.accent)) o.accent = col(m.accent);
     return o;
   }
+  /* Photo to art (docs/ART.md): an image layer with art { style, strength, detail, line, brush, colour, paper, face, seed,
+     orig } shows a picture that le-art.js drew from the photo "orig" (an image id). le-studio-art.js draws it again
+     from these values ("Edit again") and puts "orig" back ("Back to the photo"). */
+  function artOf(a) {
+    if (!a || typeof a !== 'object' || Array.isArray(a)) return null;
+    if (typeof a.style !== 'string' || !/^[a-z]{2,24}$/.test(a.style) || typeof a.orig !== 'string' || !/^[a-f0-9]{64}$/.test(a.orig)) return null;
+    var o = { v: 1, style: a.style, orig: a.orig };
+    ['strength', 'detail', 'line', 'brush'].forEach(function (k) { if (a[k] != null && isFinite(Number(a[k]))) o[k] = Math.round(clamp(Number(a[k]), 0, 100)); });
+    if (a.colour === 'full' || a.colour === 'soft' || a.colour === 'bw') o.colour = a.colour;
+    if (a.paper === 'white' || a.paper === 'cream' || a.paper === 'toned') o.paper = a.paper;
+    o.face = a.face !== false;
+    o.seed = Math.round(clamp(Number(a.seed) || 0, 0, 99999));
+    return o;
+  }
   /* Maps (docs/MAPS.md): an image layer with geomap { lat, lng, zoom, bearing, theme, aspect, vw, show, font, place, pins, join,
      brand, credit } is a picture of an OpenStreetMap view; le-studio-maps.js draws it again from these values ("Edit map"). */
   var GM_PARTS = ['land', 'water', 'roads', 'parks', 'buildings', 'labels', 'pin'];
@@ -1000,6 +1014,8 @@
       if (m3) layer.model3d = m3;
       var gm = geomapOf(src.geomap);   /* maps (docs/MAPS.md) */
       if (gm) layer.geomap = gm;
+      var art = artOf(src.art);   /* photo to art (docs/ART.md) */
+      if (art) layer.art = art;
     } else if (type === 'text') {
       layer.text = src.text == null ? 'Text' : String(src.text);
       layer.font = src.font || 'Plus Jakarta Sans';
@@ -2303,6 +2319,10 @@
     if (layer.type === 'image' && patch.geomap !== undefined) {   /* maps */
       var gmp = geomapOf(layer.geomap);
       if (gmp) layer.geomap = gmp; else delete layer.geomap;
+    }
+    if (layer.type === 'image' && patch.art !== undefined) {   /* photo to art */
+      var arp = artOf(layer.art);
+      if (arp) layer.art = arp; else delete layer.art;
     }
     if (layer.type === 'image' && (patch.src != null || patch.crop || patch.adjust || patch.filter || patch.removeBg || patch.cutout !== undefined || patch.model3d !== undefined)) {
       this._scheduleImage(layer.id);
@@ -6523,7 +6543,8 @@
   LE.Scene.linkOf = linkOf;   /* links on layers (le-studio-links.js) */
   LE.Scene.ANIM = { ins: ANIM_IN.slice(), eases: ANIM_EASE.slice(), styles: ANIM_STYLES.slice() };
   LE.Scene.model3dOf = model3dOf;   /* 3D objects (docs/3D.md) */
-  LE.Scene.geomapOf = geomapOf;   /* maps (docs/MAPS.md) */
+  LE.Scene.geomapOf = geomapOf;
+  LE.Scene.artOf = artOf;   /* photo to art (docs/ART.md) */   /* maps (docs/MAPS.md) */
   LE.Scene.motifOf = motifOf;
   LE.Scene.patternFillOf = patternFillOf;
   LE.Scene.richOf = richOf;

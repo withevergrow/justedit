@@ -553,6 +553,24 @@
           },
           "additionalProperties": false
         },
+        "art": {
+          "description": "Photo to art (docs/ART.md): src is the art; orig is the photo it was drawn from (embedded or a path, like any image), so the studio can draw it again or go back to the photo. Dropped in template links.",
+          "type": "object",
+          "required": ["style", "orig"],
+          "properties": {
+            "style": { "type": "string", "pattern": "^[a-z]{2,24}$" },
+            "orig": { "$ref": "#/$defs/imageSrc" },
+            "strength": { "type": "number", "minimum": 0, "maximum": 100 },
+            "detail": { "type": "number", "minimum": 0, "maximum": 100 },
+            "line": { "type": "number", "minimum": 0, "maximum": 100 },
+            "brush": { "type": "number", "minimum": 0, "maximum": 100 },
+            "colour": { "enum": ["full", "soft", "bw"] },
+            "paper": { "enum": ["white", "cream", "toned"] },
+            "face": { "type": "boolean", "default": true },
+            "seed": { "type": "integer", "minimum": 0, "maximum": 99999 }
+          },
+          "additionalProperties": false
+        },
         "geomap": {
           "description": "A map (docs/MAPS.md): the OpenStreetMap view this picture was drawn from, so Edit map draws it again. src is the picture. Map data © OpenStreetMap contributors (ODbL).",
           "type": "object",

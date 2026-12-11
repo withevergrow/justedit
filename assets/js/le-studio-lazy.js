@@ -1135,6 +1135,15 @@
   });
   /* [/vector:trace] */
 
+  /* [art] Turn into art (docs/ART.md): the engine, the shared controls and the panel, all on first use */
+  M.defer({ id: 'artlib', src: JS + 'le-art.js', label: 'photo to art' });
+  M.defer({ id: 'artui', src: JS + 'le-art-ui.js', css: CSS + 'le-art.css', label: 'photo to art', deps: ['artlib'] });
+  M.defer({ id: 'art', src: JS + 'le-studio-art.js', label: 'photo to art', deps: ['artlib', 'artui'], panels: { art: 'Turn into art' }, cmds: ['art', 'artBack'] });
+  (P._hooks['toolbar-add'] = P._hooks['toolbar-add'] || []).push(function (c, kind, l) {
+    return kind === 'image' && l && l.type === 'image' && l.art ? '<button type="button" class="sx-tb has-text" data-cmd="art" data-pri="3" aria-label="Edit the art again" title="Change the style, or go back to the photo"><span>Edit art</span></button>' : '';
+  });
+  /* [/art] */
+
   /* ---- Speed: the Download button starts fetching its panel's code when a pointer comes to rest on it (or a key focuses
      it), so the first Download opens as fast as later ones. It loads exactly what the click would. ---- */
   var dlWarm = function (e) {

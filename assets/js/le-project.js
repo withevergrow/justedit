@@ -486,6 +486,7 @@
         if (l.type === 'image' && l.src) ids[l.src] = 1;
         if (l.cutout && l.cutout.asset) ids[l.cutout.asset] = 1;   /* cut-out masks */
         if (l.cutout && l.cutout.base) ids[l.cutout.base] = 1;   /* the model's full mask behind a subject choice */
+        if (l.art && l.art.orig) ids[l.art.orig] = 1;   /* the photo a piece of art was drawn from */
         if (LE.Scene && LE.Scene.expertAssets) LE.Scene.expertAssets(l).forEach(function (id) { ids[id] = 1; });   /* masks, retouch overlays, maps, LUTs */
       });
       Object.keys(doc.values || {}).forEach(function (k) { if (typeof doc.values[k] === 'string') ids[doc.values[k]] = 1; });   /* photos filled into template fields */
@@ -1227,6 +1228,8 @@
       if (m3) l.model3d = m3;
       var gm = src.geomap && LE.Scene && LE.Scene.geomapOf ? LE.Scene.geomapOf(src.geomap) : null;   /* maps (docs/MAPS.md) */
       if (gm) l.geomap = gm;
+      var art = src.art && LE.Scene && LE.Scene.artOf ? LE.Scene.artOf(src.art) : null;   /* photo to art (docs/ART.md) */
+      if (art) l.art = art;
     } else if (l.type === 'text') {
       l.text = typeof src.text === 'string' ? LE.files.text(src.text, LIMITS.text) : 'Text';
       l.font = typeof src.font === 'string' && /^[\w \-]{1,80}$/.test(src.font) ? src.font : 'Plus Jakarta Sans';
@@ -1532,6 +1535,7 @@
       p.layers.forEach(function (l) {
         if (l.type === 'image' && l.src && !have[l.src]) errors.push('A photo in this project is missing.');
         if (l.cutout && l.cutout.base && !have[l.cutout.base]) { delete l.cutout.base; delete l.cutout.subjects; }
+        if (l.art && !have[l.art.orig]) delete l.art;   /* the art stays as a plain picture */
         if (l.cutout && !have[l.cutout.asset]) { delete l.cutout; errors.push('A background-removal mask was missing, so that photo shows its full background.'); }
       });
     });
