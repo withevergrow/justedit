@@ -6,6 +6,9 @@ Writes assets/fonts/originals/<slug>/<slug>-<key>.woff2 and .woff (key 400, 700,
 then appends the set to assets/data/fonts-originals.json (entries marked "set": "display-2", replaced on every run,
 the other entries are left as they are) and refreshes the compact list between the set-2 markers in
 assets/js/le-fonts-originals.js. Every TTF and WOFF2 is checked with the OpenType Sanitizer.
+
+The letters are out in saved designs, so a rebuild keeps every advance width and the kerning of the files already in
+assets/fonts/originals and redraws only the ink. --respace lets go of them (do that only for a face nobody has used).
 """
 import argparse
 import json
@@ -41,7 +44,7 @@ License 1.1).
 
 
 def build_one(job):
-    fam, inst, ttf_dir = job
+    fam, inst, ttf_dir, respace = job
     from fontTools.ttLib import TTFont
     s = slug(fam['name'])
     os.makedirs(os.path.join(OUT, s), exist_ok=True)
@@ -54,7 +57,8 @@ def build_one(job):
         info = build_pixel(fam, inst['style'], inst['wclass'], p.get('pixel', 'square'), ttf, p.get('grow', 0.42))
     else:
         from set2.build import build_instance
-        info = build_instance(fam, inst['style'], inst['wclass'], inst['italic'], p, ttf)
+        out = os.path.join(OUT, s, '%s-%s.woff2' % (s, key))
+        info = build_instance(fam, inst['style'], inst['wclass'], inst['italic'], p, ttf, lock=out if os.path.exists(out) and not respace else None)
     f = TTFont(ttf)
     f.flavor = 'woff2'
     w2 = os.path.join(OUT, s, '%s-%s.woff2' % (s, key))
@@ -164,10 +168,11 @@ def main():
     ap.add_argument('--ttf-dir', default=os.path.join(tempfile.gettempdir(), 'typefoundry-set2'))
     ap.add_argument('--jobs', type=int, default=4)
     ap.add_argument('--no-manifest', action='store_true')
+    ap.add_argument('--respace', action='store_true', help='do not keep the shipped widths and kerning')
     a = ap.parse_args()
     only = set(x for x in a.only.split(',') if x)
     fams = [f for f in SET2 if not only or slug(f['name']) in only]
-    jobs = [(f, i, a.ttf_dir) for f in fams for i in f['instances']]
+    jobs = [(f, i, a.ttf_dir, a.respace) for f in fams for i in f['instances']]
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:
         res = list(ex.map(build_one, jobs))
     bad = [r for r in res if r['ots'][0] != 0 or r['ots_woff2'][0] != 0]

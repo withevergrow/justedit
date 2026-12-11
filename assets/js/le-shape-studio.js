@@ -958,6 +958,8 @@
       if (isMix(x)) { w = x.w; h = x.h; } else { var bx = S.build(x).box; w = bx.w; h = bx.h; }
       if (svg.length > 195000) return Promise.reject(new Error('This is too detailed to hand over. Lower the detail, or download the SVG and add it in the studio.'));
       var rec = { blob: new Blob([svg], { type: 'image/svg+xml' }), meta: { kind: 'svg', svg: svg, name: st.name, w: w, h: h }, at: Date.now() };
+      var kv = global.LE && global.LE.safe && global.LE.safe.kv;
+      if (kv) return kv.set('handoff', rec).then(function () { try { localStorage.setItem('le-handoff-at', String(Date.now())); } catch (e) { /* the record is enough */ } return rec; }, function () { throw new Error('This browser cannot pass the shape to the studio. Download the SVG instead.'); });
       return new Promise(function (ok, bad) {
         if (!global.indexedDB) return bad(new Error('This browser cannot pass the shape to the studio. Download the SVG instead.'));
         var req = indexedDB.open('localeditor', 1);

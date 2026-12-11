@@ -278,7 +278,7 @@
     tool: 'select', editing: false, dirty: false, silent: false, preview: null, pointer: false, autoFit: true, fitting: false,
     gesture: 0, known: {}, draw: lsGet('le-studio-draw', { mode: 'pen', color: '#17131F', width: 6, smoothing: 0.55 }),
     exportOpts: lsGet('le-studio-export', { format: 'png', quality: 0.92, scale: 1, transparent: false, pages: 'current' }),
-    recentColors: lsGet('le-studio-colors', []), layerCount: 0, tbOverflow: [], railHidden: [], lastSnap: 0, saveTimer: 0, thumbs: {}, pageThumbs: {}, chain: false, sheet: 'half', canUndo: false, canRedo: false
+    recentColors: lsGet('le-studio-colors', []), layerCount: 0, tbOverflow: [], railHidden: [], lastSnap: 0, saveTimer: 0, thumbs: {}, thumbKept: {}, pageThumbs: {}, chain: false, sheet: 'half', canUndo: false, canRedo: false
   };
 
   var scene = new LE.Scene({ el: E.sceneEl, width: 1080, height: 1080, background: { type: 'color', color: '#ffffff' } });
@@ -2560,7 +2560,7 @@
       if (opts.trayOnly) toast('Added to Uploads');
       markDirty();
       if (S.panel === 'uploads') renderPanel(true);
-    }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+    }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
   }
   function placeImage(id, at, small) {
     var m = S.mem[id];
@@ -2894,6 +2894,10 @@
     var c = E.sceneEl.querySelector('canvas.le-view');
     var d = doc();
     if (!c || !c.clientWidth) return null;
+    /* This copies the screen canvas, which is drawn a frame after a change: a redraw that is still waiting is drawn
+       first, and a canvas that is not a picture of the page (under the start screen, not laid out) gives nothing.
+       Copied too early it was empty, and an empty picture saved as JPEG is solid black. */
+    if (scene.settle && !scene.settle()) return null;
     var k = c.width / c.clientWidth;
     var z = scene.zoom();
     var sx = S.view.panX * k, sy = S.view.panY * k, sw = d.width * z * k, sh = d.height * z * k;
@@ -2905,7 +2909,54 @@
     out.height = Math.max(1, Math.round(sh * scale));
     var ctx2 = out.getContext('2d');
     ctx2.drawImage(c, x0, y0, x1 - x0, y1 - y0, (x0 - sx) * scale, (y0 - sy) * scale, (x1 - x0) * scale, (y1 - y0) * scale);
+    /* whole: the page is all inside the canvas (zoomed in, part of it is off screen and missing from the copy) */
+    out.whole = sx >= -1 && sy >= -1 && sx + sw <= c.width + 1 && sy + sh <= c.height + 1;
     return out;
+  }
+  /* A design's list picture is a JPEG, which has no see-through: without paper under it a transparent page, or the part
+     of a page that was off screen, comes out black. */
+  function onPaper(c) {
+    var x = c.getContext('2d');
+    x.save();
+    x.globalCompositeOperation = 'destination-over';
+    x.fillStyle = '#ffffff';
+    x.fillRect(0, 0, c.width, c.height);
+    x.restore();
+    return c;
+  }
+  /* The picture of the design for the lists. The copy of the screen when the whole page is on screen. Otherwise (zoomed
+     in, panned away, or the canvas is covered) the scene draws the whole page small from the previews it holds; only if it
+     cannot is the picture the design already has kept (null). */
+  function listThumb(p, max) {
+    var c = artboard(max);
+    if (!(c && c.whole) && scene.thumb) c = scene.thumb(max) || c;
+    else if (!(c && c.whole) && (S.thumbs[p.id] || S.thumbKept[p.id])) c = null;
+    return c ? LE.toBlob(onPaper(c), 'image/jpeg', 0.8) : Promise.resolve(null);
+  }
+  /* True for a picture with nothing in it but black (what the early copies above were saved as). */
+  function isBlack(src) {
+    var t = document.createElement('canvas');
+    t.width = t.height = 24;
+    var x = t.getContext('2d');
+    try { x.drawImage(src, 0, 0, 24, 24); var px = x.getImageData(0, 0, 24, 24).data; for (var i = 0; i < px.length; i += 4) { if (px[i] > 14 || px[i + 1] > 14 || px[i + 2] > 14) return false; } return true; } catch (e) { return false; }
+  }
+  /* A design saved with a black list picture by an earlier build puts it right when it is next opened: if the stored
+     picture is all black and the page is not, a new one is written (the design itself and its date are not touched). */
+  function healThumb(p) {
+    if (!LE.project.setThumb || S.noSave) return;
+    setTimeout(function () {
+      if (S.project !== p || S.preview) return;
+      LE.project.card(p.id).then(function (card) {
+        if (!card || !card.thumb || S.project !== p) return null;
+        return LE.load(new File([card.thumb], 'thumb.jpg', { type: card.thumb.type || 'image/jpeg' })).then(function (old) {
+          if (!isBlack(old) || S.project !== p) return null;
+          var c = artboard(360);
+          if (!(c && c.whole) && scene.thumb) c = scene.thumb(360) || c;
+          if (!c || isBlack(onPaper(c))) return null;   /* a page that really is black keeps its picture */
+          return LE.toBlob(c, 'image/jpeg', 0.8).then(function (b) { S.thumbs[p.id] = b; return LE.project.setThumb(p.id, b); });
+        });
+      }).catch(function () { /* the next save makes a new picture anyway */ });
+    }, 900);
   }
 
   /* ---------- Project lifecycle ---------- */
@@ -2970,7 +3021,7 @@
   function openProject(id, opts) {
     opts = opts || {};
     flushSave();
-    return LE.project.open(id).then(function (p) { return startProject(p, opts); }).catch(function (err) { toast(err.message || 'Could not open that design.'); throw err; });
+    return LE.project.open(id).then(function (p) { return startProject(p, opts); }).catch(function (err) { toast((err && err.message) || 'Could not open that design.'); throw err; });
   }
   function startProject(p, opts) {
     opts = opts || {};
@@ -2982,6 +3033,8 @@
       Object.keys(p.assets || {}).forEach(function (id) { if (S.mem[id]) p.assets[id] = S.mem[id].meta; });
       setProject(p);
       loadPage(p.activePage || 0);
+      S.thumbKept[p.id] = !opts.fresh;   /* a stored design has a list picture already; a zoomed-in save keeps it */
+      healThumb(p);
       if (missing) toast(missing + ' photo' + (missing > 1 ? 's are' : ' is') + ' missing from this device.');
       else if (opts.toast) toast(opts.toast, opts.action ? { action: opts.action } : null);
       if (S.panel) renderPanel(true);
@@ -2995,7 +3048,7 @@
       var warn = p.warnings || [];
       delete p.warnings;
       return startProject(p, { toast: 'Opened “' + p.name + '”' + (warn.length ? '. ' + warn[0] : '') });
-    }).catch(function (err) { toast((err.message || 'That design pack could not be opened.') + (S.project ? ' Your open design was not changed.' : '')); });
+    }).catch(function (err) { toast(((err && err.message) || 'That design pack could not be opened.') + (S.project ? ' Your open design was not changed.' : '')); });
   }
   /* Download a design pack: the open design, or a saved one from a list (its id and thumbnail). It always goes through the
      export gate (le-files-out.js), which leaves private extras out and asks only when there is something to say.
@@ -3088,9 +3141,8 @@
     clearTimeout(S.saveTimer);
     if (!S.project || S.preview || S.noSave) return Promise.resolve(); /* S.noSave: headless agent sessions (le-agent.js) */
     syncProject();
-    var thumbCanvas = artboard(360);
-    var tp = thumbCanvas ? LE.toBlob(thumbCanvas, 'image/jpeg', 0.8) : Promise.resolve(null);
     var p = S.project;
+    var tp = listThumb(p, 360);
     return tp.then(function (thumb) {
       if (thumb) S.thumbs[p.id] = thumb;
       return LE.project.save(p, { thumb: thumb, created: opts.created }).then(function () {
@@ -3100,7 +3152,7 @@
         setSave('saved');
         if (Date.now() - S.lastSnap > 30000 || opts.snapshot) {
           S.lastSnap = Date.now();
-          LE.project.snapshot(p.id, opts.label || '', { project: p, thumb: thumb }).catch(function () {});
+          LE.project.snapshot(p.id, opts.label || '', { project: p, thumb: thumb || S.thumbs[p.id] }).catch(function () {});
         }
       });
     }).catch(function (err) { setSave('error'); if (window.LEPwa) LEPwa.reportQuotaError(err); });
@@ -3140,7 +3192,7 @@
       return LE.project.snapshot(S.project.id, 'Before restoring', { project: S.project, thumb: S.thumbs[S.project.id] });
     }).then(function () { return LE.project.restore(S.project.id, v.id); }).then(function (proj) {
       return startProject(proj, { toast: 'Version restored' });
-    }).catch(function (err) { toast(err.message || 'Could not restore.'); });
+    }).catch(function (err) { toast((err && err.message) || 'Could not restore.'); });
   }
   function showStart() {
     keepBump();
@@ -3648,7 +3700,7 @@
       }
       S.lastExport = { blob: r.blob, width: r.canvas.width, height: r.canvas.height };
       return r.blob;
-    }).catch(function (err) { toast(err.message || 'Export failed.'); return null; });
+    }).catch(function (err) { toast((err && err.message) || 'Export failed.'); return null; });
   }
   function exportPdf(o, base) {
     var p = S.project;
@@ -3673,7 +3725,7 @@
         LE.project.log('exported', p.id, { format: 'pdf', pages: canvases.length, bytes: blob.size });
       }
       return blob;
-    }).catch(function (err) { toast(err.message || 'PDF export failed.'); return null; });
+    }).catch(function (err) { toast((err && err.message) || 'PDF export failed.'); return null; });
   }
   function estimate(o) {
     o = Object.assign({}, S.exportOpts, o || {});

@@ -108,7 +108,7 @@ FAMILIES = [
          description='Light and breezy, leaning forward. Relaxed and upbeat.',
          uses=['Travel', 'Wellness', 'Summer posts'],
          regular=dict(st=72, ratio=0.80, stress=15, slant=9, aperture=0.92, term=('cut', 20), xh=500, wid=0.96, sq=0.57, spacing=1.04, join=0.86,
-                      v=dict(l='tail', y='curve')),
+                      angles={'j': 46}, v=dict(l='tail', y='curve')),
          bold=dict(st=112, ratio=0.76, join=0.76)),
     # ------------------------------------------------------------------ TENSION
     dict(name='Shardcut', sample='GAME ON: FINAL ROUND', intent='tension', feel=['tense', 'bold'],
@@ -128,7 +128,7 @@ FAMILIES = [
          concept='Unstable: seeded tremor in every stroke, a slight backslant and reversed stress. Unease you can still read.',
          description='Shaky and uneasy. For horror, warnings and suspense.',
          uses=['Horror and Halloween', 'Warnings', 'Suspense titles'],
-         regular=dict(st=96, ratio=0.66, stress=-22, jitter=1.15, slant=-6, term='taper', aperture=0.4, xh=515, wid=0.90, sq=0.6, spacing=0.98, join=0.78, seed=29),
+         regular=dict(st=96, ratio=0.66, stress=-22, jitter=1.15, shake=700, slant=-6, term='taper', aperture=0.4, xh=515, wid=0.90, sq=0.6, spacing=0.98, join=0.78, seed=29),
          bold=dict(st=138, ratio=0.62, join=0.70)),
     dict(name='Spikemark', sample='The Last Night', intent='tension', feel=['tense', 'elegant'],
          concept='Condensed wedge serif: triangular spur serifs, high contrast, pointed apexes, tapered terminals. Cold elegance with teeth.',

@@ -245,7 +245,7 @@
     } catch (e) {
       undo.reverse().forEach(function (u) { x.putImageData(u.before, u.x, u.y); });
       if (isAbort(e) || (signal && signal.aborted)) throw cancelled();
-      if (!e.code) e.code = /memory|allocation/i.test(e.message || '') ? 'memory' : 'engine';
+      if (!e.code) e.code = /memory|allocation/i.test((e && e.message) || '') ? 'memory' : 'engine';
       if (e.code === 'memory' || e.code === 'engine') kill(e);
       throw e;
     } finally {

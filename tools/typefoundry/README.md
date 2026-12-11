@@ -14,8 +14,13 @@ python3 -m venv /tmp/tfvenv && /tmp/tfvenv/bin/pip install -r tools/typefoundry/
 /tmp/tfvenv/bin/python tools/typefoundry/build_all.py --only sunbun,frostgrid --no-manifest
 /tmp/tfvenv/bin/python tools/typefoundry/sheets.py /tmp/sheets    # review sheets (HTML)
 node tools/typefoundry/shoot.js /tmp/sheets/all-20.html /tmp/all-20.png 1500   # render with Chromium
+python tools/typefoundry/check.py                                # look every letter over for faults at poster size
 node tests/run.js fonts-originals
 ```
+
+The letters are out in saved designs, so a rebuild **keeps every advance width and the kerning** of the files already in
+`assets/fonts/originals/` and redraws only the ink inside them (`Lock` in `tf/build.py`). `--respace` lets go of both: only
+for a face nobody has used yet. The other two builders (`build_display.py`, `build_set2.py`) work the same way.
 
 Keep the venv outside the repository. TTF masters go to a temp folder (`--ttf-dir`), not the repo.
 
@@ -39,18 +44,23 @@ Keep the venv outside the repository. TTF masters go to a temp folder (`--ttf-di
    angle, or a corner), a width multiplier and optional curve tension. All positions are derived from the style
    (x-height, cap height, width, weight), so one skeleton serves every family. Variants (single/double-storey a
    and g, straight or curved y, tailed l, spur G, slashed zero…) are switches in the style.
-2. **Pen.** `tf/style.py` holds the parameters. Each stroke is expanded with a direction-dependent pen: width =
-   hairline + (stem − hairline) × |sin(direction − stress)|, so contrast and its angle come from two numbers.
-   Strokes can be marked thin (the up-strokes of A, V, M, N…), and reverse contrast is just a ratio above 1.
-3. **Ends and joins.** Stroke ends are flat, round, cut at an angle (the cut is trimmed locally, so it never eats
-   nearby strokes), ball, or tapered. Corners get mitre or round joins; apexes are filled by a vertex helper and
-   clipped flat, pointed or overshooting.
+2. **Pen.** `tf/style.py` holds the parameters, `tf/pen.py` draws the strokes. A flat stroke is the area between two
+   smooth edges, each a curve of its own through points half a stroke width either side of the centre line (never an
+   offset of the centre line: that folds over itself where the stroke is thicker than the bend is wide, which is what
+   used to tear the heavy weights). Its width comes from the direction: hairline + (stem − hairline) × |sin(direction −
+   stress)|, so contrast and its angle come from two numbers; reverse contrast is a ratio above 1. Round, brush and
+   broad-nib families sweep a convex pen along the path instead, swelling or tapering on the way.
+3. **Ends and joins.** Stroke ends are flat, round, cut at an angle, ball, or tapered. Letters are drawn so that parts
+   meet edge to edge: arches spring out of a stem (`spring` in `tf/glyphs_basic.py`), a leg stays under its bowl, three
+   bars share the height they have (`Glyph.lim`, `lims`). `deledge` melts what ledge of a few units is left.
 4. **Serifs, traps, finish.** Slab, bracketed, wedge and hairline serifs, top-left flags and beak serifs are
-   polygons added per stem. Ink traps are notches subtracted at joins. Optional seeded jitter moves nodes,
-   tangents and widths and tilts/bounces whole letters; corner rounding is a morphological open/close.
+   polygons added per stem; on a leaning stroke they follow the lean. Ink traps are open wedges cut into inside corners
+   (`notch`; never a slit, which reads as a fault at poster size). Optional seeded jitter bends, tilts and bounces whole
+   letters, so joins stay joined. Corners are rounded one by one with true arcs (`fillet`).
 5. **Clean outlines.** Everything is unioned with Clipper (overlaps removed, holes oriented), then fitted back to
-   cubic Béziers (Schneider fitting) with nodes forced at extrema and corners, split at any remaining extrema,
-   rounded to integers, converted to quadratics (cu2qu) with TrueType winding.
+   cubic Béziers: cut at corners, straight edges and extremes, one smooth curve per run, tangents shared at every joint.
+   Converted to quadratics in floating point and only then rounded to whole units, the two handles either side of a
+   smooth joint together (`tt_glyph` in `tf/build.py`), or the joint would show as a kink.
 6. **Spacing.** `tf/spacing.py`: sidebearings from the white area between each side profile and the sidebearing
    line inside a reference zone, limited to a fixed depth (the HT Letterspacer idea). Straight, round and open
    sides get the same optical space; hooks outside the zone (j, f, y) may overhang. Figures are tabular.
@@ -70,3 +80,11 @@ Keep the venv outside the repository. TTF masters go to a temp folder (`--ttf-di
 `assets/fonts/originals/<slug>/<slug>-400.woff2`, `-700.woff2` (browser), `-400.woff`, `-700.woff` (PDF
 embedding through pdf-lib/fontkit, matching how the library fonts provide `.woff` for `LE.fonts.bytes`),
 `LICENSE`, `family.json`. The parameter set for each family lives in `families.py`.
+
+## Checking
+
+`check.py` renders every letter, figure and common sign at 400 px and reads the outlines as well. It flags stray blots and
+pinholes, slivers, counters that have closed up, ledges, nicks and spikes, ragged edges and outlines that cross. It
+exits with 1 when it finds anything. What a family does on purpose (stencil bridges, a chipped edge) is listed in
+`DELIBERATE` at its top; keep that short. `-v` says where each fault is, `--sheet OUT.png` rings them, `--only slug,slug-700`
+narrows it down. A pass is needed, not enough: look at the letters at display size too.

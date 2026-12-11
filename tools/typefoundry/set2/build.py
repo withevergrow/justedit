@@ -1,70 +1,29 @@
 """Build one instance of a set-2 family.
 
-Every family goes through the shared typefoundry pipeline (tf/build.py: spacing, kerning, accented
-composites, tables) with three additions that live here so tf/ stays untouched:
-  * engine 'geo': glyphs constructed by set2/geo.py (exact booleans of rings, stems and quads) replace the pen
-    skeletons; anything geo.py does not define keeps its pen-drawn form from tf/;
+Every family goes through the shared typefoundry pipeline (tf/build.py: drawing, spacing, kerning, accented
+composites, tables) with three additions that live here:
+  * the families' own words for a shape (sx: how square the bowls are, gterm: how the ends are cut, ap_*: where
+    each bowl opens) are turned into the pen's (tf/style.py);
   * polygon effects (set2/fx.py) applied to every glyph between drawing and spacing;
-  * any weight class / italic flag / style name (tf/build.py only knows Regular and Bold).
+  * any weight class / italic flag / style name.
 """
 import numpy as np
 from fontTools.ttLib import TTFont
 
 from tf import build as B
 from . import fx as FX
-from . import geo as GEOMOD
-from . import geo_sym  # noqa: F401  (registers punctuation, symbols and special letters)
-from .kit import K
 
 _orig_draw_all = B.draw_all
 
-GEO_DEFAULTS = dict(
-    engine='pen', sx=2.0, grow=0.55, bowl='full', bowlr=1.0, gterm='h',
-    ap=32, ap_G=30, ap_e=28, ap_a=30, ap_s=24, ap_f=30, ap_r=40, ap_j=40, ap_g=40, ap_2=20, ap_3=24, ap_6=30,
-    apexw=0.9, rw=1.0, nw=1.0, nwl=1.0, rwl=1.0, abar=0.26, gbar=0.46, gbarx=0.52, diag=0.94, mdepth=1.0, wmid=1.0,
-    kleg=0.32, kw=1.0, archr=1.0, mw=1.0, ebar=0.52, abowl=0.58, gbowl=0.0, ttop=0.42, fw=1.0, sixb=0.60,
-    two_r=0.30, fiveb=0.60, jw=0.52, xd=1.25, zd=1.0, ebarh=1.0, terms=None, mathw=0.62, mathy=None,
-    dotr=0.62, idot=None, dotround=0.0, markw=0.85, mgap=50, markh=150, spine=1.0, fx2=None, tweak=None,
-)
 
-
-def _geo_glyphs(P, D):
-    for name, fn in GEOMOD.GEO.items():
-        if name not in D:
-            continue
-        d = D[name]
-        if d.comp is not None:
-            continue
-        k = K(P, name, d.case)
-        fn(k)
-        polys = k.render()
-        if getattr(k, 'rotate180', False) and polys:
-            allp = np.vstack(polys)
-            c = (allp.min(0) + allp.max(0)) / 2
-            polys = [2 * c - p for p in polys]
-        d.polys = polys
-        d.anchors = dict(k.anchors)
-        if d.mark or k.is_mark:
-            d.mark = True
-        if k.adv is not None:
-            d.adv = k.adv
-
-
-def _draw_all_set2(P):
-    D = _orig_draw_all(P)
-    if getattr(P, 'engine', 'pen') == 'geo':
-        _geo_glyphs(P, D)
+def _draw_all_set2(P, boxw=None, only=None):
+    D = _orig_draw_all(P, boxw, only)
     effects = getattr(P, 'fx2', None)
     if effects:
         for name, d in D.items():
             if d.comp is None and d.polys:
                 d.polys = FX.apply(d.polys, P, name, effects, is_mark=d.mark)
-    tweak = getattr(P, 'tweak', None)
-    if tweak:
-        for name, d in D.items():
-            if d.comp is None and d.polys and name in tweak:
-                d.polys = tweak[name](d.polys, P)
-    if getattr(P, 'spaceadv', None):
+    if getattr(P, 'spaceadv', None) and 'space' in D:
         D['space'].adv = P.spaceadv
     return D
 
@@ -82,14 +41,29 @@ def style_name(wclass, italic, label=None):
     return w
 
 
+# squareness of a superellipse (sx) to curve tension (sq)
+TENSION = ((2.0, 0.5523), (2.3, 0.600), (2.5, 0.625), (3.4, 0.72), (4.2, 0.77), (5.9, 0.84), (6.0, 1.35), (9.0, 1.6))
+# the letters each opening angle belongs to
+OPEN = {'ap': ('C', 'c', 'J'), 'ap_C': ('C', 'c'), 'ap_G': ('G',), 'ap_e': ('e',), 'ap_s': ('s',), 'ap_a': ('a',), 'ap_r': ('r',), 'ap_f': ('f', 't'),
+        'ap_j': ('j',), 'ap_g': ('g',), 'ap_2': ('2',), 'ap_3': ('3',), 'ap_6': ('6',)}
+
+
 def full_params(params):
-    p = dict(GEO_DEFAULTS)
-    p.update(params)
-    if p.get('idot') is None:
-        p['idot'] = p.get('st', 86) * 0.55 + 22
-    gt = p.get('gterm', 'h')
-    if 'term' not in params:
-        p['term'] = gt if gt in ('h', 'v') else ('cut', float(gt))
+    p = dict(params)
+    sx = p.pop('sx', 2.0)
+    p['sq'] = float(np.interp(sx, [t[0] for t in TENSION], [t[1] for t in TENSION]))
+    gt = p.pop('gterm', 'h')
+    p.setdefault('term', gt if gt in ('h', 'v') else ('cut', float(gt)))
+    angles = {}
+    for key, letters in OPEN.items():
+        a = p.pop(key, None)
+        if a is not None:
+            angles.update({l: max(a, 26) for l in letters})
+    v = p['v'] = dict(p.get('v') or {})
+    if v.get('t') != 'hook':
+        v['t'] = 'cross'          # the geometric families' t is a plain cross
+    p.setdefault('angles', angles)
+    p.setdefault('aperture', 0.2)
     return p
 
 
@@ -129,9 +103,10 @@ def fix_tables(ttf, family, style, wclass, italic, slant=0.0, width_class=5):
     f.save(ttf)
 
 
-def build_instance(fam, style, wclass, italic, params, ttf):
-    """fam: dict with at least name and description. Returns tf.build's info dict."""
+def build_instance(fam, style, wclass, italic, params, ttf, lock=None):
+    """fam: dict with at least name and description; lock: the shipped face whose metrics are kept.
+    Returns tf.build's info dict."""
     p = full_params(params)
-    info = B.build_font(fam, style, p, ttf)
+    info = B.build_font(fam, style, p, ttf, lock=lock)
     fix_tables(ttf, fam['name'], style, wclass, italic, p.get('slant', 0.0), p.get('wclass_width', 5))
     return info

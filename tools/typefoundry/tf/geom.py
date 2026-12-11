@@ -9,7 +9,7 @@ import math
 import numpy as np
 import pyclipper
 
-SCALE = 16  # Clipper integer scale
+SCALE = 64  # Clipper integer scale
 
 
 # ---------------------------------------------------------------- skeleton DSL
@@ -325,7 +325,7 @@ def extend_for_cut(st, ext):
 
 # ---------------------------------------------------------------- clipper ops
 def to_clip(poly):
-    return [(int(round(x * SCALE)), int(round(y * SCALE))) for x, y in poly]
+    return np.rint(np.asarray(poly, float) * SCALE).astype(np.int64).tolist()
 
 
 def from_clip(path):
@@ -360,6 +360,8 @@ def union(paths, fill=pyclipper.PFT_NONZERO):
 
 
 def boolean(subj, clip, op):
+    if not subj:
+        return union(clip) if op == pyclipper.CT_UNION else []       # Clipper will not run on nothing
     pc = pyclipper.Pyclipper()
     for p in subj:
         if len(p) >= 3:
@@ -401,7 +403,7 @@ def soften(paths, r_convex=0.0, r_concave=0.0):
 
 
 def circle(c, r, n=None):
-    n = n or max(16, int(r * 0.8))
+    n = n or max(96, int(r * 1.5))
     return np.array([[c[0] + r * math.cos(2 * math.pi * i / n), c[1] + r * math.sin(2 * math.pi * i / n)] for i in range(n)])
 
 
@@ -472,17 +474,28 @@ def fit_curve(pts, t0, t1, err, depth=0):
     e, i = _max_err(pts, c, u)
     if e < err:
         return [c]
-    if e < err * 6:
-        for _ in range(6):
+    if e < max(err * 6, 0.12 * np.linalg.norm(pts[-1] - pts[0])):
+        # give one curve every chance before cutting it in two: each cut is a joint that can show
+        for q in range(40):
+            was = e
             u = _reparam(pts, c, u)
             c = _gen_bezier(pts, u, t0, t1)
             e, i = _max_err(pts, c, u)
             if e < err:
                 return [c]
+            if q > 5 and e > was * 0.985:
+                break
     if depth > 12 or len(pts) < 4:
         return [c]
+    # cut where the misfit is worst, but leave neither part so short that rounding to whole units would show in it
+    acc = np.r_[0, np.cumsum(np.linalg.norm(np.diff(pts, axis=0), axis=1))]
+    if acc[-1] > 60:
+        lo, hi = int(np.searchsorted(acc, 24.0)), int(np.searchsorted(acc, acc[-1] - 24.0)) - 1
+        if lo < hi:
+            i = min(max(i, lo), hi)
     i = min(max(i, 1), len(pts) - 2)
-    tc = _unit(pts[i - 1] - pts[i + 1])
+    m = min(3, i, len(pts) - 1 - i)
+    tc = _unit(pts[i - m] - pts[i + m])
     return fit_curve(pts[:i + 1], t0, tc, err, depth + 1) + fit_curve(pts[i:], -tc, t1, err, depth + 1)
 
 
@@ -509,96 +522,132 @@ def _simplify_collinear(poly, tol=0.15):
     return poly[keep] if len(keep) >= 3 else poly
 
 
-def fit_contour(poly, err=1.2, corner_deg=32):
+def _flats(poly, least=26.0):
+    """The top, bottom and sides of a curve that came out as a short flat facet: one point in the middle instead."""
+    n = len(poly)
+    out, drop = {}, set()
+    for axis in (0, 1):
+        v = poly[:, axis]
+        for i in range(n):
+            j = (i + 1) % n
+            if abs(v[i] - v[j]) > 0.02:
+                continue
+            L = float(np.linalg.norm(poly[j] - poly[i]))
+            if L >= least:
+                continue
+            a, b = poly[i - 1], poly[(j + 1) % n]
+            if (v[i] - a[axis]) * (v[i] - b[axis]) <= 0:
+                continue
+            # a facet between gentle bends, not the cut end of a stroke
+            t1 = abs(v[i] - a[axis]) / (np.linalg.norm(poly[i] - a) + 1e-9)
+            t2 = abs(v[j] - b[axis]) / (np.linalg.norm(poly[j] - b) + 1e-9)
+            if t1 < 0.22 and t2 < 0.22 and i not in drop and j not in drop:
+                out[i] = (poly[i] + poly[j]) / 2
+                drop.add(j)
+    if not drop:
+        return poly
+    return np.array([out.get(i, poly[i]) for i in range(n) if i not in drop])
+
+
+def _end_tangent(pts):
+    """Direction of travel at the first point of a run of samples (second-order estimate)."""
+    d1 = pts[1] - pts[0]
+    if len(pts) < 3:
+        return _unit(d1)
+    d2 = pts[2] - pts[0]
+    h1, h2 = float(np.linalg.norm(d1)), float(np.linalg.norm(d2))
+    if h2 - h1 < 1e-6 or h1 < 1e-9:
+        return _unit(d1)
+    t = _unit(d1 / h1 * (h2 / (h2 - h1)) - d2 / h2 * (h1 / (h2 - h1)))
+    return t if float(np.dot(t, d1)) / h1 > 0.9 else _unit(d1)
+
+
+def fit_contour(poly, err=0.55, corner_deg=20.0, straight=13.0):
     """poly: closed polygon (np array). Returns list of segments for a closed contour:
-    each ('L', p0, p1) or ('C', p0, c1, c2, p3)."""
-    poly = _dedupe(poly)
+    each ('L', p0, p1) or ('C', p0, c1, c2, p3).
+
+    The outline is cut at its corners, at the ends of its straight edges and at its extremes; every run between two
+    cuts is then one smooth curve. Runs share their tangent at a cut that is not a corner (level or upright at an
+    extreme, along the edge where a curve meets a straight), so no joint shows at poster size."""
+    from .pen import corner_list
+    poly = _flats(_dedupe(poly, 0.25))
     n = len(poly)
     if n < 3:
         return []
-    # corners
-    brk = set()
-    dirs = []
+    corner = set(c[0] for c in corner_list(poly, corner_deg, 1.2))
+    tang = {}                          # tangent of travel at smooth cuts
+    seg = np.roll(poly, -1, axis=0) - poly
+    L = np.linalg.norm(seg, axis=1)
+    # a bend too slight to pass for a corner on a curve is one all the same where a straight edge runs into it
     for i in range(n):
-        a, b, c = poly[i - 1], poly[i], poly[(i + 1) % n]
-        v1, v2 = _unit(b - a), _unit(c - b)
-        ang = math.degrees(math.acos(max(-1, min(1, float(np.dot(v1, v2))))))
-        dirs.append(ang)
-        if ang > corner_deg:
-            brk.add(i)
-    # long straight edges: both ends break (so lines stay lines)
+        h = i - 1
+        if i in corner or max(L[h], L[i]) < 24:
+            continue
+        both = min(L[h], L[i]) > 18
+        a = poly[i] - poly[i - 2] if L[h] < 4 else seg[h]
+        c = poly[(i + 2) % n] - poly[i] if L[i] < 4 else seg[i]
+        if abs(math.degrees(math.atan2(a[0] * c[1] - a[1] * c[0], float(np.dot(a, c))))) > (4 if both else 9):
+            corner.add(i)
+    cut = set(corner)
     for i in range(n):
         j = (i + 1) % n
-        if np.linalg.norm(poly[j] - poly[i]) > 24:
-            brk.add(i)
-            brk.add(j)
-    # extrema (x and y) along smooth runs
+        # a straight edge: long, and far longer than what it runs into (the samples of a very flat curve are long too)
+        # (between gentle bends a short one is a facet of a curve, so it has to be longer there)
+        if L[i] > (straight if i in corner and j in corner else straight * 3) and (i in corner or L[i] > 3 * L[i - 1]) and (j in corner or L[i] > 3 * L[j]):
+            d = seg[i] / L[i]
+            cut.add(i)
+            cut.add(j)
+            for q in (i, j):
+                if q not in corner:
+                    tang[q] = d
     for axis in (0, 1):
-        vals = poly[:, axis]
+        v = poly[:, axis]
         for i in range(n):
-            prev = vals[i - 1]
-            cur = vals[i]
-            # find next differing value
+            if abs(v[i] - v[i - 1]) < 1e-6:
+                continue
             j = (i + 1) % n
             steps = 0
-            while abs(vals[j] - cur) < 1e-6 and steps < n:
+            while abs(v[j] - v[i]) < 1e-6 and steps < n:
                 j = (j + 1) % n
                 steps += 1
-            nxt = vals[j]
-            if (cur > prev + 1e-6 and cur > nxt + 1e-6) or (cur < prev - 1e-6 and cur < nxt - 1e-6):
-                brk.add(i)
-            elif steps > 0 and ((cur > prev and cur > nxt) or (cur < prev and cur < nxt)):
-                # plateau: break at both ends
-                brk.add(i)
-                brk.add((j - 1) % n)
-    if not brk:
-        brk = {int(np.argmax(poly[:, 1]))}
-    b = sorted(brk)
+            up, dn = v[i] - v[i - 1], v[i] - v[j]
+            if up * dn <= 0:
+                continue
+            last = (j - 1) % n
+            for q in {i, last}:
+                if q in corner:
+                    continue
+                cut.add(q)
+                e = np.zeros(2)
+                e[1 - axis] = 1.0
+                w = poly[(q + 1) % n] - poly[q - 1]
+                if q not in tang:
+                    tang[q] = e if np.dot(e, w) >= 0 else -e
+    if not cut:
+        cut = {int(np.argmax(poly[:, 1]))}
+    b = sorted(cut)
     segs = []
     for k in range(len(b)):
         i0 = b[k]
         i1 = b[(k + 1) % len(b)]
-        if i1 <= i0:
-            idx = list(range(i0, n)) + list(range(0, i1 + 1))
-        else:
-            idx = list(range(i0, i1 + 1))
+        idx = list(range(i0, i1 + 1)) if i1 > i0 else list(range(i0, n)) + list(range(0, i1 + 1))
         pts = poly[idx]
         if len(pts) < 2:
             continue
         chord = pts[-1] - pts[0]
         cl = np.linalg.norm(chord)
-        if cl < 1e-6:
+        if cl < 1e-6 and len(pts) < 4:
             continue
-        # straight?
         if len(pts) == 2:
             segs.append(('L', pts[0], pts[-1]))
             continue
-        nrm = _left(chord / cl)
-        dev = np.abs((pts - pts[0]) @ nrm).max()
-        if dev < 0.6:
-            segs.append(('L', pts[0], pts[-1]))
-            continue
-        # tangents: from neighbouring points, snapped to H/V at extrema
-        t0 = _unit(pts[min(2, len(pts) - 1)] - pts[0]) if len(pts) > 2 else _unit(pts[1] - pts[0])
-        t1 = _unit(pts[max(-3, -len(pts))] - pts[-1]) if len(pts) > 2 else _unit(pts[-2] - pts[-1])
-        # use local smooth tangent at a smooth breakpoint (extremum): average of both sides
-        def smooth_t(i, forward):
-            if dirs[i] > corner_deg:
-                return None
-            a = poly[(i - 2) % n]
-            c = poly[(i + 2) % n]
-            t = _unit(c - a)
-            if abs(t[0]) > 0.985:
-                t = np.array([math.copysign(1, t[0]), 0.0])
-            elif abs(t[1]) > 0.985:
-                t = np.array([0.0, math.copysign(1, t[1])])
-            return t if forward else -t
-        s0 = smooth_t(i0, True)
-        s1 = smooth_t(i1, False)
-        if s0 is not None:
-            t0 = s0
-        if s1 is not None:
-            t1 = s1
+        if cl > 1e-6:
+            dev = np.abs((pts - pts[0]) @ _left(chord / cl)).max()
+            if dev < (0.45 if i0 in corner and i1 in corner else 0.12):
+                segs.append(('L', pts[0], pts[-1]))
+                continue
+        t0 = tang.get(i0) if i0 in tang else _end_tangent(pts)
+        t1 = -tang[i1] if i1 in tang else _end_tangent(pts[::-1])
         for c in fit_curve(pts, t0, t1, err):
             segs.append(('C',) + tuple(c))
     return segs

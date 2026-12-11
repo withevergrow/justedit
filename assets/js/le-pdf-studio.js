@@ -2605,7 +2605,10 @@
       S.dirty = false;
       if (E.saved) E.saved.textContent = 'Kept on this device';
     } catch (e) {
-      if (E.saved) E.saved.textContent = 'Not kept (storage full)';
+      /* Full, or a browser that keeps nothing (private windows, blocked site data): say which, once, with Download. */
+      var full = !!(LE.safe && LE.safe.isQuota(e));
+      if (E.saved) E.saved.textContent = full ? 'Not kept (storage full)' : 'Not kept on this device';
+      if (LE.safe) LE.safe.unsaved(full ? 'full' : 'off');
     }
   }
   PS.autosave = autosave;

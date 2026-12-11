@@ -154,8 +154,10 @@
      IndexedDB "localeditor" / "kv" / "handoff", read once by pdf-studio/?from=convert. */
   S.toStudio = function (files) {
     files = (files || []).filter(function (f) { return f && f.blob; }).slice(0, 200);
-    if (!files.length || !global.indexedDB) return Promise.resolve(false);
-    return new Promise(function (res, rej) {
+    if (!files.length) return Promise.resolve(false);
+    var kv = global.LE && global.LE.safe && global.LE.safe.kv;
+    if (!kv && !global.indexedDB) { say('The pictures could not be passed to the PDF Studio. Download them and open them there.'); return Promise.resolve(false); }
+    return (kv ? kv.set('handoff', { blob: files[0].blob, meta: { name: files[0].name, files: files }, at: Date.now() }) : new Promise(function (res, rej) {
       var req = indexedDB.open('localeditor', 1);
       req.onupgradeneeded = function () { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
       req.onerror = function () { rej(req.error); };
@@ -167,7 +169,7 @@
           tx.onerror = function () { rej(tx.error); };
         } catch (e) { rej(e); }
       };
-    }).then(function () {
+    })).then(function () {
       try { localStorage.setItem('le-handoff-at', String(Date.now())); } catch (e) {}
       global.location.href = (doc.documentElement.getAttribute('data-root') || '../') + 'pdf-studio/?from=convert';
       return true;

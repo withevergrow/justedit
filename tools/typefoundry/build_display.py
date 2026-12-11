@@ -7,6 +7,9 @@ instance ('400', '700', '400i' ...), then rewrites assets/data/fonts-originals.j
 assets/js/le-fonts-originals.js (via build_all.write_manifest, which lists the first twenty and these).
 Every TTF and WOFF2 is checked with the OpenType Sanitizer. --sheets DIR renders quick Pillow proofs
 (no kerning) for development; the real specimens are rendered in Chromium (tools/typefoundry/display_sheets.py).
+
+The letters are out in saved designs, so a rebuild keeps every advance width and the kerning of the files already in
+assets/fonts/originals and redraws only the ink. --respace lets go of them (do that only for a face nobody has used).
 """
 import argparse
 import json
@@ -25,7 +28,7 @@ from build_all import LICENSE, OUT  # noqa: E402
 
 
 def build_one(job):
-    fam, inst, ttf_dir = job
+    fam, inst, ttf_dir, respace = job
     from tf.build import build_font
     from fontTools.ttLib import TTFont
     s = slug(fam['name'])
@@ -33,7 +36,9 @@ def build_one(job):
     os.makedirs(ttf_dir, exist_ok=True)
     key = inst['key']
     ttf = os.path.join(ttf_dir, '%s-%s.ttf' % (s, key))
-    info = build_font(fam, inst['style'], params(fam, inst), ttf, inst=dict(wclass=inst['wclass'], italic=inst['italic']))
+    out = os.path.join(OUT, s, '%s-%s.woff2' % (s, key))
+    info = build_font(fam, inst['style'], params(fam, inst), ttf, inst=dict(wclass=inst['wclass'], italic=inst['italic']),
+                      lock=out if os.path.exists(out) and not respace else None)
     f = TTFont(ttf)
     f.flavor = 'woff2'
     w2 = os.path.join(OUT, s, '%s-%s.woff2' % (s, key))
@@ -107,10 +112,11 @@ def main():
     ap.add_argument('--jobs', type=int, default=4)
     ap.add_argument('--sheets', default='')
     ap.add_argument('--no-manifest', action='store_true')
+    ap.add_argument('--respace', action='store_true', help='do not keep the shipped widths and kerning')
     a = ap.parse_args()
     only = set(x for x in a.only.split(',') if x)
     fams = [f for f in DISPLAY if not only or slug(f['name']) in only]
-    jobs = [(f, i, a.ttf_dir) for f in fams for i in f['instances']]
+    jobs = [(f, i, a.ttf_dir, a.respace) for f in fams for i in f['instances']]
     with ProcessPoolExecutor(max_workers=a.jobs) as ex:
         res = list(ex.map(build_one, jobs))
     bad = [r for r in res if r['ots'][0] != 0 or r['ots_woff2'][0] != 0]

@@ -264,7 +264,7 @@
       return PS.buildPdf({}).then(function (bytes) { return run('info', [{ name: S.name, bytes: bytes }]); }).then(function (r) {
         var f = r.report.files[0];
         return res({ ok: true, open: true, name: S.name, pages: f.pages, fields: f.fields, encrypted: f.encrypted, changes: session.changes.slice(), undone: session.undone.slice() });
-      }, function (e) { return fail(e.code || 'invalid', String(e.message || e)); });
+      }, function (e) { return fail(e.code || 'invalid', String((e && e.message) || e)); });
     },
     open: function (src, name) {
       if (!session) return Promise.resolve(fail('no-session', 'Call begin() first.'));

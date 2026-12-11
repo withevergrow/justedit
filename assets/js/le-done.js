@@ -72,7 +72,7 @@
     if (global.IT && IT.download) { IT.download(blob, name, { quiet: true }); return; }
     var url = URL.createObjectURL(blob), a = d.createElement('a');
     a.href = url; a.download = name; d.body.appendChild(a); a.click(); a.remove();
-    setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 60000);
   }
   function copyText(text, btn) {
     function ok() { var t = btn.textContent; btn.textContent = tt('btn.copied', 'Copied!'); setTimeout(function () { if (btn.isConnected) btn.textContent = t; }, 1500); }

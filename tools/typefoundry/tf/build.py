@@ -1,10 +1,12 @@
 """Turn a Style into a complete TrueType font (glyphs, spacing, kerning, composites, tables)."""
+import io
 import math
 import unicodedata
 import numpy as np
 from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
-from fontTools.pens.cu2quPen import Cu2QuPen
+from fontTools.cu2qu import curve_to_quadratic
+from fontTools.pens.reverseContourPen import ReverseContourPen
 from fontTools.feaLib.builder import addOpenTypeFeaturesFromString
 from fontTools.agl import UV2AGL
 
@@ -47,7 +49,7 @@ for _n, (_fn, _u, _c) in REG.items():
 
 
 class Drawn:
-    __slots__ = ('name', 'polys', 'case', 'anchors', 'adv', 'lsb', 'rsb', 'mark', 'comp', 'shift', 'recentre')
+    __slots__ = ('name', 'polys', 'case', 'anchors', 'adv', 'lsb', 'rsb', 'mark', 'comp', 'shift', 'recentre', 'wused')
 
     def __init__(self, name):
         self.name = name
@@ -77,20 +79,22 @@ def _mono_fit(polys, P, g):
 ALT_BASES = [chr(c) for c in range(0x41, 0x5B)] + [chr(c) for c in range(0x61, 0x7B)]
 
 
-def draw_all(P):
+def draw_all(P, boxw=None, only=None):
+    """Every glyph (or only those named) as clean polygons. boxw: body widths to draw to, by glyph name, in place of
+    the style's own formulas."""
     out = {}
     jobs = [(name, name, v) for name, v in REG.items()]
     if P.alts:
         # a second drawing of every letter under its own seed (wobble, drips): cycled by calt
         jobs += [(n + '.alt', n, REG[n]) for n in ALT_BASES if n in REG]
     for name, base, (fn, uni, case) in jobs:
-        g = G(P, name, 'uc' if case in ('uc', 'fig') else 'lc')
-        g.base_name = base
-        g.case = case
+        if only is not None and name not in only:
+            continue
+        g = G(P, base, case, boxw, seed_name=name)
         fn(g)
         d = Drawn(name)
         d.case = case
-        d.mark = getattr(g, 'is_mark', False) or case == 'mark'
+        d.mark = case == 'mark'
         d.comp = getattr(g, 'composite_of', None)
         if d.comp is None:
             polys = g.render()
@@ -98,10 +102,6 @@ def draw_all(P):
                 allp = np.vstack(polys)
                 c = (allp.min(0) + allp.max(0)) / 2
                 polys = [2 * c - p for p in polys]
-            if P.balloon and polys:
-                # overlapping balloons can trap pin-holes: keep only real counters
-                from .geom import area as _area
-                polys = [p for p in polys if _area(p) > 0 or abs(_area(p)) > 0.3 * P.st ** 2]
             if P.mono and polys and not d.mark:
                 polys = _mono_fit(polys, P, g)
             if P.fx and polys:
@@ -110,9 +110,62 @@ def draw_all(P):
             d.polys = polys
         d.anchors = dict(g.anchors)
         d.adv = g.adv
+        d.wused = g.wused
         d.recentre = getattr(g, 'recentre', False)
         out[name] = d
     return out
+
+
+# letters drawn to another letter's width
+FOLLOWS = {'Q': 'O', 'Oslash': 'O', 'oslash': 'o', 'eth': 'o', 'Eth': 'D', 'Dcroat': 'D', 'dcroat': 'd', 'thorn': 'p', 'Hbar': 'H',
+           'hbar': 'h', 'Tbar': 'T', 'tbar': 't', 'Lslash': 'L', 'eng': 'n', 'kgreenlandic': 'k', 'mu': 'u', 'backslash': 'slash', 'minus': 'plus',
+           'greater': 'less', 'guilsinglright': 'guilsinglleft', 'guillemotright': 'guillemotleft', 'parenright': 'parenleft', 'bracketright': 'bracketleft', 'braceright': 'braceleft'}
+
+
+class Lock:
+    """The metrics of a face that is already out. Saved designs and templates were laid out with them, so a redrawn
+    letter keeps its advance width and its kerning; only the ink inside changes."""
+
+    def __init__(self, path):
+        from fontTools.ttLib import TTFont
+        with open(path, 'rb') as fh:
+            f = TTFont(io.BytesIO(fh.read()))       # the file itself may be about to be replaced
+        self.adv = {n: a for n, (a, _) in f['hmtx'].metrics.items()}
+        self.heights = {'sxHeight': f['OS/2'].sxHeight, 'sCapHeight': f['OS/2'].sCapHeight}
+        self.underline = f['post'].underlineThickness
+        self.tables = {t: f[t] for t in ('GPOS', 'GSUB') if t in f}
+        for t in self.tables.values():
+            t.ensureDecompiled(recurse=True)
+        g = f['glyf']
+        self.box = {n: (g[n].xMin, g[n].xMax) for n in f.getGlyphOrder() if g[n].numberOfContours}
+        self.slack = {}          # glyph: how many units the new drawing is narrower (+) or wider (-) than its slot
+
+    def refit(self, P, D):
+        """Body widths for the letters whose new drawing is too wide or too narrow for the slot they have to keep."""
+        out = {}
+        for n, d in D.items():
+            if n == 'one' or d.comp is not None or d.mark or not d.polys or d.wused is None or n not in self.adv:
+                continue
+            gap = self.adv[n] - d.adv
+            if P.mono:
+                allx = np.vstack(d.polys)[:, 0]
+                gap = min(0.0, P.mono * 0.90 - (allx.max() - allx.min()))
+            if abs(gap) > 10:
+                out[n] = max(d.wused * 0.6, min(d.wused * 1.4, d.wused + gap * (0.92 if gap < 0 else 0.8)))
+        return out
+
+    def apply(self, D):
+        for n, d in D.items():
+            if n not in self.adv or d.comp is not None or d.mark:
+                continue
+            gap = self.adv[n] - d.adv
+            self.slack[n] = gap
+            if d.polys and gap:
+                d.polys = [p + np.array([gap / 2, 0.0]) for p in d.polys]
+                d.anchors = {k: (v + gap / 2 if k != 'topy' else v) for k, v in d.anchors.items()}
+                d.lsb += gap / 2
+                d.rsb += gap / 2
+            d.adv = self.adv[n]
 
 
 def space_all(P, D):
@@ -341,40 +394,141 @@ def shear(polys, P):
     return [np.column_stack([p[:, 0] + (p[:, 1] - ax) * t, p[:, 1]]) for p in polys]
 
 
-def tt_glyph(polys, err=1.0):
+_GRID = np.array([(x, y) for x in (-1, 0, 1) for y in (-1, 0, 1)], float)
+
+
+def _bearing(v):
+    return np.degrees(np.arctan2(v[..., 1], v[..., 0]))
+
+
+def _apart(a, b):
+    return (a - b + 180.0) % 360.0 - 180.0
+
+
+def _quads(segs, qerr):
+    """A contour of lines and cubics as quadratic splines on whole units: a list of [off-curve points, end point],
+    the first starting where the last one ends.
+
+    Rounding each point by itself would turn the outline by a degree or two at every joint, which shows in big type
+    as a faint corner. So the points either side of a smooth joint are rounded together, to whichever whole units
+    keep it smooth."""
+    run = []                                       # off-curve points, end point, tangent at the start and at the end
+    here = np.round(segs[0][1])
+    for s in segs:
+        to = np.round(s[-1])
+        if np.array_equal(to, here):
+            continue                               # rounds away to nothing
+        if s[0] == 'L':
+            run.append([[], to, to - here, to - here])
+        else:
+            p0, c1, c2, p3 = s[1:]
+            t0 = c1 - p0 if np.linalg.norm(c1 - p0) > 1e-6 else c2 - p0
+            t3 = p3 - c2 if np.linalg.norm(p3 - c2) > 1e-6 else p3 - c1
+            size = np.linalg.norm(to - here)
+            if size < 3:
+                run.append([[], to, t0, t3])       # too small for a curve to show on whole units
+                here = to
+                continue
+            cubic = [here, c1 + here - p0, c2 + to - p3, to]
+            try:
+                q = curve_to_quadratic([tuple(map(float, v)) for v in cubic], qerr)
+            except Exception:
+                q = [here, (c1 + c2) / 2, to]
+            run.append([[np.array(v, float) for v in q[1:-1]], to, t0, t3])
+        here = to
+    n = len(run)
+    if n < 2:
+        return run
+    set_ = set()                                   # the off-curve points that have been settled: (piece, index)
+    joints = []
+    for k in range(n):
+        a, b = run[k - 1], run[k]
+        if any(r[0] and np.linalg.norm(r[1] - run[q - 1][1]) < 14 for q, r in ((k - 1, a), (k, b))):
+            continue                               # no room to turn anything
+        ta, tb = _bearing(np.asarray(a[3], float)), _bearing(np.asarray(b[2], float))
+        if abs(_apart(ta, tb)) < 6.0 and (a[0] or b[0]):
+            line = [r[1] - (run[q - 1][1]) for q, r in ((k - 1, a), (k, b)) if not r[0]]
+            want = _bearing(line[0]) if line else ta + _apart(tb, ta) / 2
+            level = min(abs(_apart(want, v)) for v in (0.0, 90.0, 180.0, 270.0)) < 0.5
+            joints.append((0 if level else 1, k, want, level))
+    for _, k, want, level in sorted(joints, key=lambda q: q[:2]):
+        a, b, p = run[k - 1], run[k], run[k - 1][1]
+        ends = [(r, q, len(r[0]) - 1 if r is a else 0) for r, q in ((a, (k - 1) % n), (b, k)) if r[0]]
+        if level:
+            ax = 0 if abs(_apart(want, 90.0)) < 1 or abs(_apart(want, 270.0)) < 1 else 1
+            for r, q, i in ends:
+                if (q, i) not in set_:
+                    r[0][i] = np.round(r[0][i])
+                    r[0][i][ax] = p[ax]
+                    set_.add((q, i))
+            continue
+        opts = []
+        for r, q, i in ends:
+            v = r[0][i]
+            c = v[None, :] if (q, i) in set_ else np.round(v)[None, :] + _GRID
+            d = (p - c) if r is a else (c - p)
+            opts.append((c, _apart(_bearing(d), want), ((c - v) ** 2).sum(1)))
+        if len(opts) == 1:
+            c, e, m = opts[0]
+            best = (int(np.argmin(e ** 2 * 4 + m * 0.5)),)
+        else:
+            (c0, e0, m0), (c1, e1, m1) = opts
+            cost = (e0[:, None] - e1[None, :]) ** 2 * 6 + e0[:, None] ** 2 + e1[None, :] ** 2 + (m0[:, None] + m1[None, :]) * 0.5
+            best = np.unravel_index(int(np.argmin(cost)), cost.shape)
+        for (r, q, i), (c, _e, _m), w in zip(ends, opts, best):
+            r[0][i] = c[w]
+            set_.add((q, i))
+    for r in run:
+        r[0] = [np.round(v) for v in r[0]]
+    return run
+
+
+def tt_glyph(polys, err=0.55, qerr=0.3):
     pen = TTGlyphPen(None)
-    qp = Cu2QuPen(pen, max_err=1.0, reverse_direction=True)
+    rp = ReverseContourPen(pen)
     for poly in polys:
         segs = fit_contour(poly, err=err)
-        if not segs:
-            continue
         out = []
         for s in segs:
-            if s[0] == 'C':
-                out.extend(cubic_extrema_split(s))
+            out.extend(cubic_extrema_split(s) if s[0] == 'C' else [s])
+        run = _quads(out, qerr) if out else []
+        if len(run) < 2:
+            continue
+        rp.moveTo(tuple(int(v) for v in run[-1][1]))
+        for off, to, _t0, _t3 in run:
+            pts = [tuple(int(v) for v in q) for q in off + [to]]
+            if off:
+                rp.qCurveTo(*pts)
             else:
-                out.append(s)
-        p0 = out[0][1]
-        qp.moveTo(tuple(int(round(v)) for v in p0))
-        for s in out:
-            if s[0] == 'L':
-                q = tuple(int(round(v)) for v in s[2])
-                qp.lineTo(q)
-            else:
-                c1, c2, p3 = [tuple(int(round(v)) for v in q) for q in s[2:]]
-                qp.curveTo(c1, c2, p3)
-        qp.closePath()
+                rp.lineTo(pts[0])
+        rp.closePath()
     return pen.glyph()
 
 
-def build_font(fam, weight, params, outpath_ttf, inst=None):
+def build_font(fam, weight, params, outpath_ttf, inst=None, lock=None):
     """fam: dict with name, slug etc. weight: 'Regular' or 'Bold' (or any style name with inst =
-    {'wclass': 100..900, 'italic': bool} for the display families)."""
+    {'wclass': 100..900, 'italic': bool} for the display families). lock: path of the font already shipped, whose
+    advance widths and kerning are kept."""
     P = Style(**params)
-    D = draw_all(P)
+    lock = Lock(lock) if lock else None
+    D = draw_all(P, params.get('boxw'))
     sp = space_all(P, D)
+    if lock:
+        for _ in range(2):
+            boxw = lock.refit(P, D)
+            if not boxw:
+                break
+            names = set(boxw) | {n for n, of in FOLLOWS.items() if of in boxw}
+            boxw = dict(params.get('boxw') or {}, **boxw)
+            D.update(draw_all(P, boxw, names))
+            sp = space_all(P, D)
+            params = dict(params, boxw=boxw)
+        lock.apply(D)
     comps = composites(P, D)
-    pairs, members = kerning(P, D, comps, sp)
+    if lock:
+        pairs, members = {}, {}
+    else:
+        pairs, members = kerning(P, D, comps, sp)
 
     order = ['.notdef'] + [n for n in D.keys() if n not in ('.notdef',)] + list(comps.keys())
     cmap = {}
@@ -467,6 +621,10 @@ def build_font(fam, weight, params, outpath_ttf, inst=None):
     fb.setupCharacterMap(cmap)
     fb.setupGlyf(glyphs)
     glyf = fb.font['glyf']
+    if lock:
+        for n in order:
+            if n in lock.adv:
+                metrics[n] = (lock.adv[n], metrics[n][1])
     hm = {}
     for n in order:
         adv = metrics[n][0]
@@ -523,8 +681,14 @@ def build_font(fam, weight, params, outpath_ttf, inst=None):
     fb.setupPost(italicAngle=-float(P.slant), underlinePosition=-120, underlineThickness=int(max(40, P.st * 0.55)))
     fb.font['head'].fontRevision = float(VERSION)
     fb.font['head'].macStyle = (1 if bold else 0) | (2 if italic else 0)
-    fea = fea_for(pairs, members)
-    addOpenTypeFeaturesFromString(fb.font, fea)
+    if lock:
+        for k, v in lock.heights.items():
+            setattr(fb.font['OS/2'], k, v)
+        fb.font['post'].underlineThickness = lock.underline
+        for tag, table in lock.tables.items():
+            fb.font[tag] = table
+    else:
+        addOpenTypeFeaturesFromString(fb.font, fea_for(pairs, members))
     fb.font['OS/2'].usMaxContext = 2
     fb.save(outpath_ttf)
-    return {'pairs': len(pairs), 'glyphs': len(order), 'kern': pairs, 'P': P}
+    return {'pairs': len(pairs), 'glyphs': len(order), 'kern': pairs, 'P': P, 'slack': lock.slack if lock else {}}

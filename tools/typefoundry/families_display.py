@@ -20,10 +20,10 @@ def I(key, style, wclass, italic=False, **p):
 # Letters that have no counter get stencil bridges at these fractions of their ink width.
 STENCIL_EXTRA = {
     'H': [0.31, 0.69], 'E': [0.31], 'F': [0.31], 'L': [0.31], 'T': [], 'K': [0.36], 'N': [0.5], 'M': [0.5],
-    'U': [0.5], 'J': [0.5], 'C': [0.5], 'G': [0.5], 'S': [0.5], 'W': [0.5], 'Z': [0.5], 'X': [0.5],
-    'h': [0.5], 'n': [0.5], 'm': [0.32, 0.68], 'u': [0.5], 'r': [0.42], 'c': [0.5], 's': [0.5], 't': [0.55], 'f': [0.5],
-    'k': [0.4], 'j': [0.5], 'w': [0.5], 'z': [0.5], 'two': [0.5], 'three': [0.5], 'five': [0.5], 'seven': [0.5], 'one': [],
-    'dollar': [], 'ampersand': [0.5], 'percent': [],
+    'U': [0.5], 'J': [0.5], 'C': [0.5], 'G': [0.5], 'S': [0.5], 'W': [0.5], 'Z': [-0.5], 'X': [0.5],
+    'h': [0.5], 'n': [0.5], 'm': [0.32, 0.68], 'u': [0.5], 'r': [0.5], 'c': [0.5], 's': [0.5], 't': [0.72], 'f': [0.62],
+    'k': [0.4], 'j': [0.2], 'w': [0.5], 'z': [-0.5], 'two': [0.5], 'three': [0.5], 'five': [0.5], 'seven': [0.5], 'one': [],
+    'dollar': [], 'ampersand': [], 'percent': [],
 }
 
 DISPLAY = [
@@ -67,10 +67,10 @@ DISPLAY = [
          concept='Every stroke is inflated on its own, fatter in the middle than at its ends, so strokes meet in '
                  'pinched knots like twisted balloons; round ends, pocket counters and a squashed, wide stance. '
                  'Bold blows them up further.',
-         base=dict(st=140, ratio=0.96, wid=1.34, sq=0.56, stemcap='round', term='round', diagcut='round', round_join=True,
-                   aperture=0.78, xh=600, cap=715, spacing=0.44, join=0.95, balloon=30, swell=0.5, kern=1.1, jitter=0.3, seed=17,
-                   v=dict(a=1, g=1, y='curve')),
-         instances=[I('400', 'Regular', 400), I('700', 'Bold', 700, st=156, balloon=40, wid=1.40, spacing=0.38)]),
+         base=dict(st=214, ratio=0.96, wid=1.34, sq=0.56, stemcap='round', term='round', diagcut='round', round_join=True,
+                   aperture=0.78, xh=652, cap=772, asc=800, desc=-205, lift=-30, spacing=0.44, join=0.95, swell=0.42, grow=0.2, kern=1.1, jitter=0.3, seed=17,
+                   v=dict(a=1, g=1, y='curve'), fx=[('smooth', dict(sigma=5))]),
+         instances=[I('400', 'Regular', 400), I('700', 'Bold', 700, st=252, wid=1.40, spacing=0.38)]),
     dict(name='Cratemark', sample='FIELD DEPOT 07', genre='Stencil',
          feel=['bold', 'technical'], tags=['stencil', 'military', 'industrial', 'crate'], category='display',
          description='Heavy stencil with clean bridges. Crates, signage and expedition posters.',
@@ -95,7 +95,7 @@ DISPLAY = [
                  'the way sign-painters and engravers add a highlight.',
          base=dict(st=190, ratio=0.80, wid=1.08, xh=520, sq=0.62, aperture=0.30, term='h', spacing=0.98, join=0.62,
                    fx=[('inline', dict(depth=40, gap=13))]),
-         instances=[I('400', 'Regular', 400), I('700', 'Bold', 700, st=232, join=0.54, wid=1.12, fx=[('inline', dict(depth=48, gap=15))])]),
+         instances=[I('400', 'Regular', 400), I('700', 'Bold', 700, st=232, join=0.54, wid=1.12, fx=[('inline', dict(depth=40, gap=14))])]),
     # ---------------------------------------------------------------- wide, boxy, techno
     dict(name='Slabhouse', sample='CONCRETE', genre='Wide brutalist caps',
          feel=['bold', 'technical'], tags=['wide', 'brutalist', 'techno', 'square'], category='display',
@@ -111,9 +111,9 @@ DISPLAY = [
          description='Broken, broad-nib gothic forms that still read like a modern sans.',
          concept='A broad-nib pen at 40 degrees drawn on a chamfered skeleton: curves broken into straight facets, '
                  'diamond dots, pointed apexes and wedge feet, condensed like a textura.',
-         base=dict(st=126, ratio=0.22, stress=40, chamfer=0.86, wid=0.72, xh=530, cap=710, serif='wedge', wedgefill=True, sl=22, sth=18,
+         base=dict(st=126, ratio=0.50, stress=0, chamfer=0.86, wid=0.72, xh=530, cap=710, serif='wedge', sl=22, sth=18,
                    apex='point', term=('cut', 45), dot='diamond', aperture=0.2, spacing=0.88, join=0.7, sq=0.62, fx=[('softcorner', dict(r=5, rin=9))]),
-         instances=[I('400', 'Regular', 400), I('700', 'Bold', 700, st=160, ratio=0.2, join=0.62)]),
+         instances=[I('400', 'Regular', 400), I('700', 'Bold', 700, st=160, ratio=0.46, join=0.62)]),
     dict(name='Syrupdrop', sample='Acid Summer', genre='Psychedelic melt and drip',
          feel=['playful', 'tense'], tags=['drip', 'melt', 'psychedelic', 'halloween', 'slime'], category='display',
          description='Heavy, swaying letters with drips running off bars and baseline.',
@@ -123,8 +123,8 @@ DISPLAY = [
          base=dict(st=142, ratio=0.86, wid=1.06, sq=0.58, stemcap='round', term='round', diagcut='round', round_join=True,
                    aperture=0.42, xh=545, spacing=0.88, join=0.74, corner=10, softin=10, swell=0.22, alts=True,
                    v=dict(a=1, y='curve', e='slant'),
-                   fx=[('drip', dict(wave=15, period=380, wfac=0.7, maxlen=245, rate=1.0, drops=0.45, maxn=4,
-                                     nobase=['c', 'C', 's', 'S', 't', 'T', 'e', 'E', 'a', 'A']))]),
+                   fx=[('smooth', dict(sigma=5)), ('drip', dict(wave=13, period=420, wfac=0.7, maxlen=245, rate=1.0, drops=0.45, maxn=4,
+                                                                      nobase=['c', 'C', 's', 'S', 't', 'T', 'e', 'E', 'a', 'A']))]),
          instances=[I('400', 'Regular', 400)]),
     # ---------------------------------------------------------------- mono, pixel
     dict(name='Gatecode', sample='GATE 12 / BOARDING 06:45', genre='Soft-corner monospace',
@@ -144,7 +144,7 @@ DISPLAY = [
                  'every letter that alternates in a word so doubled letters never match.',
          base=dict(st=150, ratio=0.62, stress=-32, jitter=1.25, slant=5, stemcap='round', term='round', diagcut='round', round_join=True,
                    aperture=0.45, xh=548, wid=1.02, sq=0.55, spacing=0.88, join=0.80, seed=41, corner=6, softin=12,
-                   brush=1.0, alts=True, v=dict(a=1, g=1, y='curve'), fx=[('rough', dict(amp=3.2, wave=40, marks=False))]),
+                   brush=1.0, alts=True, v=dict(a=1, g=1, y='curve'), fx=[('rough', dict(amp=2.4, wave=62, marks=False)), ('smooth', dict(sigma=6))]),
          instances=[I('400', 'Regular', 400)]),
 ]
 

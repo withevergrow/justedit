@@ -133,7 +133,7 @@
       if (e && e.code === 'password' && e.reason === 'incorrect') showErr(['That password did not open it', 'Check Caps Lock and try again. Nothing was saved.']);
       else if (e && e.code === 'password') { showErr(['This PDF already has a password', 'Choose Remove a password and type the current one first.']); }
       else if (e && e.code === 'not-encrypted') showErr(['This PDF has no password', 'There is nothing to remove. Choose Add a password to lock it.']);
-      else if (e && /certificate|could not be read|could not be decrypted/.test(e.message || '')) showErr(['This PDF could not be changed', /certificate/.test(e.message) ? 'It is locked in a way that cannot be removed here.' : 'It does not look like a PDF, or it is damaged. Try another file.']);
+      else if (e && /certificate|could not be read|could not be decrypted/.test((e && e.message) || '')) showErr(['This PDF could not be changed', /certificate/.test(e.message) ? 'It is locked in a way that cannot be removed here.' : 'It does not look like a PDF, or it is damaged. Try another file.']);
       else showErr(['It did not work', 'Something went wrong and nothing was saved. Check your connection the first time you use it, then try again.']);
     });
   }

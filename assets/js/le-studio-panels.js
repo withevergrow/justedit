@@ -373,7 +373,7 @@
             if (card.parentNode.__recount) card.parentNode.__recount();
             /* The dialog's opener (a menu item) is gone: the focus goes back to this card's menu button. */
             if (!document.activeElement || document.activeElement === document.body) anchor.focus();
-          }, function (err) { c.toast(err.message || 'That design could not be renamed.'); });
+          }, function (err) { c.toast((err && err.message) || 'That design could not be renamed.'); });
         };
         c.openModal('Rename <em>design</em>', form);
       } else if (a === 'dup') {
@@ -383,7 +383,7 @@
           /* The copy goes in next to the design it came from. */
           card.parentNode.insertBefore(projectCard(c, cp), card);
           if (card.parentNode.__recount) card.parentNode.__recount();
-        }, function (err) { c.toast(err.message || 'That design could not be duplicated.'); });
+        }, function (err) { c.toast((err && err.message) || 'That design could not be duplicated.'); });
       }
       else if (a === 'export') {
         c.exportProject({ id: p.id, thumb: p.thumb });
