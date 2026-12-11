@@ -4153,11 +4153,25 @@ body.xp-body .sx-pop, .sx-stage.is-dragging ~ .sx-pop, body.is-dragging .sx-pop 
 .le-sx .sx-try-l a:hover, .le-sx .sx-try-l a[aria-selected="true"] { background: var(--accent-soft, var(--surface-2)); }
 /* Phones: the bento in two columns, cards two across. */
 @media (max-width: 640px) {
-  .le-dialog.le-sx { margin-top: 10px; border-radius: 22px; max-height: calc(100dvh - 20px); }
+  /* A phone: the search is the whole screen, and exactly as tall as what can be seen. With the keyboard up an iPhone
+     keeps 100dvh at the full height, so the lower half of a box sized by it sat under the keyboard: a drag then moved
+     the whole screen and not the list, and the last results could not be reached. app.js (fitSearch) gives the seen
+     height and top from visualViewport as --sx-h and --sx-top. A fixed row on top (the box and Close), the list below
+     it the only thing that scrolls. */
+  .le-dialog.le-sx { position: fixed; inset: auto; top: var(--sx-top, 0px); left: 0; margin: 0; width: 100vw; max-width: 100vw; box-sizing: border-box;
+    height: 100vh; height: var(--sx-h, 100dvh); max-height: none; border: 0; border-radius: 0; overscroll-behavior: contain; transform-origin: 50% 50%; }
+  .le-sx form { height: 100%; max-height: none; min-height: 0; }
+  .le-sx .sx-top { flex: none; padding-top: calc(10px + env(safe-area-inset-top)); padding-left: calc(14px + env(safe-area-inset-left)); padding-right: calc(10px + env(safe-area-inset-right)); }
+  .le-sx .sx-body { flex: 1 1 0; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; touch-action: pan-y; overscroll-behavior: contain; padding-bottom: calc(18px + env(safe-area-inset-bottom)); }
+  /* always a pixel to scroll, so a drag on a short list never goes on to the page behind */
+  .le-sx .sx-body::before { content: ""; float: left; width: 0; height: calc(100% + 1px); }
+  .le-sx .sx-body:empty { flex: none; padding: 0; }
+  .le-sx .sx-body:empty::before { content: none; }
+  .le-sx .sx-try { padding-bottom: calc(20px + env(safe-area-inset-bottom)); }
   .le-sx .sx-top kbd { display: none; }
   .le-sx .sx-shut { display: inline-flex; align-items: center; }
-  .le-sx .sx-top { gap: 8px; padding: 10px 10px 10px 14px; }
-  .le-sx .sx-body { padding: 4px 12px 18px; }
+  .le-sx .sx-top { gap: 8px; padding-bottom: 10px; }
+  .le-sx .sx-body { padding-top: 4px; padding-left: calc(12px + env(safe-area-inset-left)); padding-right: calc(12px + env(safe-area-inset-right)); }
   .le-sx .sx-bento { grid-template-columns: 1fr 1fr; }
   .le-sx .sx-big { grid-column: span 2; grid-row: auto; }
   .le-sx .sx-big .sx-pic { min-height: 0; aspect-ratio: 16 / 9; }

@@ -1406,6 +1406,28 @@
     document.documentElement.classList.toggle('le-covered', on);
     try { window.dispatchEvent(new CustomEvent('le-covered', { detail: { on: on } })); } catch (e) { /* an old browser keeps moving */ }
   }
+  /* A phone: the search is as tall as what can be seen and starts where it starts (app.css, "A phone: the search is the
+     whole screen"). visualViewport gets smaller when the keyboard comes up; no CSS unit follows it on an iPhone. */
+  var sxFit = null;
+  function fitSearch(on) {
+    var vv = window.visualViewport;
+    if (!dialog) return;
+    if (!on) {
+      if (sxFit) { if (vv) { vv.removeEventListener('resize', sxFit); vv.removeEventListener('scroll', sxFit); } window.removeEventListener('resize', sxFit); }
+      sxFit = null;
+      dialog.style.removeProperty('--sx-h'); dialog.style.removeProperty('--sx-top');
+      return;
+    }
+    if (!vv || sxFit) return;
+    sxFit = function () {
+      /* not while the page is pinched larger: the seen part is then a piece of the screen */
+      if (!window.matchMedia('(max-width: 640px)').matches || vv.scale > 1.01) { dialog.style.removeProperty('--sx-h'); dialog.style.removeProperty('--sx-top'); return; }
+      dialog.style.setProperty('--sx-h', Math.floor(vv.height) + 'px');
+      dialog.style.setProperty('--sx-top', Math.max(0, Math.round(vv.offsetTop)) + 'px');
+    };
+    vv.addEventListener('resize', sxFit); vv.addEventListener('scroll', sxFit); window.addEventListener('resize', sxFit);
+    sxFit();
+  }
   function openSiteSearch() {
     if (!dialog) {
       dialog = document.createElement('dialog');
@@ -1415,7 +1437,19 @@
       dialog.innerHTML = '<form method="dialog"><div class="sx-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></svg><input type="search" placeholder="Search tools, topics and studios" aria-label="Search tools" data-i18n-attr="placeholder:search.placeholder;aria-label:header.search" autocomplete="off" enterkeyhint="go"><button type="button" class="sx-clear" aria-label="Clear the search" title="Clear the search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><kbd>Esc</kbd><button type="button" class="sx-shut">Close</button></div><div class="sx-body"></div><p class="empty-search hidden" data-i18n="search.none">No tools match. Try “resize”, “sign” or “collage”.</p><div class="sx-try"></div></form>';
       document.body.appendChild(dialog);
       IT.tr(dialog);
-      dialog.addEventListener('close', function () { covered(false); });
+      dialog.addEventListener('close', function () { covered(false); fitSearch(false); });
+      /* A finger that drags the list puts the keyboard away (the list gets the whole screen); a tap on a result does
+         not, so it lands where it was aimed. Only listening: the scroll itself is the browser's. */
+      (function (list) {
+        var y0 = null;
+        list.addEventListener('touchstart', function (e) { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+        list.addEventListener('touchmove', function (e) {
+          if (y0 === null || Math.abs(e.touches[0].clientY - y0) < 12) return;
+          y0 = null;
+          var f = dialog.querySelector('.sx-top input');
+          if (f && document.activeElement === f) f.blur();
+        }, { passive: true });
+      })(dialog.querySelector('.sx-body'));
       dialog.addEventListener('click', function (e) {
         if (e.target === dialog) { dialog.close(); return; }
         var loc = e.target.closest && e.target.closest('a[data-local]');
@@ -1456,6 +1490,7 @@
     paintSearch('');
     loadFind().then(function () { var i = dialog.querySelector('input'); if (i.value.trim()) paintSearch(i.value); }).catch(function () {});
     dialog.showModal();
+    fitSearch(true);
     covered(true);
     dialog.querySelector('input').value = ''; dialog.querySelector('.sx-clear').hidden = true;
     dialog.querySelector('input').focus();
