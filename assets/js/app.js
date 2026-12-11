@@ -428,6 +428,12 @@
     motionJob.then(function () { if (window.LE && LE.motion && LE.motion.drive) bind(); });
   };
 
+  /* One message at a time: a new one takes the place of the one on screen (this toast, the studio's, the Saved card). */
+  function oneNote(from) { try { window.dispatchEvent(new CustomEvent('le-note', { detail: from })); } catch (e) {} }
+  window.addEventListener('le-note', function (e) {
+    var t = e.detail !== 'toast' && document.querySelector('.toast.show');
+    if (t) t.classList.remove('show');
+  });
   IT.toast = function (msg, ms) {
     var el = document.querySelector('.toast');
     if (!el) {
@@ -439,6 +445,7 @@
     }
     el.innerHTML = msg;
     el.classList.remove('is-done');
+    oneNote('toast');
     el.classList.add('show');
     clearTimeout(el._t);
     el._t = setTimeout(function () { el.classList.remove('show'); }, ms || 2400);
@@ -454,6 +461,7 @@
     }
     el.textContent = msg;
     el.classList.remove('is-done');
+    oneNote('toast');
     el.classList.add('show');
     clearTimeout(el._t);
     el._t = setTimeout(function () { el.classList.remove('show'); }, ms || 2400);
@@ -913,9 +921,9 @@
       '<span class="le-top-title" aria-hidden="true"></span>' +
       '<nav class="le-links" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">' + NAV.map(link).join('') + '</nav>' +
       '<span class="spacer"></span>' +
-      '<button class="le-search" type="button" data-search aria-label="Search tools" data-i18n-attr="aria-label:header.search">' + icon(ICONS.search) + '<span data-i18n="header.search">Search tools</span><kbd>/</kbd></button>' +
+      '<button class="le-search" type="button" data-search aria-label="Search tools" data-i18n-attr="aria-label:header.search">' + icon(ICONS.search) + '<span data-i18n="header.search">Search tools</span><kbd>/</kbd><b class="le-ic-l" aria-hidden="true" data-i18n="header.searchShort">Search</b></button>' +
       '<button class="le-icon le-theme" type="button" data-appearance aria-label="Appearance" data-i18n-attr="aria-label:header.appearance" aria-haspopup="dialog"><span class="le-theme-icon-light">' + icon(ICONS.moon) + '</span><span class="le-theme-icon-dark">' + icon(ICONS.sun) + '</span></button>' +
-      '<button class="le-icon le-menu" type="button" data-menu aria-label="Open menu" data-i18n-attr="aria-label:nav.openMenu" aria-expanded="false" aria-controls="le-drawer">' + icon(ICONS.menu) + '</button>' +
+      '<button class="le-icon le-menu" type="button" data-menu aria-label="Open menu" data-i18n-attr="aria-label:nav.openMenu" aria-expanded="false" aria-controls="le-drawer">' + icon(ICONS.menu) + '<b class="le-ic-l" aria-hidden="true" data-i18n="nav.menu">Menu</b></button>' +
       '<a class="btn btn-gold btn-sm le-cta" href="' + b + cta[0] + '"' + (cta[2] ? ' data-i18n="' + cta[2] + '"' : '') + '>' + cta[1] + '</a>';
   }
 

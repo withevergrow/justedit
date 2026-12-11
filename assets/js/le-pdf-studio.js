@@ -2191,7 +2191,7 @@
   function sheetDriver() {
     if (sheetDrv === null) {
       sheetDrv = false;
-      try { if (LE.motion && LE.motion.sheet) sheetDrv = LE.motion.sheet(E.panel, { css: true, max: function () { return global.innerHeight * 0.9; } }); } catch (e) { sheetDrv = false; }
+      try { if (LE.motion && LE.motion.sheet) sheetDrv = LE.motion.sheet(E.panel, { css: true, max: function () { return global.innerHeight - 8; } }); } catch (e) { sheetDrv = false; }
     }
     return sheetDrv;
   }
@@ -2792,18 +2792,20 @@
     box.innerHTML = '<div class="ps-more-grip" aria-hidden="true"><i></i></div><div class="ps-more-grid">' + MORE.map(function (m) {
       return '<button type="button" class="ps-more-it" data-more-go="' + m[0] + '"><span class="ps-more-ic">' + pathIcon(MORE_ICON[m[0]]) + '</span><strong>' + m[1] + '</strong><small>' + m[2] + '</small></button>';
     }).join('') + '</div>';
-    /* Its grip and its tiles pull it down to close, by the shared sheet rules (LE.motion.grab); it is as tall as its tiles. */
+    /* Its grip and its tiles pull it up to the full screen or down to close, by the shared sheet rules (LE.motion.grab); it
+       opens as tall as its tiles. */
     if (LE.motion && LE.motion.grab && LE.motion.sheet) {
-      var drv = LE.motion.sheet(box, { onRest: function () { box.style.height = ''; drv.forget(); } });
+      var drv = LE.motion.sheet(box, { onRest: function (px) { if (px && at === 'full') return; at = 'half'; box.style.height = ''; drv.forget(); } });
+      var at = 'half', room = function () { return global.innerHeight - parseFloat(getComputedStyle(box).bottom || 0) - 8; };
       var nat = function () { var hs = box.style.height; box.style.height = ''; var n = box.offsetHeight; box.style.height = hs; return n; };
       var shut = function (v) { drv.snap(0, { velocity: v || 0, done: function () { closeMore(); var t = $('.ps-rail [data-more]'); if (t) t.classList.remove('is-on'); } }); };
       LE.motion.grab({
         sheet: drv, handles: [$('.ps-more-grip', box)], host: box, body: box,
         on: function () { return isPhone() && !box.hidden; },
-        sizes: function () { return { half: nat() }; },
-        at: function () { return 'half'; },
+        sizes: function () { return { half: nat(), full: room() }; },
+        at: function () { return at; },
         shown: function () { if (!drv.moving()) drv.forget(); return drv.visible(); },
-        go: function () { drv.snap(nat()); },
+        go: function (name, fl) { at = name; drv.snap(name === 'full' ? room() : nat(), { velocity: fl && fl.velocity }); },
         close: function (fl) { shut(fl.velocity); },
         tap: function () { shut(0); }
       });

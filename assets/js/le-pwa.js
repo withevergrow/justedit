@@ -452,7 +452,6 @@
     usedHere = true;
     var s = state();
     state({ uses: (s.uses || 0) + 1, lastUse: Date.now() });
-    setTimeout(maybeNudge, 5000);
   }
   function snooze() {
     var s = state();
@@ -469,8 +468,12 @@
     if (s.nudgedAt && Date.now() - s.nudgedAt < DAY) return false;
     return true;
   }
+  /* Offered when a job is finished: a file was saved and its card has gone. Never in the middle of one. */
+  window.addEventListener('le-done:hidden', function () { setTimeout(maybeNudge, 1200); });
   function maybeNudge() {
-    if (!nudgeAllowed() || document.querySelector('dialog[open]')) return;
+    /* a drawer is open on a phone: its buttons stay free; the next saved file asks again */
+    if (window.innerWidth < 768 && (document.querySelector('.sx.sheet-open') || (window.PS && PS.S && PS.S.panel))) return;
+    if (!usedHere || !nudgeAllowed() || document.querySelector('dialog[open]')) return;
     state({ nudgedAt: Date.now() });
     var prompt = installKind() === 'prompt';
     showNotice('install', {

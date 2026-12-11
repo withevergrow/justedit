@@ -248,7 +248,9 @@ Check it with the CLI (npx -y @withevergrow/justedit):
 <div class="dp-table" tabindex="0"><table>
 <thead><tr><th><code>params</code> key</th><th>Type</th><th>Notes</th></tr></thead>
 <tbody><tr><td><code>d</code></td><td>SVG path text</td><td>Commands <code>M L H V C S Q T A Z</code>, absolute or relative, numbers only (the path alphabet; anything else draws the box instead). At most 600,000 characters. Holes follow the even-odd rule. The studio writes absolute <code>M L C Z</code> with 2 decimals.</td></tr>
-<tr><td><code>vw</code>, <code>vh</code></td><td>numbers above 0</td><td>The box <code>d</code> is written in (0..<code>vw</code> by 0..<code>vh</code>). The layer draws it scaled to its <code>w</code> by <code>h</code>. Missing, they default to <code>w</code> and <code>h</code>.</td></tr></tbody>
+<tr><td><code>vw</code>, <code>vh</code></td><td>numbers above 0</td><td>The box <code>d</code> is written in (0..<code>vw</code> by 0..<code>vh</code>). The layer draws it scaled to its <code>w</code> by <code>h</code>. Missing, they default to <code>w</code> and <code>h</code>.</td></tr>
+<tr><td><code>nodes</code>, <code>open</code></td><td>points <code>{ x, y, ix, iy, ox, oy }</code>, true or false</td><td>What Expert mode&#39;s pen writes instead of <code>d</code>: up to 50,000 points in fractions of the layer box, handles relative to the point. <code>open: true</code> is a line that does not close.</td></tr>
+<tr><td><code>polys</code></td><td>lists of numbers</td><td>What Expert mode&#39;s combined shapes and outlined text write instead of <code>d</code>: loops <code>[x, y, x, y, ...]</code> in fractions of the layer box.</td></tr></tbody>
 </table></div>
 <div class="dp-code">
 <div class="dp-code-bar"><span>JSON</span><button type="button" class="dp-copy" data-dp-copy><svg class="dp-i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></svg><svg class="dp-i-done" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg><span>Copy</span></button></div>
@@ -256,7 +258,7 @@ Check it with the CLI (npx -y @withevergrow/justedit):
   &quot;params&quot;: { &quot;d&quot;: &quot;M0 160C0 60 80 0 200 0L200 160Z&quot;, &quot;vw&quot;: 200, &quot;vh&quot;: 160 },
   &quot;fill&quot;: { &quot;type&quot;: &quot;solid&quot;, &quot;color&quot;: &quot;#5B4BDB&quot; } }</code></pre>
 </div>
-<p>A vector shape is not checked against the shape catalogue (no <code>unknown-shape</code> warning), and a <code>radius</code> has no effect on it. <code>fill: none</code> with a <code>stroke</code> gives an open line. Details and the editing tools: <code>docs/VECTOR.md</code>.</p>
+<p>A vector shape is not checked against the shape catalogue (it gets an <code>unknown-shape</code> warning only when it has no outline), and a <code>radius</code> has no effect on it. <code>fill: none</code> with a <code>stroke</code> gives an open line. Details and the editing tools: <code>docs/VECTOR.md</code>.</p>
 <h3 id="icons-and-svg" class="dp-h">Icons and SVG<a class="dp-anchor" href="#icons-and-svg"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h3>
 <p><code>type: &quot;icon&quot;</code> is shorthand for an <code>svg</code> layer that names a catalogue icon:</p>
 <div class="dp-code">
@@ -291,7 +293,7 @@ Check it with the CLI (npx -y @withevergrow/justedit):
 <pre tabindex="0"><code class="language-json">{ &quot;type&quot;: &quot;shape&quot;, &quot;shape&quot;: &quot;pathline&quot;, &quot;x&quot;: 100, &quot;y&quot;: 200, &quot;w&quot;: 600, &quot;h&quot;: 120, &quot;stroke&quot;: { &quot;width&quot;: 6, &quot;color&quot;: &quot;#1C1917&quot;, &quot;cap&quot;: &quot;round&quot; },
   &quot;params&quot;: { &quot;kind&quot;: &quot;curve&quot;, &quot;pts&quot;: [[0.05, 0.8], [0.3, 0.1], [0.7, 0.1], [0.95, 0.8]], &quot;end&quot;: &quot;arrow&quot; } }</code></pre>
 </div>
-<p>Shape <code>params</code> may hold numbers, point lists and short words (<code>^[a-z][a-z0-9-]{0,23}$</code>). Drawn by <code>assets/js/le-lines.js</code> (<code>LE.lines</code>: <code>make</code>, <code>rebake</code>, <code>worldPts</code>, <code>svg</code>).</p>
+<p>Shape <code>params</code> may hold numbers, point lists and short words (<code>^[a-z][a-z0-9-]{0,23}$</code>); only a vector shape may hold more (above). Drawn by <code>assets/js/le-lines.js</code> (<code>LE.lines</code>: <code>make</code>, <code>rebake</code>, <code>worldPts</code>, <code>svg</code>).</p>
 <h3 id="group" class="dp-h">Group<a class="dp-anchor" href="#group"><span class="dp-vh">Link to this section</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg></a></h3>
 <p>A <code>group</code> layer is a box; members point at it with <code>groupId</code>. Members are listed after the group as ordinary layers.</p>
 <div class="dp-table" tabindex="0"><table>

@@ -1333,7 +1333,7 @@
           "text": "Drag over the face, the plate, the name or the number. A short tap, without dragging, drops a box of a standard size. A small note at the top says what you are drawing, with a **Cancel** button.",
           "shot": {
             "name": "redact-drawn",
-            "alt": "A blurred square over a man's face and a solid dark box over a woman's face. The bar above the canvas shows Box, Pixelate and Blur and Apply permanently.",
+            "alt": "A blurred square over a man's face and a solid dark box over a woman's face. The bar above the canvas shows Box, Pixelate and Blur and Hide for good.",
             "caption": "Two parts hidden."
           }
         },
@@ -1343,7 +1343,7 @@
           "shot": {
             "name": "redact-done",
             "alt": "The Hide parts panel for a selected box: the Box, Pixelate and Blur switch is ringed, with colours and Rectangle and Oval below.",
-            "caption": "Change a redaction after you draw it."
+            "caption": "Change a hidden part after you draw it."
           }
         },
         {
@@ -1353,24 +1353,24 @@
       ],
       "sections": [
         {
-          "title": "Apply permanently",
+          "title": "Hide for good",
           "text": [
-            "Your saved design keeps the original photo underneath. If you will share the project file itself, press **Apply permanently**. It replaces the photo under your redactions with redacted copies and removes the original from the project, so the file can be shared safely too.",
-            "A box asks **Apply permanently?** first. You can undo it until you leave the studio, and earlier versions in version history may still hold the original; delete them there if you need to."
+            "Your saved design keeps the original photo underneath. If you will share the project file itself, press **Hide for good**. It replaces the photo with a copy where the hidden parts are gone and removes the original from the project, so the file can be shared safely too.",
+            "A box asks **Hide for good?** first. You can undo it until you leave the studio, and earlier versions in version history may still hold the original; delete them there if you need to."
           ],
           "shot": {
             "name": "redact-bake",
-            "alt": "The bottom of the Hide parts panel with Apply permanently ringed and the note 2 redactions on this page, over 1 photo.",
-            "caption": "**Apply permanently**."
+            "alt": "The bottom of the Hide parts panel with Hide for good ringed and the note 2 hidden parts on this page, over 1 photo.",
+            "caption": "**Hide for good**."
           },
           "note": "This works on your device. Nothing is uploaded."
         },
         {
           "title": "The confirmation box",
-          "text": "Read the box and press **Apply permanently** to go ahead or **Cancel** to stop.",
+          "text": "Read the box and press **Hide for good** to go ahead or **Cancel** to stop.",
           "shot": {
             "name": "redact-confirm",
-            "alt": "A dialog titled Apply permanently, explaining that the photo under the redactions is replaced with redacted copies, with Cancel and Apply permanently buttons.",
+            "alt": "A dialog titled Hide for good, explaining that the photo is replaced with a copy where the hidden parts are gone, with Cancel and Hide for good buttons.",
             "caption": "The check before it is permanent."
           }
         },
@@ -1381,7 +1381,7 @@
       ],
       "tips": [
         "For text, numbers and plates use **Box**. Blur and pixelate are better for faces.",
-        "Do not share the project file unless you have pressed **Apply permanently**."
+        "Do not share the project file unless you have pressed **Hide for good**."
       ],
       "faq": [
         {

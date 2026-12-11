@@ -134,6 +134,7 @@ PHONES.forEach(([vp, tag]) => {
     await quiet(page);
     await page.evaluate(() => window.LEStudio.openPanel('adjust', { sheet: 'full' }));
     await page.waitForTimeout(500);
+    await page.mouse.move(2, 2);   /* the mouse that opened the photo must not hover an (i): a phone has none */
     const range = page.locator('#sx-panel-body input[type=range]').nth(2);
     await range.scrollIntoViewIfNeeded();
     await page.waitForTimeout(200);

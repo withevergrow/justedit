@@ -158,9 +158,9 @@
     ['cmd:photoTextBehind', 'Text behind a photo', 'Put a headline behind the person or subject', 'text behind image text behind photo text behind subject words behind person depth effect pop out behind object layered text cut out'],
     ['templates', 'Templates', 'Ready-made designs to start from', 'template layout start design idea ready made poster flyer post'],
     ['elements', 'Elements', 'Shapes, icons, stickers, frames and more', 'element shape icon sticker emoji frame line arrow illustration graphic'],
-    ['text', 'Text', 'Add a heading, body text or a text style', 'add text heading title words type font style caption'],
+    ['text', 'Text', 'Add a heading, body text or a text style', 'put text on a photo text on photo words on a photo write on photo add text heading title words type font style caption'],
     ['photos', 'Photos', 'Your photos and the free photo library', 'upload photo image picture add my photo'],
-    ['free-photos', 'Free photos', 'Search the free photo library', 'stock photo free picture library'],
+    ['free-photos', 'Free photos', 'Search the free photo library', 'picture of photo of stock photo free picture library'],
     ['background', 'Background', 'Page colour, gradients and textures', 'background page color gradient texture fill'],
     ['gradients', 'Gradient maker', 'Linear, radial and mesh gradients for a background', 'gradient maker gradient backgrounds generator ombre mesh linear radial background wallpaper backdrop colour blend fade'],
     ['photo', 'Edit photo', 'Adjust, filters and looks for a photo', 'edit photo adjust filter look enhance'],
@@ -175,7 +175,7 @@
     ['draw', 'Draw', 'Pens, markers and highlighters', 'draw pen brush sketch doodle marker freehand'],
     ['layers', 'Layers', 'Everything on the page, front to back', 'layer order front back behind lock hide'],
     ['position', 'Arrange', 'Align, order, rotate and flip', 'align arrange position rotate flip order distribute'],
-    ['resize', 'Resize the design', 'Every social size, or your own', 'resize size dimension instagram story post facebook youtube a4 letter'],
+    ['resize', 'Resize the design', 'Every social size, or your own', 'fit instagram fit the size too big too small right size resize size dimension instagram story post facebook youtube a4 letter'],
     ['export', 'Download', 'PNG, JPG, PDF, SVG or a video', 'download export save png jpg pdf svg mp4'],
     ['carousel', 'Carousel slides', 'Split a wide design into swipe slides', 'carousel slides swipe split instagram'],
     ['brand', 'Brand kit', 'Your colours, fonts and logo', 'brand kit colours fonts logo'],
@@ -262,7 +262,7 @@
   }
   /* Extra words for PDF tools the cards do not carry in describe() (their own k words stay inside the inspector). */
   var PDF_WORDS = { merge: 'combine join append add files', signature: 'sign autograph', fill: 'fill form fields', protect: 'password lock encrypt',
-    'page-numbers': 'number pages numbering', save: 'download save export', redact: 'black out hide censor', ocr: 'ocr scan text searchable',
+    'page-numbers': 'number pages numbering', save: 'download save export', redact: 'black out hide censor cover blur number aadhaar aadhar pan card account address private', ocr: 'ocr scan text searchable',
     organize: 'reorder sort move pages organise', split: 'split separate', extract: 'extract pull out pages', export: 'compress smaller jpg png images',
     watermark: 'watermark draft confidential stamp', convert: 'word docx excel powerpoint office', images: 'jpg png photos to pdf', delete: 'remove pages' };
 
@@ -388,13 +388,20 @@
   }
 
   /* ---------- Photos and vectors: the studio's own searches ---------- */
+  /* "free beach picture", "photo of a dog": the photo library is searched for the subject alone. */
+  function photoWords(q) {
+    var t = norm(q).replace(/^(find|get|need|show|search|add) /, ''), kept = t.split(' ').filter(function (w) { return w && !/^(free|stock|photo|photos|picture|pictures|pic|pics|image|images|of|a|an|the|some|for|me)$/.test(w); });
+    return /\b(photos?|pictures?|pics?|images?)\b/.test(t) && kept.length ? kept.join(' ') : String(q || '').trim();
+  }
+  /* The words name a photo to find ("photo of ...", "free ... picture"): the photos come first. */
+  function wantsPhoto(q) { return /\b(photos?|pictures?|pics?|images?) of (?!my\b|me\b)/i.test(q) || (/\b(free|stock)\b/i.test(q) && /\b(photos?|pictures?|pics?|images?|wallpapers?)\b/i.test(q)); }
   function photoKey() { return 'ph|' + ST.q + '|' + ST.orient + '|' + ST.color; }
   function photos(cb) {
     var key = photoKey(), m = MEDIA[key];
     if (m) return m;
     m = MEDIA[key] = { state: 'loading', items: [] };
     need('stockui').then(function () { return window.LEStudioStock.ready(); }).then(function () {
-      var S = window.LEStudioStock, r = S.search(ST.q);
+      var S = window.LEStudioStock, r = S.search(photoWords(ST.q));
       var items = (r && r.items || []).filter(function (it) {
         if (ST.color && S.hasColor && !S.hasColor(it, ST.color)) return false;
         if (!ST.orient || !it.w || !it.h) return true;
@@ -600,7 +607,8 @@
       if (chip === 'all' || chip === 'help') h += sec('Help', helpResults().slice(0, chip === 'all' ? 5 : 30).map(function (e) { return row(e); }).join(''), chip === 'all' ? ['help', 'More help'] : null);
     } else {
       var all = chip === 'all';
-      var tools = staticResults().tools;
+      var tools = staticResults().tools, photoFirst = all && wantsPhoto(q);
+      if (photoFirst) h += sec('Photos', photoSection(6, false), ['photos', 'See all']);
       /* the pin leads; the same tool is not listed again just below it */
       var pins = all || chip === 'tools' ? pinsFor(q) : [];
       if (pins.length) { h += sec('Best match', pins.map(pinRow).join('')); tools = tools.filter(function (e) { return !pins.some(function (p) { return 'Open ' + e.name === p.name; }); }); }
@@ -614,7 +622,7 @@
         var tp = SRC.templates ? rank(SRC.templates, q, all ? 6 : 48) : null;
         h += sec('Templates', tp ? (tp.length ? '<div class="qs-grid qs-tpls">' + templateTiles(tp) + '</div>' : chip === 'templates' ? note('No templates match “' + esc(q) + '”.') : '') : '<div class="qs-grid qs-tpls">' + skels(all ? 4 : 8) + '</div>', all ? ['templates', 'See all'] : null);
       }
-      if (all || chip === 'photos') h += sec('Photos', photoSection(all ? 6 : 60, !all), all ? ['photos', 'See all'] : null);
+      if ((all && !photoFirst) || chip === 'photos') h += sec('Photos', photoSection(all ? 6 : 60, !all), all ? ['photos', 'See all'] : null);
       if (all || chip === 'vectors' || chip === 'elements') h += sec(chip === 'elements' ? 'Elements' : 'Vectors', vectorSection(all ? 8 : 72, !all), all ? ['vectors', 'See all'] : null);
       if (chip === 'elements') h += sec('Element tools', rank(designStatic().filter(function (e) { return /elements|icons|stickers|emoji|frames|shapes/.test(e.key); }).concat(appEntries().filter(function (e) { return /Generate/.test(e.desc); })), q, 12).map(function (e) { return row(e); }).join(''));
       if (all || chip === 'fonts') h += sec('Fonts', fontSection(all ? 3 : 24, !all), all ? ['fonts', 'See all'] : null);

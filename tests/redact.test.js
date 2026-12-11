@@ -208,7 +208,7 @@ cases['entry points: Elements card, photo toolbar Redact, draw a box, redaction 
   await page.waitForTimeout(250);
   const panel = await page.evaluate(() => ({ text: document.getElementById('sx-panel-body').textContent, bake: !!document.querySelector('#sx-panel-body .sxp-bake:not(:disabled)') }));
   h.assert(/safer/.test(panel.text) && /project still has the original/i.test(panel.text), 'panel recommends Box for text and is honest about the project file');
-  h.assert(panel.bake, 'Apply permanently is offered when a photo is underneath');
+  h.assert(panel.bake, 'Hide for good is offered when a photo is underneath');
   await page.click('#sx-panel-body .sxp-bake');
   await page.waitForTimeout(200);
   h.assert(await page.evaluate(() => /removes the original/.test(document.getElementById('sx-modal').textContent)), 'Apply permanently asks first, with a clear warning');

@@ -739,7 +739,7 @@
       find.addEventListener('click', function () { detect('all'); });
       row.appendChild(go); row.appendChild(find);
       s.appendChild(row);
-      pane.insertBefore(s, pane.children[1] || null);
+      pane.appendChild(s);   /* below Type on the page: filling one in comes first */
     }
     pane.appendChild(dataFold(fields.length > 0));
   }

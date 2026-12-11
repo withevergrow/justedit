@@ -87,6 +87,7 @@
     d.removeEventListener('keydown', onKey, true);
     if (!el) return;
     el.classList.remove('is-in');
+    try { global.dispatchEvent(new CustomEvent('le-done:hidden')); } catch (e) {}   /* le-pwa.js: the moment an install may be offered */
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 200);
   }
 
@@ -103,6 +104,8 @@
     }).map(function (n) { return n.getBoundingClientRect(); });
     var bottom = vw <= 640 ? 76 : gap, top = vw <= 640 ? 64 : 72;
     var cand = [{ r: 1, b: bottom }, { l: 1, b: bottom }, { r: 1, t: top }, { l: 1, t: top }];
+    /* a phone's sheet keeps its main button at the bottom: just above it is often free (an estimate, a note) */
+    if (vw <= 640) d.querySelectorAll('.pk-footer, [class*="foot"] .btn-primary, .sx-panel-body .btn-primary, .sx-panel-body .btn-gold').forEach(function (n) { var b = n.getBoundingClientRect(); if (b.height && b.top > vh * 0.4 && b.top < vh) cand.push({ r: 1, b: vh - b.top + 8 }); });
     var best = null;
     cand.forEach(function (c) {
       var w = r.width, h = r.height;
@@ -113,6 +116,7 @@
     var c = best.c;
     el.style.left = vw <= 640 ? '' : c.l ? gap + 'px' : 'auto';
     el.style.right = c.l && vw > 640 ? 'auto' : '';
+    if (vw <= 640 && c.t == null) el.style.bottom = c.b + 'px';
     if (c.t != null) { el.style.top = c.t + 'px'; el.style.bottom = 'auto'; }
   }
 
@@ -153,6 +157,7 @@
     el.addEventListener('mouseenter', function () { clearTimeout(timer); });
     el.addEventListener('focusin', function () { clearTimeout(timer); });
     el.addEventListener('mouseleave', arm);
+    try { global.dispatchEvent(new CustomEvent('le-note', { detail: 'done' })); } catch (e) {}   /* one message at a time (app.js) */
     d.body.appendChild(el);
     place(el);
     void el.offsetWidth;
@@ -162,5 +167,7 @@
     return el;
   }
 
+  /* On a phone the card gives way to the next message; with room to spare both can stay. */
+  global.addEventListener('le-note', function (e) { if (cur && e.detail !== 'done' && (global.innerWidth || 1024) <= 640) hide(); });
   LE.done = { version: 1, show: show, hide: hide, current: function () { return cur; }, shareLinks: shareLinks };
 })(window);

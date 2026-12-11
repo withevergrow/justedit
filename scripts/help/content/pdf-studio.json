@@ -486,7 +486,7 @@
         {
           "title": "Open the file and click Fill",
           "text": "Open the form and click **Fill** on the rail. On the **Fill in** tab, the panel tells you whether the PDF has fillable fields.",
-          "shot": { "name": "fill-panel", "alt": "A printed order form open in the studio with the Fill item on the rail ringed and the Fill panel open, showing Make this PDF fillable and Mark the page.", "caption": "The Fill panel for a form with no fields." }
+          "shot": { "name": "fill-panel", "alt": "A printed order form open in the studio with the Fill item on the rail ringed and the Fill panel open, showing Type on the page first.", "caption": "The Fill panel for a form with no fields." }
         },
         {
           "title": "If the form has fields, type into them",
@@ -495,8 +495,8 @@
         },
         {
           "title": "If the form is only printed, mark the page",
-          "text": "A printed form has no fields, so the panel says **This PDF has no fillable fields**. Under **Mark the page**, pick **Text**, **Check**, **Cross**, **Dot**, **Date** or **Signature**, then click the page where the answer goes.",
-          "shot": { "name": "fill-marks-tiles", "alt": "The Mark the page tiles Text, Check, Cross, Dot, Date and Signature all ringed in the Fill panel.", "caption": "The mark tools." }
+          "text": "A printed form has no fields, so the panel says so. Under **Type on the page**, pick **Text**, **Check**, **Cross**, **Dot**, **Date** or **Signature**, then click the page where the answer goes.",
+          "shot": { "name": "fill-marks-tiles", "alt": "The Type on the page tiles Text, Check, Cross, Dot, Date and Signature all ringed in the Fill panel.", "caption": "The mark tools." }
         },
         {
           "title": "Type or tick, then save",
@@ -513,7 +513,7 @@
         {
           "title": "Stamp my details",
           "text": "**Stamp my details** puts the details you saved on this device, such as your name, into the form. See [Fill forms from saved details](help:fill-forms-from-saved-details).",
-          "shot": { "name": "fill-stamp-details", "alt": "The Fill panel with the Stamp my details button ringed above Mark the page.", "caption": "Stamp my details." }
+          "shot": { "name": "fill-stamp-details", "alt": "The Fill panel with the Stamp my details button ringed under Type on the page.", "caption": "Stamp my details." }
         },
         {
           "title": "Import and export answers",

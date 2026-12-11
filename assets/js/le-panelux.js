@@ -864,7 +864,7 @@
   }
   /* Phones show the dialog as a bottom sheet with a grab handle. With LE.motion (le-motion.js) it moves like the studio's
      sheets: from the handle and the header always, from the text by the iOS and Android rules (LE.motion.grab); it rests at
-     its own height, at a peek when that is tall, or at full height when the text is longer; pulled or flicked down it closes. */
+     its own height, at a peek when that is tall, or at full height; pulled or flicked down it closes. */
   function dragSheet(m, sh) {
     var M = global.LE && global.LE.motion;
     if (!M || !M.sheet || !M.grab || !global.matchMedia) return;
@@ -873,10 +873,8 @@
       var hs = sh.style.height, ms = sh.style.maxHeight, vh = global.innerHeight;
       sh.style.height = ''; sh.style.maxHeight = '';
       var nat = sh.offsetHeight;
-      sh.style.maxHeight = 'none';
-      var all = sh.offsetHeight;
       sh.style.height = hs; sh.style.maxHeight = ms;
-      var full = Math.min(all, vh - 12), half = Math.min(nat, full), out = { half: half };
+      var full = vh - 8, half = Math.min(nat, full), out = { half: half };
       if (full > half + 24) out.full = full;
       if (half > vh * 0.3 + 64) out.peek = Math.round(vh * 0.3);
       return out;
@@ -954,7 +952,7 @@
     if (q0) { q0.__leHelpPressed = true; clearTimeout(showT); if (cardFor === q0) hideCard(); }
     var i = ev.target.closest && ev.target.closest('.le-help-i');
     if (!i) return;
-    ev.stopPropagation();   /* not a drag of the tile, not a press of the option */
+    if (ev.type !== 'touchstart' && ev.pointerType !== 'touch') ev.stopPropagation();   /* not a drag of the tile; a finger that lands here can still pull the sheet */
     if (ev.type !== 'pointerdown' || ev.pointerType !== 'mouse') return;
   }
   function onClick(ev) {

@@ -1021,3 +1021,10 @@
 :root:is([data-skin="aqua"], :not([data-skin])) .pg-kit [data-cat] .pg-pc-hue { background: var(--cat-tint); }
 :root:is([data-skin="aqua"], :not([data-skin])) .pg-kit:is([data-cat], .hs-page:has([data-hs-drop="photo"], [data-hs-drop="pdf"])) .pg-pc-hue svg,
 :root:is([data-skin="aqua"], :not([data-skin])) .pg-kit [data-cat] .pg-pc-hue svg { color: var(--cat); }
+/* Phone: the headline says what the page does, the button follows at once, and the longer words come after it. */
+@media (max-width: 639px) {
+  .pg-hero-copy:has(> .pg-answer):has(> .k-actions) { display: flex; flex-direction: column; }
+  .pg-hero-copy:has(> .k-actions) > .pg-answer { order: 2; margin-top: 16px; font-size: 16px; line-height: 1.55; }
+  .pg-hero-copy:has(> .k-actions) > .k-trust { order: 1; }
+  .pg-hero-copy > .k-actions { margin-top: 18px; }
+}

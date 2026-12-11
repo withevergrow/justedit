@@ -51,6 +51,7 @@
     "nav.openMenu": "Open menu",
     "nav.closeMenu": "Close menu",
     "header.search": "Search tools",
+    "header.searchShort": "Search",
     "header.appearance": "Appearance",
     "cta.photoStudio": "Start designing",
     "cta.pdfStudio": "Open PDF Studio",

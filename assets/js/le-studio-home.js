@@ -460,7 +460,7 @@
   function starts(c) {
     var coarse = c.coarse && c.coarse();
     return [
-      { id: 'open', s: 'open', icon: 'photo', t: 'Open a photo', l: "Edit, cut out, post", primary: true, help: 'home.start.open', run: function () { openPhoto(c); } },
+      { id: 'open', s: 'open', icon: 'photo', t: 'Open a photo', l: "Edit, crop, share", primary: true, help: 'home.start.open', run: function () { openPhoto(c); } },
       { id: 'social', s: 'sizes', icon: 'tpl', t: 'Social post', l: 'Pick a size', help: 'home.start.social', run: function () { sizeSheet(c); } },
       { id: 'cutout', s: 'cutout', icon: 'cut', t: 'Remove a background', l: 'One tap', help: 'home.start.cutout', run: function () { removeBackground(c); } },
       { id: 'invoice', icon: 'doc', t: 'Invoice or quote', l: 'Tax worked out', help: 'home.start.invoice', href: pdfUrl('panel=documents') },
@@ -693,7 +693,7 @@
       '<span class="sh-nav-h">On this device</span>' +
       '<a class="sh-nav-it" href="' + root() + 'brand-kit/" title="Brand kit">' + ic('layers') + '<span>Brand kit</span></a>' +
       '<button type="button" class="sh-nav-it" data-act="privacy" title="Privacy proof">' + ic('shield') + '<span>Privacy proof</span></button>' +
-      '<button type="button" class="sh-nav-it sh-nav-quiet" data-s="import" title="A design pack (.jepack) holds the design and its photos in one file">' + ic('file') + '<span>Open a design pack</span></button>' +
+      '<button type="button" class="sh-nav-it sh-nav-quiet" data-s="import" title="A design you saved to your device as a file (.jepack): the design and its photos together">' + ic('file') + '<span>Open a saved file</span></button>' +
       /* Powered by Evergrow (withevergrow.com), in a new tab so the studio stays open. */
       '<a class="sh-nav-it sh-nav-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Powered by Evergrow: get your business recommended on ChatGPT"><img class="sh-ic" data-src="' + root() + 'assets/img/evergrow/evergrow-mark-64.webp" width="18" height="18" alt="" decoding="async"><span>Powered by Evergrow</span></a></nav>';
   }

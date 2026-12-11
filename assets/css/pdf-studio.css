@@ -1327,7 +1327,7 @@ body.ps-drop .ps-dropveil { display: grid; }
   .ps-panel[data-snap="peek"], .ps-panel[data-snap="half"], .ps-panel[data-snap="full"] { transform: none; visibility: visible; }
   /* a peek: the title and the first controls, with the page in view above (dragged to from half, by the grip or a flick) */
   .ps-panel[data-snap="peek"] { height: min(32dvh, 280px); }
-  .ps-panel[data-snap="full"] { height: calc(100dvh - var(--top) - var(--tab) - env(safe-area-inset-bottom, 0px) - 10px); }
+  .ps-panel[data-snap="full"] { height: calc(100dvh - var(--tab) - env(safe-area-inset-bottom, 0px) - 8px); }
   .ps-panel.is-dragging { transition: none; }
   .ps-sheet-handle {
     display: grid;
@@ -2064,3 +2064,14 @@ body.ps-signed .ps-place { background: var(--btn-bg, var(--surface)); color: var
   .ps-panel .ps-sw:not(.ps-sw-custom) { position: relative; }
   .ps-panel .ps-sw:not(.ps-sw-custom)::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; }
 }
+/* Phone: the sheet's top takes one row (the grip sits over the title row), as in the Design Studio. */
+@media (max-width: 767px) {
+  .ps-sheet-handle { height: 16px; margin-bottom: -8px; position: relative; z-index: 2; }
+  .ps-panel-head { padding: 0 8px 0 16px; min-height: 44px; }
+  .ps-panel-title .ic { width: 28px; height: 28px; border-radius: 9px; }
+}
+/* A section's title sits next to its colour mark; a small note after it goes to the far side. */
+.ps-panel .ps-sec > .ps-sec-title { justify-content: flex-start; }
+.ps-panel .ps-sec > .ps-sec-title > small { margin-left: auto; }
+.ps-panel [data-pane="forms"] .ps-sec > .po-forms-cta { margin-top: 12px; }
+@media (max-width: 767px) { .ps-panel-head::before { inset: -8px 0 0; } }
