@@ -154,4 +154,19 @@ cases['390x664 recipe studio: the card that opens a photo keeps its whole button
   await page.context().close();
 };
 
+cases['phone: a pull down on the title row of the colours lowers them (it sent them to the full screen)'] = async ({ browser, base, h }) => {
+  const c = new mc.Crawler({ engine: 'chromium', size: '390x664', base });
+  await c.open(browser);
+  const page = c.page;
+  await page.evaluate(() => window.LEStudio.useSample());
+  await page.waitForTimeout(1000);
+  await page.evaluate(() => window.LEStudio.colorPop(document.querySelector('#sx-tool button'), { value: '#336699', title: 'Colour', onChange: function () {} }));
+  await page.waitForTimeout(900);
+  const r0 = await page.evaluate(() => document.querySelector('#sx-pop .sx-pop-head').getBoundingClientRect().top + 20);
+  await c.swipe({ x: 120, y: r0 }, 120, { steps: 5, pace: 10, rest: 600 });
+  const a = await page.evaluate(() => { const p = document.getElementById('sx-pop'); return { open: !p.hidden, top: Math.round(p.getBoundingClientRect().top) }; });
+  h.assert(!a.open || a.top > r0, 'lower or closed, never up: ' + JSON.stringify(a) + ' from ' + r0);
+  await c.ctx.close();
+};
+
 module.exports = cases;

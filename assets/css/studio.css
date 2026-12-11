@@ -1561,7 +1561,7 @@ select.sx-input { padding-right: 28px; }
   .sx-pop-grip i { width: 44px; height: 5px; border-radius: 99px; background: var(--border-hover, rgba(0, 0, 0, 0.2)); }
   .sx-pop-gx { position: absolute; right: 8px; top: 4px; display: inline-flex; align-items: center; gap: 6px; min-height: 40px; padding: 0 12px; border: 0; border-radius: 999px; background: var(--hover, rgba(0, 0, 0, 0.05)); color: var(--ink); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
   .sx-pop-gx .sx-ic { width: 16px; height: 16px; }
-  .sx-pop.is-sheet .sx-pop-grip + .sx-pop-head { top: 30px; }
+  .sx-pop.is-sheet .sx-pop-grip + .sx-pop-head { top: 30px; touch-action: none; }   /* the title row is a handle, as the grip is: a pull down on it sent the colours to the full screen */
   .sx-pop.is-sheet .sx-mm::before { display: none; }   /* the Menu drew its own handle; the shared grip replaces it */
   .sx-pop.is-sheet.sx-pop-app .sx-pop-grip { height: 52px; }
   .sx-pop.is-sheet.sx-pop-app .sx-pop-grip i { margin-top: -18px; }
