@@ -389,7 +389,7 @@
     dlg.showModal();
     liftToast(c, dlg);
     render();
-    setTimeout(function () { var b = dlg.querySelector('.bw-drop-btn'); if (b && dlg.open) b.focus(); }, 40);
+    setTimeout(function () { var b = dlg.querySelector('.bw-drop-btn'); if (b && dlg.open) b.focus({ preventScroll: true }); }, 40);
     return api;
   }
   function onEsc() {

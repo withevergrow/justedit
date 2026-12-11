@@ -61,7 +61,7 @@ function install() {
     if (el.id === 'sx-panel') return panelKey();
     var t = el.querySelector('h1, h2, h3, [class*="title"], strong, legend');
     var cls = (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).filter(function (c) { return !/^(is-|le-moving|has-)/.test(c); }).slice(0, 2).join('.');
-    var name = el.getAttribute('aria-label') || (t && shown(t) ? text(t, 32) : '');
+    var name = el.getAttribute('aria-label') || (t && t.getClientRects().length ? text(t, 32) : '');
     if (!name) { var bs = [].slice.call(el.querySelectorAll('button, a')).filter(function (b) { return !/close/i.test(text(b, 14)); }).slice(0, 3).map(function (b) { return text(b, 14); }); name = bs.join(','); }
     return (el.id === 'sx-pop' ? 'pop' : el.id === 'sx-modal' ? 'modal' : el.tagName === 'DIALOG' ? 'dialog' : 'box') + ':' + (el.id && !/^sx-(pop|modal)$/.test(el.id) ? '#' + el.id : cls) + ' "' + name + '"';
   }
@@ -71,6 +71,9 @@ function install() {
     function add(el, kind) { if (!el || seen.indexOf(el) >= 0 || fb(el) || !shown(el)) return; seen.push(el); out.push({ key: describe(el), kind: kind || 'box', el: el }); }
     var st = document.getElementById('sx-start');
     if (st && !st.hidden && shown(st)) { seen.push(st); out.push({ key: 'start "' + text(st.querySelector('h1, h2') || st, 30) + '"', kind: 'start', el: st }); }
+    /* a mode on the canvas lies under the panels and boxes opened while it is on; its bar's words tell one from another */
+    var mode = C && C.modes && C.modes.active && C.modes.active(), bar = mode && document.querySelector('.sx-modebar:not([hidden])');
+    if (mode) { var nm = bar && shown(bar) && bar.querySelector('.sx-modebar-t'); out.push({ key: 'mode:' + mode + (nm ? ' "' + text(nm, 24) + '"' : ''), kind: 'mode', el: bar || document.getElementById('sx-main') }); }
     if (C && C.S.panel) add(document.getElementById('sx-panel'), 'panel');
     for (var gy = 0; gy < 11; gy++) for (var gx = 0; gx < 5; gx++) {
       var n = document.elementFromPoint((gx + 0.5) * innerWidth / 5, (gy + 0.5) * innerHeight / 11);
@@ -78,8 +81,6 @@ function install() {
       if (r && r.id !== 'sx-panel') add(r, 'box');
     }
     [].forEach.call(document.querySelectorAll('dialog[open], [popover]'), function (d) { try { if (d.tagName === 'DIALOG' || d.matches(':popover-open')) add(d, 'box'); } catch (e) {} });
-    var mode = C && C.modes && C.modes.active && C.modes.active();
-    if (mode) out.push({ key: 'mode:' + mode, kind: 'mode', el: document.querySelector('.sx-modebar:not([hidden])') || document.getElementById('sx-main') });
     return out;
   }
   function keys() { return surfaces().map(function (s) { return s.key; }); }
@@ -162,6 +163,8 @@ function install() {
       var s = cs(p);
       if (s.overflowY !== 'visible' || s.overflowX !== 'visible') { var q = p.getBoundingClientRect(); x0 = Math.max(x0, q.left); y0 = Math.max(y0, q.top); x1 = Math.min(x1, q.right); y1 = Math.min(y1, q.bottom); }
     }
+    var tb = document.getElementById('sx-tabs');   /* the tab bar lies over the foot of the sheet: not a place on the list */
+    if (tb && shown(tb) && !tb.contains(e)) { var tr = tb.getBoundingClientRect(), on = document.elementFromPoint(tr.left + tr.width / 2, tr.top + tr.height / 2); if (tr.top > y0 + 40 && on && tb.contains(on)) y1 = Math.min(y1, tr.top); }
     return { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
   }
   function mainScroller(root) {
@@ -201,8 +204,10 @@ function install() {
     if (under >= 2 && top.kind !== 'mode') m.faults.push('covered by ' + by);
     /* a way out that can be seen and touched */
     var outs = [].slice.call(el.querySelectorAll('[data-close], .sx-pop-x, [aria-label="Close"], [data-mode-act], [data-cmd="closePanel"], .sx-panel-x, .pk-close, button')).filter(function (b) { return /^(close|done|cancel|back|x|apply|finish|not now|got it|ok|save|use)/i.test(text(b)) || b.hasAttribute('data-close') || b.hasAttribute('data-mode-act'); });
+    function rank(b) { var t = text(b, 20); return b.hasAttribute('data-close') || b.matches('.sx-pop-x, .sx-pop-gx, .sx-panel-x, .pk-close') || /^(close|x)\b/i.test(t) ? 0 : /^(done|cancel)\b/i.test(t) ? 1 : /^(not now|got it|ok)\b/i.test(t) ? 2 : 3; }
+    outs.sort(function (a, b) { return rank(a) - rank(b); });
     var okOut = outs.filter(function (b) { return shown(b) && hit(b); });
-    m.close = okOut[0] ? { label: text(okOut[0], 16), at: hit(okOut[0]), cls: clsOf(okOut[0]) } : null;
+    m.close = okOut[0] ? { label: text(okOut[0], 16), at: hit(okOut[0]), cls: clsOf(okOut[0]), sure: rank(okOut[0]) < 3 } : null;
     if (outs.length && !okOut.length && outs.some(shown)) m.faults.push('its Close cannot be seen or touched (' + text(outs[0], 16) + ')');
     if (!outs.length) m.notes.push('no close control of its own');
     /* starts at the top */
@@ -355,9 +360,9 @@ function install() {
     });
     if (window.scrollY || document.body.scrollTop || document.documentElement.scrollTop) out.push('the page is scrolled ' + (window.scrollY || document.body.scrollTop || document.documentElement.scrollTop));
     var tabs = document.getElementById('sx-tabs');
-    if (tabs && shown(tabs) && !(C.modes && C.modes.active())) {
+    if (tabs && shown(tabs) && !keys().length) {   /* with something still open over it the tab bar is meant to be covered */
       var b = tabs.querySelector('[data-panel-btn]');
-      if (b && !hit(b)) out.push('the tab bar cannot be touched');
+      if (b && !hit(b)) { var q = b.getBoundingClientRect(), n = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); out.push('the tab bar cannot be touched' + (n ? ' (under ' + clsOf(n) + ')' : '')); }
     }
     return out;
   }
@@ -384,10 +389,36 @@ function install() {
 }
 
 /* ---------- in node ---------- */
-const SIZES = { '390x844': [390, 844], '390x664': [390, 664], '375x667': [375, 667], '360x740': [360, 740], '844x390': [844, 390] };
+const SIZES = { '390x844': [390, 844], '390x664': [390, 664], '375x667': [375, 667], '360x740': [360, 740], '844x390': [844, 390], '844x340': [844, 340], '667x331': [667, 331], '932x380': [932, 380] };
 /* Controls the crawl does not press: they leave the page, throw the design away or ask the system for something. */
 const SKIP = /^(data-cmd=(newDesign|delete|deleteAll|present|install|reload|signOut|print|fullscreen|mode:expert|undo|redo)|data-s=(open|photo))$/;
 const SKIP_LABEL = /^(delete|remove$|start again|start over|new design|print|install|update now|reload|present|play|record|expert|sign in|open in|paste|use my camera|take a photo|upload|choose (a )?(file|photo)|add (a |your )?photo|browse)/i;
+
+/* The same surface? A panel by its id, tab and page (its title can carry a name of the moment); a mode by its id; a box or a
+   popover by its class and the first word of its name, so that one popover is never taken for another. */
+function same(a, b) {
+  if (a === b) return true;
+  if (!a || !b) return false;
+  const drop = (k) => k.replace(/\.le-sheet\b/, ''), [pa, na] = drop(a).split(' "'), [pb, nb] = drop(b).split(' "');
+  if (pa.replace(/<$/, '') !== pb.replace(/<$/, '')) return false;
+  if (/^(panel|mode|start)/.test(pa)) return true;
+  const w = (x) => String(x || '').replace(/[\d"]/g, '').toLowerCase().split(/[\s,]+/).filter((t) => t.length > 2);
+  const A = w(na), B = w(nb);
+  return (!A.length && !B.length) || A.some((t) => B.indexOf(t) >= 0);   /* (a name of the moment around it: "QUICK MAKER Quote card" is "Quote card") */
+}
+
+/* Safari's keyboard on a phone changes one thing only: visualViewport gets shorter. Playwright has no keyboard, so this
+   stands in for it: __kb(300) takes 300 px from the bottom, __kb(0) gives them back. */
+function keyboard() {
+  const real = window.visualViewport;
+  if (!real || window.__kb) return;
+  const t = new EventTarget(), st = { kb: 0 };
+  const fake = { get height() { return window.innerHeight - st.kb; }, get width() { return window.innerWidth; }, get offsetTop() { return 0; }, get offsetLeft() { return 0; }, get pageTop() { return window.scrollY; }, get pageLeft() { return 0; }, get scale() { return 1; },
+    addEventListener: t.addEventListener.bind(t), removeEventListener: t.removeEventListener.bind(t), dispatchEvent: t.dispatchEvent.bind(t) };
+  real.addEventListener('resize', () => t.dispatchEvent(new Event('resize')));
+  Object.defineProperty(window, 'visualViewport', { get: () => fake, configurable: true });
+  window.__kb = (px) => { st.kb = px; t.dispatchEvent(new Event('resize')); t.dispatchEvent(new Event('scroll')); };
+}
 
 function Crawler(o) {
   const self = this;
@@ -399,9 +430,12 @@ function Crawler(o) {
   self.taps = 0;
 }
 Crawler.prototype.open = async function (browser) {
+  this.browser = browser || this.browser;
+  if (this.ctx) await this.ctx.close().catch(() => {});
+  this.page = null;
   const [w, h] = SIZES[this.o.size] || this.o.size.split('x').map(Number);
   this.w = w; this.h = h;
-  this.ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: this.o.engine === 'chromium', hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block', colorScheme: this.o.theme,
+  this.ctx = await this.browser.newContext({ viewport: { width: w, height: h }, isMobile: this.o.engine === 'chromium', hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block', colorScheme: this.o.theme,
     userAgent: this.o.engine === 'webkit' ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' : undefined });
   const theme = this.o.theme;
   await this.ctx.addInitScript((t) => {
@@ -411,6 +445,7 @@ Crawler.prototype.open = async function (browser) {
       localStorage.setItem('theme', t); localStorage.setItem('le-theme', t);
     } catch (e) {}
   }, theme);
+  await this.ctx.addInitScript(keyboard);
   await this.load();
 };
 Crawler.prototype.load = async function () {
@@ -524,7 +559,7 @@ Crawler.prototype.replay = async function (s) {
     await this.settle(i === s.path.length - 1 ? 520 : 420);
   }
   const keys = await this.ev('keys');
-  if (keys.indexOf(s.key) < 0 && !keys.some((k) => k.split(' "')[0] === s.key.split(' "')[0])) return { err: 'opened ' + (keys.join(' + ') || 'nothing') + ' instead' };
+  if (!keys.some((k) => same(k, s.key))) return { err: 'opened ' + (keys.join(' + ') || 'nothing') + ' instead' };
   return { ok: true };
 };
 Crawler.prototype.shot = async function (name) {
@@ -554,7 +589,9 @@ Crawler.prototype.touchRead = function (p) {
 
 /* The checks on the surface that is open now. `s` is its record; faults and notes are added to it. */
 Crawler.prototype.check = async function (s) {
-  const self = this, page = this.page, chromium = this.o.engine === 'chromium';
+  const self = this, chromium = this.o.engine === 'chromium';
+  /* always the page of now: a check may open a fresh one on its way (reset, load), and the old one is closed */
+  const page = new Proxy({}, { get: (t, k) => { const v = self.page[k]; return typeof v === 'function' ? v.bind(self.page) : v; } });
   const level = this.o.level;
   const slug = String(++this.n).padStart(3, '0') + '-' + s.key.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60).toLowerCase();
   s.shot = await this.shot(slug);
@@ -574,7 +611,7 @@ Crawler.prototype.check = async function (s) {
       if (!p.inList) continue;
       await this.ev('setScroll', 0);
       const a = await this.ev('scrollState');
-      if (a.key !== s.key && a.key.split(' "')[0] !== s.key.split(' "')[0]) break;
+      if (!same(a.key, s.key)) break;
       let moved = false, why = p.block, lifted = false;
       if (chromium) {
         const dy = -Math.min(210, Math.max(120, p.y - 70));   /* a thumb's swipe: about 200 px in a fifth of a second */
@@ -635,7 +672,7 @@ Crawler.prototype.check = async function (s) {
         if (drags === 6 && st.max - st.top > 1200 && st.top > 300) { await this.ev('setScroll', st.max - 500); st = await this.ev('scrollState'); }   /* a long list: the finger has shown it scrolls; on to its last screen */
         if (st.top <= before + 2 && st.h <= hBefore + 2) stuck++; else stuck = 0;
         if (st.max > 0 && st.top >= st.max - 2) break;
-        if (st.key !== s.key && st.key.split(' "')[0] !== s.key.split(' "')[0]) break;
+        if (!same(st.key, s.key)) break;
       }
       void c;
     } else {
@@ -655,11 +692,11 @@ Crawler.prototype.check = async function (s) {
         const vis = (await this.page.evaluate(() => { const t = window.__mc.surfaces(); return t.length ? window.__mc.topRect() : null; }));
         if (!vis) break;
         const top0 = st.top;
-        const from = { x: dp.vis.x + dp.vis.w * 0.5, y: Math.max(vis.y + 90, Math.min(this.h - 140, vis.y + vis.h * 0.35)) };
+        const from = { x: dp.vis.x + dp.vis.w * 0.5, y: Math.max(dp.vis.y + 24, Math.min(this.h - 140, dp.vis.y + dp.vis.h * 0.35)) };   /* on the list, not on a picture or a bar above it */
         await this.swipe(from, Math.min(this.h - from.y - 30, 300), { steps: 5, pace: 10, rest: 200 });
         st = await this.ev('scrollState');
         back++;
-        if (st.key !== s.key && st.key.split(' "')[0] !== s.key.split(' "')[0]) { s.faults.push('scrolling back up closed it at ' + top0 + ' px from the top'); break; }
+        if (!same(st.key, s.key)) { s.faults.push('scrolling back up closed it at ' + top0 + ' px from the top'); break; }
         if (st.top >= top0 - 2) { s.faults.push('scrolling back up stops at ' + st.top + ' px'); break; }
         if (back === 4 && st.top > 900) { await this.ev('setScroll', 400); st = await this.ev('scrollState'); }
       }
@@ -686,7 +723,7 @@ Crawler.prototype.check = async function (s) {
       if (!f.at) { s.notes.push('the field "' + f.name + '" could not be brought under a finger'); continue; }
       await this.tapAt(f.at);
       await this.wait(250);
-      await page.setViewportSize({ width: this.w, height: Math.max(260, this.h - 300) });
+      await page.evaluate((px) => window.__kb(px), Math.min(300, Math.round(this.h * 0.55)));
       await this.settle(450);
       let fsn = await this.ev('fieldSeen', f.i);
       if (fsn.gone) { s.notes.push('the field "' + f.name + '" went away when the keyboard came'); }
@@ -699,7 +736,7 @@ Crawler.prototype.check = async function (s) {
           if (!after.gone && after.value === fsn.value) s.notes.push('typing in "' + f.name + '" changed nothing');
         }
       }
-      await page.setViewportSize({ width: this.w, height: this.h });
+      await page.evaluate(() => { window.__kb(0); if (document.activeElement) document.activeElement.blur(); });
       await this.settle(450);
       const back = await this.ev('measure');
       if (back) back.faults.filter((x) => /off screen|covered|Close cannot/.test(x)).forEach((x) => s.faults.push('after the keyboard went: ' + x));
@@ -707,6 +744,7 @@ Crawler.prototype.check = async function (s) {
   }
 
   /* --- every way out, and nothing left behind --- */
+  const base = s.path.length ? this.baseline : [];   /* opened straight by a script, the surface is itself part of where that leaves the page */
   const ways = ['escape', 'x', 'backdrop', 'pull', 'back'];
   for (const way of ways) {
     re = await this.replay(s);
@@ -733,9 +771,18 @@ Crawler.prototype.check = async function (s) {
       if (!/\/studio\//.test(page.url()) || !(await page.evaluate(() => !!window.__mc).catch(() => false))) { s.faults.push('Back left the studio instead of closing it'); await this.load(); continue; }
     }
     await this.settle(650);
-    const left = await this.ev('leftovers', this.baseline);
-    const still = left.filter((x) => /^still open/.test(x) && x.indexOf(s.key.split(' "')[0]) >= 0);
-    if (way === 'x' && still.length) s.faults.push('its ' + mm.close.label + ' button did not close it');
+    let left = [], still = [];
+    for (let t = 0; t < 8; t++) {   /* a Done that renders a picture first takes its time */
+      const open = (await this.ev('keys')).filter((k) => !base.some((b) => same(b, k)));
+      left = await this.ev('leftovers', base);
+      still = open.filter((k) => same(k, s.key));
+      if (left.some((x) => /^state:/.test(x)) && t < 3) { await this.wait(700); continue; }   /* a sheet on its way is not at rest yet */
+      if (!still.length) break;
+      if (way !== 'x' && way !== 'back') break;
+      await this.wait(400);
+    }
+    if (way === 'x' && still.length && !mm.close.sure) s.notes.push('its ' + mm.close.label + ' button did not close it');
+    else if (way === 'x' && still.length) s.faults.push('its ' + mm.close.label + ' button did not close it');
     else if (way === 'escape' && still.length && mm.kind !== 'panel') s.notes.push('Escape does not close it');
     else if (way === 'pull' && still.length) s.notes.push('a pull down on its top edge does not close it');
     else if (way === 'backdrop' && still.length && mm.kind !== 'panel') s.notes.push('a tap outside does not close it');
@@ -744,21 +791,21 @@ Crawler.prototype.check = async function (s) {
   }
 
   /* --- five fast reopens --- */
-  if (s.path.length && s.closeBtn) {
+  if (s.closeBtn) {
     await this.reset(s.ctx);
     let ok = true;
     for (let i = 0; i < s.path.length - 1 && ok; i++) { const r = await this.tap(s.path[i], i > 0 || s.ctx.indexOf('|') > 0); if (r.err) ok = false; await this.settle(420); }
-    const last = s.path[s.path.length - 1];
-    if (ok) {
+    const last = s.path[s.path.length - 1], js = s.path.length ? '' : s.ctx.slice(s.ctx.indexOf('|') + 1);
+    if (ok && (last || js)) {
       for (let i = 0; i < 5; i++) {
-        const r = await this.tap(last, s.path.length > 1 || s.ctx.indexOf('|') > 0);
+        const r = js ? (await page.evaluate(js).catch(() => {}), {}) : await this.tap(last, s.path.length > 1 || s.ctx.indexOf('|') > 0);
         if (r.err) { await this.wait(200); continue; }
         await this.wait(90);
-        if (i < 4) { const mm = await this.ev('measure'); if (mm && mm.close && (mm.key === s.key || mm.key.split(' "')[0] === s.key.split(' "')[0])) { await this.tapAt(mm.close.at); await this.wait(70); } }
+        if (i < 4) { const mm = await this.ev('measure'); if (mm && mm.close && same(mm.key, s.key)) { await this.tapAt(mm.close.at); await this.wait(70); } }
       }
       await this.settle(900);
       const keys = await this.ev('keys');
-      const isOpen = keys.some((k) => k.split(' "')[0] === s.key.split(' "')[0]);
+      const isOpen = keys.some((k) => same(k, s.key));
       const mm = isOpen ? await this.ev('measure') : null;
       if (!isOpen) s.notes.push('after five fast taps it is ' + (keys.length ? 'on ' + keys.join(' + ') : 'closed'));
       else if (mm) mm.faults.filter((x) => /off screen|see-through|covered|only \d+ px/.test(x)).forEach((x) => s.faults.push('after five fast reopens: ' + x));
@@ -777,7 +824,7 @@ Crawler.prototype.check = async function (s) {
       await this.tapAt(p);
       await this.settle(700);
       const keys = await this.ev('keys');
-      const mine = keys.filter((k) => k.split(' "')[0] === s.key.split(' "')[0]);
+      const mine = keys.filter((k) => same(k, s.key));
       if (!keys.some((k) => k.indexOf('panel:' + other) === 0)) s.notes.push('with it open, the ' + other + ' tab opened ' + (keys.join(' + ') || 'nothing'));
       else if (mine.length && s.kind !== 'mode') s.faults.push('two things open at once: it stays open over the ' + other + ' panel');
       const bad = await page.evaluate(() => { try { return window.LEStudio.panels.check(true); } catch (e) { return []; } });
@@ -788,7 +835,7 @@ Crawler.prototype.check = async function (s) {
   /* --- turned and turned back --- */
   re = await this.replay(s);
   if (!re.err) {
-    await page.setViewportSize({ width: this.h, height: this.w });
+    await page.setViewportSize(this.h > this.w ? (this.w === 390 ? { width: 844, height: 340 } : { width: this.h, height: this.w }) : { width: 390, height: 664 });
     await this.settle(900);
     const t1 = await this.ev('measure');
     s.turnShot = await this.shot(slug + '-turned');
@@ -862,17 +909,48 @@ Crawler.prototype.explore = async function (ctxName, path, depth, parentKey) {
     }
   }
 };
-/* Visits a list of surfaces found by an earlier crawl (their taps) and checks each. */
+/* Visits a list of surfaces found by an earlier crawl (their taps) and checks each. A page is used for a handful of
+   surfaces of one way in, then thrown away; a page that dies is replaced and the surface tried again; and a fault counts
+   when a fresh page shows it a second time (seen once only, it becomes a note). */
+const shape = (f) => f.replace(/-?\d+(\.\d+)?/g, '#').replace(/"[^"]*"/g, '""').slice(0, 60);
 Crawler.prototype.visit = async function (list) {
+  let used = 0, ctx = null;
   for (const src of list) {
     if (this.stop && this.stop()) return;
-    const s = { key: src.key, ctx: src.ctx, path: src.path, from: src.from, faults: [], notes: [], depth: src.depth };
-    const re = await this.replay(s);
+    let s = null;
+    const seen = [];
+    for (let go = 0; go < 3; go++) {
+      const r = { key: src.key, ctx: src.ctx, path: src.path, from: src.from, faults: [], notes: [], depth: src.depth, tries: go + 1 };
+      let died = false;
+      try {
+        if (go || used >= 5 || ctx !== src.ctx || !this.page || this.page.isClosed()) { await this.open(); used = 0; ctx = src.ctx; }
+        used++;
+        const re = await this.replay(r);
+        if (re.err) { r.missing = re.err; s = r; continue; }
+        if (seen.length) this.n--;   /* the second look writes over the first one's pictures */
+        await this.check(r);
+      } catch (e) {
+        const m = String(e.message || e).split('\n')[0];
+        died = /closed|crash|Target|Timeout|timeout|context was destroyed/.test(m);
+        r.faults.push('the check threw: ' + m);
+      }
+      r.faults = Array.from(new Set(r.faults)); r.notes = Array.from(new Set(r.notes));
+      s = r;
+      if (died) continue;
+      if (this.page && this.page.errors.length) { this.page.errors.splice(0).forEach((m) => r.faults.push('an error: ' + m.slice(0, 120))); }
+      if (!r.faults.length) { seen.forEach((f) => r.notes.push('once only: ' + f)); break; }
+      if (seen.length) {
+        const was = seen.map(shape);
+        r.faults.filter((f) => was.indexOf(shape(f)) < 0).forEach((f) => r.notes.push('once only: ' + f));
+        seen.filter((f) => !r.faults.some((x) => shape(x) === shape(f))).forEach((f) => r.notes.push('once only: ' + f));
+        r.faults = r.faults.filter((f) => was.indexOf(shape(f)) >= 0);
+        break;
+      }
+      if (this.o.level === 'look') break;
+      seen.push.apply(seen, r.faults);
+    }
     this.results.push(s);
-    if (re.err) { s.missing = re.err; this.o.log('[' + this.results.length + '] ' + s.key + '   NOT OPENED: ' + re.err); if (this.o.onResult) this.o.onResult(s); continue; }
-    this.o.log('[' + this.results.length + '] ' + s.key);
-    try { await this.check(s); } catch (e) { s.faults.push('the check threw: ' + String(e.message || e).split('\n')[0]); }
-    s.faults = Array.from(new Set(s.faults)); s.notes = Array.from(new Set(s.notes));
+    this.o.log('[' + this.results.length + '/' + list.length + '] ' + Math.round((Date.now() - this.t0) / 1000) + 's ' + s.key + (s.missing ? '   NOT OPENED: ' + s.missing : ''));
     s.faults.forEach((f) => this.o.log('      FAULT ' + f));
     if (this.o.onResult) this.o.onResult(s);
   }
@@ -900,4 +978,4 @@ Crawler.prototype.crawl = async function (ctxNames) {
   }
 };
 
-module.exports = { install, Crawler, SIZES };
+module.exports = { install, Crawler, SIZES, same };

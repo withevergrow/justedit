@@ -4266,3 +4266,8 @@ body:not(.sx-body):not(.ps-body) :is(.le-dialog input, .le-apps-find input, .xp-
   :is(.breadcrumbs, .pg-crumbs, .rl-crumbs, .ag-crumbs) a { position: relative; }
   :is(.breadcrumbs, .pg-crumbs, .rl-crumbs, .ag-crumbs) a::after { content: ""; position: absolute; inset: 50% -8px auto; height: 44px; transform: translateY(-50%); }
 }
+
+/* A phone on its side: nothing to read or tap lies under the notch (every page covers the whole screen). The Design Studio does its own (studio.css). */
+@media (max-height: 500px) and (pointer: coarse) {
+  body:not(.sx-body) { padding-left: env(safe-area-inset-left, 0px); padding-right: env(safe-area-inset-right, 0px); }
+}

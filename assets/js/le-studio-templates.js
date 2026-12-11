@@ -879,7 +879,7 @@
       '<div class="tpgx-sheet">' +
         '<header class="tpgx-head"><div class="tpgx-title"><h2 id="tpgx-title">Templates</h2><span class="tpgx-count" aria-hidden="true"></span></div>' +
           '<div class="tpgx-search-slot"></div>' +
-          '<button type="button" class="sx-iconbtn tpgx-close" aria-label="Close the template gallery">' + (c && c.ic ? c.ic('x') : '×') + '</button></header>' +
+          '<button type="button" class="sx-iconbtn tpgx-close has-label" aria-label="Close the template gallery" title="Close the template gallery">' + (c && c.ic ? c.ic('x') : '×') + '<span>Close</span></button></header>' +
         '<div class="tpgx-filters"></div>' +
         '<div class="tpgx-body"><div class="tpgx-grid"></div></div>' +
         '<span class="tpgx-live" role="status" aria-live="polite" aria-atomic="true"></span>' +
@@ -935,7 +935,7 @@
       var counts = {};
       ix.templates.forEach(function (t) { counts[t.size] = (counts[t.size] || 0) + 1; });
       var opt = function (host, v, text) { var x = document.createElement('option'); x.value = v; x.textContent = text; host.appendChild(x); return x; };
-      opt(sel, 'all', 'All sizes · ' + ix.count);
+      opt(sel, 'all', 'All sizes');
       var groups = {};
       ix.sizes.forEach(function (s) {
         if (!counts[s.id]) return;

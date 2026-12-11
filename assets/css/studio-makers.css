@@ -399,12 +399,12 @@ body.mk-open .sx-toast { z-index: 1300; bottom: calc(var(--mk-foot, 140px) + 10p
 body.mk-open .sx-toast { pointer-events: none; }
 body.mk-open .sx-toast .sx-toast-act { pointer-events: auto; }
 
-/* Small phones held upright (an iPhone SE is 320 x 568): the big preview, the header and the two rows of buttons left
+/* Small phones held upright (an iPhone SE is 320 x 568 or 375 x 667, an iPhone 13 in Safari 390 x 664): the big preview, the header and the two rows of buttons left
    about 100px for the form, less than one style card. The preview is a third of the screen, the header loses its
    eyebrow, and Cancel sits beside Make it. */
-@media (max-width: 899px) and (max-height: 620px) and (orientation: portrait) {
-  .mk-sheet:not(.is-kbd) .mk-preview { height: 30vh; min-height: 132px; padding: 8px 16px; }
-  .mk-sheet:not(.is-kbd) .mk-body { scroll-padding-top: calc(30vh + 12px); }
+@media (max-width: 899px) and (max-height: 700px) and (orientation: portrait) {
+  .mk-sheet:not(.is-kbd) .mk-preview { height: min(30vh, 172px); min-height: 132px; padding: 8px 16px; }
+  .mk-sheet:not(.is-kbd) .mk-body { scroll-padding-top: calc(min(30vh, 172px) + 12px); }
   .mk-sheet .mk-eyebrow { display: none; }
   .mk-sheet .mk-head { padding-top: 6px; padding-bottom: 6px; }
   .mk-sheet .mk-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; padding-bottom: 8px; }

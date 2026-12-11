@@ -1353,7 +1353,7 @@
         sp6.querySelector('.sx-sec-body').appendChild(c.ui.slider({ label: 'Letter spacing', min: -10, max: 60, value: Math.round((l.letterSpacing || 0) / l.size * 100), onInput: function (v, key) { var cur = c.L(l.id); c.patch(ids, { letterSpacing: v / 100 * cur.size }, key); } }));
         sp6.querySelector('.sx-sec-body').appendChild(c.ui.slider({ label: 'Line height', min: 70, max: 250, value: Math.round((l.lineHeight || 1.2) * 100), reset: 120, fmt: function (v) { return (v / 100).toFixed(2); }, onInput: function (v, key) { c.patch(ids, { lineHeight: v / 100 }, key); } }));
         b6.appendChild(c.ui.seg([['left', 'Left', 'alignL'], ['center', 'Center', 'alignC'], ['right', 'Right', 'alignR']], l.align || 'center', function (v) { c.patch(ids, { align: v }); }, 'sx-seg-sm'));
-        b6.appendChild(c.ui.swatchBtn(l.fill || l.color, 'Text color', function (b) { c.colorPop(b, { value: l.fill || l.color, gradient: true, title: 'Text color', onChange: function (v, key) { if (typeof v === 'string') c.patch(ids, { color: v, fill: null }, key); else if (v && v.colors) c.patch(ids, { fill: { type: v.type, colors: v.colors, angle: v.angle || 0 }, color: v.colors[0] }, key); } }); }));
+        b6.appendChild(c.ui.swatchBtn(l.fill || l.color, 'Text color', function (b) { c.colorPop(b, { value: l.fill || l.color, gradient: true, title: 'Text colour', onChange: function (v, key) { if (typeof v === 'string') c.patch(ids, { color: v, fill: null }, key); else if (v && v.colors) c.patch(ids, { fill: { type: v.type, colors: v.colors, angle: v.angle || 0 }, color: v.colors[0] }, key); } }); }));
         body.appendChild(s6);
         body.appendChild(sp6);
       } else if (l.type === 'image') {

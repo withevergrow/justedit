@@ -257,6 +257,8 @@
     /* the list comes back where it was left */
     if (body && body.addEventListener) {
       if (scrollOf) scrollOf.el.removeEventListener('scroll', scrollOf.fn);
+      /* the place in the gallery is for a redraw; opened anew (a tab, or closed and opened again) it starts at its top */
+      if (c.S && c.S.freshAt && Date.now() - c.S.freshAt < 600) ST.scroll = 0;
       var want = ST.scroll || 0;
       scrollOf = { el: body, fn: function () { if (ST.view === 'gallery' && host.isConnected) ST.scroll = body.scrollTop; } };
       body.addEventListener('scroll', scrollOf.fn, { passive: true });

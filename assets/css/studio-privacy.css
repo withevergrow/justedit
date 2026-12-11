@@ -45,3 +45,4 @@
 .sxp-chip { padding: 3px 10px; border-radius: var(--r-pill); background: var(--surface-2); color: var(--muted); font-size: 12px; font-weight: 640; }
 .sxp-link { min-height: 44px; text-decoration: none; }
 @media (prefers-reduced-motion: reduce) { .sxp-mode { transition: none; } }
+@media (min-width: 768px) and (max-width: 1023px) { .sxp-draw { z-index: 8; } }   /* the floating panel (9) stays above it: its buttons could not be pressed */

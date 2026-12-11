@@ -883,7 +883,7 @@
       document.addEventListener('keydown', keys, true);
       global.addEventListener('resize', shutNow);
       global.addEventListener('scroll', shutNow, true);
-      requestAnimationFrame(function () { if (!menu) return; menu.classList.add('is-on'); var on = menu.querySelector('.bp-menu-item.is-on') || items()[0]; if (on) on.focus({ preventScroll: true }); });
+      requestAnimationFrame(function () { if (!menu) return; menu.classList.add('is-on'); var on = menu.querySelector('.bp-menu-item.is-on') || items()[0]; if (on) on.focus({ preventScroll: true }); menu.scrollTop = 0; });
     }
     chip.addEventListener('click', openMenu);
     chip.addEventListener('keydown', function (e) { if (e.key === 'ArrowDown' && !menu) { e.preventDefault(); openMenu(); } });

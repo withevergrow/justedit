@@ -59,7 +59,7 @@
     c.E.stage.classList.add('is-painting');
     /* Pasting is a studio mode: the mode bar says what to do and has Done; Esc or a second Copy style stop it. */
     if (c.modes) c.modes.enter('painter', { label: 'Paste style', icon: 'brush', hint: (c.coarse && c.coarse() ? 'Tap' : 'Click') + ' an item to paste', done: function () { stopPainter(c); } });
-    c.toast('Style copied. Click another item to paste (Esc to stop)');
+    c.toast(c.coarse && c.coarse() ? 'Style copied. Tap another item to paste it' : 'Style copied. Click another item to paste (Esc to stop)');
   }
   function pasteStyle(c, ids) {
     var st = c.S.painter;

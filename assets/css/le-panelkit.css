@@ -828,6 +828,8 @@ html.pk-sheet-open, html.pk-sheet-open body { overflow: hidden; }
 .xp-resizer:focus-visible { outline: none; box-shadow: inset 2px 0 0 var(--focus-ring); }
 /* Popovers and the colour picker: header surface follows the material. */
 .sx-pop-head { background: var(--pop-bg, var(--surface)); }
+/* (on a phone the rows scroll under the head: a see-through one let a slider show through the title) */
+@media (max-width: 767px) { .sx-pop.is-sheet .sx-pop-head { background: var(--surface); } }
 .sx-menu button, .sx-menu a { font-weight: 500; }
 /* Progress and loading use the tint, not a hard-coded violet. */
 .sx-progress { --sx-prog: var(--primary); }

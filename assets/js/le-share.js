@@ -260,7 +260,7 @@
     openSheet = dl;
     return dl;
   }
-  function show(dl) { try { dl.showModal(); } catch (e) { dl.setAttribute('open', ''); } var f = dl.querySelector('[data-lsh-first]') || dl.querySelector('.lp-primary') || dl.querySelector('button'); if (f) tryOr(function () { f.focus(); }); }
+  function show(dl) { try { dl.showModal(); } catch (e) { dl.setAttribute('open', ''); } var f = dl.querySelector('[data-lsh-first]') || dl.querySelector('.lp-primary') || dl.querySelector('button'); if (f) tryOr(function () { f.focus({ preventScroll: true }); }); [dl, dl.firstElementChild].forEach(function (n) { if (n) n.scrollTop = 0; });   /* (on a phone on its side the first button is far down: it opened in the middle) */ }
   function head(title, sub) {
     return '<div class="lp-head"><div><h2>' + esc(title) + '</h2>' + (sub ? '<p>' + sub + '</p>' : '') + '</div><button type="button" class="lp-x" data-lsh-close aria-label="Close">' + I.x + '</button></div>';
   }

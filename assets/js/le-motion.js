@@ -502,6 +502,8 @@
       var v = e.type === 'pointerup' ? speed(s0.ring, stamp(e)) : 0;   /* px per ms, down is positive */
       var s = sizes(), names = order(s), fl = { velocity: v };
       if (!names.length) return;
+      /* (a touch the browser took for itself ends in pointercancel: that is not a tap, and a tap here sends the sheet up a size) */
+      if (s0.mode === 'handle' && moved < 6 && e.type === 'pointercancel') { var was0 = o.at(), sz0 = sizes(); if (sz0[was0]) o.go(was0, {}); return; }
       if (s0.mode === 'handle' && moved < 6) {
         if (o.tap) { o.tap(); return; }
         var at = o.at(), k = names.indexOf(at);
