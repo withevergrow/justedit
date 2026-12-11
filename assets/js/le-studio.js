@@ -530,6 +530,7 @@
     var x = clamp(r.left + r.width / 2 - pw / 2, 8, innerWidth - pw - 8);
     var y = r.bottom + 8;
     if (y + ph > innerHeight - 8) y = Math.max(8, r.top - ph - 8);
+    y = Math.max(8, Math.min(y, innerHeight - ph - 8));   /* fits neither above nor below (a phone on its side): on the screen, over the control */
     p.style.left = x + 'px';
     p.style.top = y + 'px';
     /* it grows from the control that opened it */

@@ -164,7 +164,7 @@ function install() {
       if (s.overflowY !== 'visible' || s.overflowX !== 'visible') { var q = p.getBoundingClientRect(); x0 = Math.max(x0, q.left); y0 = Math.max(y0, q.top); x1 = Math.min(x1, q.right); y1 = Math.min(y1, q.bottom); }
     }
     var tb = document.getElementById('sx-tabs');   /* the tab bar lies over the foot of the sheet: not a place on the list */
-    if (tb && shown(tb) && !tb.contains(e)) { var tr = tb.getBoundingClientRect(); if (tr.top > y0 + 40 && cs(tb).visibility === 'visible') y1 = Math.min(y1, tr.top); }
+    if (tb && shown(tb) && !tb.contains(e)) { var tr = tb.getBoundingClientRect(), on = document.elementFromPoint(tr.left + tr.width / 2, tr.top + tr.height / 2); if (tr.top > y0 + 40 && on && tb.contains(on)) y1 = Math.min(y1, tr.top); }
     return { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
   }
   function mainScroller(root) {
@@ -402,8 +402,9 @@ function same(a, b) {
   const drop = (k) => k.replace(/\.le-sheet\b/, ''), [pa, na] = drop(a).split(' "'), [pb, nb] = drop(b).split(' "');
   if (pa.replace(/<$/, '') !== pb.replace(/<$/, '')) return false;
   if (/^(panel|mode|start)/.test(pa)) return true;
-  const w = (x) => String(x || '').replace(/[\d"]/g, '').trim().split(/[\s,]+/)[0].toLowerCase();
-  return w(na) === w(nb);
+  const w = (x) => String(x || '').replace(/[\d"]/g, '').toLowerCase().split(/[\s,]+/).filter((t) => t.length > 2);
+  const A = w(na), B = w(nb);
+  return (!A.length && !B.length) || A.some((t) => B.indexOf(t) >= 0);   /* (a name of the moment around it: "QUICK MAKER Quote card" is "Quote card") */
 }
 
 /* Safari's keyboard on a phone changes one thing only: visualViewport gets shorter. Playwright has no keyboard, so this

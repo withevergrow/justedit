@@ -169,4 +169,20 @@ cases['phone: a pull down on the title row of the colours lowers them (it sent t
   await c.ctx.close();
 };
 
+cases['phone: Blurry blobs closed and opened again starts at its top; a popover too, wherever the last one was left'] = async ({ browser, base, h }) => {
+  const page = await studio(browser, base, h, 'safari');
+  await h.openPanel(page, 'blobs');
+  await page.waitForTimeout(1200);
+  await page.evaluate(() => { document.getElementById('sx-panel-body').scrollTop = 400; });
+  await page.waitForTimeout(200);
+  await page.evaluate(() => window.LEStudio.closePanel());
+  await page.waitForTimeout(600);
+  await h.openPanel(page, 'blobs');
+  await page.waitForTimeout(900);
+  h.assert.equal(await page.evaluate(() => document.getElementById('sx-panel-body').scrollTop), 0, 'Blurry blobs starts at its top');
+  await page.evaluate(() => { const C = window.LEStudio; C.closePanel(); C.colorPop(document.querySelector('#sx-tool button'), { value: '#336699', title: 'Colour', onChange: function () {} }); document.getElementById('sx-pop').scrollTop = 200; C.colorPop(document.querySelector('#sx-tool button'), { value: '#336699', title: 'Colour', onChange: function () {} }); });
+  h.assert.equal(await page.evaluate(() => document.getElementById('sx-pop').scrollTop), 0, 'a popover starts at its top');
+  await page.context().close();
+};
+
 module.exports = cases;
