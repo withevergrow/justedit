@@ -1117,6 +1117,7 @@ select.sx-input { padding-right: 28px; }
    colour sits on a pseudo-element placed by that width (100cqw of the fill) and the compositor eases it there. Browsers
    without container units show the plain fill, stepping. */
 @supports (width: 1cqw) {
+  .sx-progress { position: relative; overflow: hidden; }
   .sx-progress i { container-type: inline-size; background: none; }
   .sx-progress i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 200vw; border-radius: inherit; background: var(--sx-prog, var(--amethyst)); transform: translateX(calc(100cqw - 100%)); transition: transform 0.2s var(--ease-tb); }
   @media (prefers-reduced-motion: reduce) { .sx-progress i::before { transition: none; } }

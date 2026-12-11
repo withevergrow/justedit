@@ -151,7 +151,7 @@
   function foot(n) {
     var el = d.querySelector('#sx-stage,#ps-stage,[data-fb="stage"]');
     if (!el) return null;
-    var nw = n ? n.offsetWidth / 2 + 4 : 0, nh = n ? n.offsetHeight : 0, hs = n ? [].map.call(d.querySelectorAll('.le-h,.sx-mini'), function (h) { return h.getBoundingClientRect(); }) : [], got = null;
+    var nw = n ? n.offsetWidth / 2 + 4 : 0, nh = n ? n.offsetHeight : 0, hs = n ? [].map.call(d.querySelectorAll('.le-h,.sx-mini,.sxk-act,.sxk-tip,#sx-stage>:not(.sx-scene)'), function (h) { return h.getBoundingClientRect(); }).filter(function (h) { return h.height < 120; }) : [], got = null;
     for (var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = Math.min(r.bottom, w.innerHeight) - 8, t; y > r.top + nh + 8; y -= 8) {
       t = got || d.elementFromPoint(x, y);
       if (!got && !(t && el.contains(t))) continue;

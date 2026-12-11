@@ -187,7 +187,10 @@
     if (!S.img || S.busy) return Promise.resolve();
     hideErr(); say('');
     S.busy = true; S.ac = new AbortController(); S.out = null; S.res = null;
-    busy.hidden = false; setStage('Getting ready…', null); sync(); draw();
+    busy.hidden = false; setStage('Getting ready…', null);
+    /* on a phone the button can be a screen below the photo: bring the photo, which shows the progress, into view */
+    if (view.getBoundingClientRect().bottom < 240 && view.scrollIntoView) view.scrollIntoView({ block: 'center', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    sync(); draw();
     var img = S.img, factor = S.factor, job = engine().then(function (U) {
       return U.run(img, { factor: factor, method: S.method, signal: S.ac.signal, onProgress: function (p) {
         var f = Math.max(0, Math.min(1, p.fraction || 0));

@@ -153,6 +153,8 @@
   function run(bg, id, m) {
     S.busy = true; S.ac = new AbortController();
     busy.hidden = false; setStage('Getting ready…', null);
+    /* on a phone the button can be a screen below the photo: bring the photo, which shows the progress, into view */
+    if (view.getBoundingClientRect().bottom < 240 && view.scrollIntoView) view.scrollIntoView({ block: 'center', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     var go = function () {
       return bg.cutout(S.img, { model: id, signal: S.ac.signal, maxSide: Math.min(MAXWORK, Math.max(S.w, S.h)), onProgress: function (p) {
         if (p.stage === 'running') setStage('Finding the subject…', null);

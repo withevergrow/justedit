@@ -199,6 +199,7 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
    colour sits on a pseudo-element placed by that width (100cqw of the fill) and the compositor eases it there. Browsers
    without container units show the plain fill, stepping. */
 @supports (width: 1cqw) {
+  .rx-bar { position: relative; overflow: hidden; }
   .rx-bar i { container-type: inline-size; background: none; }
   .rx-bar i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 200vw; border-radius: inherit; background: var(--gold, #C9A54C); transform: translateX(calc(100cqw - 100%)); transition: transform 0.3s var(--ease-out, ease); }
   @media (prefers-reduced-motion: reduce) { .rx-bar i::before { transition: none; } }
