@@ -442,27 +442,29 @@
      the hard edge, plus every pixel the model was unsure about) gets alpha from the local foreground / background colour
      model, blended with the model's own soft mask where those colours are too close to tell apart. */
   function autoMatte(rgb, soft, hard, w, h, r) {
-    var n = w * h, i, bin = new Float32Array(n), unc = new Float32Array(n);
-    for (i = 0; i < n; i++) { bin[i] = hard[i] >= 0.5 ? 1 : 0; unc[i] = hard[i] > 0.002 && soft[i] > 0.06 && soft[i] < 0.94 ? 1 : 0; }
-    /* binary erode / dilate through a box mean (a square window, several times faster than the min / max filter) */
-    function bm(src, rr, isMax) { var o = boxBlur(src, w, h, rr); for (var j = 0; j < n; j++) o[j] = isMax ? (o[j] > 1e-4 ? 1 : 0) : (o[j] > 1 - 1e-4 ? 1 : 0); return o; }
-    var inner = bm(bin, r, false), outer = bm(bin, r, true), uncD = bm(unc, Math.max(1, Math.round(r / 2)), true);
-    var wF = new Float32Array(n), wB = new Float32Array(n), band = new Uint8Array(n), nb = 0;
-    for (i = 0; i < n; i++) {
-      band[i] = (inner[i] < 1 && outer[i] > 0) || uncD[i] > 0 ? 1 : 0; nb += band[i];
-      wF[i] = !band[i] && bin[i] ? 1 : 0; wB[i] = !band[i] && !bin[i] ? 1 : 0;
-    }
-    inner = outer = uncD = unc = null;
-    /* The local colour means are smooth (radius 3r): work them out on a grid f times coarser, then read per pixel. */
+    /* Memory (this runs in the remover's worker, on phones too): one plane in and one out for the box means, reused,
+       and the band as bytes. The band is where the box mean of the hard mask is neither all inside (erode) nor all
+       outside (dilate), plus a dilation of the pixels the model was unsure about; binary erode / dilate through a box
+       mean is a square window, several times faster than the min / max filter. */
+    var n = w * h, i, src = new Float32Array(n), mean = new Float32Array(n), band = new Uint8Array(n), nb = 0;
+    for (i = 0; i < n; i++) src[i] = hard[i] > 0.002 && soft[i] > 0.06 && soft[i] < 0.94 ? 1 : 0;
+    boxBlur(src, w, h, Math.max(1, Math.round(r / 2)), mean);
+    for (i = 0; i < n; i++) band[i] = mean[i] > 1e-4 ? 1 : 0;
+    for (i = 0; i < n; i++) src[i] = hard[i] >= 0.5 ? 1 : 0;
+    boxBlur(src, w, h, r, mean);
+    for (i = 0; i < n; i++) { if (!(mean[i] > 1 - 1e-4) && mean[i] > 1e-4) band[i] = 1; nb += band[i]; }
+    src = mean = null;
+    /* The local colour means are smooth (radius 3r): work them out on a grid f times coarser, then read per pixel.
+       The weights are 1 for every confident pixel on that side of the hard mask (outside the band), 0 elsewhere. */
     var R2 = Math.max(3, r * 3), f = clamp(Math.round(R2 / 8), 1, 4), cw = Math.ceil(w / f), ch = Math.ceil(h / f);
-    function coarse(wt) {
+    function coarse(fg) {
       var cn = cw * ch, sw = new Float32Array(cn), pl = [new Float32Array(cn), new Float32Array(cn), new Float32Array(cn)], x, y, j;
-      for (y = 0; y < h; y++) { var row = ((y / f) | 0) * cw; for (x = 0; x < w; x++) { j = y * w + x; var v = wt[j]; if (!v) continue; var q2 = row + ((x / f) | 0); sw[q2] += v; pl[0][q2] += rgb[j * 4] * v; pl[1][q2] += rgb[j * 4 + 1] * v; pl[2][q2] += rgb[j * 4 + 2] * v; } }
+      for (y = 0; y < h; y++) { var row = ((y / f) | 0) * cw; for (x = 0; x < w; x++) { j = y * w + x; if (band[j] || (hard[j] >= 0.5) !== fg) continue; var q2 = row + ((x / f) | 0); sw[q2] += 1; pl[0][q2] += rgb[j * 4]; pl[1][q2] += rgb[j * 4 + 1]; pl[2][q2] += rgb[j * 4 + 2]; } }
       var rr = Math.max(1, Math.round(R2 / f)), bw = boxBlur(sw, cw, ch, rr), out2 = [];
       for (var c2 = 0; c2 < 3; c2++) { var bp = boxBlur(pl[c2], cw, ch, rr); for (j = 0; j < cn; j++) bp[j] = bw[j] > 1e-4 ? bp[j] / bw[j] : -1; out2.push(bp); }
       return out2;
     }
-    var F = coarse(wF), B = coarse(wB);
+    var F = coarse(true), B = coarse(false);
     var g = soft, out = new Float32Array(n), thr = 40 * 40 * 3;
     for (i = 0; i < n; i++) {
       if (!band[i]) { out[i] = hard[i] >= 0.5 ? 1 : hard[i] <= 0.002 ? 0 : hard[i]; continue; }

@@ -61,10 +61,12 @@
   function mb(n) { return n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1) + ' MB' : Math.max(1, Math.round(n / 1e3)) + ' KB'; }
   function isMask(x) { var n = typeof x === 'string' ? x : (x && x.name) || ''; return /^background-removal-mask/.test(n); }
   function remover() {
-    if (LE.bgRemove && LE.bgRemove.shared) return Promise.resolve(LE.bgRemove);
+    /* bg.ready: a run that took the tab down last time has been noted, before anything is picked or started */
+    var noted = function (bg) { return Promise.resolve(bg.ready).then(function () { return bg; }, function () { return bg; }); };
+    if (LE.bgRemove && LE.bgRemove.shared) return noted(LE.bgRemove);
     return LE.lazy(ROOT + 'assets/js/le-bgremove.js').then(function () {
       if (!LE.bgRemove) throw new Error('The background remover could not load.');
-      return LE.bgRemove;
+      return noted(LE.bgRemove);
     });
   }
   function kOf(c) { var d = c.doc(); return Math.max(d.width, d.height) / 1080; }
@@ -85,6 +87,7 @@
      the background, where iOS ends the heaviest pages first. The next removal starts the worker again from the files
      already on the device. Nothing is stopped while a removal or a touch-up runs. */
   function tight() {
+    if (LE.bgRemove && LE.bgRemove.device) return LE.bgRemove.device().tight;
     try { return (navigator.deviceMemory && navigator.deviceMemory <= 4) || /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600); } catch (e) { return false; }
   }
   document.addEventListener('visibilitychange', function () { if (document.hidden && idle() && LE.bgRemove && LE.bgRemove.shared) scheduleUnload(tight() ? 1500 : 30000); });
@@ -129,6 +132,7 @@
       lost: ['The graphics card stopped', name + ' lost the graphics card before it finished. Nothing was changed. You can try again.'],
       timeout: ['It took too long', name + ' did not finish in time. Nothing was changed. You can try again.'],
       crash: ['It stopped last time. Try again?', name + ' stopped before it finished last time. Nothing has started.'],
+      background: ['It stopped when you left', name + ' stops when this page is not in front, so your design stays safe. Nothing was changed. You can try again.'],
       quota: ['Not enough free space', 'This download needs more free space than this device has right now. Nothing was downloaded. Free up some space, or use Quick, which is small.'],
       offline: ['You are offline', 'The background remover has not been downloaded on this device yet. Connect once to download it; after that it works offline.'],
       download: ['Download did not finish', name + ' could not be downloaded. Nothing was changed. Check your connection and try again.'],
@@ -216,6 +220,7 @@
     clearTimeout(ST.unloadT);
     ST.error = null; ST.note = null;
     if (opts.again) freeAll();
+    else if (tight()) freeAll(true);   /* a phone: the other AI tools' engines leave memory before this one starts */
     var ac = new AbortController();
     var job = ST.run = { layerId: l.id, src: l.src, model: model, abort: ac, stage: 'Preparing…', fraction: 0, indeterminate: true, t0: performance.now(),
       matte: opts.matte != null ? opts.matte !== false : lsGet(MATTE_KEY, true) !== false, box: photoBox(opts.box) };
@@ -250,7 +255,7 @@
             }
           }).catch(function (e) {
             /* Not a fault of this device: hand it back without letting the support gate record a failure. */
-            if (e && (e.name === 'AbortError' || /^(cancelled|offline|download|quota|no-subject)$/.test(e.code || ''))) return { failed: e };
+            if (e && (e.name === 'AbortError' || /^(cancelled|offline|download|quota|no-subject|background)$/.test(e.code || ''))) return { failed: e };
             bg.unload();   /* engine or memory failure: end the worker now so its memory is released */
             throw e;
           });
@@ -310,9 +315,10 @@
   function usable(id) { return ST.insist === id || !pastOf(id).failed; }
   function nameOf(id) { var m = LE.bgRemove && LE.bgRemove.model(id); return m ? displayName(m).replace(/ quality$/, '') : 'This option'; }
   /* Before another try, everything that holds memory goes: this worker and every other model the app has loaded. */
-  function freeAll() {
+  function freeAll(others) {
     ['bgRemove', 'enhance', 'inpaint', 'upscale', 'maps', 'detect'].forEach(function (k) {
       var x = LE[k];
+      if (others && k === 'bgRemove') return;
       if (x && typeof x.unload === 'function') { try { x.unload(); } catch (e) { /* not loaded */ } }
     });
   }
@@ -656,7 +662,9 @@
       var act = card0.querySelector('.sxc-alert-act');
       var again = function (cls) {
         act.appendChild(btn(c, 'Try again', 'reset', 'btn btn-sm' + (cls || ''), function () {
-          run(c, img.id, { model: err.model, again: true, auto: err.auto, instead: err.instead, maxSide: err.code === 'memory' && err.maxSide ? Math.max(256, Math.round(err.maxSide / 2)) : 0 });
+          /* out of memory, or a run that ended the tab: the next try works at half the size */
+          var was = err.code === 'memory' ? err.maxSide : err.code === 'crash' ? pastOf(err.model).maxSide : 0;
+          run(c, img.id, { model: err.model, again: true, auto: err.auto, instead: err.instead, maxSide: was ? Math.max(256, Math.round(was / 2)) : 0 });
         }));
       };
       var quickly = function () {
