@@ -88,7 +88,9 @@ const PANELS = ['templates', 'elements', 'text', 'photos', 'background', 'photo'
   cases[tag + ' the sheet is a bottom sheet that never covers the whole screen and closes with the X'] = async ({ browser, base, h }) => {
     const page = await h.newDesign(browser, base, vp, 'Instagram post');
     await page.locator('#sx-tabs [data-panel-btn=text]').tap();
-    await page.waitForTimeout(450);
+    /* Measured once the sheet has finished sliding up (a fixed wait measured it mid-slide on a slow machine). */
+    await page.waitForFunction(() => { const p = document.getElementById('sx-panel'); return p && !p.hidden && getComputedStyle(p).transform === 'none' && p.getBoundingClientRect().height > 100; }, null, { timeout: 8000 });
+    await page.waitForTimeout(100);
     const r = await page.evaluate(() => { const p = document.getElementById('sx-panel').getBoundingClientRect(); const t = document.getElementById('sx-tabs').getBoundingClientRect(); return { top: p.top, bottom: p.bottom, tabsTop: t.top, vh: innerHeight }; });
     h.assert(r.top > 150, 'canvas stays visible above the sheet: sheet top ' + r.top);
     h.assert(r.bottom <= r.tabsTop + 2 || r.bottom <= r.vh, 'sheet sits above or behind the tab bar');

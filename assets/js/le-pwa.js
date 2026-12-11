@@ -18,19 +18,29 @@
      storage manager lists them; "Forget what I use" and "Free up space" clear them. Works whether or not le-stock.js is
      loaded on this page. */
   function stockDb(fn) {
-    return new Promise(function (resolve) {
-      if (!window.indexedDB) { resolve(null); return; }
-      var req, made = false;
-      try { req = indexedDB.open('le-stock-cache'); } catch (e) { resolve(null); return; }
+    /* Answers once, always: null when the browser has no storage, throws, refuses, or stays silent (Safari can leave an
+       open unanswered; 4 s is the limit, and a connection that arrives later is closed). */
+    return new Promise(function (give) {
+      var req, made = false, done = false, idb = null;
+      var timer = setTimeout(function () { resolve(null); }, 4000);
+      function resolve(v) { if (done) return; done = true; clearTimeout(timer); give(v); }
+      function shut(d) { try { d.close(); } catch (e) {} }
+      try { idb = window.indexedDB; } catch (e) {}
+      if (!idb) { resolve(null); return; }
+      try { req = idb.open('le-stock-cache'); } catch (e) { resolve(null); return; }
       req.onupgradeneeded = function () { made = true; };
       req.onsuccess = function () {
         var d = req.result;
-        if (made || !d.objectStoreNames.contains('answers')) { d.close(); if (made) { try { indexedDB.deleteDatabase('le-stock-cache'); } catch (e) {} } resolve(null); return; }
-        var t = d.transaction('answers', fn.mode), out = fn(t.objectStore('answers'));
-        t.oncomplete = function () { d.close(); resolve(out && 'result' in out ? out.result : true); };
-        t.onerror = t.onabort = function () { d.close(); resolve(null); };
+        if (done) { shut(d); return; }
+        if (made || !d.objectStoreNames.contains('answers')) { shut(d); if (made) { try { idb.deleteDatabase('le-stock-cache'); } catch (e) {} } resolve(null); return; }
+        try {
+          var t = d.transaction('answers', fn.mode), out = fn(t.objectStore('answers'));
+          t.oncomplete = function () { shut(d); resolve(out && 'result' in out ? out.result : true); };
+          t.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} };
+          t.onabort = function () { shut(d); resolve(null); };
+        } catch (e) { shut(d); resolve(null); }
       };
-      req.onerror = function () { resolve(null); };
+      req.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} resolve(null); };
       req.onblocked = function () { resolve(null); };
     });
   }

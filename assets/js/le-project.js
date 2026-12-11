@@ -260,23 +260,35 @@
     names.forEach(function (s) { rows[s] = m.leRows(s); n += rows[s].length; });
     rows.ledger.forEach(function (r) { delete r.seq; });   /* the device gives its own numbers */
     if (!n) return Promise.resolve();
-    function go(set) {
+    /* One transaction, with a limit: Safari can leave one unanswered (neither done nor aborted) when a Blob in it is refused. */
+    function go(set, only) {
       return new Promise(function (res, rej) {
-        var t, last = null;
-        try { t = d.transaction(names, 'readwrite'); names.forEach(function (s) { var os = t.objectStore(s); set[s].forEach(function (r) { os.put(r); }); }); } catch (e) { try { if (t) t.abort(); } catch (x) {} rej(mkErr(e, NOT_SAVED)); return; }
-        t.oncomplete = function () { res(); };
+        var t, last = null, over = false;
+        function no(e) { if (over) return; over = true; clearTimeout(limit); var x = mkErr(e, NOT_SAVED); if (!e) x.storage = true; rej(x); }
+        var limit = setTimeout(function () { try { t.abort(); } catch (x) {} no(last); }, only ? 6000 : 20000);
+        try { t = d.transaction(only || names, 'readwrite'); (only || names).forEach(function (s) { var os = t.objectStore(s); set[s].forEach(function (r) { os.put(r); }); }); } catch (e) { try { if (t) t.abort(); } catch (x) {} no(e); return; }
+        t.oncomplete = function () { if (over) return; over = true; clearTimeout(limit); res(); };
         t.onerror = function (e) { last = (e && e.target && e.target.error) || t.error || last; };
-        t.onabort = function () { rej(mkErr(t.error || last, NOT_SAVED)); };
+        t.onabort = function () { no(t.error || last); };
+      });
+    }
+    /* Does this browser keep a Blob? Asked with one record alone (a refusal of a lone write is always answered), before
+       the Blobs go in beside everything else. The record is one of those being written anyway. */
+    function ask() {
+      if (!SAFE || refuse) return Promise.resolve();
+      var one = null;
+      ['assets', 'projects', 'versions'].some(function (s) { return rows[s].some(function (r) { if (holdsBlob(r)) { one = {}; one[s] = [r]; one.store = s; return true; } return false; }); });
+      if (!one) return Promise.resolve();
+      return go(one, [one.store]).catch(function (err) {
+        if (!err || !err.storage || err.quota) throw err;
+        refuse = true; if (SAFE._refuse) SAFE._refuse();
       });
     }
     function packed() {
       var out = {};
       return Promise.all(names.map(function (s) { return Promise.all(rows[s].map(packRec)).then(function (r) { out[s] = r; }); })).then(function () { return out; });
     }
-    var done = SAFE && refuse ? packed().then(go) : go(rows).catch(function (err) {
-      if (!SAFE || !err || !err.storage || err.quota) throw err;
-      return packed().then(go).then(function () { refuse = true; if (SAFE._refuse) SAFE._refuse(); });
-    });
+    var done = ask().then(function () { return SAFE && refuse ? packed().then(function (set) { return go(set); }) : go(rows); });
     /* Something was saved in memory while this was being written: once more, so it is not left behind. */
     return done.then(function () { if (mems[DB_NAME] === m && m.leStamp() !== at && (round || 0) < 4) return moveIn(d, (round || 0) + 1); });
   }
@@ -372,9 +384,15 @@
           return;
         }
         try { fn(t, out); } catch (e) { try { t.abort(); } catch (x) {} rej(mkErr(e, mode === 'readonly' ? NOT_READ : NOT_SAVED)); return; }
-        t.oncomplete = function () { res(out.v); };
-        t.onerror = function (e) { last = (e && e.target && e.target.error) || t.error || last; };
-        t.onabort = function () { rej(mkErr(t.error || last, mode === 'readonly' ? NOT_READ : NOT_SAVED)); };
+        /* A failed request aborts its transaction. Safari can report the failure and then never send the abort (a refused
+           Blob beside other writes): the transaction is then aborted by hand, and answered here if it still says nothing. */
+        var stuck = 0;
+        t.oncomplete = function () { clearTimeout(stuck); res(out.v); };
+        t.onerror = function (e) {
+          last = (e && e.target && e.target.error) || t.error || last;
+          if (!stuck) stuck = setTimeout(function () { try { t.abort(); } catch (x) {} rej(mkErr(t.error || last, mode === 'readonly' ? NOT_READ : NOT_SAVED)); }, 2500);
+        };
+        t.onabort = function () { clearTimeout(stuck); rej(mkErr(t.error || last, mode === 'readonly' ? NOT_READ : NOT_SAVED)); };
       });
     });
   }
@@ -419,7 +437,7 @@
   }
   /* Inside a transaction (no waiting allowed): a picture read from the store goes back in the form it came in. */
   function asStored(v) {
-    if (!refuse || !twins || !holdsBlob(v)) return v;
+    if (!twins || !holdsBlob(v)) return v;   /* also before a refusal is seen on this page: a card of a stored picture */
     var o = Object.assign({}, v);
     ['blob', 'thumb'].forEach(function (k) { var known = isBlob(o[k]) && twins.get(o[k]); if (known) o[k] = known; });
     return o;
@@ -623,7 +641,7 @@
       /* The card is renamed, or made now if it has none yet (a card still being made from the old record must not win). */
       return txn('cards', 'readwrite', function (t) {
         var cs = t.objectStore('cards');
-        cs.get(id).onsuccess = function (e) { var c = e.target.result || cardOf(rec, pending.cards[id] && pending.cards[id].thumb); c.name = nm; cs.put(c); };
+        cs.get(id).onsuccess = function (e) { var c = e.target.result || cardOf(rec, pending.cards[id] && pending.cards[id].thumb); c.name = nm; cs.put(asStored(c)); };
       }).catch(function () {}).then(function () { return v; });
     }).then(function (v) {
       if (v == null) return null;
@@ -726,7 +744,7 @@
           var s = t.objectStore(cardStore);
           ids.forEach(function (k) {
             var c = pending[cardStore][k];
-            s.get(k).onsuccess = function (e) { if (!e.target.result && !(cardStore === 'cards' && removed[k])) s.put(c); };
+            s.get(k).onsuccess = function (e) { if (!e.target.result && !(cardStore === 'cards' && removed[k])) s.put(asStored(c)); };
           });
         }).then(function () {
           ids.forEach(function (k) { delete pending[cardStore][k]; });
