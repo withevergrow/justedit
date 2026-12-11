@@ -448,6 +448,9 @@
 @media (max-width: 767px), (max-height: 480px) {
   #sx-panel-body :is(.sx-sticky, .el-head, .sxe-tabs, .s3-bar) { transition: transform 0.2s var(--ease-out, ease) !important; }
   .is-top-away #sx-panel-body :is(.sx-sticky, .el-head, .sxe-tabs, .s3-bar) { transform: translateY(calc(-100% - 8px)); }
+  /* the maker dialogs' drawer (le-studio-lab.js: word art, shapes, mockups, patterns): the same for the rows that stay at the top of its panes */
+  .sx-lab.is-sheet .sx-lab-sheet :is(.sx-lab-pane-top, .sx-lab-fontlist > div > .sx-lab-search, .sx-lab-fontlist > div > .sx-lab-chips) { transition: transform 0.2s var(--ease-out, ease) !important; }
+  .sx-lab.is-sheet.is-top-away .sx-lab-sheet :is(.sx-lab-pane-top, .sx-lab-fontlist > div > .sx-lab-search, .sx-lab-fontlist > div > .sx-lab-chips) { transform: translateY(calc(-100% - 60px)); }
   /* Search and chips on one scrolling line (also on a phone held sideways). The field stays at the left edge while the chips scroll under it. */
   #sx-panel-body .pk-sticky:has(> .pk-search):has(> :is(.pk-chips, .ph-chips)), #sx-panel-body .tpg-top, #sx-panel-body .sf-bar {
     display: flex; align-items: center; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
