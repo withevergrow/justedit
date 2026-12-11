@@ -283,9 +283,11 @@
 
   var scene = new LE.Scene({ el: E.sceneEl, width: 1080, height: 1080, background: { type: 'color', color: '#ffffff' } });
   scene.baseResolver = function () { return S.baseId || null; };
-  /* A cut-out photo on the plain page downloads see-through (le-studio-export.js, cutoutPage), so the canvas shows a
-     checkerboard there instead of a white page. */
-  scene.seeThrough = function () {
+  /* A cut-out photo on the plain page downloads see-through (le-studio-export.js, cutoutPage). The canvas shows the
+     white page with a line that says so and offers a background (le-studio-lazy.js, the cut-out bar). The checkerboard
+     is for a page that is itself see-through ("Keep see-through" there sets the page colour to transparent, which is
+     part of the design). scene.cutPlain: the case the bar is for. */
+  scene.cutPlain = function () {
     var bg = scene._doc.background;
     if (bg && (bg.type !== 'color' || bg.spec || !/^#fff(fff)?$/i.test(bg.color || '#fff'))) return false;
     var b = baseLayer();
@@ -2363,6 +2365,15 @@
         }
         if (over() && more) more.classList.add('is-bare');
       }
+      /* 4) a narrow phone (320 px): words are never cut at the edge; the last buttons go into More instead */
+      if (isPhone() && more) {
+        for (var q = items.length - 1; q > 0 && over(); q--) {
+          var pb = items[q];
+          if (pb.hidden || pb === more || pb.classList.contains('is-primary')) continue;
+          pb.hidden = true;
+          gone.push(pb);
+        }
+      }
     }
     items.forEach(function (n) { if (n.hidden && n !== more && n.tagName === 'BUTTON' && n.getAttribute('data-cmd')) S.tbOverflow.push(n); });
     /* tidy separators next to hidden items */
@@ -2560,6 +2571,8 @@
     E.chips._key = key;
     E.chips.innerHTML = (many ? '<button type="button" class="sx-chipbtn" data-cmd="pages" aria-label="Pages" aria-haspopup="dialog">' + ic('pages') + '<span>' + (p.activePage + 1) + ' / ' + p.pages.length + '</span></button>' : '') +
       (p && !S.autoFit ? '<button type="button" class="sx-chipbtn" data-cmd="fit" aria-label="Fit to screen">' + ic('fit') + '<span>Fit</span></button>' : '');
+    /* the selection's handles keep out from under the chips (le-objects.js, keepClear) */
+    if (scene.keepClear) scene.keepClear('chips', E.chips.firstChild && E.chips.offsetWidth ? [{ right: 8, bottom: 8, w: E.chips.offsetWidth, h: E.chips.offsetHeight }] : []);
   }
   function paintZoom() {
     paintChips();

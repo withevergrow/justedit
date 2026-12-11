@@ -1569,36 +1569,43 @@
       editor.contentEditable = 'plaintext-only';
       if (editor.contentEditable !== 'plaintext-only') editor.contentEditable = 'true';
     } catch (e) { editor.contentEditable = 'true'; }
+    function icon(node, paths) {
+      var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+      svg.setAttribute('viewBox', '0 0 24 24');
+      svg.setAttribute('aria-hidden', 'true');
+      paths.forEach(function (d) {
+        var p = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+        p.setAttribute('d', d);
+        p.setAttribute('fill', 'none');
+        p.setAttribute('stroke', '#17131F');
+        p.setAttribute('stroke-width', '2');
+        p.setAttribute('stroke-linecap', 'round');
+        p.setAttribute('stroke-linejoin', 'round');
+        svg.appendChild(p);
+      });
+      node.appendChild(svg);
+    }
+    /* The selection has the eight resize handles, the turn handle and (for fingers: le-objects.css) the move handle. */
     function handles(parent, withRotate) {
-      ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].concat(withRotate ? ['rotate'] : []).forEach(function (h) {
+      ['nw', 'n', 'ne', 'e', 'se', 's', 'sw', 'w'].concat(withRotate ? ['rotate', 'move'] : []).forEach(function (h) {
         var n = document.createElement('span');
         n.className = 'le-h';
         n.setAttribute('data-h', h);
         if (h === 'rotate') {
           n.setAttribute('aria-label', 'Rotate');
-          var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-          svg.setAttribute('viewBox', '0 0 24 24');
-          svg.setAttribute('aria-hidden', 'true');
-          var p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          p1.setAttribute('d', 'M19 12a7 7 0 1 1-2-4.9');
-          p1.setAttribute('fill', 'none');
-          p1.setAttribute('stroke', '#17131F');
-          p1.setAttribute('stroke-width', '2');
-          p1.setAttribute('stroke-linecap', 'round');
-          var p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-          p2.setAttribute('d', 'M17 3v5h5');
-          p2.setAttribute('fill', 'none');
-          p2.setAttribute('stroke', '#17131F');
-          p2.setAttribute('stroke-width', '2');
-          p2.setAttribute('stroke-linecap', 'round');
-          p2.setAttribute('stroke-linejoin', 'round');
-          svg.appendChild(p1);
-          svg.appendChild(p2);
-          n.appendChild(svg);
+          icon(n, ['M19 12a7 7 0 1 1-2-4.9', 'M17 3v5h5']);
+        }
+        if (h === 'move') {
+          n.setAttribute('role', 'img');
+          n.setAttribute('aria-label', 'Move');
+          icon(n, ['M12 3v18', 'M3 12h18', 'M9 6l3-3 3 3', 'M9 18l3 3 3-3', 'M6 9l-3 3 3 3', 'M18 9l3 3-3 3']);
         }
         parent.appendChild(n);
       });
     }
+    var press = document.createElement('div');
+    press.className = 'le-press';
+    press.setAttribute('aria-hidden', 'true');
     handles(sel, true);
     handles(crop, false);
     [hover, marquee, sel, crop].forEach(function (n) { n.style.left = '0'; n.style.top = '0'; });
@@ -1607,6 +1614,7 @@
     overlay.appendChild(guides);
     overlay.appendChild(sel);
     overlay.appendChild(crop);
+    overlay.appendChild(press);
     overlay.appendChild(editor);
     el.appendChild(canvas);
     el.appendChild(overlay);
@@ -1618,6 +1626,9 @@
     this._guidesEl = guides;
     this._selEl = sel;
     this._cropEl = crop;
+    this._pressEl = press;
+    this._handleEls = {};
+    for (var hi = 0; hi < sel.children.length; hi++) this._handleEls[sel.children[hi].getAttribute('data-h')] = sel.children[hi];
     this._editor = editor;
     try {
       /* With the design system's canvas surround (--stage), paint nothing: the scene's CSS background shows it and follows theme, surround and Expert. */
@@ -1634,6 +1645,21 @@
     this.el.addEventListener('pointermove', function (e) { self._move(e); });
     this.el.addEventListener('pointerup', function (e) { self._up(e); });
     this.el.addEventListener('pointercancel', function (e) { self._up(e); });
+    /* Capture lost with no lift reported: the finger counts until anything shows it is gone (the next press, _ptrHeal). */
+    this.el.addEventListener('lostpointercapture', function (e) { var p = self._pointers[e.pointerId]; if (p) p.loose = true; });
+    /* What is really on the glass (_touchTruth), and the ways a gesture can be taken away without a lift. */
+    this._onTouch = function (e) { self._touchTruth(e); };
+    this.el.addEventListener('touchstart', this._onTouch, { passive: true });
+    document.addEventListener('touchend', this._onTouch, { capture: true, passive: true });
+    document.addEventListener('touchcancel', this._onTouch, { capture: true, passive: true });
+    this._onGone = function (e) {
+      if (e && e.type === 'visibilitychange' && !document.hidden) return;
+      if (self._dead || (!self._gesture && !Object.keys(self._pointers).length)) return;
+      self.cancelInput();
+    };
+    window.addEventListener('blur', this._onGone);
+    window.addEventListener('pagehide', this._onGone);
+    document.addEventListener('visibilitychange', this._onGone);
     this.el.addEventListener('pointerleave', function () { if (!self._gesture) { self._pend = null; self._setHover(null); } });
     this.el.addEventListener('wheel', function (e) { self._wheel(e); }, { passive: false });
     this.el.addEventListener('contextmenu', function (e) { e.preventDefault(); });
@@ -1650,6 +1676,10 @@
     this._onView = function () { self._vr = null; };
     window.addEventListener('scroll', this._onView, { capture: true, passive: true });
     window.addEventListener('resize', this._onView);
+    if (window.visualViewport) {   /* the keyboard, a pinch of the whole page, the address bar: the view's box moved */
+      window.visualViewport.addEventListener('resize', this._onView);
+      window.visualViewport.addEventListener('scroll', this._onView);
+    }
     /* A tab in the background gives its gesture caches back. */
     this._onHide = function () { if (document.hidden && !self._gesture) { self._gcDrop(); if (!self._viewOn) self._pvDrop(); } };
     document.addEventListener('visibilitychange', this._onHide);
@@ -2032,6 +2062,9 @@
     this._crop = null;
     this._closeEdit();
     this._gesture = null;
+    if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
+    this._pend = null;
+    Object.keys(this._pointers).forEach(function (k) { this._pointers[k].off = true; }, this);   /* fingers still down do nothing to the new page */
     doc = doc || blank(1080, 1080);
     var self = this;
     this._doc = {
@@ -3476,7 +3509,7 @@
     if (opts && opts.preview && (none || (this.seeThrough && this.seeThrough()))) {   /* on screen only: a file never holds the checkerboard */
       var z = Math.max(0.02, this._zoom || 1), q = document.createElement('canvas'), qx;
       q.width = q.height = 20; qx = q.getContext('2d');
-      qx.fillStyle = '#fff'; qx.fillRect(0, 0, 20, 20); qx.fillStyle = '#DADADF'; qx.fillRect(0, 0, 10, 10); qx.fillRect(10, 10, 10, 10);
+      qx.fillStyle = '#fff'; qx.fillRect(0, 0, 20, 20); qx.fillStyle = '#E4E4EA'; qx.fillRect(0, 0, 10, 10); qx.fillRect(10, 10, 10, 10);
       ctx.save(); ctx.fillStyle = ctx.createPattern(q, 'repeat'); ctx.scale(1 / z, 1 / z); ctx.fillRect(0, 0, w * z, h * z); ctx.restore();
       return;
     }
@@ -4223,6 +4256,66 @@
     var page = (this._doc.width || 1) * (this._doc.height || 1);
     return Math.abs((layer.w || 0) * (layer.h || 0)) >= 0.35 * page;
   };
+  /* What a finger means (a mouse points exactly: hitTest). Top to bottom, a thing is under the finger when its box holds
+     the point, or, for a thing smaller than a fingertip, when the 44 px target about it does. Of those the first that is
+     seen there wins: a cut-out's empty part lets the finger through to what shows behind it (and takes the tap itself
+     when nothing does). With nothing under the finger, the nearest thing within 12 px. */
+  P._pick = function (x, y) {
+    var layers = this._doc.layers, z = this._zoom || 1, hits = [], best = null, bd = Infinity;
+    for (var i = layers.length - 1; i >= 0; i--) {
+      var l = layers[i];
+      if (l.type === 'group' || l.type === 'adjust' || l.visible === false || this._hidden(l) || this._locked(l)) continue;
+      if (this._hits(l, x, y)) { hits.push(l); continue; }
+      if (l.type === 'path' || !(l.w > 0) || !(l.h > 0)) continue;
+      var o = worldToLocal(l, x, y);
+      var dx = Math.max(-o.x, 0, o.x - l.w), dy = Math.max(-o.y, 0, o.y - l.h);
+      var small = Math.min(l.w, l.h) * z < 44;
+      if (small && dx <= Math.max(0, (44 / z - l.w) / 2) && dy <= Math.max(0, (44 / z - l.h) / 2)) { hits.push(l); continue; }
+      var d = Math.hypot(dx, dy);
+      if (!hits.length && d <= 12 / z && d < bd) { bd = d; best = l; }
+    }
+    if (!hits.length) {
+      if (best) return best.id;
+      return this.hitTest(x, y);   /* a group's own box */
+    }
+    var first = hits[0];
+    for (var h = 0; h < hits.length && h < 12; h++) {
+      var t = hits[h];
+      if (this._clearAt(t, x, y)) continue;
+      /* words under a large decoration: the words (as hitTest) */
+      if (this._bigDecor(t)) {
+        for (var j = h + 1; j < hits.length; j++) if (hits[j].type === 'text' && this._hits(hits[j], x, y)) return hits[j].id;
+      }
+      return t.id;
+    }
+    return first.id;
+  };
+  /* Is this spot of a cut-out photo empty (cut away)? Read from a small map of the mask, made once per mask. */
+  P._clearAt = function (layer, x, y) {
+    var cut = layer.type === 'image' && layer.cutout && layer.cutout.enabled !== false ? layer.cutout : null;
+    var mrec = cut ? this._assets[cut.asset] : null;
+    if (!mrec) return false;
+    try {
+      var m = cutoutAlpha(mrec);
+      if (!m || !m.width) return false;
+      if (mrec._hitOf !== m) {
+        var N = 96, c = document.createElement('canvas');
+        c.width = N; c.height = N;
+        var cx = c.getContext('2d');
+        cx.drawImage(m, 0, 0, N, N);
+        var d = cx.getImageData(0, 0, N, N).data, map = new Uint8Array(N * N);
+        for (var i = 0; i < map.length; i++) map[i] = d[i * 4 + 3];
+        mrec._hitOf = m; mrec._hitMap = map;
+      }
+      var o = worldToLocal(layer, x, y), cr = layer.crop || { x: 0, y: 0, w: 1, h: 1 };
+      var u = cr.x + clamp(o.x / layer.w, 0, 1) * cr.w, v = cr.y + clamp(o.y / layer.h, 0, 1) * cr.h;
+      if (!(u >= 0 && u <= 1 && v >= 0 && v <= 1)) return true;
+      var px = Math.min(95, Math.floor(u * 96)), py = Math.min(95, Math.floor(v * 96));
+      /* the cell and its neighbours: a finger is wider than a pixel of the map */
+      for (var yy = Math.max(0, py - 1); yy <= Math.min(95, py + 1); yy++) for (var xx = Math.max(0, px - 1); xx <= Math.min(95, px + 1); xx++) if (mrec._hitMap[yy * 96 + xx] > 24) return false;
+      return true;
+    } catch (e) { return false; }
+  };
   P._hits = function (layer, x, y) {
     if (layer.type === 'path') return this._hitPath(layer, x, y);
     var local = worldToLocal(layer, x, y);
@@ -4258,10 +4351,12 @@
   P._cssToDoc = function (x, y) {
     return { x: (x - this._panX) / this._zoom, y: (y - this._panY) / this._zoom };
   };
-  P._localFromEvent = function (e) {
+  /* From the window to the view: the one place a pointer's position is read against the host's box as it is now. */
+  P._clientToLocal = function (x, y) {
     var r = this._rect();
-    return { x: e.clientX - r.left, y: e.clientY - r.top };
+    return { x: x - r.left, y: y - r.top };
   };
+  P._localFromEvent = function (e) { return this._clientToLocal(e.clientX, e.clientY); };
   P._rectToScreen = function (box) {
     if (!box) return null;
     var r = this._rect(!this._gesture);   /* hosts ask right after their own layout changes: measured, except in a gesture */
@@ -4355,7 +4450,7 @@
   P._box = function (el, x, y, w, h, rot) {
     var b = el._leBox || (el._leBox = {});
     var r = global.devicePixelRatio || 1;
-    b.x = x; b.y = y;
+    b.x = x; b.y = y; b.r = rot || 0;
     if (b.w !== w) { b.w = w; el.style.width = w + 'px'; }
     if (b.h !== h) { b.h = h; el.style.height = h + 'px'; }
     var t = 'translate(' + (Math.round(x * r) / r) + 'px,' + (Math.round(y * r) / r) + 'px)' + (rot ? ' rotate(' + rot + 'deg)' : '');
@@ -4401,7 +4496,8 @@
     this._paintGuides();
   };
   /* Handles fit the object: edge handles only where there is room (so the middle of a small heading stays draggable), corner
-     hit areas move outward on tiny objects, and the rotate knob flips below (or inside) when the top of the view would clip it. */
+     hit areas move outward on tiny objects, and the rotate knob flips below (or inside) when the top of the view would clip it.
+     For fingers (_fitTouch) every handle is also kept on screen. */
   P._fitHandles = function () {
     var el = this._selEl;
     var bx = el._leBox || {};
@@ -4409,14 +4505,116 @@
     var mq = this._coarseMq || (this._coarseMq = window.matchMedia ? window.matchMedia('(pointer: coarse)') : { matches: false });
     var touch = !!mq.matches;
     var room = touch ? 104 : 44;
-    el.classList.toggle('no-ns', hh < room || w < room * 0.75);
-    el.classList.toggle('no-ew', w < room || hh < room * 0.4);
-    el.classList.toggle('is-tiny', w < (touch ? 64 : 24) || hh < (touch ? 64 : 24));
+    var noNS = hh < room || w < room * 0.75, noEW = w < room || hh < room * 0.4;
+    el.classList.toggle('no-ns', noNS);
+    el.classList.toggle('no-ew', noEW);
+    var tiny = w < (touch ? 64 : 24) || hh < (touch ? 64 : 24);
+    el.classList.toggle('is-tiny', tiny);
+    if (touch !== !!this._hTouch) {
+      this._hTouch = touch;
+      el.classList.toggle('is-touch', touch);
+      if (!touch) for (var k in this._handleEls) { this._handleEls[k].style.transform = ''; this._handleEls[k]._t = ''; this._handleEls[k].style.visibility = ''; this._handleEls[k]._v = ''; }
+    }
+    if (touch) { el.classList.remove('rot-below'); el.classList.remove('rot-inside'); this._fitTouch(w, hh, bx, tiny, !noNS, !noEW); return; }
     var top = bx.y || 0, vh = this._vh || (this._vh = this.el.clientHeight);
-    var need = touch ? 62 : 44;
+    var need = 44;
     el.classList.toggle('rot-below', top < need && top + hh + need <= vh);
     el.classList.toggle('rot-inside', top < need && top + hh + need > vh);
   };
+  /* Fingers: where each handle goes, by arithmetic alone (no layout is read, and a style is written only when it changes).
+     A handle has a place on the box (a corner, the middle of a side, 40 px above for Turn, 40 px below for Move). That
+     place is turned into the view with the box's own rotation; when it falls outside the part of the view a finger can
+     reach (the view, less a margin for the 44 px target) it is brought to the nearest point inside, so a page-sized thing,
+     or one dragged half off the screen, never loses its handles under a toolbar or a sheet. Turn and Move first try the
+     other side of the box, then come inside. The offset is written as a transform in the box's turned frame. */
+  P._fitTouch = function (w, h, bx, tiny, ns, ew) {
+    var H = this._handleEls, vw = this._vw || 0, vh = this._vh || 0;
+    if (!H || !H.move || vw < 60 || vh < 60) return;
+    var rot = (bx.r || 0) * Math.PI / 180, c = Math.cos(rot), s = Math.sin(rot);
+    var cx = (bx.x || 0) + w / 2, cy = (bx.y || 0) + h / 2;
+    var M = 22, x0 = M, y0 = M, x1 = vw - M, y1 = vh - M;
+    function toView(u, v) { var dx = u - w / 2, dy = v - h / 2; return { x: cx + dx * c - dy * s, y: cy + dx * s + dy * c }; }
+    /* what the host has laid over the view (keepClear): a handle's 44 px target stays out of it */
+    var keep = (this._keepClear || []).map(function (k) {
+      var kx = k.right != null ? vw - k.right - k.w : k.x, ky = k.bottom != null ? vh - k.bottom - k.h : k.y;
+      return { l: kx - M, t: ky - M, r: kx + k.w + M, b: ky + k.h + M };
+    });
+    function free(p) { for (var i = 0; i < keep.length; i++) if (p.x > keep[i].l && p.x < keep[i].r && p.y > keep[i].t && p.y < keep[i].b) return keep[i]; return null; }
+    function inside(p) { return p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1 && !free(p); }
+    function clampTo(p) {
+      var q = { x: Math.min(x1, Math.max(x0, p.x)), y: Math.min(y1, Math.max(y0, p.y)) }, k = free(q);
+      if (!k) return q;
+      /* out of it by the shortest way that stays in the view */
+      var out = [{ x: k.l, y: q.y }, { x: k.r, y: q.y }, { x: q.x, y: k.t }, { x: q.x, y: k.b }].filter(function (o) { return o.x >= x0 && o.x <= x1 && o.y >= y0 && o.y <= y1; });
+      out.sort(function (a, b) { return Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y); });
+      return out[0] || q;
+    }
+    function put(name, u, v, p, q) {
+      var n = H[name], dx = q.x - p.x, dy = q.y - p.y, t = '';
+      /* back into the box's frame, from the handle's own place (CSS left/top) */
+      var ox = dx * c + dy * s, oy = -dx * s + dy * c;
+      var base = BASE[name], bu = base[0] * w + base[2], bv = base[1] * h + base[3];
+      ox += u - bu; oy += v - bv;
+      if (Math.abs(ox) > 0.25 || Math.abs(oy) > 0.25) t = 'translate(' + (Math.round(ox * 2) / 2) + 'px,' + (Math.round(oy * 2) / 2) + 'px)';
+      if (n._t !== t) { n._t = t; n.style.transform = t; }
+      return q;
+    }
+    var o = tiny ? 12 : 0, placed = {};
+    /* (a small thing, a line of words: every handle stands 12 px off it, so none lies on what is being looked at) */
+    var spots = { nw: [-o, -o], n: [w / 2, -o], ne: [w + o, -o], e: [w + o, h / 2], se: [w + o, h + o], s: [w / 2, h + o], sw: [-o, h + o], w: [-o, h / 2] };
+    Object.keys(spots).forEach(function (k) { var p = toView(spots[k][0], spots[k][1]); placed[k] = put(k, spots[k][0], spots[k][1], p, clampTo(p)); });
+    /* A side handle that was pushed onto a corner's place steps aside: the corner does its work and more. */
+    ['n', 'e', 's', 'w'].forEach(function (k) {
+      var q = placed[k], near = ['nw', 'ne', 'se', 'sw'].some(function (cn) { return Math.hypot(q.x - placed[cn].x, q.y - placed[cn].y) < 30; });
+      var v = near ? 'hidden' : '';
+      if (H[k]._v !== v) { H[k]._v = v; H[k].style.visibility = v; }
+    });
+    /* Turn above, Move below; each takes the other side, then a side, when its own is off the view; then it comes inside. */
+    var gap = 40, cand = { above: [w / 2, -gap], below: [w / 2, h + gap], right: [w + gap, h / 2], left: [-gap, h / 2] };
+    function choose(order, taken) {
+      for (var i = 0; i < order.length; i++) {
+        var p = toView(cand[order[i]][0], cand[order[i]][1]);
+        if (inside(p) && !(taken && Math.hypot(p.x - taken.x, p.y - taken.y) < 48)) return { u: cand[order[i]][0], v: cand[order[i]][1], p: p, q: p };
+      }
+      var first = toView(cand[order[0]][0], cand[order[0]][1]), q = clampTo(first);
+      /* inside, and clear of the other knob and of the corners it would cover */
+      var others = (taken ? [taken] : []).concat([placed.nw, placed.ne, placed.se, placed.sw], ns ? [placed.n, placed.s] : [], ew ? [placed.e, placed.w] : []);
+      for (var tries = 0; tries < 6; tries++) {
+        var hit = null;
+        for (var j = 0; j < others.length; j++) if (Math.hypot(q.x - others[j].x, q.y - others[j].y) < 46) { hit = others[j]; break; }
+        if (!hit) break;
+        /* step toward the middle of the view, along the longer way to it */
+        var mx = (x0 + x1) / 2 - q.x, my = (y0 + y1) / 2 - q.y;
+        if (Math.abs(mx) >= Math.abs(my)) q = clampTo({ x: q.x + (mx >= 0 ? 48 : -48), y: q.y }); else q = clampTo({ x: q.x, y: q.y + (my >= 0 ? 48 : -48) });
+      }
+      return { u: cand[order[0]][0], v: cand[order[0]][1], p: first, q: q };
+    }
+    var r = choose(['above', 'below', 'right', 'left'], null);
+    var turn = put('rotate', r.u, r.v, r.p, r.q);
+    var m = choose(['below', 'above', 'right', 'left'], turn);
+    put('move', m.u, m.v, m.p, m.q);
+    /* the icons stay upright */
+    var deg = bx.r || 0, it = deg ? 'rotate(' + (-deg) + 'deg)' : '';
+    if (this._hIcon !== it) {
+      this._hIcon = it;
+      var a = H.rotate.firstChild, b = H.move.firstChild;
+      if (a) a.style.transform = it;
+      if (b) b.style.transform = it;
+    }
+  };
+  /* For the host: boxes it has laid over the view (a Fit chip, a page pill), which the handles keep out of. Each is
+     { x, y, w, h } in the view's own pixels, or anchored to its far edges with { right, bottom, w, h }. `who` names
+     the caller, so that one caller's boxes replace only its own. */
+  P.keepClear = function (who, list) {
+    var all = this._keeps = this._keeps || {}, out = [];
+    all[who] = (list || []).filter(function (k) { return k && k.w > 0 && k.h > 0; });
+    Object.keys(all).forEach(function (k) { out = out.concat(all[k]); });
+    this._keepClear = out;
+    this._layout();
+  };
+  /* Each handle's own place in the stylesheet: [share of width, share of height, px, px]. */
+  var BASE = { nw: [0, 0, 0, 0], n: [0.5, 0, 0, 0], ne: [1, 0, 0, 0], e: [1, 0.5, 0, 0], se: [1, 1, 0, 0], s: [0.5, 1, 0, 0], sw: [0, 1, 0, 0], w: [0, 0.5, 0, 0],
+    rotate: [0.5, 0, 0, -40], move: [0.5, 1, 0, 40] };
   P._cursors = function () {
     var rot = 0;
     if (this._sel.length === 1) {
@@ -4477,10 +4675,81 @@
     return '';
   };
 
+  /* ================================================================ Pointers and gestures
+     One state machine. `_gesture` is the state (null is idle); `_pointers` is every finger, pen or mouse button that is down
+     on the canvas, by pointer id. The states:
+
+       idle       no finger                      pending    one finger down on a thing, not yet moved past the slop
+       longpress  held still for LONG_MS         move       dragging the selection (or the move handle)
+       resize     a corner or side handle        rotate     the turn handle
+       objpinch   two fingers on the selection   pinch      two fingers on the view (zoom and pan)
+       pan        the hand, Space, or one finger on empty canvas          marquee   a box of selection (mouse, pen)
+       crop / croppan / croppinch                path / erase / shape     drawing
+       rest       fingers left over after a two-finger change: they do nothing until they lift
+       noop       a drag of something locked
+
+     Every way out goes through _finish(), which always ends in idle: pointerup, pointercancel, a lift the browser never
+     reported (see below), the window losing focus, the tab being hidden, the page going away, and an exception in any
+     handler (_safely).
+
+     A lift can go missing: iOS drops it when a sheet slides under the finger, an alert or the app switcher opens, or a
+     system gesture takes over. A pointer that is still counted then turned every later touch into a pinch, for good.
+     So the count is checked against the truth at every chance:
+       - a pointerdown that is `isPrimary` is the only finger on the glass: every other one counted is gone;
+       - the same pointer id pressed again, or a pointer that lost its capture and has been silent since, is gone;
+       - a touchstart or touchend lists the fingers really down (`touches`): more counted than listed are gone;
+       - a finger that has rested without moving (a palm, the thumb of the hand holding the phone), or has been silent
+         for STALE_MS, does not turn the next finger into a pinch: the new finger works alone.
+     Fingers found gone are treated as lifted where they were last seen. */
+  var SLOP = { touch: 10, pen: 6, mouse: 3 };
+  var LONG_MS = 400, REST_MS = 1200, STALE_MS = 15000, TAP_MS = 320, EDGE = 40;
+  var STILL = { pending: 1, longpress: 1 };
+  function evOf(e) {
+    return { pointerId: e.pointerId, pointerType: e.pointerType, clientX: e.clientX, clientY: e.clientY, target: e.target, detail: e.detail, pressure: e.pressure,
+      shiftKey: !!e.shiftKey, ctrlKey: !!e.ctrlKey, metaKey: !!e.metaKey, altKey: !!e.altKey, isPrimary: e.isPrimary };
+  }
+  function finite(v) { return typeof v === 'number' && isFinite(v); }
+
+  /* The fingers that count, first down first. `off`: a palm, a third finger, a hand resting beside a pen. */
+  P._ptrIds = function () {
+    var p = this._pointers;
+    return Object.keys(p).filter(function (k) { return !p[k].off; }).sort(function (a, b) { return (p[a].n || 0) - (p[b].n || 0); });
+  };
+  /* For hosts and tests: { state, pointers, counted }. */
+  P.inputState = function () {
+    return { state: this._gesture ? this._gesture.type : 'idle', pointers: this._ptrIds().length, counted: Object.keys(this._pointers).length };
+  };
+  /* Every finger is taken as lifted and the gesture ends as it stands. */
+  P.cancelInput = function () {
+    var self = this;
+    this._safely(function () { self._flushInput(); self._inputReset(); });
+    this._gestureSync();
+  };
+  P._inputReset = function () {
+    this._pend = null;
+    this._pointers = {};
+    try { this._finish(false); } finally {
+      this._gesture = null;
+      this._vr = null;
+      if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
+      if (this.el) this.el.classList.remove('is-panning');
+    }
+  };
+  /* A handler that throws leaves no state behind: back to idle, and the error is still reported. */
+  P._safely = function (fn) {
+    try { return fn(); } catch (err) {
+      try { this._inputReset(); } catch (e2) { this._gesture = null; this._pointers = {}; }
+      setTimeout(function () { throw err; }, 0);
+    }
+  };
+
   P._down = function (e) {
-    this._flushInput();
-    this._vr = null;
-    this._downNow(e);
+    var self = this;
+    this._safely(function () {
+      self._flushInput();
+      self._vr = null;
+      self._downNow(e);
+    });
     this._gestureSync();
   };
   P._downNow = function (e) {
@@ -4489,15 +4758,50 @@
     if (this._editor && this._editing && (e.target === this._editor || this._editor.contains(e.target))) return;
     if (e.preventDefault) e.preventDefault();
     this.el.focus({ preventScroll: true });
+    var type = e.pointerType || 'mouse', now = Date.now();
+    this._ptrHeal(e, type);
     try { this.el.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
-    this._pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-    var ids = Object.keys(this._pointers);
-    if (ids.length >= 2) {
-      this._beginPinch();
+    var p = this._pointers[e.pointerId] = { x: e.clientX, y: e.clientY, t0: now, t: now, n: (this._ptrN = (this._ptrN || 0) + 1), type: type, ev: evOf(e) };
+    var ids = this._ptrIds();
+    if (ids.length >= 3) { p.off = true; return; }   /* a third finger does nothing */
+    if (ids.length === 2) { this._second(p, this._pointers[ids[0]], now); return; }
+    this._first(p.ev);
+  };
+  /* Before a new finger is counted: the ones that cannot be on the glass any more go (see the note at the top). */
+  P._ptrHeal = function (e, type) {
+    var p = this._pointers, ids = Object.keys(p);
+    if (!ids.length) { if (this._gesture) this._finish(false); return; }
+    var gone = 0;
+    ids.forEach(function (k) {
+      var q = p[k];
+      if (String(e.pointerId) === k || type === 'mouse' || q.type === 'mouse' || q.loose || (e.isPrimary === true && q.type === type)) { delete p[k]; gone++; }
+      else if (type === 'pen' && q.type === 'touch') q.off = true;   /* a pen is down: the hand resting beside it is not a finger */
+    });
+    if (this._gesture && !this._ptrIds().length) this._finish(false);
+  };
+  /* A second finger. */
+  P._second = function (p, first, now) {
+    var g = this._gesture, t = g && g.type;
+    /* The first has rested where it came down (a palm, the thumb of the hand that holds the phone) or has been silent
+       too long: this one works alone. */
+    if ((!first.far && first.type === 'touch' && now - first.t0 > REST_MS) || now - first.t > STALE_MS) {
+      first.off = true;
+      this._finish(false);
+      this._first(p.ev);
       return;
     }
+    if (first.type === 'pen' && p.type === 'touch') { p.off = true; return; }
+    /* A handle or the crop window is being dragged: that goes on, the second finger does nothing. */
+    if (t === 'resize' || t === 'rotate' || t === 'crop') { p.off = true; return; }
+    /* A stroke ends where it is; two fingers then move the view. */
+    if (t === 'path' || t === 'shape' || t === 'erase') this._finish(false);
+    this._beginPinch();
+  };
+  /* A lone finger, pen or mouse button goes down. */
+  P._first = function (e) {
     var local = this._localFromEvent(e);
     var doc = this._cssToDoc(local.x, local.y);
+    var type = e.pointerType || 'mouse', touch = type === 'touch';
     if (this._space || this._tool === 'hand') {
       this._gesture = { type: 'pan', x: local.x, y: local.y, panX: this._panX, panY: this._panY };
       this.el.classList.add('is-panning');
@@ -4506,7 +4810,7 @@
     if (this._crop) {
       var ch = this._handle(e.target);
       var cl = this._find(this._crop.id);
-      if (ch && ch !== 'rotate' && this._crop.frame) {
+      if (ch && ch !== 'rotate' && ch !== 'move' && this._crop.frame) {
         /* A handle: move that side of the crop window (and the frame with it), out to the whole photo and beyond. */
         var sc = this._crop;
         this._gesture = { type: 'crop', handle: ch, start: this._cropLocal(), anchor: this._toFullLocal(doc.x, doc.y),
@@ -4519,15 +4823,27 @@
       if (this._crop.pan) this._applyCrop();
       return;
     }
-    var leaf = this._find(this.hitTest(doc.x, doc.y));
+    var selecting = this._tool === 'select';
+    var handle = selecting && this._sel.length ? this._handle(e.target) : '';
+    /* The move handle: the selection goes with the finger from the first pixel. */
+    if (handle === 'move') {
+      this._beginMove(doc, false);
+      if (this._gesture && this._gesture.type === 'move') this._selEl.classList.add('is-drag');
+      return;
+    }
+    /* A finger picks the thing seen under it (_pick); a mouse or pen points exactly. */
+    var leaf = this._find(touch && selecting && !handle ? this._pick(doc.x, doc.y) : this.hitTest(doc.x, doc.y));
     /* Words under a large decoration (hitTest): Alt+click picks the decoration itself; otherwise it is `under`, which
        a second click on the selected words picks (and a drag that starts on it while it is selected moves it). */
     var top = leaf ? this._find(this.hitTest(doc.x, doc.y, true)) : null, under = null;
-    if (top && top !== leaf) { if (e.altKey && this._tool === 'select') leaf = top; else under = top; }
-    var now = Date.now();
-    var tapped = this._lastTap && leaf && this._lastTap.id === leaf.id && now - this._lastTap.t < 320 && Math.abs(local.x - this._lastTap.x) < 28 && Math.abs(local.y - this._lastTap.y) < 28;
-    this._lastTap = { t: now, x: local.x, y: local.y, id: leaf ? leaf.id : null };
-    if ((e.detail >= 2 || tapped) && leaf && this._tool === 'select') {
+    if (top && top !== leaf) { if (e.altKey && selecting) leaf = top; else under = top; }
+    var now = Date.now(), lt = this._lastTap;
+    var tapped = lt && leaf && lt.id === leaf.id && now - lt.t < TAP_MS && Math.abs(local.x - lt.x) < 28 && Math.abs(local.y - lt.y) < 28;
+    /* A mouse click is noted here; a finger's tap when it lifts without having moved (_finish), so a drag followed at once
+       by another touch is never a double tap. */
+    if (type === 'mouse') this._lastTap = { t: now, x: local.x, y: local.y, id: leaf ? leaf.id : null };
+    else if (tapped) this._lastTap = null;
+    if ((e.detail >= 2 || tapped) && leaf && selecting && !handle) {
       if (leaf.type === 'text') { this.select([leaf.id]); this._startEdit(leaf); return; }
       if (leaf.model3d) { this.select([leaf.id]); this._emit('model3d', { id: leaf.id }); return; }   /* 3D objects: turn it, not crop it */
       if (leaf.type === 'image') { this.select([leaf.id]); this._beginCrop(leaf); return; }
@@ -4551,21 +4867,29 @@
       this._placeText(doc);
       return;
     }
-    var handle = this._handle(e.target);
-    if (handle && this._sel.length && this._tool === 'select') {
+    if (handle) {
       this._beginTransform(handle, doc);
+      if (this._gesture && touch) this._selEl.classList.add('is-drag');
       return;
     }
     var additive = e.shiftKey || e.ctrlKey || e.metaKey;
     var sid = leaf ? this._topGroup(leaf.id) : null;
+    var self = this;
+    var coarse = touch || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     if (!sid) {
       this._gesture = {
         type: 'marquee',
         x0: doc.x, y0: doc.y, x1: doc.x, y1: doc.y,
         additive: additive,
         base: additive ? this._sel.slice() : [],
-        fine: e.pointerType !== 'touch'
+        fine: !touch, local: local, doc: doc, client: { x: e.clientX, y: e.clientY }
       };
+      /* A finger held on empty canvas: the page's menu when it lifts. */
+      if (touch && selecting) this._longTimer = setTimeout(function () {
+        self._longTimer = 0;
+        var g = self._gesture;
+        if (g && g.type === 'marquee' && !g.moved) { g.long = true; self._buzz(); }
+      }, LONG_MS);
       return;
     }
     var clickSid = sid;
@@ -4574,42 +4898,94 @@
       if (this._sel.indexOf(usid) >= 0) sid = usid;
       else if (this._sel.length === 1 && this._sel[0] === sid && e.detail < 2) clickSid = usid;
     }
+    /* A finger on the selected thing drags it, also where something else is seen there (a tap picks what is seen): a
+       photo behind it, or a bigger thing lying over it. Only a smaller thing lying on the selection is dragged itself. */
+    if (touch && !additive && this._sel.length && this._sel.indexOf(sid) < 0) {
+      var own = this._selUnder(doc.x, doc.y);
+      if (own) {
+        var a1 = this._find(sid), a2 = this._find(own.sid);
+        var onTop = this._index(leaf.id) > own.index && a1 && a2 && Math.abs(a1.w * a1.h) < Math.abs(a2.w * a2.h) * 0.9;
+        if (!onTop) { clickSid = sid; sid = own.sid; }
+      }
+    }
     this._gesture = {
       type: 'pending',
       sid: sid,
       clickSid: clickSid,
       leaf: leaf.id,
       additive: additive,
-      pointerType: e.pointerType || 'mouse',
+      pointerType: type,
       startSel: this._sel.slice(),
       doc: doc,
       local: local,
+      client: { x: e.clientX, y: e.clientY },
       moved: false
     };
-    var self = this;
-    var coarse = e.pointerType === 'touch' || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches);
     if (coarse) {
+      this._pressOn(local);
       this._longTimer = setTimeout(function () {
-        if (!self._gesture || self._gesture.type !== 'pending' || self._gesture.moved) return;
-        var set = self._gesture.startSel.slice();
-        if (set.indexOf(sid) < 0) set.push(sid);
-        self._gesture.long = true;
+        self._longTimer = 0;
+        var g = self._gesture;
+        if (!g || g.type !== 'pending' || g.moved) return;
+        /* the pressed thing alone, unless it is already part of what is selected */
+        var set = g.startSel.indexOf(g.sid) >= 0 ? g.startSel.slice() : [g.sid];
+        g.type = 'longpress';
+        g.long = true;
         self.select(set);
-      }, 480);
+        self._pressDone();
+        self._buzz();
+        self._gestureSync();
+      }, LONG_MS);
     }
+  };
+  /* The selected, unlocked thing whose box holds the point (the topmost, where several do). */
+  P._selUnder = function (x, y) {
+    var layers = this._doc.layers, sel = this._sel;
+    for (var i = layers.length - 1; i >= 0; i--) {
+      var l = layers[i];
+      if (l.type === 'group' || l.type === 'adjust' || l.visible === false || this._hidden(l) || this._locked(l)) continue;
+      var sid = this._topGroup(l.id);
+      if (sel.indexOf(sid) < 0 && sel.indexOf(l.id) < 0) continue;
+      if (this._hits(l, x, y)) return { sid: sel.indexOf(sid) >= 0 ? sid : l.id, index: i };
+    }
+    return null;
+  };
+  /* A short buzz where the device has one (iOS Safari has none). */
+  P._buzz = function () { try { if (navigator.vibrate) navigator.vibrate(8); } catch (e) { /* not allowed */ } };
+  /* The ring that grows under a held finger, and the lift of the selection box when the hold is long enough. */
+  P._pressOn = function (local) {
+    var n = this._pressEl;
+    if (!n) return;
+    n.style.transform = 'translate(' + Math.round(local.x) + 'px,' + Math.round(local.y) + 'px)';
+    n.classList.remove('is-done');
+    n.classList.add('is-on');
+  };
+  P._pressDone = function () {
+    var n = this._pressEl, s = this._selEl;
+    if (n) { n.classList.remove('is-on'); n.classList.add('is-done'); }
+    if (s) { s.classList.remove('is-lift'); void s.offsetWidth; s.classList.add('is-lift'); }
+  };
+  P._pressOff = function () {
+    var n = this._pressEl;
+    if (n && n._on !== false && (n.classList.contains('is-on') || n.classList.contains('is-done'))) { n.classList.remove('is-on'); n.classList.remove('is-done'); }
   };
 
   /* Moves that need only the latest position are applied once per frame: the first at once, the rest at the next frame.
      Strokes (pen, eraser, new shape) and crop keep every event. */
-  var PACED = { hover: 1, pending: 1, move: 1, resize: 1, rotate: 1, pan: 1, marquee: 1, pinch: 1, objpinch: 1 };
+  var PACED = { hover: 1, pending: 1, longpress: 1, move: 1, resize: 1, rotate: 1, pan: 1, marquee: 1, pinch: 1, objpinch: 1, rest: 1, noop: 1 };
   P._move = function (e) {
     if (this._dead) return;
-    if (this._pointers[e.pointerId]) this._pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
+    var p = this._pointers[e.pointerId];
+    if (p) {
+      p.x = e.clientX; p.y = e.clientY; p.t = Date.now(); p.loose = false;
+      if (!p.far && Math.hypot(p.x - p.ev.clientX, p.y - p.ev.clientY) >= SLOP.touch) p.far = true;
+    }
     if (PACED[this._gesture ? this._gesture.type : 'hover']) {
       if (this._paceRaf) { this._pend = e; return; }
       this._paceArm();
     } else this._flushInput();
-    this._moveNow(e);
+    var self = this;
+    this._safely(function () { self._moveNow(e); });
     this._gestureSync();
   };
   P._paceArm = function () {
@@ -4620,7 +4996,7 @@
       if (!e || self._dead) return;
       self._pend = null;
       self._paceArm();
-      self._moveNow(e);
+      self._safely(function () { self._moveNow(e); });
       self._gestureSync();
       /* drawn in this frame, not the next */
       if (self._dirty && !self._paused) {
@@ -4634,37 +5010,41 @@
     var e = this._pend;
     if (!e) return;
     this._pend = null;
-    this._moveNow(e);
+    var self = this;
+    this._safely(function () { self._moveNow(e); });
     this._gestureSync();
   };
   P._moveNow = function (e) {
     if (this._dead) return;
-    if (this._pointers[e.pointerId]) this._pointers[e.pointerId] = { x: e.clientX, y: e.clientY };
-    if (Object.keys(this._pointers).length >= 2 && this._gesture && this._gesture.type === 'pinch') {
-      this._applyPinch();
-      return;
-    }
-    if (Object.keys(this._pointers).length >= 2 && this._gesture && this._gesture.type === 'croppinch') {
-      this._applyCropPinch();
-      return;
-    }
-    if (this._gesture && this._gesture.type === 'objpinch') { this._applyObjPinch(); return; }
+    var p = this._pointers[e.pointerId];
+    if (p) { p.x = e.clientX; p.y = e.clientY; }
+    var g = this._gesture;
+    if (p && p.off) return;
+    /* The mouse button came up where the page could not see it (outside the window, over a dialog): the drag ends here. */
+    if (p && g && p.type === 'mouse' && e.isTrusted && e.buttons === 0) { this._upNow(e, false); return; }
+    var n = this._ptrIds().length;
+    if (g && g.type === 'pinch') { if (n >= 2) this._applyPinch(); return; }
+    if (g && g.type === 'croppinch') { if (n >= 2) this._applyCropPinch(); return; }
+    if (g && g.type === 'objpinch') { this._applyObjPinch(); return; }
+    if (g && g.type === 'rest') return;
+    if (g && !p && n) return;   /* not a finger of this gesture */
     var local = this._localFromEvent(e);
     var doc = this._cssToDoc(local.x, local.y);
-    var g = this._gesture;
     if (!g) {
-      if (this._tool === 'select' && !this._crop) this._setHover(this.hitTest(doc.x, doc.y));
+      if (this._tool === 'select' && !this._crop && e.pointerType !== 'touch') this._setHover(this.hitTest(doc.x, doc.y));
       return;
     }
-    if (g.type === 'pending') {
+    if (STILL[g.type]) {
       var dist = Math.hypot(local.x - g.local.x, local.y - g.local.y);
-      if (dist < (g.pointerType === 'touch' ? 8 : 3)) return;
+      if (dist < (SLOP[g.pointerType] || SLOP.mouse)) return;
       g.moved = true;
       if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
+      this._pressOff();
       if (!g.long && !g.additive && this._sel.indexOf(g.sid) < 0) this.select([g.sid]);
       else if (g.additive && this._sel.indexOf(g.sid) < 0) this.select(this._sel.concat([g.sid]));
       this._beginMove(g.doc, !!e.altKey && !g.long);
       g = this._gesture;
+      if (g.type === 'move' && e.pointerType === 'touch') this._selEl.classList.add('is-drag');
     }
     this._gestureSync();   /* hosts hear the start before the first change */
     if (g.type === 'pan') {
@@ -4674,7 +5054,9 @@
       return;
     }
     if (g.type === 'marquee') {
-      if (!g.fine && e.pointerType === 'touch') {
+      if (!g.fine) {
+        if (Math.hypot(local.x - g.local.x, local.y - g.local.y) < SLOP.touch) return;
+        if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
         this._gesture = { type: 'pan', x: local.x, y: local.y, panX: this._panX, panY: this._panY };
         this.el.classList.add('is-panning');
         return;
@@ -4689,7 +5071,12 @@
       this.select(next);
       return;
     }
-    if (g.type === 'move') this._applyMove(doc, e);
+    if (g.type === 'move') {
+      g.at = local;
+      g.keys = { shiftKey: !!e.shiftKey, ctrlKey: !!e.ctrlKey, metaKey: !!e.metaKey, altKey: !!e.altKey };
+      this._applyMove(doc, e);
+      this._edgePan(local, e.pointerType === 'touch');
+    }
     else if (g.type === 'resize') this._applyResize(doc, e);
     else if (g.type === 'rotate') this._applyRotate(doc, e);
     else if (g.type === 'path') this._extendPath(doc, e);
@@ -4698,61 +5085,164 @@
     else if (g.type === 'crop') this._applyCropDrag(doc, e);
     else if (g.type === 'croppan') this._applyCropPan(doc);
   };
+  /* A finger dragging the selection near an edge of the view, with more of the page beyond that edge: the view follows,
+     faster the nearer the edge, and the selection stays under the finger. */
+  P._edgePan = function (local, on) {
+    var g = this._gesture;
+    if (!g || g.type !== 'move') return;
+    var vw = this._vw || 0, vh = this._vh || 0, d = this._doc, z = this._zoom, vx = 0, vy = 0;
+    if (on && !this._held && vw > EDGE * 3 && vh > EDGE * 3) {
+      if (local.x < EDGE && this._panX < -0.5) vx = Math.min(1.5, (EDGE - local.x) / EDGE);
+      else if (local.x > vw - EDGE && this._panX + d.width * z > vw + 0.5) vx = -Math.min(1.5, (local.x - (vw - EDGE)) / EDGE);
+      if (local.y < EDGE && this._panY < -0.5) vy = Math.min(1.5, (EDGE - local.y) / EDGE);
+      else if (local.y > vh - EDGE && this._panY + d.height * z > vh + 0.5) vy = -Math.min(1.5, (local.y - (vh - EDGE)) / EDGE);
+    }
+    g.pan = vx || vy ? { x: vx, y: vy } : null;
+    if (g.pan && !this._panRaf) this._edgeStep();
+  };
+  P._edgeStep = function () {
+    var self = this;
+    this._panRaf = requestAnimationFrame(function () {
+      self._panRaf = 0;
+      var g = self._gesture;
+      if (self._dead || !g || g.type !== 'move' || !g.pan || !g.at) return;
+      self._safely(function () {
+        var d = self._doc, z = self._zoom, vw = self._vw, vh = self._vh, x = self._panX, y = self._panY;
+        if (g.pan.x > 0) x = Math.min(0, x + g.pan.x * 10); else if (g.pan.x < 0) x = Math.max(vw - d.width * z, x + g.pan.x * 10);
+        if (g.pan.y > 0) y = Math.min(0, y + g.pan.y * 10); else if (g.pan.y < 0) y = Math.max(vh - d.height * z, y + g.pan.y * 10);
+        if (x === self._panX && y === self._panY) { g.pan = null; return; }
+        self._panX = x; self._panY = y;
+        self._viewApply();
+        self._applyMove(self._cssToDoc(g.at.x, g.at.y), g.keys);
+        self._edgePan(g.at, true);
+      });
+      if (self._gesture === g && g.pan && !self._panRaf) self._edgeStep();
+    });
+  };
 
   P._up = function (e) {
-    this._flushInput();
-    this._upNow(e);
+    var self = this, cancelled = !!e && e.type === 'pointercancel';
+    this._safely(function () {
+      self._flushInput();
+      self._upNow(e, cancelled);
+    });
     if (!this._gesture) this._vr = null;
     this._gestureSync();
   };
-  P._upNow = function (e) {
-    if (this._pointers[e.pointerId]) delete this._pointers[e.pointerId];
-    if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
+  P._upNow = function (e, cancelled) {
+    var p = this._pointers[e.pointerId];
+    if (p) delete this._pointers[e.pointerId];
+    if (p && p.off) return;                                    /* a palm or a third finger lifts: nothing */
+    var left = this._ptrIds().length;
+    if (!p && left) return;                                    /* not one of this gesture's fingers */
     var g = this._gesture;
-    if (!g) return;
-    if (Object.keys(this._pointers).length >= 1 && g.type === 'pinch') return;
-    /* One finger of a two-finger resize lifts: the change is done (one undo); the finger left behind does nothing. */
-    if (Object.keys(this._pointers).length >= 1 && g.type === 'objpinch') {
-      this._endHist(); this._lastSnap = this._snapshot(); this._gesture = { type: 'idle' }; this._gcRest(); this._layout(); this._emitSelect();
+    if (!g) { if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; } this._pressOff(); return; }
+    if (left >= 1 && (g.type === 'pinch' || g.type === 'rest')) return;
+    /* One finger of a two-finger change lifts: the change is done (one undo); the finger left behind does nothing. */
+    if (left >= 1 && g.type === 'objpinch') {
+      this._tidySelection();
+      this._endHist(); this._lastSnap = this._snapshot(); this._gesture = { type: 'rest' }; this._selEl.classList.remove('is-drag'); this._gcRest(); this._layout(); this._emitSelect();
       return;
     }
-    /* Touch: a tap on words that were already selected (on their own) starts typing, as in the big mobile editors; waiting
-       for a double tap made people tap again and again. A tap that picks a decoration under the words (clickSid) does not. */
-    var typeIn = null;
-    if (g.type === 'pending' && !g.moved && !g.long) {
-      if (g.additive) {
-        var set = this._sel.slice();
-        var i = set.indexOf(g.sid);
-        if (i >= 0) set.splice(i, 1); else set.push(g.sid);
-        this.select(set);
-      } else {
-        var tl = g.pointerType === 'touch' && this._tool === 'select' && g.leaf === g.sid && (g.clickSid || g.sid) === g.sid &&
-          g.startSel.length === 1 && g.startSel[0] === g.sid ? this._find(g.sid) : null;
-        if (tl && tl.type === 'text' && !this._locked(tl)) typeIn = tl;
-        this.select([g.clickSid || g.sid]);
+    this._finish(!cancelled);
+  };
+  /* The one way out of every state. `tap`: the finger really lifted (a tap may select, type, or open the menu); false when
+     the gesture was taken away (cancelled, healed, the window went). What has been changed so far is kept, as one undo step. */
+  P._finish = function (tap) {
+    var g = this._gesture;
+    if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
+    this._pressOff();
+    if (!g) return;
+    var typeIn = null, menu = null, type = g.type;
+    try {
+      /* Touch: a tap on words that were already selected (on their own) starts typing, as in the big mobile editors; waiting
+         for a double tap made people tap again and again. A tap that picks a decoration under the words (clickSid) does not. */
+      if (STILL[type] && !g.moved && tap) {
+        if (g.long) menu = { x: g.client.x, y: g.client.y, doc: g.doc };
+        else if (g.additive) {
+          var set = this._sel.slice();
+          var i = set.indexOf(g.sid);
+          if (i >= 0) set.splice(i, 1); else set.push(g.sid);
+          this.select(set);
+        } else {
+          var tl = g.pointerType === 'touch' && this._tool === 'select' && g.leaf === g.sid && (g.clickSid || g.sid) === g.sid &&
+            g.startSel.length === 1 && g.startSel[0] === g.sid ? this._find(g.sid) : null;
+          if (tl && tl.type === 'text' && !this._locked(tl)) typeIn = tl;
+          this.select([g.clickSid || g.sid]);
+        }
+        if (g.pointerType !== 'mouse' && !g.long) this._lastTap = { t: Date.now(), x: g.local.x, y: g.local.y, id: g.leaf };
       }
-    }
-    if (g.type === 'marquee') {
+      if (type === 'marquee') {
+        this._marqueeEl.classList.remove('is-on');
+        var box = normBox(g.x0, g.y0, g.x1, g.y1);
+        if (tap && box.w < 3 && box.h < 3 && !g.additive) this.select(g.base);
+        if (tap && g.long) menu = { x: g.client.x, y: g.client.y, doc: g.doc };
+      }
+      if (type === 'path') this._finishPath();
+      if (type === 'shape') this._finishShape();
+      if (type === 'erase') this._finishErase();
+      if (type === 'move' && g.swap) this._finishSlotSwap(g);
+      this._guides = [];
+      this._tidySelection();
+      if (type === 'move' && this._hist.pushed && this._autoInk(this._sel)) this._after();
+    } finally {
+      this._endHist();
+      this._gesture = null;
+      this._guides = [];
+      this.el.classList.remove('is-panning');
+      this._selEl.classList.remove('is-drag');
       this._marqueeEl.classList.remove('is-on');
-      var box = normBox(g.x0, g.y0, g.x1, g.y1);
-      if (box.w < 3 && box.h < 3 && !g.additive) this.select(g.base);
     }
-    if (g.type === 'path') this._finishPath();
-    if (g.type === 'shape') this._finishShape();
-    if (g.type === 'erase') this._finishErase();
-    if (g.type === 'move' && g.swap) this._finishSlotSwap(g);
-    this._guides = [];
-    this._tidySelection();
-    if (g.type === 'move' && this._hist.pushed && this._autoInk(this._sel)) this._after();
-    this._endHist();
     this._lastSnap = this._snapshot();
-    this._gesture = null;
-    this.el.classList.remove('is-panning');
-    if (g.type === 'pan' || g.type === 'pinch') this._viewRest();
+    if (type === 'pan' || type === 'pinch') this._viewRest();
     this._gcRest();
     this._layout();
-    if (g.type === 'move' || g.type === 'resize' || g.type === 'rotate' || g.type === 'objpinch') this._emitSelect();
+    if (type === 'move' || type === 'resize' || type === 'rotate' || type === 'objpinch') this._emitSelect();
     if (typeIn && this._sel.length === 1 && this._sel[0] === typeIn.id) this._startEdit(typeIn);
+    if (menu) { menu.ids = this._sel.slice(); menu.pointerType = 'touch'; this._emit('menu', menu); }
+  };
+
+  /* What the touch events say is on the glass (see the note at the top). Pointer events come first, so a lift is given
+     80 ms to arrive by itself before a finger is taken as gone. */
+  P._touchTruth = function (e) {
+    if (this._dead || !e || !e.touches) return;
+    var p = this._pointers, self = this, n = e.touches.length, at = Date.now();
+    var mine = Object.keys(p).filter(function (k) { return p[k].type === 'touch'; });
+    if (mine.length <= n) return;
+    if (e.type === 'touchstart') { this._ptrDrop(mine, mine.length - n, null, false); this._gestureSync(); return; }
+    var ch = e.changedTouches && e.changedTouches[0] ? { x: e.changedTouches[0].clientX, y: e.changedTouches[0].clientY } : null;
+    if (this._truthT) clearTimeout(this._truthT);
+    this._truthT = setTimeout(function () {
+      self._truthT = 0;
+      if (self._dead) return;
+      var q = self._pointers, old = Object.keys(q).filter(function (k) { return q[k].type === 'touch' && q[k].t0 <= at; });
+      if (old.length > n) { self._ptrDrop(old, old.length - n, ch, true); self._gestureSync(); }
+    }, 80);
+  };
+  /* `count` of these fingers are gone: the ones nearest to where a finger was reported lifting, else the longest silent. */
+  P._ptrDrop = function (ids, count, near, lift) {
+    var p = this._pointers, self = this;
+    ids = ids.slice().sort(function (a, b) {
+      if (near) return Math.hypot(p[a].x - near.x, p[a].y - near.y) - Math.hypot(p[b].x - near.x, p[b].y - near.y);
+      return p[a].t - p[b].t;
+    }).slice(0, count);
+    this._safely(function () {
+      self._flushInput();
+      if (lift) {
+        ids.forEach(function (k) { var q = p[k]; if (q) self._upNow({ pointerId: q.ev.pointerId, clientX: q.x, clientY: q.y, pointerType: 'touch' }, false); });
+        return;
+      }
+      /* at a touchstart: the new finger was counted as a second one a moment ago; it is the only one */
+      ids.forEach(function (k) { delete p[k]; });
+      var left = self._ptrIds(), g = self._gesture;
+      if (g && (g.type === 'objpinch' || g.type === 'pinch' || g.type === 'croppinch')) {
+        self._gesture = null;
+        self._endHist();
+        self._selEl.classList.remove('is-drag');
+        if (left.length === 1) self._first(p[left[0]].ev);
+      } else if (!left.length) self._finish(false);
+    });
+    if (!this._gesture) this._vr = null;
   };
 
   P._double = function (e) {
@@ -4769,50 +5259,73 @@
     else if (leaf.type === 'image') { this.select([leaf.id]); this._beginCrop(leaf); }
   };
 
-  P._beginPinch = function () {
-    var ids = Object.keys(this._pointers);
-    if (ids.length < 2) return;
+  /* Two fingers. On or around the selection they scale, turn and carry it (objpinch); anywhere else, and with nothing
+     selected, they zoom and pan the view (pinch). In a photo slot being cropped they zoom the photo. */
+  P._twoFingers = function () {
+    var ids = this._ptrIds();
+    if (ids.length < 2) return null;
     var a = this._pointers[ids[0]], b = this._pointers[ids[1]];
-    var rect = this._rect();
-    var mid = { x: (a.x + b.x) / 2 - rect.left, y: (a.y + b.y) / 2 - rect.top };
+    var la = this._clientToLocal(a.x, a.y), lb = this._clientToLocal(b.x, b.y);
+    var dist = Math.hypot(a.x - b.x, a.y - b.y);
+    return { a: la, b: lb, mid: { x: (la.x + lb.x) / 2, y: (la.y + lb.y) / 2 }, dist: dist > 1 ? dist : 1, angle: Math.atan2(b.y - a.y, b.x - a.x) };
+  };
+  P._beginPinch = function () {
+    var two = this._twoFingers();
+    if (!two) return;
+    if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
+    this._pressOff();
+    var mid = this._cssToDoc(two.mid.x, two.mid.y), self = this;
     var held = this._crop && this._crop.pan ? this._find(this._crop.id) : null;
     if (held) {
-      this._gesture = { type: 'croppinch', dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, crop: clone(held.crop), at: this._cssToDoc(mid.x, mid.y) };
+      this._gesture = { type: 'croppinch', dist: two.dist, crop: clone(held.crop), at: mid };
       return;
     }
-    /* Touch: two fingers on the one selected thing (the first finger landed on it) resize and turn it, as in the big mobile
-       editors; two fingers anywhere else zoom the page. */
-    var g0 = this._gesture, oid = null;
-    if (g0 && this._tool === 'select' && !this._editing && this._sel.length === 1) {
-      if (g0.type === 'pending' && !g0.additive && g0.sid === this._sel[0] && g0.startSel.length === 1 && g0.startSel[0] === g0.sid) oid = g0.sid;
-      else if (g0.type === 'move') oid = this._sel[0];
-    }
-    var ol = oid ? this._find(oid) : null;
-    if (ol && ol.type !== 'group' && !this._locked(ol) && ol.w && ol.h) {
-      if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
+    var roots = this._pinchRoots(two);
+    if (roots) {
+      var starts = {}, all = [], small = Infinity, big = 0;
+      roots.forEach(function (l) { all.push(l); if (l.type === 'group') self._descendants(l.id, all); });
       this._before('pointer');
-      this._gesture = { type: 'objpinch', id: ol.id, start: clone(ol), dist: Math.hypot(a.x - b.x, a.y - b.y) || 1, angle: Math.atan2(b.y - a.y, b.x - a.x),
-        mid: this._cssToDoc(mid.x, mid.y), cx: ol.x + ol.w / 2, cy: ol.y + ol.h / 2 };
+      all.forEach(function (l) {
+        starts[l.id] = { x: l.x, y: l.y, w: l.w, h: l.h, rotation: l.rotation || 0, size: l.size, letterSpacing: l.letterSpacing, width: l.width, points: l.points ? clone(l.points) : null };
+        if (l.type !== 'group') { small = Math.min(small, Math.abs(l.w), Math.abs(l.h)); big = Math.max(big, Math.abs(l.w), Math.abs(l.h)); }
+      });
+      var one = roots.length === 1 && roots[0].type !== 'group' ? roots[0] : null;
+      this._gesture = { type: 'objpinch', id: one ? one.id : null, starts: starts, dist: two.dist, angle: two.angle, mid: mid,
+        min: 8 / Math.max(1, isFinite(small) ? small : 1), max: Math.max(1, Math.min(40, 60000 / Math.max(1, big))) };
+      this._selEl.classList.add('is-drag');
       return;
     }
-    this._gesture = {
-      type: 'pinch',
-      dist: Math.hypot(a.x - b.x, a.y - b.y) || 1,
-      zoom: this._zoom,
-      doc: this._cssToDoc(mid.x, mid.y)
-    };
+    this._selEl.classList.remove('is-drag');
+    this._gesture = { type: 'pinch', dist: two.dist, zoom: this._zoom, doc: mid };
+  };
+  /* The selection, when the two fingers are for it: the first finger landed on it (or is dragging it), or a finger or the
+     point between them is on it or within a finger's width of it. */
+  P._pinchRoots = function (two) {
+    if (this._tool !== 'select' || this._editing || this._crop || !this._sel.length) return null;
+    var self = this, g0 = this._gesture;
+    var roots = this._roots(this._sel).map(function (id) { return self._find(id); }).filter(function (l) { return l && !self._locked(l) && l.w && l.h; });
+    if (!roots.length) return null;
+    if (g0 && (g0.type === 'move' || (STILL[g0.type] && !g0.additive && this._sel.indexOf(g0.sid) >= 0))) return roots;
+    var pad = 28 / (this._zoom || 1);
+    var pts = [two.a, two.b, two.mid].map(function (q) { return self._cssToDoc(q.x, q.y); });
+    var near = pts.some(function (q) {
+      return roots.some(function (l) {
+        if (l.type === 'group') return q.x >= l.x - pad && q.y >= l.y - pad && q.x <= l.x + l.w + pad && q.y <= l.y + l.h + pad;
+        var o = worldToLocal(l, q.x, q.y);
+        return o.x >= -pad && o.y >= -pad && o.x <= l.w + pad && o.y <= l.h + pad;
+      });
+    });
+    return near ? roots : null;
   };
   P._applyPinch = function () {
-    var ids = Object.keys(this._pointers);
-    if (ids.length < 2 || !this._gesture) return;
-    var a = this._pointers[ids[0]], b = this._pointers[ids[1]];
-    var rect = this._rect();
-    var mid = { x: (a.x + b.x) / 2 - rect.left, y: (a.y + b.y) / 2 - rect.top };
-    var dist = Math.hypot(a.x - b.x, a.y - b.y) || 1;
-    var z = clamp(this._gesture.zoom * (dist / this._gesture.dist), 0.05, 8);
+    var two = this._twoFingers(), g = this._gesture;
+    if (!two || !g) return;
+    var z = clamp(g.zoom * (two.dist / g.dist), 0.05, 8);
+    var x = two.mid.x - g.doc.x * z, y = two.mid.y - g.doc.y * z;
+    if (!finite(z) || !finite(x) || !finite(y)) return;
     this._zoom = z;
-    this._panX = mid.x - this._gesture.doc.x * z;
-    this._panY = mid.y - this._gesture.doc.y * z;
+    this._panX = x;
+    this._panY = y;
     this._viewApply();
   };
 
@@ -5609,34 +6122,45 @@
     var ix = from.x + u * from.w, iy = from.y + v * from.h;
     this._slotCropSet(layer, { x: clamp(ix - u * w, 0, 1 - w), y: clamp(iy - v * h, 0, 1 - h), w: w, h: h });
   };
-  /* Two fingers on the selected layer (see _beginPinch): the spread scales it about its middle (ratio kept, words grow with
-     it), the turn rotates it with a gentle snap to every 15 degrees (so a plain pinch never tilts it), and the pair of
-     fingers carries it along. */
+  /* Two fingers on the selection (see _beginPinch). The page point that was between the fingers at the start stays between
+     them: every layer is scaled by the spread (d1 / d0), turned by the change of the fingers' angle and carried with their
+     midpoint, as one similarity about that point: centre' = m1 + k R (centre - m0). The turn snaps gently to every 15
+     degrees (so a plain pinch never tilts a thing); words grow with their box. Always from the values at the start, so
+     nothing drifts however long the fingers stay down. */
   P._applyObjPinch = function () {
-    var ids = Object.keys(this._pointers), g = this._gesture;
-    if (ids.length < 2 || !g) return;
-    var l = this._find(g.id);
-    if (!l) return;
-    var a = this._pointers[ids[0]], b = this._pointers[ids[1]], s = g.start;
-    var rect = this._rect();
-    var k = (Math.hypot(a.x - b.x, a.y - b.y) || 1) / g.dist;
-    k = clamp(k, 8 / Math.max(1, Math.min(Math.abs(s.w), Math.abs(s.h))), 40);
-    var turn = (Math.atan2(b.y - a.y, b.x - a.x) - g.angle) * 180 / Math.PI;
+    var two = this._twoFingers(), g = this._gesture;
+    if (!two || !g || !g.starts) return;
+    var self = this, k = clamp(two.dist / g.dist, g.min, g.max);
+    var turn = (two.angle - g.angle) * 180 / Math.PI;
     turn = ((turn % 360) + 540) % 360 - 180;
-    var rot = (s.rotation || 0) + turn, snap = Math.round(rot / 15) * 15;
-    if (Math.abs(snap - rot) <= 4) rot = snap;
-    var mid = this._cssToDoc((a.x + b.x) / 2 - rect.left, (a.y + b.y) / 2 - rect.top);
-    var cx = g.cx + (mid.x - g.mid.x), cy = g.cy + (mid.y - g.mid.y);
-    l.w = s.w * k; l.h = s.h * k; l.x = cx - l.w / 2; l.y = cy - l.h / 2; l.rotation = rot;
-    if (l.type === 'text' && s.size) {
-      l.size = Math.max(4, s.size * k);
-      if (s.letterSpacing) l.letterSpacing = s.letterSpacing * k;
-    }
-    if (l.type === 'path' && s.points) {
-      l.points = s.points.map(function (p) { return [p[0] * k, p[1] * k, p[2]]; });
-      l.width = s.width * k;
-    }
-    if (l.groupId) this._syncGroup(l.groupId);
+    var base = g.id && g.starts[g.id] ? g.starts[g.id].rotation : 0;
+    var snap = Math.round((base + turn) / 15) * 15;
+    if (Math.abs(snap - (base + turn)) <= 4) turn = snap - base;
+    var m1 = this._cssToDoc(two.mid.x, two.mid.y);
+    var rad = turn * Math.PI / 180, c = Math.cos(rad), sn = Math.sin(rad);
+    if (!finite(k) || !finite(turn) || !finite(m1.x) || !finite(m1.y)) return;
+    var groups = [];
+    Object.keys(g.starts).forEach(function (id) {
+      var s = g.starts[id], l = self._find(id);
+      if (!l) return;
+      var dx = s.x + s.w / 2 - g.mid.x, dy = s.y + s.h / 2 - g.mid.y;
+      var w = s.w * k, h = s.h * k;
+      l.w = w; l.h = h;
+      l.x = m1.x + k * (dx * c - dy * sn) - w / 2;
+      l.y = m1.y + k * (dx * sn + dy * c) - h / 2;
+      l.rotation = s.rotation + turn;
+      if (l.type === 'group') { groups.push(id); return; }
+      if (l.type === 'text' && s.size) {
+        l.size = Math.max(4, s.size * k);
+        if (s.letterSpacing) l.letterSpacing = s.letterSpacing * k;
+      }
+      if (l.type === 'path' && s.points) {
+        l.points = s.points.map(function (p) { return [p[0] * k, p[1] * k, p[2]]; });
+        l.width = s.width * k;
+      }
+    });
+    groups.forEach(function (id) { self._syncGroup(id); });
+    if (g.id) { var one = this._find(g.id); if (one && one.groupId) this._syncGroup(one.groupId); }
     this._gcOwn = true;
     this._after();
   };
@@ -5874,6 +6398,20 @@
     if (this._wheelT) clearTimeout(this._wheelT);
     if (this._viewT) clearTimeout(this._viewT);
     if (this._paceRaf) cancelAnimationFrame(this._paceRaf);
+    if (this._panRaf) cancelAnimationFrame(this._panRaf);
+    if (this._truthT) clearTimeout(this._truthT);
+    this._pointers = {};
+    this._gesture = null;
+    if (this.el && this._onTouch) this.el.removeEventListener('touchstart', this._onTouch);
+    document.removeEventListener('touchend', this._onTouch, { capture: true });
+    document.removeEventListener('touchcancel', this._onTouch, { capture: true });
+    window.removeEventListener('blur', this._onGone);
+    window.removeEventListener('pagehide', this._onGone);
+    document.removeEventListener('visibilitychange', this._onGone);
+    if (window.visualViewport) {
+      window.visualViewport.removeEventListener('resize', this._onView);
+      window.visualViewport.removeEventListener('scroll', this._onView);
+    }
     if (this._viewRaf) cancelAnimationFrame(this._viewRaf);
     this._pend = null;
     this._gcDrop();

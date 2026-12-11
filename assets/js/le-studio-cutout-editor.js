@@ -689,6 +689,7 @@
       if (c.markDirty) c.markDirty();
       close({ applied: true, layerId: id });
       if (ao.tools) c.toast('Cut-out saved to the design. The tools below edit it there.');
+      else if (ed.layerId && c.scene.cutBarNote && c.scene.cutBarNote()) { /* the cut-out bar says it (le-studio-lazy.js) */ }
       else c.toast(ed.layerId ? 'Background removed' : 'Added to the design', { action: { label: 'Undo', fn: function () { c.scene.undo(); } } });
       void k;
       return { applied: true, layerId: id };

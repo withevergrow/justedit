@@ -206,7 +206,9 @@
       ST.job = null;
       ST.have = null;
       var steps = histLen(c) - job.h0;
-      if (r && r.ok && steps > 0) c.toast(r.ok, { action: { label: 'Undo', fn: function () { undoN(c, steps); } } });
+      /* a cut-out on the plain page: the cut-out bar says it, with Undo and the backgrounds to add (le-studio-lazy.js) */
+      var barSays = r && r.ok && steps === 1 && /^(Background removed|Person cut out)$/.test(r.ok) && c.scene.cutBarNote && c.scene.cutBarNote();
+      if (r && r.ok && steps > 0 && !barSays) c.toast(r.ok, { action: { label: 'Undo', fn: function () { undoN(c, steps); } } });
       else if (r && r.error) ST.err[t.id] = r.error;
       if (c.S.panel === 'ai') c.renderPanel(true);
       return r;
