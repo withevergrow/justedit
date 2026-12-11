@@ -45,8 +45,8 @@
  },
  "bytes": {
   "400": {
-   "woff2": 46964,
-   "woff": 56160
+   "woff2": 42752,
+   "woff": 53040
   }
  },
  "metrics": {
@@ -87,10 +87,16 @@
    },
    "fx": [
     [
+     "smooth",
+     {
+      "sigma": 5
+     }
+    ],
+    [
      "drip",
      {
-      "wave": 15,
-      "period": 380,
+      "wave": 13,
+      "period": 420,
       "wfac": 0.7,
       "maxlen": 245,
       "rate": 1.0,

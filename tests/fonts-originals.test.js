@@ -140,9 +140,9 @@ module.exports = {
           const r = s.getBoundingClientRect().width; s.remove(); return r;
         };
         const ink = (w) => {
-          const c = document.createElement('canvas'); c.width = 900; c.height = 260;
+          const c = document.createElement('canvas'); c.width = 1800; c.height = 260;   /* wide enough for the whole word in every face */
           const x = c.getContext('2d'); x.font = w + ' 160px "' + f.family + '"'; x.fillText('Hamburg', 10, 200);
-          const d = x.getImageData(0, 0, 900, 260).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i]; return n;
+          const d = x.getImageData(0, 0, 1800, 260).data; let n = 0; for (let i = 3; i < d.length; i += 4) n += d[i]; return n;
         };
         out.push({ fam: f.family, av: span('AV', 'normal', 400), avOff: span('AV', 'none', 400), to: span('To', 'normal', 400), toOff: span('To', 'none', 400), r: ink(400), b: ink(700) });
       }

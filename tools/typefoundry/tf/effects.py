@@ -16,7 +16,7 @@ import numpy as np
 import pyclipper
 
 from .geom import to_clip, from_clip, union, boolean, offset, soften, circle, area, orient, SCALE
-from .draw import normalize
+from .draw import normalize, deledge
 
 
 def _clip(polys):
@@ -42,6 +42,13 @@ def _drop_specks(paths, min_area):
     return normalize(_clip(keep)) if keep else []
 
 
+def _stout(paths, r):
+    """The shape without the parts thinner than 2r. Its other edges stay exactly as they were."""
+    if not paths:
+        return paths
+    return boolean(paths, offset(offset(paths, -r, pyclipper.JT_MITER), r + 2, pyclipper.JT_MITER), pyclipper.CT_INTERSECTION)
+
+
 # ------------------------------------------------------------------ outline / inline
 def outline(polys, P, name, t=40, **_):
     """Hollow letter: the shape minus its own inset by t."""
@@ -56,11 +63,32 @@ def inline(polys, P, name, depth=None, gap=None, **_):
     depth = depth or s * 0.22
     gap = gap or max(10, s * 0.12)
     c = _clip(polys)
-    a = offset(c, -depth, pyclipper.JT_MITER)
-    b = offset(c, -(depth + gap), pyclipper.JT_MITER)
-    ring = boolean(a, b, pyclipper.CT_DIFFERENCE)
-    res = boolean(c, ring, pyclipper.CT_DIFFERENCE)
-    return _drop_specks(res, 60)
+    ink = sum(area(p) for p in polys)
+    whole = sum(area(p) > 0 for p in normalize(c))
+    best = None
+    for f in (1.0, 0.88, 0.76, 0.65, 0.55):
+        # thin parts get their line nearer the edge, so that it runs all the way round the letter; no line at all
+        # where the core it leaves would be a splinter
+        a = offset(c, -depth * f, pyclipper.JT_MITER)
+        line = gap * max(f, 0.75)
+        kept = _drop_specks(offset(c, -depth * f - line, pyclipper.JT_MITER), (s * 0.3 * f) ** 2)
+        core = _stout(union([to_clip(p) for p in kept]), 4)       # the line stops where it would leave a hair
+        bits = [area(p) for p in normalize(core)]
+        if not bits:
+            continue
+        thin = sum(bits) <= ink * 0.16
+        rank = (thin, -sum(bits) if thin else abs(sum(b > 0 for b in bits) - whole))
+        if best is None or rank < best[0]:
+            best = (rank, a, core, line)
+        if rank == (False, 0):
+            break
+    if best is None or best[0][0] and -best[0][1] < ink * 0.08:
+        return polys                       # too thin for a line: solid
+    _, a, core, line = best
+    ring = boolean(a, offset(core, line * 1.6, pyclipper.JT_MITER), pyclipper.CT_INTERSECTION)
+    ring = boolean(ring, core, pyclipper.CT_DIFFERENCE)
+    res = boolean(c, _stout(ring, line * 0.2), pyclipper.CT_DIFFERENCE)
+    return [deledge(p, 14.0) for p in _drop_specks(res, 400)]
 
 
 # ------------------------------------------------------------------ 3D block
@@ -68,16 +96,22 @@ def extrude(polys, P, name, dx=60, dy=-60, gap=16, steps=14, face='solid', t=34,
     """The letter swept along (dx, dy) as a solid block, separated from the face by a white gap.
     face='solid' keeps the face filled; 'outline' leaves a hollow face over the solid block."""
     c = _clip(polys)
-    side = []
-    for i in range(1, steps + 1):
-        f = i / steps
-        side += [[(x + int(dx * f * SCALE), y + int(dy * f * SCALE)) for (x, y) in p] for p in c]
-    # sweep between steps so corners are filled (convex hull of consecutive copies is overkill; overlap suffices)
+    # the trail of every edge, the letter where it started and the letter where it ends
+    vx, vy = int(dx * SCALE), int(dy * SCALE)
+    side = list(c) + [[(x + vx, y + vy) for (x, y) in p] for p in c]
+    for p in c:
+        for (ax, ay), (bx, by) in zip(p, list(p[1:]) + [p[0]]):
+            cr = (bx - ax) * vy - (by - ay) * vx
+            q = [(ax, ay), (bx, by), (bx + vx, by + vy), (ax + vx, ay + vy)]
+            if cr:
+                side.append(q if cr > 0 else q[::-1])
     side = union(side)
     halo = offset(c, gap, pyclipper.JT_ROUND)
     block = boolean(side, halo, pyclipper.CT_DIFFERENCE)
+    block = _clip([deledge(p, 10.0) for p in normalize(_stout(block, 6))])        # no splinters where it runs out
     if face == 'outline':
-        inner = offset(c, -t, pyclipper.JT_MITER)
+        # (a stroke too thin to be hollow stays solid)
+        inner = _clip([deledge(p, 14.0) for p in normalize(_stout(offset(c, -t, pyclipper.JT_MITER), 5))])
         facep = boolean(c, inner, pyclipper.CT_DIFFERENCE)
     else:
         facep = c
@@ -85,6 +119,39 @@ def extrude(polys, P, name, dx=60, dy=-60, gap=16, steps=14, face='solid', t=34,
 
 
 # ------------------------------------------------------------------ stencil
+def _rows(polys, y0, y1, step=9.0):
+    """The ink along level lines through a letter: for each line, its (left, right) runs."""
+    out = []
+    y = y0 + step / 2
+    while y < y1:
+        xs = []
+        for p in polys:
+            q = np.roll(p, -1, axis=0)
+            hit = (p[:, 1] <= y) != (q[:, 1] <= y)
+            a, b = p[hit], q[hit]
+            xs += list(a[:, 0] + (b[:, 0] - a[:, 0]) * (y - a[:, 1]) / (b[:, 1] - a[:, 1]))
+        xs.sort()
+        out.append(list(zip(xs[::2], xs[1::2])))
+        y += step
+    return out
+
+
+def _splinters(rows, cx, gap, st):
+    """How much thin stuff a cut at cx would leave standing beside it."""
+    l, r, bad, any_ = cx - gap / 2, cx + gap / 2, 0.0, False
+    for row in rows:
+        for a, b in row:
+            if b <= l or a >= r:
+                continue
+            any_ = True
+            for left in (l - a, b - r):
+                if 0.5 < left < st * 0.42:
+                    bad += 1
+        # nor a ledge, where it passes close by a stem without touching it
+        bad += sum(1 for a, b in row for left in (l - b, a - r) if 0.5 < left < st * 0.14)
+    return bad if any_ else 1e6
+
+
 def stencil(polys, P, name, gap=None, extra=None, **_):
     """Bridges: a vertical channel through the middle of every counter, cut up and down out of the letter,
     plus extra channels at fractions of the width for letters without counters (H, E, T ...)."""
@@ -98,15 +165,37 @@ def stencil(polys, P, name, gap=None, extra=None, **_):
         hx0, hy0, hx1, hy1 = h[:, 0].min(), h[:, 1].min(), h[:, 0].max(), h[:, 1].max()
         if (hx1 - hx0) < gap * 1.2:
             continue
-        cx = (hx0 + hx1) / 2
-        cuts.append([(cx - gap / 2, y0 - 50), (cx + gap / 2, y0 - 50), (cx + gap / 2, y1 + 50), (cx - gap / 2, y1 + 50)])
+        cuts.append((hx0 + hx1) / 2)
+    cuts.sort()
+    i = 1
+    while i < len(cuts):
+        # counters above one another share a bridge
+        if cuts[i] - cuts[i - 1] < P.st * 0.7:
+            cuts[i - 1:i + 1] = [(cuts[i - 1] + cuts[i]) / 2]
+        else:
+            i += 1
+    rows = _rows(polys, y0, y1)
+    for i, cx in enumerate(cuts if name != 'numbersign' else []):
+        # a little off the middle of a counter where the middle would leave a ledge
+        near = [cx + gap * q / 20 for q in range(-16, 17)]
+        cuts[i] = min(near, key=lambda c: (round(_splinters(rows, c, gap, P.st)), abs(c - cx)))
     for fx in (extra or {}).get(name, []):
-        cx = x0 + (x1 - x0) * fx
-        cuts.append([(cx - gap / 2, y0 - 50), (cx + gap / 2, y0 - 50), (cx + gap / 2, y1 + 50), (cx - gap / 2, y1 + 50)])
+        want = x0 + (x1 - x0) * abs(fx)
+        if fx < 0:                         # exactly here
+            cuts.append(want)
+            continue
+        reach = min((x1 - x0) * 0.16, P.st * 0.75)
+        near = [want + reach * q / 24 for q in range(-24, 25)]
+        near += [e + sg * gap / 2 for r in rows for a, b in r for e, sg in ((a, -1), (b, 1)) if abs(e + sg * gap / 2 - want) <= reach]
+        # beside a stem, not through its edge: no slivers
+        cx = min(near, key=lambda c: (round(_splinters(rows, c, gap, P.st)), abs(c - want)))
+        if all(abs(cx - c) > gap * 1.8 for c in cuts):
+            cuts.append(cx)
     if not cuts:
         return polys
+    cuts = [[(cx - gap / 2, y0 - 50), (cx + gap / 2, y0 - 50), (cx + gap / 2, y1 + 50), (cx - gap / 2, y1 + 50)] for cx in cuts]
     res = boolean(_clip(polys), [to_clip(np.array(q)) for q in cuts], pyclipper.CT_DIFFERENCE)
-    return _drop_specks(res, (P.st * 0.5) ** 2)
+    return [deledge(p) for p in _drop_specks(res, (P.st * 0.5) ** 2)]
 
 
 # ------------------------------------------------------------------ inflate (balloon)
@@ -136,25 +225,20 @@ def _ray_down(E, x, y):
     return ys.max() if len(ys) else None
 
 
-def _drip_shape(cx, top, L, w, rng, bulb=True):
-    """One drip: a filleted root as wide as 1.6 w, a neck that thins and slightly wobbles, and a
-    swollen teardrop at the end. Returns a polygon (CCW)."""
-    r = w * rng.uniform(0.66, 0.8) if bulb else w * 0.42
-    bot = top - L
-    n = 26
-    left = []
-    lean = rng.uniform(-0.12, 0.12) * w
-    for k in range(n + 1):
-        t = k / n
-        y = top - (top - (bot + r)) * t
-        # root fillet -> neck -> swell into the drop
-        half = w / 2 * (1.0 + 0.75 * max(0.0, 1 - t / 0.22) ** 2) * (0.82 + 0.18 * math.cos(t * math.pi * 1.6))
-        half = max(half, r * (t ** 6) * 1.02, w * 0.3)
-        left.append((cx - half + lean * t * t, y))
-    right = [(2 * cx - x + 2 * lean * ((top - y) / max(1.0, top - bot - r)) ** 2, y) for (x, y) in left]
-    body = np.array(left + right[::-1])
-    drop = circle((cx + lean, bot + r), r, 36)
-    return [to_clip(orient(body, True)), to_clip(drop)]
+def _drip_shape(cx, y, L, w, rng):
+    """One drip, hanging L below y: syrup that leaves the edge w wide, thins to a neck and gathers in a drop."""
+    root, neck, drop = w * 0.5, w * rng.uniform(0.27, 0.33), w * rng.uniform(0.44, 0.52)
+    top, bot = y + root, y - L + drop          # bot: the middle of the drop
+    lean = rng.uniform(-0.10, 0.10) * w
+    n = max(30, int((top - bot) / 2))
+    t = np.linspace(0, 1, n)
+    up, low = np.maximum(0.0, 1 - t / 0.5), np.maximum(0.0, (t - 0.45) / 0.55)
+    half = neck + (root - neck) * up ** 1.8 + (drop - neck) * low * low * (3 - 2 * low)
+    mid, yy = cx + lean * t * t, top + (bot - top) * t
+    half = half * np.sqrt(np.maximum(0.004, 1 - np.maximum(0.0, (yy - y) / root) ** 2))    # its top, inside the letter, is round
+    a = np.linspace(math.pi, 2 * math.pi, 41)[1:-1]
+    end = np.column_stack([mid[-1] + drop * np.cos(a), bot + drop * np.sin(a)])
+    return [to_clip(np.vstack([np.column_stack([mid - half, yy]), end, np.column_stack([mid + half, yy])[::-1]]))]
 
 
 DRIP_GLYPHS = {'zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'germandbls', 'ae', 'oe', 'oslash',
@@ -181,6 +265,7 @@ def drip(polys, P, name, seed=5, rate=0.85, maxlen=230, w=None, wfac=0.5, nobase
     w = w or P.st * wfac
     if wave:
         ph = rng.uniform(0, 2 * math.pi)
+        polys = [_dense(p, 9.0) for p in polys]
         polys = [np.column_stack([p[:, 0] + wave * np.sin(2 * math.pi * p[:, 1] / period + ph), p[:, 1]]) for p in polys]
         polys = normalize(_clip(polys))
     from .spacing import edges
@@ -204,7 +289,7 @@ def drip(polys, P, name, seed=5, rate=0.85, maxlen=230, w=None, wfac=0.5, nobase
             L = math.hypot(d[0], d[1])
             if L < 0.5:
                 continue  # duplicate points must not split a run
-            down = d[0] / L > 0.5
+            down = d[0] / L > 0.72
             if down:
                 cur.append((a, b))
             elif cur:
@@ -247,24 +332,41 @@ def drip(polys, P, name, seed=5, rate=0.85, maxlen=230, w=None, wfac=0.5, nobase
             ww = w * rng.uniform(0.6, 0.75)
         if L < ww * 1.3:
             continue
-        top = ym + 2
-        adds += _drip_shape(cx, top, L, ww, rng)
-        roots.append((cx, ym, ww))
+        if at_base and xb - xa < ww * 1.5:
+            # from the round end of a stem: in the middle of it and no wider, or its shoulders stick out of the stem
+            cx, ww = (xa + xb) / 2, min(ww, (xb - xa) * 0.92)
+        adds += _drip_shape(cx, ym, L, ww, rng)
+        roots.append((cx, ym, ww, L))
         placed.append(cx)
         # a drop that has just let go
         if at_base and rng.random() < drops:
             rd = ww * 0.36
             yd = ym - L - rd * 2.6
             if yd - rd > -245:
-                adds.append(to_clip(circle((cx, yd), rd, 24)))
+                adds.append(to_clip(circle((cx, yd), rd, 144)))
     if not adds:
         return polys
     res = union(_clip(polys) + adds)
-    melted = soften(res, 0, P.st * 0.45)
-    boxes = [to_clip(np.array([(x - ww * 2.2, y - ww * 1.2), (x + ww * 2.2, y - ww * 1.2), (x + ww * 2.2, y + ww * 0.5), (x - ww * 2.2, y + ww * 0.5)], float))
-             for (x, y, ww) in roots]
-    fil = boolean(melted, boxes, pyclipper.CT_INTERSECTION)
-    return normalize(union(res + fil))
+    # where a drip leaves the letter, syrup fills the corner
+    out = list(res)
+    for (x, y, ww, L) in roots:
+        r = ww * 0.46
+        fill = boolean(offset(offset(res, r), -r), res, pyclipper.CT_DIFFERENCE)
+        for q in fill:
+            pts = from_clip(q)
+            lo, hi = pts.min(0), pts.max(0)
+            if pyclipper.Orientation(q) and hi[0] - lo[0] > 3 and x - ww * 2 < lo[0] and hi[0] < x + ww * 2 and y - L < lo[1] and lo[1] < y + r * 0.4 and hi[1] < y + r * 2.2:
+                out += offset([q], 0.12)
+    return normalize(union(out))
+
+
+def _dense(p, step):
+    """The same outline with a point at least every step units, so that bending it bends its straight edges too."""
+    out = []
+    for a, b in zip(p, np.roll(p, -1, axis=0)):
+        n = max(1, int(math.ceil(float(np.linalg.norm(b - a)) / step)))
+        out.extend(a + (b - a) * i / n for i in range(n))
+    return np.array(out)
 
 
 # ------------------------------------------------------------------ pixel grid
@@ -450,13 +552,34 @@ def rough(polys, P, name, amp=4.0, wave=34.0, seed=12, **_):
     return normalize(_clip(out))
 
 
+# ------------------------------------------------------------------ smooth
+def smooth(polys, P, name, sigma=6.0, **_):
+    """Iron out bumps shorter than a few sigma, without shrinking the letter's curves. For letters with no corners."""
+    out = []
+    for p in polys:
+        q = np.vstack([p, p[:1]])
+        d = np.r_[0, np.cumsum(np.linalg.norm(np.diff(q, axis=0), axis=1))]
+        if d[-1] < sigma * 12:
+            out.append(p)
+            continue
+        n = max(32, int(d[-1] / 3.0))
+        t = np.arange(n) * d[-1] / n
+        z = np.interp(t, d, q[:, 0]) + 1j * np.interp(t, d, q[:, 1])
+        g = np.exp(-0.5 * (2 * math.pi * np.fft.fftfreq(n, d[-1] / n) * sigma) ** 2)
+        z = np.fft.ifft(np.fft.fft(z) * (2 * g - g * g))
+        out.append(np.column_stack([z.real, z.imag]))
+    return normalize(_clip(out))
+
+
 # ------------------------------------------------------------------ soft corners
 def softcorner(polys, P, name, r=20, rin=0, **_):
-    return normalize(soften(_clip(polys), r, rin))
+    from .draw import deledge
+    from .pen import fillet
+    return normalize([to_clip(fillet(deledge(p), r, rin)) for p in polys])
 
 
 FX = dict(outline=outline, inline=inline, extrude=extrude, stencil=stencil, inflate=inflate, drip=drip,
-          pixel=pixel, notch=notch, spikes=spikes, drybrush=drybrush, softcorner=softcorner, rough=rough)
+          pixel=pixel, notch=notch, spikes=spikes, drybrush=drybrush, softcorner=softcorner, rough=rough, smooth=smooth)
 
 
 def apply(polys, P, name, fx, is_mark=False):

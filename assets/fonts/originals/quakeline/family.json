@@ -34,12 +34,12 @@
  },
  "bytes": {
   "400": {
-   "woff2": 26892,
-   "woff": 32592
+   "woff2": 24392,
+   "woff": 30116
   },
   "700": {
-   "woff2": 27236,
-   "woff": 33060
+   "woff2": 25096,
+   "woff": 30748
   }
  },
  "metrics": {
@@ -56,6 +56,7 @@
    "ratio": 0.66,
    "stress": -22,
    "jitter": 1.15,
+   "shake": 700,
    "slant": -6,
    "term": "taper",
    "aperture": 0.4,
