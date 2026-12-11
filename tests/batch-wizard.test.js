@@ -375,7 +375,7 @@ cases['dialog: Apps → Batch opens it; steps, Back and Esc; closing with unsave
       const d = document.querySelector('dialog.bw'), r = d.getBoundingClientRect();
       const body = d.querySelector('.bw-body');
       const wide = [...d.querySelectorAll('.bw-body *')].filter((n) => n.getBoundingClientRect().right > window.innerWidth + 1 && n.offsetParent !== null && !n.closest('.bw-chips, .bw-strip')).map((n) => n.className).slice(0, 3);
-      return { full: r.width >= window.innerWidth - 1 && r.height >= window.innerHeight - 1, scrollX: body.scrollWidth <= body.clientWidth + 1, wide, close: d.querySelector('.bw-x').getBoundingClientRect().width >= 43.5, next: d.querySelector('.bw-next').hidden || d.querySelector('.bw-next').getBoundingClientRect().height >= 43.5 };
+      return { full: r.width >= window.innerWidth - 1 && r.height >= window.innerHeight - 1, scrollX: body.scrollWidth <= body.clientWidth + 1, wide, close: d.querySelector('.bw-x').offsetWidth >= 43.5, next: d.querySelector('.bw-next').hidden || d.querySelector('.bw-next').offsetHeight >= 43.5 };
     });
     await addPhotos(page, SET);
     const steps = [];
