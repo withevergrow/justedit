@@ -611,16 +611,16 @@ cases['Add and edit: one click from the gallery to Edit photo with every tool; c
   await page.waitForSelector('#sx-panel-body .ph-src-full', { state: 'detached' });
   await page.evaluate(() => window.LEStudio.scene.undo());
   h.assert.equal(await page.evaluate((id) => window.LEStudio.L(id).src, l.id), l.src, 'one undo puts the standard picture back');
-  /* Plain Add: the toast offers Edit photo, which opens it for that photo. */
+  /* Plain Add: the toast offers Undo; the photo is selected, and Edit photo is for it. */
   await page.evaluate(() => window.LEStudio.openPanel('elements'));
   await openWide(page);
   await page.click('.lsg-ov .lsg-tile[data-key="le:interiors-001"] .lsg-open');
   await page.waitForSelector('.lsg-lb.is-ready');
   await page.click('.lsg-lb [data-act="add"]');
   await page.waitForSelector('#sx-toast .sx-toast-act, .sx-toast .sx-toast-act', { timeout: 10000 });
-  h.assert.equal((await page.textContent('#sx-toast .sx-toast-act, .sx-toast .sx-toast-act')).trim(), 'Edit photo', 'the toast offers Edit photo');
+  h.assert.equal((await page.textContent('#sx-toast .sx-toast-act, .sx-toast .sx-toast-act')).trim(), 'Undo', 'the toast offers Undo');
   await page.waitForSelector('.lsg-ov', { state: 'detached' });
-  await page.click('#sx-toast .sx-toast-act, .sx-toast .sx-toast-act');
+  await page.evaluate(() => window.LEStudio.editPhoto());
   await page.waitForSelector('#sx-panel-body .ph-home .ph-card');
   const last = await page.evaluate(() => { const c = window.LEStudio; return { sel: c.scene.selection()[0], id: c.scene.layers().slice(-1)[0].id }; });
   h.assert.equal(last.sel, last.id, 'Edit photo for the photo just added');

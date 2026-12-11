@@ -1390,7 +1390,13 @@
     var b = secBody(s);
     var g = c.h('<div class="sx-grid sx-grid-4 sx-thumbs sxb-thumbs"></div>');
     var assets = c.S.project.assets || {};
-    Object.keys(assets).forEach(function (id) {
+    var none = c.h('<p class="sx-note is-muted">Photos you add to this design show here.</p>');
+    b.appendChild(g); b.appendChild(none);
+    function fillMine() {
+    assets = c.S.project.assets || {};
+    g.textContent = '';
+    bg = c.doc().background || bg;
+    Object.keys(assets).reverse().forEach(function (id) {   /* the latest first */
       var meta = assets[id];
       if (meta && /^background-/.test(meta.name || '')) return;
       var t = c.h('<button type="button" class="sx-thumb" aria-pressed="' + (isPhoto(bg) && bg.src === id) + '"><img alt=""></button>');
@@ -1399,8 +1405,15 @@
       t.onclick = function () { setPhoto(c, id); c.renderPanel(true); };
       g.appendChild(t);
     });
-    if (g.children.length) b.appendChild(g);
-    else b.appendChild(c.h('<p class="sx-note is-muted">Photos you add to this design show here.</p>'));
+    g.style.display = g.children.length ? '' : 'none'; none.style.display = g.children.length ? 'none' : '';
+    }
+    fillMine();
+    var seen = Object.keys(assets).length;
+    window.addEventListener('le-photos', function on() {
+      if (!s.isConnected) { if (s._was) window.removeEventListener('le-photos', on); return; }
+      s._was = true;
+      setTimeout(function () { var k = c.S.project ? Object.keys(c.S.project.assets || {}).length : seen; if (s.isConnected && k !== seen) { seen = k; fillMine(); } }, 60);
+    });
     var row = c.h('<div class="sxb-row2"></div>');
     var up = U().btn(c, 'Upload', 'uploads', 'btn btn-ghost btn-sm', function () { pickDevice(c); });
     up.setAttribute('data-le-help', 'background.photo.upload');

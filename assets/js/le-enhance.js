@@ -96,19 +96,26 @@
   }
 
   /* ---------- what can run here ---------- */
-  var gpuP = null, broken = {};
+  var gpuP = null;
   function gpu() {
     if (gpuP) return gpuP;
     gpuP = Promise.resolve().then(function () {
       if (!navigator.gpu || typeof navigator.gpu.requestAdapter !== 'function') return 'This browser cannot use the graphics card for AI yet. A current Chrome or Edge can.';
       return navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).then(function (a) {
-        if (!a) return 'This device has no graphics card the browser can use.';
+        if (!a) {
+          /* it answered before: gone for now (a driver that stopped), not missing */
+          gpuP = null;
+          var was = false; try { was = localStorage.getItem('le-gpu-ok') === '1'; } catch (e) { /* private window */ }
+          if (was) return '';
+          return 'This device has no graphics card the browser can use.';
+        }
+        try { localStorage.setItem('le-gpu-ok', '1'); } catch (e) { /* private window */ }
         var room = a.limits ? Math.min(a.limits.maxStorageBufferBindingSize || 0, a.limits.maxBufferSize || 0) / 1048576 : 0;
         if (room && room < 120) return 'The graphics card in this device does not have the room it needs.';
         if (LE.perf && LE.perf.mode && LE.perf.mode() === 'saver') return 'Battery saver is on in Settings. Switch it off to use Best.';
         return '';
       });
-    }).catch(function () { return 'The graphics card did not answer.'; });
+    }).catch(function () { gpuP = null; return ''; });   /* no answer now: a try says what happens */
     return gpuP;
   }
   /* A guess (browsers round and cap what they report): Best is offered all the same, marked experimental. */
@@ -117,14 +124,19 @@
     if (!global.caches) return Promise.resolve(false);
     return caches.open(CACHE).then(function (c) { return c.match(url); }).then(function (r) { return !!r; }, function () { return false; });
   }
+  /* What is remembered: it never switches Best off, it only stops it being picked by itself. */
+  function past(id) {
+    var h = LE.support && LE.support.history ? LE.support.history(id) : null;
+    return h && h.fail ? { failed: true, crashed: !!h.crash } : { failed: false, crashed: false };
+  }
   function status() {
     return Promise.all([gpu(), LE.upscale.status(), cached(SHARP.url), cached(FACES.url), cached(new URL(ENGINE, ROOT).href)]).then(function (r) {
-      var no = r[0] || broken.best || '', up = r[1], eng = r[4] ? 0 : ENGINE_BYTES;
+      var no = r[0] || '', up = r[1], eng = r[4] ? 0 : ENGINE_BYTES;
       var off = function (why) { return { state: 'unsupported', why: why, downloadBytes: 0 }; };
       return {
         quick: up.ai === 'unsupported' || up.ai === 'missing' ? off(up.reasons[0] || 'It cannot run here.') : { state: up.ai, why: '', downloadBytes: up.downloadBytes || 0 },
-        best: no ? off(no) : { state: r[2] ? 'ready' : 'download', why: '', experimental: experimental(), downloadBytes: (r[2] ? 0 : SHARP.bytes) + eng },
-        faces: no || broken.faces ? off(no || broken.faces) : { state: r[3] ? 'ready' : 'download', why: '', downloadBytes: (r[3] ? 0 : FACES.bytes) }
+        best: no ? off(no) : { state: r[2] ? 'ready' : 'download', why: '', failed: past('studio.enhance-best').failed, crashed: past('studio.enhance-best').crashed, experimental: experimental(), downloadBytes: (r[2] ? 0 : SHARP.bytes) + eng },
+        faces: no ? off(no) : { state: r[3] ? 'ready' : 'download', why: '', downloadBytes: (r[3] ? 0 : FACES.bytes) }
       };
     });
   }
@@ -229,7 +241,13 @@
     for (var T = Math.round(t.tile * 0.7 / 4) * 4; T <= t.tile * 1.35; T += 4) { var c = Math.ceil(w / T) * Math.ceil(h / T) * Math.pow(T + 2 * t.pad, 2); if (c < cost) { cost = c; best = T; } }
     return best;
   }
-  async function clean(photo, o) {
+  /* Best is watched (LE.support.guard): a tab it takes down is remembered, so it is asked about before it starts again. */
+  function clean(photo, o) {
+    var S = LE.support;
+    if (!o || o.tier !== 'best' || !S || !S.guard) return cleanNow(photo, o);
+    return S.guard('studio.enhance-best', function () { return cleanNow(photo, o); }).then(function (r) { S.reportSuccess('studio.enhance-best'); return r; });
+  }
+  async function cleanNow(photo, o) {
     o = o || {};
     var t0 = performance.now(), size = o.size === 4 ? 4 : o.size === 2 ? 2 : 1, W = photo.width, H = photo.height, rep = o.report || { scale: 1 }, say = o.onProgress || function () {};
     var off = watch(o.signal);
@@ -243,13 +261,7 @@
       if (tier === 'best' && Math.sqrt(limit) < want * 0.6) tier = 'quick';   /* the same rule as below, known before anything downloads */
       for (;;) {
         model = tier === 'best' ? SHARP : LE.upscale.model;
-        try { h = await ready(model, tier === 'best' ? 'webgpu' : onGpu ? 'auto' : 'wasm', o); }
-        catch (e) {
-          if (tier !== 'best' || isAbort(e) || /^(download|offline|integrity)$/.test(e.code || '')) throw e;
-          broken.best = 'The Best model could not start on this graphics card.';
-          p = { tier: 'quick', note: broken.best + ' Quick was used instead.' }; tier = 'quick';
-          continue;
-        }
+        h = await ready(model, tier === 'best' ? 'webgpu' : onGpu ? 'auto' : 'wasm', o);   /* a failure is said where the person is, with Try again and Use Quick: never another quality by itself */
         tile = tier === 'best' ? TILE.best : h.ep === 'webgpu' ? TILE.quick : TILE.wasm;
         if (!h.perPixel) { say({ stage: 'start', fraction: null, what: model.id }); h.perPixel = (await call(h, 'speed', { tile: tile.tile, pad: tile.pad })).perPixel || 0.0001; }
         var b = BUDGET[tier], max = Math.max(b.floor, Math.min(b.px, b.ms / h.perPixel));
@@ -310,9 +322,7 @@
     try {
       var why = await gpu();
       if (why) throw coded(why, 'unsupported');
-      var h;
-      try { h = await ready(FACES, 'webgpu', o); }
-      catch (e) { if (!isAbort(e) && !/^(download|offline|integrity)$/.test(e.code || '')) broken.faces = 'The face model could not start on this graphics card.'; throw e; }
+      var h = await ready(FACES, 'webgpu', o);
       for (var n = 0; n < list.length; n++) {
         say({ stage: 'faces', face: n + 1, count: list.length, fraction: n / list.length });
         var f = list[n], m = f.m, c = canvasOf(FACE, FACE), x = c.getContext('2d', { willReadFrequently: true });
@@ -377,6 +387,6 @@
     analyse: function (cv) { return core().analyse(pixels(cv)); },
     clean: clean, findFaces: findFaces, faces: faces, compose: compose, light: light, resized: resized,
     unload: function () { kill('ai'); kill('light'); if (LE.maps && LE.maps.unload) { try { LE.maps.unload('face'); } catch (e) { /* not loaded */ } } },
-    _reset: function () { gpuP = null; broken = {}; }   /* tests */
+    _reset: function () { gpuP = null; }   /* tests */
   };
 })(window);

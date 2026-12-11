@@ -73,11 +73,11 @@
 .sxtb { --sxtb-h: calc(92dvh - 220px); }
 .sxtb-stage { position: relative; width: min(100%, calc(var(--sxtb-h) * var(--ar, 1))); margin: 0 auto; border-radius: 12px; overflow: hidden; background: var(--surface-2, #F5F4F8);
   background-image: linear-gradient(45deg, rgba(0,0,0,.05) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.05) 75%), linear-gradient(45deg, rgba(0,0,0,.05) 25%, transparent 25%, transparent 75%, rgba(0,0,0,.05) 75%);
-  background-size: 16px 16px; background-position: 0 0, 8px 8px; touch-action: none; user-select: none; -webkit-user-select: none; }
+  background-size: 16px 16px; background-position: 0 0, 8px 8px; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
 .sxtb-stage canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .sxtb-subject { pointer-events: none; z-index: 2; }
 .sxtb-text { position: absolute; z-index: 1; transform: translate(-50%, -50%); line-height: 1.05; text-align: center; white-space: pre-wrap; overflow-wrap: anywhere;
-  cursor: grab; outline: 1px dashed transparent; outline-offset: 4px; border-radius: 4px; }
+  cursor: grab; touch-action: none; /* only the words take the drag; the picture around them scrolls the box */ outline: 1px dashed transparent; outline-offset: 4px; border-radius: 4px; }
 .sxtb-text:hover, .sxtb-text.is-drag { outline-color: rgba(255,255,255,.85); }
 .sxtb-text.is-drag { cursor: grabbing; }
 .sxtb-text:focus-visible { outline: 2px solid var(--amethyst, #6E56CF); }

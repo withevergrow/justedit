@@ -467,6 +467,82 @@
 
   var IT = window.IT = window.IT || {};
 
+  /* iPhone and iPad zoom the whole page when a field whose letters are under 16 px gets the focus, and leave it zoomed: a
+     search field or a menu's find field then sits half off the screen. With maximum-scale iOS skips that zoom; a person's
+     own pinch is not affected by it there. Other browsers do not zoom a field, so they are left alone. (The Design Studio
+     does the same for itself in le-studio.js.) */
+  (function () {
+    var m = document.querySelector('meta[name="viewport"]'), ua = navigator.userAgent;
+    if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.content += ',maximum-scale=1';
+  })();
+
+  /* On an iPhone a tap on something that is not "clickable" (plain text, a picture, an empty part of the page) sends no
+     click at all, unless an element above it listens for clicks; a listener on the document alone does not count. Every
+     "a tap beside it closes it" on this site listens on the document, so on iPhone a menu or sheet stayed open when the
+     page beside it was tapped (found in WebKit: the gallery's sheet, the PDF Studio's More grid). An empty listener on
+     the root and the body makes every tap a click; app.css gives the body cursor: pointer on touch screens for the
+     same reason (older iOS goes by that). Tap highlights are already off (app.css, body). */
+  (function () {
+    var noop = function () {};
+    try {
+      document.documentElement.addEventListener('click', noop);
+      if (document.body) document.body.addEventListener('click', noop);
+      else document.addEventListener('DOMContentLoaded', function () { document.body.addEventListener('click', noop); });
+    } catch (e) { /* nothing to do */ }
+  })();
+
+  /* A dialog or popover that opens with an entrance ends up shown, whatever becomes of the entrance. Many of them start
+     from opacity 0 and are held there by the animation itself until it runs: one rule that pauses animations (the home
+     page rests what the search covers, and once paused the search with it), or a phone too busy to start the animation
+     (WebKit keeps it "pending" at its first frame until the next picture is drawn; measured: up to a second on a loaded
+     page) left the dialog open, modal and invisible. So an entrance of the box itself that has not ended 60 ms after
+     its own length is ended there and then: the box is in its resting style. Checked again at 700 ms for an entrance
+     that was added after the opening. An animation that repeats, or lasts over a second, is not an entrance. */
+  (function () {
+    function end(el, after) {
+      if (!el || !el.isConnected || !el.getAnimations) return;
+      var list;
+      try { list = el.getAnimations(); } catch (e) { return; }
+      list.forEach(function (a) {
+        try {
+          var t = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming();
+          if (!t || !isFinite(t.endTime) || t.endTime > 1000 || a.playState === 'finished' || a.playState === 'idle') return;
+          if (after) setTimeout(function () { try { if (el.isConnected && a.playState !== 'finished' && a.playState !== 'idle') a.finish(); } catch (e) {} }, t.endTime + 60);
+          else a.finish();
+        } catch (e) { /* an animation that cannot be ended is left as it is */ }
+      });
+    }
+    function settle(el) {
+      try { end(el, true); } catch (e) {}
+      setTimeout(function () { end(el, false); }, 700);
+    }
+    /* A finger dragged on the dimmed part beside a modal dialog scrolled the page behind it (the touch lands on the
+       dialog itself, outside its box). That drag now does nothing; drags inside the box scroll it as before. (Hiding the
+       root's overflow instead loses the page's place: the body then becomes the scroller.) */
+    function still(el) {
+      if (el._leStill) return;
+      el._leStill = true;
+      try {
+        el.addEventListener('touchmove', function (e) {
+          var t = e.touches && e.touches[0];
+          if (!t || e.target !== el || !e.cancelable) return;
+          var r = el.getBoundingClientRect();
+          if (t.clientX < r.left || t.clientX > r.right || t.clientY < r.top || t.clientY > r.bottom) e.preventDefault();
+        }, { passive: false });
+      } catch (e) { /* nothing to do */ }
+    }
+    function wrap(proto, name) {
+      var f = proto && proto[name];
+      if (typeof f !== 'function' || f._leSettle) return;
+      proto[name] = function () { var r = f.apply(this, arguments); settle(this); if (name === 'showModal') still(this); return r; };
+      proto[name]._leSettle = true;
+    }
+    try {
+      if (window.HTMLDialogElement) { wrap(HTMLDialogElement.prototype, 'showModal'); wrap(HTMLDialogElement.prototype, 'show'); }
+      if (window.HTMLElement) wrap(HTMLElement.prototype, 'showPopover');
+    } catch (e) { /* an old browser: nothing to guard */ }
+  })();
+
   /* A dialog that is a sheet from the bottom edge on a phone gets a grip, and it follows the finger by the shared sheet
      rules (LE.motion.drive in le-motion.js, loaded here the first time a sheet opens on a page without it): it rests at
      its own height, goes to full when it holds more, and pulled or flicked down it closes. Call on every opening.
@@ -481,7 +557,7 @@
     el.classList.toggle('le-is-sheet', mq.matches);
     if (!el.querySelector(':scope > .le-grip')) { var g = document.createElement('div'); g.className = 'le-grip'; g.setAttribute('aria-hidden', 'true'); if (o.scrolls) { g.classList.add('is-in'); el.insertBefore(g, el.firstChild); } else el.appendChild(g); }
     if (!mq.matches && !el._leSheetMq) return;
-    if (!el._leSheetMq) { el._leSheetMq = mq; if (mq.addEventListener) mq.addEventListener('change', function () { el.classList.toggle('le-is-sheet', mq.matches); }); }
+    if (!el._leSheetMq) { el._leSheetMq = mq; if (mq.addEventListener) mq.addEventListener('change', function () { el.classList.toggle('le-is-sheet', mq.matches); if (!mq.matches) { el.style.height = ''; el.style.maxHeight = ''; el.style.transform = ''; } }); }
     function bind() {
       LE.motion.drive(el, {
         handle: function (t) { return !!(t.closest && t.closest('.le-grip' + (o.head ? ', ' + o.head : ''))); },
@@ -1341,16 +1417,70 @@
     document.documentElement.classList.toggle('le-covered', on);
     try { window.dispatchEvent(new CustomEvent('le-covered', { detail: { on: on } })); } catch (e) { /* an old browser keeps moving */ }
   }
+  /* A phone: the search is as tall as what can be seen and starts where it starts (app.css, "A phone: the search is the
+     whole screen"). visualViewport gets smaller when the keyboard comes up; no CSS unit follows it on an iPhone. */
+  /* The same for any other full-screen dialog with a field (the studios' search): while it is open on a phone it gets
+     --seen-h and --seen-top, the height and top of what can be seen; its CSS sizes it by them (falling back to 100dvh).
+       IT.seen(dialog, '(max-width: 640px)')   call on every opening; it lets go when the dialog closes */
+  IT.seen = function (el, mq) {
+    var vv = window.visualViewport;
+    if (!el || !vv || el._leSeen) return;
+    var set = el._leSeen = function () {
+      if ((mq && !window.matchMedia(mq).matches) || vv.scale > 1.01) { el.style.removeProperty('--seen-h'); el.style.removeProperty('--seen-top'); return; }
+      el.style.setProperty('--seen-h', Math.floor(vv.height) + 'px');
+      el.style.setProperty('--seen-top', Math.max(0, Math.round(vv.offsetTop)) + 'px');
+    };
+    vv.addEventListener('resize', set); vv.addEventListener('scroll', set); window.addEventListener('resize', set);
+    el.addEventListener('close', function off() {
+      el.removeEventListener('close', off);
+      vv.removeEventListener('resize', set); vv.removeEventListener('scroll', set); window.removeEventListener('resize', set);
+      el._leSeen = null;
+      el.style.removeProperty('--seen-h'); el.style.removeProperty('--seen-top');
+    });
+    set();
+  };
+  var sxFit = null;
+  function fitSearch(on) {
+    var vv = window.visualViewport;
+    if (!dialog) return;
+    if (!on) {
+      if (sxFit) { if (vv) { vv.removeEventListener('resize', sxFit); vv.removeEventListener('scroll', sxFit); } window.removeEventListener('resize', sxFit); }
+      sxFit = null;
+      dialog.style.removeProperty('--sx-h'); dialog.style.removeProperty('--sx-top');
+      return;
+    }
+    if (!vv || sxFit) return;
+    sxFit = function () {
+      /* not while the page is pinched larger: the seen part is then a piece of the screen */
+      if (!window.matchMedia('(max-width: 640px)').matches || vv.scale > 1.01) { dialog.style.removeProperty('--sx-h'); dialog.style.removeProperty('--sx-top'); return; }
+      dialog.style.setProperty('--sx-h', Math.floor(vv.height) + 'px');
+      dialog.style.setProperty('--sx-top', Math.max(0, Math.round(vv.offsetTop)) + 'px');
+    };
+    vv.addEventListener('resize', sxFit); vv.addEventListener('scroll', sxFit); window.addEventListener('resize', sxFit);
+    sxFit();
+  }
   function openSiteSearch() {
     if (!dialog) {
       dialog = document.createElement('dialog');
       /* le-sx: the visual browser layout (app.css). */
       dialog.setAttribute('aria-label', 'Search tools');
       dialog.className = 'le-dialog le-sx';
-      dialog.innerHTML = '<form method="dialog"><div class="sx-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></svg><input type="search" placeholder="Search tools, topics and studios" aria-label="Search tools" data-i18n-attr="placeholder:search.placeholder;aria-label:header.search" autocomplete="off" enterkeyhint="go"><kbd>Esc</kbd></div><div class="sx-body"></div><p class="empty-search hidden" data-i18n="search.none">No tools match. Try “resize”, “sign” or “collage”.</p><div class="sx-try"></div></form>';
+      dialog.innerHTML = '<form method="dialog"><div class="sx-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></svg><input type="search" placeholder="Search tools, topics and studios" aria-label="Search tools" data-i18n-attr="placeholder:search.placeholder;aria-label:header.search" autocomplete="off" enterkeyhint="go"><button type="button" class="sx-clear" aria-label="Clear the search" title="Clear the search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><kbd>Esc</kbd><button type="button" class="sx-shut">Close</button></div><div class="sx-body"></div><p class="empty-search hidden" data-i18n="search.none">No tools match. Try “resize”, “sign” or “collage”.</p><div class="sx-try"></div></form>';
       document.body.appendChild(dialog);
       IT.tr(dialog);
-      dialog.addEventListener('close', function () { covered(false); });
+      dialog.addEventListener('close', function () { covered(false); fitSearch(false); });
+      /* A finger that drags the list puts the keyboard away (the list gets the whole screen); a tap on a result does
+         not, so it lands where it was aimed. Only listening: the scroll itself is the browser's. */
+      (function (list) {
+        var y0 = null;
+        list.addEventListener('touchstart', function (e) { y0 = e.touches.length === 1 ? e.touches[0].clientY : null; }, { passive: true });
+        list.addEventListener('touchmove', function (e) {
+          if (y0 === null || Math.abs(e.touches[0].clientY - y0) < 12) return;
+          y0 = null;
+          var f = dialog.querySelector('.sx-top input');
+          if (f && document.activeElement === f) f.blur();
+        }, { passive: true });
+      })(dialog.querySelector('.sx-body'));
       dialog.addEventListener('click', function (e) {
         if (e.target === dialog) { dialog.close(); return; }
         var loc = e.target.closest && e.target.closest('a[data-local]');
@@ -1361,7 +1491,12 @@
         if (hit) hit.run();
       });
       var input = dialog.querySelector('input');
-      input.addEventListener('input', function () { paintSearch(input.value); });
+      /* A way out that can be seen (a phone has no Esc key and the edge beside the box is thin), and one tap to empty the box. */
+      var clear = dialog.querySelector('.sx-clear');
+      var clearShown = function () { clear.hidden = !input.value; };
+      dialog.querySelector('.sx-shut').addEventListener('click', function () { dialog.close(); });
+      clear.addEventListener('click', function () { input.value = ''; clearShown(); paintSearch(''); input.focus(); });
+      input.addEventListener('input', function () { clearShown(); paintSearch(input.value); });
       input.addEventListener('keydown', function (e) {
         var links = [].slice.call(dialog.querySelectorAll('a'));
         var i = links.findIndex(function (a) { return a.getAttribute('aria-selected') === 'true'; });
@@ -1386,8 +1521,9 @@
     paintSearch('');
     loadFind().then(function () { var i = dialog.querySelector('input'); if (i.value.trim()) paintSearch(i.value); }).catch(function () {});
     dialog.showModal();
+    fitSearch(true);
     covered(true);
-    dialog.querySelector('input').value = '';
+    dialog.querySelector('input').value = ''; dialog.querySelector('.sx-clear').hidden = true;
     dialog.querySelector('input').focus();
   }
 

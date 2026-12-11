@@ -163,7 +163,7 @@
    the cursor (--mx, --my). Transform and opacity only, all under 300 ms, nothing moves under reduced motion. Solid
    surface: it covers half the canvas, and the frosted popover glass let busy designs show through. */
 .sx-pop.sx-pop-app {
-  width: min(728px, calc(100vw - 16px)); max-width: calc(100vw - 16px); max-height: calc(100vh - 64px); box-sizing: border-box;
+  width: min(728px, calc(100vw - 16px)); max-width: calc(100vw - 16px); max-height: calc(100vh - 64px); max-height: calc(100dvh - 64px); box-sizing: border-box;
   background: var(--surface); padding: 0; overflow: auto; overscroll-behavior: contain;
   border-radius: var(--pop-radius, 18px);
   box-shadow: 0 0 0 1px var(--line, rgba(0, 0, 0, 0.08)), 0 1px 1px rgba(0, 0, 0, 0.04), 0 8px 24px -6px rgba(0, 0, 0, 0.16), 0 28px 64px -16px rgba(0, 0, 0, 0.28);

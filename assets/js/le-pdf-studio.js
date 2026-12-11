@@ -1639,6 +1639,10 @@
     if (key === 'Escape') {
       if (S.tool !== 'select') { setTool('select'); e.stopPropagation(); }
       else if (PS.closeFind && PS.closeFind()) e.stopPropagation();
+      /* a phone with a keyboard: Escape puts the More grid or the open sheet away, as it closes every other menu */
+      else if (E.organize && !E.organize.hidden) { closeOrganizer(); e.stopPropagation(); }   /* the page organizer, as its Done button */
+      else if (moreOpen()) { shutMore(); e.stopPropagation(); }
+      else if (isPhone() && S.panel && !d.querySelector('dialog[open]')) { setSheet('closed'); e.stopPropagation(); }
     }
   }
 
@@ -2921,6 +2925,8 @@
     box.hidden = !open;
     if (btn) { btn.setAttribute('aria-expanded', String(open)); btn.classList.toggle('is-on', open); }
   }
+  function moreOpen() { var box = $('#ps-more'); return !!box && !box.hidden; }
+  function shutMore() { closeMore(); var t = $('.ps-rail [data-more]'); if (t) t.classList.remove('is-on'); }
   PS.closeMore = closeMore;
 
   /* ---------- boot ---------- */
@@ -2955,6 +2961,8 @@
       else if (a === 'settings') { if (PS.openSettings) PS.openSettings(b); }
       else if (a === 'find') { if (PS.openFind) PS.openFind(); }
     });
+    /* A tap beside the More grid closes it (it had no way out but its own button and a pull down). */
+    d.addEventListener('click', function (e) { if (moreOpen() && !e.target.closest('#ps-more, [data-more]')) shutMore(); });
     E.rail.addEventListener('click', function (e) {
       if (e.target.closest('[data-more]')) { toggleMore(); return; }
       var b = e.target.closest('[data-panel]');

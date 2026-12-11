@@ -81,6 +81,9 @@
     gpuP = Promise.resolve().then(function () {
       if (!global.navigator || !navigator.gpu || typeof navigator.gpu.requestAdapter !== 'function') return { adapter: false, f16: false };
       return navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).then(function (a) {
+        var seen = !!a;
+        try { if (a) localStorage.setItem('le-gpu-ok', '1'); else { gpuP = null; seen = localStorage.getItem('le-gpu-ok') === '1'; } } catch (e) { /* private window */ }
+        if (!a && seen) return { adapter: null, f16: null, bufferMB: null };   /* it answered before: gone for now, not missing */
         var lim = a && a.limits ? Math.min(a.limits.maxStorageBufferBindingSize || 0, a.limits.maxBufferSize || 0) : 0;
         return { adapter: !!a, f16: a ? !!(a.features && a.features.has('shader-f16')) : false, bufferMB: lim ? Math.floor(lim / 1048576) : null };
       });
@@ -98,7 +101,7 @@
       var type = r.headers.get('content-type') || '';
       var len = +r.headers.get('content-length') || 0;
       return r.ok && !/text\/html/i.test(type) && (!len || !m.bytes || Math.abs(len - m.bytes) <= 16);
-    }).catch(function () { return false; });
+    }).catch(function () { delete availP[id]; return true; });   /* no answer (no connection): that is not "missing" */
     return availP[id];
   }
   function check(id) {

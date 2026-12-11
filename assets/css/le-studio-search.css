@@ -129,7 +129,10 @@
 .le-qs .qs-pin-art, .le-qs .qs-row.is-active .qs-pin-art { background: linear-gradient(135deg, #FF8A5B 0%, #FF4F8B 45%, #6B4EFF 100%); box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
 /* Phones: a full-screen sheet with a big field. */
 @media (max-width: 640px) {
-  .le-qs { width: 100vw; height: 100dvh; max-height: 100dvh; margin: 0; border: 0; border-radius: 0; }
+  /* As tall as what can be seen and starting where it starts: an iPhone keeps 100dvh at the full height with the keyboard
+     up, so the end of the list sat under it (IT.seen in app.js gives --seen-h and --seen-top). */
+  .le-qs { position: fixed; inset: auto; top: var(--seen-top, 0px); left: 0; width: 100vw; height: 100dvh; height: var(--seen-h, 100dvh); max-height: none; margin: 0; border: 0; border-radius: 0; }
+  .le-qs .qs-body { touch-action: pan-y; -webkit-overflow-scrolling: touch; }
   .le-qs .qs-top { padding: max(10px, env(safe-area-inset-top)) 10px 8px 16px; }
   .le-qs .qs-top input { height: 52px; font-size: 18px; }
   .le-qs .qs-x { height: 44px; padding: 0 12px; background: var(--surface-2, #F4F3F8); color: var(--ink); }

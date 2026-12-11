@@ -1032,8 +1032,9 @@
      `rail: { label, icon }`. The phone tab bar shows PRIMARY plus "More", a grid sheet with every other tool. */
   var PRIMARY = ['templates', 'elements', 'text', 'photos'];   /* phone tabs (spec §10): these four + More */
   var SNAPS = ['peek', 'half', 'full'];
-  /* Edit panels open at peek with their quick row, so the photo stays in view (spec §10). */
-  var SHEET_PREF = { fonts: 'full', projects: 'full', export: 'full', recipes: 'peek', history: 'full', adjust: 'peek', filters: 'peek', draw: 'peek' };
+  /* Adjust, Filters and Looks are pages of Edit photo (le-studio-photo.js), which opens at half: their old ids must not
+     say peek here. Before that file had arrived, the first tap on Filters opened a 96 px strip of half a row of cards. */
+  var SHEET_PREF = { fonts: 'full', projects: 'full', export: 'full', history: 'full', draw: 'peek' };
   function iconHtml(name) {
     if (I[name]) return ic(name);
     if (/^\s*</.test(name || '')) return '<svg class="sx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + name + '</svg>';
@@ -1211,12 +1212,13 @@
     if (id && E.panel.hidden) E.panel.hidden = false;
     guard('highlights', markRail);
     guard('handles', panelClear);
+    backSoon();
   }
   function panelUrl(id) {
     try {
       var url = new URL(location.href);
       if (id) url.searchParams.set('tool', id); else url.searchParams.delete('tool');
-      history.replaceState(null, '', url.pathname + url.search + url.hash);   /* the hash too: a #d= design link is read after the first panel opens */
+      history.replaceState(history.state, '', url.pathname + url.search + url.hash);   /* the hash too: a #d= design link is read after the first panel opens */
     } catch (e) {}
   }
   function openPanel(id, opts) {
@@ -1247,6 +1249,10 @@
     if (id === 'export' && scene && scene._commitEdit) guard('text edit', function () { scene._commitEdit(true); });
     if (was) { guard('keep', keepNote); fire('panel-close', was); }
     if (PM.gen !== gen) return;   /* a hook asked for another panel: that request is the one that counts */
+    S.cameBack = !!(was && S.panelOpts && S.panelOpts.back === id);
+    /* a new opening (from a tab, a tile, or after Close), not a step inside the same panel or Back to it: panels that
+       remember a scroll place of their own (Elements) read this and start at the top */
+    S.freshAt = was !== id && !S.cameBack ? Date.now() : 0;
     S.panel = id;
     S.panelOpts = opts || {};
     /* Opened by a selection while no panel was open: it floats over the canvas, so the canvas does not move (autoPanel). */
@@ -1415,6 +1421,41 @@
   });
   window.addEventListener('blur', function () { lostRun(null); });
   window.addEventListener('pagehide', function () { lostRun(null); });
+  /* A scroll that starts on a slider leaves the slider as it was. A finger that lands on a slider's track moves the knob
+     there at once (Chromium), and the knob follows the finger's sideways drift; if the touch then turns out to be a scroll
+     (the browser takes it: pointercancel), the value it had is put back, with the events a change sends. */
+  (function () {
+    var held = null;
+    document.addEventListener('pointerdown', function (e) {
+      held = null;
+      var t = e.target;
+      if (e.pointerType === 'mouse' || !t || !t.matches || !t.matches('input[type="range"]')) return;
+      held = { el: t, v: t.value, id: e.pointerId };
+    }, true);
+    document.addEventListener('pointerup', function () { held = null; }, true);
+    document.addEventListener('pointercancel', function (e) {
+      var k = held;
+      held = null;
+      if (!k || k.id !== e.pointerId || !k.el.isConnected || k.el.value === k.v) return;
+      k.el.value = k.v;
+      guard('slider back', function () {
+        k.el.dispatchEvent(new Event('input', { bubbles: true }));
+        k.el.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }, true);
+  })();
+  /* The page itself never scrolls (the editor fills the screen), but iOS slides it up under the keyboard to show a field,
+     and a scrollIntoView can push a body that hides its overflow. Once no field has the focus it goes back to the top, so
+     no strip of the page is left out of reach above the screen. */
+  function pageHome() {
+    var a = document.activeElement;
+    if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return;
+    var de = document.documentElement, b = document.body;
+    if (window.scrollY || window.scrollX || de.scrollTop || b.scrollTop || de.scrollLeft || b.scrollLeft) { window.scrollTo(0, 0); de.scrollTop = de.scrollLeft = 0; b.scrollTop = b.scrollLeft = 0; }
+  }
+  document.addEventListener('focusout', function () { setTimeout(pageHome, 150); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { setTimeout(pageHome, 150); });
+  window.addEventListener('scroll', function () { setTimeout(pageHome, 0); }, { passive: true });
   /* Back from another app, out of the back-forward cache, or turned: the page is checked against the state again. */
   document.addEventListener('visibilitychange', function () { if (document.hidden) lostRun(null); else panelSettleSoon(160); });
   window.addEventListener('pageshow', function () { panelSettleSoon(160); });
@@ -1690,7 +1731,9 @@
       E.panelBody.className = kept.cls;
       while (kept.box.firstChild) E.panelBody.appendChild(kept.box.firstChild);
       keepDrop(kept);
-      top = spec.keepScroll ? kept.top || 0 : 0;
+      /* its scroll place only on the way back from a panel it led to (Back); opened from a tab, or closed and opened
+         again, a panel starts at its top like every other */
+      top = spec.keepScroll && S.cameBack ? kept.top || 0 : 0;
       kept.cls = null;
       KEEP.built = kept;
       E.panel.setAttribute('data-kept', '1');
@@ -1802,6 +1845,27 @@
     sheetTopAway(dy > 0);
   }, { passive: true });
   E.panelBody.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.sx-sticky, .el-head, .sxe-tabs, .s3-bar')) sheetTopAway(false); });
+  /* A field to type in, on a touch phone: the keyboard takes the lower half of the screen, which is where a sheet at half
+     or at peek is. The sheet goes to full, so the field and what it finds are above the keys. */
+  E.panelBody.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (!t || !isPhone() || !coarse() || !S.panel || S.sheet === 'full') return;
+    var typed = t.tagName === 'TEXTAREA' || t.isContentEditable || (t.tagName === 'INPUT' && !/^(range|checkbox|radio|file|color|button|submit|image|reset|hidden)$/.test(t.type));
+    if (typed) guard('sheet for typing', function () { openSheet('full'); });
+  });
+  /* ... and a field far down the list is brought into the upper half of the sheet (the keyboard has the lower half). Only
+     the list moves, never the page. */
+  E.panelBody.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (!t || !isPhone() || !coarse() || !S.panel) return;
+    if (!(t.tagName === 'TEXTAREA' || t.isContentEditable || (t.tagName === 'INPUT' && !/^(range|checkbox|radio|file|color|button|submit|image|reset|hidden)$/.test(t.type)))) return;
+    setTimeout(function () {
+      if (document.activeElement !== t || !E.panelBody.contains(t)) return;
+      var r = t.getBoundingClientRect(), b = E.panelBody.getBoundingClientRect(), vh = window.visualViewport ? window.visualViewport.height : innerHeight;
+      var limit = Math.min(b.bottom, vh, b.top + innerHeight * 0.42);
+      if (r.bottom > limit) E.panelBody.scrollTop += r.top - (b.top + 96);
+    }, 380);
+  });
   var refreshPanelSoon = debounce(function () {
     var spec = PANELS[S.panel];
     if (!spec || !spec.doc || S.pointer || S.preview) return;
@@ -2756,7 +2820,7 @@
     var pol = ingestPolicy();
     var tooBig = function () { return new Error('That photo is too large for this browser.'); };
     var name = file.name || 'photo';
-    var large = false;
+    var large = false, small = null;
     return decode(file, name).then(function (canvas) {
       /* Device support: a very large photo is where memory runs out first. Ask (via LE.support) only when the
          verdict is not ok; a cancel releases the decoded pixels. */
@@ -2798,10 +2862,12 @@
       var blob = pair.file;
       var source = blob.source || file.source;
       return makeThumb(pair.canvas, 240).then(function (thumb) {
+        small = thumb;
         var info = { blob: blob, name: blob.name || name, type: blob.type || 'image/png', width: pair.canvas.width, height: pair.canvas.height, thumb: thumb };
         if (source) info.source = source;
         return LE.project.putAsset(info);
       }).then(function (meta) {
+        if (small && !urlCache.get(meta.id)) urlCache.set(meta.id, URL.createObjectURL(small));   /* its tile needs no read back */
         S.mem[meta.id] = { meta: meta, canvas: pair.canvas, saved: true, at: Date.now() };   /* saved: it is in the store, so it can be let go and read again (releasePhotos) */
         scene.addAsset(meta.id, pair.canvas);
         if (S.project) S.project.assets[meta.id] = meta;
@@ -2883,15 +2949,13 @@
     if (proj.length) { importProject(proj[0]); return Promise.resolve(); }
     var imgs = files.filter(function (f) { return !f.type || /^image\//.test(f.type); });
     if (!imgs.length) { toast('Choose an image file.'); return Promise.resolve(); }
-    var chain = Promise.resolve();
-    var added = [];
-    if (!S.project && !opts.trayOnly) {
-      var first = imgs.shift();
-      chain = chain.then(function () { return newFromPhoto(first); });
-    }
     /* One picture chosen while a photo frame is selected goes into the frame, as a stock photo does. */
     var frame = !opts.trayOnly && !opts.at && S.project && imgs.length === 1 ? frameTarget() : null;
-    var said = '';
+    /* The Photos list shows a shimmering tile for each one at once (le-studio-photos.js), until it is read. */
+    var waits = imgs.map(function (f) { return { id: newId('wait'), name: f.name || 'photo' }; });
+    S.adding = (S.adding || []).concat(waits);
+    photosChanged({ waiting: waits.length });
+    if (photoMenu() && isPhone() && S.sheet === 'peek') openSheet('half');   /* picked from the menu: the new tiles are in view */
     /* A photo still decoding shows a shimmering stand-in on the canvas (at the drop point, else the middle) after 150 ms,
        so a big phone picture never looks like nothing happened. */
     var wait = null, waitT = S.project && !opts.trayOnly && imgs.length ? setTimeout(function () {
@@ -2907,53 +2971,89 @@
       E.stage.appendChild(wait);
     }, 150) : 0;
     var unwait = function () { clearTimeout(waitT); if (wait && wait.parentNode) wait.parentNode.removeChild(wait); wait = null; };
-    imgs.forEach(function (f) {
-      chain = chain.then(function () {
-        return ingest(f).then(function (meta) {
-          if (!S.project) newBlankFromMeta(meta);
-          if (opts.trayOnly) return;
-          var cur = frame && L(frame.id), m = S.mem[meta.id];
-          if (cur && m && cur.type === 'image') {
-            patch(cur.id, { src: meta.id, crop: coverCrop(m.canvas.width, m.canvas.height, null, cur.w, cur.h, null) });
-            if (cur.id === S.baseId) studio().baseRegion = { x: 0, y: 0, w: 1, h: 1 };
-            said = 'Photo placed in the frame';
-            return;
-          }
-          var busy = !opts.at && scene.layers().some(function (l) { return !l.hidden; });
-          added.push(placeImage(meta.id, opts.at, busy));
-          if (!opts.at) said = imgs.length > 1 ? 'Photos added to the page' : 'Photo added to the page';
-        });
-      }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+    var chain = Promise.resolve(), ready = [], failed = '';
+    imgs.forEach(function (f, i) {
+      chain = chain.then(function () { return ingest(f); }).then(function (meta) {
+        if (!S.project) { newBlankFromMeta(meta); return; }   /* nothing open: the first photo is the design, the rest go on it */
+        ready.push(meta.id);
+      }).catch(function (err) { failed = (err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'; }).then(function () {
+        S.adding = S.adding.filter(function (w) { return w !== waits[i]; });
+        photosChanged({ waiting: 0 });
+      });
     });
-    chain = chain.then(unwait, function (err) { unwait(); throw err; });
     return chain.then(function () {
-      if (added.length > 1) scene.select(added);
-      if (said) toast(said);
-      if (opts.trayOnly) toast('Added to Uploads');
+      unwait();
+      if (opts.trayOnly) { if (ready.length) toast('Added to Uploads'); }
+      else if (ready.length && S.project) {
+        var cur = frame && L(frame.id), m = S.mem[ready[0]];
+        if (cur && m && cur.type === 'image') {
+          patch(cur.id, { src: ready[0], crop: coverCrop(m.canvas.width, m.canvas.height, null, cur.w, cur.h, null) });
+          if (cur.id === S.baseId) studio().baseRegion = { x: 0, y: 0, w: 1, h: 1 };
+          addedToast('Photo placed in the frame');
+        } else {
+          if (S.preview) cancelPreview();
+          var ids = batch(function () { return ready.map(function (id, i) { return placeImage(id, opts.at, i); }); }).filter(Boolean);
+          if (ids.length) { scene.select(ids); addedToast(ids.length > 1 ? ids.length + ' photos added' : 'Photo added'); inView(ids[ids.length - 1]); }
+        }
+      }
+      if (failed) toast(failed);
       markDirty();
-      if (S.panel === 'uploads') renderPanel(true);
-    }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+    }).catch(function (err) { unwait(); toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
   }
-  function placeImage(id, at, small) {
+  /* What was added, and the one tap that takes it back. */
+  function addedToast(msg) { toast(msg || 'Photo added', { action: { label: 'Undo', fn: function () { cmd('undo'); } } }); }
+  /* The menus that list photos (Photos, Elements › Photos, Background › Photo...) draw what changed: window event "le-photos".
+     LE.project.putAsset says it for every photo kept, by whichever route; here: one is being read, or is done. */
+  function photosChanged(detail) { try { window.dispatchEvent(new CustomEvent('le-photos', { detail: detail || {} })); } catch (e) { /* the list is right when it is opened again */ } }
+  /* A menu that shows this device's photos is open. */
+  function photoMenu() { return !!S.panel && (S.panel === 'uploads' || (S.panel === 'elements' && !!E.panelBody.querySelector('.ph-results'))); }
+  /* A picture just added that is off the screen (zoomed in or scrolled away): the whole page comes back into view. */
+  function inView(id) {
+    setTimeout(function () {
+      var r = L(id) && !S.pointer ? scene.screenRect(id) : null;
+      if (!r) return;
+      var sc = E.sceneEl.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (x < sc.left || x > sc.right || y < sc.top || y > sc.bottom) { S.autoFit = true; fit(); }
+    }, 420);
+  }
+  /* A photo added to the page is a new picture on top: up to 70% of the page either way, in its own proportions, centred
+     (a small step aside when a picture already sits exactly there), or at a drop point. nth: the nth of several dropped together. */
+  function placeImage(id, at, nth) {
     var m = S.mem[id];
     if (!m) return null;
     var d = doc();
-    /* small: an upload onto a page that already has things on it comes in at about a quarter of the page width, in a clear
-       spot, instead of covering the design. */
-    var k = small ? 0.25 : 0.62;
-    var s = Math.min(d.width * k / m.canvas.width, d.height * (small ? 0.4 : 0.62) / m.canvas.height);
+    var s = Math.min(d.width * 0.7 / m.canvas.width, d.height * 0.7 / m.canvas.height);
     var w = m.canvas.width * s, hh = m.canvas.height * s;
-    if (small && !at) at = freeSpot(w, hh);
-    var x = at ? at.x - w / 2 : (d.width - w) / 2;
-    var y = at ? at.y - hh / 2 : (d.height - hh) / 2;
+    var step = Math.min(d.width, d.height) * 0.04, cx = d.width / 2, cy = d.height / 2;
+    if (at) { cx = at.x + step * (nth || 0); cy = at.y + step * (nth || 0); }
+    else {
+      var pics = scene.layers().filter(function (l) { return l.type === 'image' && !l.hidden && !coversPage(l); });
+      var taken = function (x, y) { return pics.some(function (l) { return Math.abs(l.x + l.w / 2 - x) < step / 2 && Math.abs(l.y + l.h / 2 - y) < step / 2; }); };
+      var most = [[1, 1], [-1, -1], [1, -1], [-1, 1]];
+      for (var i = 0, x = cx, y = cy; taken(x, y) && i < 24; i++) {
+        var q = most[(i / 3 | 0) % 4], far = (i % 3 + 1 + (i / 12 | 0) * 0.5) * step;
+        x = cx + q[0] * Math.min(far, (d.width - w) / 2 || far); y = cy + q[1] * Math.min(far, (d.height - hh) / 2 || far);
+        if (!taken(x, y)) { cx = x; cy = y; break; }
+      }
+    }
     scene.setTool('select');
-    return scene.add({ type: 'image', src: id, x: x, y: y, w: w, h: hh, name: (m.meta.name || 'Photo').replace(/\.[^.]+$/, '').slice(0, 40) });
+    return scene.add({ type: 'image', src: id, x: cx - w / 2, y: cy - hh / 2, w: w, h: hh, name: (m.meta.name || 'Photo').replace(/\.[^.]+$/, '').slice(0, 40) });
   }
-  /* The selected photo frame (a masked photo, a collage slot or a frame placeholder), or null. */
+  /* A layer that fills the page reads as the page's background, whatever made it (a template's photo slot, a photo opened
+     as a design). */
+  function coversPage(l) {
+    var d = doc();
+    return !!l && l.w >= d.width * 0.9 && l.h >= d.height * 0.9 && l.x <= d.width * 0.06 && l.y <= d.height * 0.06;
+  }
+  /* The selected photo frame a photo should go into, or null: an empty slot, a photo in a shape, a collage or grid cell.
+     A finished picture is never swapped for the one being added: not a template's photo that only happens to be a slot
+     (200 of the templates have one filling the page: adding a photo replaced the background), nor one covering the page. */
   function frameTarget() {
     var l = one();
     if (!l || l.locked || l.type !== 'image') return null;
-    return (l.mask && l.mask !== 'none') || l.slot || l.name === 'Photo cell' || l.name === 'Frame' ? l : null;
+    if (!l.src) return l;
+    if (coversPage(l)) return null;
+    return (l.mask && l.mask !== 'none' && l.mask !== 'rounded-rectangle') || l.name === 'Photo cell' || l.name === 'Frame' || (l.slot && scene._isCollageCell && scene._isCollageCell(l)) ? l : null;
   }
   function replaceSpec(input) {
     if (!input) return null;
@@ -5029,7 +5129,8 @@
     if (S.silent || S.preview) return;
     /* Something was added: lower the phone sheet so the new thing is in view (and selected) above it. */
     var n = layerCount();
-    if (n > S.layerCount && !S.pointer) peekSheet();
+    /* (a photo added from a menu of photos: half the screen, so the menu shows it too) */
+    if (n > S.layerCount && !S.pointer) { var last = scene.layers()[n - 1]; if (last && last.type === 'image' && photoMenu()) { if (isPhone() && S.sheet === 'full') openSheet('half'); } else peekSheet(); }
     S.layerCount = n;
     styleNewPaths();
     markDirty();
@@ -5101,6 +5202,11 @@
   document.addEventListener('change', keepBump, true);
   [E.panelBody, E.pop, E.modal].forEach(function (n) { if (!n) return; n.addEventListener('click', keepBump, true); n.addEventListener('keydown', keepBump, true); });
   window.addEventListener('storage', keepBump);
+  window.addEventListener('le-photos', function (e) { if (!(e.detail && e.detail.look)) keepBump(); });
+  /* Photos added or deleted in another tab: looked up again when this one is looked at. */
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') photosChanged({ look: true }); });
+  window.addEventListener('focus', function () { photosChanged({ look: true }); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) photosChanged({ look: true }); });
   scene.on('tool', onTool);
   scene.on('edit-text', function (e) { S.editing = !!e.editing; placeMini(); renderToolbar(); textFocus(e); });
   /* Phone: editing words zooms in on them, above the keyboard, like the big mobile editors (the page never shrinks to make room).
@@ -5245,7 +5351,7 @@
     /* Over a template's photo a dropped picture takes its place (le-studio-collage.js drop hook): say so before the drop. */
     if (E.drop.hidden || !S.project) return;
     var at = docPoint(e.clientX, e.clientY), hit = scene.hitTest(at.x, at.y), l = hit && L(hit);
-    var swap = !!(l && l.type === 'image' && l.slot);
+    var swap = !!(l && l.type === 'image' && l.slot && !(l.src && coversPage(l)));
     if (E.drop._swap === swap) return;
     E.drop._swap = swap;
     E.drop.classList.toggle('is-swap', swap);
@@ -5483,6 +5589,7 @@
   function paintModeBarIn(b, m) {
     root.toggleAttribute('data-mode', !!m);
     if (m) root.setAttribute('data-mode', m.id);
+    backSoon();
     if (!m || m.o.bar === false) { b.hidden = true; b.innerHTML = ''; return; }
     var o = m.o;
     b.setAttribute('aria-label', (o.label || 'Mode') + ': finish or cancel');
@@ -5553,6 +5660,96 @@
     else if (/^(pen|marker|highlighter|eraser)$/.test(t)) modeEnter('draw', { label: 'Draw', icon: 'pen', done: function () { cmd('drawDone'); } });
   });
 
+  /* ---------- Back closes what is open (touch screens) ----------
+     The phone's Back (Android's button and gesture, Safari's edge swipe, the installed app's) used to leave the studio
+     with a sheet or a dialog still open. While anything lies over the editor (the sheet on a phone, a popover, a dialog,
+     a mode on the canvas, a tool's own full-screen box, words being typed) one extra history entry is kept; Back takes that
+     entry and closes the top thing the way Escape does, and the entry is put back while something is still open. When
+     everything was closed another way the entry is taken back quietly, so the next Back leaves as it always did.
+     One entry at most; the address never changes; nothing else that listens for Back hears these steps. */
+  var BACK = { n: 0, id: 0, armed: false, undo: false, t: 0, idle: 0, closes: 0 };
+  function backOn() { return isPhone() || coarse(); }
+  function overBoxes() {
+    var out = [], kids = [].slice.call(document.body.children).concat([].slice.call(root.children));
+    for (var i = 0; i < kids.length; i++) {
+      var n = kids[i];
+      if (n === root || n === E.panel || n === E.pop || n === E.modal || n === E.toast || n.hidden || n.id === 'sx-panel-keep') continue;
+      if (/^(SCRIPT|STYLE|LINK|INPUT|HEADER|NAV|MAIN|A)$/.test(n.tagName) || /(^|\s)(le-fb|le-wave|le-orb|sx-coach|skip|le-first)/.test(n.className || '')) continue;
+      var cs = getComputedStyle(n);
+      if (cs.position !== 'fixed' || cs.display === 'none' || cs.visibility !== 'visible' || cs.pointerEvents === 'none') continue;
+      var r = n.getBoundingClientRect();
+      if (r.width * r.height < innerWidth * innerHeight * 0.08) continue;
+      out.push(n);
+    }
+    return out;
+  }
+  function overDialog() { var l = document.querySelectorAll('dialog[open]'); return l.length ? l[l.length - 1] : null; }
+  function overSig() {
+    return [S.panel && isPhone() ? S.panel : '', E.pop.hidden ? 0 : 1, E.modal.hidden ? 0 : 1, MODE.cur ? MODE.cur.id : '', S.editing ? 1 : 0, document.querySelectorAll('dialog[open]').length, overBoxes().length].join('|');
+  }
+  function overAny() { return overSig() !== '|0|0||0|0|0'; }
+  function backSync() {
+    if (!backOn() || BACK.undo) return;
+    var open = overAny();
+    if (open && BACK.dead === overSig()) open = false;   /* Back could not close this: it is not held on to */
+    else if (!open) BACK.dead = '';
+    clearTimeout(BACK.idle);
+    if (open && !BACK.armed) {
+      try { BACK.id = Date.now() + '.' + (++BACK.n); history.pushState({ leLayer: BACK.id }, '', location.href); BACK.armed = true; } catch (e) {}
+    } else if (!open && BACK.armed) {
+      /* closed another way: the entry goes too, once the page has been quiet for a moment (a tab changed is close, then open) */
+      BACK.idle = setTimeout(function () {
+        if (!BACK.armed || BACK.undo || overAny()) return;
+        if (!(history.state && history.state.leLayer === BACK.id)) { BACK.armed = false; return; }   /* something else is on top of it: leave it */
+        BACK.armed = false; BACK.undo = true;
+        try { history.back(); } catch (e) { BACK.undo = false; }
+        setTimeout(function () { BACK.undo = false; }, 1500);   /* never left waiting for a popstate that does not come */
+      }, 1200);
+    }
+  }
+  function backSoon() { if (!BACK) return; clearTimeout(BACK.t); BACK.t = setTimeout(function () { backSync(); BACK.t = setTimeout(backSync, 700); }, 80); }
+  /* The top thing closes as Escape closes it; where a box has no Escape of its own, its Close button; then what the studio knows. */
+  function backClose() {
+    var before = overSig(), dlg = overDialog(), boxes = overBoxes(), top = boxes[boxes.length - 1];
+    BACK.closes++;
+    if (dlg) {
+      var cv = new Event('cancel', { cancelable: true });
+      dlg.dispatchEvent(cv);
+      if (!cv.defaultPrevented && dlg.open) { try { dlg.close(); } catch (e) {} }
+      if (overSig() !== before) return;
+    }
+    var target = !E.modal.hidden ? E.modal : !E.pop.hidden ? E.pop : top || document.body;
+    try { target.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true })); } catch (e) {}
+    if (overSig() !== before) return;
+    if (!E.modal.hidden) { closeModal(); return; }
+    if (!E.pop.hidden) { closePop(); return; }
+    if (top) {
+      var x = top.querySelector('[data-close], [data-act="close"], [data-act="cancel"], [aria-label="Close"], [aria-label="Cancel"], .sx-pop-x, .pk-close');
+      if (!x) x = [].slice.call(top.querySelectorAll('button')).filter(function (b) { return /^(close|cancel|back|done)$/i.test((b.textContent || '').trim()); })[0];
+      if (x) { x.click(); return; }
+    }
+    if (MODE.cur) { modeLeave(MODE.cur.id, 'cancel'); return; }
+    if (S.editing && scene._commitEdit) { scene._commitEdit(true); return; }
+    if (S.panel && isPhone()) closePanel();
+  }
+  window.addEventListener('popstate', function (e) {
+    var here = e.state && e.state.leLayer;
+    if (BACK.undo) { BACK.undo = false; e.stopImmediatePropagation(); panelUrl(S.panel); backSoon(); return; }   /* our own step back */
+    if (!BACK.armed) { if (here) { BACK.armed = true; BACK.id = here; } return; }                /* forward onto the entry again */
+    if (here === BACK.id) return;                                                               /* a step above ours */
+    BACK.armed = false;
+    e.stopImmediatePropagation();
+    if (overAny()) {
+      var sig0 = overSig();
+      guard('back', backClose);
+      setTimeout(function () { if (overSig() === sig0) BACK.dead = sig0; panelUrl(S.panel); }, 400);
+    }
+    backSoon();
+  });
+  if (history.state && history.state.leLayer) { BACK.armed = true; BACK.id = history.state.leLayer; }   /* reloaded on the entry */
+  ['click', 'keyup', 'pointerup'].forEach(function (n) { document.addEventListener(n, backSoon, true); });
+  var BACK_API = { state: function () { return { armed: BACK.armed, open: overAny(), sig: overSig(), closes: BACK.closes }; }, sync: backSync };
+
   /* ---------- Context for panels ---------- */
   var ctx = {
     S: S, scene: scene, LE: LE, E: E, ic: ic, esc: esc, h: h, ui: ui, clamp: clamp, clone: clone, debounce: debounce, fmtBytes: fmtBytes,
@@ -5568,6 +5765,7 @@
     /* The panel state machine, for tests and for fault finding (docs/PANELS.md): check(rest) lists what on the page
        disagrees with the state; state() is the state and its counters; live(gen) says whether a request is still the
        current one (for work that comes back later). */
+    backLayer: BACK_API,
     panels: {
       check: function (rest) { return panelCheck(rest !== false); },
       state: function () { return { panel: S.panel, sheet: isPhone() && S.panel ? S.sheet : null, gen: PM.gen, pending: PM.pending, busy: panelBusy(), times: PM.times.slice(), repairs: PM.repairs, errors: PM.errors, log: PM.log.slice() }; },
@@ -5575,6 +5773,7 @@
       live: function (gen) { return PM.gen === gen; },
       settle: function () { clearTimeout(PM.dog); panelSettle(); return panelCheck(true); }
     },
+    addedToast: addedToast, frameTarget: frameTarget, coversPage: coversPage, inView: inView, photosChanged: photosChanged, adding: function () { return (S.adding || []).slice(); },
     pickFiles: pickFiles, addFiles: addFiles, ingest: ingest, isUserPhoto: isUserPhoto, replaceImage: replaceImage, openReplace: openReplace, thumbUrl: thumbUrl, mem: S.mem, startCrop: startCrop, cropRatio: cropRatio, startTextEdit: startTextEdit,
     size: {
       preview: previewSize, commit: commitSize, cancel: cancelPreview, apply: applySizeNow, reset: resetSize, revert: revertSize, compare: compareSizes, compute: computeResize,
@@ -5784,8 +5983,17 @@
       if (ho && ho.done) return ho.done;
       if (ho && ho.meta && ho.meta.kind === 'svg') return addHandoffSvg(ho.meta);
       if (ho && ho.blob) {
-        var name = (ho.meta && ho.meta.name) || 'photo.png';
-        return newFromPhoto(new File([ho.blob], name, { type: ho.blob.type || 'image/png' })).then(function () {
+        var name = (ho.meta && ho.meta.name) || 'photo.png', hoFile = new File([ho.blob], name, { type: ho.blob.type || 'image/png' }), hoLast = null;
+        try { hoLast = localStorage.getItem('le-studio-last'); } catch (e) {}
+        return newFromPhoto(hoFile).then(function () {
+          /* From the Gallery, with a design left open earlier: it may have been meant for that one. */
+          if (hoLast && ho.meta && ho.meta.from === 'gallery') {
+            var made = S.project.id;
+            toast('Opened as a new design.', { action: { label: 'Add to your last design', fn: function () {
+              var untouched = S.project && S.project.id === made && !S.canUndo;
+              openProject(hoLast).then(function () { if (untouched) LE.project.remove(made).catch(function () {}); return addFiles([hoFile]); }, function () {});
+            } }, ms: 9000 });
+          }
           /* A cut-out made on the background remover page: kept for le-studio-cutout.js, which checks it and puts it on this photo. */
           var hc = ho.meta && ho.meta.cutout;
           if (hc && typeof hc === 'object' && hc.mask instanceof Blob && S.baseId) {

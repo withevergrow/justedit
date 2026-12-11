@@ -816,7 +816,7 @@
         var sk = document.createElement('div');
         sk.className = 'le-load-wait'; sk.setAttribute('aria-busy', 'true'); sk.innerHTML = '<span class="skel skel-cards"></span>';
         if (host && host.appendChild) host.appendChild(sk);
-        return real().then(function (X) { if (sk.parentNode) sk.parentNode.removeChild(sk); if (host && host.isConnected) X.elOpen(c, host, opts); }, function () { sk.innerHTML = '<p class="sx-note">Photos did not download. Check your connection and try again.</p>'; });
+        return real().then(function (X) { if (!sk.parentNode) return; /* drawn again meanwhile: that drawing fills the page */ sk.parentNode.removeChild(sk); if (host && host.isConnected) X.elOpen(c, host, opts); }, function () { sk.innerHTML = '<p class="sx-note">Photos did not download. Check your connection and try again.</p>'; });
       },
       search: function (q, n) { return real().then(function (X) { return X.elSearch(q, n); }, function () { return []; }); },      shelf: function (c, host) {
         var box = document.createElement('div');

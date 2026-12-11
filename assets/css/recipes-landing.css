@@ -176,7 +176,6 @@ html.rl-cta-on .rl-page .le-top .le-cta svg { color: currentColor; }
 .rl-sigs { padding: clamp(56px, 8vw, 104px) 0; border-top: 1px solid var(--line); }
 .rl-sig-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 3vw, 40px) clamp(16px, 2vw, 28px); }
 .rl-sig { display: grid; gap: 14px; align-content: start; min-width: 0; }
-.rl-ba.rl-ba-sig { aspect-ratio: 4 / 5; }
 .rl-sig-text { display: grid; gap: 6px; align-content: start; }
 .rl-sig-text .rl-num { font-size: 18px; }
 .rl-sig h3 { font-family: var(--display); font-weight: 400; font-size: 1.75rem; line-height: 1.02; letter-spacing: -0.01em; color: var(--ink); }
@@ -284,7 +283,6 @@ html.rl-cta-on .rl-page .le-top .le-cta svg { color: currentColor; }
   position: relative; overflow: hidden; aspect-ratio: var(--ar, 3 / 2); border-radius: 8px; background: var(--surface-2);
   cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; -webkit-tap-highlight-color: transparent;
 }
-.rl-ba-sm { aspect-ratio: 4 / 5; }
 .rl-ba img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; -webkit-user-drag: none; }
 .rl-ba-after { clip-path: inset(0 0 0 var(--p)); }
 .rl-ba-line { position: absolute; top: 0; bottom: 0; left: var(--p); width: 1px; margin-left: -0.5px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.2); pointer-events: none; }
@@ -305,6 +303,23 @@ html.rl-cta-on .rl-page .le-top .le-cta svg { color: currentColor; }
 .rl-ba-range { position: absolute; left: 0; bottom: 0; width: 100%; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .rl-ba:focus-within { outline: 2px solid var(--focus-ring); outline-offset: 3px; }
 .rl-ba.is-sweep { transition: --p 1500ms var(--rl-move); }
+
+/* A recipe card's picture: the finished look; "Original" (on hover and focus, never on a touch screen) shows it as shot */
+.rl-one { position: relative; overflow: hidden; aspect-ratio: 4 / 5; border-radius: 8px; background: var(--surface-2); }
+.rl-one img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; }
+.rl-one img.is-before { opacity: 0; transition: opacity 120ms ease; }
+.rl-one.is-orig img.is-before { opacity: 1; }
+.rl-orig { display: none; }
+@media (hover: hover) and (min-width: 761px) {
+  .rl-orig {
+    position: absolute; right: 8px; bottom: 8px; display: inline-flex; align-items: center; gap: 4px; height: 32px; padding: 0 12px 0 10px; border: 0; border-radius: 999px;
+    background: rgba(12, 12, 14, 0.7); color: #fff; font: 600 12.5px var(--font); cursor: pointer; user-select: none; -webkit-user-select: none; opacity: 0; transition: opacity 140ms ease;
+  }
+  .rl-orig svg { width: 16px; height: 16px; flex: none; }
+  .rl-one:hover .rl-orig, .rl-orig:focus-visible, .rl-orig[aria-pressed="true"] { opacity: 1; }
+  .rl-orig:focus-visible { outline: 2px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 4px var(--focus-ring); }
+  .rl-orig[aria-pressed="true"] { background: #fff; color: #1C1C1E; }
+}
 
 /* ---------- Questions ---------- */
 .rl-faq { padding: clamp(64px, 9vw, 120px) 0; background: var(--surface); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
@@ -387,12 +402,6 @@ html.rl-cta-on .rl-page .le-top .le-cta svg { color: currentColor; }
   .rl-sig h3 { font-size: 1.4rem; }
   .rl-sig p { font-size: 13px; }
   .rl-sig .rl-open { white-space: normal; font-size: 13.5px; line-height: 1.3; background-position: 0 100%; padding-bottom: 4px; }
-  .rl-sig .rl-ba-line i { width: 36px; height: 36px; margin: -18px 0 0 -18px; }
-  .rl-sig .rl-ba-line i::before { left: 9px; }
-  .rl-sig .rl-ba-line i::after { right: 9px; }
-  .rl-sig .rl-ba-tag { bottom: 8px; padding: 3px 8px; font-size: 10.5px; }
-  .rl-sig .rl-ba-tag.is-b { left: 8px; }
-  .rl-sig .rl-ba-tag.is-a { right: 8px; }
   .rl-moods-pick { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rl-file-steps li { grid-template-columns: 22px minmax(0, 1fr) auto; }
   .rl-file-steps span:not(.rl-num) { grid-column: 2 / -1; font-size: 13px; }

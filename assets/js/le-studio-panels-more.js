@@ -243,10 +243,25 @@
       paint();
       if (!raf) raf = requestAnimationFrame(function () { raf = 0; apply(); });
     }
-    var down = false;
-    pad.addEventListener('pointerdown', function (e) { down = true; pad.setPointerCapture(e.pointerId); at(e); });
-    pad.addEventListener('pointermove', function (e) { if (down) at(e); });
-    pad.addEventListener('pointerup', function () { down = false; });
+    /* A mouse or a pen drags anywhere on the picture. A finger drags the dot (any way) or taps the picture; a finger that
+       comes down on the picture and moves up or down is scrolling the panel (the picture is touch-action pan-y, the dot
+       none), and the point is left where it was. */
+    var down = false, tap = null;
+    pad.addEventListener('pointerdown', function (e) {
+      if (e.pointerType === 'touch' && e.target !== dot) { tap = { x: e.clientX, y: e.clientY, f: f }; return; }
+      down = true; tap = null;
+      try { pad.setPointerCapture(e.pointerId); } catch (err) {}
+      at(e);
+    });
+    pad.addEventListener('pointermove', function (e) {
+      if (down) { at(e); return; }
+      if (tap && Math.abs(e.clientX - tap.x) > 8 && Math.abs(e.clientX - tap.x) > Math.abs(e.clientY - tap.y)) at(e);   /* sideways: the point follows */
+    });
+    pad.addEventListener('pointerup', function (e) { if (tap) at(e); down = false; tap = null; });
+    pad.addEventListener('pointercancel', function () {
+      if (tap && tap.f !== f) { f = tap.f; paint(); apply(); }   /* the browser took it for a scroll */
+      down = false; tap = null;
+    });
     pad.addEventListener('keydown', function (e) {
       var step = e.shiftKey ? 0.1 : 0.02;
       if (e.key === 'ArrowLeft') f.x = c.clamp(f.x - step, 0, 1);

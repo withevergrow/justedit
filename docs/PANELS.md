@@ -143,6 +143,41 @@ tab or a tile (`le-feedback.css`).
 - `tests/lib/studio-walk.js` walks canvas, panels, undo and modes together and asks after every step whether the canvas
   answers: `node tests/qa/studio-walk.js --browser webkit --size 375x667 --steps 200`.
 
+## Menus under a finger (December 2026, the owner's iPhone)
+
+Earlier fixes were proven by scripts that read the page's state. These rules are proven by a finger and by pictures
+(`tests/lib/studio-menu-crawl.js`), for everything that opens: a panel, a page inside it, a popover, a dialog, a full-screen editor.
+
+- **Opening starts at the top, at a useful height.** A panel opened from a tab, from a tile, or closed and opened again starts
+  at its top. A place in a list is kept only for a redraw and for Back to the panel one came from (`S.cameBack`,
+  `S.freshAt` in `openPanel`; Elements reads it). A panel's old id must not carry a sheet size of its own
+  (`SHEET_PREF`): Adjust, Filters and Looks opened as a 96 px strip until their file had arrived.
+- **A drag up or down anywhere on the content scrolls it, or lifts the sheet below full.** Also when the finger comes down on
+  a slider, a card, a picture, a button or a chip row. Sliders take sideways drags (`touch-action: pan-y` on every range);
+  a value a scroll changed on its way is put back (le-studio.js, on `pointercancel`). Only a real handle may have
+  `touch-action: none`. A pull up of a thumb's reach (96 px), fast or slow, is a pull to full (`LE.motion.grab`).
+- **A square you drag in (the colour square, the focal picture) has its knob as the handle.** Under a finger the knob
+  drags any way (`touch-action: none` on it, a 44 px touch); the square takes a tap and a sideways drag, and an up or
+  down drag on it scrolls (`touch-action: pan-y`; nothing is set until the finger has gone sideways or lifted, and a
+  cancelled touch changes nothing). A mouse or a pen drags anywhere as before. The map and the words of Text behind
+  subject are things one moves, so they keep the drag.
+- **A field focused in the sheet lifts it to full**, above the keyboard. A box that is a sheet on a phone lets its card
+  scroll: no height of its own on the body (the stock photo box left a dead strip under its list).
+- **No field under 16 px on a phone**: iOS zooms the page for those and leaves it zoomed (studio.css, the last block).
+- **Back closes the top thing** (le-studio.js "Back closes what is open"): one history entry is kept while something is
+  open; Back closes as Escape does and stays in the studio; closed another way, the entry is taken back. A new full-screen
+  box needs Escape or a Close button the studio can find, nothing more.
+- **Nothing is left behind**: no help card after its dialog (le-panelux.js), no scrolled page under the keyboard (`pageHome`).
+- Heights that must fit the screen use `dvh` after the `vh` fallback: Safari's `100vh` is taller than what its bars leave.
+
+`node tests/qa/studio-menu-crawl.js` finds every surface by tapping (and with `--from deep` opens every panel, tool name and
+app from the code's own lists), and for each: a screenshot (whole, opaque, on top, with its Close), a real finger dragged up
+from a 3 x 3 grid and from each slider, picture, button and chip row, to the end of the list and back, a field typed in with
+300 px of the screen taken away, every way out (Escape, Close, outside, a pull down, Back), five fast reopens, another tab
+tapped over it, the phone turned. `--replay found.json` visits the same surfaces at another size, in the dark or in WebKit
+(there the finger's part is read from the styles and the list is moved by the wheel: Playwright's WebKit has no touch drag).
+Contact sheets of the screenshots are written for a person to look at. `node tests/run.js studio-menus` is the short version.
+
 ## Testing
 
 `node tests/run.js panel-machine` runs:
@@ -162,3 +197,17 @@ checked after each step. A failure prints the seed, the step and the five steps 
 What it cannot show: Playwright WebKit on Windows has no worker OffscreenCanvas, so the removal run itself is
 tested in Chromium only; real iOS memory pressure and Safari's toolbar resize are not reproduced. Check those on a
 device.
+
+## Adding a photo, and the menus that list photos
+
+A photo added to an open design is always a new picture on top (`addFiles`, `placeImage` in `le-studio.js`): up to 70% of
+the page, centred, selected, one undo step, "Photo added" with Undo. It goes into a picture only where `ctx.frameTarget()`
+says so: an empty slot, a photo in a shape, a collage or grid cell, and never one that covers the page
+(`ctx.coversPage`). A template's page-filling photo is a photo slot, so "has a slot" alone must never mean "replace it".
+
+Every change to this device's photos is the window event `le-photos`: `{ id }` from `LE.project.putAsset` (any route),
+`{ removed }` from `LE.project.gc`, `{ waiting }` while a photo is read (`ctx.adding()` lists those: the shimmer tiles),
+`{ look }` when the tab is looked at again. A menu that lists photos listens and changes its own tiles in place; nothing
+calls `renderPanel` for it. While such a menu is open on a phone, adding a photo leaves the sheet at half (not its peek),
+so the new tile is in view.
+Tests: `tests/photo-add.test.js`.

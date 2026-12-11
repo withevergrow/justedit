@@ -481,7 +481,7 @@
     for (var i = ls.length - 1; i >= 0; i--) {
       var l = ls[i];
       if (l.visible === false || l.locked) continue;
-      if (at.x >= l.x && at.x <= l.x + l.w && at.y >= l.y && at.y <= l.y + l.h) return isCell(l) ? l : null;
+      if (at.x >= l.x && at.x <= l.x + l.w && at.y >= l.y && at.y <= l.y + l.h) return isCell(l) && !(l.src && c.coversPage && c.coversPage(l)) ? l : null;
     }
     return null;
   }

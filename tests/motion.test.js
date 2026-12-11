@@ -16,7 +16,6 @@ const OWNED = ['studio', 'studio-shell', 'pdf-studio', 'le-panelkit', 'le-studio
 const ALLOWED = /^(none|transform|scale|translate|rotate|opacity|color|background-color|border-color|border-(top|right|bottom|left)-color|outline-color|text-decoration-color|fill|stroke|visibility)$/;
 /* Named exceptions in the owned files, each with its reason. */
 const EXCEPT = [
-  { file: 'recipes.css', sel: /\.rx-tile-art img\.is-after/, prop: 'clip-path', why: 'the before/after reveal on a look tile: paint only, on one picture, while the pointer is over it' },
   { file: 'convert.css', sel: /\.cv-tabs-on\.is-moving/, prop: 'clip-path', why: 'the tab highlight is a clipped copy of the tab row: paint only, 200 ms, on a tap' }
 ];
 /* Keyframes that are not movement: a one-shot ring that draws attention to one control. */

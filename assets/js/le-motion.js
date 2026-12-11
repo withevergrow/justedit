@@ -522,9 +522,10 @@
       if (o.close && hgt < s[names[0]] * 0.7) { close(0); return; }
       var best = names[0];
       names.forEach(function (n) { if (Math.abs(hgt - s[n]) < Math.abs(hgt - s[best])) best = n; });
-      /* pulled up past about a third of the way to the full screen: that is what was meant */
+      /* pulled up past about a third of the way to the full screen, or by a thumb's reach (96 px): that is what was meant.
+         A slow pull of 140 px on a tall phone used to fall back to half, which reads as a list that will not scroll. */
       var base = Math.max(s0.h, s.half || 0);
-      if (s.full && hgt > s0.h + 20 && hgt > base + (s.full - base) * 0.35) best = 'full';
+      if (s.full && hgt > s0.h + 20 && hgt > base + Math.min((s.full - base) * 0.35, 96)) best = 'full';
       /* and pulled down from the full screen by a third of the way to half: down, not back up */
       if (best === 'full' && s.half && s0.h >= s.full - 4 && hgt < s.full - (s.full - s.half) * 0.35) best = 'half';
       o.go(best, fl);
@@ -602,6 +603,15 @@
       begin: function () { el.style.maxHeight = 'none'; },
       go: function (name, fl) { var s = sizes(el, o); el._snap = name; el.style.maxHeight = 'none'; drv.snap(s[name] || s.half, { velocity: fl.velocity }); },
       close: function (fl) { drv.snap(0, { velocity: fl.velocity, done: o.close }); }
+    });
+    /* The phone is turned, or the window resized, while it rests at a size it was dragged to: that height was measured
+       for the old screen (a sheet at full, turned on its side, was twice as tall as the screen, its close button out of
+       reach). It takes the same rest on the new screen; where it is no longer a sheet, its stylesheet sizes it again. */
+    global.addEventListener('resize', function () {
+      if (!el.isConnected || drv.moving() || !(el.style.height || el.style.maxHeight)) return;
+      var live = !el.hidden && (!o.on || o.on()), s = live ? sizes(el, o) : {}, n = el._snap;
+      if (live && n !== 'half' && s[n]) { drv.jump(s[n]); return; }
+      el._snap = 'half'; el.style.height = ''; el.style.maxHeight = ''; drv.forget();
     });
     return drv;
   }

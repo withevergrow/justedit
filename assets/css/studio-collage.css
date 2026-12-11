@@ -304,6 +304,9 @@
 .sx-stock-more summary { cursor: pointer; font-size: 12px; font-weight: 700; color: var(--muted); min-height: 32px; display: flex; align-items: center; }
 .sx-stock-more[open] summary { margin-bottom: 6px; }
 .sx-rep-card .sx-modal-body { max-height: min(76vh, 720px); }
+/* On a phone the box is a sheet that rises to the full screen: its card scrolls, as in every other box. A height of its
+   own here left a blank strip under the list (a finger there moved nothing) once the sheet was lifted. */
+@media (max-width: 767px) { .sx-rep-card .sx-modal-body { max-height: none; } }
 
 @media (min-width: 768px) {
   .sx-cl-aspects { grid-template-columns: repeat(3, minmax(0, 1fr)); }

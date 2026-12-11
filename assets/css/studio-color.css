@@ -4,11 +4,15 @@
 .sx-cp-tabs .sx-seg { flex: 1; }
 .sx-cp-body { display: grid; gap: 12px; }
 .sx-cp-solid { display: grid; gap: 10px; }
-.sx-cp-sv { position: relative; height: 150px; border-radius: 10px; cursor: crosshair; touch-action: none; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
+.sx-cp-sv { position: relative; height: 150px; border-radius: 10px; cursor: crosshair; touch-action: pan-y; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08); }
 .sx-cp-knob { position: absolute; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; border: 2.5px solid #fff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.3), 0 2px 6px rgba(0, 0, 0, 0.3); pointer-events: none; }
 .sx-cp-row { display: flex; align-items: center; gap: 10px; }
 .sx-cp-bars { flex: 1; display: grid; gap: 8px; }
-.sx-cp-hue, .sx-cp-alpha { position: relative; height: 14px; border-radius: 99px; cursor: pointer; touch-action: none; }
+.sx-cp-hue, .sx-cp-alpha { position: relative; height: 14px; border-radius: 99px; cursor: pointer; touch-action: pan-y; }
+/* Under a finger the square's knob is the handle for every direction (a 44 px touch around it); the square and the bars
+   take taps and sideways drags, and an up or down drag on them scrolls the list (le-studio-color.js dragOn). */
+@media (pointer: coarse) { .sx-cp-sv .sx-cp-knob { pointer-events: auto; touch-action: none; }
+  .sx-cp-sv .sx-cp-knob::after { content: ''; position: absolute; inset: -14px; border-radius: 50%; } }
 .sx-cp-hue { background: linear-gradient(90deg, #f00, #ff0 17%, #0f0 33%, #0ff 50%, #00f 67%, #f0f 83%, #f00); }
 .sx-cp-alpha { background: repeating-conic-gradient(#D8D8D8 0 25%, #fff 0 50%) 50% / 10px 10px; }
 .sx-cp-alpha b { position: absolute; inset: 0; border-radius: inherit; }

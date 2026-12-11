@@ -202,7 +202,7 @@ body:not(.sx-body):not(.ps-body) :is(.hc-search, .hc-nav-search) input:focus-vis
 @media (hover: hover) { .hc-toc li a:hover { color: var(--ink); } }
 
 /* Enlarged picture. Opens from 0.96 and fades, under 200 ms; nothing moves with reduced motion. */
-.hc-lightbox { width: min(1400px, calc(100vw - 32px)); max-height: calc(100vh - 32px); padding: var(--s-3); border: 1px solid var(--pop-border, var(--line)); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: auto; }
+.hc-lightbox { width: min(1400px, calc(100vw - 32px)); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); padding: var(--s-3); border: 1px solid var(--pop-border, var(--line)); border-radius: 20px; background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: auto; }
 .hc-lightbox::backdrop { background: rgba(0, 0, 0, 0.55); }
 .hc-lightbox[open] { animation: hc-pop var(--dur-2, 180ms) var(--ease-out, ease-out); }
 .hc-lightbox img { display: block; width: 100%; height: auto; border-radius: 12px; }

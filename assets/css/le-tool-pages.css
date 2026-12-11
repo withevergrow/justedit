@@ -146,6 +146,8 @@
 .tw-ask div { display: flex; gap: 8px; flex-wrap: wrap; }
 .tw-err { margin: 0; padding: 12px; border-radius: 14px; background: var(--red-50, #fff4f3); color: var(--red-800, #841018); font-size: var(--text-sm, 0.875rem); }
 [data-theme="dark"] .tw-err { background: rgba(233, 80, 77, 0.14); color: var(--ink); }
+.tw-err:has(.tw-err-act) { background: var(--surface-2, #f4f4f6); color: var(--ink); border: 1px solid var(--border, #d2d2d7); }
+.tw-err-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .tw-err b { display: block; margin-bottom: 2px; }
 .tw-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .tw-range-sm { grid-template-columns: 80px 1fr 44px; }

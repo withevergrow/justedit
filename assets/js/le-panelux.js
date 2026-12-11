@@ -897,7 +897,9 @@
     d.documentElement.classList.remove('le-help-open');
     if (reduced() || silent) m.parentNode && m.parentNode.removeChild(m);
     else { m.classList.remove('is-in'); m.classList.add('is-out'); setTimeout(function () { if (m.parentNode) m.parentNode.removeChild(m); }, 200); }
-    if (!silent && lastFocus && lastFocus.isConnected) { try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
+    /* the focus goes back to the "i" that opened it: that is not a person asking for the short card again (on a phone the
+       card stayed over the panel after Close, with nothing to take it away) */
+    if (!silent && lastFocus && lastFocus.isConnected) { backAt = Date.now(); try { lastFocus.focus({ preventScroll: true }); } catch (e) {} }
     lastFocus = null;
     global.dispatchEvent(new CustomEvent('le-help', { detail: { open: false } }));
   }
@@ -967,9 +969,11 @@
   /* A card opens on focus only when the person moved there with the keyboard, never because a script focused a field
      (a form opening, a step changing): it would sit over the field or heading they are about to use. */
   d.addEventListener('keydown', function () { keyAt = Date.now(); }, true);
+  var backAt = 0;
   function onFocus(ev) {
     var t = ev.target;
     clearTimeout(focusT);
+    if (Date.now() - backAt < 400) return;
     if (!(t && t.classList && t.classList.contains('le-help-i')) && Date.now() - keyAt > 1000) return;
     if (!t || !t.closest) return;
     if (t.classList && t.classList.contains('le-help-i')) { var h0 = hostOf(t); if (h0) showCard(h0, t, false); return; }

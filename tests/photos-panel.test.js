@@ -228,18 +228,18 @@ cases['one click adds; with a frame selected it fills the frame; Use as backgrou
   h.assert.noErrors(page);
 };
 
-cases['after adding, the toast and the ⋯ menu\'s Add and edit open Edit photo on the new photo; your own photos too'] = async ({ browser, base, h }) => {
+cases['after adding, the toast offers Undo; the photo bar and the ⋯ menu\'s Add and edit open Edit photo on the new photo; your own photos too'] = async ({ browser, base, h }) => {
   const { page } = await setup(browser, base, h, 'desktop', { sources: { openverse: false } });
   const mine = await ownPhoto(page, 'my-cat.png', '#933');
   await openPhotos(page, h);
-  /* One click adds and keeps Photos open; the toast is the one tap to every photo tool. */
+  /* One click adds and keeps Photos open; the toast takes it back, the photo bar has every photo tool. */
   const n0 = await imageCount(page);
   await page.click('#sx-panel-body [data-group="free"] .ph-cell >> nth=0');
   await page.waitForFunction((n) => window.LEStudio.scene.layers().filter((l) => l.type === 'image').length === n + 1, n0, { timeout: 10000 });
   h.assert.equal(await page.evaluate(() => window.LEStudio.S.panel), 'uploads', 'Photos stays open for the next photo');
   await page.waitForSelector('#sx-toast .sx-toast-act');
-  h.assert.equal((await page.textContent('#sx-toast .sx-toast-act')).trim(), 'Edit photo');
-  await page.click('#sx-toast .sx-toast-act');
+  h.assert.equal((await page.textContent('#sx-toast .sx-toast-act')).trim(), 'Undo');
+  await page.evaluate(() => window.LEStudio.editPhoto());
   await page.waitForSelector('#sx-panel-body .ph-home .ph-card');
   /* The ⋯ menu: Add and edit, in one step. */
   await openPhotos(page, h);
@@ -287,7 +287,7 @@ cases['drag onto the page places the photo where it is released; drag onto a fra
   await page.evaluate(() => window.LEStudio.scene.select([]));
   const at = await h.centerOf(page, frame.id);
   const n1 = await imageCount(page);
-  await dropAt(page, '#sx-panel-body [data-group="mine"] .ph-cell', at);
+  await dropAt(page, '#sx-panel-body [data-group="mine"] [data-key="mine:' + mine + '"] .ph-cell', at);
   await page.waitForFunction((f) => window.LEStudio.scene.layer(f.id).src !== f.src, frame, { timeout: 10000 });
   h.assert.equal(await page.evaluate((id) => window.LEStudio.scene.layer(id).src, frame.id), mine, 'your photo fills the frame');
   h.assert.equal(await imageCount(page), n1, 'no extra layer');
