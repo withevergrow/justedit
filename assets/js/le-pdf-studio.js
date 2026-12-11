@@ -2552,7 +2552,10 @@
   var autosaveTimer = 0;
   var savedDocs = {};
   /* quiet: something to keep that is not an edit (a file just opened); the autosave runs, the status does not say Edited. */
+  var editCount = 0;
+  PS.editCount = function () { return editCount; };   /* goes up with every change: "is this still what it was?" */
   function markDirty(quiet) {
+    editCount++;
     S.dirty = true;
     if (E.saved && quiet !== true) E.saved.textContent = 'Edited';
     clearTimeout(autosaveTimer);

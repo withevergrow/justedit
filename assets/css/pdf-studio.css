@@ -172,7 +172,8 @@ body:not(.ps-has-doc) .ps-app { --status: 0px; }
 .ps-name:hover { border-color: var(--border); }
 .ps-name:focus { outline: none; border-color: var(--amethyst); background: var(--surface); }
 .ps-name:disabled, body:not(.ps-has-doc) .ps-name { pointer-events: none; }
-.ps-saved { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* the status is read whole ("Kept on this device"); a long file name gives way */
+.ps-saved { flex: none; font-size: 12px; color: var(--muted); white-space: nowrap; }
 .ps-top-acts { display: flex; align-items: center; gap: 4px; flex: none; }
 .ps-save { margin-left: 6px; gap: 8px; }
 .ps-save svg { stroke: currentColor; }
@@ -1602,7 +1603,7 @@ body.ps-drop .ps-dropveil { display: grid; }
 .ps-style-art.is-stub svg { width: 18px; height: 18px; }
 .ps-style-art.is-dots { display: grid; grid-template-columns: repeat(2, 9px); gap: 3px; place-content: center; }
 .ps-style-art.is-dots i { width: 9px; height: 9px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.12); }
-.ps-style-n { font: 620 11px/1.15 var(--font); text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ps-style-n { font: 620 11px/1.15 var(--font); text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: normal; }
 .ps-style-off { position: absolute; top: 5px; right: 5px; width: 7px; height: 7px; border-radius: 50%; background: var(--jade, #17A37A); box-shadow: 0 0 0 2px var(--surface); }
 .ps-style[aria-checked="true"] { border-color: var(--amethyst); box-shadow: inset 0 0 0 1px var(--amethyst); background: rgba(63, 103, 217, 0.06); }
 .ps-pals { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
@@ -1932,6 +1933,10 @@ body.ps-signed .ps-place { background: var(--btn-bg, var(--surface)); color: var
 
 /* Section titles: a short accent bar before the words. */
 .ps-panel .ps-sec-title, .ps-panel .le-fold-t { position: relative; }
+/* the accent bar is the title's first flex item: the words follow it, and only a closing note goes to the far edge */
+.ps-panel .ps-sec-title { justify-content: flex-start; }
+.ps-panel .ps-sec-title > small { margin-left: auto; }
+.ps-panel .ps-sec > .ps-sec-title:not(.le-help-host)::before { margin-right: 0; }
 .ps-panel .ps-sec > .ps-sec-title::before, .ps-panel .le-fold--flat > summary .le-fold-t::before {
   content: ""; display: inline-block; width: 4px; height: 14px; margin-right: 8px; border-radius: 2px; vertical-align: -2px;
   background: linear-gradient(180deg, var(--pc1), var(--pc2));
