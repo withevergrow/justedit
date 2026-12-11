@@ -57,7 +57,10 @@ const stickyEdge = (page) => page.evaluate(() => {
 });
 const noWide = (page) => page.evaluate(() => {
   const lim = innerWidth + 1;
-  return [...document.querySelectorAll('#sx-panel-body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > lim && !e.closest('.pk-chips,.pk-seg,[style*="overflow"]'); }).slice(0, 3).map((e) => e.className + ':' + Math.round(e.getBoundingClientRect().right));
+  /* On phones the search and the chips share one line that scrolls (studio-shell.css): what sits in such a line may be past the edge, the line itself may not. */
+  const body = document.querySelector('#sx-panel-body');
+  const inLine = (e) => { for (let p = e.parentElement; p && p !== body; p = p.parentElement) if (/^(auto|scroll)$/.test(getComputedStyle(p).overflowX)) return true; return false; };
+  return [...document.querySelectorAll('#sx-panel-body *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width > 0 && r.right > lim && !e.closest('.pk-chips,.pk-seg,[style*="overflow"]') && !inLine(e); }).slice(0, 3).map((e) => e.className + ':' + Math.round(e.getBoundingClientRect().right));
 });
 
 cases['Elements opens on tiles, no tabs; a tile drills in with Back and its own search; search groups by kind'] = async ({ browser, base, h }) => {

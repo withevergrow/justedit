@@ -144,7 +144,7 @@
     return w;
   }
   function fold(id, title, open, count) {
-    var d = el('<details class="le-fold bp-fold" data-le-fold="profile-' + id + '"><summary><span>' + esc(title) + '</span>' + (count ? '<small class="bp-count">' + esc(count) + '</small>' : '') + '</summary><div class="bp-fold-body"></div></details>');
+    var d = el('<details class="le-fold bp-fold" data-le-fold-keep data-le-fold="profile-' + id + '"><summary><span>' + esc(title) + '</span>' + (count ? '<small class="bp-count">' + esc(count) + '</small>' : '') + '</summary><div class="bp-fold-body"></div></details>');
     if (open) d.open = true;
     return d;
   }

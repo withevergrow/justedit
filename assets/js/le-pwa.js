@@ -1108,12 +1108,14 @@
     crossLinks();
     pdfLaunchBridge();
     window.addEventListener('hashchange', function () { if (location.hash === '#storage') openStorage(); });
+    var erased = false;
     if (/[?&]erased=1/.test(location.search)) {
       history.replaceState(null, '', location.pathname);
       /* Only eraseEverything() in this tab leaves the mark: the address alone can come from any link on any site. */
       var asked = false;
       try { asked = sessionStorage.getItem('le-erased') === '1'; sessionStorage.removeItem('le-erased'); } catch (e) {}
       if (asked) {
+        erased = true;
         /* A delete blocked by a tab that still held a database open is dropped on unload; finish it now. */
         if (window.indexedDB) DATABASES.forEach(function (n) { try { indexedDB.deleteDatabase(n); } catch (e) {} });
         toast('Everything was erased from this device.');
@@ -1122,6 +1124,7 @@
     if (window.LE && LE.safe && LE.safe.state) unsaved(LE.safe.state);
     idle(function () {
       wrapAssets();
+      if (erased) return;   /* nothing to tidy, and a note of when it was tidied would be the first thing kept again */
       checkSpace();
       var L = limits();
       if (L.autoClean && Date.now() - (state().enforcedAt || 0) > 6 * 3600e3) {

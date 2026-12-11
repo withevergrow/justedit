@@ -112,7 +112,9 @@ cases['studio: nothing deferred is requested before its trigger; few requests be
   const IDLE = /^assets\/(css|js)\/le-(icon-motion|feedback|pwa|support|downloads)\.(css|js)$|^assets\/data\/packs\.json$/;
   /* The studio home draws the makers row and the template row (WP5), the deferred views on screen: it loads once the studio is interactive and idle. So does the Powered by Evergrow mark in its menu. */
   const allowed = ['assets/js/le-studio-templates.js', 'assets/js/le-template-catalog.js', 'assets/css/studio-templates.css', 'assets/js/le-makers.js', 'assets/js/le-studio-makers.js', 'assets/css/studio-makers.css', 'assets/js/le-fonts.js', 'assets/js/le-fonts-originals.js', 'assets/js/le-assets.js', 'assets/js/le-panelux.js', 'assets/css/le-panelux.css', 'assets/js/le-panel-resize.js', 'assets/js/le-trust-brief.js', 'assets/js/le-trust.js', 'assets/css/le-trust.css', 'assets/img/evergrow/evergrow-mark-64.webp'];
-  const before = page.reqs.filter((f) => !IDLE.test(f) && allowed.indexOf(f) < 0), atReady = before.length;
+  /* what those idle rows draw: the template catalog, its pictures and the makers' pictures */
+  const ROWS = /^assets\/data\/templates\/gallery\/(catalog[./]|previews\/)|^assets\/img\/makers\//;
+  const before = page.reqs.filter((f) => !IDLE.test(f) && !ROWS.test(f) && allowed.indexOf(f) < 0), atReady = before.length;
   await page.waitForTimeout(1500);
   const early = deferredFiles(STUDIO_MAP).filter((f) => page.reqs.indexOf(f) >= 0);
   h.assert(!early.filter((f) => allowed.indexOf(f) < 0).length, 'requested without a trigger: ' + early.filter((f) => allowed.indexOf(f) < 0).join(', '));

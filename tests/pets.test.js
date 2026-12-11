@@ -78,6 +78,9 @@ module.exports = {
     await page.route(/^https:\/\/(api\.openverse\.org|pixabay\.com|api\.pexels\.com|api\.unsplash\.com)\//, (r) => r.fulfill({ status: 200, contentType: 'application/json', body: '{"results":[]}' }));
     await page.evaluate(() => { localStorage.removeItem('le-photo-setup'); localStorage.removeItem('le-online-libs'); });
     await h.openPanel(page, 'photos');
+    /* The setup never opens by itself (Photos shows one offer inside the panel instead); it opens when asked for. */
+    await page.waitForFunction(() => window.LEStudioStock && window.LEStudioStock.setup, null, { timeout: 15000 });
+    await page.evaluate(() => window.LEStudioStock.setup(window.LEStudio, { step: 'welcome' }));
     await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 15000 });
     await page.click('.pls-ov .pls-continue');
     await page.waitForSelector('.pls-ov[data-view="libraries"]');

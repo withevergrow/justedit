@@ -50,9 +50,11 @@ module.exports = {
     /* The phone sheet covers the lower part of the canvas: tap the part of the photo that is still in view above it. */
     const r = await h.rect(page, img.id);
     const top = await page.evaluate(() => { const p = document.querySelector('#sx-panel'); return p ? p.getBoundingClientRect().top : innerHeight; });
-    const y = Math.max(r.top + 4, Math.min(r.top + r.height / 2, (r.top + Math.min(top, r.top + r.height)) / 2));
-    h.assert(y < top, 'Part of the photo is visible above the sheet');
-    await page.touchscreen.tap(r.left + r.width / 2, y);
+    const x = r.left + r.width / 2;
+    /* The selected text's turn handle floats just under it, over the top of the photo: tap near the photo's lower edge, clear of it. */
+    const y = Math.min(top, r.top + r.height) - 6;
+    h.assert(y > r.top + r.height / 2, 'Most of the photo is visible above the sheet');
+    await page.touchscreen.tap(x, y);
     await page.waitForTimeout(300);
     h.assert.equal((await h.selection(page)).join(), img.id);
     await waitText(page, /Pixelfone PF-7 Pro/);

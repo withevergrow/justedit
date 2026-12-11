@@ -316,6 +316,7 @@ cases['the cat: the footer pet rises from behind the drop card, upper body only'
 cases['photo sample: the thumbnail is the file itself, and every studio link carries it onto the canvas'] = async ({ browser, base, h }) => {
   for (const link of ['.hs-meta-more a', '.hs-studio-cta .btn-primary', '[data-hs-act="enhance"]']) {
     const page = await openAt(browser, base, 'photo');
+    await page.waitForFunction(() => { const l = [...document.querySelectorAll('[data-hs-sample] img')]; return l.length && l.every((i) => i.complete && i.naturalWidth); }, null, { timeout: 15000 });
     const thumb = await page.evaluate(() => [].map.call(document.querySelectorAll('[data-hs-sample]'), (b) => {
       const img = b.querySelector('img'), r = b.getBoundingClientRect();
       return { same: new URL(img.getAttribute('src'), location.href).href === new URL(b.getAttribute('data-hs-sample'), location.href).href, shape: Math.abs(r.width / r.height - img.naturalWidth / img.naturalHeight) < 0.04, fit: getComputedStyle(img).objectFit };

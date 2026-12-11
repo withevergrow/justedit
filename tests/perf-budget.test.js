@@ -177,7 +177,8 @@ cases['Templates panel: no long freeze on open, and the same on a second open'] 
     await page.waitForTimeout(600);
     const lt = await page.evaluate(() => window.__lt.slice());
     h.assert(Math.max(0, ...lt) < TEMPLATES_LONGEST_TASK_MAX, 'open ' + n + ': the page froze for ' + Math.max(...lt) + ' ms (budget ' + TEMPLATES_LONGEST_TASK_MAX + ' ms)');
-    /* The help "i" still decorates the cards, and the cards share one description. */
+    /* The help "i" still decorates the cards (in an idle moment, so a busy machine is given time), and the cards share one description. */
+    await page.waitForFunction(() => document.querySelectorAll('#sx-panel-body .tpg-card .le-help-i').length >= 20, null, { timeout: 10000 }).catch(() => {});
     const d = await page.evaluate(() => { const ids = new Set([...document.querySelectorAll('#sx-panel-body .tpg-card')].map((b) => b.getAttribute('aria-describedby'))); return { ids: ids.size, i: document.querySelectorAll('#sx-panel-body .tpg-card .le-help-i').length }; });
     h.assert(d.i >= 20, 'cards carry the help "i": ' + d.i);
     h.assert(d.ids <= 2, 'cards share their description: ' + d.ids + ' different ones');

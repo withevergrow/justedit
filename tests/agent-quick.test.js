@@ -71,11 +71,11 @@ cases['pages and agent kit files hold the built blocks (node scripts/build-agent
   });
 };
 
-cases['home page: the agent section follows What are you making; a card per agent with its logo, and Copy copies that block'] = async ({ browser, base, h }) => {
+cases['home page: the agent section follows the questions, near the end; a card per agent with its logo, and Copy copies that block'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/', 'desktop', CLIP);
   const order = await page.evaluate(() => [...document.querySelectorAll('.home > section')].map((s) => s.className));
-  const i = order.findIndex((c) => /\blh-make\b/.test(c));
-  h.assert(/\blh-agent\b/.test(order[i + 1]), 'right after lh-make: ' + order[i + 1]);
+  const i = order.findIndex((c) => /\blh-faq\b/.test(c));
+  h.assert(/\blh-agent\b/.test(order[i + 1]), 'right after lh-faq: ' + order[i + 1]);
   await page.waitForFunction(() => window.LE && LE.agentQuick);
   const sec = '.lh-agent';
   const cards = await page.$$eval(sec + ' .aq-card', (cs) => cs.map((c) => ({ id: c.getAttribute('data-aq-agent'), name: c.querySelector('.aq-card-t b').textContent, hint: c.querySelector('.aq-card-t small').textContent, img: c.querySelector('img.aq-ic') && c.querySelector('img.aq-ic').getAttribute('src'), alt: c.querySelector('img.aq-ic') && c.querySelector('img.aq-ic').getAttribute('alt'), copy: c.querySelector('[data-aq-copy]').getAttribute('aria-label') })));
