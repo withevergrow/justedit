@@ -33,6 +33,10 @@
 .le-fb.is-stale > i { top: 0; height: auto; opacity: 1; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%); animation: le-fb-sweep 1.4s linear infinite; }
 @keyframes le-fb-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
 
+/* A slider's preview that is behind: only the bar, so the picture can still be judged. */
+.le-fb.is-lag::before { display: none; }
+.le-fb.is-lag { color: var(--primary, #0369DA) !important; }
+
 /* Done: a tick over the control's icon (or at its end) for about 900 ms. Failed: a red wash, once. New: a ring that fades. */
 .le-fb.is-ok, .le-fb.is-bad, .le-fb.is-new { overflow: visible; contain: layout; animation: le-fb-hold 900ms linear forwards; }
 .le-fb.is-ok::before, .le-fb.is-ok > i, .le-fb.is-bad > i, .le-fb.is-new > i { display: none; }

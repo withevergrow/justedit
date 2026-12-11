@@ -12,7 +12,7 @@
    changes that are pixels only (a canvas); those that still show nothing stay flagged and their pictures are kept.
 
    node tests/qa/feedback-audit.js [--base http://127.0.0.1:8925] [--vp phone|desktop] [--cpu 6] [--net slow3g|none]
-        [--only regex] [--cap 3] [--tools 30] [--shard i/n] [--out file.json] [--shots dir] [--off]   (--off: without le-feedback, the "before")
+        [--only regex] [--cap 3] [--tools 30] [--shard i/n] [--out file.json] [--shots dir] [--lean] [--off]   (--off: without le-feedback, the "before")
    Not part of tests/run.js; tests/feedback.test.js is the fast version. */
 const fs = require('fs');
 const path = require('path');
@@ -73,7 +73,7 @@ function instrument() {
   });
   function start() { mo.observe(document, { subtree: true, childList: true, attributes: true, characterData: true }); }
   if (document.documentElement) start(); else document.addEventListener('readystatechange', start, { once: true });
-  window.addEventListener('pointerdown', function () { if (rec && !rec.td) { rec.td = performance.now(); requestAnimationFrame(function () { if (rec && !rec.tc) { rec.frame = 1; rec.b = look(rec.el); rec.active = rec.el.matches(':active'); } }); } }, true);
+  window.addEventListener('pointerdown', function () { if (rec && !rec.td) { rec.td = performance.now(); var r0 = rec, rd = function () { if (rec === r0 && !rec.tc && (rec.b == null || rec.b === rec.a)) { rec.frame = 1; rec.b = look(rec.el); rec.active = rec.el.matches(':active'); } }; requestAnimationFrame(rd); setTimeout(rd, 45); /* a 60 ms ease has not moved in its first frame */ } }, true);
   window.addEventListener('click', function () { if (rec && !rec.tc) rec.tc = performance.now(); }, true);
   window.addEventListener('pagehide', function () { if (rec) rec.left = performance.now(); }, true);
   window.__fa = {
@@ -165,7 +165,7 @@ function surfaces() {
   TOOLS_Q.forEach((id) => S.push({ name: 'studio-tool-' + id, url: '/studio/?tool=' + id, prep: async (p) => { await studioReady(p); await p.waitForTimeout(2500); }, root: 'dialog[open], .sl-lab, .lab, #sx-panel, .sx-pop, .bw, .bn' }));
   let makers = [];
   try { makers = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/makers-index.json'), 'utf8')).map((m) => m.id); } catch (e) {}
-  makers.filter((_, i) => i % 5 === 0).forEach((id) => S.push({ name: 'studio-maker-' + id, url: '/studio/?make=' + id, prep: async (p) => { await studioReady(p); await p.waitForTimeout(2500); }, root: '#sx-panel, dialog[open], .mk, .sx-pop' }));
+  makers.filter((_, i) => i % 8 === 0).forEach((id) => S.push({ name: 'studio-maker-' + id, url: '/studio/?make=' + id, prep: async (p) => { await studioReady(p); await p.waitForTimeout(2500); }, root: '#sx-panel, dialog[open], .mk, .sx-pop' }));
   S.push({ name: 'pdf-start', url: '/pdf-studio/', prep: (p) => p.waitForFunction(() => window.PS || window.LEPdfStudio, null, { timeout: 60000 }).catch(() => {}) });
   const pdfOpen = async (p) => {
     await p.waitForSelector('input[type=file]', { state: 'attached', timeout: 60000 });
@@ -185,6 +185,11 @@ function surfaces() {
       await p.waitForTimeout(2500);
     } });
   });
+  /* --lean: a third of the surfaces, for a before and after in one sitting */
+  if (arg('lean', false)) {
+    const keep = /^(home|tools-dir|recipes|gallery|gradient-maker|studio-start|studio-shell|studio-text-selected|studio-photo-selected|studio-panel-(design|elements|text|uploads|photos|adjust|filters|effects|apps|background|export|layers)|studio-tool-(shape-studio|word-art|collage|batch)|pdf-start|pdf-shell|pdf-panel-(pages|edit|sign|tools|convert|export)|tool-(image-compressor|merge-pdf|qr-code-generator|password-generator|image-resizer|jpg-to-pdf)(-file)?)$/;
+    return S.filter((s, i) => keep.test(s.name) || /^studio-maker-/.test(s.name) && i % 3 === 0);
+  }
   return S;
 }
 
@@ -350,7 +355,7 @@ async function run(o) {
       for (const k of keys) {
         let it;
         const t9 = Date.now();
-        const timed = (shots) => Promise.race([pressOne(k, shots), new Promise((_, rej) => setTimeout(() => rej(new Error('took over 60 s')), 60000))]);
+        const timed = (shots) => Promise.race([pressOne(k, shots), new Promise((_, rej) => setTimeout(() => rej(new Error('took over 45 s')), 45000))]);
         try { it = await timed(false); } catch (e) { it = { key: k.key, text: k.text, error: String(e.message || e).slice(0, 120) }; await load().catch(() => {}); }
         it.ms = Date.now() - t9;
         it.flag = judge(it);

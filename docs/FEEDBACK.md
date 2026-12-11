@@ -41,6 +41,13 @@ watched, and a press that finishes at once never shows a wait.
   `data-cmd` or id takes the wait over), on `pageshow` from the back/forward cache, on Stop, and by a watchdog (30 s
   without a sign of life for work it found itself, 2 min for a promise a feature handed over; `LE.fb.progress`
   counts as a sign of life). `LE.fb.stats.dog` counts watchdog endings; the audit fails on any.
+- **A finger** gets the pressed look from `data-le-down`, set at pointerdown on button-sized controls and 30 ms later
+  (or at the lift) on wide ones, because browsers hold `:active` back while a touch might be a scroll.
+- **A control that draws its own wait** (`aria-busy`, or a class `is-busy`, `is-loading`, `is-wait`, `is-working`)
+  keeps it: the overlay steps aside and only the following, the words and the watchdog remain.
+- **Sliders**: nothing, unless the frame after a move took over 150 ms; then a thin bar runs on the largest canvas in
+  view until 500 ms after the last slow move.
+- **Tool pages**: `LETool`'s `progress(done, total)` also fills the bar on the pressed button.
 - **Reduced motion**: no scale, no moving bar, no shake; the veil, the still bar, the tick and the words still show.
 - **Screen readers**: `aria-busy` on the control; one polite live region says the 1 s sentence, the 8 s sentence, a
   failure, and a done word. Nothing else is announced.
@@ -51,7 +58,7 @@ watched, and a press that finishes at once never shows a wait.
 LE.fb.busy(el, promise, { label: 'Making your photos smaller', stop: fn, message: 'Plain words if it fails', retry: fn });
 LE.fb.run(el, fn, opts);            // busy at once, one frame painted, then fn (a heavy job on the page's thread)
 LE.fb.track(promise, el);           // the same without options; without el, the control that was just pressed
-LE.fb.progress(el, 0.25, '3 of 12'); // real progress only; null for unknown
+LE.fb.progress(el, 0.25, '3 of 12'); // real progress only; null for unknown; el null: the control last pressed
 LE.fb.ok(el, 'Saved');  LE.fb.fail(el, 'That file could not be read.', retryFn);
 LE.fb.stale(previewEl, promise);    // the old picture stays, dimmed under a sweep, until the new one is ready
 LE.fb.pop(el);  LE.fb.ring(rect);   // a new item
@@ -69,7 +76,7 @@ for images, and `LE.fb.stale` for previews.
 
 - `node tests/qa/feedback-audit.js --vp phone|desktop` presses every control it can find on the studio's panels, apps,
   makers and labs, the PDF Studio's panels, tool pages (with and without a file), home, recipes, gallery and the
-  gradient maker, with the CPU slowed 6x and a slow 3G link, and lists controls with no press look, with nothing
+  gradient maker, with the CPU slowed 6x and a slow 3G link (`--lean`: a third of the surfaces), and lists controls with no press look, with nothing
   visible within 150 ms of the click, and with a wait that did not end. `--off` runs it without the system (the
   "before"). Results and pictures of flagged controls go to `../feedbackshots/`.
 - `node tests/qa/feedback-shots.js` photographs every state, light and dark, phone and desktop.

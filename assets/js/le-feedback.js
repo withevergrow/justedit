@@ -10,7 +10,7 @@
   var WAIT = 150, WORDS = 1000, LONG = 8000, DOG = 30000, DOG_X = 120000, GRACE = 90, TICK = 900;
   var SAY = { tool: 'Getting this ready', net: 'Loading', file: 'Reading your file', save: 'Preparing your file', go: 'Opening the page' };
   var live = [], cur = null, last = null, down = null, note = null, noteFor = null, beatId = 0, touch = false;
-  var stats = { busy: 0, dog: 0 };
+  var stats = { busy: 0, dog: 0 }, OWN = /\bis-(busy|loading|wait|working)\b/;
   var mq = w.matchMedia ? w.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function now() { return w.performance.now(); }
   function tap(t) {
@@ -94,15 +94,15 @@
     if (!P || P.dead || !p || typeof p.then !== 'function') return p;
     P.n++;
     P.life = now();
-    P.why = (P.why || '') + (kind || 'own') + ' ';
     if (kind && (!P.kind || mine)) P.kind = kind;
     if (mine) P.x = 1;
     if (kind === 'tool' || kind === 'go') P.g = 1;
     if (!P.b) {
       P.b = now();
       stats.busy++;
-      if (!P.el.hasAttribute('aria-busy')) { P.aria = 1; P.el.setAttribute('data-le-fb', ''); P.el.setAttribute('aria-busy', 'true'); }
-      show(P, WAIT - (now() - P.t0));
+      /* A control that draws its own spinner keeps it; the wait is still followed. */
+      if (P.el.hasAttribute('aria-busy') || OWN.test(P.el.className)) { if (P.o) P.o.remove(); P.o = null; }
+      else { P.aria = 1; P.el.setAttribute('data-le-fb', ''); P.el.setAttribute('aria-busy', 'true'); show(P, WAIT - (now() - P.t0)); }
     }
     var end = function (bad) {
       return function (e) {
@@ -176,7 +176,8 @@
           if (P.aria) { twin.setAttribute('data-le-fb', ''); twin.setAttribute('aria-busy', 'true'); }
         }
         if (!P.b) { if (t - P.t0 > 2500 && P !== down && !P.tk) clear(P); return; }
-        if (t - P.life > (P.x ? DOG_X : DOG)) { stats.dog++; if (w.console) console.warn('le-feedback: gave up waiting on', el, P.why); return clear(P); }
+        if (t - P.life > (P.x ? DOG_X : DOG)) { stats.dog++; if (w.console) console.warn('le-feedback: gave up waiting on', el); return clear(P); }
+        if (P.o && OWN.test(el.className)) { P.o.remove(); P.o = null; }
         if (P.o) place(P);
         var age = P.cls ? 0 : t - P.b;
         if (age > LONG && P.w !== 2) {
@@ -199,13 +200,17 @@
     var P = down = press(t);
     show(P, WAIT);
     /* A finger: browsers hold :active back for a moment in case it is a scroll. A button-sized control answers at once. */
-    if (e.pointerType !== 'mouse' && t.offsetHeight < 120 && t.offsetWidth < w.innerWidth * 0.7) t.setAttribute('data-le-down', '');
+    /* A finger: browsers hold :active back in case it is a scroll. A button-sized control answers at once, a wide one
+       after 30 ms (a scroll has cancelled the pointer by then) or at the lift. */
+    if (e.pointerType !== 'mouse') { P.dn = function () { P.dn = 0; t.setAttribute('data-le-down', ''); }; if (t.offsetHeight < 120 && t.offsetWidth < w.innerWidth * 0.7) P.dn(); else P.h2 = setTimeout(function () { if (P.dn) P.dn(); }, 30); }
     P.h = setTimeout(function () { if (down === P && !P.c && P.o) P.o.style.animationPlayState = 'paused'; }, 120);
   }, cap);
-  function up() {
+  function up(e) {
     var P = down;
     if (!P) return;
     clearTimeout(P.h);
+    clearTimeout(P.h2);
+    if (P.dn && e.type === 'pointerup') P.dn();
     setTimeout(function () { P.el.removeAttribute('data-le-down'); }, 90);
     if (P.o) P.o.style.animationPlayState = '';
     setTimeout(function () { if (!P.c && !P.b && !P.tk && !P.dead) clear(P); if (down === P) down = null; }, 0);
@@ -266,6 +271,22 @@
   function again() { if (!moved && live.length) moved = w.requestAnimationFrame(function () { moved = 0; all(function (P) { if (P.o) place(P); }); if (noteFor && noteFor !== 1) words(null); }); }
   w.addEventListener('scroll', again, cap);
   w.addEventListener('resize', again, cap);
+  /* A slider whose preview cannot keep up (a frame over 150 ms after a move): a bar on the preview, nothing otherwise. */
+  var lag = null, lagT = 0;
+  function lagEnd() { lagT = 0; if (lag && lag.o) lag.o.remove(); lag = null; }
+  d.addEventListener('input', function (e) {
+    if (!e.target || e.target.type !== 'range') return;
+    var t0 = now();
+    w.requestAnimationFrame(function () {
+      if (now() - t0 < WAIT) return;
+      clearTimeout(lagT);
+      lagT = setTimeout(lagEnd, 500);
+      if (lag) return;
+      var best = null, a = 1e4;
+      [].forEach.call(d.querySelectorAll('canvas'), function (c) { var r = c.getBoundingClientRect(), s = r.width * r.height; if (s > a && r.bottom > 0 && r.top < w.innerHeight) { a = s; best = c; } });
+      if (best) show(lag = { el: best }, 0, 'is-lag');
+    });
+  }, cap);
   function hook(o, name, kind, done) {
     var f = o && o[name];
     if (typeof f !== 'function' || f.__fb) return;
@@ -379,8 +400,8 @@
       }), o);
     },
     progress: function (el, v, text) {
-      var P = find(el);
-      if (!P || !P.o) return;
+      var P = el ? find(el) : last;
+      if (!P || !P.o || P.dead) return;
       P.life = now();
       if (v != null) { P.o.classList.add('is-p'); P.o.style.setProperty('--p', Math.max(0, Math.min(1, v))); } else P.o.classList.remove('is-p');
       if (text && text !== P.pt) { P.pt = text; if (P.w && noteFor === P) note.firstChild.textContent = text; }
@@ -402,7 +423,7 @@
       if (!mq.matches && el.animate) try { el.animate({ scale: ['0.96', '1'], opacity: ['0.6', '1'] }, { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }); } catch (e) {}
     },
     clear: function (el) { if (el) { var P = find(el); if (P) clear(P); } else all(clear); },
-    pending: function (why) { return live.filter(function (P) { return P.b; }).map(function (P) { return why ? P.why + P.n : P.el; }); },
+    pending: function () { return live.filter(function (P) { return P.b; }).map(function (P) { return P.el; }); },
     stats: stats
   };
 })(window);

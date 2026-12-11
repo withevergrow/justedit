@@ -392,6 +392,7 @@
       status: function (msg) { if (statusEl) statusEl.textContent = msg || ''; return c; },
       /* done/total, or done === null for an indeterminate bar; pass false to hide. */
       progress: function (done, total) {
+        if (window.LE && LE.fb) LE.fb.progress(null, done === false || done === null || !total ? null : done / total);   /* the pressed button shows the same share (docs/FEEDBACK.md) */
         if (!bar) return c;
         if (done === false) { bar.hidden = true; return c; }
         bar.hidden = false;
