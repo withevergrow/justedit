@@ -431,6 +431,26 @@
    "A product for a review video"
   ]
  },
+ "apps.erase": {
+  "title": "Remove objects",
+  "short": "Paint over something and it is taken out of the photo.",
+  "long": "Brush over a person, a sign, some text or a mark, or tap something JustEdit spotted, then press Remove. The background is filled in and the rest of the photo stays exactly as it was. It runs on this device.",
+  "where": [
+   "Strangers in a holiday photo",
+   "A date stamp or text on a picture",
+   "Wires, bins and clutter in a shop or house photo"
+  ]
+ },
+ "apps.enhance": {
+  "title": "Enhance photo",
+  "short": "Makes a photo clearer, brighter and sharper in one press.",
+  "long": "JustEdit looks at the photo and fixes what it finds: dark or dull colours, noise, softness and blurry faces. You can turn each step up, down or off, and make the photo two or four times bigger. It runs on this device.",
+  "where": [
+   "An old or blurry family photo",
+   "A dark, grainy phone photo",
+   "A small picture you want to print"
+  ]
+ },
  "apps.upscale": {
   "title": "Upscale",
   "short": "Exports your image larger than its original size.",

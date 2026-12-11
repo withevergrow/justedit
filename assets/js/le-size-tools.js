@@ -140,12 +140,13 @@
   var ICON_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
   var EXT = { 'image/jpeg': 'jpg', 'image/png': 'png', 'image/webp': 'webp' };
   function isImage(f) { return /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|bmp|avif|heic|heif)$/i.test(f.name); }
-  function why(f) {
-    if (/\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type)) return 'HEIC photos do not open in this browser. Open it in the Photos app and save it as JPEG first, or try Safari.';
+  function why(f, e) {
+    if (/\.(heic|heif)$/i.test(f.name) || /hei[cf]/i.test(f.type)) return e && e.code === 'declined' ? 'This browser needs a small HEIC reader (1.4 MB) to open iPhone photos. Add the photo again and choose Download, or open this page in Safari.' : 'This HEIC photo could not be opened. It may be damaged, or not fully downloaded from iCloud.';
     if (/\.avif$/i.test(f.name) || /avif/i.test(f.type)) return 'This browser cannot open AVIF pictures. Try a current Chrome, Edge, Firefox or Safari.';
     return 'This file could not be opened. It may be damaged or in a format this browser cannot read.';
   }
-  function load(file) { return IT.loadImage ? IT.loadImage(file) : new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = URL.createObjectURL(file); }); }
+  /* IT.loadPixels hands an iPhone photo over as pixels, so it is only ever compressed once. */
+  function load(file) { var f = IT.loadPixels || IT.loadImage; return f ? f(file) : new Promise(function (res, rej) { var i = new Image(); i.onload = function () { res(i); }; i.onerror = rej; i.src = URL.createObjectURL(file); }); }
   function base(name) { return IT.baseName ? IT.baseName(name) : String(name).replace(/\.[^.]+$/, ''); }
   function say(m) { if (IT.say) IT.say(m); }
   function dl(blob, name) { if (IT.download) IT.download(blob, name, { quiet: true }); }
@@ -349,7 +350,7 @@
     q.addEventListener('input', function () { qv.textContent = q.value + '%'; schedule(); });
     q.addEventListener('change', function () { prefs.set({ q: +q.value }); });
     bg.addEventListener('input', function () { prefs.set({ bg: bg.value }); schedule(); });
-    var input = T.drop(drop, { accept: cfg.accept || 'image/*', multiple: true, paste: true, onFiles: add });
+    var input = T.drop(drop, { accept: cfg.accept || 'image/*,.heic,.heif', multiple: true, paste: true, onFiles: add, heic: 'keep' });
     function schedule() {
       if (!items.length) return;
       pending = true; items.forEach(function (it) { it.dl.disabled = true; it.li.classList.add('is-busy'); });
@@ -396,10 +397,14 @@
     async function one(it, my) {
       it.li.classList.add('is-busy'); it.li.classList.remove('is-error');
       try {
-        if (!it.img) it.img = await load(it.file);
-        var d = dims(it.img), c = canvas(d.w, d.h), ctx = c.getContext('2d');
+        /* A HEIC photo arrives as a canvas (about 50 MB for 12 megapixels), so a big batch reads it again when a setting
+           changes instead of keeping every one in memory. An <img> the browser manages itself is kept. */
+        var src = it.img || await load(it.file);
+        if (!src.getContext || items.length <= 4) it.img = src;
+        var d = dims(src), c = canvas(d.w, d.h), ctx = c.getContext('2d');
         if (to === 'image/jpeg') { ctx.fillStyle = bg.value || '#FFFFFF'; ctx.fillRect(0, 0, d.w, d.h); }
-        ctx.drawImage(it.img, 0, 0, d.w, d.h);
+        ctx.drawImage(src, 0, 0, d.w, d.h);
+        if (src.getContext && it.img !== src) src.width = src.height = 0;
         var blob = await toBlob(c, to, to === 'image/png' ? undefined : q.value / 100);
         if (!blob) throw new Error('encode');
         if (items.indexOf(it) < 0 || ver !== my) return;
@@ -415,7 +420,7 @@
         it.dl.disabled = false;
       } catch (e) {
         it.ver = my; it.blob = null; it.dl.disabled = true; it.li.classList.add('is-error');
-        it.badge.textContent = 'Can’t open'; it.badge.classList.add('is-flat'); it.meta.textContent = why(it.file);
+        it.badge.textContent = 'Can’t open'; it.badge.classList.add('is-flat'); it.meta.textContent = why(it.file, e);
       }
       it.li.classList.remove('is-busy');
     }
@@ -423,7 +428,7 @@
       var done = items.filter(function (it) { return it.blob && it.ver === ver; });
       var busy = pending || (running && items.some(function (it) { return it.ver !== ver; }));
       var btn = $('#dl-all', root); btn.disabled = busy || !done.length;
-      btn.textContent = (done.length > 1 ? 'Download ' + done.length + ' files' : 'Download ' + EXT[to].toUpperCase());
+      btn.textContent = done.length > 1 ? 'Download ' + done.length + ' files' + (T.zips && T.zips(done.length) ? ' (ZIP)' : '') : 'Download ' + EXT[to].toUpperCase();
       var tp = studioButton(root, function () { return items.filter(function (it) { return it.blob && it.ver === ver; }).map(function (it) { return { blob: it.blob, name: outName(it), type: it.blob.type }; }); });
       if (tp) tp.disabled = btn.disabled;
       var n = items.length, sum = $('#sum', root);
@@ -435,9 +440,9 @@
     }
     $('#dl-all', root).addEventListener('click', function () {
       var ready = items.filter(function (it) { return it.blob && it.ver === ver; });
-      ready.forEach(function (it, i) { setTimeout(function () { dl(it.blob, outName(it)); }, i * 350); });
+      T.saveAll(ready.map(function (it) { return { blob: it.blob, name: outName(it) }; }), 'justedit-' + EXT[to] + '.zip');
       ui.state('done').step(3);
-      T.notice($('#note', root), { kind: 'done', title: 'Saved ' + ready.length + ' file' + (ready.length > 1 ? 's' : ''), text: 'Check your Downloads folder.', actions: [{ label: 'Convert more', onClick: function () { input.click(); } }] });
+      T.notice($('#note', root), { kind: 'done', title: 'Saved ' + ready.length + ' file' + (ready.length > 1 ? 's' : ''), text: T.zips(ready.length) ? 'They are together in one ZIP file in your Downloads folder. Open it to see your pictures.' : 'Check your Downloads folder.', actions: [{ label: 'Convert more', onClick: function () { input.click(); } }] });
       if (IT.celebrate) IT.celebrate('Converted');
     });
     $('#clear', root).addEventListener('click', reset);

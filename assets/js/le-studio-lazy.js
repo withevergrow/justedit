@@ -35,6 +35,15 @@
   /* Apps → Upscale: AI (Real-ESRGAN, model downloaded on first use) or standard enlargement (le-upscale.js, its worker). */
   M.defer({ id: 'upscalelib', src: JS + 'le-upscale.js', label: 'upscaler' });
   M.defer({ id: 'upscale', src: JS + 'le-studio-upscale.js', css: CSS + 'studio-upscale.css', label: 'upscaler', deps: ['upscalelib'], wrap: { apps: function (o) { return o.app === 'upscale'; } } });
+  /* Remove objects (le-studio-eraser.js) and Enhance photo (le-studio-enhance.js): two full-screen editors on one workspace
+     (le-studio-bench.js). Their AI models download on first use, never by themselves. */
+  M.defer({ id: 'bench', src: JS + 'le-studio-bench.js', css: CSS + 'studio-bench.css', label: 'photo workspace' });
+  M.defer({ id: 'inpaintcore', src: JS + 'le-inpaint-core.js', label: 'object remover' });
+  M.defer({ id: 'inpaintlib', src: JS + 'le-inpaint.js', label: 'object remover', deps: ['inpaintcore'] });
+  M.defer({ id: 'eraser', src: JS + 'le-studio-eraser.js', css: CSS + 'studio-upscale.css', label: 'object remover', deps: ['bench', 'inpaintlib'], cmds: ['eraseObjects'], wrap: { apps: function (o) { return o.app === 'erase'; } } });
+  M.defer({ id: 'enhancecore', src: JS + 'le-enhance-core.js', label: 'photo enhancer' });
+  M.defer({ id: 'enhancelib', src: JS + 'le-enhance.js', label: 'photo enhancer', deps: ['enhancecore', 'upscalelib'] });
+  M.defer({ id: 'enhance', src: JS + 'le-studio-enhance.js', css: CSS + 'studio-upscale.css', label: 'photo enhancer', deps: ['bench', 'enhancelib'], cmds: ['enhancePhoto'], wrap: { apps: function (o) { return o.app === 'enhance'; } } });
   /* AI tools (le-studio-ai.js): every on-device AI tool in one panel; the rail item after Draw, the phone's More sheet. */
   M.defer({ id: 'aitools', src: JS + 'le-studio-ai.js', css: CSS + 'studio-ai.css', label: 'AI tools', panels: { ai: 'AI tools' } });
   /* The "working on this device" overlay (le-ai-shimmer.js) over a photo while an AI tool runs: loaded the first time one does.

@@ -315,7 +315,7 @@ const RANK = [
   { q: 'merge pdf', first: 'Merge PDF', before: [['Merge PDF', 'Merge PDFs into one file']] },
   { q: 'make my pdf smaller', first: 'Compress PDF', top: [['Compress a PDF to a size you choose', 5]] },
   { q: 'convert jpg to pdf', first: 'JPG to PDF', before: [['JPG to PDF', 'PDF to JPG']] },
-  { q: 'heic to jpg', first: 'Image Converter' },
+  { q: 'heic to jpg', first: 'HEIC to JPG' },
   { q: 'sign pdf', first: 'Sign and fill PDFs', top: [['Sign a PDF', 6]] },
   { q: 'qr code', first: 'QR Code Generator' },
   { q: 'remove background', first: 'Background remover', top: [['Remove the background from a photo', 7]] },

@@ -36,7 +36,7 @@ cases['Edit photo: ?tool=adjust, filters and recipes open one panel on the right
   await page.waitForSelector('#sx-panel-body .ph-home .ph-card');
   h.assert.equal(await title(page), 'Edit photo');
   const tools = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .ph-home .ph-card')].map((n) => n.dataset.tool).join(','));
-  h.assert(/^remove,crop,adjust,filters,looks,effects/.test(tools), 'the home cards: ' + tools);
+  h.assert(/^remove,crop,erase,enhance,adjust,filters,looks,effects/.test(tools), 'the home cards: ' + tools);
   h.assert.equal(await page.evaluate(() => window.LEStudio.S.panelOpts.page || null), null, 'the page is forgotten after Back');
   h.assert.noErrors(page);
 };
@@ -318,9 +318,9 @@ cases['Edit photo home: every photo tool in reach; Plain colour stays in Edit ph
   const page = await photo(browser, base, h);
   await page.click('#sx-tool [data-cmd=editPhoto]');
   await page.waitForSelector('#sx-panel-body .ph-home .ph-tool');
-  /* The two one-tap jobs read as buttons; the cards that drill in have a chevron. */
+  /* The jobs that open at once read as buttons; the cards that drill in have a chevron. */
   const heads = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .ph-card-h.is-action')].map((n) => n.closest('.ph-card').dataset.tool).join(','));
-  h.assert.equal(heads, 'remove,crop', 'Remove background and Crop are the action heads');
+  h.assert.equal(heads, 'remove,crop,erase,enhance', 'Remove background, Crop, Remove objects and Enhance photo are the action heads');
   const tools = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .ph-tool')].map((n) => n.textContent.trim()));
   for (const t of ['Upscale', 'Text behind', 'Colour grade', 'Blur background', 'Shape', 'Transparency', 'Hide parts', 'Details']) h.assert(tools.includes(t), t + ' in More for this photo: ' + tools.join('|'));
   const small = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .ph-tool, #sx-panel-body .ph-act')].filter((b) => b.offsetHeight < 36 || b.scrollWidth > b.clientWidth + 1).length);

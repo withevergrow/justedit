@@ -2135,7 +2135,7 @@
     if (t === 'text') out += it('upper', 'upper', l && l.uppercase ? 'Normal case' : 'Uppercase') + (PANELS._cmds && PANELS._cmds.fields && !E.tool.querySelector('[data-cmd^="fields:"]') ? it('fields:make', 'sheet', 'Make it fillable') : '');
     /* a text behind a subject (le-studio-textfx.js): its dialog opens again from here */
     if (t === 'text' && l && scene.layers().slice(scene.layers().findIndex(function (x) { return x.id === l.id; }) + 1).some(function (x) { return x.type === 'image' && x.cutout && /^Subject \(in front/.test(x.name || ''); })) out += it('photoTextBehind', 'text', 'Edit text behind');
-    if (t === 'image') out += it('photoPage:adjust', 'adjust', 'Adjust') + it('photoPage:effects', 'sparkle', 'Effects') + it('photoTextBehind', 'text', 'Text behind subject') + it('tool:upscale', 'upscale', 'Upscale') + it('redactStart', 'shield', 'Hide parts') + it('setBg', 'background', 'Set as background') + it('resetLayer', 'reset', 'Reset edits') + it('tool:metadata', 'metadata', 'Photo details');
+    if (t === 'image') out += it('photoPage:adjust', 'adjust', 'Adjust') + it('photoPage:effects', 'sparkle', 'Effects') + it('photoTextBehind', 'text', 'Text behind subject') + it('eraseObjects', 'eraser', 'Remove objects') + it('enhancePhoto', 'wand', 'Enhance photo') + it('tool:upscale', 'upscale', 'Upscale') + it('redactStart', 'shield', 'Hide parts') + it('setBg', 'background', 'Set as background') + it('resetLayer', 'reset', 'Reset edits') + it('tool:metadata', 'metadata', 'Photo details');
     if (t === 'shape' || t === 'svg' || t === 'path' || t === 'group') out += it('flipMenu', 'flip', 'Flip…');
     if (l && t !== 'image' && bgSource(l) && !l.locked) out += it('setBg', 'background', 'Set as background');
     return out;
@@ -4003,6 +4003,7 @@
         { cmd: 'cutout', icon: 'wand', label: l.cutout ? 'Cut-out options' : 'Remove background' }, { cmd: 'photoPage:adjust', icon: 'adjust', label: 'Adjust' },
         { cmd: 'photoPage:filters', icon: 'filters', label: 'Filters' }, { cmd: 'photoPage:looks', icon: 'recipes', label: 'Looks' },
         { cmd: 'photoPage:effects', icon: 'sparkle', label: 'Effects' }, { cmd: 'crop', icon: 'crop', label: 'Crop' },
+        { cmd: 'eraseObjects', icon: 'eraser', label: 'Remove objects' }, { cmd: 'enhancePhoto', icon: 'wand', label: 'Enhance photo' },
         { cmd: 'tool:upscale', icon: 'upscale', label: 'Upscale' }, { cmd: 'photoTextBehind', icon: 'text', label: 'Text behind subject' },
         { cmd: 'redactStart', icon: 'shield', label: 'Hide parts' }] },
       { cmd: 'replace', icon: 'replace', label: (l.slot || !l.src) ? 'Replace photo' : 'Replace…', ctx: true }, l.src ? { cmd: 'setBg', icon: 'background', label: 'Set as background', disabled: lk } : null,
@@ -5167,7 +5168,7 @@
     frame: ['elements', { tab: 'frames' }], frames: ['elements', { tab: 'frames' }], shapes: 'elements', elements: 'elements', icons: ['elements', { tab: 'icons' }],
     stickers: ['elements', { tab: 'stickers' }], emoji: ['elements', { tab: 'emoji' }], text: 'text', fonts: 'fonts', meme: ['apps', { app: 'meme' }],
     watermark: ['apps', { app: 'watermark' }], collage: ['apps', { app: 'collage' }], contact: ['apps', { app: 'contact' }], palette: ['apps', { app: 'palette' }],
-    metadata: ['apps', { app: 'metadata' }], compare: ['apps', { app: 'compare' }], batch: ['apps', { app: 'batch' }], upscale: ['apps', { app: 'upscale' }],
+    metadata: ['apps', { app: 'metadata' }], compare: ['apps', { app: 'compare' }], batch: ['apps', { app: 'batch' }], upscale: ['apps', { app: 'upscale' }], erase: ['apps', { app: 'erase' }], 'object-remover': ['apps', { app: 'erase', start: true }], enhance: ['apps', { app: 'enhance', start: true }], 'photo-enhancer': ['apps', { app: 'enhance', start: true }],
     background: 'background', gradient: ['background', { tab: 'gradients' }], gradients: ['background', { tab: 'gradients' }], 'gradient-maker': ['background', { tab: 'gradients', edit: true }], draw: 'draw', layers: 'layers', position: ['layers', { tab: 'arrange' }], export: 'export', download: 'export', bulk: 'bulk', chart: 'chart',
     resize: ['design', { tab: 'sizes' }], social: ['design', { tab: 'sizes' }], 'earlier-sizes': ['design', { tab: 'history' }], history: 'history',
     apps: 'apps', settings: 'settings', edit: 'edit',

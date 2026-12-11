@@ -599,7 +599,7 @@ cases['Add and edit: one click from the gallery to Edit photo with every tool; c
   const tools = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .ph-home .ph-tool')].map((b) => b.getAttribute('data-id')).join(','));
   for (const t of ['upscale', 'behind', 'blur', 'shape', 'opacity', 'hide', 'grade', 'details']) h.assert(tools.split(',').includes(t), t + ' in More for this photo: ' + tools);
   const cards = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .ph-home .ph-card')].map((n) => n.dataset.tool).join(','));
-  h.assert(/^remove,crop,adjust,filters,looks,effects/.test(cards), 'the cards: ' + cards);
+  h.assert(/^remove,crop,erase,enhance,adjust,filters,looks,effects/.test(cards), 'the cards: ' + cards);
   /* The credit, and the full size on offer. */
   await page.waitForSelector('#sx-panel-body .ph-src .ph-src-full', { timeout: 8000 });
   h.assert(/JustEdit collection/.test(await page.textContent('#sx-panel-body .ph-src')), 'the credit line');

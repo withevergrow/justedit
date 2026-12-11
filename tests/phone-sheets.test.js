@@ -485,4 +485,48 @@ cases['390x844 Remove background: the settings drag from a third of the screen t
   await page.context().close();
 };
 
+/* The object remover and the photo enhancer share one workspace (le-studio-bench.js): its settings are a sheet, at a third of the
+   screen first. Dragging it down must never close the editor, because that would throw away what was painted. */
+const benchSheet = (cmd, width, height, what) => async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'phone', 'Instagram post');
+  await page.setViewportSize({ width, height });
+  await h.addPhoto(page);
+  await page.waitForFunction(() => LEStudio.scene.layers().some((l) => l.type === 'image'));
+  await page.waitForTimeout(1200);
+  await page.evaluate((c) => { const l = LEStudio.scene.layers().filter((x) => x.type === 'image').pop(); LEStudio.scene.select([l.id]); LEStudio.cmd(c); }, cmd);
+  await page.waitForSelector('.bench .bench-grip', { timeout: 30000 });
+  await page.waitForFunction(() => { const e = window.LEBench && LEBench.current(); return !!e; });
+  await page.waitForTimeout(900);
+  const st = () => page.evaluate(() => {
+    const s = document.querySelector('.bench-side').getBoundingClientRect(), g = document.querySelector('.bench-grip').getBoundingClientRect(), b = document.querySelector('.bench-side .sx-btn--primary, .bench-side [data-act="remove"], .bench-side [data-act="enhance"]');
+    const t = document.querySelector('.bench-top').getBoundingClientRect();
+    return { top: Math.round(s.top), h: Math.round(s.height), bottom: Math.round(s.bottom), grip: Math.round(g.height), gripW: Math.round(g.width), bar: Math.round(t.bottom), vh: innerHeight, vw: innerWidth, over: document.querySelector('.bench-side').scrollWidth - document.querySelector('.bench-side').clientWidth, open: !!document.querySelector('.bench'), size: document.querySelector('.bench').getAttribute('data-sheet'), btn: b ? Math.round(b.getBoundingClientRect().bottom) : 0 };
+  });
+  const a = await st();
+  h.assert(a.h > 180 && a.h < a.vh * 0.5 && Math.abs(a.bottom - a.vh) <= 1 && a.over <= 1, what + ' opens at under half the screen: ' + JSON.stringify(a));
+  h.assert(a.grip >= 20 && a.gripW >= 44, 'the grip is big enough to take hold of: ' + JSON.stringify(a));
+  const x = Math.round(width / 2);
+  let g = await page.locator('.bench-grip').boundingBox();
+  await slowDrag(page, { x, y: g.y + 8 }, { x, y: g.y - 420 });
+  await page.waitForTimeout(600);
+  const b = await st();
+  h.assert(b.h > a.h + 200 && b.top >= b.bar - 1 && Math.abs(b.bottom - b.vh) <= 1 && b.size === 'full', 'grip up: full, under the top bar ' + JSON.stringify(b));
+  g = await page.locator('.bench-grip').boundingBox();
+  await slowDrag(page, { x, y: g.y + 8 }, { x, y: b.vh - 6 });
+  await page.waitForTimeout(600);
+  const c = await st();
+  h.assert(c.open && c.h >= 90 && c.h < a.h && Math.abs(c.bottom - c.vh) <= 1 && c.size === 'peek', 'grip to the bottom: a peek, and still open ' + JSON.stringify(c));
+  g = await page.locator('.bench-grip').boundingBox();
+  await slowDrag(page, { x, y: g.y + 8 }, { x, y: c.vh - a.h });
+  await page.waitForTimeout(600);
+  const d = await st();
+  h.assert(Math.abs(d.h - a.h) < 40 && d.size === 'half', 'and back up to where it opened ' + JSON.stringify(d));
+  h.assert.noErrors(page, [/Failed to load resource/]);
+  await page.context().close();
+};
+for (const [w, hh] of [[390, 844], [360, 740]]) {
+  cases[w + 'x' + hh + ' Remove objects: the settings drag from a third of the screen to full, then to a peek, and never close'] = benchSheet('eraseObjects', w, hh, 'Remove objects');
+  cases[w + 'x' + hh + ' Enhance photo: the settings drag from a third of the screen to full, then to a peek, and never close'] = benchSheet('enhancePhoto', w, hh, 'Enhance photo');
+}
+
 module.exports = cases;

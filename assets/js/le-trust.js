@@ -167,7 +167,7 @@
     };
     return '<p>Only two things you start can reach another site. Neither sends your files.</p>' +
       group('Stock photo search', ['pixabay', 'pexels', 'unsplash', 'openverse'], 'When you search stock photos from a library you connected (most need your own key). The search words go to that library, and the photos you pick come back.') +
-      group('AI model downloads', ['huggingface', 'github'], 'When you start a tool whose model is not on this device yet, such as AI upscale or the largest background remover. Downloaded once, checked, then kept here.') +
+      group('AI model downloads', ['huggingface', 'github'], 'When you start a tool whose model is not on this device yet, such as AI upscale, the object remover or the photo enhancer. Downloaded once, checked, then kept here.') +
       '<p class="lt-fine">' + esc(B ? B.DATA.never : '') + ' ' + esc(B ? B.DATA.links : '') + '</p>';
   }
   function airHtml() {

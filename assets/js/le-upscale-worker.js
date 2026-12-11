@@ -9,7 +9,11 @@
  * The alpha channel (transparent photos, cut-outs) is enlarged with Lanczos in both methods; the model only sees colour.
  *
  * Messages in:  { id, type: 'init', bytes, ep: 'auto'|'webgpu'|'wasm', ortBase, webgpuBase }
- *               { id, type: 'run', width, height, data (RGBA buffer), factor: 2|4, method: 'ai'|'classic', tile, pad }
+ *               { id, type: 'run', width, height, data (RGBA buffer), factor: 1|2|4, method: 'ai'|'classic', tile, pad }
+ *                 (factor 1: the photo at its own size, cleaned by the model; le-enhance.js. feather: photo pixels over which
+ *                 neighbouring tiles fade into each other, less than pad, for models that draw new texture)
+ *               { id, type: 'infer', data (Float32 buffer), dims }   one run of any model (le-enhance.js: the face model)
+ *               { id, type: 'speed', tile, pad }                     how long one tile takes here, in ms per photo pixel
  *               { id, type: 'dispose' }
  * Messages out: { id, ok, ... } and { type: 'progress', id, done, total }
  */
@@ -161,12 +165,42 @@
   }
 
   /* ---------- AI: tiled inference ---------- */
-  async function ai(id, px, w, h, f, tile, pad, signalCheck) {
+  async function ai(id, px, w, h, f, tile, pad, signalCheck, feather) {
     var S = 4, T = tile, P = pad, inSide = T + 2 * P;
     var dw = w * f, dh = h * f, out = new Uint8ClampedArray(dw * dh * 4), plane = inSide * inSide;
     var input = new Float32Array(3 * plane);
     var cols = Math.ceil(w / T), rows = Math.ceil(h / T), total = cols * rows, done = 0;
     var red = S / f;   /* 1 for 4x, 2 for 2x: output pixels averaged per kept pixel */
+    /* Fading tiles together: each reaches F pixels into its neighbours, weighted 0 to 1 across the seam, summed in one band of
+       rows (the height of a tile) that moves down the photo. */
+    var F = Math.max(0, Math.min(feather || 0, P)), bandH = (T + 2 * F) * f, band = F ? new Float32Array(dw * bandH * 4) : null;
+    function ramp(i, n, first, last) { var v = 1; if (!first) v = Math.min(v, (i + 0.5) / (2 * F * f)); if (!last) v = Math.min(v, (n - i - 0.5) / (2 * F * f)); return v; }
+    function fade(d, tx, ty, x0, y0) {
+      var oSide = inSide * S, oPlane = oSide * oSide, n = (T + 2 * F) * f, edge = (P - F) * S, nn = red * red, top = (y0 - F) * f, leftX = (x0 - F) * f;
+      for (var oy = 0; oy < n; oy++) {
+        if (top + oy < 0 || top + oy >= dh) continue;
+        var wy = ramp(oy, n, ty === 0, ty === rows - 1);
+        for (var ox = 0; ox < n; ox++) {
+          var X = leftX + ox;
+          if (X < 0 || X >= dw) continue;
+          var r = 0, g = 0, b = 0, w1 = wy * ramp(ox, n, tx === 0, tx === cols - 1), ti = (oy * dw + X) * 4;
+          for (var jy = 0; jy < red; jy++) for (var jx = 0; jx < red; jx++) { var q = (edge + oy * red + jy) * oSide + edge + ox * red + jx; r += d[q]; g += d[oPlane + q]; b += d[2 * oPlane + q]; }
+          band[ti] += r / nn * w1; band[ti + 1] += g / nn * w1; band[ti + 2] += b / nn * w1; band[ti + 3] += w1;
+        }
+      }
+    }
+    function flush(ty) {   /* the rows no later tile touches */
+      var top = (ty * T - F) * f, keep = ty === rows - 1 ? bandH : T * f;
+      for (var y = 0; y < keep; y++) {
+        if (top + y < 0 || top + y >= dh) continue;
+        for (var x = 0; x < dw; x++) {
+          var s = (y * dw + x) * 4, t = ((top + y) * dw + x) * 4, w1 = band[s + 3] || 1;
+          out[t] = band[s] / w1 * 255; out[t + 1] = band[s + 1] / w1 * 255; out[t + 2] = band[s + 2] / w1 * 255; out[t + 3] = 255;
+        }
+      }
+      band.copyWithin(0, dw * T * f * 4);
+      band.fill(0, dw * 2 * F * f * 4);
+    }
     for (var ty = 0; ty < rows; ty++) {
       for (var tx = 0; tx < cols; tx++) {
         var x0 = tx * T, y0 = ty * T, cw = Math.min(T, w - x0), ch = Math.min(T, h - y0);
@@ -184,7 +218,8 @@
         var o = res[outName], d = o.data, oSide = inSide * S, oPlane = oSide * oSide;
         /* Keep the centre (the tile itself), reduced to the asked factor. */
         var kw = cw * f, kh = ch * f;
-        for (var oy = 0; oy < kh; oy++) {
+        if (F) fade(d, tx, ty, x0, y0);
+        else for (var oy = 0; oy < kh; oy++) {
           for (var ox = 0; ox < kw; ox++) {
             var r = 0, g = 0, b = 0;
             for (var jy = 0; jy < red; jy++) for (var jx = 0; jx < red; jx++) {
@@ -200,12 +235,26 @@
         self.postMessage({ type: 'progress', id: id, done: done, total: total });
         if (signalCheck()) throw new Error('Cancelled');
       }
+      if (F) flush(ty);
     }
     if (hasAlpha(px)) {
       var a = lanczosResize(alphaPlane(px), w, h, dw, dh, 1);
       for (var i = 0; i < a.length; i++) out[i * 4 + 3] = a[i];
     }
     return { width: dw, height: dh, data: out };
+  }
+
+  async function infer(data, dims) {
+    var feeds = {}; feeds[inName] = new ort.Tensor('float32', new Float32Array(data), dims);
+    var res = await session.run(feeds), o = res[outName], out = new Float32Array(o.data);   /* a copy: the engine keeps its own memory */
+    if (o.dispose) o.dispose();
+    return out;
+  }
+  /* The first run also prepares the graphics card, so the second one is timed. */
+  async function speed(tile, pad) {
+    var side = tile + 2 * pad, n = 3 * side * side, t = 0;
+    for (var i = 0; i < 2; i++) { t = performance.now(); await infer(new Float32Array(n).fill(0.5).buffer, [1, 3, side, side]); }
+    return (performance.now() - t) / (tile * tile);
   }
 
   var cancelled = {};
@@ -215,13 +264,18 @@
     if (m.type === 'init') job = init(m).then(function (r) { post(m.id, true, r); });
     else if (m.type === 'run') {
       job = Promise.resolve().then(function () {
-        var px = new Uint8ClampedArray(m.data), f = m.factor === 4 ? 4 : 2;
+        var px = new Uint8ClampedArray(m.data), f = m.factor === 4 ? 4 : m.factor === 1 && m.method === 'ai' ? 1 : 2;
         if (m.method === 'ai') {
           if (!session) throw new Error('The AI model is not loaded');
-          return ai(m.id, px, m.width, m.height, f, m.tile || 128, m.pad || 10, function () { return !!cancelled[m.id]; });
+          return ai(m.id, px, m.width, m.height, f, m.tile || 128, m.pad || 10, function () { return !!cancelled[m.id]; }, m.feather);
         }
         return classic(m.id, px, m.width, m.height, f);
       }).then(function (r) { delete cancelled[m.id]; post(m.id, true, { width: r.width, height: r.height, data: r.data.buffer, ep: m.method === 'ai' ? ep : 'js' }, [r.data.buffer]); });
+    } else if (m.type === 'infer' || m.type === 'speed') {
+      job = Promise.resolve().then(function () {
+        if (!session) throw new Error('The AI model is not loaded');
+        return m.type === 'speed' ? speed(m.tile, m.pad).then(function (ms) { post(m.id, true, { perPixel: ms }); }) : infer(m.data, m.dims).then(function (o) { post(m.id, true, { data: o.buffer }, [o.buffer]); });
+      });
     } else if (m.type === 'dispose') {
       job = (session && session.release ? session.release() : Promise.resolve()).then(function () { session = null; post(m.id, true, {}); });
     } else return;
