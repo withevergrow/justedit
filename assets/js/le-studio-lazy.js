@@ -73,7 +73,9 @@
     var host = c && c.E && c.E.sceneEl;
     if (!host || !c.scene || !c.scene.screenRect) return LE.aiWorking(null);
     var l = c.scene.layer ? c.scene.layer(id) : null;
+    /* pin: the wave lies in the scene's own layer over the layer and moves with the canvas in the same frame (le-objects.js pin) */
     var wv = LE.aiWorking(host, Object.assign({ rect: function () { return c.scene.screenRect(id); },
+      pin: c.scene.pin ? function (el) { return c.scene.pin(el, id); } : null,
       /* the layer's own size, turn and corners */
       box: function () { var z = c.scene.zoom ? c.scene.zoom() : 0; return l && z && l.w > 0 && l.h > 0 ? { w: l.w * z, h: l.h * z, rot: l.rotation || 0, radius: (l.radius || 0) * z } : null; } }, opts || {}));
     /* It keeps to the layer when the view or the layer changes (zoom, pan, a turn, a sheet that moves the canvas). */

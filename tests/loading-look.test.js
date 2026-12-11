@@ -333,14 +333,16 @@ cases['placement: the wave stays within 2 px of its layer through a zoom, a turn
     await ready(page);
     const id = await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); const l = c.scene.layers().filter((x) => x.type === 'image')[0]; c.scene.select([]); return l.id; });
     await page.waitForTimeout(400);
+    await page.evaluate(FIT_PROBE);
     await page.evaluate((id) => {
       window.__w = LE.aiWorkingLayer(window.LEStudio, id, { text: 'Working on this device' });
-      /* centre and size of the wave against the layer's own centre and size on screen */
+      /* centre and size of the wave against the layer's own centre and size on screen: as the canvas shows it (while a
+         sheet moves, the canvas shows the view it is moving from, under a transform; screenRect is the view it ends on) */
       window.__measure = () => {
         const c = window.LEStudio, wv = document.querySelector('.le-wave.is-own'); if (!wv) return null;
-        const r = c.scene.screenRect(id), q = wv.getBoundingClientRect(), l = c.scene.layer(id), z = c.scene.zoom();
+        const t = window.__truth(id), r = { left: t.left, top: t.top, width: t.right - t.left, height: t.bottom - t.top }, q = wv.getBoundingClientRect(), l = c.scene.layer(id), k = new DOMMatrix(getComputedStyle(c.scene._overlay).transform).a, z = (c.scene._held && c.scene._held.from ? c.scene._held.from.zoom : c.scene.zoom()) * k;
         const rot = Math.round(Math.atan2(new DOMMatrix(getComputedStyle(wv).transform).b, new DOMMatrix(getComputedStyle(wv).transform).a) * 180 / Math.PI);
-        return Math.max(Math.abs(q.left + q.width / 2 - r.left - r.width / 2), Math.abs(q.top + q.height / 2 - r.top - r.height / 2), Math.abs(wv.offsetWidth - l.w * z), Math.abs(wv.offsetHeight - l.h * z), Math.abs(rot - Math.round(l.rotation || 0)) > 1 ? 99 : 0);
+        return Math.max(Math.abs(q.left + q.width / 2 - r.left - r.width / 2), Math.abs(q.top + q.height / 2 - r.top - r.height / 2), Math.abs(wv.offsetWidth * k - l.w * z), Math.abs(wv.offsetHeight * k - l.h * z), Math.abs(rot - Math.round(l.rotation || 0)) > 1 ? 99 : 0);
       };
     }, id);
     await page.waitForSelector('.le-wave.is-own.is-on', { timeout: 8000 });
@@ -480,6 +482,134 @@ cases['adding a photo: its wait ends as soon as the photo lands, whatever else i
   h.assert(await page.evaluate(() => window.__late), 'the case did add work that was still going on');
   h.assert.noErrors(page);
   await page.context().close();
+};
+
+/* The owner, 12 December 2026: the overlay over the photo did not cover it and did not keep up with a zoom. The wave and
+   the sweep now lie in the scene's own layer of handles (le-objects.js pin): each frame, while the view is pinched, wheeled,
+   panned, the sheet opens and the window turns, they are within 1 px of what the canvas shows of the layer or the page.
+   The truth is worked out from the scene's drawn view and the canvas's own transform, not from the overlay's code. */
+const FIT_PROBE = () => {
+  window.__truth = (id) => {
+    const s = window.LEStudio.scene, cv = s._canvas, sr = s.el.getBoundingClientRect();
+    /* a frame already asked for is drawn before this one is painted: then the canvas shows the view as it is now */
+    const now = s._dirty && !s._held && !s._paused, dz = now || s._dz == null;
+    const z = dz ? s._zoom : s._dz, px = dz ? s._panX : s._dpx, py = dz ? s._panY : s._dpy;
+    const l = id ? s.layer(id) : null, d = s._doc, b = l || { x: 0, y: 0, w: d.width, h: d.height, rotation: 0 };
+    const a = (b.rotation || 0) * Math.PI / 180, cx = b.x + b.w / 2, cy = b.y + b.h / 2;
+    const tf = now ? 'none' : getComputedStyle(cv).transform, M = new DOMMatrix(tf === 'none' ? undefined : tf);
+    const pts = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([sx, sy]) => {
+      const dx = sx * b.w / 2, dy = sy * b.h / 2, q = M.transformPoint(new DOMPoint(z * (cx + dx * Math.cos(a) - dy * Math.sin(a)) + px, z * (cy + dx * Math.sin(a) + dy * Math.cos(a)) + py));
+      return [sr.left + cv.offsetLeft + q.x, sr.top + cv.offsetTop + q.y];
+    });
+    const xs = pts.map((p) => p[0]), ys = pts.map((p) => p[1]);
+    return { left: Math.min(...xs), top: Math.min(...ys), right: Math.max(...xs), bottom: Math.max(...ys), rot: b.rotation || 0 };
+  };
+  /* the worst edge of the overlay's box against the truth's, each frame after the frame's own work */
+  window.__track = (sel, id) => {
+    window.__max = 0; window.__n = 0; cancelAnimationFrame(window.__raf);
+    const f = () => {
+      const o = document.querySelector(sel);
+      if (o) {
+        const q = o.getBoundingClientRect(), t = window.__truth(id), m = new DOMMatrix(getComputedStyle(id ? o : o.parentNode).transform);
+        const rot = id ? Math.atan2(m.b, m.a) * 180 / Math.PI : 0, off = Math.abs(((rot - t.rot) % 360 + 540) % 360 - 180) > 0.5 ? 99 : 0;
+        window.__max = Math.max(window.__max, off, Math.abs(q.left - t.left), Math.abs(q.top - t.top), Math.abs(q.right - t.right), Math.abs(q.bottom - t.bottom)); window.__n++;
+      }
+      window.__raf = requestAnimationFrame(() => setTimeout(f, 0));
+    };
+    window.__raf = requestAnimationFrame(() => setTimeout(f, 0));
+  };
+};
+const fitRead = (page) => page.evaluate(() => ({ max: Math.round(window.__max * 100) / 100, frames: window.__n }));
+async function fitMoves(page, kind, vp) {
+  const c = await page.evaluate(() => { const r = window.LEStudio.scene.el.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+  if (kind === 'chromium' && vp === 'phone') {
+    /* real fingers: a pinch out and in that also drifts, then a two-finger pan */
+    const cdp = await page.context().newCDPSession(page);
+    const T = (type, pts) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: pts.map(([x, y], i) => ({ x, y, id: i })) });
+    let dd = 40;
+    await T('touchStart', [[c.x - dd, c.y], [c.x + dd, c.y]]);
+    for (let i = 0; i < 14; i++) { dd += i < 7 ? 12 : -10; await T('touchMove', [[c.x - dd + i * 2, c.y + i], [c.x + dd + i * 2, c.y + i]]); await page.waitForTimeout(16); }
+    await T('touchEnd', []);
+    await page.waitForTimeout(80);
+    await T('touchStart', [[c.x - 30, c.y], [c.x + 30, c.y]]);
+    for (let i = 0; i < 10; i++) { await T('touchMove', [[c.x - 30 + i * 6, c.y - i * 5], [c.x + 30 + i * 6, c.y - i * 5]]); await page.waitForTimeout(16); }
+    await T('touchEnd', []);
+  } else if (vp === 'desktop') {
+    /* ctrl + wheel zooms about the pointer, a plain wheel pans */
+    await page.mouse.move(c.x, c.y);
+    await page.keyboard.down('Control');
+    for (let i = 0; i < 10; i++) { await page.mouse.wheel(0, i < 5 ? -60 : 50); await page.waitForTimeout(16); }
+    await page.keyboard.up('Control');
+    for (let i = 0; i < 8; i++) { await page.mouse.wheel(0, 40); await page.waitForTimeout(16); }
+  } else {
+    /* no CDP touch here: the view moves a step every 16 ms, from a task as touch events come */
+    await page.evaluate(() => new Promise((res) => { const s = window.LEStudio.scene, v = s.view(); let i = 0; const f = () => { const k = 1 + 0.6 * Math.sin(i / 24 * Math.PI); s.setView(v.zoom * k, v.panX - 40 * Math.sin(i / 12), v.panY + 3 * i); if (++i < 24) setTimeout(f, 16); else res(); }; setTimeout(f, 16); }));
+  }
+  await page.waitForTimeout(350);
+}
+async function fitCase(browser, base, h, kind, vp) {
+  const page = await h.studioWithSample(browser, base, vp);
+  await ready(page);
+  await page.evaluate(FIT_PROBE);
+  const id = await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); const l = c.scene.layers().filter((x) => x.type === 'image')[0]; c.scene.update(l.id, { rotation: 15, radius: 24 }); c.scene.select([]); return l.id; });
+  await page.waitForTimeout(400);
+  await page.evaluate((id) => { window.__w = LE.aiWorkingLayer(window.LEStudio, id, { text: 'Removing background' }); }, id);
+  await page.waitForSelector('.le-wave.is-own.is-on', { timeout: 8000 });
+  await page.waitForTimeout(300);
+  const tag = kind + ' ' + vp + ': ';
+  let r;
+  await page.evaluate((id) => window.__track('.le-wave.is-own', id), id);
+  await fitMoves(page, kind, vp);
+  r = await fitRead(page);
+  h.assert(r.frames >= 4 && r.max <= 1, tag + 'zoom and pan: the wave was up to ' + r.max + ' px off the layer\'s corners over ' + r.frames + ' frames');
+  /* the sheet or panel opens and closes (the canvas resizes), and the window turns */
+  await page.evaluate((id) => window.__track('.le-wave.is-own', id), id);
+  await h.openPanel(page, 'text');
+  await page.evaluate(() => window.LEStudio.closePanel());
+  await page.waitForTimeout(500);
+  if (vp === 'phone') { await page.setViewportSize({ width: 844, height: 390 }); await page.waitForTimeout(350); await page.setViewportSize({ width: 390, height: 664 }); await page.waitForTimeout(350); }
+  else { await page.setViewportSize({ width: 1100, height: 700 }); await page.waitForTimeout(350); }
+  r = await fitRead(page);
+  h.assert(r.frames >= 4 && r.max <= 1, tag + 'a sheet and a resize: the wave was up to ' + r.max + ' px off the layer\'s corners over ' + r.frames + ' frames');
+  /* it takes no touches and leaves the handles free; the page cuts it where the canvas cuts the photo */
+  await page.evaluate((id) => window.LEStudio.scene.select([id]), id);
+  await page.waitForTimeout(200);
+  const st = await page.evaluate(() => {
+    const wv = document.querySelector('.le-wave.is-own'), q = wv.getBoundingClientRect(), pins = wv.parentNode, pg = window.LEStudio.scene.pageRect(), pr = pins.getBoundingClientRect();
+    const hd = [...document.querySelectorAll('.le-sel [data-h]')].filter((e) => getComputedStyle(e).visibility === 'visible' && getComputedStyle(e).display !== 'none').map((e) => e.getBoundingClientRect()).filter((b) => b.width && b.left > 0 && b.top > 0 && b.right < innerWidth && b.bottom < innerHeight)[0];
+    const at = hd && document.elementFromPoint(hd.left + hd.width / 2, hd.top + hd.height / 2), mid = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+    return { pe: getComputedStyle(wv).pointerEvents + getComputedStyle(pins).pointerEvents, handle: !hd || !!(at && at.closest('.le-sel')), through: !!mid && !mid.closest('.le-wave, .le-pins'), page: Math.abs(pr.left - pg.left) <= 1 && Math.abs(pr.width - pg.width) <= 1 && Math.abs(pr.height - pg.height) <= 1 && getComputedStyle(pins).overflow === 'hidden' };
+  });
+  h.assert(st.pe === 'nonenone' && st.handle && st.through && st.page, tag + 'the wave takes no touches, leaves the handles free and is cut at the page: ' + JSON.stringify(st));
+  await page.evaluate(() => window.__w.stop());
+  await page.waitForFunction(() => !document.querySelector('.le-wave') && !document.querySelector('.le-pins > *'), null, { timeout: 3000 });
+  /* the sweep a press in the toolbar lays on the page, through a zoom */
+  await page.evaluate(() => {
+    const c = window.LEStudio; c.scene.select([]);
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'fbt'; b.className = 'btn btn-ghost'; b.textContent = 'Clean up';
+    document.getElementById('sx-tool').appendChild(b);
+    b.addEventListener('click', () => { LE.fb.busy(b, new Promise((r) => { window.__done = r; }), { label: 'Loading looks' }); });
+  });
+  await page.locator('#fbt').click({ force: true });
+  await page.waitForSelector('.le-fb.is-sweep', { timeout: 4000 });
+  await page.waitForTimeout(250);
+  await page.evaluate(() => window.__track('.le-fb.is-sweep', null));
+  await fitMoves(page, kind, vp);
+  r = await fitRead(page);
+  h.assert(r.frames >= 4 && r.max <= 1, tag + 'the sweep on the page was up to ' + r.max + ' px off the page over ' + r.frames + ' frames');
+  await page.evaluate(() => window.__done());
+  await page.waitForFunction(() => !document.querySelector('.le-fb.is-sweep:not(.is-out)') && !document.querySelector('.le-fb-at'), null, { timeout: 5000 });
+  h.assert.noErrors(page, [/interactive-widget/]);   /* WebKit does not know this viewport key */
+  await page.context().close();
+}
+cases['fit: the wave and the sweep stay within 1 px of the layer\'s corners (and the page) every frame through a pinch, wheel, pan, sheet and resize, Chromium phone and desktop'] = async ({ browser, base, h }) => {
+  for (const vp of ['phone', 'desktop']) await fitCase(browser, base, h, 'chromium', vp);
+};
+cases['fit: the same in WebKit (the engine of every iPhone browser)'] = async ({ base, h }) => {
+  let wk;
+  try { wk = await require('./lib/canvas-walk.js').launchWebkit(); } catch (e) { console.log('skip: WebKit is not installed here (npx playwright install webkit)'); return; }
+  try { await fitCase(wk, base, h, 'webkit', 'phone'); } finally { await wk.close(); }
 };
 
 module.exports = cases;

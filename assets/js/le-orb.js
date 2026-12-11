@@ -35,7 +35,7 @@
     opts = opts || {};
     var none = function () {}, me = { setProgress: none, setText: none, done: none, stop: none, place: none };
     if (!target) return me;
-    var host = d.createElement('div'), pill = null, label = opts.text || '', frac = null, dead = 0, raf = 0, iv = 0, timer = 0;
+    var host = d.createElement('div'), pin = null, pill = null, label = opts.text || '', frac = null, dead = 0, raf = 0, iv = 0, timer = 0;
     host.className = 'le-wave is-own' + (opts.small ? ' is-fine' : '');
     host.setAttribute('aria-hidden', 'true');
     host.innerHTML = '<u><u></u></u>';
@@ -52,12 +52,14 @@
       if (dead || !host.isConnected) return;
       var r = opts.rect ? opts.rect() : null, b = target.getBoundingClientRect(), x = opts.box ? opts.box() : null, s = host.style;
       if (!opts.rect) r = { left: b.left, top: b.top, width: b.width, height: b.height };
-      if (!r || !(r.width > 0)) { s.display = 'none'; return; }
+      if (!r || !(r.width > 0)) { if (!pin) s.display = 'none'; return; }
       var w0 = x && x.w ? x.w : r.width, h0 = x && x.h ? x.h : r.height, cx = r.left - b.left + r.width / 2, cy = r.top - b.top + r.height / 2;
+      if (pin) { if (!pill) return; } else {
       s.display = '';
       s.left = cx - w0 / 2 + 'px'; s.top = cy - h0 / 2 + 'px'; s.width = w0 + 'px'; s.height = h0 + 'px';
       s.transform = x && x.rot ? 'rotate(' + x.rot + 'deg)' : '';
       s.borderRadius = x && x.radius ? x.radius + 'px' : opts.rect ? '' : getComputedStyle(target).borderRadius;
+      }
       if (pill) {
         var f = target.id === 'sx-scene' && LE.fb && LE.fb.foot && LE.fb.foot(pill);
         pill.style.left = (f ? f.x - b.left : cx) + 'px'; pill.style.top = (f ? f.y - b.top + pill.offsetHeight / 2 : cy) + 'px';
@@ -70,8 +72,9 @@
       timer = 0;
       if (dead || !target.isConnected) return;
       if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
-      target.insertBefore(host, opts.before && opts.before.parentNode === target ? opts.before : null);
-      if (pill) target.insertBefore(pill, host.nextSibling);
+      pin = opts.pin && opts.pin(host);
+      if (!pin) target.insertBefore(host, opts.before && opts.before.parentNode === target ? opts.before : null);
+      if (pill) target.insertBefore(pill, pin ? null : host.nextSibling);
       say(); place();
       if (pill && LE.fb && LE.fb.own) LE.fb.own();
       EV.forEach(function (k) { w.addEventListener(k, soon, cap); });
@@ -86,7 +89,7 @@
       EV.forEach(function (k) { w.removeEventListener(k, soon, cap); });
       if (cls) host.classList.add(cls); else host.classList.remove('is-on');
       if (pill) pill.classList.remove('is-on');
-      setTimeout(function () { host.remove(); if (pill) pill.remove(); }, ms);
+      setTimeout(function () { if (pin) pin(); host.remove(); if (pill) pill.remove(); }, ms);
     }
     me.setProgress = function (f) { frac = f == null || !isFinite(f) ? null : Math.max(0, Math.min(1, f)); say(); };
     me.setText = function (t) { label = t || label; say(); };

@@ -110,9 +110,15 @@ rules of its own in studio-shell.css, so it needs no extra file.
   size is tested (4.3 KB gzip together).
 - **Wave**: `LE.fb.wave(target, { text, delay, rect, box, small, before })` gives `{ setProgress, setText, done, stop }`.
   `rect()` (a client rect) covers one layer instead of the whole target and `box()` adds its own size, turn and corner
-  radius; the studio's `LE.aiWorkingLayer(c, id, opts)` passes both. It is placed again on touch, scroll, resize, a key, a
-  transition and a few times a second, and every frame for half a second after any of those, so it keeps to the layer
-  through a pan, zoom or a moving sheet. The lit dots sit half a cell off the resting ones, so the field ripples as
+  radius; the studio's `LE.aiWorkingLayer(c, id, opts)` passes both, and `pin`: then the wave is not placed by
+  measuring at all. `scene.pin(el, id)` (le-objects.js) lays it in the scene's own layer of handles, under them, inside a
+  box the size of the page (so it is cut where the canvas cuts the photo), with the layer's size, turn, corner radius
+  and mask shape (an SVG clip in the box's own fractions). The scene places it in the same step as the handles, so a
+  pinch, wheel, pan, a sheet that holds the frame (`holdTo`), a resize and a turned phone move it in the same frame as
+  the canvas, within 1 px (tests/loading-look.test.js, "fit:"). The studio's sweeps (`.le-fb-at`: the selected layer or
+  the page while a press waits, a photo whose filter is being made) are pinned the same way, and their overlay lies
+  inside the pinned box. Owner, 12 December 2026: before this the sweep stayed where it was laid while the view moved,
+  covered a turned layer's outer box, and the wave was a frame or a sheet's slide behind. The lit dots sit half a cell off the resting ones, so the field ripples as
   the band passes. Three layers of CSS, no canvas, no blur, no backdrop filter. Every
   `LE.fb.stale` preview, every waiting card and the sweep on the canvas wear the same look once the kit is here.
   It replaces the canvas overlay of `le-ai-shimmer.js`, which stays only as the fallback for a page without
