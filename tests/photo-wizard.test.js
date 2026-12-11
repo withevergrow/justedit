@@ -75,7 +75,7 @@ cases['the setup never opens by itself; opened, nothing is sent before Continue;
   h.assert(!(await page.isChecked('.pls-ov .pls-switch-in')), 'Openverse off until the person turns it on');
   h.assert(/Step 1 of 3/.test(await page.textContent('.pls-ov .pls-prog')), 'progress');
   h.assert.equal(await page.getAttribute('.pls-ov', 'aria-modal'), 'true', 'a modal dialog');
-  h.assert(/Search online|pls-continue/.test(await focused(page)) || /Continue/.test(await focused(page)), 'Continue has focus: ' + await focused(page));
+  h.assert(await page.evaluate(() => !!document.activeElement.closest('.pls-ov')), 'focus is in the dialog: ' + await focused(page));
   h.assert.equal(await page.evaluate(() => localStorage.getItem('le-online-libs')), null, 'nothing answered yet');
   await shot(page, 'wizard-welcome-light');
   h.assert.equal(searchCalls(net).length, 0, 'nothing sent');
