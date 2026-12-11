@@ -166,4 +166,79 @@ cases['the short menu crawl: home, a tool page and the help centre open every me
   } finally { await lab.close(); }
 };
 
+/* Owner on an iPhone, 11 Dec 2026: "The search is sticky and not scrollable on phone." With the keyboard up an iPhone keeps
+   100dvh at the full height: the box sat half under the keyboard. The keyboard is played here by a visualViewport that gets
+   shorter (the only thing an iPhone changes), and by a shorter window. */
+cases['the search on a phone is the whole screen and as tall as what can be seen: with the keyboard up the list scrolls from nine points to its last result, a drag puts the keyboard away, one tap opens a result'] = async ({ browser, base, h }) => {
+  const page = await phone(h, browser, base, '/image-compressor/');
+  await page.waitForTimeout(600);
+  await page.evaluate(() => {
+    const real = window.visualViewport, t = new EventTarget(), st = { h: null, top: 0 };
+    const fake = { get height() { return st.h === null ? window.innerHeight : st.h; }, get width() { return window.innerWidth; }, get offsetTop() { return st.top; }, get offsetLeft() { return 0; }, get scale() { return 1; },
+      addEventListener: t.addEventListener.bind(t), removeEventListener: t.removeEventListener.bind(t) };
+    if (real) real.addEventListener('resize', () => t.dispatchEvent(new Event('resize')));
+    Object.defineProperty(window, 'visualViewport', { get: () => fake, configurable: true });
+    window.__kb = (hgt, top) => { st.h = hgt; st.top = top || 0; t.dispatchEvent(new Event('resize')); t.dispatchEvent(new Event('scroll')); };
+    scrollTo(0, 200);
+  });
+  await page.waitForTimeout(300);
+  const y0 = await page.evaluate(() => scrollY);
+  const vp = page.viewportSize();
+  await page.evaluate(() => { const e = [].find.call(document.querySelectorAll('[aria-label="Search tools"]'), (n) => n.tagName !== 'INPUT' && n.getBoundingClientRect().width > 0); e.click(); });
+  await page.waitForSelector('dialog.le-sx[open]');
+  await page.waitForTimeout(700);
+  const m = () => page.evaluate(() => {
+    const d = document.querySelector('dialog.le-sx'), l = d.querySelector('.sx-body'), R = (e) => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.width), Math.round(r.height)]; };
+    const links = l.querySelectorAll('a'), last = links[links.length - 1], sh = d.querySelector('.sx-shut').getBoundingClientRect();
+    return { d: R(d), f: R(d.querySelector('form')), l: R(l), spill: d.scrollHeight - d.clientHeight, st: l.scrollTop, max: l.scrollHeight - l.clientHeight, focus: document.activeElement === d.querySelector('input'), lastBottom: last ? Math.round(last.getBoundingClientRect().bottom) : -1, pageY: scrollY, shut: [Math.round(sh.width), Math.round(sh.height)], ta: getComputedStyle(l).touchAction };
+  });
+  let a = await m();
+  h.assert.equal(a.d.join(), [0, 0, vp.width, vp.height].join(), 'the dialog is the whole screen');
+  h.assert(a.f[3] === vp.height && a.spill === 0, 'form and dialog are exactly that tall, nothing spills: ' + JSON.stringify(a));
+  h.assert(a.shut[0] >= 44 && a.shut[1] >= 44, 'a Close button of 44 px: ' + a.shut);
+  h.assert(a.focus, 'the field has the focus, to type at once');
+  h.assert.equal(a.ta, 'pan-y', 'the list takes a vertical drag');
+  const kb = vp.height - 336;
+  await page.evaluate((k) => window.__kb(k, 0), kb);
+  await page.waitForTimeout(250);
+  a = await m();
+  h.assert(a.d[3] === kb && a.f[3] === kb && a.l[1] + a.l[3] <= kb && a.max > 0, 'keyboard up: dialog, form and list end above it: ' + JSON.stringify(a));
+  let moved = 0, first = null;
+  for (let i = 0; i < 9; i++) {
+    await page.evaluate(() => { document.querySelector('dialog.le-sx .sx-body').scrollTop = 0; });
+    const x = a.l[0] + a.l[2] * (0.15 + 0.35 * (i % 3)), y = a.l[1] + a.l[3] * (0.3 + 0.25 * Math.floor(i / 3));
+    await mc.drag(page, { x, y }, { x: x + 2, y: Math.max(a.l[1] + 4, y - 160) });
+    const s = await m();
+    if (s.st > 20) moved++;
+    if (i === 0) first = s;
+  }
+  h.assert.equal(moved, 9, 'a drag from each of nine points scrolls the list');
+  h.assert(!first.focus, 'the first drag put the keyboard away');
+  await page.evaluate(() => { const l = document.querySelector('dialog.le-sx .sx-body'); l.scrollTop = l.scrollHeight - l.clientHeight - 300; });
+  for (let i = 0; i < 6; i++) await mc.drag(page, { x: vp.width / 2, y: a.l[1] + a.l[3] - 20 }, { x: vp.width / 2 + 2, y: a.l[1] + 10 });
+  let e = await m();
+  h.assert(e.st >= e.max - 1 && e.lastBottom > 0 && e.lastBottom <= kb, 'dragged to the end, the last result is above the keyboard: ' + JSON.stringify(e));
+  await mc.drag(page, { x: vp.width / 2, y: 30 }, { x: vp.width / 2 + 2, y: 300 });
+  h.assert.equal((await m()).pageY, y0, 'the page behind did not move');
+  await page.evaluate((k) => window.__kb(k, 40), kb);
+  await page.waitForTimeout(200);
+  e = await m();
+  h.assert(e.d[1] === 40 && e.d[3] === kb, 'the seen part moved down 40 px (Safari does that): the dialog starts there: ' + e.d);
+  await page.evaluate(() => window.__kb(null, 0));
+  await page.setViewportSize({ width: vp.width, height: kb });
+  await page.waitForTimeout(400);
+  e = await m();
+  h.assert(e.d[3] === kb && e.spill === 0, 'a shorter window: the dialog follows: ' + e.d);
+  await page.setViewportSize(vp);
+  await page.evaluate((k) => { window.__kb(k, 0); const d = document.querySelector('dialog.le-sx'); d.querySelector('.sx-body').scrollTop = 0; d.querySelector('input').focus(); }, kb);
+  await page.keyboard.type('pdf');
+  await page.waitForTimeout(700);
+  h.assert(!(await page.evaluate(() => document.querySelector('dialog.le-sx .sx-clear').hidden)), 'a clear button shows once the box holds text');
+  const link = await page.evaluate((k) => { const l = [].find.call(document.querySelectorAll('dialog.le-sx .sx-body a'), (n) => { const r = n.getBoundingClientRect(), y = r.top + Math.min(r.height / 2, 40); return r.width > 0 && y > 90 && y < k - 10; }); const r = l.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + Math.min(r.height / 2, 40) }; }, kb);
+  const before = page.url();
+  await page.touchscreen.tap(link.x, link.y);
+  await page.waitForFunction((u) => location.href !== u, before, { timeout: 15000 });
+  await page.context().close();
+};
+
 module.exports = cases;
