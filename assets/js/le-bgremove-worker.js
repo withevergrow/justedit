@@ -5,13 +5,22 @@
  * thread never blocks. Classic worker (importScripts) so it runs everywhere a worker does.
  *
  * Messages in:  { id, type: 'init' | 'run' | 'dispose', ... }
- * Messages out: { id, ok: true, ... } or { id, ok: false, error }, plus { type: 'progress', id, stage }.
+ * Messages out: { id, ok: true, ... } or { id, ok: false, error }, plus { type: 'progress', id, stage } before each long
+ *               step (the page's watchdog counts from the last one) and { type: 'lost', error } when the graphics card goes.
+ *
+ * Memory (an iPhone ends a page that holds too much): the photo arrives already scaled to the working
+ * size, the bitmap and both canvases are released as soon as their pixels are read, every plane is dropped when its step
+ * is over, and a phone skips the warm-up run. The engine's own memory is set by the model (about 216 MB for Quick,
+ * 410 MB for More detail, measured; the memory arena and memory pattern settings do not change it), and a WebAssembly
+ * heap can only grow, so on a phone the page ends this worker after the run: that is what gives the memory back.
  */
 (function () {
   'use strict';
   try { importScripts('le-ai-engine.js'); } catch (e) { /* the engine then comes from its full file */ }
 
-  var ort = null, session = null, spec = null, ep = 'wasm', inName = '', outName = '';
+  var ort = null, session = null, spec = null, ep = 'wasm', inName = '', outName = '', gpuDevice = null;
+  function step(id, stage) { try { self.postMessage({ type: 'progress', id: id, stage: stage }); } catch (e) { /* closing */ } }
+  function drop(c) { try { if (c) { c.width = 0; c.height = 0; } } catch (e) { /* already gone */ } }
 
   function post(id, ok, payload, transfer) {
     var msg = payload || {};
@@ -108,16 +117,22 @@
     ort.env.wasm.numThreads = threads;
     if (self.LEAiEngine) await self.LEAiEngine.ready(ort.env.wasm.wasmPaths.wasm);   /* the compressed copy of the engine, when there is a good one */
     var t1 = now();
+    step(m.id, 'session');
     try {
       var u8 = new Uint8Array(m.bytes), patched = 0;
+      m.bytes = null;
       try { patched = patchDoubles(u8); } catch (pe) { patched = 0; }
-      session = await ort.InferenceSession.create(u8, {
+      var so = {
         /* WebGPU leaves some nodes (e.g. Pow in BEN2/BiRefNet decoders) unassigned unless the CPU provider is listed too:
            without 'wasm' here session create fails in transformer_memcpy ("Provider type for Pow node ... is not set"). */
         executionProviders: ep === 'webgpu' ? ['webgpu', 'wasm'] : ['wasm'],
         graphOptimizationLevel: m.graphOpt || 'all'
-      });
+      };
+      if (m.session) Object.keys(m.session).forEach(function (k2) { so[k2] = m.session[k2]; });
+      session = await ort.InferenceSession.create(u8, so);
+      u8 = null;
     } catch (e) { throw new Error('session create failed: ' + explain(e)); }
+    if (ep === 'webgpu') watchDevice();
     inName = session.inputNames[0];
     outName = session.outputNames[0];
     var t2 = now();
@@ -125,6 +140,7 @@
        (m.warmup === false): one of their runs costs as much as the photo itself. */
     var s = spec.size, tw = now();
     if (m.warmup !== false) {
+      step(m.id, 'warmup');
       var zero = new ort.Tensor('float32', new Float32Array(3 * s * s), [1, 3, s, s]);
       var feeds = {}; feeds[inName] = zero;
       try { await session.run(feeds); } catch (e) { throw new Error('warm-up run failed: ' + explain(e)); }
@@ -132,6 +148,22 @@
     var t3 = now();
     return { ep: ep, threads: ep === 'wasm' ? threads : 1, isolated: !!self.crossOriginIsolated,
       patchedDoubles: patched, timings: { runtimeMs: t1 - t0, sessionMs: t2 - t1, warmupMs: t3 - tw } };
+  }
+
+  /* The graphics card can be taken away at any time (another app, the screen going off, a driver reset): say so at once,
+     instead of leaving a run that never answers. */
+  function watchDevice() {
+    try {
+      var d = ort.env.webgpu && ort.env.webgpu.device;
+      Promise.resolve(d).then(function (dev) {
+        if (!dev || !dev.lost || typeof dev.lost.then !== 'function') return;
+        gpuDevice = dev;
+        dev.lost.then(function (info) {
+          if (gpuDevice !== dev) return;   /* we let it go ourselves */
+          try { self.postMessage({ type: 'lost', error: 'GPU device was lost' + (info && info.message ? ': ' + info.message : '') }); } catch (e) { /* closing */ }
+        });
+      }, function () { /* no device to watch */ });
+    } catch (e) { /* an engine without the hook */ }
   }
 
   /* ---------- pixel helpers ---------- */
@@ -192,6 +224,30 @@
     return dst;
   }
 
+  /* One row of resizePlane: g = rowGrid(sw, dw), out a Float32Array(dw). */
+  function rowGrid(sw, dw) {
+    var xs = new Int32Array(dw), xf = new Float32Array(dw), rx = sw / dw;
+    for (var x = 0; x < dw; x++) {
+      var fx = Math.min(sw - 1, Math.max(0, (x + 0.5) * rx - 0.5));
+      xs[x] = Math.min(sw - 2 < 0 ? 0 : sw - 2, Math.floor(fx)); xf[x] = fx - xs[x];
+      if (sw < 2) xf[x] = 0;
+    }
+    return { xs: xs, xf: xf };
+  }
+  function resizeRow(src, sw, sh, dw, dh, y, g, out) {
+    var xs = g.xs, xf = g.xf, ry = sh / dh;
+    var fy = Math.min(sh - 1, Math.max(0, (y + 0.5) * ry - 0.5));
+    var y0 = Math.min(sh - 2 < 0 ? 0 : sh - 2, Math.floor(fy)), wy = sh < 2 ? 0 : fy - y0;
+    var y1 = Math.min(sh - 1, y0 + 1);
+    var r0 = y0 * sw, r1 = y1 * sw;
+    for (var x = 0; x < dw; x++) {
+      var x0 = xs[x], x1 = Math.min(sw - 1, x0 + 1), wx = xf[x];
+      var a = src[r0 + x0] + (src[r0 + x1] - src[r0 + x0]) * wx;
+      var b = src[r1 + x0] + (src[r1 + x1] - src[r1 + x0]) * wx;
+      out[x] = a + (b - a) * wy;
+    }
+  }
+
   /* Area-average downsample by an integer factor. */
   function downsample(src, w, h, s) {
     var dw = Math.max(1, Math.floor(w / s)), dh = Math.max(1, Math.floor(h / s));
@@ -225,9 +281,14 @@
       b[i] = mp[i] - a[i] * mI[i];
     }
     var ma = boxBlur(a, dw, dh, r, a, tmp), mb = boxBlur(b, dw, dh, r, b, tmp);
-    var A = resizePlane(ma, dw, dh, w, h), B = resizePlane(mb, dw, dh, w, h);
-    var q = new Float32Array(w * h);
-    for (i = 0; i < q.length; i++) { var v = A[i] * I[i] + B[i]; q[i] = v < 0 ? 0 : v > 1 ? 1 : v; }
+    /* The two coefficient planes are read back at full size a row at a time (the same bilinear sums as resizePlane,
+       kept in single precision as a plane would keep them): two full-size planes fewer in memory. */
+    var q = new Float32Array(w * h), ra = new Float32Array(w), rb = new Float32Array(w), g = rowGrid(dw, w), x, y;
+    for (y = 0; y < h; y++) {
+      resizeRow(ma, dw, dh, w, h, y, g, ra); resizeRow(mb, dw, dh, w, h, y, g, rb);
+      var o = y * w;
+      for (x = 0; x < w; x++) { var v = ra[x] * I[o + x] + rb[x]; q[o + x] = v < 0 ? 0 : v > 1 ? 1 : v; }
+    }
     return q;
   }
 
@@ -322,12 +383,11 @@
   }
 
   /* ---------- run ---------- */
-  async function run(m) {
-    var t = {}, T = now(), bmp = m.bitmap, o = m.opts || {};
-    var W = bmp.width, H = bmp.height;
+  /* Where the model looks and at what size (the same sums as plan() in le-bgremove.js, which scales the photo before it
+     is sent). o.box (0…1 over the photo): the box plus a margin only, at the cap's resolution for that region; everything
+     outside the box is cleared and the result is pasted into a whole-photo mask (≤ 4096 px a side). */
+  function plan(W, H, o) {
     var maxSide = o.maxSide || 2560;
-    /* o.box (0…1 over the photo): run the model on the box plus a margin only, at the cap's resolution for that region,
-       clear everything outside the box and paste it into a whole-photo mask (≤ 4096 px a side). */
     var bx = o.box, rx = 0, ry = 0, rw = W, rh = H, keep = null;
     if (bx) {
       var mg = 0.08 * Math.max(bx.w * W, bx.h * H);
@@ -336,15 +396,28 @@
       rw = Math.max(1, Math.min(W, Math.ceil(keep.x1 + mg)) - rx); rh = Math.max(1, Math.min(H, Math.ceil(keep.y1 + mg)) - ry);
     }
     var k = Math.min(1, maxSide / Math.max(rw, rh), bx ? 4096 / Math.max(W, H) : 1);
-    var w = Math.max(1, Math.round(rw * k)), h = Math.max(1, Math.round(rh * k));
+    return { W: W, H: H, rx: rx, ry: ry, rw: rw, rh: rh, keep: keep, k: k, w: Math.max(1, Math.round(rw * k)), h: Math.max(1, Math.round(rh * k)) };
+  }
+  async function run(m) {
+    var t = {}, T = now(), bmp = m.bitmap, o = m.opts || {};
+    /* o.pre: the page has already cut the region out and scaled it (le-bgremove.js, plan()), so the photo itself never
+       comes here: W and H are the whole photo's size, the bitmap is the w x h working picture. */
+    var pre = o.pre || null;
+    var g = plan(pre ? pre.W : bmp.width, pre ? pre.H : bmp.height, o);
+    var W = g.W, H = g.H, rx = g.rx, ry = g.ry, rw = g.rw, rh = g.rh, keep = g.keep, k = g.k, w = g.w, h = g.h;
+    if (pre && (bmp.width !== w || bmp.height !== h)) throw new Error('The working picture has the wrong size.');
     var s = spec.size, n = w * h, i;
+    step(m.id, 'decode');
 
     /* 1. full-size pixels of the region (scaled down only when over the cap) */
     var full = new OffscreenCanvas(w, h);
     var fctx = full.getContext('2d', { willReadFrequently: true });
     fctx.imageSmoothingQuality = 'high';
-    fctx.drawImage(bmp, rx, ry, rw, rh, 0, 0, w, h);
+    if (pre) fctx.drawImage(bmp, 0, 0); else fctx.drawImage(bmp, rx, ry, rw, rh, 0, 0, w, h);
+    if (bmp.close) bmp.close();   /* the photo's copy leaves memory before anything else is made */
+    bmp = m.bitmap = null;
     var img = fctx.getImageData(0, 0, w, h);
+    var cutWanted = !(o.maskOnly || keep);
     t.decodeMs = now() - T; T = now();
 
     /* 2. resize + normalise to the model input */
@@ -353,20 +426,26 @@
     sctx.imageSmoothingQuality = 'high';
     sctx.drawImage(full, 0, 0, s, s);
     var px = sctx.getImageData(0, 0, s, s).data;
+    drop(small); small = sctx = null;
+    if (!cutWanted) { drop(full); full = fctx = null; }   /* only the mask goes back: the pixels are in img already */
     var plane = s * s, input = new Float32Array(3 * plane), mean = spec.mean, std = spec.std;
     for (i = 0; i < plane; i++) {
       input[i] = (px[i * 4] / 255 - mean[0]) / std[0];
       input[plane + i] = (px[i * 4 + 1] / 255 - mean[1]) / std[1];
       input[2 * plane + i] = (px[i * 4 + 2] / 255 - mean[2]) / std[2];
     }
+    px = null;
     t.preMs = now() - T; T = now();
+    step(m.id, 'infer');
 
     /* 3. inference */
     var feeds = {}; feeds[inName] = new ort.Tensor('float32', input, [1, 3, s, s]);
     var out = await session.run(feeds);
     var o0 = out[outName];
     var raw = o0.data;
+    input = null; feeds = null;
     t.inferMs = now() - T; T = now();
+    step(m.id, 'refine');
 
     /* 4. sigmoid (when the model outputs logits) + min-max normalise */
     var m0 = new Float32Array(plane), mn = Infinity, mx = -Infinity;
@@ -383,9 +462,11 @@
     }
     if (o.debugRaw) t.raw = { min: mn, max: mx, dims: o0.dims.slice() };
     if (o0.dispose) o0.dispose();
+    raw = null; out = null; o0 = null;
 
     /* 5. upscale the mask (bilinear) */
     var alpha = resizePlane(m0, s, s, w, h);
+    m0 = null;
     t.upMs = now() - T; T = now();
 
     /* 6. refinement */
@@ -420,6 +501,8 @@
        soft edges) gets true partial alpha from the photo's colours (le-cutout-kit.js, loaded here on first use). */
     if (soft) {
       var Tm = now();
+      lum = null;   /* made again below if the statistics ask: the matting step needs the room */
+      step(m.id, 'matte');
       try {
         if (!self.LECutoutKit) self.importScripts('le-cutout-kit.js');
         var am = self.LECutoutKit.autoMatte(img.data, soft, alpha, w, h, o.matteRadius || Math.max(3, Math.round(Math.max(w, h) / 250)));
@@ -453,7 +536,7 @@
       for (yy3 = 0; yy3 < h; yy3++) for (xx3 = 0; xx3 < w; xx3++) mOnly[(yy3 + oy) * ow + xx3 + ox] = Math.round(alpha[yy3 * w + xx3] * 255);
       if (keep) st.box = { x: ox, y: oy, w: w, h: h, scale: k };
       t.composeMs = now() - T; t.totalMs = Object.keys(t).reduce(function (a2, kk) { return a2 + (typeof t[kk] === 'number' ? t[kk] : 0); }, 0);
-      if (bmp.close) bmp.close();
+      img = null; alpha = null; lum = null;
       return { payload: { width: ow, height: oh, mask: mOnly.buffer, cut: null, timings: t, stats: st, raw: t.raw }, transfer: [mOnly.buffer] };
     }
     if (o.decontaminate) decontaminate(rgba, alpha, w, h, Math.max(2, Math.round(Math.max(w, h) / 160)));
@@ -465,8 +548,8 @@
     }
     fctx.putImageData(img, 0, 0);
     var cut = full.transferToImageBitmap();
+    drop(full);
     t.composeMs = now() - T; t.totalMs = Object.keys(t).reduce(function (a2, kk) { return a2 + (typeof t[kk] === 'number' ? t[kk] : 0); }, 0);
-    if (bmp.close) bmp.close();
     return { payload: { width: w, height: h, mask: maskData.buffer, cut: cut, timings: t, stats: st, raw: t.raw }, transfer: [maskData.buffer, cut] };
   }
 
@@ -476,7 +559,13 @@
     if (m.type === 'init') job = init(m).then(function (r) { post(m.id, true, r); });
     else if (m.type === 'run') job = run(m).then(function (r) { post(m.id, true, r.payload, r.transfer); });
     else if (m.type === 'dispose') {
-      job = (session && session.release ? session.release() : Promise.resolve()).then(function () { session = null; post(m.id, true, {}); });
+      /* The session first, then the graphics device itself: its memory is the largest thing this worker holds. */
+      job = Promise.resolve().then(function () { return session && session.release ? session.release() : null; }).catch(function () { /* it was mid-run */ }).then(function () {
+        session = null;
+        var dev = gpuDevice; gpuDevice = null;
+        try { if (dev && dev.destroy) dev.destroy(); } catch (e) { /* gone already */ }
+        post(m.id, true, {});
+      });
     } else return;
     job.catch(function (err) { post(m.id, false, { error: explain(err) }); });
   };

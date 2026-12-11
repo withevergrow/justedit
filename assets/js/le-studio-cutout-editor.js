@@ -333,7 +333,7 @@
     var code = e && e.code, name = m ? modelName(m) : 'This model';
     E.failed = { model: m && m.id, code: code || 'no-subject' };
     if (code && code !== 'no-subject') {
-      var ran = { memory: name + ' ran out of memory on this photo.', lost: name + ' lost the graphics card before it finished.', timeout: name + ' did not finish in time.', crash: name + ' stopped last time.',
+      var ran = { memory: name + ' ran out of memory on this photo.', lost: name + ' lost the graphics card before it finished.', timeout: name + ' did not finish in time.', crash: name + ' stopped last time.', background: name + ' stops when this page is not in front.',
         download: name + ' could not be downloaded.', offline: 'You are offline and ' + name + ' is not on this device yet.', quota: 'There is not enough free space on this device for ' + name + '.' }[code] || name + ' stopped before it finished.';
       var smaller = code === 'memory' && e.maxSide ? Math.max(256, Math.round(e.maxSide / 2)) : 0, prior = E.trying && E.trying.instead;
       status(E.base ? 'Your cut-out is as it was.' : 'Pick an option below to start.');

@@ -12,12 +12,26 @@
   var app = root.querySelector('[data-tw-app]');
   var h = K.h, LE = window.LE = window.LE || {};
   var MAXWORK = 2048, MAXOUT = 8192, LARGE_MB = 20;
+  /* A phone or tablet (iOS above all) has one hard limit this page must stay under: a canvas of more than about 16.7
+     megapixels comes out blank, and all canvases together get a few hundred megabytes. A 48 megapixel photo is kept at
+     16 there (9 on the small, older iPhones), every helper canvas is handed back as soon as it has been used, and undo
+     keeps the mask's one channel, not four. */
+  var MOBILE = (function () {
+    try {
+      var ua = navigator.userAgent || '', ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1);
+      var side = Math.min(screen.width, screen.height), coarse = window.matchMedia('(pointer: coarse)').matches;
+      if (!(ios || (coarse && side < 600) || (/Android/.test(ua) && navigator.maxTouchPoints > 0))) return 0;
+      return ios && /iPhone|iPod/.test(ua) && side <= 375 && (window.devicePixelRatio || 1) <= 2 ? 9e6 : 16e6;
+    } catch (e) { return 0; }
+  })();
+  function free(c) { try { if (c && c.getContext) { c.width = 0; c.height = 0; } } catch (e) { /* gone */ } }
   var BACKS = [['none', 'No background'], ['#FFFFFF', 'White'], ['#111113', 'Black'], ['#F5E6D3', 'Cream'], ['#DCEBFF', 'Pale blue'], ['#FFD9E2', 'Pink'], ['#D9F2E1', 'Mint'], ['blur', 'The photo, blurred']];
   var S = { file: null, img: null, w: 0, h: 0, mask: null, model: null, bg: 'none', feather: 0, tool: null, size: 40, undo: [], redo: [], ac: null, busy: false };
 
   var ERR = {
     'no-subject': ['No clear subject found', 'This works best with one person, pet or object that stands out. Nothing was changed. Try More detail, or open it in the Design Studio to cut it out by hand.'],
     memory: ['Not enough memory', '% ran out of memory on this photo. Nothing was changed. Try again runs it at a smaller working size.'],
+    background: ['It stopped when you left', '% stops when this page is not in front, so your photo stays safe. Nothing was changed. You can try again.'],
     lost: ['The graphics card stopped', '% lost the graphics card before it finished. Nothing was changed.'],
     timeout: ['It took too long', '% did not finish in time. Nothing was changed.'],
     crash: ['It stopped last time. Try again?', '% stopped before it finished last time. Nothing has started.'],
@@ -64,7 +78,7 @@
     if (window.createImageBitmap) return createImageBitmap(file, { imageOrientation: 'from-image' }).catch(function () { return createImageBitmap(file); }).catch(imgEl);
     return imgEl();
     function imgEl() {
-      return new Promise(function (res, rej) { var u = URL.createObjectURL(file), im = new Image(); im.onload = function () { res(im); }; im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('decode')); }; im.src = u; });
+      return new Promise(function (res, rej) { var u = URL.createObjectURL(file), im = new Image(); im.onload = function () { im.leUrl = u; res(im); }; im.onerror = function () { URL.revokeObjectURL(u); rej(new Error('decode')); }; im.src = u; });
     }
   }
   function openFile(file) {
@@ -78,9 +92,16 @@
     get.then(function (img) {
       var w = img.width || img.naturalWidth, hh = img.height || img.naturalHeight;
       if (!w || !hh) throw new Error('decode');
-      var k = Math.min(1, MAXOUT / Math.max(w, hh));
+      var k = Math.min(1, MAXOUT / Math.max(w, hh), MOBILE ? Math.sqrt(MOBILE / (w * hh)) : 1);
       var full = document.createElement('canvas'); full.width = Math.round(w * k); full.height = Math.round(hh * k);
-      full.getContext('2d').drawImage(img, 0, 0, full.width, full.height);
+      var fx = full.getContext('2d');
+      if (k < 1) fx.imageSmoothingQuality = 'high';
+      fx.drawImage(img, 0, 0, full.width, full.height);
+      /* the decoded photo is in the canvas now: its other copy, and the last photo's canvases, leave memory at once */
+      if (img.close) img.close();
+      if (img.leUrl) { URL.revokeObjectURL(img.leUrl); img.removeAttribute('src'); }
+      if (S.img !== full) free(S.img);
+      free(S.mask);
       S.file = file; S.img = full; S.w = full.width; S.h = full.height; S.mask = null; S.undo = []; S.redo = [];
       drop.el.hidden = true; work.hidden = false; hideErr();
       setTool(''); draw(); cut();
@@ -90,8 +111,10 @@
 
   /* ---------- The engine ---------- */
   function engine() {
-    if (LE.bgRemove && LE.bgRemove.shared) return Promise.resolve(LE.bgRemove);
-    return K.load('assets/js/le-bgremove.js').then(function () { if (!LE.bgRemove) throw coded('engine'); return LE.bgRemove; });
+    /* bg.ready: a run that ended the tab last time has been noted, before anything is picked or started */
+    var noted = function (bg) { return Promise.resolve(bg.ready).then(function () { return bg; }, function () { return bg; }); };
+    if (LE.bgRemove && LE.bgRemove.shared) return noted(LE.bgRemove);
+    return K.load('assets/js/le-bgremove.js').then(function () { if (!LE.bgRemove) throw coded('engine'); return noted(LE.bgRemove); });
   }
   function coded(c) { var e = new Error(c); e.code = c; return e; }
   function choices(bg) { return bg.models().filter(function (m) { return m.listed && m.tier === 'standard'; }); }
@@ -203,7 +226,9 @@
     if (!bg || !m || code === 'unsupported') return;
     drawModels(bg);   /* every option, where it was */
     if (code === 'no-subject') return;
-    var small = code === 'memory' && e.maxSide ? Math.max(256, Math.round(e.maxSide / 2)) : 0;
+    /* out of memory, or a run that ended the tab: the next try works at half the size */
+    var was = code === 'memory' ? e.maxSide : code === 'crash' && bg.past ? bg.past(id).maxSide : 0;
+    var small = was ? Math.max(256, Math.round(was / 2)) : 0;
     ways([['Try again', function () { cut(id, { again: true, maxSide: small }); }]].concat(id === 'u2netp' ? [] : [['Use Quick', function () { cut('u2netp', { again: true, instead: id }); }]], [['Cancel', hideErr]]));
   }
   function showErr(t) { var b = q('[data-tw-err]'); b.innerHTML = '<b></b><span></span>'; b.querySelector('b').textContent = t[0]; b.querySelector('span').textContent = t[1]; b.hidden = false; if (work.hidden) { work.hidden = false; drop.el.hidden = !S.img; } }
@@ -221,6 +246,7 @@
     var k = Math.min(1, MAXWORK / Math.max(S.w, S.h));
     var c = document.createElement('canvas'); c.width = Math.max(1, Math.round(S.w * k)); c.height = Math.max(1, Math.round(S.h * k));
     c.getContext('2d').drawImage(m, 0, 0, c.width, c.height);
+    if (S.mask !== m) free(S.mask);
     S.mask = c; S.undo = []; S.redo = []; syncUndo(); draw();
   }
 
@@ -233,16 +259,23 @@
     if (S.bg === 'blur') {
       ctx.save(); ctx.filter = 'blur(' + Math.max(2, Math.round(Math.max(w, hh) * 0.02)) + 'px)'; ctx.drawImage(S.img, -w * 0.03, -hh * 0.03, w * 1.06, hh * 1.06); ctx.restore();
     } else if (S.bg !== 'none') { ctx.fillStyle = S.bg; ctx.fillRect(0, 0, w, hh); }
-    var t = document.createElement('canvas'); t.width = w; t.height = hh;
-    var x = t.getContext('2d');
+    /* Nothing underneath (a see-through PNG): the cut-out is made in place, with no second canvas of the photo's size. */
+    var under = S.bg !== 'none' || (o.tint && S.tool === 'keep');
+    var t = under ? document.createElement('canvas') : null;
+    if (t) { t.width = w; t.height = hh; }
+    var x = t ? t.getContext('2d') : ctx;
+    x.save();
     x.drawImage(S.img, 0, 0, w, hh);
     x.globalCompositeOperation = 'destination-in';
     var f = S.feather * Math.max(w, hh) / 1080;
     if (f > 0.3) x.filter = 'blur(' + (f / 2).toFixed(2) + 'px)';
     x.drawImage(S.mask, 0, 0, w, hh);
+    x.restore();
+    if (!t) return;
     /* While brushing, the removed parts show faintly, so they can be found and brought back. */
     if (o.tint && S.tool === 'keep') { ctx.save(); ctx.globalAlpha = 0.3; ctx.drawImage(S.img, 0, 0, w, hh); ctx.restore(); }
     ctx.drawImage(t, 0, 0);
+    free(t);
   }
   var drawQ = 0;
   function draw() {
@@ -306,8 +339,7 @@
     if (!S.tool || !S.mask || stroke || (e.pointerType === 'mouse' && e.button !== 0)) return;
     e.preventDefault();
     try { cv.setPointerCapture(e.pointerId); } catch (x) { /* fine */ }
-    var x = S.mask.getContext('2d');
-    S.undo.push(x.getImageData(0, 0, S.mask.width, S.mask.height)); if (S.undo.length > 20) S.undo.shift(); S.redo = []; syncUndo();
+    S.undo.push(snap()); if (S.undo.length > 20) S.undo.shift(); S.redo = []; syncUndo();
     stroke = { id: e.pointerId, last: toMask(e) };
     dab(stroke.last, stroke.last);
   });
@@ -331,11 +363,19 @@
     draw();
   }
   function syncUndo() { q('[data-tw-undo]').disabled = !S.undo.length; q('[data-tw-redo]').disabled = !S.redo.length; }
+  /* An undo step is the mask's alpha only (the mask is white everywhere): a quarter of the memory of the whole picture. */
+  function snap() {
+    var d = S.mask.getContext('2d').getImageData(0, 0, S.mask.width, S.mask.height).data, a = new Uint8Array(d.length >> 2);
+    for (var i = 0, j = 3; i < a.length; i++, j += 4) a[i] = d[j];
+    return { w: S.mask.width, h: S.mask.height, a: a };
+  }
   function step(from, to) {
     if (!from.length || !S.mask) return;
     var x = S.mask.getContext('2d');
-    to.push(x.getImageData(0, 0, S.mask.width, S.mask.height));
-    x.putImageData(from.pop(), 0, 0); syncUndo(); draw();
+    to.push(snap());
+    var s = from.pop(), img = x.createImageData(s.w, s.h), d = img.data;
+    for (var i = 0, j = 0; i < s.a.length; i++, j += 4) { d[j] = d[j + 1] = d[j + 2] = 255; d[j + 3] = s.a[i]; }
+    x.putImageData(img, 0, 0); syncUndo(); draw();
   }
   q('[data-tw-undo]').addEventListener('click', function () { step(S.undo, S.redo); });
   q('[data-tw-redo]').addEventListener('click', function () { step(S.redo, S.undo); });
@@ -358,11 +398,12 @@
     compose(c.getContext('2d'), S.w, S.h);
     var jpg = S.bg !== 'none', name = K.baseName(S.file && S.file.name) + (jpg ? '-new-background.jpg' : '-cut-out.png');
     c.toBlob(function (b) {
+      free(c);
       if (!b) { say('That picture could not be made. Try a smaller photo.'); return; }
       K.save(b, name); say('Saved to Downloads: ' + name + ' (' + K.bytes(b.size) + ')');
     }, jpg ? 'image/jpeg' : 'image/png', 0.92);
   });
-  q('[data-tw-new]').addEventListener('click', function () { if (S.ac) S.ac.abort(); S.img = null; S.mask = null; work.hidden = true; drop.el.hidden = false; say(''); drop.pick(); });
+  q('[data-tw-new]').addEventListener('click', function () { if (S.ac) S.ac.abort(); free(S.img); free(S.mask); S.img = null; S.mask = null; S.undo = []; S.redo = []; work.hidden = true; drop.el.hidden = false; say(''); drop.pick(); });
   var studioBtn = q('[data-tw-studio]');
   studioBtn.addEventListener('click', function () {
     if (!S.img || studioBtn.getAttribute('aria-busy') === 'true') return;
@@ -385,5 +426,7 @@
   /* A photo on the page is work: a site update waits rather than reloading it away. */
   K.busy('Background remover', function () { return !!S.img; });
   window.LERemoverPage = { open: openFile, state: function () { return { photo: !!S.img, mask: !!S.mask, busy: S.busy, model: S.model, bg: S.bg, feather: S.feather, w: S.w, h: S.h, undo: S.undo.length }; },
-    setMask: function (canvas) { setMask(canvas); }, setBg: setBg, setTool: setTool };
+    setMask: function (canvas) { setMask(canvas); }, setBg: setBg, setTool: setTool,
+    /* how much of the photo is kept (the mask's alpha, summed) */
+    maskSum: function () { if (!S.mask) return 0; var a = snap().a, n = 0; for (var i = 0; i < a.length; i++) n += a[i]; return n; } };
 })();

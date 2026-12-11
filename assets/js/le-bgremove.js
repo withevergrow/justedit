@@ -15,7 +15,14 @@
  *   LE.bgRemove.run(src, opts)                   -> Promise<{ mask: ImageData, canvas, width, height, timings, stats, model }>
  *   LE.bgRemove.cutout(src, opts)                -> Promise<{ mask: canvas (white, alpha = mask), coverage, width, height, model, timings, maxSide }>
  *        opts: { model, onProgress, signal, maxSide, refine }. Rejects with err.code = 'no-subject' | 'memory' | 'download' |
- *        'offline' | 'unsupported' | 'cancelled'. Retries once at half size when the engine runs out of memory.
+ *        'offline' | 'unsupported' | 'cancelled' | 'timeout' | 'lost' | 'background'. Retries once at half size when the
+ *        engine runs out of memory.
+ *   LE.bgRemove.device()                         -> { ios, iosVersion, mobile, tight, older }   what kind of device this is (never from memory figures alone)
+ *   LE.bgRemove.past(id)                         -> { failed, crashed, maxSide }   what is remembered about an option
+ *   LE.bgRemove.ready                            -> Promise: a run that took the tab down last time has been noted
+ * Phones and tablets: the photo is scaled to the working size on the
+ * page, so the engine never holds the photo itself; the engine skips its warm-up and is ended right after the run; a run stops
+ * cleanly when the page goes to the background; a run that says nothing for too long is stopped with 'timeout'.
  *   LE.bgRemove.applyMask(src, mask, w?, h?)     -> canvas
  *   LE.bgRemove.isLoaded() / unload()
  *   LE.bgRemove.isCached(id) / remove(id) / cachedModels() / clearCache()
@@ -110,7 +117,7 @@
   global.LE_BGREMOVE_MODELS = { push: function (d) { return addModel(d); } };
   if (!global.LEPwa) global.addEventListener('le-pwa-ready', function () { MODELS.forEach(declare); }, { once: true });
 
-  var worker = null, current = null, seq = 0, pending = {}, onEngine = null;   /* onEngine: the AI engine's own download (le-ai-engine.js) */
+  var worker = null, current = null, seq = 0, pending = {}, liveEp = 'wasm', leaving = null, onEngine = null;   /* onEngine: the AI engine's own download (le-ai-engine.js) */
 
   function abs(p) { return new URL(p, cfg.root).href; }
   function find(id) { for (var i = 0; i < MODELS.length; i++) if (MODELS[i].id === id) return MODELS[i]; return null; }
@@ -120,18 +127,41 @@
   function text(e) { return String(e && ((e && e.message) || e)); }
   function isLost(e) { return /(device|adapter|context)\b.{0,24}\blost|lost.{0,24}(device|context)|DXGI_ERROR_DEVICE/i.test(text(e)); }
   /* What stopped it: 'lost' (the graphics card), 'timeout', 'memory' or 'engine'. */
-  function faultOf(e) { return (e && /^(lost|timeout|memory)$/.test(e.code || '')) ? e.code : isLost(e) ? 'lost' : /timed? ?out/i.test(text(e)) ? 'timeout' : !(e && e.code === 'engine') && isMemory(e) ? 'memory' : 'engine'; }
+  function faultOf(e) { return (e && /^(lost|timeout|memory|background)$/.test(e.code || '')) ? e.code : isLost(e) ? 'lost' : /timed? ?out/i.test(text(e)) ? 'timeout' : !(e && e.code === 'engine') && isMemory(e) ? 'memory' : 'engine'; }
   function gpuSeen(a) {   /* the same note as LE.support: a card that has answered before is not a missing feature */
     if (a) { try { localStorage.setItem('le-gpu-ok', '1'); } catch (e) { /* private window */ } return true; }
     try { return localStorage.getItem('le-gpu-ok') === '1'; } catch (e) { return false; }
   }
-  function isMemory(e) { return /out of memory|memory|heap|allocation|RangeError|code \d+/i.test(String(e && ((e && e.message) || e))); }
+  function isMemory(e) { return /out of memory|memory|heap|allocation|bad_alloc|RangeError|code \d+/i.test(String(e && ((e && e.message) || e))); }
 
   /* ---------- device budget ---------- */
+  /* What kind of device this is, from what every browser tells: the user agent, the screen and the pointer. Safari has no
+     navigator.deviceMemory, so nothing here needs it; where a browser has it, a small figure only ever makes things safer.
+       ios     iPhone, iPod or iPad (an iPad says "Macintosh" and has a touch screen)
+       mobile  a phone or tablet: the system may freeze or end a page that is not in front
+       tight   little memory to spare: one copy of everything, the engine leaves memory after each run
+       older   an iPhone with 2 to 3 GB (the 4.7 inch ones, or iOS before 16), or a device that reports 2 GB or less */
+  var devC = null;
+  function device() {
+    if (devC) return devC;
+    var ua = '', touch = 0, coarse = false, side = 9999, dpr = 1;
+    try { ua = navigator.userAgent || ''; touch = navigator.maxTouchPoints || 0; } catch (e) { /* no navigator */ }
+    try { coarse = global.matchMedia('(pointer: coarse)').matches; side = Math.min(screen.width, screen.height); dpr = global.devicePixelRatio || 1; } catch (e) { /* no screen */ }
+    var ios = /iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && touch > 1);
+    var v = ios ? (/\bOS (\d+)[_.]/.exec(ua) || /Version\/(\d+)/.exec(ua)) : null, ver = v ? +v[1] : 0;
+    var mem = navigator.deviceMemory || 0;
+    var mobile = ios || (coarse && side < 600) || (/Android/.test(ua) && touch > 0);
+    devC = { ios: ios, iosVersion: ver, mobile: mobile, tight: mobile || (mem > 0 && mem <= 4),
+      older: (mem > 0 && mem <= 2) || (ios && /iPhone|iPod/.test(ua) && ((ver > 0 && ver < 16) || (side <= 375 && dpr <= 2))) };
+    return devC;
+  }
   function deviceTier() {
     var t = (LE.device && LE.device.tier) ? LE.device.tier() : 'desktop';
-    var mem = navigator.deviceMemory;
+    var mem = navigator.deviceMemory, d = device();
     if (mem && mem <= 2) t = 'older';
+    /* An iPad with a wide screen is still a tablet: Safari gives its pages the same room as on a phone. */
+    if (d.mobile && t === 'desktop') t = 'modern';
+    if (d.older) t = 'older';
     var mode = (LE.perf && LE.perf.mode) ? LE.perf.mode() : 'auto';
     if (mode === 'saver') t = t === 'desktop' ? 'modern' : 'older';
     return t;
@@ -328,12 +358,92 @@
       if (!worker) { reject(coded('The engine stopped.', 'engine')); return; }
       var id = ++seq;
       var p = pending[id] = { resolve: function (v) { clearTimeout(p.t); resolve(v); }, reject: function (e) { clearTimeout(p.t); reject(e); } };
-      p.arm = function () { clearTimeout(p.t); p.t = setTimeout(function () { killWorker(coded('The model timed out.', 'timeout')); }, cfg.timeout || 300000); };
+      /* The watchdog: the engine says a word before each long step (and while its own files download), and the clock
+         starts again each time. Silence for longer than a step can take means it hung, or the system froze it: the run
+         is stopped with a calm 'timeout', never left spinning. Not counted while the page is hidden, where timers and
+         workers are slowed or paused together (the headless engine of the command line has no "in front": it counts). */
+      p.arm = function () {
+        clearTimeout(p.t);
+        if (document.hidden && global.LE_AGENT_HEADLESS !== true) return;
+        p.t = setTimeout(function () { killWorker(coded('The model timed out.', 'timeout')); }, stallMs());
+      };
       p.arm();
       var msg = payload || {}; msg.id = id; msg.type = type;
       worker.postMessage(msg, transfer || []);
     });
   }
+  /* How long one step may stay silent. A phone gets a shorter wait: a model that has not moved in a minute and a half
+     there is not going to, and the page is at risk for as long as it holds the memory. */
+  function stallMs() {
+    if (cfg.timeout) return cfg.timeout;
+    var d = device();
+    return liveEp === 'webgpu' ? (d.tight ? 180000 : 300000) : (d.tight ? 90000 : 300000);
+  }
+  function busy() { return !!worker && Object.keys(pending).length > 0; }
+  function background() { var e = coded('It stopped because the page went to the background.', 'background'); e.deviceFailure = false; return e; }
+  /* Leaving the page in the middle of a run. On a phone or tablet the system freezes the page's workers within seconds
+     and ends the heaviest pages first, the design with them: the run is ended now, its memory is given back, and the
+     person finds a calm "Try again" on return (never a spinner that will not finish). A model that is still downloading
+     is left alone. Elsewhere the run goes on; only the watchdog waits. */
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden) {
+      if (!busy()) return;
+      if (device().mobile) { markEnd(); killWorker(background()); }
+      else if (global.LE_AGENT_HEADLESS !== true) Object.keys(pending).forEach(function (k) { clearTimeout(pending[k].t); });
+    } else Object.keys(pending).forEach(function (k) { pending[k].arm(); });
+  });
+  global.addEventListener('pagehide', function () { markEnd(); if (busy()) killWorker(background()); });
+
+  /* ---------- a run that takes the tab down ----------
+     A note in localStorage while a cut-out runs: which option, at what working size. It is taken away when the run ends
+     in any way and when the page is left normally. A note that is still there on a later visit, with nobody holding the
+     lock that goes with it, means the tab was ended in the middle (on iOS: the page reloaded by itself). That is passed
+     to LE.support (which never hides or switches off an option: it stops an automatic start and asks once) and kept
+     here with the working size, so "Try again" can run smaller. The lock (Web Locks) tells a dead tab from one that is
+     still at it in another window without waiting, and does not need sessionStorage, which a reloaded iOS page may
+     have lost; without Web Locks a note not refreshed for 15 seconds counts as dead. */
+  var RUNKEY = 'le-cutout-run', CRASHKEY = 'le-cutout-crashed', LOCK = 'le-cutout-run', mine = null, beatT = 0, lockDone = [], settleP = null;
+  function sget(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function sset(k, v) { try { if (v == null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* private window, storage blocked or full */ } }
+  function markStart(m, maxSide) {
+    markEnd();
+    mine = { id: m.id, sid: m.supportId, at: Date.now(), beat: Date.now(), maxSide: maxSide || 0 };
+    sset(RUNKEY, mine);
+    beatT = setInterval(function () { if (mine) { mine.beat = Date.now(); sset(RUNKEY, mine); } }, 2000);
+    try {
+      if (navigator.locks && navigator.locks.request) {
+        var p = navigator.locks.request(LOCK, { mode: 'shared' }, function () { return new Promise(function (res) { if (mine) lockDone.push(res); else res(); }); });
+        if (p && p.catch) p.catch(function () { /* locks refused: the 15 second rule applies */ });
+      }
+    } catch (e) { /* no locks here */ }
+  }
+  function markEnd() {
+    if (!mine) return;
+    clearInterval(beatT); mine = null;
+    sset(RUNKEY, null);
+    lockDone.splice(0).forEach(function (f) { f(); });
+  }
+  function settle() {
+    if (settleP) return settleP;
+    var r = sget(RUNKEY);
+    if (!r || mine || typeof r !== 'object' || !r.id) return (settleP = Promise.resolve());
+    var decide = function (dead) {
+      if (!dead || mine) return;
+      sset(RUNKEY, null);
+      var c = sget(CRASHKEY) || {};
+      c[r.id] = { at: Date.now(), maxSide: +r.maxSide || 0 };
+      sset(CRASHKEY, c);
+      if (r.sid && LE.support && typeof LE.support.reportFailure === 'function') { try { LE.support.reportFailure(String(r.sid), { message: 'The tab stopped', crash: true }); } catch (e) { /* storage blocked */ } }
+    };
+    var stale = function () { return Date.now() - (+r.beat || 0) > 15000; };
+    var q = null;
+    try { if (navigator.locks && navigator.locks.query) q = navigator.locks.query(); } catch (e) { q = null; }
+    settleP = q ? q.then(function (st) { decide(!((st && st.held) || []).some(function (l) { return l.name === LOCK; })); }, function () { decide(stale()); }) : Promise.resolve().then(function () { decide(stale()); });
+    return settleP;
+  }
+  function crashedHere(id) { var c = sget(CRASHKEY); return c && c[id] ? c[id] : null; }
+  function forgetCrash(id) { var c = sget(CRASHKEY); if (c && c[id]) { delete c[id]; sset(CRASHKEY, Object.keys(c).length ? c : null); } }
+
   function rejectAll(err) {
     Object.keys(pending).forEach(function (k) { pending[k].reject(err); delete pending[k]; });
   }
@@ -355,6 +465,8 @@
     worker.onmessage = function (e) {
       var d = e.data, p = pending[d.id];
       if (d.type === 'engine') { Object.keys(pending).forEach(function (k) { pending[k].arm(); }); if (onEngine) onEngine(d); return; }
+      if (d.type === 'progress') { if (p) p.arm(); return; }   /* a step began: the watchdog counts from here */
+      if (d.type === 'lost') { killWorker(coded(d.error || 'GPU device was lost', 'lost')); return; }
       if (!p) return;
       delete pending[d.id];
       if (d.ok) p.resolve(d); else p.reject(new Error(d.error || 'Worker error'));
@@ -375,14 +487,33 @@
     return c;
   }
 
+  /* Where the model looks and at what size: the same sums as plan() in le-bgremove-worker.js (keep the two in step).
+     o.box (0…1 over the photo) is the region; everything else is the whole photo, scaled so its longer side is maxSide. */
+  function plan(W, H, o) {
+    o = o || {};
+    var maxSide = o.maxSide || 2560;
+    var bx = o.box, rx = 0, ry = 0, rw = W, rh = H, keep = null;
+    if (bx) {
+      var mg = 0.08 * Math.max(bx.w * W, bx.h * H);
+      keep = { x0: bx.x * W, y0: bx.y * H, x1: (bx.x + bx.w) * W, y1: (bx.y + bx.h) * H };
+      rx = Math.max(0, Math.floor(keep.x0 - mg)); ry = Math.max(0, Math.floor(keep.y0 - mg));
+      rw = Math.max(1, Math.min(W, Math.ceil(keep.x1 + mg)) - rx); rh = Math.max(1, Math.min(H, Math.ceil(keep.y1 + mg)) - ry);
+    }
+    var k = Math.min(1, maxSide / Math.max(rw, rh), bx ? 4096 / Math.max(W, H) : 1);
+    return { W: W, H: H, rx: rx, ry: ry, rw: rw, rh: rh, keep: keep, k: k, w: Math.max(1, Math.round(rw * k)), h: Math.max(1, Math.round(rh * k)) };
+  }
+
   /* ---------- public API ---------- */
   var API = LE.bgRemove = {
     shared: true,
     /* What is remembered about an option, { failed, crashed }: it never hides one, it only stops an automatic pick. */
     past: function (id) {
-      var m = find(id), h = m && LE.support && LE.support.history ? LE.support.history(m.supportId) : null;
-      return h && h.fail ? { failed: true, crashed: !!h.crash } : { failed: false, crashed: false };
+      var m = find(id), h = m && LE.support && LE.support.history ? LE.support.history(m.supportId) : null, own = crashedHere(id);
+      if (h && h.ok && own && h.at >= own.at) { forgetCrash(id); own = null; }   /* it has worked since */
+      if (h && h.fail) return { failed: true, crashed: !!h.crash || !!own, maxSide: own ? own.maxSide : 0 };
+      return own ? { failed: true, crashed: true, maxSide: own.maxSide } : { failed: false, crashed: false, maxSide: 0 };
     },
+    device: function () { return Object.assign({}, device()); },
     CACHE: CACHE,
     config: function (o) {
       if (o && o.root) cfg.root = new URL(o.root, location.href).href;
@@ -407,10 +538,11 @@
       return (small[0] || MODELS[0]).id;
     },
     budget: budget,
+    plan: plan,
     support: support,
     space: function (id) { var m = find(id); return space(m ? m.bytes : 0); },
     LARGE: LARGE,
-    gate: gate,
+    gate: function (id, opts) { return settle().then(function () { return gate(id, opts); }); },
 
     isAvailable: async function (id) {
       var m = find(id); if (!m) return false;
@@ -449,6 +581,12 @@
         var got = await modelBytes(m, onProgress, o.cache !== false, o.signal);
         if (o.signal && o.signal.aborted) throw aborted();
         if (onProgress) onProgress({ fraction: 1, stage: 'starting', cached: got.cached });
+        if (leaving) await leaving;   /* the last engine gives its graphics memory back before the next one asks for any */
+        if (o.signal && o.signal.aborted) throw aborted();
+        if (document.hidden && device().mobile) throw background();
+        var tight = device().tight;
+        liveEp = o.ep || 'wasm';
+        if (o.started) o.started();
         startWorker();
         onEngine = onProgress ? function (d) { onProgress(d.fraction >= 1 ? { fraction: 1, stage: 'starting', cached: got.cached } : { stage: 'engine', loaded: d.loaded, total: d.total, fraction: d.fraction, cached: false }); } : null;
         var onAbort = function () { killWorker(aborted()); };
@@ -456,7 +594,10 @@
         try {
           var info = await call('init', {
             model: { id: m.id, size: m.size, mean: m.norm.mean, std: m.norm.std, sigmoid: m.sigmoid, minmax: m.minmax !== false },
-            bytes: got.buf, ep: o.ep || 'wasm', threads: o.threads || 1, graphOpt: o.graphOpt, needF16: !!m.fp16, warmup: m.warmup !== false,
+            /* No warm-up run where memory is short: the engine is ended after the run there, so a warm-up would only be
+               the same work done twice (o.warmup says otherwise; o.session: extra session options, for measurements). */
+            bytes: got.buf, ep: o.ep || 'wasm', threads: o.threads || 1, graphOpt: o.graphOpt, needF16: !!m.fp16, session: o.session || null,
+            warmup: m.warmup !== false && (o.warmup != null ? !!o.warmup : !tight),
             ortBase: abs('assets/vendor/ort/'), webgpuBase: o.ep === 'webgpu' || o.ep === 'auto' ? abs('assets/vendor/ort-webgpu/') : null
           }, [got.buf]);
           info.model = id; info.fromCache = got.cached;
@@ -466,6 +607,7 @@
         } catch (e) {
           if (worker) killWorker(e);
           if (isAbort(e)) throw aborted();
+          if (e && e.code === 'background') throw e;
           if (/fetch|import|load|network/i.test((e && e.message) || '') && navigator.onLine === false) throw coded('You are offline, and the AI engine has not been downloaded yet.', 'offline', e);
           var ft = faultOf(e);
           throw coded(ft === 'memory' ? 'This device ran out of memory while starting the model.' : 'The AI engine could not start: ' + ((e && e.message) || e), ft, e);
@@ -483,7 +625,27 @@
       if (!current || !worker) throw new Error('Load a model first');
       var signal = opts.signal; delete opts.signal;
       if (signal && signal.aborted) throw aborted();
-      var bmp = await createImageBitmap(src);
+      /* The photo is cut to the region and scaled to the working size here, on the page, so the engine's worker is sent
+         a picture of at most maxSide a side: never a second copy of a 12 or 48 megapixel photo. The small canvas is
+         given back as soon as its bitmap exists. (ImageData cannot be drawn; it goes whole, as before.) */
+      var W = src.naturalWidth || src.videoWidth || src.width || 0, H = src.naturalHeight || src.videoHeight || src.height || 0, bmp = null;
+      var g = W && H && !(global.ImageData && src instanceof ImageData) ? plan(W, H, opts) : null;
+      if (g && (g.keep || g.w !== W || g.h !== H)) {
+        var pc = document.createElement('canvas');
+        pc.width = g.w; pc.height = g.h;
+        try {
+          /* drawn the way the worker draws (in memory, not on the graphics card), so the picture is the same one */
+          var px = pc.getContext('2d', { willReadFrequently: true });
+          px.imageSmoothingQuality = 'high';
+          px.drawImage(src, g.rx, g.ry, g.rw, g.rh, 0, 0, g.w, g.h);
+          bmp = await createImageBitmap(pc);
+          opts.pre = { W: W, H: H };
+        } catch (e) { bmp = null; delete opts.pre; }
+        pc.width = pc.height = 0;
+      }
+      if (!bmp) bmp = await createImageBitmap(src);
+      if (signal && signal.aborted) { if (bmp.close) bmp.close(); throw aborted(); }
+      if (!worker) { if (bmp.close) bmp.close(); throw (document.hidden && device().mobile) ? background() : coded('The engine stopped.', 'engine'); }
       var onAbort = null;
       if (signal) { onAbort = function () { killWorker(aborted()); }; signal.addEventListener('abort', onAbort, { once: true }); }
       try {
@@ -497,6 +659,7 @@
         }
         var m8 = new Uint8ClampedArray(r.mask), rgba = new Uint8ClampedArray(r.width * r.height * 4);
         for (var i = 0; i < m8.length; i++) { rgba[i * 4] = rgba[i * 4 + 1] = rgba[i * 4 + 2] = 255; rgba[i * 4 + 3] = m8[i]; }
+        r.mask = m8 = null;
         return { mask: new ImageData(rgba, r.width, r.height), canvas: canvas, width: r.width, height: r.height, timings: r.timings, stats: r.stats, model: current && current.id };
       } finally {
         if (signal && onAbort) signal.removeEventListener('abort', onAbort);
@@ -508,29 +671,49 @@
        opts.matte (default true): auto-matte the uncertain edge band; opts.box ({x,y,w,h}, 0…1 of the photo): run on that region only. */
     cutout: async function (src, opts) {
       opts = opts || {};
-      var id = opts.model || 'u2netp';
+      var id = opts.model || 'u2netp', dev = device(), mdl = find(id);
       var maxSide = opts.maxSide || budget().maxSide;
+      /* Where memory is short the working size is this device's, whatever the caller asked for: a smaller one is fine,
+         a larger one is how a phone's page gets ended. */
+      if (dev.tight) maxSide = Math.min(maxSide, budget().maxSide);
       var srcSide = Math.max(src.naturalWidth || src.width || 0, src.naturalHeight || src.height || 0);
       if (srcSide) maxSide = Math.min(maxSide, srcSide);
-      var t0 = performance.now(), info, res, tries = 0;
+      await settle();
+      var t0 = performance.now(), info, res, tries = 0, started = false;
+      var note = function () { if (mdl) markStart(mdl, maxSide); };
+      try {
       for (;;) {
         try {
-          info = await API.load(id, opts.onProgress, { signal: opts.signal });
+          started = false;
+          info = await API.load(id, opts.onProgress, { signal: opts.signal, started: note });
+          started = true;
+          if (!mine) note();
           if (opts.onProgress) opts.onProgress({ fraction: 1, stage: 'running' });
           res = await API.run(src, { refine: opts.refine || 'guided', harden: [0.2, 0.8], matte: opts.matte !== false, box: opts.box || null, despeckle: opts.despeckle == null ? 0.03 : opts.despeckle, maxSide: maxSide, stats: true, maskOnly: true, signal: opts.signal });
           break;
         } catch (e) {
           if (isAbort(e) || (opts.signal && opts.signal.aborted)) throw aborted();
           if (e.code === 'offline' || e.code === 'download' || e.code === 'unsupported' || e.code === 'quota') throw e;
+          if (e.code === 'background') { API.unload(); e.maxSide = maxSide; throw e; }
           /* Only real memory failures say "memory": a load error also tears the worker down, so !worker proves nothing. */
           var fault = faultOf(e), mem = fault === 'memory';
           API.unload();   /* everything goes before any other try: the worker, the model, the graphics memory */
-          if (tries === 0 && mem && maxSide > 512) { tries++; maxSide = Math.round(maxSide / 2); await new Promise(function (go) { setTimeout(go, 150); }); if (opts.signal && opts.signal.aborted) throw aborted(); continue; }
+          /* One smaller try, when the photo's working size is what ran out. A model that could not even start, or a
+             graphics model (whose memory is the model's own, about the same at any working size), would only fill
+             the device a second time: those go straight to the warning, where Try again is the person's choice. */
+          if (tries === 0 && mem && started && !(mdl && mdl.runtime === 'webgpu') && maxSide > 512) { tries++; maxSide = Math.round(maxSide / 2); await new Promise(function (go) { setTimeout(go, 150); }); if (opts.signal && opts.signal.aborted) throw aborted(); continue; }
           var bad = coded(mem ? 'This device ran out of memory for this photo.' : ((e && e.message) || 'The cut-out failed.'), e.code && e.code !== 'engine' && fault === 'engine' ? e.code : fault, e);
           bad.maxSide = maxSide;
           throw bad;
         }
       }
+      } finally {
+        markEnd();
+        /* The WebAssembly heap only ever grows, and the graphics memory is the engine's: ending the worker is what
+           gives them back. Where memory is short that happens now, not after a quiet spell. */
+        if (dev.tight && opts.keepLoaded !== true) API.unload();
+      }
+      forgetCrash(id);
       var coverage = res.stats && res.stats.coverage != null ? res.stats.coverage : null;
       if (coverage != null && (coverage < 0.03 || coverage > 0.97)) {
         var ns = coded('No clear subject found in this photo.', 'no-subject');
@@ -540,6 +723,7 @@
       var c = document.createElement('canvas');
       c.width = res.width; c.height = res.height;
       c.getContext('2d').putImageData(res.mask, 0, 0);
+      res.mask = null;
       return { mask: c, coverage: coverage, width: res.width, height: res.height, model: id, matte: !!(res.stats && res.stats.matte), band: res.stats && res.stats.band, box: res.stats && res.stats.box, timings: Object.assign({ wallMs: performance.now() - t0, loadMs: info && info.timings }, res.timings), maxSide: maxSide, retried: tries > 0 };
     },
 
@@ -559,7 +743,21 @@
     maskCanvas: canvasFromMask,
 
     unload: function () {
-      if (worker) { try { worker.postMessage({ type: 'dispose', id: ++seq }); } catch (e) { /* ignore */ } worker.terminate(); worker = null; }
+      if (worker) {
+        var w = worker, did = ++seq;
+        worker = null;
+        w.onerror = null;
+        if (liveEp === 'webgpu') {
+          /* A graphics model: the worker is asked to release its session and destroy its device, and is ended when it
+             has (or after a second and a half). The next engine waits for that (load(), `leaving`). */
+          leaving = new Promise(function (res) {
+            var end = function () { clearTimeout(tt); try { w.terminate(); } catch (e) { /* gone */ } leaving = null; res(); };
+            var tt = setTimeout(end, 1500);
+            w.onmessage = function (e) { if (e.data && e.data.id === did) end(); };
+            try { w.postMessage({ type: 'dispose', id: did }); } catch (e) { end(); }
+          });
+        } else { w.onmessage = null; w.terminate(); }
+      }
       rejectAll(aborted());
       current = null;
     },
@@ -581,4 +779,5 @@
     },
     clearCache: function () { API.unload(); return global.caches ? caches.delete(CACHE) : Promise.resolve(false); }
   };
+  API.ready = settle();
 })(window);
