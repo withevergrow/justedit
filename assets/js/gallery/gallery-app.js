@@ -708,6 +708,7 @@
     if (typing) { if (e.key === 'Escape' && e.target.id === 'ga-q') { if (e.target.value) { e.target.value = ''; st.q = ''; refresh(); } else { e.target.blur(); document.body.classList.remove('ga-searching'); } } return; }
     if (!grid || !grid.selection.size) return;
     /* Esc clears the selection wherever focus is (the Clear button says so), not only inside the grid. */
+    if (e.key === 'Escape' && document.body.classList.contains('ga-side-open')) { e.preventDefault(); document.body.classList.remove('ga-side-open'); return; }   /* the phone's folders sheet */
     if (e.key === 'Escape' && !$('ga-menu').contains(document.activeElement) && $('ga-menu').hidden) { e.preventDefault(); act('clear'); return; }
     if (e.key === 'Delete' || (e.key === 'Backspace' && (e.metaKey || e.ctrlKey))) { e.preventDefault(); act('delete'); }
     else if (e.key === 'F2') { e.preventDefault(); act('rename'); }

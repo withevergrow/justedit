@@ -456,6 +456,82 @@
 
   var IT = window.IT = window.IT || {};
 
+  /* iPhone and iPad zoom the whole page when a field whose letters are under 16 px gets the focus, and leave it zoomed: a
+     search field or a menu's find field then sits half off the screen. With maximum-scale iOS skips that zoom; a person's
+     own pinch is not affected by it there. Other browsers do not zoom a field, so they are left alone. (The Design Studio
+     does the same for itself in le-studio.js.) */
+  (function () {
+    var m = document.querySelector('meta[name="viewport"]'), ua = navigator.userAgent;
+    if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.content += ',maximum-scale=1';
+  })();
+
+  /* On an iPhone a tap on something that is not "clickable" (plain text, a picture, an empty part of the page) sends no
+     click at all, unless an element above it listens for clicks; a listener on the document alone does not count. Every
+     "a tap beside it closes it" on this site listens on the document, so on iPhone a menu or sheet stayed open when the
+     page beside it was tapped (found in WebKit: the gallery's sheet, the PDF Studio's More grid). An empty listener on
+     the root and the body makes every tap a click; app.css gives the body cursor: pointer on touch screens for the
+     same reason (older iOS goes by that). Tap highlights are already off (app.css, body). */
+  (function () {
+    var noop = function () {};
+    try {
+      document.documentElement.addEventListener('click', noop);
+      if (document.body) document.body.addEventListener('click', noop);
+      else document.addEventListener('DOMContentLoaded', function () { document.body.addEventListener('click', noop); });
+    } catch (e) { /* nothing to do */ }
+  })();
+
+  /* A dialog or popover that opens with an entrance ends up shown, whatever becomes of the entrance. Many of them start
+     from opacity 0 and are held there by the animation itself until it runs: one rule that pauses animations (the home
+     page rests what the search covers, and once paused the search with it), or a phone too busy to start the animation
+     (WebKit keeps it "pending" at its first frame until the next picture is drawn; measured: up to a second on a loaded
+     page) left the dialog open, modal and invisible. So an entrance of the box itself that has not ended 60 ms after
+     its own length is ended there and then: the box is in its resting style. Checked again at 700 ms for an entrance
+     that was added after the opening. An animation that repeats, or lasts over a second, is not an entrance. */
+  (function () {
+    function end(el, after) {
+      if (!el || !el.isConnected || !el.getAnimations) return;
+      var list;
+      try { list = el.getAnimations(); } catch (e) { return; }
+      list.forEach(function (a) {
+        try {
+          var t = a.effect && a.effect.getComputedTiming && a.effect.getComputedTiming();
+          if (!t || !isFinite(t.endTime) || t.endTime > 1000 || a.playState === 'finished' || a.playState === 'idle') return;
+          if (after) setTimeout(function () { try { if (el.isConnected && a.playState !== 'finished' && a.playState !== 'idle') a.finish(); } catch (e) {} }, t.endTime + 60);
+          else a.finish();
+        } catch (e) { /* an animation that cannot be ended is left as it is */ }
+      });
+    }
+    function settle(el) {
+      try { end(el, true); } catch (e) {}
+      setTimeout(function () { end(el, false); }, 700);
+    }
+    /* A finger dragged on the dimmed part beside a modal dialog scrolled the page behind it (the touch lands on the
+       dialog itself, outside its box). That drag now does nothing; drags inside the box scroll it as before. (Hiding the
+       root's overflow instead loses the page's place: the body then becomes the scroller.) */
+    function still(el) {
+      if (el._leStill) return;
+      el._leStill = true;
+      try {
+        el.addEventListener('touchmove', function (e) {
+          var t = e.touches && e.touches[0];
+          if (!t || e.target !== el || !e.cancelable) return;
+          var r = el.getBoundingClientRect();
+          if (t.clientX < r.left || t.clientX > r.right || t.clientY < r.top || t.clientY > r.bottom) e.preventDefault();
+        }, { passive: false });
+      } catch (e) { /* nothing to do */ }
+    }
+    function wrap(proto, name) {
+      var f = proto && proto[name];
+      if (typeof f !== 'function' || f._leSettle) return;
+      proto[name] = function () { var r = f.apply(this, arguments); settle(this); if (name === 'showModal') still(this); return r; };
+      proto[name]._leSettle = true;
+    }
+    try {
+      if (window.HTMLDialogElement) { wrap(HTMLDialogElement.prototype, 'showModal'); wrap(HTMLDialogElement.prototype, 'show'); }
+      if (window.HTMLElement) wrap(HTMLElement.prototype, 'showPopover');
+    } catch (e) { /* an old browser: nothing to guard */ }
+  })();
+
   /* A dialog that is a sheet from the bottom edge on a phone gets a grip, and it follows the finger by the shared sheet
      rules (LE.motion.drive in le-motion.js, loaded here the first time a sheet opens on a page without it): it rests at
      its own height, goes to full when it holds more, and pulled or flicked down it closes. Call on every opening.
@@ -470,7 +546,7 @@
     el.classList.toggle('le-is-sheet', mq.matches);
     if (!el.querySelector(':scope > .le-grip')) { var g = document.createElement('div'); g.className = 'le-grip'; g.setAttribute('aria-hidden', 'true'); if (o.scrolls) { g.classList.add('is-in'); el.insertBefore(g, el.firstChild); } else el.appendChild(g); }
     if (!mq.matches && !el._leSheetMq) return;
-    if (!el._leSheetMq) { el._leSheetMq = mq; if (mq.addEventListener) mq.addEventListener('change', function () { el.classList.toggle('le-is-sheet', mq.matches); }); }
+    if (!el._leSheetMq) { el._leSheetMq = mq; if (mq.addEventListener) mq.addEventListener('change', function () { el.classList.toggle('le-is-sheet', mq.matches); if (!mq.matches) { el.style.height = ''; el.style.maxHeight = ''; el.style.transform = ''; } }); }
     function bind() {
       LE.motion.drive(el, {
         handle: function (t) { return !!(t.closest && t.closest('.le-grip' + (o.head ? ', ' + o.head : ''))); },

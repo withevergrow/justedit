@@ -603,6 +603,15 @@
       go: function (name, fl) { var s = sizes(el, o); el._snap = name; el.style.maxHeight = 'none'; drv.snap(s[name] || s.half, { velocity: fl.velocity }); },
       close: function (fl) { drv.snap(0, { velocity: fl.velocity, done: o.close }); }
     });
+    /* The phone is turned, or the window resized, while it rests at a size it was dragged to: that height was measured
+       for the old screen (a sheet at full, turned on its side, was twice as tall as the screen, its close button out of
+       reach). It takes the same rest on the new screen; where it is no longer a sheet, its stylesheet sizes it again. */
+    global.addEventListener('resize', function () {
+      if (!el.isConnected || drv.moving() || !(el.style.height || el.style.maxHeight)) return;
+      var live = !el.hidden && (!o.on || o.on()), s = live ? sizes(el, o) : {}, n = el._snap;
+      if (live && n !== 'half' && s[n]) { drv.jump(s[n]); return; }
+      el._snap = 'half'; el.style.height = ''; el.style.maxHeight = ''; drv.forget();
+    });
     return drv;
   }
 

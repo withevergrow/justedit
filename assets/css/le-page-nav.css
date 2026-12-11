@@ -213,7 +213,7 @@ p.le-fullhero-meta { gap: 7px; color: var(--k-muted); }
   .le-toc-now:empty { display: none; }
   .le-toc-panel {
     position: absolute; left: 0; right: 0; top: calc(100% + 6px);
-    max-height: min(68vh, 560px); overflow-y: auto; overscroll-behavior: contain;
+    max-height: min(68vh, 560px); max-height: min(68dvh, 560px); overflow-y: auto; overscroll-behavior: contain;
     padding: 6px; border: var(--k-bw) solid var(--k-line); border-radius: 12px;
     background: var(--k-card-bg); box-shadow: 0 18px 40px -12px rgb(0 0 0 / 0.28), 0 2px 6px rgb(0 0 0 / 0.06);
     transform-origin: top center;
