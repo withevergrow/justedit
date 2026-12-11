@@ -2916,6 +2916,22 @@
     ctx2.drawImage(c, x0, y0, x1 - x0, y1 - y0, (x0 - sx) * scale, (y0 - sy) * scale, (x1 - x0) * scale, (y1 - y0) * scale);
     return out;
   }
+  /* The page's picture for lists (Your designs, Version history), on white; null when there is nothing to show yet.
+     The first save of a new design can come before the canvas has drawn once, which would keep a black card. */
+  function pagePicture(maxEdge) {
+    var cv = artboard(maxEdge);
+    if (!cv) return null;
+    var x = cv.getContext('2d'), bare = true;
+    try {
+      var px = document.createElement('canvas'); px.width = px.height = 4;
+      var px2 = px.getContext('2d'); px2.drawImage(cv, 0, 0, 4, 4);
+      var data = px2.getImageData(0, 0, 4, 4).data;
+      for (var i = 3; i < data.length && bare; i += 4) if (data[i]) bare = false;
+    } catch (e) { bare = false; }
+    if (bare) return null;
+    x.globalCompositeOperation = 'destination-over'; x.fillStyle = '#ffffff'; x.fillRect(0, 0, cv.width, cv.height);
+    return cv;
+  }
 
   /* ---------- Project lifecycle ---------- */
   function setProject(p) {
@@ -3097,7 +3113,7 @@
     clearTimeout(S.saveTimer);
     if (!S.project || S.preview || S.noSave) return Promise.resolve(); /* S.noSave: headless agent sessions (le-agent.js) */
     syncProject();
-    var thumbCanvas = artboard(360);
+    var thumbCanvas = pagePicture(360);
     var tp = thumbCanvas ? LE.toBlob(thumbCanvas, 'image/jpeg', 0.8) : Promise.resolve(null);
     var p = S.project;
     return tp.then(function (thumb) {
@@ -3107,6 +3123,8 @@
         if (S.project !== p) return;
         S.dirty = false;
         setSave('saved');
+        /* Nothing drawn yet: the work is saved, and its picture (with the first version) follows a moment later, once. */
+        if (!thumb && !S.thumbs[p.id] && S.bareOnce !== p.id) { S.bareOnce = p.id; setTimeout(function () { if (S.project === p) markDirty(); }, 400); if (!opts.snapshot) return; }
         if (Date.now() - S.lastSnap > 30000 || opts.snapshot) {
           S.lastSnap = Date.now();
           LE.project.snapshot(p.id, opts.label || '', { project: p, thumb: thumb }).catch(function () {});
