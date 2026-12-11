@@ -95,7 +95,9 @@
     var flying = null;   /* cancel() of the transition in flight */
     var raf = 0, cap = 0, known = false, early = 0;
     var rd = o.ride && o.ride.el && typeof o.ride.y === 'function' ? o.ride : null, comp = 0;   /* the rider; its make-up shift */
-    var readers = o.root ? [el].concat(o.readers || []).filter(Boolean) : [];
+    /* Only when asked for (o.readers): a page that clears the variable on its root itself, to fall back on its
+       stylesheet's own size (the Recipes studio), must not find an old value left on the sheet. */
+    var readers = o.root && o.readers ? [el].concat(o.readers).filter(Boolean) : [];
     el.classList.add('le-sheet');
 
     function rideY(px) { try { var y = +rd.y(px); return isFinite(y) ? y : 0; } catch (e) { return 0; } }
