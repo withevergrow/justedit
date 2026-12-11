@@ -1248,6 +1248,10 @@
     if (id === 'export' && scene && scene._commitEdit) guard('text edit', function () { scene._commitEdit(true); });
     if (was) { guard('keep', keepNote); fire('panel-close', was); }
     if (PM.gen !== gen) return;   /* a hook asked for another panel: that request is the one that counts */
+    S.cameBack = !!(was && S.panelOpts && S.panelOpts.back === id);
+    /* a new opening (from a tab, a tile, or after Close), not a step inside the same panel or Back to it: panels that
+       remember a scroll place of their own (Elements) read this and start at the top */
+    S.freshAt = was !== id && !S.cameBack ? Date.now() : 0;
     S.panel = id;
     S.panelOpts = opts || {};
     /* Opened by a selection while no panel was open: it floats over the canvas, so the canvas does not move (autoPanel). */
@@ -1726,7 +1730,9 @@
       E.panelBody.className = kept.cls;
       while (kept.box.firstChild) E.panelBody.appendChild(kept.box.firstChild);
       keepDrop(kept);
-      top = spec.keepScroll ? kept.top || 0 : 0;
+      /* its scroll place only on the way back from a panel it led to (Back); opened from a tab, or closed and opened
+         again, a panel starts at its top like every other */
+      top = spec.keepScroll && S.cameBack ? kept.top || 0 : 0;
       kept.cls = null;
       KEEP.built = kept;
       E.panel.setAttribute('data-kept', '1');

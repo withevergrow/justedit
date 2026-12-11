@@ -708,6 +708,10 @@ Crawler.prototype.check = async function (s) {
     if (re.err) { s.notes.push('could not reopen for "' + way + '": ' + re.err); continue; }
     const mm = await this.ev('measure');
     if (!mm) continue;
+    /* closed while scrolled down (the way before this one), it opens at its top again */
+    if (mm.scroll && mm.scroll.top > 2) s.faults.push('closed and opened again it starts ' + mm.scroll.top + ' px down');
+    await this.ev('setScroll', 400);
+    await this.wait(120);
     if (way === 'escape') { await page.keyboard.press('Escape'); }
     else if (way === 'x') { if (!mm.close) continue; await this.tapAt(mm.close.at); }
     else if (way === 'backdrop') {

@@ -234,6 +234,8 @@
   function restoreScroll(c, key) {
     var top = SCROLL[key];
     if (!top || !c.E || !c.E.panelBody) return;
+    /* opened anew (a tab, or closed and opened again): at its top. The place is for a redraw and for the way back. */
+    if (c.S.freshAt && Date.now() - c.S.freshAt < 600) { delete SCROLL[key]; return; }
     var pb = c.E.panelBody, tries = 0;
     /* Content that arrives later (thumbnails, a module) makes the page taller: try again until it fits. */
     (function again() {
