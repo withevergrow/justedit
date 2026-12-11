@@ -205,7 +205,7 @@ span.sxc-ex { display: block; }
 
 /* While refining (mode 'cutout-refine') or using the precise tools: the mini toolbar hides; Done and Cancel are on the studio's
    mode bar (top centre of the canvas), never in the toolbar or its More menu. */
-.sx.is-cutbrush .sx-mini { display: none !important; }
+.sx.is-cutbrush .sx-mini, .sx.is-cutbrush .le-sel .le-h { display: none !important; }   /* the brush has the canvas: no handles to miss it by */
 .sxc-refine-ov[data-tool="pen"], .sxc-refine-ov[data-tool="lasso"], .sxc-refine-ov[data-tool="magic"] { cursor: crosshair; }
 .sxc-refine-ov:focus { outline: none; }
 .sxc-refine-ov.is-pan { cursor: grab; }

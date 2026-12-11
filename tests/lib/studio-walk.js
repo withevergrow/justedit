@@ -52,7 +52,7 @@ async function walk(page, fingers, o) {
       if (!M.onScreen(st, q, 26)) continue;
       if (st.handles.some((h) => h.shown && Math.hypot(q.x - h.x, q.y - h.y) < 34)) continue;
       const t = M.topAt(st, p);
-      if (!t || t.id !== l.id) continue;
+      if (!t || t.id !== l.id || M.wordsUnder(st, l, p)) continue;
       if (await page.evaluate((z) => { const e = document.elementFromPoint(z.x, z.y); return !!e && !!e.closest('#sx-scene, .le-scene') && !e.closest('[data-h]'); }, q)) return { p, q };
     }
     return null;
@@ -77,6 +77,7 @@ async function walk(page, fingers, o) {
     for (let i = 0; i < (busy ? 3 : 2) && !ok; i++) {
       await page.waitForTimeout(380);
       await G.tap(at.q); taps++;
+      await page.waitForTimeout(450);   /* (a pick opens Edit 320 ms later, and the page makes room) */
       await W.settle(page);
       const a = await state();
       ok = a.sel.indexOf(want) >= 0 && !a.crop;
@@ -125,6 +126,8 @@ async function walk(page, fingers, o) {
     flip: async () => { await page.evaluate(() => { const c = window.LEStudio, s = c.scene; if (s._sel.length === 1) { const l = s._find(s._sel[0]); if (l && l.type !== 'group') c.patch(l.id, { flipX: !l.flipX }); } }); return ''; },
     turn: async () => { await page.evaluate((a) => { const c = window.LEStudio, s = c.scene; if (s._sel.length === 1) { const l = s._find(s._sel[0]); if (l && l.type !== 'group' && l.type !== 'image') c.patch(l.id, { rotation: a }); } }, Math.round(rnd.range(-90, 90))); return ''; },
     mask: async () => { await page.evaluate(() => { const c = window.LEStudio, s = c.scene, l = s.layers().filter((x) => x.type === 'image')[0]; if (!l) return; if (!s._assets['mask-w']) { const cv = document.createElement('canvas'); cv.width = 96; cv.height = 64; const x = cv.getContext('2d'); x.ellipse(48, 34, 26, 24, 0, 0, 7); x.fill(); s.addAsset('mask-w', cv); } c.S.baseId = c.S.baseId || l.id; c.patch(l.id, { cutout: l.cutout && l.cutout.enabled ? null : { enabled: true, asset: 'mask-w', model: 'manual' } }); }); return ''; },
+    /* the cut-out brush, left by whatever comes next */
+    brush: async () => { const r = await page.evaluate(async () => { const c = window.LEStudio, l = c.scene.layers().filter((x) => x.type === 'image')[0]; if (!l || !window.LEStudioCutout || !c.isPhone()) return 'skip'; c.scene.select([l.id]); window.LEStudioCutout.refine(l.id, { manual: true }); return ''; }); if (r) return r; await page.waitForTimeout(700); await page.evaluate(() => window.LEStudio.openPanel('background')); await page.waitForTimeout(900); return ''; },
     strip: async () => { const r = await tapEl('.sx-cutbar:not([hidden]) [data-cutbar="' + rnd.pick(['solid', 'gradients', 'photos']) + '"]'); return r; },
     zoom: async () => { await page.evaluate(([k, x, y]) => { const s = window.LEStudio.scene, v = s.view(); s.setView(Math.min(3, Math.max(0.1, v.zoom * k)), v.panX + x, v.panY + y); }, [rnd.range(0.6, 1.8), rnd.range(-120, 120), rnd.range(-120, 120)]); return ''; },
     rotate: async () => { await page.setViewportSize({ width: vp0.height, height: vp0.width }); await page.waitForTimeout(rnd.pick([60, 500])); await page.setViewportSize(vp0); return ''; },

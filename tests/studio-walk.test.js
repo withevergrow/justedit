@@ -74,6 +74,40 @@ cases['two quick taps on a photo crop it; a tap on another thing, beside the pho
   await page.context().close();
 };
 
+/* The other way to a dead canvas, straight from Remove background: Touch up by hand left its brush on under every panel
+   opened after it, painting instead of picking; the strip's Gradient led there too. */
+cases['touching up a cut-out, then another panel: the touch-up is kept and finished, that panel stays, and the canvas answers'] = async ({ browser, base, h }) => {
+  const page = await W.openPhone(browser, base, 'chromium');
+  const ids = await W.populate(page), f = T.synth(page), G = T.gestures(page, f);
+  await setMask(page);
+  await page.evaluate((id) => { window.LEStudio.scene.select([id]); window.LEStudio.openPanel('cutout'); }, ids.base);
+  await page.waitForFunction(() => window.LEStudioCutout);
+  await W.settle(page);
+  await page.evaluate(() => window.LEStudioCutout.refine());
+  await page.waitForFunction(() => window.LEStudioModes.active() === 'cutout-refine');
+  await page.waitForTimeout(700);
+  let st = await get(page);
+  const c = mid(st, ids.base);
+  await G.drag({ x: c.x - 60, y: c.y + 30 }, { x: c.x + 40, y: c.y + 40 }, { steps: 8 });
+  h.assert(!(await page.evaluate(() => document.querySelector('.sx-cutbar:not([hidden])') && document.querySelector('.sx-cutbar').getClientRects().length)), 'no strip while the brush has the canvas');
+  const before = await page.evaluate((id) => window.LEStudio.L(id).cutout.asset, ids.base);
+  await page.tap('#sx-tabs [data-panel-btn="text"]');
+  await page.waitForTimeout(2500);
+  st = await get(page);
+  h.assert.equal(st.panel, 'text', 'the panel asked for stays open');
+  h.assert.equal(await page.evaluate(() => window.LEStudioModes.active()), null, 'the brush is put down');
+  const after = await page.evaluate((id) => window.LEStudio.L(id).cutout, ids.base);
+  h.assert(after && after.enabled && after.asset && !/work|live/.test(after.asset) && after.asset !== before, 'the touch-up is kept: ' + before + ' -> ' + (after && after.asset));
+  await page.evaluate(() => window.LEStudio.closePanel());
+  await W.settle(page);
+  await page.waitForTimeout(400);
+  await G.tap(mid(await get(page), ids.tilt));
+  await W.settle(page);
+  h.assert.equal((await get(page)).sel.join(), ids.tilt, 'a tap picks a thing again');
+  h.assert.noErrors(page);
+  await page.context().close();
+};
+
 cases['undo under a finger that is dragging: the rest of that drag changes nothing, and nothing is lost from the history'] = async ({ browser, base, h }) => {
   const page = await W.openPhone(browser, base, 'chromium');
   const ids = await W.populate(page), f = T.synth(page);

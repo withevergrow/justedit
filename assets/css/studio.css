@@ -1320,7 +1320,7 @@ select.sx-input { padding-right: 28px; }
   .sx-cutbar-row { flex: 1; }
   .sx-cutbar-btn, .sx-cutbar-x { min-height: 44px; }
   .sx-cutbar { height: 52px; }
-  .sheet-open .sx-cutbar { display: none; }
+  .sheet-open .sx-cutbar, .sx[data-mode] .sx-cutbar { display: none; }
   .sx-cutbar-t { white-space: normal; max-width: 10em; font-size: 12px; line-height: 1.2; }
 }
 

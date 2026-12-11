@@ -1633,7 +1633,7 @@
     function cleanup() {
       delete c.scene._assets[b.key];
       c.renderToolbar();
-      if (o.stay) return;
+      if (o.stay || (c.isPhone() && c.S.panel && c.S.panel !== 'cutout')) return;   /* (another panel was opened meanwhile: it stays) */
       if (!c.isPhone() || b.panelWas === 'cutout') { if (c.scene._find(b.id)) { c.scene.select([b.id]); c.openPanel('cutout'); } }
       else if (c.S.panel === 'cutout') c.renderPanel(true);
     }

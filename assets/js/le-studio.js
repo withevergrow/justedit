@@ -1232,9 +1232,11 @@
       if (al && PANELS[al[0]] && typeof PANELS[al[0]].alias !== 'function') { id = al[0]; opts = al[1] || {}; spec = PANELS[id]; }
     }
     /* Cropping takes every touch on the canvas. A panel asked for meanwhile means the person has moved on: the crop is
-       finished first (one undo step), so the canvas answers again. The same for the page's own background photo on a phone. */
+       finished first (one undo step), so the canvas answers again. The same on a phone for touching up a cut-out (the brush
+       went on painting under Background and Text, and nothing could be selected or moved), the page's background photo
+       and a cover to draw. */
     if (scene && scene._crop) guard('crop', function () { scene.setTool('select'); });
-    if (typeof MODE !== 'undefined' && MODE && MODE.cur && MODE.cur.id === 'bgedit' && isPhone()) guard('background edit', function () { modeLeave('bgedit', 'done'); });
+    if (typeof MODE !== 'undefined' && MODE && MODE.cur && isPhone() && /^(bgedit|cutout-refine|cutout-tools|redact)$/.test(MODE.cur.id)) guard('mode', function () { modeLeave(MODE.cur.id, 'done'); });
     var gen = pmBegin();
     if (ph) lsSet('le-studio-photo-tab', ph[0]);
     if (S.coachEl) guard('coach', hideCoach);   /* never a coach mark over an open panel */
@@ -2185,6 +2187,9 @@
     var st = E.sceneEl.getBoundingClientRect(), top = Infinity, bottom = -Infinity, m = 12;
     scene.selection().forEach(function (id) { var r = scene.screenRect && scene.screenRect(id); if (r && r.height) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); } });
     if (top === Infinity) return (S.held = false);
+    /* the whole page, when it goes into the room there is at this zoom: its edge is not left under the toolbar */
+    var pr = scene.pageRect();
+    if (pr.bottom - pr.top <= st.height - m * 2 && pr.top >= st.top) { top = Math.min(top, pr.top); bottom = Math.max(bottom, pr.bottom); }
     var dy = Math.min(0, st.bottom - m - bottom);
     if (top + dy < st.top + m) return (S.held = false);   /* too tall to keep whole above the sheet: fit as before */
     if (dy) { var v = scene.view(); S.fitting = true; scene.setView(v.zoom, v.panX, v.panY + dy); S.fitting = false; }

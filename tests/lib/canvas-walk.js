@@ -100,13 +100,15 @@ function dragTarget(st, p) {
   return { sid, moves: st.sel.indexOf(sid) >= 0 ? st.sel.slice() : [sid], reselect: st.sel.indexOf(sid) < 0 };
 }
 /* A point of layer l that is seen, on screen, clear of handles, and where l is what a finger picks. */
+/* (words under a decoration: the scene may pick the words, hitTest in le-objects.js; not a place to judge it by) */
+function wordsUnder(st, l, p) { return st.layers.some((x) => x.type === 'text' && x.id !== l.id && !lockedOrHidden(st, x) && inBox(x, p, 60 / st.zoom)); }
 function pointOn(st, l, rnd) {
   for (let k = 0; k < 24; k++) {
     const u = rnd.range(0.2, 0.8), v = rnd.range(0.2, 0.8);
     const p = toWorld(l, l.w * u, l.h * v), q = toScreen(st, p);
     if (!onScreen(st, q) || !clearOfHandles(st, q)) continue;
     const t = topAt(st, p);
-    if (t && t.id === l.id) return { p, q };
+    if (t && !wordsUnder(st, l, p) && t.id === l.id) return { p, q };
   }
   return null;
 }
@@ -209,7 +211,8 @@ async function walk(page, fingers, o) {
         await G.press(at.q, 620);
         await page.waitForTimeout(500);
         const a = await state(), want = topGroup(st, l.id);
-        if (a.sel.indexOf(want) < 0) bad('a long press on ' + l.id + ' did not select it: [' + a.sel + ']');
+        const own = dragTarget(st, at.p);   /* (on the selected thing it stays with that, also where something else lies over it) */
+        if (a.sel.indexOf(want) < 0 && !(own && a.sel.indexOf(own.sid) >= 0)) bad('a long press on ' + l.id + ' did not select it: [' + a.sel + ']');
         if (!a.menu) bad('a long press that lifts without moving opens the menu');
         if (st.layers.some((x) => { const y = byId(a, x.id); return y && (Math.abs(y.x - x.x) > 0.01 || Math.abs(y.y - x.y) > 0.01); })) bad('a long press moved something');
         await closeMenus(page);
@@ -483,4 +486,4 @@ async function launchWebkit() {
   }
 }
 
-module.exports = { launchWebkit, walk, checkCommon, drift, populate, openPhone, pageState, settle, closeMenus, model: { topAt, dragTarget, toScreen, toPage, toWorld, toLocal, byId, topGroup, centre, pointOn, leaves, onScreen } };
+module.exports = { launchWebkit, walk, checkCommon, drift, populate, openPhone, pageState, settle, closeMenus, model: { wordsUnder, topAt, dragTarget, toScreen, toPage, toWorld, toLocal, byId, topGroup, centre, pointOn, leaves, onScreen } };
