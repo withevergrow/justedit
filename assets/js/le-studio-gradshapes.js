@@ -100,22 +100,18 @@
     host.appendChild(sec);
     draw();
   }
+  /* Small pictures for the Elements home row and search: drawn by the worker, once each. */
+  var SMALL = {};
   P._gradShapeItems = function (c, n) {
     return window.LE.modules.need('gradients').then(engine).then(function (G) {
       var feat = (G.studioPresets || []).filter(function (p) { return p.featured; }).concat((G.featured || []).map(function (id) { return G.preset(id); }).filter(Boolean));
-      var step = Math.max(1, Math.floor(feat.length / Math.max(1, n))), out = [];
-      for (var i = 0; i < feat.length && out.length < n; i += step) {
-        var p = feat[i], url = '';
-        try {
-          var px = G.pixels(p.spec, 72, 72), cv = document.createElement('canvas');
-          cv.width = cv.height = 72;
-          var x = cv.getContext('2d'), img = x.createImageData(72, 72);
-          img.data.set(px); x.putImageData(img, 0, 0);
-          url = cv.toDataURL('image/png');
-        } catch (e) { url = ''; }
-        if (url) out.push({ kind: 'gradshape', id: p.id, name: p.name, thumb: url, insert: (function (pp) { return function (cc) { return GS().addShape(pp.spec, { name: pp.name }, cc); }; })(p) });
-      }
-      return out;
+      var step = Math.max(1, Math.floor(feat.length / Math.max(1, n))), jobs = [];
+      for (var i = 0; i < feat.length && jobs.length < n; i += step) jobs.push(feat[i]);
+      return Promise.all(jobs.map(function (p) {
+        return (SMALL[p.id] || (SMALL[p.id] = G.pixelsAsync(p.spec, 72, 72).then(function (px) { return G.pictureUrl(px, 72, 72); }))).then(function (url) {
+          return url ? { kind: 'gradshape', id: p.id, name: p.name, thumb: url, insert: function (cc) { return GS().addShape(p.spec, { name: p.name }, cc); } } : null;
+        }, function () { delete SMALL[p.id]; return null; });
+      })).then(function (out) { return out.filter(Boolean); });
     });
   };
   P._gradShapes = function (c, host, o) {

@@ -467,6 +467,7 @@
     var t = ++tokens.after;
     stage.classList.add('is-busy');
     box.setAttribute('aria-busy', 'true');
+    if (LE.fb && !lookShim) LE.fb.work(cvAfter, true);
     var wf = compose(ST.photo);
     var noGeo = { metadata: wf.metadata, steps: wf.steps.filter(function (s) { return !/^my-(rotate|flip-h|flip-v|crop)$/.test(s.id); }), fx: wf.fx, compatibility: wf.compatibility };
     return render(beforeCanvas, noGeo).then(function (res) {
@@ -474,6 +475,7 @@
       drawTo(cvAfter, res.canvas);
       release(res.canvas);
       shimOff();
+      if (LE.fb) LE.fb.work(cvAfter, false);
       stage.classList.remove('is-busy');
       box.removeAttribute('aria-busy');
       box.classList.add('is-ready');

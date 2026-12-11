@@ -826,11 +826,14 @@
     if (typeof document === 'undefined') return null;
     var c = document.createElement('canvas'); c.width = w; c.height = h; return c;
   }
-  var CACHE = [], CACHE_PX = 0, CACHE_MAX = 14e6;
-  function cacheGet(k) { for (var i = 0; i < CACHE.length; i++) if (CACHE[i].k === k) { var e = CACHE.splice(i, 1)[0]; CACHE.push(e); return e.c; } return null; }
+  /* A phone keeps fewer (iPhones cap what all canvases may take together). Whatever was drawn in the last two seconds stays
+     whatever the count: a page with more gradients than the limit would otherwise redraw for ever. */
+  var COARSE = typeof matchMedia === 'function' && matchMedia('(pointer: coarse)').matches;
+  var CACHE = [], CACHE_PX = 0, CACHE_MAX = COARSE ? 6e6 : 14e6, CACHE_N = COARSE ? 14 : 48;
+  function cacheGet(k) { for (var i = 0; i < CACHE.length; i++) if (CACHE[i].k === k) { var e = CACHE.splice(i, 1)[0]; e.at = Date.now(); CACHE.push(e); return e.c; } return null; }
   function cachePut(k, c) {
-    CACHE.push({ k: k, c: c, px: c.width * c.height }); CACHE_PX += c.width * c.height;
-    while ((CACHE_PX > CACHE_MAX || CACHE.length > 48) && CACHE.length > 1) { var e = CACHE.shift(); CACHE_PX -= e.px; }
+    CACHE.push({ k: k, c: c, px: c.width * c.height, at: Date.now() }); CACHE_PX += c.width * c.height;
+    while ((CACHE_PX > CACHE_MAX || CACHE.length > CACHE_N) && CACHE.length > 1 && Date.now() - CACHE[0].at > 2000) { var e = CACHE.shift(); CACHE_PX -= e.px; }
   }
   var STATS = { renders: 0, ms: 0, last: 0, worker: 0 };
   function fieldKey(spec, fw, fh, grained) { return keyOf(spec) + '|' + fw + 'x' + fh + (grained ? '|g' : ''); }
@@ -866,14 +869,36 @@
     WK.onmessage = function (e) {
       var d = e.data || {}, j = WKjobs[d.id];
       delete WKjobs[d.id];
+      pump();
       if (!j) return;
       if (!d.buf) { j.fail(); return; }
       STATS.worker++;
       var px = new Uint8ClampedArray(d.buf);
       j.done(j.raw ? px : toCanvas(j.k, px, j.fw, j.fh));
     };
-    WK.onerror = function () { WKdead = true; var all = WKjobs; WKjobs = {}; Object.keys(all).forEach(function (id) { all[id].fail(); }); try { WK.terminate(); } catch (e) {} WK = null; };
+    WK.onerror = function () {
+      WKdead = true;
+      var all = Object.keys(WKjobs).map(function (id) { return WKjobs[id]; }).concat(WKq[0], WKq[1]);
+      WKjobs = {}; WKq = [[], []];
+      try { WK.terminate(); } catch (e) {}
+      WK = null;
+      all.forEach(function (j) { j.fail(); });
+    };
     return WK;
+  }
+  /* One worker, two lines: a picture asked for by a page or a layer (0) goes before every gallery tile (1), so a tap on a
+     gradient never waits for tiles still being drawn. A tile whose turn comes after it scrolled away is skipped. */
+  var WKq = [[], []], WKmax = COARSE ? 1 : 2;
+  function ask(job, line) { WKq[line].push(job); pump(); }
+  function pump() {
+    while (WK && Object.keys(WKjobs).length < WKmax) {
+      var j = WKq[0].shift() || WKq[1].shift();
+      if (!j) return;
+      if (j.wanted && !j.wanted()) { j.skip(); continue; }
+      var id = ++WKseq;
+      WKjobs[id] = j;
+      try { WK.postMessage({ id: id, spec: j.spec, fw: j.fw, fh: j.fh, grained: j.grained }); } catch (e) { delete WKjobs[id]; j.fail(); }
+    }
   }
   function fieldAsync(spec, fw, fh, grained) {
     var k = fieldKey(spec, fw, fh, grained), hit = cacheGet(k);
@@ -884,25 +909,36 @@
       function local() { setTimeout(function () { res(field(plain, fw, fh, grained)); }, 0); }
       var w = SRC && typeof Worker === 'function' ? worker() : null;
       if (!w) { local(); return; }
-      var id = ++WKseq;
-      WKjobs[id] = { k: k, fw: fw, fh: fh, done: res, fail: local };
-      try { w.postMessage({ id: id, spec: plain, fw: fw, fh: fh, grained: !!grained }); } catch (e) { delete WKjobs[id]; local(); }
+      ask({ k: k, spec: plain, fw: fw, fh: fh, grained: !!grained, done: res, fail: local }, 0);
     });
     INFLIGHT[k] = job;
     job.then(function () { delete INFLIGHT[k]; }, function () { delete INFLIGHT[k]; });
     return job;
   }
   /* Finished bytes (grain baked in) for a picture the caller keeps itself (gallery tiles): not cached here. */
-  function pixelsAsync(spec, fw, fh) {
+  /* o.wanted: asked when its turn comes; false (it scrolled away) and the promise gives null. */
+  function pixelsAsync(spec, fw, fh, o) {
     var plain = JSON.parse(JSON.stringify(spec));
     fw = Math.max(2, Math.round(fw)); fh = Math.max(2, Math.round(fh));
     return new Promise(function (res) {
       function local() { setTimeout(function () { var px = pixels(plain, fw, fh); bake(px, plain, fw, fh); res(px); }, 0); }
       var w = SRC && typeof Worker === 'function' ? worker() : null;
       if (!w) { local(); return; }
-      var id = ++WKseq;
-      WKjobs[id] = { raw: true, fw: fw, fh: fh, done: res, fail: local };
-      try { w.postMessage({ id: id, spec: plain, fw: fw, fh: fh, grained: true }); } catch (e) { delete WKjobs[id]; local(); }
+      ask({ raw: true, spec: plain, fw: fw, fh: fh, grained: true, done: res, fail: local, wanted: o && o.wanted, skip: function () { res(null); } }, 1);
+    });
+  }
+  /* Bytes as a picture address (blob:), through one shared canvas: a gallery of tiles keeps no canvas alive. JPEG where the
+     browser cannot write WebP (Safari), since a grainy PNG is many times the size. */
+  var URLCV = null, URLMIME = /^Apple/.test((global.navigator && navigator.vendor) || '') ? 'image/jpeg' : 'image/webp';
+  function pictureUrl(px, w, h) {
+    return new Promise(function (res) {
+      var cv = URLCV || (URLCV = document.createElement('canvas'));
+      if (cv.width !== w || cv.height !== h) { cv.width = w; cv.height = h; }
+      var x = cv.getContext('2d'), img = x.createImageData(w, h);
+      img.data.set(px);
+      x.putImageData(img, 0, 0);
+      if (!cv.toBlob) { res(cv.toDataURL('image/jpeg', 0.9)); return; }
+      cv.toBlob(function (b) { res(b ? URL.createObjectURL(b) : ''); }, URLMIME, 0.92);
     });
   }
   /* Field size for an output of pw × ph device pixels: capped by pixel count, quantised so zooming does not re-render. */
@@ -974,9 +1010,19 @@
   }
   /* The draft drawn while something is dragged: fewer field pixels for the costlier shapes, so a frame stays under 16 ms. */
   var COST = { mesh: 1.6, swirl: 2.4, liquid: 1.8, orbs: 1.5, clouds: 1.8, holo: 1.5, blobs: 2, aurora: 5, stripes: 2.2, silk: 1.3, ribbons: 1.5, dunes: 1.5, spot: 1.3 };
+  /* How much of that a device can draw in a frame: less on a phone to start with, then from what its drafts really took. */
+  var DRAFT = COARSE ? 0.4 : 1;
+  function draft(spec, pw, ph, grained) {
+    var d = draftSize(spec, pw, ph), n = STATS.renders, cv = field(spec, d[0], d[1], grained);
+    if (STATS.renders !== n) {
+      if (STATS.last > 14) DRAFT = Math.max(0.1, DRAFT * Math.max(0.4, 12 / STATS.last));
+      else if (STATS.last < 4 && DRAFT < 1) DRAFT = Math.min(1, DRAFT * 1.2);
+    }
+    return cv;
+  }
   function draftSize(spec, pw, ph) {
     var s = spec || {}, c = (COST[s.type] || 1) * (num(s.warp, 0) > 0 ? 1.5 : 1) * (Array.isArray(s.points) && s.points.length > 8 ? 1.3 : 1);
-    return fieldSize(pw, ph, CAP.draft / c);
+    return fieldSize(pw, ph, CAP.draft * DRAFT / c);
   }
   function capFor(spec, preview, fill) {
     var crisp = TYPE[spec.type] && TYPE[spec.type].crisp;
@@ -991,7 +1037,7 @@
     if (cv) { LASTGOOD[slot] = { k: keyOf(spec), cv: cv }; return { cv: cv, full: true }; }
     var lg = LASTGOOD[slot];
     if (!DRAG.on && lg && lg.k === keyOf(spec)) cv = lg.cv;
-    else { var d = draftSize(spec, pw, ph); cv = field(spec, d[0], d[1], grained); }
+    else cv = draft(spec, pw, ph, grained);
     schedule(spec, want[0], want[1], scene, grained);
     return { cv: cv, full: false };
   }
@@ -1531,7 +1577,7 @@
     palettes: PAL, palette: function (id) { return PALBY[id] || null; }, categories: CATS,
     presets: PRESETS, preset: function (id) { return PREBY[id] || null; }, featured: FEATURED.slice(),
     paint: paint, fillStyle: fillStyle, canvas: canvas, canvasAsync: function (spec, w, h) { return fieldAsync(spec, Math.max(2, Math.round(w)), Math.max(2, Math.round(h)), true); },
-    prepare: prepare, pixels: pixels, pixelsAsync: pixelsAsync, grainPixels: grainPixels,
+    prepare: prepare, pixels: pixels, pixelsAsync: pixelsAsync, pictureUrl: pictureUrl, grainPixels: grainPixels,
     withPalette: withPalette, withType: withType, meshPoints: meshPointsOf, fallback: fallback, harmony: harmony,
     key: keyOf, lab: lab, hex: function (c) { return hexOf(c[0], c[1], c[2]); }, mixLab: mixLab,
     /* While a control is being dragged: drafts only (the full render follows the release). */

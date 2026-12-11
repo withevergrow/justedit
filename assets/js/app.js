@@ -401,6 +401,36 @@
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', painted); else painted();
   })();
 
+  /* Clips: <video preload="none"><source data-src="x.webm"><source data-src="x.mp4"></video>. The sources are named only after
+     the page's load event, when the clip is within 800 px of the screen: in WebKit a WebM source holds that event back, for
+     good where the film cannot be read (Safari's spinner never stops). Safari gets the MP4 first. data-m is the path of the
+     phone cut, used on a narrow screen unless motion or data is to be saved. A play() asked for before that starts then. */
+  (function () {
+    function attach(v) {
+      var ss = [].slice.call(v.querySelectorAll('source[data-src]')), want = !v.paused;
+      if (!ss.length) return;
+      var m = v.getAttribute('data-m');
+      if (m && !(matchMedia('(max-width: 600px)').matches && (v.hasAttribute('data-alt-video') || !matchMedia('(prefers-reduced-motion: reduce)').matches && !(navigator.connection && navigator.connection.saveData)))) m = '';
+      if (/^Apple/.test(navigator.vendor || '')) ss.sort(function (a, b) { return (/mp4/.test(b.type) ? 1 : 0) - (/mp4/.test(a.type) ? 1 : 0); });
+      ss.forEach(function (s) {
+        var u = s.getAttribute('data-src');
+        s.removeAttribute('data-src');
+        s.src = m ? m + u.slice(u.lastIndexOf('.')) : u;
+        v.appendChild(s);
+      });
+      v.load();
+      if (want) { var q = v.play(); if (q && q.catch) q.catch(function () {}); }
+    }
+    function go() {
+      var vs = [].filter.call(document.querySelectorAll('video'), function (v) { return v.querySelector('source[data-src]'); });
+      if (!vs.length) return;
+      if (!('IntersectionObserver' in window)) { vs.forEach(attach); return; }
+      var io = new IntersectionObserver(function (x) { x.forEach(function (i) { if (i.isIntersecting) { io.unobserve(i.target); attach(i.target); } }); }, { rootMargin: '800px 0px' });
+      vs.forEach(function (v) { io.observe(v); });
+    }
+    if (document.readyState === 'complete') go(); else window.addEventListener('load', function () { setTimeout(go, 0); });
+  })();
+
   /* Icon micro-interactions (assets/css/le-icon-motion.css + assets/js/le-icon-motion.js): never on the first paint. They load
      when the page is idle after the load event, or at the first pointer or keyboard use, whichever comes first. */
   (function () {

@@ -187,8 +187,7 @@
     hideErr(); say('');
     S.busy = true; S.ac = new AbortController(); S.out = null; S.res = null;
     busy.hidden = false; setStage('Getting ready…', null); sync(); draw();
-    var img = S.img, factor = S.factor;
-    return engine().then(function (U) {
+    var img = S.img, factor = S.factor, job = engine().then(function (U) {
       return U.run(img, { factor: factor, method: S.method, signal: S.ac.signal, onProgress: function (p) {
         var f = Math.max(0, Math.min(1, p.fraction || 0));
         if (p.stage === 'download') setStage('Downloading the AI model… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0), p.total ? (p.loaded || 0) / p.total : null);
@@ -209,6 +208,7 @@
       showErr(['The upscale did not work', (e && e.code && e.message) || 'Something went wrong. Nothing was changed. Standard may still work here.']);
       if (LE.upscale) LE.upscale.status().then(function (s) { S.status = s; sync(); }, function () {});
     });
+    return LE.fb ? LE.fb.stale(cv, job) : job;
   }
   goBtn.addEventListener('click', run);
   q('[data-tw-cancel]').addEventListener('click', function () { if (S.ac) S.ac.abort(); });

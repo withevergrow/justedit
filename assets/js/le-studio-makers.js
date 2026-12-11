@@ -1430,6 +1430,7 @@
     if (busy) busy.hidden = false;
     previewFail(F, false);
     F.timer = setTimeout(function () {
+      if (LE.fb) LE.fb.work(F.canvas, true);
       var vals = clone(F.values);
       images(F.c, F.m, vals).then(function (imgs) {
         if (token !== F.token) return null;
@@ -1453,10 +1454,12 @@
         F.canvas.innerHTML = '';
         F.canvas.appendChild(cv);
         fitStrip(F);
+        if (LE.fb) LE.fb.work(F.canvas, false);
         if (busy) busy.hidden = true;
         showErrors(F, []);
       }).catch(function (err) {
         if (token !== F.token) return;
+        if (LE.fb) LE.fb.work(F.canvas, false);
         if (busy) busy.hidden = true;
         /* A value the maker refuses is shown under its field; anything else (the picture could not be drawn: memory, a
            photo that will not open) is said over the preview, with the last good picture left in place. */

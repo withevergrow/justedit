@@ -491,3 +491,17 @@ The browser downloads models on demand (`le-model-fetch.js`). The command line, 
   for motif patterns and collage styles; `le-pdf-studio-panels.js` +1.4 KB for folds and explainer ids; Documents entries in the
   map). Find in the document and the settings popover (about 1.7 KB gzip, used by few visits) moved from
   `le-pdf-studio-panels.js` to the deferred `le-pdf-studio-find.js` (module `find`): 247.9 + 43.4 = 291.3 KB, budgets unchanged.
+
+## Clips (video) and the load event
+
+Never put `src` on a clip's `<source>` or `<video>`: use `<source data-src="..." type="...">`. `app.js` names the sources
+after the load event, within 800 px of the screen, MP4 first in Safari. In WebKit a WebM source holds the load event back
+even with `preload="none"`, for good when the film cannot be read: 220 pages never finished loading there (December 2026).
+`tests/webkit-pages.test.js` checks every page for it.
+
+## Gradients on a phone
+
+Tiles are drawn in one worker, near the screen only, and shown as images made through one shared canvas
+(`LE.grad.pictureUrl`). The worker has two lines: the picture being applied goes before every tile
+(`LE.grad.pixelsAsync(spec, w, h, { wanted })` skips a tile that scrolled away). The draft drawn at a tap is sized from
+how long drafts take on this device. A touch device keeps 14 cached pictures, a computer 48.
