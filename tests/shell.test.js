@@ -85,8 +85,8 @@ PHONES.forEach(([vp, tag]) => {
     await page.waitForTimeout(500);
     const stage = await box(page, '#sx-stage');
     const pr = await page.evaluate(() => window.LEStudio.scene.pageRect());
-    /* WP1: the half snap is 56 % of the room (spec §6.17), so the first row of tiles shows; the canvas keeps over a quarter. */
-    h.assert(stage.height >= vh * 0.25, 'canvas stage at half is ' + Math.round(stage.height) + ' of ' + vh);
+    /* WP1: the half snap is 56 % of the room (spec §6.17), and never takes the canvas below 40 % of the screen. */
+    h.assert(stage.height >= vh * 0.4 - 1, 'canvas stage at half is ' + Math.round(stage.height) + ' of ' + vh);
     h.assert(pr.top >= stage.top - 1 && pr.bottom <= stage.bottom + 1, 'the page is fitted inside the area above the sheet');
     await page.evaluate(() => {
       window.LEStudioPanels.tallDemo = { title: 'Tall', sheet: 'full', render: function (c, body) { body.appendChild(c.h('<p>Tall</p>')); } };

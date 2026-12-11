@@ -382,6 +382,22 @@
 
   /* ---------- Toast, popover, modal ---------- */
   /* Toasts sit in the free area: above the phone tab bar, toolbar and sheet, above the desktop footer, centred on the canvas. */
+  /* Where the other toasts of the app sit (.toast, studio.css): one rule of a sheet of our own. As a custom property on the
+     body it was inherited by the whole page, and every sheet that opened or closed restyled every element of it. */
+  var toastCss = null, toastPx = 0;
+  function toastRoom(px) {
+    if (toastPx === px) return;
+    toastPx = px;
+    try {
+      if (!toastCss) {
+        var sh = new CSSStyleSheet();
+        sh.replaceSync('.sx-body .toast { bottom: 84px; }');
+        document.adoptedStyleSheets = [].slice.call(document.adoptedStyleSheets).concat([sh]);
+        toastCss = sh.cssRules[0];
+      }
+      toastCss.style.bottom = px + 'px';
+    } catch (e) { document.body.style.setProperty('--sx-free-b', px + 'px'); }   /* an older browser */
+  }
   function placeToast() {
     var t = E.toast;
     var vh = innerHeight;
@@ -395,7 +411,7 @@
       if (r.height > 0 && r.width > 0 && r.bottom > vh * 0.3 && r.top < lowest) lowest = r.top;
     });
     var free = Math.max(12, Math.round(vh - lowest + 12));
-    document.body.style.setProperty('--sx-free-b', free + 'px');
+    toastRoom(free);
     document.body.classList.toggle('sx-toasting', !t.hidden);
     if (t.hidden) return;
     t.style.bottom = free + 'px';

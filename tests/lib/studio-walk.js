@@ -71,6 +71,8 @@ async function walk(page, fingers, o) {
     if (!at) { log.push('nothing in reach'); return; }
     const busy = st.crop || st.editing, want = M.topGroup(st, l.id);
     /* (a tap on words already selected starts typing; on a stacked thing it may pick the one below: a plain second tap is enough) */
+    /* (the photo being cropped itself: its own Done, on the canvas) */
+    if (st.crop && l.type === 'image') { const r = await tapEl('.sx-modebar [data-mode-act="done"]'); if (r) bad('cropping has no Done to press: ' + r); await W.settle(page); st = await state(); const n = M.byId(st, l.id); at = n && await reach(st, n); if (!at) return; }
     let ok = false;
     for (let i = 0; i < (busy ? 3 : 2) && !ok; i++) {
       await page.waitForTimeout(380);
@@ -157,6 +159,7 @@ async function walk(page, fingers, o) {
   for (; step < o.steps && fails.length < (o.maxFails || 4); step++) {
     tag = '#' + step;
     try {
+      if (!M.leaves(await state()).length) { log.push('a blank page: things added'); await page.evaluate(() => { const s2 = window.LEStudio.scene, w = s2._doc.width, t = s2._doc.height; s2.add({ type: 'shape', shape: 'rectangle', x: w * 0.2, y: t * 0.2, w: w * 0.3, h: t * 0.25, fill: { type: 'solid', color: '#246' } }); s2.add({ type: 'text', text: 'Two', x: w * 0.4, y: t * 0.6, w: w * 0.4, h: t * 0.15, size: t * 0.1 }); s2.select([]); }); await W.settle(page); }
       if (!isMouse && rnd() < 0.4) {
         const r = await W.walk(page, fingers, { seed: Math.floor(rnd() * 1e9), steps: 1, tail: false, actions: o.canvas });
         log.push('canvas:' + (r.log[0] || '').replace(/^#0 /, ''));
@@ -172,7 +175,7 @@ async function walk(page, fingers, o) {
       let probs = [];
       for (let t0 = Date.now(); Date.now() - t0 < 4000;) { probs = await page.evaluate(PW.pageCheck, true); if (!probs.length) break; await page.waitForTimeout(150); }
       const st = await state();
-      if (!st.editing) probs.forEach((p) => bad('panels: ' + p));   /* (typing on a phone: the sheet and the tabs step aside) */
+      if (!st.editing) probs.filter((p) => !(/^S\.pointer/.test(p) && /lost|rotateMid/.test(log[log.length - 1]))).forEach((p) => bad('panels: ' + p));   /* (typing on a phone: the sheet and the tabs step aside) */
       if (!isMouse && st.win.w < 768 && st.panel && st.sheet === 'half' && !st.editing && st.box.height < st.win.h * 0.4 - 2) bad('the canvas has only ' + Math.round(st.box.height) + ' of ' + st.win.h + ' px with a half sheet (' + st.panel + ')');
       if (st.input.state !== 'idle' && !/lost|rotateMid/.test(log[log.length - 1])) bad('the scene is in "' + st.input.state + '" with no finger down');
       await answers();

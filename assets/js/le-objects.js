@@ -4852,10 +4852,14 @@
         return;
       }
       /* Inside the window the photo slides under it. */
-      if (cl && this._hits(cl, doc.x, doc.y)) { this._gesture = { type: 'croppan', last: doc }; return; }
-      /* Beside it: a tap finishes the crop (and picks what is there), a drag moves the view. Cropping can start by accident
+      var over = touch ? this._pick(doc.x, doc.y) : this.hitTest(doc.x, doc.y);
+      if (cl && this._hits(cl, doc.x, doc.y)) {
+        this._gesture = { type: 'croppan', last: doc, local: local, doc: doc, pointerType: type, pick: over && this._index(over) > this._index(cl.id) ? over : null };
+        return;
+      }
+      /* Beside it, or on a thing lying over it: a tap finishes the crop (and picks what is there), a drag moves the view. Cropping can start by accident
          (a double tap), and with no way out but its Done button the canvas looked dead: nothing could be picked or moved. */
-      this._gesture = { type: 'cropout', local: local, doc: doc, pointerType: type, pick: touch ? this._pick(doc.x, doc.y) : this.hitTest(doc.x, doc.y) };
+      this._gesture = { type: 'cropout', local: local, doc: doc, pointerType: type, pick: over };
       return;
     }
     var selecting = this._tool === 'select';
@@ -5086,6 +5090,10 @@
       g = this._gesture = { type: 'pan', x: local.x, y: local.y, panX: this._panX, panY: this._panY };
       this.el.classList.add('is-panning');
     }
+    if (g.type === 'croppan' && !g.moved) {
+      if (Math.hypot(local.x - g.local.x, local.y - g.local.y) < (g.pointerType === 'touch' ? 4 : 1)) return;
+      g.moved = true;
+    }
     this._gestureSync();   /* hosts hear the start before the first change */
     if (g.type === 'pan') {
       this._panX = g.panX + (local.x - g.x);
@@ -5240,7 +5248,7 @@
     this._layout();
     if (type === 'move' || type === 'resize' || type === 'rotate' || type === 'objpinch') this._emitSelect();
     if (typeIn && this._sel.length === 1 && this._sel[0] === typeIn.id) this._startEdit(typeIn);
-    if (type === 'cropout' && tap && this._crop) {
+    if (tap && this._crop && (type === 'cropout' || (type === 'croppan' && !g.moved && g.pick))) {
       var was = this._crop.id, top = g.pick && g.pick !== was ? this._topGroup(g.pick) : null;
       this._applyCrop();
       if (top && this._find(top)) this.select([top]);
