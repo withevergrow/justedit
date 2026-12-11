@@ -2569,7 +2569,7 @@
       if (opts.trayOnly) toast('Added to Uploads');
       markDirty();
       if (S.panel === 'uploads') renderPanel(true);
-    }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+    }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
   }
   function placeImage(id, at, small) {
     var m = S.mem[id];
