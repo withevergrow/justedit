@@ -342,11 +342,36 @@
       if (best) show(lag = { el: best }, 0, 'is-lag');
     });
   }, cap);
+  /* A change (a field, a switch, a slider let go) that starts work: the preview it feeds keeps its old picture, dimmed
+     under a sweep, until the new one is ready. Work that starts within 400 ms of the change counts (previews debounce). */
+  var chg = null;
+  function who() { return cur || (chg && !chg.dead && now() - chg.t0 < 400 ? chg : null); }
+  function preview(t) {
+    var root = t.closest('dialog[open],.sx-pop,[data-fb-root],main') || d, best = root.querySelector('[data-fb="preview"]'), a = 1e4;
+    if (!best) [].forEach.call((root.querySelector('canvas,img[src^="blob:"],img[src^="data:"]') ? root : d).querySelectorAll('canvas,img[src^="blob:"],img[src^="data:"]'), function (c) {
+      var r = c.getBoundingClientRect(), z = r.width * r.height;
+      if (z > a && r.bottom > 0 && r.top < w.innerHeight) { a = z; best = c; }
+    });
+    return best;
+  }
+  function changed(e) {
+    var t = e.target;
+    if (!t || !t.closest || t.type === 'file' || !/^(INPUT|SELECT|TEXTAREA)$/.test(t.tagName) || t.closest('[data-fb="off"]')) return;
+    if (chg && !chg.dead && now() - chg.t0 < 400) { chg.t0 = now(); return; }
+    var el = preview(t);
+    if (!el || find(el)) return;
+    chg = press(el);
+    chg.cls = 'is-stale';
+    chg.soft = 1;
+    setTimeout(function wait() { var P = chg; if (P && !P.dead && !P.n && !P.b) { if (now() - P.t0 < 450) setTimeout(wait, 200); else clear(P); } }, 450);
+  }
+  d.addEventListener('change', changed, cap);
+  d.addEventListener('input', changed, cap);
   function hook(o, name, kind, done) {
     var f = o && o[name];
     if (typeof f !== 'function' || f.__fb) return;
     var g = o[name] = function () {
-      var r = f.apply(this, arguments), P = cur || (done && last && last.el.isConnected && now() - last.t0 < 2e4 ? last : null);
+      var r = f.apply(this, arguments), P = who() || (done && last && last.el.isConnected && now() - last.t0 < 2e4 ? last : null);
       if (P) {
         if (done && r && r.then) r.then(function () { ok(P.el, done === 1 ? '' : done); }, function () {});
         else if (done) ok(P.el, done === 1 ? '' : done);
@@ -357,7 +382,8 @@
     g.__fb = 1;
   }
   function until(node, kind) {
-    if (cur) add(cur, new Promise(function (res) { node.addEventListener('load', res, { once: true }); node.addEventListener('error', res, { once: true }); node.addEventListener('loadend', res, { once: true }); }), kind);
+    var P = who();
+    if (P) add(P, new Promise(function (res) { node.addEventListener('load', res, { once: true }); node.addEventListener('error', res, { once: true }); node.addEventListener('loadend', res, { once: true }); }), kind);
   }
   hook(w, 'fetch', 'net');
   hook(w, 'createImageBitmap', 'file');
@@ -372,8 +398,9 @@
   if (w.HTMLCanvasElement) (function (proto, f) {
     proto.toBlob = function (cb) {
       var a = arguments, res;
-      if (cur && typeof cb === 'function') {
-        add(cur, new Promise(function (r) { res = r; }), 'save');
+      var P = who();
+      if (P && typeof cb === 'function') {
+        add(P, new Promise(function (r) { res = r; }), 'save');
         a = [].slice.call(a);
         a[0] = function (b) { res(); cb(b); };
       }
@@ -383,12 +410,12 @@
   (function (proto, ds) {
     if (!ds || !ds.set || !ds.configurable) return;
     Object.defineProperty(proto, 'src', { configurable: true, enumerable: ds.enumerable, get: ds.get, set: function (v) {
-      if (cur && typeof v === 'string' && /^(blob|data):/.test(v) && !this.isConnected) until(this, 'file');
+      if (who() && typeof v === 'string' && /^(blob|data):/.test(v) && !this.isConnected) until(this, 'file');
       ds.set.call(this, v);
     } });
   })(w.HTMLImageElement && w.HTMLImageElement.prototype, w.HTMLImageElement && Object.getOwnPropertyDescriptor(w.HTMLImageElement.prototype, 'src'));
   if (w.MutationObserver) new MutationObserver(function (recs) {
-    if (!cur) return;
+    if (!who()) return;
     recs.forEach(function (r) {
       [].forEach.call(r.addedNodes, function (n) {
         if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && n.rel === 'stylesheet')) until(n, 'code');
@@ -397,7 +424,7 @@
   }).observe(d.head, { childList: true });
   var mods = {};
   w.addEventListener('le-load', function (e) {
-    var x = e.detail || {}, P = cur;
+    var x = e.detail || {}, P = who();
     if (x.state === 'loading' && P) {
       var m = LE.modules && LE.modules.list && LE.modules.list().filter(function (y) { return y.id === x.id; })[0];
       if (m && !P.lx) {
