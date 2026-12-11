@@ -499,4 +499,15 @@ cases['Remove background on a phone, cold and slow: one pill at a time, never ab
   await page.context().close();
 };
 
+/* A progress fill whose ::before is placed by the fill's width needs its bar to hold it: without that newer browsers lay
+   the colour over the whole page as a slab. */
+cases['progress bars hold their fill: no colour outside the bar, in both studios, the converter and recipes'] = async ({ browser, base, h }) => {
+  for (const [url, cls] of [['/pdf-studio/', 'ps-prog-bar'], ['/pdf-studio/', 'ps-meter'], ['/studio/', 'sx-progress'], ['/convert-to-pdf/', 'cv-prog-bar'], ['/recipes/', 'rx-bar']]) {
+    const page = await h.open(browser, base, url, 'phone');
+    const pos = await page.evaluate((c) => { const b = document.createElement('div'); b.className = c; b.innerHTML = '<i style="width:50%"></i>'; document.body.appendChild(b); const s = getComputedStyle(b); return getComputedStyle(b.firstChild, '::before').content === 'none' ? 'plain' : s.position + ' ' + s.overflow; }, cls);
+    h.assert(pos === 'plain' || pos === 'relative hidden', url + ' .' + cls + ': ' + pos);
+    await page.context().close();
+  }
+};
+
 module.exports = cases;

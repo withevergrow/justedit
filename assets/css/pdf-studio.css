@@ -570,6 +570,7 @@ body[data-panel=""] .ps-panel, body:not([data-panel]) .ps-panel { display: none;
    colour sits on a pseudo-element placed by that width (100cqw of the fill) and the compositor eases it there. Browsers
    without container units show the plain fill, stepping. */
 @supports (width: 1cqw) {
+  .ps-meter { position: relative; overflow: hidden; }
   .ps-meter i { container-type: inline-size; background: none; }
   .ps-meter i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 200vw; border-radius: inherit; background: linear-gradient(90deg, #3CCB9C, #17A37A) right / 100cqw 100% no-repeat; transform: translateX(calc(100cqw - 100%)); transition: transform 240ms ease; }
   @media (prefers-reduced-motion: reduce) { .ps-meter i::before { transition: none; } }
@@ -1167,6 +1168,7 @@ body.ps-drop .ps-dropveil { display: grid; }
 .ps-prog-bar { height: 8px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .ps-prog-bar i { display: block; height: 100%; width: 0; border-radius: inherit; background: var(--aurora); }
 @supports (width: 1cqw) {
+  .ps-prog-bar { position: relative; }   /* the fill is placed in the bar: a size container no longer holds it in newer browsers (a blue slab lay over the page) */
   .ps-prog-bar i { container-type: inline-size; background: none; }
   .ps-prog-bar i::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 200vw; border-radius: inherit; background: var(--aurora); transform: translateX(calc(100cqw - 100%)); transition: transform 200ms ease; }
   @media (prefers-reduced-motion: reduce) { .ps-prog-bar i::before { transition: none; } }

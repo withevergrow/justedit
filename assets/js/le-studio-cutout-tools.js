@@ -289,6 +289,7 @@
       } else if (T.tool === 'edges') {
         if (!has) { announce('Make a cut-out first.'); return Promise.resolve(null); }
         var o = { shift: T.shift, smooth: T.smooth, matte: !!T.matte, decontaminate: !!T.decon, feather: T.feather };
+        if (!o.shift && !o.smooth && !o.matte && !o.decontaminate && !o.feather) { var first = 'Move a slider, or tap Refine hair or Clean colour, then Apply.'; announce(first); c.toast(first); return Promise.resolve(null); }
         job = live('cutout.refine', k.specs['cutout.refine'](o, '', E)).then(function (r) { T.matte = false; T.decon = false; return r; });
       } else return Promise.resolve(null);
     } catch (e) { announce(e.message); c.toast(e.message); return Promise.resolve(null); }

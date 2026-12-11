@@ -163,7 +163,8 @@ cases['Photos and Elements tiles shimmer while their pictures load on a slow lin
   await page.route(/\.(webp|jpe?g|png)(\?.*)?$/, async (r) => { while (!open) await new Promise((x) => setTimeout(x, 50)); r.continue(); });
   for (const id of ['photos', 'elements']) {
     await page.evaluate((p) => window.LEStudio.openPanel(p), id);
-    await page.waitForSelector('#sx-panel-body .le-iwp', { timeout: 20000 });
+    /* (the panel itself, not the placeholder its module is about to replace) */
+    await page.waitForFunction(() => !document.querySelector('#sx-panel-body .le-load-wait') && document.querySelector('#sx-panel-body .le-iwp'), null, { timeout: 20000 });
     const st = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .le-iwp')].slice(0, 6).map((t) => { const cs = getComputedStyle(t); const im = t.querySelector('img'); return { anim: cs.animationName, grad: /gradient/.test(cs.backgroundImage), hidden: !im || getComputedStyle(im).opacity === '0' }; }));
     h.assert(st.length && st.every((x) => x.anim === 'le-skel' && x.grad && x.hidden), id + ': every waiting tile shimmers with its picture hidden: ' + JSON.stringify(st));
   }

@@ -1,6 +1,17 @@
 /* The studios' first paint block (docs/FEEDBACK.md, "The first paint of the studios"): this script runs once every
    stylesheet before it has arrived or failed, so the page under the block is styled and the block can go. */
 (function () { var f = document.getElementById('le-first'); if (f) f.remove(); })();
+/* Those pages link their stylesheets in the body, under that block. A stylesheet a script adds later goes to the head,
+   which would put it BEFORE them, so it would lose to them wherever the two say the same thing equally strongly (44 px
+   targets, focus rings). On such a page it goes after them instead: the order there always was. */
+(function () {
+  var l = document.querySelectorAll('body > link[rel="stylesheet"]'), end, add = document.head && document.head.appendChild;
+  if (!l.length || !add) return;
+  end = l[l.length - 1].parentNode.insertBefore(document.createComment('stylesheets added later'), l[l.length - 1].nextSibling);
+  document.head.appendChild = function (x) {
+    return x && end.parentNode && (x.tagName === 'STYLE' || (x.tagName === 'LINK' && /\bstylesheet\b/.test(x.rel))) ? end.parentNode.insertBefore(x, end) : add.call(document.head, x);
+  };
+})();
 /* Outgoing-request recorder for the Private by design panel (assets/js/le-trust.js). It only counts: every call is passed
    on unchanged and nothing is ever blocked or delayed. Resource Timing already lists finished requests; this adds what
    it cannot see (WebSockets, requests that failed before an answer), and keeps the timing buffer large enough. */
