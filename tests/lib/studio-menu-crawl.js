@@ -397,7 +397,7 @@ const SKIP_LABEL = /^(delete|remove$|start again|start over|new design|print|ins
 function same(a, b) {
   if (a === b) return true;
   if (!a || !b) return false;
-  const [pa, na] = a.split(' "'), [pb, nb] = b.split(' "');
+  const drop = (k) => k.replace(/\.le-sheet\b/, ''), [pa, na] = drop(a).split(' "'), [pb, nb] = drop(b).split(' "');
   if (pa.replace(/<$/, '') !== pb.replace(/<$/, '')) return false;
   if (/^(panel|mode|start)/.test(pa)) return true;
   const w = (x) => String(x || '').replace(/[\d"]/g, '').trim().split(/[\s,]+/)[0].toLowerCase();
@@ -586,7 +586,9 @@ Crawler.prototype.touchRead = function (p) {
 
 /* The checks on the surface that is open now. `s` is its record; faults and notes are added to it. */
 Crawler.prototype.check = async function (s) {
-  const self = this, page = this.page, chromium = this.o.engine === 'chromium';
+  const self = this, chromium = this.o.engine === 'chromium';
+  /* always the page of now: a check may open a fresh one on its way (reset, load), and the old one is closed */
+  const page = new Proxy({}, { get: (t, k) => { const v = self.page[k]; return typeof v === 'function' ? v.bind(self.page) : v; } });
   const level = this.o.level;
   const slug = String(++this.n).padStart(3, '0') + '-' + s.key.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60).toLowerCase();
   s.shot = await this.shot(slug);
@@ -687,7 +689,7 @@ Crawler.prototype.check = async function (s) {
         const vis = (await this.page.evaluate(() => { const t = window.__mc.surfaces(); return t.length ? window.__mc.topRect() : null; }));
         if (!vis) break;
         const top0 = st.top;
-        const from = { x: dp.vis.x + dp.vis.w * 0.5, y: Math.max(vis.y + 90, Math.min(this.h - 140, vis.y + vis.h * 0.35)) };
+        const from = { x: dp.vis.x + dp.vis.w * 0.5, y: Math.max(dp.vis.y + 24, Math.min(this.h - 140, dp.vis.y + dp.vis.h * 0.35)) };   /* on the list, not on a picture or a bar above it */
         await this.swipe(from, Math.min(this.h - from.y - 30, 300), { steps: 5, pace: 10, rest: 200 });
         st = await this.ev('scrollState');
         back++;

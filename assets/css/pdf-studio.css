@@ -2081,3 +2081,24 @@ body.ps-signed .ps-place { background: var(--btn-bg, var(--surface)); color: var
 .ps-panel .ps-sec > .ps-sec-title > small { margin-left: auto; }
 .ps-panel [data-pane="forms"] .ps-sec > .po-forms-cta { margin-top: 12px; }
 @media (max-width: 767px) { .ps-panel-head::before { inset: -8px 0 0; } }
+
+/* ---------- A phone on its side (844 x 340 in Safari) ----------
+   The header keeps the file's name and Save PDF on the screen; a panel's buttons share one line, so what they are for
+   (the signature pad) shows above them. */
+@media (max-height: 500px) and (min-width: 768px) and (pointer: coarse) {
+  .ps-top-acts .lt-badge-t, .ps-top-acts .ps-ib.has-label > span { display: none; }
+  .ps-top-acts .ps-ib.has-label { min-width: 44px; justify-content: center; }
+  .ps-panel-head { min-height: 0; padding-top: 2px; padding-bottom: 2px; }
+  .ps-panel { bottom: 0; z-index: 30; }
+  .ps-panel-body { padding-top: 4px; }
+  .ps-pane > .ps-seg button { min-height: 36px; height: 36px; }
+  .ps-sticky-foot .btn { padding-left: 8px; padding-right: 8px; font-size: 13px; }
+  .ps-sticky-foot { display: flex; flex-wrap: nowrap; align-items: stretch; gap: 6px; padding-top: 6px; padding-bottom: 6px; }
+  .ps-sticky-foot > * { flex: 1 1 0; min-width: 0; margin: 0; }
+  .ps-sticky-foot .ps-sign-more { flex: 1.3 1 0; display: flex; gap: 6px; }
+  .ps-sticky-foot .ps-sign-more .btn { flex: 1 1 0; min-width: 0; padding: 0 4px; font-size: 11.5px; line-height: 1.2; white-space: normal; }
+  .ps-sticky-foot .ps-sign-more .btn svg { display: none; }
+}
+@media (max-height: 500px) and (pointer: coarse) {
+  .ps-body input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="color"]), .ps-body select, .ps-body textarea { font-size: 16px !important; }
+}

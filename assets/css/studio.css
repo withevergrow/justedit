@@ -1595,6 +1595,7 @@ select.sx-input { padding-right: 28px; }
 @media (max-height: 500px) and (pointer: coarse) {
   .sx { left: env(safe-area-inset-left, 0px); right: env(safe-area-inset-right, 0px); }
   .sx-body { background: var(--side, var(--surface)); }
+  .sx[data-mode] .sx-cutbar { display: none; }   /* the mode's own bar is there */
   .sx-modal { padding: 6px max(12px, env(safe-area-inset-right, 0px)) 6px max(12px, env(safe-area-inset-left, 0px)); align-items: start; }
   .sx-modal-card, .sx-modal-card.is-big { max-height: calc(100dvh - 12px); height: auto; border-radius: 16px; }
   .sx-modal-card.is-big { height: calc(100dvh - 12px); }
@@ -1608,3 +1609,7 @@ select.sx-input { padding-right: 28px; }
   #sx-tabs .sx-rail-btn { min-height: 44px; flex-direction: row; gap: 6px; }
   .sx.sheet-open:not(.is-texting) .sx-tool { display: none; }
 }
+/* ---------- The keyboard is up (an iPhone: le-studio.js, html.sx-kb) ---------- */
+html.sx-kb .sx-modal { top: var(--vv-top, 0px); bottom: auto; height: var(--vv-h, 100%); box-sizing: border-box; }
+html.sx-kb .sx-modal > * { max-height: var(--vv-h, 100%) !important; }
+html.sx-kb .sx-pop.is-sheet { bottom: var(--vv-b, 0px); max-height: var(--vv-h, 100%) !important; }

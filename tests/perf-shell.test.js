@@ -407,7 +407,7 @@ module.exports = {
     await page.waitForTimeout(600);
     const g = await page.evaluate(() => { const r = document.getElementById('sx-grip').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2, motion: !!(window.LE.motion) }; });
     h.assert.equal(g.motion, false);
-    await h.touchDrag(page, { x: g.x, y: g.y }, { x: g.x, y: g.y - 200 }, 10);
+    await h.touchDrag(page, { x: g.x, y: g.y }, { x: g.x, y: g.y - 260 }, 10);
     await page.waitForTimeout(600);
     h.assert.equal(await page.evaluate(() => window.LEStudio.S.sheet), 'full');
     await page.evaluate(() => window.LEStudio.closePanel());

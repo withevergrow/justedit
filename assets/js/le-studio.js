@@ -512,6 +512,7 @@
     if (x) x.onclick = function () { closePop(); };
     placePop();
     bindPopSheet(p);
+    p.scrollTop = 0;   /* one box for every popover: it starts at its top, wherever the last one was left */
     requestAnimationFrame(function () { p.classList.add('is-on'); });
     if (opts.focus !== false) {
       var first = focusables(p).filter(function (n) { return isMenu || !/INPUT|TEXTAREA|SELECT/.test(n.tagName) || !coarse(); })[0];
@@ -645,6 +646,34 @@
     if (f) setTimeout(function () { if (!m.hidden && !m.contains(document.activeElement)) f.focus({ preventScroll: true }); }, 30);
     return body;
   }
+  /* An iPhone's keyboard covers the foot of the screen and changes nothing but visualViewport: the box that rises from the
+     bottom edge (Rename, the colours) lay under it, its field with it. While the keyboard is up, dialogs and popover sheets
+     end where it starts (studio.css html.sx-kb), and the field typed in is scrolled into what is left. */
+  (function () {
+    var vv = window.visualViewport, de = document.documentElement, t = 0;
+    if (!vv || !vv.addEventListener) return;
+    function reveal() {
+      var f = document.activeElement;
+      if (!f || !f.closest || !f.closest('.sx-modal, .sx-pop') || !/INPUT|TEXTAREA|SELECT/.test(f.tagName)) return;
+      for (var n = f.parentElement; n && n !== document.body; n = n.parentElement) {
+        if (n.scrollHeight <= n.clientHeight + 4 || !/auto|scroll/.test(getComputedStyle(n).overflowY)) continue;
+        var r = f.getBoundingClientRect(), b = n.getBoundingClientRect(), low = Math.min(b.bottom, vv.offsetTop + vv.height) - 12;
+        if (r.bottom > low) n.scrollTop += r.bottom - low;
+        return;
+      }
+    }
+    function fitKb() {
+      var h0 = de.clientHeight || innerHeight, on = coarse() && (vv.scale || 1) < 1.05 && h0 - vv.height > 120;
+      de.classList.toggle('sx-kb', on);
+      if (!on) return;
+      de.style.setProperty('--vv-top', Math.round(vv.offsetTop) + 'px');
+      de.style.setProperty('--vv-h', Math.round(vv.height) + 'px');
+      de.style.setProperty('--vv-b', Math.max(0, Math.round(h0 - vv.offsetTop - vv.height)) + 'px');
+      clearTimeout(t); t = setTimeout(reveal, 60);
+    }
+    vv.addEventListener('resize', fitKb);
+    vv.addEventListener('scroll', fitKb);
+  })();
   /* Big dialogs (opts.big: many fields, a preview beside the form): at least 80% of the screen (1280 px at most), a full-screen sheet on a phone,
      the head and this footer stay put and only the body scrolls. modalFoot() gives the footer (made on first call) for the one primary action. */
   function modalFoot() {

@@ -121,4 +121,37 @@ cases['375x667: the preview of a free photo shows its details, and a maker shows
   await page.context().close();
 };
 
+cases['iPhone keyboard: a small dialog and the colours end where the keyboard starts, with the field in sight'] = async ({ browser, base, h }) => {
+  const c = new mc.Crawler({ engine: 'chromium', size: '390x664', base });   /* it plays the keyboard by visualViewport, as Safari does */
+  await c.open(browser);
+  const page = c.page;
+  await page.evaluate(() => window.LEStudio.useSample());
+  await page.waitForTimeout(1200);
+  const seen = async (open, field, box) => {
+    await page.evaluate(open);
+    await page.waitForTimeout(900);
+    await page.locator(field).first().tap();
+    await page.evaluate(() => window.__kb(300));
+    await page.waitForTimeout(400);
+    const r = await page.evaluate(([f, b]) => { const q = document.querySelector(f).getBoundingClientRect(), w = document.querySelector(b).getBoundingClientRect(); return { top: q.top, bottom: q.bottom, box: w.bottom, room: window.visualViewport.height }; }, [field, box]);
+    h.assert(r.top >= 0 && r.bottom <= r.room && r.box <= r.room + 1, field + ': ' + JSON.stringify(r));
+    await page.evaluate(() => { document.activeElement.blur(); window.__kb(0); window.LEStudio.closePop(); window.LEStudio.closeModal(); });
+    await page.waitForTimeout(300);
+    h.assert(!(await page.evaluate(() => document.documentElement.classList.contains('sx-kb'))), 'the keyboard gone, nothing is left of it');
+  };
+  await seen("LEStudio.openModal('Rename', '<label>Name<input class=\"sx-input\"></label><button class=\"btn\">Rename</button>')", '.sx-modal input', '.sx-modal-card');
+  await seen("LEStudio.colorPop(document.querySelector('#sx-tool button'), { value: '#336699', title: 'Colour', onChange: function () {} })", '#sx-pop .sx-hex', '#sx-pop');
+  await c.ctx.close();
+};
+
+cases['390x664 recipe studio: the card that opens a photo keeps its whole button'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/recipes/studio/', 'phone');
+  await page.setViewportSize({ width: 390, height: 664 });
+  await page.waitForSelector('.rx-dropzone .btn');
+  await page.waitForTimeout(600);
+  const r = await page.evaluate(() => { const z = document.querySelector('.rx-dropzone').getBoundingClientRect(), b = document.querySelector('.rx-dropzone .btn').getBoundingClientRect(); return { zone: z.bottom, btn: b.bottom, h: b.height }; });
+  h.assert(r.h >= 40 && r.btn <= r.zone, JSON.stringify(r));
+  await page.context().close();
+};
+
 module.exports = cases;
