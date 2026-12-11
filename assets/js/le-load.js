@@ -94,16 +94,34 @@
     if (Object.prototype.hasOwnProperty.call(m.panels, linked)) return true;
     try { return typeof m.wrap.apps === 'function' && !!m.wrap.apps({ app: linked }, null); } catch (e) { return false; }
   }
-  function script(src) {
-    return new Promise(function (resolve, reject) {
-      var s = document.createElement('script');
+  /* One tag per module. It resolves when the file has run, and what a module needs done on arrival (landed, below) is
+     done in the tag's own load event, in the same task as the file ran. So a file that arrives after its wait was given
+     up (see within) still becomes a working module, and asking again while it is on its way waits for the same tag
+     instead of running the file twice. The chain inserts tags one at a time, which is what keeps them in order; the tag
+     itself is async, so one that never answers cannot hold back the files asked for after it (in-order tags would). */
+  function script(m) {
+    if (m.tagP) return m.tagP;
+    var src = m.src;
+    return (m.tagP = new Promise(function (resolve, reject) {
+      var s = document.createElement('script'), t0 = Date.now();
+      markSeen();
       s.src = src;
-      s.async = false;
+      s.async = true;
       s.setAttribute('data-le-deferred', '1');
-      s.onload = function () { unhint(src); resolve(); };
+      s.onload = function () { unhint(src); try { landed(m, t0); } catch (e) { console.error(e); } resolve(); };
       /* A failed tag is removed, so the next try asks the network again instead of reusing the error. */
-      s.onerror = function () { unhint(src); if (s.parentNode) s.parentNode.removeChild(s); reject(new Error('Could not load ' + src)); };
+      s.onerror = function () { unhint(src); m.tagP = null; if (s.parentNode) s.parentNode.removeChild(s); reject(new Error('Could not load ' + src)); };
       document.body.appendChild(s);
+    }));
+  }
+  /* A file that does not answer is given up on after a while (20 s; window.LE_LOAD_TIMEOUT_MS for tests): the wait fails
+     like a refused download, so the panel says so with Try again and the files queued behind it go ahead. A phone on a
+     weak signal otherwise sat on "Opening…" for good, and so did every tool opened after it (docs/PANELS.md). */
+  function loadLimit() { return typeof window.LE_LOAD_TIMEOUT_MS === 'number' ? window.LE_LOAD_TIMEOUT_MS : 20000; }
+  function within(p, what) {
+    return new Promise(function (resolve, reject) {
+      var t = setTimeout(function () { var e = new Error('No answer for ' + what); e.code = 'timeout'; reject(e); }, loadLimit());
+      p.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
     });
   }
   function style(href) {
@@ -120,11 +138,45 @@
       document.head.appendChild(l);
     });
   }
-  function counts() { var H = hooks(), o = {}; Object.keys(H).forEach(function (k) { o[k] = (H[k] || []).length; }); return o; }
   function ctx() { var c = window.LEStudio; return c && c.scene ? c : null; }
   function list(v) { return v == null ? [] : Array.isArray(v) ? v : [v]; }
-  function runNew(name, before, args) {
-    (hooks()[name] || []).slice(before[name] || 0).forEach(function (fn) { try { fn.apply(null, args); } catch (e) { console.error(e); } });
+  /* Hooks a module adds are run once when it arrives. "Added by it" = not seen before: every hook that exists is marked
+     just before a module's file is asked for and again once its own have run. (By identity, not by position in the
+     list: files can now arrive out of the order they were asked in.) */
+  var seenHooks = {};
+  function seenSet(name) { return seenHooks[name] || (seenHooks[name] = new WeakSet()); }
+  function markSeen() { var H = hooks(); Object.keys(H).forEach(function (k) { var set = seenSet(k); (H[k] || []).forEach(function (fn) { set.add(fn); }); }); }
+  function takeNew(name) {
+    var set = seenSet(name);
+    return (hooks()[name] || []).filter(function (fn) { if (set.has(fn)) return false; set.add(fn); return true; });
+  }
+  function runNew(name, args, fns) {
+    (fns || takeNew(name)).forEach(function (fn) { try { fn.apply(null, args); } catch (e) { console.error(e); } });
+  }
+  /* A module's file has run. */
+  function landed(m, t0) {
+    if (m.loaded) return;
+    m.loaded = true;
+    m.state = 'loaded';
+    m.error = null;
+    m.ms = Date.now() - t0;
+    var c = ctx();
+    if (c) {
+      /* The studio already fired 'init' (and maybe 'ready'): run the hooks this module added, once. */
+      runNew('init', [c]);
+      if (ready.fired) runNew('ready', [c, ready.arg]);
+      (m.replay || []).forEach(function (name) {
+        var q = (m.buffered && m.buffered[name]) || [], fns = takeNew(name);
+        q.forEach(function (args) { runNew(name, [c].concat(args), fns); });
+      });
+      chromeSoon(m);
+      var open = c.S && c.S.panel;
+      if (open && (m.panels[open] || m.rerender.indexOf(open) >= 0 || m.wrap[open]) && c.renderPanel) try { c.renderPanel(true); } catch (e) { console.error(e); }
+    }
+    markSeen();
+    m.buffered = null;
+    if (typeof m.after === 'function') try { m.after(c); } catch (e) { console.error(e); }
+    emit(m.id, 'loaded');
   }
 
   /* The rail (and the toolbar, for modules with retool) is redrawn once for a burst of arriving modules, not once per
@@ -168,39 +220,21 @@
     var m = byId[id];
     if (!m) return Promise.reject(new Error('Unknown module ' + id));
     if (m.p) return m.p;
+    if (m.loaded) return (m.p = Promise.resolve());   /* (its file arrived after its wait had been given up) */
     var deps = m.deps.map(function (d) { return need(d); });
     if (urgent()) hintModule(m);
     m.state = 'loading';
     m.tries = (m.tries || 0) + 1;
     emit(m.id, 'loading');
-    var p = Promise.all(deps).then(function () {
+    /* Two limits (within): one on this module's own turn in the chain, so a file that never answers lets the next one
+       go; one on the whole wait, turn in the queue included, so the person who asked is never kept longer than that. */
+    var p = within(Promise.all(deps).then(function () {
       return (chain = chain.catch(function () {}).then(function () {
         if (m.loaded) return;
-        var before = counts();
-        var t0 = Date.now();
-        return (m.css ? style(m.css) : Promise.resolve()).then(function () { return script(m.src); }).then(function () {
-          m.loaded = true;
-          m.state = 'loaded';
-          m.ms = Date.now() - t0;
-          var c = ctx();
-          if (c) {
-            /* The studio already fired 'init' (and maybe 'ready'): run the hooks this module added, once. */
-            runNew('init', before, [c]);
-            if (ready.fired) runNew('ready', before, [c, ready.arg]);
-            (m.replay || []).forEach(function (name) {
-              var q = (m.buffered && m.buffered[name]) || [];
-              q.forEach(function (args) { runNew(name, before, [c].concat(args)); });
-            });
-            chromeSoon(m);
-            var open = c.S && c.S.panel;
-            if (open && (m.panels[open] || m.rerender.indexOf(open) >= 0 || m.wrap[open]) && c.renderPanel) try { c.renderPanel(true); } catch (e) { console.error(e); }
-          }
-          m.buffered = null;
-          if (typeof m.after === 'function') try { m.after(c); } catch (e) { console.error(e); }
-          emit(m.id, 'loaded');
-        });
+        /* (what happens when the file has run: landed, above) */
+        return within((m.css ? style(m.css) : Promise.resolve()).then(function () { return m.loaded ? null : script(m); }), m.label || m.id);
       }));
-    });
+    }), m.label || m.id);
     m.p = p;
     p.catch(function (err) {
       console.warn(err && err.message ? err.message : err);

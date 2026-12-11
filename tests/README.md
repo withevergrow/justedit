@@ -30,6 +30,7 @@ Prefer asserting on the scene document (`h.doc(page)`) over pixels. Test at desk
 |---|---|
 | `smoke.test.js` | every main page loads clean at desktop and phone size |
 | `studio-core.test.js` | start screen, size presets, opening photos (chooser, drop, paste), text, elements, selection, move/resize/rotate with real pointer events, group/align/order/lock/duplicate/delete, undo/redo, clipboard, zoom, shortcuts |
+| `panel-machine.test.js` | the panel state machine (docs/PANELS.md): seeded random walks with faults on phone and desktop (`tests/lib/panel-walk.js`), newest request wins, a panel that throws, a tool whose file never arrives, a drag whose end is lost, dropped transitionend; the owner's iPhone path and a walk in WebKit when Playwright WebKit is installed (`PLAYWRIGHT_BROWSERS_PATH=0` if it lives in node_modules), else `skip:` |
 | `studio-edit.test.js` | crop, flip, adjust, filters, effects, text effects, format painter, frames and grids, draw tools, templates, resize (Fill/Fit/Stretch), size history, replace-all, pages, layers panel |
 | `studio-export.test.js` | PNG/JPG/WebP/PDF downloads (type and dimensions, multi-page PDF), autosave and reload, `.leproject` round trip, version history, delete |
 | `studio-phone.test.js` | 390x844 and 360x740 with touch: tab bar, sheets and snapping, touch editing, tap targets, no sideways scroll |

@@ -95,7 +95,9 @@
     var flying = null;   /* cancel() of the transition in flight */
     var raf = 0, cap = 0, known = false, early = 0;
     var rd = o.ride && o.ride.el && typeof o.ride.y === 'function' ? o.ride : null, comp = 0;   /* the rider; its make-up shift */
-    var readers = o.root && o.readers ? [el].concat(o.readers).filter(Boolean) : [];   /* only where asked: a page that clears its own variable on the root would be left with the sheet's old copy */
+    /* Only when asked for (o.readers): a page that clears the variable on its root itself, to fall back on its
+       stylesheet's own size (the Recipes studio), must not find an old value left on the sheet. */
+    var readers = o.root && o.readers ? [el].concat(o.readers).filter(Boolean) : [];
     el.classList.add('le-sheet');
 
     function rideY(px) { try { var y = +rd.y(px); return isFinite(y) ? y : 0; } catch (e) { return 0; } }
@@ -331,8 +333,27 @@
     global.addEventListener('pointercancel', function (e) { if (liveGrab) liveGrab.cancel(e); }, true);
   }
   var NOGRAB = 'input, textarea, [contenteditable=""], [contenteditable="true"], [role="slider"], [data-sheet-nodrag]';
+  /* A drag whose end never arrives. Phones lose a pointerup now and then (the pressed node is drawn again, the app is
+     switched away mid-drag, a system gesture takes the touch). A drag is never left open: it ends, as a cancel would, on
+     the next press anywhere, when the last finger leaves the screen (touchend is a second witness to the same lift), when
+     the page is hidden or loses focus, or after LOST_MS with no event from its pointer. Without this the sheet stayed
+     under a finger that had gone and no later drag could start (docs/PANELS.md, invariant 7). */
+  var LOST_MS = 4000, grabs = [], lostOn = false;
+  function lostListen() {
+    if (lostOn || !global.addEventListener) return;
+    lostOn = true;
+    function all(why, e) { for (var i = 0; i < grabs.length; i++) grabs[i](why, e); }
+    global.addEventListener('pointerdown', function (e) { all('press', e); }, true);
+    ['touchend', 'touchcancel'].forEach(function (n) {
+      /* after the pointerup of the same lift has had its turn */
+      global.addEventListener(n, function (e) { if (!e.touches || !e.touches.length) global.setTimeout(function () { all('lift'); }, 60); }, true);
+    });
+    global.addEventListener('blur', function () { all('away'); });
+    global.addEventListener('pagehide', function () { all('away'); });
+    if (d && d.addEventListener) d.addEventListener('visibilitychange', function () { if (d.hidden) all('away'); });
+  }
   function grab(o) {
-    var st = null, eat = 0;
+    var st = null, eat = 0, dog = 0;
     var handles = [].concat(o.handles || []).filter(Boolean);
     function bodyEl() { return typeof o.body === 'function' ? o.body() : o.body; }
     function stamp(e) { return e.timeStamp > 0 ? e.timeStamp : (global.performance ? global.performance.now() : Date.now()); }
@@ -362,9 +383,22 @@
     function follow(px) { if (o.follow) o.follow(px); else o.sheet.follow(px); }
     function close(v) { if (o.close) o.close({ velocity: v }); else { var s = sizes(), n = order(s)[0]; if (n) o.go(n, { velocity: v }); } }
     function start(e, mode) {
-      st = { y: e.clientY, x: e.clientX, h: 0, id: e.pointerId, ring: [], s: sizes(), mode: mode, on: mode === 'handle', t: e.target };
+      st = { y: e.clientY, x: e.clientX, h: 0, id: e.pointerId, ring: [], s: sizes(), mode: mode, on: mode === 'handle', t: e.target, at: Date.now() };
       if (st.on) { st.h = shown(); if (o.begin) o.begin(st.s); }
       sample(st, e);
+      watch();
+    }
+    /* (see LOST_MS above) */
+    function watch() { global.clearTimeout(dog); dog = global.setTimeout(function () { lost('idle'); }, LOST_MS); }
+    function lost(why, e) {
+      if (!st) return;
+      if (why === 'press' && (!e || e.pointerId === st.id || Date.now() - st.at < 30)) return;   /* its own press, or the same press heard twice */
+      if (why === 'lift' && st.ring.length && Date.now() - st.at < 80) return;
+      var s0 = st, last = s0.ring[s0.ring.length - 1];
+      global.clearTimeout(dog);
+      if (!s0.on) { st = null; done(); return; }
+      up({ type: 'pointercancel', pointerId: s0.id, clientY: last ? last.y : s0.y, currentTarget: null, lost: why });
+      done();
     }
     function blocked(n, stop) {
       for (; n && n.nodeType === 1; n = n.parentElement) {
@@ -410,6 +444,7 @@
     }
     function move(e) {
       if (!st || e.pointerId !== st.id) return;
+      watch();
       sample(st, e);
       if (!st.on) {
         var dx = e.clientX - st.x, dy = e.clientY - st.y;
@@ -427,7 +462,8 @@
       if (!st || e.pointerId !== st.id) return;
       var s0 = st;
       st = null;
-      if (s0.mode === 'handle') { try { if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {} }
+      global.clearTimeout(dog);
+      if (s0.mode === 'handle' && e.currentTarget) { try { if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {} }
       if (!s0.on) return;
       var hgt = s0.h - (e.clientY - s0.y), moved = Math.abs(e.clientY - s0.y);
       /* Lifted within a few px of where the sheet took over: the browser still makes a click of it, so it is a tap. The
@@ -479,11 +515,16 @@
     };
     var host = o.host || (handles[0] && handles[0].parentElement) || bodyEl();
     if (host && (o.body || o.handle)) {
+      /* The click a drag on a tile would end with is dropped (eat). Only that one: a phone sends no click after a drag,
+         so the mark is taken off by the next press and can never swallow the tap that follows. */
+      host.addEventListener('pointerdown', function () { eat = 0; }, true);
       host.addEventListener('pointerdown', onBody);
       host.addEventListener('touchmove', function (e) { if (st && st.on && st.mode === 'body' && e.cancelable) e.preventDefault(); }, { passive: false });
       host.addEventListener('click', function (e) { if (eat && Date.now() - eat < 400) { eat = 0; e.preventDefault(); e.stopPropagation(); } }, true);
     }
-    return { busy: function () { return !!(st && st.on); }, cancel: function () { st = null; } };
+    grabs.push(lost);
+    lostListen();
+    return { busy: function () { return !!(st && st.on); }, held: function () { return !!st; }, cancel: function () { st = null; global.clearTimeout(dog); done(); } };
   }
 
   /* ---------- A sheet that sizes itself: its own height, a peek, full ----------
