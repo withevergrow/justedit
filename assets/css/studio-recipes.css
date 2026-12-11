@@ -71,7 +71,7 @@
   .sxr-card:hover .sxr-orig, .sxr-orig:focus-visible, .sxr-orig[aria-pressed="true"] { opacity: 1; }
   .sxr-orig:focus-visible { outline: 2px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 4px var(--focus-ring, #3F67D9); }
   .sxr-orig:hover { background: rgba(19, 19, 19, 0.82); }
-  .sxr-card .sxr-orig[aria-pressed="true"] { background: #fff; color: #17131F; }
+  .sxr-card .sxr-orig[aria-pressed="true"] { background: var(--primary, #0369DA); color: var(--on-primary, #fff); }
 }
 .sxr-card.is-on .sxr-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
 .sxr-card.is-flash .sxr-art { animation: sxr-flash 1.2s var(--ease-out, ease) 1; }

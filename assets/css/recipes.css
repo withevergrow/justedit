@@ -118,7 +118,7 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
   .rx-card:hover .rx-orig, .rx-orig:focus-visible, .rx-orig[aria-pressed="true"] { opacity: 1; }
   .rx-orig:focus-visible { outline: 2px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 4px var(--focus-ring, #3F67D9); }
   .rx-orig:hover { background: rgba(23, 19, 31, 0.86); }
-  .rx-orig[aria-pressed="true"] { background: #fff; color: #17131F; }
+  .rx-orig[aria-pressed="true"] { background: var(--primary, #0369DA); color: var(--on-primary, #fff); }
 }
 .rx-tile.is-failed .rx-tile-art::after { content: "Preview not available"; position: absolute; inset: 0; display: grid; place-items: center; padding: 6px; font-size: 11px; color: var(--muted); text-align: center; }
 .rx-tile.is-none .rx-tile-art { background-color: var(--surface-2); }

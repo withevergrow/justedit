@@ -969,15 +969,25 @@
      panel was drawn, about 330 nodes and 150 listeners each). So every new registration first clears out the ones whose
      node has gone. */
   var WIN = [];
+  /* A listener lives while its node is on the page. One whose node was on the page and is gone is let go at the next
+     listener made (it would keep the whole closed panel alive); a node not yet on the page gets 5 s to arrive. */
   function winOn(type, h, node, nodeOf) {
     WIN = WIN.filter(function (w) {
-      var n = w.node || (w.nodeOf && w.nodeOf());
-      if ((n && n.isConnected) || Date.now() - w.at < 5000) return true;   /* (a node just made may not be on the page yet) */
+      if (winSeen(w)) return true;
+      if (!w.seen && Date.now() - w.at < 5000) return true;   /* (a node just made may not be on the page yet) */
       window.removeEventListener(w.type, w.h);
       return false;
     });
     window.addEventListener(type, h);
-    WIN.push({ type: type, h: h, node: node || null, nodeOf: nodeOf || null, at: Date.now() });
+    var w = { type: type, h: h, node: node || null, nodeOf: nodeOf || null, at: Date.now(), seen: false };
+    WIN.push(w);
+    var tries = 0;
+    (function look() { if (!winSeen(w) && ++tries < 300 && WIN.indexOf(w) >= 0) requestAnimationFrame(look); })();   /* (checked each frame until it is on the page) */
+  }
+  function winSeen(w) {
+    var n = w.node || (w.nodeOf && w.nodeOf());
+    if (n && n.isConnected) { w.seen = true; return true; }
+    return false;
   }
   function listen(host, fn) {
     var on = {

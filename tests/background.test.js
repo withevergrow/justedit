@@ -101,8 +101,8 @@ cases['photo background: panel fit modes, rotate, flip, blur, dim, adjust land i
   await clickText(page, '.sxb-hero-act', 'Replace');
   h.assert(await page.evaluate(() => !document.getElementById('sx-modal').hidden), 'Replace opens the photo picker');
   await page.evaluate((id) => {
-    const t = [...document.querySelectorAll('#sx-modal .sx-thumb')];
-    t[t.length - 1].click();
+    /* Uploads list the latest first (photo-add): the photo just added is the first tile. */
+    document.querySelector('#sx-modal .sx-rep-grid:not(.sx-rep-all) .sx-thumb').click();
   }, other);
   await page.waitForTimeout(400);
   b = await bg(page);

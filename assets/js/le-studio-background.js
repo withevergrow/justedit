@@ -1409,8 +1409,11 @@
     }
     fillMine();
     var seen = Object.keys(assets).length;
+    /* (let go once the panel is closed: s is marked when it is on the page, and a node never shown goes after 5 s) */
+    var born = Date.now();
+    setTimeout(function () { if (s.isConnected) s._was = true; }, 0);
     window.addEventListener('le-photos', function on() {
-      if (!s.isConnected) { if (s._was) window.removeEventListener('le-photos', on); return; }
+      if (!s.isConnected) { if (s._was || Date.now() - born > 5000) window.removeEventListener('le-photos', on); return; }
       s._was = true;
       setTimeout(function () { var k = c.S.project ? Object.keys(c.S.project.assets || {}).length : seen; if (s.isConnected && k !== seen) { seen = k; fillMine(); } }, 60);
     });
