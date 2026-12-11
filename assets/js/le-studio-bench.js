@@ -53,6 +53,7 @@
           '<span class="bench-zoom" role="group" aria-label="Zoom"><button type="button" data-z="fit" aria-pressed="true">Fit</button><button type="button" data-z="1" aria-pressed="false">100%</button><button type="button" data-z="3" aria-pressed="false">300%</button></span></div></div>' +
       '<aside class="bench-side"><div class="bench-grip" aria-hidden="true"></div><p class="bench-status" aria-live="polite"></p><div class="bench-ask" role="alertdialog" aria-label="Question" hidden></div><div class="bench-body"></div><p class="bench-priv">' + esc(o.sub || '') + '</p></aside></div>';   /* the line under the title, where a phone has no room for it */
     document.body.appendChild(root);
+    document.body.classList.add('bench-open');   /* studio-bench.css: the studio's message bar shows above the workspace */
     document.documentElement.style.overflow = 'hidden';
     var stage = root.querySelector('.bench-stage'), cv = stage.querySelector('canvas');
     stage.setAttribute('aria-label', o.stageLabel || 'Your photo. Scroll or pinch to zoom. Keys: plus, minus, 0 to fit, arrows to move, C for before and after.');
@@ -275,6 +276,7 @@
       if (onWide) window.removeEventListener('resize', onWide);
       if (ro) ro.disconnect();
       root.remove();
+      if (!document.querySelector('.bench')) document.body.classList.remove('bench-open');
       document.documentElement.style.overflow = overflow || '';
       if (o.closed) o.closed(result);
       if (ret && ret.isConnected && ret.focus) { try { ret.focus(); } catch (e) { /* gone */ } }

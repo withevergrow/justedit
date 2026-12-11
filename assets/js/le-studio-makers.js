@@ -154,6 +154,13 @@
       return mine ? plainValues(mine) : null;
     });
   }
+  /* The values the person typed themselves and the maker accepts (a half-typed date or link is left out). */
+  function typedOnly(F) {
+    var out = {}, bad = {};
+    (M.validate(F.m.id, clone(F.values)).errors || []).forEach(function (e) { if (!e.required) bad[e.key] = 1; });
+    Object.keys(F.typed || {}).forEach(function (k) { if (!bad[k] && F.values[k] !== undefined) out[k] = F.values[k]; });
+    return out;
+  }
   function rememberValues(F, vals) {
     var m = F.m, out = {}, n = 0;
     m.inputs.forEach(function (inp) {
@@ -491,6 +498,7 @@
         '<button type="submit" class="btn btn-gold mk-make">' + (F.edit ? 'Remake page' : 'Make it') + '</button></footer>' +
         '</div></div>');
       document.body.appendChild(F.node);
+      document.body.classList.add('mk-open');   /* studio-makers.css: the toast rises above this sheet */
       F.form = F.node.querySelector('.mk-form');
       F.canvas = F.node.querySelector('.mk-canvas');
       if (F.plan.steps.length > 1) {
@@ -557,6 +565,7 @@
       F.node.addEventListener('keydown', function (e) { if (e.key === 'Escape') { e.stopPropagation(); close(); } });
       F.node.addEventListener('click', function (e) { if (e.target === F.node) close(); });
       F.prevFocus = document.activeElement;
+      F.offView = watchView(F);
       requestAnimationFrame(function () { F.node.classList.add('is-on'); focusFirst(F); });
       if (F.edit && c && c.scene) {
         var d = c.scene.toJSON();
@@ -576,6 +585,10 @@
     F.token++;
     clearTimeout(F.timer);
     ST.form = null;
+    document.body.classList.remove('mk-open');
+    if (F.offView) F.offView();
+    /* Closed without making: what was typed comes back next time ("From last time"), like after a make. */
+    if (!F.made && !F.edit && F.typed && Object.keys(F.typed).length) try { rememberValues(F, typedOnly(F)); } catch (e) {}
     if (F.picker) { clearTimeout(F.picker.timer); if (F.picker.io) F.picker.io.disconnect(); F.picker.queue = []; }
     if (F.offProfile) F.offProfile();
     if (F.switcher && F.switcher.destroy) try { F.switcher.destroy(); } catch (e) {}
@@ -1183,6 +1196,47 @@
     F.form.scrollTop = 0;
     focusFirst(F);
   }
+  /* The on-screen keyboard. Android shrinks the window (the stylesheet's short-screen rules then apply by themselves);
+     iOS keeps the window and covers its lower part, which only visualViewport tells. Either way: the sheet ends where
+     the keyboard starts, so Make it stays in reach, the preview gets small (.is-kbd), and the field being typed in is
+     brought between the two. */
+  function watchView(F) {
+    var vv = window.visualViewport, node = F.node, raf = 0, settle = 0;
+    function typing() { var a = document.activeElement; return !!(a && node.contains(a) && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) && !/^(checkbox|radio|file|color|button|range)$/.test(a.type || '')); }
+    function fit() {
+      raf = 0;
+      if (ST.form !== F) return;
+      var cover = vv ? Math.max(0, window.innerHeight - vv.height - vv.offsetTop) : 0;
+      var kb = cover > 120 && typing();
+      node.style.top = kb ? Math.round(vv.offsetTop) + 'px' : '';
+      node.style.bottom = kb ? 'auto' : '';
+      node.style.height = kb ? Math.round(vv.height) + 'px' : '';
+      var was = node.classList.contains('is-kbd');
+      var short = kb || (typing() && coarse() && window.innerHeight < 560 && window.innerWidth < 900);
+      node.classList.toggle('is-kbd', short);
+      fitStrip(F);
+      if (short && (!was || kb)) { reveal(); clearTimeout(settle); settle = setTimeout(function () { if (ST.form === F && node.classList.contains('is-kbd')) reveal(); }, 260); }   /* again once the smaller preview has settled */
+    }
+    function reveal() {
+      var a = document.activeElement, body = node.querySelector('.mk-body'), pv = node.querySelector('.mk-preview');
+      if (!a || !body || !body.contains(a) || !pv) return;
+      var r = a.getBoundingClientRect(), b = body.getBoundingClientRect(), top = pv.getBoundingClientRect().bottom + 8, bottom = b.bottom - 8;
+      if (r.top < top) body.scrollTop -= top - r.top;
+      else if (r.bottom > bottom) body.scrollTop += Math.min(r.bottom - bottom, r.top - top);
+    }
+    function later() { if (!raf) raf = requestAnimationFrame(fit); }
+    function focused() { later(); setTimeout(later, 350); }
+    if (vv) { vv.addEventListener('resize', later); vv.addEventListener('scroll', later); }
+    window.addEventListener('resize', later);
+    node.addEventListener('focusin', focused);
+    node.addEventListener('focusout', focused);
+    return function () {
+      if (vv) { vv.removeEventListener('resize', later); vv.removeEventListener('scroll', later); }
+      window.removeEventListener('resize', later);
+      if (raf) cancelAnimationFrame(raf);
+      clearTimeout(settle);
+    };
+  }
   function focusFirst(F) {
     if (!F.form) return;
     var f;
@@ -1334,8 +1388,10 @@
     refreshThumbs(F);
     var token = ++F.token;
     var busy = F.node.querySelector('.mk-busy');
+    /* Busy shows with the tap (not after the wait below); the picture on screen stays until the next one is ready. */
+    if (busy) busy.hidden = false;
+    previewFail(F, false);
     F.timer = setTimeout(function () {
-      if (busy) busy.hidden = false;
       var vals = clone(F.values);
       images(F.c, F.m, vals).then(function (imgs) {
         if (token !== F.token) return null;
@@ -1354,19 +1410,52 @@
         });
       }).then(function (cv) {
         if (!cv || token !== F.token) return;
+        if (!cv.width || !cv.height) throw new Error('empty picture');
         cv.className = 'mk-render';
         F.canvas.innerHTML = '';
         F.canvas.appendChild(cv);
+        fitStrip(F);
         if (busy) busy.hidden = true;
         showErrors(F, []);
       }).catch(function (err) {
         if (token !== F.token) return;
         if (busy) busy.hidden = true;
-        if (err && err.errors) showErrors(F, err.errors.filter(function (e) { return !e.required; }));
+        /* A value the maker refuses is shown under its field; anything else (the picture could not be drawn: memory, a
+           photo that will not open) is said over the preview, with the last good picture left in place. */
+        if (err && err.errors) { showErrors(F, err.errors.filter(function (e) { return !e.required; })); return; }
+        if (window.console && console.warn) console.warn('maker preview', err);
+        previewFail(F, true);
       });
     }, ms == null ? 180 : ms);
   }
 
+  /* "The preview could not be updated" over the preview, with Try again. The form and Make it keep working. */
+  function previewFail(F, on) {
+    var host = F.node && F.node.querySelector('.mk-preview');
+    if (!host) return;
+    var n = host.querySelector('.mk-pfail');
+    if (!on) { if (n) n.remove(); return; }
+    if (n) return;
+    n = el('<p class="mk-pfail" role="alert"><span>The preview could not be updated. Your details are safe.</span><button type="button" class="btn btn-ghost btn-sm mk-retry">Try again</button></p>');
+    n.querySelector('button').onclick = function () { schedule(F, 0); };
+    host.appendChild(n);
+  }
+  /* Several pages on a phone: fitted to the width they would be a few millimetres tall, so the strip keeps a readable
+     height and scrolls sideways, with the next page peeking in (studio-makers.css .is-strip). Run again when the
+     window changes (a turned phone, the keyboard). */
+  function fitStrip(F) {
+    var cv = F.canvas && F.canvas.querySelector('canvas.mk-render'), wide = false;
+    if (!cv) return;
+    cv.style.height = '';
+    F.canvas.classList.remove('is-strip');
+    if (cv._strip && phoneSheet()) {
+      var pb = F.canvas.getBoundingClientRect();
+      wide = pb.width > 0 && pb.height > 0 && pb.width * cv.height / cv.width < pb.height * 0.6;
+      if (wide) cv.style.height = Math.round(Math.max(72, Math.min(pb.height, pb.width * 0.8 / (cv._ratio || 1)))) + 'px';
+    }
+    F.canvas.classList.toggle('is-strip', wide);
+  }
+  function phoneSheet() { try { return window.matchMedia('(max-width: 899px)').matches && !window.matchMedia('(max-height: 520px) and (min-width: 560px)').matches; } catch (e) { return false; } }
   var PREVIEW_PAGES = 6;
   /* "5 pages" (or "50 pages · first 6 shown") over the preview of a multi-page make. */
   function pagesNote(F, n) {
@@ -1386,6 +1475,8 @@
     out.width = Math.max(1, w - gap); out.height = hh;
     var g = out.getContext('2d'), x = 0;
     list.forEach(function (c) { var cw = Math.round(c.width * hh / c.height); g.drawImage(c, x, 0, cw, hh); x += cw + gap; });
+    out._strip = list.length;
+    out._ratio = list[0].width / list[0].height;
     return out;
   }
   /* Build warnings of kind 'input' (layer = an input key) show as a note under that field, e.g. "this link is long". */
@@ -1423,6 +1514,7 @@
     var btn = F.node.querySelector('.mk-make');
     btn.disabled = true;
     btn.textContent = 'Making…';
+    makeFail(F, '');
     return ingestSamples(c, m, v.values).then(function (finalVals) {
       return images(c, m, finalVals).then(function (imgs) {
         return M.build(m.id, finalVals, { style: F.style, size: F.size, images: imgs, names: namesOf(c, m, finalVals), brand: buildBrand(F) });
@@ -1430,16 +1522,28 @@
     }).then(function (out) {
       var pages = out.pages.map(function (pg) { var n = normalize(pg); n.maker.sig = M.signature(n.layers); return n; });
       var edit = F.edit;
+      F.made = true;
       close();
       place(c, pages, out.name, edit);
       return pages[0];
     }).catch(function (err) {
       F.making = false;
+      if (ST.form !== F) return null;
       btn.disabled = false;
-      btn.textContent = F.edit ? 'Remake page' : 'Make it';
-      c.toast((err && err.message) || 'That could not be made.');
+      btn.textContent = 'Try again';
+      if (window.console && console.warn) console.warn('maker make', err);
+      makeFail(F, ((err && err.message) || 'That could not be made.') + ' Nothing you typed is lost.');
       return null;
     });
+  }
+  /* Why Make it did not make it, above the button (role=alert). Empty text takes it away. */
+  function makeFail(F, text) {
+    var foot = F.node && F.node.querySelector('.mk-foot');
+    if (!foot) return;
+    var n = foot.querySelector('.mk-fail');
+    if (!text) { if (n) n.remove(); return; }
+    if (!n) { n = el('<p class="mk-warn mk-fail" role="alert"></p>'); foot.insertBefore(n, foot.firstChild); }
+    n.textContent = text;
   }
   /* Placing a make. One mechanism for every maker, one page or many:
      - a new make goes on the current page when it is empty, else on new pages after the run the current page belongs to;

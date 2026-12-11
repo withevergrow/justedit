@@ -107,3 +107,6 @@
 }
 @media (max-width: 420px) { .bench-acts .btn:not(.btn-gold) svg, .bench-top [data-act="cancel"] svg { display: none; } }
 @media (prefers-reduced-motion: reduce) { .bench-bar i { transition: none; } .bench-bar.is-ind i { animation: none; width: 100%; opacity: .5; } }
+
+/* A message while the workspace is open ("This photo is still loading") shows above it, not under it. */
+body.bench-open .sx-toast { z-index: 1300; }

@@ -313,6 +313,18 @@
   }
 
   /* ---------- the dialog ---------- */
+  /* A modal dialog is drawn above everything else on the page, the studio's message bar included: while this one is open
+     the bar moves inside it, so "Choose photos first" or "The zip could not be made" is seen, not hidden under it. */
+  function liftToast(c, dlg) {
+    var t = c && c.E && c.E.toast;
+    if (!t || !dlg || t.parentNode === dlg) return;
+    var home = t.parentNode, next = t.nextSibling;
+    dlg.appendChild(t);
+    dlg.addEventListener('close', function back() {
+      dlg.removeEventListener('close', back);
+      if (t.parentNode === dlg && home) home.insertBefore(t, next && next.parentNode === home ? next : null);
+    });
+  }
   function say(t) { var n = UI && UI.dlg.querySelector('.bw-live'); if (n) n.textContent = t; }
   function open(c, opts) {
     c = c || window.LEStudio;
@@ -320,6 +332,7 @@
     if (UI && UI.dlg.isConnected) {
       if (opts.recipe && R.find(opts.recipe)) { S.source = 'r:' + opts.recipe; S.strength = null; }
       if (!UI.dlg.open) UI.dlg.showModal();
+      liftToast(c, UI.dlg);
       render();
       return api;
     }
@@ -374,6 +387,7 @@
     dlg.addEventListener('close', function () { if (UI && UI.dlg === dlg && !UI.closing) close(true); });
     if (c && c.S) c.S.onBatchFiles = function (files) { if (!UI) open(c); addFiles(files); };
     dlg.showModal();
+    liftToast(c, dlg);
     render();
     setTimeout(function () { var b = dlg.querySelector('.bw-drop-btn'); if (b && dlg.open) b.focus(); }, 40);
     return api;

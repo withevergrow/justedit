@@ -108,6 +108,16 @@
   var db = null, subs = [], listSubs = [], mirrored = '';
   function ls() { try { return global.localStorage || null; } catch (e) { return null; } }
   function newId() { return 'p-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
+  /* Someone who has saved no details has an empty profile that is not stored, so it used to get a new id on every page
+     load and "From last time" (filed by id) was lost on a reload. The id of that empty profile is kept, once something
+     is remembered under it. */
+  var FIRST = 'le-business-first';
+  function firstId() {
+    var s = ls(), v = null;
+    try { v = s ? s.getItem(FIRST) : null; } catch (e) { v = null; }
+    return v && /^p-[a-z0-9]{6,40}$/.test(v) ? v : newId();
+  }
+  function keepFirst(id) { var s = ls(); try { if (s && !s.getItem(STORE)) s.setItem(FIRST, id); } catch (e) { /* blocked: this page only */ } }
   function load() {
     if (db) return db;
     var s = ls(), raw = null, o = null;
@@ -122,11 +132,11 @@
       var po = null;
       try { po = old ? parse(old) : null; } catch (e) { po = null; }
       var p0 = sanitize(po);
-      if (!p0.id) p0.id = newId();
+      if (!p0.id) p0.id = firstId();
       list.push(p0);
       migrate = !isEmpty(p0);
     }
-    if (!list.length) { var b = blank(); b.id = newId(); list.push(b); }
+    if (!list.length) { var b = blank(); b.id = firstId(); list.push(b); }
     var act = o && typeof o.active === 'string' && list.some(function (p) { return p.id === o.active; }) ? o.active : list[0].id;
     db = { v: 2, active: act, profiles: list };
     if (migrate) persist();
@@ -747,6 +757,7 @@
       ks.slice(0, ks.length - RECENT_KINDS).forEach(function (k) { delete mine[k]; });
     }
     recentSave();
+    keepFirst(pid);
     return true;
   }
   /* [data, …] newest first (copies), at most n (default and most 5). */

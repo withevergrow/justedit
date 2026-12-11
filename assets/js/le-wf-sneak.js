@@ -606,10 +606,22 @@
     return out;
   }
   var UI = null;
+  /* A modal dialog is drawn above everything else on the page, the studio's message bar included: while this one is open
+     the bar moves inside it, so "Choose photos first" or "The zip could not be made" is seen, not hidden under it. */
+  function liftToast(c, dlg) {
+    var t = c && c.E && c.E.toast;
+    if (!t || !dlg || t.parentNode === dlg) return;
+    var home = t.parentNode, next = t.nextSibling;
+    dlg.appendChild(t);
+    dlg.addEventListener('close', function back() {
+      dlg.removeEventListener('close', back);
+      if (t.parentNode === dlg && home) home.insertBefore(t, next && next.parentNode === home ? next : null);
+    });
+  }
   function open(c, opts) {
     c = c || window.LEStudio;
     opts = opts || {};
-    if (UI && UI.dlg.isConnected) { if (!UI.dlg.open) UI.dlg.showModal(); return UI; }
+    if (UI && UI.dlg.isConnected) { if (!UI.dlg.open) UI.dlg.showModal(); liftToast(c, UI.dlg); return UI; }
     var start = opts.kit ? validateKit(opts.kit) : null;
     var K = start && start.ok ? start.kit : (kits()[0] || defaults());
     var S = { kit: JSON.parse(JSON.stringify(K)), files: [], favs: [], urls: [], logo: null, job: null, result: null, remember: true };
@@ -899,6 +911,7 @@
     if (opts.files) addFiles(opts.files);
     drawGrid(); paint(true);
     dlg.showModal();
+    liftToast(c, dlg);
     setTimeout(function () { var b = $('[data-a="pick"]'); if (b) b.focus(); }, 40);
     UI.addFiles = addFiles; UI.go = go; UI.close = close; UI.paint = paint;
     return UI;
