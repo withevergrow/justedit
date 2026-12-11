@@ -11,9 +11,9 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..');
 const cases = {};
 
-const OWNED = ['studio', 'studio-shell', 'pdf-studio', 'le-panelkit', 'le-studio-home', 'recipes', 'convert', 'expert', 'le-icon-motion', 'le-motion'];
+const OWNED = ['studio', 'studio-shell', 'pdf-studio', 'le-panelkit', 'le-studio-home', 'recipes', 'convert', 'expert', 'le-icon-motion', 'le-motion', 'le-feedback'];
 /* What may be eased. Colours are paint on one element and never move anything; visibility only times a hide. */
-const ALLOWED = /^(none|transform|opacity|color|background-color|border-color|border-(top|right|bottom|left)-color|outline-color|text-decoration-color|fill|stroke|visibility)$/;
+const ALLOWED = /^(none|transform|scale|translate|rotate|opacity|color|background-color|border-color|border-(top|right|bottom|left)-color|outline-color|text-decoration-color|fill|stroke|visibility)$/;
 /* Named exceptions in the owned files, each with its reason. */
 const EXCEPT = [
   { file: 'recipes.css', sel: /\.rx-tile-art img\.is-after/, prop: 'clip-path', why: 'the before/after reveal on a look tile: paint only, on one picture, while the pointer is over it' },

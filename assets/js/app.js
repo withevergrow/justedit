@@ -381,6 +381,26 @@
 
   skinIcons();
 
+  /* Feedback for every press (assets/js/le-feedback.js + assets/css/le-feedback.css, docs/FEEDBACK.md): pressed, waiting,
+     done, failed. Asked for after the first paint, or at the first touch or key if that comes sooner; never a blocking tag. */
+  (function () {
+    var done = false, EV = ['pointerdown', 'touchstart', 'keydown'];
+    function go() {
+      if (done) return;
+      done = true;
+      EV.forEach(function (k) { document.removeEventListener(k, go, true); });
+      var l = document.createElement('link');
+      l.rel = 'stylesheet'; l.href = base() + 'assets/css/le-feedback.css'; l.setAttribute('data-le-feedback', '');
+      document.head.appendChild(l);
+      var sc = document.createElement('script');
+      sc.src = base() + 'assets/js/le-feedback.js'; sc.async = true;
+      document.head.appendChild(sc);
+    }
+    EV.forEach(function (k) { document.addEventListener(k, go, true); });
+    function painted() { (window.requestAnimationFrame || setTimeout)(function () { setTimeout(go, 0); }); }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', painted); else painted();
+  })();
+
   /* Icon micro-interactions (assets/css/le-icon-motion.css + assets/js/le-icon-motion.js): never on the first paint. They load
      when the page is idle after the load event, or at the first pointer or keyboard use, whichever comes first. */
   (function () {

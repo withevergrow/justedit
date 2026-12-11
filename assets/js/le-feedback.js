@@ -1,0 +1,427 @@
+/* JustEdit feedback: nothing a person presses ever looks dead. How it works, the API and the rules: docs/FEEDBACK.md.
+   Loaded by app.js on every page after the first paint. Styles: assets/css/le-feedback.css. ES2018, no dependencies.
+   LE.fb.busy(el, promise, { label, stop }) / run(el, fn) / track(promise, el) / progress(el, 0..1, text) / ok(el, word) /
+   fail(el, words, retry) / stale(el, promise) / pop(el) / ring(rect) / clear(el). data-fb makes an element pressable; data-fb="off" opts out. */
+(function (w) {
+  'use strict';
+  var d = w.document, LE = w.LE = w.LE || {};
+  if (LE.fb || !d || !d.addEventListener || !w.Promise || !w.performance) return;
+  var TAP = 'button,a[href],summary,label,[role="button"],[role="tab"],[role="menuitem"],[role="menuitemradio"],[role="option"],[role="switch"],[data-cmd],[data-act],[data-fb],input[type="button"],input[type="submit"]';
+  var WAIT = 150, WORDS = 1000, LONG = 8000, DOG = 30000, DOG_X = 120000, GRACE = 90, TICK = 900;
+  var SAY = { tool: 'Getting this ready', net: 'Loading', file: 'Reading your file', save: 'Preparing your file', go: 'Opening the page' };
+  var live = [], cur = null, last = null, down = null, note = null, noteFor = null, beatId = 0, touch = false;
+  var stats = { busy: 0, dog: 0 }, OWN = /\bis-(busy|loading|wait|working)\b/;
+  var mq = w.matchMedia ? w.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+  function now() { return w.performance.now(); }
+  function tap(t) {
+    for (t = t && t.closest ? t.closest(TAP) : null; t; t = t.parentElement && t.parentElement.closest(TAP)) {
+      if (t.tagName === 'LABEL' && !(t.control && /file|checkbox|radio/.test(t.control.type))) continue;
+      return t.disabled || t.getAttribute('aria-disabled') === 'true' || t.closest('[data-fb="off"]') ? null : t;
+    }
+    return null;
+  }
+  function find(el) { for (var i = 0; i < live.length; i++) if (live[i].el === el) return live[i]; return null; }
+  function press(el) {
+    var P = find(el);
+    if (!P) { P = { el: el, t0: now(), life: now(), n: 0 }; live.push(P); beat(); }
+    return P;
+  }
+  function put(n, el) {
+    ((el.closest && el.closest('dialog[open]')) || d.body).appendChild(n);
+    if (n.showPopover) try { n.setAttribute('popover', 'manual'); n.showPopover(); } catch (e) { n.removeAttribute('popover'); }
+  }
+  function place(P) {
+    var r = P.el.getBoundingClientRect(), s = P.o.style;
+    s.left = r.left + 'px'; s.top = r.top + 'px'; s.width = r.width + 'px'; s.height = r.height + 'px';
+    return r;
+  }
+  function show(P, delay, cls) {
+    var el = P.el, o = P.o;
+    if (o && o.isConnected && !cls) return o;
+    if (!el.isConnected) return null;
+    var r = el.getBoundingClientRect();
+    if (r.width < 4 || r.height < 4) return null;
+    var cs = getComputedStyle(el);
+    if (o) o.remove();
+    o = P.o = d.createElement('div');
+    o.className = 'le-fb' + (cls || P.cls ? ' ' + (cls || P.cls) : '');
+    o.innerHTML = '<i></i>';
+    if (cs.direction === 'rtl') o.dir = 'rtl';
+    o.style.cssText = 'border-radius:' + cs.borderRadius + ';color:' + cs.color + ';--d:' + Math.max(0, Math.round(delay)) + 'ms';
+    put(o, el);
+    place(P);
+    return o;
+  }
+  function clear(P) {
+    var i = live.indexOf(P), o = P.o;
+    if (i >= 0) live.splice(i, 1);
+    P.dead = 1;
+    P.o = null;
+    if (o) { o.classList.add('is-out'); setTimeout(function () { o.remove(); }, 120); }
+    if (P.aria) { P.el.removeAttribute('aria-busy'); P.el.removeAttribute('data-le-fb'); }
+    if (cur === P) cur = null;
+    if (down === P) down = null;
+    if (noteFor === P) words(null);
+    if (P.end) P.end();
+  }
+  function words(P, text, more, btn, fn) {
+    var n = note;
+    if (!P) { if (n) n.remove(); noteFor = null; return; }
+    if (!n) {
+      n = note = d.createElement('div');
+      n.setAttribute('role', 'status');
+      n.setAttribute('aria-live', 'polite');
+      n.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON' && n.fn) { e.stopPropagation(); n.fn(); } });
+    }
+    n.className = 'le-fb-note' + (P === 1 ? ' is-sr' : '');
+    n.textContent = '';
+    n.appendChild(d.createElement('span')).textContent = text;
+    if (more) n.appendChild(d.createElement('small')).textContent = more;
+    if (btn) { var b = n.appendChild(d.createElement('button')); b.type = 'button'; b.textContent = btn; b.setAttribute('data-fb', 'off'); }
+    n.fn = fn;
+    noteFor = P;
+    try { n.hidePopover(); } catch (e) {}
+    put(n, P === 1 ? d.body : P.el);
+    if (P === 1) { setTimeout(function () { if (noteFor === 1) words(null); }, 4000); return; }
+    var r = P.el.getBoundingClientRect(), nw = n.offsetWidth, nh = n.offsetHeight, vw = d.documentElement.clientWidth, vh = w.innerHeight;
+    var y = r.height > 140 ? r.bottom - nh - 12 : r.bottom + 8;
+    if (y + nh > vh - 8) y = r.top - nh - 8;
+    n.style.left = Math.max(8, Math.min(vw - nw - 8, r.left + r.width / 2 - nw / 2)) + 'px';
+    n.style.top = Math.max(8, y) + 'px';
+  }
+  function label(P) { return (P.label || SAY[P.kind] || 'Working on it') + '…'; }
+  function add(P, p, kind, mine) {
+    if (!P || P.dead || !p || typeof p.then !== 'function') return p;
+    P.n++;
+    P.life = now();
+    if (kind && (!P.kind || mine)) P.kind = kind;
+    if (mine) P.x = 1;
+    if (kind === 'tool' || kind === 'go') P.g = 1;
+    if (!P.b) {
+      P.b = now();
+      stats.busy++;
+      /* A control that draws its own spinner keeps it; the wait is still followed. */
+      if (P.el.hasAttribute('aria-busy') || OWN.test(P.el.className)) { if (P.o) P.o.remove(); P.o = null; }
+      else { P.aria = 1; P.el.setAttribute('data-le-fb', ''); P.el.setAttribute('aria-busy', 'true'); show(P, WAIT - (now() - P.t0)); }
+    }
+    var end = function (bad) {
+      return function (e) {
+        P.life = now();
+        if (bad && mine && !(e && e.name === 'AbortError')) P.bad = e || 1;
+        if (--P.n <= 0) setTimeout(function () { if (P.n <= 0 && !P.dead) finish(P); }, GRACE);
+      };
+    };
+    p.then(end(0), end(1));
+    return p;
+  }
+  function finish(P) {
+    if (P.ok) return tick(P);
+    var bad = P.bad, el = P.el;
+    clear(P);
+    if (bad) fail(el, P.msg || (bad && bad.userMessage), P.retry);
+  }
+  function tick(P) {
+    var el = P.el, msg = P.ok === 1 ? '' : P.ok;
+    P.ok = P.n = 0;
+    P.tk = 1;
+    var o = show(P, 0, 'is-ok');
+    if (P.aria) { P.aria = 0; el.removeAttribute('aria-busy'); el.removeAttribute('data-le-fb'); }
+    if (noteFor === P) words(null);
+    if (o) {
+      var r = el.getBoundingClientRect(), ic = el.querySelector('svg, img'), q = ic && ic.getBoundingClientRect(), b = d.createElement('b');
+      var onIcon = q && q.width >= 10 && q.width <= 40 && q.height <= 40;
+      b.style.left = (onIcon ? q.left + q.width / 2 - r.left : o.dir === 'rtl' ? 8 : r.width - 8) + 'px';
+      b.style.top = (onIcon ? q.top + q.height / 2 - r.top : 6) + 'px';
+      b.innerHTML = '<svg viewBox="0 0 20 20"><path d="M6 10.4l2.7 2.7L14 7.4"/></svg>';
+      o.appendChild(b);
+    }
+    if (touch && navigator.vibrate) try { navigator.vibrate(10); } catch (e) {}
+    if (msg) setTimeout(function () { swap(el, msg); }, 0);
+    setTimeout(function () { if (!P.dead) clear(P); }, TICK);
+  }
+  function swap(el, msg) {
+    var tw = d.createTreeWalker(el, 4), t, one = null, n = 0;
+    while ((t = tw.nextNode())) if (t.nodeValue.trim()) { one = t; n++; }
+    if (n !== 1 || msg.length > 14 || el.textContent.toLowerCase().indexOf(msg.toLowerCase()) >= 0) { words(1, msg); return; }
+    var old = one.nodeValue, wd = el.style.minWidth;
+    el.style.minWidth = el.getBoundingClientRect().width + 'px';
+    one.nodeValue = msg;
+    words(1, msg);
+    setTimeout(function () { if (one.nodeValue === msg) one.nodeValue = old; el.style.minWidth = wd; }, 1500);
+  }
+  function fail(el, msg, retry) {
+    var P = find(el);
+    if (P) clear(P);
+    if (!el || !el.isConnected) return;
+    P = { el: el, t0: 0 };
+    show(P, 0, 'is-bad');
+    setTimeout(function () { if (P.o) P.o.remove(); if (noteFor === P) words(null); }, msg || retry ? 6000 : 600);
+    if (!mq.matches && el.animate) try { el.animate({ translate: ['0', '-5px', '4px', '-2px', '0'] }, { duration: 320, easing: 'ease-out' }); } catch (e) {}
+    setTimeout(function () {
+      if (!P.o || (!msg && d.querySelector('.toast.show, .sx-toast:not([hidden]), [role="alert"]:not(:empty)'))) return;
+      words(P, msg || 'That did not work.', '', 'Try again', function () { words(null); if (retry) retry(); else el.click(); });
+    }, msg ? 0 : 350);
+  }
+  function beat() {
+    if (beatId) return;
+    beatId = setInterval(function () {
+      if (!live.length) { clearInterval(beatId); beatId = 0; return; }
+      var t = now();
+      live.slice().forEach(function (P) {
+        var el = P.el;
+        if (!el.isConnected) {
+          var c = P.b && (el.id || el.getAttribute('data-cmd')), twin = c && (el.id ? d.getElementById(c) : d.querySelector('[data-cmd="' + c.replace(/"/g, '') + '"]'));
+          if (!twin || find(twin)) return clear(P);
+          P.el = twin;
+          if (P.aria) { twin.setAttribute('data-le-fb', ''); twin.setAttribute('aria-busy', 'true'); }
+        }
+        if (!P.b) { if (t - P.t0 > 2500 && P !== down && !P.tk) clear(P); return; }
+        if (t - P.life > (P.x ? DOG_X : DOG)) { stats.dog++; if (w.console) console.warn('le-feedback: gave up waiting on', el); return clear(P); }
+        if (P.o && OWN.test(el.className)) { P.o.remove(); P.o = null; }
+        if (P.o) place(P);
+        var age = P.cls ? 0 : t - P.b;
+        if (age > LONG && P.w !== 2) {
+          P.w = 2;
+          words(P, P.pt || label(P), 'Still working. A slow connection or an older phone takes longer.', P.stop ? 'Stop' : '', function () { var s = P.stop; clear(P); if (s) s(); });
+        } else if (age > WORDS && !P.w) { P.w = 1; words(P, P.pt || label(P)); }
+      });
+    }, 250);
+  }
+  function all(fn) { live.slice().forEach(fn); }
+  /* On a slow link a file that arrives is a sign of life: the watchdog only ends a wait when nothing at all has moved. */
+  if (w.PerformanceObserver) try { new w.PerformanceObserver(function () { var t = now(); live.forEach(function (P) { P.life = t; }); }).observe({ type: 'resource' }); } catch (e) {}
+  var cap = { capture: true, passive: true };
+  d.addEventListener('touchstart', function () {}, cap);
+  d.addEventListener('pointerdown', function (e) {
+    touch = e.pointerType === 'touch';
+    if (e.button || !e.isPrimary) return;
+    var t = tap(e.target);
+    if (!t || find(t)) return;
+    var P = down = press(t);
+    show(P, WAIT);
+    /* A finger: browsers hold :active back for a moment in case it is a scroll. A button-sized control answers at once. */
+    /* A finger: browsers hold :active back in case it is a scroll. A button-sized control answers at once, a wide one
+       30 ms later (a delay in the stylesheet, so a busy page cannot hold it up). */
+    t.setAttribute('data-le-down', t.offsetHeight < 120 && t.offsetWidth < w.innerWidth * 0.7 ? '' : 'w');
+    P.h = setTimeout(function () { if (down === P && !P.c && P.o) P.o.style.animationPlayState = 'paused'; }, 120);
+  }, cap);
+  function up(e) {
+    var P = down;
+    if (!P) return;
+    clearTimeout(P.h);
+    setTimeout(function () { P.el.removeAttribute('data-le-down'); }, e.type === 'pointerup' ? 120 : 0);
+    if (P.o) P.o.style.animationPlayState = '';
+    setTimeout(function () { if (!P.c && !P.b && !P.tk && !P.dead) clear(P); if (down === P) down = null; }, 0);
+  }
+  d.addEventListener('pointerup', up, cap);
+  d.addEventListener('pointercancel', up, cap);
+  function open(P) {
+    P.c = 1;
+    cur = last = P;
+    /* Only work begun by the click itself belongs to it; later links of the chain join while it is still pending. */
+    setTimeout(function () { if (cur === P && !P.n) cur = live.filter(function (x) { return x.n > 0; }).pop() || null; }, 0);
+    setTimeout(function () { if (!P.n && !P.b && !P.tk && !P.dead) clear(P); }, 50);
+  }
+  w.addEventListener('click', function (e) {
+    if (!e.isTrusted) return;
+    var t = tap(e.target), P = t && find(t);
+    if (!t) return;
+    if (P && P.b && P.n > 0 && (P.g || (P.x && now() - P.t0 >= WAIT))) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (!P) { P = press(t); show(P, WAIT); }
+    open(P);
+  }, true);
+  function going(P) {
+    if (!P || P.dead || P.go) return;
+    P.go = 1;
+    P.stop = function () { w.stop(); };
+    add(P, new Promise(function (res) { P.end = res; setTimeout(res, 12000); }), 'go');
+  }
+  w.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href]');
+    if (!a || !cur || cur.el !== tap(e.target) || e.defaultPrevented || e.button || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if ((a.target && a.target !== '_self') || a.hasAttribute('download') || !/^https?:$/.test(a.protocol)) return;
+    if (a.origin === location.origin && a.pathname === location.pathname && a.search === location.search) return;
+    going(cur);
+  });
+  if (w.navigation && w.navigation.addEventListener) w.navigation.addEventListener('navigate', function (e) {
+    if (e.hashChange || e.downloadRequest != null || (e.destination && e.destination.sameDocument) || e.navigationType === 'reload') return;
+    going(cur || (last && !last.dead ? last : null));
+  });
+  w.addEventListener('pageshow', function (e) { if (e.persisted) all(clear); });
+  d.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
+    var el = last && last.el.isConnected && now() - last.t0 < 6e5 ? last.el : tap(t.parentElement) || t;
+    var P = press(el);
+    P.t0 = now();
+    show(P, WAIT);
+    open(P);
+  }, true);
+  d.addEventListener('drop', function (e) {
+    var t = e.target && e.target.closest && (e.target.closest('.dropzone,.tl-drop,[data-fb]') || tap(e.target) || (e.target.parentElement && e.target.parentElement !== d.body ? e.target : null));
+    if (!t || !e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
+    var P = press(t);
+    P.t0 = now();
+    show(P, WAIT);
+    open(P);
+  }, true);
+  var moved = 0;
+  function again() { if (!moved && live.length) moved = w.requestAnimationFrame(function () { moved = 0; all(function (P) { if (P.o) place(P); }); if (noteFor && noteFor !== 1) words(null); }); }
+  w.addEventListener('scroll', again, cap);
+  w.addEventListener('resize', again, cap);
+  /* A slider whose preview cannot keep up (a frame over 150 ms after a move): a bar on the preview, nothing otherwise. */
+  var lag = null, lagT = 0;
+  function lagEnd() { lagT = 0; if (lag && lag.o) lag.o.remove(); lag = null; }
+  d.addEventListener('input', function (e) {
+    if (!e.target || e.target.type !== 'range') return;
+    var t0 = now();
+    w.requestAnimationFrame(function () {
+      if (now() - t0 < WAIT) return;
+      clearTimeout(lagT);
+      lagT = setTimeout(lagEnd, 500);
+      if (lag) return;
+      var best = null, a = 1e4;
+      [].forEach.call(d.querySelectorAll('canvas'), function (c) { var r = c.getBoundingClientRect(), s = r.width * r.height; if (s > a && r.bottom > 0 && r.top < w.innerHeight) { a = s; best = c; } });
+      if (best) show(lag = { el: best }, 0, 'is-lag');
+    });
+  }, cap);
+  function hook(o, name, kind, done) {
+    var f = o && o[name];
+    if (typeof f !== 'function' || f.__fb) return;
+    var g = o[name] = function () {
+      var r = f.apply(this, arguments), P = cur || (done && last && last.el.isConnected && now() - last.t0 < 2e4 ? last : null);
+      if (P) {
+        if (done && r && r.then) r.then(function () { ok(P.el, done === 1 ? '' : done); }, function () {});
+        else if (done) ok(P.el, done === 1 ? '' : done);
+        else add(P, r, kind);
+      }
+      return r;
+    };
+    g.__fb = 1;
+  }
+  function until(node, kind) {
+    if (cur) add(cur, new Promise(function (res) { node.addEventListener('load', res, { once: true }); node.addEventListener('error', res, { once: true }); node.addEventListener('loadend', res, { once: true }); }), kind);
+  }
+  hook(w, 'fetch', 'net');
+  hook(w, 'createImageBitmap', 'file');
+  if (w.Response) ['json', 'text', 'blob', 'arrayBuffer'].forEach(function (n) { hook(w.Response.prototype, n, 'net'); });
+  if (w.Blob) ['arrayBuffer', 'text'].forEach(function (n) { hook(w.Blob.prototype, n, 'file'); });
+  if (w.OffscreenCanvas) hook(w.OffscreenCanvas.prototype, 'convertToBlob', 'save');
+  if (w.HTMLImageElement) hook(w.HTMLImageElement.prototype, 'decode', 'file');
+  if (w.FileReader) ['readAsDataURL', 'readAsArrayBuffer', 'readAsText'].forEach(function (n) {
+    var f = w.FileReader.prototype[n];
+    w.FileReader.prototype[n] = function () { until(this, 'file'); return f.apply(this, arguments); };
+  });
+  if (w.HTMLCanvasElement) (function (proto, f) {
+    proto.toBlob = function (cb) {
+      var a = arguments, res;
+      if (cur && typeof cb === 'function') {
+        add(cur, new Promise(function (r) { res = r; }), 'save');
+        a = [].slice.call(a);
+        a[0] = function (b) { res(); cb(b); };
+      }
+      return f.apply(this, a);
+    };
+  })(w.HTMLCanvasElement.prototype, w.HTMLCanvasElement.prototype.toBlob);
+  (function (proto, ds) {
+    if (!ds || !ds.set || !ds.configurable) return;
+    Object.defineProperty(proto, 'src', { configurable: true, enumerable: ds.enumerable, get: ds.get, set: function (v) {
+      if (cur && typeof v === 'string' && /^(blob|data):/.test(v) && !this.isConnected) until(this, 'file');
+      ds.set.call(this, v);
+    } });
+  })(w.HTMLImageElement && w.HTMLImageElement.prototype, w.HTMLImageElement && Object.getOwnPropertyDescriptor(w.HTMLImageElement.prototype, 'src'));
+  if (w.MutationObserver) new MutationObserver(function (recs) {
+    if (!cur) return;
+    recs.forEach(function (r) {
+      [].forEach.call(r.addedNodes, function (n) {
+        if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && n.rel === 'stylesheet')) until(n, 'tool');
+      });
+    });
+  }).observe(d.head, { childList: true });
+  var mods = {};
+  w.addEventListener('le-load', function (e) {
+    var x = e.detail || {}, P = cur;
+    if (x.state === 'loading' && P) {
+      var m = LE.modules && LE.modules.list && LE.modules.list().filter(function (y) { return y.id === x.id; })[0];
+      if (m && !P.lx) {
+        /* name the tool that was asked for, not the parts it needs first */
+        (P.ml = P.ml || []).push(m);
+        var top = P.ml.filter(function (a) { return a.label && !P.ml.some(function (b) { return b.deps.indexOf(a.id) >= 0; }); })[0];
+        if (top) P.label = 'Downloading ' + top.label;
+      }
+      add(P, new Promise(function (res) { (mods[x.id] = mods[x.id] || []).push(res); }), 'tool');
+    } else if (x.state !== 'loading' && mods[x.id]) { mods[x.id].forEach(function (f) { f(); }); mods[x.id] = null; }
+  });
+  function wire() {
+    var IT = w.IT;
+    if (IT) { hook(IT, 'download', '', 1); hook(IT, 'celebrate', '', 1); hook(IT, 'copy', '', 'Copied'); hook(IT, 'loadImage', 'file'); hook(IT, 'loadPixels', 'file'); hook(IT, 'canvasToBlob', 'save'); }
+    if (navigator.clipboard) hook(navigator.clipboard, 'writeText', '', 'Copied');
+    if (LE.exportImage) hook(LE, 'exportImage', 'save');
+  }
+  wire();
+  w.addEventListener('load', wire);
+  var SP = w.LEStudioPanels, layers = -1;
+  if (SP) ((SP._hooks = SP._hooks || {}).history = SP._hooks.history || []).push(function (c) {
+    var sc = c && c.scene, n = sc && sc._doc && sc._doc.layers ? sc._doc.layers.length : -1, was = layers;
+    layers = n;
+    if (was < 0 || n !== was + 1 || !last || now() - last.t0 > 4000) return;
+    setTimeout(function () { try { var id = sc.selection()[0], r = id && sc.screenRect(id); if (r && r.width > 4) LE.fb.ring(r); } catch (e) {} }, 60);
+  });
+  function ok(el, msg) {
+    var P = el && (find(el) || (el.isConnected ? press(el) : null));
+    if (!P) return;
+    P.ok = msg || P.ok || 1;
+    if (P.n <= 0) tick(P);
+  }
+  function busy(el, p, o) {
+    o = o || {};
+    if (!el || !el.isConnected) return p;
+    var P = press(el);
+    if (o.label) P.label = P.lx = o.label;
+    if (o.stop) P.stop = o.stop;
+    if (o.message) P.msg = o.message;
+    if (o.retry) P.retry = o.retry;
+    if (o.cls) P.cls = o.cls;
+    if (o.now) P.t0 = now() - WAIT;
+    return add(P, p, o.kind, 1);
+  }
+  LE.fb = {
+    busy: busy,
+    track: function (p, el) { return el ? busy(el, p) : add(cur, p, '', 1); },
+    run: function (el, fn, o) {
+      o = o || {};
+      o.now = 1;
+      return busy(el, new Promise(function (res, rej) {
+        var go = function () { if (go) { var f = fn; go = fn = null; try { res(f()); } catch (e) { rej(e); } } };
+        w.requestAnimationFrame(function () { w.requestAnimationFrame(function () { if (go) go(); }); });
+        setTimeout(function () { if (go) go(); }, 120);
+      }), o);
+    },
+    progress: function (el, v, text) {
+      var P = el ? find(el) : last;
+      if (!P || !P.o || P.dead) return;
+      P.life = now();
+      if (v != null) { P.o.classList.add('is-p'); P.o.style.setProperty('--p', Math.max(0, Math.min(1, v))); } else P.o.classList.remove('is-p');
+      if (text && text !== P.pt) { P.pt = text; if (P.w && noteFor === P) note.firstChild.textContent = text; }
+    },
+    ok: ok,
+    fail: fail,
+    stale: function (el, p) { return busy(el, p, { cls: 'is-stale' }); },
+    ring: function (r) {
+      var o = d.createElement('div');
+      o.className = 'le-fb is-new';
+      o.style.cssText = 'left:' + r.left + 'px;top:' + r.top + 'px;width:' + r.width + 'px;height:' + r.height + 'px;border-radius:6px;--d:0ms';
+      put(o, d.body);
+      setTimeout(function () { o.remove(); }, TICK);
+    },
+    pop: function (el) {
+      if (!el || !el.isConnected) return;
+      var P = { el: el };
+      if (show(P, 0, 'is-new')) setTimeout(function () { if (P.o) P.o.remove(); }, TICK);
+      if (!mq.matches && el.animate) try { el.animate({ scale: ['0.96', '1'], opacity: ['0.6', '1'] }, { duration: 200, easing: 'cubic-bezier(0.23, 1, 0.32, 1)' }); } catch (e) {}
+    },
+    clear: function (el) { if (el) { var P = find(el); if (P) clear(P); } else all(clear); },
+    pending: function () { return live.filter(function (P) { return P.b; }).map(function (P) { return P.el; }); },
+    stats: stats
+  };
+})(window);

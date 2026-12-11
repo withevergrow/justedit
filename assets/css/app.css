@@ -2949,9 +2949,10 @@ body.le-menu-open { overflow: hidden; }
 @media (hover: hover) { .btn-danger:hover { background: var(--err-soft); border-color: var(--err); } }
 .btn-danger svg { color: var(--err); }
 /* Loading: keep the width, swap the label for a small spinner. */
-.btn.is-loading, .btn[aria-busy="true"] { color: transparent !important; pointer-events: none; }
-.btn.is-loading > *, .btn[aria-busy="true"] > * { visibility: hidden; }
-.btn.is-loading::after, .btn[aria-busy="true"]::after {
+/* (A wait shown by le-feedback.js, data-le-fb, keeps the label: its bar is laid over the button.) */
+.btn.is-loading, .btn[aria-busy="true"]:not([data-le-fb]) { color: transparent !important; pointer-events: none; }
+.btn.is-loading > *, .btn[aria-busy="true"]:not([data-le-fb]) > * { visibility: hidden; }
+.btn.is-loading::after, .btn[aria-busy="true"]:not([data-le-fb])::after {
   content: "";
   position: absolute;
   left: 50%;
@@ -2964,7 +2965,7 @@ body.le-menu-open { overflow: hidden; }
   border-color: var(--muted) transparent var(--muted) var(--muted);
   animation: le-spin 0.8s linear infinite;
 }
-.btn-primary.is-loading::after, .btn-gold.is-loading::after, .btn-primary[aria-busy="true"]::after, .btn-gold[aria-busy="true"]::after { border-color: var(--on-primary) transparent var(--on-primary) var(--on-primary); }
+.btn-primary.is-loading::after, .btn-gold.is-loading::after, .btn-primary[aria-busy="true"]:not([data-le-fb])::after, .btn-gold[aria-busy="true"]:not([data-le-fb])::after { border-color: var(--on-primary) transparent var(--on-primary) var(--on-primary); }
 @keyframes le-spin { to { transform: rotate(360deg); } }
 .btn-ghost { background: transparent; box-shadow: none; }
 @media (hover: hover) { .btn-ghost:hover { background: var(--surface-2); } }

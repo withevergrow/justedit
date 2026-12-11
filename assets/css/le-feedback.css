@@ -1,0 +1,70 @@
+/* JustEdit feedback (assets/js/le-feedback.js, docs/FEEDBACK.md): press, waiting, done, failed. One look for every page.
+   Only transform, scale and opacity move, so the compositor keeps them going while the page's own thread is busy. */
+
+/* Press: everything that can be tapped gives a little, in the same frame. `scale` multiplies with a control's own
+   transform, so nothing that is placed by transform jumps. --le-fb-s: 1 opts a control out. */
+:where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], [data-le-down]) { transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1); }
+:where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], [data-le-down]):where(:not(:disabled, [aria-disabled="true"], [data-fb="off"])):where(:active, [data-le-down]) { scale: var(--le-fb-s, 0.97); transition-duration: 60ms; }
+/* Wide things (cards, rows, drop areas) give less, or they would lurch. */
+:where(.dropzone, .tl-drop, [data-fb="wide"], li > a[href]):active, :where([data-le-down="w"]) { --le-fb-s: 0.985; }
+/* Controls that already press by transform keep their own amount. */
+:where(.btn, .sx-tb, .sx-iconbtn, .sx-tile, .sx-piece, .sx-chip, .pk-tile, .pk-chip, .pk-sw, .pk-iconbtn, .ps-ib, .ps-tile, .ps-chip, .pa-tile, .tl-chip, .tl-ibtn, .tl-rel, .tl-hub, .icon-btn, .le-icon, .le-search, .le-brand, .le-press, .ls-tile):active { --le-fb-s: 1; }
+/* On a phone sheet a control that changes size under the finger can lose the next tap (studio.css): it dims instead. */
+@media (pointer: coarse) {
+  :where(.sx-pop.is-sheet, #sx-panel-body, .ps-panel) :where(button, a[href], [role="button"], [data-cmd]):where(:not(:disabled)):where(:active, [data-le-down]) { scale: none; opacity: 0.72; }
+}
+
+/* Waiting: a veil and a moving bar laid over the very thing that was pressed (its size, corners and ink colour are set
+   inline). It is put on screen at the press with its fade held back 150 ms (--d), so a job that blocks the page still
+   gets its busy state on time; a job that finishes first never shows it. */
+.le-fb { position: fixed; inset: auto; z-index: 2147483000; box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; pointer-events: none; contain: strict; opacity: 0; animation: le-fb-in 90ms linear var(--d, 150ms) forwards; }
+.le-fb::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.07; }
+.le-fb > i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: currentColor; opacity: 0.9; transform-origin: 0 50%; animation: le-fb-run 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
+.le-fb[dir="rtl"] > i { transform-origin: 100% 50%; animation-direction: reverse; }
+.le-fb.is-out { animation: le-fb-out 110ms linear forwards; }
+@keyframes le-fb-in { to { opacity: 1; } }
+@keyframes le-fb-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes le-fb-run { from { transform: translateX(-40%) scaleX(0.4); } to { transform: translateX(100%) scaleX(0.4); } }
+/* Real progress: the bar is as long as the work done (--p, 0 to 1). */
+.le-fb.is-p > i { animation: none; transform: scaleX(var(--p, 0)); transition: transform 200ms cubic-bezier(0.23, 1, 0.32, 1); }
+
+/* A preview that is being drawn again: the old picture stays, dimmed, under a soft sweep. */
+.le-fb.is-stale::before { background: var(--bg, #fff); opacity: 0.45; }
+.le-fb.is-stale > i { top: 0; height: auto; opacity: 1; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%); animation: le-fb-sweep 1.4s linear infinite; }
+@keyframes le-fb-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+:where([data-le-down="w"]) { transition-delay: 30ms; }
+
+/* A slider's preview that is behind: only the bar, so the picture can still be judged. */
+.le-fb.is-lag::before { display: none; }
+.le-fb.is-lag { color: var(--primary, #0369DA) !important; }
+
+/* Done: a tick over the control's icon (or at its end) for about 900 ms. Failed: a red wash, once. New: a ring that fades. */
+.le-fb.is-ok, .le-fb.is-bad, .le-fb.is-new { overflow: visible; contain: layout; animation: le-fb-hold 900ms linear forwards; }
+.le-fb.is-ok::before, .le-fb.is-ok > i, .le-fb.is-bad > i, .le-fb.is-new > i { display: none; }
+.le-fb.is-bad { animation-duration: 600ms; }
+.le-fb.is-bad::before { border-radius: inherit; background: var(--err, #C92F33); opacity: 0.18; }
+.le-fb.is-new { box-shadow: 0 0 0 2px var(--primary, #0369DA), 0 0 0 6px color-mix(in srgb, var(--primary, #0369DA) 24%, transparent); }
+.le-fb.is-new::before { border-radius: inherit; background: var(--primary, #0369DA); opacity: 0.1; }
+@keyframes le-fb-hold { 0% { opacity: 0; } 10%, 82% { opacity: 1; } 100% { opacity: 0; } }
+.le-fb > b { position: absolute; width: 20px; height: 20px; margin: -10px 0 0 -10px; border-radius: 50%; background: var(--ok, #016D3C); color: var(--surface, #fff); box-shadow: 0 0 0 2px var(--surface, #fff); animation: le-fb-pop 220ms cubic-bezier(0.23, 1, 0.32, 1) both; }
+.le-fb > b svg { display: block; width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 12; stroke-dashoffset: 12; animation: le-fb-draw 260ms cubic-bezier(0.23, 1, 0.32, 1) 90ms forwards; }
+@keyframes le-fb-pop { from { transform: scale(0.5); opacity: 0; } }
+@keyframes le-fb-draw { to { stroke-dashoffset: 0; } }
+
+/* What is happening, in plain words: after a second of waiting, next to the control. Also the one live region. */
+.le-fb-note { position: fixed; inset: auto; z-index: 2147483001; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; width: max-content; max-width: min(320px, calc(100vw - 16px)); margin: 0; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--ink, #1D1D1F); color: var(--bg, #fff); box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4); font: 550 13px/1.35 var(--font, system-ui, sans-serif); font-variant-numeric: tabular-nums; text-align: start; overflow: visible; animation: le-fb-in 140ms linear both; }
+.le-fb-note small { flex-basis: 100%; font-size: 12px; font-weight: 400; opacity: 0.82; }
+.le-fb-note button { min-height: 32px; padding: 0 12px; border: 1px solid currentColor; border-radius: 999px; background: none; color: inherit; font: inherit; font-weight: 650; cursor: pointer; }
+.le-fb-note.is-sr { width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; box-shadow: none; }
+
+/* The label of a control that is waiting stays readable (app.css swaps a .btn's label for a spinner on aria-busy). */
+[data-le-fb] { cursor: progress; }
+
+@media (prefers-reduced-motion: reduce) {
+  :where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], label):where(:active, [data-le-down]) { scale: none; opacity: 0.8; }
+  .le-fb > i { animation: none; transform: none; opacity: 0.5; }
+  .le-fb.is-stale > i { display: none; }
+  .le-fb.is-p > i { transform: scaleX(var(--p, 0)); transition: none; }
+  .le-fb > b, .le-fb > b svg { animation: none; stroke-dashoffset: 0; }
+}
