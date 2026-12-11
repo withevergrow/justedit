@@ -14,6 +14,7 @@
 
      var sh = LE.motion.sheet(el, {
        root: rootEl, prop: '--sheet-h',   // optional: a variable written at rest only (the canvas area reads it)
+       readers: [el2],                    // optional: other elements that read that variable (it is written on them and on the sheet too)
        max: function () { return px; },   // tallest size; the finger gets friction past it
        onRest: function (px) {},          // after every motion, once
        onReserve: function (px) {},       // the root variable changed (the canvas area has a new size): fit here
@@ -94,6 +95,7 @@
     var flying = null;   /* cancel() of the transition in flight */
     var raf = 0, cap = 0, known = false, early = 0;
     var rd = o.ride && o.ride.el && typeof o.ride.y === 'function' ? o.ride : null, comp = 0;   /* the rider; its make-up shift */
+    var readers = o.root ? [el].concat(o.readers || []).filter(Boolean) : [];
     el.classList.add('le-sheet');
 
     function rideY(px) { try { var y = +rd.y(px); return isFinite(y) ? y : 0; } catch (e) { return 0; } }
@@ -125,6 +127,11 @@
     function reserve(px) {
       if (!o.root) return;
       var v = px + 'px', name = o.prop || '--sheet-h';
+      /* The elements that read the room get it written on themselves too (the sheet, and o.readers). A value they only
+         inherit is not enough: WebKit does not restyle a child whose registered, non-inherited custom property is
+         `inherit` when the parent's value changes, so on iPhone the sheet kept its old height (docs/PANELS.md). Checked
+         before the early return, so a reader that missed a write is put right by the next one. */
+      for (var i = 0; i < readers.length; i++) if (readers[i].style.getPropertyValue(name) !== v) readers[i].style.setProperty(name, v);
       if (o.root.style.getPropertyValue(name) === v) return;
       o.root.style.setProperty(name, v);
       if (o.onReserve) o.onReserve(px);
