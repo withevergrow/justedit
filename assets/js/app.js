@@ -240,6 +240,12 @@
     motionJob.then(function () { if (window.LE && LE.motion && LE.motion.drive) bind(); });
   };
 
+  /* One message at a time: a new one takes the place of the one on screen (this toast, the studio's, the Saved card). */
+  function oneNote(from) { try { window.dispatchEvent(new CustomEvent('le-note', { detail: from })); } catch (e) {} }
+  window.addEventListener('le-note', function (e) {
+    var t = e.detail !== 'toast' && document.querySelector('.toast.show');
+    if (t) t.classList.remove('show');
+  });
   IT.toast = function (msg, ms) {
     var el = document.querySelector('.toast');
     if (!el) {
@@ -251,6 +257,7 @@
     }
     el.innerHTML = msg;
     el.classList.remove('is-done');
+    oneNote('toast');
     el.classList.add('show');
     clearTimeout(el._t);
     el._t = setTimeout(function () { el.classList.remove('show'); }, ms || 2400);
@@ -266,6 +273,7 @@
     }
     el.textContent = msg;
     el.classList.remove('is-done');
+    oneNote('toast');
     el.classList.add('show');
     clearTimeout(el._t);
     el._t = setTimeout(function () { el.classList.remove('show'); }, ms || 2400);

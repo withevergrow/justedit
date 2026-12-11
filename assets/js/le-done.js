@@ -87,6 +87,7 @@
     d.removeEventListener('keydown', onKey, true);
     if (!el) return;
     el.classList.remove('is-in');
+    try { global.dispatchEvent(new CustomEvent('le-done:hidden')); } catch (e) {}   /* le-pwa.js: the moment an install may be offered */
     setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 200);
   }
 
@@ -153,6 +154,7 @@
     el.addEventListener('mouseenter', function () { clearTimeout(timer); });
     el.addEventListener('focusin', function () { clearTimeout(timer); });
     el.addEventListener('mouseleave', arm);
+    try { global.dispatchEvent(new CustomEvent('le-note', { detail: 'done' })); } catch (e) {}   /* one message at a time (app.js) */
     d.body.appendChild(el);
     place(el);
     void el.offsetWidth;
@@ -162,5 +164,7 @@
     return el;
   }
 
+  /* On a phone the card gives way to the next message; with room to spare both can stay. */
+  global.addEventListener('le-note', function (e) { if (cur && e.detail !== 'done' && (global.innerWidth || 1024) <= 640) hide(); });
   LE.done = { version: 1, show: show, hide: hide, current: function () { return cur; }, shareLinks: shareLinks };
 })(window);
