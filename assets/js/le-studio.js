@@ -5195,11 +5195,19 @@
     if (t === 'rebus-designer') { cmd('wordArt:rebus'); return; }
     if (/^word-art(-[a-z0-9]+)?$/.test(t || '')) { cmd(t === 'word-art' ? 'wordArt' : 'wordArt:' + t.slice(9)); return; }   /* the Word art studio dialog, or one of its styles (le-studio-wordartlab.js) */
     if (!t || !TOOL_MAP[t]) return;
+    /* A link to a search or a kind of template ("Make an invitation") opens the one big gallery over the start screen, not
+       a second, narrow one beside it. On a phone the panel is the full page already. */
+    if (t === 'templates' && !S.project && !isPhone() && /[?&](q|cat|size)=/.test(location.search) && LE.modules && LE.modules.need) {
+      LE.modules.need('templates').then(function () { if (S.project || !LE.templates.openGallery()) openPanel('templates'); }).catch(function () { openPanel('templates'); });
+      return;
+    }
     /* in Expert mode ?tool=gradient is the Gradient mask tool (expert/links.js), not the page's gradient background */
     if (t === 'gradient' && new URLSearchParams(location.search).get('mode') === 'expert') return;
     var m = TOOL_MAP[t];
     var id = typeof m === 'string' ? m : m[0];
-    var opts = typeof m === 'string' ? {} : m[1];
+    var opts = typeof m === 'string' ? {} : Object.assign({}, m[1]);
+    /* ?tool=free-photos&q=beach (the site search): the photos open on those words. */
+    if (id === 'photos') { var pq = (new URLSearchParams(location.search).get('q') || '').trim().slice(0, 80); if (pq) opts.q = pq; }
     openPanel(id, opts);
     if (opts.crop && S.project) { var b = targetImage(); if (b) startCrop(b.id); }
   }

@@ -522,7 +522,7 @@ const CONV = [
         'Nothing is uploaded. Location and camera details are left out of the JPG, which is safer for photos you post or send to a form.'],
       faq: [['Is converting HEIC to JPG free?', 'Yes, with no sign-up, no watermark and no daily limit. The conversion runs on your device, so your photos are never uploaded.'],
         ['Will my photos lose quality?', 'You will not see a difference at the normal 92% setting. The photo keeps its full width and height. Choose 100%, or PNG, if you plan to edit it again later.'],
-        ['Can I convert many HEIC photos at once?', 'Yes. Drop a whole folder of photos. Five or more are saved together as one ZIP file, so your browser does not ask about every single download.'],
+        ['Can I convert many HEIC photos at once?', 'Yes. Drop a whole folder of photos. Two or more are saved together as one ZIP file, so your browser does not ask about every single download.'],
         ['How do I stop my iPhone saving HEIC?', 'On the iPhone, open Settings, then Camera, then Formats, and choose Most Compatible. New photos will be JPG. Photos you already took stay HEIC, so convert those here.'],
         ['What happens to the date and location?', 'They are left out of the new JPG, along with the camera details. Keep your HEIC originals if you need them.'],
         ['What about Live Photos?', 'You get the still picture. The short video part of a Live Photo is a separate file, and it is not converted.'],

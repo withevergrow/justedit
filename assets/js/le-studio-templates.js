@@ -400,6 +400,13 @@
       return !!alt && alt.some(function (a) { return a && hay.indexOf(a) >= 0; });
     });
   }
+  /* A search that names a size ("invitation", "menu") shows that size's templates first: an invitation is a card, not a square post. */
+  function sizesFirst(sizes, q) {
+    var w = String(q || '').toLowerCase().split(/\s+/).map(function (x) { return x.replace(/s$/, ''); }).filter(function (x) { return x.length > 2; });
+    if (!w.length) return sizes;
+    var named = function (s) { var n = s.name.toLowerCase(); return w.some(function (x) { return n.indexOf(x) >= 0; }); };
+    return sizes.filter(named).concat(sizes.filter(function (s) { return !named(s); }));
+  }
   /* The browser's own lazy loading (no observer of our own: one that outlived a render kept every old card alive). */
   function observe(img, t) {
     img.onerror = function () { img.onerror = null; livePreview(t, img); };
@@ -683,7 +690,7 @@
     if (groupsToo) {
       var groups = {};
       list.forEach(function (t) { (groups[t.size] = groups[t.size] || []).push(t); });
-      ix.sizes.forEach(function (sz) {
+      sizesFirst(ix.sizes, f.q).forEach(function (sz) {
         var g = groups[sz.id];
         if (!g) return;
         /* the ultra pieces already lead the page: the size rows open with the others */
@@ -955,6 +962,7 @@
       var list = filtered(ix, f);
       /* browsing: the featured ranking leads, then the gallery's own order */
       if (f.cat === 'all' && !f.q) { var ft = featured(list), seen = {}; ft.forEach(function (t) { seen[t.id] = 1; }); list = ft.concat(list.filter(function (t) { return !seen[t.id]; })); }
+      if (f.q && f.size === 'all') { var rank = {}; sizesFirst(ix.sizes, f.q).forEach(function (s, i) { rank[s.id] = i; }); var order = sizesFirst(ix.sizes, f.q); if (order !== ix.sizes && order[0] !== ix.sizes[0]) list = list.slice().sort(function (a, b) { return rank[a.size] - rank[b.size]; }); }
       if (resetScroll) scroller.scrollTop = 0;
       countEl.textContent = resultText(list.length, f);
       out.classList.toggle('is-empty', !list.length);

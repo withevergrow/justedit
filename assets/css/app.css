@@ -2651,7 +2651,12 @@ kbd {
 @media (min-width: 860px) {
   .le-top .le-cta { display: inline-flex; }
 }
-@media (min-width: 1100px) {
+/* A small laptop or a tablet on its side: the sections fit beside an icon-only search. */
+@media (min-width: 960px) and (max-width: 1099px) {
+  .le-links { margin-left: 0; }
+  .le-links a { padding-inline: 10px; }
+}
+@media (min-width: 960px) {
   .le-links { display: flex; }
   .le-search { min-width: 0; width: 44px; padding: 0; justify-content: center; background: transparent; border-color: transparent; color: var(--ink); }
   .le-search svg { width: 20px; height: 20px; }
@@ -4114,7 +4119,14 @@ body.xp-body .sx-pop, .sx-stage.is-dragging ~ .sx-pop, body.is-dragging .sx-pop 
 .le-nav a.item.le-pin { background: color-mix(in srgb, var(--accent, #6B4EFF) 8%, transparent); border-radius: 12px; }
 .le-sx .sx-pic.sx-glyph { display: grid; place-items: center; color: var(--accent, #6B4EFF); }
 .le-sx .sx-pic.sx-glyph svg { width: 34%; max-width: 40px; height: auto; aspect-ratio: 1; opacity: .8; }
-.le-sx .empty-search { padding: 28px 20px; text-align: center; }
+.le-sx .sx-pin-photos .sx-pin-art { background: linear-gradient(180deg, #8EC5FF 0 46%, #2F8F83 46% 62%, #F0D9A8 62%); }
+.le-sx .empty-search { padding: 28px 20px 16px; text-align: center; }
+.le-sx .sx-try { padding: 0 16px 20px; max-width: 640px; margin: 0 auto; }
+.le-sx .sx-try:empty { display: none; }
+.le-sx .sx-try-h { margin: 16px 4px 8px; color: var(--muted); font-size: 13px; }
+.le-sx .sx-try-l { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.le-sx .sx-try-l a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--line); color: var(--ink); text-decoration: none; font-size: 14px; }
+.le-sx .sx-try-l a:hover, .le-sx .sx-try-l a[aria-selected="true"] { background: var(--accent-soft, var(--surface-2)); }
 /* Phones: the bento in two columns, cards two across. */
 @media (max-width: 640px) {
   .le-dialog.le-sx { margin-top: 10px; border-radius: 22px; max-height: calc(100dvh - 20px); }

@@ -405,7 +405,7 @@ function stats() {
   var busy = pending || (running && items.some(function (it) { return it.ver !== ver; }));
   var dl = $('#dl-all');
   dl.disabled = busy || !done;
-  dl.textContent = done > 1 ? 'Download ' + done + ' photos' : 'Download';
+  dl.textContent = done > 1 ? 'Download ' + done + ' photos (ZIP)' : 'Download';
   var n = items.length, sum = $('#sum');
   if (!n) { sum.textContent = ''; $('#saved').hidden = true; return; }
   if (busy) {
@@ -433,10 +433,10 @@ function showSaved(before, after, s) {
 $('#dl-all').addEventListener('click', function () {
   if (pending) return;
   var ready = items.filter(function (it) { return it.blob && it.ver === ver; });
-  ready.forEach(function (it, i) { setTimeout(function () { IT.download(it.blob, outName(it), { quiet: true }); }, i * 350); });
+  LETool.saveAll(ready.map(function (it) { return { blob: it.blob, name: outName(it) }; }), 'compressed-photos.zip');
   var saved = ready.reduce(function (s, it) { return s + it.file.size - it.blob.size; }, 0);
   ui.state('done').step(3);
-  LETool.notice($('#note'), { kind: 'done', title: 'Saved ' + ready.length + ' photo' + (ready.length > 1 ? 's' : ''), text: saved > 0 ? IT.formatBytes(saved) + ' smaller in all. Check your Downloads folder.' : 'Check your Downloads folder.', actions: [{ label: 'Compress more', onClick: function () { input.click(); } }] });
+  LETool.notice($('#note'), { kind: 'done', title: 'Saved ' + ready.length + ' photo' + (ready.length > 1 ? 's' : ''), text: saved > 0 ? IT.formatBytes(saved) + ' smaller in all. ' + LETool.where(ready.length) : LETool.where(ready.length), actions: [{ label: 'Compress more', onClick: function () { input.click(); } }] });
   IT.celebrate(ready.length > 1 ? 'Downloading ' + ready.length + ' photos' : 'Downloaded');
 });
 $('#clear').addEventListener('click', reset);

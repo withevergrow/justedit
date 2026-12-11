@@ -686,7 +686,7 @@
   /* ---------- The page ---------- */
   function navHtml(view) {
     var it = function (id, icon, label, extra) { return '<button type="button" class="sh-nav-it" data-view="' + id + '"' + (view === id ? ' aria-current="page"' : '') + ' title="' + esc(label) + '">' + ic(icon) + '<span>' + esc(label) + '</span></button>'; };
-    return '<nav class="sh-side" aria-label="Home">' + it('home', 'home', 'Home') + it('templates', 'tpl', 'Templates') + it('makers', 'wand', 'Quick makers') + it('designs', 'folder', 'Your designs') +
+    return '<nav class="sh-side" aria-label="Start">' + it('home', 'home', 'Start') + it('templates', 'tpl', 'Templates') + it('makers', 'wand', 'Quick makers') + it('designs', 'folder', 'Your designs') +
       '<span class="sh-nav-h">Studios</span>' +
       '<button type="button" class="sh-nav-it" title="Design Studio" data-act="photo">' + ic('photo') + '<span>Design Studio</span></button>' +
       '<a class="sh-nav-it" href="' + esc(pdfUrl()) + '" title="PDF Studio">' + ic('doc') + '<span>PDF Studio</span></a>' +

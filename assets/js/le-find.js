@@ -153,8 +153,12 @@
     var pins = (data.pins || []).map(function (p) {
       return { pin: p, ph: (p.words || []).map(words).filter(function (x) { return x.length; }) };
     });
+    /* Leads: for a job people name in their own words ("aadhaar", "4k"), the pages that do it, put first. */
+    var leads = (data.leads || []).map(function (l) {
+      return { to: l.to, not: (l.not || []).map(function (x) { return words(x)[0]; }), ph: (l.words || []).map(function (x) { return leadWords(words(x)); }).filter(function (x) { return x.length; }) };
+    });
     return {
-      fold: fold, byHref: byHref, list: list, cats: cats, all: all, n: all.length, groups: groups, phrases: phrases,
+      leads: leads, fold: fold, byHref: byHref, list: list, cats: cats, all: all, n: all.length, groups: groups, phrases: phrases,
       first: first, firsts: firsts, prefer: prefer, vocab: vocab, vid: vid, byFirst: byFirst, firstsBy: firstsBy, post: post, pins: pins,
       fits: Object.create(null), cons: Object.create(null), near: Object.create(null), kept: 0, total: list.length
     };
@@ -343,6 +347,51 @@
     return out;
   }
 
+  /* A query as the leads read it: pictures, pics and images are all photos, and the small words go. */
+  var PHOTO = ' photo picture pic image img photograph snap ';
+  function leadWords(w) {
+    return w.filter(function (x) { return x === 'no' || STOP.indexOf(' ' + x + ' ') < 0; }).map(function (x) { return PHOTO.indexOf(' ' + x + ' ') >= 0 ? 'photo' : x; });
+  }
+  /* The pages the query's leads name, best first. A phrase matches as a run of the query's words; the last one may be
+     half typed from four letters on. */
+  function leadsFor(ix, w) {
+    var t = leadWords(w), out = [];
+    if (!t.length) return out;
+    ix.leads.forEach(function (l) {
+      if (l.not.some(function (x) { return t.indexOf(x) >= 0; })) return;
+      var hit = l.ph.some(function (ph) {
+        for (var i = 0; i + ph.length <= t.length; i++) {
+          var ok = true;
+          for (var k = 0; k < ph.length && ok; k++) {
+            var c = closeness(t[i + k], ph[k]);
+            if (!c || (c === 2 && i + k < t.length - 1)) ok = false;
+          }
+          if (ok) return true;
+        }
+        return false;
+      });
+      if (hit) l.to.forEach(function (h) { var e = ix.byHref[h]; if (e && out.indexOf(e) < 0) out.push(e); });
+    });
+    return out;
+  }
+  /* "free picture of a beach", "stock photos", "beach images": the search is for a photo, so this is its subject ("" for
+     any photo, null when the query is about something else). weak: the query only might be ("beach photo"). */
+  function photoSubject(q, weak) {
+    var t = norm(q).split(' ').filter(Boolean), i, at = -1;
+    for (i = 0; i < t.length; i++) if (/^(photos?|pictures?|pics?|images?|photographs?|wallpapers?)$/.test(t[i])) { at = i; break; }
+    if (at < 0) return null;
+    var free = t.some(function (x) { return /^(free|stock|royalty)$/.test(x); });
+    var of = /^(of|with|showing)$/.test(t[at + 1] || '');
+    var verb = t.some(function (x) { return VERB.indexOf(' ' + x + ' ') >= 0 && !/^(find|search|view|get|save|download|open|use)$/.test(x); });
+    var mine = t.some(function (x) { return /^(passport|id|visa|my|me|profile|pdf|jpg|png|editor|maker|frame|tool|app)$/.test(x); });
+    if (verb || mine || !(free || of || weak)) return null;
+    var rest = t.filter(function (x, k) { return k !== at && !/^(free|stock|royalty|of|with|showing|a|an|the|some|any|find|search|get|for|me|download|high|quality|hd|nice|good|beautiful|online|and|to|use|i|need|want|from|internet|photos?|pictures?|images?|pics?)$/.test(x); }).join(' ');
+    return weak && !free && !of && !rest ? null : rest;
+  }
+  function photoPin(subject) {
+    return { id: 'photos', name: subject ? 'Find free photos of ' + subject : 'Find free photos', href: 'studio/?tool=free-photos' + (subject ? '&q=' + encodeURIComponent(subject) : ''), desc: 'Pick one and use it in your design. Free, no sign-up.' };
+  }
+
   /* How much each kind of result counts. Features (Expert mode) sit just under apps. */
   var KIND = { studio: 1.1, app: 1, feature: 0.97, cat: 1.05, hub: 0.8, guide: 0.6 };
   var KIND_ASK = { studio: 1.1, app: 1, feature: 0.97, cat: 1.05, hub: 0.85, guide: 0.95 };
@@ -370,6 +419,9 @@
     out.sort(byRank);
     return out;
   }
+
+  /* The query is a result's exact name: nothing goes above it. */
+  function name0(items, qn) { return items.some(function (e) { return e.kind !== 'guide' && e.nameW.join(' ') === qn; }); }
 
   /* Results, best first: { items: [entry...], cats: [category entry...], close: true when nothing matched every word,
      pins: [pin...] shortcuts the query names, intent: 'action' | 'question' | '' }. */
@@ -447,11 +499,12 @@
     full.sort(byRank);
     if (!/\d(kb|mb)\b/.test(qn)) full = foldVariants(ix, full);   /* a size in the query asks for that size's own page */
     cats.sort(function (a, b) { return b.s - a.s; });
-    var lim = opts.limit || 60;
-    return {
-      items: full.slice(0, lim).map(function (x) { return x.e; }), cats: cats.map(function (x) { return x.e; }),
-      close: close, concepts: cs, pins: pinsFor(ix, w), intent: intent
-    };
+    var lim = opts.limit || 60, items = full.map(function (x) { return x.e; }), pins = pinsFor(ix, w);
+    var lead = name0(items, qn) ? [] : leadsFor(ix, w);
+    if (lead.length) { items = lead.concat(items.filter(function (x) { return lead.indexOf(x) < 0; })); close = false; }
+    var subject = photoSubject(q, close && !lead.length);
+    if (subject != null) { pins = [photoPin(subject)].concat(pins); close = false; }
+    return { items: items.slice(0, lim), cats: cats.map(function (x) { return x.e; }), close: close, concepts: cs, pins: pins, intent: intent };
   }
 
   /* While the page is idle, a few everyday searches run once so the first keystrokes find the code compiled and their

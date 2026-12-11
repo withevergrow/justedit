@@ -438,7 +438,7 @@ function good() { return items.filter(function (it) { return !it.bad && it.img; 
 function stats() {
   var g = good(), n = items.length, sum = $('#sum'), dl = $('#dl');
   dl.disabled = saving || !g.length;
-  dl.textContent = g.length > 1 ? 'Download ' + g.length + ' photos' : 'Download';
+  dl.textContent = g.length > 1 ? 'Download ' + g.length + ' photos (ZIP)' : 'Download';
   if (!n) { sum.textContent = ''; return; }
   var t = total(), bits = [];
   if (t !== 0) bits.push('<b>' + fmtDeg(t) + '</b>');
@@ -448,7 +448,7 @@ function stats() {
   else sum.innerHTML = what + ' · ' + g.length + ' photo' + (g.length === 1 ? '' : 's');
   var bad = n - g.length; if (bad) sum.innerHTML += ' · ' + bad + ' left out';
 }
-function save(outs) { outs.forEach(function (o, i) { setTimeout(function () { IT.download(o.blob, o.name, { quiet: true }); }, i * 350); }); }
+function save(outs) { LETool.saveAll(outs, 'turned-photos.zip'); }
 $('#dl').addEventListener('click', async function () {
   var g = good(); if (!g.length || saving) return;
   saving = true; var dl = $('#dl'); dl.disabled = true; dl.setAttribute('aria-busy', 'true');
@@ -467,7 +467,7 @@ $('#dl').addEventListener('click', async function () {
   }
   save(outs); last = outs;
   ui.state('done');
-  LETool.notice($('#note'), { kind: 'done', title: outs.length > 1 ? 'Saved ' + outs.length + ' photos' : 'Saved ' + outs[0].name, text: 'Check your Downloads folder.', actions: [
+  LETool.notice($('#note'), { kind: 'done', title: outs.length > 1 ? 'Saved ' + outs.length + ' photos' : 'Saved ' + outs[0].name, text: LETool.where(outs.length), actions: [
     { label: 'Download again', onClick: function () { if (last) save(last); } },
     { label: 'Rotate more', onClick: function () { input.click(); } }
   ] });
