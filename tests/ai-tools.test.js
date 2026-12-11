@@ -117,11 +117,13 @@ cases['Remove background runs on the selected photo with progress on its card, a
   await page.waitForFunction((i) => { const l = LEStudio.scene.layers().find((x) => x.id === i); return l && l.cutout && l.cutout.asset; }, id, { timeout: 90000 });
   await page.waitForFunction(() => !document.querySelector('.ai-card.is-busy'));
   h.assert.equal(await page.evaluate(() => LEStudio.S.panel), 'ai', 'stays in AI tools');
-  const toast = await page.evaluate(() => { const t = document.querySelector('.sx-toast'); return t ? t.textContent : ''; });
-  h.assert(/Background removed/.test(toast) && /Undo/.test(toast), 'toast with Undo: ' + toast);
+  /* said by the toast, or (a photo that fills the plain page) by the cut-out bar, which also offers a background */
+  const said = await page.evaluate(() => { const b = document.querySelector('.sx-cutbar:not([hidden])'), t = document.querySelector('.sx-toast'); return b ? { bar: true, text: b.textContent, undo: !b.querySelector('[data-cutbar=undo]').hidden } : { text: t ? t.textContent : '', undo: !!(t && t.querySelector('.sx-toast-act')) }; });
+  h.assert(/Background removed/.test(said.text) && /Undo/.test(said.text) && said.undo, 'said, with Undo: ' + JSON.stringify(said));
+  if (said.bar) h.assert(await page.evaluate(() => { const t = document.querySelector('.sx-toast'); return !t || t.hidden || !/Background removed/.test(t.textContent) || !t.classList.contains('is-on'); }), 'not said twice');
   h.assert.equal(await page.textContent('.ai-card[data-tool="removebg"] .ai-chip'), 'Done');
   h.assert.equal(await page.textContent('.ai-card[data-tool="removebg"] strong'), 'Touch up the cut-out');
-  await page.click('.sx-toast .sx-toast-act');
+  await page.click(said.bar ? '.sx-cutbar [data-cutbar=undo]' : '.sx-toast .sx-toast-act');
   await page.waitForFunction((i) => { const l = LEStudio.scene.layers().find((x) => x.id === i); return l && !l.cutout; }, id);
   h.assert.equal(await page.evaluate(() => LEStudio.scene._hist.undo.length), undo0, 'undo history back where it was');
   h.assert.noErrors(page, [/status of 404/]);

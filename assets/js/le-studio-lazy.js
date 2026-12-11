@@ -137,46 +137,67 @@
     c.cmd('ctxMenu', null, e);
   });
   /* The cut-out bar. A photo that fills the page, with its background removed and nothing behind it, downloads
-     see-through. The canvas says so in one line over the white page and offers what most people want next: a background.
-     "Keep it see-through" turns the page into the checkerboard and the bar goes away. The file is the same either way. */
+     see-through. One slim line says so and offers what most people want next: a background. On a phone it is a strip
+     above the tool strip (the canvas gives it the room and fits the page again, so it never covers the page); on a
+     wider screen it floats at the top of the canvas and the handles keep clear of it. "Keep see-through" makes the page
+     itself see-through: part of the design, one undo step, and the bar is not offered again for it. Close hides the bar
+     for this design on this device. Undo is there for as long as Remove background is the last thing done. */
   (P._hooks.init = P._hooks.init || []).push(function (c) {
-    var sc = c && c.scene, bar = null, shown = false, raf = 0;
+    var sc = c && c.scene, bar = null, shown = false, raf = 0, fresh = -1, closed = {};
     if (!sc || !sc.on || !sc.cutPlain || !sc.el || !sc.el.parentNode) return;
+    try { closed = JSON.parse(localStorage.getItem('le-cutbar-closed') || '{}') || {}; } catch (er) { closed = {}; }
+    var stage = sc.el.parentNode, main = stage.parentNode, mq = window.matchMedia ? window.matchMedia('(max-width: 767px)') : { matches: false };
     function pid() { return c.S.project ? c.S.project.id : ''; }
+    function depth() { return sc._hist && sc._hist.undo ? sc._hist.undo.length : -2; }
+    function wanted() { return !!c.S.project && sc.cutPlain() && !closed[pid()] && !c.S.editing; }
     function make() {
       bar = document.createElement('div');
       bar.className = 'sx-cutbar';
       bar.setAttribute('role', 'group');
       bar.setAttribute('aria-label', 'Background removed');
       bar.hidden = true;
-      bar.innerHTML = '<p><strong>Background removed.</strong> The download is see-through until you add a background.</p><div class="sx-cutbar-row">' +
-        [['solid', 'Colour'], ['gradients', 'Gradient'], ['photos', 'Photo'], ['keep', 'Keep it see-through']].map(function (o) {
-          return '<button type="button" class="sx-cutbar-btn" data-cutbar="' + o[0] + '">' + o[1] + '</button>';
-        }).join('') + '</div>';
+      bar.innerHTML = '<div class="sx-cutbar-row"><span class="sx-cutbar-t"><strong>Background removed.</strong> Add a:</span>' +
+        [['solid', 'Colour'], ['gradients', 'Gradient'], ['photos', 'Photo'], ['keep', 'Keep see-through'], ['undo', 'Undo']].map(function (o) {
+          return '<button type="button" class="sx-cutbar-btn" data-cutbar="' + o[0] + '"' + (o[0] === 'keep' ? ' title="The download has no background"' : '') + '>' + o[1] + '</button>';
+        }).join('') + '</div><button type="button" class="sx-cutbar-x" data-cutbar="close" aria-label="Close">' + c.ic('x') + '<span>Close</span></button>';
       bar.addEventListener('click', function (e) {
         var b = e.target.closest && e.target.closest('[data-cutbar]'), k = b && b.getAttribute('data-cutbar');
         if (!k) return;
         if (k === 'keep') {
-          c.S.cutKeep[pid()] = 1;
-          try { localStorage.setItem('le-cut-keep', JSON.stringify(c.S.cutKeep)); } catch (er) { /* kept for this visit */ }
-          if (sc.setBackground) sc.setBackground(sc.background(), { history: false });   /* draws the page again */
-          paint();
+          sc.setBackground({ type: 'color', color: 'transparent' });
           c.toast('Kept see-through. The download has no background.');
+        } else if (k === 'undo') { fresh = -1; sc.undo(); }
+        else if (k === 'close') {
+          closed[pid()] = 1;
+          try { localStorage.setItem('le-cutbar-closed', JSON.stringify(closed)); } catch (er) { /* closed for this visit */ }
         } else c.openPanel('background', { tab: k });
+        soon();
       });
-      sc.el.parentNode.appendChild(bar);
     }
     function paint() {
       raf = 0;
-      var want = !!c.S.project && sc.cutPlain() && !c.S.cutKeep[pid()] && !c.S.editing;
+      var want = wanted(), phone = !!mq.matches, host = phone ? main : stage;
+      if (want && !bar) make();
+      if (bar && want && bar.parentNode !== host) { host.appendChild(bar); shown = null; }
+      if (bar) {
+        var u = bar.querySelector('[data-cutbar=undo]'), fr = want && fresh === depth();
+        if (u.hidden === fr) u.hidden = !fr;
+      }
       if (want === shown) return;
       shown = want;
-      if (want && !bar) make();
       if (bar) bar.hidden = !want;
-      var a = want ? bar.getBoundingClientRect() : null, r = want ? sc.el.getBoundingClientRect() : null;
-      if (sc.keepClear) sc.keepClear('cutbar', want ? [{ x: a.left - r.left, y: a.top - r.top, w: a.width, h: a.height }] : []);
+      var over = want && !phone, a = over ? bar.getBoundingClientRect() : null, r = over ? sc.el.getBoundingClientRect() : null;
+      if (sc.keepClear) sc.keepClear('cutbar', over ? [{ x: a.left - r.left, y: a.top - r.top, w: a.width, h: a.height }] : []);
     }
     function soon() { if (!raf) raf = requestAnimationFrame(paint); }
+    /* le-studio-cutout.js asks before its "Background removed" toast: true when this bar says it instead (with Undo). */
+    sc.cutBarNote = function () {
+      if (!wanted()) return false;
+      fresh = depth();
+      shown = null;
+      paint();
+      return true;
+    };
     ['change', 'history', 'select', 'edit-text'].forEach(function (n) { sc.on(n, soon); });
     window.addEventListener('resize', function () { shown = null; soon(); });
     soon();

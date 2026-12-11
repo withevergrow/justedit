@@ -454,7 +454,8 @@ async function openPhone(browser, base, kind, device, photo) {
   await ctx.addInitScript(() => { try { localStorage.setItem('le-photo-setup', '"seen"'); localStorage.setItem('le-makers-mode', '{"*":"full"}'); } catch (e) { /* storage blocked */ } });
   const page = await ctx.newPage();
   page.errors = [];
-  page.on('console', (m) => { if (m.type() === 'error') page.errors.push(m.text()); });
+  /* (WebKit prints the viewport's interactive-widget key, which it does not know, as an error) */
+  page.on('console', (m) => { if (m.type() === 'error' && !/interactive-widget/.test(m.text())) page.errors.push(m.text()); });
   page.on('pageerror', (e) => page.errors.push('pageerror: ' + e.message));
   await page.goto(base + '/studio/', { waitUntil: 'networkidle' });
   await page.waitForFunction(() => window.LEStudio && window.LEStudio.scene);
@@ -469,4 +470,16 @@ async function openPhone(browser, base, kind, device, photo) {
   return page;
 }
 
-module.exports = { walk, drift, populate, openPhone, pageState, settle, closeMenus, model: { topAt, dragTarget, toScreen, toPage, toWorld, toLocal, byId, topGroup, centre, pointOn, leaves, onScreen } };
+/* WebKit, from wherever Playwright keeps it: the shared folder, or inside node_modules (PLAYWRIGHT_BROWSERS_PATH=0 installs). */
+async function launchWebkit() {
+  const pw = require('playwright'), fs = require('fs'), path = require('path');
+  try { return await pw.webkit.launch(); } catch (e) {
+    const dir = path.join(path.dirname(require.resolve('playwright-core/package.json')), '.local-browsers');
+    const wk = fs.existsSync(dir) ? fs.readdirSync(dir).filter((n) => /^webkit-/.test(n)).sort().pop() : null;
+    const exe = wk && ['Playwright.exe', 'pw_run.sh'].map((n) => path.join(dir, wk, n)).find((p) => fs.existsSync(p));
+    if (!exe) throw e;
+    return pw.webkit.launch({ executablePath: exe });
+  }
+}
+
+module.exports = { launchWebkit, walk, drift, populate, openPhone, pageState, settle, closeMenus, model: { topAt, dragTarget, toScreen, toPage, toWorld, toLocal, byId, topGroup, centre, pointOn, leaves, onScreen } };

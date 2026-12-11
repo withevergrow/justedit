@@ -982,7 +982,7 @@
      person changed a setting by hand. */
   var AUTO = null, MINE = {};
   function cutoutPage(c, d) {
-    var bg = d.background, clear = !bg || bg === 'transparent' || bg.type === 'none';
+    var bg = d.background, clear = !bg || bg === 'transparent' || bg.type === 'none' || (bg.type === 'color' && !bg.spec && /^(transparent|rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\))$/i.test(String(bg.color || '')));
     /* a page colour or picture the person chose is part of the design: only the plain white page steps aside */
     var plain = clear || (bg.type === 'color' && !bg.spec && /^(#fff(fff)?|white|rgba\(0,\s*0,\s*0,\s*0\))$/i.test(String(bg.color || '#fff')));
     var base = plain ? c.S.baseId : null;

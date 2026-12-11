@@ -249,7 +249,8 @@
         if (opts.next && opts.next !== model) prefetch(c, opts.next, job.layerId);
         scheduleUnload(90000);
         refresh(c);
-        if (!opts.quiet) c.toast('Background removed', { action: { label: 'Undo', fn: function () { c.scene.undo(); } } });
+        /* on the plain page the cut-out bar says it, with Undo and the backgrounds to add (le-studio-lazy.js) */
+        if (!opts.quiet && !(c.scene.cutBarNote && c.scene.cutBarNote())) c.toast('Background removed', { action: { label: 'Undo', fn: function () { c.scene.undo(); } } });
         return { asset: assetId, coverage: res.coverage, timings: res.timings, matte: res.matte, box: job.box, mask: { width: res.width, height: res.height } };
       });
     }).catch(function (err) {

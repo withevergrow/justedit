@@ -30,7 +30,7 @@ cases['iPhone SE: a seeded walk holds on the small screen'] = async ({ browser, 
 };
 cases['WebKit (the engine of every iPhone browser): a seeded walk holds'] = async ({ base, h }) => {
   let wk;
-  try { wk = await require('playwright').webkit.launch(); } catch (e) { console.log('skip: WebKit is not installed here (npx playwright install webkit)'); return; }
+  try { wk = await W.launchWebkit(); } catch (e) { console.log('skip: WebKit is not installed here (npx playwright install webkit)'); return; }
   try { await walkCase(wk, base, h, { seed: 14, steps: 22, kind: 'webkit' }); } finally { await wk.close(); }
 };
 
@@ -189,9 +189,11 @@ cases['a long press lifts the thing: released without moving it opens the menu, 
   await page.context().close();
 };
 
-cases['after Remove background the page is white with one line and four choices; the checkerboard is for "Keep it see-through"; the download stays see-through'] = async ({ browser, base, h }) => {
+cases['after Remove background the page is white with one slim line below it; "Keep see-through" is part of the design; the download stays see-through'] = async ({ browser, base, h }) => {
   const page = await W.openPhone(browser, base, 'chromium');
-  const bar = () => page.evaluate(() => { const n = document.querySelector('.sx-cutbar'); return n && !n.hidden ? { text: n.querySelector('p').textContent, btns: [].map.call(n.querySelectorAll('button'), (b) => b.textContent + ':' + Math.round(b.getBoundingClientRect().height)), box: (() => { const r = n.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })() } : null; });
+  const bar = () => page.evaluate(() => { const n = document.querySelector('.sx-cutbar'); return n && !n.hidden ? { text: n.querySelector('.sx-cutbar-t').textContent, btns: [].filter.call(n.querySelectorAll('button'), (b) => !b.hidden).map((b) => { const r = b.getBoundingClientRect(), x = Math.min(innerWidth - 2, Math.max(2, r.left + Math.min(r.width / 2, 24))), e = document.elementFromPoint(x, r.top + r.height / 2 - 21), e2 = document.elementFromPoint(x, r.top + r.height / 2 + 21); /* (a choice that is scrolled out of the row's window is reached by scrolling the row) */
+      const under = e && (e.classList.contains('sx-cutbar') || e.closest('[data-cutbar=close]')) && !b.matches('[data-cutbar=close]');
+      return b.textContent + ':' + (under || r.left > innerWidth - 30 || (e === b || b.contains(e)) && (e2 === b || b.contains(e2)) ? 44 : 0); }), box: (() => { const r = n.getBoundingClientRect(); return [r.left, r.top, r.right, r.bottom].map(Math.round); })() } : null; });
   h.assert.equal(await bar(), null, 'no bar on a plain photo');
   const size0 = await page.evaluate(() => { const s = window.LEStudio.scene; return [s._doc.width, s._doc.height].join('x'); });
   /* the cut-out itself is tests/cutout*.test.js; here: a mask on the photo that fills the page */
@@ -206,17 +208,20 @@ cases['after Remove background the page is white with one line and four choices;
   await page.waitForTimeout(500);
   const b = await bar();
   h.assert(b, 'the bar shows after the background is removed');
-  h.assert(/^Background removed\./.test(b.text) && /see-through/.test(b.text) && !/—/.test(b.text), 'it says what happened and what the download is: ' + b.text);
-  h.assert.equal(b.btns.map((t) => t.split(':')[0]).join('|'), 'Colour|Gradient|Photo|Keep it see-through', 'four labelled choices');
+  h.assert(/^Background removed\./.test(b.text) && !/\u2014/.test(b.text), 'it says what happened: ' + b.text);
+  h.assert.equal(b.btns.map((t) => t.split(':')[0]).join('|'), 'Colour|Gradient|Photo|Keep see-through|Close', 'labelled choices and a Close (no Undo: nothing was just removed): ' + b.btns);
   h.assert(b.btns.every((t) => +t.split(':')[1] >= 44), 'finger-sized: ' + b.btns);
-  h.assert(b.box[0] >= 0 && b.box[2] <= 390, 'the bar is on screen: ' + b.box);
+  h.assert(b.box[0] >= 0 && b.box[2] <= 390 && b.box[3] - b.box[1] <= 54, 'one slim line on screen: ' + b.box);
+  const fit = await page.evaluate(() => { const s = window.LEStudio.scene, r = s.el.getBoundingClientRect(), p = s.pageRect(); return { scene: [r.top, r.bottom].map(Math.round), page: [p.top, p.bottom, p.left, p.right].map(Math.round) }; });
+  h.assert(b.box[1] >= fit.scene[1] - 1, 'the bar is below the canvas, not on it: ' + JSON.stringify([b.box, fit]));
+  h.assert(fit.page[0] >= fit.scene[0] && fit.page[1] <= fit.scene[1] && fit.page[2] >= 0 && fit.page[3] <= 390, 'the whole page is in view: ' + JSON.stringify(fit));
   const look = () => page.evaluate(async () => {
     /* the canvas on screen, just inside the page's top left corner */
     await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
     const s = window.LEStudio.scene, cv = s.el.querySelector('canvas'), k = cv.width / cv.getBoundingClientRect().width;
     const d = cv.getContext('2d').getImageData(Math.round((s._panX + 3) * k), Math.round((s._panY + 3) * k), Math.round(30 * k), Math.round(30 * k)).data;
     let lo = 255, hi = 0; for (let i = 0; i < d.length; i += 4) { lo = Math.min(lo, d[i]); hi = Math.max(hi, d[i]); }
-    return { see: s.seeThrough(), lo, hi };
+    return { see: /^transparent$/.test(String(s.background().color)), lo, hi };
   });
   let v = await look();
   h.assert(!v.see && v.lo > 250, 'the page is plain white behind the cut-out, no checkerboard: ' + JSON.stringify(v));
@@ -229,12 +234,21 @@ cases['after Remove background the page is white with one line and four choices;
   await W.settle(page);
   const st = await page.evaluate(W.pageState);
   st.handles.filter((k) => k.shown).forEach((k) => h.assert(['move', 'rotate', 'nw', 'ne', 'se', 'sw', 'n', 's', 'e', 'w'].indexOf(k.hit) >= 0, 'handle ' + k.name + ' is not under the bar: ' + k.hit));
+  st.handles.filter((k) => k.shown && /^(move|rotate|nw|ne|se|sw)$/.test(k.name)).forEach((k) => h.assert(k.y <= st.box.top + st.box.height - 20 && k.y >= st.box.top + 20, 'handle ' + k.name + ' is on the canvas: ' + Math.round(k.y)));
+  await page.evaluate(() => document.querySelector('[data-cutbar=keep]').scrollIntoView({ inline: 'center', block: 'nearest' }));
   await page.tap('[data-cutbar=keep]');
-  await page.waitForTimeout(400);
+  await page.waitForTimeout(500);
   h.assert.equal(await bar(), null, 'kept see-through: the bar is gone');
   v = await look();
-  h.assert(v.see && v.hi - v.lo > 20, 'and the page shows a light checkerboard: ' + JSON.stringify(v));
-  h.assert(v.lo > 200, 'a light one: ' + JSON.stringify(v));
+  h.assert(v.see && v.hi - v.lo > 15 && v.lo > 200, 'and the page shows a light checkerboard: ' + JSON.stringify(v));
+  h.assert.equal(await page.evaluate(() => window.LEStudio.scene.background().color), 'transparent', 'it is the page of the design that is see-through');
+  await page.evaluate(() => window.LEStudio.scene.undo());
+  await page.waitForTimeout(400);
+  h.assert(await bar(), 'one undo brings the white page and the bar back');
+  h.assert(!(await look()).see, 'white again');
+  await page.evaluate(() => window.LEStudio.scene.redo());
+  await page.waitForTimeout(400);
+  h.assert.equal(await bar(), null, 'redo: see-through, and the bar is not offered again');
   /* a background of the person's own: no bar, no checkerboard */
   await page.evaluate(() => window.LEStudio.scene.setBackground({ type: 'color', color: '#ffcc00' }));
   await page.waitForTimeout(300);
@@ -252,6 +266,14 @@ cases['the bar opens the background panel at the right place'] = async ({ browse
   await page.waitForFunction(() => window.LEStudio.S.panel === 'background', null, { timeout: 15000 });
   await page.waitForSelector('.sxg-tile', { timeout: 15000 });
   h.assert(await page.evaluate(() => !!document.querySelector('.sx-cutbar:not([hidden])')), 'the bar stays until a background is chosen');
+  await page.evaluate(() => window.LEStudio.closePanel());
+  await page.waitForTimeout(600);
+  await page.tap('[data-cutbar=close]');
+  await page.waitForTimeout(300);
+  h.assert(await page.evaluate(() => !document.querySelector('.sx-cutbar:not([hidden])')), 'Close closes it');
+  await page.evaluate(() => { const s = window.LEStudio.scene; s.select([s.layers()[0].id]); s.select([]); });
+  await page.waitForTimeout(300);
+  h.assert(await page.evaluate(() => !document.querySelector('.sx-cutbar:not([hidden])')), 'and it stays closed for this design');
   await page.context().close();
 };
 

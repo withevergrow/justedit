@@ -284,10 +284,9 @@
   var scene = new LE.Scene({ el: E.sceneEl, width: 1080, height: 1080, background: { type: 'color', color: '#ffffff' } });
   scene.baseResolver = function () { return S.baseId || null; };
   /* A cut-out photo on the plain page downloads see-through (le-studio-export.js, cutoutPage). The canvas shows the
-     white page with a line that says so and offers a background (le-studio-lazy.js, the cut-out bar); the checkerboard
-     is for the person who chose "Keep it see-through" there (S.cutKeep). scene.cutPlain: the case itself. */
-  S.cutKeep = lsGet('le-cut-keep', {});
-  scene.seeThrough = function () { return scene.cutPlain() && !!S.cutKeep[S.project ? S.project.id : '']; };
+     white page with a line that says so and offers a background (le-studio-lazy.js, the cut-out bar). The checkerboard
+     is for a page that is itself see-through ("Keep see-through" there sets the page colour to transparent, which is
+     part of the design). scene.cutPlain: the case the bar is for. */
   scene.cutPlain = function () {
     var bg = scene._doc.background;
     if (bg && (bg.type !== 'color' || bg.spec || !/^#fff(fff)?$/i.test(bg.color || '#fff'))) return false;
@@ -2146,6 +2145,15 @@
           b.classList.add('is-bare');
         }
         if (over() && more) more.classList.add('is-bare');
+      }
+      /* 4) a narrow phone (320 px): words are never cut at the edge; the last buttons go into More instead */
+      if (isPhone() && more) {
+        for (var q = items.length - 1; q > 0 && over(); q--) {
+          var pb = items[q];
+          if (pb.hidden || pb === more || pb.classList.contains('is-primary')) continue;
+          pb.hidden = true;
+          gone.push(pb);
+        }
       }
     }
     items.forEach(function (n) { if (n.hidden && n !== more && n.tagName === 'BUTTON' && n.getAttribute('data-cmd')) S.tbOverflow.push(n); });

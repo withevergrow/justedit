@@ -4560,7 +4560,8 @@
       return q;
     }
     var o = tiny ? 12 : 0, placed = {};
-    var spots = { nw: [-o, -o], n: [w / 2, 0], ne: [w + o, -o], e: [w, h / 2], se: [w + o, h + o], s: [w / 2, h], sw: [-o, h + o], w: [0, h / 2] };
+    /* (a small thing, a line of words: every handle stands 12 px off it, so none lies on what is being looked at) */
+    var spots = { nw: [-o, -o], n: [w / 2, -o], ne: [w + o, -o], e: [w + o, h / 2], se: [w + o, h + o], s: [w / 2, h + o], sw: [-o, h + o], w: [-o, h / 2] };
     Object.keys(spots).forEach(function (k) { var p = toView(spots[k][0], spots[k][1]); placed[k] = put(k, spots[k][0], spots[k][1], p, clampTo(p)); });
     /* A side handle that was pushed onto a corner's place steps aside: the corner does its work and more. */
     ['n', 'e', 's', 'w'].forEach(function (k) {
@@ -4926,8 +4927,8 @@
         self._longTimer = 0;
         var g = self._gesture;
         if (!g || g.type !== 'pending' || g.moved) return;
-        var set = g.startSel.slice();
-        if (set.indexOf(g.sid) < 0) set.push(g.sid);
+        /* the pressed thing alone, unless it is already part of what is selected */
+        var set = g.startSel.indexOf(g.sid) >= 0 ? g.startSel.slice() : [g.sid];
         g.type = 'longpress';
         g.long = true;
         self.select(set);

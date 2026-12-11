@@ -36,7 +36,7 @@ async function old(page) {
   let failed = 0, ran = 0;
   for (const kind of kinds) {
     let browser;
-    try { browser = await pw[kind].launch(); } catch (e) { console.log('skip ' + kind + ': ' + String(e.message).split('\n')[0]); continue; }
+    try { browser = kind === 'webkit' ? await W.launchWebkit() : await pw[kind].launch(); } catch (e) { console.log('skip ' + kind + ': ' + String(e.message).split('\n')[0]); continue; }
     for (const device of devices) for (const fk of fingerKinds) {
       if (fk === 'real' && kind !== 'chromium') continue;
       for (const seed of seeds) {
