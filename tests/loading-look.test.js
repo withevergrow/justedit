@@ -223,10 +223,10 @@ cases['the studio shows its shape before any script has arrived, and the shape g
     const st = await page.evaluate(() => {
       const b = document.getElementById('sx-boot'), r = b.getBoundingClientRect(), say = b.querySelector('.sx-boot-say'), sr = say.getBoundingClientRect(), shape = [...b.querySelectorAll('.skel')].filter((x) => x.getClientRects().length)[0];
       const top = document.elementFromPoint(sr.left + sr.width / 2, sr.top + sr.height / 2);
-      return { w: r.width, hgt: r.height, say: say.textContent, sayIn: sr.width > 60 && sr.bottom <= innerHeight && (top === say || say.contains(top) || getComputedStyle(b).pointerEvents === 'none'), spin: getComputedStyle(say.querySelector('.le-orb > span > span')).animationName, dots: say.querySelectorAll('.le-orb i').length, shape: shape ? Math.round(shape.getBoundingClientRect().height) : 0, sweep: shape ? getComputedStyle(shape, '::after').animationName : '', head: getComputedStyle(document.getElementById('sx-head'), '::before').content !== 'none' };
+      return { w: r.width, hgt: r.height, say: say.textContent, sayIn: sr.width > 60 && sr.bottom <= innerHeight && (top === say || say.contains(top) || getComputedStyle(b).pointerEvents === 'none'), spin: getComputedStyle(say.querySelector('.le-orb svg')).animationName, dots: say.querySelectorAll('.le-orb circle').length, shape: shape ? Math.round(shape.getBoundingClientRect().height) : 0, sweep: shape ? getComputedStyle(shape, '::after').animationName : '', head: getComputedStyle(document.getElementById('sx-head'), '::before').content !== 'none' };
     });
     h.assert(st.w > 300 && st.hgt > 300 && st.shape > 80 && st.sweep === 'le-skel-sweep', vp + ': the page shape is there and sweeps before any script: ' + JSON.stringify(st));
-    h.assert(st.say === 'Opening the studio…' && st.sayIn && st.spin === 'le-orb-turn' && st.dots === 22 && st.head, vp + ': it says what is happening, with the thinking orb turning, and the top bar has its shape: ' + JSON.stringify(st));
+    h.assert(st.say === 'Opening the studio…' && st.sayIn && st.spin === 'le-orb-turn' && st.dots === 26 && st.head, vp + ': it says what is happening, with the thinking orb turning, and the top bar has its shape: ' + JSON.stringify(st));
     await ctx.close();
     const page2 = await h.open(browser, base, '/studio/', vp);
     await page2.waitForFunction(() => window.LEStudio && window.LEStudio.scene);
@@ -242,7 +242,7 @@ cases['the studio shows its shape before any script has arrived, and the shape g
 };
 
 /* The thinking orb and the wave (assets/js/le-orb.js, assets/css/le-orb.css): asked for the first time something thinks. */
-cases['the thinking orb: not loaded until something thinks, 22 dots that turn and breathe by transform and opacity alone, a tick at the end, small files'] = async ({ browser, base, h }) => {
+cases['the thinking orb: not loaded until something thinks, a globe of fine dots that turns and breathes by transform and opacity alone, a tick at the end, small files'] = async ({ browser, base, h }) => {
   const fs = require('fs'), path = require('path'), zlib = require('zlib'), ROOT = path.resolve(__dirname, '..');
   const gz = (f) => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
   h.assert(gz('assets/js/le-orb.js') + gz('assets/css/le-orb.css') <= 5.5 * 1024, 'the orb and the wave together are ' + (gz('assets/js/le-orb.js') + gz('assets/css/le-orb.css')) + ' bytes gzip (budget 5.5 KB for both files)');
@@ -252,18 +252,18 @@ cases['the thinking orb: not loaded until something thinks, 22 dots that turn an
   h.assert(await page.evaluate(() => !window.LE.orb && !document.querySelector('script[src*="le-orb"]')), 'the orb is not loaded before anything thinks');
   await page.evaluate(() => { document.getElementById('c-row').setAttribute('data-fb-think', ''); window.__ms = 2500; });
   await page.locator('#c-row').click();
-  await page.waitForFunction(() => window.LE.orb && document.querySelector('.le-fb s.is-orb .le-orb i') && document.querySelector('.le-fb-note s.is-orb .le-orb i'), null, { timeout: 8000 });
+  await page.waitForFunction(() => window.LE.orb && document.querySelector('.le-fb s.is-orb .le-orb circle') && document.querySelector('.le-fb-note s.is-orb .le-orb circle'), null, { timeout: 8000 });
   const st = await page.evaluate(() => {
-    const o = document.querySelector('.le-fb s.is-orb .le-orb'), turn = getComputedStyle(o.firstChild.firstChild), cs = getComputedStyle(o), r = o.getBoundingClientRect(), host = o.parentNode.getBoundingClientRect();
-    return { dots: o.querySelectorAll('i').length, turn: turn.animationName, breathe: cs.animationName, w: Math.round(r.width / (new DOMMatrix(cs.transform).a || 1)), mid: Math.abs(r.left + r.width / 2 - host.left - host.width / 2) < 2, ring: getComputedStyle(o.parentNode, '::after').display, pill: !!document.querySelector('.le-fb-note s.is-orb .le-orb') };
+    const o = document.querySelector('.le-fb s.is-orb .le-orb'), turn = getComputedStyle(o.firstChild), cs = getComputedStyle(o), r = o.getBoundingClientRect(), host = o.parentNode.getBoundingClientRect();
+    return { dots: o.querySelectorAll('circle').length, layers: o.children.length, turn: turn.animationName, breathe: cs.animationName, w: Math.round(r.width / (new DOMMatrix(cs.transform).a || 1)), mid: Math.abs(r.left + r.width / 2 - host.left - host.width / 2) < 2, ring: getComputedStyle(o.parentNode, '::after').display, pill: !!document.querySelector('.le-fb-note s.is-orb .le-orb') };
   });
-  h.assert(st.dots === 22 && st.turn === 'le-orb-turn' && st.breathe === 'le-orb-breathe' && st.mid && st.ring === 'none' && st.pill, 'an AI wait carries the orb on the control and in the pill, in place of the ring: ' + JSON.stringify(st));
+  h.assert((st.dots === 26 || st.dots === 48) && st.layers === 2 && st.turn === 'le-orb-turn' && st.breathe === 'le-orb-breathe' && st.mid && st.ring === 'none' && st.pill, 'an AI wait carries the orb on the control and in the pill, in place of the ring: ' + JSON.stringify(st));
   const kf = await page.evaluate(() => { const out = []; [...document.styleSheets].forEach((s) => { if (!/le-orb/.test(s.href || '')) return; [...s.cssRules].forEach((r) => { if (r.type === 7) [...r.cssRules].forEach((k) => { for (let i = 0; i < k.style.length; i++) out.push(k.style[i]); }); }); }); return [...new Set(out)]; });
   h.assert(kf.length && kf.every((p) => p === 'transform' || p === 'opacity'), 'only transform and opacity are animated: ' + kf.join(', '));
   await page.evaluate(() => { const o = LE.orb(null, 'searching', 40); o.id = 'ox'; document.getElementById('fbx').appendChild(o); LE.orb.done(o); });
   await page.waitForTimeout(400);
-  const dn = await page.evaluate(() => { const o = document.getElementById('ox'); return { tick: getComputedStyle(o, '::after').content !== 'none', gone: +getComputedStyle(o.firstChild).opacity < 0.1, size: o.offsetWidth }; });
-  h.assert(dn.tick && dn.gone && dn.size === 40, 'done: the ball draws in and a tick takes its place: ' + JSON.stringify(dn));
+  const dn = await page.evaluate(() => { const o = document.getElementById('ox'); return { tick: getComputedStyle(o, '::after').content !== 'none', gone: +getComputedStyle(o.firstChild).opacity < 0.1, scan: o.querySelectorAll(':scope > span > svg').length, size: o.offsetWidth }; });
+  h.assert(dn.tick && dn.gone && dn.size === 40 && dn.scan === 1, 'done: the ball draws in and a tick takes its place: ' + JSON.stringify(dn));
   /* any picture can wear the wave: LE.fb.wave */
   await page.evaluate(() => { window.__hw = LE.fb.wave(document.getElementById('c-photo'), { small: true, text: 'Enhancing' }); window.__hw.setProgress(0.3); });
   await page.waitForSelector('#c-photo > .le-wave.is-own.is-fine.is-on', { timeout: 4000 });
@@ -274,7 +274,7 @@ cases['the thinking orb: not loaded until something thinks, 22 dots that turn an
   h.assert.noErrors(page);
   await page.context().close();
   const rm = await bench(browser, base, h, 'phone', { reducedMotion: 'reduce' });
-  const still = await rm.evaluate(() => new Promise((res) => LE.fb.kit(() => { const o = LE.orb(null, '', 28); document.getElementById('fbx').appendChild(o); requestAnimationFrame(() => res({ turn: getComputedStyle(o.firstChild.firstChild).animationName, pulse: getComputedStyle(o).animationName })); })));
+  const still = await rm.evaluate(() => new Promise((res) => LE.fb.kit(() => { const o = LE.orb(null, '', 28); document.getElementById('fbx').appendChild(o); requestAnimationFrame(() => res({ turn: getComputedStyle(o.firstChild).animationName, pulse: getComputedStyle(o).animationName })); })));
   h.assert(still.turn === 'none' && still.pulse === 'le-orb-pulse', 'reduced motion: it holds still and pulses gently: ' + JSON.stringify(still));
   await rm.context().close();
 };
@@ -293,7 +293,7 @@ cases['the wave: one overlay exactly over the layer being worked on (its size, t
       const c = window.LEStudio, l = c.scene.layer(id), z = c.scene.zoom(), wv = document.querySelector('.le-wave.is-own'), r = c.scene.screenRect(id), q = wv.getBoundingClientRect(), pill = document.querySelector('.le-wave-pill'), pr = pill.getBoundingClientRect(), cs = getComputedStyle(wv);
       const m = new DOMMatrix(cs.transform), under = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
       return { rot: Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI), want: Math.round(l.rotation || 0), w: Math.abs(wv.offsetWidth - l.w * z) < 2, hgt: Math.abs(wv.offsetHeight - l.h * z) < 2, over: Math.abs(q.left - r.left) < 3 && Math.abs(q.top - r.top) < 3 && Math.abs(q.width - r.width) < 4, radius: parseFloat(cs.borderRadius), wantR: (l.radius || 0) * z,
-        pe: cs.pointerEvents, through: !!under && !under.closest('.le-wave, .le-wave-pill'), band: getComputedStyle(wv.firstChild).animationName, dots: getComputedStyle(wv.firstChild.firstChild).animationName, canvas: !!wv.querySelector('canvas'), text: pill.textContent, mid: Math.abs(pr.left + pr.width / 2 - r.left - r.width / 2) < 3, orb: !!pill.querySelector('.le-orb i'), old: !!document.querySelector('.le-shim') };
+        pe: cs.pointerEvents, through: !!under && !under.closest('.le-wave, .le-wave-pill'), band: getComputedStyle(wv.firstChild).animationName, dots: getComputedStyle(wv.firstChild.firstChild).animationName, canvas: !!wv.querySelector('canvas'), text: pill.textContent, mid: Math.abs(pr.left + pr.width / 2 - r.left - r.width / 2) < 3, orb: !!pill.querySelector('.le-orb circle'), old: !!document.querySelector('.le-shim') };
     }, id);
     h.assert(st.over && st.w && st.hgt && st.rot === st.want && Math.abs(st.radius - st.wantR) < 1.5, vp + ': the wave has the layer\'s place, size, turn and corners: ' + JSON.stringify(st));
     h.assert(st.pe === 'none' && st.through && !st.canvas && !st.old, vp + ': it takes no touches, draws on no canvas, and the older overlay is not used: ' + JSON.stringify(st));

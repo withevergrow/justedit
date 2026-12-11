@@ -4236,3 +4236,6 @@ body:not(.sx-body):not(.ps-body) :is(.le-dialog input, .le-apps-find input, .xp-
   :is(.breadcrumbs, .pg-crumbs, .rl-crumbs, .ag-crumbs) a { position: relative; }
   :is(.breadcrumbs, .pg-crumbs, .rl-crumbs, .ag-crumbs) a::after { content: ""; position: absolute; inset: 50% -8px auto; height: 44px; transform: translateY(-50%); }
 }
+
+/* The first paint block of the studio pages (an inline style in each page shows it): gone once this file is here. */
+.le-first { display: none; }

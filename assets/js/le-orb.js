@@ -1,14 +1,22 @@
-/* The thinking orb: LE.orb(el, state, size) turns el (or a new span) into a small ball of dots that turns and breathes.
-   state: '' (working) | 'searching'. LE.orb.done(el): it draws in and a tick takes its place. Styles and what it is for:
-   assets/css/le-orb.css, docs/FEEDBACK.md. Asked for by le-feedback.js the first time something thinks (LE.fb.think);
-   no script runs while it turns. ES2018, no dependencies. */
+/* The thinking orb: LE.orb(el, state, size) turns el (or a new span) into a small globe of fine dots that turns and
+   breathes. state: '' (working) | 'searching' (a wave of light passes over the dots). LE.orb.done(el): it draws in and
+   a tick takes its place. Styles and what it is for: assets/css/le-orb.css, docs/FEEDBACK.md. Asked for by
+   le-feedback.js the first time something thinks (LE.fb.kit); no script runs while it turns. ES2018, no dependencies. */
 (function (w) {
   'use strict';
   var d = w.document, LE = w.LE = w.LE || {};
   if (LE.orb || !d) return;
-  /* 22 dots spread evenly over a sphere (a golden-angle spiral), each turned to its place and pushed out to the surface */
-  for (var N = 22, G = 137.508, dots = '', i = 0; i < N; i++) {
-    dots += '<i style="transform:rotateY(' + ((i * G) % 360).toFixed(1) + 'deg) rotateX(' + (Math.asin(1 - (i + 0.5) * 2 / N) * 57.2958).toFixed(1) + 'deg) translateZ(calc(var(--s)*.42))"></i>';
+  /* n dots spread evenly over a sphere (a golden-angle spiral), tipped towards the eye and drawn flat as two small
+     pictures: the far half (faint, fine) and the near half (brighter and larger the nearer a dot is). The two turn
+     against each other at different speeds, which reads as a turning globe and costs two small layers. */
+  var made = {};
+  function ball(n) {
+    if (made[n]) return made[n];
+    for (var out = ['', ''], f = n < 40 ? 1.5 : 1, i = 0; i < n; i++) {
+      var y = 1 - (i + 0.5) * 2 / n, r = Math.sqrt(1 - y * y), a = i * 2.39996, z0 = r * Math.sin(a), z = y * 0.4794 + z0 * 0.8776, near = z > 0;
+      out[near ? 1 : 0] += '<circle cx="' + (r * Math.cos(a) * 0.88).toFixed(2) + '" cy="' + ((y * 0.8776 - z0 * 0.4794) * 0.88).toFixed(2) + '" r="' + ((near ? 0.05 + 0.045 * z : 0.04) * f).toFixed(3) + '" opacity="' + (near ? 0.5 + 0.5 * z : 0.4 + 0.25 * z).toFixed(2) + '"/>';
+    }
+    return (made[n] = out.map(function (c) { return '<svg viewBox="-1 -1 2 2">' + c + '</svg>'; }));
   }
   var io = w.IntersectionObserver ? new w.IntersectionObserver(function (l) {
     l.forEach(function (e) { if (!e.target.isConnected && !e.isIntersecting) io.unobserve(e.target); else e.target.classList.toggle('is-off', !e.isIntersecting); });
@@ -19,11 +27,15 @@
     el.classList.remove('is-done');
     el.setAttribute('aria-hidden', 'true');
     if (state) el.setAttribute('data-s', state); else el.removeAttribute('data-s');
-    if (size) el.style.setProperty('--s', Math.max(16, Math.min(56, size)) + 'px');
-    if (!el.firstChild) { el.innerHTML = '<span><span>' + dots + '</span></span>'; if (io) io.observe(el); }
+    if (size) el.style.setProperty('--s', (size = Math.max(16, Math.min(56, size))) + 'px');
+    var b = ball(size && size < 24 ? 26 : 48);
+    if (!el.firstChild) { el.innerHTML = b[0] + b[1]; if (io) io.observe(el); }
+    /* searching: the near dots once more, bright, seen through a band that crosses the globe */
+    if (state && !el.querySelector('span')) el.insertAdjacentHTML('beforeend', '<span>' + b[1] + '</span>');
     return el;
   };
   LE.orb.done = function (el) { if (el) el.classList.add('is-done'); };
+  LE.orb.ball = ball;
   /* The wave: LE.wave(target, opts) -> { setProgress(0..1 | null), setText(text), done(), stop() }. It covers target, or
      with opts.rect (a function giving a client rect) one layer on a canvas; opts.box() may add { w, h, rot, radius } so it
      keeps the layer's own size, turn and corners. opts.text: a pill with the orb, the words and the share done.
