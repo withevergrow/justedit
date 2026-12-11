@@ -177,11 +177,11 @@
 
   /* ---------- The card on Design → Resize ----------
      Two ways to use the sizes, always both on offer (a switch at the top of the card):
-     - Copy to new pages: every chosen size is a tick box (Select all / None); "Add N pages" adds only
-       the ticked ones. The built-in list starts unticked (one size is one click); sizes chosen in Choose sizes start ticked.
-     - Resize this page: one size at a time (the first ticked one to start with); the button replaces the open page in
-       place, one undo step, the same as picking a size in the Resize list below. */
-  var MODE = 'copy', ON = {}, ONE = null;
+     - Resize this page (what the card opens with): one tap on a size changes the open page, one undo step (the toast offers
+       Undo too), the same engine as the Resize list below.
+     - Make copies: every chosen size is a tick box (Select all / None); "Add N pages" adds only the ticked ones.
+       The built-in list starts unticked (one size is one click); sizes chosen in Choose sizes start ticked. */
+  var MODE = 'replace', ON = {};
   /* Ticked: what was ticked or unticked by hand on this visit, else ticked only when the person chose these sizes themselves
      (Choose sizes). The built-in starting list is never pre-ticked, so picking one size is one click. */
   function isOn(c, id) { return Object.prototype.hasOwnProperty.call(ON, id) ? !!ON[id] : Array.isArray(saved(c).ids); }
@@ -196,12 +196,6 @@
     var cur = current(c);
     return chosen(c).filter(function (z) { return !same(z, cur) && isOn(c, z.id); });
   }
-  function oneSize(c) {
-    var cur = current(c), list = chosen(c).filter(function (z) { return !same(z, cur); });
-    var z = list.filter(function (x) { return x.id === ONE; })[0] || list.filter(function (x) { return isOn(c, x.id); })[0] || list[0] || null;
-    ONE = z ? z.id : null;
-    return z;
-  }
   /* Resize this page in place to size z (Design → Resize's own engine: one undo step, kept in Size history). */
   function replaceWith(c, z) {
     if (!c.S.project) { c.toast('Open a design first.'); return null; }
@@ -210,11 +204,14 @@
     if (c.S.preview && c.S.preview.type !== 'size') { c.toast('Finish the preview first, then try again.'); return null; }
     if (c.S.preview) c.size.cancel();
     if (same(z, c.doc())) { c.toast('This page is already that size.'); return null; }
+    var was = c.sheet ? c.sheet() : null;
     c.size.apply(z.w, z.h, z.name);
+    if (was) c.sheet('half');   /* on a phone the new shape shows above the sizes */
+    c.toast('Resized to ' + z.name + '.', { action: { label: 'Undo', fn: function () { c.scene.undo(); } } });
     return { w: z.w, h: z.h };
   }
   function card(c, o) {
-    var sec = c.ui.section('Copy to more sizes', '<button type="button" class="sx-link rc-choose" aria-haspopup="dialog">Choose sizes</button>');
+    var sec = c.ui.section('Choose a size', '<button type="button" class="sx-link rc-choose" aria-haspopup="dialog">More sizes</button>');
     sec.classList.add('rc-card');
     sec.setAttribute('data-le-help', 'resize.copy');
     var h3 = sec.querySelector('.sx-sec-head h3');
@@ -222,27 +219,29 @@
     h3.tabIndex = -1;
     var b = sec.querySelector('.sx-sec-body');
     b.innerHTML = '<div class="rc-mode" role="radiogroup" aria-label="What to do with the sizes">' +
-        '<button type="button" role="radio" data-mode="copy">' + c.ic('copy') + '<span>Copy to new pages</span></button>' +
-        '<button type="button" role="radio" data-mode="replace">' + c.ic('resize') + '<span>Resize this page</span></button></div>' +
+        '<button type="button" role="radio" data-mode="replace">' + c.ic('resize') + '<span>Resize this page</span></button>' +
+        '<button type="button" role="radio" data-mode="copy">' + c.ic('copy') + '<span>Make copies</span></button></div>' +
       '<p class="rc-lede"></p>' +
       '<div class="rc-pick"><button type="button" class="sx-link rc-all">Select all</button><button type="button" class="sx-link rc-nothing">None</button><span class="rc-count" aria-hidden="true"></span></div>' +
       '<ul class="rc-strip rc-grid" role="list" aria-label="Sizes to add" data-pk-noswipe></ul>' +
       '<p class="rc-status" aria-live="polite"></p>' +
-      '<div class="rc-act"><button type="button" class="btn rc-go"><span>Add pages</span></button></div>';
+      '<div class="rc-act"><button type="button" class="btn btn-primary rc-go"><span>Add pages</span></button></div>';
     var strip = b.querySelector('.rc-strip'), status = b.querySelector('.rc-status'), go = b.querySelector('.rc-go'), lede = b.querySelector('.rc-lede');
+    var act = b.querySelector('.rc-act');
     var pick = b.querySelector('.rc-pick'), count = b.querySelector('.rc-count');
     var tok = 0, lastSig = '';
     function usableNow() { var cur = current(c); return chosen(c).filter(function (z) { return !same(z, cur); }); }
     function paint() {
       var my = ++tok;
       var list = chosen(c), cur = current(c), copy = MODE === 'copy';
-      var usable = usableNow(), one = copy ? null : oneSize(c);
+      var usable = usableNow();
+      act.hidden = !copy;
       [].forEach.call(b.querySelectorAll('.rc-mode [data-mode]'), function (x) {
         var here = x.getAttribute('data-mode') === MODE;
         x.setAttribute('aria-checked', String(here));
         x.tabIndex = here ? 0 : -1;
       });
-      lede.textContent = copy ? 'Keeps this page and adds an editable copy at each size you tick.' : 'Changes this page to the size you pick. Undo takes it back.';
+      lede.textContent = copy ? 'Keeps this page and adds a copy at each size you tick.' : 'Tap a size. This page is ' + cur.width + ' × ' + cur.height + ' now.';
       strip.setAttribute('aria-label', copy ? 'Sizes to add' : 'Size for this page');
       strip.innerHTML = '';
       var items = [];
@@ -253,16 +252,16 @@
       }
       usable.concat(list.filter(function (z) { return same(z, cur); })).forEach(function (z) {
         var skip = same(z, cur);
-        var on = !skip && (copy ? isOn(c, z.id) : !!one && one.id === z.id);
+        var on = !skip && copy && isOn(c, z.id);
         var bx = sizeBox(z, 76, 60);
-        var li = c.h('<li class="rc-cell"><button type="button" class="rc-item' + (skip ? ' is-same' : '') + '" aria-pressed="' + on + '"' + (skip ? ' disabled' : '') +
-          ' data-size="' + c.esc(z.id) + '" aria-label="' + c.esc(z.name + ', ' + z.w + ' by ' + z.h + (skip ? ', same as this page, skipped' : '')) + '">' +
-          '<span class="rc-art"><span class="rc-pv" style="width:' + bx.w + 'px;height:' + bx.h + 'px"></span><i class="rc-tick" aria-hidden="true">' + c.ic('check') + '</i></span>' +
-          '<b>' + c.esc(z.name) + '</b><small>' + (skip ? 'This size' : z.w + ' × ' + z.h) + '</small></button></li>');
+        var li = c.h('<li class="rc-cell"><button type="button" class="rc-item' + (skip ? ' is-same' : '') + '"' + (copy ? ' aria-pressed="' + on + '"' : '') + (skip ? ' disabled' : '') +
+          ' data-size="' + c.esc(z.id) + '" aria-label="' + c.esc(z.name + ', ' + z.w + ' by ' + z.h + (skip ? (copy ? ', same as this page, skipped' : ', the size of this page now') : '')) + '">' +
+          '<span class="rc-art"><span class="rc-pv" style="width:' + bx.w + 'px;height:' + bx.h + 'px"></span>' + (copy ? '<i class="rc-tick" aria-hidden="true">' + c.ic('check') + '</i>' : '') + '</span>' +
+          '<b>' + c.esc(z.name) + '</b><small>' + (skip ? (copy ? 'This size' : 'Size now') : z.w + ' × ' + z.h) + '</small></button></li>');
         var btn = li.querySelector('button');
         if (!skip) btn.onclick = function () {
-          if (MODE === 'copy') ON[z.id] = !isOn(c, z.id);
-          else ONE = z.id;
+          if (MODE !== 'copy') { replaceWith(c, z); return; }
+          ON[z.id] = !isOn(c, z.id);
           paintSel();
         };
         strip.appendChild(li);
@@ -276,11 +275,8 @@
     /* The ticks, the count, the button and the status line (no new previews). */
     function paintSel() {
       var copy = MODE === 'copy', usable = usableNow();
-      var sel = copy ? picked(c) : [], one = copy ? null : oneSize(c), pl = plan(c, sel), n = pl.make.length;
-      [].forEach.call(strip.querySelectorAll('.rc-item:not(.is-same)'), function (x) {
-        var id = x.getAttribute('data-size');
-        x.setAttribute('aria-pressed', String(copy ? isOn(c, id) : !!one && one.id === id));
-      });
+      var sel = copy ? picked(c) : [], pl = plan(c, sel), n = pl.make.length;
+      if (copy) [].forEach.call(strip.querySelectorAll('.rc-item:not(.is-same)'), function (x) { x.setAttribute('aria-pressed', String(isOn(c, x.getAttribute('data-size')))); });
       count.textContent = copy && usable.length ? sel.length + ' of ' + usable.length + ' ticked' : '';
       go.innerHTML = c.ic(copy ? 'copy' : 'resize') + '<span></span>';
       var label = go.querySelector('span');
@@ -292,11 +288,7 @@
           : !n ? 'Tick at least one size.'
           : n > pl.room ? tooMany(pl)
           : c.S.project && c.S.project.pages.length > 1 ? 'Copies page ' + (c.S.project.activePage + 1) + ' only. The other pages stay as they are.' : '';
-      } else {
-        label.textContent = one ? 'Resize this page to ' + one.w + ' × ' + one.h : 'Resize this page';
-        go.disabled = !one;
-        status.textContent = one ? '' : 'Choose a size other than this page’s.';
-      }
+      } else status.textContent = usable.length ? '' : 'Choose a size other than this page’s.';
       status.hidden = !status.textContent;
     }
     [].forEach.call(b.querySelectorAll('.rc-mode [data-mode]'), function (x) {
@@ -314,12 +306,11 @@
     b.querySelector('.rc-nothing').onclick = function () { chosen(c).forEach(function (z) { ON[z.id] = false; }); paintSel(); };
     sec.querySelector('.rc-choose').onclick = function () { sheet(c); };
     go.onclick = function () {
-      if (MODE === 'copy') addSizesAsPages(c, picked(c), null);
-      else replaceWith(c, oneSize(c));
+      addSizesAsPages(c, picked(c), null);
     };
     paint();
     CARD = { el: sec, paint: paint, fresh: function () { return lastSig === sig(c); } };
-    if (o && o.copy) { delete o.copy; WANT = Date.now(); }
+    if (o && o.copy) { delete o.copy; WANT = Date.now(); if (MODE !== 'copy') { MODE = 'copy'; paint(); } }
     if (WANT) {
       clearTimeout(card.t);
       card.t = setTimeout(function () {
@@ -335,7 +326,7 @@
     }
     return sec;
   }
-  /* Design → Resize: the card goes right under "Current page" (le-studio-panels-more.js draws the tab; it is not changed). */
+  /* Design → Resize: the card goes first, above the full list of sizes (le-studio-panels-more.js draws the tab; it is not changed). */
   function wrapDesign() {
     var spec = P.design;
     if (!spec || spec._rc) return;
@@ -348,7 +339,7 @@
       var head = body.querySelector('.sx-cur-size');
       if (!head) return r;   /* the Resize view is still downloading: the panel draws again when it arrives */
       var el = card(c, o);
-      head.parentNode.insertBefore(el, head.nextSibling);
+      head.parentNode.insertBefore(el, head.parentNode.querySelector('[data-le-help="resize.sizes"]') || head);
       return r;
     };
   }

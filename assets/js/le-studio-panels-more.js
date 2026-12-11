@@ -133,7 +133,6 @@
     var orig = st.originalSize;
     var head = c.h('<div class="sx-cur-size"><div><span class="sx-eyebrow">Current page</span><strong>' + d.width + ' × ' + d.height + ' px</strong>' + (orig ? '<small>Original ' + orig.w + ' × ' + orig.h + '</small>' : '') + '</div></div>');
     head.appendChild(btn(c, 'Reset to original', 'reset', 'btn btn-ghost btn-sm', function () { c.size.reset(); }));
-    body.appendChild(head);
     var how = hp(c.ui.section('How content adapts'), 'resize.adapt');
     var hb = how.querySelector('.sx-sec-body');
     if (base) {
@@ -151,9 +150,8 @@
       if (c.S.preview && c.S.preview.target) c.size.preview(c.S.preview.target.W, c.S.preview.target.H, c.S.preview.target.label, { scaleContent: v });
     }, 'Text, shapes and stickers grow or shrink with the page.'), 'resize.scale'));
     hb.appendChild(hp(c.ui.toggle('Resize from current result', c.size.chain(), function (v) { c.size.setChain(v); }, 'Off: every size is rendered fresh from your original photo.'), 'resize.chain'));
-    body.appendChild(how);
-
-    var presets = c.ui.section('Sizes', '<button type="button" class="sx-link" data-compare>Compare sizes</button>');
+    /* Order: the sizes, a size of your own, then how content adapts and the current size (what most people never need). */
+    var presets = c.ui.section('All sizes', '<button type="button" class="sx-link" data-compare>Compare sizes</button>');
     presets.querySelector('[data-compare]').onclick = function () { compareModal(c); };
     hp(presets, 'resize.sizes');
     var pb = presets.querySelector('.sx-sec-body');
@@ -212,6 +210,8 @@
     };
     custom.querySelector('.sx-sec-body').appendChild(form);
     body.appendChild(custom);
+    body.appendChild(how);
+    body.appendChild(head);
     body.appendChild(note(c, (c.say ? c.say('Hover a size to preview it, click to pin it, then choose “Use this size”. Your original photo is never changed.', 'Tap a size to preview it, then choose “Use this size”. Your original photo is never changed.') : 'Hover a size to preview it, click to pin it, then choose “Use this size”. Your original photo is never changed.')));
   }
   function focalPad(c, st) {
@@ -892,7 +892,7 @@
     { id: 'fields', name: 'Fill from a list', desc: 'Make many designs from a spreadsheet', icon: ['list'], panel: 'fields', words: 'fill list spreadsheet csv names certificates mail merge bulk personalise 50' },
     { id: 'sneak', name: 'Sneak peek', desc: 'Same-day previews in every size', icon: ['sparkle'], words: 'sneak peek preview teaser wedding photographer' },
     { id: 'brand', name: 'Brand kit', desc: 'Your colours, fonts and logo', icon: ['palette'], panel: 'brand', words: 'brand kit colours fonts logo identity' },
-    { id: 'redact', name: 'Privacy', desc: 'Blur or hide faces and details', icon: ['shield', 'eyeOff'], panel: 'redact', words: 'privacy redact blur hide face pixelate cover black out private' },
+    { id: 'redact', name: 'Privacy', desc: 'Blur or hide faces and details', icon: ['shield', 'eyeOff'], panel: 'redact', words: 'privacy redact blur hide face pixelate cover black out private hide number aadhaar aadhar pan card address plate' },
     { id: 'chart', name: 'Charts', desc: 'Bars, lines and pies from your numbers', icon: ['chart', 'fit'], words: 'chart graph bar line pie data numbers' },
     { id: 'meme', name: 'Meme', desc: 'Top and bottom captions', icon: ['meme', 'text'], words: 'meme caption funny joke' },
     { id: 'palette', name: 'Palette', desc: 'Pull the colours out of a photo', icon: ['palette'], words: 'palette colours extract eyedropper swatches' },
