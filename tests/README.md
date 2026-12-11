@@ -71,3 +71,5 @@ When the bug is fixed the case passes and the runner prints "known bug now passe
 Integration files: `wiring.test.js` (device-support gates, toolbar hooks, photo pickers), `format-wave2.test.js` (carousel, maker, redact, cutout, page ids), `shadow.test.js` (shadows at every scale), `studio-animate.test.js` (layer and page `anim`, Play, Video & GIF: a real GIF parsed block by block, MediaRecorder mocked and real).
 
 `tests/qa/*.js` are standalone measurement scripts (phone walk-through screenshots, load and long-task timings). They are not run by `run.js`.
+
+Fingers on the canvas: `tests/canvas-touch.test.js` runs short seeded walks of touches (taps, drags, handles, pinches, lost and cancelled lifts) checked against a model after every step (`tests/lib/canvas-walk.js`, fingers in `tests/lib/touch.js`). `node tests/qa/canvas-walk.js --seed 1,2,3 --steps 300` runs long ones in Chromium and WebKit; `--old <commit>` runs the same walk on that commit's canvas code. WebKit needs `npx playwright install webkit`; without it those walks are skipped.

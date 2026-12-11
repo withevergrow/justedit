@@ -3509,7 +3509,7 @@
     if (opts && opts.preview && (none || (this.seeThrough && this.seeThrough()))) {   /* on screen only: a file never holds the checkerboard */
       var z = Math.max(0.02, this._zoom || 1), q = document.createElement('canvas'), qx;
       q.width = q.height = 20; qx = q.getContext('2d');
-      qx.fillStyle = '#fff'; qx.fillRect(0, 0, 20, 20); qx.fillStyle = '#DADADF'; qx.fillRect(0, 0, 10, 10); qx.fillRect(10, 10, 10, 10);
+      qx.fillStyle = '#fff'; qx.fillRect(0, 0, 20, 20); qx.fillStyle = '#E4E4EA'; qx.fillRect(0, 0, 10, 10); qx.fillRect(10, 10, 10, 10);
       ctx.save(); ctx.fillStyle = ctx.createPattern(q, 'repeat'); ctx.scale(1 / z, 1 / z); ctx.fillRect(0, 0, w * z, h * z); ctx.restore();
       return;
     }
@@ -4513,7 +4513,7 @@
     if (touch !== !!this._hTouch) {
       this._hTouch = touch;
       el.classList.toggle('is-touch', touch);
-      if (!touch) for (var k in this._handleEls) { this._handleEls[k].style.transform = ''; this._handleEls[k]._t = ''; }
+      if (!touch) for (var k in this._handleEls) { this._handleEls[k].style.transform = ''; this._handleEls[k]._t = ''; this._handleEls[k].style.visibility = ''; this._handleEls[k]._v = ''; }
     }
     if (touch) { el.classList.remove('rot-below'); el.classList.remove('rot-inside'); this._fitTouch(w, hh, bx, tiny, !noNS, !noEW); return; }
     var top = bx.y || 0, vh = this._vh || (this._vh = this.el.clientHeight);
@@ -4562,6 +4562,12 @@
     var o = tiny ? 12 : 0, placed = {};
     var spots = { nw: [-o, -o], n: [w / 2, 0], ne: [w + o, -o], e: [w, h / 2], se: [w + o, h + o], s: [w / 2, h], sw: [-o, h + o], w: [0, h / 2] };
     Object.keys(spots).forEach(function (k) { var p = toView(spots[k][0], spots[k][1]); placed[k] = put(k, spots[k][0], spots[k][1], p, clampTo(p)); });
+    /* A side handle that was pushed onto a corner's place steps aside: the corner does its work and more. */
+    ['n', 'e', 's', 'w'].forEach(function (k) {
+      var q = placed[k], near = ['nw', 'ne', 'se', 'sw'].some(function (cn) { return Math.hypot(q.x - placed[cn].x, q.y - placed[cn].y) < 30; });
+      var v = near ? 'hidden' : '';
+      if (H[k]._v !== v) { H[k]._v = v; H[k].style.visibility = v; }
+    });
     /* Turn above, Move below; each takes the other side, then a side, when its own is off the view; then it comes inside. */
     var gap = 40, cand = { above: [w / 2, -gap], below: [w / 2, h + gap], right: [w + gap, h / 2], left: [-gap, h / 2] };
     function choose(order, taken) {
