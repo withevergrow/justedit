@@ -95,7 +95,7 @@
     var flying = null;   /* cancel() of the transition in flight */
     var raf = 0, cap = 0, known = false, early = 0;
     var rd = o.ride && o.ride.el && typeof o.ride.y === 'function' ? o.ride : null, comp = 0;   /* the rider; its make-up shift */
-    var readers = o.root ? [el].concat(o.readers || []).filter(Boolean) : [];
+    var readers = o.root && o.readers ? [el].concat(o.readers).filter(Boolean) : [];   /* only where asked: a page that clears its own variable on the root would be left with the sheet's old copy */
     el.classList.add('le-sheet');
 
     function rideY(px) { try { var y = +rd.y(px); return isFinite(y) ? y : 0; } catch (e) { return 0; } }
