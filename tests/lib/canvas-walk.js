@@ -35,6 +35,8 @@ function pageState() {
     box: { left: r.left, top: r.top, width: r.width, height: r.height }, win: { w: innerWidth, h: innerHeight },
     input: st, editing: !!s._editing, crop: !!s._crop, tool: s._tool, held: !!s._held, handles, coarse: matchMedia('(pointer: coarse)').matches,
     panel: c.S.panel, sheet: c.S.sheet, undo: s._hist.undo.length,
+    /* what the studio has laid over the canvas: a finger there is not on the canvas */
+    cover: ['#sx-panel', '.sx-stage-chips', '#sx-mini', '.sx-cutbar', '#sx-ra', '.sx-modebar'].map((q) => { const n = document.querySelector(q), b = n && !n.hidden && n.getClientRects().length ? n.getBoundingClientRect() : null; return b && b.width ? { l: b.left, t: b.top, r: b.right, b: b.bottom } : null; }).filter(Boolean),
     menu: !!document.querySelector('.sx-ctx-sheet, .sx-ctx'), modal: !!document.querySelector('dialog[open]')
   };
 }
@@ -76,7 +78,7 @@ function topAt(st, p) {
 function nearAny(st, p) { return st.layers.some((l) => l.type !== 'group' && !lockedOrHidden(st, l) && inBox(l, p, 60 / st.zoom)); }
 const toScreen = (st, p) => ({ x: st.box.left + p.x * st.zoom + st.panX, y: st.box.top + p.y * st.zoom + st.panY });
 const toPage = (st, q) => ({ x: (q.x - st.box.left - st.panX) / st.zoom, y: (q.y - st.box.top - st.panY) / st.zoom });
-function onScreen(st, q, m) { m = m == null ? 30 : m; return q.x >= st.box.left + m && q.x <= st.box.left + st.box.width - m && q.y >= st.box.top + m && q.y <= Math.min(st.box.top + st.box.height, st.win.h) - m; }
+function onScreen(st, q, m) { m = m == null ? 30 : m; return !(st.cover || []).some((k) => q.x > k.l - 4 && q.x < k.r + 4 && q.y > k.t - 4 && q.y < k.b + 4) && q.x >= st.box.left + m && q.x <= st.box.left + st.box.width - m && q.y >= st.box.top + m && q.y <= Math.min(st.box.top + st.box.height, st.win.h) - m; }
 /* (a handle's 44 px square turns with the thing: its corners reach 31 px from its middle) */
 function clearOfHandles(st, q) { return !st.handles.some((h) => h.shown && Math.hypot(q.x - h.x, q.y - h.y) < 34); }
 /* The thing a drag that starts at p carries: the selected thing under the finger, unless a smaller thing lies on it. */
