@@ -176,6 +176,8 @@ cases['every tool end to end over stdio; render returns an image block; notes ro
     const buf = Buffer.from(block.data, 'base64');
     h.assert.equal(h.imageInfo(buf).h, 512, 'downscaled to max_edge');
     h.assert.equal(h.imageInfo(fs.readFileSync(path.join(dir, 'root', 'out', 'poster.png'))).h, 1350, 'save_to writes full size');
+    const sv = c.data(r);
+    h.assert(sv.saved.length === 1 && sv.saved[0].file === path.join('out', 'poster.png') && sv.saved[0].height === 1350 && sv.saved[0].pages === 1 && sv.preview.height === 512 && sv.height === undefined, 'the saved file and the preview report their own sizes: ' + JSON.stringify(sv));
     r = await c.call('design_apply', { path: 'poster.jedesign.json', ops: [{ op: 'update', id: 'title', set: { x: 0 } }], if_rev: 'stale0000000000' });
     h.assert(r.isError && c.data(r).code === 'conflict', 'if_rev conflict');
     r = await c.call('design_apply', { path: 'poster.jedesign.json', ops: [{ op: 'update', id: 'title', set: { color: '#FEFEFE' } }], if_rev: rev });
@@ -285,6 +287,8 @@ cases['design_new takes size like the command line; design_apply takes a label; 
     h.assert.equal(c.data(r).width, 1024, 'the default is still downscaled to 1024');
     r = await c.call('design_render', { path: 'a.ledesign.json', save_to: 'a.pdf' });
     h.assert(!r.isError && c.data(r).saved.length === 1, 'saved one PDF: ' + r.content[0].text);
+    const sv = c.data(r);
+    h.assert(sv.saved[0].file === 'a.pdf' && sv.saved[0].pages === 2 && sv.saved[0].width === 1200 && sv.saved[0].height === 628 && sv.preview.width === 1024, 'the PDF reports its pages and size: ' + JSON.stringify(sv));
     const PL = require(path.join(ROOT, 'assets', 'vendor', 'pdf-lib.min.js'));
     const doc = await PL.PDFDocument.load(fs.readFileSync(path.join(dir, 'root', 'a.pdf')));
     h.assert.equal(doc.getPageCount(), 2, 'the PDF has both pages');

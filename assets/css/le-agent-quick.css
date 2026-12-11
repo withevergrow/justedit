@@ -29,7 +29,7 @@
 /* Agent logos (assets/img/agents/, Lobe Icons): a light chip, so dark marks read in dark mode too. */
 .aq-ic { flex: none; width: 40px; height: 40px; padding: 8px; box-sizing: border-box; border-radius: 12px; background: #fff; box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.08), 0 2px 6px -2px rgba(0, 0, 0, 0.12); }
 
-.aq-copy { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 84px; min-height: 44px; padding: 0 14px; user-select: none; }
+.aq-copy { flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 112px; min-height: 44px; padding: 0 14px; user-select: none; }
 .aq-copy svg { flex: none; }
 .aq-copy.is-done { color: var(--private, var(--accent)); border-color: currentColor; }
 .aq-copy:active, .aq-open:active { transform: scale(0.98); }

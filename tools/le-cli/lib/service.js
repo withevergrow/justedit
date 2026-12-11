@@ -512,7 +512,7 @@ class Service {
       const abs = this.sandbox.file(target, 'the output');
       fs.mkdirSync(path.dirname(abs), { recursive: true });
       fs.writeFileSync(abs, Buffer.from(p.data, 'base64'));
-      files.push({ file: abs, page: p.index, width: p.width, height: p.height, bytes: p.bytes, mime: p.mime });
+      files.push({ file: abs, page: p.index, width: p.width, height: p.height, bytes: p.bytes, mime: p.mime, pages: p.pages });
     });
     return files;
   }
@@ -588,7 +588,20 @@ class Service {
     }
     const r = await this.engine.call('catalog', 'catalog', { kind, query: query || '', limit: (o && o.limit) || 60 });
     if (!r.ok) fail(r);
+    if (query && Array.isArray(r.items) && !r.items.length && !r.effect && !r.schema && !r.actions && kind !== 'icons') r.near = await this.nearest(kind, query).catch(() => []);
     return Object.assign({ kind, query: query || '' }, r);
+  }
+  /* The catalogue entries whose names come nearest to words that matched nothing (at most 6). */
+  async nearest(kind, query) {
+    const r = await this.engine.call('catalog', 'catalog', { kind, query: '', limit: 1000 });
+    const words = (s) => String(s || '').toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 1);
+    const want = words(query);
+    if (!r.ok || !want.length) return [];
+    const score = (i) => {
+      const have = words([i.id, i.preset, i.family, i.name, i.group, i.category, i.width ? i.width + 'x' + i.height : ''].join(' '));
+      return want.reduce((t, w) => t + Math.max(0, ...have.map((h) => (h === w ? 3 : w.length > 2 && h.length > 2 && (h.startsWith(w) || w.startsWith(h)) ? 2 : w.length > 3 && F.editDistance(h, w) <= 2 ? 1 : 0))), 0);
+    };
+    return (r.items || []).map((i) => [score(i), i]).filter((x) => x[0] > 0).sort((a, b) => b[0] - a[0]).slice(0, 6).map((x) => x[1]);
   }
 
   async make(id, values, out, o) {

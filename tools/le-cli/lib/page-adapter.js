@@ -968,7 +968,7 @@
         return pdfLinks(bytes, list, root);
       }).then(function (bytes) {
         var blob = bytes instanceof Blob ? bytes : new Blob([bytes], { type: 'application/pdf' });
-        return blobToB64(blob).then(function (b64) { return { ok: true, pages: [{ index: list[0], pages: list.length, mime: 'application/pdf', bytes: blob.size, data: b64 }] }; });
+        return blobToB64(blob).then(function (b64) { return { ok: true, pages: [{ index: list[0], pages: list.length, width: canvases[0].width, height: canvases[0].height, mime: 'application/pdf', bytes: blob.size, data: b64 }] }; });
       });
     }).catch(function (e) { return { ok: false, code: e.code || 'invalid', errors: [{ path: '', message: String(e.message || e) }] }; });
   }
@@ -1049,7 +1049,7 @@
     if (kind === 'recipes') return Promise.resolve({ ok: true, items: (LE.recipes.builtins || []).map(function (r) { return { id: r.metadata.id, name: r.metadata.name, description: r.metadata.description || '', tags: r.metadata.tags || [] }; }).filter(function (r) { return match(q, [r.id, r.name, r.description, (r.tags || []).join(' ')]); }) });
     if (kind === 'sizes') {
       var S = (window.LEStudio && window.LEStudio.SIZES) || [];
-      return Promise.resolve({ ok: true, items: S.filter(function (s) { return match(q, [s.id, s.name, s.group]); }).map(function (s) { return { id: s.id, preset: slug(s.name), name: s.name, group: s.group, width: s.w, height: s.h }; }) });
+      return Promise.resolve({ ok: true, items: S.filter(function (s) { return match(q, [s.id, s.name, slug(s.name), s.group, s.w + 'x' + s.h]); }).map(function (s) { return { id: s.id, preset: slug(s.name), name: s.name, group: s.group, width: s.w, height: s.h }; }) });
     }
     if (kind === 'layouts') {
       var n = Number(q) || 0;

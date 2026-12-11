@@ -750,6 +750,8 @@ async function serve(args, linkFile) {
     const hidden = (u) => u.replace(hub.token, '…');
     process.stdout.write('JustEdit is running at ' + info.app + ' (only this computer can reach it)\n');
     process.stdout.write('API for agents: ' + (show ? info.api : hidden(info.api) + ' (the address with its token is in ' + hub.runtime + '; --show-token prints it)') + '\n');
+    const oldNote = require('./home').oldNote(hub.runtime);
+    if (oldNote) process.stdout.write(oldNote + '\n');
     if (l) process.stdout.write('Linked ' + F.plain(l.name) + (show ? '. Open: ' + info.url : opened ? '. Opened in your browser.' : '. To print the address to open, add --show-token.') + '\nFeedback for agents: ' + path.relative(process.cwd(), info.link.statusDir) + '/status.json and preview-<page>.png\n');
     if (hub.runtime) process.stdout.write('Commands run in this folder (justedit apply, check, render, show, find) now reuse this engine.\n');
     process.stdout.write('Stop with Ctrl+C, or from any terminal: justedit stop' + (hub.runtime ? (file ? ' ' + path.relative(process.cwd(), path.resolve(file)) : (args._[0] && !linkFile ? ' ' + args._[0] : '')) : ' --api ' + (show ? info.api : hidden(info.api))) + '\n');

@@ -203,6 +203,7 @@ async function doctor(o) {
     ok: browser.found && storeRep.trusted,
     node: process.version, platform: process.platform + ' ' + process.arch,
     protocol: require('./serve').PROTOCOL,
+    folderNote: require('./home').oldNote(storeRep.path, assetsRep && assetsRep.path, runDir) || undefined,
     store: storeRep, assets: assetsRep, runDir: runRep, models,
     sessions: sess.servers, links, debris,
     environment: { browser, ramGB: Math.round(os.totalmem() / (1 << 30) * 10) / 10, cpus: os.cpus().length, maxPages: defaultMaxPages(), LE_MAX_PAGES: process.env.LE_MAX_PAGES || null, LE_MODELS_MAX: process.env.LE_MODELS_MAX || null, studio: process.env.LE_STUDIO_URL ? 'LE_STUDIO_URL set' : 'local' },

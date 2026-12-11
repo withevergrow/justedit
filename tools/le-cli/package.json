@@ -1,6 +1,6 @@
 {
   "name": "@withevergrow/justedit",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Make and edit JustEdit designs from the command line, an MCP server or a local API: the real editor in a headless browser, nothing uploaded.",
   "license": "MIT",
   "bin": {
@@ -10,7 +10,7 @@
   },
   "main": "lib/service.js",
   "files": [
-    "bin/",
+    "bin/justedit.js",
     "lib/",
     "dsl.js",
     "scripts/",
