@@ -908,6 +908,7 @@
     { id: 'erase', name: 'Remove objects', desc: 'Take people, text or marks out of a photo', icon: ['eraser'], words: 'object remover remove erase eraser people person photobomber text watermark date stamp wire blemish magic clean up inpaint delete' },
     { id: 'enhance', name: 'Enhance photo', desc: 'Clearer, brighter and sharper in one tap', icon: ['wand', 'sparkle'], words: 'enhance photo enhancer improve quality sharpen unblur deblur denoise noise restore old face clear hd 4k fix dark' },
     { id: 'upscale', name: 'Upscale', desc: 'Make a photo bigger and sharper', icon: ['upscale', 'resize'], words: 'upscale enlarge bigger resolution sharper print' },
+    { id: 'art', name: 'Turn into art', desc: 'A sketch, a painting or a cartoon from your photo', icon: ['brush', 'sparkle'], panel: 'art', words: 'art sketch drawing pencil charcoal ink painting paint oil watercolour watercolor cartoon comic anime avatar caricature line art colouring coloring page pop art stained glass low poly pixel halftone poster artistic filter' },
     { id: 'trace', name: 'Trace to vector', desc: 'Turn a logo, sketch or photo into shapes you can recolour', icon: ['shapes', 'sparkle'], panel: 'trace', words: 'trace vector vectorise vectorize svg logo sketch signature outline shapes recolour convert image to vector line art' },
     { id: 'metadata', name: 'Photo details', desc: 'See and clear hidden data', icon: ['metadata', 'file'], words: 'metadata exif location gps camera details hidden privacy' },
     { id: 'compare', name: 'Before and after', desc: 'Two photos side by side', icon: ['compare'], words: 'before after compare slider side by side' }
@@ -1048,7 +1049,7 @@
        its own icon (it shared Palette's). */
     var sel = c.one && c.one(), photoSel = !!(sel && sel.type === 'image');
     var GROUPS = [
-      ['photo', 'For this photo', { erase: 1, enhance: 1, upscale: 1, trace: 1, palette: 1, metadata: 1, compare: 1, batch: 1, redact: 1, watermark: 1 }],
+      ['photo', 'For this photo', { erase: 1, enhance: 1, upscale: 1, art: 1, trace: 1, palette: 1, metadata: 1, compare: 1, batch: 1, redact: 1, watermark: 1 }],
       ['make', 'Make', null],
       ['brand', 'Brand and data', { brand: 1, fields: 1, chart: 1 }],
       ['gen', 'Generate', null],

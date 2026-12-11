@@ -409,7 +409,7 @@
   }
   var BY_TYPE = {
     text: ['text', 'font', 'weight', 'italic', 'size', 'color', 'fill', 'align', 'lineHeight', 'letterSpacing', 'uppercase', 'underline', 'strike', 'stroke', 'background', 'curve', 'fit', 'tfx'],
-    image: ['src', 'source', 'crop', 'fit', 'radius', 'border', 'mask', 'maskPath', 'maskCells', 'slot', 'adjust', 'recipe', 'filter', 'removeBg', 'fx', 'cutout', 'model3d', 'geomap'],
+    image: ['src', 'source', 'crop', 'fit', 'radius', 'border', 'mask', 'maskPath', 'maskCells', 'slot', 'adjust', 'recipe', 'filter', 'removeBg', 'fx', 'cutout', 'model3d', 'geomap', 'art'],
     shape: ['shape', 'params', 'radius', 'fill', 'stroke', 'redact'],
     svg: ['assetId', 'svg', 'color', 'strokeWidth', 'iconStyle', 'qr', 'icon'],
     icon: ['icon', 'assetId', 'color', 'strokeWidth', 'iconStyle'],
@@ -501,6 +501,19 @@
     if (type === 'image' && src.geomap != null) {   /* maps (docs/MAPS.md): the view it was drawn from; src is the picture */
       var gm = LE.Scene && LE.Scene.geomapOf ? LE.Scene.geomapOf(src.geomap) : null;
       if (gm) l.geomap = gm; else rep.warn(path + '/geomap', 'geomap', 'geomap needs a "lat" and "lng"; it was left out.', l.id);
+    }
+    if (type === 'image' && src.art != null) {   /* photo to art (docs/ART.md): src is the art, art.orig the photo it was drawn from */
+      var ar = objAt(src.art, path + '/art', rep, 'art');
+      if (ar && st.link) st.dropped.push(path + '/art');
+      else if (ar) {
+        var a0 = LE.Scene && LE.Scene.artOf ? LE.Scene.artOf(Object.assign({}, ar, { orig: new Array(65).join('0') })) : null;
+        if (!a0 || ar.orig == null || ar.orig === '') rep.warn(path + '/art', 'art', 'art needs a "style" and the photo it was made from in "orig"; it was left out.', l.id);
+        else {
+          d.art = a0;
+          d.artImg = readSrc(ar.orig, path + '/art/orig', rep, st, { page: page.index, layer: l.id });
+          if (d.artImg && d.artImg.kind === 'remote') { rep.warn(path + '/art/orig', 'remote-art', 'The photo behind a piece of art is not downloaded from the web; embed it or use a relative path.', l.id); d.artImg = null; }
+        }
+      }
     }
     if (type === 'text') readText(src, path, l, d, rep);
     else if (type === 'image') readImage(src, path, l, d, rep, st, page);
@@ -1433,7 +1446,7 @@
     var imgs = [];
     pages.forEach(function (p) {
       if (p.bgImg) imgs.push(p.bgImg);
-      p.drafts.forEach(function (d) { if (d.img) imgs.push(d.img); if (d.fxImg && d.fxImg.kind !== 'remote') imgs.push(d.fxImg); if (d.cutImg) imgs.push(d.cutImg); if (d.baseImg) imgs.push(d.baseImg); });
+      p.drafts.forEach(function (d) { if (d.img) imgs.push(d.img); if (d.fxImg && d.fxImg.kind !== 'remote') imgs.push(d.fxImg); if (d.cutImg) imgs.push(d.cutImg); if (d.baseImg) imgs.push(d.baseImg); if (d.artImg) imgs.push(d.artImg); });
       Object.keys(p.values || {}).forEach(function (k) { var x = p.values[k]; if (isObj(x) && x.img && imgs.indexOf(x.img) < 0 && x.img.kind !== 'remote') imgs.push(x.img); });
     });
 
@@ -1481,6 +1494,12 @@
               if (bid && out.meta[bid] && d.cutSubjects) { l.cutout.base = bid; l.cutout.subjects = d.cutSubjects; l.cutout.rest = d.cutRest; }
             }
             else rep.warn(d.path + '/cutout/src', 'missing-image', 'The cut-out mask is not available, so the photo shows its full background.', l.id);
+          }
+          if (l.type === 'image' && d.art) {   /* photo to art: only with the photo it was drawn from */
+            var aid = d.artImg && d.artImg.id;
+            if (aid && !out.meta[aid] && opts.assets && opts.assets[aid]) out.meta[aid] = clone(opts.assets[aid]);
+            if (aid && out.meta[aid]) { l.art = d.art; l.art.orig = aid; }
+            else rep.warn(d.path + '/art/orig', 'missing-image', 'The photo behind this art is not available, so it stays a plain picture.', l.id);
           }
           if (l.type === 'image' && !d.raw) {
             if (d.img && d.img.id) {
@@ -1920,6 +1939,10 @@
       if (l.removeBg) o.removeBg = { color: l.removeBg.color, tolerance: l.removeBg.tolerance };
       if (l.model3d && LE.Scene && LE.Scene.model3dOf) { var m3o = LE.Scene.model3dOf(l.model3d); if (m3o) o.model3d = m3o; }   /* 3D objects (docs/3D.md) */
       if (l.geomap && LE.Scene && LE.Scene.geomapOf) { var gmo = LE.Scene.geomapOf(l.geomap); if (gmo) o.geomap = gmo; }   /* maps (docs/MAPS.md) */
+      if (l.art && l.art.orig && hasPhoto && LE.Scene && LE.Scene.artOf) {   /* photo to art (docs/ART.md): the photo travels like any image */
+        var ao = LE.Scene.artOf(l.art), aref = ao && ctx.ref(l.art.orig, (l.name || l.id) + '-original');
+        if (aref) { ao.orig = aref; delete ao.v; o.art = ao; }
+      }
       if (l.cutout && l.cutout.asset) {
         /* The mask travels like the photo: embedded, as a path, or by id; with no photos (template links) it is dropped. */
         if (!hasPhoto) { if (ctx.images === 'none') ctx.dropped.push({ kind: 'cutout', layer: l.id, name: l.name }); }

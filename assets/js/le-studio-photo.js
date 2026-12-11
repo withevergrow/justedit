@@ -635,6 +635,7 @@
           } }]
       });
     }
+    if (selected && (P._cmds || {}).art) card(c, row2, { id: 'art', title: 'Turn into art', icon: 'sparkle', half: true, drill: true, help: 'apps.art', sub: img.art ? 'Applied. Edit again' : 'Sketch, painting, cartoon', onOpen: function () { mine(c, id); c.cmd('art'); } });
     if (!phone(c) && typeof c.mode === 'function') {
       var xp = function (tool) { return function () { Promise.resolve(c.mode('expert')).then(function () { if (LE.expert && LE.expert.links) LE.expert.links({ tool: tool }); }); }; };
       cards.retouch = card(c, row2, {

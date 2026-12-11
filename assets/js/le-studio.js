@@ -4605,6 +4605,7 @@
     if (cmds.resizeCopy) add('edit', { cmd: 'resizeCopy', icon: 'copy', t: 'Copy to more sizes…', d: 'An editable page for each size', off: none && why });
     /* Vector shapes (docs/VECTOR.md): the pen tool and Trace to vector. Combine shapes needs a selection, so it lives on the toolbar and the right-click menu. */
     if (cmds.penStart) add('edit', { cmd: 'penStart', icon: 'pen', t: 'Draw a shape with the pen', d: 'Click to place points, drag for curves', off: none && why });
+    if (cmds.art) add('edit', { cmd: 'art', icon: 'sparkle', t: 'Turn a photo into art…', d: 'A sketch, a painting or a cartoon', off: none && why });
     if (cmds.trace) add('edit', { cmd: 'trace', icon: 'wand', t: 'Trace a photo to shapes…', d: 'Turn a logo or sketch into shapes you can recolour', off: none && why });
     add('edit', { cmd: 'pagesPanel', icon: 'pages', t: 'Pages…', d: 'Add, reorder and remove pages', off: none && why });
     add('edit', { cmd: 'brandKit', icon: 'brand', t: 'Brand kit', d: 'Your colours, fonts and logos' });
@@ -5654,6 +5655,7 @@
     rotate: ['layers', { tab: 'arrange' }], effects: 'effects',
     frame: ['elements', { tab: 'frames' }], frames: ['elements', { tab: 'frames' }], shapes: 'elements', elements: 'elements', icons: ['elements', { tab: 'icons' }],
     stickers: ['elements', { tab: 'stickers' }], emoji: ['elements', { tab: 'emoji' }], text: 'text', fonts: 'fonts', meme: ['apps', { app: 'meme' }],
+    art: 'art', 'photo-to-art': 'art', sketch: ['art', { group: 'sketch' }], painting: ['art', { group: 'painting' }], cartoon: ['art', { group: 'more' }],
     watermark: ['apps', { app: 'watermark' }], collage: ['apps', { app: 'collage' }], contact: ['apps', { app: 'contact' }], palette: ['apps', { app: 'palette' }],
     metadata: ['apps', { app: 'metadata' }], compare: ['apps', { app: 'compare' }], batch: ['apps', { app: 'batch' }], upscale: ['apps', { app: 'upscale' }], erase: ['apps', { app: 'erase' }], 'object-remover': ['apps', { app: 'erase', start: true }], enhance: ['apps', { app: 'enhance', start: true }], 'photo-enhancer': ['apps', { app: 'enhance', start: true }],
     background: 'background', gradient: ['background', { tab: 'gradients' }], gradients: ['background', { tab: 'gradients' }], 'gradient-maker': ['background', { tab: 'gradients', edit: true }], draw: 'draw', layers: 'layers', position: ['layers', { tab: 'arrange' }], export: 'export', download: 'export', bulk: 'bulk', chart: 'chart',
