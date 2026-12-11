@@ -21,6 +21,7 @@
   --surface-2: color-mix(in srgb, var(--ink) 4.5%, var(--surface));
   --surface-3: color-mix(in srgb, var(--ink) 8%, var(--surface));
   --sx-r: 14px;
+  touch-action: pan-x pan-y;   /* two fingers on a toolbar or a panel never zoom the whole editor by accident (the canvas zooms by itself) */
   position: fixed;
   inset: 0;
   display: grid;
@@ -1310,6 +1311,7 @@ select.sx-input { padding-right: 28px; }
 @media (hover: hover) and (pointer: fine) { .sx-cutbar-btn:hover { border-color: var(--amethyst); } .sx-cutbar-x:hover { background: var(--surface-2); } }
 .sx-cutbar-btn:active, .sx-cutbar-x:active { transform: scale(0.97); }
 .sx-cutbar-btn:focus-visible, .sx-cutbar-x:focus-visible { outline: 2px solid var(--amethyst); outline-offset: 2px; }
+@media (max-height: 480px) { .has-panel .sx-cutbar { display: none; } }   /* a phone on its side: the panel offers the same */
 @media (max-width: 767px) {
   .sx-cutbar {
     position: relative; order: 1; top: auto; left: auto; transform: none; max-width: none; min-width: 0; height: 48px; padding: 0 2px 0 12px;
@@ -1318,6 +1320,7 @@ select.sx-input { padding-right: 28px; }
   .sx-cutbar-row { flex: 1; }
   .sx-cutbar-btn, .sx-cutbar-x { min-height: 44px; }
   .sx-cutbar { height: 52px; }
+  .sheet-open .sx-cutbar { display: none; }
   .sx-cutbar-t { white-space: normal; max-width: 10em; font-size: 12px; line-height: 1.2; }
 }
 
@@ -1344,6 +1347,7 @@ select.sx-input { padding-right: 28px; }
   .has-panel .sx-tool, .has-panel .sx-foot { padding-left: calc(var(--panel-w) + 12px); }
   /* the id: studio-shell.css pads #sx-tool by id, which hid Font, Size, Colour and Bold under the open panel */
   .has-panel #sx-tool, .has-panel #sx-foot { padding-left: calc(var(--panel-w) + 12px); }
+  .has-panel .sx-cutbar { left: calc(50% + var(--panel-w) / 2); max-width: calc(100% - var(--panel-w) - 16px); }
   .has-panel .sx-foot .sx-hold, .has-panel #sx-zoom, .has-panel .sx-foot [data-cmd="zoomIn"], .has-panel .sx-foot [data-cmd="zoomOut"] { display: none; }
 }
 .sx-tool.is-compact .sx-tb-font { min-width: 96px; max-width: 132px; }

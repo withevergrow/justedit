@@ -157,6 +157,14 @@
   function h(html) { var t = document.createElement('template'); t.innerHTML = String(html).trim(); return t.content.firstChild; }
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function clone(v) { return v == null ? v : JSON.parse(JSON.stringify(v)); }
+  /* iPhone and iPad zoom the whole page when a field with small letters gets the focus (words typed on the canvas are as
+     small as they look there), and leave it zoomed: the toolbars are then half off the screen, and the canvas, which keeps
+     two fingers for itself, cannot zoom the page back. With maximum-scale iOS skips that zoom; a person's own pinch is not
+     affected by it there (other browsers do not zoom a field, so they are left alone). */
+  (function () {
+    var m = document.querySelector('meta[name="viewport"]'), ua = navigator.userAgent;
+    if (m && (/iP(hone|ad|od)/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) && !/maximum-scale/.test(m.content)) m.content += ',maximum-scale=1';
+  })();
   function r3(n) { return Math.round(n * 1000) / 1000; }
   function r6(n) { return Math.round(n * 1e6) / 1e6; }
   function fmtBytes(b) { return LE.formatBytes ? LE.formatBytes(b) : Math.round(b / 1024) + ' KB'; }
@@ -1186,6 +1194,7 @@
     root.classList.toggle('has-panel', !!id);
     if (id && E.panel.hidden) E.panel.hidden = false;
     guard('highlights', markRail);
+    guard('handles', panelClear);
   }
   function panelUrl(id) {
     try {
@@ -1206,6 +1215,10 @@
       var al = guard('alias ' + id, function () { return spec.alias(opts || {}, ctx); });
       if (al && PANELS[al[0]] && typeof PANELS[al[0]].alias !== 'function') { id = al[0]; opts = al[1] || {}; spec = PANELS[id]; }
     }
+    /* Cropping takes every touch on the canvas. A panel asked for meanwhile means the person has moved on: the crop is
+       finished first (one undo step), so the canvas answers again. The same for the page's own background photo on a phone. */
+    if (scene && scene._crop) guard('crop', function () { scene.setTool('select'); });
+    if (typeof MODE !== 'undefined' && MODE && MODE.cur && MODE.cur.id === 'bgedit' && isPhone()) guard('background edit', function () { modeLeave('bgedit', 'done'); });
     var gen = pmBegin();
     if (ph) lsSet('le-studio-photo-tab', ph[0]);
     if (S.coachEl) guard('coach', hideCoach);   /* never a coach mark over an open panel */
@@ -1784,11 +1797,17 @@
     var tabsH = E.tabs.offsetHeight || 64, headH = E.head.offsetHeight || 52;
     tabsRow = E.tabs.offsetHeight;   /* the tab bar's row, for the tool strip that rides on the sheet (sheetTabsH) */
     var avail = innerHeight - tabsH - headH;
-    /* spec §6.17: half is 56 % (add panels show their first row of tiles), full 92 %. The sheet rises from the bottom edge
+    /* spec §6.17: half is 56 % (add panels show their first row of tiles), full 92 %. Half never takes the canvas below 40 %
+       of the screen's height: what is being worked on is never a thumbnail. The sheet rises from the bottom edge
        behind the tab bar, which stays in view at peek and half (one tap moves to another panel; at full it steps aside), so
        each size adds the tab bar's height.
        With no design open yet (the start screen) full means the whole screen under the header: a page of its own. */
-    return { peek: peekRows(Math.round(Math.min(avail * 0.3, 148)), Math.round(avail * 0.36)) + tabsH, half: Math.round(avail * 0.56) + tabsH, full: S.project ? innerHeight - 8 : innerHeight - headH };
+    return { peek: peekRows(Math.round(Math.min(avail * 0.3, 148)), Math.round(avail * 0.36)) + tabsH, half: halfSnap(Math.round(avail * 0.56) + tabsH, headH), full: S.project ? innerHeight - 8 : innerHeight - headH };
+  }
+  /* Half, with the 40 % of the screen the canvas keeps: the header above it, the tool strip below it. */
+  function halfSnap(px, headH) {
+    if (!S.project) return px;
+    return Math.max(160, Math.min(px, innerHeight - headH - (E.tool ? E.tool.offsetHeight : 0) - Math.ceil(innerHeight * 0.4)));
   }
   /* The peek shows whole rows: from `base` px it grows (to `max` at most) to the first height that cuts no control or tile in
      half. Read when a motion starts and when the sheet rests, never per frame. */
@@ -2479,10 +2498,14 @@
     }
     return bottom;
   }
+  /* A finger's handles keep out from under this bar, and out from under a tablet's floating panel (le-objects.js keepClear). */
+  function miniClear(list) { if (scene && scene.keepClear) scene.keepClear('mini', list || []); }
+  function panelClear() { if (scene && scene.keepClear) scene.keepClear('panel', isTablet() && S.panel && !E.panel.hidden ? [{ x: 0, y: 0, w: E.panel.offsetWidth, h: 9999 }] : []); }
+  window.addEventListener('resize', function () { setTimeout(panelClear, 0); });
   function placeMini() {
     var ids = sel();
     var m = E.mini;
-    if (!ids.length || S.pointer || S.tool !== 'select' || S.editing || S.preview || !S.project || isPhone() || lsGet('le-studio-mini-off', false)) { m.hidden = true; return; }
+    if (!ids.length || S.pointer || S.tool !== 'select' || S.editing || S.preview || !S.project || isPhone() || (coarse() && innerHeight < 480) /* a phone on its side: the toolbar's More has all of it */ || lsGet('le-studio-mini-off', false)) { m.hidden = true; miniClear(); return; }
     var rect = null;
     ids.forEach(function (id) {
       var r = scene.screenRect(id);
@@ -2490,7 +2513,7 @@
       if (!rect) rect = { left: r.left, top: r.top, right: r.right, bottom: r.bottom };
       else { rect.left = Math.min(rect.left, r.left); rect.top = Math.min(rect.top, r.top); rect.right = Math.max(rect.right, r.right); rect.bottom = Math.max(rect.bottom, r.bottom); }
     });
-    if (!rect) { m.hidden = true; return; }
+    if (!rect) { m.hidden = true; miniClear(); return; }
     var l = ids.length === 1 ? L(ids[0]) : null;
     var key = ids.join(',') + (l && l.locked ? 'L' : '') + (bgSelected(ids) ? 'B' : '');
     if (m._key !== key) {
@@ -2501,8 +2524,8 @@
         e.preventDefault(); e.stopPropagation();
         var o = S.miniShift || { x: 0, y: 0 }, sx = e.clientX, sy = e.clientY;
         function mv(ev) { S.miniShift = { x: o.x + ev.clientX - sx, y: o.y + ev.clientY - sy }; placeMini(); }
-        function up() { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); }
-        addEventListener('pointermove', mv); addEventListener('pointerup', up);
+        function up() { removeEventListener('pointermove', mv); removeEventListener('pointerup', up); removeEventListener('pointercancel', up); }
+        addEventListener('pointermove', mv); addEventListener('pointerup', up); addEventListener('pointercancel', up);
       });
       m._key = key;
       m.classList.remove('is-pop');
@@ -2516,16 +2539,20 @@
     /* above the selection, clear of the rotate knob; below it when there is no room above; then beside it (right, then
        left); only a selection that fills the whole stage gets the bar on top of it, pinned to the stage's bottom edge
        (the top edge hid the rotate knob and the top handle, e.g. a photo opened on a 1280 x 720 laptop) */
-    var y = rect.top - sr.top - mh - 46;
-    if (y < 8) y = rect.bottom - sr.top + 14;
+    /* fingers: Turn stands above the selection and Move below it (40 px out, 44 px targets) */
+    var fing = coarse(), x0 = isTablet() && S.panel && !E.panel.hidden ? E.panel.offsetWidth + 8 : 8;
+    var y = rect.top - sr.top - mh - (fing ? 68 : 46);
+    if (y < 8) y = rect.bottom - sr.top + (fing ? 68 : 14);
     if (y + mh > sr.height - 8) {
       var cy = clamp((rect.top + rect.bottom) / 2 - sr.top - mh / 2, 8, sr.height - mh - 8);
       if (rect.right - sr.left + 14 + mw <= sr.width - 8) { x = rect.right - sr.left + 14; y = cy; }
-      else if (rect.left - sr.left - 14 - mw >= 8) { x = rect.left - sr.left - 14 - mw; y = cy; }
+      else if (rect.left - sr.left - 14 - mw >= x0) { x = rect.left - sr.left - 14 - mw; y = cy; }
       else y = miniClearY(sr, x, mw, mh, ids);
     }
     if (S.miniShift) { x += S.miniShift.x; y += S.miniShift.y; }   /* moved by its grip; kept for this session */
-    m.style.transform = 'translate(' + Math.round(clamp(x, 8, sr.width - mw - 8)) + 'px,' + Math.round(clamp(y, 8, sr.height - mh - 8)) + 'px)';
+    x = Math.round(clamp(x, Math.min(x0, sr.width - mw - 8), sr.width - mw - 8)); y = Math.round(clamp(y, 8, sr.height - mh - 8));
+    m.style.transform = 'translate(' + x + 'px,' + y + 'px)';
+    miniClear(fing ? [{ x: x, y: y, w: mw, h: mh }] : []);
     var le = E.sceneEl.querySelector('.le-sel');
     if (le && S.pulseKey !== ids.join(',')) {
       S.pulseKey = ids.join(',');
@@ -5054,6 +5081,8 @@
     if (id) cancelAnimationFrame(id);
     function ease(t) { return 1 - Math.pow(1 - t, 4); }   /* a strong ease-out: moves at once, settles gently */
     function step(ts) {
+      /* a finger is on the canvas: the page stays where it was touched, and goes on when the finger lifts */
+      if (S.pointer) { t0 = 0; v0 = scene.view(); if (TF) TF.anim = requestAnimationFrame(step); return; }
       if (!t0) t0 = ts;
       var k = Math.min(1, (ts - t0) / ms), e = ease(k);
       S.fitting = true;
@@ -5096,8 +5125,9 @@
     clearTimeout(t.vvT);
     root.classList.remove('is-texting');
     /* back to the whole page once the sheet and the keyboard have moved away */
-    setTimeout(function () {
+    setTimeout(function back() {
       if (TF !== t || scene._editing) return;
+      if (S.pointer) { setTimeout(back, 120); return; }   /* never under a finger that is already moving something */
       var from = scene.view();
       fit();
       var to = scene.view();

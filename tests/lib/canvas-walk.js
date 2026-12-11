@@ -391,6 +391,7 @@ async function walk(page, fingers, o) {
     if (errs.length) bad('the page reported: ' + errs.slice(0, 2).join(' | '));
     log.push(tag + ' ok' + (note ? ' ' + note : ''));
   }
+  if (o.tail === false) return { fails, log };   /* one part of a longer walk (studio-walk.js) */
   /* after the walk (and whatever was lost on the way): one plain touch puts everything right */
   await closeMenus(page);
   await settle(page);
@@ -446,11 +447,11 @@ async function populate(page) {
 }
 
 /* The studio on a phone with a photo opened the way the start screen does it. `kind`: chromium | webkit. */
-async function openPhone(browser, base, kind, device, photo) {
+async function openPhone(browser, base, kind, device, photo, over) {
   const pw = require('playwright');
   const d = pw.devices[device || 'iPhone 13'];
   const o = kind === 'webkit' ? Object.assign({}, d) : { viewport: d.viewport, isMobile: true, hasTouch: true, deviceScaleFactor: 2, userAgent: d.userAgent };
-  const ctx = await browser.newContext(Object.assign(o, { serviceWorkers: 'block', colorScheme: 'light' }));
+  const ctx = await browser.newContext(Object.assign(o, { serviceWorkers: 'block', colorScheme: 'light' }, over || {}));
   await ctx.addInitScript(() => { try { localStorage.setItem('le-photo-setup', '"seen"'); localStorage.setItem('le-makers-mode', '{"*":"full"}'); } catch (e) { /* storage blocked */ } });
   const page = await ctx.newPage();
   page.errors = [];
@@ -482,4 +483,4 @@ async function launchWebkit() {
   }
 }
 
-module.exports = { launchWebkit, walk, drift, populate, openPhone, pageState, settle, closeMenus, model: { topAt, dragTarget, toScreen, toPage, toWorld, toLocal, byId, topGroup, centre, pointOn, leaves, onScreen } };
+module.exports = { launchWebkit, walk, checkCommon, drift, populate, openPhone, pageState, settle, closeMenus, model: { topAt, dragTarget, toScreen, toPage, toWorld, toLocal, byId, topGroup, centre, pointOn, leaves, onScreen } };
