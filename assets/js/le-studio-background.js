@@ -226,6 +226,8 @@
     var k = Math.max(d.width / Math.max(1, l.w), d.height / Math.max(1, l.h)) * 1.5;
     k = Math.max(0.05, Math.min(k, 4096 / Math.max(1, l.w, l.h)));
     var id = l.id, rot = num(l.rotation, 0);
+    /* What it was made from stays with the background (le-studio-bgkeep.js), so it can be edited or taken off again. */
+    var keep = window.LEStudioBgKeep ? window.LEStudioBgKeep.keepOf(l) : null, is3d = !!l.model3d;
     return c.scene.exportLayer(id, k).then(function (cv) {
       if (!cv) throw new Error('empty');
       return LE.toBlob(cv, 'image/png');
@@ -234,7 +236,8 @@
     }).then(function (meta) {
       if (!meta || !meta.id || !c.L(id)) return null;
       var next = { type: 'image', src: meta.id, fit: 'cover', color: baseColour(c), x: 0, y: 0, scale: 1, rotation: rot };
-      return swapIn(c, id, next, 'Graphic is now the background', { label: 'Adjust position', fn: function () { enter(c); } });
+      if (keep) next.from = keep;
+      return swapIn(c, id, next, (is3d ? '3D object' : 'Graphic') + ' is now the background', keep && window.LEStudioBgKeep ? { label: 'Edit it', fn: function () { window.LEStudioBgKeep.edit(c); } } : { label: 'Adjust position', fn: function () { enter(c); } });
     }).catch(function () { c.toast('Could not turn that graphic into a background.'); return null; });
   }
   function fromLayer(c, id) {
@@ -245,6 +248,7 @@
     if (kind === 'art') return fromArt(c, l);
     if (kind === 'graphic') return fromGraphic(c, l);
     if (kind !== 'photo') return null;
+    if (l.model3d) return fromGraphic(c, l);   /* a 3D object is drawn live: its picture is taken as it looks now */
     var prev = curBg(c);
     var next = {
       type: 'image', src: l.src, fit: 'cover',
@@ -253,18 +257,24 @@
       rotation: num(l.rotation, 0), flipX: !!l.flipX, flipY: !!l.flipY, opacity: l.opacity == null ? 1 : l.opacity,
       adjust: clone(l.adjust || {}), filter: l.filter && l.filter.name ? clone(l.filter) : null
     };
+    /* A map keeps its place, theme and colours (background.from), so Edit map opens it again on the background. */
+    var kept = l.geomap && window.LEStudioBgKeep ? window.LEStudioBgKeep.keepOf(l) : null;
+    if (kept) next.from = kept;
     c.batch(function () {
       c.scene.setBackground(next);
       c.scene.remove([id]);
     });
     if (c.S.baseId === id) c.S.baseId = null;
-    c.toast('Photo is now the background', { action: { label: 'Adjust position', fn: function () { enter(c); } } });
+    if (kept) c.toast('Map is now the background', { action: { label: 'Edit map', fn: function () { window.LEStudioBgKeep.edit(c); } } });
+    else c.toast('Photo is now the background', { action: { label: 'Adjust position', fn: function () { enter(c); } } });
+    if (c.S.panel === 'background') c.renderPanel(true);
     return next;
   }
   /* Background → image layer at the back with the same look. Dim becomes a colour layer above it. */
   function detach(c) {
     var bg = curBg(c);
     if (!isPhoto(bg)) return null;
+    if (bg.from && window.LEStudioBgKeep) return window.LEStudioBgKeep.takeOff(c);   /* a map or a drawing comes back as what it was */
     var info = c.scene.backgroundInfo && c.scene.backgroundInfo();
     if (!info) { c.toast('The background photo is still loading.'); return null; }
     var s = info.spec, p = info.place, d = c.doc();
@@ -831,6 +841,8 @@
     }
     var rowEl = pk.row(now, { thumb: rowThumb(c, bg, kind), name: TYPE_NAMES[kind], meta: meta, help: 'background.current', onClick: function () { goPage(c, kind); } });
     rowEl.classList.add('sxb-now');
+    /* Edit map / Edit gradient / …, Make it an element, and a plain note where a recipe was not kept (le-studio-bgkeep.js). */
+    if (window.LEStudioBgKeep) window.LEStudioBgKeep.panel(c, now, bg, rowEl);
     /* A photo, texture, pattern, gradient or background layer can be taken away: the plain colour stays. */
     if (c.bgRemovable && c.bgRemovable()) {
       var rmRow = c.h('<div class="sxb-row2 sxb-remove-row"></div>');

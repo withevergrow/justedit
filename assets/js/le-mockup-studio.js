@@ -579,7 +579,7 @@
       histUi();
     }
     /* how far along a slider is, for the filled part of its track */
-    function track(inp) { var lo = +inp.min, hi = +inp.max; inp.style.setProperty('--t', (hi > lo ? (inp.value - lo) / (hi - lo) * 100 : 0) + '%'); }
+    function track(inp) { if (window.LE && window.LE.rangeFill) { window.LE.rangeFill(inp); return; } var lo = +inp.min, hi = +inp.max; inp.style.setProperty('--t', (hi > lo ? (inp.value - lo) / (hi - lo) * 100 : 0) + '%'); }
 
     /* change the placement on every surface the settings apply to */
     function editDesigns(fn, noHist) {
@@ -836,7 +836,7 @@
       return blobOf().then(function (r) {
         saveBlob(r.blob, fileName());
         morph(btn, 'Saved'); say('Saved to Downloads, ' + r.w + ' × ' + r.h + ' pixels.');
-      }, function (e) { say(e.message); });
+      }, function (e) { say((e && e.message) || 'That did not work. Try again.'); });
     }
 
     /* ---------- the whole collection: this design and this look on every scene of the collection, in one ZIP ---------- */
@@ -926,12 +926,14 @@
       return blobOf(st.scale, 'png').then(function (r) {
         if (btn) btn.disabled = false;
         opts.onAdd(r.blob, { name: st.scene.name + ' mockup', w: r.w, h: r.h, scene: st.scene.id });
-      }, function (e) { if (btn) btn.disabled = false; say(e.message); });
+      }, function (e) { if (btn) btn.disabled = false; say((e && e.message) || 'That did not work. Try again.'); });
     }
     function toStudio(btn) {
       btn.disabled = true;
       blobOf(st.scale, 'png').then(function (r) {
         var rec = { blob: r.blob, meta: { name: fileName('png') }, at: Date.now() };
+        var kv = global.LE && global.LE.safe && global.LE.safe.kv;
+        if (kv) return kv.set('handoff', rec).then(function () { try { localStorage.setItem('le-handoff-at', String(Date.now())); } catch (e) {} }, function () { throw new Error('This browser cannot pass the picture on. Download it instead.'); });
         return new Promise(function (ok, bad) {
           if (!global.indexedDB) return bad(new Error('This browser cannot pass the picture on. Download it instead.'));
           var req = indexedDB.open('localeditor', 1);

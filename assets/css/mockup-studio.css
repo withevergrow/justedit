@@ -84,13 +84,13 @@
 /* ---------- Sliders: a filled track (from the middle for two-way settings), the same in both places ---------- */
 .mu input.mu-range[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; margin: 0; background: transparent; cursor: pointer; --t: 0%; }
 .mu input.mu-range[type="range"]:disabled { cursor: default; opacity: .5; }
-.mu input.mu-range[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(90deg, var(--primary) 0 var(--t), var(--surface-3) var(--t) 100%); }
+.mu input.mu-range[type="range"]::-webkit-slider-runnable-track { height: 4px; border-radius: 4px; background: linear-gradient(var(--ta, 90deg), var(--primary) 0 var(--t), var(--surface-3) var(--t) 100%); }
 .mu input.mu-range[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; margin-top: -7px; border-radius: 50%; border: 0; background: #fff; box-shadow: 0 0 0 1px rgba(21, 21, 21, .14), 0 2px 6px rgba(21, 21, 21, .28); transition: transform 120ms ease; }
 .mu input.mu-range[type="range"]:active::-webkit-slider-thumb { transform: scale(1.12); }
 .mu input.mu-range[type="range"]:focus-visible { outline: none; box-shadow: none; }
 .mu input.mu-range[type="range"]:focus-visible::-webkit-slider-thumb { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--accent); }
 .mu .mu-bi input.mu-range[type="range"]::-webkit-slider-runnable-track {
-  background: linear-gradient(90deg, transparent 0 min(var(--t), 50%), var(--primary) min(var(--t), 50%) max(var(--t), 50%), transparent max(var(--t), 50%)),
+  background: linear-gradient(var(--ta, 90deg), transparent 0 min(var(--t), 50%), var(--primary) min(var(--t), 50%) max(var(--t), 50%), transparent max(var(--t), 50%)),
     linear-gradient(var(--border), var(--border)) calc(50% - 1px) 0 / 2px 100% no-repeat, var(--surface-3);
 }
 .mu input.mu-range[type="range"]::-moz-range-track { height: 4px; border-radius: 4px; background: var(--surface-3); }

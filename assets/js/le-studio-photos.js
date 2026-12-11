@@ -520,9 +520,7 @@
         var g = grid(c, body, shown, 'stock', shown);
         counts.free = shown.length;
         /* Online libraries: only for a typed search, after a short pause, below our own photos (one search, one group). */
-        /* Never asked yet: the one card (what is sent, to whom), and nothing is sent until Allow. */
-        /* Never asked yet: one line that opens the photo library setup (its first step is the question); nothing is sent
-           until Continue. */
+        /* Never asked yet: one inline offer (what is sent, to whom); nothing is sent until Search online is pressed. */
         if (q && !chip && S().consent() === '' && S().askable()) {
           var line0 = S().setupLine(body, c);
           body.insertBefore(line0, g);   /* above the photos, where it is seen */
@@ -895,8 +893,6 @@
       if (kind === 'search') { if (res && res.node.offsetParent !== null && !document.documentElement.classList.contains('lsg-locked')) sync(d.q); }
       else if (res) res.draw();
     });
-    /* The first time: the photo library setup (once; its first step asks before anything is sent). */
-    if (S() && S().maybeSetup) S().maybeSetup(c);
   }
   /* While host is on the page: the shared search changed (kind "search") or the online libraries did (an answer, a key, a
      library switched on or off: kind "libs"). */
@@ -955,7 +951,6 @@
     } };
     var r = results(view);
     listen(host, function (kind) { if (kind === 'libs') r.draw(); });
-    if (Sx0 && Sx0.maybeSetup) Sx0.maybeSetup(c);
   }
   function elSearch(q, n) {
     if (!S() || !q) return Promise.resolve([]);

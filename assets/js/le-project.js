@@ -144,68 +144,318 @@
      the database while it changes version) gives up after 4 s with a plain message, any other open after 8 s; lists show
      that with Try again. If the open gets through later, it is used and the lists hear "ready". */
   var conns = {};
+  /* LE.safe (app.js): errors in plain words, and Blobs as bytes where the browser refuses Blobs. Pages without app.js
+     (developer test pages) go without both. */
+  var SAFE = LE.safe || null;
+  var NOT_SAVED = 'That could not be saved on this device. Download your work to keep it.';
+  var NOT_READ = 'That could not be read from this device right now. Reload the page and try again.';
+  function mkErr(e, text) {
+    if (SAFE) return SAFE.err(e, text);
+    return e instanceof Error ? e : new Error(text || NOT_SAVED);
+  }
+  function factory() {
+    if (SAFE) return SAFE.idb();
+    try { return window.indexedDB || null; } catch (e) { return null; }
+  }
+  function notKept(err) { if (SAFE) SAFE.unsaved(err && err.quota ? 'full' : 'off'); }
+
+  /* ---------- When the browser keeps nothing ----------
+     No IndexedDB, or one that cannot be opened (blocked site data, some private windows, a broken profile): the same
+     stores are kept in memory for the life of the page, so designs, photos, versions and the brand kit all work until
+     the tab closes, and the person is told once that nothing is being saved on this device (LE.safe.unsaved, shown by
+     le-pwa.js with Download). It speaks the few IndexedDB calls this file makes: get, put, delete, getAll, getAllKeys,
+     index(...).getAll / getAllKeys, with requests answered in order and oncomplete after the last one. */
+  var MEM_STORES = {
+    'le-projects': { projects: { key: 'id' }, assets: { key: 'id' }, versions: { key: 'id' }, ledger: { key: 'seq', auto: true } },
+    'le-project-cards': { cards: { key: 'id' }, vcards: { key: 'id' } }
+  };
+  var mems = {}, memAll = false;
+  /* Why memory: 'none' (this browser keeps nothing) or 'failed' (the open was refused, so designs saved before may well
+     be on the device: the lists and the notice say so, and the open is tried again until it works). */
+  var memWhy = '';
+  var silentAt = 0;   /* when storage last failed to answer in time: a photo opened soon after does not wait for it again */
+  function memDb(defs) {
+    var data = {}, seq = 0;
+    Object.keys(defs).forEach(function (n) { data[n] = new Map(); });
+    function request(t, fn) {
+      var r = { result: undefined, error: null, onsuccess: null, onerror: null };
+      t._q.push(function () { r.result = fn(); if (r.onsuccess) r.onsuccess({ target: r }); });
+      return r;
+    }
+    var stamp = 0;
+    function copy(rec) { return rec ? Object.assign({}, rec) : undefined; }
+    function view(t, name, idx) {
+      var m = data[name], def = defs[name];
+      function rows(v) { var out = []; m.forEach(function (rec) { if (!idx || v === undefined || rec[idx] === v) out.push(rec); }); return out; }
+      var o = {
+        get: function (k) { return request(t, function () { return copy(m.get(k)); }); },
+        getAll: function (v) { return request(t, function () { return rows(v).map(copy); }); },
+        getAllKeys: function (v) { return request(t, function () { return rows(v).map(function (rec) { return rec[def.key]; }); }); }
+      };
+      if (idx) return o;
+      o.put = function (v) { return request(t, function () { stamp++; var rec = copy(v); if (def.auto && rec[def.key] == null) rec[def.key] = ++seq; m.set(rec[def.key], rec); return rec[def.key]; }); };
+      o.delete = function (k) { return request(t, function () { stamp++; m.delete(k); }); };
+      o.clear = function () { return request(t, function () { stamp++; m.clear(); }); };
+      o.index = function (n) { return view(t, name, n); };
+      return o;
+    }
+    return {
+      leMem: true, close: function () {},
+      leRows: function (n) { var out = []; data[n].forEach(function (rec) { out.push(copy(rec)); }); return out; },
+      leStamp: function () { return stamp; },
+      transaction: function () {
+        var t = { _q: [], error: null, oncomplete: null, onerror: null, onabort: null, objectStore: function (n) { return view(t, n); } };
+        Promise.resolve().then(function () {
+          try { while (t._q.length) t._q.shift()(); } catch (e) { t.error = e; if (t.onabort) t.onabort(); return; }
+          if (t.oncomplete) t.oncomplete();
+        });
+        return t;
+      }
+    };
+  }
+  function useMem(name, why) {
+    if (!mems[name]) mems[name] = memDb(MEM_STORES[name]);
+    if (name === DB_NAME && !memAll) {
+      memAll = true;
+      memWhy = why === 'failed' ? 'failed' : 'none';
+      if (SAFE) SAFE.unsaved(memWhy === 'failed' ? 'failed' : 'off');
+      changed('memory');
+      if (memWhy === 'failed') watch();
+    }
+    return mems[name];
+  }
+  /* ---------- The database opens after all ----------
+     After a refused open the real database is asked for again: soon, then less often, when the tab is looked at again,
+     and when the person presses Try again. When it opens, what was made in memory meanwhile is written to it in one
+     transaction (all of it or none), the memory copy is dropped, and the lists and the notice hear about it. */
+  var retryT = 0, retryN = 0, retrying = null, lastTry = 0;
+  function watch() {
+    clearTimeout(retryT);
+    if (!memAll || memWhy !== 'failed') return;
+    var wait = [4000, 12000, 30000][retryN] || 60000;
+    retryN++;
+    retryT = setTimeout(function () { retry().then(function (ok) { if (!ok) watch(); }); }, wait);
+    if (!watch.on) {
+      watch.on = true;
+      var look = function () { if (memAll && memWhy === 'failed' && !document.hidden && Date.now() - lastTry > 3000) retry(); };
+      document.addEventListener('visibilitychange', look);
+      window.addEventListener('focus', look);
+    }
+  }
+  function openReal(f, name, version, up) {
+    return new Promise(function (res, rej) {
+      var done = false, req;
+      var t = setTimeout(function () { if (!done) { done = true; rej(new Error(NOT_READ)); } }, 5000);
+      try { req = version ? f.open(name, version) : f.open(name); } catch (e) { clearTimeout(t); done = true; rej(mkErr(e, NOT_READ)); return; }
+      req.onupgradeneeded = function () { up(req.result); };
+      req.onsuccess = function () { clearTimeout(t); if (done) { try { req.result.close(); } catch (e) {} return; } done = true; res(req.result); };
+      req.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} clearTimeout(t); if (!done) { done = true; rej(mkErr(req.error, NOT_READ)); } };
+      req.onblocked = function () { /* the timer answers */ };
+    });
+  }
+  function moveIn(d, round) {
+    var m = mems[DB_NAME];
+    if (!m) return Promise.resolve();
+    var at = m.leStamp(), names = ['projects', 'versions', 'assets', 'ledger'], rows = {}, n = 0;
+    names.forEach(function (s) { rows[s] = m.leRows(s); n += rows[s].length; });
+    rows.ledger.forEach(function (r) { delete r.seq; });   /* the device gives its own numbers */
+    if (!n) return Promise.resolve();
+    /* One transaction, with a limit: Safari can leave one unanswered (neither done nor aborted) when a Blob in it is refused. */
+    function go(set, only) {
+      return new Promise(function (res, rej) {
+        var t, last = null, over = false;
+        function no(e) { if (over) return; over = true; clearTimeout(limit); var x = mkErr(e, NOT_SAVED); if (!e) x.storage = true; rej(x); }
+        var limit = setTimeout(function () { try { t.abort(); } catch (x) {} no(last); }, only ? 6000 : 20000);
+        try { t = d.transaction(only || names, 'readwrite'); (only || names).forEach(function (s) { var os = t.objectStore(s); set[s].forEach(function (r) { os.put(r); }); }); } catch (e) { try { if (t) t.abort(); } catch (x) {} no(e); return; }
+        t.oncomplete = function () { if (over) return; over = true; clearTimeout(limit); res(); };
+        t.onerror = function (e) { last = (e && e.target && e.target.error) || t.error || last; };
+        t.onabort = function () { no(t.error || last); };
+      });
+    }
+    /* Does this browser keep a Blob? Asked with one record alone (a refusal of a lone write is always answered), before
+       the Blobs go in beside everything else. The record is one of those being written anyway. */
+    function ask() {
+      if (!SAFE || refuse) return Promise.resolve();
+      var one = null;
+      ['assets', 'projects', 'versions'].some(function (s) { return rows[s].some(function (r) { if (holdsBlob(r)) { one = {}; one[s] = [r]; one.store = s; return true; } return false; }); });
+      if (!one) return Promise.resolve();
+      return go(one, [one.store]).catch(function (err) {
+        if (!err || !err.storage || err.quota) throw err;
+        refuse = true; if (SAFE._refuse) SAFE._refuse();
+      });
+    }
+    function packed() {
+      var out = {};
+      return Promise.all(names.map(function (s) { return Promise.all(rows[s].map(packRec)).then(function (r) { out[s] = r; }); })).then(function () { return out; });
+    }
+    var done = ask().then(function () { return SAFE && refuse ? packed().then(function (set) { return go(set); }) : go(rows); });
+    /* Something was saved in memory while this was being written: once more, so it is not left behind. */
+    return done.then(function () { if (mems[DB_NAME] === m && m.leStamp() !== at && (round || 0) < 4) return moveIn(d, (round || 0) + 1); });
+  }
+  function retry() {
+    if (!memAll) return Promise.resolve(true);
+    if (memWhy !== 'failed') return Promise.resolve(false);
+    if (retrying) return retrying;
+    var f = factory();
+    if (!f) return Promise.resolve(false);
+    lastTry = Date.now();
+    var mine = retrying = openReal(f, DB_NAME, 0, upgrade).then(function (d) {
+      return moveIn(d).then(function () {
+        var p = Promise.resolve(d), cards = conns[CARDS_DB];
+        d.onversionchange = function () { d.close(); if (conns[DB_NAME] === p) conns[DB_NAME] = null; };
+        d.onclose = function () { if (conns[DB_NAME] === p) conns[DB_NAME] = null; };
+        conns[DB_NAME] = p;
+        conns[CARDS_DB] = null;
+        if (cards) cards.then(function (c) { if (c && !c.leMem) { try { c.close(); } catch (e) {} } }, function () {});
+        mems = {};
+        memAll = false; memWhy = ''; retryN = 0; silentAt = 0;
+        clearTimeout(retryT);
+        if (SAFE) SAFE.unsaved('back');
+        changed('ready');
+        return true;
+      }, function (err) { try { d.close(); } catch (e) {} if (err && err.quota) notKept(err); return false; });
+    }, function () { return false; }).then(function (ok) { if (retrying === mine) retrying = null; return ok; });
+    return mine;
+  }
   function connect(name, version, up) {
     if (conns[name]) return conns[name];
     var mine = conns[name] = new Promise(function (res, rej) {
-      if (!window.indexedDB) { rej(new Error('This browser cannot store designs.')); return; }
-      var done = false, blocked = false, req, timer;
-      function give(err) { if (done) return; done = true; clearTimeout(timer); if (conns[name] === mine) conns[name] = null; rej(err); }
-      timer = setTimeout(function () { give(new Error(blocked ? BLOCKED : 'Your designs could not be read right now. They are still on this device.')); }, OPEN_WAIT);
-      try { req = version ? indexedDB.open(name, version) : indexedDB.open(name); } catch (e) { give(e); return; }
-      req.onupgradeneeded = function () { up(req.result); };
-      req.onblocked = function () {
-        blocked = true;
-        changed('blocked');
-        clearTimeout(timer);
-        timer = setTimeout(function () { give(new Error(BLOCKED)); }, 4000);
-      };
-      req.onsuccess = function () {
-        var d = req.result, p = mine;
-        if (done) {
-          if (conns[name]) { d.close(); return; }
-          p = conns[name] = Promise.resolve(d);
-        }
-        /* Another tab changing the version, or "Erase everything": let go at once, open again on next use. */
-        d.onversionchange = function () { d.close(); if (conns[name] === p) conns[name] = null; };
-        d.onclose = function () { if (conns[name] === p) conns[name] = null; };
-        if (!done) { done = true; clearTimeout(timer); res(d); }
-        if (blocked) changed('ready');
-      };
-      req.onerror = function () { give(req.error || new Error('Storage failed')); };
+      var f = factory();
+      if (!f) { res(useMem(name)); return; }
+      var done = false, blocked = false, waiting = 0, timer, again;
+      function stop() { clearTimeout(timer); clearTimeout(again); }
+      function give(err) { if (done) return; done = true; stop(); if (conns[name] === mine) conns[name] = null; rej(err); }
+      function mem(why) { if (done) return; done = true; stop(); res(useMem(name, why)); }
+      timer = setTimeout(function () { if (!done) silentAt = Date.now(); give(new Error(blocked ? BLOCKED : 'Your designs could not be read right now. They are still on this device.')); }, OPEN_WAIT);
+      function ask() {
+        var req;
+        try { req = version ? f.open(name, version) : f.open(name); } catch (e) { mem(); return; }
+        waiting++;
+        req.onupgradeneeded = function () { up(req.result); };
+        req.onblocked = function () {
+          blocked = true;
+          changed('blocked');
+          clearTimeout(timer);
+          timer = setTimeout(function () { give(new Error(BLOCKED)); }, 4000);
+        };
+        req.onsuccess = function () {
+          var d = req.result, p = mine;
+          if (done) {
+            if (conns[name]) { d.close(); return; }
+            p = conns[name] = Promise.resolve(d);
+          }
+          /* Another tab changing the version, or "Erase everything": let go at once, open again on next use. */
+          d.onversionchange = function () { d.close(); if (conns[name] === p) conns[name] = null; };
+          d.onclose = function () { if (conns[name] === p) conns[name] = null; };
+          silentAt = 0;
+          if (!done) { done = true; stop(); res(d); }
+          if (blocked) changed('ready');
+        };
+        /* The browser will not open it (site data blocked, a private window, a damaged profile): work in memory. */
+        req.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} if (--waiting > 0) return; var en = req.error && req.error.name; mem(en === 'SecurityError' || en === 'InvalidStateError' ? 'none' : 'failed'); };
+      }
+      /* Safari can leave the first open of a page unanswered. Asking the factory for its list wakes it; if the open is
+         still silent after 1.5 s it is asked once more (the first connection to arrive is used, the other closed). */
+      try { if (f.databases) { var woke = f.databases(); if (woke && woke.catch) woke.catch(function () {}); } } catch (e) { /* only a nudge */ }
+      again = setTimeout(function () { if (!done && !blocked) ask(); }, 1500);
+      ask();
     });
     return mine;
   }
-  function db(store) { return CARD_STORES[store] ? connect(CARDS_DB, CARDS_VERSION, upgradeCards) : connect(DB_NAME, 0, upgrade); }
-  function run(store, mode, fn) {
+  function db(store) {
+    var main = connect(DB_NAME, 0, upgrade);
+    if (!CARD_STORES[store]) return main;
+    var cards = connect(CARDS_DB, CARDS_VERSION, upgradeCards);
+    cards.catch(function () {});
+    /* Designs held in memory keep their cards in memory too (a card on the device for a design that is not would be swept). */
+    return main.then(function (d) { return d.leMem ? useMem(CARDS_DB) : cards; }, function () { return cards; });
+  }
+  /* One transaction. A request that fails is never lost and never answers with nothing: the promise rejects with an
+     Error in plain words. A connection the browser closed behind our back is opened again, once. */
+  function within(store, stores, mode, fn, again) {
     return db(store).then(function (d) {
       return new Promise(function (res, rej) {
-        var t = d.transaction(store, mode);
-        var result;
-        var r = fn(t.objectStore(store));
-        if (r) r.onsuccess = function () { result = r.result; };
-        t.oncomplete = function () { res(result); };
-        t.onerror = function () { rej(t.error); };
-        t.onabort = function () { rej(t.error || new Error('Storage is full or unavailable.')); };
+        var t, out = {}, last = null;
+        try { t = d.transaction(stores, mode); } catch (e) {
+          if (!again && e && e.name === 'InvalidStateError') {
+            Object.keys(conns).forEach(function (k) { conns[k] = null; });
+            res(within(store, stores, mode, fn, true));
+          } else rej(mkErr(e, mode === 'readonly' ? NOT_READ : NOT_SAVED));
+          return;
+        }
+        try { fn(t, out); } catch (e) { try { t.abort(); } catch (x) {} rej(mkErr(e, mode === 'readonly' ? NOT_READ : NOT_SAVED)); return; }
+        /* A failed request aborts its transaction. Safari can report the failure and then never send the abort (a refused
+           Blob beside other writes): the transaction is then aborted by hand, and answered here if it still says nothing. */
+        var stuck = 0;
+        t.oncomplete = function () { clearTimeout(stuck); res(out.v); };
+        t.onerror = function (e) {
+          last = (e && e.target && e.target.error) || t.error || last;
+          if (!stuck) stuck = setTimeout(function () { try { t.abort(); } catch (x) {} rej(mkErr(t.error || last, mode === 'readonly' ? NOT_READ : NOT_SAVED)); }, 2500);
+        };
+        t.onabort = function () { clearTimeout(stuck); rej(mkErr(t.error || last, mode === 'readonly' ? NOT_READ : NOT_SAVED)); };
       });
+    });
+  }
+  function run(store, mode, fn) {
+    return within(store, store, mode, function (t, out) {
+      var r = fn(t.objectStore(store));
+      if (r) r.onsuccess = function () { out.v = r.result; };
     });
   }
   /* One transaction over several stores of one database: fn(t, out) queues the requests; the promise gives out.v once it commits. */
-  function txn(stores, mode, fn) {
-    return db(Array.isArray(stores) ? stores[0] : stores).then(function (d) {
-      return new Promise(function (res, rej) {
-        var t = d.transaction(stores, mode), out = {};
-        fn(t, out);
-        t.oncomplete = function () { res(out.v); };
-        t.onerror = function () { rej(t.error); };
-        t.onabort = function () { rej(t.error || new Error('Storage is full or unavailable.')); };
-      });
+  function txn(stores, mode, fn) { return within(Array.isArray(stores) ? stores[0] : stores, stores, mode, fn); }
+
+  /* ---------- Pictures as bytes where Blobs are refused ----------
+     Safari private windows (and other short-lived profiles) refuse to keep a Blob: "Error preparing Blob/File data to be
+     stored in object store". A record's pictures (blob, thumb) are then written as { leKind: 'bytes', type, buf } and
+     read back as Blobs, so nothing above this notices. Records written with Blobs are never touched, and a browser that
+     takes Blobs never writes the byte form. */
+  var refuse = false, twins = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function isBlob(v) { return typeof Blob !== 'undefined' && v instanceof Blob; }
+  function blobOf(v) {
+    if (!SAFE || !SAFE.isPacked(v)) return v;
+    var b = SAFE.unpack(v);
+    if (twins) twins.set(b, v);
+    return b;
+  }
+  function un(rec) {
+    if (rec && typeof rec === 'object') {
+      if (rec.blob && !isBlob(rec.blob)) rec.blob = blobOf(rec.blob);
+      if (rec.thumb && !isBlob(rec.thumb)) rec.thumb = blobOf(rec.thumb);
+    }
+    return rec;
+  }
+  function holdsBlob(v) { return !!v && (isBlob(v.blob) || isBlob(v.thumb)); }
+  function packRec(v) {
+    var o = Object.assign({}, v);
+    return Promise.all(['blob', 'thumb'].map(function (k) {
+      if (!isBlob(o[k])) return null;
+      var known = twins && twins.get(o[k]);
+      if (known) { o[k] = known; return null; }
+      return SAFE.pack(o[k]).then(function (b) { o[k] = b; });
+    })).then(function () { return o; });
+  }
+  /* Inside a transaction (no waiting allowed): a picture read from the store goes back in the form it came in. */
+  function asStored(v) {
+    if (!twins || !holdsBlob(v)) return v;   /* also before a refusal is seen on this page: a card of a stored picture */
+    var o = Object.assign({}, v);
+    ['blob', 'thumb'].forEach(function (k) { var known = isBlob(o[k]) && twins.get(o[k]); if (known) o[k] = known; });
+    return o;
+  }
+  function write(store, value) { return run(store, 'readwrite', function (s) { return s.put(value); }); }
+  function get(store, key) { return run(store, 'readonly', function (s) { return s.get(key); }).then(un); }
+  function put(store, value) {
+    if (!SAFE || !holdsBlob(value)) return write(store, value);
+    if (refuse) return packRec(value).then(function (v) { return write(store, v); });
+    return write(store, value).catch(function (err) {
+      /* Only a refusal by the browser is tried again as bytes: not a full device, and not storage that did not answer. */
+      if (!err || !err.storage || err.quota) throw err;
+      return packRec(value).then(function (v) { return write(store, v); }).then(function (r) { refuse = true; if (SAFE._refuse) SAFE._refuse(); return r; });
     });
   }
-  function get(store, key) { return run(store, 'readonly', function (s) { return s.get(key); }); }
-  function put(store, value) { return run(store, 'readwrite', function (s) { return s.put(value); }); }
   function del(store, key) { return run(store, 'readwrite', function (s) { return s.delete(key); }); }
-  function all(store) { return run(store, 'readonly', function (s) { return s.getAll(); }); }
-  function byProject(store, id) { return run(store, 'readonly', function (s) { return s.index('projectId').getAll(id); }); }
+  function all(store) { return run(store, 'readonly', function (s) { return s.getAll(); }).then(function (rows) { (rows || []).forEach(un); return rows; }); }
+  function byProject(store, id) { return run(store, 'readonly', function (s) { return s.index('projectId').getAll(id); }).then(function (rows) { (rows || []).forEach(un); return rows; }); }
   function dropAll(store, keys) { return txn(store, 'readwrite', function (t) { var s = t.objectStore(store); keys.forEach(function (k) { s.delete(k); }); }); }
 
   function log(type, projectId, detail) {
@@ -260,7 +510,7 @@
     };
   }
   function slim(c) {
-    return { id: c.id, name: c.name, kind: c.kind, createdAt: c.createdAt, updatedAt: c.updatedAt, pages: c.pages, width: c.width, height: c.height, bytes: c.bytes, thumb: c.thumb || null };
+    return { id: c.id, name: c.name, kind: c.kind, createdAt: c.createdAt, updatedAt: c.updatedAt, pages: c.pages, width: c.width, height: c.height, bytes: c.bytes, thumb: blobOf(c.thumb) || null };
   }
   /* A design's thumbnail: from its card (small), else from its record. */
   function thumbOf(id) {
@@ -297,8 +547,9 @@
       if (r === null) return null;
       if (opts.created) log('created', id, { name: project.name });
       changed(opts.created ? 'created' : 'saved', id);
+      keepHeld();
       return rec;
-    });
+    }, function (err) { notKept(err); throw err; });
   }
   /* Every design as a small card, newest first. Reads the cards store only: no design and no photo is opened. */
   function list() {
@@ -318,6 +569,20 @@
     return list().then(function (rows) {
       if (!ws.length) return rows;
       return rows.filter(function (r) { var n = String(r.name || '').toLowerCase(); return ws.every(function (w) { return n.indexOf(w) >= 0; }); });
+    });
+  }
+  /* Replaces a design's list picture only (record and card): the design, its date and its place in the lists stay. */
+  function setThumb(id, thumb) {
+    if (!id || !thumb || removed[id]) return Promise.resolve(false);
+    return get('projects', id).then(function (rec) {
+      if (!rec || removed[id]) return false;
+      rec.thumb = thumb;
+      return put('projects', rec).then(function () { return get('cards', id).catch(function () { return null; }); }).then(function (c) {
+        c = c || cardOf(rec);
+        c.thumb = thumb;
+        delete pending.cards[id];
+        return put('cards', c).catch(function () {});
+      }).then(function () { changed('saved', id); return true; });
     });
   }
   function cardById(id) { return get('cards', id).then(function (c) { return c ? slim(c) : null; }); }
@@ -340,7 +605,7 @@
         s.get(rec.id).onsuccess = function (e) {
           var c = e.target.result;
           if (c && (c.updatedAt || 0) >= (rec.updatedAt || 0)) return;
-          s.put(cardOf(rec, rec.thumb || (c && c.thumb)));
+          s.put(asStored(cardOf(rec, rec.thumb || (c && c.thumb))));
           out.v = true;
         };
       }).then(function (fixed) { if (fixed) { delete pending.cards[rec.id]; changed('saved', rec.id); } }, function () {});
@@ -376,7 +641,7 @@
       /* The card is renamed, or made now if it has none yet (a card still being made from the old record must not win). */
       return txn('cards', 'readwrite', function (t) {
         var cs = t.objectStore('cards');
-        cs.get(id).onsuccess = function (e) { var c = e.target.result || cardOf(rec, pending.cards[id] && pending.cards[id].thumb); c.name = nm; cs.put(c); };
+        cs.get(id).onsuccess = function (e) { var c = e.target.result || cardOf(rec, pending.cards[id] && pending.cards[id].thumb); c.name = nm; cs.put(asStored(c)); };
       }).catch(function () {}).then(function () { return v; });
     }).then(function (v) {
       if (v == null) return null;
@@ -442,7 +707,7 @@
     };
   }
   function slimV(c) {
-    return { id: c.id, projectId: c.projectId, at: c.at, label: c.label || '', kind: c.kind, pages: c.pages, width: c.width, height: c.height, bytes: c.bytes, thumb: c.thumb || null };
+    return { id: c.id, projectId: c.projectId, at: c.at, label: c.label || '', kind: c.kind, pages: c.pages, width: c.width, height: c.height, bytes: c.bytes, thumb: blobOf(c.thumb) || null };
   }
   /* The cards, then the keys of their records (in that order: see the note at the top). pid limits both to one design's
      versions. If the cards database cannot be opened the cards come back empty: every card is then made from its record
@@ -479,7 +744,7 @@
           var s = t.objectStore(cardStore);
           ids.forEach(function (k) {
             var c = pending[cardStore][k];
-            s.get(k).onsuccess = function (e) { if (!e.target.result && !(cardStore === 'cards' && removed[k])) s.put(c); };
+            s.get(k).onsuccess = function (e) { if (!e.target.result && !(cardStore === 'cards' && removed[k])) s.put(asStored(c)); };
           });
         }).then(function () {
           ids.forEach(function (k) { delete pending[cardStore][k]; });
@@ -523,17 +788,38 @@
   }
 
   /* ---------- Assets ---------- */
+  /* Photos the device would not take (no room, storage that does not answer, a browser that keeps nothing): they stay
+     in memory for this page, so the photo still opens and can be edited and downloaded, and the person is told once that
+     it is not saved here. Each is offered to the store again after the next save that works. */
+  var held = {};
+  function hold(rec, err) {
+    held[rec.id] = rec;
+    try { console.warn('Photo kept in memory only', err); } catch (e) {}
+    notKept(err);
+    return meta(rec);
+  }
+  function keepHeld() {
+    var ids = Object.keys(held);
+    if (!ids.length) return;
+    later(function () {
+      ids.reduce(function (p, id) {
+        return p.then(function () { return held[id] ? put('assets', held[id]).then(function () { delete held[id]; }) : null; });
+      }, Promise.resolve()).catch(function () {});
+    });
+  }
   function putAsset(info) {
     var blob = info.blob;
     return hash(blob).then(function (id) {
-      return get('assets', id).then(function (old) {
+      if (held[id]) return meta(held[id]);
+      var quiet = function () { return Date.now() - silentAt < 60000; };
+      return (quiet() ? Promise.resolve(null) : get('assets', id).catch(function () { return null; })).then(function (old) {
         var t = now();
         var source = cleanSource(info.source);
         if (old) {
           old.lastUsed = t;
           if (!old.thumb && info.thumb) old.thumb = info.thumb;
           if (source) old.source = source;
-          return put('assets', old).then(function () { return meta(old); });
+          return put('assets', old).then(function () { return meta(old); }, function () { return meta(old); });
         }
         var rec = {
           id: id, blob: blob, type: blob.type || info.type || 'image/png', name: String(info.name || 'image').slice(0, LIMITS.name),
@@ -541,7 +827,8 @@
           thumb: info.thumb || null, createdAt: t, lastUsed: t, refs: 0
         };
         if (source) rec.source = source;
-        return put('assets', rec).then(function () { return meta(rec); });
+        if (quiet()) return hold(rec, null);
+        return put('assets', rec).then(function () { return meta(rec); }, function (err) { return hold(rec, err); });
       });
     });
   }
@@ -551,11 +838,16 @@
     if (source) m.source = source;
     return m;
   }
-  function getAsset(id) { return get('assets', id).then(function (r) { return r ? r.blob : null; }); }
-  function assetRecord(id) { return get('assets', id); }
+  function getAsset(id) { return held[id] ? Promise.resolve(held[id].blob) : get('assets', id).then(function (r) { return r ? r.blob : null; }); }
+  function assetRecord(id) { return held[id] ? Promise.resolve(Object.assign({}, held[id])) : get('assets', id); }
   function assets() {
-    return all('assets').then(function (rows) {
-      return (rows || []).map(function (r) {
+    var mine = Object.keys(held);
+    return all('assets').then(null, function (err) { if (mine.length) return []; throw err; }).then(function (rows) {
+      rows = rows || [];
+      var have = {};
+      rows.forEach(function (r) { have[r.id] = 1; });
+      mine.forEach(function (id) { if (held[id] && !have[id]) rows.push(held[id]); });
+      return rows.map(function (r) {
         var m = meta(r);
         m.thumb = r.thumb || null;
         m.lastUsed = r.lastUsed;
@@ -620,7 +912,7 @@
   function versions(id) {
     return Promise.all([byProject('versions', id), versionCards(id)]).then(function (r) {
       var thumbs = {};
-      r[1].forEach(function (c) { thumbs[c.id] = c.thumb; });
+      r[1].forEach(function (c) { thumbs[c.id] = blobOf(c.thumb); });
       return (r[0] || []).map(function (v) { if (!v.thumb && thumbs[v.id]) v.thumb = thumbs[v.id]; return v; }).sort(function (a, b) { return b.at - a.at; });
     });
   }
@@ -654,7 +946,7 @@
     var q = id ? byProject('ledger', id) : all('ledger');
     return q.then(function (rows) { return (rows || []).sort(function (a, b) { return b.at - a.at; }).slice(0, 300); });
   }
-  function blobSize(b) { return b && b.size ? b.size : 0; }
+  function blobSize(b) { return b && b.size ? b.size : SAFE ? SAFE.size(b) : 0; }
   function usage() {
     /* Sizes come from the cards (each knows its design's bytes): no design or version is read. */
     return Promise.all([designCards(), all('assets'), versionCards()]).then(function (r) {
@@ -1019,6 +1311,35 @@
     if (bg.filter && typeof bg.filter.name === 'string' && /^[a-z-]{1,30}$/.test(bg.filter.name)) out.filter = { name: bg.filter.name, intensity: clamp(num(bg.filter.intensity, 100), 0, 100) };
     if (bg.tile && typeof bg.tile === 'object') out.tile = { size: clamp(num(bg.tile.size, 0.25), 0.02, 4), gap: clamp(num(bg.tile.gap, 0), 0, 1) };
   }
+  /* What an element was before it became the page background (background.from, le-studio-bgkeep.js), so Edit map and Take
+     off the background can bring it back. One layer through the layer gate, and only two kinds: a map or a 3D object (a
+     picture layer kept without a picture of its own: the background's src is the picture) or a drawing (an svg layer).
+     It never points at a stored file, never sits in a group and carries no link, animation or template field. */
+  var BG_FROM_KEYS = ['id', 'type', 'name', 'x', 'y', 'w', 'h', 'rotation', 'opacity', 'blend', 'flipX', 'flipY'];
+  function bgFrom(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    var src = v.layer;
+    if (!src || typeof src !== 'object' || Array.isArray(src) || (src.type !== 'image' && src.type !== 'svg')) return null;
+    var l;
+    try { l = sanitizeLayer(src, []); } catch (e) { l = null; }
+    if (!l) return null;
+    var o = {};
+    BG_FROM_KEYS.forEach(function (k) { o[k] = l[k]; });
+    if (l.type === 'image') {
+      if (!l.geomap && !l.model3d) return null;
+      o.src = '';
+      o.mask = l.mask || 'none';
+      o.radius = l.radius || 0;
+      if (l.geomap) o.geomap = l.geomap;
+      if (l.model3d) o.model3d = l.model3d;
+    } else {
+      if (!l.svg && !l.assetId) return null;
+      if (l.svg && l.svg.length > 400000) return null;   /* a drawing this large stays a plain picture */
+      ['assetId', 'svg', 'color', 'strokeWidth', 'source', 'shadow'].forEach(function (k) { if (l[k] != null) o[k] = l[k]; });
+      if (l.fx && !(JSON.stringify(l.fx).match(/[a-f0-9]{64}/) || []).length) o.fx = l.fx;   /* effects, unless they point at stored files */
+    }
+    return { layer: o };
+  }
   function sanitizeDoc(doc, errors) {
     if (!doc || typeof doc !== 'object' || Array.isArray(doc)) { errors.push('A page could not be read.'); return null; }
     var bg = doc.background && typeof doc.background === 'object' ? doc.background : {};
@@ -1040,6 +1361,7 @@
     if (bg.src && idOk(bg.src, 80)) out.background.src = bg.src;
     if (bg.fit) out.background.fit = oneOf(bg.fit, ['cover', 'contain', 'fill', 'tile'], 'cover');
     if (out.background.type === 'image') photoBg(bg, out.background);
+    if (out.background.type === 'image' && out.background.src && bg.from != null) { var from = bgFrom(bg.from); if (from) out.background.from = from; }
     var spec = bgSpec(bg.spec);
     if (spec) out.background.spec = spec;
     var layers = Array.isArray(doc.layers) ? doc.layers : [];
@@ -1275,7 +1597,7 @@
     /* Non-image assets the expert data points at (LUT text): found in the store, listed in project.data, written to data/. */
     var extra = assetIds(clean).filter(function (id) { return !clean.assets[id]; }).slice(0, 32), dataFiles = [];
     return Promise.all(extra.map(function (id) {
-      return get('assets', id).then(function (rec) {
+      return assetRecord(id).then(function (rec) {
         if (!rec || !rec.blob || /^image\//.test(rec.type || rec.blob.type || '') || rec.blob.size > DATA_BYTES) return;
         return rec.blob.arrayBuffer().then(function (buf) {
           (clean.data = clean.data || {})[id] = { id: id, type: rec.type === 'application/octet-stream' ? rec.type : 'text/plain', name: String(rec.name || 'data').slice(0, LIMITS.name), bytes: rec.blob.size };
@@ -1381,12 +1703,13 @@
         return putAsset({ blob: res.blobs[id], name: a.name, type: a.type, width: a.width, height: a.height, source: a.source });
       }).concat(Object.keys(res.data || {}).map(function (id) {
         return putAsset({ blob: res.data[id], name: project.data[id].name, type: project.data[id].type });
-      }))).then(function () { return get('projects', project.id); }).then(function (exists) {
+      }))).then(function () { return get('projects', project.id).catch(function () { return null; }); }).then(function (exists) {
         if (exists && !opts.replace) {
           project.id = uid('d');
           project.name = project.name + ' (imported)';
         }
-        return save(project, { thumb: res.thumb, revive: true });
+        /* A device that will not keep it (no room, storage off): the design still opens; save() has said so once. */
+        return save(project, { thumb: res.thumb, revive: true }).catch(function (err) { try { console.warn('Imported design not saved', err); } catch (e) {} });
       }).then(function () {
         log('imported', project.id, { warnings: res.warnings.length });
         project.warnings = res.warnings;
@@ -1398,14 +1721,19 @@
   LE.project = {
     gate: gate, SCHEMA: SCHEMA, VERSION: VERSION, LIMITS: LIMITS,
     create: create, blankPage: blankPage, hash: hash, fingerprint: fingerprint, assetIds: assetIds,
-    list: list, search: search, card: cardById, knownCount: knownCount, open: open, save: save, rename: rename, duplicate: duplicate, remove: remove,
+    list: list, search: search, card: cardById, setThumb: setThumb, knownCount: knownCount, open: open, save: save, rename: rename, duplicate: duplicate, remove: remove,
     DB_NAME: DB_NAME, CARDS_DB: CARDS_DB, upgrade: upgrade, migrate: migrate,
     /* For the storage manager (le-pwa-more.js): every card of a store ('cards' or 'vcards'), and dropping some. */
     cardRows: function (store) { return CARD_STORES[store] ? all(store) : Promise.reject(new Error('Not a card store.')); },
     dropCards: function (store, keys) { return CARD_STORES[store] && keys.length ? dropAll(store, keys) : Promise.resolve(); },
     snapshot: snapshot, versions: versions, versionList: versionList, version: version, keepCount: keepCount, setKeepCount: setKeepCount, restore: restore, ledger: ledger, log: log, usage: usage, gc: gc, brandKit: brandKit, saveBrandKit: saveBrandKit,
     putAsset: putAsset, getAsset: getAsset, assetRecord: assetRecord, assets: assets,
-    validate: validate, sanitizeSvg: sanitizeSvg, linkOf: linkSpec, exportFile: exportFile, readFile: readFile, importFile: importFile
+    /* 'device' normally; 'memory' when the browser keeps nothing (work lives until the tab closes). */
+    storage: function () { return memAll ? 'memory' : 'device'; },
+    /* true while designs saved before may be on the device but their database would not open; retry() asks again. */
+    unopened: function () { return memAll && memWhy === 'failed'; },
+    retry: retry,
+    validate: validate, bgFrom: bgFrom, sanitizeSvg: sanitizeSvg, linkOf: linkSpec, exportFile: exportFile, readFile: readFile, importFile: importFile
   };
   /* The storage manager may have loaded first; take its "versions kept" setting now (it calls setKeepCount on change). */
   try { if (window.LEPwa && typeof LEPwa.limits === 'function') setKeepCount(LEPwa.limits().versions); } catch (e) { /* defaults stand */ }

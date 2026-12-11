@@ -862,6 +862,29 @@
       ['flipX', 'flipY'].forEach(function (k) { var b = boolAt(v[k], path + '/' + k, rep); if (b != null) bg[k] = b; });
       ['crop', 'dim', 'adjust', 'filter', 'tile'].forEach(function (k) { if (v[k] != null) { var o = objAt(v[k], path + '/' + k, rep, k); if (o) bg[k] = clone(o); } });
       if (v.source != null && isObj(v.source)) out.source = clone(v.source);
+      /* What the background was made from (a map, a 3D object or a drawing), so the studio can edit it again. */
+      if (v.from != null) {
+        var fl = isObj(v.from) && isObj(v.from.layer) ? v.from.layer : null, fo = null;
+        if (fl && fl.type === 'image') {
+          var fgm = fl.geomap != null && LE.Scene && LE.Scene.geomapOf ? LE.Scene.geomapOf(fl.geomap) : null;
+          var f3d = fl.model3d != null && LE.Scene && LE.Scene.model3dOf ? LE.Scene.model3dOf(fl.model3d) : null;
+          if (fgm || f3d) {
+            fo = { type: 'image', src: '' };
+            if (typeof fl.id === 'string' && /^[\w:.-]{1,48}$/.test(fl.id)) fo.id = fl.id;
+            if (typeof fl.name === 'string') fo.name = plain(fl.name, 120);
+            ['x', 'y', 'w', 'h', 'rotation', 'opacity', 'radius'].forEach(function (k) { if (isNum(fl[k])) fo[k] = fl[k]; });
+            ['flipX', 'flipY'].forEach(function (k) { if (fl[k] === true) fo[k] = true; });
+            if (typeof fl.mask === 'string' && /^[\w-]{1,40}$/.test(fl.mask)) fo.mask = fl.mask;
+            if (fgm) fo.geomap = fgm;
+            if (f3d) fo.model3d = f3d;
+          }
+        } else if (fl && (fl.type === 'svg' || fl.type === 'icon')) {
+          var fd = readLayer(fl, path + '/from/layer', { index: page.index, drafts: [] }, rep, st);
+          if (fd && fd.l && fd.l.type === 'svg' && !fd.img) fo = fd.l;
+        }
+        if (fo) bg.from = { layer: fo };
+        else rep.warn(path + '/from', 'background-from', 'background.from needs a "layer" that is a map, a 3D object or a drawing; it was left out, so the background is a plain picture.');
+      }
     }
     if (v.spec != null) {
       var sp = objAt(v.spec, path + '/spec', rep, 'spec');
@@ -2012,6 +2035,21 @@
       if (bg.adjust && Object.keys(bg.adjust).length) o.adjust = sortKeys(clone(bg.adjust));
       if (bg.filter && bg.filter.name) o.filter = { name: bg.filter.name, intensity: bg.filter.intensity == null ? 100 : bg.filter.intensity };
       if (bg.tile && (bg.fit === 'tile' || bg.tile.size !== 0.25 || bg.tile.gap)) o.tile = { size: r4(bg.tile.size == null ? 0.25 : bg.tile.size), gap: r4(bg.tile.gap || 0) };
+      var fl = o.src && bg.from && bg.from.layer;   /* what it was made from: a map, a 3D object or a drawing */
+      if (fl && fl.type === 'image' && (fl.geomap || fl.model3d)) {
+        var fo = { type: 'image' };
+        if (fl.id) fo.id = fl.id;
+        if (fl.name) fo.name = fl.name;
+        fo.x = geo(fl.x); fo.y = geo(fl.y); fo.w = geo(fl.w); fo.h = geo(fl.h);
+        if (fl.rotation) fo.rotation = r2(fl.rotation);
+        if (fl.mask && fl.mask !== 'none') fo.mask = fl.mask;
+        if (fl.radius) fo.radius = r2(fl.radius);
+        if (fl.geomap && LE.Scene && LE.Scene.geomapOf) { var fgm = LE.Scene.geomapOf(fl.geomap); if (fgm) fo.geomap = fgm; }
+        if (fl.model3d && LE.Scene && LE.Scene.model3dOf) { var f3d = LE.Scene.model3dOf(fl.model3d); if (f3d) fo.model3d = f3d; }
+        if (fo.geomap || fo.model3d) o.from = { layer: fo };
+      } else if (fl && fl.type === 'svg') {
+        try { var fs = layerOut(fl, ctx); if (fs && fs.type) o.from = { layer: fs }; } catch (e) { /* the picture still travels */ }
+      }
     }
     if (bg.spec) o.spec = sortKeys(clone(bg.spec));
     return o;

@@ -11,8 +11,20 @@
 .sxwa-frame { position: relative; display: grid; place-items: center; max-width: 100%; max-height: 100%; min-width: 0; min-height: 0; }
 .sxwa-frame > * { grid-area: 1 / 1; }
 .sxwa .sx-lab-art.sxwa-art, .sxwa .sx-lab-art.sxwa-poster { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; min-height: 0; box-shadow: none; border-radius: 0; }
+/* le-wordart-studio.js gives the frame its width in pixels (fit()): the picture fills it and takes its height from its own
+   shape, so no percentage height has to resolve (Safari on an iPhone resolved it to nothing). */
+.sxwa-frame.is-sized { max-width: none; max-height: none; flex: none; }
+.sxwa .sxwa-frame.is-sized > .sx-lab-art.sxwa-art, .sxwa .sxwa-frame.is-sized > .sx-lab-art.sxwa-poster { width: 100%; height: auto; max-width: none; max-height: none !important; }
 .sxwa-art { opacity: 0; transition: opacity 160ms ease; }
 .sxwa-frame.is-on .sxwa-art { opacity: 1; }
+.sxwa-frame.is-on /* working on the next picture: a quiet ring over the one that is showing */
+.sxwa-frame.is-busy::after { content: ""; grid-area: 1 / 1; width: 28px; height: 28px; border-radius: 50%; border: 3px solid rgba(127, 127, 127, .35); border-top-color: var(--primary, var(--accent)); animation: sxwa-spin .7s linear infinite; pointer-events: none; }
+@keyframes sxwa-spin { to { transform: rotate(360deg); } }
+/* could not be drawn or added: plain words and Try again, on the stage where the person is looking */
+.sxwa-oops { position: absolute; left: 12px; right: 12px; top: 40px; z-index: 2; display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 16px; border-radius: 14px; background: var(--surface); color: var(--ink); box-shadow: 0 0 0 1px var(--line), 0 8px 24px -12px rgba(20, 24, 40, .4); font: 600 13px/1.4 var(--font); }
+.sxwa-oops[hidden] { display: none; }
+.sxwa-oops p { margin: 0; flex: 1 1 auto; min-width: 0; }
+.sxwa-oops .sx-lab-btn { flex: none; min-height: 40px; }
 .sxwa-frame.is-on .sxwa-poster { display: none; }
 .sxwa-poster { border-radius: 14px !important; max-height: min(100%, 420px) !important; opacity: .92; }
 .sxwa-art.is-busy { opacity: .6; }
@@ -110,10 +122,16 @@
   .sxwa .sxwa-pageseg > button { padding: 0 8px; }
   .sxwa .sxwa-words { min-height: 84px; }
   .sxwa-add { min-width: 0; }
-  .sxwa .sx-lab-foot-left .sxwa-status { display: none; }
+  /* the status line floats just above the footer for a few seconds (in the footer's row it pushed Add to design onto a
+     second row, which took the room from the picture) */
+  .sx-modal-card.sxwa-card .sx-modal-foot { position: relative; }
+  .sx-modal-card.sxwa-card .sxwa-status { position: absolute; left: 12px; right: 12px; bottom: calc(100% + 8px); z-index: 4; padding: 8px 12px; border-radius: 12px; background: var(--ink); color: var(--surface); font: 600 13px/1.35 var(--font); text-align: center; pointer-events: none; box-shadow: 0 8px 24px -12px rgba(20, 24, 40, .5); }
+  .sx-modal-card.sxwa-card .sxwa-status:empty { display: none; }
+  .sx-modal-card.sxwa-card .sxwa-status.is-bad { display: none; }   /* a failure is said on the stage, with Try again */
 }
 @media (prefers-reduced-motion: reduce) {
   .sxwa-art, .sxwa-switch-knob, .sxwa-switch-knob::after, .sxwa .sx-lab-stage { transition: none; }
+  .sxwa-frame.is-busy::after { animation-duration: 2.4s; }
 }
 
 /* Elements › Word art: the open-the-studio card and the style tiles */

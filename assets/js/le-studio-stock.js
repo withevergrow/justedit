@@ -738,8 +738,7 @@
     /* Openverse without an account: its budget, said plainly, and the way to a higher one. */
     budget: function (left) { return 'Openverse allows 200 searches a day without an account; ' + (left > 0 ? left + ' left today' : 'none left today') + '. Connect for faster searches and higher limits.'; },
     minute: function (secs) { return 'Openverse allows 20 searches a minute without an account. Back ' + inTime(secs) + '. Connect for higher limits.'; },
-    nudge: function () { return 'Tip: a free Openverse account makes its searches faster, with higher limits.'; },
-    setup: function () { return 'Find more free photos online? Set up takes one click.'; }
+    nudge: function () { return 'Tip: a free Openverse account makes its searches faster, with higher limits.'; }
   };
   /* ---------- Openverse without an account: budget and the gentle "connect" tip ---------- */
   function ovBudget() { var a = api(); var p = provider('openverse'); return a && a.budget && p && connected(p) ? a.budget() : null; }
@@ -1707,7 +1706,6 @@
     setTimeout(function () { if (opts.connect == null && !window.__lePlsOpen) field.focus(); }, 40);
     boot();
     if (opts.connect != null) openConnect(opts.connect, view);
-    else maybeSetup(studio);
     return ov;
   }
 
@@ -2545,9 +2543,8 @@
     return n;
   }
   /* ---------- Set up photo libraries (le-studio-stock-setup.js, module "stocksetup") ----------
-     The one question before anything is sent to an online library is the first step of this setup: shown once, the first
-     time Photos, Elements › Photos or the gallery opens (localStorage le-photo-setup), and from Settings and Connect. */
-  var LS_SETUP = 'le-photo-setup';
+     Opened from Settings and Connect only. It never opens by itself: the one question before anything is sent is asked
+     inline, above the photos already found (setupLine). */
   function withSetup(fn) {
     var M = LE.modules;
     if (window.LEStudioStockSetup) { fn(window.LEStudioStockSetup); return; }
@@ -2559,18 +2556,22 @@
     studio = c || studio;
     withSetup(function (X) { X.open(Object.assign({ c: c || C() }, o)); });
   }
-  function maybeSetup(c) {
-    if (consent() !== '' || lsGet(LS_SETUP, '')) return false;
-    if (!providers().length) return false;
-    lsSet(LS_SETUP, 'shown');
-    setup(c, { step: 'welcome', first: true });
-    return true;
-  }
+  /* The offer, inline above the photos already found (the words typed stay where they are): what is sent and to whom, and
+     one press to say yes. Nothing is sent until then; Not now is remembered too. */
   function setupLine(box, c, kind) {
-    var n = el('<p class="lsg-notice is-tip lsg-setup-line" data-k="setup"><span>' + esc(kind === 'vector' ? 'Find free vectors online too? Set up takes one click.' : SAY.setup()) + '</span></p>');
-    var b = el('<button type="button" class="sx-link" data-fk="setup" data-le-help="stock-consent" data-le-help-at="none">Set up</button>');
-    b.onclick = function () { setup(c, { step: 'welcome' }); };
-    n.appendChild(b);
+    var ps = providers(kind).filter(function (p) { return connected(p) && (kind !== 'vector' || (p.supports && p.supports.vector)); }).map(function (p) { return p.name; });
+    if (!ps.length) ps = ['Openverse'];
+    var list = ps.length > 1 ? ps.slice(0, -1).join(', ') + ' and ' + ps[ps.length - 1] : ps[0];
+    var n = el('<div class="lsg-notice is-tip lsg-setup-line" data-k="setup" role="group" aria-label="Search online" data-le-help="stock-consent" data-le-help-at="none"><span><b>Find more free ' + (kind === 'vector' ? 'vectors' : 'photos') + ' online?</b> Your search words go to ' + esc(list) + '. Nothing else leaves this device.</span>' +
+      '<span class="lsg-setup-acts"><button type="button" class="btn btn-secondary btn-sm" data-fk="setup" data-consent="allow">Search online</button><button type="button" class="btn btn-ghost btn-sm" data-fk="setup-no" data-consent="deny">Not now</button></span></div>');
+    [].forEach.call(n.querySelectorAll('[data-consent]'), function (b) {
+      b.onclick = function () {
+        var v = b.getAttribute('data-consent');
+        n.remove();
+        setConsent(v);
+        toast(v === 'allow' ? 'Online search is on. Change it in Settings.' : 'Only the JustEdit collection is searched. Change it in Settings.');
+      };
+    });
     box.appendChild(n);
     return n;
   }
@@ -2640,7 +2641,7 @@
     open: open,
     close: function () { closeAll(); },
     connect: function (id) { openConnect(id || ''); },
-    setup: setup, maybeSetup: maybeSetup, setupLine: setupLine, budgetWords: SAY,
+    setup: setup, setupLine: setupLine, budgetWords: SAY,
     /* For le-studio-stock-setup.js: the gallery's layers (Tab stays inside, Escape closes), icons and library state. */
     _ui: { pushLayer: function (l) { pushLayer(l); }, popLayer: function (l) { popLayer(l); }, svg: svg, ic: ic, esc: esc, el: el, providers: providers, provider: provider,
       connected: connected, sources: sources, setSource: setSource, tail: tail, consent: consent, setConsent: setConsent, toast: toast, libraryCount: function () { return st.lib.length; },

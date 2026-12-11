@@ -18,19 +18,29 @@
      storage manager lists them; "Forget what I use" and "Free up space" clear them. Works whether or not le-stock.js is
      loaded on this page. */
   function stockDb(fn) {
-    return new Promise(function (resolve) {
-      if (!window.indexedDB) { resolve(null); return; }
-      var req, made = false;
-      try { req = indexedDB.open('le-stock-cache'); } catch (e) { resolve(null); return; }
+    /* Answers once, always: null when the browser has no storage, throws, refuses, or stays silent (Safari can leave an
+       open unanswered; 4 s is the limit, and a connection that arrives later is closed). */
+    return new Promise(function (give) {
+      var req, made = false, done = false, idb = null;
+      var timer = setTimeout(function () { resolve(null); }, 4000);
+      function resolve(v) { if (done) return; done = true; clearTimeout(timer); give(v); }
+      function shut(d) { try { d.close(); } catch (e) {} }
+      try { idb = window.indexedDB; } catch (e) {}
+      if (!idb) { resolve(null); return; }
+      try { req = idb.open('le-stock-cache'); } catch (e) { resolve(null); return; }
       req.onupgradeneeded = function () { made = true; };
       req.onsuccess = function () {
         var d = req.result;
-        if (made || !d.objectStoreNames.contains('answers')) { d.close(); if (made) { try { indexedDB.deleteDatabase('le-stock-cache'); } catch (e) {} } resolve(null); return; }
-        var t = d.transaction('answers', fn.mode), out = fn(t.objectStore('answers'));
-        t.oncomplete = function () { d.close(); resolve(out && 'result' in out ? out.result : true); };
-        t.onerror = t.onabort = function () { d.close(); resolve(null); };
+        if (done) { shut(d); return; }
+        if (made || !d.objectStoreNames.contains('answers')) { shut(d); if (made) { try { idb.deleteDatabase('le-stock-cache'); } catch (e) {} } resolve(null); return; }
+        try {
+          var t = d.transaction('answers', fn.mode), out = fn(t.objectStore('answers'));
+          t.oncomplete = function () { shut(d); resolve(out && 'result' in out ? out.result : true); };
+          t.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} };
+          t.onabort = function () { shut(d); resolve(null); };
+        } catch (e) { shut(d); resolve(null); }
       };
-      req.onerror = function () { resolve(null); };
+      req.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} resolve(null); };
       req.onblocked = function () { resolve(null); };
     });
   }
@@ -387,8 +397,8 @@
      that matters (Update now, Install, Free up space) is filled; the rest are quiet. A notice with ms closes by itself,
      but waits while the pointer rests on it, while it has focus, and while the tab is hidden. Escape closes it. */
   var notice = null;
-  var PRIORITY = { quota: 4, update: 3, updated: 3, offline: 2, install: 1 };
-  var TONE = { quota: 'err', update: 'info', updated: 'info', offline: 'ok', install: 'info' };
+  var PRIORITY = { unsaved: 5, quota: 4, update: 3, updated: 3, offline: 2, install: 1 };
+  var TONE = { unsaved: 'warn', quota: 'err', update: 'info', updated: 'info', offline: 'ok', install: 'info' };
   var noticeN = 0;
   function showNotice(id, o) {
     if (notice && notice.id !== id && PRIORITY[notice.id] > PRIORITY[id]) return null;
@@ -452,7 +462,6 @@
     usedHere = true;
     var s = state();
     state({ uses: (s.uses || 0) + 1, lastUse: Date.now() });
-    setTimeout(maybeNudge, 5000);
   }
   function snooze() {
     var s = state();
@@ -469,8 +478,12 @@
     if (s.nudgedAt && Date.now() - s.nudgedAt < DAY) return false;
     return true;
   }
+  /* Offered when a job is finished: a file was saved and its card has gone. Never in the middle of one. */
+  window.addEventListener('le-done:hidden', function () { setTimeout(maybeNudge, 1200); });
   function maybeNudge() {
-    if (!nudgeAllowed() || document.querySelector('dialog[open]')) return;
+    /* a drawer is open on a phone: its buttons stay free; the next saved file asks again */
+    if (window.innerWidth < 768 && (document.querySelector('.sx.sheet-open') || (window.PS && PS.S && PS.S.panel))) return;
+    if (!usedHere || !nudgeAllowed() || document.querySelector('dialog[open]')) return;
     state({ nudgedAt: Date.now() });
     var prompt = installKind() === 'prompt';
     showNotice('install', {
@@ -915,7 +928,7 @@
   function isQuota(err) {
     if (!err) return false;
     var name = err.name || (err.target && err.target.error && err.target.error.name) || '';
-    return name === 'QuotaExceededError' || err.code === 22 || err.code === 1014 || /quota|storage is full|not enough space|exceeded the storage/i.test(String(err.message || ''));
+    return name === 'QuotaExceededError' || err.code === 22 || err.code === 1014 || /quota|storage is full|not enough space|exceeded the storage/i.test(String((err && err.message) || ''));
   }
   var lastQuota = 0;
   function reportQuotaError(err) {
@@ -931,9 +944,55 @@
       icon: ICON.warn,
       title: failed ? 'Your device is out of space for JustEdit' : 'Space for JustEdit is running low',
       text: failed ? 'The last change could not be saved. Free up space, then try again.' : 'Free up space now so your next save does not fail.',
-      actions: [{ label: 'Free up space', run: function () { openStorage({ free: true }); }, primary: true }, { label: 'See what is stored', run: openStorage }]
+      actions: [{ label: 'Free up space', run: function () { openStorage({ free: true }); }, primary: true }, { label: 'See what is stored', run: openStorage }].concat(failed && downloadWork() ? [{ label: 'Download', run: downloadWork() }] : [])
     });
   }
+  /* ---------- Work that is not being kept (LE.safe.unsaved in app.js) ----------
+     The browser keeps nothing (no IndexedDB, site data blocked, some private windows), or the device is full. The work
+     goes on in memory; this says so once per page, in plain words, and offers the way to keep it: Download. */
+  function downloadWork() {
+    if (window.LEStudio && typeof LEStudio.openPanel === 'function') return function () { LEStudio.openPanel('export'); };
+    if (window.PS && typeof PS.openPanel === 'function' && document.body.classList.contains('ps-body')) return function () { PS.openPanel('export'); };
+    return null;
+  }
+  var saidUnsaved = false, saidFailed = false;
+  function unsaved(reason) {
+    if (reason === 'full') { if (Date.now() - lastQuota >= 60e3) { lastQuota = Date.now(); lowSpace(true); } return; }
+    if (reason === 'back') {
+      if (saidFailed) { saidFailed = false; hideNotice('unsaved'); toast('Your saved designs are open again. Your work is being saved on this device.'); }
+      return;
+    }
+    var dl = downloadWork();
+    if (reason === 'failed') {
+      if (saidFailed || saidUnsaved) return;
+      saidFailed = true;
+      emit('unsaved', { reason: 'failed' });
+      /* Download only when there is something open to download */
+      var made = !window.LEStudio || !!(LEStudio.S && LEStudio.S.project);
+      var again = function () {
+        var P = window.LE && LE.project;
+        if (!P || !P.retry) return;
+        P.retry().then(function (ok) { if (!ok) { saidFailed = false; unsaved('failed'); toast('Still not opening. Your saved designs are safe on this device. Reloading this page can help.'); } });
+      };
+      showNotice('unsaved', {
+        icon: ICON.warn,
+        title: 'Your saved designs could not be opened',
+        text: 'They are still on this device. This browser would not open them just now, so new work is not being saved yet. JustEdit keeps trying. ' + 'Download anything new before you close this tab.',
+        actions: [{ label: 'Try again', run: again, primary: true }].concat(dl && made ? [{ label: 'Download', run: dl }] : [])
+      });
+      return;
+    }
+    if (saidUnsaved) return;
+    saidUnsaved = true;
+    emit('unsaved', { reason: 'off' });
+    showNotice('unsaved', {
+      icon: ICON.warn,
+      title: 'Your work is not being saved on this device',
+      text: 'This browser is not keeping files right now. Private windows and blocked site data do that. ' + (dl ? 'Download your work before you close this tab.' : 'Download what you make before you close this tab.'),
+      actions: dl ? [{ label: 'Download', run: dl, primary: true }] : []
+    });
+  }
+  window.addEventListener('le-unsaved', function (e) { unsaved(e && e.detail && e.detail.reason); });
   function checkSpace() {
     if (!(navigator.storage && navigator.storage.estimate)) return Promise.resolve(null);
     return navigator.storage.estimate().then(function (e) {
@@ -1059,6 +1118,7 @@
         toast('Everything was erased from this device.');
       }
     }
+    if (window.LE && LE.safe && LE.safe.state) unsaved(LE.safe.state);
     idle(function () {
       wrapAssets();
       checkSpace();

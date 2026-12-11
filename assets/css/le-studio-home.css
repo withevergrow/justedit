@@ -323,6 +323,7 @@
 .sh-sr-ideas { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 14px; }
 @media (max-width: 767px) {
   .sh .sh-go:not(.sh-sr-go) { height: 40px; padding: 0 12px; }
+  .sh .sh-search-box:has(input:placeholder-shown) .sh-go { display: none; }   /* nothing typed yet: the box alone */
   .sh .sh-sr-back { min-height: 44px; margin-top: -4px; }
   .sh .sh-sr-go { padding: 0 14px; }
   .sh-main .sh-sr-head h1 { font-size: 22px; }

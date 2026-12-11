@@ -43,6 +43,8 @@ Prefer asserting on the scene document (`h.doc(page)`) over pixels. Test at desk
 | `tools.test.js` | one happy path per representative tool, PDF Studio, convert-to-PDF |
 | `pdf-ia.test.js` | PDF Studio information architecture: one rail of seven and no right rail, the legacy panel-id and deep-link map, Sign opens on the pad, no rail before a file, five phone tabs, one filled button, plain names, whole section titles |
 | `pdf-viewer-perf.test.js` | PDF Studio viewer speed: page positions by arithmetic, zoom as one transform with one layout at rest, first page before pdf-lib and fontkit, canvases kept near the viewport, nothing drawn in a fast scroll, the phone sheet by transform, convert tabs with no layout read at start |
+| `storage-safe.test.js` | storage that says no (`LE.safe` in `app.js`, `le-project.js`): stand-ins make Chromium refuse Blobs in IndexedDB like Safari private windows, have no IndexedDB, throw on open, be full, leave the first open unanswered, and throw from localStorage. A photo still opens, the work goes on (as bytes, or in memory with one "not saved on this device" notice and Download), and no rejection is ever empty |
+| `designs-thumb.test.js` | the list picture of a design: not black on the first save (EXIF-turned JPEG, PNG, phone and desktop), white under a see-through page, whole page when saved zoomed in, and a black picture from an earlier build repaired on open |
 
 `node tests/run.js <area>` runs one file (`node tests/run.js studio-phone`). `TEST_CASE="text"` narrows to cases whose name contains the text.
 `TEST_JOBS=3` sets the number of workers; `TEST_JOBS=1` is strictly serial, with no second try. `TEST_RETRY=0` turns the second try off.

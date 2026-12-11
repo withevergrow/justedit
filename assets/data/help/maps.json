@@ -12,6 +12,13 @@
     "long": "Every theme recolours the same map data: land, water, parks, buildings, roads and labels. Your colours makes a theme from the colours already in your design. The label font can be changed under Show.",
     "where": ["Matching a map to the rest of a design"]
   },
+  "maps.colors": {
+    "title": "Map colours",
+    "short": "Ready-made colour sets, and a colour for each part of the map.",
+    "long": "Tap a small map in the row for a ready-made set: Light, Dark, Warm, Pastel, Mono and more, plus one made from your design and one from your brand kit. Or pick a colour for the land, water, roads, parks, buildings, labels and pin. Road thickness makes the streets bolder or finer. The preview changes at once and stays on the same place. Reset colours goes back to the theme. It works the same on a map that is the page background.",
+    "where": ["Matching a map to a brand or an invitation", "A calm, pale map behind text"],
+    "tip": "Match my design colours the map with the colours already on your page."
+  },
   "maps.shape": {
     "title": "Map shape",
     "short": "Cut the map to a circle, heart, star, arch, blob or another shape.",

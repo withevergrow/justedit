@@ -32,6 +32,203 @@
   } catch (e) {}
 })();
 
+/* Storage that may say no (LE.safe). Browsers refuse storage in more ways than "full": Safari private windows and other
+   short-lived profiles refuse to keep Blobs in IndexedDB ("Error preparing Blob/File data to be stored"), IndexedDB can
+   be missing or throw when it is touched, its first open can stall (Safari), and a failed request can carry no error at
+   all. Every module that keeps something goes through these helpers, so no failure is silent and none throws again:
+     LE.safe.err(e, text)      always an Error with words a person can act on (.quota when the device is full)
+     LE.safe.say(e, text)      its message
+     LE.safe.pack(v)           a copy with every Blob/File turned into { leKind: 'bytes', type, buf, name, lastModified }
+     LE.safe.unpack(v, depth)  the reverse, in place (records written either way read the same)
+     LE.safe.idb()             the IndexedDB factory, or null when the browser has none or forbids it
+     LE.safe.open(name, version, upgrade)   an open that never hangs and never rejects with nothing
+     LE.safe.kv                the small "localeditor" / "kv" store tools use to hand work to a studio
+     LE.safe.unsaved(reason)   says once (le-pwa.js shows it) that work is not being kept on this device
+     LE.safe.ls                localStorage that never throws
+   Existing records are never rewritten: the byte form is only written where a Blob was refused. */
+(function () {
+  'use strict';
+  var LE = window.LE = window.LE || {};
+  if (LE.safe) return;
+  var KIND = 'bytes', DEPTH = 4;
+  var FULL = 'This device is out of space for JustEdit. Download your work, then free up space in Storage.';
+  var NOT_KEPT = 'That could not be saved on this device. Download your work to keep it.';
+  function isBlob(v) { return typeof Blob !== 'undefined' && v instanceof Blob; }
+  function isPacked(v) { return !!v && typeof v === 'object' && v.leKind === KIND && !!v.buf && typeof v.buf.byteLength === 'number'; }
+  function plain(v) { if (!v || typeof v !== 'object') return false; var p = Object.getPrototypeOf(v); return p === Object.prototype || p === null; }
+  function hasBlob(v, d) {
+    d = d || 0;
+    if (isBlob(v)) return true;
+    if (!v || typeof v !== 'object' || d > DEPTH) return false;
+    if (Array.isArray(v)) return v.some(function (x) { return hasBlob(x, d + 1); });
+    if (!plain(v)) return false;
+    return Object.keys(v).some(function (k) { return hasBlob(v[k], d + 1); });
+  }
+  function bytes(blob) {
+    if (blob.arrayBuffer) return blob.arrayBuffer();
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(r.result); };
+      r.onerror = function () { rej(err(r.error, 'That file could not be read.')); };
+      r.readAsArrayBuffer(blob);
+    });
+  }
+  function pack(v, d) {
+    d = d || 0;
+    if (isBlob(v)) {
+      return bytes(v).then(function (buf) {
+        var o = { leKind: KIND, type: v.type || '', buf: buf };
+        if (typeof File !== 'undefined' && v instanceof File) { o.name = v.name; o.lastModified = v.lastModified; }
+        return o;
+      });
+    }
+    if (!v || typeof v !== 'object' || d > DEPTH || !hasBlob(v, d)) return Promise.resolve(v);
+    if (Array.isArray(v)) return Promise.all(v.map(function (x) { return pack(x, d + 1); }));
+    var keys = Object.keys(v);
+    return Promise.all(keys.map(function (k) { return pack(v[k], d + 1); })).then(function (vals) {
+      var o = {};
+      keys.forEach(function (k, i) { o[k] = vals[i]; });
+      return o;
+    });
+  }
+  function unpack(v, depth, d) {
+    d = d || 0;
+    if (depth == null) depth = DEPTH;
+    if (isPacked(v)) {
+      var opt = { type: v.type || '' };
+      try {
+        if (v.name != null && typeof File !== 'undefined') { if (v.lastModified) opt.lastModified = v.lastModified; return new File([v.buf], String(v.name), opt); }
+        return new Blob([v.buf], opt);
+      } catch (e) { return new Blob([v.buf], { type: v.type || '' }); }
+    }
+    if (!v || typeof v !== 'object' || d >= depth) return v;
+    if (Array.isArray(v)) { for (var i = 0; i < v.length; i++) if (v[i] && typeof v[i] === 'object') v[i] = unpack(v[i], depth, d + 1); return v; }
+    if (plain(v)) Object.keys(v).forEach(function (k) { var x = v[k]; if (x && typeof x === 'object') v[k] = unpack(x, depth, d + 1); });
+    return v;
+  }
+  /* Bytes a stored value holds, either way it was written (the storage manager counts with this). */
+  function size(v) { return isBlob(v) ? v.size : isPacked(v) ? v.buf.byteLength : 0; }
+
+  function isQuota(e) {
+    if (!e) return false;
+    var name = e.name || (e.target && e.target.error && e.target.error.name) || '';
+    return !!e.quota || name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014 ||
+      /quota|storage is full|not enough space|out of space|exceeded the storage/i.test(String((e && e.message) || ''));
+  }
+  /* An Error a person can read. Our own Errors pass through; a browser's storage error, an event, null or a bare value
+     becomes plain words (the original is kept on .cause for the support log). */
+  function err(e, text) {
+    if (e && e.target && e.target.error) e = e.target.error;
+    var dom = typeof DOMException !== 'undefined' && e instanceof DOMException;
+    if (e instanceof Error && !dom) return e;
+    var full = isQuota(e);
+    var out = new Error(full ? FULL : (text || NOT_KEPT));
+    if (full) { out.name = 'QuotaExceededError'; out.quota = true; }
+    out.storage = true;
+    if (e != null) out.cause = e;
+    return out;
+  }
+  function say(e, text) { var m = err(e, text).message; return m ? String(m) : (text || NOT_KEPT); }
+
+  function idb() { try { var f = window.indexedDB; return f && typeof f.open === 'function' ? f : null; } catch (e) { return null; } }
+  /* Opens a database. Safari can leave the first open of a page unanswered: the factory is nudged first, the open is
+     asked a second time after 1.5 s, and after `wait` ms the promise rejects with words (it never hangs). opts.blocked(fn)
+     hears a version change held up by another tab. A connection that arrives after the promise settled is closed. */
+  function open(name, version, upgrade, opts) {
+    opts = opts || {};
+    return new Promise(function (res, rej) {
+      var f = idb();
+      if (!f) { var no = new Error(opts.none || 'This browser is not keeping files right now.'); no.storage = true; no.none = true; rej(no); return; }
+      var done = false, won = false, waiting = 0, timer, again;
+      function stop() { clearTimeout(timer); clearTimeout(again); }
+      function fail(e, text) { if (done) return; done = true; stop(); rej(err(e, text || opts.text || 'Storage on this device did not answer. Reload the page and try again.')); }
+      function ask() {
+        var req;
+        try { req = version ? f.open(name, version) : f.open(name); } catch (e) { var x = err(e, opts.none || 'This browser is not keeping files right now.'); x.none = true; fail(x); return; }
+        waiting++;
+        req.onupgradeneeded = function () { try { if (upgrade) upgrade(req.result, req.transaction); } catch (e) { /* the open then fails by itself */ } };
+        req.onblocked = function () { if (opts.blocked) opts.blocked(); };
+        req.onsuccess = function () {
+          var d = req.result;
+          if (done) { if (!won && opts.late && opts.late(d) === true) return; try { d.close(); } catch (e) {} return; }
+          done = won = true; stop(); res(d);
+        };
+        req.onerror = function (ev) { try { if (ev && ev.preventDefault) ev.preventDefault(); } catch (e) {} if (--waiting > 0) return; var x = err(req.error, opts.none || 'This browser is not keeping files right now.'); x.none = !x.quota; fail(x); };
+      }
+      try { if (f.databases) { var p = f.databases(); if (p && p.catch) p.catch(function () {}); } } catch (e) { /* only a nudge */ }
+      timer = setTimeout(function () { var x = new Error(opts.text || 'Storage on this device did not answer. Reload the page and try again.'); x.storage = true; x.stalled = true; fail(x); }, opts.wait || 8000);
+      again = setTimeout(function () { if (!done) ask(); }, 1500);
+      ask();
+    });
+  }
+  /* One readwrite or readonly pass over stores of an open database. fn(tx) queues the requests and may return one whose
+     result is the answer. Rejects with words; an error on a request is never lost. */
+  function tx(d, stores, mode, fn, text) {
+    return new Promise(function (res, rej) {
+      var t, out, last = null;
+      try { t = d.transaction(stores, mode || 'readonly'); out = fn(t); } catch (e) { rej(err(e, text)); return; }
+      t.oncomplete = function () { res(out && typeof out === 'object' && 'result' in out ? out.result : out); };
+      t.onerror = function (ev) { last = (ev && ev.target && ev.target.error) || t.error || last; };
+      t.onabort = function () { rej(err(t.error || last, text)); };
+    });
+  }
+
+  /* ---------- "localeditor" / "kv": work handed from a tool to a studio ---------- */
+  var kvp = null;
+  function kvDb() {
+    if (!kvp) {
+      kvp = open('localeditor', 1, function (d) { if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv'); });
+      kvp.then(function (d) { d.onversionchange = function () { try { d.close(); } catch (e) {} kvp = null; }; d.onclose = function () { kvp = null; }; }, function () { kvp = null; });
+    }
+    return kvp;
+  }
+  var refused = false;
+  function kvWrite(key, value) { return kvDb().then(function (d) { return tx(d, 'kv', 'readwrite', function (t) { t.objectStore('kv').put(value, key); }); }); }
+  var kv = {
+    set: function (key, value) {
+      var blobs = hasBlob(value);
+      if (blobs && refused) return pack(value).then(function (v) { return kvWrite(key, v); });
+      return kvWrite(key, value).catch(function (e) {
+        if (!blobs || (e && (e.none || e.stalled))) throw e;
+        return pack(value).then(function (v) { return kvWrite(key, v); }).then(function (r) { refused = true; return r; });
+      });
+    },
+    get: function (key) { return kvDb().then(function (d) { return tx(d, 'kv', 'readonly', function (t) { return t.objectStore('kv').get(key); }); }).then(function (v) { return unpack(v); }); },
+    del: function (key) { return kvDb().then(function (d) { return tx(d, 'kv', 'readwrite', function (t) { t.objectStore('kv').delete(key); }); }); }
+  };
+
+  /* ---------- Not kept on this device ---------- */
+  var told = {};
+  /* reason: 'off' (the browser keeps nothing), 'failed' (saved work is there but its database would not open),
+     'full' (no room), 'back' (the database opened after all: the 'failed' notice goes away). */
+  function unsaved(reason) {
+    if (reason === 'back') {
+      if (LE.safe.state === 'failed') LE.safe.state = null;
+      told.failed = false;
+      try { window.dispatchEvent(new CustomEvent('le-unsaved', { detail: { reason: 'back' } })); } catch (e) { /* nothing to take away */ }
+      return;
+    }
+    reason = reason === 'full' || reason === 'failed' ? reason : 'off';
+    var rank = { off: 3, failed: 2, full: 1 };
+    if (!(rank[LE.safe.state] > rank[reason])) LE.safe.state = reason;
+    if (told[reason]) return;
+    told[reason] = true;
+    try { window.dispatchEvent(new CustomEvent('le-unsaved', { detail: { reason: reason } })); } catch (e) { /* le-pwa.js reads LE.safe.state when it arrives */ }
+  }
+
+  var ls = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { if (v == null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, String(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { window.localStorage.removeItem(k); return true; } catch (e) { return false; } }
+  };
+
+  LE.safe = {
+    err: err, say: say, isQuota: isQuota, pack: pack, unpack: unpack, hasBlob: hasBlob, isPacked: isPacked, size: size,
+    idb: idb, open: open, tx: tx, kv: kv, unsaved: unsaved, state: null, ls: ls,
+    refusesBlobs: function () { return refused; }, _refuse: function (v) { refused = v !== false; }
+  };
+})();
+
 /* JustEdit shell. Existing tool pages keep the IT helpers they already call. */
 (function () {
   'use strict';
@@ -240,6 +437,12 @@
     motionJob.then(function () { if (window.LE && LE.motion && LE.motion.drive) bind(); });
   };
 
+  /* One message at a time: a new one takes the place of the one on screen (this toast, the studio's, the Saved card). */
+  function oneNote(from) { try { window.dispatchEvent(new CustomEvent('le-note', { detail: from })); } catch (e) {} }
+  window.addEventListener('le-note', function (e) {
+    var t = e.detail !== 'toast' && document.querySelector('.toast.show');
+    if (t) t.classList.remove('show');
+  });
   IT.toast = function (msg, ms) {
     var el = document.querySelector('.toast');
     if (!el) {
@@ -251,6 +454,7 @@
     }
     el.innerHTML = msg;
     el.classList.remove('is-done');
+    oneNote('toast');
     el.classList.add('show');
     clearTimeout(el._t);
     el._t = setTimeout(function () { el.classList.remove('show'); }, ms || 2400);
@@ -266,6 +470,7 @@
     }
     el.textContent = msg;
     el.classList.remove('is-done');
+    oneNote('toast');
     el.classList.add('show');
     clearTimeout(el._t);
     el._t = setTimeout(function () { el.classList.remove('show'); }, ms || 2400);
@@ -300,7 +505,7 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    if (typeof blobOrUrl !== 'string') setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    if (typeof blobOrUrl !== 'string') setTimeout(function () { URL.revokeObjectURL(url); }, 60000);   /* iPhone asks before it saves a file: the address has to live until the person answers */
     if (!(opts && opts.quiet)) {
       /* The done card (le-done.js, loaded on the first download): where the file went, Download again, Share. The toast stays the fallback. */
       if (typeof blobOrUrl === 'string' || !window.LE || !LE.done) {
@@ -725,9 +930,9 @@
       '<span class="le-top-title" aria-hidden="true"></span>' +
       '<nav class="le-links" aria-label="Sections" data-i18n-attr="aria-label:nav.sections">' + NAV.map(link).join('') + '</nav>' +
       '<span class="spacer"></span>' +
-      '<button class="le-search" type="button" data-search aria-label="Search tools" data-i18n-attr="aria-label:header.search">' + icon(ICONS.search) + '<span data-i18n="header.search">Search tools</span><kbd>/</kbd></button>' +
+      '<button class="le-search" type="button" data-search aria-label="Search tools" data-i18n-attr="aria-label:header.search">' + icon(ICONS.search) + '<span data-i18n="header.search">Search tools</span><kbd>/</kbd><b class="le-ic-l" aria-hidden="true" data-i18n="header.searchShort">Search</b></button>' +
       '<button class="le-icon le-theme" type="button" data-appearance aria-label="Appearance" data-i18n-attr="aria-label:header.appearance" aria-haspopup="dialog"><span class="le-theme-icon-light">' + icon(ICONS.moon) + '</span><span class="le-theme-icon-dark">' + icon(ICONS.sun) + '</span></button>' +
-      '<button class="le-icon le-menu" type="button" data-menu aria-label="Open menu" data-i18n-attr="aria-label:nav.openMenu" aria-expanded="false" aria-controls="le-drawer">' + icon(ICONS.menu) + '</button>' +
+      '<button class="le-icon le-menu" type="button" data-menu aria-label="Open menu" data-i18n-attr="aria-label:nav.openMenu" aria-expanded="false" aria-controls="le-drawer">' + icon(ICONS.menu) + '<b class="le-ic-l" aria-hidden="true" data-i18n="nav.menu">Menu</b></button>' +
       '<a class="btn btn-gold btn-sm le-cta" href="' + b + cta[0] + '"' + (cta[2] ? ' data-i18n="' + cta[2] + '"' : '') + '>' + cta[1] + '</a>';
   }
 
@@ -1460,5 +1665,73 @@
       for (var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
     }
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
+  scan(document.documentElement);
+})();
+
+/* Slider fill. The filled part of every custom slider track is a gradient that stops at a CSS variable (--t in the studio
+   and its dialogs, --p in PDF Studio and the Shape studio, --v in the panel kit). The variable used to be written only by
+   the sliders that some helper built, so a hand-made <input type="range"> stayed filled to its 50% default while its knob
+   and number moved. It is written here for every range input on every page: when one appears, on input and change, when
+   code sets .value (no event fires for that), and when min, max, step or value attributes change. The stop is measured
+   along the knob's travel (half a knob in from each end), so the fill ends under the middle of the knob.
+   LE.rangeFill(input) paints one now; LE.rangeFill.at(fraction) gives the stop for a 0..1 position (for a zero mark). */
+(function () {
+  'use strict';
+  var LE = window.LE = window.LE || {};
+  if (LE.rangeFill || typeof document === 'undefined') return;
+  function at(f) {
+    f = f < 0 ? 0 : f > 1 ? 1 : f;
+    return 'calc(var(--thumb, 18px) / 2 + ' + (Math.round(f * 100000) / 100000) + ' * (100% - var(--thumb, 18px)))';
+  }
+  function num(v, d) { v = parseFloat(v); return isFinite(v) ? v : d; }
+  function paint(inp) {
+    if (!inp || inp.type !== 'range') return;
+    var lo = num(inp.min, 0), hi = num(inp.max, 100), v = num(inp.value, lo);
+    var f = hi > lo ? (v - lo) / (hi - lo) : 0;
+    f = f < 0 ? 0 : f > 1 ? 1 : f;
+    var rtl = document.documentElement.dir === 'rtl' || (inp.closest && !!inp.closest('[dir="rtl"]'));
+    var key = f + (rtl ? 'r' : '');
+    if (inp.__leFill === key) return;
+    inp.__leFill = key;
+    var stop = at(f), st = inp.style;
+    st.setProperty('--t', stop); st.setProperty('--p', stop); st.setProperty('--v', stop);
+    if (rtl) st.setProperty('--ta', '270deg'); else if (st.getPropertyValue('--ta')) st.removeProperty('--ta');
+  }
+  paint.at = at;
+  LE.rangeFill = paint;
+  function onEvent(e) { var t = e.target; if (t && t.tagName === 'INPUT' && t.type === 'range') paint(t); }
+  document.addEventListener('input', onEvent, true);
+  document.addEventListener('change', onEvent, true);
+  /* value set from code: Reset, a preset, a style change */
+  try {
+    var proto = window.HTMLInputElement && window.HTMLInputElement.prototype;
+    ['value', 'valueAsNumber'].forEach(function (name) {
+      var d = proto && Object.getOwnPropertyDescriptor(proto, name);
+      if (!d || !d.set || !d.configurable) return;
+      Object.defineProperty(proto, name, { configurable: true, enumerable: d.enumerable, get: d.get, set: function (v) { d.set.call(this, v); if (this.type === 'range') paint(this); } });
+    });
+    ['stepUp', 'stepDown'].forEach(function (name) {
+      var fn = proto && proto[name];
+      if (typeof fn !== 'function') return;
+      proto[name] = function () { var r = fn.apply(this, arguments); if (this.type === 'range') paint(this); return r; };
+    });
+  } catch (e) { /* a browser that will not have these wrapped still paints on input, change and when a slider appears */ }
+  function scan(n) {
+    if (!n || n.nodeType !== 1) return;
+    if (n.tagName === 'INPUT') { paint(n); return; }
+    if (!n.firstElementChild) return;
+    var list = n.getElementsByTagName('input');
+    for (var i = 0; i < list.length; i++) if (list[i].type === 'range') paint(list[i]);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(function (recs) {
+      for (var i = 0; i < recs.length; i++) {
+        var r = recs[i];
+        if (r.type === 'attributes') { if (r.target.tagName === 'INPUT') { r.target.__leFill = null; paint(r.target); } continue; }
+        for (var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['min', 'max', 'step', 'value', 'type'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { scan(document.documentElement); });
   scan(document.documentElement);
 })();

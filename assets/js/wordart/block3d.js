@@ -254,7 +254,14 @@
           var va = Math.sqrt((fa[0] - ax2) * (fa[0] - ax2) + (fa[1] - ay2) * (fa[1] - ay2)) || 1, vb = Math.sqrt((fb[0] - bx2) * (fb[0] - bx2) + (fb[1] - by2) * (fb[1] - by2)) || 1;
           var w = { q: [ax2 - (fa[0] - ax2) / va * tuck, ay2 - (fa[1] - ay2) / va * tuck, bx2 - (fb[0] - bx2) / vb * tuck, by2 - (fb[1] - by2) / vb * tuck, fb[0], fb[1], fa[0], fa[1]],
             g: [ax, ay, ax + nx * h, ay + ny * h], h: h, s: s0 + (s1 - s0) * (ta + tb) / 2, key: (ax + bx) / 2 * ux + (ay + by) / 2 * uy, hatch: null };
-          if (hs) {
+          /* a side seen almost edge-on (under about 15 degrees) carries no stripes: one long stripe alone on a sliver of a
+             side read as a stray line beside the letter */
+          if (hs && Math.abs(tx * (fa[1] - ay2) - ty * (fa[0] - ax2)) / va > 0.26) {
+            /* The stripes of a side stay on that side. A side seen almost edge-on is thinner than one stripe, so its stripe
+               used to lie along the outline of the block as a stray line. Where the next piece of the same side follows,
+               the stripe may reach over the join by its own width (c), so no stripe is cut in half there. */
+            var ca = ea ? hs * 0.4 : 0, cb = eb ? hs * 0.4 : 0, cax = ax - tx * ca, cay = ay - ty * ca, cbx = bx + tx * cb, cby = by + ty * cb, cfa = far(cax, cay), cfb = far(cbx, cby);
+            w.clip = [cax - (cfa[0] - cax) / va * tuck, cay - (cfa[1] - cay) / va * tuck, cbx - (cfb[0] - cbx) / vb * tuck, cby - (cfb[1] - cby) / vb * tuck, cfb[0], cfb[1], cfa[0], cfa[1]];
             var ua = ax * hx + ay * hy, ub = bx * hx + by * hy, lo = Math.min(ua, ub), hi = Math.max(ua, ub);
             for (var q = Math.ceil(lo / hs); q * hs < hi; q++) {
               if ((!ea && Math.abs(q * hs - ua) < hs * 0.24) || (!eb && Math.abs(q * hs - ub) < hs * 0.24)) continue;   /* not on the very end of a side */
@@ -301,9 +308,13 @@
       cx.fillStyle = g; cx.fill();
       if (replace) cx.globalCompositeOperation = 'source-over';
       if (w.hatch && hatchCol) {
+        var cq = w.clip || q;
+        cx.save();
+        cx.beginPath(); cx.moveTo(cq[0], cq[1]); cx.lineTo(cq[2], cq[3]); cx.lineTo(cq[4], cq[5]); cx.lineTo(cq[6], cq[7]); cx.closePath(); cx.clip();
         cx.strokeStyle = hatchCol(lv); cx.lineWidth = hatchW; cx.beginPath();
         for (var hI = 0; hI < w.hatch.length; hI += 4) { cx.moveTo(w.hatch[hI], w.hatch[hI + 1]); cx.lineTo(w.hatch[hI + 2], w.hatch[hI + 3]); }
         cx.stroke();
+        cx.restore();
       }
     }
   }

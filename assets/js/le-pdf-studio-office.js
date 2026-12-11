@@ -269,7 +269,7 @@
       showCompare(mine, theirs, file.name);
     } catch (e) {
       pr.end();
-      if (!e.cancelled) say('Could not compare: ' + (e.message || e), 4200);
+      if (!e.cancelled) say('Could not compare: ' + ((e && e.message) || e), 4200);
     } finally {
       try { if (other && other.close) other.close(); } catch (e2) {}
     }

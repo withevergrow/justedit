@@ -86,16 +86,21 @@
   var dbp = null;
   function db() {
     if (dbp) return dbp;
-    dbp = new Promise(function (res, rej) {
-      if (!window.indexedDB) { rej(new Error('no IndexedDB')); return; }
-      var r = indexedDB.open('le-folders', 1);
-      r.onupgradeneeded = function () {
-        var d = r.result;
-        if (!d.objectStoreNames.contains('folders')) d.createObjectStore('folders', { keyPath: 'id' });
-        if (!d.objectStoreNames.contains('thumbs')) d.createObjectStore('thumbs');
-      };
+    var up = function (d) {
+      if (!d.objectStoreNames.contains('folders')) d.createObjectStore('folders', { keyPath: 'id' });
+      if (!d.objectStoreNames.contains('thumbs')) d.createObjectStore('thumbs');
+    };
+    var NO = 'Folders are not available right now. This browser is not keeping files. Private windows and blocked site data do that.';
+    /* LE.safe.open (app.js): never unanswered (Safari's silent first open is asked again, 6 s limit), never throws,
+       and a failure is an Error with words. */
+    dbp = window.LE && LE.safe && LE.safe.open ? LE.safe.open('le-folders', 1, up, { wait: 6000, none: NO, text: 'Your folders could not be read right now. They are still on this device. Try again in a moment.' }) : new Promise(function (res, rej) {
+      var r, idb = null;
+      try { idb = window.indexedDB; } catch (e) {}
+      if (!idb) { rej(new Error(NO)); return; }
+      try { r = idb.open('le-folders', 1); } catch (e) { rej(new Error(NO)); return; }
+      r.onupgradeneeded = function () { up(r.result); };
       r.onsuccess = function () { res(r.result); };
-      r.onerror = function () { rej(r.error); };
+      r.onerror = function () { rej(r.error || new Error('no IndexedDB')); };
       r.onblocked = function () { rej(new Error('blocked')); };
     });
     dbp.catch(function () { dbp = null; });
@@ -109,14 +114,23 @@
         var r;
         try { r = fn(t.objectStore(store)); } catch (e) { try { t.abort(); } catch (e2) {} rej(e); return; }
         t.oncomplete = function () { res(r && 'result' in r ? r.result : undefined); };
-        t.onerror = function () { rej(t.error || (r && r.error)); };
+        t.onerror = function () { rej(t.error || (r && r.error) || new Error('not stored')); };
         t.onabort = function () { rej(t.error || new Error('aborted')); };
       });
     });
   }
   function dbAll() { return req('folders', 'readonly', function (s) { return s.getAll(); }).catch(function () { return []; }); }
-  function dbThumb(key) { return req('thumbs', 'readonly', function (s) { return s.get(key); }).catch(function () { return null; }); }
-  function dbPutThumb(key, v) { return req('thumbs', 'readwrite', function (s) { return s.put(v, key); }).catch(function () {}); }
+  /* Where the browser refuses to keep a Blob (Safari private windows) the small picture is kept as bytes (LE.safe). */
+  var SAFE = window.LE && LE.safe, asBytes = false;
+  function dbThumb(key) { return req('thumbs', 'readonly', function (s) { return s.get(key); }).then(function (v) { return v && SAFE ? SAFE.unpack(v) : v; }).catch(function () { return null; }); }
+  function dbPutThumb(key, v) {
+    var put = function (x) { return req('thumbs', 'readwrite', function (s) { return s.put(x, key); }); };
+    if (SAFE && asBytes) return SAFE.pack(v).then(put).catch(function () {});
+    return put(v).catch(function (e) {
+      if (!SAFE || SAFE.isQuota(e)) return;
+      return SAFE.pack(v).then(put).then(function () { asBytes = true; }, function () {});
+    });
+  }
   function dbPurge(id) { return req('thumbs', 'readwrite', function (s) { return s.delete(IDBKeyRange.bound(id + '|', id + '|￿')); }).catch(function () {}); }
   function dbDel(id) { return req('folders', 'readwrite', function (s) { return s.delete(id); }).catch(function () {}); }
 

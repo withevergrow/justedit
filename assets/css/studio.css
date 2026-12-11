@@ -203,6 +203,8 @@
 }
 .sx-panel-title { flex: 1; min-width: 0; }
 .sx-panel-title h2 { margin: 0; font-size: 19px; font-weight: 780; letter-spacing: -0.025em; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* With Back in the header a longer title ("Blurry blobs") takes two lines instead of being cut to "Blurry blo...". */
+.sx-panel-head [data-cmd="panelBack"] ~ .sx-panel-title h2 { white-space: normal; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; font-size: 16px; }
 .sx-eyebrow { display: inline-flex; align-items: center; gap: 6px; font-size: 10.5px; font-weight: 750; letter-spacing: 0.12em; text-transform: uppercase; color: var(--faint); }
 .sx-eyebrow .sx-ic { width: 14px; height: 14px; }
 .sx-panel-body {
@@ -332,11 +334,11 @@
 }
 .sx input[type="range"]::-webkit-slider-runnable-track, .sx-pop input[type="range"]::-webkit-slider-runnable-track, .sx-modal input[type="range"]::-webkit-slider-runnable-track {
   height: 4px; border-radius: 4px;
-  background: linear-gradient(90deg, var(--amethyst) 0 var(--t), var(--surface-3) var(--t) 100%);
+  background: linear-gradient(var(--ta, 90deg), var(--amethyst) 0 var(--t), var(--surface-3) var(--t) 100%);
 }
 .sx-slider.is-bi input[type="range"]::-webkit-slider-runnable-track {
   background:
-    linear-gradient(90deg, transparent 0 min(var(--t), var(--z)), var(--primary) min(var(--t), var(--z)) max(var(--t), var(--z)), transparent max(var(--t), var(--z))),
+    linear-gradient(var(--ta, 90deg), transparent 0 min(var(--t), var(--z)), var(--primary) min(var(--t), var(--z)) max(var(--t), var(--z)), transparent max(var(--t), var(--z))),
     linear-gradient(var(--border-strong), var(--border-strong)) calc(var(--z) - 1px) 0 / 2px 100% no-repeat,
     var(--surface-3);
 }
@@ -405,6 +407,12 @@ select.sx-input { padding-right: 28px; }
 .sx-toggle span { display: grid; gap: 2px; }
 .sx-toggle b { font-size: 13.5px; font-weight: 650; }
 .sx-toggle small { font-size: 12px; color: var(--muted); line-height: 1.4; }
+/* The help "i" of a switch sits beside its title (le-panelux.js appends it to this span, where it took a row of its own
+   under the note). */
+.sx-toggle > span { grid-template-columns: auto minmax(0, 1fr); column-gap: 4px; min-width: 0; }
+.sx-toggle > span > * { grid-column: 1 / -1; }
+.sx-toggle > span > b:first-child:not(:only-child) { grid-column: 1; grid-row: 1; }
+.sx-toggle > span > .le-help-i { grid-column: 2; grid-row: 1; justify-self: start; align-self: center; }
 .sx-toggle input { position: absolute; right: 8px; top: 50%; width: 1px; height: 1px; margin: 0; opacity: 0; pointer-events: none; }
 .sx-toggle i { width: 40px; height: 24px; border-radius: 99px; background: var(--surface-3); position: relative; flex: none; transition: background-color 0.2s var(--ease); }
 .sx-toggle i::after { content: ""; position: absolute; left: 3px; top: 3px; width: 18px; height: 18px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform 0.22s var(--ease-out); }
@@ -905,8 +913,8 @@ select.sx-input { padding-right: 28px; }
 :root[data-theme="dark"] .sx { --surface-2: color-mix(in srgb, #fff 4%, var(--surface)); --surface-3: color-mix(in srgb, #fff 8%, var(--surface)); }
 :root[data-theme="dark"] .sx-stage { background: var(--stage, var(--bg)); }
 :root[data-theme="dark"] .sx-tb[aria-pressed="true"] { background: var(--selected-bg, var(--brand-soft)); }
-:root[data-theme="dark"] .sx input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--slider-fill-dark, #5884F8) 0 var(--t), var(--surface-3) var(--t) 100%); }
-:root[data-theme="dark"] .sx-slider.is-bi input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(90deg, transparent 0 min(var(--t), var(--z)), var(--slider-fill-dark, #5884F8) min(var(--t), var(--z)) max(var(--t), var(--z)), transparent max(var(--t), var(--z))), linear-gradient(var(--border-strong), var(--border-strong)) calc(var(--z) - 1px) 0 / 2px 100% no-repeat, var(--surface-3); }
+:root[data-theme="dark"] .sx input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(var(--ta, 90deg), var(--slider-fill-dark, #5884F8) 0 var(--t), var(--surface-3) var(--t) 100%); }
+:root[data-theme="dark"] .sx-slider.is-bi input[type="range"]::-webkit-slider-runnable-track { background: linear-gradient(var(--ta, 90deg), transparent 0 min(var(--t), var(--z)), var(--slider-fill-dark, #5884F8) min(var(--t), var(--z)) max(var(--t), var(--z)), transparent max(var(--t), var(--z))), linear-gradient(var(--border-strong), var(--border-strong)) calc(var(--z) - 1px) 0 / 2px 100% no-repeat, var(--surface-3); }
 :root[data-theme="dark"] .sx-combo-art { background: #252525; color: #F1F1F1; }
 :root[data-theme="dark"] .sx-combo.is-dark .sx-combo-art { background: #0E0E0E; }
 :root[data-theme="dark"] .sx-link { color: #81A6FE; }
@@ -969,6 +977,7 @@ select.sx-input { padding-right: 28px; }
   .sx-tool[data-kind="page"] .sx-hold, .sx-tool .sx-tb-sep { display: none; }
   .sx-tb { min-width: 44px; height: 44px; flex-direction: column; gap: 1px; padding: 0 6px; font-size: 10.5px; }
   .sx-tb .sx-ic { width: 20px; height: 20px; }
+  .sx-tb .sx-tb-2 { white-space: normal; max-width: 68px; line-height: 1.1; text-align: center; }   /* a two-word label on two lines */
   .sx-tb.is-primary, .sx-tb.sx-tb-chip { flex-direction: row; font-size: 13px; }
   .sx-tb-font { min-width: 120px; max-width: 140px; flex-direction: row; height: 40px; }
   .sx-tb-size { height: 40px; }
@@ -1233,7 +1242,6 @@ select.sx-input { padding-right: 28px; }
 .sx-toast { cursor: default; left: 12px; right: 12px; margin: 0 auto; width: max-content; transform: translateY(12px); }
 .sx-toast.is-on { transform: none; }
 .sx-body .toast { bottom: var(--sx-free-b, 84px); }
-.sx-body.sx-toasting .toast { bottom: calc(var(--sx-free-b, 84px) + 56px); }
 .sx-toast > span { min-width: 0; }
 
 /* First-run coach marks: never block a tap. */
@@ -1338,8 +1346,8 @@ select.sx-input { padding-right: 28px; }
 
   /* Slider scrubbing: only the slider under the finger stays; the canvas takes the room. */
   .is-scrubbing .sx-panel { box-shadow: 0 -8px 24px rgba(16, 16, 16, 0.12); border-radius: 18px 18px 0 0; }
-  .is-scrubbing .sx-sheet-grip, .is-scrubbing .sx-panel-head { display: none; }
-  .is-scrubbing .sx-panel-body { padding-bottom: 100vh; overflow: hidden; }
+  .is-scrubbing .sx-sheet-grip, .is-scrubbing .sx-panel-head { display: none !important; }
+  .is-scrubbing .sx-panel-body { padding-bottom: 100vh !important; overflow: hidden; }
   .is-scrubbing .sx-panel-body * { visibility: hidden; }
   .is-scrubbing .sx-panel-body .is-scrub, .is-scrubbing .sx-panel-body .is-scrub * { visibility: visible; }
   .is-scrubbing .sx-panel-body > * { animation: none; }
@@ -1472,8 +1480,13 @@ select.sx-input { padding-right: 28px; }
      time, so the canvas does not show through), and the shadow is the layer's own picture, so it costs nothing to move */
   .sx .sx-panel.le-moving, .sx.sheet-drag .sx-panel { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--surface); }
   .sx .sx-tabs { transition: transform 0.3s var(--ease-drawer), visibility 0s linear 0s; }
-  .sx.sheet-open .sx-tabs { transform: translateY(100%); visibility: hidden; transition: transform 0.3s var(--ease-drawer), visibility 0s linear 0.3s; }
-  .sx.sheet-open .sx-main { padding-bottom: max(0px, calc(var(--sheet-h) - var(--tabs-h))); }
+  /* The tab bar stays in view over the sheet's foot at peek and half, so another panel is one tap away; the sheet's contents
+     end above it. At full (and on the start screen, where the sheet is the whole page) it steps aside. */
+  .sx.sheet-open .sx-tabs { z-index: 14; }
+  .sx.sheet-open[data-sheet="full"] .sx-tabs { transform: translateY(100%); visibility: hidden; transition: transform 0.3s var(--ease-drawer), visibility 0s linear 0.3s; }
+  .sx.sheet-open:not([data-sheet="full"]):not(.is-scrubbing):not(.is-start) .sx-panel { padding-bottom: var(--tabs-h); }
+  .sx.is-scrubbing .sx-tabs { transform: translateY(100%); visibility: hidden; transition: none; }
+  .sx.sheet-open .sx-main { padding-bottom: clamp(0px, calc(var(--sheet-h) - var(--tabs-h)), calc(100dvh - var(--head-h) - var(--tabs-h) - 72px)); }
   /* a bigger grab handle area and more air around the sheet's content */
   .sx .sx-sheet-grip { height: 24px; }
   .sx .sx-sheet-grip i { width: 44px; height: 5px; background: var(--border-hover); opacity: 0.9; }

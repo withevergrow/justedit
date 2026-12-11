@@ -339,7 +339,7 @@
           d.onversionchange = function () { d.close(); dbp = null; };
           resolve(d);
         };
-        req.onerror = function () { clearTimeout(t); dbp = null; reject(req.error); };
+        req.onerror = function () { clearTimeout(t); dbp = null; reject(req.error || new Error('Storage did not answer.')); };
       });
     });
     return dbp;
@@ -347,18 +347,18 @@
   function tx(store, mode, fn) {
     return projectsDb().then(function (d) {
       return new Promise(function (resolve, reject) {
-        var t = d.transaction(store, mode);
-        var out;
-        var r = fn(t.objectStore(store));
+        var t, out, r;
+        try { t = d.transaction(store, mode); r = fn(t.objectStore(store)); } catch (e) { dbp = null; reject(new Error('Storage did not answer.')); return; }
         if (r) r.onsuccess = function () { out = r.result; };
         t.oncomplete = function () { resolve(out); };
-        t.onerror = function () { reject(t.error); };
+        t.onerror = function () { reject(t.error || new Error('Storage is full or unavailable.')); };
         t.onabort = function () { reject(t.error || new Error('Storage is full or unavailable.')); };
       });
     });
   }
   function allRows(store) { return tx(store, 'readonly', function (s) { return s.getAll(); }).then(function (r) { return r || []; }); }
-  function blobSize(b) { return b && b.size ? b.size : 0; }
+  /* A picture is a Blob, or bytes where the browser refuses Blobs (LE.safe in app.js). */
+  function blobSize(b) { return b && b.size ? b.size : window.LE && LE.safe ? LE.safe.size(b) : 0; }
   function idsIn(doc) { return window.LE && LE.project && LE.project.assetIds ? LE.project.assetIds(doc) : []; }
 
   /* One pass over the designs database: designs, versions, photos and what each photo is used by. */
@@ -550,7 +550,7 @@
       fonts.forEach(function (x) { var f = fontFamily(x.path); (fam[f] = fam[f] || []).push(x); });
       cats.push({
         id: 'fonts', name: 'Fonts', color: COLORS.fonts, bytes: sum(fonts, 'bytes'), count: Object.keys(fam).length, unit: 'font',
-        about: 'Typefaces downloaded when a design used them, and fonts you saved for offline use. Downloaded ones may be removed when space is needed and download again when used; saved ones stay until you remove them.',
+        about: 'Fonts downloaded when a design used them, and fonts you saved for offline use. Downloaded ones may be removed when space is needed and download again when used; saved ones stay until you remove them.',
         items: Object.keys(fam).sort().map(function (f) {
           var saved = fam[f].filter(function (x) { return x.saved; }).length;
           return { id: f, name: fontName(f), detail: (saved ? 'Saved on this device' : 'Downloaded when used') + ' · ' + plural(fam[f].length, 'file'), bytes: sum(fam[f], 'bytes'), at: Math.max.apply(null, fam[f].map(function (x) { return x.at; })), entries: fam[f], saved: saved > 0 };

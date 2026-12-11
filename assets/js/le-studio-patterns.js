@@ -359,7 +359,7 @@
   /* Elements: a "Patterns" category (the Elements panel lists LE.elementsCategories); it opens Background → Patterns. */
   LE.elementsCategories = LE.elementsCategories || [];
   if (!LE.elementsCategories.some(function (x) { return x && x.id === 'patterns'; })) {
-    LE.elementsCategories.push({ id: 'patterns', title: 'Patterns', icon: 'sparkle', open: function (c) { c = c || window.LEStudio; if (c && c.openPanel) c.openPanel('background', { tab: 'patterns' }); } });
+    LE.elementsCategories.push({ id: 'patterns', title: 'Patterns', icon: 'sparkle', open: function (c) { c = c || window.LEStudio; if (c && c.openPanel) c.openPanel('background', { tab: 'patterns', back: 'elements' }); } });
   }
 
   window.LEStudioPatterns = {

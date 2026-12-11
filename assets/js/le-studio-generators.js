@@ -153,14 +153,14 @@
       grid.appendChild(tile(c, t, function (tt) {
         if (TAP === 'el') { tapEl(c, tt.id); mark(c, sec); return; }
         var cur = bgLayer(c);
-        if (cur && cur.gen.type === tt.id) { ST.id = cur.id; ST.view = 'edit'; ST.force = true; c.openPanel('generate'); return; }
+        if (cur && cur.gen.type === tt.id) { ST.id = cur.id; ST.view = 'edit'; ST.force = true; openGen(c); return; }
         applyType(c, tt.id);
         mark(c, sec);
-        c.toast(tt.name + ' is on the page', { action: { label: 'Fine-tune', fn: function () { ST.view = 'edit'; c.openPanel('generate'); } } });
+        c.toast(tt.name + ' is on the page', { action: { label: 'Fine-tune', fn: function () { ST.view = 'edit'; ST.force = true; openGen(c); } } });
       }));
     });
     sec.querySelector('.sx-sec-body').appendChild(grid);
-    var open = U().btn ? U().btn(c, 'Open Waves & shapes', 'waves', 'btn btn-ghost btn-sm sxw-open', function () { ST.view = 'gallery'; c.openPanel('generate'); }) : null;
+    var open = U().btn ? U().btn(c, 'Open Waves & shapes', 'waves', 'btn btn-ghost btn-sm sxw-open', function () { ST.view = 'gallery'; openGen(c); }) : null;
     if (open) { open.setAttribute('data-le-help', 'gen.panel'); sec.querySelector('.sx-sec-body').appendChild(open); }
     host.appendChild(sec);
     mark(c, sec);
@@ -173,17 +173,33 @@
     render: function (c, body) {
       icons(c);
       if (U().needProject && U().needProject(c, body)) return;
-      var sel = c.one && c.one();
-      if (isGen(sel) && !ST.force) { ST.id = sel.id; ST.view = 'edit'; }
+      /* Which view shows follows the page (the same rules as Blurry blobs, le-studio-blobs.js): the selected one's editor,
+         unless "All waves & shapes" was pressed while it was selected; back to the list when the one being edited stops being
+         the selection; one opened by a button (the page background) stays open though it is not selected. */
+      var sel = c.one && c.one(), selId = isGen(sel) ? sel.id : null;
+      if (selId !== ST.left) ST.left = null;
+      if (ST.force) ST.byButton = ST.view === 'edit' && ST.id !== selId;
+      else if (selId) { if (ST.left !== selId) { ST.id = selId; ST.view = 'edit'; ST.byButton = false; } }
+      else if (ST.view === 'edit' && !ST.byButton) ST.view = 'gallery';
       ST.force = false;
       var host = c.h('<div class="sxw-panel"></div>');
       body.appendChild(host);
+      var was = ST.shown;
       if (ST.view === 'edit' && (target(c) || bgLayer(c))) { if (!target(c)) ST.id = bgLayer(c).id; editor(c, host, false); }
       else { ST.view = 'gallery'; gallery(c, host); }
+      ST.shown = ST.view + (ST.view === 'edit' ? ':' + ST.id : '');
+      /* an editor just opened starts at its top; the list comes back where it was left */
+      if (body && body.addEventListener) {
+        var now = ST.shown, to = ST.view === 'edit' ? (was !== now ? 0 : null) : (was && was !== now ? ST.scroll || 0 : null);
+        if (to != null) { var put = function () { if (ST.shown === now) body.scrollTop = to; }; put(); setTimeout(put, 0); }
+        if (!body.__sxwScroll) { body.__sxwScroll = true; body.addEventListener('scroll', function () { if (ST.view === 'gallery' && c.S.panel === 'generate' && body.querySelector('.sxw-panel')) ST.scroll = body.scrollTop; }, { passive: true }); }
+      }
     },
     doc: function (c) { if (VIEW && VIEW.sync) VIEW.sync(); }
   };
   var VIEW = null;
+  /* Waves & shapes always has Back to Elements in its header. */
+  function openGen(c) { c.openPanel('generate', { back: 'elements', backOpts: { tab: 'waves' } }); }
   function gallery(c, host) {
     VIEW = { sync: function () { mark(c, host); } };
     var bg = bgLayer(c);
@@ -192,7 +208,7 @@
       var card = c.h('<div class="sx-card sxw-cur"><span class="sxw-cur-art"><img alt=""></span><span class="sxg-cur-txt"><span class="sx-eyebrow">On the page</span><strong></strong><small>Background</small></span></div>');
       card.querySelector('strong').textContent = nameOf(s);
       card.querySelector('img').src = G.svgUrl(s, 120, 120);
-      var ed = U().btn(c, 'Edit', 'edit', 'btn btn-gold btn-sm sxw-cur-edit', function () { ST.id = bg.id; ST.view = 'edit'; c.renderPanel(true); });
+      var ed = U().btn(c, 'Edit', 'edit', 'btn btn-gold btn-sm sxw-cur-edit', function () { ST.id = bg.id; ST.view = 'edit'; ST.force = true; c.renderPanel(true); });
       ed.setAttribute('data-le-help', 'gen.edit');
       card.appendChild(ed);
       var rm = U().btn(c, 'Remove', 'trash', 'btn btn-ghost btn-sm sxw-cur-rm', function () { if (c.removeBackground && c.removeBackground()) { ST.id = null; c.renderPanel(true); } });
@@ -209,11 +225,11 @@
       var grid = c.h('<div class="sxw-grid" role="list"></div>');
       groups[g].forEach(function (t) {
         grid.appendChild(tile(c, t, function (tt) {
-          if (TAP === 'el') { tapEl(c, tt.id); ST.view = 'edit'; c.renderPanel(true); return; }
+          if (TAP === 'el') { tapEl(c, tt.id); ST.view = 'edit'; ST.force = true; c.renderPanel(true); return; }
           var cur = bgLayer(c);
-          if (cur && cur.gen.type === tt.id) { ST.id = cur.id; ST.view = 'edit'; c.renderPanel(true); return; }
+          if (cur && cur.gen.type === tt.id) { ST.id = cur.id; ST.view = 'edit'; ST.force = true; c.renderPanel(true); return; }
           applyType(c, tt.id);
-          ST.view = 'edit';
+          ST.view = 'edit'; ST.force = true;
           c.renderPanel(true);
         }));
       });
@@ -230,7 +246,11 @@
     var id = l.id, s0 = specOf(l), t = G.type(s0.type);
     var top = c.h('<div class="sxg-ed-top sxw-ed-top"><button type="button" class="sxg-back" data-le-help="gen.back" data-le-help-at="none">' + c.ic('chevLeft') + '<span>All waves &amp; shapes</span></button><span class="sxg-ed-what"></span></div>');
     top.querySelector('.sxg-ed-what').textContent = s0.role === 'bg' ? 'Page background' : 'Element';
-    top.querySelector('.sxg-back').onclick = function () { ST.view = 'gallery'; if (inEdit) c.openPanel('generate'); else c.renderPanel(true); };
+    top.querySelector('.sxg-back').onclick = function () {
+      var one = c.one && c.one();
+      ST.view = 'gallery'; ST.byButton = false; ST.left = isGen(one) ? one.id : null;   /* the list stays while this one is still selected */
+      if (inEdit) { if (c.scene.select) c.scene.select([]); ST.left = null; openGen(c); } else c.renderPanel(true);
+    };
     host.appendChild(top);
     var head = c.h('<div class="sx-card sxg-head sxw-head"><span class="sxw-cur-art"><img alt=""></span><span class="sxg-cur-txt"><strong></strong><small></small></span></div>');
     var sh = c.h('<button type="button" class="sx-iconbtn sxw-shuffle has-label" aria-label="Shuffle: a new arrangement" title="Shuffle: a new arrangement" data-le-help="gen.shuffle" data-le-help-at="none">' + c.ic('shuffle') + '<span>Shuffle</span></button>');
@@ -318,7 +338,7 @@
     /* As the background, the first button takes it away again (the page keeps its plain colour), one undo step. */
     var asBg = s0.role === 'bg'
       ? U().btn(c, 'Remove background', 'trash', 'btn btn-sm btn-ghost sxw-asbg sxw-rmbg', function () { if (c.removeBackground && c.removeBackground()) { ST.id = null; ST.view = 'gallery'; if (c.S.panel === 'generate') c.renderPanel(true); } })
-      : U().btn(c, 'Use as background', 'background', 'btn btn-sm btn-gold sxw-asbg', function () { useAsBackground(c, cur()); c.toast('Set as the page background'); ST.view = 'edit'; c.openPanel('generate'); });
+      : U().btn(c, 'Use as background', 'background', 'btn btn-sm btn-gold sxw-asbg', function () { useAsBackground(c, cur()); c.toast('Set as the page background'); ST.view = 'edit'; ST.force = true; openGen(c); });
     asBg.setAttribute('data-le-help', 'gen.asBackground');
     var asEl = U().btn(c, 'Add as element', 'layer', 'btn btn-sm ' + (s0.role === 'bg' ? 'btn-gold' : 'btn-ghost') + ' sxw-asel', function () { addElement(c, cur()); c.toast('Added as an element: move and resize it like any graphic'); });
     asEl.setAttribute('data-le-help', 'gen.asElement');
@@ -374,8 +394,8 @@
   CMDS.genEdit = function (c) {
     var l = c.one && c.one();
     if (isGen(l)) ST.id = l.id; else { var b = bgLayer(c); if (b) ST.id = b.id; }
-    ST.view = target(c) ? 'edit' : 'gallery';
-    c.openPanel('generate');
+    ST.view = target(c) ? 'edit' : 'gallery'; ST.force = true;
+    openGen(c);
   };
 
   window.LEStudioGenerators = {
@@ -386,7 +406,7 @@
     addElement: function (spec, c) { return addElement(c || window.LEStudio, spec); },
     tap: function (v) { if (v === 'bg' || v === 'el') TAP = v; return TAP; },
     write: function (id, spec, key, c) { write(c || window.LEStudio, id, spec, key); },
-    edit: function (id, c) { c = c || window.LEStudio; ST.id = id || (bgLayer(c) || {}).id || null; ST.view = 'edit'; ST.force = true; if (c.S.panel === 'generate') c.renderPanel(true); else c.openPanel('generate'); },
+    edit: function (id, c) { c = c || window.LEStudio; ST.id = id || (bgLayer(c) || {}).id || null; ST.view = 'edit'; ST.force = true; if (c.S.panel === 'generate') c.renderPanel(true); else openGen(c); },
     background: function (c) { var b = bgLayer(c || window.LEStudio); return b ? b.id : null; }
   };
 })();

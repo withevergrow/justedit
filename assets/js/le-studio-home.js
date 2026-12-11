@@ -460,7 +460,7 @@
   function starts(c) {
     var coarse = c.coarse && c.coarse();
     return [
-      { id: 'open', s: 'open', icon: 'photo', t: 'Open a photo', l: "Edit, cut out, post", primary: true, help: 'home.start.open', run: function () { openPhoto(c); } },
+      { id: 'open', s: 'open', icon: 'photo', t: 'Open a photo', l: "Edit, crop, share", primary: true, help: 'home.start.open', run: function () { openPhoto(c); } },
       { id: 'social', s: 'sizes', icon: 'tpl', t: 'Social post', l: 'Pick a size', help: 'home.start.social', run: function () { sizeSheet(c); } },
       { id: 'cutout', s: 'cutout', icon: 'cut', t: 'Remove a background', l: 'One tap', help: 'home.start.cutout', run: function () { removeBackground(c); } },
       { id: 'invoice', icon: 'doc', t: 'Invoice or quote', l: 'Tax worked out', help: 'home.start.invoice', href: pdfUrl('panel=documents') },
@@ -494,8 +494,12 @@
   /* Saved designs and business documents, newest first. Rejects when the designs cannot be read (the lists say so,
      with Try again: an error must never look like "you have no designs"). */
   function designs() {
-    var docs = businessDocs();
-    return (LE.project && LE.project.list ? LE.project.list() : Promise.resolve([])).then(function (list) {
+    var docs = businessDocs(), P = LE.project;
+    /* The database would not open (saved designs may well be there): it is asked for again first, and a list with
+       nothing made since says that the designs could not be opened, with Try again, in place of "Nothing here yet". */
+    var first = P && P.unopened && P.unopened() ? P.retry().catch(function () { return false; }) : Promise.resolve(true);
+    return first.then(function () { return P && P.list ? P.list() : []; }).then(function (list) {
+      if (!list.length && P && P.unopened && P.unopened()) throw new Error('Your saved designs could not be opened.');
       return list.map(function (p) { p.kind = p.kind === 'pdf' ? 'pdf' : 'design'; return p; }).concat(docs).sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
     });
   }
@@ -596,7 +600,7 @@
             if (ST.onCount) ST.onCount();
             /* The dialog's opener (a menu item) is gone: the focus goes back to this card's menu button. */
             if (anchor && anchor.isConnected && (!d.activeElement || d.activeElement === d.body)) anchor.focus();
-          }, function (err) { c.toast(err.message || 'That design could not be renamed.'); });
+          }, function (err) { c.toast((err && err.message) || 'That design could not be renamed.'); });
         };
         c.openModal('Rename <em>design</em>', form);
       } else if (a === 'dup') {
@@ -615,7 +619,7 @@
             var sec = box.closest('.sh-designs-sec'), more = sec && sec.querySelector('.sh-link');
             if (more) more.hidden = false;
           } else if (ST.onCount) ST.onCount();
-        }, function (err) { c.toast(err.message || 'That design could not be duplicated.'); });
+        }, function (err) { c.toast((err && err.message) || 'That design could not be duplicated.'); });
       }
       else if (a === 'export') {
         c.exportProject({ id: p.id, thumb: p.thumb });
@@ -624,7 +628,7 @@
         body.querySelector('[data-n]').onclick = c.closeModal;
         body.querySelector('[data-y]').onclick = function () {
           c.closeModal();
-          LE.project.remove(p.id).then(function () { try { if (localStorage.getItem('le-studio-last') === p.id) localStorage.removeItem('le-studio-last'); } catch (err) {} c.toast('Deleted'); if (card && card.isConnected) dropCard(card, true); else refresh(); }, function (err) { c.toast(err.message || 'That design could not be deleted.'); });
+          LE.project.remove(p.id).then(function () { try { if (localStorage.getItem('le-studio-last') === p.id) localStorage.removeItem('le-studio-last'); } catch (err) {} c.toast('Deleted'); if (card && card.isConnected) dropCard(card, true); else refresh(); }, function (err) { c.toast((err && err.message) || 'That design could not be deleted.'); });
         };
         c.openModal('Delete <em>design?</em>', body);
       }
@@ -693,7 +697,7 @@
       '<span class="sh-nav-h">On this device</span>' +
       '<a class="sh-nav-it" href="' + root() + 'brand-kit/" title="Brand kit">' + ic('layers') + '<span>Brand kit</span></a>' +
       '<button type="button" class="sh-nav-it" data-act="privacy" title="Privacy proof">' + ic('shield') + '<span>Privacy proof</span></button>' +
-      '<button type="button" class="sh-nav-it sh-nav-quiet" data-s="import" title="A design pack (.jepack) holds the design and its photos in one file">' + ic('file') + '<span>Open a design pack</span></button>' +
+      '<button type="button" class="sh-nav-it sh-nav-quiet" data-s="import" title="A design you saved to your device as a file (.jepack): the design and its photos together">' + ic('file') + '<span>Open a saved file</span></button>' +
       /* Powered by Evergrow (withevergrow.com), in a new tab so the studio stays open. */
       '<a class="sh-nav-it sh-nav-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Powered by Evergrow: get your business recommended on ChatGPT"><img class="sh-ic" data-src="' + root() + 'assets/img/evergrow/evergrow-mark-64.webp" width="18" height="18" alt="" decoding="async"><span>Powered by Evergrow</span></a></nav>';
   }

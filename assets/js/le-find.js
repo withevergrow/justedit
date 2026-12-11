@@ -342,6 +342,22 @@
     }
     return out;
   }
+  /* "free beach picture", "photo of a dog": the subject, for the free photo library. '' when the words ask for something
+     else ("photo of my passport", "picture to pdf"). */
+  var PIC = 'photo|photos|picture|pictures|pic|pics|image|images|photograph|photographs';
+  function photoSubject(q) {
+    var t = norm(q), m = new RegExp('^(?:find |get |need |show |search |i need |i want )?(?:(?:a|some|the) )?(?:free |stock |free stock )?(?:' + PIC + ') of (?:a |an |the |some )?([a-z][a-z ]{2,40})$').exec(t) ||
+      new RegExp('^(?:find |get |need |show |search |i need |i want )?(?:(?:a|some) )?(?:free|stock|free stock) ([a-z][a-z ]{2,40}?) (?:' + PIC + '|wallpaper|wallpapers)$').exec(t) ||
+      new RegExp('^(?:find |get |need |show |search |i need |i want )?(?:(?:a|some) )?(?:free|stock|free stock) (?:' + PIC + ')(?: (?:of|for) (?:a |an |the )?([a-z][a-z ]{2,40}))?$').exec(t);
+    if (!m) return null;
+    var s = m[1] || '';
+    return /\b(my|me|mine|our|us|passport|signature|document|stock)\b/.test(s) ? null : s;
+  }
+  function photoPin(q) {
+    var s = photoSubject(q);
+    if (s === null) return null;
+    return { id: 'free-photos', name: s ? 'Free photos of ' + s : 'Free photos', href: 'studio/?tool=free-photos' + (s ? '&find=' + encodeURIComponent(s) : ''), desc: 'Pick a free photo to use in your design' };
+  }
 
   /* How much each kind of result counts. Features (Expert mode) sit just under apps. */
   var KIND = { studio: 1.1, app: 1, feature: 0.97, cat: 1.05, hub: 0.8, guide: 0.6 };
@@ -447,10 +463,13 @@
     full.sort(byRank);
     if (!/\d(kb|mb)\b/.test(qn)) full = foldVariants(ix, full);   /* a size in the query asks for that size's own page */
     cats.sort(function (a, b) { return b.s - a.s; });
-    var lim = opts.limit || 60;
+    var lim = opts.limit || 60, pins = pinsFor(ix, w), pic = photoPin(q);
+    if (pic) pins = [pic].concat(pins);
+    /* "hide my aadhaar number": a page these words usually mean was found, so this is an answer and not a near miss */
+    if (close && full.length && full[0].pf) close = false;
     return {
       items: full.slice(0, lim).map(function (x) { return x.e; }), cats: cats.map(function (x) { return x.e; }),
-      close: close, concepts: cs, pins: pinsFor(ix, w), intent: intent
+      close: close, concepts: cs, pins: pins, intent: intent
     };
   }
 
@@ -473,5 +492,5 @@
     return ready;
   }
 
-  return { load: load, index: index, search: search, norm: norm, stem: stem, dist: dist };
+  return { load: load, index: index, search: search, norm: norm, stem: stem, dist: dist, photoSubject: photoSubject };
 });

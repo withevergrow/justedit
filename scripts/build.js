@@ -455,7 +455,7 @@ Key facts:
 - Install: choose everything, the Design Studio only or the PDF Studio only (Android/desktop via "Install app"; iOS via Safari Share → Add to Home Screen).
 - Studios: Design Studio /studio/, Expert mode /studio/?mode=expert, PDF Studio /pdf-studio/, Convert to PDF /convert-to-pdf/, Convert PDF to anything (Word, Excel, CSV, PowerPoint, JPG, PNG or text) /convert-pdf/.
 - Photo recipes: ${SITE}recipes/ shows free one-tap looks (warm, cool, black and white, film, and sets for weddings, holidays, travel, work, parties and family) as before and after pairs; each opens in the recipe studio ${SITE}recipes/studio/ to preview on your own photo, tune and download. A recipe is a plain list of edits with one strength slider, never code.
-- Fonts: 257 open-licence families and 20 originals, served from this site.
+- Fonts: 257 free font families and 20 originals, served from this site.
 
 ${CATS.map((c) => `## ${c.name}\n\n${TOOLS.filter((t) => t.cat === c.id).map((t) => `- [${t.name}](${SITE}${t.slug}/): ${t.desc}`).join('\n')}`).join('\n\n')}
 

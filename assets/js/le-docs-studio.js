@@ -989,7 +989,7 @@
       PS.pickFiles('image/png,image/jpeg,image/webp', false).then(function (files) {
         if (!files || !files.length) return;
         return shrink(files[0], key === 'logo' ? 720 : 600).then(function (r) { st.doc[key] = r.src; st.doc[ratioKey] = Math.round(r.ratio * 1000) / 1000; changed(true); });
-      }).catch(function (e) { say(e.message || 'That image could not be read.', 4000); });
+      }).catch(function (e) { say((e && e.message) || 'That image could not be read.', 4000); });
     }, { 'data-img': key }));
     if (has) acts.appendChild(btn('btn btn-sm btn-ghost', 'Remove', function () { st.doc[key] = ''; changed(true); }));
     acts.appendChild(h('p', 'pdm-hint', key === 'signature' ? 'Your own signature or company stamp, on a white or clear background.' : 'PNG or JPEG. A wide logo works best.'));
@@ -1062,7 +1062,7 @@
     }).catch(function (e) {
       if (!st || my !== st.seq) return;
       box.innerHTML = '';
-      box.appendChild(h('p', 'ps-note le-load-error', 'The preview did not draw: ' + esc(e.message || e), { role: 'alert' }));
+      box.appendChild(h('p', 'ps-note le-load-error', 'The preview did not draw: ' + esc((e && e.message) || e), { role: 'alert' }));
     });
   }
   function drawMini(el) {

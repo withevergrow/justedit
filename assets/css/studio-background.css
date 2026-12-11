@@ -175,3 +175,7 @@
 .sxb-now .pk-row-th .bgp, .sxb-basephoto .pk-row-th .bgp { border-radius: inherit; }
 .sxb-hint { margin: 16px 0 0; }
 .sxb-remove-row { margin-top: 8px; }
+/* Backgrounds stay editable (le-studio-bgkeep.js): Edit map / Edit gradient / …, Make it an element, the plain note. */
+.bgk-acts { margin-top: 8px; }
+.bgk-lost { margin: 8px 0 0; }
+.sx-layers-bg { flex-wrap: wrap; gap: 6px; }

@@ -207,7 +207,7 @@
     G.db.open().then(function (d) {
       return new Promise(function (res, rej) {
         var r = d.transaction('thumbs').objectStore('thumbs').getAllKeys();
-        r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error); };
+        r.onsuccess = function () { res(r.result); }; r.onerror = function () { rej(r.error || new Error('The gallery data could not be read.')); };
       });
     }).then(function (keys) { dbKeys = new Set(keys); }, function () { dbKeys = new Set(); }).then(function () { dbKeysLoading = false; pump(); });
   }

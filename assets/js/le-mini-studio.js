@@ -105,12 +105,12 @@
     db: null,
     open: function () {
       if (pics.db) return pics.db;
-      pics.db = new Promise(function (res, rej) {
+      pics.db = global.LE && global.LE.safe ? global.LE.safe.open('le-mini', 1, function (d) { if (!d.objectStoreNames.contains('pics')) d.createObjectStore('pics'); }) : new Promise(function (res, rej) {
         if (!global.indexedDB) { rej(new Error('no storage')); return; }
         var req = indexedDB.open('le-mini', 1);
         req.onupgradeneeded = function () { if (!req.result.objectStoreNames.contains('pics')) req.result.createObjectStore('pics'); };
         req.onsuccess = function () { res(req.result); };
-        req.onerror = function () { rej(req.error); };
+        req.onerror = function () { rej(req.error || new Error('no storage')); };
       });
       pics.db.catch(function () { pics.db = null; });
       return pics.db;
@@ -118,21 +118,27 @@
     tx: function (mode, fn) {
       return pics.open().then(function (db) {
         return new Promise(function (res, rej) {
-          var t = db.transaction('pics', mode), out;
-          try { out = fn(t.objectStore('pics')); } catch (e) { rej(e); return; }
+          var t, out;
+          try { t = db.transaction('pics', mode); out = fn(t.objectStore('pics')); } catch (e) { pics.db = null; rej(e); return; }
           t.oncomplete = function () { res(out && out.result !== undefined ? out.result : out); };
-          t.onerror = t.onabort = function () { rej(t.error); };
+          t.onerror = t.onabort = function () { rej(t.error || new Error('That photo could not be kept on this device.')); };
         });
       });
     },
-    put: function (key, rec) { return pics.tx('readwrite', function (s) { s.put(rec, key); }); },
+    /* A browser that refuses Blobs (Safari private windows) keeps the photo as bytes; all() gives Blobs back either way. */
+    put: function (key, rec) {
+      var S = global.LE && global.LE.safe, write = function (v) { return pics.tx('readwrite', function (s) { s.put(v, key); }); };
+      if (!S) return write(rec);
+      if (S.refusesBlobs()) return S.pack(rec).then(write);
+      return write(rec).catch(function () { return S.pack(rec).then(write).then(function (r) { S._refuse(); return r; }); });
+    },
     del: function (key) { return pics.tx('readwrite', function (s) { s.delete(key); }); },
     all: function () {
       return pics.open().then(function (db) {
         return new Promise(function (res, rej) {
           var out = [], req = db.transaction('pics', 'readonly').objectStore('pics').openCursor();
-          req.onsuccess = function () { var c = req.result; if (!c) { res(out); return; } out.push({ key: c.key, rec: c.value }); c.continue(); };
-          req.onerror = function () { rej(req.error); };
+          req.onsuccess = function () { var c = req.result; if (!c) { res(out); return; } out.push({ key: c.key, rec: global.LE && global.LE.safe ? global.LE.safe.unpack(c.value, 2) : c.value }); c.continue(); };
+          req.onerror = function () { rej(req.error || new Error('no storage')); };
         });
       });
     }
@@ -980,7 +986,7 @@
             pics.put(k, { app: id, blob: blob, at: Date.now() }).catch(function () { say('This browser could not keep the photo, so it will be gone after a reload.', { bad: true }); });
             focusNext = key + ':choose';
             change(path, k);
-          }, function (e) { set(val()); say(e.message, { bad: true }); });
+          }, function (e) { set(val()); say((e && e.message) || 'That did not work. Try again.', { bad: true }); });
         });
         dropB.addEventListener('click', function () { focusNext = key + ':choose'; change(path, ''); });
         (c.samples || []).forEach(function (name, i) {
@@ -1223,13 +1229,15 @@
       var f = fileIn.files && fileIn.files[0]; fileIn.value = '';
       if (!f || !def) return;
       if (f.size > 4e6) { say('That file is too big to be a settings file.', { bad: true }); return; }
-      f.text().then(function (t) { openData(JSON.parse(t)); }).catch(function (e) { say(e && /maker|settings file/.test(e.message || '') ? e.message : 'That file could not be read. Pick a settings file saved from here.', { bad: true }); });
+      f.text().then(function (t) { openData(JSON.parse(t)); }).catch(function (e) { say(e && /maker|settings file/.test((e && e.message) || '') ? e.message : 'That file could not be read. Pick a settings file saved from here.', { bad: true }); });
     });
     /* The PDF Studio reads one record on arrival (the same hand-off the convert tools use): IndexedDB "localeditor" / "kv" /
        "handoff", then pdf-studio/?from=convert. No engine file is loaded here for it. */
     function toPdfStudio() {
       return run(function () {
         return makePdf().then(function (blob) {
+          var kv = global.LE && global.LE.safe && global.LE.safe.kv;
+          if (kv) return kv.set('handoff', { blob: blob, meta: { name: title() + '.pdf' }, at: Date.now() }).catch(function () { throw new Error('The pages could not be passed on. Download the PDF and open it in the PDF Studio.'); });
           return new Promise(function (res, rej) {
             if (!global.indexedDB) { rej(new Error('This browser cannot pass the pages on. Download the PDF and open it in the PDF Studio.')); return; }
             var req = indexedDB.open('localeditor', 1);

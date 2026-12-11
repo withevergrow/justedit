@@ -170,7 +170,7 @@
       '<button type="button" class="btn btn-ghost btn-lg" data-s="sample">' + c.ic('sparkle') + '<span>Try the sample</span></button></div>' +
       '<div class="sx-start-quick"><span>Or make a post from a photo</span><div class="sx-quick-row">' +
       [['ig-post', 'Square post'], ['ig-portrait', 'Portrait post'], ['ig-story', 'Story']].map(function (q) { return '<button type="button" class="sx-quick-chip" data-q="' + q[0] + '">' + c.esc(q[1]) + '</button>'; }).join('') + '</div></div>' +
-      '<small class="sx-hero-drop">' + (c.coarse && c.coarse() ? '' : 'Or drop photos anywhere · paste with Ctrl V · ') + '<button type="button" class="sx-link" data-s="import">' + c.ic('file') + 'Open a design pack</button></small></div>' +
+      '<small class="sx-hero-drop">' + (c.coarse && c.coarse() ? '' : 'Or drop photos anywhere · paste with Ctrl V · ') + '<button type="button" class="sx-link" data-s="import">' + c.ic('file') + 'Open a saved file</button></small></div>' +
       '<div class="sx-start-sec"><h2>Start with a size</h2><div class="sx-size-row"></div></div>' +
       '<div class="sx-start-sec sx-start-recent" hidden><div class="sx-sec-head"><h2>Your designs</h2><button type="button" class="sx-link" data-s="all">See all</button></div><div class="sx-proj-row"></div></div>' +
       '</div>';
@@ -373,7 +373,7 @@
             if (card.parentNode.__recount) card.parentNode.__recount();
             /* The dialog's opener (a menu item) is gone: the focus goes back to this card's menu button. */
             if (!document.activeElement || document.activeElement === document.body) anchor.focus();
-          }, function (err) { c.toast(err.message || 'That design could not be renamed.'); });
+          }, function (err) { c.toast((err && err.message) || 'That design could not be renamed.'); });
         };
         c.openModal('Rename <em>design</em>', form);
       } else if (a === 'dup') {
@@ -383,7 +383,7 @@
           /* The copy goes in next to the design it came from. */
           card.parentNode.insertBefore(projectCard(c, cp), card);
           if (card.parentNode.__recount) card.parentNode.__recount();
-        }, function (err) { c.toast(err.message || 'That design could not be duplicated.'); });
+        }, function (err) { c.toast((err && err.message) || 'That design could not be duplicated.'); });
       }
       else if (a === 'export') {
         c.exportProject({ id: p.id, thumb: p.thumb });

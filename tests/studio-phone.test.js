@@ -88,7 +88,9 @@ const PANELS = ['templates', 'elements', 'text', 'photos', 'background', 'photo'
   cases[tag + ' the sheet is a bottom sheet that never covers the whole screen and closes with the X'] = async ({ browser, base, h }) => {
     const page = await h.newDesign(browser, base, vp, 'Instagram post');
     await page.locator('#sx-tabs [data-panel-btn=text]').tap();
-    await page.waitForTimeout(450);
+    /* Measured once the sheet has finished sliding up (a fixed wait measured it mid-slide on a slow machine). */
+    await page.waitForFunction(() => { const p = document.getElementById('sx-panel'); return p && !p.hidden && getComputedStyle(p).transform === 'none' && p.getBoundingClientRect().height > 100; }, null, { timeout: 8000 });
+    await page.waitForTimeout(100);
     const r = await page.evaluate(() => { const p = document.getElementById('sx-panel').getBoundingClientRect(); const t = document.getElementById('sx-tabs').getBoundingClientRect(); return { top: p.top, bottom: p.bottom, tabsTop: t.top, vh: innerHeight }; });
     h.assert(r.top > 150, 'canvas stays visible above the sheet: sheet top ' + r.top);
     h.assert(r.bottom <= r.tabsTop + 2 || r.bottom <= r.vh, 'sheet sits above or behind the tab bar');
@@ -285,13 +287,16 @@ const PANELS = ['templates', 'elements', 'text', 'photos', 'background', 'photo'
   };
 
   /* Phone round 4 (Dec 2026): sheets from the bottom edge, pull to close, zoom in on the words being typed, full-page start choices. */
-  cases[tag + ' a tool sheet rises from the bottom edge over the tab bar, and the tab bar comes back when it closes'] = async ({ browser, base, h }) => {
+  cases[tag + ' a tool sheet rises from the bottom edge behind the tab bar, which stays in reach; at full it steps aside and comes back'] = async ({ browser, base, h }) => {
     const page = await h.newDesign(browser, base, vp, 'Instagram post');
     await page.locator('#sx-tabs [data-panel-btn=elements]').tap();
     await page.waitForTimeout(600);
     const r = await page.evaluate(() => ({ bottom: document.getElementById('sx-panel').getBoundingClientRect().bottom, vh: innerHeight, tabs: getComputedStyle(document.getElementById('sx-tabs')).visibility }));
     h.assert(Math.abs(r.bottom - r.vh) <= 1, 'the sheet touches the bottom edge: ' + JSON.stringify(r));
-    h.assert.equal(r.tabs, 'hidden', 'the tab bar steps aside under the sheet');
+    h.assert.equal(r.tabs, 'visible', 'the tab bar stays in view: one tap to another panel');
+    await page.evaluate(() => window.LEStudio.sheet('full'));
+    await page.waitForTimeout(600);
+    h.assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('sx-tabs')).visibility), 'hidden', 'at full it steps aside');
     await page.locator('#sx-panel-head [data-cmd=closePanel]').tap();
     await page.waitForTimeout(600);
     h.assert.equal(await page.evaluate(() => getComputedStyle(document.getElementById('sx-tabs')).visibility), 'visible', 'the tab bar is back');

@@ -9,6 +9,7 @@
   "nav.openMenu": "메뉴 열기",
   "nav.closeMenu": "메뉴 닫기",
   "header.search": "도구 검색",
+  "header.searchShort": "검색",
   "header.appearance": "화면 스타일",
   "cta.photoStudio": "Design Studio 열기",
   "cta.pdfStudio": "PDF Studio 열기",

@@ -1596,7 +1596,7 @@
           if (held) self.show('warn', r.code === 'paused' ? 'Paused: the change from the file waits until you resume' : 'Agent mode did not apply the change: ' + (r.message || r.code));
           else self.show('ok', 'Updated from the file');
           return !held;
-        }, function (e) { self.show('error', 'Agent mode refused the change: ' + (e && (e.message || e.code) || e)); return false; })
+        }, function (e) { self.show('error', 'Agent mode refused the change: ' + (e && ((e && e.message) || e.code) || e)); return false; })
         .then(function (v) { done(); return v; }, function () { done(); return false; });
     }
     var p = c.S.project;

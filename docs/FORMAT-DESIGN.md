@@ -472,6 +472,7 @@ Photo background fields (all optional except `src`):
 | `adjust`, `filter` | as on images | none | |
 | `tile` | `{ size 0.02–4, gap 0–1 }` | `{ 0.25, 0 }` | Fractions of the page width. |
 | `spec` | object | none | The gradient / pattern / texture recipe the studio redraws on resize, or a motif pattern (`kind: "motif"`, with `type: "color"`). |
+| `from` | `{ "layer": { … } }` | none | What the picture was made from, so the studio can edit it again (Edit map) or take it off the background as an element. Only two kinds of layer: an `image` layer with `geomap` or `model3d` and no `src` (the background's `src` is its picture; keys `id name x y w h rotation opacity flipX flipY mask radius geomap model3d`), or an `svg` / `icon` layer. Anything else is left out with a `background-from` warning and the background stays a plain picture. |
 
 ## Image sources
 

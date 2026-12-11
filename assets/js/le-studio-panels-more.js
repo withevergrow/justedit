@@ -133,7 +133,6 @@
     var orig = st.originalSize;
     var head = c.h('<div class="sx-cur-size"><div><span class="sx-eyebrow">Current page</span><strong>' + d.width + ' × ' + d.height + ' px</strong>' + (orig ? '<small>Original ' + orig.w + ' × ' + orig.h + '</small>' : '') + '</div></div>');
     head.appendChild(btn(c, 'Reset to original', 'reset', 'btn btn-ghost btn-sm', function () { c.size.reset(); }));
-    body.appendChild(head);
     var how = hp(c.ui.section('How content adapts'), 'resize.adapt');
     var hb = how.querySelector('.sx-sec-body');
     if (base) {
@@ -151,9 +150,8 @@
       if (c.S.preview && c.S.preview.target) c.size.preview(c.S.preview.target.W, c.S.preview.target.H, c.S.preview.target.label, { scaleContent: v });
     }, 'Text, shapes and stickers grow or shrink with the page.'), 'resize.scale'));
     hb.appendChild(hp(c.ui.toggle('Resize from current result', c.size.chain(), function (v) { c.size.setChain(v); }, 'Off: every size is rendered fresh from your original photo.'), 'resize.chain'));
-    body.appendChild(how);
-
-    var presets = c.ui.section('Sizes', '<button type="button" class="sx-link" data-compare>Compare sizes</button>');
+    /* Order: the sizes, a size of your own, then how content adapts and the current size (what most people never need). */
+    var presets = c.ui.section('All sizes', '<button type="button" class="sx-link" data-compare>Compare sizes</button>');
     presets.querySelector('[data-compare]').onclick = function () { compareModal(c); };
     hp(presets, 'resize.sizes');
     var pb = presets.querySelector('.sx-sec-body');
@@ -212,6 +210,8 @@
     };
     custom.querySelector('.sx-sec-body').appendChild(form);
     body.appendChild(custom);
+    body.appendChild(how);
+    body.appendChild(head);
     body.appendChild(note(c, (c.say ? c.say('Hover a size to preview it, click to pin it, then choose “Use this size”. Your original photo is never changed.', 'Tap a size to preview it, then choose “Use this size”. Your original photo is never changed.') : 'Hover a size to preview it, click to pin it, then choose “Use this size”. Your original photo is never changed.')));
   }
   function focalPad(c, st) {
@@ -441,7 +441,10 @@
     var hasArt = d.layers.some(function (l) { return c.isBgLayer && c.isBgLayer(l); });
     var what = hasArt ? 'Waves or blobs' : pb.type === 'image' ? (sp === 'texture' ? 'Texture' : 'Photo') : sp === 'motif' || sp === 'pattern' ? 'Pattern' : pb.type === 'gradient' || sp ? 'Gradient' : 'Plain colour';
     var pageRow = c.h('<div class="sx-row-between sx-layers-bg"><span class="sx-note">Page background: <b></b></span></div>');
+    var kept = window.LEStudioBgKeep && window.LEStudioBgKeep.describe ? window.LEStudioBgKeep.describe(c) : null;   /* a map, a 3D object, a drawing: say so, and offer its editor */
+    if (kept && kept.name && kept.kind !== 'colour') what = kept.name;
     pageRow.querySelector('b').textContent = what;
+    if (kept && kept.editable && kept.kind !== 'colour') pageRow.appendChild(btn(c, kept.editLabel, 'adjust', 'btn btn-ghost btn-sm sx-layers-bgedit', function () { window.LEStudioBgKeep.edit(c); }));
     if (c.bgRemovable && c.bgRemovable()) pageRow.appendChild(btn(c, 'Remove background', 'trash', 'btn btn-ghost btn-sm sx-layers-bgrm', function () { c.removeBackground(); }));
     else pageRow.appendChild(btn(c, 'Change background', 'background', 'btn btn-ghost btn-sm', function () { c.openPanel('background'); }));
     body.appendChild(pageRow);
@@ -516,7 +519,7 @@
     render: function (c, body) {
       var top = c.h('<div class="sx-row-between"></div>');
       top.appendChild(btn(c, 'New design', 'plus', 'btn btn-gold btn-sm', function () { c.cmd('newDesign'); }));
-      top.appendChild(hp(btn(c, 'Open a design pack', 'file', 'btn btn-ghost btn-sm', function () { c.pickFiles('project'); }), 'projects.import'));
+      top.appendChild(hp(btn(c, 'Open a saved file', 'file', 'btn btn-ghost btn-sm', function () { c.pickFiles('project'); }), 'projects.import'));
       body.appendChild(top);
       if (c.S.project) {
         var cur = c.h('<div class="sx-row-between"></div>');
@@ -536,7 +539,7 @@
       var live = find.appendChild(c.h('<p class="sx-proj-n" role="status" aria-live="polite"></p>'));
       var g = c.h('<div class="sx-proj-grid" aria-busy="true"><span class="skel skel-cards"></span><span class="skel skel-cards"></span></div>');
       body.appendChild(g);
-      var drop = c.h('<div class="sx-dropzone">' + c.ic('file') + '<span>' + (c.coarse && c.coarse() ? 'Open a <b>.jepack</b> design pack to add it' : 'Drop a <b>.jepack</b> design pack here to add it') + '</span></div>');
+      var drop = c.h('<div class="sx-dropzone">' + c.ic('file') + '<span>' + (c.coarse && c.coarse() ? 'Saved a design as a file? Open it here to add it. Its name ends in <b>.jepack</b>' : 'Drop a design file you saved here to add it. Its name ends in <b>.jepack</b>') + '</span></div>');
       drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('is-over'); });
       drop.addEventListener('dragleave', function () { drop.classList.remove('is-over'); });
       drop.addEventListener('drop', function (e) { e.preventDefault(); drop.classList.remove('is-over'); var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) c.importProject(f); });
@@ -898,7 +901,7 @@
     { id: 'fields', name: 'Fill from a list', desc: 'Make many designs from a spreadsheet', icon: ['list'], panel: 'fields', words: 'fill list spreadsheet csv names certificates mail merge bulk personalise 50' },
     { id: 'sneak', name: 'Sneak peek', desc: 'Same-day previews in every size', icon: ['sparkle'], words: 'sneak peek preview teaser wedding photographer' },
     { id: 'brand', name: 'Brand kit', desc: 'Your colours, fonts and logo', icon: ['palette'], panel: 'brand', words: 'brand kit colours fonts logo identity' },
-    { id: 'redact', name: 'Privacy', desc: 'Blur or hide faces and details', icon: ['shield', 'eyeOff'], panel: 'redact', words: 'privacy redact blur hide face pixelate cover black out private' },
+    { id: 'redact', name: 'Privacy', desc: 'Blur or hide faces and details', icon: ['shield', 'eyeOff'], panel: 'redact', words: 'privacy redact blur hide face pixelate cover black out private hide number aadhaar aadhar pan card address plate' },
     { id: 'chart', name: 'Charts', desc: 'Bars, lines and pies from your numbers', icon: ['chart', 'fit'], words: 'chart graph bar line pie data numbers' },
     { id: 'meme', name: 'Meme', desc: 'Top and bottom captions', icon: ['meme', 'text'], words: 'meme caption funny joke' },
     { id: 'palette', name: 'Palette', desc: 'Pull the colours out of a photo', icon: ['palette'], words: 'palette colours extract eyedropper swatches' },

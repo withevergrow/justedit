@@ -154,8 +154,10 @@
      IndexedDB "localeditor" / "kv" / "handoff", read once by pdf-studio/?from=convert. */
   S.toStudio = function (files) {
     files = (files || []).filter(function (f) { return f && f.blob; }).slice(0, 200);
-    if (!files.length || !global.indexedDB) return Promise.resolve(false);
-    return new Promise(function (res, rej) {
+    if (!files.length) return Promise.resolve(false);
+    var kv = global.LE && global.LE.safe && global.LE.safe.kv;
+    if (!kv && !global.indexedDB) { say('The pictures could not be passed to the PDF Studio. Download them and open them there.'); return Promise.resolve(false); }
+    return (kv ? kv.set('handoff', { blob: files[0].blob, meta: { name: files[0].name, files: files }, at: Date.now() }) : new Promise(function (res, rej) {
       var req = indexedDB.open('localeditor', 1);
       req.onupgradeneeded = function () { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
       req.onerror = function () { rej(req.error); };
@@ -167,7 +169,7 @@
           tx.onerror = function () { rej(tx.error); };
         } catch (e) { rej(e); }
       };
-    }).then(function () {
+    })).then(function () {
       try { localStorage.setItem('le-handoff-at', String(Date.now())); } catch (e) {}
       global.location.href = (doc.documentElement.getAttribute('data-root') || '../') + 'pdf-studio/?from=convert';
       return true;
@@ -307,10 +309,10 @@
       if (tp) tp.disabled = btn.disabled;
       var sum = $('#sum', root), n = items.length;
       if (!n) { sum.textContent = ''; $('#res', root).hidden = true; return; }
-      if (busy) { sum.innerHTML = 'Fitting <b>' + n + ' photo' + (n > 1 ? 's' : '') + '</b> under ' + target + ' KB…'; ui.state('working'); return; }
+      if (busy) { sum.innerHTML = '<span>Fitting <b>' + n + ' photo' + (n > 1 ? 's' : '') + '</b> under ' + target + ' KB…</span>'; ui.state('working'); return; }
       ui.progress(false);
       var ok = done.filter(function (it) { return it.r && it.r.under; }).length;
-      sum.innerHTML = '<b>' + ok + ' of ' + n + '</b> under ' + target + ' KB';
+      sum.innerHTML = '<span><b>' + ok + ' of ' + n + '</b> under ' + target + ' KB</span>';
       var big = done.reduce(function (m, it) { return Math.max(m, it.blob.size); }, 0);
       $('#res', root).hidden = !done.length;
       if (T.countUp) T.countUp($('#res-v', root), big, function (v) { return S.kb(v); });
@@ -435,7 +437,7 @@
       if (!n) { sum.textContent = ''; return; }
       if (busy) { sum.innerHTML = 'Converting <b>' + n + '</b> to ' + EXT[to].toUpperCase() + '…'; ui.state('working'); return; }
       ui.progress(false);
-      sum.innerHTML = '<b>' + done.length + ' of ' + n + '</b> ready as ' + EXT[to].toUpperCase();
+      sum.innerHTML = '<span><b>' + done.length + ' of ' + n + '</b> ready as ' + EXT[to].toUpperCase() + '</span>';
       if (root.getAttribute('data-state') === 'working') { ui.state('ready'); T.announce(done.length + ' ready as ' + EXT[to].toUpperCase()); }
     }
     $('#dl-all', root).addEventListener('click', function () {

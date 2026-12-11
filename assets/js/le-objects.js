@@ -851,6 +851,7 @@
   }
   /* Maps (docs/MAPS.md): an image layer with geomap { lat, lng, zoom, bearing, theme, aspect, vw, show, font, place, pins, join,
      brand, credit } is a picture of an OpenStreetMap view; le-studio-maps.js draws it again from these values ("Edit map"). */
+  var GM_PARTS = ['land', 'water', 'roads', 'parks', 'buildings', 'labels', 'pin'];
   var GM_SHOW = ['labels', 'roads', 'buildings', 'water', 'parks', 'pois'], GM_PINS = { classic: 1, heart: 1, star: 1, dot: 1, flag: 1, paw: 1 };
   function geomapOf(m) {
     if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
@@ -876,6 +877,14 @@
     if (m.join === true && pins.length > 1) o.join = true;
     var br = Array.isArray(m.brand) ? m.brand.map(col).filter(Boolean).slice(0, 6) : [];
     if (br.length) o.brand = br;
+    /* Colours by part and road thickness (the map editor's Colours section): only these seven keys, each #RRGGBB. */
+    if (m.colors && typeof m.colors === 'object' && !Array.isArray(m.colors)) {
+      var cs = {}, cn = 0;
+      GM_PARTS.forEach(function (k) { var c = col(m.colors[k]); if (c) { cs[k] = c; cn++; } });
+      if (cn) o.colors = cs;
+    }
+    var th = Number(m.thick);
+    if (isFinite(th) && Math.abs(th - 1) > 0.004) o.thick = Math.round(clamp(th, 0.4, 2.5) * 100) / 100;
     o.credit = '© OpenStreetMap contributors';
     return o;
   }
@@ -1794,6 +1803,35 @@
     this._lastDraw = global.performance && performance.now ? performance.now() : 0;
     this._draw();
     if (this._dirty) this._arm();
+  };
+
+  /* For a host that copies the screen canvas (a thumbnail): a redraw still waiting for its frame is drawn now. Answers
+     false while the canvas is not a picture of the page: paused under a cover, not laid out yet, or destroyed. */
+  P.settle = function () {
+    if (this._dead || this._paused) return false;
+    if (this._pend) this._flushInput();
+    if (this._dirty || !this._settled) this._drawNow();
+    this._settled = !this._dirty && this._vw >= 2 && this._vh >= 2 && this._canvas.width > 1;
+    return this._settled;
+  };
+  /* A small picture of the whole page, drawn the way the screen is drawn (the previews already in memory, no full-size
+     work), whatever the zoom or pan and also while paused: a host's thumbnail when the page is not all on screen.
+     null when it cannot be drawn. */
+  P.thumb = function (maxEdge) {
+    if (this._dead) return null;
+    if (this._pend) this._flushInput();
+    var d = this._doc;
+    if (!d || !(d.width > 0) || !(d.height > 0)) return null;
+    var s = Math.min(1, (maxEdge || 360) / Math.max(d.width, d.height));
+    var c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(d.width * s));
+    c.height = Math.max(1, Math.round(d.height * s));
+    var ctx = c.getContext('2d');
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.setTransform(c.width / d.width, 0, 0, c.height / d.height, 0, 0);
+    try { this._drawDocument(ctx, { preview: true, includeBackground: true }); } catch (e) { return null; }
+    return c;
   };
 
   P._mark = function () {

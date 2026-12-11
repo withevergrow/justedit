@@ -696,3 +696,14 @@ li:nth-child(3n+3) > .tl-rel .tl-rel-pic > svg { background: var(--tl-icon-bg-3)
   .tl-faq > h2 { margin-bottom: 0; }
 }
 .tl-rel-body b { text-wrap: balance; }
+/* Phone: the headline, one short line and the tool. The name badge repeats the breadcrumb and the headline, the trust
+   marks keep one line, and the drop box's picture is smaller, so the button is on the first screen. */
+@media (max-width: 639px) {
+  .tl-page .tl-kicker { display: none; }
+  .tl-page .breadcrumbs { margin-block: 0 2px; }
+  .tl-page .tl-hero { row-gap: 12px; }
+  .tl-page .tl-trust { flex-wrap: nowrap; gap: 14px; overflow-x: auto; scrollbar-width: none; }
+  .tl-page .tl-trust li { flex: none; min-height: 24px; padding: 0; background: none; box-shadow: none; border: 0; }
+  .tl-page .tl-drop .tl-stack { zoom: 0.62; }
+  .tl-page .tl-steps { margin-bottom: 8px; }
+}

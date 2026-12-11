@@ -56,10 +56,12 @@
     var grip = el('div', 'sx-lab-grip'); grip.innerHTML = '<i></i>';
     grip.setAttribute('role', 'button'); grip.setAttribute('tabindex', '-1'); grip.setAttribute('aria-label', 'Resize panel');
     var M = LE.motion, drv = null, at = 'half', back = null;
-    function on() { return !!mq && mq.matches && root.isConnected; }
+    /* a phone on its side (short and wide): the stage and the pane sit side by side (studio-lab.css), so nothing is dragged */
+    var mqSide = window.matchMedia ? window.matchMedia('(max-width: 760px) and (max-height: 480px) and (orientation: landscape)') : null;
+    function on() { return !!mq && mq.matches && root.isConnected && !(mqSide && mqSide.matches); }
     function sizes() {
       var L = root.clientHeight, top = Math.round(wrap.querySelector('.sx-lab-tabs').offsetHeight + grip.offsetHeight);
-      var stageH = Math.round(Math.min(window.innerHeight * 0.42, L * 0.55));
+      var stageH = Math.round(Math.min(window.innerHeight * 0.5, L * 0.6));   /* the picture gets half the screen */
       return { peek: Math.max(top + 120, Math.round(L * 0.3)), half: Math.max(top + 160, L - stageH + 20), full: L };
     }
     function go(name, fl) {

@@ -509,7 +509,7 @@
     if (d.asset && c.mem[d.asset]) { fillCell(c, cell, d.asset); c.toast('Photo placed in frame'); return true; }
     var f = d.files.filter(function (x) { return /^image\//.test(x.type); })[0];
     if (!f) return false;
-    c.ingest(f).then(function (meta) { fillCell(c, cell, meta.id); c.toast('Photo placed in frame'); }).catch(function (err) { c.toast(err.message || 'Could not read that photo.'); });
+    c.ingest(f).then(function (meta) { fillCell(c, cell, meta.id); c.toast('Photo placed in frame'); }).catch(function (err) { c.toast((err && err.message) || 'Could not read that photo.'); });
     return true;
   });
   P._grids = function (c, host) {

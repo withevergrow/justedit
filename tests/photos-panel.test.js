@@ -329,19 +329,18 @@ cases['deep link to free photos opens the gallery page, Back returns to the pane
 const consentOf = (page) => page.evaluate(() => localStorage.getItem('le-online-libs'));
 const searchCalls = (st) => st.calls.filter((c) => /\/v1\/images\/$|\/api\/$/.test(c.path) || c.host === 'api.iconify.design');
 
-cases['online libraries are asked once (the first step of the setup): a typed search offers Set up, nothing goes before Continue, Not now is remembered everywhere, Settings changes it'] = async ({ browser, base, h }) => {
+cases['online libraries are asked once (one line under the results): nothing goes before Search online, Not now is remembered everywhere, Settings changes it'] = async ({ browser, base, h }) => {
   const { page, st } = await setup(browser, base, h, 'desktop', { consent: '' });
   await openPhotos(page, h);
   await page.fill('#sx-panel-body .ph-search input', 'coffee');
   await page.waitForSelector('#sx-panel-body [data-group="free"] .lsg-setup-line', { timeout: 10000 });
   await page.waitForTimeout(800);
   h.assert.equal(searchCalls(st).length, 0, 'nothing sent before an answer');
-  await page.click('#sx-panel-body .lsg-setup-line button');
-  await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 10000 });
-  const text = await page.textContent('.pls-ov');
-  h.assert(/Only the words you search for are sent/.test(text) && /Openverse/.test(text) && /Nothing else leaves this device/.test(text), 'says what is sent and to whom: ' + text.slice(0, 200));
-  h.assert(await page.locator('.pls-ov button', { hasText: 'Continue' }).count() === 1 && await page.locator('.pls-ov button', { hasText: 'Not now' }).count() === 1, 'Continue and Not now');
-  await page.click('.pls-ov button:has-text("Not now")');
+  const line = '#sx-panel-body .lsg-setup-line';
+  const text = await page.textContent(line);
+  h.assert(/words/.test(text) && /Openverse/.test(text), 'says what is sent and to whom: ' + text);
+  h.assert.equal(await page.inputValue('#sx-panel-body .ph-search input'), 'coffee', 'the words stay');
+  await page.click(line + ' [data-consent="deny"]');
   h.assert.equal(await consentOf(page), '"deny"', 'remembered on this device');
   await page.fill('#sx-panel-body .ph-search input', 'marble');
   await page.waitForFunction(() => [...document.querySelectorAll('#sx-panel-body [data-group="free"] .ph-item')].some((n) => /^le:texture-/.test(n.dataset.key)));
@@ -371,15 +370,11 @@ cases['online libraries are asked once (the first step of the setup): a typed se
   h.assert.noErrors(page);
 };
 
-cases['Continue in the setup searches at once and is never asked again'] = async ({ browser, base, h }) => {
+cases['Search online searches at once and is never asked again'] = async ({ browser, base, h }) => {
   const { page, st } = await setup(browser, base, h, 'desktop', { consent: '' });
   await openPhotos(page, h);
   await page.fill('#sx-panel-body .ph-search input', 'coffee');
-  await page.click('#sx-panel-body .lsg-setup-line button');
-  await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 10000 });
-  await page.click('.pls-ov .pls-switchrow');   /* Openverse starts off: turn it on */
-  await page.click('.pls-ov .pls-continue');
-  await page.click('.pls-ov .pls-close');
+  await page.click('#sx-panel-body .lsg-setup-line [data-consent="allow"]');
   await page.waitForSelector('#sx-panel-body [data-group="free"] .ph-item[data-key^="openverse:"]', { timeout: 10000 });
   h.assert.equal(await consentOf(page), '"allow"', 'remembered');
   await page.fill('#sx-panel-body .ph-search input', 'tea');

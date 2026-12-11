@@ -756,8 +756,9 @@
     function clamp(v) { v = Math.round((+v - min) / step) * step + min; return Math.min(max, Math.max(min, +v.toFixed(6))); }
     function paint() {
       var v = +rng.value;
-      rng.style.setProperty('--v', ((v - min) / (max - min || 1) * 100) + '%');
-      rng.style.setProperty('--z', ((zero - min) / (max - min || 1) * 100) + '%');
+      var RF = window.LE && window.LE.rangeFill;   /* app.js: the fill ends under the middle of the knob */
+      if (RF) RF(rng); else rng.style.setProperty('--v', ((v - min) / (max - min || 1) * 100) + '%');
+      rng.style.setProperty('--z', RF ? RF.at((zero - min) / (max - min || 1)) : ((zero - min) / (max - min || 1) * 100) + '%');
       if (d.activeElement !== val) val.value = fmt(v);
     }
     function set(v, how) {
@@ -1020,7 +1021,7 @@
        scrolls; a drag down on content at its top lowers it); it rests at peek, half or full, and closes when pulled or flicked
        down. Without it, the grip and the header drag it as before. */
     var M = global.LE && global.LE.motion, drv = M && M.sheet && M.grab ? M.sheet(sh, { max: function () { return px('full'); } }) : null;
-    function px(name) { var vh = innerHeight; return name === 'peek' ? 140 : name === 'full' ? Math.round(vh * 0.92) : Math.round(vh * 0.56); }
+    function px(name) { var vh = innerHeight; return name === 'peek' ? 140 : name === 'full' ? vh - 8 : Math.round(vh * 0.56); }
     function snap(name, fl) {
       cur = name; sh.setAttribute('data-detent', name);
       if (drv && wrap.classList.contains('is-on')) drv.snap(px(name), { velocity: fl && fl.velocity });
