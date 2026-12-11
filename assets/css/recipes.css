@@ -145,14 +145,14 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
 .rx-sl.is-changed output { color: var(--ink); font-weight: 700; }
 .rx-reset { border: 0; background: none; color: var(--primary, #3F67D9); font: 650 12px var(--font); padding: 4px 2px; cursor: pointer; min-height: 28px; }
 .rx-reset:disabled { color: var(--faint, var(--muted)); opacity: 0.5; cursor: default; }
-.rx-app input[type="range"] { width: 100%; accent-color: var(--ink); min-height: 24px; margin: 0; }
+.rx-app input[type="range"] { width: 100%; accent-color: var(--ink); min-height: 24px; margin: 0; touch-action: pan-y; }
 .rx-app input[type="range"].is-hue { accent-color: var(--gold, #C9A54C); }
 
 /* Steps */
 .rx-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
 .rx-step {
   display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 6px; padding: 8px 8px 8px 4px; border-radius: 12px;
-  background: var(--surface-2); border: 1px solid var(--border); position: relative; touch-action: none;
+  background: var(--surface-2); border: 1px solid var(--border); position: relative;
 }
 .rx-step.is-fixed, .rx-step.is-fx, .rx-step.is-adj { grid-template-columns: 1fr auto; padding-left: 12px; }
 .rx-step.is-off .rx-step-t { opacity: 0.5; }
@@ -162,7 +162,9 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
 .rx-step-v { color: var(--muted); font-size: 12.5px; }
 .rx-step-ctl { display: flex; align-items: center; gap: 2px; }
 .rx-grip, .rx-ib { display: grid; place-items: center; width: 34px; height: 40px; border: 0; background: none; color: var(--muted); border-radius: 8px; cursor: pointer; padding: 0; }
-.rx-grip { cursor: grab; width: 28px; }
+/* Only the grip reorders: a finger anywhere else on a row scrolls the list (the whole row used to refuse touches,
+   so on a phone the list moved only from the strip beside the rows). */
+.rx-grip { cursor: grab; width: 28px; touch-action: none; }
 .rx-grip svg, .rx-ib svg { width: 18px; height: 18px; }
 .rx-ib:disabled { opacity: 0.3; cursor: default; }
 @media (hover: hover) { .rx-ib:not(:disabled):hover, .rx-grip:hover { background: var(--surface); color: var(--ink); } }
