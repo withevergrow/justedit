@@ -261,6 +261,14 @@
   .ss-fmtwrap, .ss-fmt { min-width: 0; width: 100%; }
   .ss-foot #ss-studio, .sxsl-card #ss-studio { display: none; }
   .ss-foot .sx-lab-foot-right, .sxsl-card .sx-lab-foot-right { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  /* In the studio's dialog the drawer rises over the title row (le-studio-lab.js), so Add lives in the footer, on its own
+     row under the downloads, and the title row has no second one. */
+  .sx-modal-card.is-lab.sxsl-card .sx-modal-head .sx-lab-btn.is-primary { display: none; }
+  .sx-modal-card.is-lab.sxsl-card .sx-modal-foot { flex-wrap: wrap; row-gap: 8px; }
+  .sx-modal-card.is-lab.sxsl-card .sx-lab-foot-left { flex: 1 0 100%; }
+  .sx-modal-card.is-lab.sxsl-card .sx-lab-foot-right { position: static; width: auto; height: auto; overflow: visible; clip: auto; flex: 1 0 100%; display: flex; }
+  .sx-modal-card.is-lab.sxsl-card #ss-studio { display: inline-flex; flex: 1 1 auto; }
+  .sx-modal-card.is-lab.sxsl-card .sx-lab-foot-right > :not(#ss-studio) { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
 }
 @media (max-width: 400px) {
   #ss-copy .ss-bl { font-size: 12.5px; }

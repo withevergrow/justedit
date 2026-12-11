@@ -60,7 +60,11 @@
       c.replaceDoc(res.doc, true);
       c.scene.select([res.id]);
       ST.notes = res.warnings; ST.view = 'edit'; ST.tab = 'chart'; ST.table = null;
-      if (c.S.panel === 'chart') c.renderPanel(true); else c.openPanel('chart');
+      /* Added from another panel (a table from Elements): the editor has Back to that panel, and clearing the selection
+         on the canvas returns there. */
+      if (c.S.panel === 'chart') c.renderPanel(true);
+      else if (c.S.panel && c.editFrom) c.editFrom({ id: c.S.panel, opts: c.S.panelOpts }, {}, 'chart');
+      else c.openPanel('chart');
       c.toast('Chart added. Every bar and label is an ordinary layer you can still edit.');
     });
   }

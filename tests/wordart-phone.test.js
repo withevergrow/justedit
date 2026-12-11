@@ -302,8 +302,8 @@ cases['words from a text layer, or a word art picture already on the page, count
 };
 
 /* Owner, 11 Dec 2026: every drawer on a phone opens to the full screen, with a top that slides away as the list scrolls.
-   The makers' drawer (word art, mockups, patterns) rises over the dialog's title row; Add stays under it. The shape studio
-   keeps its Add in the title row on a phone, so that row stays. */
+   The makers' drawer (word art, mockups, patterns) rises over the dialog's title row; Add stays under it. The shape studio's
+   Add is in the footer too on a phone (it was in the title row, which the drawer now covers). */
 cases['the maker drawer pulls up to the full screen, its top rows slide away on the way down and return on the way up'] = async ({ browser, base, h }) => {
   const page = await studio(browser, base, h);
   await page.evaluate(() => window.LEStudio.useSample());
@@ -318,8 +318,8 @@ cases['the maker drawer pulls up to the full screen, its top rows slide away on 
     await page.waitForTimeout(800);
     let a = await geo();
     h.assert.equal(a.at, 'full', cmd + ': the grip pulls it to full');
-    if (cmd === 'shapeLab') h.assert(a.top > 16 && a.top < 70, cmd + ': full stops under the row with Add: ' + JSON.stringify(a));
-    else h.assert(a.top <= 16, cmd + ': full is the whole screen: ' + JSON.stringify(a));
+    h.assert(a.top <= 16, cmd + ': full is the whole screen: ' + JSON.stringify(a));
+    h.assert.equal(await page.evaluate(() => [...document.querySelectorAll('.sx-modal-card button')].filter((b) => b.offsetParent && /^Add to (design|page)/.test(b.textContent.trim())).length), 1, cmd + ': one Add, in the footer');
     h.assert(a.addReach, cmd + ': Add can still be pressed at full');
     h.assert(a.grip <= a.tabs && Math.abs(a.bottom - a.foot) <= 1, cmd + ': the grip is the top edge and the sheet ends at the footer: ' + JSON.stringify(a));
     await h.touchDrag(page, { x: 195, y: a.vh - 240 }, { x: 195, y: a.vh - 560 }, 14);

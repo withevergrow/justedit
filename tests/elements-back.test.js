@@ -206,4 +206,36 @@ cases['3D objects: the editor of a new object has Back to 3D objects, and cleari
   }
 };
 
+/* A table added from Elements opens the chart and table editor: it has Back to the Tables list, and clearing the
+   selection on the canvas returns there (it used to leave the editor with no way back). */
+cases['Tables: the editor of a new table has Back to Tables, and clearing the selection returns there'] = async ({ browser, base, h }) => {
+  for (const vp of ['desktop', 'phone']) {
+    const page = await h.studioWithSample(browser, base, vp);
+    await h.settle(page);
+    const add = async () => {
+      await page.evaluate(() => window.LEStudio.openPanel('elements', { tab: 'tables', sheet: 'full' }));
+      await page.waitForFunction(() => !!document.querySelector('#sx-panel-body [data-table] canvas'), null, { timeout: 30000 });
+      const n = await page.evaluate(() => window.LEStudio.scene.layers().length);
+      await page.evaluate(() => document.querySelector('#sx-panel-body [data-table]').click());
+      await page.waitForFunction((k) => window.LEStudio.scene.layers().length > k && window.LEStudio.S.panel === 'chart', n, { timeout: 30000 });
+      await page.waitForTimeout(500);
+    };
+    await add();
+    h.assert(await page.locator('#sx-panel-head [data-cmd="panelBack"]').count(), vp + ': the table editor has Back in its header');
+    await page.evaluate(() => document.querySelector('#sx-panel-head [data-cmd="panelBack"]').click());
+    await page.waitForFunction(() => window.LEStudio.S.panel === 'elements', null, { timeout: 5000 });
+    h.assert.equal(await page.evaluate(() => (window.LEStudio.S.panelOpts || {}).tab), 'tables', vp + ': Back goes to the Tables list');
+    if (vp === 'desktop') {
+      await add();
+    const spot = await page.evaluate(() => { const st = document.getElementById('sx-stage').getBoundingClientRect(), pg = document.querySelector('#sx-stage canvas').getBoundingClientRect(); const c = window.LEStudio, l = c.one(); return { x: Math.round(st.left + 6), y: Math.round(Math.min(st.bottom - 6, Math.max(st.top + 6, pg.top - 12))), st: [st.left, st.top, st.width, st.height] }; });
+      await page.mouse.click(spot.x, spot.y);
+      await page.waitForFunction(() => !window.LEStudio.one(), null, { timeout: 5000 });
+      await page.waitForFunction(() => window.LEStudio.S.panel === 'elements', null, { timeout: 5000 }).catch(() => {});
+      h.assert.equal(await page.evaluate(() => window.LEStudio.S.panel), 'elements', vp + ': clearing the selection returns to Elements');
+    }
+    h.assert.noErrors(page, [/status of 404/]);
+    await page.context().close();
+  }
+};
+
 module.exports = cases;

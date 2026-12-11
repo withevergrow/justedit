@@ -195,7 +195,7 @@ async function sheetPage(h, browser, base, opts) {
     const root = document.getElementById('sx'), p = document.getElementById('sx-panel');
     const tabs = document.querySelector('.sx-tabs'), head = document.querySelector('.sx-head');
     const avail = innerHeight - (tabs.offsetHeight || 64) - (head.offsetHeight || 52);
-    const snaps = { peek: Math.round(Math.min(avail * 0.3, 148)) + tabs.offsetHeight, half: Math.round(avail * 0.56) + tabs.offsetHeight, full: Math.round(avail * 0.92) + tabs.offsetHeight };
+    const snaps = { peek: Math.round(Math.min(avail * 0.3, 148)) + tabs.offsetHeight, half: Math.round(avail * 0.56) + tabs.offsetHeight, full: innerHeight - 8 };   /* the studio's own full size: the whole screen but a sliver (le-studio.js sheetSnaps) */
     window.__snaps = snaps;
     window.__rests = [];
     window.__own = !!p._leSheet;
@@ -624,7 +624,10 @@ cases['phone: the tool strip travels with the sheet and is in place when it rest
   await page.waitForTimeout(300);
   r = await watch('half');
   check(r, 'to half', Math.abs(r.frames[0].tool - r.frames[r.frames.length - 1].tool));
-  const off2 = r.frames.filter((f) => f.moving && f.sheet != null && Math.abs(f.toolB - f.sheet) > 3);
+  /* At full the sheet is the whole screen and the strip waits under the header, behind it: it joins the edge once the
+     edge has come down to it. */
+  const under = rest.toolB;
+  const off2 = r.frames.filter((f) => f.moving && f.sheet != null && f.sheet > under && Math.abs(f.toolB - f.sheet) > 3);
   h.assert.equal(off2.length, 0, 'to half (the room is given back mid-flight): the strip rides the sheet edge: ' + JSON.stringify(off2.slice(0, 4)));
   await page.waitForTimeout(300);
   r = await watch('close');

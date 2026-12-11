@@ -1527,6 +1527,26 @@
      At rest it is one row for the title and one line for search and filters (studio-shell.css, "The sheet's top"). Scrolled
      down, that line slides away and the content has the whole sheet; scrolled up a little, it is back. It moves by transform
      alone (its place in the flow is kept), so nothing shifts under the finger. */
+  /* What each sticky row holds, as classes for studio-shell.css ("The sheet's top"): written when the panel's contents
+     change, so the stylesheet needs no :has() (which cost every panel opening about as much style work again). */
+  function stickyKinds() {
+    var list = E.panelBody.querySelectorAll('.pk-sticky'), i, n, k, c, hs, hc, ht, t;
+    for (i = 0; i < list.length; i++) {
+      n = list[i]; hs = hc = ht = false;
+      for (k = n.firstElementChild; k; k = k.nextElementSibling) {
+        c = k.classList;
+        if (c.contains('pk-search')) hs = true;
+        else if (c.contains('pk-chips') || c.contains('ph-chips')) hc = true;
+        else if (c.contains('ph-tools') && !k.hidden) { for (t = k.firstElementChild; t; t = t.nextElementSibling) if (t.classList.contains('pk-search')) ht = true; }
+      }
+      c = n.classList;
+      if (c.contains('pk-has-s') !== hs) c.toggle('pk-has-s', hs);
+      if (c.contains('pk-has-c') !== hc) c.toggle('pk-has-c', hc);
+      if (c.contains('pk-has-sc') !== (hs && hc)) c.toggle('pk-has-sc', hs && hc);
+      if (c.contains('pk-has-t') !== ht) c.toggle('pk-has-t', ht);
+    }
+  }
+  if (window.MutationObserver) new MutationObserver(stickyKinds).observe(E.panelBody, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden'] });
   var topY = 0;
   function sheetTopAway(on) { if (E.panel.classList.contains('is-top-away') !== on) E.panel.classList.toggle('is-top-away', on); }
   E.panelBody.addEventListener('scroll', function () {
@@ -4567,11 +4587,11 @@
   }, true);
   /* A panel that adds a thing and hands over to Edit (3D objects) says where it came from: Edit then has Back to that panel
      in its header, and clearing the selection on the canvas returns there, the same as an Edit opened by a canvas pick. */
-  function editFrom(prev, opts) {
-    var o = Object.assign({}, opts || {});
-    if (prev && PANELS[prev.id]) { o.back = prev.id; o.backOpts = prev.opts || {}; }
-    openPanel('edit', o);
-    if (prev && PANELS[prev.id] && S.panel === 'edit') { AUTO.prev = { id: prev.id, opts: prev.opts || {} }; AUTO.opts = S.panelOpts; }
+  function editFrom(prev, opts, panel) {   /* panel: the editor to open when it is not Edit (the chart and table editor) */
+    var o = Object.assign({}, opts || {}), to = panel && PANELS[panel] ? panel : 'edit';
+    if (prev && PANELS[prev.id] && prev.id !== to) { o.back = prev.id; o.backOpts = prev.opts || {}; } else prev = null;
+    openPanel(to, o);
+    if (prev && PANELS[prev.id] && S.panel === to) { AUTO.prev = { id: prev.id, opts: prev.opts || {} }; AUTO.opts = S.panelOpts; }
   }
   function typingNow() { var a = document.activeElement; return !!(a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)); }
   function autoOpen() { return !!(AUTO.opts && S.panel && S.panelOpts === AUTO.opts); }

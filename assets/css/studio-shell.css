@@ -445,6 +445,9 @@
   #sx-panel-body:not(.pk-drilled) > .pk-sticky:first-child > .pk-seg:first-child button { padding-inline: 4px; font-size: 13px; }
 
 }
+/* What a sticky row holds is written on it as a class by le-studio.js (stickyKinds): pk-has-s a search field, pk-has-c
+   chips, pk-has-sc both, pk-has-t the Photos tools with a search. As :has() selectors these doubled the style work of
+   every panel opening, enough to drop frames of the sheet's slide. */
 @media (max-width: 767px), (max-height: 480px) {
   #sx-panel-body :is(.sx-sticky, .el-head, .sxe-tabs, .s3-bar) { transition: transform 0.2s var(--ease-out, ease) !important; }
   .is-top-away #sx-panel-body :is(.sx-sticky, .el-head, .sxe-tabs, .s3-bar) { transform: translateY(calc(-100% - 8px)); }
@@ -452,24 +455,24 @@
   .sx-lab.is-sheet .sx-lab-sheet :is(.sx-lab-pane-top, .sx-lab-fontlist > div > .sx-lab-search, .sx-lab-fontlist > div > .sx-lab-chips) { transition: transform 0.2s var(--ease-out, ease) !important; }
   .sx-lab.is-sheet.is-top-away .sx-lab-sheet :is(.sx-lab-pane-top, .sx-lab-fontlist > div > .sx-lab-search, .sx-lab-fontlist > div > .sx-lab-chips) { transform: translateY(calc(-100% - 60px)); }
   /* Search and chips on one scrolling line (also on a phone held sideways). The field stays at the left edge while the chips scroll under it. */
-  #sx-panel-body .pk-sticky:has(> .pk-search):has(> :is(.pk-chips, .ph-chips)), #sx-panel-body .tpg-top, #sx-panel-body .sf-bar {
+  #sx-panel-body .pk-sticky.pk-has-sc, #sx-panel-body .tpg-top, #sx-panel-body .sf-bar {
     display: flex; align-items: center; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
   }
   #sx-panel-body .tpg-top { margin-inline: calc(-1 * var(--pk-pad)); padding-inline: var(--pk-pad); }
   #sx-panel-body :is(.pk-sticky, .tpg-top, .sf-bar)::-webkit-scrollbar { display: none; }
-  #sx-panel-body .pk-sticky:has(> .pk-search):has(> :is(.pk-chips, .ph-chips)) > *, #sx-panel-body .tpg-top > *, #sx-panel-body .sf-bar > * { flex: none; margin: 0; }
+  #sx-panel-body .pk-sticky.pk-has-sc > *, #sx-panel-body .tpg-top > *, #sx-panel-body .sf-bar > * { flex: none; margin: 0; }
   #sx-panel-body :is(.tpg-searchrow, .tpg-chiprow, .ph-chips, .sf-tools) { display: contents; }
-  #sx-panel-body .pk-sticky:has(> .pk-search) > .pk-chips, #sx-panel-body .ph-chips > .pk-chips, #sx-panel-body .tpg-chiprow > .pk-chips { flex: none; overflow: visible; margin: 0; padding: 0; -webkit-mask: none; mask: none; }
-  #sx-panel-body :is(.pk-sticky:has(> :is(.pk-chips, .ph-chips)) > .pk-search, .tpg-search, .sf-search) {
-    position: sticky; left: 0; z-index: 2; flex: none; width: 136px; border-radius: 12px; background: var(--pk-sticky-bg, var(--surface)); box-shadow: 0 0 0 4px var(--pk-sticky-bg, var(--surface)); transition: width 0.18s var(--ease-out, ease);
+  #sx-panel-body .pk-sticky.pk-has-s > .pk-chips, #sx-panel-body .ph-chips > .pk-chips, #sx-panel-body .tpg-chiprow > .pk-chips { flex: none; overflow: visible; margin: 0; padding: 0; -webkit-mask: none; mask: none; }
+  #sx-panel-body :is(.pk-sticky.pk-has-c > .pk-search, .tpg-search, .sf-search) {
+    position: sticky; left: 0; z-index: 2; flex: none; width: 136px; border-radius: 12px; background: var(--pk-sticky-bg, var(--surface)); box-shadow: 0 0 0 4px var(--pk-sticky-bg, var(--surface));
   }
-  #sx-panel-body :is(.pk-sticky:has(> :is(.pk-chips, .ph-chips)) > .pk-search, .tpg-search, .sf-search):is(:focus-within, .has-value) { width: 100%; }
+  #sx-panel-body :is(.pk-sticky.pk-has-c > .pk-search, .tpg-search, .sf-search):is(:focus-within, .has-value) { width: 100%; }
   /* Looks: its tabs, Compare, search and kinds share the one scrolling line. */
-  #sx-panel-body .pk-sticky:has(> .ph-tools:not([hidden]) > .pk-search) { display: flex; align-items: center; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
-  #sx-panel-body .pk-sticky:has(> .ph-tools:not([hidden]) > .pk-search) > :is(.ph-segrow, .ph-tools) { display: contents; }
-  #sx-panel-body .pk-sticky:has(> .ph-tools:not([hidden]) > .pk-search) > * > * { flex: none; margin: 0; }
+  #sx-panel-body .pk-sticky.pk-has-t { display: flex; align-items: center; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  #sx-panel-body .pk-sticky.pk-has-t > :is(.ph-segrow, .ph-tools) { display: contents; }
+  #sx-panel-body .pk-sticky.pk-has-t > * > * { flex: none; margin: 0; }
   #sx-panel-body .ph-tools:not([hidden]) > .pk-chips { overflow: visible; padding: 0; -webkit-mask: none; mask: none; }
-  #sx-panel-body .ph-tools:not([hidden]) > .pk-search { width: 136px; transition: width 0.18s var(--ease-out, ease); }
+  #sx-panel-body .ph-tools:not([hidden]) > .pk-search { width: 136px; }
   #sx-panel-body .ph-tools:not([hidden]) > .pk-search:is(:focus-within, .has-value) { width: 100%; }
   /* The pages' actions: one row that scrolls. */
   #sx-panel-body .pk-sticky > .sxp-bar:not(.is-multi) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
