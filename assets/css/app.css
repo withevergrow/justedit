@@ -3039,7 +3039,8 @@ input[type="checkbox"], input[type="radio"] { accent-color: var(--primary); widt
 .seg button[aria-pressed="true"] { background: var(--seg-on); color: var(--seg-on-ink); box-shadow: var(--shadow-sm); }
 
 /* Range */
-input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--primary); cursor: pointer; }
+/* pan-y: a slider takes a sideways drag; an up or down drag that starts on it scrolls the list it is in. */
+input[type="range"] { width: 100%; height: 24px; margin: 0; accent-color: var(--primary); cursor: pointer; touch-action: pan-y; }
 /* Themes that set --range-custom: 1 draw the system-style slider: thin track, large white thumb. */
 @supports (appearance: none) {
   :root:not([data-skin="lapis"]) input[type="range"]:not(.native) { -webkit-appearance: none; appearance: none; height: 28px; background: transparent; }
