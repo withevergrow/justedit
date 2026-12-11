@@ -198,7 +198,7 @@
     host.innerHTML = '';
     [['quick', 'Quick', 'For everyday photos. Takes out grain and sharpens, usually in under a minute.'], ['best', 'Best', 'For old, blurry or small photos, and for faces. Fills in finer detail. Takes longer.']].forEach(function (d) {
       var st = s && s[d[0]], off = !!(st && st.state === 'unsupported'), b = document.createElement('button'), line;
-      if (!st) line = 'Checking this device…'; else if (off) line = st.why; else line = st.state === 'ready' ? 'Ready. Works offline.' : 'Downloads ' + mb(st.downloadBytes) + ' once, then works offline.';
+      if (!st) line = 'Checking this device…'; else if (off) line = st.why; else line = (st.experimental ? 'Experimental. It may be slower on this device. ' : '') + (st.state === 'ready' ? 'Ready. Works offline.' : 'Downloads ' + mb(st.downloadBytes) + ' once, then works offline.');
       if (d[0] === 'best' && st && !off && s.faces.state === 'download') line += ' Photos with faces need ' + mb(s.faces.downloadBytes) + ' more, and we ask first.';
       b.type = 'button'; b.className = 'bench-opt'; b.setAttribute('role', 'radio'); b.setAttribute('data-tier', d[0]); b.setAttribute('aria-checked', String(E.tier === d[0]));
       if (off) b.setAttribute('aria-disabled', 'true');
@@ -294,7 +294,7 @@
       E = ed;
       ed.touched = false;
       window.LEBench.open({
-        title: 'Enhance photo', sub: 'Works offline. Your photo never leaves your device.', label: 'Enhance photo',
+        title: 'Enhance photo', sub: 'Works offline after the first download. Your photo never leaves your device.', label: 'Enhance photo',
         width: ed.w, height: ed.h,
         paint: function (x) { x.drawImage(ed.shown || ed.photo, 0, 0, ed.w, ed.h); }, before: function (x) { x.drawImage(ed.photo, 0, 0); },
         side: function (el, W) { ed.W = W; side(el); },
@@ -325,7 +325,7 @@
     }
     var n = c.h('<div class="sxu"><div class="sxu-photo"><span class="sxu-thumb"><img alt=""></span><span class="sxu-photo-t"><b></b><small></small></span></div>' +
       '<button type="button" class="btn btn-gold sx-block" data-act="open-enhance">' + c.ic('wand') + '<span>Enhance this photo</span></button>' +
-      '<p class="sx-note">Fixes dark, grainy, blurry and small photos, and makes faces clear. Works offline. Your photo never leaves your device.</p></div>');
+      '<p class="sx-note">Fixes dark, grainy, blurry and small photos, and makes faces clear. Works offline after the first download. Your photo never leaves your device.</p></div>');
     n.querySelector('b').textContent = String((c.mem[img.src].meta || {}).name || img.name || 'Photo').replace(/\.[^.]+$/, '');
     n.querySelector('small').textContent = px(c.mem[img.src].canvas.width, c.mem[img.src].canvas.height);
     c.thumbUrl(img.src).then(function (u) { if (u) n.querySelector('img').src = u; });

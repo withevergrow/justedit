@@ -130,7 +130,7 @@
   var BY_ID = {};
   MODELS.forEach(function (m) { m.sources = m.first.concat(m.then); m.key = m.path; BY_ID[m.id] = m; });
   /* onnxruntime-web, as the upscaler counts it (assets/js/le-upscale.js). */
-  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 2900000, gpuBytes: 7200000 };
+  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 11210254, gpuBytes: 28747738 };
 
   /* ---------- language -> route (spec 3.2) ----------
      id: Tesseract language code (the language list the person picks from). rec: which Paddle reader covers the script

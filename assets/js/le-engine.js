@@ -731,7 +731,7 @@
     var pixels = canvas.width * canvas.height * factor * factor;
     if (pixels > 24000000) {
       factor = Math.sqrt(24000000 / (canvas.width * canvas.height));
-      notice = { level: 'optimized', message: 'The enlarged image was capped so this device does not run out of memory.' };
+      notice = { level: 'optimized', message: 'The enlarged picture was kept to 24 megapixels.' };
     }
     var c = resize(canvas, {
       width: Math.max(1, Math.round(canvas.width * factor)),

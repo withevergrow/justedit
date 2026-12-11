@@ -566,7 +566,7 @@
       step('Packing the zip');
       state.running = false;
       var count = thumbs.filter(Boolean).length;
-      if (B.work < 2048 && k.sizes.indexOf('web-2048') >= 0) notes.push('This device made the web copies at ' + B.work + ' px to stay within its memory.');
+      if (B.work < 2048 && k.sizes.indexOf('web-2048') >= 0) notes.push('This device made the web copies at ' + B.work + ' px, so it keeps working smoothly.');
       var out = { count: count, failed: failed, cancelled: false, zip: count ? zip.blob() : null, name: ev + '-sneak-peek.zip', files: Object.keys(zip.names), teasers: teasers, sheet: sheet, notes: notes, bytes: zip.bytes, workSize: B.work, look: prep && prep.name };
       zip = null; thumbs = null;
       state.result = out;
@@ -818,7 +818,7 @@
       $('[data-count]').textContent = n ? n + ' chosen' + (S.favs.length ? ' · ' + S.favs.length + ' favourite' + (S.favs.length === 1 ? '' : 's') : '') : '';
       var files = n * k.sizes.length + (n ? k.collages.count : 0) + (n && k.contactSheet ? 1 : 0);
       $('[data-sum]').innerHTML = n ? '<b>' + files + ' files</b> · ' + n + ' photo' + (n === 1 ? '' : 's') + ' × ' + k.sizes.length + ' size' + (k.sizes.length === 1 ? '' : 's') + (k.collages.count ? ' + ' + k.collages.count + ' teaser' + (k.collages.count === 1 ? '' : 's') : '') + (k.contactSheet ? ' + contact sheet' : '') + (n < 10 ? '<br><span class="wsp-hint">Sneak peeks usually have 10 to 60 photos.</span>' : '') : 'Nothing chosen yet.';
-      $('[data-device]').textContent = 'Works one photo at a time at ' + B.work + ' px' + (B.level === 'low' ? ' (this device is set to save memory)' : '') + '.';
+      $('[data-device]').textContent = 'Works one photo at a time at ' + B.work + ' px' + (B.level === 'low' ? ' (lighter settings are on)' : '') + '.';
       clearTimeout(pvTimer);
       pvTimer = setTimeout(function () { preview(relook); }, relook ? 120 : 30);
     }

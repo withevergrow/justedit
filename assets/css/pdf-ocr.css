@@ -141,6 +141,7 @@
 .por-bars i.is-on { background: var(--tone); }
 .por-choice-time { font-size: 12px; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
 .por-choice-warn { font-size: 12px; font-weight: 600; color: var(--warn); }
+.por-choice-warn.is-exp { color: var(--muted); }
 .por-choice-swap:empty { display: none; }
 .por-choice-dot {
   width: 20px; height: 20px; margin-top: 8px; border-radius: 999px; box-sizing: border-box;

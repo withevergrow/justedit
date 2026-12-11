@@ -691,7 +691,7 @@
       var mode = LE.perf ? LE.perf.mode() : 'auto';
       var s = hp(c.ui.section('Mode'), 'settings.mode');
       s.querySelector('.sx-sec-body').appendChild(c.ui.seg([['auto', 'Auto'], ['quality', 'Best quality'], ['saver', 'Battery saver']], mode, function (v) { LE.perf.set(v); c.toast(v === 'saver' ? 'Battery saver: lighter previews, same exports' : v === 'quality' ? 'Best quality previews' : 'Automatic for this device'); c.renderPanel(true); }));
-      s.querySelector('.sx-sec-body').appendChild(note(c, 'This device: ' + LE.device.tier() + ' tier. Battery saver uses smaller previews and skips blur and shadows while you edit. Downloads are always full quality.'));
+      s.querySelector('.sx-sec-body').appendChild(note(c, 'Battery saver uses smaller previews and skips blur and shadows while you edit. Downloads are always full quality.'));
       body.appendChild(s);
       /* Info tips: the same switch as the top of the app menu (le-studio.js tips). */
       if (c.tips) {

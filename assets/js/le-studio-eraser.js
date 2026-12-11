@@ -448,11 +448,11 @@
     var host = E.W.side.querySelector('[data-k="tiers"]'), s = E.status;
     if (!host) return;
     host.innerHTML = '';
-    [['quick', 'Quick', 'Good for small things and plain backgrounds. Runs on any device.'], ['best', 'Best', 'Cleaner on big things, people and busy backgrounds.']].forEach(function (d) {
+    [['quick', 'Quick', 'Good for small things and plain backgrounds.'], ['best', 'Best', 'Cleaner on big things, people and busy backgrounds.']].forEach(function (d) {
       var st = s && s[d[0]], off = !!(st && st.state === 'unsupported'), b = document.createElement('button');
       b.type = 'button'; b.className = 'bench-opt'; b.setAttribute('role', 'radio'); b.setAttribute('data-tier', d[0]);
       b.setAttribute('aria-checked', String(E.tier === d[0])); if (off) b.setAttribute('aria-disabled', 'true');
-      b.innerHTML = '<i aria-hidden="true"></i><span><b>' + d[1] + '</b><small>' + d[2] + '</small><small class="' + (off ? 'is-off' : '') + '">' + esc(!st ? 'Checking this device…' : off ? st.why : st.state === 'ready' ? 'Ready. Works offline.' : 'Downloads ' + mb(st.downloadBytes) + ' once, then works offline.') + '</small></span>';
+      b.innerHTML = '<i aria-hidden="true"></i><span><b>' + d[1] + '</b><small>' + d[2] + '</small><small class="' + (off ? 'is-off' : '') + '">' + esc(!st ? 'Checking this device…' : off ? st.why : (st.experimental ? 'Experimental. It may be slower on this device. ' : '') + (st.state === 'ready' ? 'Ready. Works offline.' : 'Downloads ' + mb(st.downloadBytes) + ' once, then works offline.')) + '</small></span>';
       b.onclick = function () { if (off) { say(st.why, true); return; } E.tier = d[0]; E.tierSet = true; tiers(); buttons(); };
       host.appendChild(b);
     });
@@ -555,7 +555,7 @@
       ed.paint = canvas(ed.mw, ed.mh);
       E = ed; drag = null;
       window.LEBench.open({
-        title: 'Remove objects', sub: 'Works offline. Your photo never leaves your device.', label: 'Remove objects',
+        title: 'Remove objects', sub: 'Works offline after the first download. Your photo never leaves your device.', label: 'Remove objects',
         stageLabel: 'Your photo. Paint over what you want gone. Keys: B brush, L draw around, M box, T tap, R rub out, square brackets change the brush size, Enter removes, plus and minus zoom, hold space to move.',
         width: w, height: h, paint: paint, before: function (x) { x.drawImage(ed.before, 0, 0); }, over: over, pointer: pointer,
         side: function (el, W) { ed.W = W; side(el); }, bar: bar,
@@ -597,7 +597,7 @@
     }
     var n = c.h('<div class="sxu"><div class="sxu-photo"><span class="sxu-thumb"><img alt=""></span><span class="sxu-photo-t"><b></b><small>Remove people, text, wires or marks</small></span></div>' +
       '<button type="button" class="btn btn-gold sx-block" data-act="open-eraser">' + c.ic('eraser') + '<span>Choose what to remove</span></button>' +
-      '<p class="sx-note">Paint over it and it is gone, with the background filled in. Works offline. Your photo never leaves your device.</p></div>');
+      '<p class="sx-note">Paint over it and it is gone, with the background filled in. Works offline after the first download. Your photo never leaves your device.</p></div>');
     n.querySelector('b').textContent = String((c.mem[img.src].meta || {}).name || img.name || 'Photo').replace(/\.[^.]+$/, '');
     c.thumbUrl(img.src).then(function (u) { if (u) n.querySelector('img').src = u; });
     n.querySelector('[data-act="open-eraser"]').onclick = function () { open(img.id); };

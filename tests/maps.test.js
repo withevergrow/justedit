@@ -20,12 +20,12 @@ cases['lab loads nothing until asked'] = async ({ browser, base, h }) => {
 
 cases['support definitions are declared with honest needs'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/labs/maps/index.html', 'desktop');
-  const defs = await page.evaluate(() => (window.LE_SUPPORT_DEFS || []).filter((d) => /^maps\./.test(d.id)).map((d) => ({ id: d.id, needs: d.needs, memoryMB: d.memoryMB, downloadMB: d.downloadMB })));
+  const defs = await page.evaluate(() => (window.LE_SUPPORT_DEFS || []).filter((d) => /^maps\./.test(d.id)).map((d) => ({ id: d.id, needs: d.needs, memoryMB: d.memoryMB, downloadMB: d.downloadMB, note: d.note })));
   for (const id of ['maps.depth', 'maps.face']) {
     const d = defs.find((x) => x.id === id);
     h.assert(d, id + ' is declared');
     h.assert(d.needs.includes('wasm') && d.needs.includes('wasm-simd') && d.needs.includes('worker'), id + ' needs wasm, simd and a worker');
-    h.assert(d.memoryMB >= 300 && d.downloadMB >= 5, id + ' declares memory and download size');
+    h.assert(d.memoryMB >= 300 && d.downloadMB === (id === 'maps.depth' ? 16 : 4) && !/memory|\d MB/.test(d.note || ''), id + ' declares memory and download size');
   }
   h.assert.noErrors(page);
 };

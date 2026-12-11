@@ -101,7 +101,7 @@
       return null;
     }, function () { return null; });
   }
-  var TOO_BIG = 'This photo is too large to edit on this device (over 50 megapixels).';
+  var TOO_BIG = 'This photo could not be opened. JustEdit edits photos up to 50 megapixels here.';
   function decode(file, item, st) {
     var known = item && item.w > 0 && item.h > 0 ? Promise.resolve({ w: item.w, h: item.h }) : headerSize(file);
     return known.then(function (d) {
@@ -177,7 +177,7 @@
     if (p.noUpscale && f > 1) f = 1;
     var nw = Math.max(1, Math.round(sw * f)), nh = Math.max(1, Math.round(sh * f));
     if (nw === sw && nh === sh) return;
-    if (nw * nh > limits.pixels) throw coded('That size is too large for this device (over 50 megapixels).', 'memory');
+    if (nw * nh > limits.pixels) throw coded('That size is over 50 megapixels, the largest JustEdit makes here.', 'memory');
     swap(st, scale(cv, nw, nh));
   }
   function opRotate(st, p) {

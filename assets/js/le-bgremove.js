@@ -47,25 +47,28 @@
    *   bestFor     one plain line: "Best for products and objects with clean edges"
    *   quality     1..3 (1 Good, 2 Better, 3 Best)          qualityMax defaults to 3; set it to 5 for a 1..5 scale
    *   speed       'fast' | 'medium' | 'slow'                shown as "Fast" / "Takes a little longer" / "Takes a while"
-   *   downloadMB  whole MB of the model file (the engine, ~3 MB, is added on first use automatically)
+   *   downloadMB  whole MB of the model file (the engine, ENGINE_WASM / ENGINE_GPU bytes, is added on first use automatically)
    *   example     site-relative URL of a small before/after image (assets/img/cutout/*.jpg), or ''
-   *   supportId   LE.support feature id; declared here in LE_SUPPORT_DEFS from needs/memoryMB/downloadMB
+   *   supportId   LE.support feature id; declared here in LE_SUPPORT_DEFS from needs/downloadMB (and memoryMB, when given)
    *   tier        'standard' | 'pro'                        anything else (e.g. 'eval') is hidden from the chooser
    *   runtime     'wasm' | 'webgpu'                          webgpu needs assets/vendor/ort-webgpu/ (another owner's file)
    *   subject     'general' | 'people'                      the studio recommends 'people' only for people photos
    *   path        site-relative model URL; bytes: exact file size (checked after download)
    *   size, norm { mean, std }, sigmoid                     model input (square side), normalisation, logits?
-   *   memoryMB    peak working memory while it runs (for the device check)
+   *   memoryMB    a rough guess at working memory, 0 for small models. Never shown; at most it marks the option
+   *               "experimental" on a small device (docs/SUPPORT.md, "Guesses")
    *   needs       LE.support capability ids (default: wasm, wasm-simd, worker, offscreen-canvas; webgpu adds 'webgpu')
    *   about       { model, licence, source, notes }          technical facts, shown only behind "About this option"
    */
   var MODELS = [];
+  /* The engine files' sizes (assets/vendor/ort, ort-webgpu). Over 10 MB, so CloudFront sends them uncompressed. */
+  var ENGINE_WASM = 11210254, ENGINE_GPU = 28747738;
   var QUALITY = ['', 'Good', 'Better', 'Best'];
   function normDef(d) {
     if (!d || typeof d !== 'object' || !/^[\w.-]{1,60}$/.test(d.id || '')) return null;
     var m = Object.assign({
       label: d.id, bestFor: '', quality: 1, qualityMax: 3, speed: 'fast', downloadMB: d.bytes ? Math.max(1, Math.round(d.bytes / 1e6)) : 0, example: '',
-      supportId: 'cutout.' + d.id, tier: 'standard', runtime: 'wasm', subject: 'general', size: 320, norm: IMAGENET, sigmoid: false, memoryMB: 1000, about: {}
+      supportId: 'cutout.' + d.id, tier: 'standard', runtime: 'wasm', subject: 'general', size: 320, norm: IMAGENET, sigmoid: false, memoryMB: 0, about: {}
     }, d);
     m.needs = (d.needs || NEEDS.concat(m.runtime === 'webgpu' ? ['webgpu'] : [])).slice();
     m.listed = m.tier === 'standard' || m.tier === 'pro';
@@ -78,7 +81,7 @@
   function declare(m) {
     var defs = global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || [];
     if (!defs.some(function (d) { return d && d.id === m.supportId; })) {
-      defs.push({ id: m.supportId, name: 'Background remover: ' + m.label, needs: m.needs.slice(), wants: [], memoryMB: m.memoryMB, downloadMB: m.downloadMB });
+      defs.push({ id: m.supportId, name: 'Background remover: ' + m.label, needs: m.needs.slice(), wants: [], memoryMB: m.memoryMB, downloadMB: m.downloadMB, engineMB: Math.round((m.runtime === 'webgpu' ? ENGINE_GPU : ENGINE_WASM) / 1e6) });
     }
     if (m.listed && global.LEPwa && typeof global.LEPwa.describeModel === 'function') {
       var a = m.about || {};
@@ -94,7 +97,7 @@
   }
   [
     { id: 'u2netp', label: 'Quick', bestFor: 'Best for products and objects with clean edges', quality: 1, speed: 'fast', downloadMB: 5, example: 'assets/img/cutout/quick.jpg',
-      supportId: 'cutout.fast', tier: 'standard', runtime: 'wasm', subject: 'general', path: 'assets/models/u2netp.onnx', bytes: 4574861, memoryMB: 700,
+      supportId: 'cutout.fast', tier: 'standard', runtime: 'wasm', subject: 'general', path: 'assets/models/u2netp.onnx', bytes: 4574861,
       about: { model: 'U\u00b2-Net small (u2netp), 320 px input', licence: 'Apache-2.0', source: 'github.com/xuebinqin/U-2-Net (ONNX export via rembg)', notes: 'Trained on DUTS-TR.' } },
     { id: 'u2net-int8', label: 'More detail', bestFor: 'Best for busy edges, groups and things with thin parts', quality: 2, speed: 'medium', downloadMB: 44, example: 'assets/img/cutout/detail.jpg',
       supportId: 'cutout.detailed', tier: 'standard', runtime: 'wasm', subject: 'general', path: 'assets/models/u2net-int8.onnx', bytes: 44212603, memoryMB: 1000,
@@ -144,13 +147,10 @@
     if (typeof Worker === 'undefined') { status = 'unsupported'; reasons.push('This browser cannot run background workers.'); }
     if (typeof OffscreenCanvas === 'undefined') { status = 'unsupported'; reasons.push('This browser lacks OffscreenCanvas (Safari 16.4 or newer has it).'); }
     if (m.runtime === 'webgpu' && !navigator.gpu) { status = 'unsupported'; reasons.push('This option needs WebGPU, which this browser does not offer.'); }
-    var mem = navigator.deviceMemory;
-    if (status === 'ok') {
-      if (mem && mem * 1024 < m.memoryMB * 2.5) { status = 'limited'; reasons.push('This device reports ' + mem + ' GB of memory; this model needs about ' + (m.memoryMB >= 1000 ? (m.memoryMB / 1000).toFixed(1) + ' GB' : m.memoryMB + ' MB') + ' while it runs, so it may be slow or stop.'); }
-      else if (!mem && m.memoryMB >= 1000 && deviceTier() !== 'desktop') { status = 'limited'; reasons.push('This is a large model; on a phone it may be slow or run out of memory.'); }
-      else if (deviceTier() === 'older') { status = 'limited'; reasons.push('This looks like an older device; expect a few seconds per photo.'); }
-    }
-    return { status: status, reasons: reasons, suggest: status === 'unsupported' ? [{ browser: 'Chrome, Edge, Firefox or Safari 16.4+', reason: 'They run WebAssembly SIMD and OffscreenCanvas.' }] : [], canForce: status !== 'unsupported' };
+    /* The memory a browser reports is rounded and capped, and memoryMB is a guess: never a warning, at most "experimental". */
+    var mem = navigator.deviceMemory, experimental = status === 'ok' && !!m.memoryMB && (mem ? mem < 8 && mem * 1024 < m.memoryMB * 2.5 : deviceTier() !== 'desktop');
+    if (experimental) { status = 'limited'; reasons.push('Experimental. It may be slower on this device.'); }
+    return { status: status, experimental: experimental, reasons: reasons, suggest: status === 'unsupported' ? [{ browser: 'Chrome, Edge, Firefox or Safari 16.4+', reason: 'They run WebAssembly SIMD and OffscreenCanvas.' }] : [], canForce: status !== 'unsupported' };
   }
   function support(id) {
     var m = find(id);
@@ -190,7 +190,7 @@
   /* Large models (the "pro" options, 100 MB to 500 MB) stream straight into Cache Storage instead of being held in memory
      twice. Cache.put() commits only once the whole body has arrived, so a cancelled or broken download leaves nothing
      behind: the next attempt is a clean restart. Free space is checked first. */
-  var LARGE = 50e6, ENGINE_GPU = 7200000; /* compressed transfer of the WebGPU engine (assets/vendor/ort-webgpu) */
+  var LARGE = 50e6;
   async function space(bytes) {
     var need = Math.round(bytes * 1.1) + 20e6;
     if (!(global.navigator && navigator.storage && navigator.storage.estimate)) return { ok: true, need: need, free: null };
@@ -403,13 +403,13 @@
       var m = find(id), c = await openCache();
       return !!(m && c && await c.match(abs(m.path)));
     },
-    /* What the first use will download: the model plus the engine (ORT wasm, ~2.9 MB compressed) unless cached. */
+    /* What the first use will download: the model plus the engine, unless cached. */
     downloadSize: async function (id) {
       var m = find(id), c = await openCache();
       var model = !!(m && c && await c.match(abs(m.path)));
       var gpu = !!(m && m.runtime === 'webgpu');
       var engine = !!(c && await c.match(abs(gpu ? 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm' : 'assets/vendor/ort/ort-wasm-simd-threaded.wasm')));
-      var bytes = (model ? 0 : (m ? m.bytes : 0)) + (engine ? 0 : gpu ? ENGINE_GPU : 2900000);
+      var bytes = (model ? 0 : (m ? m.bytes : 0)) + (engine ? 0 : gpu ? ENGINE_GPU : ENGINE_WASM);
       return { bytes: bytes, model: !model, engine: !engine, cached: model };
     },
 
