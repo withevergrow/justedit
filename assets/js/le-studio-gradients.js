@@ -51,7 +51,7 @@
   function toolbarSoon(c) {
     if (tbDue) return;
     tbDue = true;
-    requestAnimationFrame(function () { setTimeout(function () { tbDue = false; c.renderToolbar(); }, 0); });
+    setTimeout(function () { tbDue = false; c.renderToolbar(); }, 160);
   }
   function setPage(c, spec, key) {
     var s = clean(spec);
