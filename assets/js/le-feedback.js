@@ -8,9 +8,9 @@
   if (LE.fb || !d || !d.addEventListener || !w.Promise || !w.performance) return;
   var TAP = 'button,a[href],summary,label,[role="button"],[role="tab"],[role="menuitem"],[role="menuitemradio"],[role="option"],[role="switch"],[data-cmd],[data-act],[data-fb],input[type="button"],input[type="submit"]';
   var WAIT = 150, WORDS = 1000, LONG = 8000, DOG = 30000, DOG_X = 120000, GRACE = 90, TICK = 900;
-  var SAY = { tool: 'Getting this ready', net: 'Loading', file: 'Reading your file', save: 'Preparing your file', go: 'Opening the page' };
+  var SAY = { tool: 'Getting this ready', code: 'Getting this ready', net: 'Loading', file: 'Reading your file', save: 'Preparing your file', go: 'Opening the page' };
   var live = [], cur = null, last = null, down = null, note = null, noteFor = null, beatId = 0, touch = false;
-  var stats = { busy: 0, dog: 0 }, OWN = /\bis-(busy|loading|wait|working)\b/;
+  var stats = { busy: 0, dog: 0, land: 0, eaten: 0 }, OWN = /\bis-(busy|loading|wait|working)\b/;
   var mq = w.matchMedia ? w.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
   function now() { return w.performance.now(); }
   function tap(t) {
@@ -90,16 +90,21 @@
     n.style.top = Math.max(8, y) + 'px';
   }
   function label(P) { return (P.label || SAY[P.kind] || 'Working on it') + '…'; }
-  function add(P, p, kind, mine) {
+  function add(P, p, kind, mine, soft) {
     if (!P || P.dead || !p || typeof p.then !== 'function') return p;
+    if (soft && P.pick) return p;
     P.n++;
+    if (soft) P.pn = (P.pn || 0) + 1;
     P.life = now();
     if (kind && (!P.kind || mine)) P.kind = kind;
     if (mine) P.x = 1;
-    if (kind === 'tool' || kind === 'go') P.g = 1;
+    /* a second press is held back for a page change, and while the pressed command's own tool downloads (le-load.js) */
+    if (kind === 'go') P.g = 1;
+    if (p.leLoad) { P.g = 1; var ung = function () { P.g = 0; }; p.leLoad.then(ung, ung); }
     if (!P.b) {
       P.b = now();
       stats.busy++;
+      if (!seenT) seenT = setTimeout(look, 30);
       /* A control that draws its own spinner keeps it; the wait is still followed. */
       if (P.el.hasAttribute('aria-busy') || OWN.test(P.el.className)) { if (P.o) P.o.remove(); P.o = null; }
       else { P.aria = 1; P.el.setAttribute('data-le-fb', ''); P.el.setAttribute('aria-busy', 'true'); show(P, WAIT - (now() - P.t0)); }
@@ -107,6 +112,7 @@
     var end = function (bad) {
       return function (e) {
         P.life = now();
+        if (soft) P.pn--;
         if (bad && mine && !(e && e.name === 'AbortError')) P.bad = e || 1;
         if (--P.n <= 0) setTimeout(function () { if (P.n <= 0 && !P.dead) finish(P); }, GRACE);
       };
@@ -114,6 +120,52 @@
     p.then(end(0), end(1));
     return p;
   }
+  /* A press that has visibly done its job has no wait left to show. A dialog, menu or file picker that opened ends any
+     wait; a sheet, panel or message that appeared ends a wait that holds nothing but a promise the dispatcher found.
+     So a promise that settles only when that dialog closes never holds its button busy. */
+  var mo = null, seen = [], seenT = 0, OV = 'dialog[open],[role="dialog"],[role="alertdialog"],[role="menu"],[role="listbox"],[popover]';
+  function shown(n) { return !n.closest('.le-fb,.le-fb-note') && n.getClientRects().length && (!n.hasAttribute('popover') || n.matches(':popover-open')); }
+  function overs() { return [].filter.call(d.querySelectorAll(OV), shown); }
+  function big(n) {
+    if (!n || n.nodeType !== 1 || !n.isConnected || n.closest('.le-fb,.le-fb-note,[data-fb="off"]')) return 0;
+    if (live.some(function (P) { return P.el === n || P.el.contains(n); })) return 0;
+    var r = n.getBoundingClientRect();
+    if (r.width < 120 || r.height < 40 || r.bottom < 0 || r.top > w.innerHeight) return 0;
+    var cs = getComputedStyle(n);
+    return cs.visibility !== 'hidden' && +cs.opacity !== 0 && (n.parentNode === d.body || /fixed|absolute|sticky/.test(cs.position) || n.matches('[role="status"],[role="alert"],[aria-live]')) ? 1 : 0;
+  }
+  function land(P) { if (!P.dead && P.b && !P.go && !P.tk && !P.keep) { stats.land++; clear(P); } }
+  function look() {
+    seenT = 0;
+    var busyOnes = live.filter(function (P) { return P.b && !P.dead; });
+    if (!live.length) { seen.length = 0; if (mo) { mo.disconnect(); mo = null; } return; }
+    if (!busyOnes.length) return;
+    var ov = overs(), l = seen.splice(0, seen.length), isBig = -1;
+    busyOnes.forEach(function (P) {
+      if (!P.ov) P.ov = ov;
+      if (P.pick || ov.some(function (o) { return P.ov.indexOf(o) < 0 && !o.contains(P.el); })) return land(P);
+      if (P.n === P.pn) { if (isBig < 0) isBig = l.slice(-60).some(big) ? 1 : 0; if (isBig) land(P); }
+    });
+  }
+  function watch(P) {
+    P.ov = overs();
+    if (!live.some(function (x) { return x.b; })) seen.length = 0;
+    if (mo || !w.MutationObserver || !d.body) return;
+    mo = new MutationObserver(function (recs) {
+      recs.forEach(function (r) {
+        if (seen.length > 300) return;
+        if (r.type === 'attributes') seen.push(r.target); else [].forEach.call(r.addedNodes, function (n) { seen.push(n); });
+      });
+      if (!seenT) seenT = setTimeout(look, 30);
+    });
+    mo.observe(d.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['hidden', 'open', 'class', 'aria-hidden'] });
+  }
+  w.addEventListener('hashchange', function () { all(land); });
+  w.addEventListener('popstate', function () { all(land); });
+  if (w.HTMLInputElement) ['click', 'showPicker'].forEach(function (k) {
+    var f = w.HTMLInputElement.prototype[k];
+    if (f) w.HTMLInputElement.prototype[k] = function () { if (this.type === 'file') { all(land); if (cur) { cur.pick = 1; if (cur.o) cur.o.remove(); cur.o = null; } } return f.apply(this, arguments); };
+  });
   function finish(P) {
     if (P.ok) return tick(P);
     var bad = P.bad, el = P.el;
@@ -180,7 +232,7 @@
         if (P.o && OWN.test(el.className)) { P.o.remove(); P.o = null; }
         if (P.o) place(P);
         var age = P.cls ? 0 : t - P.b;
-        if (age > LONG && P.w !== 2) {
+        if (age > LONG && P.w !== 2 && P.n !== P.pn) {
           P.w = 2;
           words(P, P.pt || label(P), 'Still working. A slow connection or an older phone takes longer.', P.stop ? 'Stop' : '', function () { var s = P.stop; clear(P); if (s) s(); });
         } else if (age > WORDS && !P.w) { P.w = 1; words(P, P.pt || label(P)); }
@@ -196,6 +248,7 @@
     touch = e.pointerType === 'touch';
     if (e.button || !e.isPrimary) return;
     var t = tap(e.target);
+    soft(t);
     if (!t || find(t)) return;
     var P = down = press(t);
     show(P, WAIT);
@@ -205,6 +258,8 @@
     t.setAttribute('data-le-down', t.offsetHeight < 120 && t.offsetWidth < w.innerWidth * 0.7 ? '' : 'w');
     P.h = setTimeout(function () { if (down === P && !P.c && P.o) P.o.style.animationPlayState = 'paused'; }, 120);
   }, cap);
+  function soft(t) { all(function (P) { if (P.b && P.el !== t && P.n > 0 && P.n === P.pn) clear(P); }); }
+  d.addEventListener('keydown', function () { soft(); }, cap);
   function up(e) {
     var P = down;
     if (!P) return;
@@ -217,7 +272,9 @@
   d.addEventListener('pointercancel', up, cap);
   function open(P) {
     P.c = 1;
+    P.pick = 0;
     cur = last = P;
+    watch(P);
     /* Only work begun by the click itself belongs to it; later links of the chain join while it is still pending. */
     setTimeout(function () { if (cur === P && !P.n) cur = live.filter(function (x) { return x.n > 0; }).pop() || null; }, 0);
     setTimeout(function () { if (!P.n && !P.b && !P.tk && !P.dead) clear(P); }, 50);
@@ -226,7 +283,7 @@
     if (!e.isTrusted) return;
     var t = tap(e.target), P = t && find(t);
     if (!t) return;
-    if (P && P.b && P.n > 0 && (P.g || (P.x && now() - P.t0 >= WAIT))) { e.preventDefault(); e.stopImmediatePropagation(); return; }
+    if (P && P.b && P.n > 0 && now() - P.b < 1e4 && (P.g || (P.once && now() - P.t0 >= WAIT))) { stats.eaten++; e.preventDefault(); e.stopImmediatePropagation(); return; }
     if (!P) { P = press(t); show(P, WAIT); }
     open(P);
   }, true);
@@ -334,7 +391,7 @@
     if (!cur) return;
     recs.forEach(function (r) {
       [].forEach.call(r.addedNodes, function (n) {
-        if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && n.rel === 'stylesheet')) until(n, 'tool');
+        if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && n.rel === 'stylesheet')) until(n, 'code');
       });
     });
   }).observe(d.head, { childList: true });
@@ -383,11 +440,14 @@
     if (o.retry) P.retry = o.retry;
     if (o.cls) P.cls = o.cls;
     if (o.now) P.t0 = now() - WAIT;
+    if (o.once !== false) P.once = 1;
+    if (o.keep) P.keep = 1;
     return add(P, p, o.kind, 1);
   }
   LE.fb = {
     busy: busy,
-    track: function (p, el) { return el ? busy(el, p) : add(cur, p, '', 1); },
+    /* A promise the dispatcher found, not one a feature vouched for: it is followed, never guarded, and a rejection is not shown. */
+    track: function (p, el) { var P = el && el.isConnected ? find(el) || (cur && cur.el === el ? cur : press(el)) : cur; return add(P, p, '', 0, 1); },
     run: function (el, fn, o) {
       o = o || {};
       o.now = 1;

@@ -9,9 +9,10 @@
 :where(.dropzone, .tl-drop, [data-fb="wide"], li > a[href]):active, :where([data-le-down="w"]) { --le-fb-s: 0.985; }
 /* Controls that already press by transform keep their own amount. */
 :where(.btn, .sx-tb, .sx-iconbtn, .sx-tile, .sx-piece, .sx-chip, .pk-tile, .pk-chip, .pk-sw, .pk-iconbtn, .ps-ib, .ps-tile, .ps-chip, .pa-tile, .tl-chip, .tl-ibtn, .tl-rel, .tl-hub, .icon-btn, .le-icon, .le-search, .le-brand, .le-press, .ls-tile):active { --le-fb-s: 1; }
-/* On a phone sheet a control that changes size under the finger can lose the next tap (studio.css): it dims instead. */
+/* On a phone sheet a control that changes size under the finger can lose the next tap (studio.css): it dims instead
+   (by filter, which multiplies with an opacity the control already has, so a faint icon button dims too). */
 @media (pointer: coarse) {
-  :where(.sx-pop.is-sheet, #sx-panel-body, .ps-panel) :where(button, a[href], [role="button"], [data-cmd]):where(:not(:disabled)):where(:active, [data-le-down]) { scale: none; opacity: 0.72; }
+  :where(.sx-pop.is-sheet, #sx-panel-body, .ps-panel) :where(button, a[href], [role="button"], [data-cmd]):where(:not(:disabled)):where(:active, [data-le-down]) { scale: none; filter: opacity(0.7); }
 }
 
 /* Waiting: a veil and a moving bar laid over the very thing that was pressed (its size, corners and ink colour are set

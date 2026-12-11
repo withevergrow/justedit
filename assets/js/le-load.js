@@ -300,12 +300,14 @@
     var C = P._cmds = P._cmds || {};
     if (C[name]) return;
     var stub = C[name] = function (c, arg, el, e) {
-      return need(m.id).then(function () {
+      var got = need(m.id), run = got.then(function () {
         var f = (Ps()._cmds || {})[name];
         if (typeof f !== 'function' || f === stub) return;
         if (el && !el.isConnected) el = document.querySelector('[data-cmd="' + name + (arg != null && arg !== '' ? ':' + arg : '') + '"]') || document.querySelector('[data-cmd^="' + name + '"]') || el;
         return f(c, arg, el, e);
       }, function () { if (c && c.toast) c.toast('That tool did not download. Check your connection and try again.'); });
+      run.leLoad = got;   /* le-feedback.js: a second press is held back only while the tool itself downloads */
+      return run;
     };
     stub.__leStub = m.id;
   }

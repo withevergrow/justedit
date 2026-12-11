@@ -35,7 +35,18 @@ watched, and a press that finishes at once never shows a wait.
   When the last piece ends, it waits 90 ms for the next link of the chain before it calls the work finished.
 - **Promises a command returns are followed too.** The Design Studio's `cmd()` passes any thenable a command returns to
   `LE.fb.track(promise, el)`; the deferred-command stub in `le-load.js` returns its promise. A new command should
-  return its promise; that is all it has to do.
+  return its promise; that is all it has to do. Such a found promise is only followed: it never holds clicks back, a
+  rejection is not shown as a failure, and it never says "Still working".
+- **A press that has visibly done its job has no wait left.** Many commands return a promise that settles only when the
+  dialog, picker or editor they opened is closed. So: a dialog, menu, listbox or popover that was not there at the
+  press, or a file picker, ends any wait; a sheet, panel or message that appears (a positioned element of 120 x 40 px
+  or more, or a live region) ends a wait that holds nothing but found promises; so does `hashchange`/`popstate`; and so
+  does the next press elsewhere or any key. `LE.fb.busy(el, p, { keep: true })` opts a wait out of this.
+  `LE.fb.stats.land` counts these endings.
+- **Clicks are held back in three cases only**, and never for longer than 10 s: a page change is under way; the pressed
+  command's own tool is still downloading (`le-load.js` marks that promise); or a feature asked with `LE.fb.busy` /
+  `LE.fb.run` (pass `once: false` to allow repeats). Zoom, steppers, undo, next and previous, "add again" are never
+  held back. `LE.fb.stats.eaten` counts held clicks.
 - **Done** comes from `IT.download`, `IT.celebrate`, `IT.copy`, `navigator.clipboard.writeText`, or `LE.fb.ok`.
 - **It always ends**: on resolve or reject, when the control leaves the page (a redrawn toolbar's button with the same
   `data-cmd` or id takes the wait over), on `pageshow` from the back/forward cache, on Stop, and by a watchdog (30 s
