@@ -541,7 +541,7 @@
     { id: 'os.share-target', name: 'Receive photos from other apps', group: 'Offline and install', needs: ['share-target'], wants: ['standalone'], note: 'Works once JustEdit is installed.' },
     { id: 'os.file-handlers', name: 'Open files from the file manager', group: 'Offline and install', needs: ['file-handling'], wants: ['standalone'], note: 'Works once JustEdit is installed.' },
     /* On-device AI */
-    { id: 'ai.background-remover', name: 'Background remover', group: 'On-device AI', url: 'studio/?tool=cutout', needs: ['wasm', 'wasm-simd', 'worker', 'offscreen-canvas', 'createimagebitmap'], wants: ['cache-storage'], memoryMB: 400, downloadMB: 5, engineMB: 11, note: 'Larger, sharper options are in the studio.' },
+    { id: 'ai.background-remover', name: 'Background remover', group: 'On-device AI', url: 'studio/?tool=cutout', needs: ['wasm', 'wasm-simd', 'worker', 'offscreen-canvas', 'createimagebitmap'], wants: ['cache-storage'], memoryMB: 400, downloadMB: 5, engineMB: 2, note: 'Larger, sharper options are in the studio.' },
     /* Tools */
     { id: 'tool.image-compressor', name: 'Image compressor', group: 'Tools', url: 'image-compressor/', needs: ['canvas-2d'], wants: ['webp-encode'] },
     { id: 'tool.image-converter', name: 'Image converter', group: 'Tools', url: 'image-converter/', needs: ['canvas-2d'], wants: ['webp-encode'] },
@@ -1019,7 +1019,7 @@
   function rowHTML(r) {
     var d = r.def || {};
     var meta = [];
-    if (d.downloadMB) meta.push('Downloads ' + sizeText(d.downloadMB) + ' once' + (d.engineMB ? ', plus the AI engine (' + sizeText(list(d.wants).indexOf('webgpu') >= 0 && has('webgpu') === true ? 29 : d.engineMB) + ' once, shared by the AI tools)' : ''));
+    if (d.downloadMB) meta.push('Downloads ' + sizeText(d.downloadMB) + ' once' + (d.engineMB ? ', plus the AI engine (' + sizeText(list(d.wants).indexOf('webgpu') >= 0 && has('webgpu') === true ? 4 : d.engineMB) + ' once, shared by the AI tools)' : ''));
     var reasons = r.status === 'ok' ? (r.reasons.length ? r.reasons : []) : r.reasons;
     /* Short form here; the full sentence is in "Works better in" and in the gate. */
     var named = r.suggest.filter(function (s) { return s.browser; }).map(function (s) { return s.browser; });

@@ -422,7 +422,7 @@
     return ['', ''];
   }
   /* Whole MB the first use downloads: the option itself plus its engine when missing. */
-  function engineBytes(m) { return m.runtime === 'webgpu' ? 28747738 : 11210254; }
+  function engineBytes(m) { return m.runtime === 'webgpu' ? 4182412 : 1801878; }
   function mbOf(m, engineMissing) {
     var engine = engineMissing ? engineBytes(m) : 0;
     return Math.max(1, Math.round(((m.bytes || (m.downloadMB || 0) * 1e6) + engine) / 1e6));

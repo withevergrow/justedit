@@ -11,6 +11,7 @@
  */
 (function () {
   'use strict';
+  try { importScripts('le-ai-engine.js'); } catch (e) { /* the engine then comes from its full file */ }
   importScripts('le-inpaint-core.js');
   var C = self.LEInpaintCore, SIDE = 512;
   var ort = null, session = null, kind = 'migan', ep = 'wasm';
@@ -39,6 +40,7 @@
        from 49 s to 7 s on the same machine. */
     var opts = { executionProviders: [ep], graphOptimizationLevel: 'all', logSeverityLevel: 3 };
     if (kind === 'lama') opts.freeDimensionOverrides = { batch: 1, batch_size: 1 };
+    if (self.LEAiEngine) await self.LEAiEngine.ready(ort.env.wasm.wasmPaths.wasm);
     session = await ort.InferenceSession.create(new Uint8Array(m.bytes), opts);
     return { ep: ep, threads: ort.env.wasm.numThreads, ms: performance.now() - t0, inputs: session.inputNames, outputs: session.outputNames };
   }

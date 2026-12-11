@@ -9,6 +9,7 @@
  */
 (function () {
   'use strict';
+  try { importScripts('le-ai-engine.js'); } catch (e) { /* the engine then comes from its full file */ }
 
   var ort = null, session = null, spec = null, ep = 'wasm', inName = '', outName = '';
 
@@ -105,6 +106,7 @@
     ort.env.wasm.proxy = false;
     var threads = (self.crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined') ? Math.max(1, m.threads || 1) : 1;
     ort.env.wasm.numThreads = threads;
+    if (self.LEAiEngine) await self.LEAiEngine.ready(ort.env.wasm.wasmPaths.wasm);   /* the compressed copy of the engine, when there is a good one */
     var t1 = now();
     try {
       var u8 = new Uint8Array(m.bytes), patched = 0;

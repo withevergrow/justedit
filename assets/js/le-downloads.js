@@ -501,26 +501,35 @@
     if (p.indexOf('/assets/photos/') >= 0) return Promise.resolve(CACHES.photos);
     return appCache();
   }
+  /* The AI engine has a compressed copy (le-ai-engine.js). → true when it is on this device now. */
+  function engineFile(f, signal, onBytes) {
+    if (!/\/vendor\/ort[\w-]*\/[\w.-]+\.wasm$/.test(f.u)) return Promise.resolve(false);
+    var lazy = window.LEAiEngine ? Promise.resolve() : LE.lazy ? LE.lazy(abs('assets/js/le-ai-engine.js')) : Promise.reject();
+    return Promise.resolve(lazy).then(function () { return window.LEAiEngine.download(abs(f.u), { signal: signal, onBytes: onBytes }); }).catch(function () { return false; });
+  }
   function fetchFiles(id, files, signal, t) {
     var chain = Promise.resolve();
     var got = 0;
     files.forEach(function (f) {
       chain = chain.then(function () {
         if (signal && signal.aborted) throw new DOMException('Paused', 'AbortError');
-        return fetch(abs(f.u), { signal: signal, credentials: 'same-origin' }).then(function (res) {
-          if (!res.ok) throw new Error('Could not download ' + f.u + ' (' + res.status + ')');
-          return res.blob();
-        }).then(function (b) {
-          if (f.raw && b.size !== f.raw) throw new Error('Incomplete download: ' + f.u);
-          got += b.size;
-          if (t) t.progress(got);
-          var hd = { 'content-type': b.type || 'application/octet-stream', 'x-le-bytes': String(b.size), 'x-le-at': String(Date.now()) };
-          if (f.model) hd['x-le-model'] = f.model;
-          return homeOf(f.u).then(function (name) { return caches.open(name).then(function (c) { return c.put(abs(f.u), new Response(b, { headers: hd })); }); });
-        });
+        return engineFile(f, signal, function (n) { got += n; if (t) t.progress(got); }).then(function (done) { return done ? null : fetchOne(f, signal); });
       });
     });
     return chain;
+    function fetchOne(f, signal) {
+      return fetch(abs(f.u), { signal: signal, credentials: 'same-origin' }).then(function (res) {
+        if (!res.ok) throw new Error('Could not download ' + f.u + ' (' + res.status + ')');
+        return res.blob();
+      }).then(function (b) {
+        if (f.raw && b.size !== f.raw) throw new Error('Incomplete download: ' + f.u);
+        got += b.size;
+        if (t) t.progress(got);
+        var hd = { 'content-type': b.type || 'application/octet-stream', 'x-le-bytes': String(b.size), 'x-le-at': String(Date.now()) };
+        if (f.model) hd['x-le-model'] = f.model;
+        return homeOf(f.u).then(function (name) { return caches.open(name).then(function (c) { return c.put(abs(f.u), new Response(b, { headers: hd })); }); });
+      });
+    }
   }
   /* Fonts used by designs saved here: loaded through LE.fonts (which keeps them offline). Only where the font module runs. */
   function fontsOfDesigns(signal) {

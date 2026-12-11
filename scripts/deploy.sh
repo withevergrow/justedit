@@ -21,6 +21,11 @@
 #   --templates   Publish the template gallery only (docs/TEMPLATE-CATALOG.md): designs, thumbnails, index.json, the catalog
 #                 shards, then the catalog pointer; invalidates the pointer only. No app release: the service worker and
 #                 the code are not touched, and open apps pick the new templates up on their next check.
+#   --engine      Publish the compressed AI engine only (docs/DEPLOY.md, "The compressed AI engine"): the copies, checked live,
+#                 then the switch assets/engine/engine.json. With the switch at false: the switch alone, so the copies are
+#                 off for everyone within a minute. No build, no other file.
+#   --origin      The live address the copies are checked at after upload (default: https://justedit.io, or
+#                 https://agents.justedit.io with --target agents; LE_ORIGIN). Name it for a staging bucket.
 #
 # Upload order matters: long-lived assets first, code next, pages and the service worker last,
 # so a visitor never gets a new page that points at a file that is not there yet.
@@ -36,6 +41,8 @@ FULL=0
 BUILD=1
 TARGET="${LE_TARGET:-site}"
 TEMPLATES=0
+ENGINE=0
+ORIGIN="${LE_ORIGIN:-}"
 
 while [ $# -gt 0 ]; do
   case "$1" in
@@ -50,12 +57,16 @@ while [ $# -gt 0 ]; do
     --full) FULL=1; shift ;;
     --skip-build) BUILD=0; shift ;;
     --templates) TEMPLATES=1; shift ;;
-    -h|--help) sed -n '2,26p' "$0"; exit 0 ;;
+    --engine) ENGINE=1; BUILD=0; shift ;;
+    --origin) ORIGIN="$2"; shift 2 ;;
+    -h|--help) sed -n '2,31p' "$0"; exit 0 ;;
     *) echo "Unknown option: $1 (try --help)" >&2; exit 2 ;;
   esac
 done
 
 case "$TARGET" in site|agents) ;; *) echo "--target must be site or agents, not: $TARGET" >&2; exit 2 ;; esac
+[ -n "$ORIGIN" ] || { [ "$TARGET" = agents ] && ORIGIN="https://agents.justedit.io" || ORIGIN="https://justedit.io"; }
+if [ "$ENGINE" = 1 ] && { [ "$TEMPLATES" = 1 ] || [ "$MODELS" = 1 ] || [ "$DELETE" = 1 ]; }; then echo "--engine goes on its own (with --target)." >&2; exit 2; fi
 if [ "$TEMPLATES" = 1 ]; then
   [ "$TARGET" = site ] || { echo "--templates publishes to the site (justedit.io) only." >&2; exit 2; }
   [ "$MODELS" = 0 ] && [ "$DELETE" = 0 ] || { echo "--templates cannot be combined with --models or --delete." >&2; exit 2; }
@@ -92,7 +103,7 @@ elif [ "$BUILD" = 1 ]; then
   node scripts/build.js
 fi
 # Chinese, Japanese and Korean fonts are not in git (docs/FONTS.md); fetch them once, pinned by scripts/fonts/lock.json.
-if [ "$TARGET" != templates ] && [ ! -f assets/fonts/cjk/available.json ]; then
+if [ "$TARGET" != templates ] && [ "$ENGINE" = 0 ] && [ ! -f assets/fonts/cjk/available.json ]; then
   if [ "$DRY" = 1 ]; then echo "  would run: node scripts/fetch-fonts.js --cjk"
   else echo "== Fetching the CJK fonts"; node scripts/fetch-fonts.js --cjk || echo "Warning: CJK fonts not fetched; the app shows them as not available." >&2; fi
 fi
@@ -136,12 +147,14 @@ COMMON=(--no-follow-symlinks --only-show-errors --no-progress)
 NEVER=(--exclude "secrets/*" --exclude "*.key.json" --exclude "*.key" --exclude ".env*" --exclude ".git/*" --exclude ".claude/*" --exclude "node_modules/*" --exclude "scripts/*" --exclude "tests/*" --exclude "tools/*/*" --exclude "labs/*" --exclude "assets/js/expert/mock-fx.js"
        --exclude "docs/*" --exclude "infra/*" --exclude "*.md" --exclude ".gitignore" --exclude ".gitattributes" --exclude "LICENSE" --exclude ".nojekyll" --exclude "*.DS_Store"
        --exclude "assets/models/local/*" --exclude "assets/data/templates/gallery/previews/_sheet.html"
+       --exclude "assets/engine/*"
        --exclude ".benchtmp/*" --exclude "dist/*" --exclude "models/*" --exclude "*.part" --exclude ".vscode/*" --exclude ".idea/*")
 # The guides published as plain Markdown at their repository paths, on the site and on agents.justedit.io alike.
 # llms.txt, the agent guides and the agent kit link every one of them: a guide linked from a published one goes here.
 PUBLIC_DOCS=(AGENT-GUIDE AGENT-CLI AGENT-SETUP AGENT-COVERAGE DESIGN-AS-CODE FORMAT-DESIGN FORMAT-WORKFLOW FORMAT-PDF-WORKFLOW FORMAT-BRAND
              EMBED FX-REFERENCE FX-AUTHORING EXPERT-MODE RAW-HDR SHAPES MOCKUPS CHARTS QR VARIABLES VECTOR)
 DOC_INCLUDES=(); for d in "${PUBLIC_DOCS[@]}"; do DOC_INCLUDES+=(--include "docs/$d.md"); done
+# assets/engine/ only goes up through engine_up and engine_switch below: a Brotli file without its header is garbage.
 # dist/ (model backups) and models/ only go up through --models below, never with the site passes or --delete.   # evaluation downloads and model sources (scripts/fetch-models.js), never shipped
 
 # Cache classes. The service worker keeps installed copies fresh, so code only needs a short HTTP cache.
@@ -238,10 +251,41 @@ catalog_up() {
   run "${AWS[@]}" s3 cp "$TPL/catalog.json" "$DEST/$TPL/catalog.json" --cache-control "$CC_POINTER" --content-type "application/json" "${COMMON[@]}"
 }
 
-if [ "$TARGET" != templates ]; then
-  node scripts/check-deploy-assets.js
+# The AI engine's compressed copies: new addresses nothing points at yet, sent with their header, then asked for at the live
+# address and compared with the engine. If anything is wrong the deploy stops here, before any page or code goes up.
+engine_on() { node -e "process.exit(JSON.parse(require('fs').readFileSync('assets/engine/engine.json','utf8')).compressed === true ? 0 : 1)"; }
+engine_up() {
+  if ! engine_on; then echo "== The compressed AI engine is switched off (assets/engine/engine.json); its copies are left alone"; return 0; fi
+  echo "== AI engine, compressed copies (br, $CC_YEAR)"
+  node scripts/engine-files.js check || exit 1
+  local f try
+  for f in $(node scripts/engine-files.js list); do
+    run "${AWS[@]}" s3 cp "$f" "$DEST/$f" --content-encoding br --content-type "application/wasm" --cache-control "$CC_YEAR" "${COMMON[@]}"
+  done
+  if [ "$DRY" = 1 ]; then echo "  would run: node scripts/engine-files.js verify $ORIGIN"; return 0; fi
+  for try in 1 2 3 4; do
+    node scripts/engine-files.js verify "$ORIGIN" && return 0
+    [ "$try" = 4 ] || { echo "   trying again in 20 s"; sleep 20; }
+  done
+  echo "Stopped: $ORIGIN does not send the compressed AI engine rightly. Nothing else was uploaded, and the site is as it was." >&2
+  echo "To deploy without it: set \"compressed\" to false in assets/engine/engine.json. For a staging bucket: --origin https://..." >&2
+  exit 1
+}
+engine_switch() {
+  echo "-- $CC_POINTER (application/json): assets/engine/engine.json"
+  run "${AWS[@]}" s3 cp assets/engine/engine.json "$DEST/assets/engine/engine.json" --cache-control "$CC_POINTER" --content-type "application/json" "${COMMON[@]}"
+}
+
+if [ "$ENGINE" = 1 ]; then
+  engine_up
+  engine_switch
+  TARGET=engine
 fi
-find_changed
+if [ "$TARGET" != templates ] && [ "$TARGET" != engine ]; then
+  node scripts/check-deploy-assets.js
+  engine_up
+fi
+[ "$TARGET" = engine ] || find_changed
 
 if [ "$TARGET" = agents ]; then
   # agents.justedit.io: only what agents load. Same cache classes and NEVER excludes as the site.
@@ -258,6 +302,7 @@ if [ "$TARGET" = agents ]; then
   pass "$CC_MONTH" "text/javascript; charset=utf-8" "assets/*.mjs"
   runtime_assets_up
   pass "$CC_CODE" "" "assets/js/*" "assets/css/*"
+  engine_switch
   catalog_up
   # The agents worker's CRITICAL_AGENTS (scripts/build.js) needs studio/, offline.html and manifest.webmanifest; 404.html is the error page.
   pass "$CC_PAGE" "application/manifest+json" "manifest.webmanifest" "manifest-design.webmanifest"
@@ -328,6 +373,7 @@ pass "$CC_MONTH" "" "assets/vendor/*" "assets/icons/*"
 runtime_assets_up
 # 4. Code.
 pass "$CC_CODE" "" "assets/js/*" "assets/css/*"
+engine_switch
 # Page scripts and styles that sit next to their page.
 pass "$CC_CODE" "text/javascript; charset=utf-8" "fonts/*.js" "photo-privacy/*.js" "verify/*.js"
 pass "$CC_CODE" "text/css; charset=utf-8" "fonts/*.css"
@@ -397,17 +443,19 @@ if [ -n "$DIST" ]; then
   # Pages are no-cache and /studio/* is capped at 60 s at the edge, so these paths cover what visitors fetch first.
   # Models and wasm are never invalidated (content-addressed). Photos, images and fonts are: one wildcard path each.
   # Each path counts once for billing (the first 1000 paths a month are free).
-  if [ "$TARGET" = templates ]; then
+  if [ "$TARGET" = engine ]; then
+    INV=("/assets/engine/engine.json")
+  elif [ "$TARGET" = templates ]; then
     # Shards are new names (nothing to invalidate); index.json, designs and thumbnails may change in place.
     INV=("/$TPL/catalog.json" "/$TPL/index.json" "/$TPL/t/*" "/$TPL/previews/*")
   elif [ "$TARGET" = agents ]; then
     INV=("/studio/*" "/sw.js" "/manifest*" "/llms.txt" "/agent-kit/*" "/docs/*" "/schema/*" "/downloads/*"
-         "/assets/js/*" "/assets/css/*" "/assets/data/*" "/assets/i18n/*" "/assets/media/*" "/assets/photos/*" "/assets/img/*" "/assets/fonts/*")
+         "/assets/js/*" "/assets/css/*" "/assets/data/*" "/assets/i18n/*" "/assets/media/*" "/assets/photos/*" "/assets/img/*" "/assets/fonts/*" "/assets/engine/engine.json")
     if [ "$MODELS" = 1 ]; then INV+=("/models/manifest.json"); fi
   else
   INV=("/" "/index.html" "/404.html" "/offline.html" "/sw.js" "/manifest*" "/robots.txt" "/sitemap.xml" "/llms.txt"
        "/studio/*" "/pdf-studio/*" "/embed/*" "/assets/js/*" "/assets/css/*" "/assets/data/*" "/assets/i18n/*"
-       "/assets/photos/*" "/assets/img/*" "/assets/fonts/*" "/assets/media/*" "/assets/icons/*")
+       "/assets/photos/*" "/assets/img/*" "/assets/fonts/*" "/assets/media/*" "/assets/icons/*" "/assets/engine/engine.json")
   fi
   if [ "$DRY" = 1 ]; then
     printf '  would run:'; printf ' %q' "${AWS[@]}" cloudfront create-invalidation --distribution-id "$DIST" --paths "${INV[@]}"; printf '\n'

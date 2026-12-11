@@ -1411,7 +1411,7 @@
     }
     /* The AI remover is its own panel (le-studio-cutout.js); this used to say it was not available, which was never true. */
     sb.appendChild(btn(c, 'Remove any background with AI', 'wand', 'btn btn-ghost btn-sm sx-block', function () { c.openPanel('cutout'); }));
-    sb.appendChild(note(c, 'For people, products and busy scenes. Runs on this device; the first use downloads about 16 MB once.', 'is-muted'));
+    sb.appendChild(note(c, 'For people, products and busy scenes. Runs on this device; the first use downloads about 6 MB once.', 'is-muted'));
     body.appendChild(s);
   }
   function guessBg(c, img) {

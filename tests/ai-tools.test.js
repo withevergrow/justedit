@@ -59,8 +59,8 @@ cases['cards are grouped by intent, named verb-first, with plain status chips an
   await page.waitForFunction(() => document.querySelector('.ai-card[data-tool="removebg"] .ai-chip').textContent !== 'Needs a photo');
   await page.waitForTimeout(200);
   const chips = await page.$$eval('.ai-card', (els) => Object.fromEntries(els.map((e) => [e.dataset.tool, e.querySelector('.ai-chip').textContent])));
-  h.assert.equal(chips.removebg, 'Download 55 MB once');
-  h.assert.equal(chips.upscale, 'Download 16 MB once');
+  h.assert.equal(chips.removebg, 'Download 46 MB once');
+  h.assert.equal(chips.upscale, 'Download 7 MB once');
   h.assert.equal(chips.enhance, 'Ready');
   h.assert(await page.$('.ai-for'), 'the "selected photo" strip shows');
   h.assert.noErrors(page);

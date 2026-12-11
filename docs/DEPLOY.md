@@ -45,6 +45,8 @@ Options:
 | `--models` | With `--target agents`, also upload `dist/models-backup/models/` to `s3://<bucket>/models/` (section 4h). |
 | `--delete` | Files were removed or renamed in the repository and should disappear from the site too. |
 | `--full` | You changed cache lifetimes or content types in the script. A normal deploy skips files whose size and date did not change, so their headers would not update. |
+| `--engine` | Publish only the compressed AI engine and its switch (section 3). |
+| `--origin URL` | The live address to check the engine at, for a staging bucket. |
 | `--skip-build` | You already ran `node scripts/build.js` and want exactly that `sw.js`. |
 
 After a deploy, open the site, then open it again: installed copies show **"A new version of JustEdit is ready"** and update when the person taps **Update now** (or by themselves the next time no tab has work open).
@@ -58,7 +60,8 @@ After a deploy, open the site, then open it again: installed copies show **"A ne
 | `assets/data/**/*.json` (icon packs, collage layouts) | `max-age=86400, stale-while-revalidate=604800` | Large, change rarely; the app also refreshes them in the background. |
 | `assets/vendor/*`, `assets/icons/*`, `assets/screenshots/*` | `max-age=2592000` (30 days) | Stable, but names are not versioned, so not "immutable". |
 | `assets/fonts/*`, `assets/photos/*`, `assets/img/*`, `assets/media/*` | `max-age=2592000` (30 days) | These files can change in place. |
-| `*.wasm` (the AI engine in `assets/vendor/ort/`), `*.onnx` | `max-age=31536000, immutable` | Content never changes under the same name. **If you ever replace one of these, give it a new file name.** |
+| `assets/engine/engine.json` (switch for the compressed AI engine) | `max-age=60` | Must reach everyone within a minute. |
+| `*.wasm` (the AI engine in `assets/vendor/ort/` and its copies in `assets/engine/`), `*.onnx` | `max-age=31536000, immutable` | Content never changes under the same name. **If you ever replace one of these, give it a new file name.** |
 
 Content types the CLI would get wrong are set explicitly: `manifest.webmanifest` and `manifest-*.webmanifest` → `application/manifest+json`, `*.wasm` → `application/wasm`, `*.onnx` → `application/octet-stream`, `*.mjs` → `text/javascript`, `*.jerecipe` → `application/vnd.justedit.recipe+json`, `*.jepack` → `application/vnd.justedit.pack+zip` (and the older `*.leworkflow` and `*.leproject`, which keep their `vnd.localeditor` types), graphics data → `application/json`.
 
@@ -74,6 +77,17 @@ PYTHON=~/le-models-venv/bin/python node scripts/fetch-models.js pro      # about
 ```
 
 If they are missing, `deploy.sh` prints a warning, keeps any copies already in the bucket (also with `--delete`), and the app shows those options as "Not available on this copy of the app". The WebGPU engine they need (`assets/vendor/ort-webgpu/`, 29 MB, 7 MB compressed) is in the repository.
+
+### The compressed AI engine (`assets/engine/`)
+
+The two engine files are over 10 MB, so CloudFront sends them uncompressed (11.2 and 28.7 MB). `assets/engine/` holds a Brotli copy of each (1.8 and 4.2 MB), made by `node scripts/engine-files.js build` and committed. `assets/js/le-ai-engine.js` names them (address, sizes, SHA-256) and is the only code that asks for them.
+
+- **How a copy is used.** A worker that starts the AI first looks in Cache Storage for the full file. If it is not there it asks `engine.json` whether the copies are on, downloads the copy, and checks every byte on the way into Cache Storage: HTTP 200, the start of a WebAssembly file, the exact length, the SHA-256. The good file is kept under the full file's address. Any problem (no file, wrong header, damaged, no bytes for 15 seconds, no room) leaves nothing behind, and the full file is used at its old address, the old way. That copy is then left alone on that device for 12 hours.
+- **Headers.** `Content-Encoding: br`, `Content-Type: application/wasm`, one year, immutable. Only `engine_up` in `deploy.sh` uploads them; every other pass excludes `assets/engine/*`. Never copy that folder up by hand: without the header the files are useless (the app notices and uses the full file).
+- **On a deploy** they go up first. `deploy.sh` then asks the live site for them and compares what arrives with the engine, and stops before anything else goes up if it is not right. A staging bucket needs its address: `--origin https://xxxx.cloudfront.net`.
+- **Switching it off at once:** set `assets/engine/engine.json` to `{ "compressed": false }`, then `scripts/deploy.sh --engine --apply ...` (and the same with `--target agents`). It uploads that one file. It is at most a minute old anywhere, and never kept by the app, so the next download everywhere uses the full file. Nothing needs a release. Devices that already have the engine are not affected. Back on: `true`, and the same command. While it is off, the sizes the app shows for the engine (2 and 4 MB) are too small.
+- **A new engine version:** new file name for the engine (as always), update `SHORT` in `scripts/engine-files.js`, run its `build`, paste what it prints into `le-ai-engine.js`, and update the sizes `tests/info-truth.test.js` names.
+- **Your own host:** a server that cannot send the header needs nothing: the app sees that the bytes are not the engine and uses the full file. Set `compressed` to `false` there to save it asking.
 
 ### Model downloads from Hugging Face, with this site as the fallback
 

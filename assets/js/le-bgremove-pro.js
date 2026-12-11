@@ -67,7 +67,7 @@
        generic one otherwise). The WebGPU probe is asynchronous; LE.bgRemove.support() uses checkAsync. */
     var defs = global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || [];
     var sdef = { id: d.supportId, name: 'Background remover: ' + d.label.toLowerCase(), group: 'On-device AI', needs: NEEDS.slice(), wants: ['device-memory-4gb', 'cache-storage'],
-      memoryMB: d.memoryMB, downloadMB: d.downloadMB, engineMB: 29, note: d.bestFor + '. Uses the graphics card.' };
+      memoryMB: d.memoryMB, downloadMB: d.downloadMB, engineMB: 4, note: d.bestFor + '. Uses the graphics card.' };
     if (!defs.some(function (x) { return x && x.id === sdef.id; })) defs.push(sdef);   /* le-support.js turns push() into define() */
   });
   DEFS.forEach(function (d) {
