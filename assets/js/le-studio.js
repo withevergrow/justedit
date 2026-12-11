@@ -283,9 +283,12 @@
 
   var scene = new LE.Scene({ el: E.sceneEl, width: 1080, height: 1080, background: { type: 'color', color: '#ffffff' } });
   scene.baseResolver = function () { return S.baseId || null; };
-  /* A cut-out photo on the plain page downloads see-through (le-studio-export.js, cutoutPage), so the canvas shows a
-     checkerboard there instead of a white page. */
-  scene.seeThrough = function () {
+  /* A cut-out photo on the plain page downloads see-through (le-studio-export.js, cutoutPage). The canvas shows the
+     white page with a line that says so and offers a background (le-studio-lazy.js, the cut-out bar); the checkerboard
+     is for the person who chose "Keep it see-through" there (S.cutKeep). scene.cutPlain: the case itself. */
+  S.cutKeep = lsGet('le-cut-keep', {});
+  scene.seeThrough = function () { return scene.cutPlain() && !!S.cutKeep[S.project ? S.project.id : '']; };
+  scene.cutPlain = function () {
     var bg = scene._doc.background;
     if (bg && (bg.type !== 'color' || bg.spec || !/^#fff(fff)?$/i.test(bg.color || '#fff'))) return false;
     var b = baseLayer();
@@ -2338,6 +2341,8 @@
     E.chips._key = key;
     E.chips.innerHTML = (many ? '<button type="button" class="sx-chipbtn" data-cmd="pages" aria-label="Pages" aria-haspopup="dialog">' + ic('pages') + '<span>' + (p.activePage + 1) + ' / ' + p.pages.length + '</span></button>' : '') +
       (p && !S.autoFit ? '<button type="button" class="sx-chipbtn" data-cmd="fit" aria-label="Fit to screen">' + ic('fit') + '<span>Fit</span></button>' : '');
+    /* the selection's handles keep out from under the chips (le-objects.js, keepClear) */
+    if (scene.keepClear) scene.keepClear('chips', E.chips.firstChild && E.chips.offsetWidth ? [{ right: 8, bottom: 8, w: E.chips.offsetWidth, h: E.chips.offsetHeight }] : []);
   }
   function paintZoom() {
     paintChips();

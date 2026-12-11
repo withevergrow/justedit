@@ -1286,6 +1286,24 @@ select.sx-input { padding-right: 28px; }
 .sx-more-item[aria-pressed="true"] { border-color: var(--amethyst); background: var(--accent-soft); }
 .sx-more-item:hover { background: var(--surface-2); }
 
+/* The cut-out bar (le-studio-lazy.js): one line and four choices over the canvas after Remove background. */
+.sx-cutbar {
+  position: absolute; z-index: 6; top: 8px; left: 50%; transform: translateX(-50%); width: max-content; max-width: min(560px, calc(100% - 16px));
+  padding: 10px 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--ink);
+  box-shadow: var(--shadow-sm, 0 2px 8px rgba(0, 0, 0, 0.12)); font: 500 13px/1.35 var(--font);
+}
+.sx-cutbar[hidden] { display: none; }
+.sx-cutbar p { margin: 0 0 8px; }
+.sx-cutbar-row { display: flex; flex-wrap: wrap; gap: 6px; }
+.sx-cutbar-btn {
+  flex: none; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface-2, var(--surface));
+  color: var(--ink); font: 650 13px var(--font); cursor: pointer; white-space: nowrap; -webkit-user-select: none; user-select: none;
+  transition: transform 160ms ease-out;
+}
+@media (hover: hover) and (pointer: fine) { .sx-cutbar-btn:hover { border-color: var(--amethyst); } }
+.sx-cutbar-btn:active { transform: scale(0.97); }
+.sx-cutbar-btn:focus-visible { outline: 2px solid var(--amethyst); outline-offset: 2px; }
+
 /* Canvas chips (phone): page pill and Fit after zooming. */
 .sx-stage-chips { display: none; }
 @media (max-width: 767px) {

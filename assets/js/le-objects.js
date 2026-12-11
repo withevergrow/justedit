@@ -4534,8 +4534,21 @@
     var cx = (bx.x || 0) + w / 2, cy = (bx.y || 0) + h / 2;
     var M = 22, x0 = M, y0 = M, x1 = vw - M, y1 = vh - M;
     function toView(u, v) { var dx = u - w / 2, dy = v - h / 2; return { x: cx + dx * c - dy * s, y: cy + dx * s + dy * c }; }
-    function inside(p) { return p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1; }
-    function clampTo(p) { return { x: Math.min(x1, Math.max(x0, p.x)), y: Math.min(y1, Math.max(y0, p.y)) }; }
+    /* what the host has laid over the view (keepClear): a handle's 44 px target stays out of it */
+    var keep = (this._keepClear || []).map(function (k) {
+      var kx = k.right != null ? vw - k.right - k.w : k.x, ky = k.bottom != null ? vh - k.bottom - k.h : k.y;
+      return { l: kx - M, t: ky - M, r: kx + k.w + M, b: ky + k.h + M };
+    });
+    function free(p) { for (var i = 0; i < keep.length; i++) if (p.x > keep[i].l && p.x < keep[i].r && p.y > keep[i].t && p.y < keep[i].b) return keep[i]; return null; }
+    function inside(p) { return p.x >= x0 && p.x <= x1 && p.y >= y0 && p.y <= y1 && !free(p); }
+    function clampTo(p) {
+      var q = { x: Math.min(x1, Math.max(x0, p.x)), y: Math.min(y1, Math.max(y0, p.y)) }, k = free(q);
+      if (!k) return q;
+      /* out of it by the shortest way that stays in the view */
+      var out = [{ x: k.l, y: q.y }, { x: k.r, y: q.y }, { x: q.x, y: k.t }, { x: q.x, y: k.b }].filter(function (o) { return o.x >= x0 && o.x <= x1 && o.y >= y0 && o.y <= y1; });
+      out.sort(function (a, b) { return Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y); });
+      return out[0] || q;
+    }
     function put(name, u, v, p, q) {
       var n = H[name], dx = q.x - p.x, dy = q.y - p.y, t = '';
       /* back into the box's frame, from the handle's own place (CSS left/top) */
@@ -4581,6 +4594,16 @@
       if (a) a.style.transform = it;
       if (b) b.style.transform = it;
     }
+  };
+  /* For the host: boxes it has laid over the view (a Fit chip, a page pill), which the handles keep out of. Each is
+     { x, y, w, h } in the view's own pixels, or anchored to its far edges with { right, bottom, w, h }. `who` names
+     the caller, so that one caller's boxes replace only its own. */
+  P.keepClear = function (who, list) {
+    var all = this._keeps = this._keeps || {}, out = [];
+    all[who] = (list || []).filter(function (k) { return k && k.w > 0 && k.h > 0; });
+    Object.keys(all).forEach(function (k) { out = out.concat(all[k]); });
+    this._keepClear = out;
+    this._layout();
   };
   /* Each handle's own place in the stylesheet: [share of width, share of height, px, px]. */
   var BASE = { nw: [0, 0, 0, 0], n: [0.5, 0, 0, 0], ne: [1, 0, 0, 0], e: [1, 0.5, 0, 0], se: [1, 1, 0, 0], s: [0.5, 1, 0, 0], sw: [0, 1, 0, 0], w: [0, 0.5, 0, 0],
@@ -4752,8 +4775,9 @@
   /* A second finger. */
   P._second = function (p, first, now) {
     var g = this._gesture, t = g && g.type;
-    /* The first has rested (a palm, a holding thumb) or has been silent too long: this one works alone. */
-    if ((g && STILL[t] && !g.moved && now - first.t0 > REST_MS) || now - first.t > STALE_MS) {
+    /* The first has rested where it came down (a palm, the thumb of the hand that holds the phone) or has been silent
+       too long: this one works alone. */
+    if ((!first.far && first.type === 'touch' && now - first.t0 > REST_MS) || now - first.t > STALE_MS) {
       first.off = true;
       this._finish(false);
       this._first(p.ev);
@@ -4945,7 +4969,10 @@
   P._move = function (e) {
     if (this._dead) return;
     var p = this._pointers[e.pointerId];
-    if (p) { p.x = e.clientX; p.y = e.clientY; p.t = Date.now(); p.loose = false; }
+    if (p) {
+      p.x = e.clientX; p.y = e.clientY; p.t = Date.now(); p.loose = false;
+      if (!p.far && Math.hypot(p.x - p.ev.clientX, p.y - p.ev.clientY) >= SLOP.touch) p.far = true;
+    }
     if (PACED[this._gesture ? this._gesture.type : 'hover']) {
       if (this._paceRaf) { this._pend = e; return; }
       this._paceArm();
@@ -5272,7 +5299,6 @@
     var roots = this._roots(this._sel).map(function (id) { return self._find(id); }).filter(function (l) { return l && !self._locked(l) && l.w && l.h; });
     if (!roots.length) return null;
     if (g0 && (g0.type === 'move' || (STILL[g0.type] && !g0.additive && this._sel.indexOf(g0.sid) >= 0))) return roots;
-    if (g0 && STILL[g0.type]) return null;   /* the first finger is on something else */
     var pad = 28 / (this._zoom || 1);
     var pts = [two.a, two.b, two.mid].map(function (q) { return self._cssToDoc(q.x, q.y); });
     var near = pts.some(function (q) {

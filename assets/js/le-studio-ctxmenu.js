@@ -368,6 +368,20 @@
     if (!c || !c.S.project) return;
     if (c.S.tool && c.S.tool !== 'select') return;
     if (now() - M.openedAt < 450 && (M.el || M.sheet)) return;   /* one press, one menu (a long press also fires contextmenu on Android) */
+    /* A long press on the canvas, reported by the scene when the finger has lifted (le-objects.js, 'menu'): the scene has
+       already selected what was pressed. A locked thing is not the scene's to select: its menu is the way to unlock it. */
+    if (e && e.press) {
+      if (c.S.editing || M.el || M.sheet) return;
+      var pm = e.press, ph = hitAt(c, pm.x, pm.y);
+      if (ph.id && !c.sel().length) c.scene.select([ph.id]);
+      M.liftAt = now();   /* the finger has only just lifted: its own click is not a choice */
+      /* ... nor a tap on the sheet's backdrop: the click that some browsers send after a long touch is swallowed once */
+      var eat = function (ev) { window.removeEventListener('click', eat, true); if (liftClick()) { ev.stopPropagation(); ev.preventDefault(); } };
+      window.addEventListener('click', eat, true);
+      setTimeout(function () { window.removeEventListener('click', eat, true); }, 420);
+      open(c, pm.x, pm.y, { touch: true, at: ph.doc });
+      return;
+    }
     var pointer = e && e.type === 'contextmenu' && (e.button === 2 || e.pointerType === 'touch' || e.pointerType === 'mouse' || e.pointerType === 'pen') && (e.clientX || e.clientY);
     if (pointer && e.target && e.target.closest && e.target.closest('#sx-mini')) { open(c, e.clientX, e.clientY, {}); return; }   /* the mini bar: its selection */
     if (pointer) {
@@ -393,35 +407,10 @@
     open(c, x, y, { keyboard: true, at: d });
   }
 
-  /* Long press on touch (iOS Safari fires no contextmenu): 520 ms without moving opens the menu for what is under the finger,
-     after the scene's own long press has done its selecting. */
-  var LP = null;
-  function lpCancel() { if (LP) { clearTimeout(LP.t); LP = null; } }
-  function bindTouch(c) {
-    var st = c.E.stage;
-    st.addEventListener('pointerdown', function (e) {
-      if (e.pointerType !== 'touch') return;
-      if (LP) { lpCancel(); return; }   /* a second finger: pinch, not a press */
-      if (!c.S.project || (c.S.tool && c.S.tool !== 'select') || c.S.editing) return;
-      if (!c.scene.el.contains(e.target)) return;
-      var x = e.clientX, y = e.clientY;
-      LP = { x: x, y: y, t: setTimeout(function () {
-        LP = null;
-        if (c.scene._gesture && c.scene._gesture.moved) return;
-        var hit = hitAt(c, x, y);
-        var ids = c.sel();
-        if (hit.id && ids.indexOf(hit.id) < 0) c.scene.select([hit.id]);
-        if (navigator.vibrate) try { navigator.vibrate(8); } catch (err) {}
-        M.pressing = true;
-        open(c, x, y, { touch: true, at: hit.doc });
-      }, 520) };
-    }, true);
-    st.addEventListener('pointermove', function (e) { if (LP && Math.hypot(e.clientX - LP.x, e.clientY - LP.y) > 10) lpCancel(); }, true);
-    ['pointerup', 'pointercancel'].forEach(function (n) { window.addEventListener(n, function () { lpCancel(); if (M.pressing) { M.pressing = false; M.liftAt = now(); } }, true); });
-  }
-  /* The finger that opened the menu lifts over it: that lift is not a choice. */
-  function liftClick() { return M.pressing || now() - (M.liftAt || 0) < 400; }
-
+  /* Long press on touch (iOS Safari fires no contextmenu): the scene times the press, lifts the thing, and reports 'menu'
+     when the finger comes up without having moved (le-studio-lazy.js passes it to ctxMenu). The menu used to open under
+     the finger that was still down, and a sheet that slides under a finger can take its lift away from the canvas. */
+  function liftClick() { return now() - (M.liftAt || 0) < 400; }
   /* ================================================================ "Change all" suggestion */
   var RA = { snap: null, timer: 0, touched: {}, seen: {}, pill: null, hideT: 0, held: 0, last: 0, first: 0 };
   try { (JSON.parse(sessionStorage.getItem('le-ra-seen') || '[]') || []).forEach(function (k) { RA.seen[k] = 1; }); } catch (e) {}
@@ -640,7 +629,6 @@
     if (!c || init.done) return;
     init.done = true;
     addIcons(c);
-    bindTouch(c);
     RA.snap = snapshot(c);
   }
   hook('init', init);

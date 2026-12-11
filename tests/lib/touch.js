@@ -109,13 +109,14 @@ async function real(page) {
     kind: 'real',
     down: async (id, x, y) => { pts[id] = { x, y }; await send('touchStart'); },
     move: async (id, x, y) => { if (!pts[id]) return; pts[id] = { x, y }; await send('touchMove'); },
-    up: async (id) => { if (!pts[id]) return; delete pts[id]; await send(Object.keys(pts).length ? 'touchMove' : 'touchEnd').catch(() => {}); if (Object.keys(pts).length) { /* CDP lifts one finger by leaving it out of the next list */ } },
+    /* (CDP lifts a finger when a touchEnd leaves it out of the list) */
+    up: async (id) => { if (!pts[id]) return; delete pts[id]; await send('touchEnd'); },
     cancel: async (id) => { if (!pts[id]) return; Object.keys(pts).forEach((k) => delete pts[k]); await cdp.send('Input.dispatchTouchEvent', { type: 'touchCancel', touchPoints: [] }); },
     lose: async (id) => {
       if (!pts[id]) return;
       await page.evaluate(() => { window.__eat.on = true; });
       delete pts[id];
-      await send(Object.keys(pts).length ? 'touchMove' : 'touchEnd').catch(() => {});
+      await send('touchEnd');
       await page.evaluate(() => { window.__eat.on = false; });
     },
     close: () => cdp.detach().catch(() => {})

@@ -132,18 +132,20 @@ module.exports = {
     await page.context().close();
   },
 
-  'A cut-out on the plain page shows a checkerboard on screen and is transparent in the file; a chosen page colour stays': async ({ browser, base, h }) => {
+  'A cut-out on the plain page is white until the person keeps it see-through, then a checkerboard; a chosen page colour stays': async ({ browser, base, h }) => {
     const page = await h.studioWithSample(browser, base, 'desktop');
     const r = await page.evaluate(() => {
       const s = LEStudio.scene, was = s.seeThrough();
       const base = LEStudio.S.baseId, id = base || s.layers().find((l) => l.type === 'image').id;
       LEStudio.S.baseId = id;
       s._find(id).cutout = { enabled: true, asset: 'x', model: 'manual' };
+      const plain = [s.cutPlain(), s.seeThrough()];   /* white page, with the bar that offers a background (tests/canvas-touch.test.js) */
+      LEStudio.S.cutKeep[LEStudio.S.project.id] = 1;   /* "Keep it see-through" */
       const on = s.seeThrough();
       s._doc.background = { type: 'color', color: '#ff0000' };
-      return [was, on, s.seeThrough()];
+      return [was, plain, on, s.seeThrough()];
     });
-    h.assert.equal(JSON.stringify(r), '[false,true,false]', 'checkerboard only behind a cut-out on the plain page');
+    h.assert.equal(JSON.stringify(r), '[false,[true,false],true,false]', 'checkerboard only behind a kept cut-out on the plain page');
     await page.context().close();
   }
 };

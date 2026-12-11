@@ -136,6 +136,56 @@
     e.preventDefault();
     c.cmd('ctxMenu', null, e);
   });
+  /* The cut-out bar. A photo that fills the page, with its background removed and nothing behind it, downloads
+     see-through. The canvas says so in one line over the white page and offers what most people want next: a background.
+     "Keep it see-through" turns the page into the checkerboard and the bar goes away. The file is the same either way. */
+  (P._hooks.init = P._hooks.init || []).push(function (c) {
+    var sc = c && c.scene, bar = null, shown = false, raf = 0;
+    if (!sc || !sc.on || !sc.cutPlain || !sc.el || !sc.el.parentNode) return;
+    function pid() { return c.S.project ? c.S.project.id : ''; }
+    function make() {
+      bar = document.createElement('div');
+      bar.className = 'sx-cutbar';
+      bar.setAttribute('role', 'group');
+      bar.setAttribute('aria-label', 'Background removed');
+      bar.hidden = true;
+      bar.innerHTML = '<p><strong>Background removed.</strong> The download is see-through until you add a background.</p><div class="sx-cutbar-row">' +
+        [['solid', 'Colour'], ['gradients', 'Gradient'], ['photos', 'Photo'], ['keep', 'Keep it see-through']].map(function (o) {
+          return '<button type="button" class="sx-cutbar-btn" data-cutbar="' + o[0] + '">' + o[1] + '</button>';
+        }).join('') + '</div>';
+      bar.addEventListener('click', function (e) {
+        var b = e.target.closest && e.target.closest('[data-cutbar]'), k = b && b.getAttribute('data-cutbar');
+        if (!k) return;
+        if (k === 'keep') {
+          c.S.cutKeep[pid()] = 1;
+          try { localStorage.setItem('le-cut-keep', JSON.stringify(c.S.cutKeep)); } catch (er) { /* kept for this visit */ }
+          if (sc.setBackground) sc.setBackground(sc.background(), { history: false });   /* draws the page again */
+          paint();
+          c.toast('Kept see-through. The download has no background.');
+        } else c.openPanel('background', { tab: k });
+      });
+      sc.el.parentNode.appendChild(bar);
+    }
+    function paint() {
+      raf = 0;
+      var want = !!c.S.project && sc.cutPlain() && !c.S.cutKeep[pid()] && !c.S.editing;
+      if (want === shown) return;
+      shown = want;
+      if (want && !bar) make();
+      if (bar) bar.hidden = !want;
+      var a = want ? bar.getBoundingClientRect() : null, r = want ? sc.el.getBoundingClientRect() : null;
+      if (sc.keepClear) sc.keepClear('cutbar', want ? [{ x: a.left - r.left, y: a.top - r.top, w: a.width, h: a.height }] : []);
+    }
+    function soon() { if (!raf) raf = requestAnimationFrame(paint); }
+    ['change', 'history', 'select', 'edit-text'].forEach(function (n) { sc.on(n, soon); });
+    window.addEventListener('resize', function () { shown = null; soon(); });
+    soon();
+  });
+  /* A long press on the canvas: the scene says so when the finger lifts (a context menu opened on Android in the
+     meantime wins: ctxMenu opens one menu per press). */
+  (P._hooks.init = P._hooks.init || []).push(function (c) {
+    if (c && c.scene && c.scene.on) c.scene.on('menu', function (m) { if (m && c.S && c.S.project) c.cmd('ctxMenu', null, { type: 'press', press: m }); });
+  });
   /* Styled QR codes (docs/QR.md): the engine, then its editor (the QR dialog, a pasted code, a design with a "qr" layer). */
   M.defer({ id: 'qr', src: JS + 'le-qr.js', label: 'QR codes' });
   M.defer({ id: 'qrui', src: JS + 'le-qr-ui.js', css: CSS + 'qr.css', label: 'QR codes', deps: ['qr'] });
