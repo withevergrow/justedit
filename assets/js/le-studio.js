@@ -4491,6 +4491,14 @@
     var a = document.activeElement;
     AUTO.keyAt = !a || a === document.body || (E.stage && E.stage.contains(a)) ? Date.now() : 0;
   }, true);
+  /* A panel that adds a thing and hands over to Edit (3D objects) says where it came from: Edit then has Back to that panel
+     in its header, and clearing the selection on the canvas returns there, the same as an Edit opened by a canvas pick. */
+  function editFrom(prev, opts) {
+    var o = Object.assign({}, opts || {});
+    if (prev && PANELS[prev.id]) { o.back = prev.id; o.backOpts = prev.opts || {}; }
+    openPanel('edit', o);
+    if (prev && PANELS[prev.id] && S.panel === 'edit') { AUTO.prev = { id: prev.id, opts: prev.opts || {} }; AUTO.opts = S.panelOpts; }
+  }
   function typingNow() { var a = document.activeElement; return !!(a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)); }
   function autoOpen() { return !!(AUTO.opts && S.panel && S.panelOpts === AUTO.opts); }
   function autoPanel(ids) {
@@ -5134,7 +5142,7 @@
     SIZES: SIZES, PALETTE: PALETTE, GRADIENTS: GRADIENTS, SHADOWS: SHADOWS, ADJ: ADJ,
     isPhone: isPhone, isTablet: isTablet, reduced: reduced, L: L, sel: sel, one: one, doc: doc, studio: studio, baseLayer: baseLayer, targetImage: targetImage,
     patch: patch, gesture: gesture, batch: batch, replaceDoc: replaceDoc, fit: fit, cssFill: cssFill, paintSwatch: paintSwatch, syncSwatches: syncSwatches,
-    openPanel: openPanel, closePanel: closePanel, renderPanel: renderPanel, editPhoto: editPhoto, renderToolbar: renderToolbar, toast: toast, openPop: openPop, closePop: closePop,
+    openPanel: openPanel, editFrom: editFrom, closePanel: closePanel, renderPanel: renderPanel, editPhoto: editPhoto, renderToolbar: renderToolbar, toast: toast, openPop: openPop, closePop: closePop,
     openModal: openModal, modalFoot: modalFoot, closeModal: closeModal, shortcuts: shortcuts, colorPop: colorPop, cmd: cmd, docColors: docColors, addRecent: addRecent,
     addText: addText, addLayers: addLayers, addShape: addShape, addSvg: addSvg, shapeList: shapeList, shapeSpec: shapeSpec, isOpenShape: isOpenShape,
     placeImage: placeImage, applyMask: applyMask, setBackground: setBackground, setAsBackground: setAsBackground, removeBackground: removeBackground, bgRemovable: bgRemovable, bgSource: bgSource, isBgLayer: isBgLayer, coverCrop: coverCrop, rememberEl: rememberEl,

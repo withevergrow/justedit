@@ -41,7 +41,10 @@
       try { var rec = c.lsGet('le-3d-recent', []).filter(function (r) { return r !== entry.id; }); rec.unshift(entry.id); c.lsSet('le-3d-recent', rec.slice(0, 12)); } catch (e) { /* storage off */ }
       c.markDirty();
       if (!T.supported()) c.toast('This browser has 3D drawing (WebGL) turned off, so the object is added as a still picture.', { ms: 6000 });
-      if (c.isPhone && c.isPhone()) c.openPanel('edit', { sheet: 'peek' }); else c.openPanel('edit', {});
+      /* Edit keeps the way back: Back in its header and a cleared selection both return to 3D objects. */
+      var from = c.S.panel === 'threed' && !(c.S.panelOpts && c.S.panelOpts.replace) ? { id: 'threed', opts: { back: 'elements' } } : null;
+      var eo = c.isPhone && c.isPhone() ? { sheet: 'peek' } : {};
+      if (from && c.editFrom) c.editFrom(from, eo); else c.openPanel('edit', eo);
       return id;
     }).catch(function () {
       c.toast('That 3D object did not download. Check your connection and try again.');

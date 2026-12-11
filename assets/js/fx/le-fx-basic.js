@@ -213,6 +213,9 @@
     id: 'gaussian-blur', name: 'Gaussian blur', group: 'blur', version: 1, space: 'linear',
     params: { radius: { type: 'number', min: 0, max: 250, default: 8, step: 0.1, unit: 'px', label: 'Radius' } },
     radius: function (p, scale) { return M.blurReach(p.radius * scale); },
+    /* Text, shapes and other drawn layers get room around their box for the blur to spread into (it was cut off at the
+       box). A photo's own stage does not read this (only silhouette effects grow there), so a photo keeps its frame. */
+    grow: function (p, scale) { return M.blurReach(p.radius * scale); },
     passes: function (g, p) { return g.blur(p.radius); },
     support: { needs: ['webgl2'], wants: ['webgl-float'], memoryMB: 120 },
     ui: { section: 'Optics', order: 10, controls: ['radius'] },
