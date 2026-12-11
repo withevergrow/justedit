@@ -165,6 +165,8 @@
   function preview(c, live) {
     if (!ST.sess || !view) return Promise.resolve();
     var my = ++ST.seq, t0 = Date.now(), v = view, phone = c.isPhone && c.isPhone();
+    var th = !live && v.ui && v.ui.thumb();
+    if (th && !ST.held) { var cv0 = v.canvas, t0c = document.createElement('canvas'); t0c.width = th.width; t0c.height = th.height; t0c.getContext('2d').putImageData(th, 0, 0); if (!ST.last) { cv0.width = th.width * 3; cv0.height = th.height * 3; } cv0.getContext('2d').drawImage(t0c, 0, 0, cv0.width, cv0.height); }
     if (!ST.pic) canvasOf(c, ST.src).then(function (cv) { ST.pic = cv; }, function () {});
     var job = ST.sess.preview(ST.o, { size: phone ? 640 : 760, onRough: function (im) {
       if (my !== ST.seq || view !== v) return;

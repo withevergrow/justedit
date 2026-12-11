@@ -117,8 +117,9 @@
   }
   function preview(live) {
     if (!S.sess || !S.o) return Promise.resolve();
-    var my = ++S.seq, t0 = Date.now();
-    var job = S.sess.preview(S.o, { size: 900, onRough: function (im, full) { if (my === S.seq) paint(im, full); } }).then(function (im) {
+    var my = ++S.seq, t0 = Date.now(), th = !live && S.ui && S.ui.thumb();
+    if (th) { var k0 = Math.min(1, 900 / Math.max(S.w, S.h)); paint(th, [Math.round(S.w * k0), Math.round(S.h * k0)]); }   /* the small picture at once, the real one follows */
+    var job = S.sess.preview(S.o, { onRough: function (im, full) { if (my === S.seq) paint(im, full); } }).then(function (im) {
       if (my !== S.seq) return;
       S.last = im; S.ms = Date.now() - t0; paint(im);
       note.textContent = S.w.toLocaleString('en') + ' × ' + S.h.toLocaleString('en') + ' px. The download is made at full size.';

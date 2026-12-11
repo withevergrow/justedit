@@ -14,7 +14,7 @@ const ROOT = path.resolve(__dirname, '..');
 const ART_JS = path.join(ROOT, 'assets', 'js', 'le-art.js');
 const PETS = path.join(ROOT, 'assets', 'photos', 'stock', 'pets', 'pets-003.webp');
 const PORTRAIT = path.join(ROOT, 'assets', 'photos', 'stock', 'portrait-lifestyle', 'portrait-lifestyle-010.webp');
-const IDS = ['pencil', 'colourpencil', 'charcoal', 'ink', 'hatch', 'lineart', 'blueprint', 'oil', 'impasto', 'impression', 'watercolour', 'gouache', 'pointillism', 'cartoon', 'popart', 'halftone', 'lowpoly', 'glass', 'linocut', 'pixel'];
+const IDS = ['pencil', 'colourpencil', 'charcoal', 'ink', 'hatch', 'lineart', 'blueprint', 'oil', 'impasto', 'impression', 'watercolour', 'gouache', 'pointillism', 'cartoon', 'popart', 'halftone', 'lowpoly', 'linocut', 'pixel'];
 const GROUPS = { sketch: IDS.slice(0, 7), painting: IDS.slice(7, 13), more: IDS.slice(13) };
 const log = (...a) => console.log('    [photo-art]', ...a);
 
@@ -56,7 +56,7 @@ function blocks(d, W, H, k) {
 }
 const meanDiff = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; };
 
-cases['engine: 20 styles in three groups, and each draws a finite, opaque picture that is not flat'] = async ({ h }) => {
+cases['engine: 19 styles in three groups, and each draws a finite, opaque picture that is not flat'] = async ({ h }) => {
   const A = engine();
   const list = A.styles();
   h.assert.equal(list.map((s) => s.id).join(), IDS.join(), 'the styles and their order');
@@ -93,8 +93,8 @@ cases['engine: the same options and seed give the same bytes, and another seed c
     (same(a.data, c.data) ? still : moves).push(id);
   }
   /* the drawn and painted styles all depend on the seed */
-  ['pencil', 'colourpencil', 'charcoal', 'hatch', 'oil', 'impasto', 'impression', 'watercolour', 'gouache', 'pointillism', 'popart', 'lowpoly', 'glass', 'linocut', 'pixel'].forEach((id) => h.assert(moves.includes(id), id + ' changes with the seed (those that did: ' + moves.join(' ') + ')'));
-  h.assert(moves.length >= 15, 'at least 15 styles change with the seed, got ' + moves.length);
+  ['pencil', 'colourpencil', 'charcoal', 'hatch', 'oil', 'impasto', 'impression', 'watercolour', 'gouache', 'pointillism', 'popart', 'lowpoly', 'linocut', 'pixel'].forEach((id) => h.assert(moves.includes(id), id + ' changes with the seed (those that did: ' + moves.join(' ') + ')'));
+  h.assert(moves.length >= 14, 'at least 14 styles change with the seed, got ' + moves.length);
   log('seed does not change:', still.join(' '));
 };
 

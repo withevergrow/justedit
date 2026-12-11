@@ -114,6 +114,8 @@
     return {
       el: root,
       value: function () { return A.options(o); },
+      /* the small picture of a style, when the options are that style's own: a first picture to show at once */
+      thumb: function () { return thumbs[o.style] && JSON.stringify(A.options(o)) === JSON.stringify(A.options({ style: o.style })) ? thumbs[o.style] : null; },
       set: function (v) { o = A.options(v); group = byId[o.style].group; drawTabs(); drawGrid(); drawCtl(); },
       group: function (g) { if (g && g !== group) { group = g; drawTabs(); drawGrid(); if (byId[o.style].group !== g) pick(firstOf(g)); } return group; },
       /* keep: the small pictures already made are of this same photo (x.cache), so only the missing ones are asked for */

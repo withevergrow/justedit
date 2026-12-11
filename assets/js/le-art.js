@@ -34,8 +34,7 @@
      watercolour  abstraction, wobble, pigment density from edges, flow and paper (Bousseau et al. 2006)
      cartoon      edge-keeping smoothing, soft brightness steps and flow lines (Winnemoeller, Olsen, Gooch 2006);
                   the smoothing is a guided filter (He, Sun, Tang 2010)
-     low poly     Delaunay triangulation (Bowyer 1981, Watson 1981) of points placed by detail
-     glass        Voronoi cells of points placed by detail */
+     low poly     Delaunay triangulation (Bowyer 1981, Watson 1981) of points placed by detail */
 (function (root) {
   'use strict';
   var IS_WORKER = typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope;
@@ -617,7 +616,7 @@
     var w = c.w, h = c.h, s = c.s, det = c.memo('det', function () { return gauss(c.etf(2 * s).raw, w, h, 6 * s); });
     var pts = [], skin = c.o.face ? c.skin() : null;
     function cell(x0, y0, size, lev, gx, gy) {
-      var cx = x0 + size / 2, cy = y0 + size / 2, px = clamp(cx, 0, w - 1) | 0, py = clamp(cy, 0, h - 1) | 0, d = det[py * w + px] + (skin ? skin[py * w + px] * 0.02 : 0);
+      var cx = x0 + size / 2, cy = y0 + size / 2, px = clamp(cx, 0, w - 1) | 0, py = clamp(cy, 0, h - 1) | 0, sk = skin ? skin[py * w + px] : 0, d = det[py * w + px] + sk * 0.02;
       if (lev < levels && d > thr * (1 + lev * 0.9)) {
         var hs = size / 2;
         cell(x0, y0, hs, lev + 1, gx * 2, gy * 2); cell(x0 + hs, y0, hs, lev + 1, gx * 2 + 1, gy * 2);
@@ -851,7 +850,12 @@
       var r = Math.max(2, Math.round((3 + 5 * o.strength) * s)), Lg = guided(Ln, [Ln], w, h, r, 0.008 + 0.012 * o.strength)[0]; yield 0.3;
       var etf = c.etf(3 * s), se = Math.max(0.6, (0.9 + 1.3 * o.line) * s); yield 0.45;
       var H = fdog(Lg, w, h, etf, se, 4 * s, 0.982); yield 0.7;
-      var E = lineOf(H, n, 140 + 520 * o.detail, o.face ? c.skin() : null, 0.5);
+      /* a soft picture has weak edges: the response is scaled so its strong edges always reach a full line */
+      var hs = new Uint32Array(512), i, acc = 0, p98 = 0.004;
+      for (i = 0; i < n; i += 3) { var hv = -H[i]; if (hv > 0) hs[Math.min(511, (hv * 4096) | 0)]++; else hs[0]++; }
+      for (i = 511, acc = 0; i > 0; i--) { acc += hs[i]; if (acc >= n / 3 * 0.035) { p98 = (i + 0.5) / 4096; break; } }
+      var gain = clamp(0.012 / Math.max(0.0015, p98), 1, 4.5);
+      var E = lineOf(H, n, (140 + 520 * o.detail) * gain, o.face ? c.skin() : null, 0.5);
       E = gauss(E, w, h, 0.45 * s);
       despeckle(E, w, h, 0.72, Math.round((30 - 18 * o.detail) * s * s + 4)); yield 0.95;
       return fields(c, { E: E });
@@ -926,8 +930,10 @@
       var N = F(n), i = 0;
       for (var y = 0; y < h; y++) for (var x = 0; x < w; x++, i++) N[i] = vnoise(x / s * 0.55, y / s * 0.55, 95 + (o.seed | 0));
       var d0 = -0.7 + (hash(5, 5, o.seed | 0) - 0.5), bx = F(n), by = F(n);
-      for (i = 0; i < n; i++) { var kf = clamp(etf.mg[i] * 9, 0, 1) * etf.an[i], ux = etf.tx[i], uy = etf.ty[i], wob = d0 + (vnoise((i % w) / s / 70, ((i / w) | 0) / s / 70, 96) - 0.5) * 1.6, dx = Math.cos(wob), dy = Math.sin(wob); if (ux * dx + uy * dy < 0) { ux = -ux; uy = -uy; } ux = ux * kf + dx * (1 - kf); uy = uy * kf + dy * (1 - kf); var ul = Math.sqrt(ux * ux + uy * uy) || 1; bx[i] = ux / ul; by[i] = uy / ul; }
-      var Hh = lic(N, w, h, { tx: bx, ty: by }, 12 * s); yield 0.95;
+      for (i = 0; i < n; i++) { var kf = clamp(etf.mg[i] * 9, 0, 1) * etf.an[i], ux = etf.tx[i], uy = etf.ty[i], wob = d0 + (vnoise((i % w) / s / 150, ((i / w) | 0) / s / 150, 96) - 0.5) * 1.0, dx = Math.cos(wob), dy = Math.sin(wob); if (ux * dx + uy * dy < 0) { ux = -ux; uy = -uy; } ux = ux * kf + dx * (1 - kf); uy = uy * kf + dy * (1 - kf); var ul = Math.sqrt(ux * ux + uy * uy) || 1; bx[i] = ux / ul; by[i] = uy / ul; }
+      var Hh = lic(N, w, h, { tx: bx, ty: by }, 12 * s);
+      for (i = 0; i < n; i++) Hh[i] = 0.5 + (Hh[i] - 0.5) * (0.42 + 0.58 * clamp(etf.mg[i] * 14, 0, 1));   /* calm paint where the picture is flat */
+      yield 0.95;
       return fields(c, { C: K, H: Hh });
     },
     comp: function (f, o, bd) { litComp(f, o, bd, { amt: 0.5 + 0.5 * o.strength, spec: 0.15, weave: 3.4, canvas: 0.03 }); } });
@@ -941,7 +947,7 @@
     return fields(c, { C: r.C, H: gauss(r.H, c.w, c.h, 0.6), strokes: r.strokes });
   }
   /* ----- Impasto, palette knife ----- */
-  style('impasto', { name: 'Thick paint', group: 'painting', q: 0.7, ctl: ['brush', 'colour'], def: { strength: 65, detail: 55, brush: 45, colour: 'full' },
+  style('impasto', { name: 'Thick paint', group: 'painting', q: 0.64, ctl: ['brush', 'colour'], def: { strength: 65, detail: 55, brush: 45, colour: 'full' },
     an: function* (c, o) {
       var b = 0.6 + 0.9 * o.brush, radii = [17 * b, 9 * b, 4.6 * b]; if (o.detail > 0.35) radii.push(2.4 * b);
       return yield* strokeAn(c, o, { radii: radii, grid: 1.15, thr: 0.34 - 0.2 * o.detail, faceK: 0.75, maxLen: 5, minLen: 1, fc: 0.7, flow: 1, swirl: 1.2, dir: -0.6 + (hash(5, 5, o.seed | 0) - 0.5) * 1.2,
@@ -958,7 +964,7 @@
     comp: function (f, o, bd) { litComp(f, o, bd, { amt: 0.16 + 0.18 * o.strength, spec: 0.15, weave: 3.4, canvas: 0.028 }); } });
 
   /* ----- Watercolour (after Bousseau et al. 2006: abstraction, wobble, pigment density from edges, flow and paper) ----- */
-  style('watercolour', { name: 'Watercolour', group: 'painting', q: 0.62, ctl: ['line', 'colour'], def: { strength: 60, detail: 50, line: 25, colour: 'full' },
+  style('watercolour', { name: 'Watercolour', group: 'painting', q: 0.55, ctl: ['line', 'colour'], def: { strength: 60, detail: 50, line: 25, colour: 'full' },
     an: function* (c, o) {
       var w = c.w, h = c.h, n = c.n, s = c.s, seed = o.seed | 0, i, x, y, k, rgb = c.rgbN(); yield 0.05;
       var r1 = Math.max(2, Math.round((3 + 6 * o.strength) * (1.3 - 0.6 * o.detail) * s)), S = guided(c.L, rgb, w, h, r1, 0.035); yield 0.25;
@@ -1021,7 +1027,7 @@
     } });
 
   /* ----- Gouache, poster paint ----- */
-  style('gouache', { name: 'Poster paint', group: 'painting', q: 0.56, ctl: ['brush', 'colour'], def: { strength: 60, detail: 50, brush: 40, colour: 'full' },
+  style('gouache', { name: 'Poster paint', group: 'painting', q: 0.52, ctl: ['brush', 'colour'], def: { strength: 60, detail: 50, brush: 40, colour: 'full' },
     an: function* (c, o) {
       var w = c.w, h = c.h, n = c.n, s = c.s, rgb = c.rgbN(); yield 0.05;
       var etf = c.etf(3.2 * s), rad = (2.5 + 6 * o.brush) * (0.7 + 0.5 * o.strength) * s; yield 0.15;
@@ -1097,7 +1103,7 @@
       bd.alpha();
     } });
   /* ----- Cartoon (Winnemoeller, Olsen, Gooch 2006: abstraction, soft colour steps, flow lines) ----- */
-  style('cartoon', { name: 'Cartoon', group: 'more', ctl: ['line', 'colour'], def: { strength: 60, detail: 50, line: 45, colour: 'full' },
+  style('cartoon', { name: 'Cartoon', group: 'more', q: 0.58, ctl: ['line', 'colour'], def: { strength: 60, detail: 50, line: 45, colour: 'full' },
     an: function* (c, o) {
       var w = c.w, h = c.h, n = c.n, s = c.s, rgb = c.rgbN(); yield 0.05;
       var r1 = Math.max(2, Math.round((3 + 6 * o.strength) * s)), S = guided(c.L, rgb, w, h, r1, 0.012 + 0.03 * o.strength); yield 0.25;
@@ -1141,11 +1147,12 @@
       var w = c.w, h = c.h, n = c.n, s = c.s;
       var b = yield* drawBase(c, o, { gr: 4, eps: 0.012, flow: 2.8, se: 1.0 + 1.2 * o.line, sm: 3.4, tau: 0.98, phi: 110 + 380 * o.detail, smear: 0 });
       var T = gauss(guided(b.Ln, [b.Ln], w, h, Math.max(2, Math.round((3 + 5 * o.strength) * s)), 0.02)[0], w, h, 0.8 * s);
-      var hist = new Uint32Array(256), i, acc = 0, th = [], want = [0.16, 0.42, 0.72], wi = 0;
+      var skn = o.face ? c.skin() : null, hist = new Uint32Array(256), i, acc = 0, th = [], want = [0.16, 0.42, 0.72], wi = 0;
       for (i = 0; i < n; i++) hist[clamp(T[i] * 255, 0, 255) | 0]++;
       for (i = 0; i < 256 && wi < 3; i++) { acc += hist[i]; while (wi < 3 && acc >= n * want[wi]) { th.push((i + 0.5) / 255); wi++; } }
       while (th.length < 3) th.push(1);
       for (i = 0; i < 3; i++) th[i] = 0.6 * th[i] + 0.4 * [0.2, 0.42, 0.7][i];
+      if (skn) for (i = 0; i < n; i++) { var sk = skn[i]; if (sk > 0.02) T[i] = T[i] + sk * (0.1 + 0.55 * Math.max(0, th[1] + 0.06 - T[i])); }
       yield 0.95;
       return fields(c, { T: T, E: gauss(b.E, w, h, 0.4 * s), th: th });
     },
@@ -1205,7 +1212,15 @@
   style('lowpoly', { name: 'Low poly', group: 'more', q: 0.6, ctl: ['line', 'colour'], def: { strength: 55, detail: 55, line: 0, colour: 'full' },
     an: function* (c, o) {
       var w = c.w, h = c.h, n = c.n, s = c.s, rgb = c.rgbN(), seed = o.seed | 0; yield 0.05;
-      var base = 100 - 62 * o.detail, pts = detailSites(c, base, 3, 0.03 - 0.018 * o.detail, seed), i, k; yield 0.3;
+      var base = 100 - 62 * o.detail, pts = detailSites(c, base, 3, 0.03 - 0.018 * o.detail, seed), i, k;
+      var mg = c.etf(2 * s).mg, rr = Math.max(2, Math.round(5 * s)), seen = {};
+      for (i = 0; i < pts.length; i += 2) {      /* each corner moves to the strongest edge near it */
+        var px0 = pts[i] | 0, py0 = pts[i + 1] | 0, best = mg[py0 * w + px0] * 1.15 + 0.004, bxx = px0, byy = py0;
+        for (var yy = Math.max(0, py0 - rr); yy <= Math.min(h - 1, py0 + rr); yy++) for (var xx = Math.max(0, px0 - rr); xx <= Math.min(w - 1, px0 + rr); xx++) { var mv = mg[yy * w + xx]; if (mv > best) { best = mv; bxx = xx; byy = yy; } }
+        while (seen[byy * w + bxx]) { bxx = Math.min(w - 1, bxx + 1); if (bxx === w - 1) break; }
+        seen[byy * w + bxx] = 1; pts[i] = bxx; pts[i + 1] = byy;
+      }
+      yield 0.3;
       var nb = Math.ceil(w / (base * s * 0.6)), mb = Math.ceil(h / (base * s * 0.6));
       for (i = 0; i <= nb; i++) pts.push(i * (w - 1) / nb, 0, i * (w - 1) / nb, h - 1);
       for (i = 1; i < mb; i++) pts.push(0, i * (h - 1) / mb, w - 1, i * (h - 1) / mb);
@@ -1217,8 +1232,8 @@
         var a = tri[i * 3], b = tri[i * 3 + 1], d = tri[i * 3 + 2], cx = (pts[a * 2] + pts[b * 2] + pts[d * 2]) / 3, cy = (pts[a * 2 + 1] + pts[b * 2 + 1] + pts[d * 2 + 1]) / 3;
         var sh = 1 + (hash(Math.round(cx / s), Math.round(cy / s), seed + 5) - 0.5) * 0.07 * (0.5 + o.strength);
         for (k = 0; k < 3; k++) {
-          var p = C[k], v = bil(p, w, h, cx, cy) * 2 + bil(p, w, h, (cx * 2 + pts[a * 2]) / 3, (cy * 2 + pts[a * 2 + 1]) / 3) + bil(p, w, h, (cx * 2 + pts[b * 2]) / 3, (cy * 2 + pts[b * 2 + 1]) / 3) + bil(p, w, h, (cx * 2 + pts[d * 2]) / 3, (cy * 2 + pts[d * 2 + 1]) / 3);
-          col[i * 3 + k] = clamp(v / 5 * sh, 0, 1);
+          var p = C[k], v = bil(p, w, h, cx, cy) * 4 + bil(p, w, h, (cx * 2 + pts[a * 2]) / 3, (cy * 2 + pts[a * 2 + 1]) / 3) + bil(p, w, h, (cx * 2 + pts[b * 2]) / 3, (cy * 2 + pts[b * 2 + 1]) / 3) + bil(p, w, h, (cx * 2 + pts[d * 2]) / 3, (cy * 2 + pts[d * 2 + 1]) / 3);
+          col[i * 3 + k] = clamp(v / 7 * sh, 0, 1);
         }
       }
       yield 0.95;
@@ -1246,55 +1261,6 @@
       }
       bd.alpha();
     } });
-
-  /* ----- Stained glass: Voronoi cells, more of them where there is detail ----- */
-  function* cellAn(c, o, glass) {
-    var w = c.w, h = c.h, n = c.n, s = c.s, rgb = c.rgbN(), seed = o.seed | 0; yield 0.05;
-    var base = glass ? 58 - 30 * o.detail : 40 - 22 * o.detail, pts = detailSites(c, base, 2, (glass ? 0.022 : 0.018) - 0.012 * o.detail, seed), ns = pts.length / 2; yield 0.3;
-    var sg = base * s / (glass ? 7 : 10), C = [gauss(rgb[0], w, h, sg), gauss(rgb[1], w, h, sg), gauss(rgb[2], w, h, sg)]; satur(C, n, glass ? 1.5 + 0.5 * o.strength : 1.12 + 0.3 * o.strength, 0); tone3(C, n, o.colour); yield 0.6;
-    var X = F(ns), Y = F(ns), col = F(ns * 3), cols = Math.ceil(w / (base * s)), rows = Math.ceil(h / (base * s)), cnt = new Int32Array(cols * rows + 1), i, b;
-    for (i = 0; i < ns; i++) {
-      X[i] = pts[i * 2] / s; Y[i] = pts[i * 2 + 1] / s;
-      var jit = 1 + (hash(i, 3, seed) - 0.5) * (glass ? 0.1 : 0.14);
-      for (var k = 0; k < 3; k++) col[i * 3 + k] = clamp(bil(C[k], w, h, pts[i * 2], pts[i * 2 + 1]) * jit, 0, 1);
-      cnt[Math.min(rows - 1, (Y[i] / base) | 0) * cols + Math.min(cols - 1, (X[i] / base) | 0) + 1]++;
-    }
-    for (i = 0; i < cols * rows; i++) cnt[i + 1] += cnt[i];
-    var list = new Int32Array(ns), fill = cnt.slice();
-    for (i = 0; i < ns; i++) { b = Math.min(rows - 1, (Y[i] / base) | 0) * cols + Math.min(cols - 1, (X[i] / base) | 0); list[fill[b]++] = i; }
-    yield 0.95;
-    var f = fields(c, { X: X, Y: Y, col: col, start: cnt, list: list, cols: cols, rows: rows, base: base });
-    if (glass) { f.C = [gauss(rgb[0], w, h, 1.5 * s), gauss(rgb[1], w, h, 1.5 * s), gauss(rgb[2], w, h, 1.5 * s)]; satur(f.C, n, 1.5 + 0.5 * o.strength, 0); tone3(f.C, n, o.colour); }
-    return f;
-  }
-  function cellComp(f, o, bd, glass) {
-    var W = bd.W, rows = bd.rows, so = bd.so, out = bd.out, X = f.X, Y = f.Y, col = f.col, st = f.start, list = f.list, cols = f.cols, rws = f.rows, base = f.base, seed = o.seed | 0;
-    var C = glass ? [bd.up(f.C[0]), bd.up(f.C[1]), bd.up(f.C[2])] : null, gw = glass ? 0.9 + 1.5 * o.line : 0.6 + 1.3 * o.line, aa = 0.6 / so;
-    for (var y = 0, i = 0, j = 0; y < rows; y++) {
-      var v = (bd.y0 + y) / so;
-      for (var x = 0; x < W; x++, i++, j += 4) {
-        var u = x / so, bx = Math.min(cols - 1, (u / base) | 0), by = Math.min(rws - 1, (v / base) | 0), d1 = 1e12, d2 = 1e12, k1 = 0, rr = 1;
-        for (;;) {
-          for (var yy = by - rr; yy <= by + rr; yy++) { if (yy < 0 || yy >= rws) continue;
-            for (var xx = bx - rr; xx <= bx + rr; xx++) { if (xx < 0 || xx >= cols) continue; if (rr === 2 && Math.abs(xx - bx) < 2 && Math.abs(yy - by) < 2) continue;
-              var q = yy * cols + xx;
-              for (var p = st[q]; p < st[q + 1]; p++) { var s2 = list[p], dx = u - X[s2], dy = v - Y[s2], d = dx * dx + dy * dy; if (d < d1) { d2 = d1; d1 = d; k1 = s2; } else if (d < d2) d2 = d; }
-            } }
-          if (rr === 2 || d2 < base * base * 0.98) break; rr = 2;
-        }
-        var e = (Math.sqrt(d2) - Math.sqrt(d1)) * 0.5, m = sstep(gw * 0.5 - aa, gw * 0.5 + aa, e), r = col[k1 * 3], g = col[k1 * 3 + 1], b = col[k1 * 3 + 2];
-        if (glass) {
-          var glow = 0.82 + 0.3 * sstep(0, 9, e), tx = 0.95 + 0.1 * vnoise(u / 3 + k1 * 7.1, v / 14, seed + 3);
-          r = (r * 0.5 + C[0][i] * 0.5) * glow * tx; g = (g * 0.5 + C[1][i] * 0.5) * glow * tx; b = (b * 0.5 + C[2][i] * 0.5) * glow * tx;
-          var hl = 0.06 + 0.05 * sstep(gw * 0.2, 0, e);
-          put(out, j, hl + (r - hl) * m, hl + (g - hl) * m, hl * 1.1 + (b - hl * 1.1) * m);
-        }
-      }
-    }
-    bd.alpha();
-  }
-  style('glass', { name: 'Stained glass', group: 'more', q: 0.6, ctl: ['line', 'colour'], def: { strength: 60, detail: 55, line: 45, colour: 'full' },
-    an: function* (c, o) { return yield* cellAn(c, o, true); }, comp: function (f, o, bd) { cellComp(f, o, bd, true); } });
 
   /* ----- Linocut, stencil ----- */
   var LINO = [[0.07, 0.07, 0.08], [0.06, 0.14, 0.34], [0.45, 0.07, 0.08], [0.05, 0.26, 0.2], [0.26, 0.12, 0.36], [0.4, 0.2, 0.06]];
@@ -1477,7 +1443,7 @@
   var SRC_URL = (document.currentScript && document.currentScript.src) || '', JOB = 0;
   function limits() {
     var nav = root.navigator || {}, small = (nav.deviceMemory && nav.deviceMemory <= 4) || /iPhone|iPad|iPod|Android/i.test(nav.userAgent || '') || (nav.maxTouchPoints > 1 && /Mac/.test(nav.platform || ''));
-    return { cap: small ? 1280 : 1800, area: small ? 12e6 : 36e6, preview: 900, small: !!small };
+    return { cap: small ? 1280 : 1800, area: small ? 12e6 : 36e6, preview: small ? 720 : 900, small: !!small };
   }
   A.limits = limits;
   function canvasOf(w, h) { var c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
@@ -1523,14 +1489,15 @@
     var S = this; x = x || {};
     if (S._pv) S._drop(S._pv, false);
     if (S._th) { S._drop(S._th, false); S._thAgain = true; }
-    var long = Math.min(x.size || 900, Math.max(S.pic.w, S.pic.h)), full = fit(S.pic.w, S.pic.h, long);
+    /* a phone gets a small first picture at once (about 200 px) and a fine one sized for its screen */
+    var lim = limits(), long = Math.min(x.size || lim.preview, Math.max(S.pic.w, S.pic.h)), full = fit(S.pic.w, S.pic.h, long), rl = x.rough || (lim.small ? 200 : Math.round(long / 2));
     function pass(lg) {
       var d = fit(S.pic.w, S.pic.h, lg), img = new ImageData(d[0], d[1]);
       var p = S._job({ t: 'run', opts: opts, long: lg, W: d[0], H: d[1] }, function (m) { img.data.set(new Uint8ClampedArray(m.buf), m.y * d[0] * 4); }, x.onProgress);
       S._pv = p.job;
       return p.then(function (m) { img.ms = m.ms; return img; });
     }
-    var rough = x.onRough && long > 520 ? pass(Math.round(long / 2)).then(function (img) { x.onRough(img, full); }) : Promise.resolve();
+    var rough = x.onRough && long > 520 && long > rl * 1.5 ? pass(rl).then(function (img) { x.onRough(img, full); }) : Promise.resolve();
     return rough.then(function () { return pass(long); }).then(function (img) { S._pv = 0; if (S._thAgain && S._thArgs) { S._thAgain = false; S.thumbs.apply(S, S._thArgs); } return img; });
   };
   Session.prototype.render = function (opts, x) {

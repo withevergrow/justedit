@@ -4341,9 +4341,9 @@
       ],
       "headline": "Turn a photo into a {cartoon.}",
       "metaTitle": "Photo to cartoon: comic, pop art and poster styles, free",
-      "description": "Turn a photo into a cartoon, pop art, a halftone print, low poly, stained glass, a linocut or pixel art. Free. Nothing is uploaded.",
-      "tagline": "A cartoon, pop art, stained glass or pixel art from your photo",
-      "summary": "Choose a photo and tap a style: cartoon, pop art, halftone print, low poly, stained glass, linocut print or pixel art. The cartoon keeps flat colours and bold outlines, which makes a good profile picture. Each small picture is made from your own photo, and the download is the full size of your photo.",
+      "description": "Turn a photo into a cartoon, pop art, a halftone print, low poly, a linocut or pixel art. Free. Nothing is uploaded.",
+      "tagline": "A cartoon, pop art, low poly or pixel art from your photo",
+      "summary": "Choose a photo and tap a style: cartoon, pop art, halftone print, low poly, linocut print or pixel art. The cartoon keeps flat colours and bold outlines, which makes a good profile picture. Each small picture is made from your own photo, and the download is the full size of your photo.",
       "launch": "studio/?tool=cartoon",
       "launchLabel": "Cartoon a photo in the studio",
       "panel": "art",
@@ -4358,7 +4358,7 @@
       "does": [
         "Cartoon with flat colours and bold outlines, good for a profile picture",
         "Pop art and halftone prints in several colour sets: tap Shuffle for the next one",
-        "Low poly and stained glass with smaller pieces where the detail is",
+        "Low poly with smaller triangles where the detail is",
         "Linocut prints and pixel art",
         "Full-size download as JPG or PNG, with no watermark"
       ],
@@ -4401,7 +4401,7 @@
         "caricature from photo",
         "photo to pixel art",
         "low poly photo",
-        "photo to stained glass",
+        "halftone photo",
         "comic effect"
       ]
     },
