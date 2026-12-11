@@ -190,3 +190,9 @@
   @media (hover: hover) { .qr-preset:hover, .qr-tile:hover { transform: none; } }
   .qr-badge[data-state="wait"] i::before { animation: none; }
 }
+/* Phone: the box to type in is on the first screen; the kinds of code stay above it in one row that scrolls. */
+@media (max-width: 639px) {
+  .qr-tabs { flex-wrap: nowrap; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; margin-inline: calc(-1 * var(--s-3)); padding-inline: var(--s-3); }
+  .qr-tabs::-webkit-scrollbar { display: none; }
+  .qr-tabs > * { flex: none; }
+}
