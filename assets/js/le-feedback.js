@@ -201,17 +201,15 @@
     show(P, WAIT);
     /* A finger: browsers hold :active back for a moment in case it is a scroll. A button-sized control answers at once. */
     /* A finger: browsers hold :active back in case it is a scroll. A button-sized control answers at once, a wide one
-       after 30 ms (a scroll has cancelled the pointer by then) or at the lift. */
-    if (e.pointerType !== 'mouse') { P.dn = function () { P.dn = 0; t.setAttribute('data-le-down', ''); }; if (t.offsetHeight < 120 && t.offsetWidth < w.innerWidth * 0.7) P.dn(); else P.h2 = setTimeout(function () { if (P.dn) P.dn(); }, 30); }
+       30 ms later (a delay in the stylesheet, so a busy page cannot hold it up). */
+    t.setAttribute('data-le-down', t.offsetHeight < 120 && t.offsetWidth < w.innerWidth * 0.7 ? '' : 'w');
     P.h = setTimeout(function () { if (down === P && !P.c && P.o) P.o.style.animationPlayState = 'paused'; }, 120);
   }, cap);
   function up(e) {
     var P = down;
     if (!P) return;
     clearTimeout(P.h);
-    clearTimeout(P.h2);
-    if (P.dn && e.type === 'pointerup') P.dn();
-    setTimeout(function () { P.el.removeAttribute('data-le-down'); }, 90);
+    setTimeout(function () { P.el.removeAttribute('data-le-down'); }, e.type === 'pointerup' ? 120 : 0);
     if (P.o) P.o.style.animationPlayState = '';
     setTimeout(function () { if (!P.c && !P.b && !P.tk && !P.dead) clear(P); if (down === P) down = null; }, 0);
   }

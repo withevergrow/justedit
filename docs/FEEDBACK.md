@@ -41,8 +41,9 @@ watched, and a press that finishes at once never shows a wait.
   `data-cmd` or id takes the wait over), on `pageshow` from the back/forward cache, on Stop, and by a watchdog (30 s
   without a sign of life for work it found itself, 2 min for a promise a feature handed over; `LE.fb.progress`
   counts as a sign of life). `LE.fb.stats.dog` counts watchdog endings; the audit fails on any.
-- **A finger** gets the pressed look from `data-le-down`, set at pointerdown on button-sized controls and 30 ms later
-  (or at the lift) on wide ones, because browsers hold `:active` back while a touch might be a scroll.
+- **The pressed look does not wait for `:active`**: pointerdown also sets `data-le-down` on the control (browsers hold
+  `:active` back under a finger while the touch might be a scroll). Wide rows and cards get `data-le-down="w"`: a
+  smaller give, 30 ms later by a delay in the stylesheet, so a scroll does not flash them. No `:has()` in the sheet.
 - **A control that draws its own wait** (`aria-busy`, or a class `is-busy`, `is-loading`, `is-wait`, `is-working`)
   keeps it: the overlay steps aside and only the following, the words and the watchdog remain.
 - **Sliders**: nothing, unless the frame after a move took over 150 ms; then a thin bar runs on the largest canvas in

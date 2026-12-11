@@ -168,8 +168,9 @@ function surfaces() {
   makers.filter((_, i) => i % 8 === 0).forEach((id) => S.push({ name: 'studio-maker-' + id, url: '/studio/?make=' + id, prep: async (p) => { await studioReady(p); await p.waitForTimeout(2500); }, root: '#sx-panel, dialog[open], .mk, .sx-pop' }));
   S.push({ name: 'pdf-start', url: '/pdf-studio/', prep: (p) => p.waitForFunction(() => window.PS || window.LEPdfStudio, null, { timeout: 60000 }).catch(() => {}) });
   const pdfOpen = async (p) => {
-    await p.waitForSelector('input[type=file]', { state: 'attached', timeout: 60000 });
-    await p.setInputFiles('input[type=file]', h.FIXTURE('sample.pdf'));
+    await p.waitForFunction(() => window.PS && window.LE && window.LE.pdf && window.PS.addFiles, null, { timeout: 60000 });
+    const b64 = fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'pdf-bulk', 'form-template.pdf')).toString('base64');
+    await p.evaluate(async (b) => { const bin = Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); await PS.addFiles([new File([bin], 'Form.pdf', { type: 'application/pdf' })]); }, b64);
     await p.waitForSelector('.ps-page canvas, .ps-pages canvas, canvas', { timeout: 60000 }).catch(() => {});
     await p.waitForTimeout(1500);
   };

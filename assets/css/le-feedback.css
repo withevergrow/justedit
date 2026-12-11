@@ -3,12 +3,12 @@
 
 /* Press: everything that can be tapped gives a little, in the same frame. `scale` multiplies with a control's own
    transform, so nothing that is placed by transform jumps. --le-fb-s: 1 opts a control out. */
-:where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], label:has(> input[type="file"])) { transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1); }
-:where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], label:has(> input[type="file"])):where(:not(:disabled, [aria-disabled="true"], [data-fb="off"])):where(:active, [data-le-down]) { scale: var(--le-fb-s, 0.97); transition-duration: 60ms; }
+:where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], [data-le-down]) { transition: scale 140ms cubic-bezier(0.23, 1, 0.32, 1); }
+:where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], [data-le-down]):where(:not(:disabled, [aria-disabled="true"], [data-fb="off"])):where(:active, [data-le-down]) { scale: var(--le-fb-s, 0.97); transition-duration: 60ms; }
 /* Wide things (cards, rows, drop areas) give less, or they would lurch. */
-:where(.dropzone, .tl-drop, [data-fb="wide"], main a[href]:has(img), li > a[href]):active { --le-fb-s: 0.985; }
+:where(.dropzone, .tl-drop, [data-fb="wide"], li > a[href]):active, :where([data-le-down="w"]) { --le-fb-s: 0.985; }
 /* Controls that already press by transform keep their own amount. */
-:where(.btn, .sx-tb, .sx-iconbtn, .sx-tile, .sx-piece, .sx-chip, .pk-tile, .pk-chip, .pk-sw, .pk-iconbtn, .ps-ib, .ps-tile, .ps-chip, .pa-tile, .tl-chip, .tl-ibtn, .tl-rel, .tl-hub, .icon-btn, .le-icon, .le-search, .le-brand, .le-press, .ls-tile):active:not([data-le-down]) { --le-fb-s: 1; }
+:where(.btn, .sx-tb, .sx-iconbtn, .sx-tile, .sx-piece, .sx-chip, .pk-tile, .pk-chip, .pk-sw, .pk-iconbtn, .ps-ib, .ps-tile, .ps-chip, .pa-tile, .tl-chip, .tl-ibtn, .tl-rel, .tl-hub, .icon-btn, .le-icon, .le-search, .le-brand, .le-press, .ls-tile):active { --le-fb-s: 1; }
 /* On a phone sheet a control that changes size under the finger can lose the next tap (studio.css): it dims instead. */
 @media (pointer: coarse) {
   :where(.sx-pop.is-sheet, #sx-panel-body, .ps-panel) :where(button, a[href], [role="button"], [data-cmd]):where(:not(:disabled)):where(:active, [data-le-down]) { scale: none; opacity: 0.72; }
@@ -32,6 +32,8 @@
 .le-fb.is-stale::before { background: var(--bg, #fff); opacity: 0.45; }
 .le-fb.is-stale > i { top: 0; height: auto; opacity: 1; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.4) 50%, transparent 70%); animation: le-fb-sweep 1.4s linear infinite; }
 @keyframes le-fb-sweep { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+
+:where([data-le-down="w"]) { transition-delay: 30ms; }
 
 /* A slider's preview that is behind: only the bar, so the picture can still be judged. */
 .le-fb.is-lag::before { display: none; }
