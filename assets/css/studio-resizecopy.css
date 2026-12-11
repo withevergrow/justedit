@@ -30,7 +30,7 @@
   position: relative; display: grid; gap: 1px; width: 100%; min-width: 0; margin: 0; padding: 4px 4px 6px; border: 1.5px solid transparent; border-radius: calc(var(--pk-thumb-r, 8px) + 3px);
   background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: border-color 140ms var(--ease, ease), background-color 140ms var(--ease, ease);
 }
-.rc-item:hover:not(:disabled) { background: var(--fill); }
+@media (hover: hover) { .rc-item:hover:not(:disabled) { background: var(--fill); } }
 .rc-item:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 1px; }
 .rc-item[aria-pressed="true"] { border-color: var(--selected-edge, var(--accent)); background: var(--selected-bg); }
 .rc-item:disabled { cursor: default; }
@@ -60,6 +60,7 @@
 .rc-status { margin: 4px 0 0; font-size: 12px; line-height: 1.4; color: var(--muted); }
 .rc-status[hidden] { display: none; }
 .rc-act { display: flex; margin-top: 10px; }
+.rc-act[hidden] { display: none; }
 .rc-go { flex: 1 1 auto; justify-content: center; min-height: 40px; font-weight: 650; }
 .rc-go .sx-ic { width: 17px; height: 17px; }
 .rc-go:disabled { opacity: 0.4; cursor: default; }

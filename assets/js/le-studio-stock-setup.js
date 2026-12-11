@@ -1,6 +1,6 @@
 /* JustEdit Design Studio: set up photo libraries (module "stocksetup" in le-studio-lazy.js; styles in studio-stock-setup.css).
-   - The first-run setup (owner, 20 Nov 2026): shown once, the first time Photos, Elements › Photos or the large gallery
-     opens (LEStudioStock.maybeSetup), and from Settings and the gallery's Connect button. Step 1 says what is sent and to
+   - The setup, from Settings and the gallery's Connect button (it never opens by itself: searches offer it inline,
+     LEStudioStock.setupLine). Step 1 says what is sent and to
      whom, with Openverse on; Continue is the one question before any online search (LE.stock.setConsent "allow", stored in
      localStorage le-online-libs), Not now keeps everything on this device ("deny"). Step 2 (optional): connect Openverse
      for faster searches and higher limits, Pixabay, Pexels, Unsplash. Step 3: done.

@@ -343,6 +343,9 @@ cases['the install nudge only appears after real use, and backs off after "Not n
   h.assert(!(await page.$('.lp-notice-install')), 'no nudge on a first visit');
   await page.evaluate(() => localStorage.setItem('le-pwa', JSON.stringify({ uses: 1 })));
   await page.evaluate(() => window.LEPwa.markUsed());
+  await page.waitForTimeout(1500);
+  h.assert(!(await page.$('.lp-notice-install')), 'not in the middle of a job');
+  await page.evaluate(() => window.IT.loadDone(() => { window.LE.done.show({ name: 'a.png' }); setTimeout(() => window.LE.done.hide(), 100); }));
   await page.waitForSelector('.lp-notice-install', { timeout: 8000 });
   await page.click('.lp-notice-install .lp-btn:not(.lp-primary)');
   const s = await page.evaluate(() => JSON.parse(localStorage.getItem('le-pwa')));

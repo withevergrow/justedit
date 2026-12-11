@@ -31,7 +31,7 @@
       ["X-Content-Type-Options", "nosniff"],
       ["X-Frame-Options", "DENY"],
       ["Referrer-Policy", "strict-origin-when-cross-origin"],
-      ["Permissions-Policy", "camera=(self), microphone=(), geolocation=(self), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=(), clipboard-read=(self), clipboard-write=(self), fullscreen=(self), web-share=(self)"]
+      ["Permissions-Policy", "camera=(self), microphone=(), geolocation=(self), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=(), clipboard-read=(self), clipboard-write=(self), fullscreen=(self)"]
     ],
     "storage": [
       ["Local storage", "Settings, theme, the first-run choice, and stock photo keys a person adds (key le-stock-keys). Never sent to this site."],

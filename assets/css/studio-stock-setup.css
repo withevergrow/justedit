@@ -65,7 +65,7 @@
 .pls-switch-t b { font-size: 14.5px; }
 .pls-switch-t small { font-size: 12.5px; color: var(--muted); line-height: 1.35; }
 .pls-switch-in { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
-.pls-switchrow > i { flex: none; position: relative; width: 44px; height: 26px; border-radius: 999px; background: var(--surface-3, var(--line)); transition: background var(--dur-1, 0.15s) var(--ease-out, ease); }
+.pls-switchrow > i { flex: none; position: relative; width: 44px; height: 26px; border-radius: 999px; background: color-mix(in srgb, var(--ink) 38%, var(--surface)); transition: background var(--dur-1, 0.15s) var(--ease-out, ease); }
 .pls-switchrow > i::after { content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: var(--surface); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25); transition: transform var(--dur-1, 0.15s) var(--ease-out, ease); }
 .pls-switch-in:checked + i { background: var(--primary); }
 .pls-switch-in:checked + i::after { transform: translateX(18px); }

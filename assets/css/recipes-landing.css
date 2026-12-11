@@ -416,3 +416,10 @@ html.rl-cta-on .rl-page .le-top .le-cta svg { color: currentColor; }
   .rl-aura i { animation: none; }
   .rl .btn, .rl-index-art img, .rl-ba-line i, .rl-grade > span, .rl-look > *, .rl-film-tag, .rl-ba-mood .rl-ba-after, .rl-faq-ic::before, .rl-faq-ic::after { transition: none; }
 }
+/* Phone: the headline, the button, then the longer words. */
+@media (max-width: 639px) {
+  :has(> .rl-answer):has(> .rl-cta):has(> h1) { display: flex; flex-direction: column; }
+  :has(> .rl-cta) > .rl-answer { order: 2; margin-top: 20px; }
+  :has(> .rl-cta) > .rl-cta { margin-top: 16px; }
+  :has(> .rl-answer) > .rl-facts { order: 1; margin-top: 16px; }
+}

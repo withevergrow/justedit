@@ -501,7 +501,7 @@
               {
                 "Header": "Permissions-Policy",
                 "Override": true,
-                "Value": "camera=(self), microphone=(), geolocation=(self), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=(), clipboard-read=(self), clipboard-write=(self), fullscreen=(self), web-share=(self)"
+                "Value": "camera=(self), microphone=(), geolocation=(self), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=(), clipboard-read=(self), clipboard-write=(self), fullscreen=(self)"
               }
             ]
           }
@@ -540,7 +540,7 @@
               {
                 "Header": "Permissions-Policy",
                 "Override": true,
-                "Value": "camera=(self), microphone=(), geolocation=(self), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=(), clipboard-read=(self), clipboard-write=(self), fullscreen=(self), web-share=(self)"
+                "Value": "camera=(self), microphone=(), geolocation=(self), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), display-capture=(), clipboard-read=(self), clipboard-write=(self), fullscreen=(self)"
               }
             ]
           }

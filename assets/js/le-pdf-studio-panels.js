@@ -1790,8 +1790,8 @@
       pane.innerHTML = '';
       var fields = fieldsOnDoc();
       if (!fields.length) {
-        var s = help(section('Mark the page'), 'pdf.forms.nofields');
-        s.appendChild(el('p', 'ps-note', 'This PDF has no fillable fields. Tap a tool, then tap the page where the answer goes.'));
+        var s = help(section('Type on the page'), 'pdf.forms.nofields');
+        s.appendChild(el('p', 'ps-note', 'Tap Text, then tap the page where the answer goes. (This PDF has no fillable fields of its own.)'));
         var g = el('div', 'ps-tiles');
         [['text', 'text', 'Text'], ['check', 'check', 'Check'], ['cross', 'cross', 'Cross'], ['dot', 'dot', 'Dot'], ['date', 'calendar', 'Date'], ['sign', 'sign', 'Signature']].forEach(function (t) {
           var b = tile(t[1], t[2]);
