@@ -118,6 +118,8 @@ span.sxc-ex { display: block; }
 .sxc-act:focus-visible { outline: var(--focus-w, 2px) solid var(--focus-ring); outline-offset: -2px; }
 @media (hover: hover) and (pointer: fine) { .sxc-act:hover { background: var(--fill, var(--surface-2)); } .sxc-act[aria-pressed="true"]:hover { background: var(--selected-bg, var(--accent-soft)); } }
 @media (prefers-reduced-motion: reduce) { .sxc-act { transition: none; } .sxc-act:active { transform: none; } }
+.sxc-ways { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px; }
+.sxc-clear { display: inline-block; width: 16px; height: 16px; margin-right: 6px; border-radius: 4px; vertical-align: -3px; box-shadow: inset 0 0 0 1px rgba(0,0,0,.2); background: repeating-conic-gradient(#c9c9ce 0 25%, #fff 0 50%) 0 0 / 8px 8px; }
 .sxc-ask + .sxc-other + .sxc-acts { margin-top: 12px; }
 /* Run again: the quality choices as chips, the soft-edges setting under them. */
 .sxc-redo { margin-top: var(--pk-section-gap, 20px); }

@@ -148,7 +148,18 @@
   };
 
   /* ================================================================ drawing on the stage */
+  /* Until the first stroke, the photo itself says what to do with it. */
+  function tip(x, v) {
+    if (drag || E.removed || E.undo.length || E.redo.length || E.ac || !(E.tool === 'brush' || E.tool === 'lasso' || E.tool === 'box')) return;
+    var t = E.tool === 'brush' ? 'Paint over what you want gone' : E.tool === 'box' ? 'Drag a box around what you want gone' : 'Draw a line around what you want gone';
+    x.save(); x.font = '600 15px system-ui,sans-serif';
+    var w = Math.min(v.W - 16, x.measureText(t).width + 36), h = 40, X = (v.W - w) / 2, Y = Math.max(12, Math.min(v.H - h - 12, v.py(E.h) - h - 16));
+    x.fillStyle = 'rgba(0,0,0,.72)'; x.beginPath(); if (x.roundRect) x.roundRect(X, Y, w, h, h / 2); else x.rect(X, Y, w, h); x.fill();
+    x.fillStyle = '#fff'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.fillText(t, v.W / 2, Y + h / 2 + 1, w - 20);
+    x.restore();
+  }
   function over(x, v) {
+    tip(x, v);
     E.objs.forEach(function (o) {
       if (E.tool !== 'tap' && E.hotChip !== o.id) return;
       var hot = E.hot === o || E.hotChip === o.id;
@@ -464,8 +475,9 @@
     });
     note.textContent = '';
     if (E.finding === 'ask') {
-      var f2 = window.LEBench.btn('Find people and things (downloads ' + ((LE.detect && LE.detect.downloadMB) || 10) + ' MB once)', 'btn-ghost btn-sm', 'search');
-      f2.setAttribute('data-act', 'find'); f2.style.whiteSpace = 'normal'; f2.onclick = function () { find(true); };
+      var f2 = window.LEBench.btn('Find people and things', 'btn-ghost', 'search');
+      note.textContent = 'Outlines them so you can click one to remove it. Downloads ' + ((LE.detect && LE.detect.downloadMB) || 10) + ' MB once, then works offline.';
+      f2.setAttribute('data-act', 'find'); f2.style.width = '100%'; f2.onclick = function () { find(true); };
       host.appendChild(f2);
     } else if (E.finding === 'busy') note.textContent = 'Looking for people and things…';
     else if (E.objs.length) note.textContent = (touch() ? 'Tap' : 'Click') + ' one to pick it.';

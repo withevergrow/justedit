@@ -216,7 +216,7 @@
     o = o || {};
     if (!id) return null;
     if (id === 'design') return o.tab === 'sizes' || o.tab === 'history' ? null : 'templates';
-    return { uploads: 'photos', fonts: 'text', adjust: 'photo', filters: 'photo', recipes: 'photo', cutout: 'photo', fields: 'apps', bulk: 'apps', chart: 'apps', redact: 'apps', brand: 'apps' }[id] || id;
+    return { uploads: 'photos', fonts: 'text', adjust: 'photo', filters: 'photo', recipes: 'photo', cutout: 'background', fields: 'apps', bulk: 'apps', chart: 'apps', redact: 'apps', brand: 'apps' }[id] || id;
   }
   /* Panel titles in the new names (§5.6); a panel's own spec.title is used for everything else. */
   function shellTitle(id, o) {
@@ -283,6 +283,15 @@
 
   var scene = new LE.Scene({ el: E.sceneEl, width: 1080, height: 1080, background: { type: 'color', color: '#ffffff' } });
   scene.baseResolver = function () { return S.baseId || null; };
+  /* A cut-out photo on the plain page downloads see-through (le-studio-export.js, cutoutPage), so the canvas shows a
+     checkerboard there instead of a white page. */
+  scene.seeThrough = function () {
+    var bg = scene._doc.background;
+    if (bg && (bg.type !== 'color' || bg.spec || !/^#fff(fff)?$/i.test(bg.color || '#fff'))) return false;
+    var b = baseLayer();
+    if (!b || b.hidden || !b.cutout || b.cutout.enabled === false) return false;
+    return !(S.exportMine && S.exportMine[(S.project ? S.project.id : '') + '|cut'] && !S.exportOpts.transparent);
+  };
   if (root.classList.contains('is-start') && scene.pause) scene.pause(true);   /* nothing to draw until a design opens */
   S.scene = scene;
 
@@ -3344,8 +3353,15 @@
     layer.x = (at ? at.x : c.x) - w / 2 + (spec.dx || 0) * c.k;
     layer.y = (at ? at.y : c.y) - layer.h / 2 + (spec.dy || 0) * c.k;
     delete layer.dx; delete layer.dy;
+    /* no colour of its own: black or white, whichever can be read on what is there (templates bring their own colours) */
+    if ((!spec.color || spec.autoColor) && !spec.fill && !spec.background && (!S.batchAdd || spec.autoColor)) {
+      layer.color = scene.inkAt(layer.x, layer.y, layer.w, layer.h);
+      layer.autoColor = true;
+    }
     scene.setTool('select');
-    return scene.add(layer);
+    var added = scene.add(layer);
+    scene._freshText = added && added.id ? added.id : added;
+    return added;
   }
   function addLayers(list, opts) {
     opts = opts || {};
@@ -4811,7 +4827,12 @@
     var html = e.clipboardData && e.clipboardData.getData('text/html');
     if (html && html.indexOf('data-le-design=') > 0) { e.preventDefault(); cmd('pasteQr', html); return; }   /* a QR code copied from the QR tool: the editable element, not its picture */
     var files = e.clipboardData && e.clipboardData.files;
-    if (files && files.length) { e.preventDefault(); addFiles([].slice.call(files)); }
+    if (files && files.length) { e.preventDefault(); addFiles([].slice.call(files)); return; }
+    /* words copied from elsewhere: a text box of their own */
+    var words = e.clipboardData && String(e.clipboardData.getData('text/plain') || '').replace(/\r/g, '').trim().slice(0, 3000);
+    if (!words || !S.project || S.editing || !E.modal.hidden || (scene._clipboard && scene._clipboard.length)) return;
+    e.preventDefault();
+    addText({ text: words, size: words.length > 120 ? 28 : words.length > 40 ? 40 : 64, weight: words.length > 40 ? 500 : 700, align: words.length > 120 ? 'left' : 'center' });
   });
 
   /* keyboard */
@@ -4834,7 +4855,9 @@
       if (!sel().length && S.panel) closePanel();
       return;
     }
-    if (typing(t) || S.editing) {
+    /* Ctrl+Z after moving a slider or ticking a box takes that change back: there is no typing there to undo. */
+    var undoKey = mod && /^[zy]$/i.test(k) && t && t.tagName === 'INPUT' && /^(range|checkbox|radio|color|button)$/.test(t.type);
+    if ((typing(t) && !undoKey) || S.editing) {
       if (mod && (k === 'b' || k === 'i' || k === 'u') && S.editing) {
         e.preventDefault();
         cmd(k === 'b' ? 'bold' : k === 'i' ? 'italic' : 'underline');
@@ -4866,7 +4889,7 @@
       /* A layers-panel row has focus: the scene's own keys (group, copy, paste, order) still belong to the selection. */
       if (mod && (k === 'g' || k === 'G')) { e.preventDefault(); if (e.shiftKey) { if (one()) cmd('ungroup'); } else if (sel().length > 1) cmd('group'); return; }
       if (mod && (k === 'c' || k === 'C') && sel().length) { e.preventDefault(); cmd('copy'); return; }
-      if (mod && (k === 'v' || k === 'V')) { e.preventDefault(); cmd('paste'); return; }
+      if (mod && (k === 'v' || k === 'V') && scene._clipboard && scene._clipboard.length) { e.preventDefault(); cmd('paste'); return; }
       if (mod && !e.altKey && (e.code === 'BracketLeft' || e.code === 'BracketRight') && sel().length) { e.preventDefault(); var up = e.code === 'BracketRight', d2 = e.shiftKey ? (up ? 'front' : 'back') : (up ? 'forward' : 'backward'), o2 = sel().slice(); if (up) o2.reverse(); o2.forEach(function (id) { scene.order(id, d2); }); return; }
       if (!mod && !e.altKey && (k === '[' || k === ']') && sel().length) { e.preventDefault(); var dir = k === ']' ? 'forward' : 'backward', ord = sel().slice(); if (dir === 'forward') ord.reverse(); ord.forEach(function (id) { scene.order(id, dir); }); return; }
     }

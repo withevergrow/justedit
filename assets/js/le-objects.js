@@ -998,6 +998,7 @@
       layer.italic = !!src.italic;
       layer.size = Math.max(1, num(src.size, 48));
       layer.color = src.color || '#17131F';
+      if (src.autoColor === true) layer.autoColor = true;   /* black or white by what is under it, until a colour is picked */
       layer.fill = src.fill ? clone(src.fill) : null;
       if (layer.fill && layer.fill.type === 'rich') layer.fill = richFillOf(layer.fill);
       layer.align = src.align === 'center' || src.align === 'right' ? src.align : 'left';
@@ -2151,6 +2152,7 @@
     if (!layer || !patch) return null;
     var prevX = layer.x, prevY = layer.y, prevMask = layer.mask;
     assignInto(layer, patch);
+    if (layer.autoColor && (patch.color !== undefined || patch.fill !== undefined) && patch.autoColor === undefined) delete layer.autoColor;   /* a colour was picked: it stays */
     if (patch.fx !== undefined || patch.layerMask !== undefined || patch.transform !== undefined || patch.retouch !== undefined || patch.maps !== undefined || patch.raw !== undefined || patch.gen !== undefined || (patch.mask && typeof patch.mask === 'object')) {
       var asMask = layer.mask && typeof layer.mask === 'object' ? layer.mask : null;
       if (asMask) { layer.layerMask = asMask; if (typeof prevMask === 'string') layer.mask = prevMask; else delete layer.mask; }
@@ -2224,6 +2226,42 @@
     var v = pageAnimOf(a);
     if (v) this._doc.anim = v; else delete this._doc.anim;
     if (!opts || opts.history !== false) this._after(); else this._live(function () {});
+  };
+
+  /* Black or white, whichever reads better on what is drawn inside this box under layer index `upTo` (all layers when
+     left out). Used for new text with no colour of its own: near-black words on a dark photo cannot be seen. */
+  P.inkAt = function (x, y, w, h, upTo) {
+    var DARK = '#17131F';
+    try {
+      var c = document.createElement('canvas'), k, ctx;
+      c.width = 48; c.height = 24;
+      x = Math.max(0, x); y = Math.max(0, y);
+      w = Math.max(8, Math.min(w, this._doc.width - x)); h = Math.max(8, Math.min(h, this._doc.height - y));
+      k = Math.max(48 / w, 24 / h);
+      ctx = c.getContext('2d', { willReadFrequently: true });
+      ctx.setTransform(k, 0, 0, k, -(x + w / 2) * k + 24, -(y + h / 2) * k + 12);
+      this._drawDocument(ctx, { preview: true, includeBackground: true, from: 0, to: upTo });
+      var d = ctx.getImageData(0, 0, 48, 24).data, sum = 0, n = 0;
+      for (var i = 0; i < d.length; i += 4) {
+        if (d[i + 3] < 128) continue;
+        var l = 0.2126 * Math.pow(d[i] / 255, 2.2) + 0.7152 * Math.pow(d[i + 1] / 255, 2.2) + 0.0722 * Math.pow(d[i + 2] / 255, 2.2);
+        sum += l; n++;
+      }
+      if (!n) return DARK;
+      sum /= n;
+      return 1.05 / (sum + 0.05) > (sum + 0.05) / 0.058 ? '#FFFFFF' : DARK;
+    } catch (e) { return DARK; }
+  };
+  /* Text that still has its automatic colour, after it moved: chosen again. The caller is inside an undo step already. */
+  P._autoInk = function (ids) {
+    var self = this, hit = false;
+    ids.forEach(function (id) {
+      var l = self._find(id);
+      if (!l || l.type !== 'text' || !l.autoColor || l.background) return;
+      var ink = self.inkAt(l.x, l.y, l.w, l.h, self._index(id));
+      if (ink !== l.color) { l.color = ink; hit = true; }
+    });
+    return hit;
   };
 
   P._removeIds = function (ids, keepChildren) {
@@ -3396,6 +3434,14 @@
       return;
     }
     this._dropBg();
+    var none = /^(transparent|rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\))$/.test(String(bg.color || ''));
+    if (opts && opts.preview && (none || (this.seeThrough && this.seeThrough()))) {   /* on screen only: a file never holds the checkerboard */
+      var z = Math.max(0.02, this._zoom || 1), q = document.createElement('canvas'), qx;
+      q.width = q.height = 20; qx = q.getContext('2d');
+      qx.fillStyle = '#fff'; qx.fillRect(0, 0, 20, 20); qx.fillStyle = '#DADADF'; qx.fillRect(0, 0, 10, 10); qx.fillRect(10, 10, 10, 10);
+      ctx.save(); ctx.fillStyle = ctx.createPattern(q, 'repeat'); ctx.scale(1 / z, 1 / z); ctx.fillRect(0, 0, w * z, h * z); ctx.restore();
+      return;
+    }
     ctx.fillStyle = bg.color || '#ffffff';
     ctx.fillRect(0, 0, w, h);
     if (bg.spec && bg.spec.kind === 'motif') LE.motifBoot.paint(this, ctx, bg.spec, w, h, { export: !!(opts && opts.bitmaps), noBg: !bg.spec.bg2 });
@@ -4659,6 +4705,7 @@
     if (g.type === 'move' && g.swap) this._finishSlotSwap(g);
     this._guides = [];
     this._tidySelection();
+    if (g.type === 'move' && this._hist.pushed && this._autoInk(this._sel)) this._after();
     this._endHist();
     this._lastSnap = this._snapshot();
     this._gesture = null;
@@ -5207,9 +5254,11 @@
       size: 42,
       font: 'Plus Jakarta Sans',
       weight: 700,
-      color: '#17131F'
+      color: this.inkAt(doc.x, doc.y, 320, 72),
+      autoColor: true
     });
     this._after();
+    this._freshText = layer.id;
     this.select([layer.id]);
     var self = this;
     setTimeout(function () { if (!self._dead) self._startEdit(layer); }, 0);
@@ -5258,13 +5307,30 @@
     ed.style.textTransform = layer.uppercase ? 'uppercase' : 'none';
     ed.style.textDecoration = (layer.underline ? 'underline ' : '') + (layer.strike ? 'line-through' : '');
   };
+  /* What was typed. Capitals shown by the "Uppercase" style are only a look: they must not be read back into the words. */
+  P._editorText = function () {
+    var ed = this._editor, tt = ed.style.textTransform;
+    ed.style.textTransform = 'none';
+    var t = ed.innerText || '';
+    ed.style.textTransform = tt;
+    return t.replace(/\u00a0/g, ' ').replace(/\r/g, '');
+  };
   P._onEditInput = function () {
     if (!this._editing) return;
     var layer = this._find(this._editing);
     if (!layer) return;
-    var text = this._editor.innerText || '';
-    text = text.replace(/\u00a0/g, ' ').replace(/\r/g, '');
-    this._before('text:' + layer.id);
+    var text = this._editorText(), key = 'text:' + layer.id, h = this._hist, at = Date.now();
+    var top = h.undo[h.undo.length - 1];
+    if (this._freshText === layer.id && typeof top === 'string' && top.indexOf('"id":"' + layer.id + '"') < 0) {
+      /* The first words typed into a text box just added belong to adding it: one undo takes the box away, instead of
+         leaving its "Add a heading" behind. */
+      h.key = key; h.pushed = true; h.base = null;
+    } else {
+      if (h.key === key && at - (this._textAt || 0) > 1500) this._endHist();   /* a pause starts a new undo step */
+      this._before(key);
+    }
+    this._freshText = null;
+    this._textAt = at;
     layer.text = text;
     if (this._editor.scrollHeight > layer.h * this._zoom + 1) {
       layer.h = Math.max(layer.h, this._editor.scrollHeight / this._zoom);
@@ -5278,7 +5344,7 @@
     var layer = this._find(id);
     this._editing = null;
     if (layer && this._editor) {
-      var text = (this._editor.innerText || '').replace(/\u00a0/g, ' ').replace(/\r/g, '');
+      var text = this._editorText();
       if (text !== layer.text) {
         this._before('text:' + id);
         layer.text = text;
@@ -5729,8 +5795,8 @@
       return;
     }
     if (mod && (key === 'v' || key === 'V') && !inEditor) {
+      if (!this._clipboard.length) return;   /* nothing copied in this design: the page's own paste takes a picture or words from elsewhere */
       e.preventDefault();
-      if (!this._clipboard.length) return;
       this._pasteN++;
       this._before(null);
       var created = this._spawn(this._clipboard, 24 * this._pasteN);

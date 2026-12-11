@@ -451,7 +451,7 @@
       card.innerHTML = '<p class="sf-note">This text uses <b>' + esc(l.font) + '</b>, which is not in the library. Pick a font below to replace it.</p>';
       return card;
     }
-    /* On a phone the card folds to its first line (the list gets the room): Font options opens the rest. */
+    /* The card folds to its first line (the list gets the room): Font options opens the rest. */
     card.innerHTML = '<div class="sf-cur-head"><div><span class="sf-cur-name">' + esc(f.family) + '</span><small>' + esc(metaLine(f)) + '</small></div>' +
       '<button type="button" class="btn btn-ghost btn-sm sf-cur-more" aria-expanded="' + !!state.cardOpen + '">' + (state.cardOpen ? 'Hide options' : 'Font options') + '</button></div>' +
       '<div class="sf-cur-weight" data-le-help="fonts.weight"></div><div class="sf-pairs" hidden><span class="sf-label" data-le-help="fonts.pairs">Goes well with</span><div class="sf-pair-list"></div></div>' +
@@ -494,7 +494,7 @@
         sv.innerHTML = '<span class="sf-ok">' + c.ic('check') + ' Saved on this device</span><button type="button" class="btn btn-ghost btn-sm">Remove</button>';
         sv.querySelector('button').onclick = function () { removeTarget(c, f.family); };
       } else {
-        sv.innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-le-help="fonts.offline" data-le-help-at="inline">Save for offline · ' + esc(FX.fmt(f.bytes)) + '</button><small>' + esc(f.license === 'Apache-2.0' ? 'Apache 2.0' : 'Open Font License') + ', free for commercial use</small>';
+        sv.innerHTML = '<button type="button" class="btn btn-ghost btn-sm" data-le-help="fonts.offline" data-le-help-at="inline">Keep this font on this device · ' + esc(FX.fmt(f.bytes)) + '</button><small class="sf-cur-offline">So it also works with no internet.</small><small>' + esc(f.license === 'Apache-2.0' ? 'Apache 2.0' : 'Open Font License') + ', free for commercial use</small>';
         sv.querySelector('button').onclick = function (e) { saveTarget(c, f.family, e.currentTarget); };
       }
     });
