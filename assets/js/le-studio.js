@@ -2551,7 +2551,7 @@
           added.push(placeImage(meta.id, opts.at, busy));
           if (!opts.at) said = imgs.length > 1 ? 'Photos added to the page' : 'Photo added to the page';
         });
-      }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+      }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
     });
     chain = chain.then(unwait, function (err) { unwait(); throw err; });
     return chain.then(function () {

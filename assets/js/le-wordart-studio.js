@@ -29,6 +29,18 @@
   function load() { try { return JSON.parse(localStorage.getItem(KEY) || 'null') || {}; } catch (e) { return {}; } }
   function save(v) { try { localStorage.setItem(KEY, JSON.stringify(v)); } catch (e) { /* storage full or blocked: the studio still works */ } }
   var uid = 0;
+  /* The words the person typed, kept for this visit (this tab) so a reopened studio starts from them. null: nothing typed
+     yet, so every style shows its own sample words. */
+  var WORDS_KEY = 'le-wordart-words', sessionWords;
+  function typedWords() {
+    if (sessionWords !== undefined) return sessionWords;
+    try { var v = global.sessionStorage.getItem(WORDS_KEY); sessionWords = typeof v === 'string' && v.trim() ? v.slice(0, 4000) : null; } catch (e) { sessionWords = null; }
+    return sessionWords;
+  }
+  function keepWords(v) {
+    sessionWords = typeof v === 'string' && v.trim() ? v : null;
+    try { if (sessionWords == null) global.sessionStorage.removeItem(WORDS_KEY); else global.sessionStorage.setItem(WORDS_KEY, sessionWords); } catch (e) { /* storage blocked: kept in memory for this page */ }
+  }
   function nid(p) { return 'wa-' + p + '-' + (++uid); }
   function same(a, b) { return JSON.stringify(a) === JSON.stringify(b); }
   function typingIn(t) { return t && (/^(TEXTAREA|SELECT)$/.test(t.tagName) || (t.tagName === 'INPUT' && !/^(range|color|checkbox|radio|button)$/.test(t.type)) || t.isContentEditable); }
@@ -48,12 +60,26 @@
     art.setAttribute('aria-label', 'Word art preview');
     var poster = el('img', 'sx-lab-art sxwa-poster');
     poster.alt = ''; poster.decoding = 'async';
+    poster.addEventListener('load', function () { fit(); });
+    poster.addEventListener('error', function () { poster.removeAttribute('src'); });
     var frame = el('div', 'sxwa-frame');
     frame.appendChild(poster); frame.appendChild(art);
     shell.canvas.appendChild(frame);
     var note = el('p', 'sx-lab-stage-note sxwa-note');
     note.setAttribute('aria-live', 'polite');
     shell.stage.appendChild(note);
+    /* a picture that could not be drawn says so on the stage itself (the footer line is hidden on a phone), with Try again */
+    var oops = el('div', 'sxwa-oops');
+    oops.hidden = true;
+    oops.setAttribute('role', 'alert');
+    var oopsText = el('p'), oopsBtn = lab.btn('Try again', { kind: 'primary', run: function () { retry(); } });
+    oops.appendChild(oopsText); oops.appendChild(oopsBtn);
+    shell.stage.appendChild(oops);
+    var retry = function () {};
+    var oopsKind = '';
+    function fail(text, again, kind) { oopsKind = kind || 'draw'; oopsText.textContent = text; retry = again || function () {}; oopsBtn.hidden = !again; oops.hidden = false; say(text, true); }
+    /* fine(): the message goes. fine('draw'): only a message about drawing goes (a redraw must not hide "could not be added") */
+    function fine(kind) { if (!oops.hidden && (!kind || kind === oopsKind)) { oops.hidden = true; say(''); } }
     var bar = shell.stagebar;
     var bShuffle = lab.btn('Shuffle the look', { icon: 'shuffle', run: shuffle, title: 'A new designed look in this style. Your words stay.' });
     var bUndo = lab.btn('Undo', { icon: 'undo', run: function () { undo(); }, title: 'Undo (Ctrl+Z)' });
@@ -68,18 +94,28 @@
     bZoom.classList.add('sxwa-zoom');
     bar.appendChild(bZoom);
     function sep() { return el('span', 'sx-lab-sep'); }
+    /* The picture's size is set here in pixels, from the room the stage has and the picture's own shape. Left to the
+       stylesheet (max-height: 100% inside a stage whose height comes from its top and bottom edges) Safari on an iPhone
+       gave the picture no height at all, so nothing showed. */
+    function fit() {
+      var w = Math.round(fitW() * (st.zoom > 1.01 ? st.zoom : 1));
+      if (w > 0) { frame.style.width = w + 'px'; frame.classList.add('is-sized'); }
+    }
     function zoom(z) {
       st.zoom = Math.max(1, Math.min(2, z));
       var on = st.zoom > 1.01;
       shell.canvas.classList.toggle('sxwa-zoomed', on);
-      frame.style.width = on ? Math.round(fitW() * st.zoom) + 'px' : '';
+      fit();
       bZoom.lastChild.textContent = on ? 'Zoom to fit' : 'Zoom in';
       bZoom.setAttribute('aria-pressed', String(on));
     }
     function fitW() {
       var r = shell.canvas.getBoundingClientRect(), cs = global.getComputedStyle(shell.canvas);
       var aw = r.width - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight), ah = r.height - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
-      var ar = art.width && art.height ? art.width / art.height : 1;
+      var live = frame.classList.contains('is-on') && art.width && art.height;
+      var ar = live ? art.width / art.height : (poster.naturalWidth && poster.naturalHeight ? poster.naturalWidth / poster.naturalHeight : 4 / 3);
+      if (!(aw > 0) || !(ah > 0)) return 0;
+      if (!live) ah = Math.min(ah, 420);
       return Math.max(80, Math.min(aw, ah * ar));
     }
     function page(p) {
@@ -112,7 +148,13 @@
       shell.openLib(open);
       if (bLibrary) bLibrary.setAttribute('aria-expanded', String(open));
     }
-    function say(text, bad) { status.textContent = text || ''; status.classList.toggle('is-bad', !!bad); }
+    var sayT = 0;
+    function say(text, bad) {
+      status.textContent = text || ''; status.classList.toggle('is-bad', !!bad);
+      clearTimeout(sayT);
+      /* on a phone the line floats over the sheet: it leaves after a few seconds */
+      if (text && !bad && global.matchMedia && global.matchMedia('(max-width: 760px)').matches) sayT = setTimeout(function () { if (status.textContent === text) status.textContent = ''; }, 3500);
+    }
 
     /* ---------- Library: the styles, then the looks of the chosen style ---------- */
     var libStyles = el('section', 'sx-lab-group sxwa-styles');
@@ -200,15 +242,15 @@
         say('Template loaded.');
         return;
       }
-      if (st.spec && st.spec.text !== def.defaults.text) next.text = st.spec.text;
+      if (st.typed != null) next.text = st.typed;   /* typed words stay; until then a look shows the style's own */
       Object.keys(st.spec || {}).forEach(function (key) { if (typeof st.spec[key] === 'string' && /^mem:/.test(st.spec[key])) next[key] = st.spec[key]; });
       apply(W.clean(def, next), true);
-      say('Look changed. Your words stay.');
+      say(st.typed != null ? 'Look changed. Your words stay.' : 'Look changed.');
     }
 
     /* ---------- History: Undo and Redo inside the dialog ---------- */
     var past = [], future = [], lastPush = 0, lastKind = '';
-    function snapshot() { return st.spec ? { style: st.style, spec: clone(st.spec) } : null; }
+    function snapshot() { return st.spec ? { style: st.style, spec: clone(st.spec), typed: st.typed } : null; }
     /* call before a change: the state before it goes on the stack (typing in one field within a second is one step) */
     function remember(kind) {
       var s = snapshot();
@@ -227,6 +269,7 @@
       var cur = snapshot();
       if (cur) to.push(cur);
       lastKind = '';
+      setTyped(s.typed == null ? null : s.typed);
       if (s.style !== st.style) setStyle(s.style, s.spec, true);
       else apply(W.clean(st.def, s.spec), false);
       histButtons();
@@ -235,10 +278,18 @@
     function redo() { travel(future, past); say('Redone.'); }
 
     /* ---------- Drawing: one render at a time, the newest request wins ---------- */
-    var want = null, running = false, lastFull = 0, slow = 0;
+    var want = null, running = false, lastFull = 0, slow = 0, turn = 0;
+    var BUSY_AFTER = 140, GIVE_UP = 20000;
     function draw(fast) {
       want = { fast: !!fast, spec: st.spec };
       if (!running) pump();
+    }
+    /* a render that never answers (a font or a photo that hangs on a bad connection) must not hold up every later one */
+    function within(p, ms) {
+      return new Promise(function (resolve, reject) {
+        var t = setTimeout(function () { reject(new Error('That is taking too long to draw. Check your connection and try again.')); }, ms);
+        p.then(function (v) { clearTimeout(t); resolve(v); }, function (e) { clearTimeout(t); reject(e); });
+      });
     }
     function previewSize() {
       var r = shell.canvas.getBoundingClientRect(), d = Math.min(2, global.devicePixelRatio || 1);
@@ -246,23 +297,37 @@
     }
     function pump() {
       if (!want || !st.alive) return;
-      var job = want, t0 = Date.now();
+      var job = want, t0 = Date.now(), mine = ++turn;
       want = null;
       running = true;
       clearTimeout(slow);
-      slow = setTimeout(function () { art.classList.add('is-busy'); }, 300);
+      /* the last picture stays, dimmed, until the new one is ready */
+      slow = setTimeout(function () { frame.classList.add('is-busy'); art.classList.add('is-busy'); }, BUSY_AFTER);
       var size = previewSize();
-      W.render(job.spec, { size: job.fast ? Math.min(640, size) : size, fast: job.fast }).then(function (cv) {
-        if (!st.alive || job.spec.style !== st.style) return;
+      var made;
+      try { made = W.render(job.spec, { size: job.fast ? Math.min(640, size) : size, fast: job.fast }); } catch (e) { made = Promise.reject(e); }
+      within(Promise.resolve(made), GIVE_UP).then(function (cv) {
+        if (!st.alive || mine !== turn || job.spec.style !== st.style) return;
+        if (!cv.width || !cv.height) throw new Error('That could not be drawn. Try other words.');
         art.width = cv.width; art.height = cv.height;
-        art.getContext('2d').drawImage(cv, 0, 0);
+        var ctx = art.getContext('2d');
+        if (!ctx) throw new Error('This browser ran out of room for the picture. Close other tabs and try again.');
+        ctx.drawImage(cv, 0, 0);
         art.style.aspectRatio = cv.width + ' / ' + cv.height;
         frame.classList.add('is-on');
+        fit();
+        fine('draw');
         note.textContent = job.spec.mode === 'poster' && st.style === 'rebus' ? '' : W.info(st.style).name;
         if (!job.fast) lastFull = Date.now();
-        if (st.zoom > 1.01) zoom(st.zoom);
-      }, function (err) { say((err && err.message) || 'That could not be drawn. Try other words.', true); }).then(function () {
+      }).then(null, function (err) {
+        if (!st.alive || mine !== turn) return;
+        if (want) return;   /* a newer picture is already asked for: it speaks for itself */
+        note.textContent = W.info(st.style) ? W.info(st.style).name : '';
+        fail((err && err.message) || 'That could not be drawn. Try other words.', function () { fine(); draw(false); });
+      }).then(function () {
+        if (mine !== turn) return;
         clearTimeout(slow);
+        frame.classList.remove('is-busy');
         art.classList.remove('is-busy');
         running = false;
         if (Date.now() - t0 > 900 && job.fast) settleDelay = 400;
@@ -274,6 +339,9 @@
     function change(patch, final, kind) {
       if (!st.spec) return;
       if (final !== false || !st.dragging) { remember(kind || Object.keys(patch).join(',')); st.dragging = final === false; }
+      /* the words set by the person (typed, pasted, dictated, a suggestion picked, Reset): from here they stay through every
+         style and look. An empty box, or the style's own sample again, is "not typed": the next style shows its own words. */
+      if (typeof patch.text === 'string') setTyped(patch.text.trim() && patch.text !== sample() ? patch.text : null);
       st.spec = W.clean(st.def, Object.assign({}, st.spec, patch));
       clearTimeout(settle);
       if (final === false) { draw(true); settle = setTimeout(function () { st.dragging = false; draw(false); }, settleDelay); }
@@ -595,6 +663,8 @@
         function counted(v) { count.textContent = Array.from(v).length + ' of ' + ta.maxLength; }
         counted(ta.value);
         var t = 0;
+        /* the box still holding the style's sample is "not typed", whatever fired the event (focus, an IME that opened and
+           closed, a script): change() compares the words with the sample */
         ta.addEventListener('input', function () { counted(ta.value); clearTimeout(t); var v = ta.value; t = setTimeout(function () { change({ text: v }, true, 'type:text'); }, 90); });
         var lb = el('label', 'sxwa-words-label'); lb.htmlFor = ta.id; lb.appendChild(el('span', null, 'Type what the picture should say')); lb.appendChild(count);
         wrap.appendChild(lb); wrap.appendChild(ta);
@@ -626,22 +696,23 @@
     /* ---------- Opening a style ---------- */
     function setStyle(sid, spec, fromHistory) {
       if (!W.info(sid)) sid = W.catalog[0].id;
-      var words = st.spec && st.def && st.spec.text !== st.def.defaults.text ? st.spec.text : null;
       if (st.style && st.spec) st.kept[st.style] = portable(st.spec);
       st.style = sid;
       var info = W.info(sid);
       shell.card.classList.toggle('is-rebus', sid === 'rebus');
       styleTiles.set(sid);
       shell.setSub(sid === 'rebus' ? 'Mix lettering, shapes and pictures.' : info.name + ': ' + info.desc + '.');
-      /* something good at once: the style's own picture, until the live one is drawn */
-      if (!st.spec || !frame.classList.contains('is-on') || st.spec.style !== sid) {
-        frame.classList.remove('is-on');
+      /* something good at once: the style's own picture on a first open. After that the last picture stays, dimmed, until
+         the new style has drawn (never an empty stage while a picture or a script downloads). */
+      fine();
+      if (!frame.classList.contains('is-on')) {
         var cover = sid === 'rebus' && !spec && !st.kept[sid] ? 'rebus/type-notes' : sid;
         poster.src = W.root + 'assets/photos/wordart/' + cover + '.webp';
-      }
+        fit();
+      } else { clearTimeout(slow); slow = setTimeout(function () { frame.classList.add('is-busy'); art.classList.add('is-busy'); }, BUSY_AFTER); }
       note.textContent = 'Getting ' + info.name + ' ready';
       root.classList.add('is-loading');
-      return W.load(sid).then(function (def) {
+      return within(W.load(sid), GIVE_UP).then(function (def) {
         if (!st.alive || st.style !== sid) return false;
         st.def = def;
         if (sid === 'rebus') {
@@ -650,11 +721,13 @@
         }
         var start = spec || st.kept[sid] || (def.startPreset ? W.presetSpec(def, def.startPreset) : null);
         st.spec = W.clean(def, start);
-        if (!spec && !fromHistory) {
-          if (pendingWords != null) { st.spec.text = pendingWords; }
-          else if (words && !st.kept[sid]) st.spec.text = words;   /* the words follow from style to style until a style has its own */
+        if (spec && !fromHistory) {
+          /* opened from a picture on the page: its words are the person's, unless they are still the style's sample */
+          if (st.spec.text.trim() && st.spec.text !== def.defaults.text) setTyped(st.spec.text);
+        } else if (!spec && !fromHistory) {
+          if (st.typed != null) st.spec.text = st.typed;   /* typed words follow through every style */
+          else if (sid !== 'rebus') st.spec.text = def.defaults.text;   /* nothing typed: this style's own sample (a rebus keeps its template's words) */
         }
-        pendingWords = null;
         root.classList.remove('is-loading');
         st.sig = '';
         refresh(true);
@@ -663,12 +736,19 @@
         persist();
         return true;
       }, function (err) {
+        if (!st.alive || st.style !== sid) return false;
         root.classList.remove('is-loading');
-        say((err && err.message) || 'That style did not load. Check your connection and try again.', true);
+        clearTimeout(slow); frame.classList.remove('is-busy'); art.classList.remove('is-busy');
+        note.textContent = info.name;
+        fail((err && err.message) || 'That style did not load. Check your connection and try again.', function () { fine(); setStyle(sid, spec, fromHistory); });
         return false;
       });
     }
-    var pendingWords = opts.initial ? null : (typeof opts.words === 'string' && opts.words.trim() ? opts.words.slice(0, 4000) : null);
+    /* the person's words: from the selected text layer, else what they typed earlier in this visit */
+    function sample() { return st.def ? st.def.defaults.text : ''; }
+    function setTyped(v) { st.typed = typeof v === 'string' && v.trim() ? v : null; keepWords(st.typed); }
+    st.typed = opts.initial ? null : (typeof opts.words === 'string' && opts.words.trim() ? opts.words.slice(0, 4000) : typedWords());
+    if (!opts.initial && st.typed != null) keepWords(st.typed);
 
     /* ---------- Actions ---------- */
     function shuffle() {
@@ -682,14 +762,41 @@
       var s = b.lastChild;
       if (on) { b.dataset.label = s.textContent; s.textContent = text; } else if (b.dataset.label) s.textContent = b.dataset.label;
     }
+    /* true when a canvas really holds a picture. A phone that has run out of canvas memory hands back a canvas that draws
+       nothing (and reads back clear), with no error. */
+    function drawn(cv) {
+      try {
+        if (!cv || !cv.width || !cv.height) return false;
+        var t = W.canvas(48, 48), x = t.getContext('2d');
+        x.drawImage(cv, 0, 0, 48, 48);
+        var d = x.getImageData(0, 0, 48, 48).data;
+        for (var i = 3; i < d.length; i += 4) if (d[i] > 8) return true;
+        return false;
+      } catch (e) { return true; }   /* cannot be read: let it through, the page shows the truth */
+    }
+    /* the picture at page size; a size the device cannot hold is tried again smaller */
+    function fullSafe(sizes) {
+      var size = sizes[0];
+      return within(full(size), 45000).then(function (cv) {
+        if (drawn(cv) || !String(st.spec.text || '').trim()) return cv;
+        throw new Error('This device could not draw it that large.');
+      }).then(null, function (err) { if (sizes.length > 1) return fullSafe(sizes.slice(1)); throw err; });
+    }
+    var adding = false;
     function add() {
-      if (!st.spec || !opts.onAdd) return;
-      busy(bAdd, true, 'Drawing it full size');
+      if (!st.spec || !opts.onAdd || adding) return;
+      adding = true;
+      fine();
+      busy(bAdd, true, 'Adding');
       if (shell.primary) shell.primary.disabled = true;
-      full(opts.size || 2400).then(function (cv) {
-        busy(bAdd, false); if (shell.primary) shell.primary.disabled = false;
-        opts.onAdd(cv, { name: name(), style: st.style, spec: portable(st.spec), live: clone(st.spec) });
-      }, function (err) { busy(bAdd, false); if (shell.primary) shell.primary.disabled = false; say((err && err.message) || 'That could not be drawn full size.', true); });
+      function done() { adding = false; busy(bAdd, false); if (shell.primary) shell.primary.disabled = false; }
+      var top = opts.size || 2400;
+      fullSafe([top, 1600, 1100].filter(function (v, i) { return i === 0 || v < top; })).then(function (cv) {
+        return opts.onAdd(cv, { name: name(), style: st.style, spec: portable(st.spec), live: clone(st.spec) });
+      }).then(function () { if (st.alive) done(); }, function (err) {
+        done();
+        fail((err && err.message) || 'That could not be added. Try again.', function () { fine(); add(); }, 'add');
+      });
     }
     function download() {
       if (!st.spec) return;
@@ -724,7 +831,13 @@
     card.addEventListener('keydown', onKey);
 
     var ro = null;
-    if (global.ResizeObserver) { var rt = 0; ro = new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(function () { if (st.spec && Date.now() - lastFull > 400) draw(false); if (st.zoom > 1.01) zoom(st.zoom); }, 200); }); ro.observe(shell.canvas); }
+    if (global.ResizeObserver) { var rt = 0; ro = new ResizeObserver(function () { fit(); clearTimeout(rt); rt = setTimeout(function () { if (st.spec && Date.now() - lastFull > 400) draw(false); fit(); }, 200); }); ro.observe(shell.canvas); }
+    else global.addEventListener('resize', fit);
+    /* back from another app or tab: a phone may have thrown the canvas away while the page was hidden */
+    function onShow() { if (doc.visibilityState !== 'hidden' && st.alive && st.spec) { fit(); draw(false); } }
+    doc.addEventListener('visibilitychange', onShow);
+    global.addEventListener('pageshow', onShow);
+    global.addEventListener('orientationchange', fit);
 
     page(st.page);
     zoom(1);
@@ -736,10 +849,12 @@
     var first = opts.initial && opts.initial.style ? opts.initial.style : (opts.style || saved.style || W.catalog[0].id);
     var ready = setStyle(first, opts.initial || null);
     return {
-      ready: ready, state: function () { return { style: st.style, spec: st.spec ? clone(st.spec) : null, page: st.page, undo: past.length, redo: future.length }; },
-      setStyle: function (id) { remember(); return setStyle(id); }, set: function (patch) { change(patch, true); }, say: say, undo: undo, redo: redo, add: add, download: download,
+      ready: ready, state: function () { return { style: st.style, spec: st.spec ? clone(st.spec) : null, typed: st.typed, page: st.page, undo: past.length, redo: future.length }; },
+      setStyle: function (id) { remember(); return setStyle(id); }, set: function (patch) { change(patch, true); }, say: say, fail: fail, typed: function () { return st.typed; }, undo: undo, redo: redo, add: add, download: download,
       destroy: function () {
-        st.alive = false; if (ro) ro.disconnect(); if (io) io.disconnect();
+        st.alive = false; if (ro) ro.disconnect(); else global.removeEventListener('resize', fit); if (io) io.disconnect();
+        clearTimeout(slow);
+        doc.removeEventListener('visibilitychange', onShow); global.removeEventListener('pageshow', onShow); global.removeEventListener('orientationchange', fit);
         card.removeEventListener('keydown', onKey);
         st.customs.forEach(function (x) { if (x && x.destroy) try { x.destroy(); } catch (e) { /* a control's own clean-up */ } });
       }
