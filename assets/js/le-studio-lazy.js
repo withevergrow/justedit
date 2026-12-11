@@ -260,7 +260,10 @@
   M.defer({ id: 'collage', src: JS + 'le-studio-collage.js', css: CSS + 'studio-collage.css', label: 'collages', deps: ['collagelib'], cmds: ['cellZoom', 'collageCredits'], on: ['select'], retool: true,
     wrap: { design: designTab, apps: function (o) { return o.app === 'collage'; } },   /* (not Photos: its free photos come from stockui, and a redraw there would close a See all page) */
     doc: function (pages) { return anyPage(pages, function (p) { return p.collage; }) || anyLayer(pages, function (l) { return l.slot; }); }, idle: 5, features: ['studio.design', 'studio.collage'] });
-  M.defer({ id: 'background', src: JS + 'le-studio-background.js', css: CSS + 'studio-background.css', label: 'background tools', deps: ['color'], panels: { background: 'Background' }, cmds: ['bgDetach', 'bgEdit', 'bgPanel'], on: ['select'], retool: true,
+  /* Backgrounds stay editable (le-studio-bgkeep.js): Edit map / Edit gradient / … and Make it an element on the page
+     toolbar, the Background panel and the Layers list. It rides with the background module. */
+  M.defer({ id: 'bgkeep', src: JS + 'le-studio-bgkeep.js', label: 'background tools', cmds: ['bgkeep'] });
+  M.defer({ id: 'background', src: JS + 'le-studio-background.js', css: CSS + 'studio-background.css', label: 'background tools', deps: ['color', 'bgkeep'], panels: { background: 'Background' }, cmds: ['bgDetach', 'bgEdit', 'bgPanel'], on: ['select'], retool: true,
     doc: function (pages) { return anyPage(pages, function (p) { return p.background && (p.background.spec || p.background.type === 'image'); }); }, idle: 4 });
   /* Icon and emoji patterns: the Background panel's Patterns tab, the pattern maker, patterned shapes. The drawing code,
      le-motif.js, loads on its own through LE.motifBoot when a page uses a pattern. */
@@ -331,7 +334,8 @@
      when Maps opens; MapLibre (assets/vendor/maplibre/, on demand, never precached) only once online maps are allowed. A map is an
      image layer with geomap. ---- */
   M.defer({ id: 'geomaplib', src: JS + 'le-geomap.js', label: 'maps' });
-  M.defer({ id: 'maps', src: JS + 'le-studio-maps.js', css: CSS + 'studio-maps.css', label: 'maps', deps: ['geomaplib'], panels: { maps: 'Map' }, cmds: ['geomap'] });
+  M.defer({ id: 'mapcolors', src: JS + 'le-studio-maps-colors.js', label: 'maps' });   /* the map editor's Colours section */
+  M.defer({ id: 'maps', src: JS + 'le-studio-maps.js', css: CSS + 'studio-maps.css', label: 'maps', deps: ['geomaplib', 'mapcolors'], panels: { maps: 'Map' }, cmds: ['geomap'] });
   (function () {
     var cats = LE.elementsCategories = LE.elementsCategories || [];
     if (cats.some(function (x) { return x && x.id === 'maps'; })) return;

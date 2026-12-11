@@ -74,8 +74,54 @@
   }
 
   /* The palette with every key filled in. */
-  function full(theme, brand) {
+  /* ---------- Colours by part (the map editor's Colours section) ----------
+     colors: { land, water, roads, parks, buildings, labels, pin }, each "#RRGGBB" and each optional. A part that is set
+     replaces the theme's colour for it, and the shades that hang off it (outlines, halos, minor roads) are worked out again. */
+  var PARTS = [['land', 'Land'], ['water', 'Water'], ['roads', 'Roads'], ['parks', 'Parks'], ['buildings', 'Buildings'], ['labels', 'Labels'], ['pin', 'Pin']];
+  var PART_KEYS = { land: ['land', 'urban', 'sand', 'ice', 'halo', 'casing', 'boundary', 'rail'], water: ['water', 'waterLine', 'waterLabel'], roads: ['motorway', 'major', 'minor', 'path'],
+    parks: ['park', 'wood', 'grass'], buildings: ['building', 'buildingLine'], labels: ['label', 'poi', 'boundary', 'rail', 'waterLabel'], pin: ['pin'] };
+  function hexOk(c) { return typeof c === 'string' && /^#[0-9a-fA-F]{6}$/.test(c) ? c.toUpperCase() : ''; }
+  function colorsOf(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    var o = {}, n = 0;
+    PARTS.forEach(function (q) { var c = hexOk(v[q[0]]); if (c) { o[q[0]] = c; n++; } });
+    return n ? o : null;
+  }
+  function thickOf(v) { v = Number(v); return isFinite(v) && Math.abs(v - 1) > 0.004 ? Math.round(Math.max(0.4, Math.min(2.5, v)) * 100) / 100 : null; }
+  /* Ready-made sets, shown as a row of small maps. */
+  var PALETTES = [
+    { id: 'light', name: 'Light', c: { land: '#F7F6F2', water: '#CFE3EE', roads: '#FFFFFF', parks: '#DCEBD3', buildings: '#EAE7E1', labels: '#4A4F57', pin: '#E5484D' } },
+    { id: 'dark', name: 'Dark', c: { land: '#1B1F27', water: '#0F1722', roads: '#4B5361', parks: '#1F2E28', buildings: '#252B35', labels: '#C9CFD8', pin: '#5AA9FF' } },
+    { id: 'warm', name: 'Warm', c: { land: '#F6E9D7', water: '#E3B98F', roads: '#C96F3B', parks: '#D9C58E', buildings: '#EBD8BC', labels: '#5B3520', pin: '#B3261E' } },
+    { id: 'pastel', name: 'Pastel', c: { land: '#FFF6FA', water: '#BFE1FF', roads: '#FFC2D9', parks: '#CDEFD6', buildings: '#FFE6EF', labels: '#7A5C8A', pin: '#FF6FA5' } },
+    { id: 'mono', name: 'Mono', c: { land: '#FFFFFF', water: '#DADADA', roads: '#1F1F1F', parks: '#EFEFEF', buildings: '#F3F3F3', labels: '#111111', pin: '#111111' } },
+    { id: 'ocean', name: 'Sea', c: { land: '#EAF3F4', water: '#1F6FA9', roads: '#FFFFFF', parks: '#CBE5D8', buildings: '#DCE9EB', labels: '#0B3C5D', pin: '#FF7F50' } },
+    { id: 'night', name: 'Night', c: { land: '#0C0C1D', water: '#131A45', roads: '#00E5F5', parks: '#10221C', buildings: '#17173A', labels: '#F2F2FF', pin: '#FF2BD6' } }
+  ];
+  /* A set made from a list of colours (the design's, or a brand kit's): the brand palette, said by part. */
+  function matchColors(colors) {
+    var list = (colors || []).map(hexOk).filter(Boolean);
+    if (list.length < 2) return null;
+    var b = brandPalette(list);
+    return { land: b.land, water: b.water, roads: b.motorway, parks: b.park, buildings: b.building, labels: b.label, pin: b.pin };
+  }
+  function applyColors(p, colors) {
+    var c = colorsOf(colors);
+    if (!c) return p;
+    Object.keys(c).forEach(function (part) { PART_KEYS[part].forEach(function (k) { if (k !== part) delete p[k]; }); });
+    if (c.land) p.land = c.land;
+    if (c.water) p.water = c.water;
+    if (c.parks) p.park = c.parks;
+    if (c.buildings) p.building = c.buildings;
+    if (c.labels) p.label = c.labels;
+    if (c.pin) p.pin = c.pin;
+    if (c.roads) { p.motorway = c.roads; p.major = c.roads; p.minor = mix(c.roads, p.land, 0.35); }
+    else if (c.land) { p.minor = p.minor || '#FFFFFF'; }
+    return p;
+  }
+  function full(theme, brand, colors) {
     var p = Object.assign({}, theme.brand ? brandPalette(brand) : theme.p);
+    if (colors) p = applyColors(p, colors);
     var dk = isDark(p.land);
     var d = function (k, v) { if (!p[k]) p[k] = v; };
     d('urban', mix(p.land, p.label, dk ? 0.05 : 0.035));
@@ -115,12 +161,12 @@
   function style(themeId, opts) {
     opts = opts || {};
     var theme = BY_ID[themeId] || BY_ID.original;
-    var p = full(theme, opts.brand), fx = fxOf(theme);
+    var p = full(theme, opts.brand, opts.colors), fx = fxOf(theme);
     var show = Object.assign({ labels: true, roads: true, buildings: true, water: true, parks: true, pois: true }, opts.show || {});
     var font = opts.font || theme.font || 'Inter';
     var reg = [font], bold = [font + ' Bold', font];
     var head = theme.bold ? bold : reg;
-    var k = fx.roads;
+    var k = fx.roads * (thickOf(opts.thick) || 1);
     var L = [];
     var S = 'openmaptiles';
     function add(l) { L.push(l); return l; }
@@ -274,8 +320,8 @@
   }
 
   /* ---------- A small picture of each theme (pickers, the Elements row): no network, no WebGL ---------- */
-  function thumb(themeId, brand) {
-    var t = BY_ID[themeId] || BY_ID.original, p = full(t, brand), fx = fxOf(t);
+  function thumb(themeId, brand, colors) {
+    var t = BY_ID[themeId] || BY_ID.original, p = full(t, brand, colors), fx = fxOf(t);
     var glow = fx.glow ? ' style="filter:drop-shadow(0 0 2px ' + p.major + ')"' : '';
     return '<svg viewBox="0 0 64 64" aria-hidden="true" preserveAspectRatio="xMidYMid slice">' +
       '<rect width="64" height="64" fill="' + p.land + '"/>' +
@@ -319,7 +365,8 @@
     SOURCE_URL: SOURCE_URL, ATTRIBUTION: ATTRIBUTION, CREDIT: CREDIT, CREDIT_LONG: CREDIT_LONG,
     themes: function () { return THEMES.map(function (t) { return { id: t.id, name: t.name, group: t.group, font: t.font, brand: !!t.brand }; }); },
     theme: function (id) { return BY_ID[id] || null; },
-    palette: function (id, brand) { var t = BY_ID[id] || BY_ID.original; return full(t, brand); },
+    palette: function (id, brand, colors) { var t = BY_ID[id] || BY_ID.original; return full(t, brand, colors); },
+    PARTS: PARTS, PALETTES: PALETTES, colorsOf: colorsOf, thickOf: thickOf, matchColors: matchColors,
     style: style, brandPalette: brandPalette, thumb: thumb,
     pattern: pattern, pin: pin, pinId: pinId, pinSvg: pinSvg, PINS: PINS, SHAPES: SHAPES, ASPECTS: ASPECTS,
     routeLine: routeLine, pinsGeo: pinsGeo,
