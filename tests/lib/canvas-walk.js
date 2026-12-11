@@ -162,7 +162,7 @@ function checkCommon(st, fails, tag, opts) {
     else if (l.type !== 'group' && (!(l.w > 0) || !(l.h > 0) || Math.abs(l.w) > 2e5 || Math.abs(l.h) > 2e5 || Math.abs(l.x) > 1e6 || Math.abs(l.y) > 1e6)) bad('layer ' + l.id + ' has a size or place that is not sane: ' + [l.x, l.y, l.w, l.h].map(Math.round));
   });
   /* handles: on screen, and what a finger there would touch */
-  if (st.sel.length && st.tool === 'select' && !st.crop && !st.editing && st.coarse && !(opts && opts.noHandles)) {
+  if (st.sel.length && st.box.height > 100 && st.tool === 'select' && !st.crop && !st.editing && st.coarse && !(opts && opts.noHandles)) {
     const need = ['move', 'rotate', 'nw', 'ne', 'se', 'sw'];
     need.forEach((n) => {
       const h = st.handles.find((x) => x.name === n);

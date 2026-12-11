@@ -2187,9 +2187,6 @@
     var st = E.sceneEl.getBoundingClientRect(), top = Infinity, bottom = -Infinity, m = 12;
     scene.selection().forEach(function (id) { var r = scene.screenRect && scene.screenRect(id); if (r && r.height) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); } });
     if (top === Infinity) return (S.held = false);
-    /* the whole page, when it goes into the room there is at this zoom: its edge is not left under the toolbar */
-    var pr = scene.pageRect();
-    if (pr.bottom - pr.top <= st.height - m * 2 && pr.top >= st.top) { top = Math.min(top, pr.top); bottom = Math.max(bottom, pr.bottom); }
     var dy = Math.min(0, st.bottom - m - bottom);
     if (top + dy < st.top + m) return (S.held = false);   /* too tall to keep whole above the sheet: fit as before */
     if (dy) { var v = scene.view(); S.fitting = true; scene.setView(v.zoom, v.panX, v.panY + dy); S.fitting = false; }
