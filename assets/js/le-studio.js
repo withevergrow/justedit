@@ -431,6 +431,7 @@
     t.innerHTML = '<span>' + esc(msg) + '</span>' + (opts.action ? '<button type="button" class="sx-toast-act">' + esc(opts.action.label) + '</button>' : '');
     t.classList.toggle('is-done', !!opts.done || /^(Downloaded|Saved|Copied)\b/.test(String(msg)));
     t.hidden = false;
+    try { window.dispatchEvent(new CustomEvent('le-note', { detail: 'studio' })); } catch (e) {}   /* one message at a time (app.js) */
     placeToast();
     requestAnimationFrame(function () { t.classList.add('is-on'); });
     if (opts.action) t.querySelector('button').onclick = function (e) { e.stopPropagation(); hideToast(); opts.action.fn(); };
@@ -438,6 +439,7 @@
     clearTimeout(t._t);
     t._t = setTimeout(hideToast, opts.ms || (opts.action ? 6500 : 2600));
   }
+  window.addEventListener('le-note', function (e) { if (e.detail !== 'studio' && E.toast && !E.toast.hidden) hideToast(); });
   function hideToast() { E.toast.classList.remove('is-on'); setTimeout(function () { if (!E.toast.classList.contains('is-on')) { E.toast.hidden = true; document.body.classList.remove('sx-toasting'); } }, 240); }
 
   /* Popovers: menus are keyboard menus (focus moves in, arrows move, Esc or Tab returns to the button that opened them). */
@@ -1465,6 +1467,7 @@
       if (bkey != null) bkey = keepKey(S.panel, S.panelOpts);
       KEEP.built = { id: S.panel, ask: ask, key: bkey, opts: S.panelOpts, spec: spec, render: spec.render, epoch: KEEP.epoch, cls: null, top: 0, box: null };
     }
+    topY = top; sheetTopAway(false);
     E.panelBody.scrollTop = top;
     if (kept) { if (typeof spec.reopen === 'function') { try { spec.reopen(ctx, E.panelBody, S.panelOpts); } catch (err) { console.error(err); } } fire('panel-reopen', S.panel); }
     markRail();
@@ -1510,6 +1513,23 @@
   }
   function markScrollers() { if (S.panel) E.panelBody.querySelectorAll(SCROLLERS).forEach(markScroller); }
   E.panelBody.addEventListener('scroll', function (e) { var n = e.target; if (n && n.matches && n.matches(SCROLLERS)) markScroller(n); }, true);
+  /* ---------- Phone: the sheet's top takes little room ----------
+     At rest it is one row for the title and one line for search and filters (studio-shell.css, "The sheet's top"). Scrolled
+     down, that line slides away and the content has the whole sheet; scrolled up a little, it is back. It moves by transform
+     alone (its place in the flow is kept), so nothing shifts under the finger. */
+  var topY = 0;
+  function sheetTopAway(on) { if (E.panel.classList.contains('is-top-away') !== on) E.panel.classList.toggle('is-top-away', on); }
+  E.panelBody.addEventListener('scroll', function () {
+    var y = E.panelBody.scrollTop, dy = y - topY;
+    if (!isPhone()) { topY = y; return; }
+    if (y < 72) { topY = y; sheetTopAway(false); return; }
+    if (Math.abs(dy) < 8) return;   /* a resting finger trembles */
+    topY = y;
+    var a = document.activeElement;
+    if (dy > 0 && a && a.matches('input, textarea') && a.closest('.sx-sticky') && E.panelBody.contains(a)) return;   /* typing a search: it stays */
+    sheetTopAway(dy > 0);
+  }, { passive: true });
+  E.panelBody.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.sx-sticky, .el-head, .sxe-tabs, .s3-bar')) sheetTopAway(false); });
   var refreshPanelSoon = debounce(function () {
     var spec = PANELS[S.panel];
     if (!spec || !spec.doc || S.pointer || S.preview) return;
@@ -1527,7 +1547,7 @@
        behind the tab bar, which stays in view at peek and half (one tap moves to another panel; at full it steps aside), so
        each size adds the tab bar's height.
        With no design open yet (the start screen) full means the whole screen under the header: a page of its own. */
-    return { peek: peekRows(Math.round(Math.min(avail * 0.3, 148)), Math.round(avail * 0.36)) + tabsH, half: Math.round(avail * 0.56) + tabsH, full: S.project ? Math.round(avail * 0.92) + tabsH : innerHeight - headH };
+    return { peek: peekRows(Math.round(Math.min(avail * 0.3, 148)), Math.round(avail * 0.36)) + tabsH, half: Math.round(avail * 0.56) + tabsH, full: S.project ? innerHeight - 8 : innerHeight - headH };
   }
   /* The peek shows whole rows: from `base` px it grows (to `max` at most) to the first height that cuts no control or tile in
      half. Read when a motion starts and when the sheet rests, never per frame. */
@@ -4822,7 +4842,7 @@
     E.drop.classList.toggle('is-swap', swap);
     var t = E.drop.querySelector('strong'), s = E.drop.querySelector('span');
     if (t) t.textContent = swap ? 'Drop to replace this photo' : 'Drop to add';
-    if (s) s.textContent = swap ? 'It takes the photo’s place and size. Undo brings the old one back.' : 'Photos become layers. A design pack (.jepack) opens as a design.';
+    if (s) s.textContent = swap ? 'It takes the photo’s place and size. Undo brings the old one back.' : 'Photos become layers. A design file you saved (.jepack) opens as a design.';
   });
   E.stage.addEventListener('dragleave', function () { dragDepth = Math.max(0, dragDepth - 1); if (!dragDepth) E.drop.hidden = true; });
   E.stage.addEventListener('drop', function (e) {

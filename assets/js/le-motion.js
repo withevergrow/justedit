@@ -478,24 +478,23 @@
 
   /* ---------- A sheet that sizes itself: its own height, a peek, full ----------
      For a box that rises from the bottom and is as tall as its content (capped by its stylesheet max-height): popover
-     sheets, dialogs, pickers. It rests at its own height ('half'), at a peek when that is tall, or at full (all of its
-     content, up to the room) when it holds more; pulled or flicked down it closes. One driver per box; calling again on
+     sheets, dialogs, pickers. It rests at its own height ('half'), at a peek when that is tall, or at full (the whole
+     room, whatever it holds); pulled or flicked down it closes. One driver per box; calling again on
      the next open puts it back at its own height.
 
        LE.motion.drive(el, {
          handle: function (target) { return true; },   // the grip and the header: drags there always move the sheet
          on: function () { return true; },              // is it a sheet now (a phone)
-         room: function () { return px; },              // optional: the most it may show (default: the window less 12px)
+         room: function () { return px; },              // optional: the most it may show (default: the window less 8px)
          close: function () {}                          // close it (called once it has slid out)
        });                                              // el._snap says where it rests: 'peek', 'half' or 'full' */
   function sizes(el, o) {
-    var hs = el.style.height, ms = el.style.maxHeight, vh = o && o.room ? o.room() : global.innerHeight - 12;
+    var hs = el.style.height, ms = el.style.maxHeight, vh = o && o.room ? o.room() : global.innerHeight - 8;
     el.style.height = ''; el.style.maxHeight = '';
     var nat = el.offsetHeight;
-    el.style.maxHeight = 'none';
-    var all = el.offsetHeight;
     el.style.height = hs; el.style.maxHeight = ms;
-    var full = Math.min(all, vh), half = Math.min(nat, full), out = { half: half };
+    /* pulled up it always reaches the full screen, also when what it holds is short (owner, 11 Dec 2026) */
+    var full = vh, half = Math.min(nat, full), out = { half: half };
     if (full > half + 24) out.full = full;
     var peek = Math.round(Math.min(global.innerHeight * 0.3, vh * 0.4));
     if (half > peek + 64) out.peek = peek;

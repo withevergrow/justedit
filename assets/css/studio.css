@@ -1234,7 +1234,6 @@ select.sx-input { padding-right: 28px; }
 .sx-toast { cursor: default; left: 12px; right: 12px; margin: 0 auto; width: max-content; transform: translateY(12px); }
 .sx-toast.is-on { transform: none; }
 .sx-body .toast { bottom: var(--sx-free-b, 84px); }
-.sx-body.sx-toasting .toast { bottom: calc(var(--sx-free-b, 84px) + 56px); }
 .sx-toast > span { min-width: 0; }
 
 /* First-run coach marks: never block a tap. */
@@ -1479,7 +1478,7 @@ select.sx-input { padding-right: 28px; }
   .sx.sheet-open[data-sheet="full"] .sx-tabs { transform: translateY(100%); visibility: hidden; transition: transform 0.3s var(--ease-drawer), visibility 0s linear 0.3s; }
   .sx.sheet-open:not([data-sheet="full"]):not(.is-scrubbing):not(.is-start) .sx-panel { padding-bottom: var(--tabs-h); }
   .sx.is-scrubbing .sx-tabs { transform: translateY(100%); visibility: hidden; transition: none; }
-  .sx.sheet-open .sx-main { padding-bottom: max(0px, calc(var(--sheet-h) - var(--tabs-h))); }
+  .sx.sheet-open .sx-main { padding-bottom: clamp(0px, calc(var(--sheet-h) - var(--tabs-h)), calc(100dvh - var(--head-h) - var(--tabs-h) - 72px)); }
   /* a bigger grab handle area and more air around the sheet's content */
   .sx .sx-sheet-grip { height: 24px; }
   .sx .sx-sheet-grip i { width: 44px; height: 5px; background: var(--border-hover); opacity: 0.9; }

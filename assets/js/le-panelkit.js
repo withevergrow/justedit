@@ -1020,7 +1020,7 @@
        scrolls; a drag down on content at its top lowers it); it rests at peek, half or full, and closes when pulled or flicked
        down. Without it, the grip and the header drag it as before. */
     var M = global.LE && global.LE.motion, drv = M && M.sheet && M.grab ? M.sheet(sh, { max: function () { return px('full'); } }) : null;
-    function px(name) { var vh = innerHeight; return name === 'peek' ? 140 : name === 'full' ? Math.round(vh * 0.92) : Math.round(vh * 0.56); }
+    function px(name) { var vh = innerHeight; return name === 'peek' ? 140 : name === 'full' ? vh - 8 : Math.round(vh * 0.56); }
     function snap(name, fl) {
       cur = name; sh.setAttribute('data-detent', name);
       if (drv && wrap.classList.contains('is-on')) drv.snap(px(name), { velocity: fl && fl.velocity });
