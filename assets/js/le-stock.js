@@ -906,7 +906,12 @@
     var DB = 'le-stock-cache', OS = 'answers', dbp = null, index = {}, total = 0, ready = null;
     function open() {
       if (dbp) return dbp;
-      dbp = new Promise(function (resolve, reject) {
+      /* LE.safe.open (app.js) never hangs: Safari can leave a first open unanswered, and every search waits on this. */
+      dbp = global.LE && global.LE.safe ? global.LE.safe.open(DB, 1, function (d) { if (!d.objectStoreNames.contains(OS)) d.createObjectStore(OS, { keyPath: 'key' }); }, { wait: 4000 }).then(function (d) {
+        d.onversionchange = function () { try { d.close(); } catch (e) {} dbp = null; };
+        d.onclose = function () { dbp = null; };
+        return d;
+      }) : new Promise(function (resolve, reject) {
         if (!global.indexedDB) { reject(new Error('no indexedDB')); return; }
         var req;
         try { req = global.indexedDB.open(DB, 1); } catch (e) { reject(e); return; }
@@ -916,7 +921,7 @@
           d.onversionchange = function () { try { d.close(); } catch (e) {} dbp = null; };
           resolve(d);
         };
-        req.onerror = function () { reject(req.error); };
+        req.onerror = function () { reject(req.error || new Error('storage error')); };
         req.onblocked = function () { reject(new Error('blocked')); };
       });
       dbp.catch(function () { dbp = null; });
@@ -925,11 +930,11 @@
     function tx(mode, fn) {
       return open().then(function (d) {
         return new Promise(function (resolve, reject) {
-          var t = d.transaction(OS, mode), os = t.objectStore(OS), out;
-          out = fn(os);
+          var t, os, out;
+          try { t = d.transaction(OS, mode); os = t.objectStore(OS); out = fn(os); } catch (e) { reject(e); return; }
           t.oncomplete = function () { resolve(out && 'result' in out ? out.result : undefined); };
-          t.onerror = function () { reject(t.error); };
-          t.onabort = function () { reject(t.error); };
+          t.onerror = function () { reject(t.error || new Error('storage error')); };
+          t.onabort = function () { reject(t.error || new Error('storage error')); };
         });
       });
     }
@@ -1091,7 +1096,7 @@
          the library works. A refused key always is. */
       var stale = (lastOkAt[provider] || 0) > t0 && !(err && err.badKey);
       if (err && !stale && err.status !== 429 && (err.status !== 401 || err.badKey)) {
-        lastError[provider] = { status: err.status || 0, message: String(err.message || ''), timeout: !!err.timeout, at: Date.now() };
+        lastError[provider] = { status: err.status || 0, message: String((err && err.message) || ''), timeout: !!err.timeout, at: Date.now() };
       }
       if (err) err.tries = tries;
       throw err;

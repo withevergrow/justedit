@@ -2551,7 +2551,7 @@
           added.push(placeImage(meta.id, opts.at, busy));
           if (!opts.at) said = imgs.length > 1 ? 'Photos added to the page' : 'Photo added to the page';
         });
-      }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+      }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
     });
     chain = chain.then(unwait, function (err) { unwait(); throw err; });
     return chain.then(function () {
@@ -2560,7 +2560,7 @@
       if (opts.trayOnly) toast('Added to Uploads');
       markDirty();
       if (S.panel === 'uploads') renderPanel(true);
-    }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+    }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
   }
   function placeImage(id, at, small) {
     var m = S.mem[id];
@@ -2970,7 +2970,7 @@
   function openProject(id, opts) {
     opts = opts || {};
     flushSave();
-    return LE.project.open(id).then(function (p) { return startProject(p, opts); }).catch(function (err) { toast(err.message || 'Could not open that design.'); throw err; });
+    return LE.project.open(id).then(function (p) { return startProject(p, opts); }).catch(function (err) { toast((err && err.message) || 'Could not open that design.'); throw err; });
   }
   function startProject(p, opts) {
     opts = opts || {};
@@ -2995,7 +2995,7 @@
       var warn = p.warnings || [];
       delete p.warnings;
       return startProject(p, { toast: 'Opened “' + p.name + '”' + (warn.length ? '. ' + warn[0] : '') });
-    }).catch(function (err) { toast((err.message || 'That design pack could not be opened.') + (S.project ? ' Your open design was not changed.' : '')); });
+    }).catch(function (err) { toast(((err && err.message) || 'That design pack could not be opened.') + (S.project ? ' Your open design was not changed.' : '')); });
   }
   /* Download a design pack: the open design, or a saved one from a list (its id and thumbnail). It always goes through the
      export gate (le-files-out.js), which leaves private extras out and asks only when there is something to say.
@@ -3140,7 +3140,7 @@
       return LE.project.snapshot(S.project.id, 'Before restoring', { project: S.project, thumb: S.thumbs[S.project.id] });
     }).then(function () { return LE.project.restore(S.project.id, v.id); }).then(function (proj) {
       return startProject(proj, { toast: 'Version restored' });
-    }).catch(function (err) { toast(err.message || 'Could not restore.'); });
+    }).catch(function (err) { toast((err && err.message) || 'Could not restore.'); });
   }
   function showStart() {
     keepBump();
@@ -3648,7 +3648,7 @@
       }
       S.lastExport = { blob: r.blob, width: r.canvas.width, height: r.canvas.height };
       return r.blob;
-    }).catch(function (err) { toast(err.message || 'Export failed.'); return null; });
+    }).catch(function (err) { toast((err && err.message) || 'Export failed.'); return null; });
   }
   function exportPdf(o, base) {
     var p = S.project;
@@ -3673,7 +3673,7 @@
         LE.project.log('exported', p.id, { format: 'pdf', pages: canvases.length, bytes: blob.size });
       }
       return blob;
-    }).catch(function (err) { toast(err.message || 'PDF export failed.'); return null; });
+    }).catch(function (err) { toast((err && err.message) || 'PDF export failed.'); return null; });
   }
   function estimate(o) {
     o = Object.assign({}, S.exportOpts, o || {});

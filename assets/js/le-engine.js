@@ -2168,6 +2168,8 @@
     return new Blob([out], { type: 'application/zip' });
   };
 
+  /* LE.safe.kv (app.js) is the same store with the safety net: an open that cannot hang, errors in plain words, and
+     pictures written as bytes where the browser refuses Blobs. The code below is only for a page without app.js. */
   function db() {
     return new Promise(function (res, rej) {
       var req = indexedDB.open('localeditor', 1);
@@ -2175,7 +2177,7 @@
         if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv');
       };
       req.onsuccess = function () { res(req.result); };
-      req.onerror = function () { rej(req.error); };
+      req.onerror = function () { rej(req.error || new Error('That could not be saved on this device.')); };
     });
   }
 
@@ -2185,12 +2187,12 @@
         var tx = database.transaction('kv', mode);
         var req = fn(tx.objectStore('kv'));
         req.onsuccess = function () { res(req.result); };
-        req.onerror = function () { rej(req.error); };
+        req.onerror = function () { rej(req.error || new Error('That could not be saved on this device.')); };
       });
     });
   }
 
-  LE.store = {
+  LE.store = LE.safe && LE.safe.kv ? { set: LE.safe.kv.set, get: LE.safe.kv.get, del: LE.safe.kv.del } : {
     set: function (key, value) { return idb('readwrite', function (store) { return store.put(value, key); }); },
     get: function (key) { return idb('readonly', function (store) { return store.get(key); }); },
     del: function (key) { return idb('readwrite', function (store) { return store.delete(key); }); }

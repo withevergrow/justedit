@@ -36,7 +36,13 @@
     if (dbp) return dbp;
     dbp = new Promise(function (resolve, reject) {
       if (!window.indexedDB) { reject(new Error('This browser cannot keep data for the gallery.')); return; }
-      var req = indexedDB.open(DB_NAME, DB_VERSION);
+      var req;
+      try { req = indexedDB.open(DB_NAME, DB_VERSION); } catch (e) { dbp = null; reject(new Error('This browser cannot keep data for the gallery.')); return; }
+      /* Safari can leave the first open of a page unanswered: say so instead of waiting for ever (the next use asks again). */
+      var slow = setTimeout(function () { dbp = null; reject(new Error('The gallery data did not open. Reload the page and try again.')); }, 10000);
+      req.addEventListener('success', function () { clearTimeout(slow); });
+      req.addEventListener('error', function () { clearTimeout(slow); });
+      try { if (indexedDB.databases) indexedDB.databases().catch(function () {}); } catch (e) { /* only a nudge */ }
       req.onupgradeneeded = function () {
         var d = req.result;
         if (!d.objectStoreNames.contains('folders')) d.createObjectStore('folders', { keyPath: 'id' });
@@ -59,7 +65,7 @@
     });
     return dbp;
   }
-  function done(req) { return new Promise(function (res, rej) { req.onsuccess = function () { res(req.result); }; req.onerror = function () { rej(req.error); }; }); }
+  function done(req) { return new Promise(function (res, rej) { req.onsuccess = function () { res(req.result); }; req.onerror = function () { rej(req.error || new Error('The gallery data could not be read.')); }; }); }
   function txDone(t) { return new Promise(function (res, rej) { t.oncomplete = function () { res(); }; t.onabort = t.onerror = function () { rej(t.error || new Error('Gallery data was not saved.')); }; }); }
   var db = {
     open: open,

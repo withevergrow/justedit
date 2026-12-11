@@ -114,7 +114,7 @@
   function coded(msg, code, cause) { var e = new Error(msg); e.code = code; if (cause) e.cause = cause; return e; }
   function aborted() { var e = new Error('Cancelled'); e.name = 'AbortError'; e.code = 'cancelled'; return e; }
   function isAbort(e) { return e && (e.name === 'AbortError' || e.code === 'cancelled'); }
-  function isMemory(e) { return /out of memory|memory|heap|allocation|RangeError|code \d+/i.test(String(e && (e.message || e))); }
+  function isMemory(e) { return /out of memory|memory|heap|allocation|RangeError|code \d+/i.test(String(e && ((e && e.message) || e))); }
 
   /* ---------- device budget ---------- */
   function deviceTier() {
@@ -225,7 +225,7 @@
       if (global.LEPwa && global.LEPwa.isQuotaError && global.LEPwa.isQuotaError(e)) throw quotaError(null);
       if (e && e.name === 'QuotaExceededError') throw quotaError(null);
       /* The whole file arrived but the browser would not store it (private window, storage error): say that, not "connection". */
-      if (m.bytes && loaded >= m.bytes - 16) throw coded('The model downloaded but this browser could not store it (' + (e && (e.message || e.name) || 'storage error') + '). Try a normal, non-private window.', 'download', e);
+      if (m.bytes && loaded >= m.bytes - 16) throw coded('The model downloaded but this browser could not store it (' + (e && ((e && e.message) || e.name) || 'storage error') + '). Try a normal, non-private window.', 'download', e);
       throw coded('The download stopped part-way. Check your connection and try again.', 'download', e);
     }
     if (m.bytes && Math.abs(loaded - m.bytes) > 16) {
@@ -441,8 +441,8 @@
         } catch (e) {
           if (worker) killWorker(e);
           if (isAbort(e)) throw aborted();
-          if (/fetch|import|load|network/i.test(e.message || '') && navigator.onLine === false) throw coded('You are offline, and the AI engine has not been downloaded yet.', 'offline', e);
-          throw coded(isMemory(e) ? 'This device ran out of memory while starting the model.' : 'The AI engine could not start: ' + (e.message || e), isMemory(e) ? 'memory' : 'engine', e);
+          if (/fetch|import|load|network/i.test((e && e.message) || '') && navigator.onLine === false) throw coded('You are offline, and the AI engine has not been downloaded yet.', 'offline', e);
+          throw coded(isMemory(e) ? 'This device ran out of memory while starting the model.' : 'The AI engine could not start: ' + ((e && e.message) || e), isMemory(e) ? 'memory' : 'engine', e);
         } finally {
           if (o.signal) o.signal.removeEventListener('abort', onAbort);
         }
@@ -498,7 +498,7 @@
           /* Only real memory failures say "memory": a load error also tears the worker down, so !worker proves nothing. */
           var mem = e.code === 'memory' || (e.code !== 'engine' && isMemory(e));
           if (tries === 0 && mem && maxSide > 512) { tries++; maxSide = Math.round(maxSide / 2); API.unload(); continue; }
-          throw coded(mem ? 'This device ran out of memory for this photo.' : (e.message || 'The cut-out failed.'), mem ? 'memory' : (e.code || 'engine'), e);
+          throw coded(mem ? 'This device ran out of memory for this photo.' : ((e && e.message) || 'The cut-out failed.'), mem ? 'memory' : (e.code || 'engine'), e);
         }
       }
       var coverage = res.stats && res.stats.coverage != null ? res.stats.coverage : null;

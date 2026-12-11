@@ -113,7 +113,7 @@
   function coded(msg, code, cause) { var e = new Error(msg); e.code = code; if (cause) e.cause = cause; return e; }
   function aborted() { var e = new Error('Cancelled'); e.name = 'AbortError'; e.code = 'cancelled'; return e; }
   function isAbort(e) { return e && (e.name === 'AbortError' || e.code === 'cancelled'); }
-  function isMemory(e) { return /out of memory|memory|heap|allocation|RangeError|code \d+/i.test(String(e && (e.message || e))); }
+  function isMemory(e) { return /out of memory|memory|heap|allocation|RangeError|code \d+/i.test(String(e && ((e && e.message) || e))); }
   function clamp(v, lo, hi) { return v < lo ? lo : v > hi ? hi : v; }
   function srcSize(src) { return { w: src.naturalWidth || src.videoWidth || src.width, h: src.naturalHeight || src.videoHeight || src.height }; }
   /* Errors that a retry at half size cannot fix. */
@@ -307,7 +307,7 @@
     } catch (e) {
       killWorker(kind, e);
       if (isAbort(e)) throw aborted();
-      throw coded(isMemory(e) ? 'This device ran out of memory while starting the model.' : 'The engine could not start: ' + (e.message || e), isMemory(e) ? 'memory' : 'engine', e);
+      throw coded(isMemory(e) ? 'This device ran out of memory while starting the model.' : 'The engine could not start: ' + ((e && e.message) || e), isMemory(e) ? 'memory' : 'engine', e);
     } finally { if (signal) signal.removeEventListener('abort', onAbort); }
   }
 
@@ -349,7 +349,7 @@
         if (FINAL[e.code]) throw e;
         var mem = e.code === 'memory' || isMemory(e) || !workers.depth;
         if (tries === 0 && mem && side > 266) { side = Math.max(266, Math.round(side / 2 / 14) * 14); killWorker('depth'); continue; }
-        throw coded(mem ? 'This device ran out of memory for this photo.' : (e.message || 'The depth map failed.'), mem ? 'memory' : (e.code || 'engine'), e);
+        throw coded(mem ? 'This device ran out of memory for this photo.' : ((e && e.message) || 'The depth map failed.'), mem ? 'memory' : (e.code || 'engine'), e);
       }
     }
   }
@@ -494,7 +494,7 @@
         if (FINAL[e.code]) throw e;
         var mem = e.code === 'memory' || isMemory(e) || !workers.face;
         if (tries === 0 && mem && maxSide > 640) { maxSide = Math.round(maxSide / 2); killWorker('face'); continue; }
-        throw coded(mem ? 'This device ran out of memory for this photo.' : (e.message || 'The face map failed.'), mem ? 'memory' : (e.code || 'engine'), e);
+        throw coded(mem ? 'This device ran out of memory for this photo.' : ((e && e.message) || 'The face map failed.'), mem ? 'memory' : (e.code || 'engine'), e);
       }
     }
   }
@@ -644,7 +644,7 @@
     } catch (e) {
       if (isAbort(e) || (signal && signal.aborted)) throw aborted();
       if (FINAL[e.code]) throw e;
-      throw coded(isMemory(e) ? 'This device ran out of memory for this photo.' : (e.message || 'The person map failed.'), isMemory(e) ? 'memory' : (e.code || 'engine'), e);
+      throw coded(isMemory(e) ? 'This device ran out of memory for this photo.' : ((e && e.message) || 'The person map failed.'), isMemory(e) ? 'memory' : (e.code || 'engine'), e);
     }
   }
 

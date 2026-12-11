@@ -236,7 +236,7 @@
       return { canvas: toCanvas(res), method: useAi ? 'ai' : 'classic', ep: useAi ? ep : null, ms: Math.round(performance.now() - t0), note: note, width: res.width, height: res.height };
     } catch (e) {
       if (isAbort(e) || (signal && signal.aborted)) throw cancelled();
-      if (!e.code) e.code = /memory|allocation/i.test(e.message || '') ? 'memory' : 'engine';
+      if (!e.code) e.code = /memory|allocation/i.test((e && e.message) || '') ? 'memory' : 'engine';
       throw e;
     } finally {
       if (signal) signal.removeEventListener('abort', onAbort);

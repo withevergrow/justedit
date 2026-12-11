@@ -387,8 +387,8 @@
      that matters (Update now, Install, Free up space) is filled; the rest are quiet. A notice with ms closes by itself,
      but waits while the pointer rests on it, while it has focus, and while the tab is hidden. Escape closes it. */
   var notice = null;
-  var PRIORITY = { quota: 4, update: 3, updated: 3, offline: 2, install: 1 };
-  var TONE = { quota: 'err', update: 'info', updated: 'info', offline: 'ok', install: 'info' };
+  var PRIORITY = { unsaved: 5, quota: 4, update: 3, updated: 3, offline: 2, install: 1 };
+  var TONE = { unsaved: 'warn', quota: 'err', update: 'info', updated: 'info', offline: 'ok', install: 'info' };
   var noticeN = 0;
   function showNotice(id, o) {
     if (notice && notice.id !== id && PRIORITY[notice.id] > PRIORITY[id]) return null;
@@ -915,7 +915,7 @@
   function isQuota(err) {
     if (!err) return false;
     var name = err.name || (err.target && err.target.error && err.target.error.name) || '';
-    return name === 'QuotaExceededError' || err.code === 22 || err.code === 1014 || /quota|storage is full|not enough space|exceeded the storage/i.test(String(err.message || ''));
+    return name === 'QuotaExceededError' || err.code === 22 || err.code === 1014 || /quota|storage is full|not enough space|exceeded the storage/i.test(String((err && err.message) || ''));
   }
   var lastQuota = 0;
   function reportQuotaError(err) {
@@ -931,9 +931,32 @@
       icon: ICON.warn,
       title: failed ? 'Your device is out of space for JustEdit' : 'Space for JustEdit is running low',
       text: failed ? 'The last change could not be saved. Free up space, then try again.' : 'Free up space now so your next save does not fail.',
-      actions: [{ label: 'Free up space', run: function () { openStorage({ free: true }); }, primary: true }, { label: 'See what is stored', run: openStorage }]
+      actions: [{ label: 'Free up space', run: function () { openStorage({ free: true }); }, primary: true }, { label: 'See what is stored', run: openStorage }].concat(failed && downloadWork() ? [{ label: 'Download', run: downloadWork() }] : [])
     });
   }
+  /* ---------- Work that is not being kept (LE.safe.unsaved in app.js) ----------
+     The browser keeps nothing (no IndexedDB, site data blocked, some private windows), or the device is full. The work
+     goes on in memory; this says so once per page, in plain words, and offers the way to keep it: Download. */
+  function downloadWork() {
+    if (window.LEStudio && typeof LEStudio.openPanel === 'function') return function () { LEStudio.openPanel('export'); };
+    if (window.PS && typeof PS.openPanel === 'function' && document.body.classList.contains('ps-body')) return function () { PS.openPanel('export'); };
+    return null;
+  }
+  var saidUnsaved = false;
+  function unsaved(reason) {
+    if (reason === 'full') { if (Date.now() - lastQuota >= 60e3) { lastQuota = Date.now(); lowSpace(true); } return; }
+    if (saidUnsaved) return;
+    saidUnsaved = true;
+    var dl = downloadWork();
+    emit('unsaved', { reason: 'off' });
+    showNotice('unsaved', {
+      icon: ICON.warn,
+      title: 'Your work is not being saved on this device',
+      text: 'This browser is not keeping files right now. Private windows and blocked site data do that. ' + (dl ? 'Download your work before you close this tab.' : 'Download what you make before you close this tab.'),
+      actions: dl ? [{ label: 'Download', run: dl, primary: true }] : []
+    });
+  }
+  window.addEventListener('le-unsaved', function (e) { unsaved(e && e.detail && e.detail.reason); });
   function checkSpace() {
     if (!(navigator.storage && navigator.storage.estimate)) return Promise.resolve(null);
     return navigator.storage.estimate().then(function (e) {
@@ -1059,6 +1082,7 @@
         toast('Everything was erased from this device.');
       }
     }
+    if (window.LE && LE.safe && LE.safe.state) unsaved(LE.safe.state);
     idle(function () {
       wrapAssets();
       checkSpace();

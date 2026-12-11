@@ -14,7 +14,7 @@
   var listeners = [];
 
   function emit(id, state, err) {
-    var d = { id: id, state: state, error: err ? String(err.message || err) : null };
+    var d = { id: id, state: state, error: err ? String((err && err.message) || err) : null };
     listeners.slice().forEach(function (fn) { try { fn(d); } catch (e) {} });
     try { window.dispatchEvent(new CustomEvent('le-load', { detail: d })); } catch (e) {}
   }

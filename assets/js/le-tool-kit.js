@@ -77,18 +77,20 @@
     return { el: el, input: inp, pick: function () { inp.value = ''; inp.click(); } };
   }
   function handOff(blob, meta) {
+    var kv = window.LE && window.LE.safe && window.LE.safe.kv;
+    if (kv) return kv.set('handoff', { blob: blob, meta: meta || {}, at: Date.now() }).then(function () { try { localStorage.setItem('le-handoff-at', String(Date.now())); } catch (e) { /* the record is enough */ } });
     return new Promise(function (res, rej) {
       if (!window.indexedDB) { rej(new Error('no IndexedDB')); return; }
       var req = indexedDB.open('localeditor', 1);
       req.onupgradeneeded = function () { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
-      req.onerror = function () { rej(req.error); };
+      req.onerror = function () { rej(req.error || new Error('no IndexedDB')); };
       req.onsuccess = function () {
         var db = req.result;
         try {
           var tx = db.transaction('kv', 'readwrite');
           tx.objectStore('kv').put({ blob: blob, meta: meta || {}, at: Date.now() }, 'handoff');
           tx.oncomplete = function () { db.close(); try { localStorage.setItem('le-handoff-at', String(Date.now())); } catch (e) { /* the record is enough */ } res(); };
-          tx.onerror = tx.onabort = function () { db.close(); rej(tx.error); };
+          tx.onerror = tx.onabort = function () { db.close(); rej(tx.error || new Error('not stored')); };
         } catch (e) { db.close(); rej(e); }
       };
     });

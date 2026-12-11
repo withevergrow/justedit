@@ -382,18 +382,20 @@
 
   /* ---------- Open in Design Studio: the same gradient, at the same size ---------- */
   function handOff(rec) {
+    var kv = window.LE && window.LE.safe && window.LE.safe.kv;
+    if (kv) return kv.set('handoff', rec);
     return new Promise(function (res, rej) {
       if (!window.indexedDB) { rej(new Error('no IndexedDB')); return; }
       var req = indexedDB.open('localeditor', 1);
       req.onupgradeneeded = function () { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
-      req.onerror = function () { rej(req.error); };
+      req.onerror = function () { rej(req.error || new Error('no IndexedDB')); };
       req.onsuccess = function () {
         var db = req.result;
         try {
           var tx = db.transaction('kv', 'readwrite');
           tx.objectStore('kv').put(rec, 'handoff');
           tx.oncomplete = function () { db.close(); res(); };
-          tx.onerror = tx.onabort = function () { db.close(); rej(tx.error); };
+          tx.onerror = tx.onabort = function () { db.close(); rej(tx.error || new Error('not stored')); };
         } catch (e) { db.close(); rej(e); }
       };
     });
