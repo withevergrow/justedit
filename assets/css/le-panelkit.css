@@ -91,6 +91,8 @@
 #sx-panel-body :is(.sx-chips.is-scroll, .pk-chips.is-scroll, .tpg-chips, .sx-tabs-row) { contain: inline-size; }
 /* One gutter for every theme: the body's sides are --pk-pad, so full-bleed rows (sticky region, chip rows, footer) meet
    the panel's edges exactly. */
+/* Read by the panel body alone: as an inherited property each new value restyled everything inside the panel. */
+@property --pk-sticky-h { syntax: "<length>"; inherits: false; initial-value: 0px; }
 #sx-panel-body { padding-left: var(--pk-pad); padding-right: var(--pk-pad); padding-top: 0; padding-bottom: calc(var(--pk-pad-b) + env(safe-area-inset-bottom, 0px)); scroll-padding-top: var(--pk-sticky-h, 0px); }
 #ps-panel-body { padding-left: var(--pk-pad); padding-right: var(--pk-pad); scroll-padding-top: var(--pk-sticky-h, 0px); }
 .sx-panel-body > * + * { margin-top: 16px; }

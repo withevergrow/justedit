@@ -36,7 +36,7 @@ function fontGeo(page) {
     h.assert.equal(a.sheet, 'half', 'with text selected the font sheet opens at half, so a tried font shows on the words');
     h.assert(a.bar <= 120, 'the sticky search and filters take two rows at most: ' + JSON.stringify(a));
     h.assert(a.card <= 72, 'the selected font card folds to one line: ' + JSON.stringify(a));
-    h.assert(a.rows >= 2, 'font rows show at half without scrolling: ' + JSON.stringify(a));
+    h.assert(a.rows >= (a.vh < 800 ? 1 : 2), /* (the canvas keeps 40 % of the screen) */ 'font rows show at half without scrolling: ' + JSON.stringify(a));
     /* Font options opens the rest of the card (nothing is lost) */
     await page.locator('.sf-cur-more').tap();
     await page.waitForTimeout(200);

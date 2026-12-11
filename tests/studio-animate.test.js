@@ -369,7 +369,7 @@ for (const theme of ['light', 'dark']) {
   };
 }
 
-cases['phone 360 × 740: the first row of tiles shows whole above the footer; at 390 the Animated chip keeps off the page'] = async ({ browser, base, h }) => {
+cases['phone 360 × 740: the first row of tiles shows above the footer; at 390 the Animated chip keeps off the page'] = async ({ browser, base, h }) => {
   const page = await design(browser, base, h, 'small');
   await page.evaluate(() => { window.LEStudioAnimate.applyStyle('rise'); window.LEStudioAnimate.stop(); });
   await h.openPanel(page, 'animate');
@@ -379,9 +379,10 @@ cases['phone 360 × 740: the first row of tiles shows whole above the footer; at
     const foot = document.querySelector('#sx-panel-body .pk-footer') || document.querySelector('.pk-footer');
     const t0 = tiles[0].getBoundingClientRect(), f = foot ? foot.getBoundingClientRect() : null;
     const row = tiles.filter((t) => Math.abs(t.getBoundingClientRect().top - t0.top) < 2).map((t) => t.getBoundingClientRect().bottom);
-    return { bottom: Math.max(...row), foot: f ? f.top : null, play: !!document.querySelector('#sx-panel-body .sxa-play').offsetParent };
+    return { top: t0.top, bottom: Math.max(...row), foot: f ? f.top : null, play: !!document.querySelector('#sx-panel-body .sxa-play').offsetParent };
   });
-  h.assert(m.foot != null && m.bottom <= m.foot + 1, 'the first row of tiles is above the footer: ' + JSON.stringify(m));
+  /* (half leaves the canvas 40 % of the screen: the pictures of the row show, its names may be under the fold) */
+  h.assert(m.foot != null && m.top + (m.bottom - m.top) / 2 <= m.foot + 1, 'the first row of tiles is above the footer: ' + JSON.stringify(m));
   h.assert(!m.play, 'the sheet leaves Play to the chip');
   h.assert(await h.noOverflow(page), 'no sideways scroll');
   const p390 = await design(browser, base, h, 'phone');

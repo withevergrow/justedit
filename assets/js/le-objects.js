@@ -1405,6 +1405,14 @@
     var k = 1 + (gx * w + gy * h) / (w * w + h * h);
     return Math.max(8 / Math.min(w, h), k);
   }
+  /* The handles stand round the box as it is seen; the sums work in the thing's own, mirrored frame. So on a mirrored
+     thing the right-hand handle is its own left side: without this it shrank when it was pulled out. */
+  function ownHandle(handle, l) {
+    var swap = {};
+    if (l.flipX) { swap.e = 'w'; swap.w = 'e'; }
+    if (l.flipY) { swap.n = 's'; swap.s = 'n'; }
+    return handle.replace(/[nsew]/g, function (k) { return swap[k] || k; });
+  }
   function resizeLocal(start, handle, worldDx, worldDy, lock) {
     var rot = start.rotation || 0;
     var rad = -rot * Math.PI / 180;
@@ -1964,6 +1972,16 @@
   P._after = function () {
     var own = this._gcOwn;
     this._gcOwn = false;
+    if (own && this._gesture && this._hist.pushed) {
+      /* A step of a gesture that is already one undo step: nothing is left to compare, so the whole design is not written
+         out as text (twice) for every move of the finger. _finish takes the snapshot once, at the end. */
+      var self = this;
+      this._lastSnap = '';
+      this._emit('change', { get doc() { return self.toJSON(); } });
+      this._markOwn();
+      this._layout();
+      return;
+    }
     var now = this._snapshot();
     if (this._hist.base != null && now !== this._hist.base && !this._hist.pushed) {
       this._pushUndo(this._hist.base, this._hist.baseSel);
@@ -2001,7 +2019,14 @@
     if (printOf(data.print)) this._doc.print = printOf(data.print); else delete this._doc.print;
     if (valuesOf(data.values)) this._doc.values = valuesOf(data.values); else delete this._doc.values;
     if (pageAnimOf(data.anim)) this._doc.anim = pageAnimOf(data.anim); else delete this._doc.anim;
+    /* Photos keep the bitmap they have until the one for the restored values is made (_paintImage compares the keys): dropped
+       here, a cut-out photo was not drawn at all for a moment after every undo. */
+    var pics = this._imageCache || {};
+    this._imageCache = {};
     this._clearBitmaps();
+    var still = this._imageCache;
+    this._doc.layers.forEach(function (l) { if (pics[l.id]) { still[l.id] = pics[l.id]; delete pics[l.id]; } });
+    Object.keys(pics).forEach(function (k) { if (pics[k]) this._dropCanvas(pics[k].canvas); }, this);
     this._jobs = {};
     var self = this;
     var keep = [];
@@ -2021,8 +2046,17 @@
     this._layout();
   };
 
-  P.undo = function () {
+  /* Undo, redo: a gesture under way ends first, as its own undo step, and its fingers do nothing more until they lift
+     (going on from here they would change the design with no undo step to take it back). */
+  P._endGesture = function () {
     if (this._pend) this._flushInput();
+    if (!this._gesture) return;
+    this._finish(false);
+    this._pointers = {};
+    this._gestureSync();
+  };
+  P.undo = function () {
+    this._endGesture();
     if (this._crop) { this._cancelCrop(); return; }
     if (this._editing) this._commitEdit(true);
     if (!this._hist.undo.length) return;
@@ -2037,7 +2071,7 @@
     this._restore(prev, false, prevSel);
   };
   P.redo = function () {
-    if (this._pend) this._flushInput();
+    this._endGesture();
     if (this._crop) this._applyCrop();
     if (this._editing) this._commitEdit(true);
     if (!this._hist.redo.length) return;
@@ -3936,7 +3970,10 @@
       var cached = this._imageCache[layer.id];
       var key = this._imageKey(layer);
       if (cached && cached.canvas) bitmap = cached.canvas;
-      if ((!cached || cached.key !== key) && (layer.src || layer.model3d)) this._scheduleImage(layer.id);
+      /* While fingers change its size the bitmap it has is drawn larger or smaller; the one for the new size is made once,
+         when they lift (_finish). Made on the way, each one cost a decode, a cut-out pass and fresh gesture caches. */
+      var g = this._gesture, sizing = bitmap && g && (g.type === 'resize' || g.type === 'objpinch');
+      if ((!cached || cached.key !== key) && !sizing && (layer.src || layer.model3d)) this._scheduleImage(layer.id);
     }
     var node = null;
     var cutPending = !bitmap && layer.cutout && layer.cutout.enabled !== false;
@@ -4547,6 +4584,7 @@
       /* out of it by the shortest way that stays in the view */
       var out = [{ x: k.l, y: q.y }, { x: k.r, y: q.y }, { x: q.x, y: k.t }, { x: q.x, y: k.b }].filter(function (o) { return o.x >= x0 && o.x <= x1 && o.y >= y0 && o.y <= y1; });
       out.sort(function (a, b) { return Math.hypot(a.x - q.x, a.y - q.y) - Math.hypot(b.x - q.x, b.y - q.y); });
+      for (var i = 0; i < out.length; i++) if (!free(out[i])) return out[i];
       return out[0] || q;
     }
     function put(name, u, v, p, q) {
@@ -4559,16 +4597,10 @@
       if (n._t !== t) { n._t = t; n.style.transform = t; }
       return q;
     }
-    var o = tiny ? 12 : 0, placed = {};
+    var o = tiny ? 12 : 0, placed = {}, moved = {};
     /* (a small thing, a line of words: every handle stands 12 px off it, so none lies on what is being looked at) */
     var spots = { nw: [-o, -o], n: [w / 2, -o], ne: [w + o, -o], e: [w + o, h / 2], se: [w + o, h + o], s: [w / 2, h + o], sw: [-o, h + o], w: [-o, h / 2] };
-    Object.keys(spots).forEach(function (k) { var p = toView(spots[k][0], spots[k][1]); placed[k] = put(k, spots[k][0], spots[k][1], p, clampTo(p)); });
-    /* A side handle that was pushed onto a corner's place steps aside: the corner does its work and more. */
-    ['n', 'e', 's', 'w'].forEach(function (k) {
-      var q = placed[k], near = ['nw', 'ne', 'se', 'sw'].some(function (cn) { return Math.hypot(q.x - placed[cn].x, q.y - placed[cn].y) < 30; });
-      var v = near ? 'hidden' : '';
-      if (H[k]._v !== v) { H[k]._v = v; H[k].style.visibility = v; }
-    });
+    Object.keys(spots).forEach(function (k) { var p = toView(spots[k][0], spots[k][1]), q = clampTo(p); moved[k] = Math.hypot(q.x - p.x, q.y - p.y) > 14; placed[k] = put(k, spots[k][0], spots[k][1], p, q); });
     /* Turn above, Move below; each takes the other side, then a side, when its own is off the view; then it comes inside. */
     var gap = 40, cand = { above: [w / 2, -gap], below: [w / 2, h + gap], right: [w + gap, h / 2], left: [-gap, h / 2] };
     function choose(order, taken) {
@@ -4577,8 +4609,9 @@
         if (inside(p) && !(taken && Math.hypot(p.x - taken.x, p.y - taken.y) < 48)) return { u: cand[order[i]][0], v: cand[order[i]][1], p: p, q: p };
       }
       var first = toView(cand[order[0]][0], cand[order[0]][1]), q = clampTo(first);
-      /* inside, and clear of the other knob and of the corners it would cover */
-      var others = (taken ? [taken] : []).concat([placed.nw, placed.ne, placed.se, placed.sw], ns ? [placed.n, placed.s] : [], ew ? [placed.e, placed.w] : []);
+      /* inside, and clear of the other knob and of the corners (a side handle it covers steps aside, below: the knob stays
+         at the edge, not on the middle of what is being looked at) */
+      var others = (taken ? [taken] : []).concat([placed.nw, placed.ne, placed.se, placed.sw]);
       for (var tries = 0; tries < 6; tries++) {
         var hit = null;
         for (var j = 0; j < others.length; j++) if (Math.hypot(q.x - others[j].x, q.y - others[j].y) < 46) { hit = others[j]; break; }
@@ -4592,7 +4625,13 @@
     var r = choose(['above', 'below', 'right', 'left'], null);
     var turn = put('rotate', r.u, r.v, r.p, r.q);
     var m = choose(['below', 'above', 'right', 'left'], turn);
-    put('move', m.u, m.v, m.p, m.q);
+    var carry = put('move', m.u, m.v, m.p, m.q);
+    /* A side handle away from its side, on the place of a corner, or under Turn or Move, steps aside: the corners do its
+       work and more. */
+    ['n', 'e', 's', 'w'].forEach(function (k) {
+      var q = placed[k], v = moved[k] || [[placed.nw, 30], [placed.ne, 30], [placed.se, 30], [placed.sw, 30], [turn, 42], [carry, 42]].some(function (o) { return Math.hypot(q.x - o[0].x, q.y - o[0].y) < o[1]; }) ? 'hidden' : '';
+      if (H[k]._v !== v) { H[k]._v = v; H[k].style.visibility = v; }
+    });
     /* the icons stay upright */
     var deg = bx.r || 0, it = deg ? 'rotate(' + (-deg) + 'deg)' : '';
     if (this._hIcon !== it) {
@@ -4607,7 +4646,9 @@
      the caller, so that one caller's boxes replace only its own. */
   P.keepClear = function (who, list) {
     var all = this._keeps = this._keeps || {}, out = [];
-    all[who] = (list || []).filter(function (k) { return k && k.w > 0 && k.h > 0; });
+    list = (list || []).filter(function (k) { return k && k.w > 0 && k.h > 0; });
+    if (JSON.stringify(all[who] || []) === JSON.stringify(list)) return;
+    all[who] = list;
     Object.keys(all).forEach(function (k) { out = out.concat(all[k]); });
     this._keepClear = out;
     this._layout();
@@ -4685,6 +4726,7 @@
        objpinch   two fingers on the selection   pinch      two fingers on the view (zoom and pan)
        pan        the hand, Space, or one finger on empty canvas          marquee   a box of selection (mouse, pen)
        crop / croppan / croppinch                path / erase / shape     drawing
+       cropout    one finger beside the photo being cropped: a tap finishes the crop, a drag moves the view
        rest       fingers left over after a two-finger change: they do nothing until they lift
        noop       a drag of something locked
 
@@ -4813,14 +4855,19 @@
       if (ch && ch !== 'rotate' && ch !== 'move' && this._crop.frame) {
         /* A handle: move that side of the crop window (and the frame with it), out to the whole photo and beyond. */
         var sc = this._crop;
-        this._gesture = { type: 'crop', handle: ch, start: this._cropLocal(), anchor: this._toFullLocal(doc.x, doc.y),
+        this._gesture = { type: 'crop', handle: ownHandle(ch, sc), start: this._cropLocal(), anchor: this._toFullLocal(doc.x, doc.y),
           s0: { cx: sc.cx, cy: sc.cy, fw: sc.fw, fh: sc.fh, rot: sc.rot, flipX: sc.flipX, flipY: sc.flipY } };
         return;
       }
       /* Inside the window the photo slides under it. */
-      if (cl && this._hits(cl, doc.x, doc.y)) { this._gesture = { type: 'croppan', last: doc }; return; }
-      /* Photo slot: a tap outside the cell ends crop. */
-      if (this._crop.pan) this._applyCrop();
+      var over = touch ? this._pick(doc.x, doc.y) : this.hitTest(doc.x, doc.y);
+      if (cl && this._hits(cl, doc.x, doc.y)) {
+        this._gesture = { type: 'croppan', last: doc, local: local, doc: doc, pointerType: type, pick: over && this._index(over) > this._index(cl.id) ? over : null };
+        return;
+      }
+      /* Beside it, or on a thing lying over it: a tap finishes the crop (and picks what is there), a drag moves the view. Cropping can start by accident
+         (a double tap), and with no way out but its Done button the canvas looked dead: nothing could be picked or moved. */
+      this._gesture = { type: 'cropout', local: local, doc: doc, pointerType: type, pick: over };
       return;
     }
     var selecting = this._tool === 'select';
@@ -5046,6 +5093,15 @@
       g = this._gesture;
       if (g.type === 'move' && e.pointerType === 'touch') this._selEl.classList.add('is-drag');
     }
+    if (g.type === 'cropout') {
+      if (Math.hypot(local.x - g.local.x, local.y - g.local.y) < (SLOP[g.pointerType] || SLOP.mouse)) return;
+      g = this._gesture = { type: 'pan', x: local.x, y: local.y, panX: this._panX, panY: this._panY };
+      this.el.classList.add('is-panning');
+    }
+    if (g.type === 'croppan' && !g.moved) {
+      if (Math.hypot(local.x - g.local.x, local.y - g.local.y) < (g.pointerType === 'touch' ? 4 : 1)) return;
+      g.moved = true;
+    }
     this._gestureSync();   /* hosts hear the start before the first change */
     if (g.type === 'pan') {
       this._panX = g.panX + (local.x - g.x);
@@ -5141,7 +5197,7 @@
     /* One finger of a two-finger change lifts: the change is done (one undo); the finger left behind does nothing. */
     if (left >= 1 && g.type === 'objpinch') {
       this._tidySelection();
-      this._endHist(); this._lastSnap = this._snapshot(); this._gesture = { type: 'rest' }; this._selEl.classList.remove('is-drag'); this._gcRest(); this._layout(); this._emitSelect();
+      this._endHist(); this._lastSnap = this._snapshot(); this._gesture = { type: 'rest' }; this._selEl.classList.remove('is-drag'); this._gcRest(); this._mark(); this._layout(); this._emitSelect();
       return;
     }
     this._finish(!cancelled);
@@ -5196,9 +5252,15 @@
     this._lastSnap = this._snapshot();
     if (type === 'pan' || type === 'pinch') this._viewRest();
     this._gcRest();
+    if (type === 'resize' || type === 'objpinch') this._mark();   /* photos at their new size */
     this._layout();
     if (type === 'move' || type === 'resize' || type === 'rotate' || type === 'objpinch') this._emitSelect();
     if (typeIn && this._sel.length === 1 && this._sel[0] === typeIn.id) this._startEdit(typeIn);
+    if (tap && this._crop && (type === 'cropout' || (type === 'croppan' && !g.moved && g.pick))) {
+      var was = this._crop.id, top = g.pick && g.pick !== was ? this._topGroup(g.pick) : null;
+      this._applyCrop();
+      if (top && this._find(top)) this.select([top]);
+    }
     if (menu) { menu.ids = this._sel.slice(); menu.pointerType = 'touch'; this._emit('menu', menu); }
   };
 
@@ -5274,6 +5336,9 @@
     if (!two) return;
     if (this._longTimer) { clearTimeout(this._longTimer); this._longTimer = 0; }
     this._pressOff();
+    /* Both fingers have now done something: a thumb that stays still through a long pinch is not a resting palm, so the
+       other finger lifting and landing again is a second pinch, not a drag. */
+    this._ptrIds().forEach(function (k) { this._pointers[k].far = true; }, this);
     var mid = this._cssToDoc(two.mid.x, two.mid.y), self = this;
     var held = this._crop && this._crop.pan ? this._find(this._crop.id) : null;
     if (held) {
@@ -5509,7 +5574,7 @@
       this._gesture = {
         type: 'resize',
         mode: 'local',
-        handle: handle,
+        handle: ownHandle(handle, single),
         anchor: doc,
         id: single.id,
         start: JSON.parse(JSON.stringify(single))
@@ -6165,7 +6230,7 @@
     this._after();
   };
   P._applyCropPinch = function () {
-    var ids = Object.keys(this._pointers);
+    var ids = this._ptrIds();
     var g = this._gesture;
     var layer = this._crop && this._find(this._crop.id);
     if (ids.length < 2 || !g || !layer) return;

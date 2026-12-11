@@ -21,21 +21,28 @@
     return 'url("data:image/svg+xml,' + encodeURIComponent(svg).replace(/'/g, '%27').replace(/\(/g, '%28').replace(/\)/g, '%29') + '")';
   }
   function rule(sel, url) {
-    return sel + '{-webkit-mask:' + url + ' center/100% 100% no-repeat;mask:' + url + ' center/100% 100% no-repeat;background-color:currentColor}' +
-      sel.split(',').map(function (s) { return s + '>*'; }).join(',') + '{visibility:hidden}';
+    return sel + '{-webkit-mask:' + url + ' center/100% 100% no-repeat;mask:' + url + ' center/100% 100% no-repeat;background-color:currentColor}';
   }
   function build(text) {
     var doc = new DOMParser().parseFromString(text, 'image/svg+xml');
     var syms = {};
     Array.prototype.forEach.call(doc.querySelectorAll('symbol[id]'), function (s) { syms[s.getAttribute('id')] = s; });
-    var css = [], names = Object.keys(syms);
+    /* Two things kept every style change in the studio slow (60 to 130 ms on a computer, each): a rule per icon that ends in
+       "> *" is tried on every element of the page, so all the hiding is one rule; and a rule that starts at [data-panel]
+       made each change of the studio's open panel (#sx[data-panel]) restyle the whole page, so those are written only in
+       the PDF Studio, whose rail they are for. */
+    var css = [], names = Object.keys(syms), hide = [], pdf = !!document.querySelector('.ps-rail, .ps-body');
     names.forEach(function (n) {
       /* Only icons a renderer named; a name guessed by le-icon-motion.js (data-icon-auto) keeps its own drawing. */
       var sels = [ON + ':is(.sx-body,.ps-body) svg[data-icon="' + n + '"]:not([data-icon-auto])'];
+      hide.push('[data-icon="' + n + '"]');
+      Object.keys(ALIAS).forEach(function (a) { if (ALIAS[a] === n) hide.push('[data-icon="' + a + '"]'); });
       Object.keys(ALIAS).forEach(function (a) { if (ALIAS[a] === n) sels.push(ON + ':is(.sx-body,.ps-body) svg[data-icon="' + a + '"]:not([data-icon-auto])'); });
-      Object.keys(PDF_RAIL).forEach(function (p) { if (PDF_RAIL[p] === n) sels.push(ON + '.ps-rail [data-panel="' + p + '"]>svg'); });
+      if (pdf) Object.keys(PDF_RAIL).forEach(function (p) { if (PDF_RAIL[p] === n) sels.push(ON + '.ps-rail [data-panel="' + p + '"]>svg'); });
       css.push(rule(sels.join(','), maskUrl(syms[n])));
     });
+    css.push(ON + ':is(.sx-body,.ps-body) svg:is(' + hide.join(',') + '):not([data-icon-auto])>*{visibility:hidden}');
+    if (pdf) css.push(ON + '.ps-rail :is(' + Object.keys(PDF_RAIL).filter(function (p) { return syms[PDF_RAIL[p]]; }).map(function (p) { return '[data-panel="' + p + '"]'; }).join(',') + ')>svg>*{visibility:hidden}');
     var st = document.createElement('style');
     st.id = 'le-aq-icons';
     st.textContent = css.join('\n');

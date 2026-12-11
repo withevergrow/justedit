@@ -145,7 +145,8 @@
   });
   /* The cut-out bar. A photo that fills the page, with its background removed and nothing behind it, downloads
      see-through. One slim line says so and offers what most people want next: a background. On a phone it is a strip
-     above the tool strip (the canvas gives it the room and fits the page again, so it never covers the page); on a
+     above the tool strip (the canvas gives it the room and fits the page again, so it never covers the page), shown only
+     while no sheet is open (studio.css: the sheet needs that room, and Remove background offers the same choices); on a
      wider screen it floats at the top of the canvas and the handles keep clear of it. "Keep see-through" makes the page
      itself see-through: part of the design, one undo step, and the bar is not offered again for it. Close hides the bar
      for this design on this device. Undo is there for as long as Remove background is the last thing done. */
@@ -194,7 +195,7 @@
       shown = want;
       if (bar) bar.hidden = !want;
       var over = want && !phone, a = over ? bar.getBoundingClientRect() : null, r = over ? sc.el.getBoundingClientRect() : null;
-      if (sc.keepClear) sc.keepClear('cutbar', over ? [{ x: a.left - r.left, y: a.top - r.top, w: a.width, h: a.height }] : []);
+      if (sc.keepClear) sc.keepClear('cutbar', over && a.width ? [{ x: a.left - r.left, y: a.top - r.top, w: a.width, h: a.height }] : []);
     }
     function soon() { if (!raf) raf = requestAnimationFrame(paint); }
     /* le-studio-cutout.js asks before its "Background removed" toast: true when this bar says it instead (with Undo). */
@@ -203,10 +204,13 @@
       fresh = depth();
       shown = null;
       paint();
-      return true;
+      /* a sheet other than the remover's own hides the strip: the toast says it instead */
+      return !(mq.matches && c.S.panel && c.S.panel !== 'cutout');
     };
     ['change', 'history', 'select', 'edit-text'].forEach(function (n) { sc.on(n, soon); });
-    window.addEventListener('resize', function () { shown = null; soon(); });
+    function again() { shown = null; soon(); }
+    window.addEventListener('resize', again);
+    if (window.MutationObserver) new MutationObserver(again).observe(document.getElementById('sx'), { attributes: true, attributeFilter: ['data-panel'] });   /* a panel changes the room there is */
     soon();
   });
   /* A long press on the canvas: the scene says so when the finger lifts (a context menu opened on Android in the

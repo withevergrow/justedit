@@ -195,7 +195,7 @@ async function sheetPage(h, browser, base, opts) {
     const root = document.getElementById('sx'), p = document.getElementById('sx-panel');
     const tabs = document.querySelector('.sx-tabs'), head = document.querySelector('.sx-head');
     const avail = innerHeight - (tabs.offsetHeight || 64) - (head.offsetHeight || 52);
-    const snaps = { peek: Math.round(Math.min(avail * 0.3, 148)) + tabs.offsetHeight, half: Math.round(avail * 0.56) + tabs.offsetHeight, full: innerHeight - 8 };   /* the studio's own full size: the whole screen but a sliver (le-studio.js sheetSnaps) */
+    const snaps = { peek: Math.round(Math.min(avail * 0.3, 148)) + tabs.offsetHeight, half: Math.min(Math.round(avail * 0.56) + tabs.offsetHeight, innerHeight - head.offsetHeight - document.querySelector('.sx-tool').offsetHeight - Math.ceil(innerHeight * 0.4)), full: innerHeight - 8 };   /* the studio's own full size: the whole screen but a sliver (le-studio.js sheetSnaps) */
     window.__snaps = snaps;
     window.__rests = [];
     window.__own = !!p._leSheet;
