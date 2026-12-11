@@ -310,7 +310,7 @@
       icon: '<svg class="sx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.5c3.6 0 7.8 2.2 7.8 6.4 0 4.6-3.5 9.6-8.3 9.6-4.1 0-7.3-2.8-7.3-6.6 0-4.6 3.4-9.4 7.8-9.4z" stroke-dasharray="2 2.4"/><circle cx="12" cy="11.5" r="3.6"/></svg>',
       open: function (c, host, opts) {
         c = c || window.LEStudio;
-        if (!host) { c.openPanel('blobs'); return; }
+        if (!host) { c.openPanel('blobs', { back: 'elements', backOpts: { tab: 'blurry-blobs' } }); return; }
         var sk = document.createElement('div');
         sk.className = 'le-load-wait'; sk.setAttribute('aria-busy', 'true'); sk.innerHTML = '<span class="skel skel-cards"></span>';
         host.appendChild(sk);
@@ -325,7 +325,7 @@
     { id: 'gradients', title: 'Gradients', icon: '<svg class="sx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M3.8 15.5c4.5-1 7.7-4.6 9-11.6M8.5 20.3c5.4-2 8.8-6 11.6-11.4"/></svg>',
       open: function (c) { c = c || window.LEStudio; if (c) c.openPanel('background', { tab: 'gradients' }); } },
     { id: 'generators', title: 'Waves & shapes', icon: '<svg class="sx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1"/><path d="M3 15c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1"/></svg>',
-      open: function (c) { c = c || window.LEStudio; if (c) c.openPanel('generate'); } }
+      open: function (c) { c = c || window.LEStudio; if (c) c.openPanel('generate', { back: 'elements', backOpts: { tab: 'waves' } }); } }
   );
   /* ---- Maps (docs/MAPS.md): Elements › Maps and the Map panel (Edit map). le-geomap.js (themes, style) and le-studio-maps.js load
      when Maps opens; MapLibre (assets/vendor/maplibre/, on demand, never precached) only once online maps are allowed. A map is an
@@ -341,7 +341,7 @@
       icon: '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 6 6-2.5 6 2.5 6-2.5v14.5L15 21l-6-2.5L3 21z"/><path d="M9 3.5v15M15 6v15"/></svg>',
       open: function (c, host, opts) {
         c = c || window.LEStudio;
-        if (!host) { c.openPanel('maps'); return; }
+        if (!host) { c.openPanel('maps', { back: 'elements' }); return; }
         var sk = document.createElement('div');
         sk.className = 'le-load-wait'; sk.setAttribute('aria-busy', 'true'); sk.innerHTML = '<span class="skel skel-cards"></span>';
         host.appendChild(sk);

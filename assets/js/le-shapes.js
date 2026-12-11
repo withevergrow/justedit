@@ -597,7 +597,9 @@
         { id: 'points', label: 'Points', min: 3, max: 32, step: 1, def: 5 },
         { id: 'inner', label: 'Inner radius', min: 0.1, max: 1, step: 0.01, def: 0.48, fmt: 'pct' },
         { id: 'round', label: 'Corner rounding', min: 0, max: 1, step: 0.01, def: 0.25, fmt: 'pct' },
-        { id: 'twist', label: 'Twist', min: -40, max: 40, step: 1, def: 0, fmt: 'deg' }
+        /* past half a step between points the edges would cross, so the slider ends there (lim): with 12 points it runs to 15,
+           where it used to run to 40 and do nothing after 15 */
+        { id: 'twist', label: 'Twist', min: -40, max: 40, step: 1, def: 0, fmt: 'deg', lim: function (p) { var m = Math.max(1, Math.min(40, Math.floor(180 / (p.points || 5)))); return [-m, m]; } }
       ],
       q: { pairDist: 0 },
       /* drawn as a kind: the inner radius that suits 5 points makes 24 points a hairy urchin, so each kind couples them */

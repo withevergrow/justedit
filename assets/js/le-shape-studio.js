@@ -490,7 +490,7 @@
       on(r, 'input', function () { cb(+r.value); });
       return { el: f, set: function (v) { r.value = v; out.textContent = v + (d.unit || ''); fillRange(r); } };
     }
-    function fillRange(r) { var a = +r.min, b = +r.max, v = +r.value, p = (b > a ? (v - a) / (b - a) * 100 : 0) + '%'; r.style.setProperty('--p', p); r.style.setProperty('--t', p); }
+    function fillRange(r) { if (window.LE && window.LE.rangeFill) { window.LE.rangeFill(r); return; } var a = +r.min, b = +r.max, v = +r.value, p = (b > a ? (v - a) / (b - a) * 100 : 0) + '%'; r.style.setProperty('--p', p); r.style.setProperty('--t', p); }
     function switchField(parent, id, label) {
       var l = el('label', 'ss-switch'), i = el('input'); i.type = 'checkbox'; i.id = id; i.setAttribute('role', 'switch');
       l.appendChild(i); l.appendChild(el('span', 'ss-switch-ui')); l.appendChild(el('span', 'ss-switch-t', label));
@@ -666,10 +666,24 @@
     /* ---------- Shape controls ---------- */
     var optT = 0;
     function fmtVal(d, v) { return d.fmt === 'pct' ? Math.round(v * 100) + '%' : d.fmt === 'deg' ? (Math.round(v * 100) / 100) + '°' : String(Math.round(v * 1000) / 1000); }
+    /* a setting whose useful range depends on another one (Twist on the number of points) */
+    function limited(d, p) { if (!d.lim) return d; var r = d.lim(p), o = Object.assign({}, d); o.min = r[0]; o.max = r[1]; return o; }
+    function relimit(skip) {
+      var t = target(), F = FAM(t.family), p = null;
+      F.params.forEach(function (d0) {
+        if (!d0.lim || d0.id === skip) return;
+        var d = limited(d0, t.p), r = doc.getElementById('sp-' + d.id), n = doc.getElementById('sp-' + d.id + '-n'), v = t.p[d.id], w = Math.max(d.min, Math.min(d.max, v));
+        if (!r) return;
+        r.min = d.min; r.max = d.max; if (n) { n.min = d.min; n.max = d.max; }
+        if (w !== v) { p = p || Object.assign({}, t.p); p[d.id] = w; }
+        r.value = w; if (n) n.value = w; r.setAttribute('aria-valuetext', fmtVal(d, w)); fillRange(r);
+      });
+      if (p) setTarget({ family: t.family, p: p, seed: t.seed, style: t.style });
+    }
     function drawParams() {
       var t = target(), F = FAM(t.family);
-      params.innerHTML = F.params.map(function (d) {
-        var id = 'sp-' + d.id, v = t.p[d.id];
+      params.innerHTML = F.params.map(function (d0) {
+        var d = limited(d0, t.p), id = 'sp-' + d.id, v = Math.max(d.min, Math.min(d.max, t.p[d.id]));
         if (d.options) {
           var many = d.options.length > 12, cur = (d.options.filter(function (o) { return String(o[0]) === String(v); })[0] || [])[1] || '';
           return '<div class="sx-lab-field ss-optfield"><span class="ss-lab-t" id="' + id + '-l">' + esc(d.label) + ' <em>' + esc(cur) + '</em></span>' +
@@ -711,6 +725,7 @@
       if (r && r !== x) r.value = val;
       if (r) { r.setAttribute('aria-valuetext', fmtVal(d, val)); fillRange(r); }
       if (n && n !== x) n.value = Math.round(val * (+n.getAttribute('data-k') || 1) * 1000) / 1000;
+      relimit(k);
       render(); optSoon(350);
     });
     on(params, 'change', function (e) { var x = e.target; if (x.classList && x.classList.contains('ss-n')) x.value = Math.round(target().p[x.getAttribute('data-p')] * (+x.getAttribute('data-k') || 1) * 1000) / 1000; });

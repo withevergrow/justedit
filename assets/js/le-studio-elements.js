@@ -1642,7 +1642,7 @@
         itemGrid(c, host, groups[g], 'sx-grid-3 el-wgrid');
       });
       var more = c.h('<div class="el-links"></div>');
-      more.appendChild(linkBtn(c, 'Open the Waves & shapes editor', 'waves', function () { c.openPanel('generate'); }));
+      more.appendChild(linkBtn(c, 'Open the Waves & shapes editor', 'waves', function () { c.openPanel('generate', { back: 'elements', backOpts: { tab: 'waves' } }); }));
       host.appendChild(more);
     }, function () { sk.remove(); host.appendChild(c.h('<p class="sx-note">Waves & shapes did not download. Check your connection and try again.</p>')); });
   }
