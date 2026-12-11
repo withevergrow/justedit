@@ -579,7 +579,7 @@
       histUi();
     }
     /* how far along a slider is, for the filled part of its track */
-    function track(inp) { var lo = +inp.min, hi = +inp.max; inp.style.setProperty('--t', (hi > lo ? (inp.value - lo) / (hi - lo) * 100 : 0) + '%'); }
+    function track(inp) { if (window.LE && window.LE.rangeFill) { window.LE.rangeFill(inp); return; } var lo = +inp.min, hi = +inp.max; inp.style.setProperty('--t', (hi > lo ? (inp.value - lo) / (hi - lo) * 100 : 0) + '%'); }
 
     /* change the placement on every surface the settings apply to */
     function editDesigns(fn, noHist) {

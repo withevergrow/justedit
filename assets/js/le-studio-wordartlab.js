@@ -39,7 +39,17 @@
         c.scene.update(old.id, { h: h, y: Math.round(old.y + (old.h - h) / 2) });
         return c.replaceImage(file).then(function (m) { return m ? old.id : null; });
       }
-      return Promise.resolve(c.addFiles([file])).then(function () { var l = c.one && c.one(); return l && l.type === 'image' ? l.id : null; });
+      /* the new layer is the one that was not there before (a photo that could not be kept adds nothing: that is a failure,
+         not the picture that happened to be selected) */
+      var had = {};
+      (c.scene && c.scene.layers ? c.scene.layers() : []).forEach(function (l) { had[l.id] = 1; });
+      var first = !(c.S && c.S.project);
+      return Promise.resolve(c.addFiles([file])).then(function () {
+        var l = c.one && c.one();
+        if (l && l.type === 'image' && (first || !had[l.id])) return l.id;
+        var fresh = (c.scene && c.scene.layers ? c.scene.layers() : []).filter(function (x) { return x.type === 'image' && !had[x.id]; });
+        return fresh.length ? fresh[fresh.length - 1].id : null;
+      });
     }).then(function (id) { if (id) remember(id, meta.spec); return id; });
   }
   /* photos already in the design, offered by the Photo in text style */
@@ -57,6 +67,13 @@
     return out;
   }
 
+  /* after Add on a phone: the picture is selected and in view, not under the Elements sheet it was opened from */
+  function shown(c, id) {
+    try {
+      if (c.scene && c.scene.select && !(c.one && c.one() && c.one().id === id)) c.scene.select([id]);
+      if (window.matchMedia && window.matchMedia('(max-width: 760px)').matches && c.S && c.S.panel === 'elements' && !c.S.pinned && c.closePanel) c.closePanel();
+    } catch (e) { /* the picture is on the page either way */ }
+  }
   var live = null;
   /* the words of a selected text layer, so "Word art" on a heading starts from that heading */
   function selectedWords(c) {
@@ -80,12 +97,16 @@
     live = window.LEWordArtStudio.mount(shell, {
       style: o.style || null, initial: o.initial || null, addLabel: addLabel, words: o.replace ? '' : selectedWords(c),
       designPhotos: function () { return designPhotos(c); },
+      /* the promise goes back to the studio: it keeps "Adding" on the button until the picture is on the page, and says so
+         on the stage, with Try again, when it could not be added */
       onAdd: function (canvas, meta) {
-        place(c, canvas, meta, o.replace).then(function (id) {
+        return place(c, canvas, meta, o.replace).then(function (id) {
+          if (!id) throw new Error('That could not be added. Try again.');
           c.closeModal();
+          shown(c, id);
           c.toast(o.replace ? 'Word art replaced' : hadDesign ? 'Word art added. Edit word art changes it any time.' : 'Your word art is ready to edit');
           return id;
-        }, function (err) { if (live) live.say((err && err.message) || 'That could not be added. Try again.', true); });
+        }, function (err) { throw new Error((err && typeof err.message === 'string' && err.message) || 'That could not be added. Try again.'); });
       }
     });
     if (!live) shell.insp.innerHTML = '<p class="sx-note">The Word art studio did not load. Check your connection and try again.</p>';

@@ -194,26 +194,50 @@
   var VIEW = null;
   P.blobs = {
     title: 'Blurry blobs', eyebrow: 'Elements', select: true,
+    /* Which view shows follows the page:
+       - a blob is selected: its editor, unless "All blobs" was pressed while it was selected (the list then stays until
+         something else is selected);
+       - the blob being edited stops being the selection (a click on the empty page, Escape, another layer, Delete, Undo
+         of adding it): back to the list, at the place it was scrolled to;
+       - a blob opened by a button (the page background's Edit, "Edit blob") stays open though it is not the selection. */
     render: function (c, body) {
       icons(c);
       if (U().needProject && U().needProject(c, body)) return;
-      var sel = c.one && c.one();
-      if (isBlob(sel) && !ST.force) { ST.id = sel.id; ST.view = 'edit'; }
+      var sel = c.one && c.one(), selId = isBlob(sel) ? sel.id : null;
+      if (selId !== ST.left) ST.left = null;   /* a different selection: "All blobs" no longer holds the list */
+      if (ST.force) { ST.byButton = ST.view === 'edit' && ST.id !== selId; }
+      else if (selId) { if (ST.left !== selId) { ST.id = selId; ST.view = 'edit'; ST.byButton = false; } }
+      else if (ST.view === 'edit' && !ST.byButton) ST.view = 'gallery';
       ST.force = false;
       var host = c.h('<div class="sxb-panel"></div>');
       body.appendChild(host);
+      var was = ST.shown;
       if (ST.view === 'edit' && target(c)) editor(c, host, body, false);
       else { ST.view = 'gallery'; gallery(c, host, body); }
+      ST.shown = ST.view + (ST.view === 'edit' ? ':' + ST.id : '');
+      /* an editor just opened starts at its top (the panel is drawn again in place, which keeps the list's scroll) */
+      if (ST.view === 'edit' && was !== ST.shown && body) { var shownNow = ST.shown, up = function () { if (ST.shown === shownNow) body.scrollTop = 0; }; up(); setTimeout(up, 0); }
     },
     doc: function () { if (VIEW && VIEW.sync) VIEW.sync(); }
   };
+  /* The Blurry blobs panel always has Back to Elements in its header, wherever it was opened from. */
+  function openBlobs(c) { c.openPanel('blobs', { back: 'elements', backOpts: { tab: 'blurry-blobs' } }); }
+  var scrollOf = null;
   function gallery(c, host, body) {
     VIEW = null;
+    /* the list comes back where it was left */
+    if (body && body.addEventListener) {
+      if (scrollOf) scrollOf.el.removeEventListener('scroll', scrollOf.fn);
+      var want = ST.scroll || 0;
+      scrollOf = { el: body, fn: function () { if (ST.view === 'gallery' && host.isConnected) ST.scroll = body.scrollTop; } };
+      body.addEventListener('scroll', scrollOf.fn, { passive: true });
+      if (want) { var back = function () { if (host.isConnected && ST.view === 'gallery') body.scrollTop = want; }; setTimeout(back, 0); (window.requestAnimationFrame || setTimeout)(back); }
+    }
     var bg = bgLayer(c);
     var top = c.h('<div class="sx-card sxb-intro"><span class="sxb-intro-t"><strong>Blurry gradient blobs</strong><small>Soft shapes that melt into the page. Tap one to add it, then make it yours.</small></span></div>');
     var go = U().btn(c, 'Randomise a blob', 'dice', 'btn btn-gold sxb-rand-new', function () {
       var id = addElement(c, B.random(rnd(), null, {}));
-      ST.view = 'edit'; ST.id = id; c.renderPanel(true);
+      ST.view = 'edit'; ST.id = id; ST.force = true; c.renderPanel(true);
     });
     go.setAttribute('data-le-help', 'blobs.randomise');
     top.appendChild(go);
@@ -222,7 +246,7 @@
       var card = c.h('<div class="sx-card sxb-cur"><span class="sxb-cur-art"><img alt=""></span><span class="sxb-cur-txt"><small>On the page · background</small><strong></strong></span></div>');
       card.querySelector('strong').textContent = nameOf(bg.gen);
       card.querySelector('img').src = B.svgUrl(bg.gen, { thumb: true });
-      var ed = U().btn(c, 'Edit', 'edit', 'btn btn-ghost btn-sm sxb-cur-edit', function () { ST.id = bg.id; ST.view = 'edit'; c.renderPanel(true); });
+      var ed = U().btn(c, 'Edit', 'edit', 'btn btn-ghost btn-sm sxb-cur-edit', function () { ST.id = bg.id; ST.view = 'edit'; ST.force = true; c.renderPanel(true); });
       ed.setAttribute('data-le-help', 'blobs.edit');
       card.appendChild(ed);
       var rm = U().btn(c, 'Remove', 'trash', 'btn btn-ghost btn-sm sxb-cur-rm', function () { if (c.removeBackground && c.removeBackground()) { ST.id = null; c.renderPanel(true); } });
@@ -233,7 +257,7 @@
     }
     browser(c, host, { q: 'q', g: 'group', sticky: body, onPick: function (p) {
       insertPreset(c, p, false);
-      ST.view = 'edit';
+      ST.view = 'edit'; ST.force = true;
       c.renderPanel(true);
     } });
   }
@@ -246,7 +270,12 @@
     function set(patch, key, extra) { var s = cur(); Object.keys(patch).forEach(function (k) { s[k] = patch[k]; }); write(c, id, s, key, extra); }
     var top = c.h('<div class="sxb-ed-top"><button type="button" class="sxb-back" data-le-help="blobs.back" data-le-help-at="none">' + c.ic('chevLeft') + '<span>All blobs</span></button><span class="sxb-ed-what"></span></div>');
     top.querySelector('.sxb-ed-what').textContent = s0.role === 'bg' ? 'Page background' : 'Element';
-    top.querySelector('.sxb-back').onclick = function () { ST.view = 'gallery'; if (inEdit) { if (c.scene.select) c.scene.select([]); c.openPanel('blobs'); } else c.renderPanel(true); };
+    top.querySelector('.sxb-back').onclick = function () {
+      /* the list, and it stays the list while this blob is still the selection (it used to open the editor again at once) */
+      var one = c.one && c.one();
+      ST.view = 'gallery'; ST.byButton = false; ST.left = isBlob(one) ? one.id : null;
+      if (inEdit) { if (c.scene.select) c.scene.select([]); ST.left = null; openBlobs(c); } else c.renderPanel(true);
+    };
     host.appendChild(top);
 
     /* Preview and the big Randomise. */
@@ -262,7 +291,7 @@
     var keep = c.ui.toggle('Keep colours', ST.keep, function (on) { ST.keep = !!on; }, 'Randomise changes only the shape and softness');
     keep.classList.add('sxb-keep');
     keep.setAttribute('data-le-help', 'blobs.keepColors');
-    var keepSh = c.ui.toggle('Keep shape family', ST.keepShape, function (on) { ST.keepShape = !!on; }, 'Randomise stays a bean, a star, a cloud...');
+    var keepSh = c.ui.toggle('Keep shape family', ST.keepShape, function (on) { ST.keepShape = !!on; }, 'Randomise stays in the same family: a bean, a star or a cloud');
     keepSh.classList.add('sxb-keep', 'sxb-keep-shape');
     keepSh.setAttribute('data-le-help', 'blobs.keepShape');
     var keeps = c.h('<div class="sxb-keeps"></div>');
@@ -527,7 +556,7 @@
     var asBg = U().btn(c, s0.role === 'bg' ? 'Remove background' : 'Use as background', s0.role === 'bg' ? 'trash' : 'background', 'btn btn-sm btn-ghost sxb-asbg' + (s0.role === 'bg' ? ' sxb-rmbg' : ''), function () {
       if (cur().role === 'bg') { if (c.removeBackground && c.removeBackground()) { ST.id = null; ST.view = 'gallery'; if (c.S.panel === 'blobs') c.renderPanel(true); } return; }
       useAsBackground(c, cur()); c.toast('Set as the page background'); ST.view = 'edit'; ST.force = true;
-      if (inEdit) c.openPanel('blobs'); else c.renderPanel(true);
+      if (inEdit) openBlobs(c); else c.renderPanel(true);
     });
     asBg.setAttribute('data-le-help', 'blobs.asBackground');
     var asEl = U().btn(c, s0.role === 'bg' ? 'Add as element' : 'Add a copy', 'layer', 'btn btn-sm btn-ghost sxb-asel', function () {
@@ -602,7 +631,7 @@
     var l = c.one && c.one();
     if (isBlob(l)) ST.id = l.id; else { var b = bgLayer(c); if (b) ST.id = b.id; }
     ST.view = target(c) ? 'edit' : 'gallery'; ST.force = true;
-    c.openPanel('blobs');
+    openBlobs(c);
   };
 
   /* ---------- Elements → Blurry blobs (the category le-studio-lazy.js registers calls these) ---------- */
@@ -615,10 +644,10 @@
       var id = addElement(c, B.random(rnd(), null, {}));
       if (c.scene.select) c.scene.select([id]);
       ST.id = id; ST.view = 'edit'; ST.force = true;
-      c.openPanel('blobs');
+      openBlobs(c);
     });
     go.setAttribute('data-le-help', 'blobs.randomise');
-    var cr = U().btn(c, 'Open the creator', 'blob', 'btn btn-ghost btn-sm sxb-cat-open', function () { ST.view = 'gallery'; c.openPanel('blobs'); });
+    var cr = U().btn(c, 'Open the creator', 'blob', 'btn btn-ghost btn-sm sxb-cat-open', function () { ST.view = 'gallery'; openBlobs(c); });
     cr.setAttribute('data-le-help', 'blobs.panel');
     head.appendChild(go); head.appendChild(cr);
     host.appendChild(head);
@@ -642,7 +671,7 @@
   function addFromElements(c, p) {
     var id = insertPreset(c, p, false);
     if (c.scene.select) c.scene.select([id]);
-    c.toast(p.name + ' added', { action: { label: 'Edit blob', fn: function () { ST.id = id; ST.view = 'edit'; ST.force = true; c.openPanel('blobs'); } } });
+    c.toast(p.name + ' added', { action: { label: 'Edit blob', fn: function () { ST.id = id; ST.view = 'edit'; ST.force = true; openBlobs(c); } } });
     return id;
   }
   function search(q, limit) {
@@ -661,7 +690,7 @@
     /* id: an element on the page that becomes the background itself (Set as background on it) */
     useAsBackground: function (spec, c, id) { c = c || window.LEStudio; if (id && isBlob(c.L(id))) ST.id = id; return useAsBackground(c, spec); },
     write: function (id, spec, key, c) { write(c || window.LEStudio, id, spec, key); },
-    edit: function (id, c) { c = c || window.LEStudio; ST.id = id || (bgLayer(c) || {}).id || null; ST.view = 'edit'; ST.force = true; if (c.S.panel === 'blobs') c.renderPanel(true); else c.openPanel('blobs'); },
+    edit: function (id, c) { c = c || window.LEStudio; ST.id = id || (bgLayer(c) || {}).id || null; ST.view = 'edit'; ST.force = true; if (c.S.panel === 'blobs') c.renderPanel(true); else openBlobs(c); },
     background: function (c) { var b = bgLayer(c || window.LEStudio); return b ? b.id : null; },
     search: search, open: openCategory, groups: GID, svgFile: function (id, c) { c = c || window.LEStudio; var l = c.L(id); return isBlob(l) ? svgFile(specOf(l), l.w, l.h) : null; }
   };

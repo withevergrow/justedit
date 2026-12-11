@@ -158,7 +158,7 @@
     tick.style.left = 'calc(' + ((dflt - min) / (max - min) * 100) + '% + ' + (8 - (dflt - min) / (max - min) * 16) + 'px)';
     track.appendChild(r);
     track.appendChild(tick);
-    function show(v) { out.textContent = fmt ? fmt(v) : v; r.style.setProperty('--p', ((v - min) / (max - min) * 100) + '%'); }
+    function show(v) { out.textContent = fmt ? fmt(v) : v; if (window.LE && window.LE.rangeFill) window.LE.rangeFill(r); else r.style.setProperty('--p', ((v - min) / (max - min) * 100) + '%'); }
     show(value);
     function set(v, fire) {
       v = clamp(Math.round(v / step) * step, min, max);

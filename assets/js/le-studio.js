@@ -687,10 +687,10 @@
       var pending = null, raf = 0, key = null;
       function paintFill() {
         var t = (Number(input.value) - o.min) / ((o.max - o.min) || 1);
-        input.style.setProperty('--t', (t * 100) + '%');
+        if (LE.rangeFill) LE.rangeFill(input); else input.style.setProperty('--t', (t * 100) + '%');   /* app.js: the fill ends under the knob */
         if (o.min < 0) {
           var z = (0 - o.min) / (o.max - o.min);
-          input.style.setProperty('--z', (z * 100) + '%');
+          input.style.setProperty('--z', LE.rangeFill ? LE.rangeFill.at(z) : (z * 100) + '%');
           node.classList.add('is-bi');
         }
       }
@@ -2265,7 +2265,7 @@
     if (z && document.activeElement !== z) {
       var t = (Math.log(zz) - Math.log(0.05)) / (Math.log(8) - Math.log(0.05)) * 100;
       z.value = Math.round(t);
-      z.style.setProperty('--t', t + '%');
+      if (!LE.rangeFill) z.style.setProperty('--t', t + '%');   /* app.js paints it when .value is set */
     }
     if (v) v.textContent = Math.round(zz * 100) + '%';
   }

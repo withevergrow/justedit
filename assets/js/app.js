@@ -1650,3 +1650,71 @@
   }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['src'] });
   scan(document.documentElement);
 })();
+
+/* Slider fill. The filled part of every custom slider track is a gradient that stops at a CSS variable (--t in the studio
+   and its dialogs, --p in PDF Studio and the Shape studio, --v in the panel kit). The variable used to be written only by
+   the sliders that some helper built, so a hand-made <input type="range"> stayed filled to its 50% default while its knob
+   and number moved. It is written here for every range input on every page: when one appears, on input and change, when
+   code sets .value (no event fires for that), and when min, max, step or value attributes change. The stop is measured
+   along the knob's travel (half a knob in from each end), so the fill ends under the middle of the knob.
+   LE.rangeFill(input) paints one now; LE.rangeFill.at(fraction) gives the stop for a 0..1 position (for a zero mark). */
+(function () {
+  'use strict';
+  var LE = window.LE = window.LE || {};
+  if (LE.rangeFill || typeof document === 'undefined') return;
+  function at(f) {
+    f = f < 0 ? 0 : f > 1 ? 1 : f;
+    return 'calc(var(--thumb, 18px) / 2 + ' + (Math.round(f * 100000) / 100000) + ' * (100% - var(--thumb, 18px)))';
+  }
+  function num(v, d) { v = parseFloat(v); return isFinite(v) ? v : d; }
+  function paint(inp) {
+    if (!inp || inp.type !== 'range') return;
+    var lo = num(inp.min, 0), hi = num(inp.max, 100), v = num(inp.value, lo);
+    var f = hi > lo ? (v - lo) / (hi - lo) : 0;
+    f = f < 0 ? 0 : f > 1 ? 1 : f;
+    var rtl = document.documentElement.dir === 'rtl' || (inp.closest && !!inp.closest('[dir="rtl"]'));
+    var key = f + (rtl ? 'r' : '');
+    if (inp.__leFill === key) return;
+    inp.__leFill = key;
+    var stop = at(f), st = inp.style;
+    st.setProperty('--t', stop); st.setProperty('--p', stop); st.setProperty('--v', stop);
+    if (rtl) st.setProperty('--ta', '270deg'); else if (st.getPropertyValue('--ta')) st.removeProperty('--ta');
+  }
+  paint.at = at;
+  LE.rangeFill = paint;
+  function onEvent(e) { var t = e.target; if (t && t.tagName === 'INPUT' && t.type === 'range') paint(t); }
+  document.addEventListener('input', onEvent, true);
+  document.addEventListener('change', onEvent, true);
+  /* value set from code: Reset, a preset, a style change */
+  try {
+    var proto = window.HTMLInputElement && window.HTMLInputElement.prototype;
+    ['value', 'valueAsNumber'].forEach(function (name) {
+      var d = proto && Object.getOwnPropertyDescriptor(proto, name);
+      if (!d || !d.set || !d.configurable) return;
+      Object.defineProperty(proto, name, { configurable: true, enumerable: d.enumerable, get: d.get, set: function (v) { d.set.call(this, v); if (this.type === 'range') paint(this); } });
+    });
+    ['stepUp', 'stepDown'].forEach(function (name) {
+      var fn = proto && proto[name];
+      if (typeof fn !== 'function') return;
+      proto[name] = function () { var r = fn.apply(this, arguments); if (this.type === 'range') paint(this); return r; };
+    });
+  } catch (e) { /* a browser that will not have these wrapped still paints on input, change and when a slider appears */ }
+  function scan(n) {
+    if (!n || n.nodeType !== 1) return;
+    if (n.tagName === 'INPUT') { paint(n); return; }
+    if (!n.firstElementChild) return;
+    var list = n.getElementsByTagName('input');
+    for (var i = 0; i < list.length; i++) if (list[i].type === 'range') paint(list[i]);
+  }
+  if (window.MutationObserver) {
+    new MutationObserver(function (recs) {
+      for (var i = 0; i < recs.length; i++) {
+        var r = recs[i];
+        if (r.type === 'attributes') { if (r.target.tagName === 'INPUT') { r.target.__leFill = null; paint(r.target); } continue; }
+        for (var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+      }
+    }).observe(document.documentElement, { childList: true, subtree: true, attributes: true, attributeFilter: ['min', 'max', 'step', 'value', 'type'] });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { scan(document.documentElement); });
+  scan(document.documentElement);
+})();

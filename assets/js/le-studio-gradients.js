@@ -184,7 +184,9 @@
       chips.appendChild(b);
     });
     body.appendChild(chips);
-    body.appendChild(c.h('<p class="sxg-hint">Right-click a gradient, or press the menu key, to add it as a shape.</p>'));
+    /* A phone has no right-click: there it is press and hold (the tiles listen for it, below). */
+    var touchy = (c.isPhone && c.isPhone()) || (window.matchMedia && window.matchMedia('(hover: none) and (pointer: coarse)').matches);
+    body.appendChild(c.h('<p class="sxg-hint">' + (touchy ? 'Press and hold a gradient to add it as a shape.' : 'Right-click a gradient, or press the menu key, to add it as a shape.') + '</p>'));
     var grid = c.h('<div class="sxs-grid" role="list"></div>');
     body.appendChild(grid);
     var more = c.h('<button type="button" class="btn btn-ghost btn-sm sxs-more" data-le-help="gradients.studio"></button>');
@@ -229,8 +231,19 @@
     t._p = p;
     t._big = big;
     t._studio = !!studio;
-    t.onclick = function () { pick(c, G, p); };
-    t.addEventListener('contextmenu', function (e) { e.preventDefault(); presetMenu(c, G, p, t); });
+    /* Press and hold opens the same menu as right-click. iPhone Safari sends no contextmenu for a long press, so a held
+       finger is timed here; where the browser does send one (Android), whichever comes first opens it and the other is dropped. */
+    var hold = 0, held = 0, hx = 0, hy = 0;
+    var drop = function () { clearTimeout(hold); hold = 0; };
+    t.onclick = function (e) { if (Date.now() - held < 900) { if (e) e.preventDefault(); return; } pick(c, G, p); };
+    t.addEventListener('contextmenu', function (e) { e.preventDefault(); drop(); if (Date.now() - held < 900) return; held = e.pointerType === 'touch' || e.button === 0 ? Date.now() : 0; presetMenu(c, G, p, t); });
+    t.addEventListener('touchstart', function (e) {
+      drop(); if (e.touches.length !== 1) return;
+      hx = e.touches[0].clientX; hy = e.touches[0].clientY;
+      hold = setTimeout(function () { hold = 0; if (!t.isConnected || Date.now() - held < 900) return; held = Date.now(); presetMenu(c, G, p, t); }, 550);
+    }, { passive: true });
+    t.addEventListener('touchmove', function (e) { var p0 = e.touches[0]; if (p0 && Math.abs(p0.clientX - hx) + Math.abs(p0.clientY - hy) > 12) drop(); }, { passive: true });
+    t.addEventListener('touchend', drop); t.addEventListener('touchcancel', drop);
     return t;
   }
   function lazy(c, grid, now) {

@@ -756,8 +756,9 @@
     function clamp(v) { v = Math.round((+v - min) / step) * step + min; return Math.min(max, Math.max(min, +v.toFixed(6))); }
     function paint() {
       var v = +rng.value;
-      rng.style.setProperty('--v', ((v - min) / (max - min || 1) * 100) + '%');
-      rng.style.setProperty('--z', ((zero - min) / (max - min || 1) * 100) + '%');
+      var RF = window.LE && window.LE.rangeFill;   /* app.js: the fill ends under the middle of the knob */
+      if (RF) RF(rng); else rng.style.setProperty('--v', ((v - min) / (max - min || 1) * 100) + '%');
+      rng.style.setProperty('--z', RF ? RF.at((zero - min) / (max - min || 1)) : ((zero - min) / (max - min || 1) * 100) + '%');
       if (d.activeElement !== val) val.value = fmt(v);
     }
     function set(v, how) {
