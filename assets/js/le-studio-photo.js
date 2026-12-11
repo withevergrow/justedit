@@ -832,6 +832,9 @@
      and a later redraw all agree on one panel. */
   [['adjust', 'adjust'], ['filters', 'filters'], ['recipes', 'looks']].forEach(function (a) {
     P[a[0]] = Object.assign({}, spec, {
+      /* le-studio.js openPanel: the state names "photo" before anything is drawn (the render below is what did that
+         before, and still does for a redraw that reaches this spec) */
+      alias: function (o) { return ['photo', Object.assign({}, o, { tab: (o && o.tab) || a[1] })]; },
       render: function (c, body, o) {
         c.S.panel = 'photo';
         c.S.panelSpec = spec;

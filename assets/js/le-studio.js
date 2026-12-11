@@ -1140,69 +1140,123 @@
     }
     return [id, o];
   }
+  /* ---------- The panel state machine (docs/PANELS.md) ----------
+     One state says what is open: S.panel (the panel's id or null), S.panelOpts and, on a phone, S.sheet (peek, half or
+     full). Two functions change it, openPanel and closePanel, and nothing else may. Each request takes the next
+     generation (PM.gen): it is the only request that counts from then on, and whatever an earlier one still had under
+     way (a sheet sliding out, a panel that asked for another panel while it drew) is dropped when it comes back.
+     Everything on screen is derived from the state, in panelSync (attributes, the frame, the highlights) and openSheet /
+     closeSheet (the sheet), so the parts cannot disagree. Leaving a panel never stops the next one: its hooks and its
+     close() run guarded. A panel that cannot draw says so in plain words inside itself, with Try again.
+     No end of a motion is waited for alone: every motion has a timer beside its event, and after every request a
+     watchdog looks at the page once it should be at rest (panelSettle), compares it with the state (panelCheck) and puts
+     right what differs (panelRepair). A repair is a bug caught, so it is counted and logged: tests expect none. */
+  var PM = { gen: 0, at: 0, pending: false, times: [], repairs: 0, errors: 0, log: [], dog: 0, last: '' };
+  function pmNote(kind, what) {
+    PM.log.push({ t: Math.round(window.performance ? performance.now() : Date.now()), kind: kind, what: String(what).slice(0, 240) });
+    if (PM.log.length > 40) PM.log.shift();
+  }
+  function guard(what, fn) {
+    try { return fn(); } catch (err) { PM.errors++; PM.last = what + ': ' + ((err && err.message) || err); pmNote('error', PM.last); console.error(err); }
+  }
+  /* A request starts: it gets the next generation, and the clock for "how long until the page is at rest" starts. */
+  function pmBegin() {
+    PM.gen++;
+    PM.at = window.performance ? performance.now() : Date.now();
+    PM.pending = true;
+    panelSettleSoon(PM_REST);
+    return PM.gen;
+  }
+  /* The page is at rest again after a request (the sheet's driver says so, or the panel frame's own motion ended). */
+  function pmRested() {
+    if (!PM.pending) return;
+    PM.pending = false;
+    PM.times.push(Math.round((window.performance ? performance.now() : Date.now()) - PM.at));
+    if (PM.times.length > 60) PM.times.shift();
+  }
+  /* What the state says is put on the page: the frame is there if and only if a panel is open (a closing frame is hidden
+     by hidePanelFrame once it has left), the attributes the stylesheet reads, and the highlights. Safe to call at any time. */
+  function panelSync() {
+    var id = S.panel || '';
+    if ((root.getAttribute('data-panel') || '') !== id) root.setAttribute('data-panel', id);
+    var home = id ? homeOf(id, S.panelOpts) || '' : '';
+    if ((root.getAttribute('data-home') || '') !== home) root.setAttribute('data-home', home);
+    root.classList.toggle('has-panel', !!id);
+    if (id && E.panel.hidden) E.panel.hidden = false;
+    guard('highlights', markRail);
+  }
+  function panelUrl(id) {
+    try {
+      var url = new URL(location.href);
+      if (id) url.searchParams.set('tool', id); else url.searchParams.delete('tool');
+      history.replaceState(null, '', url.pathname + url.search + url.hash);   /* the hash too: a #d= design link is read after the first panel opens */
+    } catch (e) {}
+  }
   function openPanel(id, opts) {
     var rp = resolvePanel(id, opts);
     id = rp[0]; opts = rp[1];
     var spec = PANELS[id];
     if (!spec) return;
     var ph = PHOTO_TABS.filter(function (x) { return x[2] === id; })[0];
+    /* A panel that is another panel on a certain page (Adjust is Edit photo on its Adjust page) says so with
+       alias(opts) -> [id, opts]: the state then names the panel that really opens, before anything is drawn. */
+    if (typeof spec.alias === 'function') {
+      var al = guard('alias ' + id, function () { return spec.alias(opts || {}, ctx); });
+      if (al && PANELS[al[0]] && typeof PANELS[al[0]].alias !== 'function') { id = al[0]; opts = al[1] || {}; spec = PANELS[id]; }
+    }
+    var gen = pmBegin();
     if (ph) lsSet('le-studio-photo-tab', ph[0]);
-    if (S.coachEl) hideCoach();   /* never a coach mark over an open panel */
-    closePop();
+    if (S.coachEl) guard('coach', hideCoach);   /* never a coach mark over an open panel */
+    guard('popover', closePop);
     var was = S.panel;
-    if (was === 'draw' && id !== 'draw') stopDraw();
+    if (was === 'draw' && id !== 'draw') guard('draw', stopDraw);
     /* Download exports what is on the canvas: a text edit in progress is committed first (on a phone the editor would stay open under the sheet). */
-    if (id === 'export' && scene && scene._commitEdit) scene._commitEdit(true);
-    if (was) { keepNote(); fire('panel-close', was); }
+    if (id === 'export' && scene && scene._commitEdit) guard('text edit', function () { scene._commitEdit(true); });
+    if (was) { guard('keep', keepNote); fire('panel-close', was); }
+    if (PM.gen !== gen) return;   /* a hook asked for another panel: that request is the one that counts */
     S.panel = id;
     S.panelOpts = opts || {};
     /* Opened by a selection while no panel was open: it floats over the canvas, so the canvas does not move (autoPanel). */
     root.classList.toggle('panel-float', !!(typeof AUTO !== 'undefined' && AUTO && AUTO.floatNext));
     if (typeof AUTO !== 'undefined' && AUTO) AUTO.floatNext = false;
-    root.setAttribute('data-panel', id);
-    if (S.panelOut) S.panelOut(true);   /* reopened while sliding out: it stays */
-    else if (!was && !root.classList.contains('panel-float')) { glideMark(); panelHold(); }
-    E.panel.hidden = false;
-    root.classList.add('has-panel');
-    markRail();
-    renderPanel(false, true);
+    if (S.panelOut) guard('reopen', function () { S.panelOut(true); });   /* reopened while sliding out: it stays */
+    else if (!was && !root.classList.contains('panel-float')) guard('canvas hold', function () { glideMark(); panelHold(); });
+    S.panelOut = null; S.sheetOut = null;
+    panelSync();
+    guard('draw ' + id, function () { renderPanel(false, true); });
+    if (PM.gen !== gen) return;   /* the panel asked for another panel (or closed itself) while it drew */
     /* The frame comes in with its contents on its first frame: the contents do not fade in a second time inside it (the class
        stays until the panel is drawn again, so the fade never starts late either). */
     if (!was && !isPhone()) E.panel.classList.add('is-swift');   /* desktop only: on a phone the contents' 4 px rise is what keeps a drilled panelkit page from scrolling sideways (studio.css) */
-    if (!was && !isPhone() && !root.classList.contains('panel-float')) panelCanvasTo(false);   /* (opened again mid-close: from where it is) */
-    if (isPhone()) openSheet(prefSnap(id, S.panelOpts));
-    try {
-      var url = new URL(location.href);
-      url.searchParams.set('tool', id);
-      history.replaceState(null, '', url.pathname + url.search + url.hash);   /* the hash too: a #d= design link is read after the first panel opens */
-    } catch (e) {}
+    if (!was && !isPhone() && !root.classList.contains('panel-float')) guard('canvas move', function () { panelCanvasTo(false); });   /* (opened again mid-close: from where it is) */
+    if (isPhone()) guard('sheet', function () { openSheet(prefSnap(id, S.panelOpts)); });
+    else setTimeout(function () { if (PM.gen === gen) pmRested(); }, was ? 0 : 220);
+    panelUrl(id);
     if (!was && !root.classList.contains('panel-float')) refitSoon();
     fitToolbarSoon();
   }
   function closePanel() {
     if (!S.panel) return;
-    if (S.panel === 'draw') stopDraw();
-    keepNote();
+    var gen = pmBegin();
+    if (S.panel === 'draw') guard('draw', stopDraw);
+    guard('keep', keepNote);
     fire('panel-close', S.panel);
-    if (S.panelSpec && S.panelSpec.close) S.panelSpec.close(ctx);
+    var spec0 = S.panelSpec;
+    if (spec0 && spec0.close) guard('close ' + S.panel, function () { spec0.close(ctx); });
+    if (PM.gen !== gen || !S.panel) return;   /* leaving it opened (or closed) something: that request is the one that counts */
     var restore = E.panel.contains(document.activeElement);
     var closedId = S.panel;
     var closedHome = homeOf(S.panel, S.panelOpts) || closedId;
     if (S.pinned === closedId) S.pinned = null;
     S.panel = null;
     S.panelSpec = null;
-    root.setAttribute('data-panel', '');
-    root.setAttribute('data-home', '');
-    root.classList.remove('has-panel');
-    hidePanelFrame();
-    markRail();
-    var out = S.sheetOut;
-    closeSheet(out);
-    try {
-      var url = new URL(location.href);
-      url.searchParams.delete('tool');
-      history.replaceState(null, '', url.pathname + url.search + url.hash);
-    } catch (e) {}
+    panelSync();
+    /* The frame leaves (hidePanelFrame) and the sheet slides out (closeSheet). Whatever goes wrong there, the frame is
+       hidden and the room given back: a closed panel is never left on screen. */
+    var ok = false;
+    guard('hide frame', function () { hidePanelFrame(gen); var out = S.sheetOut; closeSheet(out); ok = true; });
+    if (!ok) guard('hide frame at once', function () { panelRepair(['the panel could not leave']); });
+    panelUrl(null);
     refitSoon();
     fitToolbarSoon();
     if (restore) {
@@ -1211,31 +1265,169 @@
       if (b) try { b.focus({ preventScroll: true }); } catch (e) {}
     }
   }
+  /* ---------- The page against the state (docs/PANELS.md, "Invariants") ----------
+     panelCheck(rest) lists what on the page disagrees with the state, in plain words; an empty list is a sound page.
+     `rest`: the page should be at rest (no motion due), so what a motion leaves behind counts too. Tests call it after
+     every step (LEStudio.panels.check); the watchdog calls it after every request. */
+  var PM_REST = 760;   /* a sheet takes 340 ms at most, its timer 120 ms more: by now a request is at rest */
+  function panelMarks() {   /* which buttons the state highlights: [button, on] */
+    var home = homeOf(S.panel, S.panelOpts), secondary = !!S.panel && PRIMARY.indexOf(home) < 0, out = [];
+    root.querySelectorAll('[data-panel-btn]').forEach(function (b) {
+      var id = b.getAttribute('data-panel-btn');
+      out.push([b, !!S.panel && (id === S.panel || id === home) || (id === 'more' && secondary && b.parentNode === E.tabs)]);
+    });
+    return out;
+  }
+  function panelBusy() {
+    return !!(S.scrub || (typeof sheetGrab !== 'undefined' && sheetGrab && sheetGrab.busy()) || (isPhone() && sheetDrv && sheetDrv.moving()) || CM.moving);
+  }
+  function panelCheck(rest) {
+    var out = [], id = S.panel, p = E.panel, phone = isPhone();
+    if (id && !PANELS[id]) out.push('the open panel "' + id + '" does not exist');
+    if ((root.getAttribute('data-panel') || '') !== (id || '')) out.push('data-panel is "' + root.getAttribute('data-panel') + '", the state says "' + (id || '') + '"');
+    if (root.classList.contains('has-panel') !== !!id) out.push('has-panel is ' + !id + ' with ' + (id || 'nothing') + ' open');
+    if (id && p.hidden) out.push(id + ' is open but its frame is hidden');
+    if (id && !p.hidden) {
+      var built = E.panelBody.getAttribute('data-built');
+      if (built !== id) out.push(id + ' is open but the contents are those of ' + (built || 'nothing'));
+      else if (!E.panelBody.firstChild) out.push(id + ' is open and empty');
+    }
+    panelMarks().forEach(function (m) {
+      if ((m[0].getAttribute('aria-pressed') === 'true') !== m[1]) out.push('the ' + m[0].getAttribute('data-panel-btn') + ' button is ' + (m[1] ? 'not ' : '') + 'highlighted with ' + (id || 'nothing') + ' open');
+    });
+    if (phone) {
+      if (root.classList.contains('sheet-open') !== !!id) out.push('the sheet is ' + (id ? 'not ' : '') + 'marked open with ' + (id || 'nothing') + ' open');
+      var ds = root.getAttribute('data-sheet');
+      if (id && (SNAPS.indexOf(ds) < 0 || ds !== S.sheet)) out.push('the sheet is marked "' + ds + '", the state says "' + S.sheet + '"');
+      if (!id && ds) out.push('the sheet is marked "' + ds + '" with nothing open');
+    }
+    if (!rest) return out;
+    if (S.panelOut || S.sheetOut) out.push('a closing panel has not finished leaving');
+    if (!id && !p.hidden) out.push('nothing is open but the frame still shows');
+    if (p.classList.contains('is-closing')) out.push('the frame is still marked as leaving');
+    if (CM.moving || CM.held || sheetHeld) out.push('the canvas is still held for a motion');
+    var room = parseFloat(root.style.getPropertyValue('--sheet-h')) || 0;
+    if (!phone) {
+      if (root.classList.contains('sheet-open') || root.hasAttribute('data-sheet')) out.push('a sheet is marked open on a wide screen');
+      return out;
+    }
+    if (root.classList.contains('sheet-drag')) out.push('the sheet is still marked as dragged');
+    if (root.classList.contains('is-scrubbing')) out.push('the sheet is still marked as shrunk to a slider');
+    if (p.classList.contains('le-moving') || p.style.transform || p.style.willChange) out.push('the sheet still carries a motion (' + (p.style.transform || 'marked moving') + ')');
+    [p, E.main].forEach(function (n) { if (n && (parseFloat(n.style.getPropertyValue('--sheet-h')) || 0) !== room) out.push('the room on ' + n.id + ' is ' + n.style.getPropertyValue('--sheet-h') + ', the sheet has ' + room + 'px'); });
+    if (!id) { if (room) out.push('nothing is open but the page keeps ' + room + 'px for a sheet'); return out; }
+    if (root.classList.contains('is-texting') || !root.getClientRects().length || p.hidden) return out;   /* the sheet steps aside while words are typed */
+    var snaps = sheetSnaps(), want = snaps[S.sheet];
+    if (S.sheet !== 'peek' && Math.abs(room - want) > 2) out.push('the ' + S.sheet + ' sheet has ' + room + 'px, it should have ' + want + 'px');
+    if (S.sheet === 'peek' && (room < 40 || room > snaps.half + 2)) out.push('the peek sheet has ' + room + 'px');
+    var r = p.getBoundingClientRect(), shown = Math.round(innerHeight - r.top);
+    if (Math.abs(shown - room) > 3) out.push('the sheet shows ' + shown + 'px, it should show ' + room + 'px');
+    return out;
+  }
+  /* The page is made to say what the state says, without motion. Reached only when something went wrong (a bug, or a
+     browser that dropped an event and a timer): it is counted, logged and warned about. */
+  function panelRepair(bad) {
+    PM.repairs++;
+    pmNote('repair', (bad || []).join('; '));
+    try { console.warn('JustEdit panels: put right: ' + (bad || []).join('; ')); } catch (e) {}
+    var id = S.panel, p = E.panel;
+    if (id && !PANELS[id]) { S.panel = null; S.panelSpec = null; id = null; }
+    if (typeof sheetGrab !== 'undefined' && sheetGrab) guard('grab', function () { sheetGrab.cancel(); });
+    root.classList.remove('sheet-drag');
+    if (!S.scrub) root.classList.remove('is-scrubbing');
+    p.classList.remove('is-closing');
+    var out = S.panelOut;
+    S.panelOut = null; S.sheetOut = null;
+    if (out) guard('leave', function () { out(true); });
+    panelSync();
+    if (id) {
+      if (E.panelBody.getAttribute('data-built') !== id || !E.panelBody.firstChild) guard('draw ' + id, function () { renderPanel(); });
+      if (isPhone()) {
+        if (SNAPS.indexOf(S.sheet) < 0) S.sheet = 'half';
+        root.classList.add('sheet-open');
+        root.setAttribute('data-sheet', S.sheet);
+        var px = sheetSnaps()[S.sheet];
+        if (sheetOn()) guard('sheet', function () { sheetDrv.jump(px); });
+        sheetRoomSet(px);
+      }
+    }
+    if (!id || !isPhone()) {
+      root.classList.remove('sheet-open');
+      root.removeAttribute('data-sheet');
+      if (sheetDrv) guard('sheet', function () { sheetDrv.jump(0); });
+      sheetRoomSet(0);
+    }
+    if (!id) guard('hide', panelGone);
+    if (!sheetDrv || !sheetDrv.moving()) { p.style.transform = ''; p.style.willChange = ''; p.style.transition = ''; p.style.height = ''; p.classList.remove('le-moving'); }
+    guard('canvas', function () { sheetFree(); panelFree(); if (CM.moving) canvasRelease(); });
+    PM.pending = false;
+    refitSoon(0);
+    fitToolbarSoon();
+  }
+  /* A press whose end never arrives. Phones lose a pointerup now and then (the pressed node was drawn again, the app
+     was switched away, a system gesture took the touch). Whatever a press switched on is switched off by end() when a
+     new first finger goes down somewhere else, when the last finger has left the screen, or when the page is hidden or
+     loses focus. on() says whether there is anything to end; inside `own` a new press belongs to the same job. */
+  var LOST = [];
+  function lostTouch(on, end, own) { LOST.push({ on: on, end: end, own: own || null }); }
+  function lostRun(e) {
+    LOST.forEach(function (x) {
+      if (e && x.own && e.target && x.own.contains(e.target)) return;
+      guard('lost press', function () { if (x.on()) x.end(); });
+    });
+  }
+  window.addEventListener('pointerdown', function (e) { if (e.isPrimary) lostRun(e); }, true);
+  ['touchend', 'touchcancel'].forEach(function (n) {
+    window.addEventListener(n, function (e) { if (!e.touches || !e.touches.length) setTimeout(function () { lostRun(null); }, 80); }, true);
+  });
+  window.addEventListener('blur', function () { lostRun(null); });
+  window.addEventListener('pagehide', function () { lostRun(null); });
+  /* Back from another app, out of the back-forward cache, or turned: the page is checked against the state again. */
+  document.addEventListener('visibilitychange', function () { if (document.hidden) lostRun(null); else panelSettleSoon(160); });
+  window.addEventListener('pageshow', function () { panelSettleSoon(160); });
+  window.addEventListener('orientationchange', function () { panelSettleSoon(PM_REST); });
+  /* The watchdog: once the page should be at rest it is checked, and put right if it is not. While a finger moves the
+     sheet or a motion still runs it waits (those end by themselves: every one has a timer). */
+  function panelSettleSoon(ms) { clearTimeout(PM.dog); PM.waits = 0; PM.dog = setTimeout(panelSettle, ms || PM_REST); }
+  function panelSettle() {
+    PM.dog = 0;
+    if (panelBusy() && (PM.waits = (PM.waits || 0) + 1) < 14) { PM.dog = setTimeout(panelSettle, 400); return; }
+    PM.waits = 0;
+    var bad = guard('check', function () { return panelCheck(true); }) || [];
+    if (bad.length) guard('repair', function () { panelRepair(bad); });
+    if (PM.pending && !panelBusy()) pmRested();
+  }
   /* Wider than a phone, a closing panel leaves the layout at once (studio.css #sx-panel.is-closing lifts it over the canvas
      edge), so the canvas takes the room back straight away and glides there (glideFit) while the panel slides and fades out
      on top. It is hidden when that ends (a timer stands in if the end never comes). Phones keep their sheet; reduced motion,
      a hidden tab, or a skin that turns the motion off hide it at once. Hidden means display: none, so assistive tech no
      longer sees it either. */
-  function hidePanelFrame() {
+  function panelGone() {
     var p = E.panel;
-    function gone() {
-      p.classList.remove('is-closing');
-      root.classList.remove('panel-float');
-      p.hidden = true;
-      if (p._back) { p._back.cancel(); p._back = null; }
-      p.style.animation = '';   /* hidden first: the slide in is ready for the next open and does not start now */
-      keepStash();
-      E.panelBody.innerHTML = '';
-      lazySweep();
-    }
+    p.classList.remove('is-closing');
+    root.classList.remove('panel-float');
+    p.hidden = true;
+    if (p._back) { try { p._back.cancel(); } catch (e) {} p._back = null; }
+    p.style.animation = '';   /* hidden first: the slide in is ready for the next open and does not start now */
+    guard('keep', keepStash);
+    E.panelBody.innerHTML = '';
+    E.panelBody.removeAttribute('data-built');
+    lazySweep();
+  }
+  function hidePanelFrame(gen) {
+    var p = E.panel;
+    /* (a panel opened since: this frame is that panel's now and stays) */
+    function gone() { if (S.panel || (gen && PM.gen !== gen)) return; panelGone(); pmRested(); }
     if (S.panelOut) S.panelOut(true);
     if (p.hidden) return gone();
     if (!root.classList.contains('panel-float')) { glideMark(); panelHold(); }
     /* Phone, with the sheet driver: the sheet slides out (closeSheet), then it is hidden. Opened again meanwhile, it stays. */
     if (isPhone() && typeof sheetOn === 'function' && sheetOn() && !reduced() && !document.hidden) {
       var live = true;
-      S.panelOut = function (keep) { if (!live) return; live = false; S.panelOut = null; S.sheetOut = null; if (!keep) gone(); };
-      S.sheetOut = function () { if (live) S.panelOut(false); };
+      var out = S.panelOut = function (keep) { if (!live) return; live = false; clearTimeout(outT); if (S.panelOut === out) { S.panelOut = null; S.sheetOut = null; } if (!keep) gone(); };
+      S.sheetOut = function () { if (live) out(false); };
+      /* the sheet's own "I have left" is not waited for alone (a slide out takes 340 ms at most) */
+      var outT = setTimeout(function () { if (live) { pmNote('timer', 'the sheet did not say it had left'); out(false); } }, 900);
       return;
     }
     if (isPhone() || reduced() || document.hidden) { panelFree(); return gone(); }
@@ -1438,20 +1630,25 @@
     var now = Date.now();
     E.panel.classList.toggle('is-swift', now - (S.renderAt || 0) < 250);   /* drawn again straight away: no fade */
     S.renderAt = now;
-    if (S.panelSpec && S.panelSpec !== spec && S.panelSpec.close) S.panelSpec.close(ctx);
+    var spec0 = S.panelSpec;
+    if (spec0 && spec0 !== spec && spec0.close) guard('close', function () { spec0.close(ctx); });
+    if (PANELS[S.panel] !== spec) return;   /* leaving the last panel opened another one: that request drew it */
     S.panelSpec = spec;
     var top = keepScroll ? E.panelBody.scrollTop : 0;
+    var built = S.panel, builtGen = PM.gen;
     root.setAttribute('data-home', homeOf(S.panel, S.panelOpts) || '');
-    var title = shellTitle(S.panel, S.panelOpts) || (typeof spec.title === 'function' ? spec.title(ctx, S.panelOpts) : spec.title);
+    var title = guard('title', function () { return shellTitle(S.panel, S.panelOpts) || (typeof spec.title === 'function' ? spec.title(ctx, S.panelOpts) : spec.title); });
+    if (title == null || title === '') title = typeof spec.title === 'string' && spec.title ? spec.title : 'Tool';
     E.panelHead.innerHTML = (S.panelOpts.back ? '<button type="button" class="sx-iconbtn has-label" data-cmd="panelBack" aria-label="Back" title="Back">' + ic('back') + '<span>Back</span></button>' : '') +
       '<div class="sx-panel-title"><span class="sx-eyebrow">' + esc(spec.eyebrow || 'Studio') + '</span><h2>' + esc(title) + '</h2></div>' +
       '<button type="button" class="sx-iconbtn sx-pin has-label" data-cmd="pinPanel" aria-pressed="' + (S.pinned === S.panel) + '" aria-label="Pin this panel" title="Pin: this panel stays here when you pick something in your design">' + ic('pin') + '<span>' + (S.pinned === S.panel ? 'Pinned' : 'Pin') + '</span></button>' +
       '<button type="button" class="sx-iconbtn has-label" data-cmd="closePanel" aria-label="Close panel" title="Close panel">' + ic('x') + '<span>Close</span></button>';
     E.panel.setAttribute('aria-label', String(title || 'Tool panel'));
     var same = KEEP.built && KEEP.built.id === S.panel && KEEP.built.opts === S.panelOpts;   /* drawn again in place: nothing to keep */
-    if (same) KEEP.built = null; else keepStash();
-    var kept = reuse === true && !keepScroll ? keepTake(S.panel, S.panelOpts, spec) : null;
+    if (same) KEEP.built = null; else guard('keep', keepStash);
+    var kept = reuse === true && !keepScroll ? guard('kept panel', function () { return keepTake(S.panel, S.panelOpts, spec); }) || null : null;
     E.panelBody.innerHTML = '';
+    E.panelBody.setAttribute('data-built', built);   /* whose contents these are (panelCheck) */
     lazySweep();
     if (kept) {
       /* The panel's own code holds the options object it was built with: that one stays the panel's options. */
@@ -1468,20 +1665,32 @@
       E.panel.removeAttribute('data-kept');
       /* ask: the options as asked for; key: as the panel left them once built (many fill in their defaults) */
       var ask = keepKey(S.panel, S.panelOpts), bkey = ask;
-      photoTabs();
-      try { spec.render(ctx, E.panelBody, S.panelOpts); } catch (err) {
+      try { photoTabs(); spec.render(ctx, E.panelBody, S.panelOpts); } catch (err) {
         console.error(err);
+        PM.errors++; pmNote('error', 'draw ' + built + ': ' + ((err && err.message) || err));
         bkey = null;
-        E.panelBody.appendChild(ui.empty('Something went wrong', 'This panel could not open. Your design is safe.'));
+        /* Plain words and a way on, inside the panel that failed: never the panel before it, never an empty sheet. */
+        if (PM.gen === builtGen && S.panel === built) {
+          E.panelBody.innerHTML = '';
+          E.panelBody.appendChild(ui.empty('This did not open', 'Something went wrong while opening it. Your design is safe.'));
+          var again = h('<button type="button" class="btn btn-ghost btn-sm sx-panel-retry" data-panel-retry>Try again</button>');
+          again.onclick = function () { if (S.panel === built) renderPanel(); };
+          E.panelBody.appendChild(again);
+        }
       }
+      /* The panel asked for another panel (or closed) while it drew: what is on screen is that request's, not this one's. */
+      if (PM.gen !== builtGen || !S.panel) return;
+      /* (a panel that renamed itself while it drew, the way aliases did before `alias`: the state is taken as it left it) */
+      if (S.panel !== built) { if (!PANELS[S.panel]) S.panel = built; else { built = S.panel; spec = S.panelSpec || PANELS[built]; S.panelSpec = spec; } E.panelBody.setAttribute('data-built', built); panelSync(); }
       if (bkey != null) bkey = keepKey(S.panel, S.panelOpts);
       KEEP.built = { id: S.panel, ask: ask, key: bkey, opts: S.panelOpts, spec: spec, render: spec.render, epoch: KEEP.epoch, cls: null, top: 0, box: null };
     }
     topY = top; sheetTopAway(false);
     E.panelBody.scrollTop = top;
     if (kept) { if (typeof spec.reopen === 'function') { try { spec.reopen(ctx, E.panelBody, S.panelOpts); } catch (err) { console.error(err); } } fire('panel-reopen', S.panel); }
+    if (PM.gen !== builtGen || S.panel !== built) return;
     markRail();
-    markScrollers();
+    guard('scrollers', markScrollers);
     setTimeout(markScrollers, 400);
     if (S.sheet === 'peek' && Date.now() - (S.sheetAt || 0) < 900) setTimeout(wholeRows, 360);
   }
@@ -1601,7 +1810,7 @@
      is carried by `transform` on the panel alone: the finger writes one property per frame, `--sheet-h` on the root is
      written once per motion (so the canvas area is laid out once), and the scene holds its last frame meanwhile
      (scene.hold) and is fitted once. Without the driver (the file did not arrive) the sheet works as it always did. */
-  var sheetDrv = null, sheetHeld = 0;
+  var sheetDrv = null, sheetHeld = 0, sheetGrab = null;
   function sheetHold() {
     if (!scene.hold) return;
     if (!sheetHeld) scene.hold(true);
@@ -1619,7 +1828,7 @@
       max: function () { return S.sheetMax || (S.sheetMax = sheetSnaps().full); },
       /* the canvas area has its new size: one fit (moving with the sheet, the canvas lets go when the sheet rests instead) */
       onReserve: function () { if (CM && CM.moving) return; sheetFree(); refitSoon(0); },
-      onRest: function () { var moved = !!CM && CM.moving; S.sheetMax = 0; sheetFree(); if (moved) refitSoon(0); placeToast(); },
+      onRest: function () { var moved = !!CM && CM.moving; S.sheetMax = 0; sheetFree(); if (moved) refitSoon(0); placeToast(); pmRested(); },
       /* a settle starts: the held canvas frame goes where the page will be, on the sheet's time and curve (canvasTo) */
       onMove: function (px, ms, ease) { sheetCanvasTo(px, ms, ease); },
       /* the tool strip sits on the sheet's top edge at rest (the room the sheet keeps, studio.css .sheet-open .sx-main):
@@ -1714,13 +1923,17 @@
     if (!sheetOn()) { root.classList.toggle('sheet-drag', !animate); sheetRoomSet(px); return; }
     root.classList.toggle('sheet-drag', !animate);
     sheetHold();
-    if (animate) sheetDrv.snap(px, opt || {}); else sheetDrv.follow(px);
+    if (animate) { sheetDrv.snap(px, opt || {}); sheetStill(); } else sheetDrv.follow(px);
   }
+  /* Asked to go where it already is, the driver starts no motion and reports no rest: the canvas is let go now (it was
+     held for 1.5 s after every change of panel at the same sheet size, showing nothing that was done meanwhile). */
+  function sheetStill() { if (sheetDrv && !sheetDrv.moving()) { sheetFree(); pmRested(); } }
   function openSheet(name, opt) {
     if (typeof name === 'number') name = name ? 'full' : 'half';
     if (SNAPS.indexOf(name) < 0) name = 'half';
     S.sheet = name;
     S.sheetAt = Date.now();
+    panelSettleSoon(PM_REST);
     root.classList.add('sheet-open');
     root.setAttribute('data-sheet', name);
     setSheet(sheetSnaps()[name], true, opt);
@@ -1734,12 +1947,15 @@
     root.classList.remove('sheet-open', 'sheet-drag');
     root.removeAttribute('data-sheet');
     if (sheetDrv && root.style.getPropertyValue('--sheet-h') && (isPhone() || parseFloat(root.style.getPropertyValue('--sheet-h')) > 0)) {
-      if (isPhone() && !E.panel.hidden) { sheetHold(); sheetDrv.snap(0, { done: done, velocity: S.sheetFlick || 0 }); return; }   /* flicked shut: at the finger's speed */
+      if (isPhone() && !E.panel.hidden) { sheetHold(); sheetDrv.snap(0, { done: done, velocity: S.sheetFlick || 0 }); sheetStill(); return; }   /* flicked shut: at the finger's speed */
       sheetDrv.jump(0);
+      sheetRoomSet(0);
+      sheetFree();
       if (done) done();
       return;
     }
     sheetRoomSet(0);
+    sheetFree();
     if (done) done();
     setTimeout(placeToast, 330);
   }
@@ -1759,14 +1975,14 @@
     E.grip.setAttribute('aria-label', 'Resize panel');
     function step() { openSheet(S.sheet === 'peek' ? 'half' : S.sheet === 'half' ? 'full' : 'half'); }
     if (LE.motion && LE.motion.grab) {
-      LE.motion.grab({
+      sheetGrab = LE.motion.grab({
         sheet: sheetDrv, handles: [E.grip, E.panelHead], host: E.panel, body: E.panelBody,
         on: function () { return isPhone() && !!S.panel && !S.scrub && !S.panelDrag && root.classList.contains('sheet-open'); },
         sizes: sheetSnaps,
         at: function () { return S.sheet; },
         /* (with the driver the box can be taller than what shows; the tallest size is read once per drag, not per move) */
         shown: function () { return sheetOn() ? sheetDrv.visible() : E.panel.offsetHeight; },
-        begin: function (s) { S.sheetMax = s.full; },
+        begin: function (s) { S.sheetMax = s.full; panelSettleSoon(PM_REST); },
         follow: function (px) {
           /* past the tallest size it slows down (friction), it does not hit a wall (the driver does that itself) */
           var max = S.sheetMax || sheetSnaps().full;
@@ -1808,6 +2024,7 @@
       return dt >= 8 ? (last.y - ring[i].y) / dt : 0;
     }
     function down(e) {
+      if (start && e.isPrimary && e.pointerId !== start.id) start = null;   /* a new first finger: the old drag lost its end */
       if (!isPhone() || !S.panel || start) return;   /* one finger: a second touch never takes over the drag */
       if (e.target.closest('button, input, select, a')) return;
       /* (with the driver the box can be taller than what shows; the tallest size is read once per drag, not per move) */
@@ -1912,6 +2129,8 @@
     });
     window.addEventListener('pointerup', end);
     window.addEventListener('pointercancel', end);
+    /* The lift that ends it can be lost on a phone (lostTouch below): it never stays shrunk under a finger that has gone. */
+    lostTouch(function () { return !!st; }, end);
   })();
   var refitSoon = function (ms) {
     clearTimeout(refitSoon.t);
@@ -4629,7 +4848,10 @@
     if (cur && cur.select && !wasAuto && !(S.panel === 'edit' && ids.length > 1)) return;
     /* An app that reads the selected photo (Photo details, Before and after) is an inspection panel: it follows too. */
     if (S.panel === 'apps' && !wasAuto && PANELS._appFollows && PANELS._appFollows[S.panelOpts && S.panelOpts.app] === 1) return;
+    /* The panel opens a moment later (below). A panel the person asked for meanwhile is the newer request: it stays. */
+    var gen0 = PM.gen;
     var go = function () {
+      if (PM.gen !== gen0) return;
       if (sel().join(',') !== ids.join(',') || xpOn()) return;
       if (S.tool === 'draw' || S.tool === 'crop' || S.preview) return;   /* a double-click went on into crop */
       if (!E.pop.hidden) return;   /* a popover opened from the right-click menu meanwhile (Link…, Transparency…) stays */
@@ -4886,6 +5108,7 @@
     if (S.tool !== 'crop') setTimeout(peekSheet, 0);
   });
   window.addEventListener('pointercancel', function () { if (!S.pointer) return; S.pointer = false; setTimeout(settle, 0); });
+  lostTouch(function () { return !!S.pointer; }, function () { S.pointer = false; setTimeout(settle, 0); }, E.sceneEl);
 
   /* The logo and the menu's "JustEdit home" (a plain click; a new-tab click leaves this page as it is). */
   document.addEventListener('click', function (e) {
@@ -5125,6 +5348,7 @@
   window.addEventListener('resize', debounce(function () {
     if (S.panel && isPhone()) { if (sheetOn()) { S.sheet = S.sheet || 'half'; root.classList.add('sheet-open'); root.setAttribute('data-sheet', S.sheet); sheetDrv.jump(sheetSnaps()[S.sheet]); } else openSheet(S.sheet || 'half'); } else if (!isPhone()) closeSheet();
     placePop(); fitRail(); fitToolbar(); placeToast();
+    panelSettleSoon(PM_REST);
   }, 150));
 
   window.addEventListener('beforeunload', function (e) {
@@ -5266,6 +5490,16 @@
     placeImage: placeImage, applyMask: applyMask, setBackground: setBackground, setAsBackground: setAsBackground, removeBackground: removeBackground, bgRemovable: bgRemovable, bgSource: bgSource, isBgLayer: isBgLayer, coverCrop: coverCrop, rememberEl: rememberEl,
     releasePhotos: releasePhotos,
     keptPanels: function () { return { epoch: KEEP.epoch, kept: KEEP.list.map(function (k) { return k.id; }), why: KEEP.why || '' }; },   /* tests and the bench read this */
+    /* The panel state machine, for tests and for fault finding (docs/PANELS.md): check(rest) lists what on the page
+       disagrees with the state; state() is the state and its counters; live(gen) says whether a request is still the
+       current one (for work that comes back later). */
+    panels: {
+      check: function (rest) { return panelCheck(rest !== false); },
+      state: function () { return { panel: S.panel, sheet: isPhone() && S.panel ? S.sheet : null, gen: PM.gen, pending: PM.pending, busy: panelBusy(), times: PM.times.slice(), repairs: PM.repairs, errors: PM.errors, log: PM.log.slice() }; },
+      gen: function () { return PM.gen; },
+      live: function (gen) { return PM.gen === gen; },
+      settle: function () { clearTimeout(PM.dog); panelSettle(); return panelCheck(true); }
+    },
     pickFiles: pickFiles, addFiles: addFiles, ingest: ingest, isUserPhoto: isUserPhoto, replaceImage: replaceImage, openReplace: openReplace, thumbUrl: thumbUrl, mem: S.mem, startCrop: startCrop, cropRatio: cropRatio, startTextEdit: startTextEdit,
     size: {
       preview: previewSize, commit: commitSize, cancel: cancelPreview, apply: applySizeNow, reset: resetSize, revert: revertSize, compare: compareSizes, compute: computeResize,
