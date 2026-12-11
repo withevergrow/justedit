@@ -1920,12 +1920,12 @@
        With no design open yet (the start screen) full means the whole screen under the header: a page of its own. */
     return { peek: peekRows(Math.round(Math.min(avail * 0.3, 148)), Math.round(avail * 0.36)) + tabsH, half: halfSnap(Math.round(avail * (lowPhone() ? 0.75 : 0.56)) + tabsH, headH), full: S.project ? innerHeight - 8 : innerHeight - headH };
   }
-  /* A small phone on its side (an iPhone SE is 667 x 331 there): the canvas keeps a quarter, so half still shows a few rows. Under 720 px (an iPhone in Safari with its bars: 664) it keeps a third. */
+  /* A small phone on its side (an iPhone SE is 667 x 331 there): the canvas keeps a quarter, so half still shows a few rows. */
   function lowPhone() { return innerHeight < 480; }
   /* Half, with the 40 % of the screen the canvas keeps: the header above it, the tool strip below it. */
   function halfSnap(px, headH) {
     if (!S.project) return px;
-    return Math.max(160, Math.min(px, innerHeight - headH - (E.tool ? E.tool.offsetHeight : 0) - Math.ceil(innerHeight * (lowPhone() ? 0.25 : innerHeight < 720 ? 0.34 : 0.4))));
+    return Math.max(160, Math.min(px, innerHeight - headH - (E.tool ? E.tool.offsetHeight : 0) - Math.ceil(innerHeight * (lowPhone() ? 0.25 : 0.4))));
   }
   /* The peek shows whole rows: from `base` px it grows (to `max` at most) to the first height that cuts no control or tile in
      half. Read when a motion starts and when the sheet rests, never per frame. */

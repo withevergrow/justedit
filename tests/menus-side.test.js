@@ -62,13 +62,13 @@ cases['phone: Crop from the search opens the crop alone; "Restored your last des
   await page.context().close();
 };
 
-cases['390x664 (an iPhone in Safari): a half sheet shows 200 px of its list or more, and the canvas keeps a third'] = async ({ browser, base, h }) => {
+cases['390x664 (an iPhone in Safari): a half sheet shows its list, and the canvas keeps 40 %'] = async ({ browser, base, h }) => {
   const page = await studio(browser, base, h, 'safari');
   for (const id of ['elements', 'text', 'edit']) {
     await h.openPanel(page, id);
     await page.waitForTimeout(700);
     const r = await page.evaluate(() => { const b = document.getElementById('sx-panel-body').getBoundingClientRect(), t = document.getElementById('sx-tabs').getBoundingClientRect(), s = document.getElementById('sx-stage').getBoundingClientRect(); return { list: Math.min(b.bottom, t.top) - b.top, stage: s.height }; });
-    h.assert(r.list >= 180 && r.stage >= 664 * 0.34 - 1, id + ': ' + JSON.stringify(r));
+    h.assert(r.list >= 130 && r.stage >= 664 * 0.4 - 1, id + ': ' + JSON.stringify(r));
   }
   await page.context().close();
 };

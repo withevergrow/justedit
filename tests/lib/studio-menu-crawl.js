@@ -163,6 +163,8 @@ function install() {
       var s = cs(p);
       if (s.overflowY !== 'visible' || s.overflowX !== 'visible') { var q = p.getBoundingClientRect(); x0 = Math.max(x0, q.left); y0 = Math.max(y0, q.top); x1 = Math.min(x1, q.right); y1 = Math.min(y1, q.bottom); }
     }
+    var tb = document.getElementById('sx-tabs');   /* the tab bar lies over the foot of the sheet: not a place on the list */
+    if (tb && shown(tb) && !tb.contains(e)) { var tr = tb.getBoundingClientRect(); if (tr.top > y0 + 40 && cs(tb).visibility === 'visible') y1 = Math.min(y1, tr.top); }
     return { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
   }
   function mainScroller(root) {
@@ -773,6 +775,7 @@ Crawler.prototype.check = async function (s) {
       const open = (await this.ev('keys')).filter((k) => !base.some((b) => same(b, k)));
       left = await this.ev('leftovers', base);
       still = open.filter((k) => same(k, s.key));
+      if (left.some((x) => /^state:/.test(x)) && t < 3) { await this.wait(700); continue; }   /* a sheet on its way is not at rest yet */
       if (!still.length) break;
       if (way !== 'x' && way !== 'back') break;
       await this.wait(400);
