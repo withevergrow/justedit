@@ -1640,6 +1640,7 @@
       if (S.tool !== 'select') { setTool('select'); e.stopPropagation(); }
       else if (PS.closeFind && PS.closeFind()) e.stopPropagation();
       /* a phone with a keyboard: Escape puts the More grid or the open sheet away, as it closes every other menu */
+      else if (E.organize && !E.organize.hidden) { closeOrganizer(); e.stopPropagation(); }   /* the page organizer, as its Done button */
       else if (moreOpen()) { shutMore(); e.stopPropagation(); }
       else if (isPhone() && S.panel && !d.querySelector('dialog[open]')) { setSheet('closed'); e.stopPropagation(); }
     }

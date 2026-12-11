@@ -1185,6 +1185,12 @@ body.ps-drop .ps-dropveil { display: grid; }
   box-shadow: var(--shadow-lg), 0 0 0 1px var(--line);
   display: grid;
   gap: 6px;
+  /* taller than a short screen (a phone on its side): it scrolls, top and bottom stay in view */
+  align-content: start;
+  max-height: calc(100vh - 16px);
+  max-height: calc(100dvh - 16px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
 }
 .ps-pop[hidden] { display: none; }
 .ps-pop .ps-sec-title { margin: 6px 4px 2px; }

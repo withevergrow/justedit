@@ -182,7 +182,7 @@
     }
     pop.hidden = false;
     var r = anchor.getBoundingClientRect();
-    pop.style.top = Math.min(global.innerHeight - pop.offsetHeight - 8, r.bottom + 8) + 'px';
+    pop.style.top = Math.max(8, Math.min(global.innerHeight - pop.offsetHeight - 8, r.bottom + 8)) + 'px';   /* never above the screen (a phone on its side): it scrolls instead, pdf-studio.css */
     pop.style.left = clamp(r.right - pop.offsetWidth, 8, global.innerWidth - pop.offsetWidth - 8) + 'px';
     setTimeout(function () {
       d.addEventListener('pointerdown', function off(e) {
