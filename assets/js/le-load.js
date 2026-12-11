@@ -300,11 +300,11 @@
     var C = P._cmds = P._cmds || {};
     if (C[name]) return;
     var stub = C[name] = function (c, arg, el, e) {
-      need(m.id).then(function () {
+      return need(m.id).then(function () {
         var f = (Ps()._cmds || {})[name];
         if (typeof f !== 'function' || f === stub) return;
         if (el && !el.isConnected) el = document.querySelector('[data-cmd="' + name + (arg != null && arg !== '' ? ':' + arg : '') + '"]') || document.querySelector('[data-cmd^="' + name + '"]') || el;
-        f(c, arg, el, e);
+        return f(c, arg, el, e);
       }, function () { if (c && c.toast) c.toast('That tool did not download. Check your connection and try again.'); });
     };
     stub.__leStub = m.id;
@@ -440,6 +440,6 @@
     /* The studio calls this once it is interactive (its 'ready' hook does it for the Design Studio). */
     interactive: function (arg) { if (!ready.fired) { ready.fired = true; ready.arg = arg; ready.at = Date.now(); } scheduleWarm(); },
     warmStatus: function () { return { started: warm.started, running: !!warm.go, done: warm.done, skipped: warm.skipped || canWarm() || null, order: warmOrder().map(function (m) { return m.id; }) }; },
-    list: function () { return mods.map(function (m) { return { id: m.id, src: m.src, css: m.css || null, deps: m.deps.slice(), loaded: !!m.loaded, state: m.state, idle: typeof m.idle === 'number' ? m.idle : null }; }); }
+    list: function () { return mods.map(function (m) { return { id: m.id, label: m.label || '', src: m.src, css: m.css || null, deps: m.deps.slice(), loaded: !!m.loaded, state: m.state, idle: typeof m.idle === 'number' ? m.idle : null }; }); }
   };
 })();

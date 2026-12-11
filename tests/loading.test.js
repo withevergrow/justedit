@@ -108,7 +108,8 @@ cases['studio: nothing deferred is requested before its trigger; few requests be
   /* Idle extras (icon motion, install prompt, support, downloads) start on the load event's idle callback and can race
      the ready signal, so they are not counted (nor the studio home's idle rows below, which can start first on a busy machine); everything that blocks the studio still is. */
   /* (packs.json is le-downloads.js's own first fetch: on a busy machine it too can land before the ready signal) */
-  const IDLE = /^assets\/(css|js)\/le-(icon-motion|pwa|support|downloads)\.(css|js)$|^assets\/data\/packs\.json$/;
+  /* (le-feedback: asked for by app.js after the first paint, never a tag; docs/FEEDBACK.md) */
+  const IDLE = /^assets\/(css|js)\/le-(icon-motion|feedback|pwa|support|downloads)\.(css|js)$|^assets\/data\/packs\.json$/;
   /* The studio home draws the makers row and the template row (WP5), the deferred views on screen: it loads once the studio is interactive and idle. So does the Powered by Evergrow mark in its menu. */
   const allowed = ['assets/js/le-studio-templates.js', 'assets/js/le-template-catalog.js', 'assets/css/studio-templates.css', 'assets/js/le-makers.js', 'assets/js/le-studio-makers.js', 'assets/css/studio-makers.css', 'assets/js/le-fonts.js', 'assets/js/le-fonts-originals.js', 'assets/js/le-assets.js', 'assets/js/le-panelux.js', 'assets/css/le-panelux.css', 'assets/js/le-panel-resize.js', 'assets/js/le-trust-brief.js', 'assets/js/le-trust.js', 'assets/css/le-trust.css', 'assets/img/evergrow/evergrow-mark-64.webp'];
   const before = page.reqs.filter((f) => !IDLE.test(f) && allowed.indexOf(f) < 0), atReady = before.length;

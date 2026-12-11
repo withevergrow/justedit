@@ -3695,7 +3695,13 @@
   }
 
   /* ---------- Commands ---------- */
+  /* A command that answers with a promise is followed on the control that was pressed (le-feedback.js): busy, then done or failed. */
   function cmd(name, el, e) {
+    var r = cmd0(name, el, e);
+    if (r && typeof r.then === 'function' && window.LE && LE.fb) LE.fb.track(r, el);
+    return r;
+  }
+  function cmd0(name, el, e) {
     var arg = '';
     var i = name.indexOf(':');
     if (i > 0) { arg = name.slice(i + 1); name = name.slice(0, i); }
@@ -3833,7 +3839,7 @@
       case 'textDone': if (scene._commitEdit) scene._commitEdit(true); else keyEvent('Escape'); break;
       default:
         if (name === 'rawOpen' || name === 'hdrMerge' || name === 'rawLicence') closePop();
-        if (PANELS._cmds && PANELS._cmds[name]) PANELS._cmds[name](ctx, arg, el, e);
+        if (PANELS._cmds && PANELS._cmds[name]) return PANELS._cmds[name](ctx, arg, el, e);
         else if (PANELS._cmd) PANELS._cmd(ctx, name, arg, el, e);
     }
   }
