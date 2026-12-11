@@ -278,23 +278,23 @@ cases['/studio/?make=menu opens the menu maker, or the catalogue maker while it 
 
 cases['/studio/?tool=templates&cat=wedding and &cat=party&q=birthday open the gallery filtered; unknown values are ignored'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/studio/?tool=templates&cat=wedding', 'desktop');
-  await page.waitForSelector('.tpg-chips [aria-pressed="true"]', { timeout: 20000 });
-  const on = await page.evaluate(() => [...document.querySelectorAll('.tpg-chips [aria-pressed="true"]')].map((b) => b.textContent.trim()));
+  await page.waitForSelector('.tpgx .tpg-chips [aria-pressed="true"]', { timeout: 20000 });
+  const on = await page.evaluate(() => [...document.querySelectorAll('.tpgx .tpg-chips [aria-pressed="true"]')].map((b) => b.textContent.trim()));
   h.assert(on.includes('Wedding'), 'Wedding chip on: ' + on.join(', '));
   /* The wedding set keeps growing (every culture's invitations), so check it shows the whole set: 27 or more. */
-  const wout = await page.textContent('.tpg-out'), wn = +((/(\d+) templates/.exec(wout) || [])[1] || 0);
+  const wout = await page.textContent('.tpgx-count'), wn = +((/(\d+) templates/.exec(wout) || [])[1] || 0);
   h.assert(wn >= 27, 'all the wedding templates: ' + wout);
   h.assert.noErrors(page);
   await page.context().close();
   const p2 = await h.open(browser, base, '/studio/?tool=templates&cat=party&q=birthday', 'desktop');
-  await p2.waitForSelector('.tpg-search input', { timeout: 20000 });
-  h.assert.equal(await p2.inputValue('.tpg-search input'), 'birthday', 'search word');
-  h.assert(/\b[5-9] templates|\b1\d templates/.test(await p2.textContent('.tpg-out')), 'birthday party templates listed');
+  await p2.waitForSelector('.tpgx-search input', { timeout: 20000 });
+  h.assert.equal(await p2.inputValue('.tpgx-search input'), 'birthday', 'search word');
+  h.assert(/\b[5-9] templates|\b1\d templates/.test(await p2.textContent('.tpgx-count')), 'birthday party templates listed');
   h.assert.noErrors(p2);
   await p2.context().close();
   const p3 = await h.open(browser, base, '/studio/?tool=templates&cat=nope', 'desktop');
-  await p3.waitForSelector('.tpg-chips [aria-pressed="true"]', { timeout: 20000 });
-  const on3 = await p3.evaluate(() => [...document.querySelectorAll('.tpg-chips [aria-pressed="true"]')].map((b) => b.textContent.trim()));
+  await p3.waitForSelector('.tpgx .tpg-chips [aria-pressed="true"]', { timeout: 20000 });
+  const on3 = await p3.evaluate(() => [...document.querySelectorAll('.tpgx .tpg-chips [aria-pressed="true"]')].map((b) => b.textContent.trim()));
   h.assert(on3.some((t) => /^(All|For you)/.test(t)), 'unknown category leaves All: ' + on3.join(', '));
   h.assert.noErrors(p3);
 };

@@ -155,7 +155,8 @@ for (const [url, e] of launches) {
     const page = await h.open(browser, base, '/' + url, 'desktop');
     /* A link to a kind of template opens the one big gallery by itself, with no second one in the side panel. */
     if (/tool=templates&/.test(url)) {
-      await page.waitForSelector('.tpgx .tpg-out', { timeout: 15000 });
+      await page.waitForSelector('.tpgx .tpg-card', { timeout: 15000 });
+      h.assert.equal(await page.locator('.tpgx').count(), 1, 'one gallery');
       h.assert.equal(await page.evaluate(() => window.LEStudio.S.panel), null, 'one gallery');
       h.assert.noErrors(page);
       return;
