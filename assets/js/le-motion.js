@@ -310,6 +310,9 @@
      scrolled to its top. Sideways drags, sliders, fields, and anything with touch-action none or pan-x keep their own gesture.
      Touch and pen only on the content (a mouse selects and scrolls there as before). */
   var FLICK_WIN = 80, FLICK_STALE = 100;
+  /* A real finger drifts a few px during a tap; browsers still call it a tap (a click follows) up to about 10 to 15 px.
+     A drag from the content starts only past this, so a tap on a tile is never taken for a drag and its click never dropped. */
+  var TAP_SLOP = 10, TAP_BACK = 6;
   /* A drag from the content is followed on the window: the tile it started on may be drawn again while the finger moves
      (its events would no longer reach the sheet). One set of listeners for every sheet; the drag in progress gets them. */
   var liveGrab = null, liveOn = false;
@@ -403,7 +406,7 @@
       sample(st, e);
       if (!st.on) {
         var dx = e.clientX - st.x, dy = e.clientY - st.y;
-        if (Math.abs(dy) < 3 && Math.abs(dx) < 3) return;
+        if (Math.abs(dy) < TAP_SLOP && Math.abs(dx) < TAP_SLOP) return;   /* a finger never lands still: inside the tap slop it is a tap */
         var full = st.s.full || 0, now = shown();
         if (Math.abs(dx) > Math.abs(dy)) { st = null; return; }                                     /* sideways: its own gesture */
         if (dy < 0 && (o.at() === 'full' || !full || now >= full - 2)) { st = null; return; }   /* at full: the content scrolls */
@@ -419,8 +422,11 @@
       st = null;
       if (s0.mode === 'handle') { try { if (e.currentTarget.hasPointerCapture && e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId); } catch (err) {} }
       if (!s0.on) return;
-      if (s0.mode === 'body') eat = Date.now();   /* the tap that a drag on a tile would end with is not a tap */
       var hgt = s0.h - (e.clientY - s0.y), moved = Math.abs(e.clientY - s0.y);
+      /* Lifted within a few px of where the sheet took over: the browser still makes a click of it, so it is a tap. The
+         sheet goes back to where it rested and the click goes through. */
+      if (s0.mode === 'body' && e.type === 'pointerup' && moved < TAP_BACK) { var back = sizes(), was = o.at(); if (back[was]) o.go(was, {}); return; }
+      if (s0.mode === 'body') eat = Date.now();   /* the tap that a drag on a tile would end with is not a tap */
       if (e.type === 'pointerup' && e.clientY !== s0.ring[s0.ring.length - 1].y) sample(s0, e);
       var v = e.type === 'pointerup' ? speed(s0.ring, stamp(e)) : 0;   /* px per ms, down is positive */
       var s = sizes(), names = order(s), fl = { velocity: v };
