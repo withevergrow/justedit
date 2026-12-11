@@ -200,8 +200,14 @@
     paintJobs(c);
     clearInterval(ST.timer);
     ST.timer = setInterval(function () { paintJobs(c); }, 160);
+    /* Every one-tap job lays the wave over its photo (docs/FEEDBACK.md), unless the tool has put its own there. */
+    var wave = null, waveT = setTimeout(function () {
+      if (ST.job === job && LE.aiWorkingLayer && !document.querySelector('.le-wave.is-own, .le-shim')) wave = LE.aiWorkingLayer(c, id, { text: t.name + ' on this device' });
+    }, 400);
     var end = function (r) {
       clearInterval(ST.timer);
+      clearTimeout(waveT);
+      if (wave) wave[r && r.ok ? 'done' : 'stop']();
       if (ST.job !== job) return r;
       ST.job = null;
       ST.have = null;
@@ -287,7 +293,8 @@
     tx.appendChild(el('span', 'ai-chip ' + s.cls, s.text));
     go.appendChild(tx);
     go.setAttribute('aria-label', name + '. ' + desc + ' ' + s.text + '.');
-    go.onclick = function () { tap(c, t); };
+    /* opening a tool can keep the page busy: one frame of the wait is painted first (LE.fb.run, docs/FEEDBACK.md) */
+    go.onclick = function () { if (LE.fb && LE.fb.run) LE.fb.run(go, function () { return tap(c, t); }); else tap(c, t); };
     box.appendChild(go);
     var pr = el('div', 'ai-prog');
     pr.hidden = true;

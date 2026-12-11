@@ -59,9 +59,10 @@
       s.transform = x && x.rot ? 'rotate(' + x.rot + 'deg)' : '';
       s.borderRadius = x && x.radius ? x.radius + 'px' : opts.rect ? '' : getComputedStyle(target).borderRadius;
       if (pill) { pill.style.left = cx + 'px'; pill.style.top = cy + 'px'; }
+      if (Date.now() < till) soon();
     }
-    function soon() { if (!raf && !dead) raf = w.requestAnimationFrame(place); }
-    var EV = ['pointermove', 'wheel', 'touchmove', 'scroll', 'resize'], cap = { capture: true, passive: true };
+    function soon(e) { if (e && e.type) till = Date.now() + 500; if (!raf && !dead) raf = w.requestAnimationFrame(place); }
+    var EV = ['pointermove', 'wheel', 'touchmove', 'scroll', 'resize', 'transitionrun', 'keydown', 'click'], cap = { capture: true, passive: true }, till = 0;
     function show() {
       timer = 0;
       if (dead || !target.isConnected) return;

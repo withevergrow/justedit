@@ -806,7 +806,8 @@
       var g = grid('sx-grid-2');
       COMBOS.forEach(function (cb) {
         var b = c.h('<button type="button" class="sx-combo' + (cb.dark ? ' is-dark' : '') + '" aria-label="' + c.esc(cb.name) + '"' + (cb.help ? ' data-le-help="' + cb.help + '"' : '') + '><span class="sx-combo-art">' + cb.preview + '</span><small>' + c.esc(cb.name) + '</small></button>');
-        b.onclick = function () { addCombo(c, cb); };
+        /* a heavy handler: one frame of the wait is painted first (LE.fb.run, docs/FEEDBACK.md) */
+        b.onclick = function () { if (LE.fb && LE.fb.run) LE.fb.run(b, function () { return addCombo(c, cb); }); else addCombo(c, cb); };
         draggable(b, { kind: 'text', id: cb.id });
         g.appendChild(b);
         cb.layers.forEach(function (l) { if (LE.fonts && LE.fonts.ensurePreview) LE.fonts.ensurePreview(l.font).catch(function () {}); });

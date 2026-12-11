@@ -145,7 +145,6 @@
     n.style.left = Math.max(8, Math.min(vw - nw - 8, r.left + r.width / 2 - nw / 2)) + 'px';
     n.style.top = Math.max(8, y) + 'px';
   }
-  /* In a studio the words go to the foot of the canvas and a sweep lies on the layer or the page the work is for. */
   function stage(P) {
     var el = d.querySelector('#sx-stage,#ps-stage,[data-fb="stage"]');
     if (!el || P.go || P.el.closest('#sx-rail,#sx-tabs,#ps-rail')) return null;
@@ -171,7 +170,6 @@
     var n = !P.sw && !P.cls && !d.querySelector('.le-fb.is-stale,.le-shim') && at(P, 1);
     if (n) show(P.sw = { el: n }, 0, 'is-sweep');
   }
-  /* The pressed control left the page (its sheet closed) with work still going: the wait moves to the canvas. */
   function move(P) {
     var n = P.b && P.n > (P.pn || 0) && !P.cls && !P.go && at(P);
     if (!n) return 0;
@@ -375,7 +373,6 @@
        30 ms later (a delay in the stylesheet, so a busy page cannot hold it up). */
     /* (a link in a line of text cannot be scaled: it dims) */
     t.setAttribute('data-le-down', getComputedStyle(t).display === 'inline' ? 'i' : t.offsetHeight < 200 && t.offsetWidth < w.innerWidth * 0.7 ? '' : 'w');
-    /* Still held at 120 ms: the fade is put off to 400 ms; a hold that outlasts that pauses it (docs/FEEDBACK.md). */
     P.h = setTimeout(function () {
       if (down !== P || P.c || !P.o) return;
       again0(P, 280);
@@ -457,10 +454,14 @@
     show(P, WAIT);
     open(P);
   }, true);
-  var moved = 0;
-  function again() { if (!moved && live.length) moved = w.requestAnimationFrame(function () { moved = 0; all(function (P) { if (P.o) place(P); }); if (noteFor && noteFor !== 1) words(null); }); }
+  var moved = 0, till = 0;
+  function again(e) { if (!moved && live.length) moved = w.requestAnimationFrame(function () { moved = 0; all(function (P) { if (P.o) place(P); }); if (e && noteFor && noteFor !== 1) words(null); if (now() < till) again(); }); }
   w.addEventListener('scroll', again, cap);
   w.addEventListener('resize', again, cap);
+  /* a sheet or panel on the move: the overlay keeps to its control every frame until it rests */
+  function keep() { till = now() + 600; again(); }
+  w.addEventListener('pointermove', keep, cap);
+  d.addEventListener('transitionrun', keep, cap);
   /* A slider whose preview cannot keep up (a frame over 150 ms after a move): a bar on the preview, nothing otherwise. */
   var lag = null, lagT = 0;
   function lagEnd() { lagT = 0; if (lag && lag.o) lag.o.remove(); lag = null; }
@@ -687,7 +688,6 @@
     label: function (t) { var P = cur || (last && !last.dead && now() - last.t0 < 3000 ? last : null); if (P) P.label = P.lx = t; return !!P; },
     think: think,
     kit: kit,
-    /* the wave over a picture being worked on (le-orb.js) */
     wave: function (t, o) {
       var h, q = [], me = {};
       ['setProgress', 'setText', 'done', 'stop'].forEach(function (k) { me[k] = function (v) { if (h) h[k](v); else q.push([k, v]); }; });

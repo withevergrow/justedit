@@ -80,9 +80,9 @@ function moments(big) {
   add('background-tile', '/studio/', panel('background'), '#sx-panel .pk-tile');
   add('effect-tap', '/studio/', panel('effects', true), '#sx-panel .sx-fx:nth-of-type(3), #sx-panel .sx-fx');
   ['Word art', 'Mockup', 'Shape', 'Pattern', 'Collage', 'Maps', 'QR'].forEach((t) => add('app-' + t.toLowerCase().replace(/\W+/g, ''), '/studio/', panel('apps'), { text: t, in: '#sx-panel .sxm-app' }, { ms: 9000 }));
-  add('wordart-style', '/studio/?tool=word-art', async (p) => { await studio(p); await p.waitForTimeout(3500); }, 'dialog[open] button[class*="style"], dialog[open] [class*="tile"], dialog[open] [class*="card"], .sl-lab [class*="tile"], .sl-lab [class*="card"]');
-  add('shape-style', '/studio/?tool=shape-studio', async (p) => { await studio(p); await p.waitForTimeout(3500); }, 'dialog[open] [class*="tile"], dialog[open] [class*="card"], .sl-lab [class*="tile"], .sl-lab [class*="card"]');
-  add('mockup-style', '/studio/?tool=mockup', async (p) => { await studio(p); await p.waitForTimeout(3500); }, 'dialog[open] [class*="tile"], dialog[open] [class*="card"], .sl-lab [class*="tile"], .sl-lab [class*="card"]');
+  add('wordart-style', '/studio/?tool=word-art', async (p) => { await studio(p); await p.waitForTimeout(3500); }, '.sx-lab .sx-lab-chip.sxwa-fontchip >> nth=4');
+  add('shape-style', '/studio/?tool=shape-studio', async (p) => { await studio(p); await p.waitForTimeout(3500); }, '.sx-lab .sx-lab-tile.ss-pick >> nth=6');
+  add('mockup-style', '/studio/?tool=mockup', async (p) => { await studio(p); await p.waitForTimeout(3500); }, '.sx-lab .sx-lab-tile.mu-card >> nth=5');
   add('maker-open', '/studio/', studio, (p) => p.evaluate(() => { location.href = '?make=quote'; }), { nav: true, ms: 9000 });
   add('maker-make', '/studio/?make=quote', async (p) => { await studio(p); await p.waitForTimeout(3000); }, { text: 'Make it', in: 'button' }, { ms: 9000 });
   add('export-png', '/studio/', panel('export'), '#sx-panel .btn-gold', { ms: 9000 });
