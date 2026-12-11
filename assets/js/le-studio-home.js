@@ -693,7 +693,7 @@
       '<span class="sh-nav-h">On this device</span>' +
       '<a class="sh-nav-it" href="' + root() + 'brand-kit/" title="Brand kit">' + ic('layers') + '<span>Brand kit</span></a>' +
       '<button type="button" class="sh-nav-it" data-act="privacy" title="Privacy proof">' + ic('shield') + '<span>Privacy proof</span></button>' +
-      '<button type="button" class="sh-nav-it sh-nav-quiet" data-s="import" title="A design pack (.jepack) holds the design and its photos in one file">' + ic('file') + '<span>Open a design pack</span></button>' +
+      '<button type="button" class="sh-nav-it sh-nav-quiet" data-s="import" title="A design you saved to your device as a file (.jepack): the design and its photos together">' + ic('file') + '<span>Open a saved file</span></button>' +
       /* Powered by Evergrow (withevergrow.com), in a new tab so the studio stays open. */
       '<a class="sh-nav-it sh-nav-eg" href="https://withevergrow.com/" target="_blank" rel="noopener" title="Powered by Evergrow: get your business recommended on ChatGPT"><img class="sh-ic" data-src="' + root() + 'assets/img/evergrow/evergrow-mark-64.webp" width="18" height="18" alt="" decoding="async"><span>Powered by Evergrow</span></a></nav>';
   }

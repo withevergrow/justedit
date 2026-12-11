@@ -516,7 +516,7 @@
     render: function (c, body) {
       var top = c.h('<div class="sx-row-between"></div>');
       top.appendChild(btn(c, 'New design', 'plus', 'btn btn-gold btn-sm', function () { c.cmd('newDesign'); }));
-      top.appendChild(hp(btn(c, 'Open a design pack', 'file', 'btn btn-ghost btn-sm', function () { c.pickFiles('project'); }), 'projects.import'));
+      top.appendChild(hp(btn(c, 'Open a saved file', 'file', 'btn btn-ghost btn-sm', function () { c.pickFiles('project'); }), 'projects.import'));
       body.appendChild(top);
       if (c.S.project) {
         var cur = c.h('<div class="sx-row-between"></div>');
@@ -536,7 +536,7 @@
       var live = find.appendChild(c.h('<p class="sx-proj-n" role="status" aria-live="polite"></p>'));
       var g = c.h('<div class="sx-proj-grid" aria-busy="true"><span class="skel skel-cards"></span><span class="skel skel-cards"></span></div>');
       body.appendChild(g);
-      var drop = c.h('<div class="sx-dropzone">' + c.ic('file') + '<span>' + (c.coarse && c.coarse() ? 'Open a <b>.jepack</b> design pack to add it' : 'Drop a <b>.jepack</b> design pack here to add it') + '</span></div>');
+      var drop = c.h('<div class="sx-dropzone">' + c.ic('file') + '<span>' + (c.coarse && c.coarse() ? 'Saved a design as a file? Open it here to add it. Its name ends in <b>.jepack</b>' : 'Drop a design file you saved here to add it. Its name ends in <b>.jepack</b>') + '</span></div>');
       drop.addEventListener('dragover', function (e) { e.preventDefault(); drop.classList.add('is-over'); });
       drop.addEventListener('dragleave', function () { drop.classList.remove('is-over'); });
       drop.addEventListener('drop', function (e) { e.preventDefault(); drop.classList.remove('is-over'); var f = e.dataTransfer.files && e.dataTransfer.files[0]; if (f) c.importProject(f); });

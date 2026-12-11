@@ -4217,3 +4217,9 @@ body:not(.sx-body):not(.ps-body) :is(.le-dialog input, .le-apps-find input, .xp-
 .le-is-sheet > .le-grip { display: block; position: absolute; z-index: 5; top: 0; left: 50%; width: 128px; height: 22px; margin-left: -64px; cursor: grab; touch-action: none; }
 .le-is-sheet > .le-grip::before { content: ""; display: block; width: 40px; height: 5px; margin: 8px auto 0; border-radius: 99px; background: var(--border-hover, var(--border)); }
 .le-is-sheet > .le-grip.is-in { position: sticky; left: auto; margin: -14px auto -6px; }
+
+/* Phone: the small links above a page's headline are easy to hit; only their touch area grows. */
+@media (max-width: 767px) {
+  :is(.breadcrumbs, .pg-crumbs, .rl-crumbs, .ag-crumbs) a { position: relative; }
+  :is(.breadcrumbs, .pg-crumbs, .rl-crumbs, .ag-crumbs) a::after { content: ""; position: absolute; inset: 50% -8px auto; height: 44px; transform: translateY(-50%); }
+}
