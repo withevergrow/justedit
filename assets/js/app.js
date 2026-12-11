@@ -1170,7 +1170,7 @@
     return items ? '<section class="sx-sec"><h3>' + title + '</h3><ul class="' + cls + '">' + items + '</ul></section>' : '';
   }
   /* Nothing matched: the words go to the photo and template searches, and the everyday jobs are one tap away. */
-  var TRY = [['Edit a photo', 'studio/?tool=photo&open=photo'], ['Make a photo smaller', 'image-compressor/'], ['Remove a background', 'background-remover/'], ['Sign a PDF', 'sign-pdf/'], ['Make a collage', 'collage-maker/'], ['Every tool', 'tools/']];
+  var TRY = [['Edit a photo', 'studio/?tool=photo'], ['Make a photo smaller', 'image-compressor/'], ['Remove a background', 'background-remover/'], ['Sign a PDF', 'pdf-studio/?panel=sign'], ['Make a collage', 'collage-maker/'], ['Every tool', 'tools/']];
   function tryRows(q) {
     var e = encodeURIComponent(q.slice(0, 60)), t = escapeHtml(q.slice(0, 40));
     return '<ul class="sx-rows"><li class="sx-row"><a href="' + base() + 'studio/?q=' + e + '"><b>Look for “' + t + '” in templates</b><span>Ready-made designs you can change</span></a></li>' +
