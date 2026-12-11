@@ -29,7 +29,10 @@ function reach(page, sel) {
 function toastOnTop(page) {
   return page.evaluate(() => {
     const t = document.getElementById('sx-toast'), r = t.getBoundingClientRect();
+    /* over the maker sheet the bar lets taps through (pointer-events: none): judged here by what is painted on top */
+    const was = t.style.pointerEvents; t.style.pointerEvents = 'auto';
     const top = r.width ? document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) : null;
+    t.style.pointerEvents = was;
     return { text: t.hidden ? '' : t.textContent, onTop: !!top && (top === t || t.contains(top)), over: top ? top.tagName + '.' + String(top.className).slice(0, 30) : null };
   });
 }
@@ -285,6 +288,10 @@ cases['Menu: a long word is never cut in the middle (Art Deco) and a long name c
   const dish = built.deco.find((l) => /^Slow-roasted/i.test(l.text)), tea = built.deco.find((l) => /^Tea$/i.test(l.text));
   h.assert(dish && tea, 'the dishes are on the page');
   h.assert(dish.w > tea.w + 20, 'the long name has more room than a short one beside its price: ' + Math.round(dish.w) + ' vs ' + Math.round(tea.w));
+  /* Art Deco: the footer keeps between the stepped corners of the border (they reach 21.4 units in) */
+  const DW = built.decoW, lim = 21.4 * (DW / 100), foot = built.deco.filter((l) => /Mon|Harbour Lane, Bristol|ORDER|Order here/i.test(l.text));
+  h.assert(foot.length >= 1, 'the Art Deco footer was found');
+  foot.forEach((l) => h.assert(l.x >= lim - 1 && l.x <= DW - lim, '“' + l.text.slice(0, 24) + '” starts clear of the corner ornaments: ' + Math.round(l.x) + ' (limit ' + Math.round(lim) + ')'));
   const W = built.swissW, sq = W - 22 * (W / 100);
   const head = built.swiss.filter((l) => l.y < 16 * (W / 100) && /Harbour|menu/i.test(l.text));
   h.assert(head.length >= 1, 'the Swiss header was found');
@@ -326,5 +333,20 @@ cases['Menu: a long word is never cut in the middle (Art Deco) and a long name c
     h.assert(t.onTop, 'the workspace shows messages: ' + JSON.stringify(t));
   };
 });
+
+cases['320x568 (a small iPhone): the form has room under the preview, Cancel sits beside Make it, a message does not block taps'] = async ({ browser, base, h }) => {
+  const page = await maker(h, browser, base, 'catalogue', 'phone');
+  await page.setViewportSize({ width: 320, height: 568 });
+  await page.waitForTimeout(500);
+  const s = await page.evaluate(() => { const pv = document.querySelector('.mk-preview').getBoundingClientRect(), ft = document.querySelector('.mk-foot').getBoundingClientRect(), cv = document.querySelector('.mk-canvas canvas').getBoundingClientRect(), mk = document.querySelector('.mk-make').getBoundingClientRect(), cc = document.querySelector('.mk-cancel').getBoundingClientRect(); return { room: Math.round(ft.top - pv.bottom), canvasH: Math.round(cv.height), sameRow: Math.abs(mk.top - cc.top) < 4, makeH: Math.round(mk.height), makeW: Math.round(mk.width) }; });
+  h.assert(s.room >= 150, 'at least 150px of form shows between the preview and the buttons: ' + JSON.stringify(s));
+  h.assert(s.canvasH >= 90, 'the preview is still readable: ' + JSON.stringify(s));
+  h.assert(s.sameRow && s.makeH >= 44 && s.makeW >= 150, 'Cancel and Make it share one row with a full-size target: ' + JSON.stringify(s));
+  await page.evaluate(() => { LEStudio.toast('Saved on this device'); });
+  await page.waitForTimeout(450);
+  const through = await page.evaluate(() => { const t = document.getElementById('sx-toast'), r = t.getBoundingClientRect(), top = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return !!top && top !== t && !t.contains(top); });
+  h.assert(through, 'a tap where the message shows reaches the form under it');
+  h.assert(await h.noOverflow(page), 'no sideways scroll');
+};
 
 module.exports = cases;

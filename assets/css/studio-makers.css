@@ -394,3 +394,21 @@ body.mk-open .sx-toast { z-index: 1300; bottom: calc(var(--mk-foot, 140px) + 10p
 @media (max-width: 899px) {
   .mk-body > .mk-field { margin: 12px 16px 0; }
 }
+
+/* A message over the open sheet never blocks a tap on the form under it: only its own button takes taps. */
+body.mk-open .sx-toast { pointer-events: none; }
+body.mk-open .sx-toast .sx-toast-act { pointer-events: auto; }
+
+/* Small phones held upright (an iPhone SE is 320 x 568): the big preview, the header and the two rows of buttons left
+   about 100px for the form, less than one style card. The preview is a third of the screen, the header loses its
+   eyebrow, and Cancel sits beside Make it. */
+@media (max-width: 899px) and (max-height: 620px) and (orientation: portrait) {
+  .mk-sheet:not(.is-kbd) .mk-preview { height: 30vh; min-height: 132px; padding: 8px 16px; }
+  .mk-sheet:not(.is-kbd) .mk-body { scroll-padding-top: calc(30vh + 12px); }
+  .mk-sheet .mk-eyebrow { display: none; }
+  .mk-sheet .mk-head { padding-top: 6px; padding-bottom: 6px; }
+  .mk-sheet .mk-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding-top: 8px; padding-bottom: 8px; }
+  .mk-sheet .mk-foot > .mk-fail, .mk-sheet .mk-foot > .mk-warn, .mk-sheet .mk-foot > .mk-many { flex: 1 1 100%; }
+  .mk-sheet .mk-foot .mk-cancel { flex: 0 0 auto; order: 1; }
+  .mk-sheet .mk-foot .mk-make { flex: 1 1 0; order: 2; min-width: 0; }
+}

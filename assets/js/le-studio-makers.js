@@ -293,7 +293,7 @@
     "letterhead": ["1cc19bae","Letterhead","c1635fbc"],
     "linkcard": ["f9e36432","Link card and banner","119c6dfb"],
     "loyaltycard": ["aba43f88","Loyalty card","10ed7fca"],
-    "menu": ["14276c35","Menu and price list","0e4cf799"],
+    "menu": ["14276c35","Menu and price list","1972f6f6"],
     "milestone": ["7f4ecf5a","Milestone card","958511ec"],
     "movieposter": ["7c628216","Movie poster","643b1c0c"],
     "palette": ["a892db1e","Palette poster","0bf092f7"],
@@ -1249,12 +1249,12 @@
          message still on screen from the last make never covers Make it. */
       var foot = node.querySelector('.mk-foot');
       if (foot) document.body.style.setProperty('--mk-foot', Math.max(0, Math.round(window.innerHeight - foot.getBoundingClientRect().top)) + 'px');
-      if (short && (!was || kb)) { reveal(); clearTimeout(settle); settle = setTimeout(function () { if (ST.form === F && node.classList.contains('is-kbd')) reveal(); }, 260); }   /* again once the smaller preview has settled */
+      if (short && (!was || kb)) { reveal(); clearTimeout(settle); settle = setTimeout(function () { if (ST.form !== F || !node.classList.contains('is-kbd')) return; reveal(); settle = setTimeout(function () { if (ST.form === F && node.classList.contains('is-kbd')) reveal(); }, 400); }, 260); }   /* again once the smaller preview has settled */
     }
     function reveal() {
       var a = document.activeElement, body = node.querySelector('.mk-body'), pv = node.querySelector('.mk-preview');
       if (!a || !body || !body.contains(a) || !pv) return;
-      var r = a.getBoundingClientRect(), b = body.getBoundingClientRect(), top = pv.getBoundingClientRect().bottom + 8, bottom = b.bottom - 8;
+      var r = a.getBoundingClientRect(), b = body.getBoundingClientRect(), top = pv.getBoundingClientRect().bottom + 8, ft = node.querySelector('.mk-foot'), bottom = Math.min(b.bottom, ft ? ft.getBoundingClientRect().top : b.bottom, vv ? vv.offsetTop + vv.height : b.bottom) - 8;
       if (r.top < top) body.scrollTop -= top - r.top;
       else if (r.bottom > bottom) body.scrollTop += Math.min(r.bottom - bottom, r.top - top);
     }
