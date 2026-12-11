@@ -202,7 +202,7 @@
     ST.timer = setInterval(function () { paintJobs(c); }, 160);
     /* Every one-tap job lays the wave over its photo (docs/FEEDBACK.md), unless the tool has put its own there. */
     var wave = null, waveT = setTimeout(function () {
-      if (ST.job === job && LE.aiWorkingLayer && !document.querySelector('.le-wave.is-own, .le-shim')) wave = LE.aiWorkingLayer(c, id, { text: t.name + ' on this device' });
+      if (ST.job === job && LE.aiWorkingLayer && !document.querySelector('.le-wave.is-own, .le-shim')) wave = LE.aiWorkingLayer(c, id, { text: t.name });
     }, 400);
     var end = function (r) {
       clearInterval(ST.timer);

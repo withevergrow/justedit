@@ -288,7 +288,7 @@ cases['the wave: one overlay exactly over the layer being worked on (its size, t
     const id = await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); const l = c.scene.layers().filter((x) => x.type === 'image')[0]; return l.id; });
     await page.evaluate((id) => { const s = window.LEStudio.scene; if (s.update) s.update(id, { rotation: 12, radius: 20 }); else if (s.patch) s.patch(id, { rotation: 12, radius: 20 }); s.select([]); }, id);
     await page.waitForTimeout(400);
-    await page.evaluate((id) => { window.__w = LE.aiWorkingLayer(window.LEStudio, id, { text: 'Removing the background on this device' }); window.__w.setProgress(0.45); }, id);
+    await page.evaluate((id) => { window.__w = LE.aiWorkingLayer(window.LEStudio, id, { text: 'Removing background' }); window.__w.setProgress(0.45); }, id);
     await page.waitForSelector('.le-wave.is-own.is-on', { timeout: 8000 });
     await page.waitForTimeout(350);
     const st = await page.evaluate((id) => {
@@ -300,7 +300,7 @@ cases['the wave: one overlay exactly over the layer being worked on (its size, t
     h.assert(st.over && st.w && st.hgt && st.rot === st.want && Math.abs(st.radius - st.wantR) < 1.5, vp + ': the wave has the layer\'s place, size, turn and corners: ' + JSON.stringify(st));
     h.assert(st.pe === 'none' && st.through && !st.canvas && !st.old, vp + ': it takes no touches, draws on no canvas, and the older overlay is not used: ' + JSON.stringify(st));
     h.assert(st.band === 'le-wave-a' && st.dots === 'le-wave-b', vp + ': the band glides and the dots stand still under it: ' + JSON.stringify(st));
-    h.assert(st.text === 'Removing the background on this device… 45%' && st.mid && st.orb, vp + ': the pill says what and how far, with the orb: ' + JSON.stringify(st));
+    h.assert(st.text === 'Removing background… 45%' && st.mid && st.orb, vp + ': the pill says what and how far, with the orb: ' + JSON.stringify(st));
     /* it follows the canvas when the view changes */
     await page.evaluate(() => { const s = window.LEStudio.scene; if (s.zoomTo) s.zoomTo(s.zoom() * 0.8); else if (s.setZoom) s.setZoom(s.zoom() * 0.8); window.dispatchEvent(new Event('resize')); });
     await page.waitForTimeout(500);

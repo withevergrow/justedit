@@ -58,7 +58,10 @@
       s.left = cx - w0 / 2 + 'px'; s.top = cy - h0 / 2 + 'px'; s.width = w0 + 'px'; s.height = h0 + 'px';
       s.transform = x && x.rot ? 'rotate(' + x.rot + 'deg)' : '';
       s.borderRadius = x && x.radius ? x.radius + 'px' : opts.rect ? '' : getComputedStyle(target).borderRadius;
-      if (pill) { pill.style.left = cx + 'px'; pill.style.top = cy + 'px'; }
+      if (pill) {
+        var f = target.id === 'sx-scene' && LE.fb && LE.fb.foot && LE.fb.foot(pill);
+        pill.style.left = (f ? f.x - b.left : cx) + 'px'; pill.style.top = (f ? f.y - b.top + pill.offsetHeight / 2 : cy) + 'px';
+      }
       if (Date.now() < till) soon();
     }
     function soon(e) { if (e && e.type) till = Date.now() + 500; if (!raf && !dead) raf = w.requestAnimationFrame(place); }
@@ -70,6 +73,7 @@
       target.insertBefore(host, opts.before && opts.before.parentNode === target ? opts.before : null);
       if (pill) target.insertBefore(pill, host.nextSibling);
       say(); place();
+      if (pill && LE.fb && LE.fb.own) LE.fb.own();
       EV.forEach(function (k) { w.addEventListener(k, soon, cap); });
       iv = setInterval(soon, 300);
       if (io) io.observe(host);

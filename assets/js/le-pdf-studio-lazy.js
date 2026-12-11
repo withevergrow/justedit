@@ -112,7 +112,7 @@
   M.defer({ id: 'office', src: JS + 'le-pdf-office.js', css: CSS + 'pdf-office.css', deps: ['files'], label: 'Office tools', idle: 2, features: ['pdf.office'],
     when: function () { return deepPanel === 'office'; },
     /* It adds to Tools, Edit and Forms; workflows use the bulk and protect tools, which follow in the background. */
-    after: function () { retitle('office', 'Office tools'); ['office', 'tools', 'edit', 'forms'].forEach(rebuild); M.need('bulk').catch(function () {}); M.need('security').catch(function () {}); } });
+    after: function () { retitle('office', 'Office tools'); ['office', 'tools', 'edit', 'forms'].forEach(rebuild); M.warm('bulk').catch(function () {}); M.warm('security').catch(function () {}); } });
   M.defer({ id: 'docs', src: JS + 'le-pdf-docs.js', css: CSS + 'pdf-docs.css', deps: ['files'], label: 'Business documents', idle: 4, features: ['pdf.docs'],
     when: function () { return deepPanel === 'docs'; }, after: function () { retitle('docs', 'Business documents'); rebuild('docs'); } });
   /* PDF to Word, Excel and PowerPoint: Save & export, Add & convert, ?panel=export-office. Borderless tables come from Docs. */
@@ -131,7 +131,7 @@
   M.defer({ id: 'panelux', src: JS + 'le-panelux.js', css: CSS + 'le-panelux.css', label: 'help' });
   (function () {
     var asked = false;
-    var go = function () { if (asked) return; asked = true; d.removeEventListener('pointerdown', go, true); d.removeEventListener('keydown', go, true); M.need('panelux').catch(function () { asked = false; }); };
+    var go = function () { if (asked) return; asked = true; d.removeEventListener('pointerdown', go, true); d.removeEventListener('keydown', go, true); M.warm('panelux').catch(function () { asked = false; }); };
     var arm = function () {
       d.addEventListener('pointerdown', go, true);
       d.addEventListener('keydown', go, true);

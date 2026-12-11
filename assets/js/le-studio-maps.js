@@ -512,7 +512,8 @@
       btn.querySelector('span').textContent = 'Drawing the map…';
       adding = true;
       busyMap(true);
-      (asBg ? placeBg(c) : place(c)).then(null, function (err) {
+      /* starting the big map keeps a slow phone busy for seconds: the wait is painted first */
+      new Promise(function (res) { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(res, 0); }); }); setTimeout(res, 200); }).then(function () { return asBg ? placeBg(c) : place(c); }).then(null, function (err) {
         c.toast((err && err.message) || 'The map could not be drawn. Try again.');
       }).then(function () { adding = false; busyMap(false); [addB, bgB].forEach(function (b) { if (b && b.isConnected) b.disabled = false; }); if (btn.isConnected) { btn.removeAttribute('aria-busy'); btn.querySelector('span').textContent = bgMode && ST.editId === BG ? 'Update background' : was; } });
     }

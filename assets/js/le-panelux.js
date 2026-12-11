@@ -435,7 +435,7 @@
   /* ---------------------------------------------------------------- Help data */
   function loadHelp() {
     if (loaded) return loaded;
-    var get = function (u) { return fetch(u, { credentials: 'same-origin' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
+    var get = function (u) { return fetch(u, { credentials: 'same-origin', priority: 'low' }).then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }); };
     loaded = get(HELP + 'index.json').then(function (ix) {
       /* "present" (written by scripts/build.js) lists the shipped files: a missing one is never requested. */
       var files = (ix && Array.isArray(ix.present) ? ix.present : ['core.json']).filter(function (f) { return typeof f === 'string' && /^[\w-]+\.json$/.test(f); });

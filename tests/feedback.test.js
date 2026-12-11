@@ -33,7 +33,7 @@ const overlay = (page) => page.evaluate(() => { const o = document.querySelector
 cases['never a tag in a page, within its size budget, and there on every kind of page'] = async ({ browser, base, h }) => {
   const js = fs.readFileSync(path.join(ROOT, 'assets/js/le-feedback.js')), css = fs.readFileSync(path.join(ROOT, 'assets/css/le-feedback.css'));
   const gz = (b) => zlib.gzipSync(b, { level: 9 }).length;
-  h.assert(gz(js) <= 13 * 1024, 'le-feedback.js is ' + gz(js) + ' bytes gzip (never past 13 KB: 11 for previews, plus 2 on 11 December for the spinner, the canvas pill and sweep, and the minimum time on screen)');
+  h.assert(gz(js) <= 14 * 1024, 'le-feedback.js is ' + gz(js) + ' bytes gzip (never past 14 KB: 11 for previews, plus 2 on 11 December for the spinner, the canvas pill and sweep, and the minimum time on screen, plus 1 the same day so that a wait only counts its own press)');
   h.assert(gz(css) <= 4 * 1024, 'le-feedback.css is ' + gz(css) + ' bytes gzip (budget 4 KB)');
   ['index.html', 'studio/index.html', 'pdf-studio/index.html', 'image-compressor/index.html', 'recipes/index.html'].forEach((f) => {
     h.assert(!/le-feedback\.(js|css)/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' loads le-feedback as a tag');
@@ -389,5 +389,114 @@ cases['a changed setting dims the old preview until the new one is ready, also w
     h.assert(!r.flagged.length, vp + ': ' + r.flagged.map((i) => i.flag + ' ' + i.surface + ' ' + i.key + ' "' + i.text + '"').join('; '));
   };
 });
+
+/* ---- Whose wait it is (11 December: "Downloading download options" stayed over a finished cut-out) ---- */
+cases['a wait is for its own press: loads made later or at idle never join it, so it ends with its own work and never names theirs'] = async ({ browser, base, h }) => {
+  const page = await h.studioWithSample(browser, base, 'phone');
+  await ready(page);
+  await page.route('**/slow.json', (r) => setTimeout(() => r.fulfill({ contentType: 'application/json', body: '{}' }).catch(() => {}), 1500));
+  await page.route('**/le-studio-findtext.js', async (r) => { await new Promise((res) => setTimeout(res, 6000)); r.fallback().catch(() => {}); });
+  await page.evaluate(() => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.id = 'fbt'; b.className = 'btn btn-ghost'; b.textContent = 'Clean up';
+    document.getElementById('sx-head').appendChild(b);
+    b.style.cssText = 'position:fixed;left:4px;top:60px;z-index:99';
+    window.__said = '';
+    setInterval(() => { const n = document.querySelector('.le-fb-note:not(.is-sr)'); if (n) window.__said += '|' + n.textContent; }, 60);
+    b.addEventListener('click', () => {
+      fetch('/slow.json').then(() => { window.__got = performance.now(); });
+      if (window.__mode === 'idle') requestIdleCallback(() => LE.modules.need('findtext').catch(() => {}));
+      else setTimeout(() => { LE.modules.need('findtext').catch(() => {}); fetch('/slow.json?later'); }, 900);
+    });
+  });
+  for (const mode of ['idle', 'later']) {
+    await page.evaluate((m) => { window.__mode = m; window.__got = 0; window.__said = ''; }, mode);
+    await page.locator('#fbt').click({ force: true });
+    await page.waitForFunction(() => window.__got, null, { timeout: 8000 });
+    await page.waitForTimeout(500);
+    h.assert(await page.evaluate(() => !LE.fb.pending().length && !document.querySelector('.le-fb-note:not(.is-sr)')), mode + ': the wait ended with its own work');
+    const said = await page.evaluate(() => window.__said);
+    h.assert(/Loading…/.test(said) && !/Downloading/.test(said), mode + ': it only spoke of its own work: ' + said);
+    await page.waitForTimeout(600);
+  }
+  await page.context().close();
+};
+
+cases['a job with its own progress takes the wait over: one pill, on the canvas foot, clear of the handles, and a change that lands ends a wait'] = async ({ browser, base, h }) => {
+  for (const vp of ['small', 'desktop']) {
+    const page = await h.studioWithSample(browser, base, vp);
+    await ready(page);
+    const id = await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); const l = c.scene.layers().filter((x) => x.type === 'image')[0]; c.scene.select([l.id]); return l.id; });
+    await page.evaluate((id) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'fbt'; b.className = 'btn btn-ghost'; b.textContent = 'Clean up';
+      document.getElementById('sx-head').appendChild(b);
+      b.style.cssText = 'position:fixed;left:4px;top:60px;z-index:99';
+      b.addEventListener('click', () => {
+        fetch('/slow.json').catch(() => {});
+        if (window.__mode === 'wave') setTimeout(() => { window.__w = LE.aiWorkingLayer(window.LEStudio, id, { text: 'Removing background' }); window.__w.setProgress(0.41); }, 900);
+        if (window.__mode === 'patch') setTimeout(() => window.LEStudio.patch(id, { opacity: 0.5 + Math.random() / 4 }), 900);
+      });
+    }, id);
+    await page.route('**/slow.json', (r) => setTimeout(() => r.fulfill({ contentType: 'application/json', body: '{}' }).catch(() => {}), 5000));
+    const clear = () => page.evaluate(() => {
+      const n = document.querySelector('.le-wave-pill, .le-fb-note:not(.is-sr)'), r = n.getBoundingClientRect(), s = document.getElementById('sx-stage').getBoundingClientRect();
+      return { text: n.textContent, n: document.querySelectorAll('.le-wave-pill, .le-fb-note:not(.is-sr)').length, in: r.left >= 8 && r.right <= innerWidth - 8 && r.bottom <= s.bottom && r.top >= s.top, w: Math.round(r.width), hit: [...document.querySelectorAll('.le-h')].filter((x) => { const q = x.getBoundingClientRect(); return q.width && q.right > r.left && q.left < r.right && q.bottom > r.top && q.top < r.bottom; }).length, vw: innerWidth };
+    });
+    await page.evaluate(() => { window.__mode = 'wave'; });
+    await page.locator('#fbt').click({ force: true });
+    await page.waitForSelector('.le-fb-note.is-pill', { timeout: 3000 });
+    let st = await clear();
+    h.assert(st.n === 1 && st.in && !st.hit && st.w <= 300, vp + ': the pill of a wait: ' + JSON.stringify(st));
+    await page.waitForSelector('.le-wave-pill.is-on', { timeout: 8000 });
+    await page.waitForTimeout(300);
+    st = await clear();
+    h.assert(st.n === 1 && st.text === 'Removing background… 41%' && st.in && !st.hit, vp + ': one pill, the job\'s own: ' + JSON.stringify(st));
+    h.assert.equal(await page.evaluate(() => LE.fb.pending().length), 0, vp + ': the generic wait is over');
+    await page.evaluate(() => { window.__w.done(); window.__mode = 'patch'; });
+    await page.waitForTimeout(1200);
+    await page.locator('#fbt').click({ force: true });
+    await page.waitForFunction(() => LE.fb.pending().length, null, { timeout: 800 });
+    await page.waitForTimeout(1500);
+    h.assert.equal(await page.evaluate(() => LE.fb.pending().length), 0, vp + ': the change is on the page, so the wait is over');
+    await page.context().close();
+  }
+};
+
+cases['a panel that opened shows its own loading: the wait of the press that opened it ends, and the pill says nothing'] = async ({ browser, base, h }) => {
+  const page = await h.studioWithSample(browser, base, 'phone');
+  await ready(page);
+  await page.route('**/le-studio-elements.js', async (r) => { await new Promise((res) => setTimeout(res, 4000)); r.fallback().catch(() => {}); });
+  await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); window.__pill = 0; setInterval(() => { if (document.querySelector('.le-fb-note:not(.is-sr), .le-fb.is-sweep')) window.__pill++; }, 50); });
+  await page.waitForTimeout(400);
+  await page.locator('#sx-tabs button:visible').filter({ hasText: 'Elements' }).first().tap();
+  await page.waitForSelector('#sx-panel-body .le-load-wait', { timeout: 3000 });
+  await page.waitForTimeout(700);
+  h.assert.equal(await page.evaluate(() => LE.fb.pending().length), 0, 'the panel is there and loading by itself: nothing else waits');
+  await page.waitForTimeout(1500);
+  h.assert.equal(await page.evaluate(() => window.__pill), 0, 'no pill and no sweep over the design for a panel');
+  await page.context().close();
+};
+
+cases['Remove background on a phone, cold and slow: one pill at a time, never about something else, nothing left after the cut-out'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/studio/', 'phone');
+  await page.waitForFunction(() => window.LEStudio && window.LEStudio.scene);
+  await page.evaluate(async () => { const b = await (await fetch('/assets/photos/collage/people-07.jpg')).blob(); await LEStudio.newFromPhoto(new File([b], 'p.jpg', { type: 'image/jpeg' })); });
+  await ready(page);
+  await page.route('**/assets/js/le-*.js', async (r) => { await new Promise((res) => setTimeout(res, 700)); r.fallback().catch(() => {}); });
+  await page.evaluate(() => {
+    const c = window.LEStudio, l = c.scene.layers().filter((x) => x.type === 'image')[0]; c.scene.select([l.id]); window.__id = l.id;
+    window.__said = []; window.__two = 0;
+    setInterval(() => { const n = [...document.querySelectorAll('.le-wave-pill, .le-fb-note:not(.is-sr)')]; if (n.length > 1) window.__two++; n.forEach((x) => { if (window.__said.indexOf(x.textContent) < 0) window.__said.push(x.textContent); }); }, 50);
+  });
+  await page.locator('#sx-tool button:visible').filter({ hasText: /Remove background/ }).first().tap();
+  await page.waitForFunction(() => { const l = window.LEStudio.scene.layer(window.__id); return l.cutout && l.cutout.asset; }, null, { timeout: 120000 });
+  await page.waitForTimeout(1100);
+  const st = await page.evaluate(() => ({ left: LE.fb.pending().map((x) => x.outerHTML.slice(0, 90)), pills: document.querySelectorAll('.le-wave-pill, .le-fb-note:not(.is-sr)').length, said: window.__said, two: window.__two }));
+  h.assert(!st.left.length && !st.pills, 'nothing is left after the cut-out: ' + JSON.stringify(st));
+  h.assert(!st.two, 'never two pills: ' + JSON.stringify(st));
+  h.assert(!st.said.some((t) => /file types|download options|fonts|graphics|looks|patterns/i.test(t)), 'only its own words: ' + JSON.stringify(st));
+  await page.context().close();
+};
 
 module.exports = cases;

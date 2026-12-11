@@ -84,7 +84,7 @@ s.is-orb > .le-orb { position: absolute; left: 50%; top: 50%; margin: calc(var(-
 /* What is happening, in plain words: after a second of waiting, next to the control. Also the one live region. */
 .le-fb-note { position: fixed; inset: auto; z-index: 2147483001; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; width: max-content; max-width: min(320px, calc(100vw - 16px)); margin: 0; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--ink, #1D1D1F); color: var(--bg, #fff); box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4); font: 550 13px/1.35 var(--font, system-ui, sans-serif); font-variant-numeric: tabular-nums; text-align: start; overflow: visible; animation: le-fb-in 140ms linear both; }
 /* While it works the words carry the same spinner, and in a studio they are a pill at the foot of the canvas. */
-.le-fb-note.is-pill { padding-inline-start: 38px; border-radius: 999px; min-height: 36px; }
+.le-fb-note.is-pill { max-width: min(300px, calc(100vw - 32px)); padding-inline-start: 38px; border-radius: 999px; min-height: 36px; }
 .le-fb-note > s { left: 20px; top: 18px; }
 .le-fb-note small { flex-basis: 100%; font-size: 12px; font-weight: 400; opacity: 0.82; }
 /* The words take no touches, only their button does: they can sit over a tab or a tile and it still answers. */

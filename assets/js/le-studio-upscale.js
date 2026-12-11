@@ -133,13 +133,13 @@
     var ac = new AbortController();
     ST.job = { ac: ac, p: null, layer: img.id, src: img.src, t0: Date.now() };
     /* The working overlay over the photo on the canvas (le-ai-shimmer.js); the panel keeps its progress and Cancel. */
-    var shim = LE.aiWorkingLayer ? LE.aiWorkingLayer(c, img.id, { text: 'Enlarging on this device', delay: 120 }) : null;
+    var shim = LE.aiWorkingLayer ? LE.aiWorkingLayer(c, img.id, { text: 'Enlarging photo', delay: 120 }) : null;
     var unshim = function () { if (shim) shim.stop(); shim = null; };
     c.renderPanel(true);
     LE.upscale.run(cv, { factor: ST.factor, method: ST.method, signal: ac.signal, onProgress: function (p) {
       if (!ST.job) return;
       ST.job.p = p;
-      if (shim) { shim.setText(p.stage === 'download' ? 'Downloading ' + mb(p.total || 0) + ', once only' : 'Enlarging on this device'); shim.setProgress(p.stage === 'download' ? p.fraction : p.tiles ? (p.done || 0) / p.tiles : null); }
+      if (shim) { shim.setText(p.stage === 'download' ? 'Downloading ' + mb(p.total || 0) + ', once only' : 'Enlarging photo'); shim.setProgress(p.stage === 'download' ? p.fraction : p.tiles ? (p.done || 0) / p.tiles : null); }
       if (p.stage === 'start') LE.upscale.gpu().then(function (g) { if (ST.job) ST.job.ep = g ? 'webgpu' : 'wasm'; });
       if (ST.job.paint) ST.job.paint();
     } }).then(function (r) {

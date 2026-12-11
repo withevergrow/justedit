@@ -209,7 +209,7 @@
     var ran = false;
     refresh(c);
     /* The working overlay over the photo on the canvas (le-ai-shimmer.js); the panel keeps its own progress and Cancel. */
-    job.shim = LE.aiWorkingLayer ? LE.aiWorkingLayer(c, l.id, { text: 'Removing the background on this device', delay: 120 }) : null;
+    job.shim = LE.aiWorkingLayer ? LE.aiWorkingLayer(c, l.id, { text: 'Removing background', delay: 120 }) : null;
     var unshim = function (v, bad) { if (job.shim) job.shim[bad ? 'stop' : 'done'](); job.shim = null; return v; };
     return remover().then(function (bg) {
       var info = bg.model(model);
@@ -230,7 +230,7 @@
               if (job.shim) {
                 /* the first download says so: its size, the share done, and that it is only needed once */
                 var dl = p.total && !p.cached && !p.stage;
-                job.shim.setText(dl ? 'Downloading ' + Math.max(1, Math.round(p.total / 1e6)) + ' MB, once only' : 'Removing the background on this device');
+                job.shim.setText(dl ? 'Downloading ' + Math.max(1, Math.round(p.total / 1e6)) + ' MB, once only' : 'Removing background');
                 job.shim.setProgress(dl ? job.fraction : null);
               }
               paintProgress();

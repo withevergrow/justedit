@@ -13,8 +13,12 @@
   var warm = { started: false, done: false };
   var listeners = [];
 
+  /* ahead: a module fetched before anyone asked for it (idle, warm-up, a pointer resting on a button). Its 'le-load' event
+     says so, and le-feedback.js never counts it as the work of the control that was pressed last. */
+  var ahead = 0;
+  function warmNeed(id) { ahead++; try { return need(id); } finally { ahead--; } }
   function emit(id, state, err) {
-    var d = { id: id, state: state, error: err ? String((err && err.message) || err) : null };
+    var d = { id: id, state: state, error: err ? String((err && err.message) || err) : null, ahead: ahead > 0 };
     listeners.slice().forEach(function (fn) { try { fn(d); } catch (e) {} });
     try { window.dispatchEvent(new CustomEvent('le-load', { detail: d })); } catch (e) {}
   }
@@ -350,7 +354,7 @@
   function hookTriggers(m) {
     var H = hooks();
     m.on.forEach(function (name) {
-      (H[name] = H[name] || []).push(function () { if (!m.loaded && !m.p && ctx()) need(m.id).catch(function () {}); });
+      (H[name] = H[name] || []).push(function () { if (!m.loaded && !m.p && ctx()) warmNeed(m.id).catch(function () {}); });
     });
     m.replay.forEach(function (name) {
       (H[name] = H[name] || []).push(function (c) {
@@ -413,7 +417,7 @@
     var next = warmOrder().filter(function (m) { return !m.p && (m.tries || 0) < 2; })[0];
     if (!next) { warm.done = true; return; }
     idle(function () {
-      need(next.id).then(function () { idle(runWarm, 3000); }, function () { idle(runWarm, 3000); });
+      warmNeed(next.id).then(function () { idle(runWarm, 3000); }, function () { idle(runWarm, 3000); });
     }, 3000);
   }
   /* Starts on the first pointer, key or touch after the app is interactive, or a few seconds after it, whichever is first. */
@@ -466,6 +470,8 @@
       }
     },
     need: need,
+    /* need(id) for something nobody is waiting for yet (idle, hover): no pressed control shows a wait for it. */
+    warm: warmNeed,
     /* need(ids...) for several; resolves when all are there. */
     needAll: function (ids) { return Promise.all(list(ids).map(need)); },
     forDoc: forDoc,

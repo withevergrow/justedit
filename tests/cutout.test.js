@@ -343,7 +343,7 @@ cases['the working overlay covers the photo on the canvas while the cut-out runs
     return { dx: Math.abs(s.left - q.left) + Math.abs(s.top - q.top), dw: Math.abs(s.width - q.width) + Math.abs(s.height - q.height), pill: (document.querySelector('#sx-scene .le-wave-pill') || {}).textContent };
   });
   h.assert(r.dx <= 2 && r.dw <= 2, 'the overlay sits on the photo layer: ' + JSON.stringify(r));
-  h.assert(/on this device/.test(r.pill || ''), 'it says the work happens on this device: ' + r.pill);
+  h.assert(/^(Removing background|Downloading)/.test(r.pill || ''), 'it says what is happening, short enough for a phone: ' + r.pill);
   const res = await page.evaluate(() => window.__run);
   h.assert(res && res.asset, 'the cut-out finished');
   await page.waitForTimeout(1000);   /* one last pass of the light, then it fades */

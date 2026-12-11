@@ -16,7 +16,7 @@ never as tags, so no page waits for them.
 | Opening the studio | The page's first paint already has the studio's shape: a top bar, the rail or tabs, a page (or the start cards) under a sweep and "Opening the studio…" with the spinner. It is markup and CSS (`#sx-boot`, studio-shell.css "Before the scripts"), shown while the top bar is still empty, so no script has to arrive first or take it away. | page |
 | Thinking | Where JustEdit is thinking (an AI job, a model on its way, a studio opening) the ring gives way to the thinking orb: a small globe of fine dots (48, or 26 under 24 px) that turns and breathes; while it searches a wave of light crosses the dots; it draws in to a tick when done. Ordinary cards and buttons keep the ring. | `le-orb.js`, `le-orb.css` |
 | A picture being worked on | The wave lies exactly over that picture (a layer on the canvas with its size, turn and corners, a preview, a card, a page thumbnail): a fine field of dots, a soft band of light gliding across on a slant with a fainter one behind it, tinted blue to violet to warm, a thin lit edge, and a pill with the orb, the words and the share done. When the result lands the last band crosses once more and draws the veil of dots away with it, so the new picture comes out clean behind the light, and the edge fades; on failure or Stop it only fades. It takes no touches. | `le-orb.js`, `le-orb.css` |
-| After 8 s | A calmer line ("Still working. A slow connection or an older phone takes longer.") and **Stop** when the job can be stopped (page changes can; a feature passes `stop`). | script |
+| After 8 s | A calmer line ("Still working. A slow connection takes longer.") and **Stop** when the job can be stopped (page changes can; a feature passes `stop`). | script |
 | Done | A tick over the control's icon (or on its corner) for about 900 ms; a copy says "Copied" in the label; a short vibration on Android. A new layer on the studio page gets a ring for a moment. | script |
 | Failed | The control comes back, a red wash and one shake, plain words and **Try again**. | script |
 
@@ -39,6 +39,16 @@ ring and the canvas wash pulse gently in opacity and nothing sweeps or turns.
   `canvas.toBlob`, `IT.loadImage`, `IT.loadPixels`, `IT.canvasToBlob`, `LE.exportImage`, links and scripted page
   changes (the Navigation API where there is one). A chosen or dropped file opens a press on the control that asked.
   When the last piece ends, it waits 90 ms for the next link of the chain before it calls the work finished.
+- **Whose work it is.** To a press belongs what starts in the click's own task, in the 400 ms after it while something
+  is pending, and what a piece of its work hands over to as it ends (90 ms). Never: work begun in an idle callback; a
+  module fetched ahead of use (`LE.modules.warm(id)`, the warm-up, first-selection loads: their `le-load` event says
+  `ahead`); a fetch with `priority: 'low'` (help texts); anything after the studio's panel changed. Load things nobody
+  is waiting for in one of those ways, or a pressed control will wait for them.
+- **One pill, one place.** A job with its own progress (the wave's pill, a progress bar, a panel that opened with its
+  own loading) ends the generic wait of its press (`LE.fb.own()`); one a feature vouched for with `busy`/`run` keeps
+  its spinner and says nothing. A change that lands on the page ends it too. In the studio the pill, the wave's too, is
+  at the foot of the canvas that can be seen, clear of the handles (`LE.fb.foot`). Keep a pill's words under 25
+  characters ("Removing background… 41%").
 - **Promises a command returns are followed too.** The Design Studio's `cmd()` passes any thenable a command returns to
   `LE.fb.track(promise, el)`; the deferred-command stub in `le-load.js` returns its promise. A new command should
   return its promise; that is all it has to do. Such a found promise is only followed: it never holds clicks back, a
@@ -166,6 +176,8 @@ for images, and `LE.fb.stale` for previews.
   "before"). Results and pictures of flagged controls go to `../feedbackshots/`.
 - `--browser webkit` runs the same presses in WebKit (no throttle there; a held mouse button stands in for the finger).
 - `node tests/qa/feedback-shots.js` photographs every state, light and dark, phone and desktop.
+- `node tests/qa/wait-walk.js` taps about forty real things on a slowed phone with a cold cache and prints what each
+  wait was made of, said and when it ended beside when the result showed: read it for a wait about something else.
 - `node tests/run.js feedback` is the fast version and the behaviour tests.
 - `node tests/run.js loading-look` measures the look in pixels: 200 ms after a tap the pressed card or button (dark,
   light, photo, coloured; real studio tiles, AI rows, photos, layouts and Download on a slowed device) has visibly

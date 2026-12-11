@@ -477,7 +477,7 @@
   M.defer({ id: 'photo', src: JS + 'le-studio-photo.js', css: CSS + 'studio-photo.css', label: 'photo editing', panels: { photo: 'Edit photo' }, cmds: ['photoTextBehind'],
     wrap: { adjust: function () { return true; }, filters: function () { return true; }, recipes: function () { return true; },
       edit: function (o, c) { var l = c && c.one && c.one(); return !!(l && l.type === 'image' && !l.model3d); } }, idle: 0, features: ['studio.adjust'] });   /* a selected photo's Edit is the Edit photo home */
-  M.defer({ id: 'export', src: JS + 'le-studio-export.js', css: CSS + 'studio-export.css', label: 'download options', panels: { export: 'Download' },
+  M.defer({ id: 'export', src: JS + 'le-studio-export.js', css: CSS + 'studio-export.css', label: 'file types', panels: { export: 'Download' },
     doc: function (pages) { return anyPage(pages, function (p) { return p.carousel; }); }, idle: 0 });
   /* More ways to export (le-studio-export-more.js): SVG, Print quality and Small file PDFs, print resolution, selection only. Loaded when one is used. */
   M.defer({ id: 'exportmore', src: JS + 'le-studio-export-more.js', label: 'more export options', deps: ['export'] });
@@ -588,7 +588,7 @@
   var petSaved = function () { try { return JSON.parse(localStorage.getItem('le-pet2') || 'null') || {}; } catch (e) { return {}; } };
   P._petOn = function () { return !!petSaved().pet; };
   P._petPick = function () { return M.need('pets').then(function () { window.LEStudioPets.pick(); }); };
-  P._hooks.ready.push(function () { if (P._petOn()) setTimeout(function () { (window.requestIdleCallback || setTimeout)(function () { M.need('pets').catch(function () {}); }, { timeout: 1500 }); }, window.LE_PETS_MS || 300); });
+  P._hooks.ready.push(function () { if (P._petOn()) setTimeout(function () { (window.requestIdleCallback || setTimeout)(function () { M.warm('pets').catch(function () {}); }, { timeout: 1500 }); }, window.LE_PETS_MS || 300); });
   /* The paw: a quiet "add a pet" button at the right end of the header's empty strip (#sx-head .sx-grow), only while no
      pet lives here. It is a few lines of this file; the pet's own code loads on its click. renderHead replaces the
      header's children, so the paw is put back whenever that happens. */
@@ -742,7 +742,7 @@
   M.defer({ id: 'panelux', src: JS + 'le-panelux.js', css: CSS + 'le-panelux.css', label: 'help' });
   (function () {
     var asked = false;
-    var go = function () { if (asked) return; asked = true; document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); M.need('panelux').catch(function () { asked = false; }); };
+    var go = function () { if (asked) return; asked = true; document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); M.warm('panelux').catch(function () { asked = false; }); };
     P._hooks.ready.push(function () {
       document.addEventListener('pointerdown', go, true);
       document.addEventListener('keydown', go, true);
@@ -754,7 +754,7 @@
      is applied by le-studio.js before the first panel draws. */
   M.defer({ id: 'panelresize', src: JS + 'le-panel-resize.js', label: 'panel width' });
   P._hooks.ready.push(function () {
-    var go = function () { M.need('panelresize').catch(function () {}); };
+    var go = function () { M.warm('panelresize').catch(function () {}); };
     document.addEventListener('pointerdown', function first() { document.removeEventListener('pointerdown', first, true); go(); }, true);
     setTimeout(function () { if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2500 }); else go(); }, 1200);
   });
@@ -1006,7 +1006,7 @@
   M.defer({ id: 'start', src: JS + 'le-start.js', css: CSS + 'le-start.css', label: 'start screens', param: ['start'], cmds: ['startChooser', 'startJob'] });
   (function () {
     var asked = false;
-    var go = function () { if (asked) return; asked = true; document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); M.need('trust').catch(function () { asked = false; }); };
+    var go = function () { if (asked) return; asked = true; document.removeEventListener('pointerdown', go, true); document.removeEventListener('keydown', go, true); M.warm('trust').catch(function () { asked = false; }); };
     P._hooks.ready.push(function () {
       document.addEventListener('pointerdown', go, true);
       document.addEventListener('keydown', go, true);
@@ -1074,7 +1074,7 @@
   (P._hooks.select = P._hooks.select || []).push(function (c, ids) {
     if (M.loaded('draw') || !ids || ids.length !== 1 || !c.L) return;
     var l = c.L(ids[0]);
-    if (l && l.type === 'shape' && l.shape === 'pathline') M.need('draw').catch(function () {});
+    if (l && l.type === 'shape' && l.shape === 'pathline') M.warm('draw').catch(function () {});
   });
   /* Elements › Lines & arrows draws "Draw your own" first: a placeholder in place until the module is here. */
   var linesStub = P._linesHead = function (c, host, o) {
@@ -1124,7 +1124,7 @@
   M.defer({ id: 'vectorbool', src: JS + 'le-vector-bool.js', label: 'combine shapes', deps: ['vector'] });
   M.defer({ id: 'combine', src: JS + 'le-studio-combine.js', css: CSS + 'studio-combine.css', label: 'combine shapes', deps: ['vector', 'vectorbool'], cmds: ['combine'], retool: true });
   /* Two or more things selected: the module brings the toolbar's Combine button and the right-click entries. */
-  (P._hooks.select = P._hooks.select || []).push(function (c, ids) { if (ids && ids.length > 1 && !M.loaded('combine')) M.need('combine').catch(function () {}); });
+  (P._hooks.select = P._hooks.select || []).push(function (c, ids) { if (ids && ids.length > 1 && !M.loaded('combine')) M.warm('combine').catch(function () {}); });
   /* [/vector:combine] */
   /* [vector:trace] Trace to vector (le-trace.js, le-studio-trace.js) */
   M.defer({ id: 'tracelib', src: JS + 'le-trace.js', label: 'trace to vector', deps: ['vector'] });
@@ -1142,7 +1142,7 @@
     if (!b || M.loaded('export')) return;
     document.removeEventListener('pointerover', dlWarm, true);
     document.removeEventListener('focusin', dlWarm, true);
-    M.need('export').catch(function () {});
+    M.warm('export').catch(function () {});
   };
   document.addEventListener('pointerover', dlWarm, true);
   document.addEventListener('focusin', dlWarm, true);

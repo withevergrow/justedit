@@ -124,6 +124,7 @@
       n.addEventListener('click', function (e) { if (e.target.tagName === 'BUTTON' && n.fn) { e.stopPropagation(); n.fn(); } });
     }
     var pill = P !== 1 && P.b && !P.dead, st = pill && stage(P);
+    if (pill && d.querySelector('.le-wave-pill,.sx-photo-wait')) { P.w = 0; return; }   /* one pill: the job's own */
     n.className = 'le-fb-note' + (P === 1 ? ' is-sr' : pill ? ' is-pill' : '');
     n.textContent = '';
     if (pill) { var sp = n.appendChild(d.createElement('s')); if (P.th) think(sp.appendChild(d.createElement('span')), '', 18); }
@@ -141,18 +142,24 @@
     var n = note, r = P.el.getBoundingClientRect(), nw = n.offsetWidth, nh = n.offsetHeight, vw = d.documentElement.clientWidth, vh = w.innerHeight;
     var y = r.height > 140 ? r.bottom - nh - 12 : r.bottom + 8;
     if (y + nh > vh - 8) y = r.top - nh - 8;
-    if (st) { r = { left: st.x, width: 0 }; y = st.y - nh - 6; sweep(P); }
+    if (st) { st = foot(n) || st; r = { left: st.x, width: 0 }; y = st.y; sweep(P); }
     n.style.left = Math.max(8, Math.min(vw - nw - 8, r.left + r.width / 2 - nw / 2)) + 'px';
     n.style.top = Math.max(8, y) + 'px';
   }
-  function stage(P) {
+  function stage(P) { return P.go || P.el.closest('#sx-rail,#sx-tabs,#ps-rail') ? null : foot(); }
+  /* Where a pill goes in a studio: the foot of the canvas that can be seen, clear of the selection's handles. */
+  function foot(n) {
     var el = d.querySelector('#sx-stage,#ps-stage,[data-fb="stage"]');
-    if (!el || P.go || P.el.closest('#sx-rail,#sx-tabs,#ps-rail')) return null;
-    for (var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = Math.min(r.bottom, w.innerHeight) - 6, t; y > r.top + 60; y -= 20) {
-      t = d.elementFromPoint(x, y);
-      if (t && el.contains(t)) return { x: x, y: y };
+    if (!el) return null;
+    var nw = n ? n.offsetWidth / 2 + 4 : 0, nh = n ? n.offsetHeight : 0, hs = n ? [].map.call(d.querySelectorAll('.le-h,.sx-mini'), function (h) { return h.getBoundingClientRect(); }) : [], got = null;
+    for (var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = Math.min(r.bottom, w.innerHeight) - 8, t; y > r.top + nh + 8; y -= 8) {
+      t = got || d.elementFromPoint(x, y);
+      if (!got && !(t && el.contains(t))) continue;
+      t = { x: x, y: y - nh };
+      got = got || t;
+      if (!hs.some(function (h) { return h.width && h.right > x - nw && h.left < x + nw && h.bottom > t.y - 4 && h.top < y + 4; })) return t;
     }
-    return null;
+    return got;
   }
   function at(P, sel) {
     var c = w.LEStudio, sc = c && c.scene, r = null, id, n;
@@ -197,7 +204,20 @@
     kit(function () { if (el.parentNode) { LE.orb(el, state, size); if (el.parentNode.tagName === 'S') el.parentNode.className = 'is-orb'; } });
   }
   function dress(o, sm) { kit(function () { LE.wave.dress(o, sm); }); }
-  function label(P) { var t = P.pt || (P.label || SAY[P.kind] || 'Working on it') + '…'; return P.pv == null || /\d ?%/.test(t) ? t : t + ' ' + Math.round(P.pv * 100) + '%'; }
+  function label(P) { var t = P.pt || (P.label || SAY[P.kind === 'file' && !P.rf ? 'net' : P.kind] || 'Working on it') + '…'; return P.pv == null || /\d ?%/.test(t) ? t : t + ' ' + Math.round(P.pv * 100) + '%'; }
+  /* A job that shows its own progress (the wave's pill, a progress bar, a panel that opened): the wait of the press that started it ends. One a
+     feature vouched for keeps its spinner, says nothing. */
+  var BAR = 'progress,[role="progressbar"],.le-load-wait';
+  function bars() { return [].filter.call(d.querySelectorAll(BAR), shown); }
+  function own() {
+    all(function (P) {
+      if (!P.b || P.go || P.keep || P.tk) return;
+      if (!P.x && P.pv == null) return clear(P);
+      P.w = 2;
+      if (P.sw) { clear(P.sw); P.sw.el.remove(); P.sw = null; }
+      if (noteFor === P) words(null);
+    });
+  }
   function add(P, p, kind, mine, soft) {
     if (!P || P.dead || P.tk || !p || typeof p.then !== 'function') return p;
     if (soft && P.pick) return p;
@@ -221,6 +241,7 @@
     var end = function (bad) {
       return function (e) {
         P.life = now();
+        slack(P, GRACE);
         if (soft) P.pn--;
         if (bad && mine && !(e && e.name === 'AbortError')) P.bad = e || 1;
         if (P.n <= 1 && P.o && now() < P.at) { P.o.style.animationPlayState = 'paused'; P.pz = 1; }
@@ -258,7 +279,7 @@
     });
   }
   function watch(P) {
-    P.ov = overs();
+    P.ov = overs(); P.bars = bars();
     if (!live.some(function (x) { return x.b; })) seen.length = 0;
     if (mo || !w.MutationObserver || !d.body) return;
     mo = new MutationObserver(function (recs) {
@@ -330,12 +351,13 @@
     if (beatId) return;
     beatId = setInterval(function () {
       if (!live.length) { clearInterval(beatId); beatId = 0; return; }
-      var t = now();
+      var t = now(), bs = bars();
+      if (live.some(function (P) { return P.b && P.c && P.w !== 2 && (P.p0 !== panel() || bs.some(function (b) { return P.bars.indexOf(b) < 0; })); })) own();
       live.slice().forEach(function (P) {
         var el = P.el;
         if (!el.isConnected) {
           var c = P.b && (el.id || el.getAttribute('data-cmd')), twin = c && (el.id ? d.getElementById(c) : d.querySelector('[data-cmd="' + c.replace(/"/g, '') + '"]'));
-          if (!twin || find(twin)) { if (!move(P)) clear(P); return; }
+          if (!twin || find(twin)) { if ((P.c && P.p0 !== panel()) || !move(P)) clear(P); return; }
           P.el = twin;
           if (P.aria) { twin.setAttribute('data-le-fb', ''); twin.setAttribute('aria-busy', 'true'); }
         }
@@ -346,7 +368,7 @@
         var age = P.cls && !P.say ? 0 : t - P.b;
         if (age > LONG && P.w !== 2 && P.n !== P.pn) {
           P.w = 2;
-          words(P, label(P), 'Still working. A slow connection or an older phone takes longer.', P.stop ? 'Stop' : '', function () { var s = P.stop; clear(P); if (s) s(); });
+          words(P, label(P), 'Still working. A slow connection takes longer.', P.stop ? 'Stop' : '', function () { var s = P.stop; clear(P); if (s) s(); });
         } else if (age > WORDS && !P.w) { P.w = 1; words(P, label(P)); }
       });
     }, 250);
@@ -400,12 +422,20 @@
   }
   w.addEventListener('pointerup', up, cap);
   w.addEventListener('pointercancel', up, cap);
+  /* What belongs to a press (docs/FEEDBACK.md): the click's own task, the 400 ms after it, and what a piece of its work hands
+     over to when it ends. Not work begun at idle, nor anything after the panel it opened is there. */
+  var idling = 0, ric = w.requestIdleCallback;
+  if (ric) w.requestIdleCallback = function (f, o) { return ric.call(w, function (t) { idling = 1; try { f(t); } finally { idling = 0; } }, o); };
+  function panel() { var s = (w.LEStudio && w.LEStudio.S) || (w.PS && w.PS.S); return (s && s.panel) + '/' + d.getElementsByClassName('pk-page').length; }
+  function slack(P, ms) { P.hold = (P.hold || 0) + 1; setTimeout(function () { P.hold--; P.till = Math.max(P.till || 0, now() + ms); P.pl = P.pl === 0 ? panel() : P.pl; }, 0); }
   function open(P) {
     P.c = 1;
+    P.pl = 0;
+    P.p0 = panel();
+    slack(P, 400);
     P.pick = 0;
     cur = last = P;
     watch(P);
-    /* Only work begun by the click itself belongs to it; later links of the chain join while it is still pending. */
     setTimeout(function () { if (cur === P && !P.n) cur = live.filter(function (x) { return x.n > 0; }).pop() || null; }, 0);
     setTimeout(function () { if (!P.n && !P.b && !P.tk && !P.dead) clear(P); }, 50);
   }
@@ -442,7 +472,7 @@
     if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
     var el = last && last.el.isConnected && now() - last.t0 < 6e5 ? last.el : tap(t.parentElement) || t;
     var P = press(el), sc = w.LEStudio && w.LEStudio.scene;
-    P.t0 = now(); P.mf = t.files[1];
+    P.t0 = now(); P.mf = t.files[1]; P.rf = 1;
     if (sc && sc._doc && layers < 0) layers = sc._doc.layers.length;
     show(P, WAIT);
     open(P);
@@ -451,7 +481,7 @@
     var t = e.target && e.target.closest && (e.target.closest('.dropzone,.tl-drop,[data-fb]') || tap(e.target) || (e.target.parentElement && e.target.parentElement !== d.body ? e.target : null));
     if (!t || !e.dataTransfer || !e.dataTransfer.files || !e.dataTransfer.files.length) return;
     var P = press(t);
-    P.t0 = now();
+    P.t0 = now(); P.rf = 1;
     show(P, WAIT);
     open(P);
   }, true);
@@ -482,7 +512,11 @@
   /* A change (a field, a switch, a slider let go) that starts work: the preview it feeds keeps its old picture, dimmed
      under a sweep, until the new one is ready. Work that starts within 400 ms of the change counts (previews debounce). */
   var chg = null;
-  function who() { return cur || (chg && !chg.dead && now() - chg.t0 < 400 ? chg : null); }
+  function who() {
+    if (idling) return null;
+    if (cur && !cur.dead) return cur.hold || (now() < cur.till && cur.pl === panel()) ? cur : null;
+    return chg && !chg.dead && now() - chg.t0 < 400 ? chg : null;
+  }
   function preview(t) {
     var root = t.closest('dialog[open],.sx-pop,[data-fb-root],main') || d, best = root.querySelector('[data-fb="preview"]'), a = 1e4;
     if (!best) [].forEach.call((root.querySelector('canvas,img[src^="blob:"],img[src^="data:"]') ? root : d).querySelectorAll('canvas,img[src^="blob:"],img[src^="data:"]'), function (c) {
@@ -508,7 +542,10 @@
     var f = o && o[name];
     if (typeof f !== 'function' || f.__fb) return;
     var g = o[name] = function () {
-      var r = f.apply(this, arguments), P = who() || (done && last && last.el.isConnected && now() - last.t0 < 2e4 ? last : null);
+      var r, P, a = arguments[1];
+      if (this && this.leLow) return f.apply(this, arguments);
+      if (a && a.priority === 'low') return f.apply(this, arguments).then(function (x) { x.leLow = 1; return x; });   /* a background fetch */
+      r = f.apply(this, arguments); P = (done && cur && !cur.dead ? cur : who()) || (done && last && last.el.isConnected && now() - last.t0 < 2e4 ? last : null);
       if (P) {
         if (done && r && r.then) r.then(function () { ok(P.el, done === 1 ? '' : done); }, function () {});
         else if (done) ok(P.el, done === 1 ? '' : done);
@@ -555,13 +592,15 @@
     if (!who()) return;
     recs.forEach(function (r) {
       [].forEach.call(r.addedNodes, function (n) {
-        if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && n.rel === 'stylesheet')) until(n, 'code');
+        if (/le-orb/.test(n.src || n.href)) return;   /* our own */
+        if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && n.rel === 'stylesheet' && !n.hasAttribute('data-le-css'))) until(n, 'code');
       });
     });
   }).observe(d.head, { childList: true });
   var mods = {};
   w.addEventListener('le-load', function (e) {
     var x = e.detail || {}, P = who();
+    if (x.ahead) return;
     if (x.state === 'loading' && P) {
       var m = LE.modules && LE.modules.list && LE.modules.list().filter(function (y) { return y.id === x.id; })[0];
       if (m && !P.lx) {
@@ -610,6 +649,8 @@
   if (SP) ((SP._hooks = SP._hooks || {}).history = SP._hooks.history || []).push(function (c) {
     var sc = c && c.scene, n = sc && sc._doc && sc._doc.layers ? sc._doc.layers.length : -1, was = layers;
     layers = n;
+    /* the change it made is on the page */
+    if (n === was && last && last.b && last.c && !last.x && !last.go && !last.tk && !last.mf) clear(last);
     if (was < 0 || n !== was + 1 || !last || (now() - last.t0 > 4000 && (last.dead || !last.b))) return;
     /* the card that waited: its result is here */
     if (last.b) { if (!last.mf) last.n = 0; if (last.el.isConnected && !last.an) ok(last.el); else clear(last); }
@@ -696,6 +737,8 @@
       kit(function () { h = LE.wave(t, o); q.forEach(function (a) { h[a[0]](a[1]); }); });
       return me;
     },
+    own: own,
+    foot: foot,
     ok: ok,
     fail: fail,
     stale: stale,
