@@ -1015,7 +1015,9 @@
    <html> when LE.perf.level() is 'low'). The solid stand-ins are the ones the no-backdrop-filter block above uses. */
 :is(.sx-panel, .ps-panel, .sx-pop, .pk-sheet, .pk-pop, .le-side).le-moving,
 #sx-panel.is-closing, .sx-pop.is-dragging, .ps-panel.is-dragging, .sx.sheet-drag .sx-panel {
-  --sheet-filter: none; --bar-filter: none; -webkit-backdrop-filter: none; backdrop-filter: none;
+  /* (important, not the skins' own --sheet-filter set to none: a custom property is inherited, so each start and end of a
+     move restyled everything inside the panel, 100 ms and more for a full one) */
+  -webkit-backdrop-filter: none !important; backdrop-filter: none !important;
 }
 :root[data-perf="low"][data-skin="aqua"] { --aq-glass: var(--bar-solid); --aq-vibrancy: var(--side); --aq-sheet: var(--surface); --bar-filter: none; --sheet-filter: none; }
 :root[data-perf="low"][data-skin="lumen"] { --lm-glass: var(--surface); --bar-filter: none; --sheet-filter: none; }

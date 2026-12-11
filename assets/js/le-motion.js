@@ -497,6 +497,8 @@
       /* pulled up past about a third of the way to the full screen: that is what was meant */
       var base = Math.max(s0.h, s.half || 0);
       if (s.full && hgt > s0.h + 20 && hgt > base + (s.full - base) * 0.35) best = 'full';
+      /* and pulled down from the full screen by a third of the way to half: down, not back up */
+      if (best === 'full' && s.half && s0.h >= s.full - 4 && hgt < s.full - (s.full - s.half) * 0.35) best = 'half';
       o.go(best, fl);
     }
     handles.forEach(function (n) {

@@ -634,7 +634,7 @@
       }
       b.classList.remove('is-compact');
       var spot = place();
-      if (phone && spot.over > 0) { b.classList.add('is-compact'); var small = place(); if (small.over < spot.over) spot = small; else b.classList.remove('is-compact'); }
+      if (phone && spot.over > 0) { b.classList.add('is-compact'); m = 4; var small = place(); if (small.over < spot.over) spot = small; else b.classList.remove('is-compact'); }
       b.style.left = Math.round(spot.p.x) + 'px'; b.style.top = Math.round(spot.p.y) + 'px';
     });
   }

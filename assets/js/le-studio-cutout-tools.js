@@ -76,7 +76,7 @@
     var md = modes(c);
     if (md) md.ended('cutout-tools');
     c.renderToolbar();
-    if (o && o.stay) return;
+    if ((o && o.stay) || (c.isPhone() && c.S.panel && c.S.panel !== 'cutout')) return;   /* (another panel was opened meanwhile: it stays) */
     if (c.scene._find(id) && (!c.isPhone() || was === 'cutout')) { c.scene.select([id]); c.openPanel('cutout'); }
     else if (c.S.panel === 'cutout') c.renderPanel(true);
   }

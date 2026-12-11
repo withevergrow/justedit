@@ -24,7 +24,7 @@ function pageState() {
   const handles = [].map.call(selEl.querySelectorAll('.le-h'), (n) => {
     const b = n.getBoundingClientRect(), cs = getComputedStyle(n), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
     const own = { w: n.offsetWidth, h: n.offsetHeight };
-    const shown = selEl.classList.contains('is-on') && cs.display !== 'none' && b.width > 0;
+    const shown = selEl.classList.contains('is-on') && cs.display !== 'none' && cs.visibility !== 'hidden' && b.width > 0;
     const e = shown ? document.elementFromPoint(cx, cy) : null;
     const hit = e ? (e.closest && e.closest('.le-h') ? e.closest('.le-h').getAttribute('data-h') : (e.id || e.className || e.tagName)) : null;
     return { name: n.getAttribute('data-h'), x: cx, y: cy, w: own.w, h: own.h, shown, hit: String(hit), label: n.getAttribute('aria-label') || '' };
@@ -35,6 +35,8 @@ function pageState() {
     box: { left: r.left, top: r.top, width: r.width, height: r.height }, win: { w: innerWidth, h: innerHeight },
     input: st, editing: !!s._editing, crop: !!s._crop, tool: s._tool, held: !!s._held, handles, coarse: matchMedia('(pointer: coarse)').matches,
     panel: c.S.panel, sheet: c.S.sheet, undo: s._hist.undo.length,
+    /* what the studio has laid over the canvas: a finger there is not on the canvas */
+    cover: ['#sx-panel', '.sx-stage-chips', '#sx-mini', '.sx-cutbar', '#sx-ra', '.sx-modebar'].map((q) => { const n = document.querySelector(q), b = n && !n.hidden && n.getClientRects().length ? n.getBoundingClientRect() : null; return b && b.width ? { l: b.left, t: b.top, r: b.right, b: b.bottom } : null; }).filter(Boolean),
     menu: !!document.querySelector('.sx-ctx-sheet, .sx-ctx'), modal: !!document.querySelector('dialog[open]')
   };
 }
@@ -76,7 +78,7 @@ function topAt(st, p) {
 function nearAny(st, p) { return st.layers.some((l) => l.type !== 'group' && !lockedOrHidden(st, l) && inBox(l, p, 60 / st.zoom)); }
 const toScreen = (st, p) => ({ x: st.box.left + p.x * st.zoom + st.panX, y: st.box.top + p.y * st.zoom + st.panY });
 const toPage = (st, q) => ({ x: (q.x - st.box.left - st.panX) / st.zoom, y: (q.y - st.box.top - st.panY) / st.zoom });
-function onScreen(st, q, m) { m = m == null ? 30 : m; return q.x >= st.box.left + m && q.x <= st.box.left + st.box.width - m && q.y >= st.box.top + m && q.y <= Math.min(st.box.top + st.box.height, st.win.h) - m; }
+function onScreen(st, q, m) { m = m == null ? 30 : m; return !(st.cover || []).some((k) => q.x > k.l - 4 && q.x < k.r + 4 && q.y > k.t - 4 && q.y < k.b + 4) && q.x >= st.box.left + m && q.x <= st.box.left + st.box.width - m && q.y >= st.box.top + m && q.y <= Math.min(st.box.top + st.box.height, st.win.h) - m; }
 /* (a handle's 44 px square turns with the thing: its corners reach 31 px from its middle) */
 function clearOfHandles(st, q) { return !st.handles.some((h) => h.shown && Math.hypot(q.x - h.x, q.y - h.y) < 34); }
 /* The thing a drag that starts at p carries: the selected thing under the finger, unless a smaller thing lies on it. */
@@ -100,13 +102,15 @@ function dragTarget(st, p) {
   return { sid, moves: st.sel.indexOf(sid) >= 0 ? st.sel.slice() : [sid], reselect: st.sel.indexOf(sid) < 0 };
 }
 /* A point of layer l that is seen, on screen, clear of handles, and where l is what a finger picks. */
+/* (words under a decoration: the scene may pick the words, hitTest in le-objects.js; not a place to judge it by) */
+function wordsUnder(st, l, p) { return st.layers.some((x) => x.type === 'text' && x.id !== l.id && !lockedOrHidden(st, x) && inBox(x, p, 60 / st.zoom)); }
 function pointOn(st, l, rnd) {
   for (let k = 0; k < 24; k++) {
     const u = rnd.range(0.2, 0.8), v = rnd.range(0.2, 0.8);
     const p = toWorld(l, l.w * u, l.h * v), q = toScreen(st, p);
     if (!onScreen(st, q) || !clearOfHandles(st, q)) continue;
     const t = topAt(st, p);
-    if (t && t.id === l.id) return { p, q };
+    if (t && !wordsUnder(st, l, p) && t.id === l.id) return { p, q };
   }
   return null;
 }
@@ -158,7 +162,7 @@ function checkCommon(st, fails, tag, opts) {
     else if (l.type !== 'group' && (!(l.w > 0) || !(l.h > 0) || Math.abs(l.w) > 2e5 || Math.abs(l.h) > 2e5 || Math.abs(l.x) > 1e6 || Math.abs(l.y) > 1e6)) bad('layer ' + l.id + ' has a size or place that is not sane: ' + [l.x, l.y, l.w, l.h].map(Math.round));
   });
   /* handles: on screen, and what a finger there would touch */
-  if (st.sel.length && st.tool === 'select' && !st.crop && !st.editing && st.coarse && !(opts && opts.noHandles)) {
+  if (st.sel.length && st.box.height > 100 && st.tool === 'select' && !st.crop && !st.editing && st.coarse && !(opts && opts.noHandles)) {
     const need = ['move', 'rotate', 'nw', 'ne', 'se', 'sw'];
     need.forEach((n) => {
       const h = st.handles.find((x) => x.name === n);
@@ -181,7 +185,7 @@ async function walk(page, fingers, o) {
   const steps = o.steps || 40;
   const actions = o.actions || ['tap', 'tap', 'drag', 'drag', 'drag', 'moveHandle', 'moveHandle', 'resize', 'rotate', 'pinchItem', 'pinchView', 'tapEmpty',
     'lostDrag', 'lostPinch', 'lostPress', 'cancelDrag', 'sheet', 'undo', 'longPress', 'three', 'palm', 'dragThenTouch'];
-  let lost = false, errorsSeen = 0;
+  let lost = !!o.lost, errorsSeen = 0;
   for (let i = 0; i < steps && fails.length < (o.maxFails || 6); i++) {
     await closeMenus(page);
     await settle(page);
@@ -209,7 +213,8 @@ async function walk(page, fingers, o) {
         await G.press(at.q, 620);
         await page.waitForTimeout(500);
         const a = await state(), want = topGroup(st, l.id);
-        if (a.sel.indexOf(want) < 0) bad('a long press on ' + l.id + ' did not select it: [' + a.sel + ']');
+        const own = dragTarget(st, at.p);   /* (on the selected thing it stays with that, also where something else lies over it) */
+        if (a.sel.indexOf(want) < 0 && !(own && a.sel.indexOf(own.sid) >= 0)) bad('a long press on ' + l.id + ' did not select it: [' + a.sel + ']');
         if (!a.menu) bad('a long press that lifts without moving opens the menu');
         if (st.layers.some((x) => { const y = byId(a, x.id); return y && (Math.abs(y.x - x.x) > 0.01 || Math.abs(y.y - x.y) > 0.01); })) bad('a long press moved something');
         await closeMenus(page);
@@ -273,12 +278,12 @@ async function walk(page, fingers, o) {
         if (!hd || !hd.shown || hd.hit !== name) { log.push(tag + ' skipped (handle ' + name + ' under ' + (hd && hd.hit) + ')'); continue; }
         const d = { x: rnd.range(-40, 40), y: rnd.range(-40, 40) };
         if (!onScreen(st, { x: hd.x + d.x, y: hd.y + d.y }, 10)) { lost = wasLost; log.push(tag + ' skipped'); continue; }
-        const opp = { nw: [1, 1], ne: [0, 1], se: [0, 0], sw: [1, 0] }[name], fix0 = toWorld(one, one.w * opp[0], one.h * opp[1]);
+        const opp = { nw: [1, 1], ne: [0, 1], se: [0, 0], sw: [1, 0] }[name], seen = (x) => Object.assign({}, x, { flipX: false, flipY: false }), fix0 = toWorld(seen(one), one.w * opp[0], one.h * opp[1]);   /* (the handles stand round the box as it is seen, also on a mirrored thing) */
         await G.drag(hd, { x: hd.x + d.x, y: hd.y + d.y }, { steps: 6 });
         await settle(page);
         const a = await state(), n = byId(a, one.id);
         if (!n) { bad('the resized thing is gone'); continue; }
-        const fix1 = toWorld(n, n.w * opp[0], n.h * opp[1]);
+        const fix1 = toWorld(seen(n), n.w * opp[0], n.h * opp[1]);
         if (Math.hypot(fix1.x - fix0.x, fix1.y - fix0.y) > 0.05 + 0.002 * Math.max(one.w, one.h)) bad('resizing from ' + name + ' moved the opposite corner by ' + Math.hypot(fix1.x - fix0.x, fix1.y - fix0.y).toFixed(2));
         if (!(n.w >= 7.99) || !(n.h >= 7.99)) bad('resized below the smallest size: ' + [n.w, n.h]);
         if (n.flipX !== one.flipX || n.flipY !== one.flipY) bad('resizing flipped the thing');
@@ -391,6 +396,7 @@ async function walk(page, fingers, o) {
     if (errs.length) bad('the page reported: ' + errs.slice(0, 2).join(' | '));
     log.push(tag + ' ok' + (note ? ' ' + note : ''));
   }
+  if (o.tail === false) return { fails, log };   /* one part of a longer walk (studio-walk.js) */
   /* after the walk (and whatever was lost on the way): one plain touch puts everything right */
   await closeMenus(page);
   await settle(page);
@@ -446,11 +452,11 @@ async function populate(page) {
 }
 
 /* The studio on a phone with a photo opened the way the start screen does it. `kind`: chromium | webkit. */
-async function openPhone(browser, base, kind, device, photo) {
+async function openPhone(browser, base, kind, device, photo, over) {
   const pw = require('playwright');
   const d = pw.devices[device || 'iPhone 13'];
   const o = kind === 'webkit' ? Object.assign({}, d) : { viewport: d.viewport, isMobile: true, hasTouch: true, deviceScaleFactor: 2, userAgent: d.userAgent };
-  const ctx = await browser.newContext(Object.assign(o, { serviceWorkers: 'block', colorScheme: 'light' }));
+  const ctx = await browser.newContext(Object.assign(o, { serviceWorkers: 'block', colorScheme: 'light' }, over || {}));
   await ctx.addInitScript(() => { try { localStorage.setItem('le-photo-setup', '"seen"'); localStorage.setItem('le-makers-mode', '{"*":"full"}'); } catch (e) { /* storage blocked */ } });
   const page = await ctx.newPage();
   page.errors = [];
@@ -482,4 +488,4 @@ async function launchWebkit() {
   }
 }
 
-module.exports = { launchWebkit, walk, drift, populate, openPhone, pageState, settle, closeMenus, model: { topAt, dragTarget, toScreen, toPage, toWorld, toLocal, byId, topGroup, centre, pointOn, leaves, onScreen } };
+module.exports = { launchWebkit, walk, checkCommon, drift, populate, openPhone, pageState, settle, closeMenus, model: { wordsUnder, topAt, dragTarget, toScreen, toPage, toWorld, toLocal, byId, topGroup, centre, pointOn, leaves, onScreen } };

@@ -130,6 +130,19 @@ itself.
 `.le-fb-note` takes no touches (only its button does), so wherever it sits it can never take a tap meant for a
 tab or a tile (`le-feedback.css`).
 
+## The canvas beside the panels
+
+- With a half sheet open the canvas keeps 40 % of the screen's height (`halfSnap`, le-studio.js). Nothing else is laid over
+  or between: the cut-out strip shows only with no sheet open (studio.css).
+- Opening a panel ends cropping (and, on a phone, editing the page's background photo). So does a tap on the canvas beside
+  the photo or on a thing lying over it. Any mode that takes the canvas's touches needs such ways out: a mode with a single
+  Done button looks like a dead canvas.
+- A class or attribute on the studio root, the panel or the body that changes when a panel opens must not reach a rule that
+  ends in `*`, a rule starting at `[data-panel]` with a wide right side, or an inherited custom property: each such
+  change restyles every element of the page. (`tests/studio-walk.test.js` holds the ones found.)
+- `tests/lib/studio-walk.js` walks canvas, panels, undo and modes together and asks after every step whether the canvas
+  answers: `node tests/qa/studio-walk.js --browser webkit --size 375x667 --steps 200`.
+
 ## Testing
 
 `node tests/run.js panel-machine` runs:

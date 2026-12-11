@@ -530,6 +530,7 @@
     var p = RA.pill;
     if (!p || p.hidden) return;
     p.classList.remove('is-on');
+    if (RA.clear) RA.clear([]);
     setTimeout(function () { if (!p.classList.contains('is-on')) p.hidden = true; }, 200);
   }
   function suggest(c, pair) {
@@ -556,6 +557,10 @@
     p.querySelector('.sx-ra-x').onclick = function () { hidePill(); };
     p.hidden = false;
     requestAnimationFrame(function () { p.classList.add('is-on'); });
+    /* the selection's handles keep out from under it (scene.keepClear) */
+    RA.clear = function (list) { if (c.scene.keepClear) c.scene.keepClear('change-all', list); };
+    var sr = c.E.sceneEl.getBoundingClientRect();
+    RA.clear([{ x: p.offsetLeft - (sr.left - c.E.stage.getBoundingClientRect().left), y: p.offsetTop, w: p.offsetWidth, h: p.offsetHeight }]);
     clearTimeout(RA.hideT);
     RA.hideT = setTimeout(hidePill, 12000);
     p.onpointerenter = function () { clearTimeout(RA.hideT); };
