@@ -214,6 +214,34 @@
     pairs.forEach(function (b) { so.observe(b); });
   }
 
+  /* ---------- Recipe cards ---------- */
+  /* The small "Original" button on a card: hold it, or click it (Enter on the keyboard), to see the original there; let go,
+     or click again, for the look. It never picks the card. */
+  function wirePeek(btn, show) {
+    var on = false, was = false, at = 0;
+    function set(v) { if (v === on) return; on = v; btn.setAttribute('aria-pressed', String(v)); show(v); }
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      was = on; at = Date.now();
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      set(true);
+    });
+    btn.addEventListener('pointercancel', function () { set(false); });
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(e.detail ? !was && Date.now() - at < 350 : !on); });
+    return set;
+  }
+  document.querySelectorAll('[data-rl-orig]').forEach(function (b) {
+    wirePeek(b, function (on) {
+      var box = b.parentNode, img = box.querySelector('img.is-before');
+      if (on && !img) {
+        img = document.createElement('img');
+        img.className = 'is-before'; img.alt = ''; img.src = b.getAttribute('data-rl-orig');
+        box.insertBefore(img, b);
+      }
+      box.classList.toggle('is-orig', on);
+    });
+  });
+
   /* ---------- One photo, six moods ---------- */
   var moodView = document.getElementById('rl-mood-view');
   var moodBtns = [].slice.call(document.querySelectorAll('.rl-mood-b'));

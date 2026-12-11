@@ -53,7 +53,8 @@ function portraitEverywhere(h, s, label) {
   h.assert(s.cards.length >= 3, label + ': cards drawn');
   s.cards.forEach((c, i) => {
     h.assert(Math.abs(c.art - ar) < 0.03, label + ': card ' + i + ' is portrait like the photo, not 4:3: ' + c.art.toFixed(3));
-    h.assert(Math.abs(c.img - ar) < 0.02, label + ': card ' + i + ' shows the whole photo, not a landscape crop: ' + c.img.toFixed(3));
+    /* a look with its own border (Press Print) is a little wider than the photo */
+    h.assert(Math.abs(c.img - ar) < 0.05, label + ': card ' + i + ' shows the whole photo, not a landscape crop: ' + c.img.toFixed(3));
     h.assert.equal(c.fit, 'contain', label + ': card ' + i + ' fits the photo without cutting it');
   });
 }

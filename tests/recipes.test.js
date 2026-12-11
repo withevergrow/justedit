@@ -472,48 +472,85 @@ function imageSize(buf) {
   if (buf.slice(0, 4).toString() === 'RIFF' && buf.slice(8, 12).toString() === 'WEBP') return { type: 'webp' };
   return { type: 'unknown' };
 }
-/* Mean colour difference and mean saturation of the left (before) and right (after) halves of a card. */
-function cardHalves(page, id) {
+/* A look card: how far its picture is from the original (which the Original button puts in the card). */
+async function cardInfo(page, id) {
+  await page.waitForSelector('#rx-looks .rx-tile.is-ready[data-id="' + id + '"]');
+  await page.evaluate((id) => document.querySelector('#rx-looks .rx-tile[data-id="' + id + '"]').parentNode.querySelector('.rx-orig').click(), id);
+  await page.waitForFunction((id) => { const i = document.querySelector('#rx-looks .rx-tile[data-id="' + id + '"] img.is-before'); return i && i.naturalWidth > 0; }, id);
+  await page.evaluate((id) => document.querySelector('#rx-looks .rx-tile[data-id="' + id + '"]').parentNode.querySelector('.rx-orig').click(), id);
   return page.evaluate((id) => {
     const t = document.querySelector('#rx-looks .rx-tile[data-id="' + id + '"]');
-    const [a, b] = t.querySelectorAll('.rx-tile-art img');
+    const a = t.querySelector('img.is-before'), b = t.querySelector('img.is-after');
     const read = (img) => { const c = document.createElement('canvas'); c.width = 120; c.height = 90; const x = c.getContext('2d'); x.drawImage(img, 0, 0, 120, 90); return x.getImageData(0, 0, 120, 90).data; };
     const da = read(a), db = read(b);
     let diff = 0, n = 0;
-    for (let y = 0; y < 90; y++) for (let x = 60; x < 120; x++) { const i = (y * 120 + x) * 4; diff += Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]); n++; }
+    for (let y = 0; y < 90; y++) for (let x = 0; x < 120; x++) { const i = (y * 120 + x) * 4; diff += Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]); n++; }
     const r = t.querySelector('.rx-tile-art').getBoundingClientRect();
     const clip = getComputedStyle(b).clipPath;
-    return { diff: diff / n / 3, width: r.width, clip, labels: [...t.querySelectorAll('.rx-ba span')].map((s) => s.textContent), name: t.querySelector('.rx-tile-name').textContent, group: t.querySelector('.rx-tile-g').textContent, a: a.src, b: b.src };
+    return { diff: diff / n / 3, width: r.width, clip, pic: t.querySelector('.rx-tile-art').textContent.trim(), name: t.querySelector('.rx-tile-name').textContent, group: t.querySelector('.rx-tile-g').textContent, a: a.src, b: b.src };
   }, id);
 }
 
-cases['/recipes/studio/ look cards are large before and after previews, with and without a photo'] = async ({ browser, base, h }) => {
+cases['/recipes/studio/ look cards are large pictures of the finished look, with and without a photo'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/recipes/studio/', 'desktop');
   await page.waitForFunction(() => window.LERecipesPage && document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]').length >= 4, null, { timeout: 30000 });
   /* No photo: the sample photos, a different one from card to card. */
-  const pics = await page.$$eval('#rx-looks .rx-tile.is-ready[data-id]', (t) => t.slice(0, 4).map((e) => e.querySelector('img.is-before').src));
+  const pics = await page.$$eval('#rx-looks .rx-tile.is-ready[data-id]', (t) => t.slice(0, 4).map((e) => e._sample));
   h.assert(new Set(pics).size >= 3, 'cards rotate the sample photos: ' + pics.length);
-  const s = await cardHalves(page, 'teal-dream');
+  h.assert.equal(await page.$$eval('#rx-looks .rx-tile img.is-before, #rx-looks .rx-tile-line, #rx-looks button button', (x) => x.length), 0, 'no before picture, no split line, no nested buttons');
+  h.assert.equal(await page.$$eval('#rx-looks .rx-tile', (t) => Math.max(...t.map((e) => e.querySelectorAll('img').length))), 1, 'one picture a card');
+  const s = await cardInfo(page, 'teal-dream');
   h.assert(s.width >= 150, 'a card is at least 150 px wide on desktop: ' + s.width);
-  h.assert.equal(s.labels.join('|'), 'Before|After', 'a card is labelled Before and After');
-  h.assert(/50%/.test(s.clip), 'the after half starts in the middle: ' + s.clip);
-  h.assert(s.a !== s.b && s.diff > 4, 'the two halves differ: ' + s.diff.toFixed(1));
+  h.assert(!/Before|After/.test(s.pic), 'no Before and After tags on a card: ' + s.pic);
+  h.assert.equal(s.clip, 'none', 'the look covers the whole picture');
+  h.assert(s.a !== s.b && s.diff > 4, 'the card shows the look, not the original: ' + s.diff.toFixed(1));
   h.assert(s.name === 'Teal Dream' && s.group.length > 1, 'name and group under the card: ' + s.name + ' / ' + s.group);
   /* With a photo: every card is drawn from it. */
   await page.click('.rx-sample');
   await page.waitForFunction(() => document.body.classList.contains('rx-has-photo') && document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]').length >= 4, null, { timeout: 30000 });
-  const mine = await page.$$eval('#rx-looks .rx-tile.is-ready[data-id]', (t) => t.slice(0, 4).map((e) => e.querySelector('img.is-before').src));
-  h.assert.equal(new Set(mine).size, 1, 'with a photo, every card shows that photo');
-  const s2 = await cardHalves(page, 'teal-dream');
-  h.assert(s2.diff > 4, 'the photo card shows a real after half: ' + s2.diff.toFixed(1));
+  const s2 = await cardInfo(page, 'teal-dream');
+  h.assert(s2.diff > 4, 'the photo card shows the look: ' + s2.diff.toFixed(1));
+  h.assert.equal(s2.a, await page.$eval('#rx-looks .rx-tile.is-none img', (i) => i.src), 'every card\'s original is the Original card\'s picture');
   /* Phone: two cards per row. */
   const ph = await studioWithSample(browser, base, h, 'phone');
   if (!(await ph.evaluate(() => document.body.classList.contains('rx-sheet-on')))) await ph.click('.rx-tab[data-tab="looks"]');
   await ph.waitForFunction(() => document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]').length >= 2, null, { timeout: 30000 });
   const tops = await ph.$$eval('#rx-looks .rx-tile', (t) => t.slice(0, 3).map((e) => Math.round(e.getBoundingClientRect().top)));
   h.assert(tops[0] === tops[1] && tops[2] > tops[1], 'two cards per row on a phone: ' + tops);
+  h.assert(await ph.evaluate(() => !document.querySelector('#rx-looks img.is-before') && [...document.querySelectorAll('#rx-looks .rx-orig')].every((b) => !b.getClientRects().length)), 'a phone card has no before and no button on the picture');
   h.assert.noErrors(page);
   h.assert.noErrors(ph);
+};
+
+cases['/recipes/studio/ desktop: a card\'s Original button shows the original (hold, click, keyboard) and never applies the look'] = async ({ browser, base, h }) => {
+  const page = await studioWithSample(browser, base, h, 'desktop');
+  await page.waitForSelector('#rx-looks .rx-tile.is-ready[data-id]');
+  const before = await page.evaluate(() => window.LERecipesPage.state.look && window.LERecipesPage.state.look.metadata.id);
+  const id = await page.evaluate(() => [...document.querySelectorAll('#rx-looks .rx-tile.is-ready[data-id]')].find((t) => t.getAttribute('aria-pressed') !== 'true').dataset.id);
+  const card = '#rx-looks .rx-card:has(> .rx-tile[data-id="' + id + '"])', orig = card + ' .rx-orig';
+  const shows = (v) => page.waitForFunction(([c, v]) => { const i = document.querySelector(c + ' img.is-before'); return i ? i.naturalWidth > 0 && getComputedStyle(i).opacity === (v ? '1' : '0') : !v; }, [card, v], { timeout: 8000 });
+  h.assert.equal(await page.$eval(orig, (b) => getComputedStyle(b).opacity), '0', 'quiet until the card is hovered');
+  await page.hover(card);
+  await page.waitForFunction((o) => getComputedStyle(document.querySelector(o)).opacity === '1', orig);
+  const r = await page.locator(orig).boundingBox(), art = await page.locator(card + ' .rx-tile-art').boundingBox();
+  h.assert(r.height >= 28 && r.x >= art.x && r.x + r.width <= art.x + art.width && r.y + r.height <= art.y + art.height, 'a 28 px button inside the picture: ' + JSON.stringify([r, art]));
+  h.assert(/^Show original/.test(await page.getAttribute(orig, 'aria-label')), 'its name is Show original');
+  await page.hover(orig);
+  await page.mouse.down(); await shows(true); await wait(450);
+  await page.mouse.up(); await shows(false);
+  await page.click(orig); await shows(true);
+  await page.mouse.move(5, 5); await wait(250); await shows(true);
+  await page.click(orig); await shows(false);
+  await page.focus(card + ' .rx-tile'); await page.keyboard.press('Tab');
+  h.assert(await page.evaluate((o) => document.activeElement === document.querySelector(o), orig), 'Tab goes from the card to its button');
+  await page.keyboard.press('Enter'); await shows(true);
+  await page.keyboard.press('Space'); await shows(false);
+  h.assert.equal(await page.evaluate(() => window.LERecipesPage.state.look && window.LERecipesPage.state.look.metadata.id), before, 'the look was not applied');
+  /* Picking the card while its original shows goes back to the look. */
+  await page.keyboard.press('Enter'); await shows(true);
+  await page.click(card + ' .rx-tile'); await shows(false);
+  await page.waitForFunction((id) => window.LERecipesPage.idle() && window.LERecipesPage.state.look && window.LERecipesPage.state.look.metadata.id === id, id, { timeout: 30000 });
+  h.assert.noErrors(page);
 };
 
 cases['/recipes/studio/ the working overlay shows while a look renders and leaves nothing behind'] = async ({ browser, base, h }) => {
@@ -700,8 +737,7 @@ cases['/recipes/studio/ look cards and sample buttons show a skeleton until draw
   h.assert(after.every((a) => a.drawn && a.sweep === '0'), 'no drawn card is blank or still shimmering: ' + JSON.stringify(after.filter((a) => !a.drawn || a.sweep !== '0')));
   h.assert(held >= 1, 'the cards and samples use the small pictures');
   h.assert.equal(big.length, 0, 'no full-size sample photo is fetched before one is chosen: ' + big.join(', '));
-  const srcs = await p2.$$eval('#rx-looks .rx-tile.is-ready[data-id] img.is-before', (x) => x.slice(0, 4).map((i) => i.getAttribute('src')));
-  h.assert(srcs.every((u) => /collage\/small\/[a-z]+-\d+\.webp$/.test(u)), 'a card\'s before is the small picture itself: ' + srcs);
+  h.assert(/collage\/small\/[a-z]+-\d+\.webp$/.test(await p2.getAttribute('#rx-looks .rx-tile.is-none img', 'src')), 'the Original card is the small picture itself');
   h.assert(!p2.errors.length, 'console clean: ' + p2.errors.join(' | '));
   /* Choosing a sample still opens the full photo. */
   await p2.click('.rx-sample');

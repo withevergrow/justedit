@@ -355,7 +355,7 @@
         },
         {
           "title": "The Looks tab",
-          "text": "**Looks** are ready-made recipes made of several steps. Open the **Looks** tab to see cards with a before and after preview, a name, a category and the number of steps, such as **Cinematic Portrait**, **Soft Wedding** and **Golden Hour**. Use the chips under the search box (**All**, **Expert**, **Portrait**, **Product**, **Food** and more) to narrow the list.",
+          "text": "**Looks** are ready-made recipes made of several steps. Open the **Looks** tab to see cards that show your photo with the look applied, a name, a category and the number of steps, such as **Cinematic Portrait**, **Soft Wedding** and **Golden Hour**. Use the chips under the search box (**All**, **Expert**, **Portrait**, **Product**, **Food** and more) to narrow the list.",
           "shot": {
             "name": "looks-tab",
             "alt": "The Looks tab with a search box, category chips and a grid of look cards such as Cinematic Portrait, Soft Wedding, Golden Hour and Soft Skin.",

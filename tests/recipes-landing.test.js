@@ -63,7 +63,7 @@ async function loadAll(page) {
       const r = await page.evaluate(() => ({
         order: [...document.querySelectorAll('main > section, main > nav')].map((s) => s.id || s.className.split(' ')[0]),
         packs: [...document.querySelectorAll('.rl-pack')].map((s) => s.id + ':' + s.querySelectorAll('[data-recipe]').length + ':' + s.querySelectorAll('[data-ba]').length),
-        sig: document.querySelectorAll('#signature .rl-sig [data-ba]').length,
+        sig: document.querySelectorAll('#signature .rl-sig .rl-one > img').length, cards: document.querySelectorAll('.rl-card .rl-one > img, .rl-sig .rl-one > img').length, split: document.querySelectorAll('.rl-sig [data-ba], .rl-card [data-ba]').length,
         moods: document.querySelectorAll('#looks .rl-mood-b').length,
         looks: document.querySelectorAll('.rl-hero .rl-look').length,
         index: document.querySelectorAll('.rl-index-list a[href^="#"]').length,
@@ -71,8 +71,9 @@ async function loadAll(page) {
         opens: [...document.querySelectorAll('.rl-open')].map((a) => a.getAttribute('href'))
       }));
       h.assert.equal(r.order.slice(0, 6).join(' '), 'rl-hero signature looks how rl-agent occasions', 'the best looks and the agent section come before the occasions: ' + r.order.join(' '));
-      h.assert.equal(r.packs.join(' '), PACKS.map((p) => p + ':3:3').join(' '), 'six sections, three recipes and three pairs each');
-      h.assert.equal(r.sig, 8, 'eight signature looks, each a pair');
+      h.assert.equal(r.packs.join(' '), PACKS.map((p) => p + ':3:1').join(' '), 'six sections, three recipes each, one large pair');
+      h.assert.equal(r.sig, 8, 'eight signature looks, each one finished picture');
+      h.assert(r.cards === 20 && r.split === 0, 'recipe cards show the finished look only: ' + r.cards + ' / ' + r.split);
       h.assert.equal(r.moods, 6, 'six moods');
       h.assert.equal(r.looks, 5, 'five looks in the hero');
       h.assert.equal(r.index, 6, 'the occasion index links every section');
@@ -131,7 +132,7 @@ cases['landing SEO and GEO: title, description, canonical, social tags, answer, 
   ['href="studio/"', 'href="../batch-edit/"', 'href="../photo-editor/"'].forEach((l) => h.assert(html.includes(l), 'links ' + l));
   /* Every picture says what it shows. */
   const imgs = [...html.replace(/<!-- BEGIN site footer -->[\s\S]*<!-- END site footer -->/, '').matchAll(/<img [^>]*>/g)].map((m) => m[0]);
-  imgs.filter((i) => /rl-ba-(before|after)/.test(i)).forEach((i) => h.assert(/alt="[^"]{12,}"/.test(i), 'a pair picture has a real description: ' + i.slice(0, 120)));
+  imgs.filter((i) => /rl-ba-(before|after)|-after\.webp"[^>]*alt="[^"]/.test(i)).forEach((i) => h.assert(/alt="[^"]{12,}"/.test(i), 'a pair picture has a real description: ' + i.slice(0, 120)));
   const studio = fs.readFileSync(path.join(ROOT, 'recipes/studio/index.html'), 'utf8');
   const st = studio.match(/<title>([^<]+)<\/title>/)[1];
   const sd = studio.match(/<meta name="description" content="([^"]+)"/)[1];
@@ -214,6 +215,25 @@ cases['before/after pairs drag, follow the keyboard and sweep once into view'] =
   const k = parseFloat(await page.$eval(sel, (e) => e.style.getPropertyValue('--p')));
   h.assert(k > p, 'arrow keys move the line');
   h.assert.noErrors(page);
+};
+
+cases['recipe cards: the Original button shows the photo as shot, desktop only'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/recipes/', 'desktop');
+  const url = page.url();
+  const sel = '.rl-sig[data-recipe="teal-dream"] .rl-one';
+  await page.locator(sel).scrollIntoViewIfNeeded();
+  await wait(900);
+  h.assert.equal(await page.locator(sel + ' img').count(), 1, 'the original is not fetched until asked for');
+  await page.hover(sel);
+  await page.click(sel + ' .rl-orig');
+  await page.waitForFunction((s) => { const i = document.querySelector(s + ' img.is-before'); return i && i.naturalWidth > 0 && getComputedStyle(i).opacity === '1'; }, sel);
+  h.assert(/sig-teal-dream\.webp$/.test(await page.getAttribute(sel + ' img.is-before', 'src')), 'the photo as shot');
+  await page.click(sel + ' .rl-orig');
+  await page.waitForFunction((s) => getComputedStyle(document.querySelector(s + ' img.is-before')).opacity === '0', sel);
+  h.assert.equal(page.url(), url, 'the button opens nothing');
+  h.assert.noErrors(page);
+  const ph = await h.open(browser, base, '/recipes/', 'phone');
+  h.assert(await ph.evaluate(() => [...document.querySelectorAll('.rl-orig')].every((b) => !b.getClientRects().length)), 'a phone has no button on the pictures');
 };
 
 /* The studio opened on a look: the photo is a sample, the look is applied and its steps are listed on the Steps tab. */
