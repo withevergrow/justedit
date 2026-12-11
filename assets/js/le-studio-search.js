@@ -904,6 +904,8 @@
     syncClear();
     paint();
     try { dlg.showModal(); } catch (e) { dlg.setAttribute('open', ''); }
+    /* a phone: as tall as what can be seen, so the keyboard never covers the end of the list (app.js, IT.seen) */
+    if (window.IT && IT.seen) IT.seen(dlg, '(max-width: 640px)');
     d.documentElement.classList.add('le-qs-open');
     input.focus();
     if (!coarse()) input.select();

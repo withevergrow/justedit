@@ -1408,6 +1408,26 @@
   }
   /* A phone: the search is as tall as what can be seen and starts where it starts (app.css, "A phone: the search is the
      whole screen"). visualViewport gets smaller when the keyboard comes up; no CSS unit follows it on an iPhone. */
+  /* The same for any other full-screen dialog with a field (the studios' search): while it is open on a phone it gets
+     --seen-h and --seen-top, the height and top of what can be seen; its CSS sizes it by them (falling back to 100dvh).
+       IT.seen(dialog, '(max-width: 640px)')   call on every opening; it lets go when the dialog closes */
+  IT.seen = function (el, mq) {
+    var vv = window.visualViewport;
+    if (!el || !vv || el._leSeen) return;
+    var set = el._leSeen = function () {
+      if ((mq && !window.matchMedia(mq).matches) || vv.scale > 1.01) { el.style.removeProperty('--seen-h'); el.style.removeProperty('--seen-top'); return; }
+      el.style.setProperty('--seen-h', Math.floor(vv.height) + 'px');
+      el.style.setProperty('--seen-top', Math.max(0, Math.round(vv.offsetTop)) + 'px');
+    };
+    vv.addEventListener('resize', set); vv.addEventListener('scroll', set); window.addEventListener('resize', set);
+    el.addEventListener('close', function off() {
+      el.removeEventListener('close', off);
+      vv.removeEventListener('resize', set); vv.removeEventListener('scroll', set); window.removeEventListener('resize', set);
+      el._leSeen = null;
+      el.style.removeProperty('--seen-h'); el.style.removeProperty('--seen-top');
+    });
+    set();
+  };
   var sxFit = null;
   function fitSearch(on) {
     var vv = window.visualViewport;
