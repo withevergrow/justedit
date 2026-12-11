@@ -324,6 +324,7 @@ function install() {
     var v = visRect(sc), last = null, lb = -1;
     [].forEach.call(sc.querySelectorAll('button, input, select, textarea, a, img, p, li, label, [role]'), function (e) {
       if (fb(e)) return;
+      var det = e.closest('details:not([open])'); if (det && !e.closest('summary')) return;   /* in a closed fold */
       var q = e.getBoundingClientRect();
       if (q.width < 2 || q.height < 2 || cs(e).visibility !== 'visible' || cs(e).position === 'sticky' || cs(e).position === 'fixed') return;
       for (var p = e.parentElement; p && p !== sc; p = p.parentElement) {
@@ -626,7 +627,7 @@ Crawler.prototype.check = async function (s) {
         const v = await this.ev('dragPoints', true);
         if (!v || !v.vis) break;
         const from = { x: v.vis.x + v.vis.w * 0.5, y: v.vis.y + v.vis.h * 0.78 };
-        await this.swipe(from, -Math.max(80, v.vis.h * 0.62), { steps: 5, pace: 10, rest: 200 });
+        await this.swipe(from, -Math.max(170, v.vis.h * 0.62), { steps: 5, pace: 10, rest: 200 });
         st = await this.ev('scrollState');
         drags++;
         if (process.env.MC_DEBUG) console.log('   drag', drags, JSON.stringify(from), JSON.stringify(st));

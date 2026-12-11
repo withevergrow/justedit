@@ -156,6 +156,13 @@ Earlier fixes were proven by scripts that read the page's state. These rules are
   a slider, a card, a picture, a button or a chip row. Sliders take sideways drags (`touch-action: pan-y` on every range);
   a value a scroll changed on its way is put back (le-studio.js, on `pointercancel`). Only a real handle may have
   `touch-action: none`. A pull up of a thumb's reach (96 px), fast or slow, is a pull to full (`LE.motion.grab`).
+- **A square you drag in (the colour square, the focal picture) has its knob as the handle.** Under a finger the knob
+  drags any way (`touch-action: none` on it, a 44 px touch); the square takes a tap and a sideways drag, and an up or
+  down drag on it scrolls (`touch-action: pan-y`; nothing is set until the finger has gone sideways or lifted, and a
+  cancelled touch changes nothing). A mouse or a pen drags anywhere as before. The map and the words of Text behind
+  subject are things one moves, so they keep the drag.
+- **A field focused in the sheet lifts it to full**, above the keyboard. A box that is a sheet on a phone lets its card
+  scroll: no height of its own on the body (the stock photo box left a dead strip under its list).
 - **No field under 16 px on a phone**: iOS zooms the page for those and leaves it zoomed (studio.css, the last block).
 - **Back closes the top thing** (le-studio.js "Back closes what is open"): one history entry is kept while something is
   open; Back closes as Escape does and stays in the studio; closed another way, the entry is taken back. A new full-screen

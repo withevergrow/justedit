@@ -402,14 +402,23 @@
         last = [clamp((ev.clientX - r.left) / r.width, 0, 1), clamp((ev.clientY - r.top) / r.height, 0, 1)];
         if (!raf) raf = requestAnimationFrame(function () { raf = 0; fn(last[0], last[1]); });
       }
-      at(e);
-      function mv(ev) { at(ev); }
-      function up() {
+      /* A finger that comes down on the square or a bar (not on its knob) may be scrolling the list: these are
+         touch-action pan-y, so the browser takes an up or down drag and cancels the pointer. Nothing is set until the
+         finger has moved sideways or lifted (a tap); a cancelled touch leaves the colour as it was. A finger on the knob,
+         a mouse and a pen drag at once, any way. */
+      var wait = e.pointerType === 'touch' && !(e.target && e.target.closest && e.target.closest('.sx-cp-knob')), x0 = e.clientX, y0 = e.clientY, did = false;
+      if (!wait) { at(e); did = true; }
+      function mv(ev) {
+        if (wait) { if (Math.abs(ev.clientX - x0) < 6 || Math.abs(ev.clientX - x0) < Math.abs(ev.clientY - y0)) return; wait = false; }
+        at(ev); did = true;
+      }
+      function up(ev) {
         el.removeEventListener('pointermove', mv);
         el.removeEventListener('pointerup', up);
         el.removeEventListener('pointercancel', up);
+        if (wait && ev && ev.type === 'pointerup') { at(ev); did = true; }   /* a tap */
         if (raf) { cancelAnimationFrame(raf); raf = 0; fn(last[0], last[1]); }
-        if (end) end();
+        if (end && did) end();
       }
       el.addEventListener('pointermove', mv);
       el.addEventListener('pointerup', up);
