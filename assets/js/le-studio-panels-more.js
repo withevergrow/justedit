@@ -806,7 +806,10 @@
         var list = [];
         if (ins[0].value.trim()) list.push(mk(ins[0].value.trim(), H * 0.03));
         if (ins[1].value.trim()) list.push(mk(ins[1].value.trim(), H * 0.97 - size * 1.25));
+        /* A tap always answers: nothing to add is said, and what was added can be undone from the message. */
+        if (!list.length) { c.toast('Type a caption first.'); ins[0].focus(); return; }
         c.batch(function () { var made = list.map(function (l) { return c.scene.add(l); }); c.scene.select(made); });
+        c.toast(list.length === 1 ? 'Caption added.' : 'Captions added.', { action: { label: 'Undo', fn: function () { c.cmd('undo'); } } });
       }));
       body.appendChild(note(c, (c.say ? c.say('Captions are normal text layers. Double-click to edit.', 'Captions are normal text layers. Double-tap to edit.') : 'Captions are normal text layers. Double-click to edit.')));
     },
@@ -861,7 +864,8 @@
         var before = LE.fit(c.mem[img.src].canvas, 1600);
         c.scene.render(Math.min(1, 1600 / Math.max(c.doc().width, c.doc().height))).then(function (after) {
           return LE.exportImage(LE.sideBySide(before, after, { before: 'Original', after: 'Edited' }), { format: 'jpeg', quality: 0.9 });
-        }).then(function (b) { c.download(b, 'before-after.jpg'); });
+        }).then(function (b) { c.download(b, 'before-after.jpg'); })
+          .catch(function (e) { if (window.console) console.warn(e); c.toast('The picture could not be made. Try again.'); });   /* a failure (a huge page on a phone) used to say nothing */
       }), 'apps.compare.download'));
     },
     /* upscale: le-studio-upscale.js (module "upscale"), AI or standard enlargement of the selected photo */
@@ -872,8 +876,10 @@
       body.appendChild(hp(c.ui.slider({ label: 'Columns', min: 1, max: 6, value: cols, onInput: function (v) { cols = v; } }), 'apps.contact.columns'));
       body.appendChild(btn(c, 'Download contact sheet', 'sheet', 'btn btn-gold sx-block', function () {
         if (!ids.length) { c.toast('Upload some photos first.'); return; }
+        if (!ids.some(function (id) { return c.mem[id]; })) { c.toast('The photos are still loading. Try again in a moment.'); return; }
         var imgs = ids.filter(function (id) { return c.mem[id]; }).map(function (id) { var cv = LE.fit(c.mem[id].canvas, 600); cv.name = c.mem[id].meta.name; return { canvas: cv, name: c.mem[id].meta.name }; });
-        LE.exportImage(LE.contactSheet(imgs, { columns: cols, names: true }), { format: 'jpeg', quality: 0.9 }).then(function (b) { c.download(b, 'contact-sheet.jpg'); });
+        Promise.resolve().then(function () { return LE.exportImage(LE.contactSheet(imgs, { columns: cols, names: true }), { format: 'jpeg', quality: 0.9 }); }).then(function (b) { c.download(b, 'contact-sheet.jpg'); })
+          .catch(function (e) { if (window.console) console.warn(e); c.toast('The contact sheet could not be made. Try again.'); });
       }));
       body.appendChild(note(c, ids.length + ' photo' + (ids.length === 1 ? '' : 's') + ' in this design.'));
     }

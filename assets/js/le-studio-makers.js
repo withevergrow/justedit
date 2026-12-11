@@ -293,7 +293,7 @@
     "letterhead": ["1cc19bae","Letterhead","c1635fbc"],
     "linkcard": ["f9e36432","Link card and banner","119c6dfb"],
     "loyaltycard": ["aba43f88","Loyalty card","10ed7fca"],
-    "menu": ["14276c35","Menu and price list","6bdc9b0a"],
+    "menu": ["14276c35","Menu and price list","0e4cf799"],
     "milestone": ["7f4ecf5a","Milestone card","958511ec"],
     "movieposter": ["7c628216","Movie poster","643b1c0c"],
     "palette": ["a892db1e","Palette poster","0bf092f7"],
@@ -301,7 +301,7 @@
     "payposter": ["f0ea96ff","Scan to pay","5a594333"],
     "photobook": ["02b44729","Photo book","5512abd5"],
     "photobooth": ["5531e2e5","Photobooth strip","89ea75e8"],
-    "qrinvite": ["d7768b6e","Invitation with QR","e62fe537"],
+    "qrinvite": ["d7768b6e","Invitation with QR","1fd05259"],
     "quote": ["6c5a09b8","Quote card","2e9d09fc"],
     "recap": ["84bc541d","Recap collage","2aceacf0"],
     "receipt": ["a429f145","Receipt list","19db7729"],
@@ -440,13 +440,39 @@
       return (opts.values ? Promise.resolve(null) : recentOf(m.id)).catch(function () { return null; }).then(function (prev) { return openForm(c, m, opts, Pf, BR, prev); });
     });
   }
+  /* A maker whose looks are different occasions (an invitation: wedding, birthday, baby shower) gives sample words for
+     each in sample.styles, so a birthday invitation never starts with a wedding's "Dinner and dancing to follow". */
+  function sampleOf(m, style) {
+    var out = clone(m.sample.values || {}), by = m.sample.styles && m.sample.styles[style];
+    if (by) Object.keys(by).forEach(function (k) { if (by[k] == null) delete out[k]; else out[k] = clone(by[k]); });
+    return out;
+  }
+  /* The look changes: words that are still the old look's sample (never typed, not from the profile or last time)
+     become the new look's sample. Anything the person wrote stays. */
+  function swapSample(F, style) {
+    var m = F.m;
+    if (!m.sample.styles || !F.sample || F.edit) return;
+    var next = sampleOf(m, style), keys = {};
+    Object.keys(F.sample).concat(Object.keys(next)).forEach(function (k) { keys[k] = 1; });
+    Object.keys(keys).forEach(function (k) {
+      if (sameVal(F.sample[k], next[k])) return;
+      var had = Object.prototype.hasOwnProperty.call(F.sample, k);
+      var untouched = had ? isSample(F, k) : (!F.typed[k] && !(F.from && F.from[k]) && !F.prev[k] && (F.values[k] == null || F.values[k] === ''));
+      if (!untouched) return;
+      if (next[k] == null) delete F.values[k]; else F.values[k] = clone(next[k]);
+      var node = F.node && F.node.querySelector('.mk-field[data-key="' + k + '"]'), box = node && node.querySelector('input:not([type=checkbox]):not([type=radio]):not([type=file]), textarea');
+      if (box && typeof F.values[k] !== 'object') box.value = F.values[k] == null ? '' : F.values[k];
+    });
+    F.sample = next;
+  }
   function openForm(c, m, opts, Pf, BR, prev) {
     {
       close();
-      var values = opts.values ? clone(opts.values) : clone(m.sample.values || {});
-      var F = ST.form = { c: c, m: m, values: values, style: opts.style || m.styles[0].id, size: opts.size || m.sizes[0].id, edit: !!opts.edit, token: 0, timer: 0, errors: {} };
+      var style0 = opts.style || m.styles[0].id;
+      var values = opts.values ? clone(opts.values) : sampleOf(m, style0);
+      var F = ST.form = { c: c, m: m, values: values, style: style0, size: opts.size || m.sizes[0].id, edit: !!opts.edit, token: 0, timer: 0, errors: {} };
       /* Business profile: fill what is empty (or still the sample) and remember which keys came from it. */
-      F.from = {}; F.typed = {}; F.prev = {}; F.sample = opts.values ? {} : clone(m.sample.values || {});
+      F.from = {}; F.typed = {}; F.prev = {}; F.sample = opts.values ? {} : sampleOf(m, style0);
       F.profile = Pf && Pf.mapsMaker(m).length ? Pf : null;
       /* Last time's values come before the sample, the profile before both (what it fills is left to it). */
       if (prev && !opts.values) {
@@ -1011,6 +1037,7 @@
         b.querySelector('.mk-style-thumb').style.aspectRatio = ratio.toFixed(3);
         if (mine) b.title = 'Your brand kit’s colours and fonts on the ' + s.name + ' style'; else if (s.hint) b.title = s.hint;
         b.onclick = function () {
+          swapSample(F, s.id);
           F.style = s.id;
           F.brandOn = !!F.brand && (mine || F.brandAll);
           markPressed(F, box);
@@ -1079,6 +1106,9 @@
     F.node.classList.toggle('is-wiz', F.mode === 'wizard');
     if (F.modeSeg) F.modeSeg.querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-v') === F.mode)); });
     if (F.mode === 'wizard') renderWizard(F); else renderFull(F);
+    /* A maker's own form part (the menu's section editor) lives inside a field: every redraw of the form (Guided to
+       All fields, the next question, a profile filling in) builds new fields, so the maker puts its part back. */
+    if (typeof F.onRender === 'function') try { F.onRender(); } catch (e) { if (window.console) console.warn(e); }
   }
   function sizeField(F) {
     var m = F.m, box = el('<div class="mk-field mk-sizebox"><span class="mk-label">Size</span></div>');
@@ -1215,6 +1245,10 @@
       var short = kb || (typing() && coarse() && window.innerHeight < 560 && window.innerWidth < 900);
       node.classList.toggle('is-kbd', short);
       fitStrip(F);
+      /* The studio's message bar shows above the sheet (studio-makers.css): it sits just over the buttons, so a
+         message still on screen from the last make never covers Make it. */
+      var foot = node.querySelector('.mk-foot');
+      if (foot) document.body.style.setProperty('--mk-foot', Math.max(0, Math.round(window.innerHeight - foot.getBoundingClientRect().top)) + 'px');
       if (short && (!was || kb)) { reveal(); clearTimeout(settle); settle = setTimeout(function () { if (ST.form === F && node.classList.contains('is-kbd')) reveal(); }, 260); }   /* again once the smaller preview has settled */
     }
     function reveal() {
@@ -1230,7 +1264,11 @@
     window.addEventListener('resize', later);
     node.addEventListener('focusin', focused);
     node.addEventListener('focusout', focused);
+    node.addEventListener('animationend', later);
+    node.addEventListener('transitionend', later);
+    later(); setTimeout(later, 500);   /* again once the sheet has slid in */
     return function () {
+      document.body.style.removeProperty('--mk-foot');
       if (vv) { vv.removeEventListener('resize', later); vv.removeEventListener('scroll', later); }
       window.removeEventListener('resize', later);
       if (raf) cancelAnimationFrame(raf);

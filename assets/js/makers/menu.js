@@ -583,8 +583,16 @@
       if (!center && pw > tw * 0.3) il = 'inline';
       var nameW = center ? tw * 0.9 : il === 'inline' ? tw : tw - (pw ? pw + gap : 0);
       var nspec = { text: it.name || ' ', font: T.nf, weight: T.nw, size: z.n, uppercase: !!T.nc, tracking: T.nt || 0, lineHeight: 1.16, color: T.inkC, align: center ? 'center' : 'left', name: 'Item · ' + str(it.name).slice(0, 40) };
+      /* A word wider than the room for the name ("SLOW-ROASTED" in tracked capitals beside a photo and a price) used
+         to be cut in the middle. The price moves below the name to give it the full width, and if one word is still
+         too wide the name is set a little smaller. */
+      var wide = 0;
+      str(it.name).split(/\s+/).forEach(function (word) { if (word.length > 5) wide = Math.max(wide, fitT(Object.assign({ w: 100000 }, nspec, { text: word })).textWidth); });
+      wide = Math.ceil(wide * 1.02) + 2;
+      if (wide > nameW && !center && il !== 'inline' && pw) { il = 'inline'; nameW = tw; }
+      if (wide > nameW) nspec.size = Math.max(z.n * 0.6, z.n * nameW / wide);
       var nfit = fitT(Object.assign({ w: nameW }, nspec));
-      var lineH = z.n * 1.16, lastTop = (nfit.lineCount - 1) * lineH;
+      var lineH = nspec.size * 1.16, lastTop = (nfit.lineCount - 1) * lineH;
       var lastW = nfit.lineCount > 1 ? fitT(Object.assign({ w: nameW * 4 }, nspec, { text: String(nfit.lines[nfit.lineCount - 1] || '') })).textWidth : nfit.textWidth;
       var dtext = [str(it.dur), str(it.desc)].filter(Boolean).join('  ·  ');
       var dspec = dtext ? { text: dtext, font: T.df, weight: T.dw, italic: !!T.di, size: z.d, lineHeight: 1.3, color: T.mutedC, align: center ? 'center' : 'left', name: 'Description · ' + str(it.name).slice(0, 30) } : null;
@@ -898,7 +906,7 @@
         return hh + pad + base * 0.6;
       }
       stackDraw(items, box.x, box.y, box.w, k, al);
-      if (T.hd === 'left') { L.push(env.rect({ id: 'header-rule', name: 'Rule', x: box.x, y: box.y + hh + base * 0.6, w: box.w, h: Math.max(2, base * 0.16), fill: T.inkC })); return hh + base * 1.4; }
+      if (T.hd === 'left') { L.push(env.rect({ id: 'header-rule', name: 'Rule', x: box.x, y: box.y + hh + base * 0.6, w: box.ruleW && box.y + hh + base * 0.6 > box.clear ? box.ruleW : box.w, h: Math.max(2, base * 0.16), fill: T.inkC })); return hh + base * 1.4; }
       return hh;
     }
     /* One line: the name (and logo) on the left, the title on the right, a rule. */
@@ -1091,6 +1099,12 @@
       /* A band header runs edge to edge (below an ornament at the top edge, or a header photo). */
       var hdBox = { x: I.x, y: I.y, w: I.w, bandX: 0, bandW: W, bandY: heroH ? I.y - base * 0.7 : OWN_INNER[T.orn] ? I.y - base * 1.4 : 0 };
       if (T.hd === 'band' && !heroH && !OWN_INNER[T.orn]) hdBox.y = Math.max(I.y, base * 1.6);
+      /* Swiss: the red square sits in the top right corner (luxe.js ornament: 16 units wide, 6 from the edge). The
+         name and title stop short of it, so a long café name wraps instead of running under the square. */
+      if (T.orn === 'swiss' && !heroH && !F.side) {
+        var su = Math.min(W, H) / 100, sqLeft = W - 22 * su, sqBottom = 16 * su;
+        if (hdBox.y < sqBottom && hdBox.x + hdBox.w > sqLeft - base * 0.9) { hdBox.ruleW = hdBox.w; hdBox.clear = sqBottom; hdBox.w = Math.max(I.w * 0.5, sqLeft - base * 0.9 - hdBox.x); }
+      }
       var bodyX = I.x, bodyW = I.w, side = null;
       if (F.side) { side = { x: I.x, y: I.y, w: I.w * 0.27, h: I.h }; bodyX = I.x + side.w + base * 2; bodyW = I.w - side.w - base * 2; }
       var hh = side ? 0 : header(hdBox, I.h * F.head - (heroH ? I.h * 0.05 : 0));
@@ -1396,7 +1410,18 @@
     ui: function (form, api) {
       var cleanups = [], closed = false;
       /* The table editor is studio-only code in its own file, loaded with the form. */
-      var start = function () { if (closed || !M.menuEditor) return; try { cleanups.push(M.menuEditor(form, api)); } catch (e) { if (window.console) console.warn(e); } };
+      /* It lives inside the "items" field, which the form rebuilds on every redraw (Guided to All fields, each question):
+         start() runs again after each one (form.onRender), or the editor showed only the second time the maker opened. */
+      var off = null, busy = false;
+      var start = function () {
+        if (closed || busy || !M.menuEditor || !form.form) return;
+        if (form.form.querySelector('.mk-field[data-key="items"] .mkm')) return;
+        busy = true;
+        try { if (typeof off === 'function') off(); off = M.menuEditor(form, api); } catch (e) { if (window.console) console.warn(e); }
+        busy = false;
+      };
+      form.onRender = start;
+      cleanups.push(function () { form.onRender = null; if (typeof off === 'function') off(); });
       if (M.menuEditor) start();
       else if (LE.lazy) {
         var r = document.documentElement.getAttribute('data-root') || '';

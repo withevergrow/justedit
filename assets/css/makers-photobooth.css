@@ -5,7 +5,7 @@
 .mkp-note { margin: 0; font-size: 12.5px; line-height: 1.4; color: var(--muted); }
 
 .mkp-cam {
-  position: absolute; inset: 0; z-index: 5; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 10px;
+  position: absolute; inset: 0; z-index: 8; display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; gap: 10px;
   padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); background: var(--side); color: var(--side-text); min-width: 0;
 }
 .mkp-head { display: flex; align-items: center; gap: 8px; min-width: 0; }

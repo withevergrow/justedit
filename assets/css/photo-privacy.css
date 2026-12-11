@@ -86,3 +86,7 @@
   .pp-acts .btn, .pp-cardbox .btn { min-height: 44px; }
 }
 @media (prefers-reduced-motion: reduce) { .pp-photo { transition: none; } }
+
+/* The three Found chips sit three across when each has room for its words (about 194px), and one under another
+   when they do not. Never two and one, and never a chip whose words break onto a second line. */
+.pp-found { grid-template-columns: repeat(auto-fit, minmax(clamp((100% - 12px) / 3, (594px - 100%) * 999, 100%), 1fr)); }

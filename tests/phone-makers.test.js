@@ -16,7 +16,7 @@ async function maker(h, browser, base, id, vp) {
 async function tap(page, sel) {
   const pt = await page.evaluate((s) => { const e = document.querySelector(s); e.scrollIntoView({ block: 'end' }); const r = e.getBoundingClientRect(); return [r.left + r.width / 2, r.top + r.height / 2]; }, sel);
   await page.waitForTimeout(120);
-  await page.touchscreen.tap(pt[0], pt[1]);
+  if (page.viewportSize().width > 899) await page.click(sel); else await page.touchscreen.tap(pt[0], pt[1]);
 }
 /* Is the element what a finger at its centre would hit, and is it inside the window? */
 function reach(page, sel) {
@@ -83,7 +83,8 @@ cases['390x844 a preview that cannot be drawn keeps the last picture, says so wi
     /* Android Chrome (interactive-widget=resizes-content): the window gets shorter by the keyboard */
     await page.setViewportSize({ width: size.width, height: size.height - (vp === 'phone' ? 336 : 300) });
     await page.waitForFunction(() => document.querySelector('.mk-sheet.is-kbd'), null, { timeout: 5000 });
-    await page.waitForTimeout(500);
+    await page.waitForFunction(() => { const a = document.activeElement.getBoundingClientRect(), ft = document.querySelector('.mk-foot').getBoundingClientRect(); return a.bottom <= ft.top + 1; }, null, { timeout: 4000 }).catch(() => {});
+    await page.waitForTimeout(300);
     const s = await page.evaluate(() => {
       const a = document.activeElement.getBoundingClientRect(), pv = document.querySelector('.mk-preview').getBoundingClientRect(), ft = document.querySelector('.mk-foot').getBoundingClientRect(), mk = document.querySelector('.mk-make').getBoundingClientRect();
       return { field: [Math.round(a.top), Math.round(a.bottom)], preview: Math.round(pv.bottom), previewH: Math.round(pv.height), foot: Math.round(ft.top), make: Math.round(mk.bottom), h: window.innerHeight, picture: !!document.querySelector('.mk-canvas canvas') };
@@ -208,10 +209,86 @@ cases['390x844 words typed into a maker come back after Close ("From last time")
 
 cases['390x844 a message while the maker sheet is open shows above it'] = async ({ browser, base, h }) => {
   const page = await maker(h, browser, base, 'quote');
+  await page.waitForTimeout(600);
   await page.evaluate(() => { LEStudio.toast('Could not read that photo.'); });
   await page.waitForTimeout(450);
   const t = await toastOnTop(page);
   h.assert(t.onTop && /Could not read/.test(t.text), 'the message is on top of the sheet: ' + JSON.stringify(t));
+  for (const sel of ['.mk-make', '.mk-cancel']) { const r = await reach(page, sel); h.assert(r.hit && r.seen, 'the message does not cover ' + sel + ': ' + JSON.stringify(r)); }
+};
+
+['phone', 'desktop'].forEach((vp) => {
+  cases[vp + ': Invitation with QR, each occasion starts with its own sample words and typed words stay'] = async ({ browser, base, h }) => {
+    const page = await maker(h, browser, base, 'qrinvite', vp);
+    const vals = () => page.evaluate(() => { const F = LEStudioMakers.form(); return { message: F.values.message, rsvp: F.values.rsvp, names: F.values.names, venue: F.values.venue, dom: document.querySelector('.mk-field[data-key="message"] textarea').value }; });
+    let v = await vals();
+    h.assert(/Dinner and dancing/.test(v.message), 'the wedding look starts with the wedding words');
+    await tap(page, '.mk-style[data-style="birthday"]');
+    await page.waitForFunction(() => document.querySelector('.mk-busy').hidden);
+    v = await vals();
+    h.assert(!/Dinner and dancing/.test(v.message) && !/Asha/.test(v.names), 'a birthday invitation does not promise dinner and dancing: ' + JSON.stringify(v));
+    h.assert.equal(v.dom, v.message, 'the form shows the same words as the design');
+    /* typed words survive a change of look; untouched samples follow it */
+    await page.fill('.mk-field[data-key="venue"] input', 'Our back garden');
+    await tap(page, '.mk-style[data-style="babyshower"]');
+    await page.waitForFunction(() => document.querySelector('.mk-busy').hidden);
+    v = await vals();
+    h.assert.equal(v.venue, 'Our back garden', 'what was typed stays');
+    h.assert(/Brunch/.test(v.message), 'the untouched message follows the look: ' + v.message);
+    if (vp === 'phone') {
+      const left = await page.evaluate(() => { const e = document.querySelector('.mk-rsvp-tools'); return e ? Math.round(e.getBoundingClientRect().left) : -1; });
+      h.assert(left >= 12, 'RSVP and calendar is not against the edge of the screen: ' + left);
+    }
+    h.assert.noErrors(page);
+  };
+
+  cases[vp + ': Menu, the section editor is there the first time (Guided, then All fields) and after every redraw'] = async ({ browser, base, h }) => {
+    const page = await h.open(browser, base, '/404.html', vp);
+    page.setDefaultTimeout(30000);
+    await page.evaluate(() => { localStorage.removeItem('le-makers-mode'); localStorage.setItem('le-makers-mode', '{"*":"wizard"}'); });
+    await page.goto(base + '/studio/?make=menu', { waitUntil: 'networkidle' });
+    await page.waitForFunction(() => window.LEStudioMakers && LEStudioMakers.form() && LEStudioMakers.form().canvas.querySelector('canvas'), null, { timeout: 60000 });
+    await page.waitForTimeout(1200);
+    h.assert.equal(await page.evaluate(() => LEStudioMakers.form().mode), 'wizard', 'the first open is the guided form');
+    await page.evaluate(() => document.querySelector('.mk-modes button[data-v="full"]').click());
+    await page.waitForFunction(() => document.querySelector('.mk-field[data-key="items"] .mkm .mkm-name'), null, { timeout: 10000 });
+    h.assert.equal(await page.evaluate(() => getComputedStyle(document.querySelector('.mk-field[data-key="items"] .mk-table')).display), 'none', 'the plain table is replaced by the editor');
+    await page.evaluate(() => { document.querySelector('.mk-modes button[data-v="wizard"]').click(); document.querySelector('.mk-modes button[data-v="full"]').click(); });
+    await page.waitForFunction(() => document.querySelectorAll('.mk-field[data-key="items"] .mkm').length === 1, null, { timeout: 10000 });
+    /* typing in it still reaches the design */
+    await page.fill('.mkm .mkm-name', 'Cardamom bun');
+    await page.waitForTimeout(400);
+    h.assert(/Cardamom bun/.test(JSON.stringify(await page.evaluate(() => LEStudioMakers.form().values.items))), 'the editor writes the menu');
+    h.assert.noErrors(page);
+  };
+});
+
+cases['Menu: a long word is never cut in the middle (Art Deco) and a long name clears the red square (Swiss)'] = async ({ browser, base, h }) => {
+  const page = await maker(h, browser, base, 'menu', 'desktop');
+  const built = await page.evaluate(async () => {
+    const F = LEStudioMakers.form(), M = LE.makers, out = {};
+    const items = [['Tea', '2', '', 'Drinks'], ['Flat white', '3.40', ''], ['Slow-roasted heritage tomato and burrata salad, basil oil', '12.50', 'Sourdough croutons']];
+    await document.fonts.ready;
+    for (const st of ['deco', 'swiss']) {
+      F.values.items = items; F.values.business = 'The Old Harbour Lane Bakery and Roasters';
+      document.querySelector('.mk-style[data-style="' + st + '"]').click();
+      await new Promise((r) => setTimeout(r, 300));
+      for (let i = 0; i < 100 && !document.querySelector('.mk-busy').hidden; i++) await new Promise((r) => setTimeout(r, 100));
+      const res = await M.build('menu', Object.assign({}, F.values), { size: F.size, style: st, images: {} });
+      out[st] = res.pages[0].layers.filter((l) => l.type === 'text').map((l) => ({ id: l.id, name: l.name, text: l.text, x: l.x, y: l.y, w: l.w, h: l.h, size: l.size, font: l.fontFamily || l.font, weight: l.fontWeight || l.weight, tracking: l.letterSpacing || l.tracking || 0, upper: !!(l.uppercase || l.textTransform === 'uppercase') }));
+      out[st + 'W'] = res.pages[0].w || res.pages[0].width;
+    }
+    return out;
+  });
+  /* The dish with the long word gets the full width of the column (its price moves below), so the word is not cut:
+     before, it had the same narrow width as "Tea" beside its price and broke as "SLOW-ROASTE / D". */
+  const dish = built.deco.find((l) => /^Slow-roasted/i.test(l.text)), tea = built.deco.find((l) => /^Tea$/i.test(l.text));
+  h.assert(dish && tea, 'the dishes are on the page');
+  h.assert(dish.w > tea.w + 20, 'the long name has more room than a short one beside its price: ' + Math.round(dish.w) + ' vs ' + Math.round(tea.w));
+  const W = built.swissW, sq = W - 22 * (W / 100);
+  const head = built.swiss.filter((l) => l.y < 16 * (W / 100) && /Harbour|menu/i.test(l.text));
+  h.assert(head.length >= 1, 'the Swiss header was found');
+  head.forEach((l) => h.assert(l.x + l.w <= sq + 1, '“' + l.text.slice(0, 30) + '” stops before the red square: ' + Math.round(l.x + l.w) + ' vs ' + Math.round(sq)));
 };
 
 ['phone', 'desktop'].forEach((vp) => {

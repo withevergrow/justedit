@@ -1019,7 +1019,22 @@
       for (var i = 1; i <= pdf.numPages; i++) jobs.push(pdf.getPage(i).then(function (pg) { return pg.getTextContent(); }));
       return Promise.all(jobs);
     }).then(function (pages) {
-      pre.textContent = pages.map(function (tc) { return tc.items.map(function (it) { return it.str + (it.hasEOL ? '\n' : ''); }).join(''); }).join('\n\n').replace(/\n{3,}/g, '\n\n').trim();
+      /* Lines are told apart by where the text sits, as a parser does. The reader's own end-of-line mark is missing
+         after a very large name (Editorial and the other big-name designs), which ran "Obi" into "Head baker". */
+      pre.textContent = pages.map(function (tc) {
+        var out = '', last = null;
+        tc.items.forEach(function (it) {
+          var t = it.transform || [], y = t[5], x = t[4], size = Math.abs(t[3]) || it.height || 10;
+          if (last && it.str && !/\n$/.test(out)) {
+            var tall = Math.max(size, last.size);
+            if (typeof y === 'number' && Math.abs(y - last.y) > tall * 0.5) out += '\n';
+            else if (typeof x === 'number' && x - last.end > tall * 0.18 && !/\s$/.test(out) && !/^\s/.test(it.str)) out += ' ';
+          }
+          out += it.str + (it.hasEOL ? '\n' : '');
+          if (it.str && typeof y === 'number') last = { y: y, end: x + (it.width || 0), size: size };
+        });
+        return out;
+      }).join('\n\n').replace(/[ \t]+\n/g, '\n').replace(/\n{3,}/g, '\n\n').trim();
     }).catch(function (e) { pre.textContent = 'The PDF could not be read back: ' + (e && e.message ? e.message : e); });
   }
 

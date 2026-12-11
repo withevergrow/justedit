@@ -54,6 +54,13 @@
     sample: { values: {
       names: 'Asha & Rohan', date: '2027-02-14', time: '5 pm', venue: 'The Banyan Courtyard', address: '12 Lake Road, Udaipur',
       message: 'Dinner and dancing to follow.', rsvp: 'Kindly reply by 20 January', link: 'https://example.com/rsvp/asha-rohan', linkKind: 'rsvp', photo: 'sample:soft-02'
+    },
+    /* Each occasion starts with its own words (le-studio-makers.js sampleOf): a child's party never promises dinner and dancing. */
+    styles: {
+      birthday: { names: 'Mia turns 7', time: '3 pm to 5 pm', venue: 'Jungle Jump Play Centre', address: '8 Park Lane, Pune', message: 'Cake, games and a bouncy castle.', rsvp: 'Please reply by 20 January', link: 'https://example.com/rsvp/mia-turns-7' },
+      babyshower: { names: 'Meera', time: '11 am', venue: 'The Garden Room', address: '12 Lake Road, Udaipur', message: 'Brunch, games and good wishes.', rsvp: 'Please reply by 20 January', link: 'https://example.com/rsvp/meera' },
+      housewarming: { names: 'Asha & Rohan', time: '6 pm onwards', venue: 'Flat 4, Lakeview Court', address: '12 Lake Road, Udaipur', message: 'Snacks, drinks and a tour of the new place.', rsvp: 'Let us know if you can come', link: 'https://example.com/rsvp/asha-rohan' },
+      corporate: { names: 'Annual Partner Evening', time: '6.30 pm', venue: 'The Banyan Hall', address: '12 Lake Road, Udaipur', message: 'Drinks and a short programme, then dinner.', rsvp: 'Please confirm by 20 January', link: 'https://example.com/rsvp/partner-evening' }
     } },
     ui: function (F, api) {
       var R = LE.makers.rsvp;

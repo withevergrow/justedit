@@ -541,7 +541,7 @@
     if (op.mix != null) {
       var m = S.mixes.filter(function (x) { return x.id === op.mix; })[0];
       if (!m) { var nm = near(S.mixes, op.mix); throw E('invalid', 'No shape poster "' + String(op.mix).slice(0, 40) + '".' + (nm ? ' Did you mean "' + nm.id + '"?' : '') + ' Mixes: ' + list(S.mixes) + ' (catalog shapegen).', path + '/mix'); }
-      svg = S.compose(m); name = m.name;
+      svg = S.compose(m.mix || m); name = m.name;   /* a catalog entry holds its poster in .mix: passing the entry drew one default shape */
     } else {
       var spec;
       if (op.preset != null) {

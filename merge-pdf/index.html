@@ -271,7 +271,7 @@ function add(list) {
       item.buf = buf;
       return openPdfJs(buf).then(function (pdf) {
         item.pages = pdf.numPages; render();
-        return renderThumb(pdf, 1, 280).then(function (c) { item.thumb = c.toDataURL('image/jpeg', 0.82); pdf.destroy(); render(); });
+        return renderThumb(pdf, 1, Math.round(280 * Math.min(2.5, Math.max(1, window.devicePixelRatio || 1)))).then(function (c) { item.thumb = c.toDataURL('image/jpeg', 0.82); pdf.destroy(); render(); });
       });
     }).catch(function (e) {
       item.pages = 0;

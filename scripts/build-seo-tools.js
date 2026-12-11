@@ -313,7 +313,7 @@ function appSignature() {
           <div class="tl-row">
             <div class="tl-row-head"><label for="thr">Clean the paper</label><output id="thrv" for="thr">160</output></div>
             <input type="range" id="thr" min="60" max="245" step="1" value="160" aria-describedby="thr-h">
-            <p class="tl-help" id="thr-h">Set for you. Move right if grey patches stay, left if thin strokes disappear. <button type="button" class="btn btn-quiet btn-sm" id="reset-thr">Reset</button></p>
+            <p class="tl-help" id="thr-h">Set for you. Move left if grey patches stay, right if thin strokes disappear. <button type="button" class="btn btn-quiet btn-sm" id="reset-thr">Reset</button></p>
           </div>
         </fieldset>
         <p class="tl-private">Works offline. Your bills, IDs, and photos never leave your device.</p>

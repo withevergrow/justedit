@@ -633,6 +633,7 @@
       layout(true); paintPic();
     }
     function pr() { return PRESETS[preset]; }
+    function minZoom() { return cut ? 0.6 : 1; }
     /* the frame keeps the preset's shape; the photo sits under it, panned and zoomed */
     function layout(reset) {
       var p = pr();
@@ -649,7 +650,9 @@
     }
     function clamp() {
       var fw = frame.clientWidth, fh = frame.clientHeight, d = dims(img), k = fit * st.s;
-      var mx = Math.max(0, (d.w * k - fw) / 2), my = Math.max(0, (d.h * k - fh) / 2);
+      /* zoomed out past the frame (only with a plain background): the photo moves inside the frame instead */
+      var mx = Math.abs(d.w * k - fw) / 2, my = Math.abs(d.h * k - fh) / 2;
+      if (!cut) { mx = Math.max(0, (d.w * k - fw) / 2); my = Math.max(0, (d.h * k - fh) / 2); }
       st.x = Math.max(-mx, Math.min(mx, st.x)); st.y = Math.max(-my, Math.min(my, st.y));
     }
     function place() { var k = fit * st.s; pic.style.transform = 'translate(-50%, -50%) translate(' + st.x + 'px,' + st.y + 'px) scale(' + k + ')'; }
@@ -661,6 +664,12 @@
       rendered = c;
       pic.width = d.w; pic.height = d.h; pic.getContext('2d').drawImage(c, 0, 0);
       $('#bg-row', root).classList.toggle('is-off', !cut);
+      /* With a plain background the photo may be zoomed out past the frame: the colour fills the space, so a photo
+         cropped close to the hair can get room above the head. With the original background it must cover the frame. */
+      zoom.min = String(minZoom());
+      frame.style.backgroundColor = cut ? bgc : '';
+      if (st.s < minZoom()) { st.s = minZoom(); zoom.value = st.s; }
+      if (fit) { clamp(); place(); }
     }
     zoom.addEventListener('input', function () { st.s = +zoom.value; clamp(); place(); });
     /* drag to move, wheel or pinch-free zoom slider; keyboard arrows on the frame */
@@ -669,12 +678,12 @@
     frame.addEventListener('pointermove', function (e) { if (!drag) return; st.x = drag.sx + e.clientX - drag.x; st.y = drag.sy + e.clientY - drag.y; clamp(); place(); });
     var end = function () { drag = null; frame.classList.remove('is-drag'); };
     frame.addEventListener('pointerup', end); frame.addEventListener('pointercancel', end);
-    frame.addEventListener('wheel', function (e) { if (!img) return; e.preventDefault(); st.s = Math.max(1, Math.min(4, st.s * (e.deltaY < 0 ? 1.06 : 1 / 1.06))); zoom.value = st.s; clamp(); place(); }, { passive: false });
+    frame.addEventListener('wheel', function (e) { if (!img) return; e.preventDefault(); st.s = Math.max(minZoom(), Math.min(4, st.s * (e.deltaY < 0 ? 1.06 : 1 / 1.06))); zoom.value = st.s; clamp(); place(); }, { passive: false });
     frame.addEventListener('keydown', function (e) {
       var m = { ArrowLeft: [8, 0], ArrowRight: [-8, 0], ArrowUp: [0, 8], ArrowDown: [0, -8] }[e.key];
       if (m && img) { e.preventDefault(); st.x += m[0]; st.y += m[1]; clamp(); place(); }
       if ((e.key === '+' || e.key === '=') && img) { st.s = Math.min(4, st.s + 0.1); zoom.value = st.s; clamp(); place(); }
-      if (e.key === '-' && img) { st.s = Math.max(1, st.s - 0.1); zoom.value = st.s; clamp(); place(); }
+      if (e.key === '-' && img) { st.s = Math.max(minZoom(), st.s - 0.1); zoom.value = st.s; clamp(); place(); }
     });
     window.addEventListener('resize', function () { if (img) layout(false); });
     /* the crop in source pixels, from what the frame shows */
@@ -685,7 +694,11 @@
     };
     function photo() {
       var p = pr(), w = S.mmToPx(p.w), h = S.mmToPx(p.h), r = S._passportCrop();
-      return paint(rendered || img, w, h, { crop: r, bg: bgc });
+      var src = rendered || img, d = dims(src);
+      if (r.x >= -0.5 && r.y >= -0.5 && r.x + r.w <= d.w + 0.5 && r.y + r.h <= d.h + 0.5) return paint(src, w, h, { crop: r, bg: bgc });
+      /* zoomed out: the whole photo is drawn where the frame shows it, on the background colour (a source rectangle
+         outside the picture draws nothing in some Safari versions, so the destination is placed instead) */
+      return paint(src, w, h, { bg: bgc, draw: function (ctx, W) { var k = W / r.w; ctx.drawImage(src, 0, 0, d.w, d.h, -r.x * k, -r.y * k, d.w * k, d.h * k); } });
     }
     S._passportPhoto = photo;
     function sheetInfo() {
@@ -706,7 +719,7 @@
         if (B.isCached && !(await B.isCached(id)) && B.isCached('u2netp') && (await B.isCached('u2netp'))) id = 'u2netp';
         var r = await B.cutout(img, { model: id, onProgress: function (p) { var f = p && !p.stage && !p.cached && p.fraction != null ? p.fraction : null; stateEl.textContent = f != null && f < 1 ? 'Downloading the people model once: ' + Math.round(f * 100) + '%' : 'Finding the person…'; } });
         cut = B.applyMask(img, r.mask, dims(img).w, dims(img).h);
-        stateEl.textContent = 'Background replaced. Pick a colour below.';
+        stateEl.textContent = 'Background replaced. Pick a colour below. Zoom can now go below 1 to add space around the head.';
         if (bgc === '#FFFFFF' || !bgc) bc.set('#FFFFFF', true);
         paintPic();
       } catch (e) {

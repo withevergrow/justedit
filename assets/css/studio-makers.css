@@ -90,7 +90,7 @@
 
 /* Photo picker inside the sheet */
 .mk-picker {
-  position: absolute; left: 0; right: 0; bottom: 0; z-index: 5; display: grid; gap: 10px; max-height: 70%; overflow: auto; padding: 12px 16px 16px;
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 8; display: grid; gap: 10px; max-height: 70%; overflow: auto; padding: 12px 16px 16px;
   background: var(--surface); border-top: 1px solid var(--border); border-radius: 18px 18px 0 0; box-shadow: var(--shadow-lg, 0 -8px 40px rgba(0, 0, 0, 0.2));
 }
 /* the grip: phones only (below 900px the maker is a full-screen sheet and the picker rises from its bottom) */
@@ -334,7 +334,7 @@
 
 /* ---------- Phones, keyboards and messages (Dec 2026) ---------- */
 /* A message while the sheet is open (a photo that could not be read, "Cleared 3 fields") shows above the sheet, not under it. */
-body.mk-open .sx-toast { z-index: 1300; }
+body.mk-open .sx-toast { z-index: 1300; bottom: calc(var(--mk-foot, 140px) + 10px) !important; }   /* the studio places the bar with an inline style */
 /* The sticky preview stays above what scrolls under it (the corner help marks of the style cards sat on top of it). */
 .mk-preview { z-index: 6; }
 /* Why Make it did not make it, and why the preview is not the latest: said in the sheet, with a way on. */
@@ -389,3 +389,8 @@ body.mk-open .sx-toast { z-index: 1300; }
 /* The set-up-your-profile card inside the form scrolls under the sticky preview like the fields do (as a grid item its
    own z-index, meant for its floating form, put it on top of the preview). */
 .mk-form .bp-prompt.is-inline, .mk-body > .bp-prompt.is-inline { z-index: auto; }
+
+/* A maker's own tools above the form (RSVP and calendar) line up with the fields on a phone, not the screen edge. */
+@media (max-width: 899px) {
+  .mk-body > .mk-field { margin: 12px 16px 0; }
+}
