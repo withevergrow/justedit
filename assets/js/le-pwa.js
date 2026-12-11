@@ -942,12 +942,35 @@
     if (window.PS && typeof PS.openPanel === 'function' && document.body.classList.contains('ps-body')) return function () { PS.openPanel('export'); };
     return null;
   }
-  var saidUnsaved = false;
+  var saidUnsaved = false, saidFailed = false;
   function unsaved(reason) {
     if (reason === 'full') { if (Date.now() - lastQuota >= 60e3) { lastQuota = Date.now(); lowSpace(true); } return; }
+    if (reason === 'back') {
+      if (saidFailed) { saidFailed = false; hideNotice('unsaved'); toast('Your saved designs are open again. Your work is being saved on this device.'); }
+      return;
+    }
+    var dl = downloadWork();
+    if (reason === 'failed') {
+      if (saidFailed || saidUnsaved) return;
+      saidFailed = true;
+      emit('unsaved', { reason: 'failed' });
+      /* Download only when there is something open to download */
+      var made = !window.LEStudio || !!(LEStudio.S && LEStudio.S.project);
+      var again = function () {
+        var P = window.LE && LE.project;
+        if (!P || !P.retry) return;
+        P.retry().then(function (ok) { if (!ok) { saidFailed = false; unsaved('failed'); toast('Still not opening. Your saved designs are safe on this device. Reloading this page can help.'); } });
+      };
+      showNotice('unsaved', {
+        icon: ICON.warn,
+        title: 'Your saved designs could not be opened',
+        text: 'They are still on this device. This browser would not open them just now, so new work is not being saved yet. JustEdit keeps trying. ' + 'Download anything new before you close this tab.',
+        actions: [{ label: 'Try again', run: again, primary: true }].concat(dl && made ? [{ label: 'Download', run: dl }] : [])
+      });
+      return;
+    }
     if (saidUnsaved) return;
     saidUnsaved = true;
-    var dl = downloadWork();
     emit('unsaved', { reason: 'off' });
     showNotice('unsaved', {
       icon: ICON.warn,
