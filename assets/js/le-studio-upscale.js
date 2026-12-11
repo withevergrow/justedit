@@ -142,6 +142,7 @@
       if (p.stage === 'start') LE.upscale.gpu().then(function (g) { if (ST.job) ST.job.ep = g ? 'webgpu' : 'wasm'; });
       if (ST.job.paint) ST.job.paint();
     } }).then(function (r) {
+      if (shim && shim.done) { shim.done(); shim = null; }
       unshim();
       ST.job = null;
       ST.result = { canvas: r.canvas, method: r.method, ep: r.ep, ms: r.ms, note: r.note, factor: ST.factor, layer: img.id, src: img.src };

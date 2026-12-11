@@ -63,6 +63,7 @@
     function show() {
       timer = 0;
       if (dead || !target.isConnected) return;
+      if (getComputedStyle(target).position === 'static') target.style.position = 'relative';
       target.insertBefore(host, opts.before && opts.before.parentNode === target ? opts.before : null);
       if (pill) target.insertBefore(pill, host.nextSibling);
       say(); place();

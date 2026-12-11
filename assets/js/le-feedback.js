@@ -684,6 +684,13 @@
     label: function (t) { var P = cur || (last && !last.dead && now() - last.t0 < 3000 ? last : null); if (P) P.label = P.lx = t; return !!P; },
     think: think,
     kit: kit,
+    /* the wave over a picture being worked on (le-orb.js) */
+    wave: function (t, o) {
+      var h, q = [], me = {};
+      ['setProgress', 'setText', 'done', 'stop'].forEach(function (k) { me[k] = function (v) { if (h) h[k](v); else q.push([k, v]); }; });
+      kit(function () { h = LE.wave(t, o); q.forEach(function (a) { h[a[0]](a[1]); }); });
+      return me;
+    },
     ok: ok,
     fail: fail,
     stale: stale,
