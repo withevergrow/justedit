@@ -330,6 +330,9 @@
 #sx-zoom { width: 120px; flex: none; }
 
 /* ---------- Range inputs ---------- */
+/* A slider takes sideways drags only: a finger that comes down on one and moves up or down scrolls the list it is in
+   (le-studio.js puts back the value such a touch changed on its way). Everywhere on the studio's page: sheets, dialogs, editors. */
+.sx-body input[type="range"] { touch-action: pan-y; }
 .sx input[type="range"], .sx-pop input[type="range"], .sx-modal input[type="range"] {
   -webkit-appearance: none; appearance: none;
   height: 22px; background: transparent; margin: 0; cursor: pointer; width: 100%;
@@ -1571,4 +1574,15 @@ select.sx-input { padding-right: 28px; }
 }
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   .sx .sx-panel, .sx .sx-tabs, .sx-pop.is-sheet { transition: none; animation: none; }
+}
+/* ---------- A phone never zooms the page for a field ----------
+   iOS zooms the whole page in when a field whose letters are under 16 px takes the focus, and leaves it zoomed. So on a
+   phone every field of the studio (sheets, popovers, dialogs, the full-screen editors) has 16 px letters, whatever its own
+   rule says. Not the words being typed on the canvas: those are the design's own size. */
+@media (max-width: 767px) and (pointer: coarse), (max-width: 767px) and (hover: none) {
+  .sx-body input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="button"]):not([type="submit"]):not([type="image"]),
+  .sx-body textarea, .sx-body select { font-size: 16px !important; }
+  /* the small number boxes beside sliders keep room for "-100" at that size */
+  .sx-body .pk-slider { grid-template-columns: minmax(0, 1fr) 60px; }
+  .sx-body .pk-slider-v { width: 60px; padding: 0 2px; }
 }

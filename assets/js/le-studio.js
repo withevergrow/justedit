@@ -1032,8 +1032,9 @@
      `rail: { label, icon }`. The phone tab bar shows PRIMARY plus "More", a grid sheet with every other tool. */
   var PRIMARY = ['templates', 'elements', 'text', 'photos'];   /* phone tabs (spec §10): these four + More */
   var SNAPS = ['peek', 'half', 'full'];
-  /* Edit panels open at peek with their quick row, so the photo stays in view (spec §10). */
-  var SHEET_PREF = { fonts: 'full', projects: 'full', export: 'full', recipes: 'peek', history: 'full', adjust: 'peek', filters: 'peek', draw: 'peek' };
+  /* Adjust, Filters and Looks are pages of Edit photo (le-studio-photo.js), which opens at half: their old ids must not
+     say peek here. Before that file had arrived, the first tap on Filters opened a 96 px strip of half a row of cards. */
+  var SHEET_PREF = { fonts: 'full', projects: 'full', export: 'full', history: 'full', draw: 'peek' };
   function iconHtml(name) {
     if (I[name]) return ic(name);
     if (/^\s*</.test(name || '')) return '<svg class="sx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + name + '</svg>';
@@ -1415,6 +1416,41 @@
   });
   window.addEventListener('blur', function () { lostRun(null); });
   window.addEventListener('pagehide', function () { lostRun(null); });
+  /* A scroll that starts on a slider leaves the slider as it was. A finger that lands on a slider's track moves the knob
+     there at once (Chromium), and the knob follows the finger's sideways drift; if the touch then turns out to be a scroll
+     (the browser takes it: pointercancel), the value it had is put back, with the events a change sends. */
+  (function () {
+    var held = null;
+    document.addEventListener('pointerdown', function (e) {
+      held = null;
+      var t = e.target;
+      if (e.pointerType === 'mouse' || !t || !t.matches || !t.matches('input[type="range"]')) return;
+      held = { el: t, v: t.value, id: e.pointerId };
+    }, true);
+    document.addEventListener('pointerup', function () { held = null; }, true);
+    document.addEventListener('pointercancel', function (e) {
+      var k = held;
+      held = null;
+      if (!k || k.id !== e.pointerId || !k.el.isConnected || k.el.value === k.v) return;
+      k.el.value = k.v;
+      guard('slider back', function () {
+        k.el.dispatchEvent(new Event('input', { bubbles: true }));
+        k.el.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+    }, true);
+  })();
+  /* The page itself never scrolls (the editor fills the screen), but iOS slides it up under the keyboard to show a field,
+     and a scrollIntoView can push a body that hides its overflow. Once no field has the focus it goes back to the top, so
+     no strip of the page is left out of reach above the screen. */
+  function pageHome() {
+    var a = document.activeElement;
+    if (a && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.isContentEditable)) return;
+    var de = document.documentElement, b = document.body;
+    if (window.scrollY || window.scrollX || de.scrollTop || b.scrollTop || de.scrollLeft || b.scrollLeft) { window.scrollTo(0, 0); de.scrollTop = de.scrollLeft = 0; b.scrollTop = b.scrollLeft = 0; }
+  }
+  document.addEventListener('focusout', function () { setTimeout(pageHome, 150); });
+  if (window.visualViewport) window.visualViewport.addEventListener('resize', function () { setTimeout(pageHome, 150); });
+  window.addEventListener('scroll', function () { setTimeout(pageHome, 0); }, { passive: true });
   /* Back from another app, out of the back-forward cache, or turned: the page is checked against the state again. */
   document.addEventListener('visibilitychange', function () { if (document.hidden) lostRun(null); else panelSettleSoon(160); });
   window.addEventListener('pageshow', function () { panelSettleSoon(160); });

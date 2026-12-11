@@ -522,9 +522,10 @@
       if (o.close && hgt < s[names[0]] * 0.7) { close(0); return; }
       var best = names[0];
       names.forEach(function (n) { if (Math.abs(hgt - s[n]) < Math.abs(hgt - s[best])) best = n; });
-      /* pulled up past about a third of the way to the full screen: that is what was meant */
+      /* pulled up past about a third of the way to the full screen, or by a thumb's reach (96 px): that is what was meant.
+         A slow pull of 140 px on a tall phone used to fall back to half, which reads as a list that will not scroll. */
       var base = Math.max(s0.h, s.half || 0);
-      if (s.full && hgt > s0.h + 20 && hgt > base + (s.full - base) * 0.35) best = 'full';
+      if (s.full && hgt > s0.h + 20 && hgt > base + Math.min((s.full - base) * 0.35, 96)) best = 'full';
       /* and pulled down from the full screen by a third of the way to half: down, not back up */
       if (best === 'full' && s.half && s0.h >= s.full - 4 && hgt < s.full - (s.full - s.half) * 0.35) best = 'half';
       o.go(best, fl);
