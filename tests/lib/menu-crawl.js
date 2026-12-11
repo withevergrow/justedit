@@ -195,6 +195,7 @@ function install() {
       var x = r.x + r.w * p[0], y = r.y + r.h * p[1];
       if (x < 0 || y < 0 || x >= W || y >= H) return;
       var n = document.elementFromPoint(x, y);
+      if (n && top.kind === 'panel' && n.closest('#sx-tabs')) return;   /* the sheet lies behind the tab bar by design; its last row is checked at the end of the list */
       if (n && !el.contains(n) && !fb(n) && cs(el).pointerEvents !== 'none') { under++; by = clsOf(n); }
     });
     if (under >= 2 && top.kind !== 'mode') m.faults.push('covered by ' + by);
