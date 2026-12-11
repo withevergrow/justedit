@@ -727,7 +727,6 @@ html:root .pk-slider.pk-slider > input[type="range"]::-webkit-slider-thumb {
 .pk-footer > *, #sx-panel-body > .sx-sheet-actions > .btn { flex: 1 1 0; min-width: 0; justify-content: center; }
 .pk-footer > .btn-primary, .pk-footer > .btn-gold, .pk-footer > .is-primary, #sx-panel-body > .sx-sheet-actions > .btn-gold, #sx-panel-body > .sx-sheet-actions > .btn-primary { flex: 2 1 0; }
 .pk-footer > .btn { min-height: 40px; }
-@media (pointer: coarse) { .pk-footer > .btn { min-height: 44px; } }
 .pk-footer-note { margin: 0; font-size: 12px; line-height: 1.45; color: var(--muted); }
 
 /* ---------- 17. Bottom sheets (phone) ---------- */

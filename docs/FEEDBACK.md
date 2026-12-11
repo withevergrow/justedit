@@ -144,6 +144,9 @@ unstyled. WebKit holds the first paint for stylesheets wherever they are, so the
 and the offline worker, Chromium and WebKit, no frame with page content under a missing sheet. A page change shows a slim line along the top edge (`.le-fb-top`) with
 the pressed link's busy state until the next page paints; coming back from the back/forward cache clears both.
 
+A stylesheet a script adds later (a tool's own) still comes after the page's: at the top of `app.js`,
+`document.head.appendChild` puts stylesheets behind the last one in the body on these pages.
+
 ## For features
 
 ```js

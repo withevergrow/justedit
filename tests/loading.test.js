@@ -471,4 +471,21 @@ cases['a panel registered by a deferred module opens through its placeholder; in
   h.assert.noErrors(page);
 };
 
+/* The studios link their stylesheets in the body, under the first-paint block; a script's own go to the head, which is
+   before them. They must still count as the later ones (12 December: 44 px targets and focus rings were lost). */
+cases['a stylesheet a script adds later wins over the page\'s own, as it always did: both studios and the recipe studio'] = async ({ browser, base, h }) => {
+  for (const url of ['/studio/', '/pdf-studio/', '/recipes/studio/']) {
+    const page = await h.open(browser, base, url, 'phone');
+    const r = await page.evaluate(() => {
+      const st = document.createElement('style'), hint = document.createElement('link');
+      hint.rel = 'prefetch'; hint.href = 'x';
+      document.head.appendChild(st); document.head.appendChild(hint);
+      const own = [...document.querySelectorAll('body > link[rel="stylesheet"]:not([data-le-css])')].map((l) => l.sheet), list = [...document.styleSheets];
+      return { last: list.indexOf(st.sheet) === list.length - 1, own: own.length, hint: hint.parentNode === document.head };
+    });
+    h.assert(r.own && r.last && r.hint, url + ': ' + JSON.stringify(r));
+    await page.context().close();
+  }
+};
+
 module.exports = cases;

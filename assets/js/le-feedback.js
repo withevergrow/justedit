@@ -151,7 +151,7 @@
   function foot(n) {
     var el = d.querySelector('#sx-stage,#ps-stage,[data-fb="stage"]');
     if (!el) return null;
-    var nw = n ? n.offsetWidth / 2 + 4 : 0, nh = n ? n.offsetHeight : 0, hs = n ? [].map.call(d.querySelectorAll('.le-h,.sx-mini'), function (h) { return h.getBoundingClientRect(); }) : [], got = null;
+    var nw = n ? n.offsetWidth / 2 + 4 : 0, nh = n ? n.offsetHeight : 0, hs = n ? [].map.call(d.querySelectorAll('.le-h,.sx-mini,.sxk-act,.sxk-tip,#sx-stage>:not(.sx-scene)'), function (h) { return h.getBoundingClientRect(); }).filter(function (h) { return h.height < 120; }) : [], got = null;
     for (var r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = Math.min(r.bottom, w.innerHeight) - 8, t; y > r.top + nh + 8; y -= 8) {
       t = got || d.elementFromPoint(x, y);
       if (!got && !(t && el.contains(t))) continue;
@@ -588,15 +588,15 @@
       ds.set.call(this, v);
     } });
   })(w.HTMLImageElement && w.HTMLImageElement.prototype, w.HTMLImageElement && Object.getOwnPropertyDescriptor(w.HTMLImageElement.prototype, 'src'));
-  if (w.MutationObserver) new MutationObserver(function (recs) {
+  if (w.MutationObserver) [d.head, d.body].forEach(function (n) { new MutationObserver(function (recs) {
     if (!who()) return;
     recs.forEach(function (r) {
       [].forEach.call(r.addedNodes, function (n) {
         if (/le-orb/.test(n.src || n.href)) return;   /* our own */
-        if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && n.rel === 'stylesheet' && !n.hasAttribute('data-le-css'))) until(n, 'code');
+        if ((n.tagName === 'SCRIPT' && n.src && n.parentNode === d.head) || (n.tagName === 'LINK' && n.rel === 'stylesheet' && !n.hasAttribute('data-le-css'))) until(n, 'code');
       });
     });
-  }).observe(d.head, { childList: true });
+  }).observe(n, { childList: true }); });
   var mods = {};
   w.addEventListener('le-load', function (e) {
     var x = e.detail || {}, P = who();

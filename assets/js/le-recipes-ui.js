@@ -1287,8 +1287,10 @@
   var panel = $('rx-panel');
   function setTab(id, opts) {
     opts = opts || {};
-    /* A new tab starts at its top (the panel kept the last tab's scroll, so Save opened half way down, past its buttons). */
-    if (ST.tab !== id) panel.scrollTop = 0;
+    /* A new tab starts at its top (the panel kept the last tab's scroll, so Save opened half way down, past its buttons),
+       and so does a sheet that was closed and is opened again. */
+    var fresh = ST.tab !== id || (phone() && opts.open !== false && !document.body.classList.contains('rx-sheet-on'));
+    if (fresh) panel.scrollTop = 0;
     ST.tab = id;
     panel.dataset.tab = id;
     document.querySelectorAll('.rx-tab').forEach(function (b) { var on = b.dataset.tab === id; b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; });
@@ -1299,6 +1301,7 @@
     if (id === 'save') { paintSave(); refreshJson(); }
     if (id === 'batch') paintBatch();
     if (phone() && opts.open !== false) openSheet();
+    if (fresh) panel.scrollTop = 0;   /* again once the pane is drawn and shown: a hidden box takes no scroll position */
   }
   /* Each opening starts at half (the stylesheet's height); the drag driver, when there is one, is told to measure again. */
   var sheetDrv = null, sheetAt = 'half', sheetMoved = 0;

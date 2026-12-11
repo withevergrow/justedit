@@ -109,19 +109,43 @@
     setPanel(0);
     if (auto) timer = setTimeout(next, 4200);
   }
+  /* A picture with a line to drag. A finger that goes up or down over it is scrolling the page, so under a finger the
+     line follows a sideways drag only (and jumps to a tap); these pictures fill a phone's width, and a scroll that began
+     on one used to pull its line along. A mouse moves the line at once. begin() runs when the line is first taken. */
+  function sideDrag(el, at, begin, end) {
+    var st = null;
+    function take(e) {
+      st.on = true;
+      if (begin) begin(e);
+      try { el.setPointerCapture(e.pointerId); } catch (err) {}
+      at(e);
+    }
+    function done() { if (st && st.on && end) end(); st = null; }
+    el.addEventListener('pointerdown', function (e) {
+      if (e.button || st) return;
+      st = { id: e.pointerId, x: e.clientX, y: e.clientY, on: false };
+      if (e.pointerType !== 'touch') { e.preventDefault(); take(e); }
+    });
+    el.addEventListener('pointermove', function (e) {
+      if (!st || e.pointerId !== st.id) return;
+      if (st.on) { at(e); return; }
+      var dx = Math.abs(e.clientX - st.x), dy = Math.abs(e.clientY - st.y);
+      if (dx > 8 && dx > dy) take(e);
+      else if (dy > 8) st = null;
+    });
+    el.addEventListener('pointerup', function (e) {
+      if (!st || e.pointerId !== st.id) return;
+      if (!st.on) { if (begin) begin(e); at(e); st.on = true; }   /* a tap */
+      done();
+    });
+    el.addEventListener('pointercancel', function (e) { if (st && e.pointerId === st.id) done(); });
+    /* its own capture only: a finger that came down on the film's video is held by the video first, and that hold
+       ending as the line takes over is not the end of the drag */
+    el.addEventListener('lostpointercapture', function (e) { if (st && e.pointerId === st.id && e.target === el) done(); });
+  }
   /* Drag across the film to move the line yourself. */
   if (film) {
-    var dragging = false;
-    var at = function (e) { var r = film.getBoundingClientRect(); if (r.width) setLine(Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)).toFixed(1) + '%', false); };
-    film.addEventListener('pointerdown', function (e) {
-      if (e.button) return;
-      dragging = true;
-      stopAuto();
-      try { film.setPointerCapture(e.pointerId); } catch (err) {}
-      at(e);
-    });
-    film.addEventListener('pointermove', function (e) { if (dragging) at(e); });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { film.addEventListener(t, function () { dragging = false; }); });
+    sideDrag(film, function (e) { var r = film.getBoundingClientRect(); if (r.width) setLine(Math.max(0, Math.min(100, (e.clientX - r.left) / r.width * 100)).toFixed(1) + '%', false); }, stopAuto);
   }
 
   /* ---------- One filled button in view: the header's action steps back while the page's own is on screen ---------- */
@@ -157,21 +181,13 @@
     var range = box.querySelector('.rl-ba-range');
     var drag = false;
     var at = function (e) { var r = box.getBoundingClientRect(); if (r.width) setPair(box, (e.clientX - r.left) / r.width * 100); };
-    box.addEventListener('pointerdown', function (e) {
-      if (e.button) return;
-      e.preventDefault();
+    sideDrag(box, at, function () {
       drag = true;
       box._used = true;
       box.classList.add('is-drag');
-      try { box.setPointerCapture(e.pointerId); } catch (err) {}
-      at(e);
       range.focus({ preventScroll: true });
-    });
-    box.addEventListener('pointermove', function (e) {
-      if (drag) at(e);
-      else if (e.pointerType === 'mouse' && box._hover) at(e);
-    });
-    ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (t) { box.addEventListener(t, function () { drag = false; box.classList.remove('is-drag'); }); });
+    }, function () { drag = false; box.classList.remove('is-drag'); });
+    box.addEventListener('pointermove', function (e) { if (!drag && e.pointerType === 'mouse' && box._hover) at(e); });
     range.addEventListener('input', function () { setPair(box, Number(range.value)); });
     /* With a mouse, the line follows the pointer once the pair has been used. */
     box.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse' && box._used) box._hover = true; });
