@@ -171,7 +171,12 @@
         while (used[k]) { n++; name = f.name.replace(/(\.[^.]+)?$/, ' (' + n + ')$1'); k = name.toLowerCase(); }
         used[k] = 1;
         return f.blob.arrayBuffer().then(function (b) { return { name: name, data: new Uint8Array(b) }; });
-      })).then(function (list) { IT.download(zip(list), zipName || 'pictures.zip', { quiet: true }); return { zip: true }; });
+      })).then(function (list) {
+        var z = zipName || 'pictures.zip';
+        IT.download(zip(list), z, { quiet: true });
+        shareInstead(z, files, list);
+        return { zip: true };
+      });
     }).catch(one);
   };
 
@@ -430,6 +435,14 @@
       }
       return dl0.apply(IT, arguments);
     };
+  }
+  /* A few photos saved as one ZIP: Share still offers the photos themselves, so a phone can save them to Photos. */
+  function shareInstead(zipName, files, list) {
+    if (files.length > 10 || !files.every(function (f) { return /^image\//.test(f.blob.type); })) return;
+    try {
+      var own = files.map(function (f, i) { return { at: Date.now(), file: new File([f.blob], list[i].name, { type: f.blob.type }) }; });
+      recent = recent.filter(function (r) { return r.file.name !== zipName; }).concat(own);
+    } catch (e) { /* no File here: the ZIP is what is shared */ }
   }
   function recentFiles(since) {
     var now = Date.now(), seen = {};

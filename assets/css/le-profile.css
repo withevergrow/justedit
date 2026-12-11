@@ -36,6 +36,7 @@
 .bp-fold > summary::after { content: ''; width: 8px; height: 8px; margin-left: auto; border-right: 2px solid var(--faint); border-bottom: 2px solid var(--faint); transform: rotate(45deg) translateY(-2px); transition: transform var(--dur-1, 150ms); }
 .bp-fold[open] > summary::after { transform: rotate(225deg) translateY(-2px); }
 .bp-count { font-size: 12px; font-weight: 600; color: var(--faint); }
+.bp-card .bp-fold > summary.le-fold-sum { padding: 10px 14px; }   /* le-panelkit draws a fold without sides; here each is a card with its own edge */
 .bp-fold-body { display: grid; gap: 12px; padding: 2px 14px 16px; min-width: 0; }
 
 .bp-field { display: grid; gap: 5px; min-width: 0; }

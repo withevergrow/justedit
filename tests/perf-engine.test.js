@@ -226,6 +226,7 @@ cases['a change from outside during a drag redraws the caches; the low tier free
   const during = await page.evaluate(() => !!(window.LEStudio.scene._gc && window.LEStudio.scene._gc.below && window.LEStudio.scene._gc.below.width));
   await page.mouse.up();
   await page.evaluate(() => window.__frames(3));
+  await page.waitForTimeout(300);   /* the low tier draws at most 30 frames a second, fewer on a busy machine: let the rest frame come */
   const after = await page.evaluate(() => ({ gc: !!window.LEStudio.scene._gc, diff: window.__diff(window.__px(), window.__whole()) }));
   h.assert(during, 'the low tier uses the caches during the drag');
   h.assert(!after.gc, 'and gives them back at rest (kept a few seconds elsewhere: ' + kept + ')');

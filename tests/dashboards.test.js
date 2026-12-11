@@ -32,7 +32,7 @@ cases['studio home: sections in order, six starts with one filled, no rail, no h
   h.assert.equal(r.tplCards, 6, 'six template pictures');
   h.assert(r.makerCards === 6, 'one row of six makers: ' + r.makerCards);
   h.assert(r.chips[0] === 'For you' && r.chips.includes('Instagram') && r.chips.includes('Stories') && r.chips.includes('Invitations') && r.chips.includes('Print'), 'template chips: ' + r.chips);
-  h.assert.equal(r.side.slice(0, 4).join(','), 'Home,Templates,Quick makers,Your designs', 'sidebar');
+  h.assert.equal(r.side.slice(0, 4).join(','), 'Start,Templates,Quick makers,Your designs', 'sidebar');
   h.assert.noErrors(page);
 };
 

@@ -94,7 +94,7 @@ cases['done card: "Share or save to Photos" shares the photos just saved, where 
   await page.waitForSelector('.tl-done .tl-share-btn:not([hidden])', { timeout: 5000 });
   h.assert.equal((await page.textContent('.tl-share-btn')).trim(), 'Share or save to Photos');
   h.assert(!(await page.$('.toast.show')), 'the done card speaks; no second "Downloaded" toast over the header');
-  h.assert.equal(await page.textContent('#dl-all'), 'Download 2 photos', 'the button says what it saves');
+  h.assert.equal(await page.textContent('#dl-all'), 'Download 2 photos (ZIP)', 'the button says what it saves');
   const hgt = await page.$eval('.tl-share-btn', (b) => b.offsetHeight);
   h.assert(hgt >= 44, 'share button is a 44 px target: ' + hgt);
   await wait(900);

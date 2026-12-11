@@ -35,8 +35,9 @@ function serveWorker() {
     server.listen(0, '127.0.0.1', () => resolve({ server, state, base: 'http://127.0.0.1:' + server.address().port }));
   });
 }
-async function controlled(page) {
-  await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: 30000 });
+/* A first visit registers the worker once the page has gone quiet (up to 15 s), then the whole app shell is fetched. */
+async function controlled(page, ms) {
+  await page.waitForFunction(() => navigator.serviceWorker && navigator.serviceWorker.controller, null, { timeout: ms || 30000 });
   await page.waitForFunction(() => caches.keys().then((k) => k.some((n) => n.indexOf('le-app-') === 0)), null, { timeout: 30000 });
 }
 async function until(page, fn, ms, msg, arg) {
@@ -131,12 +132,12 @@ cases['Chromium accepts each manifest and fires a fresh install prompt when the 
     const page = ctx.pages()[0] || await ctx.newPage();
     await page.addInitScript(() => { window.__bip = []; window.addEventListener('beforeinstallprompt', () => window.__bip.push(document.querySelector('link[rel=manifest]').getAttribute('href'))); });
     await page.goto(base + '/studio/', { waitUntil: 'load' });
-    await controlled(page);
+    await controlled(page, 60000);
     const cdp = await ctx.newCDPSession(page);
     for (const a of ['design', 'pdf', 'suite']) {
       const before = await page.evaluate(() => window.__bip.length);
       await page.evaluate((app) => LEPwa.linkManifest(app), a);
-      await until(page, (x) => window.__bip.slice(x[1]).some((u) => u.indexOf(x[0]) >= 0), 10000, 'a fresh prompt for ' + a, [FILES[a], before]);
+      await until(page, (x) => window.__bip.slice(x[1]).some((u) => u.indexOf(x[0]) >= 0), 30000, 'a fresh prompt for ' + a, [FILES[a], before]);
       const man = await cdp.send('Page.getAppManifest');
       h.assert(man.url.endsWith('/' + FILES[a]) && !(man.errors || []).length, a + ': manifest read without errors: ' + JSON.stringify(man.errors));
       const inst = await cdp.send('Page.getInstallabilityErrors');

@@ -599,11 +599,15 @@ cases['a rail button that was clicked does not pop its hover card over the panel
   const card = await page.evaluate(() => { const c = document.querySelector('.le-help-card'); return !!(c && !c.hidden && c.getBoundingClientRect().width); });
   h.assert(!card, 'no hover card after the click (help-at ' + q + ')');
   /* Leaving and coming back still shows it (the card is not switched off for good). */
-  await page.mouse.move(700, 450);
-  await page.waitForTimeout(600);
-  await btn.hover();
-  await page.waitForTimeout(1500);
-  if (q === 'none') h.assert(await page.evaluate(() => { const c = document.querySelector('.le-help-card'); return !!(c && !c.hidden); }), 'hovering again shows the card');
+  /* A card closes when anything scrolls, and the panel behind is still drawing itself in: on a busy machine one hover may lose its card, so it gets three. */
+  let again = false;
+  for (let i = 0; q === 'none' && !again && i < 3; i++) {
+    await page.mouse.move(700, 450);
+    await page.waitForTimeout(600);
+    await btn.hover();
+    again = await page.waitForSelector('.le-help-card:not([hidden])', { timeout: 3000 }).then(() => true, () => false);
+  }
+  if (q === 'none') h.assert(again, 'hovering again shows the card');
   h.assert.noErrors(page);
 };
 

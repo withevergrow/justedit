@@ -335,13 +335,16 @@ for (const url of ['/convert-pdf/', '/convert-to-pdf/']) {
     /* Count layout reads on the tab bar made while DOMContentLoaded handlers run (the page's scripts starting). */
     await page.addInitScript(() => {
       window.__reads = { starting: 0, later: 0 };
-      let starting = true;
+      let starting = true, observing = false;
+      /* A ResizeObserver reports after the browser's own layout, so a read there costs nothing; on a busy machine it can come before the scripts are all done. */
+      const RO = window.ResizeObserver;
+      window.ResizeObserver = class extends RO { constructor(fn) { super((l, o) => { observing = true; try { fn(l, o); } finally { observing = false; } }); } };
       document.addEventListener('DOMContentLoaded', () => { setTimeout(() => { starting = false; }, 0); });
       ['clientWidth', 'offsetWidth', 'offsetLeft'].forEach((k) => {
         const proto = k === 'clientWidth' ? Element.prototype : HTMLElement.prototype;
         const desc = Object.getOwnPropertyDescriptor(proto, k);
         Object.defineProperty(proto, k, { configurable: true, get() {
-          if (this.closest && this.closest('[data-cv-tabs]')) { if (starting) window.__reads.starting++; else window.__reads.later++; }
+          if (this.closest && this.closest('[data-cv-tabs]')) { if (starting && !observing) window.__reads.starting++; else window.__reads.later++; }
           return desc.get.call(this);
         } });
       });

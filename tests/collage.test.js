@@ -471,9 +471,10 @@ cases['attribution line and credits for sourced photos'] = async ({ browser, bas
     await page.waitForSelector('.sx-rep-root', { timeout: 3000 });
     h.assert(await h.noOverflow(page), 'picker overflow');
     await page.evaluate(() => window.LEStudio.closeModal());
+    await page.waitForSelector('.sx-rep-root', { state: 'detached', timeout: 5000 });
     const full = await page.evaluate(() => { const c = window.LEStudio; const l = c.scene.layers().find((x) => x.slot && x.src); const r = c.scene.screenRect(l.id); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
     await page.touchscreen.tap(full.x, full.y);
-    await page.waitForTimeout(200);
+    await page.waitForSelector('.sx-rep-chip[data-mode="touch"] [data-act="replace"]', { timeout: 5000 }).catch(() => {});
     h.assert(await page.isVisible('.sx-rep-chip[data-mode="touch"] [data-act="replace"]'), 'touch Replace affordance');
     h.assert(await page.isVisible('.sx-rep-chip [data-act="move"]'), 'touch Reframe affordance');
     h.assert.noErrors(page);

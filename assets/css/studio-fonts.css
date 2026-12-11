@@ -43,7 +43,7 @@
 .sf-fav[aria-pressed="true"] { color: var(--accent); }
 
 /* Selected text card */
-.sf-current { display: grid; gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md, 14px); background: var(--surface); }
+.sf-current { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; padding: 12px; border: 1px solid var(--line); border-radius: var(--r-md, 14px); background: var(--surface); }
 .sf-cur-head small { display: block; margin-top: 2px; font-size: 12px; font-weight: 600; color: var(--faint); }
 .sf-cur-name { display: block; font-size: 26px; line-height: 1.15; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .sf-cur-weight:empty { display: none; }
