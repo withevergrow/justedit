@@ -1145,7 +1145,7 @@
     n.querySelector('button').onclick = function () { signal.cancelled = true; n.querySelector('span').textContent = 'Stopping…'; };
     host.appendChild(n);
     return {
-      set: function (f, text) { n.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; if (text) n.querySelector('span').textContent = text; },
+      set: function (f, text) { if (window.LE && LE.fb) LE.fb.progress(null, f); n.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; if (text) n.querySelector('span').textContent = text; },
       done: function () { n.remove(); }
     };
   }

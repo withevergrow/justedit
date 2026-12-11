@@ -55,11 +55,18 @@ watched, and a press that finishes at once never shows a wait.
 - **The pressed look does not wait for `:active`**: pointerdown also sets `data-le-down` on the control (browsers hold
   `:active` back under a finger while the touch might be a scroll). Wide rows and cards get `data-le-down="w"`: a
   smaller give, 30 ms later by a delay in the stylesheet, so a scroll does not flash them. No `:has()` in the sheet.
+  A link in a line of text cannot be scaled, so it dims (`data-le-down="i"`). In phone sheets controls dim by
+  `filter: opacity()`, which multiplies with an opacity the control already has.
 - **A control that draws its own wait** (`aria-busy`, or a class `is-busy`, `is-loading`, `is-wait`, `is-working`)
   keeps it: the overlay steps aside and only the following, the words and the watchdog remain.
 - **Sliders**: nothing, unless the frame after a move took over 150 ms; then a thin bar runs on the largest canvas in
   view until 500 ms after the last slow move.
-- **Tool pages**: `LETool`'s `progress(done, total)` also fills the bar on the pressed button.
+- **Real progress on the pressed button**: tool pages' `progress(done, total)`, the Design Studio's export progress
+  and PDF Studio's progress box all pass their share to `LE.fb.progress(null, share)`.
+- **Previews**: a change in a field, switch or select (or a slider let go) that starts work within 400 ms dims the
+  preview it feeds (the element marked `data-fb="preview"`, else the largest canvas or made picture in the same
+  dialog, popover, `[data-fb-root]` or `main`, else on the page) under a slow sweep until the work ends. A change that
+  starts no work shows nothing; nothing is said.
 - **Reduced motion**: no scale, no moving bar, no shake; the veil, the still bar, the tick and the words still show.
 - **Screen readers**: `aria-busy` on the control; one polite live region says the 1 s sentence, the 8 s sentence, a
   failure, and a done word. Nothing else is announced.
@@ -91,5 +98,6 @@ for images, and `LE.fb.stale` for previews.
   gradient maker, with the CPU slowed 6x and a slow 3G link (`--lean`: a third of the surfaces), and lists controls with no press look, with nothing
   visible within 150 ms of the click, and with a wait that did not end. `--off` runs it without the system (the
   "before"). Results and pictures of flagged controls go to `../feedbackshots/`.
+- `--browser webkit` runs the same presses in WebKit (no throttle there; a held mouse button stands in for the finger).
 - `node tests/qa/feedback-shots.js` photographs every state, light and dark, phone and desktop.
 - `node tests/run.js feedback` is the fast version and the behaviour tests.
