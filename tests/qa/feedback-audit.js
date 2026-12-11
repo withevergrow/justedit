@@ -235,7 +235,10 @@ async function run(o) {
   let base = o.base || arg('base', ''), server = null;
   if (!base) { const s = await h.serve(); base = s.base; server = s.server; }
   fs.mkdirSync(SHOTS, { recursive: true });
-  const browser = o.browser || await chromium.launch();
+  /* --browser webkit: the same presses in WebKit. It has no CPU or network throttle and no held touch, so the press is a
+     held mouse button at the same point and the page runs at full speed. */
+  const WK = (o.browserName || arg('browser', 'chromium')) === 'webkit';
+  const browser = o.browser || await (WK ? require('playwright').webkit : chromium).launch();
   const vp = h.VIEWPORTS[VP];
   const helper = await (await browser.newContext()).newPage();
   const list = surfaces().filter((s) => !ONLY || ONLY.test(s.name)).filter((_, i) => i % SHARD[1] === SHARD[0]);
@@ -257,7 +260,11 @@ async function run(o) {
     page.on('dialog', (d) => d.dismiss().catch(() => {}));
     page.on('filechooser', () => {});
     page.setDefaultTimeout(15000);
-    const cdp = await ctx.newCDPSession(page);
+    const cdp = !WK ? await ctx.newCDPSession(page) : { send: async (m, a) => {
+      if (m === 'Page.captureScreenshot') return { data: (await page.screenshot()).toString('base64') };
+      if (m === 'Input.dispatchTouchEvent') { if (a.type === 'touchStart') { await page.mouse.move(a.touchPoints[0].x, a.touchPoints[0].y); await page.mouse.down(); } else if (a.type === 'touchEnd') await page.mouse.up(); }
+      return {};
+    } };
     const sres = { surface: S.name, url: S.url, items: [], skipped: '' };
     results.push(sres);
     const load = async () => {

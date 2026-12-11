@@ -244,7 +244,7 @@
   if (w.PerformanceObserver) try { new w.PerformanceObserver(function () { var t = now(); live.forEach(function (P) { P.life = t; }); }).observe({ type: 'resource' }); } catch (e) {}
   var cap = { capture: true, passive: true };
   d.addEventListener('touchstart', function () {}, cap);
-  d.addEventListener('pointerdown', function (e) {
+  w.addEventListener('pointerdown', function (e) {
     touch = e.pointerType === 'touch';
     if (e.button || !e.isPrimary) return;
     var t = tap(e.target);
@@ -255,7 +255,8 @@
     /* A finger: browsers hold :active back for a moment in case it is a scroll. A button-sized control answers at once. */
     /* A finger: browsers hold :active back in case it is a scroll. A button-sized control answers at once, a wide one
        30 ms later (a delay in the stylesheet, so a busy page cannot hold it up). */
-    t.setAttribute('data-le-down', t.offsetHeight < 120 && t.offsetWidth < w.innerWidth * 0.7 ? '' : 'w');
+    /* (a link in a line of text cannot be scaled: it dims) */
+    t.setAttribute('data-le-down', getComputedStyle(t).display === 'inline' ? 'i' : t.offsetHeight < 200 && t.offsetWidth < w.innerWidth * 0.7 ? '' : 'w');
     P.h = setTimeout(function () { if (down === P && !P.c && P.o) P.o.style.animationPlayState = 'paused'; }, 120);
   }, cap);
   function soft(t) { all(function (P) { if (P.b && P.el !== t && P.n > 0 && P.n === P.pn) clear(P); }); }
@@ -268,8 +269,8 @@
     if (P.o) P.o.style.animationPlayState = '';
     setTimeout(function () { if (!P.c && !P.b && !P.tk && !P.dead) clear(P); if (down === P) down = null; }, 0);
   }
-  d.addEventListener('pointerup', up, cap);
-  d.addEventListener('pointercancel', up, cap);
+  w.addEventListener('pointerup', up, cap);
+  w.addEventListener('pointercancel', up, cap);
   function open(P) {
     P.c = 1;
     P.pick = 0;
