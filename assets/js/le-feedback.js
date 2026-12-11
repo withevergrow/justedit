@@ -40,6 +40,7 @@
   }
   function place(P) {
     var r = P.el.getBoundingClientRect(), s = P.o.style;
+    if (P.o.parentNode === P.el) return r;
     if (s.position) { pin(P.o, r); return r; }
     s.left = r.left + 'px'; s.top = r.top + 'px'; s.width = r.width + 'px'; s.height = r.height + 'px';
     return r;
@@ -76,7 +77,8 @@
     if (/is-stale|is-sweep/.test(o.className)) {
       o.style.position = 'absolute';
       o.style.zIndex = /^-?\d+$/.test(cs.zIndex) ? cs.zIndex : 'auto';
-      (el.parentElement.tagName === 'PICTURE' ? el.parentElement : el).insertAdjacentElement('afterend', o);
+      if (el.parentNode.className === 'le-pins') { o.style.cssText += ';inset:0;border-radius:inherit'; el.appendChild(o); }
+      else (el.parentElement.tagName === 'PICTURE' ? el.parentElement : el).insertAdjacentElement('afterend', o);
       dress(o, r.width < 200);
     } else put(o, el);
     place(P);
@@ -164,13 +166,12 @@
   function at(P, sel) {
     var c = w.LEStudio, sc = c && c.scene, r = null, id, n;
     if (!sc || !sc.el || !c.S || !c.S.project) return null;
-    try { id = sc.selection()[0]; r = id && sel && P.el.closest('#sx-panel,#sx-tool,#sx-mini') ? sc.screenRect(id) : sc.pageRect(); } catch (e) {}
+    try { id = sc.selection()[0]; r = id && sel && P.el.closest('#sx-panel,#sx-tool,#sx-mini') ? sc.screenRect(id) : sc.pageRect(id = null); } catch (e) {}
     if (!r || !(r.width > 40)) return null;
     n = d.createElement('div');
     n.className = 'le-fb-at';
     n.style.pointerEvents = 'none';
-    sc.el.appendChild(n);
-    pin(n, r);
+    sc.pin(n, id);
     return n;
   }
   function sweep(P) {
@@ -633,8 +634,7 @@
       var n = d.createElement('div'), out = (s.__fbMs || 0) < WAIT ? go() : frame().then(go);
       n.style.pointerEvents = 'none';
       n.className = 'le-fb-at';
-      s.el.appendChild(n);
-      pin(n, r);
+      s.pin(n, layer.id);
       s.__fbOn = 1;
       var off = function () { s.__fbOn = 0; n.remove(); LE.fb.clear(n); };
       LE.fb.stale(n, out);

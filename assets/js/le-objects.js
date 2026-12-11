@@ -157,6 +157,7 @@
 
   function r2(n) { return Math.round(n * 100) / 100; }
 
+  var pinSeq = 0;
   function roundedPath(w, h, r) {
     r = Math.max(0, Math.min(num(r, 0), w / 2, h / 2));
     if (r <= 0) return 'M0 0H' + r2(w) + 'V' + r2(h) + 'H0Z';
@@ -3291,13 +3292,15 @@
     if (!this._viewOn) { this._viewOn = true; this._viewAt = now; if (this._pvT) { clearTimeout(this._pvT); this._pvT = 0; } }
     if (this._viewT) clearTimeout(this._viewT);
     this._viewT = setTimeout(function () { self._viewT = 0; self._viewRest(); }, 120);
-    if (now - this._viewAt > Math.max(150, 8 * (this._viewCost || 0))) { this._viewAt = now; this._markView(); return; }
     var k = this._zoom / this._dz, x = this._panX - k * this._dpx, y = this._panY - k * this._dpy;
     var st = this._canvas.style, t = 'translate(' + x + 'px,' + y + 'px) scale(' + k + ')';
     if (!this._pv) { this._pv = true; st.transformOrigin = '0 0'; st.willChange = 'transform'; }
     st.transform = t;
     if (this._fd && this._fd.a) this._fd.c.style.transform = t;   /* a fade still running is in the frame's own space: it goes with it */
     this._bkShow();
+    /* Time for a sharp frame. The preview above is set first all the same: a redraw asked for from inside a frame comes a
+       frame later, and the handles and the working overlay (pin) are already at the new view. */
+    if (now - this._viewAt > Math.max(150, 8 * (this._viewCost || 0))) { this._viewAt = now; this._markView(); }
   };
   P._viewRest = function () {
     var self = this;
@@ -4551,6 +4554,86 @@
     }
     if (this._editing) this._placeEditor();
     this._paintGuides();
+    if (this._pins && this._pins.length) this._placePins();
+  };
+  /* pin(el, id): el lies in the scene's own layer of handles, exactly over layer id (its size, turn, corners and mask, cut
+     off at the page's edge as the canvas cuts it), or over the page when id is null. It moves with the view, the layer
+     and a sheet that holds the frame, in the same frame as the canvas: no measuring, no loop. Under the handles; it takes
+     no touches. Removing el ends the pin; so does the function it returns. Used by the working overlay (docs/FEEDBACK.md). */
+  P.pin = function (el, id) {
+    if (!el || this._dead) return function () {};
+    var pins = this._pins || (this._pins = []), p = { el: el, id: id == null ? null : id };
+    var pg = this._pinPage;
+    if (!pg) {
+      pg = this._pinPage = document.createElement('div');
+      pg.className = 'le-pins';
+      pg.setAttribute('aria-hidden', 'true');
+      pg.style.cssText = 'position:absolute;left:0;top:0;overflow:hidden;pointer-events:none;z-index:0;transform-origin:0 0';
+    }
+    if (pg.parentNode !== this._overlay) this._overlay.insertBefore(pg, this._overlay.firstChild);
+    el.style.position = 'absolute';
+    el.style.left = '0';
+    el.style.top = '0';
+    el.style.pointerEvents = 'none';
+    el.style.overflow = 'hidden';
+    el.style.transformOrigin = '50% 50%';
+    pg.appendChild(el);
+    pins.push(p);
+    this._asDrawn(this._placePins);
+    return function () { var i = pins.indexOf(p); if (i >= 0) pins.splice(i, 1); if (p.svg) p.svg.remove(); if (el.parentNode === pg) el.remove(); };
+  };
+  P._placePins = function () {
+    var pins = this._pins, z = this._zoom, pg = this._pinPage, d = this._doc, dpr = global.devicePixelRatio || 1;
+    var R = function (v) { return Math.round(v * dpr) / dpr; };
+    /* the page, in whole device pixels; a layer's place is rounded on its own and then made relative, so the two
+       roundings never add up */
+    var o = this._docToCss(0, 0), ox = R(o.x), oy = R(o.y);
+    this._box(pg, ox, oy, d.width * z, d.height * z, 0);
+    for (var i = pins.length - 1; i >= 0; i--) {
+      var p = pins[i], el = p.el, layer = p.id == null ? null : this._find(p.id);
+      if (el.parentNode !== pg) { pins.splice(i, 1); if (p.svg) p.svg.remove(); continue; }
+      if (p.id != null && !layer) { if (el.style.display !== 'none') el.style.display = 'none'; continue; }
+      if (el.style.display === 'none') el.style.display = '';
+      var box = layer || { x: 0, y: 0, w: d.width, h: d.height };
+      /* _box turns about the centre: the transform's origin is the box's middle */
+      var c = this._docToCss(box.x + box.w / 2, box.y + box.h / 2), w = box.w * z, h = box.h * z;
+      this._box(el, R(c.x - w / 2) - ox, R(c.y - h / 2) - oy, w, h, layer && layer.type !== 'group' ? layer.rotation || 0 : 0);
+      this._pinShape(p, layer, z);
+    }
+    if (!pins.length) pg.remove();
+  };
+  /* The layer's corners as a radius; a mask shape or a drawn mask as a clip in the box's own fractions (so a zoom only
+     scales it). */
+  P._pinShape = function (p, layer, z) {
+    var el = p.el, d = '', rad = '';
+    if (layer && layer.type === 'image') {
+      d = sanitizeMaskPath(layer.maskPath) || '';
+      if (!d && layer.mask && layer.mask !== 'none') {
+        var spec = findShape(layer.mask);
+        try { d = spec && spec.path ? spec.path(layer.w, layer.h, { radius: layer.radius, cells: layer.maskCells }) : ''; } catch (e) { d = ''; }
+        if (typeof d !== 'string') d = '';
+      }
+      if (!d && layer.radius > 0) rad = Math.min(layer.radius, layer.w / 2, layer.h / 2) * z + 'px';
+    }
+    if (el.style.borderRadius !== rad) el.style.borderRadius = rad;
+    var key = d ? d + '|' + layer.w + '|' + layer.h + (layer.flipX ? '|x' : '') + (layer.flipY ? '|y' : '') : '';
+    if (p.key === key) return;
+    p.key = key;
+    if (!d) { el.style.clipPath = el.style.webkitClipPath = ''; if (p.svg) { p.svg.remove(); p.svg = null; } return; }
+    var NS = 'http://www.w3.org/2000/svg', id = p.cid || (p.cid = 'le-pin-' + (++pinSeq));
+    if (!p.svg) {
+      p.svg = document.createElementNS(NS, 'svg');
+      p.svg.setAttribute('width', '0'); p.svg.setAttribute('height', '0'); p.svg.setAttribute('aria-hidden', 'true');
+      p.svg.style.position = 'absolute';
+      p.svg.innerHTML = '<clipPath id="' + id + '" clipPathUnits="objectBoundingBox"><path/></clipPath>';
+      this._overlay.appendChild(p.svg);
+    }
+    var sx = 1 / layer.w, sy = 1 / layer.h;
+    var t = 'scale(' + (layer.flipX ? -sx : sx) + ' ' + (layer.flipY ? -sy : sy) + ')' + (layer.flipX || layer.flipY ? ' translate(' + (layer.flipX ? -layer.w : 0) + ' ' + (layer.flipY ? -layer.h : 0) + ')' : '');
+    var path = p.svg.querySelector('path');
+    path.setAttribute('d', d);
+    path.setAttribute('transform', t);
+    el.style.clipPath = el.style.webkitClipPath = 'url(#' + id + ')';
   };
   /* Handles fit the object: edge handles only where there is room (so the middle of a small heading stays draggable), corner
      hit areas move outward on tiny objects, and the rotate knob flips below (or inside) when the top of the view would clip it.
