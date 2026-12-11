@@ -199,6 +199,7 @@ Not included, by design: LibRaw-demosaic-pack-GPL2 and LibRaw-demosaic-pack-GPL3
 | libde265 (HEVC decoder inside the same wasm file) | 1.0.15 | **LGPL-3.0** | compiled into `assets/vendor/heic-decoder/libheif.wasm`; licence text `assets/vendor/licenses/libde265-COPYING.txt` | https://github.com/strukturag/libde265/releases/tag/v1.0.15 |
 | Emscripten runtime inside the module (JavaScript loader, musl libc, libc++, libc++abi, compiler-rt) | 3.1.61 | MIT or UIUC/NCSA (Emscripten); MIT (musl); Apache-2.0 with LLVM exception (libc++, libc++abi, compiler-rt) | `assets/vendor/heic-decoder/libheif.js` and compiled into `libheif.wasm`; texts in `assets/vendor/licenses/emscripten-runtime-LICENSES.txt` | https://github.com/emscripten-core/emscripten |
 | HEIC bridge worker and loader | JustEdit's own code | same terms as the rest of JustEdit's code | `assets/vendor/heic-decoder/heic-decoder-worker.js`, `assets/js/le-heic.js` | this repository |
+| Photo to art (sketch, painting and other styles) | JustEdit's own code, written from published papers (named in `docs/ART.md`); no third-party code, no model | same terms as the rest of JustEdit's code | `assets/js/le-art.js`, `assets/js/le-art-ui.js`, `assets/js/le-tool-art.js`, `assets/js/le-studio-art.js` | this repository |
 
 Not included, by design: AOM (AV1), OpenJPEG (JPEG 2000), x265 and every other optional codec. JustEdit uses the module only to read photos.
 
