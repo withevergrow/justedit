@@ -431,10 +431,10 @@
    beside it. The line slides away as the content scrolls down and comes back on the way up (le-studio.js, sheetTopAway). */
 @media (max-width: 767px) {
   .sx .sx-sheet-grip { height: 16px; margin-bottom: -8px; position: relative; z-index: 8; }
-  .sx .sx-panel { background-clip: padding-box; }
+  /* One solid colour: the sheet can cover the whole page, so nothing shows through its lists, and its sticky rows match. */
+  #sx-panel.sx-panel { background: var(--surface) !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+  #sx-panel, #sx-panel-body, #sx-panel-body .pk-page { --pk-sticky-bg: var(--surface); --pk-sticky-layer: linear-gradient(transparent, transparent); }
   #sx-panel-body > .sx-sticky, #sx-panel-body > .pk-page > .sx-sticky, #sx-panel-body .sf-bar.sx-sticky { padding-bottom: 8px; }
-  #sx-panel-body :is(.sx-sticky, .el-head, .sxe-tabs, .s3-bar) { transition: transform 0.2s var(--ease-out, ease) !important; }
-  .is-top-away #sx-panel-body :is(.sx-sticky, .el-head, .sxe-tabs, .s3-bar) { transform: translateY(calc(-100% - 8px)); }
 
   /* Tabs that name the panel's parts (Templates | Layouts | Resize, Layers | Arrange) stand where the title was. */
   #sx-panel:has(> #sx-panel-body:not(.pk-drilled) > .pk-sticky:first-child > .pk-seg:first-child) #sx-panel-head { position: absolute; left: 0; right: 0; top: 8px; z-index: 7; background: none; box-shadow: none !important; pointer-events: none; }
@@ -444,7 +444,11 @@
   #sx-panel-body:not(.pk-drilled) > .pk-sticky:first-child > .pk-seg:first-child { margin-right: 122px; }
   #sx-panel-body:not(.pk-drilled) > .pk-sticky:first-child > .pk-seg:first-child button { padding-inline: 4px; font-size: 13px; }
 
-  /* Search and chips on one scrolling line. The field stays at the left edge while the chips scroll under it. */
+}
+@media (max-width: 767px), (max-height: 480px) {
+  #sx-panel-body :is(.sx-sticky, .el-head, .sxe-tabs, .s3-bar) { transition: transform 0.2s var(--ease-out, ease) !important; }
+  .is-top-away #sx-panel-body :is(.sx-sticky, .el-head, .sxe-tabs, .s3-bar) { transform: translateY(calc(-100% - 8px)); }
+  /* Search and chips on one scrolling line (also on a phone held sideways). The field stays at the left edge while the chips scroll under it. */
   #sx-panel-body .pk-sticky:has(> .pk-search):has(> :is(.pk-chips, .ph-chips)), #sx-panel-body .tpg-top, #sx-panel-body .sf-bar {
     display: flex; align-items: center; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none;
   }
@@ -456,14 +460,14 @@
   #sx-panel-body :is(.pk-sticky:has(> :is(.pk-chips, .ph-chips)) > .pk-search, .tpg-search, .sf-search) {
     position: sticky; left: 0; z-index: 2; flex: none; width: 136px; border-radius: 12px; background: var(--pk-sticky-bg, var(--surface)); box-shadow: 0 0 0 4px var(--pk-sticky-bg, var(--surface)); transition: width 0.18s var(--ease-out, ease);
   }
-  #sx-panel-body :is(.pk-sticky:has(> :is(.pk-chips, .ph-chips)) > .pk-search, .tpg-search, .sf-search):is(:focus-within, .has-value) { width: calc(100vw - 2 * var(--pk-pad)); }
+  #sx-panel-body :is(.pk-sticky:has(> :is(.pk-chips, .ph-chips)) > .pk-search, .tpg-search, .sf-search):is(:focus-within, .has-value) { width: 100%; }
   /* Looks: its tabs, Compare, search and kinds share the one scrolling line. */
   #sx-panel-body .pk-sticky:has(> .ph-tools:not([hidden]) > .pk-search) { display: flex; align-items: center; gap: 6px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
   #sx-panel-body .pk-sticky:has(> .ph-tools:not([hidden]) > .pk-search) > :is(.ph-segrow, .ph-tools) { display: contents; }
   #sx-panel-body .pk-sticky:has(> .ph-tools:not([hidden]) > .pk-search) > * > * { flex: none; margin: 0; }
   #sx-panel-body .ph-tools:not([hidden]) > .pk-chips { overflow: visible; padding: 0; -webkit-mask: none; mask: none; }
   #sx-panel-body .ph-tools:not([hidden]) > .pk-search { width: 136px; transition: width 0.18s var(--ease-out, ease); }
-  #sx-panel-body .ph-tools:not([hidden]) > .pk-search:is(:focus-within, .has-value) { width: calc(100vw - 2 * var(--pk-pad)); }
+  #sx-panel-body .ph-tools:not([hidden]) > .pk-search:is(:focus-within, .has-value) { width: 100%; }
   /* The pages' actions: one row that scrolls. */
   #sx-panel-body .pk-sticky > .sxp-bar:not(.is-multi) { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
   #sx-panel-body .pk-sticky > .sxp-bar:not(.is-multi) > * { flex: none; width: auto; }

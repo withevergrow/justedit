@@ -104,6 +104,8 @@
     }).map(function (n) { return n.getBoundingClientRect(); });
     var bottom = vw <= 640 ? 76 : gap, top = vw <= 640 ? 64 : 72;
     var cand = [{ r: 1, b: bottom }, { l: 1, b: bottom }, { r: 1, t: top }, { l: 1, t: top }];
+    /* a phone's sheet keeps its main button at the bottom: just above it is often free (an estimate, a note) */
+    if (vw <= 640) d.querySelectorAll('.pk-footer, [class*="foot"] .btn-primary, .sx-panel-body .btn-primary, .sx-panel-body .btn-gold').forEach(function (n) { var b = n.getBoundingClientRect(); if (b.height && b.top > vh * 0.4 && b.top < vh) cand.push({ r: 1, b: vh - b.top + 8 }); });
     var best = null;
     cand.forEach(function (c) {
       var w = r.width, h = r.height;
@@ -114,6 +116,7 @@
     var c = best.c;
     el.style.left = vw <= 640 ? '' : c.l ? gap + 'px' : 'auto';
     el.style.right = c.l && vw > 640 ? 'auto' : '';
+    if (vw <= 640 && c.t == null) el.style.bottom = c.b + 'px';
     if (c.t != null) { el.style.top = c.t + 'px'; el.style.bottom = 'auto'; }
   }
 

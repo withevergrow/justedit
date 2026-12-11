@@ -451,6 +451,9 @@
       if (o.close && hgt < s[names[0]] * 0.7) { close(0); return; }
       var best = names[0];
       names.forEach(function (n) { if (Math.abs(hgt - s[n]) < Math.abs(hgt - s[best])) best = n; });
+      /* pulled up past about a third of the way to the full screen: that is what was meant */
+      var base = Math.max(s0.h, s.half || 0);
+      if (s.full && hgt > s0.h + 20 && hgt > base + (s.full - base) * 0.35) best = 'full';
       o.go(best, fl);
     }
     handles.forEach(function (n) {

@@ -128,7 +128,7 @@ cases['phone 360 px: the remover is labelled with its name in the label, and Fil
   });
   h.assert(r.filters, 'Filters is on the toolbar at 360 px: ' + JSON.stringify(r));
   /* WP1 (spec §10): every phone toolbar button is labelled. The short label is the start of the accessible name (label in name). */
-  h.assert(r.cut && r.text === 'Cut out' && r.label.indexOf(r.text) === 0 && /remove background/i.test(r.label), 'remover button is labelled and its accessible name starts with the label: ' + JSON.stringify(r));
+  h.assert(r.cut && r.text === 'Remove background' && r.label.indexOf(r.text) === 0 && /remove background/i.test(r.label), 'remover button is labelled and its accessible name starts with the label: ' + JSON.stringify(r));
   h.assert.noErrors(page);
 };
 

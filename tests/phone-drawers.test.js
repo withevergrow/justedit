@@ -174,4 +174,39 @@ cases['phone: site dialogs, the gallery and Recipes reach the full screen'] = as
   h.assert.equal(out.join('\n'), '', 'drawers that do not reach the full screen');
 };
 
+cases['phone: the search line slides away on the way down, comes back on the way up, and grows when it is used'] = async ({ browser, base, h }) => {
+  const page = await h.openPhotoDesign(browser, base, 'phone');
+  await page.evaluate(() => window.LEStudio.openPanel('templates', { sheet: 'full' }));
+  await page.waitForSelector('#sx-panel-body .tpg-search input');
+  await page.waitForTimeout(800);
+  const line = () => page.evaluate(() => { const r = document.querySelector('#sx-panel-body .tpg-search').getBoundingClientRect(); return { bottom: Math.round(r.bottom), w: Math.round(r.width) }; });
+  const to = async (y) => { await page.evaluate((v) => { document.querySelector('#sx-panel-body').scrollTop = v; }, y); await page.waitForTimeout(450); };
+  const a = await line();
+  await to(300); await to(500);
+  const b = await line();
+  h.assert(b.bottom < 60, 'out of the way while scrolling down: ' + b.bottom);
+  await to(420);
+  const c = await line();
+  h.assert(Math.abs(c.bottom - a.bottom) <= 8, 'back on the way up: ' + a.bottom + ' / ' + c.bottom);
+  await page.locator('#sx-panel-body .tpg-search input').focus();
+  await page.waitForTimeout(400);
+  h.assert((await line()).w > 300, 'the field takes the whole line when used: ' + JSON.stringify(await line()));
+  await page.context().close();
+};
+
+cases['phone: one message at a time'] = async ({ browser, base, h }) => {
+  const page = await h.openPhotoDesign(browser, base, 'phone');
+  await page.evaluate(() => { window.LEStudio.toast('First', { ms: 9000 }); window.IT.toast('Second', 9000); });
+  await page.waitForTimeout(500);
+  const on = () => page.evaluate(() => [...document.querySelectorAll('.toast.show, .sx-toast.is-on, .le-done.is-in')].map((n) => n.className.split(' ')[0]).join());
+  h.assert.equal(await on(), 'toast');
+  await page.evaluate(() => new Promise((r) => window.IT.loadDone(() => { window.LE.done.show({ name: 'a.png' }); r(); })));
+  await page.waitForTimeout(500);
+  h.assert.equal(await on(), 'le-done');
+  await page.evaluate(() => window.LEStudio.toast('Third', { action: { label: 'Undo', fn: () => {} } }));
+  await page.waitForTimeout(500);
+  h.assert.equal(await on(), 'sx-toast');
+  await page.context().close();
+};
+
 module.exports = cases;

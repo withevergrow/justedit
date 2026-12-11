@@ -27,9 +27,11 @@ async function setup(h, browser, base, vp, ids, opts) {
   return page;
 }
 const pagesOf = (page) => page.evaluate(() => { const c = window.LEStudio; c.syncProject(); return c.S.project.pages.map((p) => ({ w: p.width, h: p.height, name: p.name || '', ids: (p.layers || []).map((l) => l.id), layers: (p.layers || []).map((l) => ({ type: l.type, name: l.name, text: l.text, x: Math.round(l.x), y: Math.round(l.y), w: Math.round(l.w), h: Math.round(l.h) })), carousel: !!p.carousel, print: p.print || null, id: p.id || null })); });
-async function openResize(page) {
+/* The card opens on Resize this page (what people mean); most cases here are about the copies. */
+async function openResize(page, mode) {
   await page.evaluate(() => window.LEStudio.openPanel('design', { tab: 'sizes' }));
   await page.waitForSelector(CARD, { timeout: 15000 });
+  if (mode !== 'as-is') await page.click(CARD + ' .rc-mode [data-mode="copy"]');
   await page.waitForTimeout(150);
 }
 
@@ -303,17 +305,12 @@ cases['the sizes are tick boxes in a wrapping grid: Add N pages adds only the ti
 
 cases['Resize this page: replaces the open page in place at the picked size, one Undo takes it back'] = async ({ browser, base, h }) => {
   const page = await setup(h, browser, base, 'desktop', ['ig-story', 'li-post']);
-  await openResize(page);
+  await openResize(page, 'as-is');
   const modes = await page.$$eval(CARD + ' .rc-mode [role=radio]', (l) => l.map((b) => b.textContent.trim() + ':' + b.getAttribute('aria-checked')));
-  h.assert.equal(JSON.stringify(modes), JSON.stringify(['Copy to new pages:true', 'Resize this page:false']), 'both options are on offer');
+  h.assert.equal(JSON.stringify(modes), JSON.stringify(['Resize this page:true', 'Make copies:false']), 'both options are on offer');
   const before = await pagesOf(page);
-  await page.click(CARD + ' .rc-mode [data-mode="replace"]');
-  h.assert.equal((await ticked(page)).length, 1, 'one size at a time');
-  await page.click(CARD + ' .rc-item[data-size="li-post"]');
-  h.assert.equal(JSON.stringify(await ticked(page)), JSON.stringify(['li-post']), 'the picked size');
   const li = await page.evaluate(() => { const z = window.LEStudio.SIZES.filter((s) => s.id === 'li-post')[0]; return { w: z.w, h: z.h }; });
-  h.assert.equal((await page.locator(CARD + ' .rc-go').textContent()).trim(), 'Resize this page to ' + li.w + ' × ' + li.h, 'the button names the size');
-  await page.click(CARD + ' .rc-go');
+  await page.click(CARD + ' .rc-item[data-size="li-post"]');   /* one tap does it */
   await page.waitForFunction((w) => window.LEStudio.doc().width === w, li.w, { timeout: 8000 });
   const after = await pagesOf(page);
   h.assert.equal(after.length, 1, 'no page added: this page was replaced');

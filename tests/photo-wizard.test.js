@@ -62,9 +62,13 @@ const focused = (page) => page.evaluate(() => { const a = document.activeElement
 
 const cases = {};
 
-cases['first run: opening Photos shows the setup once; nothing is sent before Continue; Continue is the one answer; libraries, done, never again'] = async ({ browser, base, h }) => {
+cases['the setup never opens by itself; opened, nothing is sent before Continue; Continue is the one answer; libraries, done'] = async ({ browser, base, h }) => {
   const { page, net } = await setup(browser, base, h, 'desktop');
   await h.openPanel(page, 'photos');
+  await page.waitForSelector('#sx-panel-body .ph-search input');
+  await page.waitForTimeout(1200);
+  h.assert.equal(await page.locator('.pls-ov').count(), 0, 'it never interrupts');
+  await page.evaluate(() => LEStudioStock.setup(window.LEStudio, { step: 'welcome' }));
   await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 10000 });
   const t = await page.textContent('.pls-ov');
   h.assert(/Find more free photos online/.test(t) && /Only the words you search for are sent\. Nothing else leaves this device\./.test(t) && /Openverse/.test(t), 'says what is sent and to whom: ' + t.slice(0, 300));
@@ -73,7 +77,6 @@ cases['first run: opening Photos shows the setup once; nothing is sent before Co
   h.assert.equal(await page.getAttribute('.pls-ov', 'aria-modal'), 'true', 'a modal dialog');
   h.assert(/Search online|pls-continue/.test(await focused(page)) || /Continue/.test(await focused(page)), 'Continue has focus: ' + await focused(page));
   h.assert.equal(await page.evaluate(() => localStorage.getItem('le-online-libs')), null, 'nothing answered yet');
-  h.assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('le-photo-setup'))), 'shown', 'shown once');
   await shot(page, 'wizard-welcome-light');
   h.assert.equal(searchCalls(net).length, 0, 'nothing sent');
   /* Turn Openverse on, then Continue (the switch took the focus). */
@@ -107,6 +110,8 @@ cases['first run: opening Photos shows the setup once; nothing is sent before Co
 cases['Not now: remembered, nothing sent anywhere; Settings › Set up photo libraries opens it again'] = async ({ browser, base, h }) => {
   const { page, net } = await setup(browser, base, h, 'desktop');
   await page.evaluate(() => LEStudioStock.open({ c: window.LEStudio }));
+  await page.waitForSelector('.lsg-ov.is-on');
+  await page.evaluate(() => LEStudioStock.setup(window.LEStudio, { step: 'welcome' }));
   await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 10000 });
   await page.click('.pls-ov .pls-notnow');
   await page.waitForSelector('.pls-ov', { state: 'detached' });
@@ -130,26 +135,19 @@ cases['Not now: remembered, nothing sent anywhere; Settings › Set up photo lib
   h.assert.noErrors(page);
 };
 
-cases['closed without an answer: nothing is sent; a typed search offers "Set up", which opens the same first step'] = async ({ browser, base, h }) => {
+cases['no answer yet: nothing is sent; a typed search keeps its words and offers Search online under the results; that one press searches'] = async ({ browser, base, h }) => {
   const { page, net } = await setup(browser, base, h, 'desktop');
-  await page.evaluate(() => window.LEStudio.openPanel('elements', { tab: 'photos' }));
-  await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 15000 });
-  await page.keyboard.press('Escape');
-  await page.waitForSelector('.pls-ov', { state: 'detached' });
-  h.assert.equal(await page.evaluate(() => localStorage.getItem('le-online-libs')), null, 'no answer stored');
   await h.openPanel(page, 'photos');
-  await page.waitForTimeout(600);
-  h.assert.equal(await page.locator('.pls-ov').count(), 0, 'not opened by itself again');
   await page.fill('#sx-panel-body .ph-search input', 'coffee');
-  await page.waitForSelector('#sx-panel-body .lsg-setup-line', { timeout: 8000 });
+  await page.waitForSelector('#sx-panel-body .lsg-setup-line', { timeout: 10000 });
+  await page.waitForTimeout(600);
+  h.assert.equal(await page.locator('.pls-ov').count(), 0, 'no dialog');
+  h.assert.equal(await page.inputValue('#sx-panel-body .ph-search input'), 'coffee', 'the words stay');
   h.assert.equal(searchCalls(net).length, 0, 'nothing sent');
-  await page.click('#sx-panel-body .lsg-setup-line button');
-  await page.waitForSelector('.pls-ov.is-on[data-view="welcome"]', { timeout: 8000 });
-  await page.click('.pls-ov .pls-switchrow');   /* Openverse starts off */
-  await page.click('.pls-ov .pls-continue');
-  await page.waitForSelector('.pls-ov[data-view="libraries"]');
-  await page.click('.pls-ov .pls-close');
+  h.assert.equal(await page.evaluate(() => localStorage.getItem('le-online-libs')), null, 'no answer stored');
+  await page.click('#sx-panel-body .lsg-setup-line [data-consent="allow"]');
   await page.waitForSelector('#sx-panel-body [data-group="free"] .ph-item[data-key^="openverse:"]', { timeout: 8000 });
+  h.assert.equal(await page.inputValue('#sx-panel-body .ph-search input'), 'coffee', 'the words stay after the answer');
   h.assert.noErrors(page);
 };
 

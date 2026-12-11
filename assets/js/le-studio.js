@@ -433,14 +433,15 @@
     t.hidden = false;
     try { window.dispatchEvent(new CustomEvent('le-note', { detail: 'studio' })); } catch (e) {}   /* one message at a time (app.js) */
     placeToast();
-    requestAnimationFrame(function () { t.classList.add('is-on'); });
+    var turn = t._n = (t._n || 0) + 1;
+    requestAnimationFrame(function () { if (t._n === turn) t.classList.add('is-on'); });
     if (opts.action) t.querySelector('button').onclick = function (e) { e.stopPropagation(); hideToast(); opts.action.fn(); };
     t.onclick = function (e) { if (!e.target.closest('button')) hideToast(); };
     clearTimeout(t._t);
     t._t = setTimeout(hideToast, opts.ms || (opts.action ? 6500 : 2600));
   }
   window.addEventListener('le-note', function (e) { if (e.detail !== 'studio' && E.toast && !E.toast.hidden) hideToast(); });
-  function hideToast() { E.toast.classList.remove('is-on'); setTimeout(function () { if (!E.toast.classList.contains('is-on')) { E.toast.hidden = true; document.body.classList.remove('sx-toasting'); } }, 240); }
+  function hideToast() { E.toast._n = (E.toast._n || 0) + 1; E.toast.classList.remove('is-on'); setTimeout(function () { if (!E.toast.classList.contains('is-on')) { E.toast.hidden = true; document.body.classList.remove('sx-toasting'); } }, 240); }
 
   /* Popovers: menus are keyboard menus (focus moves in, arrows move, Esc or Tab returns to the button that opened them). */
   var popAnchor = null;
@@ -1521,7 +1522,7 @@
   function sheetTopAway(on) { if (E.panel.classList.contains('is-top-away') !== on) E.panel.classList.toggle('is-top-away', on); }
   E.panelBody.addEventListener('scroll', function () {
     var y = E.panelBody.scrollTop, dy = y - topY;
-    if (!isPhone()) { topY = y; return; }
+    if (!isPhone() && innerHeight > 480) { topY = y; return; }
     if (y < 72) { topY = y; sheetTopAway(false); return; }
     if (Math.abs(dy) < 8) return;   /* a resting finger trembles */
     topY = y;
@@ -2600,7 +2601,7 @@
           added.push(placeImage(meta.id, opts.at, busy));
           if (!opts.at) said = imgs.length > 1 ? 'Photos added to the page' : 'Photo added to the page';
         });
-      }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+      }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
     });
     chain = chain.then(unwait, function (err) { unwait(); throw err; });
     return chain.then(function () {
@@ -2609,7 +2610,7 @@
       if (opts.trayOnly) toast('Added to Uploads');
       markDirty();
       if (S.panel === 'uploads') renderPanel(true);
-    }).catch(function (err) { toast(err.message || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+    }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
   }
   function placeImage(id, at, small) {
     var m = S.mem[id];
