@@ -383,8 +383,7 @@ module.exports = {
     h.assert.equal(await page.getAttribute('[data-tier="quick"]', 'aria-checked'), 'true');
     h.assert(!(await page.locator('[data-act="enhance"]').isDisabled()), 'Enhance is on');
     h.assert(st.status.faces.state === 'unsupported', 'faces need the same card: ' + JSON.stringify(st.status.faces));
-    h.assert(/Pick Best/.test(await page.textContent('[data-step="face"] .bench-note')), 'the faces slider says why it is off');
-    h.assert(await page.locator('#enh-face').isDisabled(), 'and is off');
+    h.assert(await page.locator('#enh-face').isHidden(), 'a faces slider that cannot be used is not shown');
   },
 
   'Enhance with every strength at zero says what to do and runs nothing': async ({ browser, base, h }) => {

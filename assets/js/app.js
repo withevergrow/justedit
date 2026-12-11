@@ -1173,7 +1173,7 @@
   var TRY = [['Edit a photo', 'studio/?tool=photo'], ['Make a photo smaller', 'image-compressor/'], ['Remove a background', 'background-remover/'], ['Sign a PDF', 'pdf-studio/?panel=sign'], ['Make a collage', 'collage-maker/'], ['Every tool', 'tools/']];
   function tryRows(q) {
     var e = encodeURIComponent(q.slice(0, 60)), t = escapeHtml(q.slice(0, 40));
-    return '<ul class="sx-rows"><li class="sx-row"><a href="' + base() + 'studio/?q=' + e + '"><b>Look for “' + t + '” in templates</b><span>Ready-made designs you can change</span></a></li>' +
+    return '<ul class="sx-rows"><li class="sx-row"><a href="' + base() + 'studio/?tool=templates&amp;q=' + e + '"><b>Look for “' + t + '” in templates</b><span>Ready-made designs you can change</span></a></li>' +
       '<li class="sx-row"><a href="' + base() + 'studio/?tool=free-photos&amp;q=' + e + '"><b>Look for “' + t + '” in free photos</b><span>Pick one and use it in your design</span></a></li></ul>' +
       '<p class="sx-try-h">Or start with one of these</p><ul class="sx-try-l">' + TRY.map(function (x) { return '<li><a href="' + base() + x[1].replace(/&/g, '&amp;') + '">' + x[0] + '</a></li>'; }).join('') + '</ul>';
   }
