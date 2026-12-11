@@ -81,6 +81,19 @@
     ['stop', 'done'].forEach(function (k) { var f = wv[k]; wv[k] = function () { offs.splice(0).forEach(function (o) { o(); }); f(); }; });
     return wv;
   };
+  /* The wave over a photo for as long as a job (a promise) runs; it only fades when the job gave nothing or was quick.
+     A job that keeps the page busy is given as a function: it starts once the wave has been painted, and is wv.job. */
+  LE.aiWhile = function (c, id, text, job) {
+    var heavy = typeof job === 'function', wv = LE.aiWorkingLayer(c, id, { text: text, delay: heavy ? 0 : 120 }), t0 = Date.now();
+    if (heavy) job = new Promise(function (res) {
+      var two = function () { requestAnimationFrame(function () { requestAnimationFrame(function () { setTimeout(res, 0); }); }); };
+      if (LE.fb && LE.fb.kit) LE.fb.kit(two); else two();
+      setTimeout(res, 400);
+    }).then(job);
+    job.then(function (r) { wv[r && r.ok !== false && Date.now() - t0 > 400 ? 'done' : 'stop'](); }, function () { wv.stop(); });
+    wv.job = job;
+    return wv;
+  };
   (P._rail = P._rail || []).push({ id: 'ai', label: 'AI tools', icon: 'sparkle', order: 65 });
   M.defer({ id: 'stock', src: JS + 'le-stock.js', label: 'stock photos', rerender: ['apps', 'uploads'] /* (not Elements: it shows no stock photos; a redraw there lost the keyboard place) */, wrap: { uploads: function (o) { return o.tab === 'stock'; } }, idle: 9, features: ['studio.uploads'] });
   /* The stock gallery (le-studio-stock.js): the JustEdit collection, connected libraries, lightbox, connect guides. */

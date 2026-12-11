@@ -991,6 +991,7 @@
     var c = st.cur;
     if (!c) return;
     st.busy = true; setMsg('Straightening the page…');
+    if (LE.fb) LE.fb.work(E.editor, true);   /* the wave over the photo (docs/FEEDBACK.md) */
     var nb = W.querySelector('[data-psn="next"]'); if (nb) nb.disabled = true;
     await frame();
     try {
@@ -999,6 +1000,7 @@
       st.busy = false;
       show('clean');
     } catch (e) {
+      if (LE.fb) LE.fb.work(E.editor, false);
       st.busy = false; setMsg('The page could not be straightened. Move the corners and try again.', true);
       if (nb) nb.disabled = false;
     }
@@ -1033,6 +1035,7 @@
     var c = st.cur;
     if (!c || !c.result) return;
     st.busy = true; setMsg('Keeping the page…');
+    if (LE.fb) LE.fb.work(E.preview, true);
     try {
       var out = await toBlob(c.result, c.mode === 'bw' ? 'image/png' : 'image/jpeg', 0.86);
       var pg = {
@@ -1048,6 +1051,7 @@
       st.error = st.pages.length >= LIM.warnPages ? 'That is a lot of pages for this device. Make a PDF now, then start a new scan.' : '';
       if (!(await nextFromQueue())) say(at >= 0 ? 'Page ' + (at + 1) + ' updated.' : 'Page ' + st.pages.length + ' added.');
     } catch (e) {
+      if (LE.fb) LE.fb.work(E.preview, false);
       st.busy = false; setMsg('The page could not be kept. Try again.', true);
     }
   }
@@ -1212,7 +1216,7 @@
     wrap.appendChild(pv);
     E.modes = h('div', 'psn-modes', '', { role: 'group', 'aria-label': 'Clean-up' });
     MODES.forEach(function (m) {
-      E.modes.appendChild(button('psn-mode', '<strong>' + esc(m[1]) + '</strong>' + (m[2] ? '<small>' + esc(m[2]) + '</small>' : ''), function () { setMsg('…'); requestAnimationFrame(function () { applyMode(m[0]).then(function () { setMsg(''); }); }); }, { 'data-mode': m[0], 'aria-pressed': String(m[0] === c.mode) }));
+      E.modes.appendChild(button('psn-mode', '<strong>' + esc(m[1]) + '</strong>' + (m[2] ? '<small>' + esc(m[2]) + '</small>' : ''), function () { setMsg('…'); var go = function () { applyMode(m[0]).then(function () { setMsg(''); }); }; if (LE.fb) LE.fb.redraw(E.preview, go); else requestAnimationFrame(go); }, { 'data-mode': m[0], 'aria-pressed': String(m[0] === c.mode) }));
     });
     wrap.appendChild(E.modes);
     E.view.appendChild(wrap);

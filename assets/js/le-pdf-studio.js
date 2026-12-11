@@ -226,6 +226,17 @@
     });
   }
 
+  /* The wave over the part of a page that is on screen, if the work is not over in 140 ms. Returns what ends it. */
+  function pageWave(p) {
+    var h = null, t = setTimeout(function () {
+      if (window.LE && LE.fb && LE.fb.wave && p && p.isConnected) h = LE.fb.wave(p, { rect: function () {
+        var a = p.getBoundingClientRect(), b = E.viewer.getBoundingClientRect();
+        var x = Math.max(a.left, b.left), y = Math.max(a.top, b.top);
+        return { left: x, top: y, width: Math.min(a.right, b.right) - x, height: Math.min(a.bottom, b.bottom) - y };
+      } });
+    }, 140);
+    return function () { clearTimeout(t); if (h) h.done(); h = null; };
+  }
   var progressState = null;
   function progress(label, cancellable) {
     var box = E.progress;
@@ -236,7 +247,11 @@
     var cancelBtn = $('.ps-prog-cancel', box);
     cancelBtn.hidden = !cancellable;
     var st = { cancelled: false };
+    if (progressState && progressState.wave) progressState.wave();
     progressState = st;
+    /* the wave over the page that is being worked on, behind the card (docs/FEEDBACK.md) */
+    var page = S.pages[S.current];
+    st.wave = pageWave(page && pageEls[page.uid]);
     /* Cancel must stop even a step that never answers: race() rejects at once, and if nothing ends the
        progress within a moment the box closes by itself so the page is never stuck behind it. */
     var stopNow;
@@ -248,6 +263,7 @@
       $('.ps-prog-sub', box).textContent = 'Stopping…';
       var err = new Error('Cancelled'); err.cancelled = true;
       stopNow(err);
+      st.wave();
       setTimeout(function () { if (progressState === st && !box.hidden) { box.hidden = true; say('Stopped'); } }, 1500);
     };
     cancelBtn.disabled = false;
@@ -262,7 +278,7 @@
         else if (total) $('.ps-prog-sub', box).textContent = done + ' of ' + total;
       },
       cancelled: function () { return st.cancelled; },
-      end: function () { if (progressState === st) box.hidden = true; }
+      end: function () { st.wave(); if (progressState === st) box.hidden = true; }
     };
   }
   PS.progress = progress;
@@ -1034,7 +1050,15 @@
 
   /* render queue */
   var RQ = { busy: false, timer: 0 };
+  /* The page the person is on waits its turn under the wave too (another page may be on the drawing board). */
+  function waiting() {
+    var ref = S.pages[S.current], p = ref && pageEls[ref.uid];
+    var need = !!p && !zp && !!near[ref.uid] && p._failed !== renderKey(ref) && needsRender(p, ref, wantScale());
+    if (RQ.over && (!need || RQ.over.p !== p)) { RQ.over.end(); RQ.over = null; }
+    if (need && !RQ.over) RQ.over = { p: p, end: pageWave(p) };
+  }
   function scheduleRender() {
+    waiting();
     if (RQ.timer || zp || flight.on) return;   /* a zoom at rest and a landed scroll both call this again */
     RQ.timer = setTimeout(pumpRender, RQ.first ? 0 : 24);
   }
@@ -1079,11 +1103,11 @@
         var key = renderKey(ref);
         p._busy = true;
         var c = null;
-        /* A page whose picture changes (an edit, a rotation) keeps the old one under the sweep; a zoom only sharpens it. */
-        var drawn = renderRef(ref, scale);
-        if (p._key !== key && LE.fb) LE.fb.stale(p._canvas, drawn);
-        try { c = await drawn; }
+        /* A page being drawn (turned to, changed, or drawn sharper after a zoom) lies under the wave until it is here. */
+        var over = RQ.over && RQ.over.p === p ? null : pageWave(p);
+        try { c = await renderRef(ref, scale); }
         catch (e) { p._failed = key; }
+        if (over) over();
         p._busy = false;
         if (!c || p._tok !== token || !p.isConnected) continue;
         c.className = 'pv-img';
@@ -1091,6 +1115,7 @@
         p._canvas = c;
         p._scale = ref.blank ? 1 : Math.min(scale, pdfScaleCap());
         p._key = key;
+        waiting();
         var sc = scenes[ref.uid];
         if (sc && !ref.blank) sc.addAsset('__page', c);
         if (RQ.first) firstPageDrawn();
@@ -1100,6 +1125,7 @@
       if (!zp && !flight.on) releaseFar();
     } finally {
       RQ.busy = false;
+      waiting();
     }
   }
   /* Opening a file: the first page comes before everything that is not needed to see it. Thumbnails wait for it, and
@@ -1753,7 +1779,9 @@
     self._pumping = true;
     it._painting = true;
     var key = renderKey(ref);
-    var next = function () { self._pumping = false; frame().then(function () { self.pump(); }); };
+    /* a small wave over a thumbnail that takes a moment */
+    var box = $('.th-img', it), slow = setTimeout(function () { if (LE.fb && box) LE.fb.work(box, true); }, 140);
+    var next = function () { clearTimeout(slow); if (LE.fb && box) LE.fb.work(box, false); self._pumping = false; frame().then(function () { self.pump(); }); };
     thumbFor(ref, this.px()).then(function (c) {
       it._painting = false;
       if (it._key === key) {

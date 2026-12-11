@@ -43,6 +43,7 @@
     var l = c && c.L(id);
     if (!l || l.type !== 'image' || !l.src) return false;
     tool = ALIAS[tool] || tool;
+    if (LE.fb && LE.fb.kit) LE.fb.kit(function () {});   /* the wave is at hand before Apply (docs/FEEDBACK.md) */
     /* Brush is the Refine mode of the cut-out module. */
     if (tool === 'brush') { if (T) close({ stay: true }); return window.LEStudioCutout ? window.LEStudioCutout.refine(id) : false; }
     if (!TOOLS.some(function (t) { return t[0] === tool; })) tool = 'outline';
@@ -265,12 +266,14 @@
     if (!T || T.busy) return Promise.resolve(null);
     var c = T.c, id = T.id, l = c.L(id), k = K(), job;
     var has = !!(l && l.cutout && l.cutout.asset);
+    /* the wave over the photo is painted before the work starts (docs/FEEDBACK.md) */
+    var live = function (op, spec) { var go = function () { return k.live(c, id, op, spec); }; return LE.aiWhile ? LE.aiWhile(c, id, 'Working on the cut-out', go).job : go(); };
     try {
       if (T.tool === 'outline') {
         if (!T.closed || T.pts.length < 3) { announce('Close the outline first: click the first point or press Enter.'); return Promise.resolve(null); }
         var comb = T.mode === 'keep' ? (has ? 'add' : 'replace') : 'subtract';
         if (T.replace && T.mode === 'keep') comb = 'replace';
-        job = k.live(c, id, 'cutout.shape', k.specs['cutout.shape']({ points: T.pts, mode: T.mode, combine: comb, feather: T.feather }, '', E)).then(function (r) { T.pts = []; T.closed = false; return r; });
+        job = live('cutout.shape', k.specs['cutout.shape']({ points: T.pts, mode: T.mode, combine: comb, feather: T.feather }, '', E)).then(function (r) { T.pts = []; T.closed = false; return r; });
       } else if (T.tool === 'box') {
         if (!T.box || T.box.w < 2 || T.box.h < 2) { announce('Drag a box around the subject first.'); return Promise.resolve(null); }
         var pb = k.boxToPhoto(k.frame(l), T.box, 'page', '', E);
@@ -279,14 +282,14 @@
         if (!T.hints.length) { announce('Tap the photo to add hints first.'); return Promise.resolve(null); }
         var s = k.specs['cutout.points']({ positive: T.hints.filter(function (h) { return h.pos; }).map(function (h) { return h.p; }), negative: T.hints.filter(function (h) { return !h.pos; }).map(function (h) { return h.p; }) }, '', E);
         var first = has ? Promise.resolve(true) : window.LEStudioCutout.run(id, { quiet: true });
-        job = first.then(function (ok) { return ok ? k.live(c, id, 'cutout.points', s) : null; }).then(function (r) { T.hints = []; return r; });
+        job = first.then(function (ok) { return ok ? live('cutout.points', s) : null; }).then(function (r) { T.hints = []; return r; });
       } else if (T.tool === 'color') {
         if (!T.sample) { announce('Tap the backdrop colour first.'); return Promise.resolve(null); }
-        job = k.live(c, id, 'cutout.color', k.specs['cutout.color']({ at: T.sample, tolerance: T.tolerance, contiguous: T.contiguous, feather: T.feather }, '', E)).then(function (r) { T.sample = null; T.live = null; return r; });
+        job = live('cutout.color', k.specs['cutout.color']({ at: T.sample, tolerance: T.tolerance, contiguous: T.contiguous, feather: T.feather }, '', E)).then(function (r) { T.sample = null; T.live = null; return r; });
       } else if (T.tool === 'edges') {
         if (!has) { announce('Make a cut-out first.'); return Promise.resolve(null); }
         var o = { shift: T.shift, smooth: T.smooth, matte: !!T.matte, decontaminate: !!T.decon, feather: T.feather };
-        job = k.live(c, id, 'cutout.refine', k.specs['cutout.refine'](o, '', E)).then(function (r) { T.matte = false; T.decon = false; return r; });
+        job = live('cutout.refine', k.specs['cutout.refine'](o, '', E)).then(function (r) { T.matte = false; T.decon = false; return r; });
       } else return Promise.resolve(null);
     } catch (e) { announce(e.message); c.toast(e.message); return Promise.resolve(null); }
     T.busy = true; refreshBar();

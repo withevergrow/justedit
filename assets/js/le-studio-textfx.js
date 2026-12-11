@@ -396,7 +396,8 @@
       '<div class="sxtb-form"></div></div>');
     var stage = root.querySelector('.sxtb-stage'), pc = root.querySelector('.sxtb-photo'), sc = root.querySelector('.sxtb-subject');
     var tx = root.querySelector('.sxtb-text'), busy = root.querySelector('.sxtb-busy'), guide = root.querySelector('.sxtb-guide');
-    var form = root.querySelector('.sxtb-form');
+    var form = root.querySelector('.sxtb-form'), spin = root.querySelector('.sxtb-spin');
+    if (LE.fb && LE.fb.think) { spin.style.cssText = 'border:0;animation:none'; LE.fb.think(spin.appendChild(document.createElement('span')), '', 18); }   /* the thinking orb */
     stage.style.aspectRatio = photo.w + ' / ' + photo.h;
     stage.style.setProperty('--ar', String(photo.w / photo.h));
     c.openModal(editing ? 'Edit text <em>behind</em>' : 'Text behind <em>subject</em>', root, { big: true });

@@ -240,13 +240,21 @@
     })();
 
     /* ---------- messages ---------- */
+    var wave = null;
     function busy(text, frac, onStop) {
       var n = root.querySelector('.bench-busy'), bar = n.querySelector('.bench-bar');
       stop = onStop || null;
       root.classList.toggle('is-busy', !!text);
-      if (window.LE && LE.fb) LE.fb.work(cv, !!text);   /* the photo as it is, under the sweep (docs/FEEDBACK.md) */
+      /* the wave over the part of the photo that is in view (docs/FEEDBACK.md) */
+      if (text && !wave && window.LE && LE.aiWorking) wave = LE.aiWorking(stage, { delay: 120, before: n, rect: function () {
+        var r = stage.getBoundingClientRect(), v = view(), x = Math.max(0, v.x), y = Math.max(0, v.y);
+        return { left: r.left + x, top: r.top + y, width: Math.min(r.width, v.x + o.width * v.s) - x, height: Math.min(r.height, v.y + o.height * v.s) - y };
+      } });
+      else if (!text && wave) { wave.done(); wave = null; }
       n.hidden = !text;
       if (!text) return;
+      /* the thinking orb over the words */
+      if (window.LE && LE.fb && LE.fb.think && !n.querySelector('.bench-orb')) { var orb = document.createElement('span'); orb.className = 'bench-orb'; LE.fb.think(n.insertBefore(orb, n.firstChild), '', 24); }
       n.querySelector('p').textContent = text;
       bar.classList.toggle('is-ind', frac == null);
       bar.querySelector('i').style.width = frac == null ? '' : Math.round(Math.max(0, Math.min(1, frac)) * 100) + '%';
@@ -272,6 +280,7 @@
     function close(result) {
       if (OPEN !== W) return;
       OPEN = null;
+      if (wave) wave.stop();
       document.removeEventListener('keydown', onKey, true); document.removeEventListener('keyup', onKeyUp, true);
       window.removeEventListener('resize', draw);
       if (onWide) window.removeEventListener('resize', onWide);

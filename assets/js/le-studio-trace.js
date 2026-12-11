@@ -110,6 +110,7 @@
   function paintStatus() {
     if (!view || !view.status.isConnected) return;
     var r = ST.result, s = view.status;
+    if (LE.fb) LE.fb.work(view.canvas, ST.busy);   /* the wave over the preview (docs/FEEDBACK.md) */
     s.classList.toggle('is-error', !!ST.error);
     if (ST.error) s.textContent = ST.error;
     else if (!r) s.textContent = ST.busy ? 'Tracing…' : '';

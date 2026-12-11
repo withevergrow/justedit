@@ -378,4 +378,108 @@ cases['placement: the wave stays within 2 px of its layer through a zoom, a turn
   await page.context().close();
 };
 
+/* More places that wear the wave or the orb: each starts, moves, lies where it should, and always ends. */
+const gone = (page, ms) => page.waitForFunction(() => !document.querySelector('.le-wave:not(.is-out), .le-wave-pill'), null, { timeout: ms || 4000 });
+
+cases['file cards: each photo being compressed lies under the wave, exactly over its picture, and the wave ends with it; later previews wear it too'] = async ({ browser, base, h }) => {
+  for (const vp of ['phone', 'desktop']) {
+    const page = await h.open(browser, base, '/image-compressor/', vp);
+    await ready(page);
+    const big = await h.makeJpeg(browser, base, 3000, 2200, 'look-card.jpg');
+    await page.locator('main input[type=file]').first().setInputFiles([big, big, big]);
+    await page.waitForFunction(() => document.querySelector('.tl-card.is-busy .le-fb.is-stale.le-wave') && +getComputedStyle(document.querySelector('.tl-card.is-busy .le-fb.is-stale.le-wave')).opacity > 0.5, null, { timeout: 8000, polling: 'raf' });
+    const st = await page.evaluate(() => { const o = document.querySelector('.tl-card.is-busy .le-fb.is-stale.le-wave'), a = o.getBoundingClientRect(), b = o.parentNode.querySelector('.tl-card-media').getBoundingClientRect(); return { dx: Math.abs(a.left - b.left), dw: Math.abs(a.width - b.width), dh: Math.abs(a.height - b.height), pe: getComputedStyle(o).pointerEvents, run: getComputedStyle(o.querySelector('u')).animationName }; });
+    h.assert(st.dx < 3 && st.dw < 3 && st.dh < 3 && st.pe === 'none' && st.run === 'le-wave-a', vp + ': the wave lies over the picture of the card, moves and takes no touches: ' + JSON.stringify(st));
+    await page.waitForFunction(() => document.querySelectorAll('.tl-card').length === 3 && !document.querySelector('.tl-card.is-busy'), null, { timeout: 60000 });
+    await gone(page);
+    /* a preview that waits after the kit has loaded is dressed at once (not only the first one on a page) */
+    const again = await page.evaluate(async () => { const el = document.querySelector('.tl-card-media'); LE.fb.stale(el, new Promise((r) => setTimeout(r, 400))); await new Promise((r) => setTimeout(r, 250)); const o = document.querySelector('.le-fb.is-stale'); return !!o && o.classList.contains('le-wave'); });
+    h.assert(again, vp + ': a second preview wears the wave as well');
+    await gone(page);
+    h.assert.noErrors(page);
+    await page.context().close();
+  }
+};
+
+cases['a job on a photo (LE.aiWhile): the wave is painted before a heavy job starts, and ends when it is done, gives nothing, fails or the photo is removed'] = async ({ browser, base, h }) => {
+  const page = await h.studioWithSample(browser, base, 'phone');
+  await ready(page);
+  const r = await page.evaluate(async () => {
+    const c = window.LEStudio, id = c.scene.layers().filter((x) => x.type === 'image')[0].id, wait = (ms) => new Promise((r) => setTimeout(r, ms)), out = {};
+    const there = () => document.querySelectorAll('.le-wave.is-own:not(.is-done).is-on').length;
+    await new Promise((res) => LE.fb.kit(res));
+    let seen = -1;
+    const w = LE.aiWhile(c, id, 'Working on the cut-out', () => { seen = there(); const t = performance.now(); while (performance.now() - t < 500); return true; });
+    await w.job; out.before = seen;
+    await wait(1200); out.done = there() + document.querySelectorAll('.le-wave').length;
+    LE.aiWhile(c, id, 'Short', wait(60)); await wait(400); out.quick = document.querySelectorAll('.le-wave').length;
+    LE.aiWhile(c, id, 'Nothing', wait(500).then(() => null)); await wait(350); out.on = there(); await wait(800); out.none = document.querySelectorAll('.le-wave, .le-wave-pill').length;
+    LE.aiWhile(c, id, 'Fails', wait(500).then(() => { throw new Error('x'); })); await wait(1300); out.fail = document.querySelectorAll('.le-wave, .le-wave-pill').length;
+    LE.aiWhile(c, id, 'Removed', wait(1200)); await wait(400); c.scene.remove([id]); await wait(500);
+    out.removed = [...document.querySelectorAll('.le-wave.is-own')].filter((e) => e.getClientRects().length).length;
+    await wait(1200); out.left = document.querySelectorAll('.le-wave, .le-wave-pill').length;
+    return out;
+  });
+  h.assert(r.before === 1, 'the wave is on the page before the heavy part starts: ' + JSON.stringify(r));
+  h.assert(r.on === 1 && !r.done && !r.quick && !r.none && !r.fail && !r.removed && !r.left, 'it always ends, and work of 60 ms shows nothing: ' + JSON.stringify(r));
+  h.assert.noErrors(page);
+  await page.context().close();
+};
+
+cases['PDF Studio: the wave lies over the page on screen while a job runs, and goes on end and on Cancel'] = async ({ browser, base, h }) => {
+  for (const vp of ['phone', 'desktop']) {
+    const page = await h.open(browser, base, '/pdf-studio/', vp);
+    await ready(page);
+    await page.waitForFunction(() => window.PS && window.PS.addFiles && window.LE.pdf);
+    const b64 = require('fs').readFileSync(h.FIXTURE('sample.pdf')).toString('base64');
+    await page.evaluate(async (b) => { const bin = Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); await window.PS.addFiles([new File([bin], 'Sample.pdf', { type: 'application/pdf' })]); }, b64);
+    await page.waitForSelector('.pv-page');
+    await page.waitForTimeout(1500);
+    const run = async (end) => {
+      await page.evaluate(() => { window.__p = window.PS.progress('Reading the text in your scans', true); window.__p.race(new Promise(() => {})).catch(() => {}); });
+      await page.waitForSelector('.pv-page .le-wave.is-own.is-on', { timeout: 5000 });
+      const st = await page.evaluate(() => { const q = document.querySelector('.pv-page .le-wave.is-own').getBoundingClientRect(), p = document.querySelector('.pv-page .le-wave.is-own').parentNode.getBoundingClientRect(), v = document.querySelector('.ps-viewer').getBoundingClientRect(); return { l: Math.abs(q.left - Math.max(p.left, v.left)), t: Math.abs(q.top - Math.max(p.top, v.top)), r: Math.abs(q.right - Math.min(p.right, v.right)), b: Math.abs(q.bottom - Math.min(p.bottom, v.bottom)) }; });
+      h.assert(st.l < 3 && st.t < 3 && st.r < 3 && st.b < 3, vp + ': the wave covers the part of the page in view: ' + JSON.stringify(st));
+      await end();
+      await gone(page);
+    };
+    await run(() => page.evaluate(() => window.__p.end()));
+    await run(() => page.locator('#ps-progress .ps-prog-cancel').click());
+    h.assert.noErrors(page);
+    await page.context().close();
+  }
+};
+
+cases['agent mode: the banner carries the thinking orb while an assistant works, and the plain dot when it is paused'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/studio/', 'phone');
+  await h.need(page, ['agentui']);
+  await ready(page);
+  await page.waitForFunction(() => window.LEAgent && window.LEStudio && LEAgent._internal.A.ready);
+  const p = page.evaluate(() => LEAgent.begin({ name: 'Claude', task: 'Poster' }));
+  await page.click('.sxa-ask [data-yes]');
+  await p;
+  await page.waitForFunction(() => { const o = document.querySelector('.sxa-bar .sxa-orb.le-orb'); return o && o.querySelectorAll('circle').length === 26 && getComputedStyle(o.firstChild).animationName === 'le-orb-turn'; }, null, { timeout: 8000 });
+  await page.evaluate(() => LEAgent._person.pause('person'));
+  await page.waitForFunction(() => document.querySelector('.sxa-bar .sxa-dot') && !document.querySelector('.sxa-bar .sxa-orb'), null, { timeout: 4000 });
+  h.assert.noErrors(page);
+  await page.context().close();
+};
+
+cases['adding a photo: its wait ends as soon as the photo lands, whatever else is still loading'] = async ({ browser, base, h }) => {
+  const page = await h.studioWithSample(browser, base, 'desktop');
+  await ready(page);
+  await h.openPanel(page, 'uploads');
+  /* work that goes on long after the photo is on the page: it must not keep the wait */
+  await page.evaluate(() => document.addEventListener('change', (e) => { if (e.target.type === 'file') setTimeout(() => { const el = LE.fb.pending()[0]; window.__late = !!el; if (el) LE.fb.busy(el, new Promise((r) => setTimeout(r, 6000)), { keep: true }); }, 150); }, true));
+  const n = await page.evaluate(() => window.LEStudio.scene.layers().length), big = await h.makeJpeg(browser, base, 4000, 3000, 'look-12mp.jpg');
+  const fc = page.waitForEvent('filechooser');
+  await page.locator('#sx-panel button').filter({ hasText: /Add photos/ }).first().click();
+  await (await fc).setFiles(big);
+  await page.waitForFunction((n) => window.LEStudio.scene.layers().length > n, n, { timeout: 30000 });
+  await page.waitForFunction(() => !LE.fb.pending().length && !document.querySelector('.le-fb-note:not(.is-sr), .le-fb.is-sweep:not(.is-out), .le-wave:not(.is-out)'), null, { timeout: 1500 });
+  h.assert(await page.evaluate(() => window.__late), 'the case did add work that was still going on');
+  h.assert.noErrors(page);
+  await page.context().close();
+};
+
 module.exports = cases;

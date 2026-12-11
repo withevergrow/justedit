@@ -74,10 +74,10 @@
     P.at = now() + Math.max(0, delay);
     if (!cls && (P.th = P.th || !!el.closest('.ai-card,[data-fb-think]'))) think(o.lastChild.appendChild(d.createElement('span')), '', card ? (r.height < 100 ? 22 : 28) : 16);
     if (/is-stale|is-sweep/.test(o.className)) {
-      dress(o, r.width < 200);
       o.style.position = 'absolute';
       o.style.zIndex = /^-?\d+$/.test(cs.zIndex) ? cs.zIndex : 'auto';
       (el.parentElement.tagName === 'PICTURE' ? el.parentElement : el).insertAdjacentElement('afterend', o);
+      dress(o, r.width < 200);
     } else put(o, el);
     place(P);
     return o;
@@ -199,7 +199,7 @@
   function dress(o, sm) { kit(function () { LE.wave.dress(o, sm); }); }
   function label(P) { var t = P.pt || (P.label || SAY[P.kind] || 'Working on it') + '…'; return P.pv == null || /\d ?%/.test(t) ? t : t + ' ' + Math.round(P.pv * 100) + '%'; }
   function add(P, p, kind, mine, soft) {
-    if (!P || P.dead || !p || typeof p.then !== 'function') return p;
+    if (!P || P.dead || P.tk || !p || typeof p.then !== 'function') return p;
     if (soft && P.pick) return p;
     P.n++;
     if (P.pz) { P.pz = 0; if (P.o) { P.o.style.animationPlayState = ''; P.at = now() + WAIT; } }
@@ -442,7 +442,7 @@
     if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
     var el = last && last.el.isConnected && now() - last.t0 < 6e5 ? last.el : tap(t.parentElement) || t;
     var P = press(el), sc = w.LEStudio && w.LEStudio.scene;
-    P.t0 = now();
+    P.t0 = now(); P.mf = t.files[1];
     if (sc && sc._doc && layers < 0) layers = sc._doc.layers.length;
     show(P, WAIT);
     open(P);
@@ -611,8 +611,8 @@
     var sc = c && c.scene, n = sc && sc._doc && sc._doc.layers ? sc._doc.layers.length : -1, was = layers;
     layers = n;
     if (was < 0 || n !== was + 1 || !last || (now() - last.t0 > 4000 && (last.dead || !last.b))) return;
-    /* the card or button that waited: its result is on the canvas (a wait that moved to the canvas just ends) */
-    if (last.b) { if (last.el.isConnected && !last.an) ok(last.el); else clear(last); }
+    /* the card that waited: its result is here */
+    if (last.b) { if (!last.mf) last.n = 0; if (last.el.isConnected && !last.an) ok(last.el); else clear(last); }
     setTimeout(function () { try { var id = sc.selection()[0], r = id && sc.screenRect(id); if (r && r.width > 4) LE.fb.ring(r); } catch (e) {} }, 60);
   });
   function ok(el, msg) {

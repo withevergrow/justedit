@@ -107,6 +107,14 @@ rules of its own in studio-shell.css, so it needs no extra file.
   `LE.fb.stale` preview, every waiting card and the sweep on the canvas wear the same look once the kit is here.
   It replaces the canvas overlay of `le-ai-shimmer.js`, which stays only as the fallback for a page without
   `le-feedback.js`.
+- **Where it is wired** besides the above: cut-out touch-ups and Fix edges, depth, face and people maps
+  (`LE.aiWhile(c, layerId, words, job)` in le-studio-lazy.js: the wave for as long as a promise runs; a job that keeps
+  the page busy is given as a function and starts once the wave is painted), the cut-out editor and the photo workspace
+  (only the part of the photo in view), Trace, the Maps panel (opening, tiles, search, Add), PDF Studio (`pageWave(p)`: a
+  page being drawn, turned to or drawn sharper; the page behind any progress card, so OCR, scans and redaction too;
+  thumbnails; scan straighten and clean up), gallery and batch photos, file cards (`.tl-card.is-busy` in le-tool-ui.js, six
+  at a time), the converter's preview, export sizes, the makers' preview. A first model download says its size, the share
+  done and "once only" in the pill.
 - `LE.fb.label('Opening “Name”')` gives the wait of the control that was just pressed its words (false if there is none).
 - When the pressed control leaves the page (its sheet closes) with the work still going, the wait moves to the canvas:
   the wave on the page and the pill, until the result is there.

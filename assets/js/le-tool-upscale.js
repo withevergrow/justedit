@@ -178,6 +178,7 @@
   /* ---------- Upscaling ---------- */
   function setStage(t, f) {
     q('[data-tw-stage]').textContent = t;
+    if (LE.fb && LE.fb.think && !busy.querySelector('.tw-orb')) { var orb = h('<span class="tw-orb"></span>'); LE.fb.think(busy.insertBefore(orb, busy.firstChild), '', 28); }   /* the thinking orb (docs/FEEDBACK.md) */
     var m = busy.querySelector('.tw-meter');
     m.classList.toggle('is-wait', f == null);
     m.querySelector('i').style.width = f == null ? '' : Math.round(f * 100) + '%';
@@ -190,7 +191,7 @@
     var img = S.img, factor = S.factor, job = engine().then(function (U) {
       return U.run(img, { factor: factor, method: S.method, signal: S.ac.signal, onProgress: function (p) {
         var f = Math.max(0, Math.min(1, p.fraction || 0));
-        if (p.stage === 'download') setStage('Downloading the AI model… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0), p.total ? (p.loaded || 0) / p.total : null);
+        if (p.stage === 'download') setStage('Downloading the AI model, once only… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0), p.total ? (p.loaded || 0) / p.total : null);
         else if (p.stage === 'start') setStage('Starting the AI engine…', null);
         else if (p.stage === 'upscale') setStage((p.tiles ? 'Adding detail… ' : 'Enlarging… ') + Math.round(f * 100) + '%', f);
       } });

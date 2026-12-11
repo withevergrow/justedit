@@ -1152,7 +1152,6 @@ body.ps-drop .ps-dropveil { display: grid; }
   display: grid;
   place-items: center;
   background: rgba(16, 16, 16, 0.36);
-  backdrop-filter: blur(2px);
 }
 .ps-progress[hidden] { display: none; }
 .ps-prog-card {

@@ -114,7 +114,7 @@
 .tw-view.is-brush .tw-cursor { display: block; }
 .tw-busy { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 12px; padding: 24px; background: rgba(17, 17, 19, 0.45); color: #fff; text-align: center; }
 .tw-busy[hidden] { display: none; }
-.tw-busy p { margin: 0; font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
+.tw-busy p { margin: 0; color: #fff; font-weight: 600; text-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }
 .tw-meter { width: min(260px, 70%); height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.3); overflow: hidden; }
 .tw-meter i { display: block; height: 100%; width: 0; border-radius: inherit; background: #fff; transition: width 200ms linear; }
 .tw-meter.is-wait i { width: 35%; animation: tw-slide 1.1s cubic-bezier(0.77, 0, 0.175, 1) infinite; }

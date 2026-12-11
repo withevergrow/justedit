@@ -238,7 +238,7 @@ cases['large download: asks first, refuses without space, cancel keeps nothing, 
   h.assert(['engine', 'memory'].indexOf(r.st.error && r.st.error.code) >= 0, 'Error code: ' + JSON.stringify(r.st.error));
   h.assert.equal(r.loaded, null, 'The engine should be unloaded after a failure');
   h.assert(r.hist && r.hist.fail, 'Failure not recorded: ' + JSON.stringify(r.hist));
-  h.assert(r.stages.some((s) => /Getting ready · \d+%/.test(s)), 'No download progress: ' + [...new Set(r.stages)].join(' | '));
+  h.assert(r.stages.some((s) => /once only · \d+%/.test(s)), 'No download progress: ' + [...new Set(r.stages)].join(' | '));
   h.assert.equal(await hasEntry(), true, 'A complete download should stay on the device');
   h.assert.equal(await page.evaluate(async (u) => +(await (await caches.open('le-models-v1')).match(u)).headers.get('content-length'), url), BYTES);
   await page.waitForSelector('.sxc-alert');

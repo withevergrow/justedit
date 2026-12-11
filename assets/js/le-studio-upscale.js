@@ -109,11 +109,12 @@
     var n = h(c, '<div class="sxu-progress" aria-live="polite"><p class="sxu-stage"></p><div class="sxu-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100"><i></i></div><p class="sxu-sub"></p></div>');
     var cancel = h(c, '<button type="button" class="btn sx-block sxu-cancel">' + c.ic('x') + '<span>Cancel</span></button>');
     cancel.onclick = function () { if (ST.job && ST.job.ac) ST.job.ac.abort(); };
+    if (LE.fb && LE.fb.think) { var orb = document.createElement('span'); orb.style.margin = '0 auto'; LE.fb.think(n.insertBefore(orb, n.firstChild), '', 24); }   /* the thinking orb */
     var wrap = document.createElement('div');
     wrap.appendChild(n); wrap.appendChild(cancel);
     j.paint = function () {
       var p = j.p || {}, f = Math.max(0, Math.min(1, p.fraction || 0));
-      var stage = p.stage === 'download' ? 'Downloading the AI model… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0)
+      var stage = p.stage === 'download' ? 'Downloading the AI model, once only… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0)
         : p.stage === 'start' ? 'Starting the AI engine…'
         : p.stage === 'upscale' ? (p.tiles ? 'Adding detail… ' + Math.round(f * 100) + '%' : 'Enlarging… ' + Math.round(f * 100) + '%')
         : 'Getting ready…';
@@ -138,7 +139,7 @@
     LE.upscale.run(cv, { factor: ST.factor, method: ST.method, signal: ac.signal, onProgress: function (p) {
       if (!ST.job) return;
       ST.job.p = p;
-      if (shim) shim.setProgress(p.tiles ? (p.done || 0) / p.tiles : null);
+      if (shim) { shim.setText(p.stage === 'download' ? 'Downloading ' + mb(p.total || 0) + ', once only' : 'Enlarging on this device'); shim.setProgress(p.stage === 'download' ? p.fraction : p.tiles ? (p.done || 0) / p.tiles : null); }
       if (p.stage === 'start') LE.upscale.gpu().then(function (g) { if (ST.job) ST.job.ep = g ? 'webgpu' : 'wasm'; });
       if (ST.job.paint) ST.job.paint();
     } }).then(function (r) {

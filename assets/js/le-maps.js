@@ -782,7 +782,20 @@
     },
     depth: depth, depthMap: depthMap, refineDepth: refineDepth, normals: normals, normalsData: normalsData,
     face: face, faces: faces, faceMask: faceMask, partsFor: partsFor, segments: segments,
-    pack: pack, unpack: unpack, ops: ops, generate: function (scene, layerId, kind, o) { return ops.apply(scene, { op: 'map.generate', layer: layerId, kind: kind }, o); },
+    pack: pack, unpack: unpack, ops: ops, generate: function (scene, layerId, kind, o) {
+      /* in the Design Studio the wave lies over the photo while its map is made (docs/FEEDBACK.md) */
+      var c = window.LEStudio, word = kind === 'depth' ? 'Reading the depth of this photo' : KINDS[kind] === 'face' ? 'Finding faces on this device' : 'Finding people on this device', wv = null;
+      o = Object.assign({}, o);
+      var told = o.onProgress;
+      if (LE.aiWhile && c && c.scene === scene) o.onProgress = function (p) {
+        var dl = p && p.stage === 'download' && !p.cached && p.total;
+        if (wv) { wv.setText(dl ? 'Downloading ' + Math.max(1, Math.round(p.total / 1e6)) + ' MB, once only' : word); wv.setProgress(dl ? p.fraction : null); }
+        if (told) told(p);
+      };
+      var job = ops.apply(scene, { op: 'map.generate', layer: layerId, kind: kind }, o);
+      if (LE.aiWhile && c && c.scene === scene) wv = LE.aiWhile(c, layerId, word, job);
+      return job;
+    },
     ep: epFor,
     /* Downloads a model into Cache Storage without starting the engine (for "Download now" and background fetches). */
     prefetch: async function (id, o) {
