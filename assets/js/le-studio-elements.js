@@ -1656,7 +1656,7 @@
       itemGrid(c, host, ORBS.map(function (p, i) { return genItem(c, 'blurblobs', i, true); }), 'sx-grid-3 el-wgrid');
       blobShelf(c, host);
       var more = c.h('<div class="el-links"></div>');
-      more.appendChild(linkBtn(c, 'Gradient backgrounds', 'background', function () { c.openPanel('background', { tab: 'gradients' }); }));
+      more.appendChild(linkBtn(c, 'Gradient backgrounds', 'background', function () { c.openPanel('background', { tab: 'gradients', back: 'elements' }); }));
       host.appendChild(more);
     }, function () { sk.remove(); host.appendChild(c.h('<p class="sx-note">Gradients did not download. Check your connection and try again.</p>')); });
   }
@@ -1697,7 +1697,7 @@
       });
       var more = c.h('<div class="el-links"></div>');
       more.appendChild(linkBtn(c, 'Make your own pattern', 'sparkle', function () { window.LEStudioPatterns.open(c); }));
-      more.appendChild(linkBtn(c, 'Patterns made from our icons', 'background', function () { c.openPanel('background', { tab: 'patterns' }); }));
+      more.appendChild(linkBtn(c, 'Patterns made from our icons', 'background', function () { c.openPanel('background', { tab: 'patterns', back: 'elements' }); }));
       host.appendChild(more);
     }, function () { sk.remove(); host.appendChild(c.h('<p class="sx-note">Patterns did not download. Check your connection and try again.</p>')); });
   }

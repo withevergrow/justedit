@@ -138,4 +138,24 @@ cases['blob editor: Randomise is whole, the notes are not cut, and a switch\'s h
   }
 };
 
+cases['Gradients and Patterns opened from Elements have Back to Elements; the rail\'s Background has none'] = async ({ browser, base, h }) => {
+  for (const vp of ['desktop', 'phone']) {
+    const page = await h.studioWithSample(browser, base, vp);
+    await h.settle(page);
+    for (const id of ['gradients', 'patterns']) {
+      await page.evaluate(() => window.LEStudio.openPanel('elements'));
+      await page.waitForFunction((k) => (window.LE.elementsCategories || []).some((x) => x.id === k), id, { timeout: 20000 });
+      await page.evaluate((k) => window.LE.elementsCategories.filter((x) => x.id === k)[0].open(window.LEStudio), id);
+      await page.waitForFunction((k) => window.LEStudio.S.panel === 'background' && (window.LEStudio.S.panelOpts || {}).tab === k, id);
+      h.assert(await page.locator('#sx-panel-head [data-cmd="panelBack"]').count(), vp + ' ' + id + ': Back is in the header');
+      await page.evaluate(() => document.querySelector('#sx-panel-head [data-cmd="panelBack"]').click());
+      await page.waitForFunction(() => window.LEStudio.S.panel === 'elements', null, { timeout: 5000 });
+    }
+    await page.evaluate(() => window.LEStudio.openPanel('background'));
+    await page.waitForTimeout(300);
+    h.assert.equal(await page.locator('#sx-panel-head [data-cmd="panelBack"]').count(), 0, vp + ': Background from the rail has no Back');
+    await page.context().close();
+  }
+};
+
 module.exports = cases;

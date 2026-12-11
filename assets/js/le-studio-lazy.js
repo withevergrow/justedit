@@ -323,7 +323,7 @@
   LE.elementsCategories = LE.elementsCategories || [];
   LE.elementsCategories.push(
     { id: 'gradients', title: 'Gradients', icon: '<svg class="sx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="4"/><path d="M3.8 15.5c4.5-1 7.7-4.6 9-11.6M8.5 20.3c5.4-2 8.8-6 11.6-11.4"/></svg>',
-      open: function (c) { c = c || window.LEStudio; if (c) c.openPanel('background', { tab: 'gradients' }); } },
+      open: function (c) { c = c || window.LEStudio; if (c) c.openPanel('background', { tab: 'gradients', back: 'elements' }); } },
     { id: 'generators', title: 'Waves & shapes', icon: '<svg class="sx-ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1"/><path d="M3 15c2.5-2 4.5-2 7 0s4.5 2 7 0 3-1.5 4-1"/></svg>',
       open: function (c) { c = c || window.LEStudio; if (c) c.openPanel('generate', { back: 'elements', backOpts: { tab: 'waves' } }); } }
   );
