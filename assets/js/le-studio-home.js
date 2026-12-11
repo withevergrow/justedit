@@ -494,8 +494,12 @@
   /* Saved designs and business documents, newest first. Rejects when the designs cannot be read (the lists say so,
      with Try again: an error must never look like "you have no designs"). */
   function designs() {
-    var docs = businessDocs();
-    return (LE.project && LE.project.list ? LE.project.list() : Promise.resolve([])).then(function (list) {
+    var docs = businessDocs(), P = LE.project;
+    /* The database would not open (saved designs may well be there): it is asked for again first, and a list with
+       nothing made since says that the designs could not be opened, with Try again, in place of "Nothing here yet". */
+    var first = P && P.unopened && P.unopened() ? P.retry().catch(function () { return false; }) : Promise.resolve(true);
+    return first.then(function () { return P && P.list ? P.list() : []; }).then(function (list) {
+      if (!list.length && P && P.unopened && P.unopened()) throw new Error('Your saved designs could not be opened.');
       return list.map(function (p) { p.kind = p.kind === 'pdf' ? 'pdf' : 'design'; return p; }).concat(docs).sort(function (a, b) { return (b.updatedAt || 0) - (a.updatedAt || 0); });
     });
   }

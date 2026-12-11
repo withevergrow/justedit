@@ -524,16 +524,23 @@
   }
   /* Fonts used by designs saved here: loaded through LE.fonts (which keeps them offline). Only where the font module runs. */
   function fontsOfDesigns(signal) {
-    if (!(LE.fonts && LE.fonts.load) || !window.indexedDB) return Promise.resolve(0);
-    return new Promise(function (resolve) {
-      var req;
-      try { req = indexedDB.open('le-projects'); } catch (e) { resolve([]); return; }
+    var idb = null;
+    try { idb = window.indexedDB; } catch (e) {}
+    if (!(LE.fonts && LE.fonts.load) || !idb) return Promise.resolve(0);
+    /* Answers once, always: no fonts when the designs cannot be opened or read, or the open stays silent (8 s). */
+    return new Promise(function (give) {
+      var req, done = false;
+      var timer = setTimeout(function () { resolve([]); }, 8000);
+      function resolve(v) { if (done) return; done = true; clearTimeout(timer); give(v); }
+      try { req = idb.open('le-projects'); } catch (e) { resolve([]); return; }
       req.onupgradeneeded = function () { try { req.transaction.abort(); } catch (e) {} };
-      req.onerror = function () { resolve([]); };
+      req.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} resolve([]); };
+      req.onblocked = function () { resolve([]); };
       req.onsuccess = function () {
-        var d = req.result;
+        var d = req.result, all;
+        if (done) { try { d.close(); } catch (e) {} return; }
         if (!d.objectStoreNames.contains('projects')) { d.close(); resolve([]); return; }
-        var all = d.transaction('projects', 'readonly').objectStore('projects').getAll();
+        try { all = d.transaction('projects', 'readonly').objectStore('projects').getAll(); } catch (e) { try { d.close(); } catch (x) {} resolve([]); return; }
         all.onsuccess = function () {
           var fams = {};
           (all.result || []).forEach(function (p) {

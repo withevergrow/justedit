@@ -18,19 +18,29 @@
      storage manager lists them; "Forget what I use" and "Free up space" clear them. Works whether or not le-stock.js is
      loaded on this page. */
   function stockDb(fn) {
-    return new Promise(function (resolve) {
-      if (!window.indexedDB) { resolve(null); return; }
-      var req, made = false;
-      try { req = indexedDB.open('le-stock-cache'); } catch (e) { resolve(null); return; }
+    /* Answers once, always: null when the browser has no storage, throws, refuses, or stays silent (Safari can leave an
+       open unanswered; 4 s is the limit, and a connection that arrives later is closed). */
+    return new Promise(function (give) {
+      var req, made = false, done = false, idb = null;
+      var timer = setTimeout(function () { resolve(null); }, 4000);
+      function resolve(v) { if (done) return; done = true; clearTimeout(timer); give(v); }
+      function shut(d) { try { d.close(); } catch (e) {} }
+      try { idb = window.indexedDB; } catch (e) {}
+      if (!idb) { resolve(null); return; }
+      try { req = idb.open('le-stock-cache'); } catch (e) { resolve(null); return; }
       req.onupgradeneeded = function () { made = true; };
       req.onsuccess = function () {
         var d = req.result;
-        if (made || !d.objectStoreNames.contains('answers')) { d.close(); if (made) { try { indexedDB.deleteDatabase('le-stock-cache'); } catch (e) {} } resolve(null); return; }
-        var t = d.transaction('answers', fn.mode), out = fn(t.objectStore('answers'));
-        t.oncomplete = function () { d.close(); resolve(out && 'result' in out ? out.result : true); };
-        t.onerror = t.onabort = function () { d.close(); resolve(null); };
+        if (done) { shut(d); return; }
+        if (made || !d.objectStoreNames.contains('answers')) { shut(d); if (made) { try { idb.deleteDatabase('le-stock-cache'); } catch (e) {} } resolve(null); return; }
+        try {
+          var t = d.transaction('answers', fn.mode), out = fn(t.objectStore('answers'));
+          t.oncomplete = function () { shut(d); resolve(out && 'result' in out ? out.result : true); };
+          t.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} };
+          t.onabort = function () { shut(d); resolve(null); };
+        } catch (e) { shut(d); resolve(null); }
       };
-      req.onerror = function () { resolve(null); };
+      req.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} resolve(null); };
       req.onblocked = function () { resolve(null); };
     });
   }
@@ -945,12 +955,35 @@
     if (window.PS && typeof PS.openPanel === 'function' && document.body.classList.contains('ps-body')) return function () { PS.openPanel('export'); };
     return null;
   }
-  var saidUnsaved = false;
+  var saidUnsaved = false, saidFailed = false;
   function unsaved(reason) {
     if (reason === 'full') { if (Date.now() - lastQuota >= 60e3) { lastQuota = Date.now(); lowSpace(true); } return; }
+    if (reason === 'back') {
+      if (saidFailed) { saidFailed = false; hideNotice('unsaved'); toast('Your saved designs are open again. Your work is being saved on this device.'); }
+      return;
+    }
+    var dl = downloadWork();
+    if (reason === 'failed') {
+      if (saidFailed || saidUnsaved) return;
+      saidFailed = true;
+      emit('unsaved', { reason: 'failed' });
+      /* Download only when there is something open to download */
+      var made = !window.LEStudio || !!(LEStudio.S && LEStudio.S.project);
+      var again = function () {
+        var P = window.LE && LE.project;
+        if (!P || !P.retry) return;
+        P.retry().then(function (ok) { if (!ok) { saidFailed = false; unsaved('failed'); toast('Still not opening. Your saved designs are safe on this device. Reloading this page can help.'); } });
+      };
+      showNotice('unsaved', {
+        icon: ICON.warn,
+        title: 'Your saved designs could not be opened',
+        text: 'They are still on this device. This browser would not open them just now, so new work is not being saved yet. JustEdit keeps trying. ' + 'Download anything new before you close this tab.',
+        actions: [{ label: 'Try again', run: again, primary: true }].concat(dl && made ? [{ label: 'Download', run: dl }] : [])
+      });
+      return;
+    }
     if (saidUnsaved) return;
     saidUnsaved = true;
-    var dl = downloadWork();
     emit('unsaved', { reason: 'off' });
     showNotice('unsaved', {
       icon: ICON.warn,

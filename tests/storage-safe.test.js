@@ -63,6 +63,29 @@ function firstOpenSilent() {
     return real.apply(this, arguments);
   };
 }
+/* The designs database is there but the browser will not open it (a damaged or busy profile): its open errors while
+   sessionStorage 't-openfail' is '1'. */
+function openFails() {
+  const real = IDBFactory.prototype.open;
+  IDBFactory.prototype.open = function (name) {
+    let on = false;
+    try { on = sessionStorage.getItem('t-openfail') === '1'; } catch (e) {}
+    if (name !== 'le-projects' || !on) return real.apply(this, arguments);
+    const r = { onsuccess: null, onerror: null, onblocked: null, onupgradeneeded: null, result: null, error: new DOMException('Internal error opening backing store', 'UnknownError') };
+    setTimeout(() => { if (r.onerror) r.onerror({ target: r, preventDefault() {} }); }, 20);
+    return r;
+  };
+}
+async function failedOpen(browser, base, h) {
+  const page = await studio(browser, base, h, openFails);
+  await openPhoto(page, h);
+  const s = await state(page);
+  h.assert(s.designs === 1 && s.storage === 'device', 'a design is saved on the device first: ' + JSON.stringify(s));
+  await page.evaluate(() => sessionStorage.setItem('t-openfail', '1'));
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForFunction(() => window.LEStudio && window.LEStudio.scene && window.LE.project && LE.project.unopened && LE.project.unopened());
+  return page;
+}
 function localStorageThrows() {
   ['getItem', 'setItem', 'removeItem', 'clear', 'key'].forEach((m) => { Storage.prototype[m] = function () { throw new DOMException('The operation is insecure.', 'SecurityError'); }; });
 }
@@ -318,6 +341,55 @@ cases['PDF Studio with no IndexedDB: a PDF opens, edits stay, and it says once t
   const n = await page.evaluate(() => ({ n: document.querySelectorAll('.lp-notice-unsaved').length, btn: [...document.querySelectorAll('.lp-notice-unsaved .lp-btn')].map((b) => b.textContent), saved: (document.querySelector('#ps-saved') || { textContent: '' }).textContent }));
   h.assert(n.n === 1 && n.btn.includes('Download'), JSON.stringify(n));
   h.assert.noErrors(page, [/interactive-widget/]);
+};
+
+cases['the designs database will not open: it says the saved designs are there, never "Nothing here yet"; Try again brings them back with what was made meanwhile'] = async ({ browser, base, h }) => {
+  const page = await failedOpen(browser, base, h);
+  await page.waitForSelector('.lp-notice-unsaved', { timeout: 15000 });
+  await page.waitForSelector('.sh-err', { timeout: 15000 });
+  const a = await page.evaluate(() => ({
+    notice: document.querySelector('.lp-notice-unsaved').textContent, btns: [...document.querySelectorAll('.lp-notice-unsaved .lp-btn')].map((b) => b.textContent),
+    box: document.querySelector('.sh-err').textContent, body: document.body.innerText
+  }));
+  h.assert(/saved designs could not be opened/.test(a.notice) && /still on this device/.test(a.notice) && noDash(a.notice), 'the notice says the designs are there: ' + a.notice);
+  h.assert(a.btns[0] === 'Try again', 'with Try again: ' + JSON.stringify(a.btns));
+  h.assert(/could not be read/.test(a.box) && /still on this device/.test(a.box) && /Try again/.test(a.box), 'the list says so too: ' + a.box);
+  h.assert(!/Nothing here yet/.test(a.body), 'the list never looks empty');
+  /* Work goes on in memory. */
+  await openPhoto(page, h);
+  const mem = await page.evaluate(async () => { LEStudio.addText({ text: 'Made meanwhile', size: 80, color: '#111111' }); await LEStudio.saveNow(); return { n: (await LE.project.list()).length, storage: LE.project.storage(), id: LEStudio.S.project.id }; });
+  h.assert(mem.n === 1 && mem.storage === 'memory', 'a new design is kept in memory: ' + JSON.stringify(mem));
+  /* Still refused: Try again says so and the notice stays. */
+  h.assert.equal(await page.evaluate(() => LE.project.retry()), false, 'still refused');
+  /* The browser opens it now. */
+  await page.evaluate(() => sessionStorage.removeItem('t-openfail'));
+  await page.waitForSelector('.lp-notice-unsaved .lp-btn', { timeout: 15000 });
+  await page.evaluate(() => [...document.querySelectorAll('.lp-notice-unsaved .lp-btn')].filter((b) => b.textContent === 'Try again')[0].click());
+  await page.waitForFunction(() => !LE.project.unopened(), null, { timeout: 15000 });
+  const back = await page.evaluate(async (id) => {
+    await LEStudio.saveNow();
+    const l = await LE.project.list(), doc = await LE.project.open(id), as = await LE.project.assets();
+    const photo = as.length ? await LE.project.getAsset(as[as.length - 1].id) : null;
+    return { n: l.length, storage: LE.project.storage(), layers: doc.pages[0].layers.length, assets: as.length, photo: photo instanceof Blob && photo.size > 1000, state: LE.safe.state, notice: !!document.querySelector('.lp-notice-unsaved.show') };
+  }, mem.id);
+  h.assert(back.n === 2 && back.storage === 'device', 'the old design and the new one are both listed, on the device: ' + JSON.stringify(back));
+  h.assert(back.layers === 2 && back.assets >= 1 && back.photo, 'what was made in memory was written to the device whole: ' + JSON.stringify(back));
+  h.assert(!back.notice && !back.state, 'the notice is gone: ' + JSON.stringify(back));
+  await page.reload({ waitUntil: 'networkidle' });
+  await page.waitForFunction(() => window.LE && LE.project && LE.project.list);
+  h.assert.equal(await page.evaluate(async () => (await LE.project.list()).length), 2, 'both are there after a reload');
+  h.assert.noErrors(page);
+};
+
+cases['the designs database will not open, then does: the page recovers by itself and the list draws the designs'] = async ({ browser, base, h }) => {
+  const page = await failedOpen(browser, base, h);
+  await page.waitForSelector('.sh-err', { timeout: 15000 });
+  await page.evaluate(() => sessionStorage.removeItem('t-openfail'));
+  await page.waitForFunction(() => !LE.project.unopened(), null, { timeout: 20000 });
+  await page.waitForFunction(() => !document.querySelector('.sh-err') && document.querySelector('.sh-design'), null, { timeout: 15000 });
+  const r = await page.evaluate(async () => ({ n: (await LE.project.list()).length, storage: LE.project.storage(), notice: !!document.querySelector('.lp-notice-unsaved.show') }));
+  h.assert(r.n === 1 && r.storage === 'device' && !r.notice, JSON.stringify(r));
+  h.assert.noErrors(page);
 };
 
 module.exports = cases;

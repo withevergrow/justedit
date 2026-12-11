@@ -10,7 +10,12 @@ const cases = {};
 async function seeded(browser, base, h, o, vp) {
   const page = await h.open(browser, base, '/404.html', vp || 'desktop');
   const seed = await seedV1(page, o);
-  if (o.spy) await page.context().addInitScript(spyReads);
+  if (o.spy) {
+    await page.context().addInitScript(spyReads);
+    /* The storage limits check (le-pwa.js, a few seconds after load, at most every six hours) reads every version to
+       measure it. It is marked as done so that it cannot land inside the reads a case counts. */
+    await page.context().addInitScript(() => { try { localStorage.setItem('le-pwa', JSON.stringify({ enforcedAt: Date.now() })); } catch (e) {} });
+  }
   await page.goto(base + '/studio/', { waitUntil: 'networkidle' });
   await page.waitForFunction(() => window.LEStudio && window.LEStudio.scene && window.LE.project);
   return { page, seed };

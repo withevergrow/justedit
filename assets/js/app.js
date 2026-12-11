@@ -199,9 +199,18 @@
 
   /* ---------- Not kept on this device ---------- */
   var told = {};
+  /* reason: 'off' (the browser keeps nothing), 'failed' (saved work is there but its database would not open),
+     'full' (no room), 'back' (the database opened after all: the 'failed' notice goes away). */
   function unsaved(reason) {
-    reason = reason === 'full' ? 'full' : 'off';
-    LE.safe.state = LE.safe.state === 'off' ? 'off' : reason;
+    if (reason === 'back') {
+      if (LE.safe.state === 'failed') LE.safe.state = null;
+      told.failed = false;
+      try { window.dispatchEvent(new CustomEvent('le-unsaved', { detail: { reason: 'back' } })); } catch (e) { /* nothing to take away */ }
+      return;
+    }
+    reason = reason === 'full' || reason === 'failed' ? reason : 'off';
+    var rank = { off: 3, failed: 2, full: 1 };
+    if (!(rank[LE.safe.state] > rank[reason])) LE.safe.state = reason;
     if (told[reason]) return;
     told[reason] = true;
     try { window.dispatchEvent(new CustomEvent('le-unsaved', { detail: { reason: reason } })); } catch (e) { /* le-pwa.js reads LE.safe.state when it arrives */ }

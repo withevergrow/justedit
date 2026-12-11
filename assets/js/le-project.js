@@ -170,6 +170,9 @@
     'le-project-cards': { cards: { key: 'id' }, vcards: { key: 'id' } }
   };
   var mems = {}, memAll = false;
+  /* Why memory: 'none' (this browser keeps nothing) or 'failed' (the open was refused, so designs saved before may well
+     be on the device: the lists and the notice say so, and the open is tried again until it works). */
+  var memWhy = '';
   var silentAt = 0;   /* when storage last failed to answer in time: a photo opened soon after does not wait for it again */
   function memDb(defs) {
     var data = {}, seq = 0;
@@ -179,6 +182,7 @@
       t._q.push(function () { r.result = fn(); if (r.onsuccess) r.onsuccess({ target: r }); });
       return r;
     }
+    var stamp = 0;
     function copy(rec) { return rec ? Object.assign({}, rec) : undefined; }
     function view(t, name, idx) {
       var m = data[name], def = defs[name];
@@ -189,14 +193,16 @@
         getAllKeys: function (v) { return request(t, function () { return rows(v).map(function (rec) { return rec[def.key]; }); }); }
       };
       if (idx) return o;
-      o.put = function (v) { return request(t, function () { var rec = copy(v); if (def.auto && rec[def.key] == null) rec[def.key] = ++seq; m.set(rec[def.key], rec); return rec[def.key]; }); };
-      o.delete = function (k) { return request(t, function () { m.delete(k); }); };
-      o.clear = function () { return request(t, function () { m.clear(); }); };
+      o.put = function (v) { return request(t, function () { stamp++; var rec = copy(v); if (def.auto && rec[def.key] == null) rec[def.key] = ++seq; m.set(rec[def.key], rec); return rec[def.key]; }); };
+      o.delete = function (k) { return request(t, function () { stamp++; m.delete(k); }); };
+      o.clear = function () { return request(t, function () { stamp++; m.clear(); }); };
       o.index = function (n) { return view(t, name, n); };
       return o;
     }
     return {
       leMem: true, close: function () {},
+      leRows: function (n) { var out = []; data[n].forEach(function (rec) { out.push(copy(rec)); }); return out; },
+      leStamp: function () { return stamp; },
       transaction: function () {
         var t = { _q: [], error: null, oncomplete: null, onerror: null, onabort: null, objectStore: function (n) { return view(t, n); } };
         Promise.resolve().then(function () {
@@ -207,10 +213,109 @@
       }
     };
   }
-  function useMem(name) {
+  function useMem(name, why) {
     if (!mems[name]) mems[name] = memDb(MEM_STORES[name]);
-    if (name === DB_NAME && !memAll) { memAll = true; notKept(null); changed('memory'); }
+    if (name === DB_NAME && !memAll) {
+      memAll = true;
+      memWhy = why === 'failed' ? 'failed' : 'none';
+      if (SAFE) SAFE.unsaved(memWhy === 'failed' ? 'failed' : 'off');
+      changed('memory');
+      if (memWhy === 'failed') watch();
+    }
     return mems[name];
+  }
+  /* ---------- The database opens after all ----------
+     After a refused open the real database is asked for again: soon, then less often, when the tab is looked at again,
+     and when the person presses Try again. When it opens, what was made in memory meanwhile is written to it in one
+     transaction (all of it or none), the memory copy is dropped, and the lists and the notice hear about it. */
+  var retryT = 0, retryN = 0, retrying = null, lastTry = 0;
+  function watch() {
+    clearTimeout(retryT);
+    if (!memAll || memWhy !== 'failed') return;
+    var wait = [4000, 12000, 30000][retryN] || 60000;
+    retryN++;
+    retryT = setTimeout(function () { retry().then(function (ok) { if (!ok) watch(); }); }, wait);
+    if (!watch.on) {
+      watch.on = true;
+      var look = function () { if (memAll && memWhy === 'failed' && !document.hidden && Date.now() - lastTry > 3000) retry(); };
+      document.addEventListener('visibilitychange', look);
+      window.addEventListener('focus', look);
+    }
+  }
+  function openReal(f, name, version, up) {
+    return new Promise(function (res, rej) {
+      var done = false, req;
+      var t = setTimeout(function () { if (!done) { done = true; rej(new Error(NOT_READ)); } }, 5000);
+      try { req = version ? f.open(name, version) : f.open(name); } catch (e) { clearTimeout(t); done = true; rej(mkErr(e, NOT_READ)); return; }
+      req.onupgradeneeded = function () { up(req.result); };
+      req.onsuccess = function () { clearTimeout(t); if (done) { try { req.result.close(); } catch (e) {} return; } done = true; res(req.result); };
+      req.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} clearTimeout(t); if (!done) { done = true; rej(mkErr(req.error, NOT_READ)); } };
+      req.onblocked = function () { /* the timer answers */ };
+    });
+  }
+  function moveIn(d, round) {
+    var m = mems[DB_NAME];
+    if (!m) return Promise.resolve();
+    var at = m.leStamp(), names = ['projects', 'versions', 'assets', 'ledger'], rows = {}, n = 0;
+    names.forEach(function (s) { rows[s] = m.leRows(s); n += rows[s].length; });
+    rows.ledger.forEach(function (r) { delete r.seq; });   /* the device gives its own numbers */
+    if (!n) return Promise.resolve();
+    /* One transaction, with a limit: Safari can leave one unanswered (neither done nor aborted) when a Blob in it is refused. */
+    function go(set, only) {
+      return new Promise(function (res, rej) {
+        var t, last = null, over = false;
+        function no(e) { if (over) return; over = true; clearTimeout(limit); var x = mkErr(e, NOT_SAVED); if (!e) x.storage = true; rej(x); }
+        var limit = setTimeout(function () { try { t.abort(); } catch (x) {} no(last); }, only ? 6000 : 20000);
+        try { t = d.transaction(only || names, 'readwrite'); (only || names).forEach(function (s) { var os = t.objectStore(s); set[s].forEach(function (r) { os.put(r); }); }); } catch (e) { try { if (t) t.abort(); } catch (x) {} no(e); return; }
+        t.oncomplete = function () { if (over) return; over = true; clearTimeout(limit); res(); };
+        t.onerror = function (e) { last = (e && e.target && e.target.error) || t.error || last; };
+        t.onabort = function () { no(t.error || last); };
+      });
+    }
+    /* Does this browser keep a Blob? Asked with one record alone (a refusal of a lone write is always answered), before
+       the Blobs go in beside everything else. The record is one of those being written anyway. */
+    function ask() {
+      if (!SAFE || refuse) return Promise.resolve();
+      var one = null;
+      ['assets', 'projects', 'versions'].some(function (s) { return rows[s].some(function (r) { if (holdsBlob(r)) { one = {}; one[s] = [r]; one.store = s; return true; } return false; }); });
+      if (!one) return Promise.resolve();
+      return go(one, [one.store]).catch(function (err) {
+        if (!err || !err.storage || err.quota) throw err;
+        refuse = true; if (SAFE._refuse) SAFE._refuse();
+      });
+    }
+    function packed() {
+      var out = {};
+      return Promise.all(names.map(function (s) { return Promise.all(rows[s].map(packRec)).then(function (r) { out[s] = r; }); })).then(function () { return out; });
+    }
+    var done = ask().then(function () { return SAFE && refuse ? packed().then(function (set) { return go(set); }) : go(rows); });
+    /* Something was saved in memory while this was being written: once more, so it is not left behind. */
+    return done.then(function () { if (mems[DB_NAME] === m && m.leStamp() !== at && (round || 0) < 4) return moveIn(d, (round || 0) + 1); });
+  }
+  function retry() {
+    if (!memAll) return Promise.resolve(true);
+    if (memWhy !== 'failed') return Promise.resolve(false);
+    if (retrying) return retrying;
+    var f = factory();
+    if (!f) return Promise.resolve(false);
+    lastTry = Date.now();
+    var mine = retrying = openReal(f, DB_NAME, 0, upgrade).then(function (d) {
+      return moveIn(d).then(function () {
+        var p = Promise.resolve(d), cards = conns[CARDS_DB];
+        d.onversionchange = function () { d.close(); if (conns[DB_NAME] === p) conns[DB_NAME] = null; };
+        d.onclose = function () { if (conns[DB_NAME] === p) conns[DB_NAME] = null; };
+        conns[DB_NAME] = p;
+        conns[CARDS_DB] = null;
+        if (cards) cards.then(function (c) { if (c && !c.leMem) { try { c.close(); } catch (e) {} } }, function () {});
+        mems = {};
+        memAll = false; memWhy = ''; retryN = 0; silentAt = 0;
+        clearTimeout(retryT);
+        if (SAFE) SAFE.unsaved('back');
+        changed('ready');
+        return true;
+      }, function (err) { try { d.close(); } catch (e) {} if (err && err.quota) notKept(err); return false; });
+    }, function () { return false; }).then(function (ok) { if (retrying === mine) retrying = null; return ok; });
+    return mine;
   }
   function connect(name, version, up) {
     if (conns[name]) return conns[name];
@@ -220,7 +325,7 @@
       var done = false, blocked = false, waiting = 0, timer, again;
       function stop() { clearTimeout(timer); clearTimeout(again); }
       function give(err) { if (done) return; done = true; stop(); if (conns[name] === mine) conns[name] = null; rej(err); }
-      function mem() { if (done) return; done = true; stop(); res(useMem(name)); }
+      function mem(why) { if (done) return; done = true; stop(); res(useMem(name, why)); }
       timer = setTimeout(function () { if (!done) silentAt = Date.now(); give(new Error(blocked ? BLOCKED : 'Your designs could not be read right now. They are still on this device.')); }, OPEN_WAIT);
       function ask() {
         var req;
@@ -247,7 +352,7 @@
           if (blocked) changed('ready');
         };
         /* The browser will not open it (site data blocked, a private window, a damaged profile): work in memory. */
-        req.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} if (--waiting > 0) return; mem(); };
+        req.onerror = function (e) { try { if (e && e.preventDefault) e.preventDefault(); } catch (x) {} if (--waiting > 0) return; var en = req.error && req.error.name; mem(en === 'SecurityError' || en === 'InvalidStateError' ? 'none' : 'failed'); };
       }
       /* Safari can leave the first open of a page unanswered. Asking the factory for its list wakes it; if the open is
          still silent after 1.5 s it is asked once more (the first connection to arrive is used, the other closed). */
@@ -279,9 +384,15 @@
           return;
         }
         try { fn(t, out); } catch (e) { try { t.abort(); } catch (x) {} rej(mkErr(e, mode === 'readonly' ? NOT_READ : NOT_SAVED)); return; }
-        t.oncomplete = function () { res(out.v); };
-        t.onerror = function (e) { last = (e && e.target && e.target.error) || t.error || last; };
-        t.onabort = function () { rej(mkErr(t.error || last, mode === 'readonly' ? NOT_READ : NOT_SAVED)); };
+        /* A failed request aborts its transaction. Safari can report the failure and then never send the abort (a refused
+           Blob beside other writes): the transaction is then aborted by hand, and answered here if it still says nothing. */
+        var stuck = 0;
+        t.oncomplete = function () { clearTimeout(stuck); res(out.v); };
+        t.onerror = function (e) {
+          last = (e && e.target && e.target.error) || t.error || last;
+          if (!stuck) stuck = setTimeout(function () { try { t.abort(); } catch (x) {} rej(mkErr(t.error || last, mode === 'readonly' ? NOT_READ : NOT_SAVED)); }, 2500);
+        };
+        t.onabort = function () { clearTimeout(stuck); rej(mkErr(t.error || last, mode === 'readonly' ? NOT_READ : NOT_SAVED)); };
       });
     });
   }
@@ -326,7 +437,7 @@
   }
   /* Inside a transaction (no waiting allowed): a picture read from the store goes back in the form it came in. */
   function asStored(v) {
-    if (!refuse || !twins || !holdsBlob(v)) return v;
+    if (!twins || !holdsBlob(v)) return v;   /* also before a refusal is seen on this page: a card of a stored picture */
     var o = Object.assign({}, v);
     ['blob', 'thumb'].forEach(function (k) { var known = isBlob(o[k]) && twins.get(o[k]); if (known) o[k] = known; });
     return o;
@@ -530,7 +641,7 @@
       /* The card is renamed, or made now if it has none yet (a card still being made from the old record must not win). */
       return txn('cards', 'readwrite', function (t) {
         var cs = t.objectStore('cards');
-        cs.get(id).onsuccess = function (e) { var c = e.target.result || cardOf(rec, pending.cards[id] && pending.cards[id].thumb); c.name = nm; cs.put(c); };
+        cs.get(id).onsuccess = function (e) { var c = e.target.result || cardOf(rec, pending.cards[id] && pending.cards[id].thumb); c.name = nm; cs.put(asStored(c)); };
       }).catch(function () {}).then(function () { return v; });
     }).then(function (v) {
       if (v == null) return null;
@@ -633,7 +744,7 @@
           var s = t.objectStore(cardStore);
           ids.forEach(function (k) {
             var c = pending[cardStore][k];
-            s.get(k).onsuccess = function (e) { if (!e.target.result && !(cardStore === 'cards' && removed[k])) s.put(c); };
+            s.get(k).onsuccess = function (e) { if (!e.target.result && !(cardStore === 'cards' && removed[k])) s.put(asStored(c)); };
           });
         }).then(function () {
           ids.forEach(function (k) { delete pending[cardStore][k]; });
@@ -1619,6 +1730,9 @@
     putAsset: putAsset, getAsset: getAsset, assetRecord: assetRecord, assets: assets,
     /* 'device' normally; 'memory' when the browser keeps nothing (work lives until the tab closes). */
     storage: function () { return memAll ? 'memory' : 'device'; },
+    /* true while designs saved before may be on the device but their database would not open; retry() asks again. */
+    unopened: function () { return memAll && memWhy === 'failed'; },
+    retry: retry,
     validate: validate, bgFrom: bgFrom, sanitizeSvg: sanitizeSvg, linkOf: linkSpec, exportFile: exportFile, readFile: readFile, importFile: importFile
   };
   /* The storage manager may have loaded first; take its "versions kept" setting now (it calls setKeepCount on change). */
