@@ -41,7 +41,7 @@
     mode = mode === 'blur' || mode === 'pixelate' ? mode : 'solid';
     var n = redactions(c).length + 1;
     var id = c.scene.add({
-      type: 'shape', shape: shape === 'ellipse' ? 'ellipse' : 'rect', name: 'Redaction ' + n,
+      type: 'shape', shape: shape === 'ellipse' ? 'ellipse' : 'rect', name: 'Hidden part ' + n,
       x: Math.round(box.x), y: Math.round(box.y), w: Math.max(4, Math.round(box.w)), h: Math.max(4, Math.round(box.h)),
       fill: { type: 'solid', color: '#17131F' },
       redact: { mode: mode, amount: 0, color: lsGet('le-redact-color', '#17131F') }
@@ -110,7 +110,7 @@
     else rect = { x: Math.min(p.x, q.x), y: Math.min(p.y, q.y), w: Math.abs(q.x - p.x), h: Math.abs(q.y - p.y) };
     stopDraw();
     addRedact(c, rect, mode);
-    c.toast(mode === 'solid' ? 'Redaction added' : 'Redaction added · Box is safest for text and numbers');
+    c.toast(mode === 'solid' ? 'Hidden' : 'Hidden. Box is safest for text and numbers.');
   }
   function stopDraw() {
     if (!DRAW) return false;
@@ -193,7 +193,7 @@
   function bake(c) {
     var pl = plan(c);
     if (!pl.jobs.length) {
-      c.toast(pl.bgCovered ? 'Detach the background photo first, then apply.' : 'No photo is under a redaction on this page.');
+      c.toast(pl.bgCovered ? 'Detach the background photo first, then try again.' : 'No photo is under a hidden part on this page.');
       return Promise.resolve({ baked: 0 });
     }
     var olds = pl.jobs.map(function (j) { return j.layer.src; });
@@ -207,7 +207,7 @@
       });
       if (c.markDirty) c.markDirty();
       if (c.renderPanel) c.renderPanel(true);
-      c.toast(pl.jobs.length === 1 ? 'Redaction applied to the photo' : 'Redactions applied to ' + pl.jobs.length + ' photos');
+      c.toast(pl.jobs.length === 1 ? 'Hidden for good' : 'Hidden for good in ' + pl.jobs.length + ' photos');
       return { baked: pl.jobs.length, dropped: dropped, assets: metas.map(function (m) { return m.id; }) };
     }).catch(function (err) {
       c.toast('Could not apply: ' + (err && err.message ? err.message : 'something went wrong'));
@@ -218,18 +218,18 @@
     var pl = plan(c);
     var body = c.h('<div class="sxp-confirm"></div>');
     var p1 = document.createElement('p');
-    p1.textContent = pl.jobs.length ? 'This replaces ' + (pl.jobs.length === 1 ? 'the photo' : 'the ' + pl.jobs.length + ' photos') + ' under your redactions with redacted copies, and removes the original' + (pl.jobs.length === 1 ? '' : 's') + ' from this project, so the project file can be shared safely too.' : 'No photo is under a redaction on this page yet.';
+    p1.textContent = pl.jobs.length ? 'This replaces ' + (pl.jobs.length === 1 ? 'the photo' : 'the ' + pl.jobs.length + ' photos') + ' with a copy where the hidden parts are gone, and removes the original' + (pl.jobs.length === 1 ? '' : 's') + ' from this project, so the project file can be shared safely too.' : 'No photo is under a hidden part on this page yet.';
     body.appendChild(p1);
     var p2 = document.createElement('p');
     p2.className = 'sxp-muted';
     p2.textContent = 'You can undo it until you leave the studio. Earlier versions in version history may still hold the original; delete them there if you need to.';
     body.appendChild(p2);
-    var row = c.h('<div class="sxp-confirm-row"><button type="button" class="btn btn-ghost">Cancel</button><button type="button" class="btn sxp-danger">Apply permanently</button></div>');
+    var row = c.h('<div class="sxp-confirm-row"><button type="button" class="btn btn-ghost">Cancel</button><button type="button" class="btn sxp-danger">Hide for good</button></div>');
     row.firstChild.onclick = function () { c.closeModal(); };
     row.lastChild.disabled = !pl.jobs.length;
     row.lastChild.onclick = function () { c.closeModal(); bake(c); };
     body.appendChild(row);
-    c.openModal('Apply permanently?', body);
+    c.openModal('Hide for good?', body);
   }
   /* After undo, a photo that was dropped from the project comes back: put its record back too. */
   function restoreAssets(c) {
@@ -243,11 +243,11 @@
 
   /* ---------- Panel ---------- */
   function honesty(c) {
-    var n = c.h('<div class="sxp-honest"><p><b>Downloads are safe.</b> PNG, JPG and PDF exports are flat images, so whatever is under a redaction is gone from them for good.</p><p><b>The project still has the original.</b> Your saved design keeps the photo underneath, so do not share the project file, or use Apply permanently.</p></div>');
+    var n = c.h('<div class="sxp-honest"><p><b>Downloads are safe.</b> PNG, JPG and PDF exports are flat images, so whatever you hid is gone from them for good.</p><p><b>The project still has the original.</b> Your saved design keeps the photo underneath, so do not share the project file, or use Hide for good.</p></div>');
     return n;
   }
   function addButtons(c) {
-    var g = c.h('<div class="sxp-modes" role="group" aria-label="Add a redaction"></div>');
+    var g = c.h('<div class="sxp-modes" role="group" aria-label="Hide something"></div>');
     [['solid', 'Box', 'rbox', 'Safest for text'], ['pixelate', 'Pixelate', 'rpix', 'Faces, plates'], ['blur', 'Blur', 'rblur', 'Faces, backgrounds']].forEach(function (m) {
       var b = c.h('<button type="button" class="sxp-mode" data-mode="' + m[0] + '" data-le-help="redact.' + m[0] + '">' + c.ic(m[2]) + '<b>' + m[1] + '</b><small>' + m[3] + '</small></button>');
       b.onclick = function () { if (DRAW && DRAW.mode === m[0]) stopDraw(); else startDraw(c, m[0]); };   /* a second click stops */
@@ -255,13 +255,26 @@
     });
     return g;
   }
+  /* Nothing on the page yet: one clear way in, not tools that cannot work. */
+  function nothingToHide(c) {
+    if (!c.S.project) return true;
+    var bg = c.doc().background || {};
+    return !c.scene.layers().length && !(bg.type === 'image' && bg.src);
+  }
+  function emptyPanel(c, body) {
+    var n = c.h('<div class="sxp-empty" data-le-help="redact.entry"><h3>Open a photo to hide parts of it</h3><p>Cover a face, a number plate, a name or an ID number before you share the photo.</p>' +
+      '<button type="button" class="btn btn-primary sxp-open" data-cmd="openPhoto">' + c.ic('image') + '<span>Open a photo</span></button>' +
+      '<p class="sxp-muted">Hiding something in a PDF? <a href="' + ((document.documentElement.getAttribute('data-root') || '') + 'redact-pdf/') + '">Open PDF redaction</a></p></div>');
+    body.appendChild(n);
+  }
   P.redact = {
     title: 'Hide parts', eyebrow: 'Privacy',
     render: function (c, body) {
+      if (nothingToHide(c)) { emptyPanel(c, body); return; }
       var l = selRedact(c);
       if (l) {
         var r = l.redact;
-        var s1 = c.ui.section('This redaction');
+        var s1 = c.ui.section('This hidden part');
         s1.setAttribute('data-le-help', 'redact.' + r.mode);
         var b1 = s1.querySelector('.sx-sec-body');
         b1.appendChild(c.ui.seg(MODES, r.mode, function (v) { setRedact(c, l.id, { mode: v }); c.renderPanel(true); }, 'sx-seg-fill sxp-seg'));
@@ -307,12 +320,12 @@
       b3.appendChild(honesty(c));
       var count = redactions(c).length;
       var pl = plan(c);
-      var bake1 = c.h('<button type="button" class="btn sx-block sxp-bake" data-cmd="redactBake">' + c.ic('bake') + '<span>Apply permanently</span></button>');
+      var bake1 = c.h('<button type="button" class="btn sx-block sxp-bake" data-cmd="redactBake">' + c.ic('bake') + '<span>Hide for good</span></button>');
       bake1.disabled = !pl.jobs.length;
       b3.appendChild(bake1);
       var st = document.createElement('p');
       st.className = 'sxp-muted';
-      st.textContent = count ? count + ' redaction' + (count === 1 ? '' : 's') + ' on this page' + (pl.jobs.length ? ', over ' + pl.jobs.length + ' photo' + (pl.jobs.length === 1 ? '' : 's') + '.' : ', over no photo.') : 'No redactions on this page yet.';
+      st.textContent = count ? count + ' hidden part' + (count === 1 ? '' : 's') + ' on this page' + (pl.jobs.length ? ', over ' + pl.jobs.length + ' photo' + (pl.jobs.length === 1 ? '' : 's') + '.' : ', over no photo.') : 'Nothing is hidden on this page yet.';
       b3.appendChild(st);
       body.appendChild(s3);
     }
@@ -326,7 +339,7 @@
     P.elements = Object.assign({}, OLD_EL, {
       render: function (c, body, o) {
         OLD_EL.render.call(OLD_EL, c, body, o);
-        var card = c.h('<div class="sxp-entry"><div class="sxp-entry-text" data-le-help="redact.entry"><b>Redact</b><small>Hide faces, plates, names and numbers before you post</small></div></div>');
+        var card = c.h('<div class="sxp-entry"><div class="sxp-entry-text" data-le-help="redact.entry"><b>Hide parts</b><small>Hide faces, plates, names and numbers before you post</small></div></div>');
         card.appendChild(addButtons(c));
         /* The Elements home keeps a place for it under the categories (le-studio-elements.js); a category hides it. */
         var slot = body.querySelector('[data-el-slot="tools"]');
@@ -352,12 +365,12 @@
     if (kind !== 'shape' || !isRedact(l)) return null;
     var r = l.redact;
     var sep = '<span class="sx-tb-sep" aria-hidden="true"></span>';
-    return '<span class="sx-tb-label sxp-tb-label">' + c.ic('redact') + 'Redaction</span>' +
+    return '<span class="sx-tb-label sxp-tb-label">' + c.ic('redact') + 'Hidden part</span>' +
       MODES.map(function (m) { return tbtn(c, 'redactMode:' + m[0], m[0] === 'solid' ? 'rbox' : m[0] === 'pixelate' ? 'rpix' : 'rblur', m[1], { text: true, pressed: r.mode === m[0] }); }).join('') + sep +
       tbtn(c, 'redactShape', l.shape === 'ellipse' ? 'rect' : 'oval', l.shape === 'ellipse' ? 'Make it a rectangle' : 'Make it an oval') +
-      tbtn(c, 'redactPanel', 'adjust', 'Strength and colour', { text: true, title: 'Strength, colour and Apply permanently' }) + sep +
+      tbtn(c, 'redactPanel', 'adjust', 'Strength and colour', { text: true, title: 'Strength, colour and Hide for good' }) + sep +
       tbtn(c, 'dup', 'copy', 'Duplicate (Ctrl+D)') + tbtn(c, 'del', 'trash', 'Delete (Del)') + sep +
-      tbtn(c, 'redactBake', 'bake', 'Apply permanently', { text: true });
+      tbtn(c, 'redactBake', 'bake', 'Hide for good', { text: true });
   });
   hook('escape', function () { return stopDraw(); });
   hook('page', function () { stopDraw(); });
