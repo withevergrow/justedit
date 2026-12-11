@@ -76,8 +76,17 @@
   }
   function scheduleUnload(ms) {
     clearTimeout(ST.unloadT);
-    ST.unloadT = setTimeout(function () { if (!ST.run && LE.bgRemove) LE.bgRemove.unload(); }, ms);
+    ST.unloadT = setTimeout(function () { if (idle() && LE.bgRemove) LE.bgRemove.unload(); }, ms);
   }
+  function idle() { return !ST.run && !ST.prefetching && !(typeof TK !== 'undefined' && TK && TK.busy); }
+  /* A phone has little memory to spare (an iPhone ends a page near 400 MB of canvases and worker memory together): the
+     remover's worker and its model leave memory soon after the person has moved on, and at once when the page goes to
+     the background, where iOS ends the heaviest pages first. The next removal starts the worker again from the files
+     already on the device. Nothing is stopped while a removal or a touch-up runs. */
+  function tight() {
+    try { return (navigator.deviceMemory && navigator.deviceMemory <= 4) || /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent)) || (matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 600); } catch (e) { return false; }
+  }
+  document.addEventListener('visibilitychange', function () { if (document.hidden && idle() && LE.bgRemove && LE.bgRemove.shared) scheduleUnload(tight() ? 1500 : 30000); });
 
   /* ---------- masks as assets ---------- */
   function storeMask(c, canvas) {
@@ -1796,7 +1805,7 @@
   hook('select', function (c, ids) {
     if (BR && (ids.length !== 1 || ids[0] !== BR.id)) endRefine(c, true);
   });
-  hook('panel-close', function (c, id) { if (id === 'cutout' && !ST.run) scheduleUnload(20000); });
+  hook('panel-close', function (c, id) { if (id === 'cutout' && !ST.run) scheduleUnload(tight() ? 4000 : 20000); });
   hook('init', function (c) {
     studio = c;
     Object.keys(ICONS).forEach(function (k) { if (c.I && !c.I[k]) c.I[k] = ICONS[k]; });
