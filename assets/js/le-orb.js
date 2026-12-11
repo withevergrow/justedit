@@ -33,7 +33,7 @@
   LE.orb.ball = ball;
   LE.wave = function (target, opts) {
     opts = opts || {};
-    var none = function () {}, me = { setProgress: none, setText: none, done: none, stop: none };
+    var none = function () {}, me = { setProgress: none, setText: none, done: none, stop: none, place: none };
     if (!target) return me;
     var host = d.createElement('div'), pill = null, label = opts.text || '', frac = null, dead = 0, raf = 0, iv = 0, timer = 0;
     host.className = 'le-wave is-own' + (opts.small ? ' is-fine' : '');
@@ -86,6 +86,7 @@
     }
     me.setProgress = function (f) { frac = f == null || !isFinite(f) ? null : Math.max(0, Math.min(1, f)); say(); };
     me.setText = function (t) { label = t || label; say(); };
+    me.place = function () { soon({ type: 1 }); };
     me.done = function () { end('is-done', 800); };
     me.stop = function () { end('', 260); };
     if (opts.delay) timer = setTimeout(show, opts.delay); else show();

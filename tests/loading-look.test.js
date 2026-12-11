@@ -95,9 +95,11 @@ cases['in pixels: every card and button has visibly changed 200 ms after the tap
       const loc = page.locator('#' + id), clip = clipOf(await loc.boundingBox());
       await page.mouse.move(2, 800);
       const a = await shot(page, clip);
-      const t0 = Date.now();
+      /* 200 ms counted on the page's own clock from the moment the finger went down (the tap call itself can take a
+         while on a busy machine, and counting from before it made this case unsteady) */
+      await page.evaluate(() => { window.__down = 0; window.addEventListener('pointerdown', () => { window.__down = performance.now(); }, { capture: true, once: true }); });
       await loc.tap();
-      await page.waitForTimeout(Math.max(0, 200 - (Date.now() - t0)));
+      await page.waitForFunction(() => window.__down && performance.now() - window.__down >= 200, null, { polling: 'raf', timeout: 5000 });
       const b = await shot(page, clip);
       await page.waitForTimeout(140);
       const c = await shot(page, clip);
@@ -311,6 +313,69 @@ cases['the wave: one overlay exactly over the layer being worked on (its size, t
     h.assert.noErrors(page);
     await page.context().close();
   }
+};
+
+/* Placement: an overlay is never drawn away from its target. Each frame, after every animation-frame callback has run,
+   the overlay's box is compared with its target's; the worst distance over the whole move must stay within 2 px. */
+const worst = (page, frames, sel) => page.evaluate(({ frames, sel }) => new Promise((res) => {
+  let max = 0, n = 0;
+  const step = () => requestAnimationFrame(() => setTimeout(() => {
+    const m = window.__measure(sel);
+    if (m != null) max = Math.max(max, m);
+    if (++n < frames) step(); else res(Math.round(max * 10) / 10);
+  }, 0));
+  step();
+}), { frames, sel });
+
+cases['placement: the wave stays within 2 px of its layer through a zoom, a turn and a moving sheet; a card\'s overlay follows a card that moves'] = async ({ browser, base, h }) => {
+  for (const vp of ['phone', 'desktop']) {
+    const page = await h.studioWithSample(browser, base, vp);
+    await ready(page);
+    const id = await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); const l = c.scene.layers().filter((x) => x.type === 'image')[0]; c.scene.select([]); return l.id; });
+    await page.waitForTimeout(400);
+    await page.evaluate((id) => {
+      window.__w = LE.aiWorkingLayer(window.LEStudio, id, { text: 'Working on this device' });
+      /* centre and size of the wave against the layer's own centre and size on screen */
+      window.__measure = () => {
+        const c = window.LEStudio, wv = document.querySelector('.le-wave.is-own'); if (!wv) return null;
+        const r = c.scene.screenRect(id), q = wv.getBoundingClientRect(), l = c.scene.layer(id), z = c.scene.zoom();
+        const rot = Math.round(Math.atan2(new DOMMatrix(getComputedStyle(wv).transform).b, new DOMMatrix(getComputedStyle(wv).transform).a) * 180 / Math.PI);
+        return Math.max(Math.abs(q.left + q.width / 2 - r.left - r.width / 2), Math.abs(q.top + q.height / 2 - r.top - r.height / 2), Math.abs(wv.offsetWidth - l.w * z), Math.abs(wv.offsetHeight - l.h * z), Math.abs(rot - Math.round(l.rotation || 0)) > 1 ? 99 : 0);
+      };
+    }, id);
+    await page.waitForSelector('.le-wave.is-own.is-on', { timeout: 8000 });
+    await page.waitForTimeout(700);
+    h.assert((await worst(page, 3)) <= 2, vp + ': the wave starts on its layer');
+    /* zoom (the pinch and the zoom buttons end here) */
+    let m = worst(page, 30);
+    await page.evaluate(() => { const s = window.LEStudio.scene; s.zoomTo(s.zoom() * 0.72); });
+    h.assert((m = await m) <= 2, vp + ': zoom: the wave was up to ' + m + ' px off its layer');
+    /* a turn and a move of the layer itself */
+    m = worst(page, 30);
+    await page.evaluate((id) => { const s = window.LEStudio.scene, l = s.layer(id); s.update(id, { rotation: 24, x: l.x + 30, y: l.y + 12 }); }, id);
+    h.assert((m = await m) <= 2, vp + ': turn and move: the wave was up to ' + m + ' px off its layer');
+    /* a sheet or a panel that opens moves the canvas */
+    m = worst(page, 60);
+    await h.openPanel(page, 'text');
+    h.assert((m = await m) <= 2, vp + ': opening a panel: the wave was up to ' + m + ' px off its layer');
+    m = worst(page, 60);
+    await page.evaluate(() => window.LEStudio.closePanel());
+    h.assert((m = await m) <= 2, vp + ': closing the panel: the wave was up to ' + m + ' px off its layer');
+    await page.evaluate(() => window.__w.stop());
+    h.assert.noErrors(page);
+    await page.context().close();
+  }
+  /* a waiting card that moves (its sheet slides) */
+  const page = await bench(browser, base, h, 'phone');
+  await page.evaluate(() => { window.__ms = 2500; window.__measure = () => { const o = document.querySelector('.le-fb.is-card'), e = document.getElementById('c-dark'); if (!o) return null; const a = o.getBoundingClientRect(), b = e.getBoundingClientRect(); return Math.max(Math.abs(a.left - b.left), Math.abs(a.top - b.top)); }; });
+  await page.locator('#c-dark').click();
+  await page.waitForSelector('.le-fb.is-card', { timeout: 3000 });
+  await page.waitForTimeout(300);
+  let m = worst(page, 40);
+  await page.evaluate(() => { const b = document.getElementById('fbx'); b.style.transition = 'transform 300ms ease'; b.style.transform = 'translateY(70px)'; });
+  h.assert((m = await m) <= 2, 'a moving sheet: the card\'s overlay was up to ' + m + ' px off its card');
+  h.assert.noErrors(page);
+  await page.context().close();
 };
 
 module.exports = cases;

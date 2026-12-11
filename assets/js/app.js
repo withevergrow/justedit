@@ -1,3 +1,6 @@
+/* The studios' first paint block (docs/FEEDBACK.md, "The first paint of the studios"): this script runs once every
+   stylesheet before it has arrived or failed, so the page under the block is styled and the block can go. */
+(function () { var f = document.getElementById('le-first'); if (f) f.remove(); })();
 /* Outgoing-request recorder for the Private by design panel (assets/js/le-trust.js). It only counts: every call is passed
    on unchanged and nothing is ever blocked or delayed. Resource Timing already lists finished requests; this adds what
    it cannot see (WebSockets, requests that failed before an answer), and keeps the timing buffer large enough. */

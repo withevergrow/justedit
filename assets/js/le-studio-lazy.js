@@ -65,16 +65,21 @@
       setText: function (t) { tx = t; if (h) h.setText(t); },
       stop: function () { off = true; if (h) h.stop(); h = null; },
       /* the result is there: one last pass of the light, then it fades */
-      done: function () { off = true; if (h) (h.done || h.stop)(); h = null; }
+      done: function () { off = true; if (h) (h.done || h.stop)(); h = null; },
+      place: function () { if (h && h.place) h.place(); }
     };
   };
   LE.aiWorkingLayer = function (c, id, opts) {
     var host = c && c.E && c.E.sceneEl;
     if (!host || !c.scene || !c.scene.screenRect) return LE.aiWorking(null);
     var l = c.scene.layer ? c.scene.layer(id) : null;
-    return LE.aiWorking(host, Object.assign({ rect: function () { return c.scene.screenRect(id); },
-      /* the layer's own size, turn and corners (read once: it does not change while it is worked on) */
+    var wv = LE.aiWorking(host, Object.assign({ rect: function () { return c.scene.screenRect(id); },
+      /* the layer's own size, turn and corners */
       box: function () { var z = c.scene.zoom ? c.scene.zoom() : 0; return l && z && l.w > 0 && l.h > 0 ? { w: l.w * z, h: l.h * z, rot: l.rotation || 0, radius: (l.radius || 0) * z } : null; } }, opts || {}));
+    /* It keeps to the layer when the view or the layer changes (zoom, pan, a turn, a sheet that moves the canvas). */
+    var offs = c.scene.on ? ['zoom', 'change'].map(function (ev) { return c.scene.on(ev, function () { if (ev === 'change') l = c.scene.layer(id); wv.place(); }); }) : [];
+    ['stop', 'done'].forEach(function (k) { var f = wv[k]; wv[k] = function () { offs.splice(0).forEach(function (o) { o(); }); f(); }; });
+    return wv;
   };
   (P._rail = P._rail || []).push({ id: 'ai', label: 'AI tools', icon: 'sparkle', order: 65 });
   M.defer({ id: 'stock', src: JS + 'le-stock.js', label: 'stock photos', rerender: ['apps', 'uploads'] /* (not Elements: it shows no stock photos; a redraw there lost the keyboard place) */, wrap: { uploads: function (o) { return o.tab === 'stock'; } }, idle: 9, features: ['studio.uploads'] });

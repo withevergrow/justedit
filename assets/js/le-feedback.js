@@ -181,7 +181,7 @@
   }
   /* The thinking orb and the wave (le-orb.js, le-orb.css) are asked for the first time one is wanted; until they are
      here the ring turns and the plain sweep runs. */
-  var tq = [];
+  var tq = [], layers = -1;
   function kit(fn) {
     var l = d.querySelector('link[data-le-feedback]'), css, sc;
     if (LE.orb) return fn();
@@ -441,8 +441,9 @@
     var t = e.target;
     if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
     var el = last && last.el.isConnected && now() - last.t0 < 6e5 ? last.el : tap(t.parentElement) || t;
-    var P = press(el);
+    var P = press(el), sc = w.LEStudio && w.LEStudio.scene;
     P.t0 = now();
+    if (sc && sc._doc && layers < 0) layers = sc._doc.layers.length;
     show(P, WAIT);
     open(P);
   }, true);
@@ -605,12 +606,13 @@
   }
   wire();
   w.addEventListener('load', wire);
-  var SP = w.LEStudioPanels, layers = -1;
+  var SP = w.LEStudioPanels;
   if (SP) ((SP._hooks = SP._hooks || {}).history = SP._hooks.history || []).push(function (c) {
     var sc = c && c.scene, n = sc && sc._doc && sc._doc.layers ? sc._doc.layers.length : -1, was = layers;
     layers = n;
     if (was < 0 || n !== was + 1 || !last || (now() - last.t0 > 4000 && (last.dead || !last.b))) return;
-    if (last.b && last.el.isConnected) ok(last.el);   /* the card or button that waited: its result is on the canvas */
+    /* the card or button that waited: its result is on the canvas (a wait that moved to the canvas just ends) */
+    if (last.b) { if (last.el.isConnected && !last.an) ok(last.el); else clear(last); }
     setTimeout(function () { try { var id = sc.selection()[0], r = id && sc.screenRect(id); if (r && r.width > 4) LE.fb.ring(r); } catch (e) {} }, 60);
   });
   function ok(el, msg) {
@@ -690,7 +692,7 @@
     kit: kit,
     wave: function (t, o) {
       var h, q = [], me = {};
-      ['setProgress', 'setText', 'done', 'stop'].forEach(function (k) { me[k] = function (v) { if (h) h[k](v); else q.push([k, v]); }; });
+      ['setProgress', 'setText', 'done', 'stop', 'place'].forEach(function (k) { me[k] = function (v) { if (h) h[k](v); else q.push([k, v]); }; });
       kit(function () { h = LE.wave(t, o); q.forEach(function (a) { h[a[0]](a[1]); }); });
       return me;
     },

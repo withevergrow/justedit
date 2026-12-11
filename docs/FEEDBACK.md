@@ -118,8 +118,12 @@ rules of its own in studio-shell.css, so it needs no extra file.
 `studio/`, `pdf-studio/` and `recipes/studio/` carry a small inline style (1.5 KB) and a `.le-first` block at the top of
 the body: a top bar, a page and "Opening the studio…" with the orb. Their stylesheets follow that block in the body, not
 in the head, so Chromium paints it from the first bytes (about 0.3 s where it used to wait seconds for the CSS on a slow
-link); `app.css` hides it when it arrives and `#sx-boot` takes over. WebKit holds the first paint for stylesheets
-wherever they are, so there it changes nothing. A page change shows a slim line along the top edge (`.le-fb-top`) with
+link). It goes when everything is styled: `app.js` removes it (that script runs only once every stylesheet before it has
+arrived or failed), the page's LAST stylesheet hides it too, and after 25 s it hides itself. An inline `<script>` right
+after the stylesheets makes every browser wait for them before reading on; without it WebKit ran the page's scripts
+unstyled. WebKit holds the first paint for stylesheets wherever they are, so there the block changes nothing.
+`loadwork`-style probe used to check it: CSS held back and staggered, one sheet or the last sheet failing, dark mode
+and the offline worker, Chromium and WebKit, no frame with page content under a missing sheet. A page change shows a slim line along the top edge (`.le-fb-top`) with
 the pressed link's busy state until the next page paints; coming back from the back/forward cache clears both.
 
 ## For features

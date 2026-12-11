@@ -418,3 +418,6 @@ body.rx-has-photo .rx-nophoto-hint { display: none; }
 @media (prefers-reduced-motion: reduce) { .rx-dl-box, .rx-dl-scrim { transition-duration: 0.01s; } }
 @keyframes rx-sheet-in { from { transform: translateY(40%); opacity: 0.4; } to { transform: none; opacity: 1; } }
 @media (prefers-reduced-motion: reduce) { body.rx-sheet-on .rx-panel { animation: none; } }
+/* The first paint block (docs/FEEDBACK.md, "The first paint of the studios") goes when the page's LAST stylesheet is in:
+   this one. app.js takes it out too. Keep this rule in the last sheet the page links, or the page shows half styled. */
+.rx-app .le-first { display: none; }
