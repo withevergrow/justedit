@@ -2115,7 +2115,7 @@
       var f = input.files && input.files[0];
       if (!f) return;
       var go = c.S.project ? c.ingest(f) : c.newFromPhoto(f).then(function () { var b = c.one() || c.targetImage(); return b ? { id: b.src } : null; });
-      go.then(function (meta) { if (meta) { TK.photo = meta.id; TK.mask = null; } c.renderPanel(true); }).catch(function (err) { c.toast(err.message || 'Could not read that image.'); });
+      go.then(function (meta) { if (meta) { TK.photo = meta.id; TK.mask = null; } c.renderPanel(true); }).catch(function (err) { c.toast((err && err.message) || 'Could not read that image.'); });
     };
     g.appendChild(up);
     body.appendChild(input);

@@ -2754,7 +2754,7 @@
         };
       }
       task.promise.then(function (pdf) { resolve({ pdf: pdf, own: true }); }, function (e) {
-        if (e && (e.name === 'PasswordException' || /password/i.test(e.message || ''))) { var pe = new Error(e.code === 2 ? 'Incorrect password' : 'Password required'); pe.code = 'password'; pe.reason = e.code === 2 ? 'incorrect' : 'required'; reject(pe); }
+        if (e && (e.name === 'PasswordException' || /password/i.test((e && e.message) || ''))) { var pe = new Error(e.code === 2 ? 'Incorrect password' : 'Password required'); pe.code = 'password'; pe.reason = e.code === 2 ? 'incorrect' : 'required'; reject(pe); }
         else reject(e);
       });
     });
@@ -3877,7 +3877,7 @@
       if (pr) pr.end();
       if (e && e.code === 'none-chosen') say('Choose a table to export.', 4000);
       else if (e && e.code === 'download') say(e.message, 6000);
-      else if (!e.cancelled) say('Could not convert: ' + (e.message || e), 5000);
+      else if (!e.cancelled) say('Could not convert: ' + ((e && e.message) || e), 5000);
       else say('Stopped. Nothing was saved.', 2500);
       return null;
     } finally {
@@ -3941,7 +3941,7 @@
       if (oc) oc.finish(e);
       if (pr) pr.end();
       if (e && e.code === 'download') say(e.message, 6000);
-      else if (!e.cancelled) say('Could not convert: ' + (e.message || e), 5000);
+      else if (!e.cancelled) say('Could not convert: ' + ((e && e.message) || e), 5000);
       else say('Stopped. Nothing was saved.', 2500);
       return null;
     } finally {
@@ -3991,7 +3991,7 @@
     } catch (e) {
       if (pr) pr.end();
       if (ctrl.signal.aborted && !(e && e.cancelled)) e = cancelled();
-      if (!e.cancelled) say('Could not look for tables: ' + (e.message || e), 5000);
+      if (!e.cancelled) say('Could not look for tables: ' + ((e && e.message) || e), 5000);
       return null;
     } finally {
       if (unhook) unhook();
@@ -4273,7 +4273,7 @@
         pager = { count: list.length, view: function (i) { return Promise.resolve({ html: list[i] || '', css: view.css || '' }); } };
       }
     } catch (e) {
-      status.textContent = 'The preview could not be made: ' + (e.message || e);
+      status.textContent = 'The preview could not be made: ' + ((e && e.message) || e);
       return;
     }
     if (!pv || pv.box !== box) return;

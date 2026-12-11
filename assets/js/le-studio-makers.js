@@ -848,7 +848,7 @@
       files.forEach(function (f, i) {
         chain = chain.then(function () {
           if (i === 0) exifInto(F, null, f);
-          return c.ingest(f).then(function (meta) { out.push(meta.id); }).catch(function (err) { c.toast(err.message || 'Could not read that photo.'); });
+          return c.ingest(f).then(function (meta) { out.push(meta.id); }).catch(function (err) { c.toast((err && err.message) || 'Could not read that photo.'); });
         });
       });
       chain.then(function () { menu.remove(); if (out.length) done(out); });

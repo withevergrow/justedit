@@ -2168,6 +2168,8 @@
     return new Blob([out], { type: 'application/zip' });
   };
 
+  /* LE.safe.kv (app.js) is the same store with the safety net: an open that cannot hang, errors in plain words, and
+     pictures written as bytes where the browser refuses Blobs. The code below is only for a page without app.js. */
   function db() {
     return new Promise(function (res, rej) {
       var req = indexedDB.open('localeditor', 1);
@@ -2175,7 +2177,7 @@
         if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv');
       };
       req.onsuccess = function () { res(req.result); };
-      req.onerror = function () { rej(req.error); };
+      req.onerror = function () { rej(req.error || new Error('That could not be saved on this device.')); };
     });
   }
 
@@ -2185,12 +2187,12 @@
         var tx = database.transaction('kv', mode);
         var req = fn(tx.objectStore('kv'));
         req.onsuccess = function () { res(req.result); };
-        req.onerror = function () { rej(req.error); };
+        req.onerror = function () { rej(req.error || new Error('That could not be saved on this device.')); };
       });
     });
   }
 
-  LE.store = {
+  LE.store = LE.safe && LE.safe.kv ? { set: LE.safe.kv.set, get: LE.safe.kv.get, del: LE.safe.kv.del } : {
     set: function (key, value) { return idb('readwrite', function (store) { return store.put(value, key); }); },
     get: function (key) { return idb('readonly', function (store) { return store.get(key); }); },
     del: function (key) { return idb('readwrite', function (store) { return store.delete(key); }); }
@@ -2519,7 +2521,7 @@
     },
     write: function (list) {
       try { localStorage.setItem(this.key, JSON.stringify(list.slice(0, this.max))); }
-      catch (e) { throw new Error('This device has no room left for more recipes. Delete one and try again.'); }
+      catch (e) { throw new Error(LE.safe && !LE.safe.isQuota(e) ? 'This browser is not saving recipes right now. Private windows and blocked site data do that.' : 'This device has no room left for more recipes. Delete one and try again.'); }
     },
     /* Validates, stores (newest first, replacing the same id) and returns the stored recipe. Throws on invalid input. */
     save: function (workflow) {
@@ -2559,7 +2561,7 @@
     rate: function (id, score) {
       var votes = this.votes();
       votes[id] = score;
-      localStorage.setItem('le-recipe-votes', JSON.stringify(votes));
+      try { localStorage.setItem('le-recipe-votes', JSON.stringify(votes)); } catch (e) { /* not kept: the recipe still runs */ }
     },
     savedIds: function () {
       try { return JSON.parse(localStorage.getItem('le-recipe-saved') || '{}'); } catch (e) { return {}; }
@@ -2567,7 +2569,7 @@
     bookmark: function (id) {
       var saved = this.savedIds();
       if (saved[id]) delete saved[id]; else saved[id] = true;
-      localStorage.setItem('le-recipe-saved', JSON.stringify(saved));
+      try { localStorage.setItem('le-recipe-saved', JSON.stringify(saved)); } catch (e) { return false; }
       return !!saved[id];
     }
   };

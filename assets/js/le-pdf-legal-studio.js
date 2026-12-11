@@ -246,7 +246,7 @@
       var f = BS.files.filter(function (x) { return !x.error; })[0];
       if (!f) { stage.innerHTML = '<p class="lg-stage-empty">Add a PDF to see the first page here.</p>'; cap.textContent = ''; return; }
       cap.textContent = 'First page of ' + f.name;
-      L.batesPreview(f.bytes, Object.assign(batesSettings(), { number: BS.start }), 0).then(function (b) { return paint(stage, b, BV.tok); }).catch(function (e) { stage.innerHTML = '<p class="lg-stage-empty">' + esc(e.message || 'No preview') + '</p>'; });
+      L.batesPreview(f.bytes, Object.assign(batesSettings(), { number: BS.start }), 0).then(function (b) { return paint(stage, b, BV.tok); }).catch(function (e) { stage.innerHTML = '<p class="lg-stage-empty">' + esc((e && e.message) || 'No preview') + '</p>'; });
     }, 260);
     function changed(noPreview) {
       BS.result = null; saveBates();
@@ -387,7 +387,7 @@
       var p = exPlan(), f = p.items[0];
       if (!f) { stage.innerHTML = '<p class="lg-stage-empty">Add an exhibit to see it here.</p>'; return; }
       var which = ES.view === 'slip' && ES.slips ? 'slip' : 'stamp';
-      L.exhibitPreview(Object.assign({ index: 0 }, f), p, which).then(function (b) { return paint(stage, b, EV.tok); }).catch(function (e) { stage.innerHTML = '<p class="lg-stage-empty">' + esc(e.message || 'No preview') + '</p>'; });
+      L.exhibitPreview(Object.assign({ index: 0 }, f), p, which).then(function (b) { return paint(stage, b, EV.tok); }).catch(function (e) { stage.innerHTML = '<p class="lg-stage-empty">' + esc((e && e.message) || 'No preview') + '</p>'; });
     }, 260);
     function changed(noPreview) { saveEx(); files.redraw(); results.innerHTML = ''; run.disabled = !exPlan().items.length; runLabel(); if (!noPreview) refresh(); }
 

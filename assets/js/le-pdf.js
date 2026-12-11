@@ -204,7 +204,7 @@
   function asPasswordError(e) {
     if (!e) return null;
     var name = String(e.name || '');
-    var msg = String(e.message || '');
+    var msg = String((e && e.message) || '');
     if (name === 'PasswordException' || e.code === 1 || e.code === 2) {
       if (name === 'PasswordException' || /password/i.test(msg)) {
         return passwordError(e.code === 2 ? 'incorrect' : 'required');
@@ -217,7 +217,7 @@
   }
 
   function isEncryptedError(e) {
-    return !!(e && /encrypt/i.test(String(e.message || '')));
+    return !!(e && /encrypt/i.test(String((e && e.message) || '')));
   }
 
   function normAngle(angle) {
@@ -3020,6 +3020,8 @@
   }
 
   function sigDb() {
+    /* LE.safe.open (app.js): never hangs (Safari's silent first open) and always answers in plain words. */
+    if (LE.safe) return LE.safe.open('le-signatures', 1, function (db) { if (!db.objectStoreNames.contains('signatures')) db.createObjectStore('signatures', { keyPath: 'id' }); }, { none: 'This browser is not keeping files right now, so the signature is not saved for next time. You can still place it.', text: 'Saved signatures did not open. Reload the page and try again.' });
     return new Promise(function (resolve, reject) {
       if (typeof indexedDB === 'undefined') {
         reject(new Error('Signatures need IndexedDB'));

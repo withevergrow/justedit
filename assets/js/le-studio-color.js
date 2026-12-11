@@ -1552,7 +1552,7 @@
       var f = fileIn.files && fileIn.files[0];
       fileIn.value = '';
       if (!f) return;
-      c.ingest(f).then(function (meta) { return saveKit(c, Object.assign({}, kit, { logos: kit.logos.concat([meta.id]) })); }).then(function () { c.toast('Logo saved to your brand kit'); }).catch(function (err) { c.toast(err.message || 'Could not add that logo.'); });
+      c.ingest(f).then(function (meta) { return saveKit(c, Object.assign({}, kit, { logos: kit.logos.concat([meta.id]) })); }).then(function () { c.toast('Logo saved to your brand kit'); }).catch(function (err) { c.toast((err && err.message) || 'Could not add that logo.'); });
     };
     gg.appendChild(up);
     s3.querySelector('.sx-sec-body').appendChild(gg);

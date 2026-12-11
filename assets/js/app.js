@@ -32,6 +32,194 @@
   } catch (e) {}
 })();
 
+/* Storage that may say no (LE.safe). Browsers refuse storage in more ways than "full": Safari private windows and other
+   short-lived profiles refuse to keep Blobs in IndexedDB ("Error preparing Blob/File data to be stored"), IndexedDB can
+   be missing or throw when it is touched, its first open can stall (Safari), and a failed request can carry no error at
+   all. Every module that keeps something goes through these helpers, so no failure is silent and none throws again:
+     LE.safe.err(e, text)      always an Error with words a person can act on (.quota when the device is full)
+     LE.safe.say(e, text)      its message
+     LE.safe.pack(v)           a copy with every Blob/File turned into { leKind: 'bytes', type, buf, name, lastModified }
+     LE.safe.unpack(v, depth)  the reverse, in place (records written either way read the same)
+     LE.safe.idb()             the IndexedDB factory, or null when the browser has none or forbids it
+     LE.safe.open(name, version, upgrade)   an open that never hangs and never rejects with nothing
+     LE.safe.kv                the small "localeditor" / "kv" store tools use to hand work to a studio
+     LE.safe.unsaved(reason)   says once (le-pwa.js shows it) that work is not being kept on this device
+     LE.safe.ls                localStorage that never throws
+   Existing records are never rewritten: the byte form is only written where a Blob was refused. */
+(function () {
+  'use strict';
+  var LE = window.LE = window.LE || {};
+  if (LE.safe) return;
+  var KIND = 'bytes', DEPTH = 4;
+  var FULL = 'This device is out of space for JustEdit. Download your work, then free up space in Storage.';
+  var NOT_KEPT = 'That could not be saved on this device. Download your work to keep it.';
+  function isBlob(v) { return typeof Blob !== 'undefined' && v instanceof Blob; }
+  function isPacked(v) { return !!v && typeof v === 'object' && v.leKind === KIND && !!v.buf && typeof v.buf.byteLength === 'number'; }
+  function plain(v) { if (!v || typeof v !== 'object') return false; var p = Object.getPrototypeOf(v); return p === Object.prototype || p === null; }
+  function hasBlob(v, d) {
+    d = d || 0;
+    if (isBlob(v)) return true;
+    if (!v || typeof v !== 'object' || d > DEPTH) return false;
+    if (Array.isArray(v)) return v.some(function (x) { return hasBlob(x, d + 1); });
+    if (!plain(v)) return false;
+    return Object.keys(v).some(function (k) { return hasBlob(v[k], d + 1); });
+  }
+  function bytes(blob) {
+    if (blob.arrayBuffer) return blob.arrayBuffer();
+    return new Promise(function (res, rej) {
+      var r = new FileReader();
+      r.onload = function () { res(r.result); };
+      r.onerror = function () { rej(err(r.error, 'That file could not be read.')); };
+      r.readAsArrayBuffer(blob);
+    });
+  }
+  function pack(v, d) {
+    d = d || 0;
+    if (isBlob(v)) {
+      return bytes(v).then(function (buf) {
+        var o = { leKind: KIND, type: v.type || '', buf: buf };
+        if (typeof File !== 'undefined' && v instanceof File) { o.name = v.name; o.lastModified = v.lastModified; }
+        return o;
+      });
+    }
+    if (!v || typeof v !== 'object' || d > DEPTH || !hasBlob(v, d)) return Promise.resolve(v);
+    if (Array.isArray(v)) return Promise.all(v.map(function (x) { return pack(x, d + 1); }));
+    var keys = Object.keys(v);
+    return Promise.all(keys.map(function (k) { return pack(v[k], d + 1); })).then(function (vals) {
+      var o = {};
+      keys.forEach(function (k, i) { o[k] = vals[i]; });
+      return o;
+    });
+  }
+  function unpack(v, depth, d) {
+    d = d || 0;
+    if (depth == null) depth = DEPTH;
+    if (isPacked(v)) {
+      var opt = { type: v.type || '' };
+      try {
+        if (v.name != null && typeof File !== 'undefined') { if (v.lastModified) opt.lastModified = v.lastModified; return new File([v.buf], String(v.name), opt); }
+        return new Blob([v.buf], opt);
+      } catch (e) { return new Blob([v.buf], { type: v.type || '' }); }
+    }
+    if (!v || typeof v !== 'object' || d >= depth) return v;
+    if (Array.isArray(v)) { for (var i = 0; i < v.length; i++) if (v[i] && typeof v[i] === 'object') v[i] = unpack(v[i], depth, d + 1); return v; }
+    if (plain(v)) Object.keys(v).forEach(function (k) { var x = v[k]; if (x && typeof x === 'object') v[k] = unpack(x, depth, d + 1); });
+    return v;
+  }
+  /* Bytes a stored value holds, either way it was written (the storage manager counts with this). */
+  function size(v) { return isBlob(v) ? v.size : isPacked(v) ? v.buf.byteLength : 0; }
+
+  function isQuota(e) {
+    if (!e) return false;
+    var name = e.name || (e.target && e.target.error && e.target.error.name) || '';
+    return !!e.quota || name === 'QuotaExceededError' || name === 'NS_ERROR_DOM_QUOTA_REACHED' || e.code === 22 || e.code === 1014 ||
+      /quota|storage is full|not enough space|out of space|exceeded the storage/i.test(String((e && e.message) || ''));
+  }
+  /* An Error a person can read. Our own Errors pass through; a browser's storage error, an event, null or a bare value
+     becomes plain words (the original is kept on .cause for the support log). */
+  function err(e, text) {
+    if (e && e.target && e.target.error) e = e.target.error;
+    var dom = typeof DOMException !== 'undefined' && e instanceof DOMException;
+    if (e instanceof Error && !dom) return e;
+    var full = isQuota(e);
+    var out = new Error(full ? FULL : (text || NOT_KEPT));
+    if (full) { out.name = 'QuotaExceededError'; out.quota = true; }
+    out.storage = true;
+    if (e != null) out.cause = e;
+    return out;
+  }
+  function say(e, text) { var m = err(e, text).message; return m ? String(m) : (text || NOT_KEPT); }
+
+  function idb() { try { var f = window.indexedDB; return f && typeof f.open === 'function' ? f : null; } catch (e) { return null; } }
+  /* Opens a database. Safari can leave the first open of a page unanswered: the factory is nudged first, the open is
+     asked a second time after 1.5 s, and after `wait` ms the promise rejects with words (it never hangs). opts.blocked(fn)
+     hears a version change held up by another tab. A connection that arrives after the promise settled is closed. */
+  function open(name, version, upgrade, opts) {
+    opts = opts || {};
+    return new Promise(function (res, rej) {
+      var f = idb();
+      if (!f) { var no = new Error(opts.none || 'This browser is not keeping files right now.'); no.storage = true; no.none = true; rej(no); return; }
+      var done = false, won = false, waiting = 0, timer, again;
+      function stop() { clearTimeout(timer); clearTimeout(again); }
+      function fail(e, text) { if (done) return; done = true; stop(); rej(err(e, text || opts.text || 'Storage on this device did not answer. Reload the page and try again.')); }
+      function ask() {
+        var req;
+        try { req = version ? f.open(name, version) : f.open(name); } catch (e) { var x = err(e, opts.none || 'This browser is not keeping files right now.'); x.none = true; fail(x); return; }
+        waiting++;
+        req.onupgradeneeded = function () { try { if (upgrade) upgrade(req.result, req.transaction); } catch (e) { /* the open then fails by itself */ } };
+        req.onblocked = function () { if (opts.blocked) opts.blocked(); };
+        req.onsuccess = function () {
+          var d = req.result;
+          if (done) { if (!won && opts.late && opts.late(d) === true) return; try { d.close(); } catch (e) {} return; }
+          done = won = true; stop(); res(d);
+        };
+        req.onerror = function (ev) { try { if (ev && ev.preventDefault) ev.preventDefault(); } catch (e) {} if (--waiting > 0) return; var x = err(req.error, opts.none || 'This browser is not keeping files right now.'); x.none = !x.quota; fail(x); };
+      }
+      try { if (f.databases) { var p = f.databases(); if (p && p.catch) p.catch(function () {}); } } catch (e) { /* only a nudge */ }
+      timer = setTimeout(function () { var x = new Error(opts.text || 'Storage on this device did not answer. Reload the page and try again.'); x.storage = true; x.stalled = true; fail(x); }, opts.wait || 8000);
+      again = setTimeout(function () { if (!done) ask(); }, 1500);
+      ask();
+    });
+  }
+  /* One readwrite or readonly pass over stores of an open database. fn(tx) queues the requests and may return one whose
+     result is the answer. Rejects with words; an error on a request is never lost. */
+  function tx(d, stores, mode, fn, text) {
+    return new Promise(function (res, rej) {
+      var t, out, last = null;
+      try { t = d.transaction(stores, mode || 'readonly'); out = fn(t); } catch (e) { rej(err(e, text)); return; }
+      t.oncomplete = function () { res(out && typeof out === 'object' && 'result' in out ? out.result : out); };
+      t.onerror = function (ev) { last = (ev && ev.target && ev.target.error) || t.error || last; };
+      t.onabort = function () { rej(err(t.error || last, text)); };
+    });
+  }
+
+  /* ---------- "localeditor" / "kv": work handed from a tool to a studio ---------- */
+  var kvp = null;
+  function kvDb() {
+    if (!kvp) {
+      kvp = open('localeditor', 1, function (d) { if (!d.objectStoreNames.contains('kv')) d.createObjectStore('kv'); });
+      kvp.then(function (d) { d.onversionchange = function () { try { d.close(); } catch (e) {} kvp = null; }; d.onclose = function () { kvp = null; }; }, function () { kvp = null; });
+    }
+    return kvp;
+  }
+  var refused = false;
+  function kvWrite(key, value) { return kvDb().then(function (d) { return tx(d, 'kv', 'readwrite', function (t) { t.objectStore('kv').put(value, key); }); }); }
+  var kv = {
+    set: function (key, value) {
+      var blobs = hasBlob(value);
+      if (blobs && refused) return pack(value).then(function (v) { return kvWrite(key, v); });
+      return kvWrite(key, value).catch(function (e) {
+        if (!blobs || (e && (e.none || e.stalled))) throw e;
+        return pack(value).then(function (v) { return kvWrite(key, v); }).then(function (r) { refused = true; return r; });
+      });
+    },
+    get: function (key) { return kvDb().then(function (d) { return tx(d, 'kv', 'readonly', function (t) { return t.objectStore('kv').get(key); }); }).then(function (v) { return unpack(v); }); },
+    del: function (key) { return kvDb().then(function (d) { return tx(d, 'kv', 'readwrite', function (t) { t.objectStore('kv').delete(key); }); }); }
+  };
+
+  /* ---------- Not kept on this device ---------- */
+  var told = {};
+  function unsaved(reason) {
+    reason = reason === 'full' ? 'full' : 'off';
+    LE.safe.state = LE.safe.state === 'off' ? 'off' : reason;
+    if (told[reason]) return;
+    told[reason] = true;
+    try { window.dispatchEvent(new CustomEvent('le-unsaved', { detail: { reason: reason } })); } catch (e) { /* le-pwa.js reads LE.safe.state when it arrives */ }
+  }
+
+  var ls = {
+    get: function (k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } },
+    set: function (k, v) { try { if (v == null) window.localStorage.removeItem(k); else window.localStorage.setItem(k, String(v)); return true; } catch (e) { return false; } },
+    del: function (k) { try { window.localStorage.removeItem(k); return true; } catch (e) { return false; } }
+  };
+
+  LE.safe = {
+    err: err, say: say, isQuota: isQuota, pack: pack, unpack: unpack, hasBlob: hasBlob, isPacked: isPacked, size: size,
+    idb: idb, open: open, tx: tx, kv: kv, unsaved: unsaved, state: null, ls: ls,
+    refusesBlobs: function () { return refused; }, _refuse: function (v) { refused = v !== false; }
+  };
+})();
+
 /* JustEdit shell. Existing tool pages keep the IT helpers they already call. */
 (function () {
   'use strict';
@@ -300,7 +488,7 @@
     document.body.appendChild(a);
     a.click();
     a.remove();
-    if (typeof blobOrUrl !== 'string') setTimeout(function () { URL.revokeObjectURL(url); }, 4000);
+    if (typeof blobOrUrl !== 'string') setTimeout(function () { URL.revokeObjectURL(url); }, 60000);   /* iPhone asks before it saves a file: the address has to live until the person answers */
     if (!(opts && opts.quiet)) {
       /* The done card (le-done.js, loaded on the first download): where the file went, Download again, Share. The toast stays the fallback. */
       if (typeof blobOrUrl === 'string' || !window.LE || !LE.done) {

@@ -95,7 +95,7 @@
         if (!d.objectStoreNames.contains('thumbs')) d.createObjectStore('thumbs');
       };
       r.onsuccess = function () { res(r.result); };
-      r.onerror = function () { rej(r.error); };
+      r.onerror = function () { rej(r.error || new Error('no IndexedDB')); };
       r.onblocked = function () { rej(new Error('blocked')); };
     });
     dbp.catch(function () { dbp = null; });
@@ -109,7 +109,7 @@
         var r;
         try { r = fn(t.objectStore(store)); } catch (e) { try { t.abort(); } catch (e2) {} rej(e); return; }
         t.oncomplete = function () { res(r && 'result' in r ? r.result : undefined); };
-        t.onerror = function () { rej(t.error || (r && r.error)); };
+        t.onerror = function () { rej(t.error || (r && r.error) || new Error('not stored')); };
         t.onabort = function () { rej(t.error || new Error('aborted')); };
       });
     });

@@ -596,7 +596,7 @@
             if (ST.onCount) ST.onCount();
             /* The dialog's opener (a menu item) is gone: the focus goes back to this card's menu button. */
             if (anchor && anchor.isConnected && (!d.activeElement || d.activeElement === d.body)) anchor.focus();
-          }, function (err) { c.toast(err.message || 'That design could not be renamed.'); });
+          }, function (err) { c.toast((err && err.message) || 'That design could not be renamed.'); });
         };
         c.openModal('Rename <em>design</em>', form);
       } else if (a === 'dup') {
@@ -615,7 +615,7 @@
             var sec = box.closest('.sh-designs-sec'), more = sec && sec.querySelector('.sh-link');
             if (more) more.hidden = false;
           } else if (ST.onCount) ST.onCount();
-        }, function (err) { c.toast(err.message || 'That design could not be duplicated.'); });
+        }, function (err) { c.toast((err && err.message) || 'That design could not be duplicated.'); });
       }
       else if (a === 'export') {
         c.exportProject({ id: p.id, thumb: p.thumb });
@@ -624,7 +624,7 @@
         body.querySelector('[data-n]').onclick = c.closeModal;
         body.querySelector('[data-y]').onclick = function () {
           c.closeModal();
-          LE.project.remove(p.id).then(function () { try { if (localStorage.getItem('le-studio-last') === p.id) localStorage.removeItem('le-studio-last'); } catch (err) {} c.toast('Deleted'); if (card && card.isConnected) dropCard(card, true); else refresh(); }, function (err) { c.toast(err.message || 'That design could not be deleted.'); });
+          LE.project.remove(p.id).then(function () { try { if (localStorage.getItem('le-studio-last') === p.id) localStorage.removeItem('le-studio-last'); } catch (err) {} c.toast('Deleted'); if (card && card.isConnected) dropCard(card, true); else refresh(); }, function (err) { c.toast((err && err.message) || 'That design could not be deleted.'); });
         };
         c.openModal('Delete <em>design?</em>', body);
       }

@@ -1860,7 +1860,7 @@
     var c = ctx.col, S = PAY_S, gap = 12, ink = contrast(c.ink, '#FFFFFF') >= 9 ? c.ink : '#111111';
     var stack = w < S + gap + 110;
     var qr, tabH = qrTab(ctx);
-    try { qr = LE.docsPay.qrPath(p.text, x + 3, y + 3, S - 6); } catch (e) { ctx.warnings.push({ id: 'pay', text: 'The payment code could not be drawn: ' + (e.message || e) }); return 0; }
+    try { qr = LE.docsPay.qrPath(p.text, x + 3, y + 3, S - 6); } catch (e) { ctx.warnings.push({ id: 'pay', text: 'The payment code could not be drawn: ' + ((e && e.message) || e) }); return 0; }
     /* the design's sticker treatment (ring, corners, tab, plate) sits around the code's own white tile */
     if (ctx.D.qr && LE.docsDesigns && LE.docsDesigns.qrFrame) { var was = ctx._deco; ctx._deco = true; try { LE.docsDesigns.qrFrame(ctx, x, y, S, ctx.D.qr, p); } catch (e) {} ctx._deco = was; }
     ctx.rect(x, y, S, S, { fill: '#FFFFFF', stroke: c.rule, sw: 0.5, r: ctx.D.radius ? Math.min(4, ctx.D.radius) : 0 });

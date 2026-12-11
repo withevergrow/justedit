@@ -225,7 +225,7 @@
     return raw2().map(function (r) { var v = isV2(r) ? validate2(r) : null; return v && v.ok ? v.workflow : null; }).filter(function (r) { if (!r || seen[r.metadata.id]) return false; seen[r.metadata.id] = 1; return true; });
   }
   function write2(list) {
-    try { localStorage.setItem(KEY2, JSON.stringify(list.slice(0, MAX2))); } catch (e) { throw new Error('This device has no room left for more recipes. Delete one and try again.'); }
+    try { localStorage.setItem(KEY2, JSON.stringify(list.slice(0, MAX2))); } catch (e) { throw new Error(LE.safe && !LE.safe.isQuota(e) ? 'This browser is not saving recipes right now. Private windows and blocked site data do that.' : 'This device has no room left for more recipes. Delete one and try again.'); }
   }
   if (U) {
     var all1 = U.all, save1 = U.save, remove1 = U.remove, free1 = U.freeId;

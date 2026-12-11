@@ -110,7 +110,7 @@
       S.busy = false; prog.hidden = true; q('[data-tw-gorow]').hidden = false;
       if (e && (e.cancelled || e.name === 'AbortError')) { say('Cancelled. Nothing was saved.'); return; }
       if (e && e.code === 'password') showErr(['This PDF is locked', 'It needs its password before it can be made smaller. Remove the password first, then compress it.']);
-      else if (e && /could not be read as a PDF/.test(e.message || '')) showErr(['This file could not be read', 'It does not look like a PDF, or it is damaged. Try another file.']);
+      else if (e && /could not be read as a PDF/.test((e && e.message) || '')) showErr(['This file could not be read', 'It does not look like a PDF, or it is damaged. Try another file.']);
       else showErr(['The compressor stopped', 'Something went wrong and nothing was saved. Check your connection the first time you use it, then try again.']);
     });
   }

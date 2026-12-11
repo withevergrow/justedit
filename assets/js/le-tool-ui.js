@@ -361,6 +361,8 @@
           var tx = db.transaction('kv', 'readwrite'), store = tx.objectStore('kv'), get = store.get('handoff');
           get.onsuccess = function () {
             var v = get.result;
+            /* pictures written as bytes (a browser that refuses Blobs) come back as Blobs */
+            if (global.LE && global.LE.safe) v = global.LE.safe.unpack(v);
             store.delete('handoff');
             var raw = v && v.meta && Array.isArray(v.meta.files) ? v.meta.files : v && v.blob ? [{ blob: v.blob, name: (v.meta && v.meta.name) || 'file', type: v.blob.type }] : [];
             var out = raw.filter(function (x) { return x && x.blob && ok(String(x.type || x.blob.type || ''), x.name || ''); }).slice(0, 200).map(function (x) {

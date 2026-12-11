@@ -39,11 +39,14 @@
 
   /* ---------- The hand-off ---------- */
   function handOff(files) {
+    var kv = window.LE && window.LE.safe && window.LE.safe.kv;
+    /* The shared store writes pictures as bytes where the browser refuses Blobs (Safari private windows). */
+    if (kv) return kv.set('handoff', { blob: files[0], meta: { name: files[0].name, from: 'hub', files: files.map(function (f) { return { blob: f, name: f.name, type: f.type }; }) }, at: Date.now() });
     return new Promise(function (res, rej) {
       if (!W.indexedDB) { rej(new Error('no IndexedDB')); return; }
       var req = indexedDB.open('localeditor', 1);
       req.onupgradeneeded = function () { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
-      req.onerror = function () { rej(req.error); };
+      req.onerror = function () { rej(req.error || new Error('no IndexedDB')); };
       req.onsuccess = function () {
         var db = req.result;
         try {
@@ -54,7 +57,7 @@
             at: Date.now()
           }, 'handoff');
           tx.oncomplete = function () { db.close(); res(); };
-          tx.onerror = tx.onabort = function () { db.close(); rej(tx.error); };
+          tx.onerror = tx.onabort = function () { db.close(); rej(tx.error || new Error('not stored')); };
         } catch (e) { db.close(); rej(e); }
       };
     });
@@ -138,7 +141,12 @@
       handOff(files).then(function () {
         if (studio) { try { localStorage.setItem('le-handoff-at', String(Date.now())); } catch (e) {} }
         location.href = href;
-      }, function () { location.href = href; });
+      }, function () {
+        /* Not silent: the file did not travel (a browser that keeps nothing), so say so before the editor opens empty. */
+        var IT = W.IT;
+        if (IT && IT.toast) IT.toast('This browser could not pass your file on. Choose it again in the editor.', 2600);
+        setTimeout(function () { location.href = href; }, IT && IT.toast ? 1500 : 0);
+      });
     }
 
     zone.setAttribute('tabindex', '0');
