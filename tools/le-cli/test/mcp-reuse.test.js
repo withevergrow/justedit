@@ -179,8 +179,9 @@ test('tools: doctor, sessions, models_list answer without tokens; models_pull ov
       const res = await require_.modelsPull(require_.resolveModels(['u2netp'], null, { store: P }), { store: P });
       assert.strictEqual(res.code, 'budget');
     } finally { delete process.env.LE_MODELS_MAX; }
-    const lk = await s.call('design_link', { path: 'a.jedesign.json' });
+    const lk = await s.call('design_link', { path: 'a.jedesign.json', open: false });
     assert.ok(!lk.r.isError, lk.r.content[0].text);
+    assert.strictEqual(lk.j.opened, false);
     assert.ok(/^http:\/\/127\.0\.0\.1:\d+\/studio\/\?link=/.test(lk.j.url) && lk.j.localUrl && lk.j.localUrl.indexOf('#') < 0, JSON.stringify(lk.j));
   } finally { await s.close(); }
 });

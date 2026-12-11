@@ -16,7 +16,7 @@ node tools/le-cli/bin/justedit.js doctor
 cd tools/le-cli && npm link          # puts `justedit` and `je` on your PATH
 
 # from npm
-npx -y @withevergrow/justedit doctor
+npx -y @withevergrow/justedit doctor   # the first run downloads the package (about 22 MB)
 npm install -g @withevergrow/justedit
 ```
 
@@ -69,7 +69,7 @@ Every command takes `--json` (one JSON object on stdout), `--browser <path>`, `-
 
 Exit codes: `0` ok · `1` invalid design, problems found or operations refused · `2` usage · `3` no browser or engine failure.
 
-The operation list, results and error codes, the MCP tools and the API endpoints are in [`docs/AGENT-CLI.md`](../../docs/AGENT-CLI.md); the file format in [`docs/FORMAT-DESIGN.md`](../../docs/FORMAT-DESIGN.md).
+The operation list, results and error codes, the MCP tools and the API endpoints are in [`docs/AGENT-CLI.md`](https://justedit.io/docs/AGENT-CLI.md); the file format in [`docs/FORMAT-DESIGN.md`](https://justedit.io/docs/FORMAT-DESIGN.md).
 
 ### Charts
 

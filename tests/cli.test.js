@@ -285,6 +285,12 @@ cases['make builds a design from a quick maker; catalog lists fonts, icons, shap
   h.assert(r.json.items.some((i) => /^lucide:sun/.test(i.id)), 'icons: ' + JSON.stringify(r.json.items.slice(0, 3)));
   r = await run(['catalog', 'sizes', 'story', '--json'], { cwd: dir });
   h.assert(r.json.items.some((s) => s.height === 1920), 'sizes');
+  r = await run(['catalog', 'sizes', 'instagram-portrait'], { cwd: dir });
+  h.assert(/^instagram-portrait +1080/.test(r.stdout), 'a preset name finds itself: ' + r.stdout);
+  r = await run(['catalog', 'sizes', 'instagram', 'billboard'], { cwd: dir });
+  h.assert(/No sizes match "instagram billboard"\. Near ones: instagram-/.test(r.stdout) && /justedit catalog sizes/.test(r.stdout), 'no match: near ones: ' + r.stdout);
+  r = await run(['catalog', 'sizes', 'zzqqxx'], { cwd: dir });
+  h.assert(r.code === 0 && /No sizes match "zzqqxx"\. See them all/.test(r.stdout), 'no match at all: ' + r.stdout);
   r = await run(['catalog', 'shapes', '--json'], { cwd: dir });
   h.assert(r.json.items.some((s) => s.id === 'star'), 'shapes');
   r = await run(['new', 'story.jedesign.json', '--preset', 'story', '--json'], { cwd: dir });
@@ -297,7 +303,7 @@ cases['make builds a design from a quick maker; catalog lists fonts, icons, shap
   r = await run(['bogus'], { cwd: dir });
   h.assert.equal(r.code, 2, 'unknown command is a usage error');
   r = await run(['--help'], { cwd: dir });
-  h.assert(r.code === 0 && /apply <file>/.test(r.stdout), 'help');
+  h.assert(r.code === 0 && /apply <file>/.test(r.stdout) && /Docs: https:\/\/justedit\.io\/docs\/AGENT-CLI\.md/.test(r.stdout) && !/tools\/le-cli/.test(r.stdout), 'help, with the docs on the site');
 };
 
 cases['local API: token required, foreign Host/Origin refused, apply works, SSE delivers file changes; engine gone after SIGTERM'] = async ({ h }) => {

@@ -29,6 +29,10 @@ cases['every agent has one self-contained block that ends by asking the user fir
     h.assert(/Nothing is uploaded/.test(t) && /pause, stop, take over or undo/.test(t), a.id + ': safety');
     h.assert(t.trim().endsWith(DATA.askFirst + ' ' + DATA.examples), a.id + ': the last instruction is ask-first');
     h.assert(!/—/.test(t), a.id + ': no em dash');
+    h.assert(t.includes(DATA.download) && /22 MB, no AI models/.test(t) && !/downloads nothing/.test(t), a.id + ': says what the first run downloads');
+    h.assert(/Export: render name\.jedesign\.json -o out\.png, or -o out\.pdf for every page/.test(t) && /Look at the picture yourself before you say you are done/.test(t), a.id + ': how to export, and to look');
+    h.assert(/live: link name\.jedesign\.json/.test(t) && !/shows each change in my browser/.test(t), a.id + ': link shows a design live');
+    h.assert(/npm install -g @withevergrow\/justedit/.test(t) && /justedit serve/.test(t) && /design_make \{maker, path, values\}/.test(t), a.id + ': the quick way, and the path of design_make');
     if (a.how === 'file') {
       const o = JSON.parse(a.setup);
       const s = (o.mcpServers || o.servers || o.mcp.servers).justedit;
@@ -163,6 +167,49 @@ cases['phone: one column of cards, 44px controls, no sideways scroll, the previe
   const tall = await page.$$eval('.lh-agent dialog .btn', (b) => b.map((x) => x.getBoundingClientRect().height).filter((x) => x < 44).length);
   h.assert.equal(tall, 0, '44px dialog buttons');
   h.assert.noErrors(page);
+};
+
+cases['copy: the blocks load before the section is near; on a slow link the button says Copying..., the clipboard is asked inside the click, and a failed load can be tried again'] = async ({ browser, base, h }) => {
+  const early = await h.open(browser, base, '/', 'desktop', CLIP);
+  await early.waitForFunction(() => performance.getEntriesByName(new URL('assets/data/agent-quickstart.json', location.href).href).length > 0, null, { timeout: 20000 });
+  h.assert.equal(await early.evaluate(() => scrollY), 0, 'loaded without scrolling there');
+  await early.close();
+  const ctx = await browser.newContext(Object.assign({ serviceWorkers: 'block', viewport: { width: 1280, height: 800 } }, CLIP));
+  const page = await ctx.newPage();
+  let mode = 'fail', release = null;
+  await page.route('**/assets/data/agent-quickstart.json', async (r) => {
+    if (mode === 'fail') return r.abort();
+    if (mode === 'slow') await new Promise((ok) => { release = ok; });
+    return r.continue();
+  });
+  try {
+    await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+    await page.waitForFunction(() => window.LE && LE.agentQuick);
+    const btn = '.lh-agent [data-aq-agent="codex"] [data-aq-copy]';
+    const label = async () => (await page.textContent(btn + ' span')).trim();
+    await page.click(btn);
+    await page.waitForFunction(() => /Could not load/.test(document.querySelector('.lh-agent [data-aq-status]').textContent));
+    h.assert.equal(await label(), 'Copy', 'the button is back after a failed load');
+    mode = 'slow';
+    /* Safari's rule: the clipboard must be asked during the click itself. */
+    await page.evaluate(() => {
+      window.__asked = null;
+      const own = navigator.clipboard.write.bind(navigator.clipboard);
+      navigator.clipboard.write = (x) => { window.__asked = window.__click === true; return own(x); };
+      document.addEventListener('click', () => { window.__click = true; setTimeout(() => { window.__click = false; }, 0); }, true);
+    });
+    await page.click(btn);
+    h.assert.equal(await label(), 'Copying...');
+    h.assert.equal(await page.evaluate(() => window.__asked), true, 'asked inside the click');
+    for (let i = 0; i < 100 && !release; i++) await page.waitForTimeout(50);
+    mode = 'ok';
+    await page.waitForTimeout(1200);
+    h.assert.equal(await label(), 'Copying...', 'still says so on a slow link');
+    release();
+    await page.waitForSelector(btn + '.is-done');
+    h.assert.equal(await label(), 'Copied');
+    h.assert.equal(await clipText(page), QUICK.text(DATA, 'codex'));
+  } finally { if (release) release(); await ctx.close(); }
 };
 
 cases['recipes page: the agent cards copy their block'] = async ({ browser, base, h }) => {
