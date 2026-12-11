@@ -485,6 +485,9 @@
         if (gate) { rec.status = 'paused'; await persist(rec); await gate; if (!ac.signal.aborted) { rec.status = 'running'; await persist(rec); } }
         if (ac.signal.aborted) break;
         var key = todo[at], prog = { done: 0, total: rec.total, key: key, ok: false, error: null, output: null };
+        /* the wave over this photo in the grid, when it is on screen (docs/FEEDBACK.md) */
+        var pic = document.querySelector('.gg-tile[data-key="' + CSS.escape(key) + '"] .gg-pic');
+        if (pic && LE.fb) LE.fb.work(pic, true);
         try {
           var r = await processOne(key, run);
           rec.done.push(key);
@@ -499,7 +502,7 @@
           rec.failed.push(f);
           rec.done.push(key);   /* handled in this run; `failed` says how */
           prog.error = f.error; prog.code = code;
-        }
+        } finally { if (pic && LE.fb) LE.fb.work(pic, false); }
         prog.done = rec.done.length;
         await persist(rec);
         if (opts.onProgress) { try { opts.onProgress(prog); } catch (e) { setTimeout(function () { throw e; }); } }

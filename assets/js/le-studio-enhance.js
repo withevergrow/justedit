@@ -73,7 +73,7 @@
     ed.W.busy('Getting ready…', null, stop);
     function progress(p) {
       if (E !== ed) return;
-      if (p.stage === 'download') ed.W.busy('Downloading… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0), p.fraction, stop);
+      if (p.stage === 'download') ed.W.busy('Downloading, once only… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0), p.fraction, stop);
       else if (p.stage === 'start') ed.W.busy('Starting the AI…', null, stop);
       else if (p.stage === 'clean') ed.W.busy('Cleaning up and sharpening…' + left(p.left), p.fraction, stop);
       else if (p.stage === 'faces') ed.W.busy(p.count === 1 ? 'Making the face clearer…' : 'Making faces clearer… ' + Math.min(p.face, p.count) + ' of ' + p.count, p.fraction, stop);

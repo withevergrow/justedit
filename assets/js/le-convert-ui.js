@@ -403,9 +403,11 @@
       existing.forEach(function (c) { c.style.setProperty('--ar', pageAspect(o, kind).toFixed(4)); });
     } else skeleton(kind === 'image' || kind === 'svg' ? 1 : 3, pageAspect(o, kind));
     E.prevMeta.textContent = 'Rendering…';
-    lib().then(function (C) {
+    var made = lib().then(function (C) {
       return C.previewPages(f.file, eo);
-    }).then(function (canvases) {
+    });
+    if (window.LE && LE.fb) $$('.cv-page .cv-sheet', E.pages).slice(0, 4).forEach(function (n) { LE.fb.stale(n, made); });   /* the wave (docs/FEEDBACK.md) */
+    made.then(function (canvases) {
       if (tok !== S.tok) return;
       cachePut(key, canvases);
       show(canvases, eo, kind);

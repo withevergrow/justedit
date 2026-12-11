@@ -71,7 +71,7 @@
     '.cxe-stage:focus-visible{box-shadow:inset 0 0 0 3px var(--focus-ring,#0369DA)}',
     '.cxe-stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}',
     '.cxe-stage.is-panning{cursor:grabbing}',
-    '.cxe-busy{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:240px;max-width:calc(100% - 32px);padding:16px 18px;border-radius:var(--radius-sm,12px);background:var(--surface,#fff);box-shadow:0 10px 40px rgba(0,0,0,.18);text-align:center;font-size:var(--text-sm,.875rem)}',
+    '.cxe-busy{position:absolute;z-index:4;left:50%;top:50%;transform:translate(-50%,-50%);min-width:240px;max-width:calc(100% - 32px);padding:16px 18px;border-radius:var(--radius-sm,12px);background:var(--surface,#fff);box-shadow:0 10px 40px rgba(0,0,0,.18);text-align:center;font-size:var(--text-sm,.875rem)}',
     '.cxe-busy[hidden]{display:none}',
     '.cxe-bar{height:6px;border-radius:3px;background:var(--fill-2,rgba(120,120,128,.2));overflow:hidden;margin:10px 0 4px}',
     '.cxe-bar i{display:block;height:100%;width:0;background:var(--primary,#0369DA);transition:width .2s}',
@@ -274,7 +274,7 @@
         return bg.cutout(E.photo, {
           model: id, signal: ac.signal, matte: E.matte,
           onProgress: function (p) {
-            if (p.total && !p.cached && !p.stage) busy('Downloading ' + modelName(m) + ' · ' + mb(p.loaded || 0) + ' of ' + mb(p.total), p.fraction || (p.loaded / p.total), false);
+            if (p.total && !p.cached && !p.stage) busy('Downloading ' + modelName(m) + ' · ' + mb(p.loaded || 0) + ' of ' + mb(p.total) + ', once only', p.fraction || (p.loaded / p.total), false);
             else busy(p.stage === 'running' ? 'Finding the subject…' + (m.speed === 'slow' ? ' This can take a minute.' : '') : 'Starting ' + modelName(m) + '…', 0, true);
           }
         }).then(function (res) {
@@ -454,8 +454,18 @@
   function busy(text, frac, ind) {
     var n = E.root.querySelector('.cxe-busy');
     E.stage = text;
+    /* the wave over the part of the photo that is in view (docs/FEEDBACK.md) */
+    var ed = E;
+    if (text && !ed.wave && LE.aiWorking) ed.wave = LE.aiWorking(ed.stageEl, { delay: 120, before: n, rect: function () {
+      if (E !== ed) return null;
+      var r = ed.stageEl.getBoundingClientRect(), v = view(), x = Math.max(0, v.x), y = Math.max(0, v.y);
+      return { left: r.left + x, top: r.top + y, width: Math.min(r.width, v.x + E.w * v.s) - x, height: Math.min(r.height, v.y + E.h * v.s) - y };
+    } });
+    else if (!text && ed.wave) { ed.wave.done(); ed.wave = null; }
     if (!text) { n.hidden = true; return; }
     n.hidden = false;
+    if (LE.fb && LE.fb.think && !n.querySelector('.cxe-orb')) { var orb = document.createElement('span'); orb.className = 'cxe-orb'; LE.fb.think(n.insertBefore(orb, n.firstChild), '', 24); }
+    n.querySelector('[data-act="stop"]').style.display = '';
     n.querySelector('p').textContent = text;
     var bar = n.querySelector('.cxe-bar'); bar.classList.toggle('is-ind', !!ind); bar.querySelector('i').style.width = ind ? '' : Math.round((frac || 0) * 100) + '%';
   }
@@ -730,6 +740,7 @@
     var ed = E; E = null;
     clearTimeout(computeT);
     if (ed.ac) ed.ac.abort();
+    if (ed.wave) ed.wave.stop();
     window.removeEventListener('resize', ed.onResize);
     document.removeEventListener('keydown', ed.onKey, true);
     ed.root.remove();
@@ -803,10 +814,14 @@
               var id = want && cached.indexOf(want) >= 0 ? want : (cached.indexOf(rec) >= 0 ? rec : cached[0] || (has(rec) ? rec : rows[0] && rows[0].m.id));
               if (want && want !== id) status('Suggested for this photo: ' + modelName(bg.model(want)) + '. Starting with one already on this device; pick it below to download it.');
               paintModels();
+              if (ed.wave) { ed.wave.stop(); ed.wave = null; }
+              busy(null);
               if (id) runModel(id, cached.indexOf(id) >= 0 || ((bg.model(id) || {}).bytes || 0) < 12e6);
             };
             /* ask the detector first, quickly, so the suggestion can steer the first run */
             if (had) return pick();
+            busy('Looking at your photo…', 0, true);
+            ed.root.querySelector('[data-act="stop"]').style.display = 'none';   /* nothing to stop yet */
             return Promise.race([detector().then(function (D) { return D.analyze(ed.photo, { quiet: true }); }).then(function (det) { ed.det = det; ed.suggested = det && det.suggestModel; }).catch(function (e) { ed.detErr = e || {}; }),
               new Promise(function (r) { setTimeout(r, 6000); })]).then(function () { if (E === ed) pick(); });
           });

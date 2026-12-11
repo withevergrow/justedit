@@ -23,3 +23,6 @@
 .sxev-tile[aria-pressed="true"] { border-color: var(--primary); box-shadow: 0 0 0 1px var(--primary) inset; }
 .sxev-tile[aria-pressed="true"] small { color: var(--primary); font-weight: 600; }
 @media (prefers-reduced-motion: reduce) { .sxev-tile { transition: none; } .sxev-tile:active { transform: none; } }
+/* The first paint block (docs/FEEDBACK.md, "The first paint of the studios") goes when the page's LAST stylesheet is in:
+   this one. app.js takes it out too. Keep this rule in the last sheet the page links, or the page shows half styled. */
+.sx-body .le-first { display: none; }

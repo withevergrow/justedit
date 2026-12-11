@@ -81,3 +81,6 @@
   .le-prog i, .le-press { transition: none; }
   .le-press:active { transform: none; }
 }
+/* The first paint block (docs/FEEDBACK.md, "The first paint of the studios") goes when the page's LAST stylesheet is in:
+   this one. app.js takes it out too. Keep this rule in the last sheet the page links, or the page shows half styled. */
+.ps-body .le-first { display: none; }

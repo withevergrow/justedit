@@ -1068,7 +1068,9 @@
     rows.forEach(function (r) {
       var icon = r.id === 'brand' ? (c.I && c.I.star ? c.ic('star') : iconFor(r)) : iconFor(r);
       var b = c.h('<button type="button" class="sxm-app sxm-row" role="listitem" data-app="' + c.esc(r.id) + '" data-le-help="apps.' + c.esc(r.id) + '"><span class="sxm-ic" aria-hidden="true">' + icon + '</span><span class="sxm-t"><span class="pk-tile-l">' + c.esc(r.name) + '</span><span class="sxm-d">' + c.esc(r.desc) + '</span></span></button>');
-      b.onclick = function () { if (r.run) r.run(c); else if (r.panel) c.openPanel(r.panel); else c.openPanel('apps', { app: r.id, back: 'apps' }); };
+      var open = function () { if (r.run) return r.run(c); if (r.panel) return c.openPanel(r.panel); return c.openPanel('apps', { app: r.id, back: 'apps' }); };
+      /* opening an app can keep the page busy: one frame of the wait is painted first (LE.fb.run, docs/FEEDBACK.md) */
+      b.onclick = function () { if (LE.fb && LE.fb.run) LE.fb.run(b, open); else open(); };
       b._text = (r.name + ' ' + r.desc + ' ' + (r.words || '')).toLowerCase();
       r._el = b;
       r._i = rows.indexOf(r);

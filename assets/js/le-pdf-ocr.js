@@ -1945,9 +1945,12 @@
     var cb = d.querySelector('#ps-progress .ps-prog-cancel');
     function onCancel() { ctrl.abort(); }
     if (cb) cb.addEventListener('click', onCancel);
+    /* the thinking orb beside the words while the reader works (docs/FEEDBACK.md) */
+    var lab = d.querySelector('#ps-progress .ps-prog-label'), orb = lab && LE.fb && LE.fb.think ? d.createElement('span') : null;
+    if (orb) { orb.style.marginInlineEnd = '8px'; LE.fb.think(lab.insertBefore(orb, lab.firstChild), '', 18); }
     return {
       set: function (done, total, sub) { try { pr.set(done, total, sub); } catch (e) { /* cancelled: the abort is already on its way */ } },
-      end: function () { if (cb) cb.removeEventListener('click', onCancel); pr.end(); }
+      end: function () { if (cb) cb.removeEventListener('click', onCancel); if (orb) orb.remove(); pr.end(); }
     };
   }
 

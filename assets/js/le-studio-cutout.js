@@ -135,7 +135,7 @@
     if (!p) return 'Getting ready…';
     if (p.stage === 'running') return 'Finding the subject…';
     if (p.stage === 'starting' || p.cached) return 'Getting ready…';
-    if (p.total) return 'Getting ready · ' + Math.min(99, Math.max(0, Math.round(100 * (p.loaded || 0) / p.total))) + '%';
+    if (p.total) return 'Downloading ' + Math.max(1, Math.round(p.total / 1e6)) + ' MB, once only · ' + Math.min(99, Math.max(0, Math.round(100 * (p.loaded || 0) / p.total))) + '%';
     return 'Getting ready…';
   }
   /* A box around the subject, 0…1 over the whole photo ({ x, y, w, h }), clipped; null when absent or too small. */
@@ -227,7 +227,12 @@
               job.indeterminate = p.stage === 'running' || p.stage === 'starting' || p.cached;
               job.fraction = p.fraction || 0;
               if (p.stage === 'running' && info && info.speed === 'slow') job.stage += ' This can take a minute.';
-              if (job.shim) job.shim.setProgress(job.indeterminate || !p.total ? null : job.fraction);
+              if (job.shim) {
+                /* the first download says so: its size, the share done, and that it is only needed once */
+                var dl = p.total && !p.cached && !p.stage;
+                job.shim.setText(dl ? 'Downloading ' + Math.max(1, Math.round(p.total / 1e6)) + ' MB, once only' : 'Removing the background on this device');
+                job.shim.setProgress(dl ? job.fraction : null);
+              }
               paintProgress();
             }
           }).catch(function (e) {
@@ -275,7 +280,7 @@
       }
       refresh(c);
       return null;
-    }).then(function (v) { return unshim(v); }, function (e) { unshim(0, 1); throw e; });
+    }).then(function (v) { return unshim(v, !v); }, function (e) { unshim(0, 1); throw e; });
   }
   function cancel() {
     if (ST.run) ST.run.abort.abort();
@@ -676,6 +681,7 @@
   function renderRunning(c, body) {
     var job = ST.run;
     var node = el(c, '<div class="sxc-progress" id="sxc-progress" aria-live="polite"><div class="sxc-run-art">' + c.ic('cutout') + '</div><p class="sxc-stage"></p><div class="sxc-bar"><i></i></div></div>');
+    if (LE.fb && LE.fb.think) { var art = node.querySelector('.sxc-run-art'); art.textContent = ''; LE.fb.think(art.appendChild(document.createElement('span')), '', 30); }   /* the thinking orb */
     body.appendChild(node);
     var cancelBtn = btn(c, 'Cancel', 'x', 'btn sx-block', function () { cancel(); });
     body.appendChild(cancelBtn);
@@ -2157,6 +2163,7 @@
     var cut = maskFor(c, TK.photo);
     if (cut) { TK.mask = cut.asset; TK.model = cut.model; }
     if (TK.busy) {
+      if (LE.fb && LE.fb.think) { var orb = lb.appendChild(document.createElement('span')); orb.style.cssText = 'display:block;margin:0 auto 8px'; LE.fb.think(orb, '', 24); }
       lb.appendChild(el(c, '<div class="sxc-progress"><p class="sxc-stage" id="sxc-tk-stage">' + c.esc(TK.stage || 'Cutting out the subject…') + '</p><div class="sxc-bar is-busy"><i></i></div></div>'));
       lb.appendChild(btn(c, 'Cancel', 'x', 'btn btn-sm', function () { if (TK.abort) TK.abort.abort(); }));
       return;

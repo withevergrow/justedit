@@ -130,9 +130,11 @@
     var color = s ? s.color : '#B3510B';
     EL.bar.className = 'sxa-bar ' + tone + (STATE.more ? ' is-more' : '');
     EL.bar.style.setProperty('--sxa-agent', color);
+    /* the thinking orb while an assistant works (docs/FEEDBACK.md) */
+    var thinks = tone === 'is-live' && window.LE && LE.fb && LE.fb.think;
     EL.bar.innerHTML = asks +
       '<div class="sxa-row">' +
-        '<span class="sxa-dot" aria-hidden="true"></span>' +
+        (thinks ? '<span class="sxa-orb" style="flex:none;color:var(--sxa-agent)"></span>' : '<span class="sxa-dot" aria-hidden="true"></span>') +
         '<div class="sxa-who"><strong>' + esc(who) + '</strong><small>' + esc(sub) + '</small></div>' +
         '<div class="sxa-acts">' +
           (s ? (a.paused ? '<button type="button" class="sxa-btn is-primary" data-act="resume">' + svg(IC.play) + '<span>Resume</span></button>' : '<button type="button" class="sxa-btn" data-act="pause">' + svg(IC.pause) + '<span>Pause</span></button>') +
@@ -154,6 +156,7 @@
         '<button type="button" class="sxa-btn" data-act="pinnote">' + svg(IC.pin) + '<span>Pin a note</span></button>' +
         '<button type="button" class="sxa-btn" data-act="off">' + svg(IC.power) + '<span>Turn off agent mode</span></button>' +
       '</div>';
+    if (thinks) LE.fb.think(EL.bar.querySelector('.sxa-orb'), '', 18);
     reserve();
   }
   /* Keeps the page clear of the banner: the canvas starts below it and refits when the banner changes height. */
@@ -623,6 +626,7 @@
     var head = h('<div class="sxa-feedhead"><p class="sx-note">' + (s ? esc(s.name) + ' · ' + esc(s.task || 'editing') : a.mode ? 'Agent mode is on. Changes from assistants appear here.' : 'Agent mode is off. Turn it on from the File menu or open the studio with ?agent=1.') + '</p>' +
       (info.ok ? '<button type="button" class="btn btn-sm" data-all>' + svg(IC.undo) + 'Undo everything the agent did</button>' : '') +
       (!a.mode && !s ? '<button type="button" class="btn btn-sm" data-on>Turn on agent mode</button>' : '') + '</div>');
+    if (s && !a.paused && window.LE && LE.fb && LE.fb.think) { var orb = document.createElement('span'); orb.style.cssText = 'margin-inline-end:8px;color:' + s.color; var line = head.firstChild; LE.fb.think(line.insertBefore(orb, line.firstChild), '', 18); }
     tb.appendChild(head);
     if (!list.length) { tb.appendChild(h('<p class="sxa-empty">No changes yet. Each batch the assistant applies shows up here in plain words, with a picture and its own undo.</p>')); }
     var ul = h('<ol class="sxa-feed"></ol>');

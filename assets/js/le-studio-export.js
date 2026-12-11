@@ -1212,7 +1212,9 @@
       list.forEach(function (z, i) {
         chain = chain.then(function () {
           if (my !== ptoken) return null;
-          return thumbFor(c, z, s.over[z.id], 240).then(function (u) {
+          var pic = thumbFor(c, z, s.over[z.id], 240);
+          if (LE.fb) LE.fb.stale(cells[i].querySelector('.sxe-thumb-art'), pic);   /* the wave (docs/FEEDBACK.md) */
+          return pic.then(function (u) {
             if (my !== ptoken) { URL.revokeObjectURL(u); return; }
             thumbUrls.push(u);
             cells[i].querySelector('.sxe-thumb-art').style.backgroundImage = 'url("' + u + '")';
@@ -1261,7 +1263,9 @@
     var ctl = box.querySelector('.sxe-detail-ctl');
     var url = null;
     function paint() {
-      thumbFor(c, z, s.over[z.id], 520).then(function (u) { if (url) URL.revokeObjectURL(url); url = u; img.src = u; img.alt = z.name + ' preview'; });
+      var pic = thumbFor(c, z, s.over[z.id], 520);
+      if (LE.fb) LE.fb.stale(box.querySelector('.sxe-detail-art'), pic);
+      pic.then(function (u) { if (url) URL.revokeObjectURL(url); url = u; img.src = u; img.alt = z.name + ' preview'; });
     }
     function set(p) { cur = Object.assign(cur, p); s.over[z.id] = { fit: cur.fit, focal: cur.focal }; paint(); }
     if (c.baseLayer()) {

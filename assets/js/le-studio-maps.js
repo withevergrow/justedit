@@ -434,7 +434,10 @@
       if (consent() !== 'allow') { status.textContent = 'Allow online maps first: the place you type is sent to OpenStreetMap’s search.'; ask(); return; }
       status.textContent = 'Searching…';
       results.hidden = true;
-      geocode(q).then(function (list) {
+      var found = geocode(q), gb = form.querySelector('button');
+      if (LE.fb && gb) LE.fb.busy(gb, found.then(function () {}, function () {}), { label: 'Searching' });
+      if (live) { busyMap(true); found.then(function () { busyMap(false); }, function () { busyMap(false); }); }
+      found.then(function (list) {
         if (!root.isConnected) return;
         results.innerHTML = '';
         if (!list.length) { status.textContent = 'No place called “' + q + '” was found. Try a city, a street or a landmark.'; return; }
@@ -451,10 +454,13 @@
       }, function () { if (root.isConnected) status.textContent = 'Place search is not answering. Check your connection, or move the map by hand.'; });
     };
 
+    /* the wave over the map while it opens, its tiles arrive or it is being drawn (docs/FEEDBACK.md) */
+    function busyMap(on) { if (LE.fb) LE.fb.work(mapEl, on); }
     function start() {
       gate.innerHTML = '';
       if (!webgl()) { gate.appendChild(c.h('<p class="sx-note gm-nogl" role="note">This browser has 3D drawing (WebGL) turned off, so it cannot draw maps. Try another browser, or turn hardware acceleration on.</p>')); return; }
       stage.setAttribute('aria-busy', 'true');
+      busyMap(true);
       Promise.all([lib(), loadFont(fontOf())]).then(function (r) {
         if (!root.isConnected) return;
         var ml = r[0];
@@ -466,6 +472,8 @@
         if (map.touchZoomRotate && map.touchZoomRotate.disableRotation) map.touchZoomRotate.disableRotation();
         map.on('styleimagemissing', function (e) { addImage(map, e.id); });
         map.on('moveend', function () { var ce = map.getCenter(); ST.center = [ce.lng, ce.lat]; ST.zoom = map.getZoom(); ST.bearing = map.getBearing(); ST.vw = mapEl.clientWidth; });
+        map.on('sourcedataloading', function () { busyMap(true); });
+        map.on('idle', function () { busyMap(!!adding); });
         map.once('load', function () { stage.removeAttribute('aria-busy'); stage.classList.add('is-live'); addB.disabled = false; if (bgB) bgB.disabled = false; });
         map.on('error', function (e) { if (e && e.error && /Failed to fetch|NetworkError|40\d|50\d/.test(String(e.error.message || e.error))) status.textContent = 'Some map tiles did not download. Check your connection.'; });
         live = { map: map, host: root, stage: stage };
@@ -485,6 +493,7 @@
         tools.hidden = false;
       }, function () {
         stage.removeAttribute('aria-busy');
+        busyMap(false);
         gate.appendChild(c.h('<p class="sx-note" role="note">The map drawing library did not download. Check your connection and open Maps again.</p>'));
       });
     }
@@ -494,15 +503,18 @@
     }
     if (consent() === 'allow') start(); else ask();
 
+    var adding = false;
     function go(btn, asBg) {
       if (!live || !live.map || btn.disabled) return;
       [addB, bgB].forEach(function (b) { if (b) b.disabled = true; });
       btn.setAttribute('aria-busy', 'true');
       var was = btn.querySelector('span').textContent;
       btn.querySelector('span').textContent = 'Drawing the map…';
+      adding = true;
+      busyMap(true);
       (asBg ? placeBg(c) : place(c)).then(null, function (err) {
         c.toast((err && err.message) || 'The map could not be drawn. Try again.');
-      }).then(function () { [addB, bgB].forEach(function (b) { if (b && b.isConnected) b.disabled = false; }); if (btn.isConnected) { btn.removeAttribute('aria-busy'); btn.querySelector('span').textContent = bgMode && ST.editId === BG ? 'Update background' : was; } });
+      }).then(function () { adding = false; busyMap(false); [addB, bgB].forEach(function (b) { if (b && b.isConnected) b.disabled = false; }); if (btn.isConnected) { btn.removeAttribute('aria-busy'); btn.querySelector('span').textContent = bgMode && ST.editId === BG ? 'Update background' : was; } });
     }
     addB.onclick = function () { go(addB, bgMode); };
     if (bgB) bgB.onclick = function () { go(bgB, true); };

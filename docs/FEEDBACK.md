@@ -14,8 +14,8 @@ never as tags, so no page waits for them.
 | Waiting, a button | The same veil and bar in the button's own ink, and the spinner inside the button: over its icon, or beside its label where there is room, or in the label's place. The size never changes. With real progress the label is the share done ("40%"). It is `aria-busy`, and a second press does not start the work again. | script |
 | After half a second | One plain sentence with the spinner: what is happening ("Downloading collage…", "Reading your file…", "Removing background… 45%"), with real progress when the feature gives it. In the studios it is a pill at the foot of the canvas (the lowest part of it that nothing covers; it takes no touches), and a light sweep lies on the layer the work is for, or on the page. A press on the rail keeps its words beside it. Elsewhere the words are next to the control. | script |
 | Opening the studio | The page's first paint already has the studio's shape: a top bar, the rail or tabs, a page (or the start cards) under a sweep and "Opening the studio…" with the spinner. It is markup and CSS (`#sx-boot`, studio-shell.css "Before the scripts"), shown while the top bar is still empty, so no script has to arrive first or take it away. | page |
-| Thinking | Where JustEdit is thinking (an AI job, a model on its way, a studio opening) the ring gives way to the thinking orb: a small ball of 22 dots that turns and breathes, looks about while it searches, and draws in to a tick when done. Ordinary cards and buttons keep the ring. | `le-orb.js`, `le-orb.css` |
-| A picture being worked on | The wave lies exactly over that picture (a layer on the canvas with its size, turn and corners, a preview, a card, a page thumbnail): a fine field of dots, a soft band of light gliding across on a slant with a fainter one behind it, tinted blue to violet to warm, a thin lit edge, and a pill with the orb, the words and the share done. When the result lands it makes one last quicker pass and fades; on failure or Stop it only fades. It takes no touches. | `le-orb.js`, `le-orb.css` |
+| Thinking | Where JustEdit is thinking (an AI job, a model on its way, a studio opening) the ring gives way to the thinking orb: a small globe of fine dots (48, or 26 under 24 px) that turns and breathes; while it searches a wave of light crosses the dots; it draws in to a tick when done. Ordinary cards and buttons keep the ring. | `le-orb.js`, `le-orb.css` |
+| A picture being worked on | The wave lies exactly over that picture (a layer on the canvas with its size, turn and corners, a preview, a card, a page thumbnail): a fine field of dots, a soft band of light gliding across on a slant with a fainter one behind it, tinted blue to violet to warm, a thin lit edge, and a pill with the orb, the words and the share done. When the result lands the last band crosses once more and draws the veil of dots away with it, so the new picture comes out clean behind the light, and the edge fades; on failure or Stop it only fades. It takes no touches. | `le-orb.js`, `le-orb.css` |
 | After 8 s | A calmer line ("Still working. A slow connection or an older phone takes longer.") and **Stop** when the job can be stopped (page changes can; a feature passes `stop`). | script |
 | Done | A tick over the control's icon (or on its corner) for about 900 ms; a copy says "Copied" in the label; a short vibration on Android. A new layer on the studio page gets a ring for a moment. | script |
 | Failed | The control comes back, a red wash and one shake, plain words and **Try again**. | script |
@@ -89,23 +89,50 @@ links: `le-feedback.js` fetches it the first time something thinks or a picture 
 until it is here the ring turns and the plain sweep runs. The studio's first paint carries the orb's markup and a few
 rules of its own in studio-shell.css, so it needs no extra file.
 
-- **Orb**: `LE.orb(el, state, size)` (state `''` working or `'searching'`; 20 to 56 px; colour is `currentColor`),
-  `LE.orb.done(el)`. The dots are placed on a sphere by 3D transforms; only `transform` and `opacity` are animated, so
-  it keeps turning while the page's thread is busy. It rests when off screen. Reduced motion: still, a gentle pulse.
-  A wait shows it by itself when the pressed control is inside `.ai-card` or `[data-fb-think]`, or the feature passes
-  `{ think: true }`. The idea is from github.com/yogesharc/thinking-orbs (MIT); none of its code is used.
+- **Orb**: `LE.orb(el, state, size)` (state `''` working or `'searching'`; 16 to 56 px; colour is `currentColor`),
+  `LE.orb.done(el)`. The dots lie on a Fibonacci sphere tipped towards the eye and are drawn flat as two small SVG
+  pictures, the far half (faint, fine) and the near half (brighter and larger the nearer a dot is), which turn against
+  each other at different speeds: two small layers, no 3D transforms (fifty 3D dots would be fifty layers on an iPhone).
+  Only `transform` and `opacity` are animated, so it keeps turning while the page's thread is busy. It rests when off
+  screen. Reduced motion: still, a gentle pulse. A wait shows it by itself when the pressed control is inside `.ai-card`
+  or `[data-fb-think]`, or the feature passes `{ think: true }`. The idea is from github.com/yogesharc/thinking-orbs
+  (MIT); none of its code is used. The two files carry almost no comments on purpose: they ship as they are and their
+  size is tested (4.3 KB gzip together).
 - **Wave**: `LE.fb.wave(target, { text, delay, rect, box, small, before })` gives `{ setProgress, setText, done, stop }`.
   `rect()` (a client rect) covers one layer instead of the whole target and `box()` adds its own size, turn and corner
-  radius; the studio's `LE.aiWorkingLayer(c, id, opts)` passes both. It is placed again on touch, scroll, resize and a
-  few times a second, never per frame. Three layers of CSS, no canvas, no blur, no backdrop filter. Every
+  radius; the studio's `LE.aiWorkingLayer(c, id, opts)` passes both. It is placed again on touch, scroll, resize, a key, a
+  transition and a few times a second, and every frame for half a second after any of those, so it keeps to the layer
+  through a pan, zoom or a moving sheet. The lit dots sit half a cell off the resting ones, so the field ripples as
+  the band passes. Three layers of CSS, no canvas, no blur, no backdrop filter. Every
   `LE.fb.stale` preview, every waiting card and the sweep on the canvas wear the same look once the kit is here.
   It replaces the canvas overlay of `le-ai-shimmer.js`, which stays only as the fallback for a page without
   `le-feedback.js`.
+- **Where it is wired** besides the above: cut-out touch-ups and Fix edges, depth, face and people maps
+  (`LE.aiWhile(c, layerId, words, job)` in le-studio-lazy.js: the wave for as long as a promise runs; a job that keeps
+  the page busy is given as a function and starts once the wave is painted), the cut-out editor and the photo workspace
+  (only the part of the photo in view), Trace, the Maps panel (opening, tiles, search, Add), PDF Studio (`pageWave(p)`: a
+  page being drawn, turned to or drawn sharper; the page behind any progress card, so OCR, scans and redaction too;
+  thumbnails; scan straighten and clean up), gallery and batch photos, file cards (`.tl-card.is-busy` in le-tool-ui.js, six
+  at a time), the converter's preview, export sizes, the makers' preview. A first model download says its size, the share
+  done and "once only" in the pill.
 - `LE.fb.label('Opening “Name”')` gives the wait of the control that was just pressed its words (false if there is none).
 - When the pressed control leaves the page (its sheet closes) with the work still going, the wait moves to the canvas:
   the wave on the page and the pill, until the result is there.
 - A handler that keeps the page's thread busy for seconds straight after the tap leaves no frame for any overlay on a
   slow phone. Such a handler must use `LE.fb.run(el, fn)`, which paints one frame of the wait and then starts.
+
+## The first paint of the studios
+
+`studio/`, `pdf-studio/` and `recipes/studio/` carry a small inline style (1.5 KB) and a `.le-first` block at the top of
+the body: a top bar, a page and "Opening the studio…" with the orb. Their stylesheets follow that block in the body, not
+in the head, so Chromium paints it from the first bytes (about 0.3 s where it used to wait seconds for the CSS on a slow
+link). It goes when everything is styled: `app.js` removes it (that script runs only once every stylesheet before it has
+arrived or failed), the page's LAST stylesheet hides it too, and after 25 s it hides itself. An inline `<script>` right
+after the stylesheets makes every browser wait for them before reading on; without it WebKit ran the page's scripts
+unstyled. WebKit holds the first paint for stylesheets wherever they are, so there the block changes nothing.
+`loadwork`-style probe used to check it: CSS held back and staggered, one sheet or the last sheet failing, dark mode
+and the offline worker, Chromium and WebKit, no frame with page content under a missing sheet. A page change shows a slim line along the top edge (`.le-fb-top`) with
+the pressed link's busy state until the next page paints; coming back from the back/forward cache clears both.
 
 ## For features
 

@@ -168,7 +168,7 @@
       bar.setAttribute('aria-live', 'polite');
       var phone = PS.isPhone && PS.isPhone();
       bar.style.cssText = 'position:fixed;left:50%;bottom:' + (phone ? 'calc(120px + env(safe-area-inset-bottom, 0px))' : '64px') + ';transform:translateX(-50%);z-index:60;display:flex;flex-wrap:' + (phone ? 'wrap' : 'nowrap') + ';gap:8px;align-items:center;width:max-content;max-width:calc(100vw - 32px);padding:10px 12px;border-radius:12px;background:var(--surface,var(--bg,#fff));color:var(--text,inherit);border:1px solid var(--line,rgba(0,0,0,.18));box-shadow:0 8px 28px rgba(0,0,0,.18);font-size:14px';
-      bar.innerHTML = '<span data-agent-text style="flex:1 1 ' + (phone ? '100%' : 'auto') + ';min-width:0;padding:0 4px"></span>' +
+      bar.innerHTML = '<span data-agent-orb hidden style="flex:none"></span><span data-agent-text style="flex:1 1 ' + (phone ? '100%' : 'auto') + ';min-width:0;padding:0 4px"></span>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-agent-undo>Undo this change</button>' +
         '<button type="button" class="btn btn-ghost btn-sm" data-agent-stop>Stop assistant</button>';
       bar.querySelector('[data-agent-undo]').addEventListener('click', function () { personUndo(); });
@@ -176,6 +176,10 @@
       d.body.appendChild(bar);
     }
     bar.querySelector('[data-agent-text]').textContent = text;
+    var orb = bar.querySelector('[data-agent-orb]');
+    orb.hidden = !session;
+    orb.style.display = session ? '' : 'none';
+    if (session && LE.fb && LE.fb.think && !orb.firstChild) LE.fb.think(orb, '', 18);   /* the thinking orb */
     var u = bar.querySelector('[data-agent-undo]');
     u.hidden = !entry;
     bar._entry = entry || null;

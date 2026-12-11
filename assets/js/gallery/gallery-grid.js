@@ -244,6 +244,7 @@
     function bind(t, i, keep) {
       var item = flat[i], label = labelOf(item), img = t._img, list, sig = '', names = '', k;
       dropThumb(t);
+      if (!keep && window.LE && LE.fb) LE.fb.work(t.firstChild, false);   /* a wave left by a bulk edit of the photo it showed */
       t._i = i; t._key = item.key;
       t.id = idBase + i; t.setAttribute('data-key', item.key);
       place(t, i);

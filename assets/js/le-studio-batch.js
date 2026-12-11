@@ -907,6 +907,8 @@
     var token = ++editToken;
     var busy = wrap.querySelector('.bw-busy');
     busy.hidden = false;
+    var pic = wrap.querySelector('.bw-canvas');
+    if (LE.fb) LE.fb.work(pic, true);
     wrap.querySelector('.bw-ename').textContent = it.name;
     loadSmall(it, editMax(), editSrc).then(function (src) {
       if (original) return { cv: src, own: false };
@@ -918,9 +920,11 @@
       out.getContext('2d').drawImage(r.cv, 0, 0);
       if (r.own) release(r.cv);
       busy.hidden = true;
+      if (LE.fb) LE.fb.work(pic, false);
       out.setAttribute('data-ready', '1');
     }).catch(function (err) {
       if (token !== editToken) return;
+      if (LE.fb) LE.fb.work(pic, false);
       busy.hidden = false;
       busy.textContent = (err && err.message) || 'This photo could not be read.';
     });
@@ -1056,6 +1060,7 @@
     var st = it.state === 'work' ? 'Editing…' : it.state === 'wait' ? 'Waiting' : it.state === 'fail' ? 'Could not read' : it.skip ? 'Left out' : hasAdjust(it.touch) ? 'Touched up' : '';
     var img = it.res && it.res.url ? '<img alt="" src="' + it.res.url + '">' : it.thumb ? '<img alt="" class="is-before" src="' + it.thumb + '">' : '<span class="bw-ph">' + esc(it.kind.toUpperCase()) + '</span>';
     b.className = 'bw-rtile' + (it.skip ? ' is-skip' : '') + (it.state ? ' is-' + it.state : '');
+    if (it.state === 'work') setTimeout(function () { var a = it.state === 'work' && b.isConnected && b.querySelector('.bw-rart'); if (a && LE.fb) LE.fb.work(a, true); }, 120);   /* the wave (docs/FEEDBACK.md) */
     b.innerHTML = '<button type="button" class="bw-rart" ' + (it.res ? '' : 'disabled ') + 'aria-label="Touch up ' + esc(it.name) + '">' + img + (st ? '<em>' + esc(st) + '</em>' : '') + '</button>' +
       '<span class="bw-cap"><b>' + esc(it.name) + '</b></span>' +
       '<span class="bw-racts"><button type="button" class="btn btn-ghost btn-sm" data-t="touch"' + (it.res ? '' : ' disabled') + '>' + ic(c, 'adjust') + '<span>Touch up</span></button>' +
@@ -1129,8 +1134,9 @@
       var it = S && S.items[S.touchIdx];
       var wrap = UI && UI.body.querySelector('.bw-touch');
       if (!it || !wrap) return;
-      var token = ++touchToken, busy = wrap.querySelector('.bw-busy');
+      var token = ++touchToken, busy = wrap.querySelector('.bw-busy'), pic = wrap.querySelector('.bw-canvas');
       busy.hidden = false;
+      if (LE.fb) LE.fb.work(pic, true);
       loadSmall(it, editMax(), touchSrc).then(function (src) {
         return prep(S.c, S.source, curStrength()).then(function (pr) { return pipe(src, pr, batchOnly ? [S.adjust] : [S.adjust, it.touch]); });
       }).then(function (cv) {
@@ -1140,8 +1146,9 @@
         out.getContext('2d').drawImage(cv, 0, 0);
         release(cv);
         busy.hidden = true;
+        if (LE.fb) LE.fb.work(pic, false);
         out.setAttribute('data-ready', '1');
-      }).catch(function () { busy.textContent = 'This photo could not be read.'; });
+      }).catch(function () { if (LE.fb) LE.fb.work(pic, false); busy.textContent = 'This photo could not be read.'; });
     }, batchOnly ? 0 : 60);
   }
 

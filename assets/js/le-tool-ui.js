@@ -416,6 +416,21 @@
         return c;
       }
     };
+    /* The wave over the picture of every file card that is being worked on (docs/FEEDBACK.md): the first six at once. */
+    if (global.MutationObserver) {
+      var lit = [], soon = 0;
+      new MutationObserver(function () {
+        if (soon) return;
+        soon = setTimeout(function () {
+          soon = 0;
+          if (!(global.LE && LE.fb)) return;
+          var now = [].slice.call(el.querySelectorAll('.tl-card.is-busy .tl-card-media'), 0, 6);
+          lit.forEach(function (m) { if (now.indexOf(m) < 0) LE.fb.work(m, false); });
+          now.forEach(function (m) { if (lit.indexOf(m) < 0) LE.fb.work(m, true); });
+          lit = now;
+        }, 30);
+      }).observe(el, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    }
     return c;
   };
 

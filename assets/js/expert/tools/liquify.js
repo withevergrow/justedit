@@ -138,7 +138,7 @@
       var l = layer(); if (!l) return;
       if (faces().length) { fill(); use(Number(sel.value) || 0); return; }
       btn.disabled = true; msg.textContent = 'Finding faces on this device…';
-      loadMaps().then(function (mp) {
+      var c = global.LEStudio, job = loadMaps().then(function (mp) {
         var img = X.assetCanvas(l.src); if (!img) throw new Error('The photo is not loaded yet.');
         return mp.face(img, { maxFaces: 8, parts: false, blendshapes: false }).then(function (list) {
           if (!list.length) { msg.textContent = 'No face found. Faces turned far away or covered are often missed.'; return; }
@@ -147,6 +147,7 @@
           fill(); use(0);
         });
       }).catch(function (err) { msg.textContent = (err && err.message) || 'Faces could not be found.'; }).then(function () { btn.disabled = false; });
+      if (global.LE.aiWhile && c) global.LE.aiWhile(c, l.id, 'Finding faces on this device', job);   /* the wave over the photo */
     });
     setTimeout(fill, 0);
     return { el: el, get: function () { return value; }, set: function (v) { value = v; }, focus: function () { btn.focus(); }, destroy: function () {} };

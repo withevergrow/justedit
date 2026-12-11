@@ -242,7 +242,7 @@
       var stop = function () { ac.abort(); };
       ed.W.busy('Finding text…', null, stop);
       return LE.ocrPaddle.recognize(ed.work, { langs: ['eng'], tier: 'small', confirmed: true, signal: ac.signal, minConfidence: 0, onProgress: function (p) {
-        if (E === ed) ed.W.busy(p.stage === 'download' ? 'Downloading the text finder… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0) : 'Finding text…', p.stage === 'download' ? p.fraction : null, stop);
+        if (E === ed) ed.W.busy(p.stage === 'download' ? 'Downloading the text finder, once only… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0) : 'Finding text…', p.stage === 'download' ? p.fraction : null, stop);
       } }).then(function (r) {
         if (E !== ed) return;
         ed.ac = null; mine = false;
@@ -349,7 +349,7 @@
     }).then(function () {
       return LE.inpaint.fill({ canvas: ed.work, mask: m, tier: tier, signal: ac.signal, onProgress: function (p) {
         if (E !== ed) return;
-        if (p.stage === 'download') ed.W.busy('Downloading… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0), p.fraction, stop);
+        if (p.stage === 'download') ed.W.busy('Downloading, once only… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0), p.fraction, stop);
         else if (p.stage === 'start') ed.W.busy('Starting the AI…', null, stop);
         else ed.W.busy(p.parts > 1 ? 'Filling part ' + Math.min(p.part, p.parts) + ' of ' + p.parts + '…' : 'Filling in the background…', null, stop);
       } });

@@ -1,14 +1,18 @@
-/* The thinking orb: LE.orb(el, state, size) turns el (or a new span) into a small ball of dots that turns and breathes.
-   state: '' (working) | 'searching'. LE.orb.done(el): it draws in and a tick takes its place. Styles and what it is for:
-   assets/css/le-orb.css, docs/FEEDBACK.md. Asked for by le-feedback.js the first time something thinks (LE.fb.think);
-   no script runs while it turns. ES2018, no dependencies. */
+/* The thinking orb (LE.orb) and the wave (LE.wave). What they are, their options and why they are built this way:
+   docs/FEEDBACK.md, "The thinking orb and the wave". Fetched by le-feedback.js on first need. Comments are kept short
+   here on purpose: the file ships as it is, and its size is tested. */
 (function (w) {
   'use strict';
   var d = w.document, LE = w.LE = w.LE || {};
   if (LE.orb || !d) return;
-  /* 22 dots spread evenly over a sphere (a golden-angle spiral), each turned to its place and pushed out to the surface */
-  for (var N = 22, G = 137.508, dots = '', i = 0; i < N; i++) {
-    dots += '<i style="transform:rotateY(' + ((i * G) % 360).toFixed(1) + 'deg) rotateX(' + (Math.asin(1 - (i + 0.5) * 2 / N) * 57.2958).toFixed(1) + 'deg) translateZ(calc(var(--s)*.42))"></i>';
+  var made = {};
+  function ball(n) {
+    if (made[n]) return made[n];
+    for (var out = ['', ''], f = n < 40 ? 1.5 : 1, i = 0; i < n; i++) {
+      var y = 1 - (i + 0.5) * 2 / n, r = Math.sqrt(1 - y * y), a = i * 2.39996, z0 = r * Math.sin(a), z = y * 0.4794 + z0 * 0.8776, near = z > 0;
+      out[near ? 1 : 0] += '<circle cx="' + (r * Math.cos(a) * 0.88).toFixed(2) + '" cy="' + ((y * 0.8776 - z0 * 0.4794) * 0.88).toFixed(2) + '" r="' + ((near ? 0.05 + 0.045 * z : 0.04) * f).toFixed(3) + '" opacity="' + (near ? 0.5 + 0.5 * z : 0.4 + 0.25 * z).toFixed(2) + '"/>';
+    }
+    return (made[n] = out.map(function (c) { return '<svg viewBox="-1 -1 2 2">' + c + '</svg>'; }));
   }
   var io = w.IntersectionObserver ? new w.IntersectionObserver(function (l) {
     l.forEach(function (e) { if (!e.target.isConnected && !e.isIntersecting) io.unobserve(e.target); else e.target.classList.toggle('is-off', !e.isIntersecting); });
@@ -19,19 +23,17 @@
     el.classList.remove('is-done');
     el.setAttribute('aria-hidden', 'true');
     if (state) el.setAttribute('data-s', state); else el.removeAttribute('data-s');
-    if (size) el.style.setProperty('--s', Math.max(16, Math.min(56, size)) + 'px');
-    if (!el.firstChild) { el.innerHTML = '<span><span>' + dots + '</span></span>'; if (io) io.observe(el); }
+    if (size) el.style.setProperty('--s', (size = Math.max(16, Math.min(56, size))) + 'px');
+    var b = ball(size && size < 24 ? 26 : 48);
+    if (!el.firstChild) { el.innerHTML = b[0] + b[1]; if (io) io.observe(el); }
+    if (state && !el.querySelector('span')) el.insertAdjacentHTML('beforeend', '<span>' + b[1] + '</span>');
     return el;
   };
   LE.orb.done = function (el) { if (el) el.classList.add('is-done'); };
-  /* The wave: LE.wave(target, opts) -> { setProgress(0..1 | null), setText(text), done(), stop() }. It covers target, or
-     with opts.rect (a function giving a client rect) one layer on a canvas; opts.box() may add { w, h, rot, radius } so it
-     keeps the layer's own size, turn and corners. opts.text: a pill with the orb, the words and the share done.
-     opts.delay: ms before it shows (a stop() before then shows nothing). opts.small: a card or thumbnail. It is placed
-     again when the page is touched, scrolled or resized and a few times a second, never every frame. */
+  LE.orb.ball = ball;
   LE.wave = function (target, opts) {
     opts = opts || {};
-    var none = function () {}, me = { setProgress: none, setText: none, done: none, stop: none };
+    var none = function () {}, me = { setProgress: none, setText: none, done: none, stop: none, place: none };
     if (!target) return me;
     var host = d.createElement('div'), pill = null, label = opts.text || '', frac = null, dead = 0, raf = 0, iv = 0, timer = 0;
     host.className = 'le-wave is-own' + (opts.small ? ' is-fine' : '');
@@ -57,9 +59,10 @@
       s.transform = x && x.rot ? 'rotate(' + x.rot + 'deg)' : '';
       s.borderRadius = x && x.radius ? x.radius + 'px' : opts.rect ? '' : getComputedStyle(target).borderRadius;
       if (pill) { pill.style.left = cx + 'px'; pill.style.top = cy + 'px'; }
+      if (Date.now() < till) soon();
     }
-    function soon() { if (!raf && !dead) raf = w.requestAnimationFrame(place); }
-    var EV = ['pointermove', 'wheel', 'touchmove', 'scroll', 'resize'], cap = { capture: true, passive: true };
+    function soon(e) { if (e && e.type) till = Date.now() + 500; if (!raf && !dead) raf = w.requestAnimationFrame(place); }
+    var EV = ['pointermove', 'wheel', 'touchmove', 'scroll', 'resize', 'transitionrun', 'keydown', 'click'], cap = { capture: true, passive: true }, till = 0;
     function show() {
       timer = 0;
       if (dead || !target.isConnected) return;
@@ -83,11 +86,11 @@
     }
     me.setProgress = function (f) { frac = f == null || !isFinite(f) ? null : Math.max(0, Math.min(1, f)); say(); };
     me.setText = function (t) { label = t || label; say(); };
-    me.done = function () { end('is-done', 760); };
+    me.place = function () { soon({ type: 1 }); };
+    me.done = function () { end('is-done', 800); };
     me.stop = function () { end('', 260); };
     if (opts.delay) timer = setTimeout(show, opts.delay); else show();
     return me;
   };
-  /* A feedback overlay (a waiting card, a preview being redrawn, the page on the canvas) takes the same look. */
   LE.wave.dress = function (o, small) { if (o && o.isConnected && !o.querySelector('u')) { o.classList.add('le-wave'); if (small) o.classList.add('is-fine'); o.insertAdjacentHTML('beforeend', '<u><u></u></u>'); } };
 })(window);

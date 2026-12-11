@@ -74,10 +74,10 @@
     P.at = now() + Math.max(0, delay);
     if (!cls && (P.th = P.th || !!el.closest('.ai-card,[data-fb-think]'))) think(o.lastChild.appendChild(d.createElement('span')), '', card ? (r.height < 100 ? 22 : 28) : 16);
     if (/is-stale|is-sweep/.test(o.className)) {
-      dress(o, r.width < 200);
       o.style.position = 'absolute';
       o.style.zIndex = /^-?\d+$/.test(cs.zIndex) ? cs.zIndex : 'auto';
       (el.parentElement.tagName === 'PICTURE' ? el.parentElement : el).insertAdjacentElement('afterend', o);
+      dress(o, r.width < 200);
     } else put(o, el);
     place(P);
     return o;
@@ -99,6 +99,7 @@
     P.o = null;
     if (P.sw) { clear(P.sw); P.sw.el.remove(); P.sw = null; }
     if (P.an) P.an.remove();
+    if (P.top) P.top.remove();
     if (o) {
       /* once seen, it stays at least 300 ms: a flash reads as a fault */
       var seenFor = now() - P.at, hold = P.b && seenFor > 0 && seenFor < MIN && !P.tk ? MIN - seenFor : 0;
@@ -144,7 +145,6 @@
     n.style.left = Math.max(8, Math.min(vw - nw - 8, r.left + r.width / 2 - nw / 2)) + 'px';
     n.style.top = Math.max(8, y) + 'px';
   }
-  /* In a studio the words go to the foot of the canvas and a sweep lies on the layer or the page the work is for. */
   function stage(P) {
     var el = d.querySelector('#sx-stage,#ps-stage,[data-fb="stage"]');
     if (!el || P.go || P.el.closest('#sx-rail,#sx-tabs,#ps-rail')) return null;
@@ -170,7 +170,6 @@
     var n = !P.sw && !P.cls && !d.querySelector('.le-fb.is-stale,.le-shim') && at(P, 1);
     if (n) show(P.sw = { el: n }, 0, 'is-sweep');
   }
-  /* The pressed control left the page (its sheet closed) with work still going: the wait moves to the canvas. */
   function move(P) {
     var n = P.b && P.n > (P.pn || 0) && !P.cls && !P.go && at(P);
     if (!n) return 0;
@@ -182,7 +181,7 @@
   }
   /* The thinking orb and the wave (le-orb.js, le-orb.css) are asked for the first time one is wanted; until they are
      here the ring turns and the plain sweep runs. */
-  var tq = [];
+  var tq = [], layers = -1;
   function kit(fn) {
     var l = d.querySelector('link[data-le-feedback]'), css, sc;
     if (LE.orb) return fn();
@@ -200,7 +199,7 @@
   function dress(o, sm) { kit(function () { LE.wave.dress(o, sm); }); }
   function label(P) { var t = P.pt || (P.label || SAY[P.kind] || 'Working on it') + '…'; return P.pv == null || /\d ?%/.test(t) ? t : t + ' ' + Math.round(P.pv * 100) + '%'; }
   function add(P, p, kind, mine, soft) {
-    if (!P || P.dead || !p || typeof p.then !== 'function') return p;
+    if (!P || P.dead || P.tk || !p || typeof p.then !== 'function') return p;
     if (soft && P.pick) return p;
     P.n++;
     if (P.pz) { P.pz = 0; if (P.o) { P.o.style.animationPlayState = ''; P.at = now() + WAIT; } }
@@ -374,7 +373,6 @@
        30 ms later (a delay in the stylesheet, so a busy page cannot hold it up). */
     /* (a link in a line of text cannot be scaled: it dims) */
     t.setAttribute('data-le-down', getComputedStyle(t).display === 'inline' ? 'i' : t.offsetHeight < 200 && t.offsetWidth < w.innerWidth * 0.7 ? '' : 'w');
-    /* Still held at 120 ms: the fade is put off to 400 ms; a hold that outlasts that pauses it (docs/FEEDBACK.md). */
     P.h = setTimeout(function () {
       if (down !== P || P.c || !P.o) return;
       again0(P, 280);
@@ -422,6 +420,8 @@
   function going(P) {
     if (!P || P.dead || P.go) return;
     P.go = 1;
+    /* a slim line along the top edge until the next page paints */
+    (P.top = d.body.appendChild(d.createElement('div'))).className = 'le-fb-top';
     P.stop = function () { w.stop(); };
     add(P, new Promise(function (res) { P.end = res; setTimeout(res, 12000); }), 'go');
   }
@@ -441,8 +441,9 @@
     var t = e.target;
     if (!t || t.type !== 'file' || !t.files || !t.files.length) return;
     var el = last && last.el.isConnected && now() - last.t0 < 6e5 ? last.el : tap(t.parentElement) || t;
-    var P = press(el);
-    P.t0 = now();
+    var P = press(el), sc = w.LEStudio && w.LEStudio.scene;
+    P.t0 = now(); P.mf = t.files[1];
+    if (sc && sc._doc && layers < 0) layers = sc._doc.layers.length;
     show(P, WAIT);
     open(P);
   }, true);
@@ -454,10 +455,14 @@
     show(P, WAIT);
     open(P);
   }, true);
-  var moved = 0;
-  function again() { if (!moved && live.length) moved = w.requestAnimationFrame(function () { moved = 0; all(function (P) { if (P.o) place(P); }); if (noteFor && noteFor !== 1) words(null); }); }
+  var moved = 0, till = 0;
+  function again(e) { if (!moved && live.length) moved = w.requestAnimationFrame(function () { moved = 0; all(function (P) { if (P.o) place(P); }); if (e && noteFor && noteFor !== 1) words(null); if (now() < till) again(); }); }
   w.addEventListener('scroll', again, cap);
   w.addEventListener('resize', again, cap);
+  /* a sheet or panel on the move: the overlay keeps to its control every frame until it rests */
+  function keep() { till = now() + 600; again(); }
+  w.addEventListener('pointermove', keep, cap);
+  d.addEventListener('transitionrun', keep, cap);
   /* A slider whose preview cannot keep up (a frame over 150 ms after a move): a bar on the preview, nothing otherwise. */
   var lag = null, lagT = 0;
   function lagEnd() { lagT = 0; if (lag && lag.o) lag.o.remove(); lag = null; }
@@ -601,12 +606,13 @@
   }
   wire();
   w.addEventListener('load', wire);
-  var SP = w.LEStudioPanels, layers = -1;
+  var SP = w.LEStudioPanels;
   if (SP) ((SP._hooks = SP._hooks || {}).history = SP._hooks.history || []).push(function (c) {
     var sc = c && c.scene, n = sc && sc._doc && sc._doc.layers ? sc._doc.layers.length : -1, was = layers;
     layers = n;
     if (was < 0 || n !== was + 1 || !last || (now() - last.t0 > 4000 && (last.dead || !last.b))) return;
-    if (last.b && last.el.isConnected) ok(last.el);   /* the card or button that waited: its result is on the canvas */
+    /* the card that waited: its result is here */
+    if (last.b) { if (!last.mf) last.n = 0; if (last.el.isConnected && !last.an) ok(last.el); else clear(last); }
     setTimeout(function () { try { var id = sc.selection()[0], r = id && sc.screenRect(id); if (r && r.width > 4) LE.fb.ring(r); } catch (e) {} }, 60);
   });
   function ok(el, msg) {
@@ -684,10 +690,9 @@
     label: function (t) { var P = cur || (last && !last.dead && now() - last.t0 < 3000 ? last : null); if (P) P.label = P.lx = t; return !!P; },
     think: think,
     kit: kit,
-    /* the wave over a picture being worked on (le-orb.js) */
     wave: function (t, o) {
       var h, q = [], me = {};
-      ['setProgress', 'setText', 'done', 'stop'].forEach(function (k) { me[k] = function (v) { if (h) h[k](v); else q.push([k, v]); }; });
+      ['setProgress', 'setText', 'done', 'stop', 'place'].forEach(function (k) { me[k] = function (v) { if (h) h[k](v); else q.push([k, v]); }; });
       kit(function () { h = LE.wave(t, o); q.forEach(function (a) { h[a[0]](a[1]); }); });
       return me;
     },

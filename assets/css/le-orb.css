@@ -1,59 +1,53 @@
-/* The thinking orb (assets/js/le-orb.js, docs/FEEDBACK.md): one small ball of dots that turns and breathes. It means one
-   thing: JustEdit is thinking (an AI job, a model on its way, the agent at work, a studio opening). Buttons and cards
-   keep the plain spinner ring. Our own small take on the idea of github.com/yogesharc/thinking-orbs (MIT); none of its
-   code is used. The dots sit on a sphere by 3D transforms and only `transform` and `opacity` move, so the compositor
-   keeps it turning while the page's own thread is busy with the job. Size: --s (20 to 56 px). Colour: currentColor. */
-.le-orb { --s: 20px; position: relative; display: inline-block; flex: none; width: var(--s); height: var(--s); vertical-align: middle; animation: le-orb-breathe 1.7s ease-in-out infinite alternate; }
-.le-orb > span, .le-orb > span > span { position: absolute; inset: 0; transform-style: preserve-3d; }
-.le-orb > span { transform: rotateX(-20deg); transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms linear; }
-.le-orb > span > span { animation: le-orb-turn 3.4s linear infinite; }
-.le-orb i { position: absolute; left: 50%; top: 50%; width: calc(var(--s) * 0.16); height: calc(var(--s) * 0.16); margin: calc(var(--s) * -0.08); border-radius: 50%; background: currentColor; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-@keyframes le-orb-turn { to { transform: rotateY(360deg); } }
-@keyframes le-orb-breathe { from { transform: scale(0.86); opacity: 0.8; } to { transform: scale(1); opacity: 1; } }
-/* Searching (finding people or text, smart search, getting a model): it looks about, and turns faster. */
-.le-orb[data-s="searching"] > span { animation: le-orb-look 2.2s ease-in-out infinite alternate; }
-.le-orb[data-s="searching"] > span > span { animation-duration: 1.9s; }
-@keyframes le-orb-look { from { transform: rotateX(-42deg) rotateZ(-14deg); } to { transform: rotateX(34deg) rotateZ(14deg); } }
-/* Finishing: the ball draws in and a tick takes its place. */
-.le-orb.is-done { animation: none; }
-.le-orb.is-done > span { transform: rotateX(-20deg) scale(0.3); opacity: 0; animation: none; }
-.le-orb.is-done::after { content: ""; position: absolute; left: 34%; top: 14%; width: 26%; height: 52%; border: solid currentColor; border-width: 0 calc(var(--s) * 0.11) calc(var(--s) * 0.11) 0; border-radius: 1px; transform: rotate(45deg); animation: le-orb-tick 260ms cubic-bezier(0.23, 1, 0.32, 1) 80ms both; }
+/* The thinking orb and the wave (assets/js/le-orb.js). Explained in docs/FEEDBACK.md, "The thinking orb and the wave";
+   comments are kept short here on purpose (the file ships as it is, and its size is tested). Only transform and
+   opacity are animated. The orb idea is from github.com/yogesharc/thinking-orbs (MIT); none of its code is used. */
+.le-orb { --s: 20px; position: relative; display: inline-block; flex: none; width: var(--s); height: var(--s); vertical-align: middle; animation: le-orb-breathe 2.6s ease-in-out infinite alternate; }
+.le-orb svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; fill: currentColor; animation: le-orb-turn 14s linear infinite reverse; transition: transform 240ms cubic-bezier(0.23, 1, 0.32, 1), opacity 200ms linear; }
+.le-orb > svg + svg { animation-duration: 8s; animation-direction: normal; }
+@keyframes le-orb-turn { to { transform: rotate(360deg); } }
+@keyframes le-orb-breathe { from { transform: scale(0.88); opacity: 0.82; } to { transform: scale(1); opacity: 1; } }
+.le-orb > span { display: none; }
+.le-orb[data-s] > svg { opacity: 0.45; }
+.le-orb[data-s] > span { display: block; position: absolute; left: 20%; top: 0; width: 60%; height: 100%; overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); mask: linear-gradient(90deg, transparent, #000 40%, #000 60%, transparent); animation: le-orb-scan 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.le-orb[data-s] > span > svg { left: -33.33%; width: 166.67%; animation: le-orb-back 1.8s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+@keyframes le-orb-scan { from { transform: translateX(-140%); } to { transform: translateX(140%); } }
+@keyframes le-orb-back { from { transform: translateX(84%); } to { transform: translateX(-84%); } }
+.le-orb.is-done, .le-orb.is-done svg, .le-orb.is-done > span { animation: none; }
+.le-orb.is-done svg { transform: scale(0.3); opacity: 0; }
+.le-orb.is-done::after { content: ""; position: absolute; left: 34%; top: 14%; width: 26%; height: 52%; border: solid currentColor; border-width: 0 calc(var(--s) * 0.11) calc(var(--s) * 0.11) 0; border-radius: 1px; transform: rotate(45deg); animation: le-orb-tick 240ms cubic-bezier(0.23, 1, 0.32, 1) 120ms backwards; }
 @keyframes le-orb-tick { from { transform: rotate(45deg) scale(0.5); opacity: 0; } }
-/* Out of sight (le-orb.js) it rests. */
-.le-orb.is-off, .le-orb.is-off > span, .le-orb.is-off > span > span { animation-play-state: paused; }
+.le-orb.is-off, .le-orb.is-off svg, .le-orb.is-off > span { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) {
-  .le-orb, .le-orb[data-s] > span, .le-orb > span > span { animation: none; }
+  .le-orb, .le-orb svg, .le-orb > span { animation: none; transition: none; }
   .le-orb:not(.is-done) { animation: le-orb-pulse 1.2s ease-in-out infinite alternate; }
-  .le-orb > span { transition: none; }
   .le-orb.is-done::after { animation: none; }
 }
 @keyframes le-orb-pulse { from { opacity: 0.45; } to { opacity: 1; } }
-
-/* The wave (LE.wave in le-orb.js): the one overlay for a picture that is being worked on. A fine field of dots lies over
-   it; a soft band of light glides across on a slant, a fainter one half a turn behind, tinted blue to violet to warm, and
-   the dots light up where a band passes (they stand still: their layer moves against the band's). A thin lit edge
-   follows the outline. The band's strip is three pictures wide and repeats, so the loop has no seam and there is always
-   light somewhere on the picture. Three layers, transform and opacity only, no script per frame, no blur. */
 .le-wave { overflow: hidden; pointer-events: none; box-shadow: inset 0 0 0 1.5px rgba(255, 255, 255, 0.5), inset 0 0 22px rgba(86, 128, 255, 0.36); }
-.le-wave.is-own { position: absolute; z-index: 2; background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0.9px, transparent 1.5px) 0 0 / 8px 8px, rgba(14, 18, 44, 0.16); opacity: 0; transition: opacity 240ms cubic-bezier(0.23, 1, 0.32, 1); contain: strict; }
+.le-wave.is-own::before { content: ""; position: absolute; left: 0; top: 0; width: 200%; height: 100%; transform-origin: 0 0; background: radial-gradient(circle, rgba(255, 255, 255, 0.2) 0.9px, transparent 1.5px) 0 0 / 8px 8px, rgba(14, 18, 44, 0.16); }
+.le-wave.is-own { position: absolute; z-index: 2; opacity: 0; transition: opacity 240ms cubic-bezier(0.23, 1, 0.32, 1); contain: strict; }
 .le-wave.is-own.is-on { opacity: 1; }
-.le-wave > u { --m: linear-gradient(90deg, transparent 2%, rgba(0, 0, 0, 0.5) 12%, transparent 24%, transparent 40%, #000 56%, #000 70%, transparent 88%) 0 0 / 33.334% 100%; position: absolute; left: 0; top: 0; width: 300%; height: 100%; overflow: hidden; transform-origin: 0 0; background: linear-gradient(90deg, transparent 2%, rgba(150, 120, 255, 0.14) 9%, rgba(255, 255, 255, 0.14) 13%, transparent 24%, transparent 40%, rgba(3, 105, 218, 0.2) 50%, rgba(150, 120, 255, 0.24) 58%, rgba(255, 255, 255, 0.4) 65%, rgba(255, 190, 150, 0.24) 73%, transparent 88%) 0 0 / 33.334% 100%; -webkit-mask: var(--m); mask: var(--m); animation: le-wave-a 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
-.le-wave > u > u { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 0.9px, transparent 1.5px) 0 0 / 8px 8px; animation: le-wave-b 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.le-wave > u { --m: linear-gradient(90deg, transparent 2%, rgba(0, 0, 0, 0.5) 12%, transparent 24%, transparent 40%, #000 56%, #000 72%, transparent 92%) 0 0 / 33.334% 100%; position: absolute; left: 0; top: 0; width: 300%; height: 100%; overflow: hidden; transform-origin: 0 0; background: linear-gradient(90deg, transparent 2%, rgba(150, 120, 255, 0.14) 9%, rgba(255, 255, 255, 0.14) 13%, transparent 24%, transparent 40%, rgba(3, 105, 218, 0.18) 49%, rgba(150, 120, 255, 0.22) 57%, rgba(255, 255, 255, 0.3) 65%, rgba(255, 190, 150, 0.22) 74%, transparent 92%) 0 0 / 33.334% 100%; -webkit-mask: var(--m); mask: var(--m); animation: le-wave-a 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.le-wave > u > u { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; background: radial-gradient(circle, rgba(255, 255, 255, 0.85) 1.1px, transparent 1.7px) 4px 4px / 8px 8px; animation: le-wave-b 2.6s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
 @keyframes le-wave-a { from { transform: translateX(-33.334%) skewX(-16deg); } to { transform: translateX(0) skewX(-16deg); } }
 @keyframes le-wave-b { from { transform: skewX(16deg) translateX(33.334%); } to { transform: skewX(16deg) translateX(0); } }
-/* A card or a thumbnail: finer dots, a thinner edge. On a feedback overlay it takes the place of the plain sweep. */
 .le-wave.is-fine { box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.45); }
-.le-wave.is-fine > u > u { background-size: 6px 6px; }
-.le-wave.is-own.is-fine { background-size: 6px 6px, auto; }
+.le-wave.is-fine > u > u { background-size: 6px 6px; background-position: 3px 3px; }
+.le-wave.is-own.is-fine::before { background-size: 6px 6px, auto; }
 .le-fb.le-wave::after, .le-fb.le-wave.is-stale > i { display: none; }
-/* Done: one last, quicker pass, and it fades. Stopped or failed: it only fades. */
-.le-wave.is-own.is-done { opacity: 0; transition: opacity 320ms cubic-bezier(0.4, 0, 1, 1) 380ms; }
-.le-wave.is-done > u, .le-wave.is-done > u > u { animation-duration: 0.85s; animation-iteration-count: 1; animation-fill-mode: both; }
+.le-wave.is-own.is-done { opacity: 0; transition: opacity 220ms linear 560ms; }
+.le-wave.is-done::before { animation: le-wave-veil 640ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+.le-wave.is-done > u { animation: le-wave-c 640ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+.le-wave.is-done > u > u { animation: le-wave-d 640ms cubic-bezier(0.4, 0, 0.2, 1) both; }
+@keyframes le-wave-veil { from { transform: translateX(0) skewX(-16deg); } to { transform: translateX(54%) skewX(-16deg); } }
+@keyframes le-wave-c { from { transform: translateX(-21.4%) skewX(-16deg); } to { transform: translateX(14.6%) skewX(-16deg); } }
+@keyframes le-wave-d { from { transform: skewX(16deg) translateX(21.4%); } to { transform: skewX(16deg) translateX(-14.6%); } }
 .le-wave.is-off > u, .le-wave.is-off > u > u { animation-play-state: paused; }
 .le-wave-pill { position: absolute; z-index: 3; display: inline-flex; align-items: center; gap: 8px; max-width: calc(100% - 24px); box-sizing: border-box; padding: 8px 16px 8px 12px; border-radius: 999px; background: rgba(16, 14, 28, 0.8); color: #fff; font: 600 13px/1.3 var(--font, system-ui, sans-serif); font-variant-numeric: tabular-nums; white-space: nowrap; box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4), inset 0 0 0 1px rgba(255, 255, 255, 0.14); transform: translate(-50%, -50%); pointer-events: none; opacity: 0; transition: opacity 240ms linear; }
 .le-wave-pill.is-on { opacity: 1; }
 .le-wave-pill > span:last-child { overflow: hidden; text-overflow: ellipsis; }
 @media (prefers-reduced-motion: reduce) {
   .le-wave > u { display: none; }
+  .le-wave.is-done::before { animation: none; }
   .le-wave.is-own.is-on { animation: le-orb-pulse 1.2s ease-in-out infinite alternate; }
 }
