@@ -26,7 +26,17 @@
   function own(o, k) { return Object.prototype.hasOwnProperty.call(o, k); }
   function read(store, k, d) { try { var v = window[store].getItem(k); return v == null ? d : JSON.parse(v) || d; } catch (e) { return d; } }
   function write(store, k, v) { try { window[store].setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
-  function local() { var s = read('localStorage', KEY, {}); s.never = s.never || {}; s.history = s.history || {}; return s; }
+  var FAIL_V = 2;   /* failure notes of earlier versions (no v) warned, asked and hid options: they are ignored */
+  function local() {
+    var s = read('localStorage', KEY, {});
+    s.never = s.never || {}; s.history = s.history || {};
+    Object.keys(s.history).forEach(function (k) { var e = s.history[k]; if (!e || (e.fail && e.v !== FAIL_V)) delete s.history[k]; });
+    return s;
+  }
+  function gpuSeen(adapter) {
+    if (adapter) { try { localStorage.setItem('le-gpu-ok', '1'); } catch (e) { /* private window */ } return true; }
+    try { return localStorage.getItem('le-gpu-ok') === '1'; } catch (e) { return false; }
+  }
   function list(a) { return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string' && x; }) : []; }
   function joinAnd(a) { return a.length < 2 ? (a[0] || '') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]; }
   function cap1(s) { return s ? s.charAt(0).toUpperCase() + s.slice(1) : s; }
@@ -311,7 +321,8 @@
     'webgpu': {
       kind: 'browser',
       test: function () { return navigator.gpu && typeof navigator.gpu.requestAdapter === 'function' ? null : false; },
-      async: function () { return navigator.gpu.requestAdapter().then(function (a) { return !!a; }); },
+      /* A graphics card that has answered before and is gone now (a driver that crashed) is not a missing feature. */
+      async: function () { return navigator.gpu.requestAdapter().then(function (a) { return gpuSeen(a); }); },
       can: 'use the graphics chip for AI', lack: 'This browser cannot use the graphics chip for AI here.', wanted: 'Runs on the processor here, which takes longer than the graphics chip.'
     },
     'webgl2': {
@@ -571,7 +582,48 @@
   ];
 
   /* ---------- History and remembered choices ---------- */
-  function history(id) { var hst = local().history[id]; return hst || null; }
+  function history(id) { sweep(id); var hst = local().history[id]; return hst || null; }
+
+  /* ---------- A heavy run that takes the tab down with it ----------
+     A note is kept while such a run goes on, and taken away when it ends in any way, or when the page is left in the
+     normal way. A note nobody took away means the tab was ended in the middle: only then is it "it stopped last time".
+     That never hides or switches off anything. It stops an automatic start, and the next start asks once. */
+  var RKEY = 'le-support-running', TAB = null, live = {}, beat = 0;
+  function tabId() {
+    if (TAB) return TAB;
+    TAB = read('sessionStorage', 'le-support-tab', null);
+    if (!TAB) { TAB = Math.random().toString(36).slice(2); write('sessionStorage', 'le-support-tab', TAB); }
+    return TAB;
+  }
+  function mark(drop) {
+    var s = read('localStorage', RKEY, {});
+    Object.keys(live).forEach(function (id) { if (drop) delete s[id]; else s[id] = { at: Date.now(), tab: tabId() }; });
+    write('localStorage', RKEY, s);
+  }
+  function began(id) { sweep(id); live[id] = (live[id] || 0) + 1; mark(); if (!beat) beat = setInterval(mark, 5000, false); }
+  function ended(id) {
+    if (!live[id] || --live[id] > 0) return;
+    delete live[id];
+    var s = read('localStorage', RKEY, {}); delete s[id]; write('localStorage', RKEY, s);
+    if (!Object.keys(live).length) { clearInterval(beat); beat = 0; }
+  }
+  function sweep(id) {
+    var s = read('localStorage', RKEY, {}), e = s[id];
+    if (!e || live[id] || (e.tab !== tabId() && Date.now() - e.at < 120000)) return;   /* maybe another tab, still at it */
+    delete s[id]; write('localStorage', RKEY, s);
+    reportFailure(id, { message: 'The tab stopped', crash: true });
+  }
+  window.addEventListener('pagehide', function () { if (Object.keys(live).length) mark(true); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted && Object.keys(live).length) mark(); });
+  /* Run something heavy: a crash is remembered, and so is a fault of this device. */
+  function guard(id, run) {
+    began(id);
+    return new Promise(function (resolve) { resolve(run()); }).then(function (v) { ended(id); return v; }, function (err) {
+      ended(id);
+      if (isDeviceFailure(err)) reportFailure(id, err);
+      throw err;
+    });
+  }
   /* A cancel, a lost connection or a failed download says nothing about whether this device can run the feature,
      so gate() does not record those (an error can also opt out with err.deviceFailure === false). */
   function isDeviceFailure(err) {
@@ -579,13 +631,14 @@
     if (err.deviceFailure === false) return false;
     if (err.deviceFailure === true) return true;
     if (err.name === 'AbortError' || err.cancelled) return false;
-    return !/^(cancelled|canceled|abort|offline|download|network|unsupported|quota|consent|declined)$/.test(String(err.code || ''));
+    return !/^(cancelled|canceled|abort|offline|download|missing|integrity|network|unsupported|quota|consent|declined)$/.test(String(err.code || ''));
   }
   function reportFailure(id, error) {
     if (typeof id !== 'string') return;
     var s = local();
     var msg = error && error.message ? String(error.message) : error ? String(error) : '';
-    s.history[id] = { fail: true, at: Date.now(), msg: msg.slice(0, 200) };
+    s.history[id] = { fail: true, v: FAIL_V, at: Date.now(), msg: msg.slice(0, 200) };
+    if (error && error.crash) s.history[id].crash = true;
     write('localStorage', KEY, s);
     emit('history');
   }
@@ -718,22 +771,21 @@
       experimental = false;
       reasons = ['This has worked on ' + e.deviceWord + ' before.'];
     } else if (past && past.fail) {
-      if (status === 'ok') status = 'limited';
-      tone = 'failed';
-      experimental = false;
-      reasons.unshift('This did not work last time on ' + e.deviceWord + '.');
+      /* A failure is a note, never a verdict: the status says what this browser can do, so nothing is hidden, switched
+         off or asked about because of it. Callers skip `failed` only when they pick something on their own. */
+      if (!missing.length) { tone = 'failed'; reasons.unshift(past.crash ? 'It stopped last time. You can try again.' : 'Didn\u2019t finish last time. You can try again.'); }
     }
     if (e.inApp && status !== 'ok') reasons.push(capLack('in-app-browser'));
     var degradedPath = !!def.degraded;
     var canForce = status !== 'unsupported' || degradedPath || (softMissing.length === missing.length);
     if (status === 'unsupported' && degradedPath) reasons.push(def.degraded);
     var sug = status === 'ok' ? [] : suggestFor(def, missing.length ? missing : wantMissing);
-    var label = status === 'ok' ? LABELS.ok : status === 'unsupported' ? LABELS.unsupported : status === 'unknown' ? LABELS.unknown :
-      tone === 'failed' ? LABELS.failed : experimental ? LABELS.experimental : LABELS.limited;
-    return { experimental: experimental || status === 'unknown', id: id, name: def.name, group: def.group, status: status, reasons: dedupe(reasons), missing: missing.length ? missing : wantMissing, unknown: unknown, suggest: sug, canForce: canForce, forced: forced(id), label: label, def: def };
+    var label = tone === 'failed' ? LABELS.failed : status === 'ok' ? LABELS.ok : status === 'unsupported' ? LABELS.unsupported : status === 'unknown' ? LABELS.unknown :
+      experimental ? LABELS.experimental : LABELS.limited;
+    return { experimental: experimental || status === 'unknown', id: id, name: def.name, group: def.group, status: status, reasons: dedupe(reasons), missing: missing.length ? missing : wantMissing, unknown: unknown, suggest: sug, canForce: canForce, forced: forced(id), label: label, failed: tone === 'failed', crashed: tone === 'failed' && !!past.crash, def: def };
   }
   function dedupe(a) { var seen = {}; return a.filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; }); }
-  var LABELS = { ok: 'Runs well here', limited: 'Works, with limits', experimental: 'Experimental', unknown: 'Experimental', unsupported: 'Not available in this browser', failed: 'Did not work last time' };
+  var LABELS = { ok: 'Runs well here', limited: 'Works, with limits', experimental: 'Experimental', unknown: 'Experimental', unsupported: 'Not available in this browser', failed: 'Didn\u2019t finish last time' };
 
   function capsOf(id) { var d = defs[id]; return d ? d.needs.concat(d.wants) : []; }
   /* No async probe of this feature is still to run. */
@@ -744,14 +796,16 @@
   /* ---------- Gate ---------- */
   var openGate = null;
   /* A guess about memory or speed never stands between a person and the feature: it runs. */
-  function runsAtOnce(r) { return r.status === 'ok' || (r.canForce && r.forced) || (r.status === 'limited' && r.experimental); }
+  function runsAtOnce(r) { if (r.crashed) return false; return r.status === 'ok' || (r.canForce && r.forced) || (r.status === 'limited' && r.experimental); }
   function gate(id, opts) {
     opts = opts || {};
     var run = typeof opts.run === 'function' ? opts.run : function () {};
     function go() {
+      if ((defs[id] && defs[id].group === 'On-device AI') || /^cutout\./.test(id)) return guard(id, run);
       return new Promise(function (resolve) { resolve(run()); }).then(null, function (err) { if (isDeviceFailure(err)) reportFailure(id, err); throw err; });
     }
     var fallback = opts.fallback && typeof opts.fallback.run === 'function' ? opts.fallback : null;
+    if (opts.again) return go();   /* the person just asked for it again, knowing it stopped */
     /* Already known to be fine: run in this same task, so APIs that need the tap (clipboard, eyedropper, share)
        still see the user gesture. */
     if (settled(id)) {
@@ -763,7 +817,7 @@
       return new Promise(function (resolve, reject) {
         showGate(r, opts, function (choice, device) {
           if (choice === 'run') {
-            if (r.canForce) rememberForce(id, device);
+            if (r.canForce && !r.crashed) rememberForce(id, device);
             go().then(resolve, reject);
           } else if (choice === 'fallback' && fallback) {
             new Promise(function (res) { res(fallback.run(r)); }).then(resolve, reject);
@@ -794,13 +848,15 @@
   function showGate(r, opts, done) {
     if (openGate && openGate.open) { try { openGate.close(); } catch (e) {} }
     var title = opts.title || r.name;
+    /* It took the tab down last time: one short question, nothing else. */
+    if (r.crashed && r.canForce) r = Object.assign({}, r, { status: 'limited', reasons: [], suggest: [] });
     var fb = opts.fallback && typeof opts.fallback.run === 'function' && opts.fallback.label ? String(opts.fallback.label).slice(0, 60) : '';
     /* The feature's own way round (e.g. "Download instead") is the safest choice when it cannot run here. */
     var fbPrimary = !!fb && (r.status === 'unsupported' || !r.canForce);
     var fbBtn = fb ? '<button type="button" class="lp-btn' + (fbPrimary ? ' lp-primary' : '') + '" data-ls-fallback>' + esc(fb) + '</button>' : '';
-    var sub = r.label === LABELS.failed ? 'It did not work last time on ' + env().deviceWord + '.' : HEAD[r.status] || '';
+    var sub = r.crashed ? 'It stopped last time. Try again?' : HEAD[r.status] || '';
     var primaryRuns = r.status === 'limited' || (r.status === 'unknown' && r.canForce);
-    var runLabel = r.status === 'limited' && r.label !== LABELS.failed ? 'Continue' : 'Try anyway';
+    var runLabel = r.crashed ? 'Try again' : r.status === 'limited' ? 'Continue' : 'Try anyway';
     var sug = r.suggest.map(function (s) {
       return '<li>' + (s.update ? ICON.refresh : s.browser ? ICON.browser : ICON.device) + '<div><b>' + esc(s.update ? 'Update ' + s.name : s.browser ? 'Works in ' + s.browser : 'Works on a computer') + '</b><small>' + esc(s.reason) + '</small></div></li>';
     }).join('');
@@ -811,7 +867,7 @@
         '<ul class="ls-reasons">' + r.reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         (sug ? '<ul class="ls-suggest">' + sug + '</ul><button type="button" class="lp-btn lp-btn-sm ls-copylink" data-ls-copylink>' + ICON.copy + 'Copy link to open it there</button>' : '') +
         (r.canForce && r.status !== 'limited' ? '<p class="ls-force-note">' + (r.status === 'unsupported' ? 'You can still try. Your work stays as it is.' : 'Try it. Your work stays as it is.') + '</p>' : '') +
-        (r.canForce ? '<label class="ls-remember"><input type="checkbox" data-ls-never> <span>Don’t ask again on this device</span></label>' : '') +
+        (r.canForce && !r.crashed ? '<label class="ls-remember"><input type="checkbox" data-ls-never> <span>Don’t ask again on this device</span></label>' : '') +
       '</div>' +
       '<div class="lp-actions">' +
         (fbPrimary ?
@@ -1146,7 +1202,7 @@
     define: function (d) { return define(d); }, features: features, get: function (id) { return defs[id] || null; },
     /* verdicts */
     check: check, checkAsync: checkAsync, checkAll: checkAll, gate: gate,
-    reportFailure: reportFailure, reportSuccess: reportSuccess, history: history, forget: forget,
+    guard: guard, reportFailure: reportFailure, reportSuccess: reportSuccess, history: history, forget: forget,
     /* UI */
     badge: badge, annotate: annotate, open: open, renderReport: renderReport, reportText: reportText, studioSettings: studioSettings,
     /* data */

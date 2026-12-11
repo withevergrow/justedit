@@ -17,12 +17,15 @@
 
   var ERR = {
     'no-subject': ['No clear subject found', 'This works best with one person, pet or object that stands out. Nothing was changed. Try More detail, or open it in the Design Studio to cut it out by hand.'],
-    memory: ['Not enough memory', 'This device ran out of memory, even at a smaller size. Close other tabs and try again, or choose Quick.'],
+    memory: ['Not enough memory', '% ran out of memory on this photo. Nothing was changed. Try again runs it at a smaller working size.'],
+    lost: ['The graphics card stopped', '% lost the graphics card before it finished. Nothing was changed.'],
+    timeout: ['It took too long', '% did not finish in time. Nothing was changed.'],
+    crash: ['It stopped last time. Try again?', '% stopped before it finished last time. Nothing has started.'],
     offline: ['You are offline', 'The background remover has not been downloaded on this device yet. Connect once to download it; after that it works offline.'],
-    download: ['Download did not finish', 'The model could not be downloaded. Check your connection and try again.'],
+    download: ['Download did not finish', '% could not be downloaded. Nothing was changed. Check your connection and try again.'],
     quota: ['Not enough free space', 'This download needs more free space than this device has. Free up some space, or choose Quick, which is small.'],
     unsupported: ['Not supported in this browser', 'This browser cannot run the background remover. A current Chrome, Edge, Safari or Firefox can.'],
-    engine: ['The cut-out stopped', 'Something went wrong while removing the background. Nothing was changed. Quick may still work here.']
+    engine: ['The cut-out stopped', '% stopped before it finished. Nothing was changed.']
   };
 
   /* ---------- Start: the drop zone ---------- */
@@ -93,14 +96,14 @@
   function coded(c) { var e = new Error(c); e.code = c; return e; }
   function choices(bg) { return bg.models().filter(function (m) { return m.listed && m.tier === 'standard'; }); }
   function pickModel(bg) {
-    var list = choices(bg);
+    var list = choices(bg), past = function (id) { return bg.past ? bg.past(id).failed : false; };
     if (S.model && list.some(function (m) { return m.id === S.model; })) return Promise.resolve(S.model);
     return Promise.all(list.map(function (m) { return bg.isCached(m.id).then(function (c) { return c ? m.id : null; }, function () { return null; }); })).then(function (have) {
-      var cached = have.filter(Boolean);
+      var cached = have.filter(function (id) { return id && !past(id); });   /* what did not finish last time is never started by itself */
       var rec = bg.recommend ? bg.recommend({ people: false, cached: cached }) : null;
       /* Quietly only what is small or already here; anything larger waits for a tap. */
       var m = bg.model(rec);
-      if (rec && (cached.indexOf(rec) >= 0 || (m && m.downloadMB < LARGE_MB))) return rec;
+      if (rec && !past(rec) && (cached.indexOf(rec) >= 0 || (m && m.downloadMB < LARGE_MB))) return rec;
       return cached[0] || 'u2netp';
     });
   }
@@ -112,8 +115,9 @@
       var inp = row.querySelector('input');
       inp.value = m.id; inp.checked = m.id === S.model;
       row.querySelector('b').textContent = m.label;
-      row.querySelector('small').textContent = (m.bestFor || '') + ' About ' + m.downloadMB + ' MB, once.';
-      bg.isCached(m.id).then(function (c) { if (c) row.querySelector('small').textContent = (m.bestFor || '') + ' On this device.'; }, function () {});
+      var p = bg.past ? bg.past(m.id) : {}, was = p.failed ? (p.crashed ? 'It stopped last time. You can try again. ' : 'Didn\u2019t finish last time. You can try again. ') : '';
+      row.querySelector('small').textContent = was + (m.bestFor || '') + ' About ' + m.downloadMB + ' MB, once.';
+      bg.isCached(m.id).then(function (c) { if (c) row.querySelector('small').textContent = was + (m.bestFor || '') + ' On this device.'; }, function () {});
       inp.addEventListener('change', function () { if (inp.checked && m.id !== S.model) { S.model = m.id; cut(m.id); } });
       box.appendChild(row);
     });
@@ -133,42 +137,52 @@
       try { yes.focus({ preventScroll: true }); } catch (e) { /* fine */ }
     });
   }
-  function cut(modelId) {
+  /* o: { again: the person chose this knowing it stopped, maxSide: a smaller working size, instead: what Quick stands in for } */
+  function cut(modelId, o) {
     if (!S.img || S.busy) return;
+    o = o || {};
     hideErr();
     engine().then(function (bg) {
       return (modelId ? Promise.resolve(modelId) : pickModel(bg)).then(function (id) {
         S.model = id; drawModels(bg);
         var m = bg.model(id);
+        if (!o.again && bg.past && bg.past(id).crashed) { fail(coded('crash')); return null; }
         return bg.isCached(id).then(function (have) {
           if (have || !m || m.downloadMB < LARGE_MB) return true;
           return ask(m);
         }).then(function (go) {
           if (!go) { say('Not downloaded. Nothing changed.'); return null; }
-          return run(bg, id, m);
+          return run(bg, id, m, o);
         });
       });
     }).catch(fail);
   }
-  function run(bg, id, m) {
+  function run(bg, id, m, o) {
+    if (o.again) bg.unload();   /* everything leaves memory before another try */
     S.busy = true; S.ac = new AbortController();
     busy.hidden = false; setStage('Getting ready…', null);
     /* on a phone the button can be a screen below the photo: bring the photo, which shows the progress, into view */
     if (view.getBoundingClientRect().bottom < 240 && view.scrollIntoView) view.scrollIntoView({ block: 'center', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     var go = function () {
-      return bg.cutout(S.img, { model: id, signal: S.ac.signal, maxSide: Math.min(MAXWORK, Math.max(S.w, S.h)), onProgress: function (p) {
+      return bg.cutout(S.img, { model: id, signal: S.ac.signal, maxSide: Math.min(o.maxSide || MAXWORK, Math.max(S.w, S.h)), onProgress: function (p) {
         if (p.stage === 'running') setStage('Finding the subject…', null);
         else if (p.total && !p.cached) setStage('Downloading ' + (m ? m.label : 'the model') + ' · ' + Math.min(99, Math.round(100 * (p.loaded || 0) / p.total)) + '%', (p.loaded || 0) / p.total);
         else setStage('Getting ready…', null);
       } });
     };
-    var job = bg.gate ? bg.gate(id, { title: 'Remove background', run: go }) : go();
+    var job = bg.gate ? bg.gate(id, { title: 'Remove background', run: go, again: o.again }) : go();
     if (LE.fb) LE.fb.stale(cv, Promise.resolve(job));
     return Promise.resolve(job).then(function (res) {
       S.busy = false; busy.hidden = true;
       if (!res || !res.mask) throw coded('engine');
       setMask(res.mask);
+      if (LE.support && LE.support.reportSuccess && m) LE.support.reportSuccess(m.supportId);
+      drawModels(bg);
       say('Background removed. Download it, or touch it up first.');
+      /* never another quality or a smaller size without saying so */
+      var other = o.instead && o.instead !== id ? bg.model(o.instead) : null;
+      if (other) { showErr(['Quick was used', 'Quick was used instead of ' + other.label + '.']); ways([['Try ' + other.label + ' again', function () { cut(other.id, { again: true }); }], ['Keep this one', hideErr]]); }
+      else if (res.retried || o.maxSide) { showErr(['A smaller size was used', m.label + ' ran at a smaller size, to fit in this device\u2019s memory.']); ways([['Try ' + m.label + ' again', function () { cut(id, { again: true }); }], ['Keep this one', hideErr]]); }
       try { q('[data-tw-png]').focus({ preventScroll: true }); } catch (e) { /* fine */ }
     }, function (e) { S.busy = false; busy.hidden = true; throw e; });
   }
@@ -184,9 +198,21 @@
     S.busy = false; busy.hidden = true;
     if (e && (e.name === 'AbortError' || e.code === 'cancelled')) { say('Cancelled. Nothing changed.'); return; }
     if (e && e.name === 'QuotaExceededError') e.code = 'quota';
-    showErr(ERR[(e && e.code) || 'engine'] || ERR.engine);
+    var bg = LE.bgRemove, id = S.model || 'u2netp', m = bg && bg.model && bg.model(id), code = (e && e.code) || 'engine', t = ERR[code] || ERR.engine;
+    showErr([t[0], t[1].replace('%', m ? m.label : 'It')]);
+    if (!bg || !m || code === 'unsupported') return;
+    drawModels(bg);   /* every option, where it was */
+    if (code === 'no-subject') return;
+    var small = code === 'memory' && e.maxSide ? Math.max(256, Math.round(e.maxSide / 2)) : 0;
+    ways([['Try again', function () { cut(id, { again: true, maxSide: small }); }]].concat(id === 'u2netp' ? [] : [['Use Quick', function () { cut('u2netp', { again: true, instead: id }); }]], [['Cancel', hideErr]]));
   }
   function showErr(t) { var b = q('[data-tw-err]'); b.innerHTML = '<b></b><span></span>'; b.querySelector('b').textContent = t[0]; b.querySelector('span').textContent = t[1]; b.hidden = false; if (work.hidden) { work.hidden = false; drop.el.hidden = !S.img; } }
+  /* Under the message: the way on. */
+  function ways(list) {
+    var row = h('<div class="tw-err-act"></div>');
+    list.forEach(function (x) { var t = h('<button type="button" class="btn btn-sm"></button>'); t.textContent = x[0]; t.onclick = x[1]; row.appendChild(t); });
+    q('[data-tw-err]').appendChild(row);
+  }
   function hideErr() { q('[data-tw-err]').hidden = true; }
   function say(t) { status.textContent = t; }
 

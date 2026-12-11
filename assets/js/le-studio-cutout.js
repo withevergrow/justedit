@@ -51,7 +51,8 @@
     thumb: '<rect x="2.5" y="5" width="19" height="14" rx="2.5"/><path d="M10 9.5v5l4.5-2.5z"/>'
   };
 
-  var ST = { model: lsGet(MODEL_KEY, null), rec: null, engineMissing: true, run: null, error: null, last: null, checks: {}, cached: {}, avail: {}, gpuEngine: false, confirm: null, proP: null, next: null, improve: null, prefetching: null, unloadT: 0 };
+  /* insist: an option the person tapped although it did not finish last time (used as asked). note: what was used instead. */
+  var ST = { insist: null, note: null, model: lsGet(MODEL_KEY, null), rec: null, engineMissing: true, run: null, error: null, last: null, checks: {}, cached: {}, avail: {}, gpuEngine: false, confirm: null, proP: null, next: null, improve: null, prefetching: null, unloadT: 0 };
   var BR = null;
 
   function lsGet(k, d) { try { var v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch (e) { return d; } }
@@ -120,15 +121,19 @@
   }
 
   /* ---------- running a cut-out ---------- */
-  function errorCopy(code) {
+  function errorCopy(code, name) {
+    name = name || 'This option';
     return ({
       'no-subject': ['No clear subject found', 'This works best with one person, pet or object that stands out from the background. Nothing was changed. You can cut it out by hand with the brush.'],
-      memory: ['Not enough memory', 'This device ran out of memory just now, even after trying a smaller size. Nothing was changed. Close other tabs or apps and try again, or use Quick.'],
+      memory: ['Not enough memory', name + ' ran out of memory on this photo. Nothing was changed. Try again runs it at a smaller working size.'],
+      lost: ['The graphics card stopped', name + ' lost the graphics card before it finished. Nothing was changed. You can try again.'],
+      timeout: ['It took too long', name + ' did not finish in time. Nothing was changed. You can try again.'],
+      crash: ['It stopped last time. Try again?', name + ' stopped before it finished last time. Nothing has started.'],
       quota: ['Not enough free space', 'This download needs more free space than this device has right now. Nothing was downloaded. Free up some space, or use Quick, which is small.'],
       offline: ['You are offline', 'The background remover has not been downloaded on this device yet. Connect once to download it; after that it works offline.'],
-      download: ['Download did not finish', 'The model could not be downloaded. Check your connection and try again.'],
+      download: ['Download did not finish', name + ' could not be downloaded. Nothing was changed. Check your connection and try again.'],
       unsupported: ['Not supported in this browser', 'This browser cannot run the background remover.'],
-      engine: ['The cut-out stopped', 'Something went wrong while removing the background. Nothing was changed. A smaller option, such as Quick, may still work here.']
+      engine: ['The cut-out stopped', name + ' stopped before it finished. Nothing was changed. You can try again.']
     })[code] || ['The cut-out stopped', 'Something went wrong. Nothing was changed.'];
   }
   function stageText(p) {
@@ -155,7 +160,14 @@
     if (!mem || !mem.canvas) { c.toast('This photo is still loading.'); return Promise.resolve(null); }
     if (ST.run) return Promise.resolve(null);
     if (BR) endRefine(c, true);
-    var model = opts.model || ST.model || null;
+    var model = opts.model || (ST.model && usable(ST.model) ? ST.model : null);
+    /* It took the tab down last time: nothing starts by itself, and the person is asked once. */
+    if (model && !opts.again && !opts.quiet && pastOf(model).crashed) {
+      ST.confirm = null; ST.note = null;
+      ST.error = { layerId: l.id, model: model, code: 'crash', message: '' };
+      if (c.S.panel !== 'cutout') c.openPanel('cutout'); else refresh(c);
+      return Promise.resolve(null);
+    }
     /* Download policy (docs/DOWNLOADS.md): pick quality first, download quietly when the policy allows, ask once otherwise.
        Without an explicit choice, the automatic pick is the best option this device runs well that is on the device or
        within the automatic limit; a better one that is not here yet is fetched in the background for next time. */
@@ -166,7 +178,7 @@
           var pk = model ? { now: model, next: null } : autoPick(bg);
           model = pk.now;
           var m = bg.model(model);
-          var go = function () { return run(c, l.id, Object.assign({}, opts, { model: model, confirmed: true, auto: !!opts.auto || (!opts.model && !ST.model), next: pk.next })); };
+          var go = function () { return run(c, l.id, Object.assign({}, opts, { model: model, confirmed: true, auto: !!opts.auto || (!opts.model && model !== ST.model), instead: opts.instead || (!opts.model && ST.model && model !== ST.model ? ST.model : null), next: pk.next })); };
           if (!m) return go();
           return bg.isCached(model).then(function (have) {
             if (have) return go();
@@ -202,7 +214,8 @@
     }
     ST.confirm = null;
     clearTimeout(ST.unloadT);
-    ST.error = null;
+    ST.error = null; ST.note = null;
+    if (opts.again) freeAll();
     var ac = new AbortController();
     var job = ST.run = { layerId: l.id, src: l.src, model: model, abort: ac, stage: 'Preparing…', fraction: 0, indeterminate: true, t0: performance.now(),
       matte: opts.matte != null ? opts.matte !== false : lsGet(MATTE_KEY, true) !== false, box: photoBox(opts.box) };
@@ -215,12 +228,12 @@
       var info = bg.model(model);
       return bg.gate(model, {
         title: 'Remove background',
-        force: opts.force,
+        force: opts.force, again: opts.again || opts.quiet,
         run: function () {
           ran = true;
           if (ac.signal.aborted) { var e0 = new Error('Cancelled'); e0.name = 'AbortError'; throw e0; }
           return bg.cutout(mem.canvas, {
-            model: model, signal: ac.signal, matte: job.matte, box: job.box,
+            model: model, signal: ac.signal, matte: job.matte, box: job.box, maxSide: opts.maxSide || undefined,
             onProgress: function (p) {
               job.stage = stageText(p, info);
               if (p.total && !p.cached && !p.stage) { job.tracker = job.tracker || track(info); if (job.tracker) job.tracker.progress(p.loaded || 0); }
@@ -259,12 +272,17 @@
         if (!now) { refresh(c); return null; }
         c.patch(job.layerId, { cutout: cutoutSpec({ outline: (now.cutout && now.cutout.outline) || null, feather: (now.cutout && now.cutout.feather) || 0 }, { asset: assetId, enabled: true, model: model, refine: 'guided' }) });
         ST.last = { model: model, matte: res.matte, band: res.band, box: job.box, matteMs: Math.round(res.timings.matteMs || 0), coverage: res.coverage, wallMs: Math.round(performance.now() - job.t0), inferMs: Math.round(res.timings.inferMs || 0), maxSide: res.maxSide, size: [res.width, res.height], retried: res.retried };
-        if (opts.model && !opts.auto) { ST.model = model; lsSet(MODEL_KEY, model); }
+        if (opts.model && !opts.auto && !opts.instead) { ST.model = model; lsSet(MODEL_KEY, model); }
+        /* Never a different quality or a smaller size without saying so, with the way back beside it. */
+        if (opts.instead && opts.instead !== model) ST.note = { layerId: job.layerId, model: opts.instead, text: nameOf(model) + ' was used instead of ' + nameOf(opts.instead) + '.' };
+        else if (res.retried || opts.maxSide) ST.note = { layerId: job.layerId, model: model, text: nameOf(model) + ' ran at a smaller size, to fit in this device\u2019s memory.' };
+        var said = ST.note;
         if (opts.next && opts.next !== model) prefetch(c, opts.next, job.layerId);
         scheduleUnload(90000);
         refresh(c);
         /* on the plain page the cut-out bar says it, with Undo and the backgrounds to add (le-studio-lazy.js) */
-        if (!opts.quiet && !(c.scene.cutBarNote && c.scene.cutBarNote())) c.toast('Background removed', { action: { label: 'Undo', fn: function () { c.scene.undo(); } } });
+        if (!opts.quiet && said) c.toast('Background removed. ' + said.text);
+        else if (!opts.quiet && !(c.scene.cutBarNote && c.scene.cutBarNote())) c.toast('Background removed', { action: { label: 'Undo', fn: function () { c.scene.undo(); } } });
         return { asset: assetId, coverage: res.coverage, timings: res.timings, matte: res.matte, box: job.box, mask: { width: res.width, height: res.height } };
       });
     }).catch(function (err) {
@@ -274,13 +292,29 @@
       if (err && (err.name === 'AbortError' || err.code === 'cancelled')) {
         if (!opts.quiet) c.toast('Cancelled. Nothing changed.');
       } else {
-        ST.error = { layerId: job.layerId, model: model, code: (err && err.code) || 'engine', message: (err && err.message) || '', coverage: err && err.coverage };
+        ST.insist = null;
+        ST.error = { layerId: job.layerId, model: model, code: (err && err.code) || 'engine', message: (err && err.message) || '', coverage: err && err.coverage, maxSide: err && err.maxSide, auto: !!opts.auto, instead: opts.instead };
+        if (!opts.quiet && c.S.panel !== 'cutout') c.openPanel('cutout');   /* the warning shows where the buttons are */
         /* LE.support.gate records failures of the run itself; without LE.support on the page, nothing to record. */
         if (!LE.support && LE.bgRemove) LE.bgRemove.unload();
       }
       refresh(c);
       return null;
     }).then(function (v) { return unshim(v, !v); }, function (e) { unshim(0, 1); throw e; });
+  }
+  /* What is remembered about an option: { failed, crashed }. Never hides it; it only stops an automatic pick. */
+  function pastOf(id) {
+    return LE.bgRemove && LE.bgRemove.past ? LE.bgRemove.past(id) : {};
+  }
+  /* May be used without asking: it has not failed here, or the person has tapped it since. */
+  function usable(id) { return ST.insist === id || !pastOf(id).failed; }
+  function nameOf(id) { var m = LE.bgRemove && LE.bgRemove.model(id); return m ? displayName(m).replace(/ quality$/, '') : 'This option'; }
+  /* Before another try, everything that holds memory goes: this worker and every other model the app has loaded. */
+  function freeAll() {
+    ['bgRemove', 'enhance', 'inpaint', 'upscale', 'maps', 'detect'].forEach(function (k) {
+      var x = LE[k];
+      if (x && typeof x.unload === 'function') { try { x.unload(); } catch (e) { /* not loaded */ } }
+    });
   }
   function cancel() {
     if (ST.run) ST.run.abort.abort();
@@ -361,12 +395,12 @@
   function speedRank(m) { return m.speed === 'fast' ? 3 : m.speed === 'medium' ? 2 : 1; }
   /* Quality first, then speed: { now, next }. Options this device runs well (LE.support "ok"), general subjects only;
      above the automatic limit only when already on the device (never fetched silently). */
-  function autoPick(bg) {
+  function autoPick(bg, anyPast) {
     var list = bg.models().filter(function (m) {
       var r = ST.checks[m.id];
-      return m.listed && m.subject !== 'people' && r && r.status === 'ok' && ST.avail[m.id] !== false && (ST.cached[m.id] || silentOk(m));
+      return m.listed && m.subject !== 'people' && r && r.status === 'ok' && (anyPast || !pastOf(m.id).failed) && ST.avail[m.id] !== false && (ST.cached[m.id] || silentOk(m));
     });
-    var opts = list.map(function (m) { return { id: m.id, quality: levelRank(m) * 100 + (m.rank || 0), speed: speedRank(m), bytes: bytesOf(m), supportId: m.supportId, cached: !!ST.cached[m.id] }; });
+    var opts = list.map(function (m) { return { id: m.id, quality: levelRank(m) * 100 + (m.rank || 0), speed: speedRank(m), bytes: bytesOf(m), supportId: anyPast ? undefined : m.supportId, cached: !!ST.cached[m.id] }; });
     var d = LE.downloads && typeof LE.downloads.pick === 'function' ? LE.downloads : null;
     if (d) {
       try {
@@ -408,7 +442,9 @@
    * folded away. Model names, sizes and licences stay behind "About this option". The large options (tier 'pro',
    * assets/js/le-bgremove-pro.js) are loaded only once "Other quality options" is opened. */
   var LEVELS = [['quick', 'Quick', 1], ['better', 'Better', 2], ['best', 'Best', 3]];
-  function chosen() { return ST.model || ST.rec || 'u2netp'; }
+  function chosen() { return (ST.model && usable(ST.model) ? ST.model : ST.rec) || 'u2netp'; }
+  /* Where the cards stand does not depend on what failed: the option chosen (or picked) before keeps its place. */
+  function placed() { return ST.model || ST.recAll || 'u2netp'; }
   function levelOf(m) { return m.level || (m.quality >= 3 && m.subject !== 'people' ? 'best' : m.quality >= 2 ? 'better' : 'quick'); }
   function levelRank(m) { var l = levelOf(m); return l === 'best' ? 3 : l === 'better' ? 2 : 1; }
   function loadPro() {
@@ -421,8 +457,8 @@
     if (!r) return ['', ''];
     var d = deviceWord(c);
     /* Only what is known is said: a guess about memory or speed is "Experimental", in the calm colour. */
+    if (r.failed && r.status !== 'unsupported') return ['exp', r.crashed ? 'It stopped last time. You can try again.' : 'Didn\u2019t finish last time. You can try again.'];
     if (r.status === 'ok') return ['ok', 'Works on this ' + d];
-    if (r.label === 'Did not work last time') return ['warn', 'Did not work last time on this ' + d];
     if (r.status === 'limited' || r.status === 'unknown') return ['exp', 'Experimental. It may be slower on this ' + d];
     if (r.status === 'unsupported') return ['err', 'Not supported in this browser'];
     return ['', ''];
@@ -462,7 +498,7 @@
       var c = list.filter(function (m) { return levelOf(m) === L[0] && m.subject !== 'people' && runsHere(m); })
         .sort(function (a, b) {
           /* The option in use (chosen or automatic) stands for its step; then the best one this device can run. */
-          var pa = a.id === chosen() ? 2 : a.id === ST.rec ? 1 : 0, pb = b.id === chosen() ? 2 : b.id === ST.rec ? 1 : 0;
+          var pa = a.id === placed() ? 2 : a.id === ST.recAll ? 1 : 0, pb = b.id === placed() ? 2 : b.id === ST.recAll ? 1 : 0;
           return pb - pa || (b.rank || 0) - (a.rank || 0) || a.downloadMB - b.downloadMB;
         });
       if (c.length) { ladder.push({ level: L[0], name: L[1], m: c[0] }); used[c[0].id] = 1; }
@@ -496,6 +532,7 @@
         }).then(function (sizes) {
           var st = {};
           list.forEach(function (m) { st[m.id] = ST.checks[m.id] && ST.checks[m.id].status; });
+          ST.recAll = autoPick(bg, true).now;
           var pk = autoPick(bg);
           ST.rec = pk.now; ST.next = pk.next;
           ST.engineMissing = !!sizes[0].engine;
@@ -534,7 +571,7 @@
     var row = node.querySelector('.sxc-orow');
     if (pick) {
       node.querySelector('.sxc-pick').onclick = function () {
-        ST.model = m.id; lsSet(MODEL_KEY, m.id);
+        ST.model = ST.insist = m.id; lsSet(MODEL_KEY, m.id);
         ctx.host.querySelectorAll('.sxc-pick[role="radio"]').forEach(function (b) { b.setAttribute('aria-checked', String(b.parentNode === node)); });
         if (ctx.onPick) ctx.onPick(m);
       };
@@ -560,6 +597,8 @@
     items.forEach(function (n) { b.appendChild(n); });
     return d;
   }
+  /* What cannot run here (a browser feature that is proven missing) stays in view, with the reason. */
+  function shown(d) { d.open = true; return d; }
   function optionCards(c, host, list, bg, onPick) {
     host.innerHTML = '';
     var g = arrange(list), ctx = { host: host, bg: bg, onPick: onPick };
@@ -570,11 +609,11 @@
       var more = fold(c, 'sxc-morechoices', 'More choices', g.more.map(function (m) { return card(c, m, 'more', m.label, ctx); }));
       more.querySelector('.sxc-foldbody').setAttribute('role', 'radiogroup');
       more.querySelector('.sxc-foldbody').setAttribute('aria-label', 'More choices');
-      if (g.more.some(function (m) { return m.id === chosen(); })) more.open = true;
+      if (g.more.some(function (m) { return m.id === chosen() || pastOf(m.id).failed; })) more.open = true;
       host.appendChild(more);
     }
-    if (g.weak.length) host.appendChild(fold(c, 'sxc-weak', 'Cannot run in this browser', g.weak.map(function (m) { return card(c, m, 'weak', m.label, ctx); })));
-    if (g.missing.length) host.appendChild(fold(c, 'sxc-missing', 'Not available on this copy of the app', g.missing.map(function (m) { return card(c, m, 'missing', m.label, ctx); })));
+    if (g.weak.length) host.appendChild(shown(fold(c, 'sxc-weak', 'Cannot run in this browser', g.weak.map(function (m) { return card(c, m, 'weak', m.label, ctx); }))));
+    if (g.missing.length) host.appendChild(shown(fold(c, 'sxc-missing', 'Not available on this copy of the app', g.missing.map(function (m) { return card(c, m, 'missing', m.label, ctx); }))));
   }
   function askCopy(c, m, ready) {
     if (ready) return 'Ready on this device. It works offline, and your photo stays on this device.';
@@ -608,27 +647,37 @@
     }
     return m.label;
   }
-  function renderStart(c, body, img) {
-    if (ST.confirm && ST.confirm.layerId === img.id && renderConfirm(c, body, img)) return;
+  /* The calm warning after a run that did not finish: what happened, and what to do. Every option stays where it was. */
+  function errorCard(c, body, img) {
     var err = ST.error && ST.error.layerId === img.id ? ST.error : null;
     if (err) {
-      var copy = errorCopy(err.code);
+      var copy = errorCopy(err.code, nameOf(err.model));
       var card0 = el(c, '<div class="sxc-alert" role="alert"><strong>' + c.esc(copy[0]) + '</strong><p>' + c.esc(err.code === 'unsupported' && err.message ? err.message : copy[1]) + '</p><div class="sxc-alert-act"></div></div>');
       var act = card0.querySelector('.sxc-alert-act');
+      var again = function (cls) {
+        act.appendChild(btn(c, 'Try again', 'reset', 'btn btn-sm' + (cls || ''), function () {
+          run(c, img.id, { model: err.model, again: true, auto: err.auto, instead: err.instead, maxSide: err.code === 'memory' && err.maxSide ? Math.max(256, Math.round(err.maxSide / 2)) : 0 });
+        }));
+      };
+      var quickly = function () {
+        if (err.model !== 'u2netp') act.appendChild(btn(c, 'Use Quick', 'sparkle', 'btn btn-ghost btn-sm', function () { run(c, img.id, { model: 'u2netp', again: true, instead: err.model }); }));
+        act.appendChild(btn(c, 'Cancel', null, 'btn btn-ghost btn-sm', function () { ST.error = null; c.renderPanel(true); }));
+      };
       if (err.code === 'no-subject') {
         act.appendChild(btn(c, 'Cut out by hand', 'brush', 'btn btn-sm', function () { beginRefine(c, img.id, { manual: true }); }));
         if (err.model !== 'u2net-int8' && ST.checks['u2net-int8'] && ST.checks['u2net-int8'].status === 'ok') act.appendChild(btn(c, 'Try More detail', 'sparkle', 'btn btn-ghost btn-sm', function () { run(c, img.id, { model: 'u2net-int8' }); }));
-      } else if (err.code === 'memory' || err.code === 'engine') {
-        act.appendChild(btn(c, 'Try again', 'reset', 'btn btn-sm', function () { run(c, img.id, { model: err.model }); }));
-        if (err.model !== 'u2netp') act.appendChild(btn(c, 'Use Quick', 'sparkle', 'btn btn-ghost btn-sm', function () { ST.model = 'u2netp'; lsSet(MODEL_KEY, 'u2netp'); run(c, img.id, { model: 'u2netp' }); }));
       } else if (err.code === 'quota') {
         if (window.LEPwa && LEPwa.openStorage) act.appendChild(btn(c, 'See what is stored', null, 'btn btn-sm', function () { LEPwa.openStorage({ free: true }); }));
-        act.appendChild(btn(c, 'Use Quick', 'sparkle', 'btn btn-ghost btn-sm', function () { ST.model = 'u2netp'; lsSet(MODEL_KEY, 'u2netp'); ST.error = null; run(c, img.id, { model: 'u2netp' }); }));
+        again(); quickly();
       } else if (err.code !== 'unsupported') {
-        act.appendChild(btn(c, 'Try again', 'reset', 'btn btn-sm', function () { run(c, img.id); }));
+        again(); quickly();
       }
       body.appendChild(card0);
     }
+  }
+  function renderStart(c, body, img) {
+    if (ST.confirm && ST.confirm.layerId === img.id && renderConfirm(c, body, img)) return;
+    errorCard(c, body, img);
     var ask = el(c, '<div class="sxc-ask" data-le-help="cutout.remove"><h3>Remove the background? <span class="sxc-beta">Beta</span></h3><p class="sxc-ask-p sxc-first">Works best with one clear subject. It runs on this device; your photo is never uploaded.</p></div>');
     var go = btn(c, 'Remove background', 'cutout', 'btn btn-gold sx-block sxc-go', function () { run(c, img.id); });
     ask.appendChild(go);
@@ -713,6 +762,13 @@
     var cut = img.cutout;
     var id = img.id;
     var k = kOf(c);
+    errorCard(c, body, img);
+    var nt = ST.note && ST.note.layerId === id ? ST.note : null;
+    if (nt) {
+      var nc = el(c, '<div class="sxc-alert sxc-used" role="status"><p>' + c.esc(nt.text) + '</p><div class="sxc-alert-act"></div></div>');
+      nc.querySelector('.sxc-alert-act').appendChild(btn(c, 'Try ' + nameOf(nt.model) + ' again', 'reset', 'btn btn-sm', function () { run(c, id, { model: nt.model, again: true }); }));
+      body.appendChild(nc);
+    }
     var head = el(c, '<div class="sxc-donehead"><span class="sxc-beta">Beta</span><span class="sx-note">' + c.esc(modelName(cut.model)) + '</span></div>');
     body.appendChild(head);
     body.appendChild(c.ui.seg([['cut', 'Cut-out'], ['orig', 'Original']], cut.enabled === false ? 'orig' : 'cut', function (v) {
@@ -769,7 +825,7 @@
         var chk = ST.checks[m.id];
         var p = chk ? Promise.resolve(chk) : bg.support(m.id).then(function (r) { ST.checks[m.id] = r; return r; });
         p.then(function (r) {
-          if (!others.isConnected || !(r.status === 'ok' || r.experimental)) return;
+          if (!others.isConnected || r.status === 'unsupported') return;
           others.appendChild(btn(c, displayName(m).replace(/ quality$/, ''), null, 'sx-chip sxc-try', function () { run(c, id, { model: m.id }); }));
           others.lastChild.setAttribute('aria-label', 'Run again with ' + displayName(m));
           redo.classList.add('has-choices');
@@ -2091,7 +2147,7 @@
       /* Same policy as the panel, but never a question here: the chosen option if it is on the device or small enough,
          otherwise the automatic pick. */
       var own = ST.model && bg.model(ST.model);
-      mid = own && (ST.cached[own.id] || silentOk(own)) ? own.id : autoPick(bg).now;
+      mid = own && usable(own.id) && (ST.cached[own.id] || silentOk(own)) ? own.id : autoPick(bg).now;
       var info = bg.model(mid);
       return bg.gate(mid, { title: 'Cut out the subject', run: function () {
         return bg.cutout(mem.canvas, { model: mid, signal: ac.signal, onProgress: function (p) {
@@ -2221,7 +2277,7 @@
           feather: BR.feather, tolerance: BR.tolerance, view: BR.view, hold: BR.hold, pen: BR.pen.pts.length, undo: BR.undo.length, redo: BR.redo.length, zoom: studio.scene.view().zoom } : null };
     },
     model: chosen,
-    setModel: function (id) { ST.model = id; lsSet(MODEL_KEY, id); },
+    setModel: function (id) { ST.model = ST.insist = id; lsSet(MODEL_KEY, id); },
     refine: function (layerId, o) { return beginRefine(studio, layerId || (studio.one() || {}).id, o); },
     brush: {
       stroke: strokeDoc, pen: penDoc, lasso: lassoDoc, magic: magicDoc, set: setBrush, undo: brushUndo, redo: brushRedo, maskAt: maskAtDoc,

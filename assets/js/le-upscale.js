@@ -213,7 +213,7 @@
     var onAbort = function () { kill(cancelled()); };
     if (signal) signal.addEventListener('abort', onAbort, { once: true });
     try {
-      var useAi = method === 'ai' || method === 'auto', ep = null;
+      var useAi = method === 'ai' || method === 'auto', ep = null, aiFailed = false;
       if (useAi) {
         var st = await status();
         if (st.ai === 'unsupported' || st.ai === 'missing') {
@@ -225,7 +225,9 @@
         } else {
           try { ep = (await loadAi(o.onProgress, signal)).ep; }
           catch (e) {
+            kill(e);   /* the memory the model held is free for what comes next */
             if (isAbort(e) || method === 'ai') throw e;
+            aiFailed = true;
             useAi = false; note = (e && e.message ? e.message + ' ' : '') + 'The standard method was used instead.';
           }
         }
@@ -237,10 +239,11 @@
       var res = await call('run', { width: w, height: h, data: img.data.buffer, factor: f, method: useAi ? 'ai' : 'classic', tile: tile, pad: 10 }, [img.data.buffer], function (p) {
         if (o.onProgress) o.onProgress({ stage: 'upscale', fraction: p.total ? p.done / p.total : 0, done: p.done, tiles: useAi ? p.total : 0 });
       });
-      return { canvas: toCanvas(res), method: useAi ? 'ai' : 'classic', ep: useAi ? ep : null, ms: Math.round(performance.now() - t0), note: note, width: res.width, height: res.height };
+      return { canvas: toCanvas(res), method: useAi ? 'ai' : 'classic', ep: useAi ? ep : null, ms: Math.round(performance.now() - t0), note: note, aiFailed: aiFailed, width: res.width, height: res.height };
     } catch (e) {
       if (isAbort(e) || (signal && signal.aborted)) throw cancelled();
       if (!e.code) e.code = /memory|allocation/i.test((e && e.message) || '') ? 'memory' : 'engine';
+      if (e.code === 'memory' || e.code === 'engine') kill(e);
       throw e;
     } finally {
       if (signal) signal.removeEventListener('abort', onAbort);

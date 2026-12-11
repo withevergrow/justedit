@@ -506,7 +506,7 @@ cases['when the standard reader cannot run here, the classic reader reads the sc
   h.assert(last.ok, 'run failed: ' + JSON.stringify(last));
   h.assert(last.report.tier === 'fast' && last.report.fallback && last.report.fallback.from === 'small', 'no fall back: ' + JSON.stringify(last.report));
   h.assert(last.report.words >= 40, 'too few words: ' + last.report.words);
-  h.assert(/Balanced could not run here, so Quick was used/.test(await page.textContent('.por-result')), 'the result does not say which reader read: ' + await page.textContent('.por-result'));
+  h.assert(/Balanced did not finish, so Quick was used/.test(await page.textContent('.por-result')), 'the result does not say which reader read: ' + await page.textContent('.por-result'));
   h.assert(/4471/.test(await page.evaluate(() => PS.ocr.allText())), 'invoice number not found');
   h.assert.noErrors(page, ALLOW);
 };

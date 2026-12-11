@@ -8,6 +8,10 @@
 .sxu-photo-t small { font-size: var(--text-xs, 12px); color: var(--muted); font-variant-numeric: tabular-nums; }
 .sxu .sx-sec { margin: 0; }
 .sxu-dims { margin: 8px 0 0; font-size: var(--text-sm, 14px); font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.sxu .sxc-alert { margin: 0 0 14px; padding: 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--surface-2); }
+.sxu .sxc-alert strong { display: block; margin-bottom: 4px; font-size: 14px; }
+.sxu .sxc-alert p { margin: 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.sxu .sxc-alert-act { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 .sxu-methods { display: grid; gap: 8px; }
 .sxu-method {
   display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; width: 100%; padding: 12px 14px; min-height: 44px;

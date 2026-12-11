@@ -878,7 +878,9 @@
   /* Codes after which the next tier down is tried (spec 7, "Engine failure"). A refused download is the person's answer
      and is not worked around. */
   var FALLBACK = { missing: 1, download: 1, integrity: 1, engine: 1, memory: 1, 'needs-tesseract': 1, tier: 1, insecure: 1 };
-  /* broken: tiers that cannot run on this device, for the session (no secure page, a worker or session that does not start).
+  /* broken: tiers that did not start in this session. A note, not a verdict: an automatic pick passes them by, a person's
+     own choice is always tried again, and no option is hidden or switched off (only 'insecure', a page that can never run
+     them, is certain).
      Anything else (a missing language file, one page out of memory, a download that failed) falls back for that call only,
      or for the rest of one job when the caller passes a scope (makeSearchable). */
   var broken = {};
@@ -888,7 +890,7 @@
     if (scope) scope[tier] = e.code;
     reportFailure(SUPPORT[tier], e);
   }
-  function isBroken(tier, scope) { tier = baseTier(tier); return broken[tier] || (scope && scope[tier]) || null; }
+  function isBroken(tier, scope) { tier = baseTier(tier); return (broken[tier] === 'insecure' && broken[tier]) || (scope && scope[tier]) || null; }
   /* The setup to try when one cannot run: the larger line finder gives way to the small one (same line data), the
      standard reader to the classic one. */
   function nextDown(tier, scope) { return baseTier(tier) === 'medium' && !isBroken('small', scope) ? 'small' + (lineData(tier) === 'best' ? '-best' : '') : 'fast'; }
@@ -931,7 +933,7 @@
     if (isStd(tier)) {
       var scope = opts.scope || {}, code = isBroken(tier, scope);
       if (!code) {
-        try { return await paddleRecognize(src, opts, ids, tier); }
+        try { var read = await paddleRecognize(src, opts, ids, tier); delete broken[baseTier(tier)]; return read; }
         catch (e) {
           if (isAbort(e) || opts.engine === 'paddle' || !(e && FALLBACK[e.code])) throw e;
           markBroken(tier, e, scope);
@@ -1056,13 +1058,14 @@
         var missing = ids.filter(function (id) { return !langInfo(id) || (availDone && !availFast[id]); });
         if (missing.length) why = 'Not for ' + missing.map(function (id) { var r = routeInfo(id); return r ? r.label : id; }).join(', ');
       } else if (!P) why = null;
-      if (isStd(setup) && broken[baseTier(setup)]) why = 'Did not work on this device';
+      var code = isStd(setup) ? broken[baseTier(setup)] : null;
+      if (code === 'insecure') why = 'Does not run on this page';
       if (support === 'unsupported' && !why) why = 'Does not run on this device';
       /* Quick's own time even when its card is off (the card still describes Quick) */
       var ms = pageMs(ids, c.id === 'quick' && why ? 'fast' : setup, P);
       return { id: c.id, label: c.label, sub: c.sub, recommended: !!c.recommended, speed: 0, accuracy: c.accuracy, setup: setup,
         bytes: sum(fs), notCached: sum(fs, true), cached: !!(fs && fs.every(function (f) { return f.cached; })),
-        support: why ? 'unsupported' : support, why: why, perPage: perPageText(ms), ms: ms };
+        support: why ? 'unsupported' : support, why: why, failed: !why && !!code, perPage: perPageText(ms), ms: ms };
     }).map(function (c, i, all) {
       /* speed relative to the other two for these languages: the quickest 3 bars, then one bar less per slower time
          (equal times, equal bars: Most accurate on Russian is as quick as Balanced) */
@@ -1228,7 +1231,7 @@
     if (isChoice(tier)) {
       var rs = await resolveTier(ids, tier, o);
       tier = rs.tier; choice = rs.choice; reasons = reasons.concat(rs.reasons);
-      if (isStd(tier) && broken[baseTier(tier)]) { reasons.push(choiceInfo(choice).label + ' did not work here earlier, so the classic reader is used.'); tier = 'fast'; }
+      if (isStd(tier) && isBroken(tier)) { reasons.push(choiceInfo(choice).label + ' does not run on this page, so the classic reader is used.'); tier = 'fast'; }
     } else if (tier === 'auto') {
       var pk = await pickTier(ids, o);
       tier = pk.tier; reasons = reasons.concat(pk.reasons);
@@ -1237,7 +1240,7 @@
     } else if (isStd(tier)) {
       try { await paddle(); } catch (e) { reasons.push('The standard reader did not load, so the classic reader is used.'); tier = 'fast'; }
       if (baseTier(tier) === 'medium' && supportOf('medium') === 'unsupported') { tier = 'small' + (lineData(tier) === 'best' ? '-best' : ''); reasons.push('Most accurate does not run on this device, so Balanced is used.'); }
-      if (isStd(tier) && broken[baseTier(tier)]) { reasons.push((tierInfo(baseTier(tier)) || { short: 'That option' }).short + ' did not work here earlier, so the classic reader is used.'); tier = 'fast'; }
+      if (isStd(tier) && isBroken(tier)) { reasons.push((tierInfo(baseTier(tier)) || { short: 'That option' }).short + ' does not run on this page, so the classic reader is used.'); tier = 'fast'; }
     }
     if (!choice) choice = CHOICE_OF[requested] || 'balanced';
     if ((tier === 'fast' || tier === 'better') && !ids.every(function (id) { return !!langInfo(id); })) {
@@ -1440,6 +1443,7 @@
       try {
         var P = await paddle();
         await P.load({ langs: ids, tier: baseTier(tier), signal: opts.signal, onProgress: progress, confirmed: !!opts.confirmed && !fell, quiet: !!opts.quiet, webgpu: baseTier(tier) === 'medium' && webgpuOk(), extraBytes: classicExtra(ids, tier) });
+        delete broken[baseTier(tier)];
         return tier;
       } catch (e) {
         if (isAbort(e) || !(e && FALLBACK[e.code])) throw e;
@@ -2116,6 +2120,7 @@
       }
       rep.ms = Date.now() - t0;
       ST.last = { ok: true, report: rep, langs: langs, tier: rep.tier || (outs.plan && outs.plan.tier), choice: (outs.plan && outs.plan.choice) || OCR.choiceId(tier), asked: tier, reasons: (outs.plan && outs.plan.reasons) || [], detected: detected, dpi: opts.dpi || ST.dpi };
+      ST.last.refs = S.pages.map(function (ref, k) { return preview.some(function (v) { return v.uid === ref.uid; }) ? k + 1 : 0; }).filter(Boolean);
       ST.preview = preview; ST.hl = null; ST.pvAll = false;
       ST.dismissed[docIdsInUse().join('|')] = true;
       say(rep.pages ? plural(rep.pages, 'page') + ' made searchable. Search with Ctrl+F or the magnifier.' : 'Nothing needed reading.', 4200);
@@ -2490,7 +2495,7 @@
           '<span class="por-tier-sub">' + esc(t.sub) + '</span>' +
           '<span class="por-meters">' + bars(t.speed, 'Speed', 'is-speed') + bars(t.accuracy, 'Accuracy', 'is-acc') + '</span>' +
           '<span class="por-choice-time">' + esc(t.perPage) + '</span>' +
-          (off ? '<span class="por-choice-warn">' + esc(t.why || 'Not on this device') + '</span>' : t.support === 'limited' ? '<span class="por-choice-warn is-exp">Experimental. It may be slower on this device</span>' : '') +
+          (off ? '<span class="por-choice-warn">' + esc(t.why || 'Not on this device') + '</span>' : t.failed ? '<span class="por-choice-warn is-exp">Didn\u2019t finish last time. You can try again.</span>' : t.support === 'limited' ? '<span class="por-choice-warn is-exp">Experimental. It may be slower on this device</span>' : '') +
           '<span class="por-sr" id="' + did + '">' + esc(t.sub + '. ' + srText) + '</span>' +
         '</span>' +
         '<span class="por-choice-dot" aria-hidden="true"></span>',
@@ -2597,11 +2602,13 @@
       var lines = [];
       if (r.pages) lines.push(plural(r.words, 'word') + ' found' + (r.uncertain ? ', ' + r.uncertain + ' of them uncertain' : '') + '.');
       if (r.pages) lines.push('Read as ' + langsLabel(L.langs) + (L.detected ? ' (detected)' : '') + ' with ' + tierLabel(L.choice || L.tier || 'balanced', L.langs) + '.');
-      if (r.fallback) lines.push(tierLabel(r.fallback.from, L.langs) + ' could not run here, so ' + (r.fallback.to === 'fast' ? 'Quick' : tierLabel(r.fallback.to, L.langs)) + ' was used.');
+      if (r.fallback) lines.push(tierLabel(r.fallback.from, L.langs) + ' did not finish, so ' + (r.fallback.to === 'fast' ? 'Quick' : tierLabel(r.fallback.to, L.langs)) + ' was used.');
       lines.push('Search with Ctrl+F or the magnifier. Save PDF keeps the text. Undo puts the original back.');
       lines.forEach(function (t) { box.appendChild(h('p', 'por-result-line', esc(t))); });
       /* change the words: Edit text opens on the first page read, in its Make text editable job */
       var first = previewRows()[0];
+      /* another reader than the one asked for: said above, with the way back */
+      if (r.fallback && L.refs && L.refs.length) box.appendChild(button('btn btn-sm', '<span>' + esc('Try ' + tierLabel(r.fallback.from, L.langs) + ' again') + '</span>', function () { OCR.unload(); rerun(L.refs, { tier: L.asked || ST.tier, langs: L.langs }); }, { 'data-por': 'again' }));
       if (r.pages && first) box.appendChild(button('btn btn-sm por-edit', ic('text') + '<span>Edit this text</span>', function () { editThis(first.uid); }, { 'data-por': 'edit-text', 'data-le-help': 'edittext-editable' }));
       s.appendChild(box);
       if (r.weak.length) s.appendChild(weakBox(r, L));

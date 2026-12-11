@@ -64,9 +64,27 @@
       ed.W.ask(html, [{ label: yes, id: 'yes', gold: true, fn: go(true) }, { label: no, id: 'no', fn: go(false) }]);
     }).then(function (v) { if (E) E.asking = null; return v; });
   }
-  function run() {
+  /* Before another try: every model the app has loaded leaves memory. */
+  function free() {
+    ['bgRemove', 'enhance', 'inpaint', 'upscale', 'maps', 'detect'].forEach(function (k) { var x = LE[k]; if (x && typeof x.unload === 'function') { try { x.unload(); } catch (e) { /* not loaded */ } } });
+  }
+  /* A run that did not finish: what happened, in plain words, and what to do. Both qualities stay where they were. */
+  function bad(ed, tier, e) {
+    if (e.code === 'missing') e.code = 'download';
+    var name = tier === 'best' ? 'Best' : 'Quick', low = e.code === 'memory';
+    var why = e.code === 'crash' ? 'Best stopped last time. Try again?' : (low ? name + ' ran out of memory on this photo.' : /^(download|offline|integrity|unsupported)$/.test(e.code || '') ? e.message : name + ' stopped before it finished.') + ' Nothing was changed.';
+    say(why, true);
+    var list = [{ label: 'Try again', gold: true, id: 'again', fn: function () { if (E === ed) { ed.tier = tier; tiers(); run({ again: true }); } } }];
+    if (tier === 'best') list.push({ label: 'Use Quick', id: 'quick', fn: function () { if (E === ed) { ed.tier = 'quick'; ed.instead = true; tiers(); run(); } } });
+    list.push({ label: 'Cancel', id: 'dismiss' });
+    ed.W.ask(esc(why), list);
+  }
+  function run(o) {
     var ed = E;
     if (!ed || ed.ac) return Promise.resolve(null);
+    o = o && o.again ? o : {};
+    if (!o.again && ed.tier === 'best' && ed.status && ed.status.best.crashed) { bad(ed, 'best', { code: 'crash' }); return Promise.resolve(null); }
+    if (o.again) free();
     if (!aiWanted()) { say('Turn up Clean up and sharpen, or pick a bigger size, then press Enhance.', true); return Promise.resolve(null); }
     var ac = ed.ac = new AbortController(), signal = ac.signal, stop = function () { ac.abort(); }, tier = ed.tier, size = ed.size, notes = [], steps = {};
     ed.W.compare(false); ed.W.hideAsk(); buttons();
@@ -94,6 +112,8 @@
     }).then(function (r) {
       steps.cleaned = r.canvas; steps.model = r.model; steps.at = r.at; steps.ran = r.tier;
       if (r.note) notes.push(r.note);
+      else if (ed.instead && tier === 'quick') notes.push('Quick was used instead of Best. Choose Best to try it again.');
+      ed.instead = false;
       if (r.tier !== 'best') return null;
       /* ---- faces: only in Best, only when there are some, and never at the cost of the rest */
       ed.W.busy('Looking for faces…', null, stop);
@@ -131,10 +151,8 @@
     }).catch(function (e) {
       if (E !== ed) return null;
       if (stopped(e)) say('Stopped. Your photo is unchanged.');
-      else if (tier === 'best' && (e.code === 'memory' || e.code === 'engine')) {
-        say('The Best setting stopped on this device.', true);
-        ed.W.ask('<b>Try Quick instead?</b> It is smaller and runs on any device.', [{ label: 'Use Quick', gold: true, fn: function () { ed.tier = 'quick'; tiers(); run(); } }, { label: 'Not now' }]);
-      } else say((e && e.message) || 'The photo could not be enhanced.', true);
+      else if (e && e.code !== 'declined') bad(ed, tier, e);
+      else say((e && e.message) || 'The photo could not be enhanced.', true);
       return null;
     }).then(function (r) {
       if (E === ed) { ed.ac = null; ed.W.busy(null); buttons(); refresh(); }
@@ -198,7 +216,7 @@
     host.innerHTML = '';
     [['quick', 'Quick', 'For everyday photos. Takes out grain and sharpens, usually in under a minute.'], ['best', 'Best', 'For old, blurry or small photos, and for faces. Fills in finer detail. Takes longer.']].forEach(function (d) {
       var st = s && s[d[0]], off = !!(st && st.state === 'unsupported'), b = document.createElement('button'), line;
-      if (!st) line = 'Checking this device…'; else if (off) line = st.why; else line = (st.experimental ? 'Experimental. It may be slower on this device. ' : '') + (st.state === 'ready' ? 'Ready. Works offline.' : 'Downloads ' + mb(st.downloadBytes) + ' once, then works offline.');
+      if (!st) line = 'Checking this device…'; else if (off) line = st.why; else line = (st.failed ? (st.crashed ? 'It stopped last time. You can try again. ' : 'Didn\u2019t finish last time. You can try again. ') : '') + (st.experimental ? 'Experimental. It may be slower on this device. ' : '') + (st.state === 'ready' ? 'Ready. Works offline.' : 'Downloads ' + mb(st.downloadBytes) + ' once, then works offline.');
       if (d[0] === 'best' && st && !off && s.faces.state === 'download') line += ' Photos with faces need ' + mb(s.faces.downloadBytes) + ' more, and we ask first.';
       b.type = 'button'; b.className = 'bench-opt'; b.setAttribute('role', 'radio'); b.setAttribute('data-tier', d[0]); b.setAttribute('aria-checked', String(E.tier === d[0]));
       if (off) b.setAttribute('aria-disabled', 'true');
@@ -220,7 +238,7 @@
     return LE.enhance.status().then(function (s) {
       if (E !== ed) return;
       ed.status = s;
-      if (!ed.tierSet) { ed.tierSet = true; ed.tier = s.best.state === 'ready' ? 'best' : 'quick'; }   /* Best when it is already here: nothing big downloads unasked */
+      if (!ed.tierSet) { ed.tierSet = true; ed.tier = s.best.state === 'ready' && !s.best.failed ? 'best' : 'quick'; }   /* Best when it is already here: nothing big downloads unasked */
       tiers(); strengths(); buttons();
     });
   }

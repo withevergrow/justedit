@@ -330,11 +330,29 @@
   }
 
   /* ================================================================ remove, undo, redo */
-  function remove() {
+  /* Before another try: every model the app has loaded leaves memory. */
+  function free() {
+    ['bgRemove', 'enhance', 'inpaint', 'upscale', 'maps', 'detect'].forEach(function (k) { var x = LE[k]; if (x && typeof x.unload === 'function') { try { x.unload(); } catch (e) { /* not loaded */ } } });
+  }
+  /* A run that did not finish: what happened, in plain words, and what to do. Both qualities stay where they were. */
+  function bad(ed, tier, e) {
+    if (e.code === 'missing') e.code = 'download';
+    var name = tier === 'best' ? 'Best' : 'Quick', low = e.code === 'memory';
+    var why = e.code === 'crash' ? 'Best stopped last time. Try again?' : (low ? name + ' ran out of memory on this photo.' : /^(download|offline|integrity|unsupported)$/.test(e.code || '') ? e.message : name + ' stopped before it finished.') + ' Nothing was changed.';
+    say(why, true);
+    var list = [{ label: 'Try again', gold: true, id: 'again', fn: function () { if (E === ed) { ed.tier = tier; tiers(); remove({ again: true }); } } }];
+    if (tier === 'best') list.push({ label: 'Use Quick', id: 'quick', fn: function () { if (E === ed) { ed.tier = 'quick'; ed.instead = true; tiers(); remove(); } } });
+    list.push({ label: 'Cancel', id: 'dismiss' });
+    ed.W.ask(esc(why), list);
+  }
+  function remove(o) {
     var ed = E;
     if (!ed || ed.ac || ed.shaping) return Promise.resolve(null);
+    o = o && o.again ? o : {};
     var m = maskData();
     if (!m.painted) { say(ed.tool === 'tap' ? 'Tap something first, or paint over it with the Brush.' : 'Paint over something first.', true); return Promise.resolve(null); }
+    if (!o.again && ed.tier === 'best' && ed.status && ed.status.best.crashed) { bad(ed, 'best', { code: 'crash' }); return Promise.resolve(null); }
+    if (o.again) free();
     var ac = ed.ac = new AbortController(), tier = ed.tier, stop = function () { ac.abort(); };
     ed.W.compare(false); ed.W.hideAsk(); buttons();
     ed.W.busy('Getting ready…', null, stop);
@@ -362,16 +380,16 @@
       ed.removed++; ed.last = r; ed.redCv = null;
       push({ kind: 'fill', undo: r.undo });
       chips(); touched();
+      if (!r.note && ed.instead && tier === 'quick') r.note = 'Quick was used instead of Best. Choose Best to try it again.';
+      ed.instead = false;
       say((r.note ? r.note + ' ' : '') + 'Done. If something is left, paint over it and press Remove again.');
       return r;
     }).catch(function (e) {
       if (E !== ed) return null;
       ed.W.draw();
       if (e && (e.name === 'AbortError' || e.code === 'cancelled')) say('Stopped. Nothing changed.');
-      else if (tier === 'best' && e && (e.code === 'memory' || e.code === 'engine')) {
-        say('The Best setting stopped on this device.', true);
-        ed.W.ask('<b>Try Quick instead?</b> It is smaller and runs on any device.', [{ label: 'Use Quick', gold: true, fn: function () { ed.tier = 'quick'; tiers(); remove(); } }, { label: 'Not now' }]);
-      } else say((e && e.message) || 'That could not be removed. Try a smaller area.', true);
+      else if (e && !/^(declined|all|empty)$/.test(e.code || '')) bad(ed, tier, e);
+      else say((e && e.message) || 'That could not be removed. Try a smaller area.', true);
       return null;
     }).then(function (r) {
       if (E === ed) { ed.ac = null; ed.W.busy(null); buttons(); refresh(); }
@@ -452,7 +470,7 @@
       var st = s && s[d[0]], off = !!(st && st.state === 'unsupported'), b = document.createElement('button');
       b.type = 'button'; b.className = 'bench-opt'; b.setAttribute('role', 'radio'); b.setAttribute('data-tier', d[0]);
       b.setAttribute('aria-checked', String(E.tier === d[0])); if (off) b.setAttribute('aria-disabled', 'true');
-      b.innerHTML = '<i aria-hidden="true"></i><span><b>' + d[1] + '</b><small>' + d[2] + '</small><small class="' + (off ? 'is-off' : '') + '">' + esc(!st ? 'Checking this device…' : off ? st.why : (st.experimental ? 'Experimental. It may be slower on this device. ' : '') + (st.state === 'ready' ? 'Ready. Works offline.' : 'Downloads ' + mb(st.downloadBytes) + ' once, then works offline.')) + '</small></span>';
+      b.innerHTML = '<i aria-hidden="true"></i><span><b>' + d[1] + '</b><small>' + d[2] + '</small><small class="' + (off ? 'is-off' : '') + '">' + esc(!st ? 'Checking this device…' : off ? st.why : (st.failed ? (st.crashed ? 'It stopped last time. You can try again. ' : 'Didn\u2019t finish last time. You can try again. ') : '') + (st.experimental ? 'Experimental. It may be slower on this device. ' : '') + (st.state === 'ready' ? 'Ready. Works offline.' : 'Downloads ' + mb(st.downloadBytes) + ' once, then works offline.')) + '</small></span>';
       b.onclick = function () { if (off) { say(st.why, true); return; } E.tier = d[0]; E.tierSet = true; tiers(); buttons(); };
       host.appendChild(b);
     });
@@ -488,7 +506,7 @@
     return LE.inpaint.status().then(function (s) {
       if (E !== ed) return;
       ed.status = s;
-      if (!ed.tierSet) { ed.tierSet = true; ed.tier = s.best.state === 'ready' ? 'best' : 'quick'; }   /* Best when it is already here: nothing big downloads unasked */
+      if (!ed.tierSet) { ed.tierSet = true; ed.tier = s.best.state === 'ready' && !s.best.failed ? 'best' : 'quick'; }   /* Best when it is already here: nothing big downloads unasked */
       tiers(); buttons();
     });
   }

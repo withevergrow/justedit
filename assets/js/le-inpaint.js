@@ -94,13 +94,20 @@
     gpuP = Promise.resolve().then(function () {
       if (!navigator.gpu || typeof navigator.gpu.requestAdapter !== 'function') return { ok: false, why: 'This browser cannot use the graphics card for AI yet. A current Chrome or Edge can.' };
       return navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).then(function (a) {
-        if (!a) return { ok: false, why: 'This device has no graphics card the browser can use.' };
+        if (!a) {
+          /* it answered before: gone for now (a driver that stopped), not missing */
+          gpuP = null;
+          var was = false; try { was = localStorage.getItem('le-gpu-ok') === '1'; } catch (e) { /* private window */ }
+          if (was) return { ok: true, why: '' };
+          return { ok: false, why: 'This device has no graphics card the browser can use.' };
+        }
+        try { localStorage.setItem('le-gpu-ok', '1'); } catch (e) { /* private window */ }
         var room = a.limits ? Math.min(a.limits.maxStorageBufferBindingSize || 0, a.limits.maxBufferSize || 0) / 1048576 : 0;
         if (room && room < 120) return { ok: false, why: 'The graphics card in this device does not have the room it needs.' };
         if (LE.perf && LE.perf.mode && LE.perf.mode() === 'saver') return { ok: false, why: 'Battery saver is on in Settings. Switch it off to use Best.' };
         return { ok: true, why: '' };
       });
-    }).catch(function () { return { ok: false, why: 'The graphics card did not answer.' }; });
+    }).catch(function () { gpuP = null; return { ok: true, why: '' }; });   /* no answer now: a try says what happens */
     return gpuP;
   }
   function base() {
@@ -110,18 +117,23 @@
     if (typeof Worker !== 'function') return 'This browser cannot run background workers, which the object remover needs.';
     return '';
   }
-  var broken = {};   /* a tier whose engine failed to start on this device, for this page */
+  /* What is remembered about Best: it never switches it off, it only stops it being picked by itself. */
+  function past() {
+    var h = LE.support && LE.support.history ? LE.support.history('studio.object-remover-best') : null;
+    return h && h.fail ? { failed: true, crashed: !!h.crash } : { failed: false, crashed: false };
+  }
   function cached(url) {
     if (!global.caches) return Promise.resolve(false);
     return caches.open(CACHE).then(function (c) { return c.match(url); }).then(function (r) { return !!r; }, function () { return false; });
   }
   function one(t) {
     var why = base();
-    var can = why ? Promise.resolve(why) : broken[t.id] ? Promise.resolve(broken[t.id]) : t.ep === 'webgpu' ? gpu().then(function (g) { return g.ok ? '' : g.why; }) : Promise.resolve('');
+    var can = why ? Promise.resolve(why) : t.ep === 'webgpu' ? gpu().then(function (g) { return g.ok ? '' : g.why; }) : Promise.resolve('');
     return Promise.all([can, cached(t.model.url), cached(new URL(t.engine, ROOT).href)]).then(function (r) {
       if (r[0]) return { state: 'unsupported', why: r[0], downloadBytes: 0, modelBytes: 0, cached: r[1] };
       /* deviceMemory is a guess (rounded, capped): Best is offered all the same, marked experimental. */
-      return { state: r[1] ? 'ready' : 'download', why: '', experimental: t.ep === 'webgpu' && !!(navigator.deviceMemory && navigator.deviceMemory < 4), modelBytes: r[1] ? 0 : t.model.bytes, downloadBytes: (r[1] ? 0 : t.model.bytes) + (r[2] ? 0 : t.engineBytes), cached: r[1] };
+      var p = t.id === 'best' ? past() : {};
+      return { state: r[1] ? 'ready' : 'download', why: '', failed: !!p.failed, crashed: !!p.crashed, experimental: t.ep === 'webgpu' && !!(navigator.deviceMemory && navigator.deviceMemory < 4), modelBytes: r[1] ? 0 : t.model.bytes, downloadBytes: (r[1] ? 0 : t.model.bytes) + (r[2] ? 0 : t.engineBytes), cached: r[1] };
     });
   }
   function status() { return Promise.all([one(TIERS.quick), one(TIERS.best)]).then(function (r) { return { quick: r[0], best: r[1] }; }); }
@@ -177,7 +189,7 @@
     try {
       await call('init', { bytes: bytes, kind: t.kind, ep: t.ep, ortBase: new URL('assets/vendor/ort/', ROOT).href, webgpuBase: new URL('assets/vendor/ort-webgpu/', ROOT).href }, [bytes]);
     } catch (e) {
-      if (!isAbort(e) && t.id === 'best') { kill(e); broken.best = 'The Best model could not start on this graphics card.'; }
+      if (!isAbort(e)) kill(e);
       throw e;
     } finally { onEngine = null; }
     loaded = t.id;
@@ -200,7 +212,13 @@
     x.putImageData(im, 0, 0);
     return c;
   }
-  async function fill(o) {
+  /* Best is watched (LE.support.guard): a tab it takes down is remembered, so it is asked about before it starts again. */
+  function fill(o) {
+    var S = LE.support;
+    if (!o || o.tier !== 'best' || !S || !S.guard) return fillNow(o);
+    return S.guard('studio.object-remover-best', function () { return fillNow(o); }).then(function (r) { S.reportSuccess('studio.object-remover-best'); return r; });
+  }
+  async function fillNow(o) {
     var t0 = performance.now(), signal = o.signal, cv = o.canvas, m = o.mask, say = o.onProgress || function () {};
     if (signal && signal.aborted) throw cancelled();
     var C = await core(), W = cv.width, H = cv.height;
@@ -265,6 +283,6 @@
     prefetch: function (tier, onProgress, signal) { return bytesOf(TIERS[tier] || TIERS.quick, onProgress, signal).then(function (b) { return { bytes: b.byteLength }; }); },
     remove: function (tier) { kill(); return global.caches ? caches.open(CACHE).then(function (c) { return c.delete((TIERS[tier] || TIERS.quick).model.url); }) : Promise.resolve(false); },
     unload: function () { if (worker) kill(); },
-    _reset: function () { gpuP = null; broken = {}; }   /* tests */
+    _reset: function () { gpuP = null; }   /* tests */
   };
 })(window);
