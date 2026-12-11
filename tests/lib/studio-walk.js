@@ -164,7 +164,7 @@ async function walk(page, fingers, o) {
     try {
       if (!M.leaves(await state()).length) { log.push('a blank page: things added'); await page.evaluate(() => { const s2 = window.LEStudio.scene, w = s2._doc.width, t = s2._doc.height; s2.add({ type: 'shape', shape: 'rectangle', x: w * 0.2, y: t * 0.2, w: w * 0.3, h: t * 0.25, fill: { type: 'solid', color: '#246' } }); s2.add({ type: 'text', text: 'Two', x: w * 0.4, y: t * 0.6, w: w * 0.4, h: t * 0.15, size: t * 0.1 }); s2.select([]); }); await W.settle(page); }
       if (!isMouse && rnd() < 0.4) {
-        const r = await W.walk(page, fingers, { seed: Math.floor(rnd() * 1e9), steps: 1, tail: false, actions: o.canvas });
+        const r = await W.walk(page, fingers, { seed: Math.floor(rnd() * 1e9), steps: 1, tail: false, actions: o.canvas, lost: /lost|rotateMid/.test(log.slice(-3).join()) });
         log.push('canvas:' + (r.log[0] || '').replace(/^#0 /, ''));
         r.fails.forEach((f) => bad(f));
       } else {

@@ -185,7 +185,7 @@ async function walk(page, fingers, o) {
   const steps = o.steps || 40;
   const actions = o.actions || ['tap', 'tap', 'drag', 'drag', 'drag', 'moveHandle', 'moveHandle', 'resize', 'rotate', 'pinchItem', 'pinchView', 'tapEmpty',
     'lostDrag', 'lostPinch', 'lostPress', 'cancelDrag', 'sheet', 'undo', 'longPress', 'three', 'palm', 'dragThenTouch'];
-  let lost = false, errorsSeen = 0;
+  let lost = !!o.lost, errorsSeen = 0;
   for (let i = 0; i < steps && fails.length < (o.maxFails || 6); i++) {
     await closeMenus(page);
     await settle(page);
