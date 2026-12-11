@@ -636,7 +636,7 @@
     render: function (c, body) {
       if (needProject(c, body)) return;
       var id = c.S.project.id;
-      var form = c.h('<form class="sx-form sx-inline"><input class="sx-input" maxlength="60" placeholder="Name this version (optional)" aria-label="Version name"><button type="submit" class="btn btn-gold btn-sm" data-le-help="history.save" data-le-help-at="inline">' + c.ic('save') + 'Save version</button></form>');
+      var form = c.h('<form class="sx-form sx-inline"><input class="sx-input" maxlength="60" placeholder="Version name" aria-label="Version name"><button type="submit" class="btn btn-gold btn-sm" data-le-help="history.save" data-le-help-at="inline">' + c.ic('save') + 'Save version</button></form>');
       form.onsubmit = function (e) { e.preventDefault(); c.checkpoint(form.querySelector('input').value.trim()); };
       body.appendChild(form);
       var host = c.h('<div class="sx-versions"><div class="sx-loading">Loading…</div></div>');

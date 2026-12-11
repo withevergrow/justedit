@@ -304,7 +304,7 @@
       var done = items.filter(function (it) { return it.blob && it.ver === ver; });
       var busy = pending || (running && items.some(function (it) { return it.ver !== ver; }));
       var btn = $('#dl-all', root); btn.disabled = busy || !done.length;
-      btn.textContent = done.length > 1 ? 'Download ' + done.length + ' photos' : 'Download';
+      btn.textContent = done.length > 1 ? 'Download ' + done.length + ' photos (ZIP)' : 'Download';
       var tp = studioButton(root, function () { return items.filter(function (it) { return it.blob && it.ver === ver; }).map(function (it) { return { blob: it.blob, name: outName(it), type: it.blob.type || 'image/jpeg' }; }); });
       if (tp) tp.disabled = btn.disabled;
       var sum = $('#sum', root), n = items.length;
@@ -318,14 +318,14 @@
       if (T.countUp) T.countUp($('#res-v', root), big, function (v) { return S.kb(v); });
       $('#res-d', root).textContent = ok === n ? '✓ Every file fits' : (n - ok) + ' file(s) too big';
       $('#res-m', root).style.setProperty('--v', String(Math.min(1, big / (target * 1000))));
-      $('#res-f', root).textContent = 'Largest file of ' + n + ' · limit ' + target + ' KB (' + (target * 1000).toLocaleString('en-IN') + ' bytes)';
+      $('#res-f', root).textContent = 'Largest file of ' + n + ' · limit ' + target + ' KB (' + T.num(target * 1000) + ' bytes)';
       if (root.getAttribute('data-state') === 'working') { ui.state('ready'); T.announce(ok + ' of ' + n + ' under ' + target + ' KB'); }
     }
     $('#dl-all', root).addEventListener('click', function () {
       var ready = items.filter(function (it) { return it.blob && it.ver === ver; });
-      ready.forEach(function (it, i) { setTimeout(function () { dl(it.blob, outName(it)); }, i * 350); });
+      T.saveAll(ready.map(function (it) { return { blob: it.blob, name: outName(it) }; }), 'justedit-under-' + target + 'kb.zip');
       ui.state('done').step(3);
-      T.notice($('#note', root), { kind: 'done', title: 'Saved ' + ready.length + ' photo' + (ready.length > 1 ? 's' : ''), text: 'Each one is under ' + target + ' KB, counted as ' + (target * 1000).toLocaleString('en-IN') + ' bytes. Check your Downloads folder.', actions: [{ label: 'Add more photos', onClick: function () { input.click(); } }] });
+      T.notice($('#note', root), { kind: 'done', title: 'Saved ' + ready.length + ' photo' + (ready.length > 1 ? 's' : ''), text: 'Each one is under ' + target + ' KB, counted as ' + T.num(target * 1000) + ' bytes. ' + T.where(ready.length), actions: [{ label: 'Add more photos', onClick: function () { input.click(); } }] });
       if (IT.celebrate) IT.celebrate(ready.length > 1 ? 'Downloading ' + ready.length + ' photos' : 'Downloaded');
     });
     $('#clear', root).addEventListener('click', reset);
@@ -558,7 +558,7 @@
         if (T.countUp) T.countUp($('#res-v', root), result.blob.size, function (v) { return S.kb(v); });
         $('#res-d', root).textContent = result.under ? '✓ Under ' + kb + ' KB' : 'Over ' + kb + ' KB';
         $('#res-m', root).style.setProperty('--v', String(Math.min(1, result.blob.size / bytes)));
-        $('#res-f', root).textContent = clean.empty ? 'No ink was found: try moving the paper slider to the right.' : 'Limit ' + kb + ' KB (' + bytes.toLocaleString('en-IN') + ' bytes)';
+        $('#res-f', root).textContent = clean.empty ? 'No ink was found: try moving the paper slider to the right.' : 'Limit ' + kb + ' KB (' + T.num(bytes) + ' bytes)';
         $('#dl', root).disabled = false; stage.classList.remove('is-busy');
         ui.state('ready');
         T.announce('Signature ready, ' + S.kb(result.blob.size));

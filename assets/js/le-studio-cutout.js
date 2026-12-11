@@ -702,12 +702,41 @@
     body.appendChild(c.ui.seg([['cut', 'Cut-out'], ['orig', 'Original']], cut.enabled === false ? 'orig' : 'cut', function (v) {
       c.patch(id, { cutout: { enabled: v === 'cut' } });
     }, 'sxc-seg'));
-    /* Fix it: the tools as rows, most used first, each saying in plain words what it is for. */
-    var tools = el(c, '<div class="sxc-acts sxc-tools" role="group" aria-label="Fix the edges"><h3 class="sxc-acts-h">Fix the edges</h3></div>');
-    tools.appendChild(actRow(c, 'sxc-refine', 'brush', 'Touch up by hand', 'Brush, lasso or pen: keep or erase', function () { toggleRefine(c, id); }, 'cutout.refine', !!BR));
-    tools.appendChild(actRow(c, 'sxc-boxit', 'crop', 'Box the subject', 'Draw a box round what to keep', function () { preciseTools(c, id, 'box'); }));
-    tools.appendChild(actRow(c, 'sxc-precise', 'wand', 'Precise tools', 'Outline, click hints or pick a colour', function () { preciseTools(c, id); }, null, toolsOpen()));
-    tools.appendChild(actRow(c, 'sxc-editor', 'adjust', 'Open the large editor', 'A bigger view with subjects and quality', function () { openEditor(c, { layer: id }); }));
+    var s3 = c.ui.section('Put it on');
+    s3.setAttribute('data-le-help', 'cutout.backdrop');
+    var b3 = s3.querySelector('.sx-sec-body');
+    var has = backdropsOf(c, img)[0];
+    var kind = !has ? 'transparent' : has.type === 'image' ? 'blur' : 'color';
+    var row = el(c, '<div class="sxc-put" role="group" aria-label="Backdrop"></div>');
+    [['transparent', 'Transparent'], ['blur', 'Blurred photo'], ['color', 'Colour']].forEach(function (o) {
+      var b = el(c, '<button type="button" class="sx-chip" aria-pressed="' + (kind === o[0]) + '">' + (o[0] === 'transparent' ? '<i class="sxc-clear" aria-hidden="true"></i>' : '') + o[1] + '</button>');
+      b.onclick = function () { putOn(c, id, o[0], o[0] === 'color' ? (has && has.fill && has.fill.color) || BACK_COLORS[0] : null); c.renderPanel(true); };
+      row.appendChild(b);
+    });
+    b3.appendChild(row);
+    if (kind === 'color') {
+      var bc = el(c, '<div class="sx-chips sxc-colors" role="group" aria-label="Backdrop colour"></div>');
+      BACK_COLORS.forEach(function (col) {
+        var b = el(c, '<button type="button" class="sx-chip-color" aria-label="' + colorName(col) + ' backdrop" title="' + colorName(col) + '" aria-pressed="' + (has.fill && has.fill.color && has.fill.color.toUpperCase() === col) + '" style="background:' + col + '"></button>');
+        b.onclick = function () { c.patch(has.id, { fill: { type: 'solid', color: col } }); c.renderPanel(true); };
+        bc.appendChild(b);
+      });
+      b3.appendChild(bc);
+    }
+    var pg = btn(c, 'Page background…', 'background', 'btn btn-ghost btn-sm', function () { c.openPanel('background'); });
+    b3.appendChild(pg);
+    body.appendChild(s3);
+
+    /* Fix edges: one job, one row. The other ways to do it are small buttons under it, not rows that look the same. */
+    var tools = el(c, '<div class="sxc-acts sxc-tools" role="group" aria-label="Fix edges"><h3 class="sxc-acts-h">Fix edges</h3></div>');
+    tools.appendChild(actRow(c, 'sxc-refine', 'brush', 'Touch up by hand', 'Brush over parts to keep or erase', function () { toggleRefine(c, id); }, 'cutout.refine', !!BR));
+    var ways = el(c, '<div class="sxc-ways" role="group" aria-label="Other ways to fix edges"></div>');
+    ways.appendChild(btn(c, 'Draw a box', null, 'sx-chip sxc-boxit', function () { preciseTools(c, id, 'box'); }));
+    var precise = btn(c, 'Outline or colour', null, 'sx-chip sxc-precise', function () { preciseTools(c, id); });
+    precise.setAttribute('aria-pressed', String(toolsOpen()));
+    ways.appendChild(precise);
+    ways.appendChild(btn(c, 'Bigger view', null, 'sx-chip sxc-editor', function () { openEditor(c, { layer: id }); }));
+    tools.appendChild(ways);
     body.appendChild(tools);
     /* A better option arrived in the background (download policy): offer it once, quietly. */
     var imp = ST.improve;
@@ -761,31 +790,6 @@
       c.patch(id, { shadow: on ? { color: 'rgba(15,12,20,.45)', blur: 28 * k, x: 0, y: 14 * k } : null });
     }, 'Follows the subject’s shape'));
     body.appendChild(s2);
-
-    var s3 = c.ui.section('Put it on');
-    s3.setAttribute('data-le-help', 'cutout.backdrop');
-    var b3 = s3.querySelector('.sx-sec-body');
-    var has = backdropsOf(c, img)[0];
-    var kind = !has ? 'transparent' : has.type === 'image' ? 'blur' : 'color';
-    var row = el(c, '<div class="sxc-put" role="group" aria-label="Backdrop"></div>');
-    [['transparent', 'Transparent'], ['blur', 'Blurred photo'], ['color', 'Colour']].forEach(function (o) {
-      var b = el(c, '<button type="button" class="sx-chip" aria-pressed="' + (kind === o[0]) + '">' + o[1] + '</button>');
-      b.onclick = function () { putOn(c, id, o[0], o[0] === 'color' ? (has && has.fill && has.fill.color) || BACK_COLORS[0] : null); c.renderPanel(true); };
-      row.appendChild(b);
-    });
-    b3.appendChild(row);
-    if (kind === 'color') {
-      var bc = el(c, '<div class="sx-chips sxc-colors" role="group" aria-label="Backdrop colour"></div>');
-      BACK_COLORS.forEach(function (col) {
-        var b = el(c, '<button type="button" class="sx-chip-color" aria-label="' + colorName(col) + ' backdrop" title="' + colorName(col) + '" aria-pressed="' + (has.fill && has.fill.color && has.fill.color.toUpperCase() === col) + '" style="background:' + col + '"></button>');
-        b.onclick = function () { c.patch(has.id, { fill: { type: 'solid', color: col } }); c.renderPanel(true); };
-        bc.appendChild(b);
-      });
-      b3.appendChild(bc);
-    }
-    var pg = btn(c, 'Page background…', 'background', 'btn btn-ghost btn-sm', function () { c.openPanel('background'); });
-    b3.appendChild(pg);
-    body.appendChild(s3);
 
     var foot = el(c, '<div class="sx-row-between sxc-foot"></div>');
     foot.appendChild(btn(c, 'Remove cut-out', 'trash', 'btn btn-ghost btn-sm', function () { c.patch(id, { cutout: null }); c.renderPanel(true); }));

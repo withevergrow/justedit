@@ -519,7 +519,7 @@ function stats() {
   var busy = pending || (running && items.some(function (it) { return !it.bad && it.ver !== ver; }));
   var done = ready();
   dl.disabled = busy || !done.length;
-  dl.textContent = done.length > 1 ? 'Download ' + done.length + ' photos' : 'Download';
+  dl.textContent = done.length > 1 ? 'Download ' + done.length + ' photos (ZIP)' : 'Download';
   if (!n) { sum.textContent = ''; return; }
   if (busy) { sum.innerHTML = 'Resizing <b>' + n + ' photo' + (n > 1 ? 's' : '') + '</b>…'; ui.state('working'); return; }
   ui.progress(false);
@@ -535,11 +535,11 @@ function stats() {
 $('#dl').addEventListener('click', function () {
   if (pending) return;
   var r = ready(); if (!r.length) return;
-  if (r.length === 1) IT.download(r[0].blob, outName(r[0]), { quiet: true });
-  else r.forEach(function (it, i) { setTimeout(function () { IT.download(it.blob, outName(it), { quiet: true }); }, i * 350); });
+  var save = function () { LETool.saveAll(r.map(function (it) { return { blob: it.blob, name: outName(it) }; }), 'resized-photos.zip'); };
+  save();
   ui.state('done').step(3);
-  LETool.notice($('#note'), { kind: 'done', title: r.length > 1 ? 'Saved ' + r.length + ' photos' : 'Saved ' + outName(r[0]), text: 'Check your Downloads folder.', actions: [
-    { label: 'Download again', onClick: function () { r.forEach(function (it, i) { setTimeout(function () { IT.download(it.blob, outName(it), { quiet: true }); }, i * 350); }); } },
+  LETool.notice($('#note'), { kind: 'done', title: r.length > 1 ? 'Saved ' + r.length + ' photos' : 'Saved ' + outName(r[0]), text: LETool.where(r.length), actions: [
+    { label: 'Download again', onClick: save },
     { label: 'Resize more', onClick: function () { input.click(); } }
   ] });
   IT.celebrate(r.length > 1 ? 'Downloading ' + r.length + ' photos' : 'Downloaded');

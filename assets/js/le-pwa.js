@@ -730,20 +730,21 @@
   function offlineReady(count, failed) {
     if (readyShown || state().offlineAt) return;
     readyShown = true;
-    state({ offlineAt: Date.now() });
     keepWhatWasSeen().then(function () { return appFilesSize(); }).then(function (bytes) {
       emit('offline-ready', { count: count || 0, failed: failed || 0, bytes: bytes || 0 });
       /* Never over an open dialog or sheet (the Download sheet, a picker): wait until it closes, for up to a minute. */
       var tries = 0;
       (function show() {
         if (tries++ < 60 && document.querySelector('dialog[open], [role="dialog"][aria-modal="true"]:not([hidden])')) return void setTimeout(show, 1000);
-        showNotice('offline', {
+        /* Counted as told only once it is on screen: someone who moves on to another page first is told there. */
+        var told = showNotice('offline', {
           icon: ICON.ready,
           title: 'Ready to use offline.',
           text: (bytes ? 'JustEdit is saved on this device (' + fmt(bytes) + '), so it keeps working without a connection.' : 'JustEdit is saved on this device, so it keeps working without a connection.') + (failed ? ' A few extras download when you first use them.' : ''),
           actions: [{ label: 'Manage storage', run: function () { openStorage(); } }],
           ms: 7000
         });
+        if (told) state({ offlineAt: Date.now() });
       })();
     });
   }

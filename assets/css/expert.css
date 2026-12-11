@@ -764,3 +764,20 @@ button.xp-stk-name { height: 34px; }
 .xp-insp .xp-pane-lay .xp-pane-body { scroll-padding-bottom: 52px; }
 .xp-card.is-open .xp-card-txt small { -webkit-line-clamp: 1; line-clamp: 1; }
 @media (max-width: 767px) { .xp-phost { padding-top: 0; } }
+
+/* The layer inspector (a shape, text or several layers picked): one labelled row per setting, X Y W H two by two. */
+.xp-design { padding: 12px 0 16px; }
+.xp-design .xp-subhead { margin: 16px 0 6px; }
+.xp-design-body, .xp-geo, .xp-dist { min-width: 0; }
+.xp-design-row { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; min-height: 40px; margin: 4px 0; }
+.xp-design-row > span:first-child { font-weight: 600; min-width: 92px; }
+.xp-design-row > .xp-note { flex: 1 1 120px; min-width: 0; margin: 0; font-weight: 400; }
+.xp-design-row input[type="text"], .xp-design-row select { flex: 1 1 90px; min-width: 0; height: 36px; padding: 0 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--ink); font: inherit; font-size: 13px; }
+.xp-design-row input[type="color"] { width: 44px; height: 32px; padding: 2px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); }
+.xp-design-row input[type="range"] { flex: 1 1 100px; min-width: 0; accent-color: var(--accent); }
+.xp-design-row input:focus-visible, .xp-design-row select:focus-visible { outline: 2px solid var(--focus-ring, var(--accent)); outline-offset: 1px; }
+.xp-design-row[hidden] { display: none; }
+.xp-geo-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px 12px; }
+.xp-geo-grid .xp-design-row { flex-wrap: nowrap; margin: 0; min-width: 0; }
+.xp-geo-grid .xp-design-row input[type="text"] { width: 100%; }
+.xp-geo-grid .xp-design-row > span:first-child { min-width: 14px; }

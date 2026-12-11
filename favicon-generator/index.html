@@ -404,28 +404,30 @@ function maniBlob() { return new Blob([$('mani').value], { type: 'application/ma
 $('dlIco').addEventListener('click', function () { buildIco().then(function (b) { IT.download(b, 'favicon.ico', { quiet: true }); IT.say('Saved favicon.ico · ' + IT.formatBytes(b.size)); }); });
 $('dlMani').addEventListener('click', function () { IT.download(maniBlob(), 'site.webmanifest', { quiet: true }); IT.say('Saved site.webmanifest'); });
 
-/* Browsers allow a burst of downloads only when they are spaced out, so files go one by one. */
+/* All the files in one ZIP; each size has its own download button beside its picture. */
 function downloadAll() {
   if (!ready() || busy) return;
   busy = true; stats(); LETool.notice($('note'), null);
   $('dlAll').setAttribute('aria-busy', 'true');
   ui.state('working').step(3);
-  var q = [function () { return buildIco().then(function (b) { IT.download(b, 'favicon.ico', { quiet: true }); }); }];
-  SIZES.forEach(function (s) { q.push(function () { return IT.canvasToBlob(cans[s], 'image/png').then(function (b) { IT.download(b, NAMES[s], { quiet: true }); }); }); });
-  q.push(function () { IT.download(maniBlob(), 'site.webmanifest', { quiet: true }); return Promise.resolve(); });
+  var files = [], put = function (b, n) { files.push({ blob: b, name: n }); };
+  var q = [function () { return buildIco().then(function (b) { put(b, 'favicon.ico'); }); }];
+  SIZES.forEach(function (s) { q.push(function () { return IT.canvasToBlob(cans[s], 'image/png').then(function (b) { put(b, NAMES[s]); }); }); });
+  q.push(function () { put(maniBlob(), 'site.webmanifest'); return Promise.resolve(); });
   var i = 0;
   (function next() {
     ui.progress(i, q.length);
     if (i >= q.length) {
+      LETool.saveAll(files, 'favicon.zip');
       busy = false; $('dlAll').removeAttribute('aria-busy'); ui.progress(false).state('done'); stats();
-      LETool.notice($('note'), { kind: 'done', title: 'Saved ' + q.length + ' files', text: 'Check your Downloads folder, upload the files to the root of your site and paste the HTML below into its head.', actions: [
+      LETool.notice($('note'), { kind: 'done', title: 'Saved ' + q.length + ' files', text: 'They are in one ZIP in your Downloads folder. Open it, upload the files to the root of your site and paste the HTML below into its head.', actions: [
         { label: 'Download again', onClick: downloadAll },
         { label: 'Copy HTML', onClick: function () { IT.copy($('html').value); IT.say('Copied the HTML'); } }
       ] });
       IT.celebrate('Downloaded ' + q.length + ' files');
       return;
     }
-    q[i++]().then(function () { setTimeout(next, 350); }, function () { setTimeout(next, 350); });
+    q[i++]().then(next, next);
   })();
 }
 $('dlAll').addEventListener('click', downloadAll);

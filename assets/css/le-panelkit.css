@@ -105,6 +105,8 @@
 #sx-panel-head .sx-eyebrow { display: none; }
 .sx-panel-title { display: flex; flex-direction: column; gap: 0; min-width: 0; }
 .sx-panel-title h2, .pk-title { margin: 0; font-size: 15px; font-weight: 650; letter-spacing: -0.01em; line-height: 1.25; color: var(--ink); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* With Back, Keep open and Close beside it, a long name takes a second line instead of ending in dots. */
+.sx-panel-title h2 { white-space: normal; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .pk-title { flex: 1 1 auto; min-width: 0; }
 :root[data-skin="aqua"] .sx-panel-title h2, :root[data-skin="aqua"] .ps-panel-title { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }
 .ps-panel-title { font-size: 15px; font-weight: 650; letter-spacing: -0.01em; }

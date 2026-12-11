@@ -216,7 +216,7 @@
     o = o || {};
     if (!id) return null;
     if (id === 'design') return o.tab === 'sizes' || o.tab === 'history' ? null : 'templates';
-    return { uploads: 'photos', fonts: 'text', adjust: 'photo', filters: 'photo', recipes: 'photo', cutout: 'photo', fields: 'apps', bulk: 'apps', chart: 'apps', redact: 'apps', brand: 'apps' }[id] || id;
+    return { uploads: 'photos', fonts: 'text', adjust: 'photo', filters: 'photo', recipes: 'photo', cutout: 'background', fields: 'apps', bulk: 'apps', chart: 'apps', redact: 'apps', brand: 'apps' }[id] || id;
   }
   /* Panel titles in the new names (§5.6); a panel's own spec.title is used for everything else. */
   function shellTitle(id, o) {
@@ -283,6 +283,15 @@
 
   var scene = new LE.Scene({ el: E.sceneEl, width: 1080, height: 1080, background: { type: 'color', color: '#ffffff' } });
   scene.baseResolver = function () { return S.baseId || null; };
+  /* A cut-out photo on the plain page downloads see-through (le-studio-export.js, cutoutPage), so the canvas shows a
+     checkerboard there instead of a white page. */
+  scene.seeThrough = function () {
+    var bg = scene._doc.background;
+    if (bg && (bg.type !== 'color' || bg.spec || !/^#fff(fff)?$/i.test(bg.color || '#fff'))) return false;
+    var b = baseLayer();
+    if (!b || b.hidden || !b.cutout || b.cutout.enabled === false) return false;
+    return !(S.exportMine && S.exportMine[(S.project ? S.project.id : '') + '|cut'] && !S.exportOpts.transparent);
+  };
   if (root.classList.contains('is-start') && scene.pause) scene.pause(true);   /* nothing to draw until a design opens */
   S.scene = scene;
 
@@ -3203,6 +3212,8 @@
         if (S.project !== p) return;
         S.dirty = false;
         setSave('saved');
+        /* Nothing drawn yet: the work is saved, and its picture (with the first version) follows a moment later, once. */
+        if (!thumb && !S.thumbs[p.id] && S.bareOnce !== p.id) { S.bareOnce = p.id; setTimeout(function () { if (S.project === p) markDirty(); }, 400); if (!opts.snapshot) return; }
         if (Date.now() - S.lastSnap > 30000 || opts.snapshot) {
           S.lastSnap = Date.now();
           LE.project.snapshot(p.id, opts.label || '', { project: p, thumb: thumb || S.thumbs[p.id] }).catch(function () {});
@@ -3449,8 +3460,15 @@
     layer.x = (at ? at.x : c.x) - w / 2 + (spec.dx || 0) * c.k;
     layer.y = (at ? at.y : c.y) - layer.h / 2 + (spec.dy || 0) * c.k;
     delete layer.dx; delete layer.dy;
+    /* no colour of its own: black or white, whichever can be read on what is there (templates bring their own colours) */
+    if ((!spec.color || spec.autoColor) && !spec.fill && !spec.background && (!S.batchAdd || spec.autoColor)) {
+      layer.color = scene.inkAt(layer.x, layer.y, layer.w, layer.h);
+      layer.autoColor = true;
+    }
     scene.setTool('select');
-    return scene.add(layer);
+    var added = scene.add(layer);
+    scene._freshText = added && added.id ? added.id : added;
+    return added;
   }
   function addLayers(list, opts) {
     opts = opts || {};
@@ -4928,7 +4946,12 @@
     var html = e.clipboardData && e.clipboardData.getData('text/html');
     if (html && html.indexOf('data-le-design=') > 0) { e.preventDefault(); cmd('pasteQr', html); return; }   /* a QR code copied from the QR tool: the editable element, not its picture */
     var files = e.clipboardData && e.clipboardData.files;
-    if (files && files.length) { e.preventDefault(); addFiles([].slice.call(files)); }
+    if (files && files.length) { e.preventDefault(); addFiles([].slice.call(files)); return; }
+    /* words copied from elsewhere: a text box of their own */
+    var words = e.clipboardData && String(e.clipboardData.getData('text/plain') || '').replace(/\r/g, '').trim().slice(0, 3000);
+    if (!words || !S.project || S.editing || !E.modal.hidden || (scene._clipboard && scene._clipboard.length)) return;
+    e.preventDefault();
+    addText({ text: words, size: words.length > 120 ? 28 : words.length > 40 ? 40 : 64, weight: words.length > 40 ? 500 : 700, align: words.length > 120 ? 'left' : 'center' });
   });
 
   /* keyboard */
@@ -4951,7 +4974,9 @@
       if (!sel().length && S.panel) closePanel();
       return;
     }
-    if (typing(t) || S.editing) {
+    /* Ctrl+Z after moving a slider or ticking a box takes that change back: there is no typing there to undo. */
+    var undoKey = mod && /^[zy]$/i.test(k) && t && t.tagName === 'INPUT' && /^(range|checkbox|radio|color|button)$/.test(t.type);
+    if ((typing(t) && !undoKey) || S.editing) {
       if (mod && (k === 'b' || k === 'i' || k === 'u') && S.editing) {
         e.preventDefault();
         cmd(k === 'b' ? 'bold' : k === 'i' ? 'italic' : 'underline');
@@ -4983,7 +5008,7 @@
       /* A layers-panel row has focus: the scene's own keys (group, copy, paste, order) still belong to the selection. */
       if (mod && (k === 'g' || k === 'G')) { e.preventDefault(); if (e.shiftKey) { if (one()) cmd('ungroup'); } else if (sel().length > 1) cmd('group'); return; }
       if (mod && (k === 'c' || k === 'C') && sel().length) { e.preventDefault(); cmd('copy'); return; }
-      if (mod && (k === 'v' || k === 'V')) { e.preventDefault(); cmd('paste'); return; }
+      if (mod && (k === 'v' || k === 'V') && scene._clipboard && scene._clipboard.length) { e.preventDefault(); cmd('paste'); return; }
       if (mod && !e.altKey && (e.code === 'BracketLeft' || e.code === 'BracketRight') && sel().length) { e.preventDefault(); var up = e.code === 'BracketRight', d2 = e.shiftKey ? (up ? 'front' : 'back') : (up ? 'forward' : 'backward'), o2 = sel().slice(); if (up) o2.reverse(); o2.forEach(function (id) { scene.order(id, d2); }); return; }
       if (!mod && !e.altKey && (k === '[' || k === ']') && sel().length) { e.preventDefault(); var dir = k === ']' ? 'forward' : 'backward', ord = sel().slice(); if (dir === 'forward') ord.reverse(); ord.forEach(function (id) { scene.order(id, dir); }); return; }
     }
@@ -5312,14 +5337,20 @@
     if (t === 'rebus-designer') { cmd('wordArt:rebus'); return; }
     if (/^word-art(-[a-z0-9]+)?$/.test(t || '')) { cmd(t === 'word-art' ? 'wordArt' : 'wordArt:' + t.slice(9)); return; }   /* the Word art studio dialog, or one of its styles (le-studio-wordartlab.js) */
     if (!t || !TOOL_MAP[t]) return;
+    /* A link to a search or a kind of template ("Make an invitation") opens the one big gallery over the start screen, not
+       a second, narrow one beside it. On a phone the panel is the full page already. */
+    if (t === 'templates' && !S.project && !isPhone() && /[?&](q|cat|size)=/.test(location.search) && LE.modules && LE.modules.need) {
+      LE.modules.need('templates').then(function () { if (S.project || !LE.templates.openGallery()) openPanel('templates'); }).catch(function () { openPanel('templates'); });
+      return;
+    }
     /* in Expert mode ?tool=gradient is the Gradient mask tool (expert/links.js), not the page's gradient background */
     if (t === 'gradient' && new URLSearchParams(location.search).get('mode') === 'expert') return;
     var m = TOOL_MAP[t];
     var id = typeof m === 'string' ? m : m[0];
-    var opts = typeof m === 'string' ? {} : m[1];
-    /* a link may carry a search (the site search's "Free photos of beach": ?tool=free-photos&find=beach) */
-    var pq = id === 'photos' ? (new URLSearchParams(location.search).get('find') || '').slice(0, 80) : '';
-    openPanel(id, pq ? Object.assign({}, opts, { q: pq }) : opts);
+    var opts = typeof m === 'string' ? {} : Object.assign({}, m[1]);
+    /* ?tool=free-photos&q=beach (the site search): the photos open on those words. */
+    if (id === 'photos') { var pq = (new URLSearchParams(location.search).get('q') || new URLSearchParams(location.search).get('find') || '').trim().slice(0, 80); if (pq) opts.q = pq; }
+    openPanel(id, opts);
     if (opts.crop && S.project) { var b = targetImage(); if (b) startCrop(b.id); }
   }
 

@@ -153,6 +153,14 @@ site.entries.filter(site.visible).filter((e) => e.panel && /^studio\//.test(e.la
 for (const [url, e] of launches) {
   cases['launch ' + url + ' opens ' + e.panel + (e.panelOpts ? ' ' + JSON.stringify(e.panelOpts) : '')] = async ({ browser, base, h }) => {
     const page = await h.open(browser, base, '/' + url, 'desktop');
+    /* A link to a kind of template opens the one big gallery by itself, with no second one in the side panel. */
+    if (/tool=templates&/.test(url)) {
+      await page.waitForSelector('.tpgx .tpg-card', { timeout: 15000 });
+      h.assert.equal(await page.locator('.tpgx').count(), 1, 'one gallery');
+      h.assert.equal(await page.evaluate(() => window.LEStudio.S.panel), null, 'one gallery');
+      h.assert.noErrors(page);
+      return;
+    }
     await page.waitForFunction(() => window.LEStudio && window.LEStudio.S && window.LEStudio.S.panel, null, { timeout: 15000 });
     const got = await page.evaluate(() => ({ panel: window.LEStudio.S.panel, opts: window.LEStudio.S.panelOpts || {} }));
     h.assert.equal(got.panel, e.panel, url + ' panel');

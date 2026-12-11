@@ -1235,7 +1235,7 @@
     var html = (r.pins || []).map(function (p) { return '<a class="item le-sub le-pin" href="' + base() + p.href + '"><span>' + escapeHtml(p.name) + '</span><small>' + escapeHtml(p.desc) + '</small></a>'; }).join('') +
       ordered.slice(0, 30).map(function (e) { return appRow(e, true); }).join('');
     if (r.cats.length) html += '<p class="le-apps-note">Categories</p>' + r.cats.slice(0, 4).map(function (c) { return catHTML(c, false); }).join('');
-    if (!html) html = '<p class="le-apps-note">No app matches “' + escapeHtml(q.trim()) + '”. Try other words, or <a href="' + base() + 'tools/">see every tool</a>.</p>';
+    if (!html) html = '<p class="le-apps-note">No app matches “' + escapeHtml(q.trim()) + '”. Try one of these:</p>' + TRY.map(function (x) { return '<a class="item le-sub" href="' + base() + x[1].replace(/&/g, '&amp;') + '"><span>' + x[0] + '</span></a>'; }).join('');
     else if (r.close) html = '<p class="le-apps-note">No exact match. The closest:</p>' + html;
     list.innerHTML = html;
   }
@@ -1272,15 +1272,21 @@
     }
     openSiteSearch();
   }
+  /* The search covers the page: moving parts behind it (the home's demo, its clips) rest until it closes. */
+  function covered(on) {
+    document.documentElement.classList.toggle('le-covered', on);
+    try { window.dispatchEvent(new CustomEvent('le-covered', { detail: { on: on } })); } catch (e) { /* an old browser keeps moving */ }
+  }
   function openSiteSearch() {
     if (!dialog) {
       dialog = document.createElement('dialog');
       /* le-sx: the visual browser layout (app.css). */
       dialog.setAttribute('aria-label', 'Search tools');
       dialog.className = 'le-dialog le-sx';
-      dialog.innerHTML = '<form method="dialog"><div class="sx-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></svg><input type="search" placeholder="Search tools, topics and studios" aria-label="Search tools" data-i18n-attr="placeholder:search.placeholder;aria-label:header.search" autocomplete="off" enterkeyhint="go"><kbd>Esc</kbd></div><div class="sx-body"></div><p class="empty-search hidden" data-i18n="search.none">No tools match. Try “resize”, “sign” or “collage”.</p></form>';
+      dialog.innerHTML = '<form method="dialog"><div class="sx-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></svg><input type="search" placeholder="Search tools, topics and studios" aria-label="Search tools" data-i18n-attr="placeholder:search.placeholder;aria-label:header.search" autocomplete="off" enterkeyhint="go"><kbd>Esc</kbd></div><div class="sx-body"></div><p class="empty-search hidden" data-i18n="search.none">No tools match. Try “resize”, “sign” or “collage”.</p><div class="sx-try"></div></form>';
       document.body.appendChild(dialog);
       IT.tr(dialog);
+      dialog.addEventListener('close', function () { covered(false); });
       dialog.addEventListener('click', function (e) {
         if (e.target === dialog) { dialog.close(); return; }
         var loc = e.target.closest && e.target.closest('a[data-local]');
@@ -1316,6 +1322,7 @@
     paintSearch('');
     loadFind().then(function () { var i = dialog.querySelector('input'); if (i.value.trim()) paintSearch(i.value); }).catch(function () {});
     dialog.showModal();
+    covered(true);
     dialog.querySelector('input').value = '';
     dialog.querySelector('input').focus();
   }
@@ -1367,6 +1374,14 @@
   function sxSection(title, cls, items) {
     return items ? '<section class="sx-sec"><h3>' + title + '</h3><ul class="' + cls + '">' + items + '</ul></section>' : '';
   }
+  /* Nothing matched: the words go to the photo and template searches, and the everyday jobs are one tap away. */
+  var TRY = [['Edit a photo', 'studio/?tool=photo'], ['Make a photo smaller', 'image-compressor/'], ['Remove a background', 'background-remover/'], ['Sign a PDF', 'pdf-studio/?panel=sign'], ['Make a collage', 'collage-maker/'], ['Every tool', 'tools/']];
+  function tryRows(q) {
+    var e = encodeURIComponent(q.slice(0, 60)), t = escapeHtml(q.slice(0, 40));
+    return '<ul class="sx-rows"><li class="sx-row"><a href="' + base() + 'studio/?tool=templates&amp;q=' + e + '"><b>Look for “' + t + '” in templates</b><span>Ready-made designs you can change</span></a></li>' +
+      '<li class="sx-row"><a href="' + base() + 'studio/?tool=free-photos&amp;q=' + e + '"><b>Look for “' + t + '” in free photos</b><span>Pick one and use it in your design</span></a></li></ul>' +
+      '<p class="sx-try-h">Or start with one of these</p><ul class="sx-try-l">' + TRY.map(function (x) { return '<li><a href="' + base() + x[1].replace(/&/g, '&amp;') + '">' + x[0] + '</a></li>'; }).join('') + '</ul>';
+  }
   function paintSearch(q) {
     loadPages();
     var words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
@@ -1396,7 +1411,7 @@
       /* A subject's own maker first ("gradient": Open Gradient maker). When it is the best match too, the wide card carries
          its name instead of saying it twice. */
       var pins = (r.pins || []).filter(function (p) { if (apps[0] && apps[0].href === p.href) { apps[0].name = p.name; return false; } return true; });
-      if (pins.length) html += '<ul class="sx-pins">' + pins.map(function (p) { return '<li class="sx-row sx-pin"><a href="' + base() + p.href + '" data-kind="pin"><i class="sx-pin-art" aria-hidden="true"></i><b>' + escapeHtml(p.name) + '</b><span>' + escapeHtml(p.desc) + '</span></a></li>'; }).join('') + '</ul>';
+      if (pins.length) html += '<ul class="sx-pins">' + pins.map(function (p) { return '<li class="sx-row sx-pin' + (p.id === 'photos' ? ' sx-pin-photos' : '') + '"><a href="' + base() + escapeHtml(p.href) + '" data-kind="pin"><i class="sx-pin-art" aria-hidden="true"></i><b>' + escapeHtml(p.name) + '</b><span>' + escapeHtml(p.desc) + '</span></a></li>'; }).join('') + '</ul>';
       if (r.close) html += '<p class="sx-close">No exact match. These come closest.</p>';
       if (apps.length) html += '<ul class="sx-lead">' + sxCard(apps[0], 'sx-hero') + '</ul>';
       html += sxSection('Apps', 'sx-tiles', apps.slice(1, 25).map(function (t) { return sxCard(t, t.kind === 'hub' ? 'sx-hub' : 'sx-tile'); }).join(''));
@@ -1434,6 +1449,7 @@
     body.classList.toggle('sx-has-local', LOCAL.length > 0);
     var n = body.querySelectorAll('a').length;
     empty.classList.toggle('hidden', n > 0);
+    dialog.querySelector('.sx-try').innerHTML = words.length && !n ? tryRows(q.trim()) : '';
     body.scrollTop = 0;
   }
   var LOCAL = [], localAsked = false;

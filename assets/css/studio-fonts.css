@@ -88,7 +88,21 @@
 
 /* The filters and the views: one wrapper that takes no box of its own on wide screens (the two rows are as they were). */
 .sf-tools { display: contents; }
-.sf-cur-more { display: none; }
+/* The selected font's card is one line until Font options is pressed, so the list of fonts starts near the top. */
+.sf-current .sf-cur-head { display: flex; align-items: center; gap: 8px; }
+.sf-cur-head > div { flex: 1 1 auto; min-width: 0; }
+.sf-cur-more { flex: none; }
+.sf-current:not(.is-open) > :not(.sf-cur-head) { display: none; }
+.sf-cur-offline { flex-basis: 100%; margin: 0; }
+@media (min-width: 768px) {
+  .sf-current { padding: 8px 8px 8px 12px; }
+  .sf-cur-name { font-size: 22px; }
+  .sf-bar { margin-top: 8px; }
+  /* three filters and their "i" share one row; "Language" keeps its whole name */
+  .sf-filters { display: flex; align-items: center; }
+  .sf-filters .sf-select { flex: 1 1 auto; }
+  .sf-select select { padding: 0 22px 0 9px; background-position: right 7px center; font-size: 13.5px; }
+}
 /* Phone: the font list gets the room (it was one row below the fold at 390 x 844 and none at 360 x 740).
    - The sticky bar is two rows: the search, then one row that scrolls sideways with Style, Feel and Language and the views.
    - The selected font's card folds to one line, its name in its own face; Font options opens the weight, the pairs and
@@ -104,11 +118,8 @@
   .sf-tools .le-help-i { order: 1; }   /* the filters' "i" after the three filters, not between them */
   .sf-tools .sx-chip { order: 2; }
   .sf-current { gap: 10px; padding: 6px 6px 6px 12px; }
-  .sf-cur-head { display: flex; align-items: center; gap: 8px; }
-  .sf-cur-head > div { flex: 1 1 auto; min-width: 0; }
   .sf-cur-name { font-size: 22px; }
   .sf-cur-more { display: inline-flex; flex: none; min-height: 44px; }
-  .sf-current:not(.is-open) > :not(.sf-cur-head) { display: none; }
   .sf-current.is-open { padding-bottom: 12px; }
   .sf-count { margin: 4px 0 0; }
 }

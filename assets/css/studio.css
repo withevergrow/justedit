@@ -1445,7 +1445,7 @@ select.sx-input { padding-right: 28px; }
 /* Your designs panel: thumbnails fade in when they decode; opening shows on the card at once, a bar past 150 ms. */
 .sx-proj[hidden] { display: none; }
 .sx-proj-art { position: relative; }
-.sx-proj-art img { animation: sx-fade 0.2s var(--ease-tb); }
+.sx-proj-art img { position: relative; animation: sx-fade 0.2s var(--ease-tb); }
 .sx-proj.is-opening .sx-proj-art { box-shadow: 0 0 0 2px var(--accent); transform: none; }
 .sx-proj.is-slow .sx-proj-art::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 40%; border-radius: 3px; background: var(--accent); animation: sx-open-bar 0.9s var(--ease-tb) infinite; }
 @keyframes sx-open-bar { from { transform: translateX(-100%); } to { transform: translateX(250%); } }

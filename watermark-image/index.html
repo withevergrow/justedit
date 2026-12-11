@@ -440,7 +440,7 @@ function changed() {
 function bar() {
   var n = items.length, dl = $('dl'), sum = $('sum');
   dl.disabled = !canRun();
-  dl.textContent = n > 1 ? 'Download ' + n + ' photos' : 'Download';
+  dl.textContent = n > 1 ? 'Download ' + n + ' photos (ZIP)' : 'Download';
   $('dlOne').disabled = !canRun();
   if (mode === 'logo' && !logo) { sum.textContent = 'Choose a logo to continue'; return; }
   sum.innerHTML = '';
@@ -505,7 +505,7 @@ function exportOne(it) {
     return b ? { blob: b, name: IT.baseName(it.file.name) + '-watermarked.' + (jpg ? 'jpg' : webp ? 'webp' : 'png') } : null;
   });
 }
-function saveAll(rs) { rs.forEach(function (r, i) { setTimeout(function () { IT.download(r.blob, r.name, { quiet: true }); }, i * 350); }); }
+function saveAll(rs) { LETool.saveAll(rs, 'watermarked-photos.zip'); }
 $('dl').addEventListener('click', async function () {
   if (!canRun()) return;
   var dl = $('dl'); busy = true; dl.disabled = true; dl.setAttribute('aria-busy', 'true');
@@ -525,7 +525,7 @@ $('dl').addEventListener('click', async function () {
   }
   saveAll(out); last = out;
   ui.state('done').step(3);
-  LETool.notice($('note'), { kind: 'done', title: out.length > 1 ? 'Saved ' + out.length + ' watermarked photos' : 'Saved ' + out[0].name, text: 'Full size, same format as the original.' + (fail.length ? ' ' + fail.length + ' could not be saved (too large for this browser): ' + fail.join(', ') + '.' : '') + ' Check your Downloads folder.', actions: [
+  LETool.notice($('note'), { kind: 'done', title: out.length > 1 ? 'Saved ' + out.length + ' watermarked photos' : 'Saved ' + out[0].name, text: 'Full size, same format as the original.' + (fail.length ? ' ' + fail.length + ' could not be saved (too large for this browser): ' + fail.join(', ') + '.' : '') + ' ' + LETool.where(out.length), actions: [
     { label: 'Download again', onClick: function () { if (last) saveAll(last); } },
     { label: 'Watermark more', onClick: function () { input.click(); } }
   ] });

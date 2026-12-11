@@ -133,9 +133,9 @@
   };
 
   /* ---------- Saving a batch ----------
-     Browsers ask about, or block, a long run of separate downloads, so five files or more become one ZIP (LE.zip in
-     le-engine.js, loaded then). If the ZIP cannot be made, the files are saved one by one as before. */
-  T.ZIP_FROM = 5;
+     Browsers ask about, or block, a long run of separate downloads, so two files or more become one ZIP (LE.zip in
+     le-engine.js, loaded then). Each file's own card still downloads just that file. If the ZIP cannot be made, the files are saved one by one as before. */
+  T.ZIP_FROM = 2;
   T.zips = function (n) { return n >= T.ZIP_FROM; };
   var zipJob = null;
   function zipper() {
@@ -151,6 +151,10 @@
     }
     return zipJob;
   }
+  /* A number the way this visitor writes it (20,000, 20.000, 20 000): never one country's grouping for everyone. */
+  T.num = function (n) { try { return Math.round(n).toLocaleString(); } catch (e) { return String(Math.round(n)); } };
+  /* What the note after a save says about where the files are. */
+  T.where = function (n) { return T.zips(n) ? 'They are together in one ZIP file in your Downloads folder. Open it to see each one.' : 'Check your Downloads folder.'; };
   T.saveAll = function (files, zipName) {
     files = (files || []).filter(function (f) { return f && f.blob; });
     var one = function () {

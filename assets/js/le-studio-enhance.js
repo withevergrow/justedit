@@ -106,7 +106,7 @@
           ed.W.busy(null);
           ed.done = { size: size, tier: tier, cleaned: steps.cleaned };   /* the cleaned photo shows behind the question */
           changed(true); strengths();
-          return ask('<b>' + (list.length === 1 ? '1 face found.' : list.length + ' faces found.') + '</b> Making ' + (list.length === 1 ? 'it' : 'them') + ' clear needs one more download, ' + esc(mb(s.faces.downloadBytes)) + ', once. After that it works offline.', 'Download', 'Skip faces').then(function (yes) {
+          return ask('<b>' + (list.length === 1 ? '1 face found.' : list.length + ' faces found.') + '</b> Making ' + (list.length === 1 ? 'it' : 'them') + ' clear needs one more download, ' + esc(mb(s.faces.downloadBytes)) + ', once. After that it works offline.', 'Download faces model (' + mb(s.faces.downloadBytes) + ')', 'Skip faces').then(function (yes) {
             if (E !== ed || signal.aborted) { var c = new Error('Cancelled'); c.code = 'cancelled'; throw c; }
             if (!yes) return null;
             return room(LE.enhance.MODELS.faces.id, 'Photo enhancer (faces)', s.faces.downloadBytes, 'Make faces clear on this device').then(function () { return list; });
@@ -175,8 +175,9 @@
       i.value = E[s[0]]; o.textContent = E[s[0]] ? E[s[0]] + '%' : 'Off';
       var t = s[2];
       if (s[0] === 'clean' && !d) t += ' Shows after you press Enhance.';
-      if (s[0] === 'face') t = E.tier !== 'best' ? 'Pick Best below to make faces clear.' : d && d.found === 0 ? 'No faces were found in this photo.' : !d ? t + ' Shows after you press Enhance.' : t;
-      i.disabled = s[0] === 'face' && (E.tier !== 'best' || !!(d && d.found === 0));
+      if (s[0] === 'face') t = !d ? t + ' Shows after you press Enhance.' : t;
+      /* Faces is a step of Best, and only when the photo has some: otherwise the slider does nothing, so it is not shown */
+      row.hidden = i.disabled = s[0] === 'face' && (E.tier !== 'best' || !!(d && d.found === 0));
       note.textContent = t;
     });
   }
@@ -195,7 +196,7 @@
   function tiers() {
     var host = E.W.side.querySelector('[data-k="tiers"]'), s = E.status;
     host.innerHTML = '';
-    [['quick', 'Quick', 'Cleans and sharpens. Runs on any device.'], ['best', 'Best', 'Draws finer detail and makes faces clear. Takes longer.']].forEach(function (d) {
+    [['quick', 'Quick', 'For everyday photos. Takes out grain and sharpens, usually in under a minute.'], ['best', 'Best', 'For old, blurry or small photos, and for faces. Fills in finer detail. Takes longer.']].forEach(function (d) {
       var st = s && s[d[0]], off = !!(st && st.state === 'unsupported'), b = document.createElement('button'), line;
       if (!st) line = 'Checking this device…'; else if (off) line = st.why; else line = st.state === 'ready' ? 'Ready. Works offline.' : 'Downloads ' + mb(st.downloadBytes) + ' once, then works offline.';
       if (d[0] === 'best' && st && !off && s.faces.state === 'download') line += ' Photos with faces need ' + mb(s.faces.downloadBytes) + ' more, and we ask first.';

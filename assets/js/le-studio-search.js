@@ -158,9 +158,9 @@
     ['cmd:photoTextBehind', 'Text behind a photo', 'Put a headline behind the person or subject', 'text behind image text behind photo text behind subject words behind person depth effect pop out behind object layered text cut out'],
     ['templates', 'Templates', 'Ready-made designs to start from', 'template layout start design idea ready made poster flyer post'],
     ['elements', 'Elements', 'Shapes, icons, stickers, frames and more', 'element shape icon sticker emoji frame line arrow illustration graphic'],
-    ['text', 'Text', 'Add a heading, body text or a text style', 'put text on a photo text on photo words on a photo write on photo add text heading title words type font style caption'],
+    ['text', 'Text', 'Add a heading, body text or a text style', 'add text heading title words type font style caption'],
     ['photos', 'Photos', 'Your photos and the free photo library', 'upload photo image picture add my photo'],
-    ['free-photos', 'Free photos', 'Search the free photo library', 'picture of photo of stock photo free picture library'],
+    ['free-photos', 'Free photos', 'Search the free photo library', 'stock photo free picture library'],
     ['background', 'Background', 'Page colour, gradients and textures', 'background page color gradient texture fill'],
     ['gradients', 'Gradient maker', 'Linear, radial and mesh gradients for a background', 'gradient maker gradient backgrounds generator ombre mesh linear radial background wallpaper backdrop colour blend fade'],
     ['photo', 'Edit photo', 'Adjust, filters and looks for a photo', 'edit photo adjust filter look enhance'],
@@ -175,7 +175,7 @@
     ['draw', 'Draw', 'Pens, markers and highlighters', 'draw pen brush sketch doodle marker freehand'],
     ['layers', 'Layers', 'Everything on the page, front to back', 'layer order front back behind lock hide'],
     ['position', 'Arrange', 'Align, order, rotate and flip', 'align arrange position rotate flip order distribute'],
-    ['resize', 'Resize the design', 'Every social size, or your own', 'fit instagram fit the size too big too small right size resize size dimension instagram story post facebook youtube a4 letter'],
+    ['resize', 'Resize the design', 'Every social size, or your own', 'resize size dimension instagram story post facebook youtube a4 letter'],
     ['export', 'Download', 'PNG, JPG, PDF, SVG or a video', 'download export save png jpg pdf svg mp4'],
     ['carousel', 'Carousel slides', 'Split a wide design into swipe slides', 'carousel slides swipe split instagram'],
     ['brand', 'Brand kit', 'Your colours, fonts and logo', 'brand kit colours fonts logo'],
@@ -258,11 +258,38 @@
         out.push(prep({ key: 'p:' + id, kind: 'tool', icon: 'tool', name: p.title, desc: p.desc || '', words: id + ' ' + (PDF_WORDS[id] || ''), run: function () { PS.openPanel(id); } }));
       });
     }
+    if (out.length && PS.panels && PS.panels.security) out.push(prep({ key: 'p:find-sensitive', kind: 'tool', icon: 'search', name: 'Find sensitive data', desc: 'Finds ID and card numbers, emails and phones, and blacks them out for good', words: 'aadhaar aadhar pan card number ssn bank account private personal information hide black out', run: function () {
+      PS.openPanel('security'); if (PS.security) { PS.security.findOpen = true; PS.security.go('redact'); }
+    } }));
     return out;
+  }
+  /* What people type, in their own words -> the tools that do it, first (entry keys, or names). */
+  var HIDE = /\b(aadhaa?r|pan (card|number)|ssn|censor\w*|black ?out|redact\w*|hide (my )?(number|name|address|id|detail|info|text)\w*)\b/;
+  var LEADS = {
+    design: [
+      [HIDE, /^(Privacy|Redact|Hide faces.*|Pixelate)$/i],
+      [/\b(4k|8k|upscal\w*|higher resolution|(big+er|larger|enlarge\w*) (a |my |the )?(photo|picture|pic|image)s?|(photo|picture|pic|image)s? (big+er|larger))\b/, /^(Upscale|Make it bigger and sharper)$/],
+      [/\b(put|add|write|writing|type)\b.*\b(text|words|writing)\b|\btext on\b/, /^Text and fonts$/]
+    ],
+    pdf: [[HIDE, /^(Find sensitive data|Redact)$/]]
+  };
+  function leadFirst(list, entries) {
+    var q = norm(ST.q), head = [];
+    (LEADS[ST.sc === 'pdf' ? 'pdf' : 'design'] || []).forEach(function (l) {
+      if (l[0].test(q)) entries.forEach(function (e) { if (l[1].test(e.name) && head.indexOf(e) < 0) head.push(e); });
+    });
+    head.sort(function (a, b) { return (/^Find sensitive/.test(b.name) ? 1 : 0) - (/^Find sensitive/.test(a.name) ? 1 : 0); });
+    head.forEach(function (e) { e._s = Math.max(e._s || 0, 90); });
+    return head.length ? head.concat(list.filter(function (e) { return head.indexOf(e) < 0; })) : list;
+  }
+  /* "free picture of a beach" is a search for "beach" among the photos, shown first; otherwise null. */
+  function photoSubject() {
+    var m = /^(?:find |get |show |search |need |want |a |an |some |any |me )*(?:free |stock )*(?:photo|picture|pic|image)s? (?:of|with|about|showing) (?:a |an |the |some |my )*(.+)$/.exec(norm(ST.q));
+    return m ? m[1] : null;
   }
   /* Extra words for PDF tools the cards do not carry in describe() (their own k words stay inside the inspector). */
   var PDF_WORDS = { merge: 'combine join append add files', signature: 'sign autograph', fill: 'fill form fields', protect: 'password lock encrypt',
-    'page-numbers': 'number pages numbering', save: 'download save export', redact: 'black out hide censor cover blur number aadhaar aadhar pan card account address private', ocr: 'ocr scan text searchable',
+    'page-numbers': 'number pages numbering', save: 'download save export', redact: 'black out hide censor', ocr: 'ocr scan text searchable',
     organize: 'reorder sort move pages organise', split: 'split separate', extract: 'extract pull out pages', export: 'compress smaller jpg png images',
     watermark: 'watermark draft confidential stamp', convert: 'word docx excel powerpoint office', images: 'jpg png photos to pdf', delete: 'remove pages' };
 
@@ -388,20 +415,13 @@
   }
 
   /* ---------- Photos and vectors: the studio's own searches ---------- */
-  /* "free beach picture", "photo of a dog": the photo library is searched for the subject alone. */
-  function photoWords(q) {
-    var t = norm(q).replace(/^(find|get|need|show|search|add) /, ''), kept = t.split(' ').filter(function (w) { return w && !/^(free|stock|photo|photos|picture|pictures|pic|pics|image|images|of|a|an|the|some|for|me)$/.test(w); });
-    return /\b(photos?|pictures?|pics?|images?)\b/.test(t) && kept.length ? kept.join(' ') : String(q || '').trim();
-  }
-  /* The words name a photo to find ("photo of ...", "free ... picture"): the photos come first. */
-  function wantsPhoto(q) { return /\b(photos?|pictures?|pics?|images?) of (?!my\b|me\b)/i.test(q) || (/\b(free|stock)\b/i.test(q) && /\b(photos?|pictures?|pics?|images?|wallpapers?)\b/i.test(q)); }
-  function photoKey() { return 'ph|' + ST.q + '|' + ST.orient + '|' + ST.color; }
+  function photoKey() { return 'ph|' + (photoSubject() || ST.q) + '|' + ST.orient + '|' + ST.color; }
   function photos(cb) {
     var key = photoKey(), m = MEDIA[key];
     if (m) return m;
     m = MEDIA[key] = { state: 'loading', items: [] };
     need('stockui').then(function () { return window.LEStudioStock.ready(); }).then(function () {
-      var S = window.LEStudioStock, r = S.search(photoWords(ST.q));
+      var S = window.LEStudioStock, r = S.search(photoSubject() || ST.q);
       var items = (r && r.items || []).filter(function (it) {
         if (ST.color && S.hasColor && !S.hasColor(it, ST.color)) return false;
         if (!ST.orient || !it.w || !it.h) return true;
@@ -554,8 +574,9 @@
   }
 
   function staticResults() {
-    if (ST.sc === 'pdf') return { tools: rank(DATA.pdf = DATA.pdf && DATA.pdf.length ? DATA.pdf : pdfStatic(), ST.q, 40) };
-    return { tools: rank(designStatic().concat(appEntries(), featureEntries()), ST.q, 40) };
+    if (ST.sc === 'pdf') { DATA.pdf = DATA.pdf && DATA.pdf.length ? DATA.pdf : pdfStatic(); return { tools: leadFirst(rank(DATA.pdf, ST.q, 40), DATA.pdf) }; }
+    var every = designStatic().concat(appEntries(), featureEntries());
+    return { tools: leadFirst(rank(every, ST.q, 40), every) };
   }
   /* Help centre guides and the studio's "i" explainers, one row per title (a guide wins a tie: it has pictures). */
   /* Guides (whole articles with pictures) before the one-line "i" explainers, each list in its own best-first order. */
@@ -570,6 +591,15 @@
     })).slice(0, 30);
   }
 
+  function suggested() {
+    var sug;
+    if (ST.sc === 'pdf') {
+      var list = DATA.pdf && DATA.pdf.length ? DATA.pdf : (DATA.pdf = pdfStatic());
+      sug = PDF_SUGGEST.map(function (id) { return list.filter(function (e) { return e.key === 'p:' + id; })[0]; }).filter(Boolean);
+      if (!sug.length) sug = list.slice(0, 6);
+    } else sug = DESIGN_SUGGEST.map(function (id) { return designStatic().filter(function (e) { return e.key === 't:' + id; })[0]; }).filter(Boolean);
+    return sug;
+  }
   function emptyView() {
     var h = '', rec = lsGet('le-qs-recent-' + ST.sc, []);
     if (Array.isArray(rec) && rec.length) {
@@ -577,12 +607,7 @@
         return opt('r:' + q, '<span class="qs-ic">' + ic('clock') + '</span><span class="qs-txt"><b>' + esc(q) + '</b></span><kbd class="qs-enter" aria-hidden="true">Enter</kbd>', 'qs-row is-slim', { keep: true, run: function () { setQ(q); } });
       }).join(''));
     }
-    var sug;
-    if (ST.sc === 'pdf') {
-      var list = DATA.pdf && DATA.pdf.length ? DATA.pdf : (DATA.pdf = pdfStatic());
-      sug = PDF_SUGGEST.map(function (id) { return list.filter(function (e) { return e.key === 'p:' + id; })[0]; }).filter(Boolean);
-      if (!sug.length) sug = list.slice(0, 6);
-    } else sug = DESIGN_SUGGEST.map(function (id) { return designStatic().filter(function (e) { return e.key === 't:' + id; })[0]; }).filter(Boolean);
+    var sug = suggested();
     if (ST.chip === 'photos' || ST.chip === 'vectors' || ST.chip === 'elements' || ST.chip === 'templates' || ST.chip === 'fonts') {
       var ideas = ST.chip === 'photos' ? ['flowers', 'coffee', 'beach', 'office', 'birthday'] : ST.chip === 'templates' ? ['birthday', 'sale', 'wedding', 'quote', 'menu'] : ST.chip === 'fonts' ? ['script', 'serif', 'handwriting', 'bold', 'retro'] : ['star', 'heart', 'arrow', 'leaf', 'phone'];
       h += sec('Try', '<div class="qs-ideas">' + ideas.map(function (w) { return '<button type="button" class="qs-idea" data-q="' + w + '">' + w + '</button>'; }).join('') + '</div>');
@@ -607,11 +632,12 @@
       if (chip === 'all' || chip === 'help') h += sec('Help', helpResults().slice(0, chip === 'all' ? 5 : 30).map(function (e) { return row(e); }).join(''), chip === 'all' ? ['help', 'More help'] : null);
     } else {
       var all = chip === 'all';
-      var tools = staticResults().tools, photoFirst = all && wantsPhoto(q);
-      if (photoFirst) h += sec('Photos', photoSection(6, false), ['photos', 'See all']);
+      var tools = staticResults().tools;
       /* the pin leads; the same tool is not listed again just below it */
       var pins = all || chip === 'tools' ? pinsFor(q) : [];
       if (pins.length) { h += sec('Best match', pins.map(pinRow).join('')); tools = tools.filter(function (e) { return !pins.some(function (p) { return 'Open ' + e.name === p.name; }); }); }
+      var ph1 = all && photoSubject();
+      if (ph1) h += sec('Photos of “' + esc(ph1) + '”', photoSection(6, false), ['photos', 'See all']);
       /* A job the studio does not do itself ("invoice"): the site's own tool, when it fits better than any studio tool. */
       if (all) {
         var site = rank(siteEntries(), q, 3), top = tools[0] ? tools[0]._s || 0 : 0;
@@ -622,14 +648,14 @@
         var tp = SRC.templates ? rank(SRC.templates, q, all ? 6 : 48) : null;
         h += sec('Templates', tp ? (tp.length ? '<div class="qs-grid qs-tpls">' + templateTiles(tp) + '</div>' : chip === 'templates' ? note('No templates match “' + esc(q) + '”.') : '') : '<div class="qs-grid qs-tpls">' + skels(all ? 4 : 8) + '</div>', all ? ['templates', 'See all'] : null);
       }
-      if ((all && !photoFirst) || chip === 'photos') h += sec('Photos', photoSection(all ? 6 : 60, !all), all ? ['photos', 'See all'] : null);
+      if ((all && !ph1) || chip === 'photos') h += sec('Photos', photoSection(all ? 6 : 60, !all), all ? ['photos', 'See all'] : null);
       if (all || chip === 'vectors' || chip === 'elements') h += sec(chip === 'elements' ? 'Elements' : 'Vectors', vectorSection(all ? 8 : 72, !all), all ? ['vectors', 'See all'] : null);
       if (chip === 'elements') h += sec('Element tools', rank(designStatic().filter(function (e) { return /elements|icons|stickers|emoji|frames|shapes/.test(e.key); }).concat(appEntries().filter(function (e) { return /Generate/.test(e.desc); })), q, 12).map(function (e) { return row(e); }).join(''));
       if (all || chip === 'fonts') h += sec('Fonts', fontSection(all ? 3 : 24, !all), all ? ['fonts', 'See all'] : null);
       if (all || chip === 'help') h += sec('Help', helpResults().slice(0, all ? 4 : 30).map(function (e) { return row(e); }).join(''), all ? ['help', 'More help'] : null);
     }
     if (q && !/role="option"/.test(h) && !/qs-skel|qs-note/.test(h)) {
-      h += '<div class="qs-none"><b>Nothing matches “' + esc(q) + '”</b><span>Check the spelling, try fewer words, or pick All.</span></div>';
+      h += '<div class="qs-none"><b>Nothing matches “' + esc(q) + '”</b><span>Check the spelling, or start with one of these.</span></div>' + sec('Suggested', suggested().map(function (e) { return row(e); }).join(''));
     }
     body.innerHTML = h;
     hydrate();

@@ -985,7 +985,9 @@
   var AUTO = null, MINE = {};
   function cutoutPage(c, d) {
     var bg = d.background, clear = !bg || bg === 'transparent' || bg.type === 'none';
-    var base = c.S.baseId;
+    /* a page colour or picture the person chose is part of the design: only the plain white page steps aside */
+    var plain = clear || (bg.type === 'color' && !bg.spec && /^(#fff(fff)?|white|rgba\(0,\s*0,\s*0,\s*0\))$/i.test(String(bg.color || '#fff')));
+    var base = plain ? c.S.baseId : null;
     return (d.layers || []).some(function (l) {
       if (l.type !== 'image' || l.hidden || !l.cutout || l.cutout.enabled === false) return false;
       return clear || l.id === base;

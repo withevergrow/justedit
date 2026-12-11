@@ -148,7 +148,7 @@
       { text: 'LIMITED · 30% OFF', font: 'Space Grotesk', weight: 700, size: 46, letterSpacing: 4, w: 620, color: '#F2D594', background: { color: '#17131F', radius: 16, padding: 24 } }] }
   ];
   function addCombo(c, combo, at) {
-    var list = combo.layers.map(function (l) { return Object.assign({ type: 'text', align: 'center', name: combo.name }, l); });
+    var list = combo.layers.map(function (l) { return Object.assign({ type: 'text', align: 'center', name: combo.name }, l, l.color === '#17131F' && !l.background ? { autoColor: true } : null); });
     c.addLayers(list, { group: list.length > 1, name: combo.name, at: at });
   }
   P._textPreset = function (c, id, at) {

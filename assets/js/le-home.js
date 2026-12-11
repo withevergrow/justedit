@@ -31,6 +31,43 @@
     onStill(function (v) { if (!v && !done) { done = true; init(); } });
   }
 
+  /* ---------- "Edit a photo" and "Remove a background": the photo is picked right here, then the studio opens with it ----------
+     The same hand-off the hub pages use (LE.handoff in le-engine.js: IndexedDB "localeditor", store "kv", key "handoff").
+     Cancelling stays here; a browser without IndexedDB opens the studio, which asks for the photo itself. */
+  [].slice.call(document.querySelectorAll('a[data-lh-pick]')).forEach(function (a) {
+    var input = null;
+    a.addEventListener('click', function (e) {
+      if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || !window.indexedDB) return;
+      e.preventDefault();
+      if (!input) {
+        input = document.createElement('input');
+        input.type = 'file'; input.accept = 'image/*,.heic,.heif'; input.hidden = true;
+        input.setAttribute('data-lh-pick-input', '');
+        input.setAttribute('aria-label', a.textContent.trim());
+        a.parentNode.appendChild(input);
+        input.addEventListener('change', function () { var f = input.files && input.files[0]; if (f) carry(f, a.getAttribute('data-lh-pick')); input.value = ''; });
+      }
+      input.click();
+    });
+  });
+  function carry(f, href) {
+    var go = function () { location.href = href; };
+    try {
+      var req = indexedDB.open('localeditor', 1);
+      req.onupgradeneeded = function () { if (!req.result.objectStoreNames.contains('kv')) req.result.createObjectStore('kv'); };
+      req.onerror = go;
+      req.onsuccess = function () {
+        var db = req.result;
+        try {
+          var tx = db.transaction('kv', 'readwrite');
+          tx.objectStore('kv').put({ blob: f, meta: { name: f.name || 'photo.jpg', from: 'home' }, at: Date.now() }, 'handoff');
+          tx.oncomplete = function () { db.close(); try { localStorage.setItem('le-handoff-at', String(Date.now())); } catch (e) { /* the studio still finds it */ } go(); };
+          tx.onerror = tx.onabort = function () { db.close(); go(); };
+        } catch (e) { db.close(); go(); }
+      };
+    } catch (e) { go(); }
+  }
+
   /* ---------- One filled button in view ---------- */
   var ctas = [].slice.call(document.querySelectorAll('[data-lh-cta]'));
   if (ctas.length && IO) {
@@ -250,10 +287,12 @@
           else if (s[1] === 'reset') reset();
         }, s[0]));
       });
-      timers.push(setTimeout(function () { if (visible && !still && !document.hidden) run(); else running = false; }, LOOP));
+      timers.push(setTimeout(function () { if (visible && !still && !under && !document.hidden) run(); else running = false; }, LOOP));
     }
     function stop() { clear(); running = false; }
-    function start() { if (!running && !still && visible && !document.hidden) run(); }
+    var under = false;
+    function start() { if (!running && !still && visible && !under && !document.hidden) run(); }
+    window.addEventListener('le-covered', function (e) { under = !!(e.detail && e.detail.on); if (under) stop(); else start(); });
     if (still) finalState();
     else {
       /* Start after the headline has landed. */
@@ -501,6 +540,10 @@
         else if (x._in && auto(x)) { load(x); play(x); } /* already on screen: the observer will not fire again */
         sync(x);
       });
+    });
+    window.addEventListener('le-covered', function (e) {
+      var on = !!(e.detail && e.detail.on);
+      vids.forEach(function (x) { if (on) { if (!x.paused) { x._rest = true; x.pause(); } } else if (x._rest) { x._rest = false; if (!still) play(x); } });
     });
     if (!IO) return;
     var near = new IntersectionObserver(function (es) {

@@ -707,3 +707,16 @@ li:nth-child(3n+3) > .tl-rel .tl-rel-pic > svg { background: var(--tl-icon-bg-3)
   .tl-page .tl-drop .tl-stack { zoom: 0.62; }
   .tl-page .tl-steps { margin-bottom: 8px; }
 }
+
+/* Computers: the Choose button is on the first screen (a 1024 by 700 window included). The breadcrumb already names the
+   tool, so the pill goes; the headline gets a wider line and the drop zone puts its picture beside its words' column. */
+@media (min-width: 860px) {
+  .tl-page .tl-hero { padding: 0 0 var(--s-5); gap: var(--s-8); }
+  .tl-page .tl-hero .tl-kicker { display: none; }
+  :root .tl-page .tl-hero h1 { max-width: 24ch; margin-bottom: var(--s-3); font-size: clamp(2.35rem, 1.5rem + 1.9vw, 3.25rem); }
+  .tl-page .tl-promise { margin-bottom: var(--s-3); max-width: 60ch; font-size: clamp(1rem, 0.95rem + 0.2vw, 1.125rem); }
+  .tl-page .tl-art { width: min(100%, 220px); }
+  .tl-app:not([data-state="ready"]):not([data-state="done"]) > .tl-steps { margin-bottom: var(--s-3); }
+  .tl-drop:not(.is-compact) { min-height: 250px; padding-block: var(--s-5); gap: var(--s-2); }
+  .tl-drop:not(.is-compact) .tl-stack { scale: 0.72; width: 100px; height: 66px; margin: 0; transform-origin: 50% 100%; }
+}

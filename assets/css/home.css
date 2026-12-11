@@ -456,6 +456,8 @@ html:not(.lh-still) .lh-demo:not(.is-saved) .lh-d-saved { opacity: 0; }
 :root:not([data-lh-plain]) .lh-home .lh-gs-panel { position: absolute; inset: 0; z-index: -1; border-radius: 34px; overflow: hidden; }
 :root:not([data-lh-plain]) .lh-home .lh-gstage img { position: absolute; height: auto; filter: drop-shadow(0 18px 24px rgba(10, 30, 60, 0.26)); }
 :root:not([data-lh-plain]) .lh-home .lh-gs-leaf { z-index: -1; width: 34%; left: -9%; top: -16%; transform: rotate(-24deg); transform-origin: 80% 90%; animation: lh-sway 9s ease-in-out infinite alternate; }
+/* Beside the headline the leaf leans over the picture, never over the words. */
+@media (min-width: 900px) { :root:not([data-lh-plain]) .lh-home .lh-gs-leaf { left: 3%; top: -19%; width: 30%; } }
 :root:not([data-lh-plain]) .lh-home .lh-gs-fly { z-index: 3; width: 13%; right: -9%; top: 58%; animation: lh-flutter 5s ease-in-out infinite alternate; }
 :root:not([data-lh-plain]) .lh-home .lh-gs-rose { z-index: 3; width: 20%; left: -7%; bottom: -9%; transform: rotate(12deg); }
 @keyframes lh-sway { from { rotate: -3deg; } to { rotate: 4deg; } }
@@ -2191,3 +2193,4 @@ html:not(.lh-still) .lh-demo:not(.is-saved) .lh-d-saved { opacity: 0; }
 .lh-cta-pdf svg { width: 18px; height: 18px; flex: none; }
 @media (hover: hover) { .lh-cta-pdf:hover { background: var(--surface-2, #f4f4f2); } }
 @media (max-width: 520px) { .lh-cta > .btn { flex: 1 1 100%; justify-content: center; } }
+.le-covered .lh-home, .le-covered .lh-home :is(*, *::before, *::after) { animation-play-state: paused !important; }

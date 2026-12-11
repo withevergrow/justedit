@@ -163,8 +163,10 @@ cases['Remove background after a cut-out: fixes as full rows with plain hints, n
     const r = b.getBoundingClientRect(), host = b.parentElement.getBoundingClientRect();
     return { name: b.querySelector('b').textContent, hint: b.querySelector('small').textContent, full: r.width >= host.width - 1, h: r.height };
   }));
-  h.assert.equal(rows.map((r) => r.name).join(' | '), 'Touch up by hand | Box the subject | Precise tools | Open the large editor', 'the fix rows');
+  h.assert.equal(rows.map((r) => r.name).join(' | '), 'Touch up by hand', 'one main way to fix the edges');
   h.assert(rows.every((r) => r.full && r.hint.length > 8 && r.h >= 44), 'every row is full width, has a hint and a 44 px target: ' + JSON.stringify(rows));
+  const more = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .sxc-ways button')].map((b) => b.textContent.trim() + ':' + (b.getBoundingClientRect().height >= 40)));
+  h.assert.equal(more.join(' | '), 'Draw a box:true | Outline or colour:true | Bigger view:true', 'the other ways, one line under it');
   const named = await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body .sx-chip-color[aria-label]')].map((b) => b.getAttribute('aria-label')).filter((l) => !/more/i.test(l)));
   h.assert(named.length >= 6 && named.every((l) => !/#/.test(l)), 'colours are named: ' + named.join(', '));
   h.assert(await page.locator('#sx-panel-body', { hasText: 'Soften the edge' }).count() === 1, 'the edge slider says what it does');

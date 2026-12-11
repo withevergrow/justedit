@@ -3263,8 +3263,8 @@
           'Pages with a box are rebuilt as a picture of the page with the boxes burned in. Nothing under a box can be copied or recovered, but text on those pages can no longer be selected. Pages without boxes stay exactly as they are.';
       }
       s2.appendChild(toggleRow('Keep other text selectable', 'When the boxes only cover plain text', SEC.keepText, function (v) { SEC.keepText = v; explain(); }));
-      s2.appendChild(el('div', 'ps-label', 'Quality of pages rebuilt as pictures'));
-      s2.appendChild(segmented([['150', 'Standard'], ['200', 'High'], ['300', 'Best']], String(SEC.dpi), function (v) { SEC.dpi = +v; }, 'Quality'));
+      s2.appendChild(el('div', 'ps-label', 'How sharp the pages with boxes look'));
+      s2.appendChild(segmented([['150', 'Smaller file'], ['200', 'Sharp'], ['300', 'Sharpest']], String(SEC.dpi), function (v) { SEC.dpi = +v; }, 'How sharp the pages with boxes look'));
       explain();
       s2.appendChild(how);
       pane.appendChild(s2);
@@ -3272,10 +3272,21 @@
       var go3 = button('btn btn-ink btn-block sec-run', ic('redact') + '<span>Redact and verify</span>', { 'data-sec-run': 'redact' });
       go3.disabled = !n.boxes;
       go3.addEventListener('click', doRedact);
-      pane.appendChild(go3);
+      /* The one thing to press next stays in view: Add boxes while there are finds to add, then Redact and verify. */
+      if (!n.boxes || pane.querySelector('.sec-stick')) pane.appendChild(go3); else pane.appendChild(stick(go3));
       if (res && res.error) pane.appendChild(errorBox(res.error));
     };
 
+    function stick(b) { var w = el('div', 'sec-stick'); w.appendChild(b); return w; }
+    /* Shows the first find that is ticked: its whole page, so the person sees what will be hidden. */
+    function showFirstFind() {
+      var m = SEC.hits && SEC.hits.matches && (SEC.hits.matches.filter(function (x) { return x.on; })[0] || SEC.hits.matches[0]);
+      var uidv = m && SEC.srcUids && SEC.srcUids[m.page], at = -1;
+      S.pages.forEach(function (r, i) { if (r.uid === uidv) at = i; });
+      if (at < 0) return;
+      if (PS.fitTo) PS.fitTo('page');
+      if (PS.goTo) PS.goTo(at);
+    }
     function findView() {
       var s = el('section', 'ps-sec sec-findbox');
       s.appendChild(el('h3', 'ps-sec-title', 'Find sensitive data'));
@@ -3297,6 +3308,7 @@
         if (SEC.hits.matches) SEC.hits.matches.forEach(function (m) { m.on = !m.possible; });
         render();
         refreshMarks();
+        showFirstFind();
       });
       s.appendChild(b);
       var h = SEC.hits;
@@ -3335,10 +3347,10 @@
         });
         SEC.hits = null;
         SEC.findOpen = false;
-        say(plural(added, 'box', 'boxes') + ' added. Review them on the pages.');
+        if (!(PS.isPhone && PS.isPhone())) say(plural(added, 'box', 'boxes') + ' added. Check them on the pages, then press Redact and verify.');
         render();
       });
-      s.appendChild(addB);
+      s.appendChild(stick(addB));
       return s;
     }
     function paintThumb(canvas, m) {
@@ -3365,7 +3377,9 @@
       body.innerHTML = '<p>' + esc(plural(n.boxes, 'box', 'boxes') + ' on ' + plural(n.pages, 'page') + ' will be removed from a new copy of the file. Your original stays as it is.') + '</p><p class="ps-note">Pages with boxes become pictures of the page, so their text cannot be selected afterwards. Comments, links and form fields under a box are removed too.</p>';
       var ok = PS.dialog ? await PS.dialog({ title: 'Redact for good?', body: body, ok: 'Redact and verify' }) : true;
       if (!ok) return;
+      var sig = null;
       var out = await run('Redacting', async function (progress) {
+        sig = redactSig();
         var src = await currentSource();
         SEC.srcName = src.name;
         var marks = [];
@@ -3376,6 +3390,7 @@
         return API.redact(src.bytes, marks, { dpi: SEC.dpi, label: SEC.label, mode: SEC.keepText ? 'searchable' : 'image', onProgress: progress });
       });
       if (!out) return;
+      SEC.done = out.length && out.report && out.report.verify && out.report.verify.ok && sig && sig === redactSig() ? { sig: sig, bytes: out } : null;
       SEC.results.redact = out.length ? { bytes: out, report: out.report } : { error: out.report.error };
       renderTop();
     }
@@ -3511,11 +3526,27 @@
       if (e.key === 'Escape' && SEC.drawing) { e.stopPropagation(); setDrawing(false); if (S.panel === 'security') render(); }
     }, true);
 
+    /* Everything a redaction depends on, as one string: the file, its pages, every box and how it is drawn, and how many
+       edits there have been. null when the document is not simply the file that was opened: then nothing is assumed. */
+    function redactSig() {
+      if (!isPlain() || (PS.docToolOpts && Object.keys(PS.docToolOpts()).length)) return null;
+      var doc = S.docs[docIds()[0]];
+      if (!doc || !doc._bytes) return null;
+      return JSON.stringify([docIds()[0], doc._bytes.length, PS.editCount ? PS.editCount() : 0, S.pages.map(function (r) {
+        return [r.uid, (SEC.marks[r.uid] || []).map(function (m) { return [m.x, m.y, m.w, m.h]; })];
+      }), SEC.label, SEC.dpi, SEC.keepText]);
+    }
     /* Boxes drawn here are only a preview until "Redact and verify". Save PDF must not look like it applied them. */
     d.addEventListener('click', function (e) {
       var b = e.target.closest && e.target.closest('[data-act="save"]');
       if (!b || !countMarks().boxes || SEC.saveOk) return;
       e.preventDefault(); e.stopPropagation();
+      /* Every one of these boxes was already applied and checked, and nothing has changed since: Save PDF gives that copy. */
+      if (SEC.done && SEC.done.sig === redactSig()) {
+        download(SEC.done.bytes, outName('-redacted'));
+        say('Saved the redacted copy. The information under your boxes is not in it.', 6000);
+        return;
+      }
       var body = el('div', 'sec-confirm', '<p>' + esc(plural(countMarks().boxes, 'redaction box', 'redaction boxes')) + ' are not applied yet. Save PDF keeps everything under them.</p><p class="ps-note">To remove what is under the boxes, use Redact and verify.</p>');
       PS.dialog({ title: 'Redaction not applied', body: body, ok: 'Redact and verify', cancel: 'Save without removing' }).then(function (ok) {
         if (ok) { PS.openPanel('security'); go('redact'); doRedact(); return; }
