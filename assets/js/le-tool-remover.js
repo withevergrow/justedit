@@ -117,7 +117,7 @@
       inp.addEventListener('change', function () { if (inp.checked && m.id !== S.model) { S.model = m.id; cut(m.id); } });
       box.appendChild(row);
     });
-    box.appendChild(h('<p class="tw-note">Larger options for hair and busy photos run in the Design Studio on computers with a recent graphics card.</p>'));
+    box.appendChild(h('<p class="tw-note">The first use also downloads the AI engine (11 MB), once. Larger options for hair and busy photos run in the Design Studio. They need a graphics card this browser can use.</p>'));
   }
   /* Large downloads ask first, with the size. */
   function ask(m) {

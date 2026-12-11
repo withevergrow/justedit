@@ -21,7 +21,7 @@ function data() { return JSON.parse(fs.readFileSync(path.join(ROOT, DATA), 'utf8
 
 /* The section as it sits in a page; rel is the path back to the site root ('' or '../'). */
 const PAGES = {
-  'index.html': { rel: '', cls: 'hp-section lh-agent', id: 'lh-agent', eyebrow: 'For AI coding agents', heading: 'Free for your AI agent. <em>No waiting.</em>', lead: 'JustEdit runs on your own computer, so your agent skips the upload, the queue and the bill. Copy your agent’s block into a new chat and start making.', facts: [['Free', 'No key, no bill per call'], ['Local', 'Files never leave your folder'], ['Fast', '0.25 to 0.6 s a step']], more: ['ai-agents/', 'How agents work with JustEdit'] },
+  'index.html': { rel: '', cls: 'hp-section lh-agent', id: 'lh-agent', eyebrow: 'For AI coding agents', heading: 'Free for your AI agent. <em>No waiting.</em>', lead: 'JustEdit runs on your own computer, so your agent skips the upload, the queue and the bill. Copy your agent’s block into a new chat and start making.', facts: [['Free', 'No key, no bill per call'], ['Local', 'Files never leave your folder'], ['Fast', '0.25 to 0.6 s an edit, once running']], more: ['ai-agents/', 'How agents work with JustEdit'] },
   'recipes/index.html': { rel: '../', cls: 'rl-agent', id: 'rl-agent', eyebrow: 'For AI coding agents', heading: 'Edit photos with your AI agent', lead: 'Copy the block for your coding agent and paste it into a new chat. It can apply recipes, give many photos one look and remove backgrounds on your computer, and it asks what you want first. Nothing is uploaded.' }
 };
 
@@ -47,7 +47,7 @@ const CANS = [
   ['pdf-bundle', 'PDF jobs, start to finish', 'Merge, split, number, stamp and sign PDFs from a short recipe your agent writes once and runs again.', 'format-pdf-workflow', 'The PDF workflow format'],
   ['brand-kit', 'On brand, every time', 'Keep your colours, fonts and logo in one brand file. Your agent checks each design against it.', 'format-brand', 'The brand format'],
   ['bulk-create', 'Many from a spreadsheet', 'Certificates, badges and cards: one template, one row per person, every file made in one run.', 'format-workflow', 'The workflow format'],
-  ['agent-mode', 'Watch it live in the studio', 'Open the studio in agent mode and see each change land. Pause, take over or undo at any time.', 'agent-guide', 'The agent guide']
+  ['agent-mode', 'Watch it live in the studio', 'Ask your agent to link the design: it opens in your browser and you see each change land. Edit it there too, or undo.', 'agent-guide', 'The agent guide']
 ];
 const SAFE = [
   ['Nothing is uploaded', 'The JustEdit tools run on your computer. Your designs, photos and PDFs stay in your folders.'],
@@ -59,7 +59,7 @@ const FAQ = [
   ['What do I need?', 'A coding agent such as Claude Code, Codex, Cursor or Gemini CLI, and Node.js 20 or newer for npx. JustEdit itself is free, with no account and no sign-up.'],
   ['Are my files uploaded?', 'No. The JustEdit tools read and write files on your computer. Your agent\u2019s own service sees what you type in the chat, as it always does, but JustEdit sends nothing anywhere.'],
   ['What can my agent make?', 'Social posts, posters, flyers, slides, thumbnails, invitations and certificates, photos with the background removed, and PDF jobs such as merging, numbering and signing.'],
-  ['Can I watch and step in?', 'Yes. Open the studio in agent mode and each change shows as it happens. Pause, stop, take over or undo whenever you like.'],
+  ['Can I watch and step in?', 'Yes. Ask your agent to link the design: it opens in your browser, each change shows as it happens, and you can edit it there too.'],
   ['My agent is not listed. Will it work?', 'Yes, if it can run commands in a terminal. Copy the Any agent block: it uses the command line, which has the same tools as the MCP server.']
 ];
 

@@ -97,7 +97,7 @@ const TOOLS = [
   },
   {
     name: 'design_render', title: 'Look at a design',
-    description: 'Render a page with the real editor and return it as an image, downscaled to max_edge (default 1024 px) so you can see your work. For the full size give scale (1 = the page\'s own pixels; max_edge then only applies when you give it too). Optionally also save the full-size file with save_to (a PDF has every page unless page is given).',
+    description: 'Render a page with the real editor and return it as an image, downscaled to max_edge (default 1024 px) so you can see your work. For the full size give scale (1 = the page\'s own pixels; max_edge then only applies when you give it too). Optionally also save the full-size file with save_to (a PDF has every page unless page is given): the answer then lists "saved" (file, pages, width, height) and, apart from it, "preview" (the picture returned).',
     inputSchema: { type: 'object', properties: {
       path: PATH,
       page: { type: ['integer', 'string'], description: 'Page index from 0, or a page id. Default 0.' },
@@ -254,8 +254,8 @@ const TOOLS = [
   },
   {
     name: 'design_link', title: 'Open a design live in the browser',
-    description: 'Serve a design to the person: answers "url" (open it, or give it to the person; it carries a short-lived key, so do not paste it into logs) and "localUrl" (the same studio on this computer). Uses a running "justedit serve" for this folder when there is one, else starts one in the background that ends when idle. studio "hosted" opens the studio on https://agents.justedit.io talking to this computer (opt-in).',
-    inputSchema: { type: 'object', properties: { path: PATH, studio: { type: 'string', description: '"local" (default) or "hosted".', enum: ['local', 'hosted'] } }, required: ['path'], additionalProperties: false }
+    description: 'Serve a design to the person: answers "url" (open it, or give it to the person; it carries a short-lived key, so do not paste it into logs) and "localUrl" (the same studio on this computer). Uses a running "justedit serve" for this folder when there is one, else starts one in the background that ends when idle. studio "hosted" opens the studio on https://agents.justedit.io talking to this computer (opt-in). open: true also opens it in the person\'s default browser.',
+    inputSchema: { type: 'object', properties: { path: PATH, open: { type: 'boolean', default: false, description: 'Also open it in the person\'s default browser.' }, studio: { type: 'string', description: '"local" (default) or "hosted".', enum: ['local', 'hosted'] } }, required: ['path'], additionalProperties: false }
   },
   {
     name: 'models_list', title: 'List the AI model files',
@@ -654,11 +654,14 @@ class McpServer {
           const maxEdge = a.scale ? a.max_edge : (a.max_edge || 1024);
           const r = await svc.render(a.path, { page: a.page == null ? 0 : a.page, scale: a.scale, maxEdge, format: a.format || 'png' });
           const p = r.pages[0];
-          const info = { ok: true, page: p.index, width: p.width, height: p.height, mime: p.mime, bytes: p.bytes, ms: r.ms };
+          const shown = { page: p.index, width: p.width, height: p.height, mime: p.mime, bytes: p.bytes };
+          let info = Object.assign({ ok: true }, shown, { ms: r.ms });
           if (a.save_to) {
             const fmt = (/\.(png|jpe?g|webp|pdf)$/i.exec(a.save_to) || [, 'png'])[1].toLowerCase().replace('jpeg', 'jpg');
             const full = await svc.render(a.path, { page: a.page == null ? (fmt === 'pdf' ? undefined : 0) : a.page, format: fmt });
-            info.saved = svc.writeRender(full, a.save_to, fmt).map((f) => this.rel(f.file));
+            /* The file first, at its own size; the smaller picture in this answer is the preview. */
+            const saved = svc.writeRender(full, a.save_to, fmt).map((f) => ({ file: this.rel(f.file), pages: f.pages || 1, width: f.width, height: f.height, mime: f.mime, bytes: f.bytes }));
+            info = { ok: true, saved, preview: shown, ms: r.ms };
           }
           return this.ok(info, [{ type: 'image', data: p.data, mimeType: p.mime }]);
         }
@@ -748,7 +751,8 @@ class McpServer {
           }
           const r = await rs.link(abs);
           /* The key lives only in "url", which the agent opens; nothing here is logged. */
-          return this.ok({ ok: true, id: r.id, file: this.rel(abs), studio: r.studio, url: r.url, localUrl: remote.hideToken(r.localUrl) });
+          const opened = a.open && !process.env.LE_NO_OPEN ? require('./sysexe').openUrl(r.url) : false;
+          return this.ok({ ok: true, id: r.id, file: this.rel(abs), studio: r.studio, url: r.url, localUrl: remote.hideToken(r.localUrl), opened });
         }
         case 'models_list': return this.ok(require('./platform').modelsList({ verify: !!a.verify }));
         case 'models_pull': {

@@ -453,8 +453,8 @@
  },
  "apps.upscale": {
   "title": "Upscale",
-  "short": "Exports your image larger than its original size.",
-  "long": "Upscaling makes the picture bigger while keeping edges smooth. It cannot add real detail that was never captured, so start with the best photo you have.",
+  "short": "Makes a photo 2× or 4× bigger.",
+  "long": "AI detail rebuilds edges and texture; Standard enlarges smoothly with nothing to download. Detail is an estimate of what was there, so start with the best photo you have.",
   "where": [
    "Printing a small photo",
    "Large banners from a phone photo"
@@ -963,7 +963,7 @@
  "cutout.model": {
   "title": "Other quality options",
   "short": "Choose a faster or more detailed cut-out.",
-  "long": "Quick is fast and light. Higher quality options catch hair and fine edges better but download a larger model once and take longer. Each option says what it needs from this device.",
+  "long": "Quick is fast and light. Higher quality options catch hair and fine edges better, take longer, and download a larger file once. Each one shows its size first. One marked Experimental may be slower on this device.",
   "where": [
    "Hair and fur that need fine detail",
    "A slower device that needs the quick option"

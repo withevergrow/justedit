@@ -2,7 +2,7 @@
 /* justedit (aliases: je, le) — the fast path for agents and scripts. See README.md and docs/AGENT-CLI.md. */
 const fs = require('fs');
 const path = require('path');
-const { normPath, plain } = require('./files');
+const { normPath, plain, editDistance: lev } = require('./files');
 const { openUrl } = require('./sysexe');
 const pkg = require('../package.json');
 
@@ -71,7 +71,7 @@ Options for every command
 An option a command does not take is refused (exit 2), never ignored.
 
 Exit codes: 0 ok · 1 invalid design, problems found or refused operations · 2 usage error · 3 browser or engine failure
-Docs: tools/le-cli/README.md and docs/AGENT-CLI.md`,
+Docs: https://justedit.io/docs/AGENT-CLI.md`,
   pdf: `justedit pdf <action> <file.pdf…> [-o out.pdf] [options]
 The PDF Studio's own tools, on this computer (nothing is uploaded). Pages count from 1.
   info <a.pdf…>                       pages, whether it is locked, form fields (names to use with fill)
@@ -105,7 +105,7 @@ without --smallest every cut-out model). The engine never downloads: a missing m
 Each written file reports the model, how much of the photo was kept (coverage), a verdict (good, check or fix), the issues
 found (edge, holes, lost-subject …) and what to try next. --json prints it all.`,
   bulk: `justedit bulk <design.jedesign.json> --csv rows.csv [--output pdf|png|jpg|designs] -o <out.pdf|out.zip> [--name "{{name}}"] [--dry-run]
-Create many: one design per row. The fields are the {{key}} texts in the design (and bound layers, docs/VARIABLES.md);
+Create many: one design per row. The fields are the {{key}} texts in the design (and bound layers, https://justedit.io/docs/VARIABLES.md);
 CSV headers are matched to them by name. pdf writes one PDF with a page per row; png, jpg and designs write a zip.
 --rows '[{"name":"Ana"}]' (or a JSON file) instead of --csv. --dry-run prints the field mapping and row problems only.`,
   new: `justedit new <file> [--size WxH | --preset <name>] [--from <example|file>] [--name <text>] [--background <colour>] [--force]
@@ -123,7 +123,7 @@ Examples:
 Operations: add update remove reorder group ungroup align distribute page.add page.remove page.resize page.sizes page.background
   page.update page.move replace rename text.replace image.fill recipe collage make note.add note.resolve doc.update
   fx.add fx.update fx.remove fx.reorder mask.set adjust.add transform.set   (expert effects: justedit catalog fx)
-  chart.add chart.update chart.data   (charts as data: docs/CHARTS.md; a group layer with "chart": { type, data } is drawn on build and render)
+  chart.add chart.update chart.data   (charts as data: https://justedit.io/docs/CHARTS.md; a group layer with "chart": { type, data } is drawn on build and render)
   qr.add shape.generate   (QR codes; the Shape studio generator: justedit catalog shapegen)
   cutout.shape cutout.brush cutout.clean cutout.refine image.crop   (cut-outs in a file)
   text.fx layer.echo text.behind art.add badge.add features.add layout.stack layout.safe poster.make   (posters: justedit catalog posters / art; text.behind needs "mask" in a file)
@@ -146,7 +146,7 @@ It is run with Node and exports designs made with the builder (require('@witheve
 a list, an object of name: design, or a function returning those. Each is written next to the script as
 <name>.jedesign.json: plain data, the same open format, nothing in it is run when it is opened. Every page of
 every design is then drawn into the output folder (default out/): <name>.png, or <name>-<page>.png for several pages.
-Problems are listed; add "justedit check" for a failing exit code. Guide: docs/DESIGN-AS-CODE.md`,
+Problems are listed; add "justedit check" for a failing exit code. Guide: https://justedit.io/docs/DESIGN-AS-CODE.md`,
   diff: `justedit diff <a.jedesign.json> <b.jedesign.json> [--pixels diff.png] [--page n]
 Lists pages and layers added, removed, moved and changed (with the fields and their old and new values), matched by
 id, so a renamed colour is one line and not a wall of JSON. --pixels also draws both and writes a picture per page
@@ -156,7 +156,7 @@ justedit brand show <brand.jebrand.json>
 check lists where a design leaves its brand: colours outside the palette, fonts outside the brand, text that is hard to
 read on a brand colour, logos that are too small or too close to something. --json adds "fixes": an operation list you
 can pass to apply; --fix applies it and checks again. Exit 1 while problems remain.
-show checks a brand file and prints its colours, fonts, logos, tone and do / don't lines. Format: docs/FORMAT-BRAND.md`,
+show checks a brand file and prints its colours, fonts, logos, tone and do / don't lines. Format: https://justedit.io/docs/FORMAT-BRAND.md`,
   validate: 'justedit validate <file…>   (- reads stdin)\nRefuses unsafe or malformed files with { path, message } errors.',
   show: 'justedit show <file> [--full]\nAn outline of pages and layers; --full prints the normalised file.',
   find: 'justedit find <file> <query>\nLayers whose id, name, type, text, font or image path contains the query.',
@@ -213,7 +213,7 @@ lies inside it. With their browsers. --all stops every one you started; --api <a
 --no-share. A server that does not answer within 6 s is ended.`,
   mcp: `justedit mcp [--root <dir>]
 A Model Context Protocol server on stdio. Only files under --root (default: the current folder) can be read or written.
-Setup for each agent (Claude Code, Codex, Cursor, OpenCode, Antigravity and more): docs/AGENT-SETUP.md`,
+Setup for each agent (Claude Code, Codex, Cursor, OpenCode, Antigravity and more): https://justedit.io/docs/AGENT-SETUP.md`,
   doctor: `justedit doctor [--json] [--prune] [--verify] [--quick]
 Checks Node, finds a browser, starts it headless, renders the hello-world example and proves the network seal
 (--quick, or a running serve for this folder, skips the browser start). Also reports, from local state only:
@@ -314,12 +314,6 @@ function checkFlags(cmd, args) {
   const all = [...ok].filter((k) => k !== 'h');
   const near = (k) => all.filter((x) => (x.length >= 3 && k.length >= 3 && (x.indexOf(k) >= 0 || k.indexOf(x) >= 0)) || lev(x, k) <= 2).sort((x, y) => Math.abs(x.length - k.length) - Math.abs(y.length - k.length))[0];
   throw usage(bad.map((k) => '"' + cmd + '" has no option --' + k + '.' + (near(k) ? ' Did you mean --' + near(k) + '?' : '')).join(' ') + ' Its options: ' + (FLAGS[cmd] || []).map((x) => '--' + x).join(' ') + (FLAGS[cmd] && FLAGS[cmd].length ? '' : '(none)') + ' (and --json, --verbose, --browser, --allow-path, --allow-host).');
-}
-function lev(a, b) {
-  const d = Array.from({ length: a.length + 1 }, (_, i) => [i]);
-  for (let j = 1; j <= b.length; j++) d[0][j] = j;
-  for (let i = 1; i <= a.length; i++) for (let j = 1; j <= b.length; j++) d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-  return d[a.length][b.length];
 }
 
 function out(args, obj, human) {
@@ -433,6 +427,14 @@ function studioArgs(args) {
   args.studio = studio;
   return studio;
 }
+/* catalog <kind> <words> that match nothing: say so, with the nearest names the kind does have. */
+function noMatch(x) {
+  const near = (x.near || []).map((n) => n.preset || n.family || n.id || n.name);
+  return 'No ' + x.kind + ' match "' + x.query + '".' + (near.length ? ' Near ones: ' + near.join(', ') + '.' : '') +
+    (x.kind === 'icons' ? ' Try another word, such as arrow or heart.' : ' See them all: justedit catalog ' + x.kind);
+}
+/* "Wrote a.png (1080×1350)", "Wrote a.pdf (3 pages)". */
+const sizeOf = (f) => (f.pages ? ' (' + f.pages + ' page' + (f.pages === 1 ? '' : 's') + ')' : f.width ? ' (' + f.width + '×' + f.height + ')' : '');
 const fmtBytes = (n) => (n >= 1e9 ? (n / 1e9).toFixed(2) + ' GB' : n >= 1e6 ? (n / 1e6).toFixed(1) + ' MB' : n >= 1e3 ? (n / 1e3).toFixed(0) + ' kB' : n + ' B');
 
 const COMMANDS = {
@@ -479,7 +481,7 @@ const COMMANDS = {
     return withService(args, async (svc) => {
       const r = await B.build(svc, args._, { out: args.out, formats: args.format ? String(args.format).split(',') : null, scale: args.scale, brand: args.brand, quality: args.quality ? Number(args.quality) : undefined });
       const rel = (f) => path.relative(process.cwd(), f);
-      out(args, r, (x) => x.designs.map((d) => (d.generated ? 'Wrote ' + rel(d.file) + '\n' : '') + d.files.map((f) => 'Wrote ' + rel(f.file) + (f.width ? ' (' + f.width + '×' + f.height + ')' : '')).join('\n') +
+      out(args, r, (x) => x.designs.map((d) => (d.generated ? 'Wrote ' + rel(d.file) + '\n' : '') + d.files.map((f) => 'Wrote ' + rel(f.file) + sizeOf(f)).join('\n') +
         (d.problems.length ? '\n' + d.problems.length + ' problem' + (d.problems.length > 1 ? 's' : '') + ' in ' + rel(d.file) + '\n' + fmtProblems(d.problems) : '')).join('\n'));
       return 0;
     });
@@ -534,7 +536,7 @@ const COMMANDS = {
       if (!target && !process.stdout.isTTY && !args.json && r.pages.length === 1) { process.stdout.write(Buffer.from(r.pages[0].data, 'base64')); return 0; }
       if (!target) target = require('./kinds').stem(file) + '.' + (format === 'jpg' ? 'jpg' : format);
       const files = svc.writeRender(r, target, format);
-      out(args, Object.assign({ ok: true, files, ms: r.ms }, warnings.length ? { warnings } : {}), (x) => x.files.map((f) => 'Wrote ' + path.relative(process.cwd(), f.file) + (f.width ? ' (' + f.width + '×' + f.height + ')' : '')).join('\n'));
+      out(args, Object.assign({ ok: true, files, ms: r.ms }, warnings.length ? { warnings } : {}), (x) => x.files.map((f) => 'Wrote ' + path.relative(process.cwd(), f.file) + sizeOf(f)).join('\n'));
       return 0;
     });
   },
@@ -590,6 +592,7 @@ const COMMANDS = {
         if (photos && x.src && !x.items) return (x.copied ? 'Copied ' : 'Already there: ') + path.relative(process.cwd(), x.file) + '\nUse "src": "' + x.src + '" (' + x.width + '×' + x.height + '), e.g.\n  ' + JSON.stringify(x.op);
         if (photos) return (x.items.length ? x.items.map((i) => i.id.padEnd(28) + ' ' + (i.width + '×' + i.height).padEnd(10) + ' ' + i.orientation.padEnd(9) + ' ' + i.alt.slice(0, 90)).join('\n') + (x.total > x.items.length ? '\n… ' + (x.total - x.items.length) + ' more (--limit)' : '') : '') +
           (x.categories ? (x.items.length ? '\n' : '') + 'categories: ' + x.categories.map((c) => c.id + ' (' + c.count + ')').join(', ') : '') + '\n' + x.hint;
+        if (x.items && !x.items.length && x.query && !(x.templates && x.templates.length)) return noMatch(x);
         if (x.effect || x.schema || x.actions) return JSON.stringify(x.effect || x.schema || x.actions, null, 1);
         const items = x.items || [];
         const line = (i) => kind === 'fonts' ? i.family + '  (' + i.category + '; ' + i.weights.join(', ') + ')'
@@ -617,7 +620,7 @@ const COMMANDS = {
         r.rendered = svc.writeRender(rr, args.render, fmt);
       }
       out(args, r, (x) => 'Made ' + path.relative(process.cwd(), x.file) + ' with ' + x.maker + (x.problems.length ? '\n' + fmtProblems(x.problems) : '') +
-        (x.rendered ? '\n' + x.rendered.map((f) => 'Wrote ' + path.relative(process.cwd(), f.file) + (f.width ? ' (' + f.width + '×' + f.height + ')' : '')).join('\n') : ''));
+        (x.rendered ? '\n' + x.rendered.map((f) => 'Wrote ' + path.relative(process.cwd(), f.file) + sizeOf(f)).join('\n') : ''));
       return 0;
     });
   },
@@ -657,6 +660,7 @@ const COMMANDS = {
     }
     const r = P.redactDeep(Object.assign({}, local, { ok: !!eng.ok && local.ok, checks: eng.checks, browser: eng.browser, version: eng.version }));
     out(args, r, (x) => ['justedit ' + pkg.version + ' · Node ' + x.node + ' · ' + x.platform].concat(x.checks.map((c) => (c.ok ? 'ok    ' : 'FAIL  ') + c.name + (c.detail ? '\n      ' + c.detail : '')),
+      x.folderNote ? ['folder       ' + x.folderNote] : [],
       ['model store  ' + x.store.path + '  ' + fmtBytes(x.store.used || 0) + ' of ' + fmtBytes(x.store.max || 0) + (x.store.trusted ? '' : '  (not used)'),
         'models       ' + x.models.filter((m) => m.present).length + ' of ' + x.models.length + ' present' + (args.verify ? ', ' + x.models.filter((m) => m.verified === false).length + ' failed the check' : ''),
         'asset store  ' + (x.assets ? x.assets.path + '  ' + (x.assets.listed ? x.assets.present + ' of ' + x.assets.listed + ' heavy files here, ' + fmtBytes(x.assets.used || 0) + ' of ' + fmtBytes(x.assets.max || 0) + (x.assets.offline ? ', offline' : '') + (x.assets.checkout ? ', checkout ' + x.assets.checkout : '') : 'not needed (every file is in the app folder)') + (x.assets.trusted === false ? '  (not used)' : '') : 'unknown'),

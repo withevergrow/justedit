@@ -1618,7 +1618,7 @@
   }
   try {
     sheetDrv = LE.motion && LE.motion.sheet ? LE.motion.sheet(E.panel, {
-      root: root, prop: '--sheet-h',
+      root: root, prop: '--sheet-h', readers: [E.main],
       max: function () { return S.sheetMax || (S.sheetMax = sheetSnaps().full); },
       /* the canvas area has its new size: one fit (moving with the sheet, the canvas lets go when the sheet rests instead) */
       onReserve: function () { if (CM && CM.moving) return; sheetFree(); refitSoon(0); },
@@ -1635,6 +1635,9 @@
   var tabsRow = -1;
   function sheetTabsH() { if (tabsRow < 0) tabsRow = E.tabs.offsetHeight; return tabsRow; }
   function sheetRoom() { return root.classList.contains('sheet-open') ? parseFloat(root.style.getPropertyValue('--sheet-h')) || 0 : 0; }
+  /* The room is written on the root (what scripts read) and on the two elements whose styles read it, the sheet and the
+     canvas area: WebKit does not pass a changed registered custom property on to a child that only inherits it. */
+  function sheetRoomSet(px) { var v = Math.round(px) + 'px'; [root, E.panel, E.main].forEach(function (n) { if (n && n.style.getPropertyValue('--sheet-h') !== v) n.style.setProperty('--sheet-h', v); }); }
   /* ---------- The canvas moves with the sheet and the panel (scene.holdTo, le-objects.js) ----------
      The scene is held before the layout changes (sheetHold, panelHold); canvasTo then moves and scales the held frame by
      transform to where the page will be at rest, over the motion's own time and curve, and the hold is let go when the
@@ -1711,7 +1714,7 @@
   }
   function sheetOn() { return !!sheetDrv && isPhone(); }
   function setSheet(px, animate, opt) {
-    if (!sheetOn()) { root.classList.toggle('sheet-drag', !animate); root.style.setProperty('--sheet-h', px + 'px'); return; }
+    if (!sheetOn()) { root.classList.toggle('sheet-drag', !animate); sheetRoomSet(px); return; }
     root.classList.toggle('sheet-drag', !animate);
     sheetHold();
     if (animate) sheetDrv.snap(px, opt || {}); else sheetDrv.follow(px);
@@ -1739,7 +1742,7 @@
       if (done) done();
       return;
     }
-    root.style.setProperty('--sheet-h', '0px');
+    sheetRoomSet(0);
     if (done) done();
     setTimeout(placeToast, 330);
   }

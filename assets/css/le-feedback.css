@@ -7,6 +7,9 @@
 :where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="menuitemradio"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], [data-le-down]):where(:not(:disabled, [aria-disabled="true"], [data-fb="off"])):where(:active, [data-le-down]) { scale: var(--le-fb-s, 0.97); transition-duration: 60ms; }
 /* Wide things (cards, rows, drop areas) give less, or they would lurch. */
 :where(.dropzone, .tl-drop, [data-fb="wide"], li > a[href]):active, :where([data-le-down="w"]) { --le-fb-s: 0.985; }
+[data-le-down="i"] { opacity: 0.6; }
+/* Reset by `all: unset` in its own sheet, which beats the rules above. */
+.tl-pg-pick[data-le-down] { scale: 0.985; transition: scale 60ms; }
 /* Controls that already press by transform keep their own amount. */
 :where(.btn, .sx-tb, .sx-iconbtn, .sx-tile, .sx-piece, .sx-chip, .pk-tile, .pk-chip, .pk-sw, .pk-iconbtn, .ps-ib, .ps-tile, .ps-chip, .pa-tile, .tl-chip, .tl-ibtn, .tl-rel, .tl-hub, .icon-btn, .le-icon, .le-search, .le-brand, .le-press, .ls-tile):active { --le-fb-s: 1; }
 /* On a phone sheet a control that changes size under the finger can lose the next tap (studio.css): it dims instead

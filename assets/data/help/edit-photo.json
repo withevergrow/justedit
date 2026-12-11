@@ -2,7 +2,7 @@
  "adjust.removebg": {
   "title": "Remove background",
   "short": "Cut the person or product out of the photo, on this device.",
-  "long": "One tap finds the subject and clears everything behind it. Your original photo is kept, so you can show it again or refine the edges with the brush. The first use downloads a small model.",
+  "long": "One tap finds the subject and clears everything behind it. Your original photo is kept, so you can show it again or refine the edges with the brush. The first use downloads about 16 MB once.",
   "where": [
    "Product photos on a plain page",
    "Profile pictures with a new backdrop",

@@ -33,7 +33,7 @@
   function sizeText(mb) {
     if (!(mb > 0)) return '';
     if (mb < 1) return 'under 1 MB';
-    if (mb < 1000) return 'about ' + (mb < 20 ? Math.round(mb * 10) / 10 : Math.round(mb / 10) * 10) + ' MB';
+    if (mb < 1000) return 'about ' + (mb < 2 ? Math.round(mb * 10) / 10 : Math.round(mb)) + ' MB';
     return 'about ' + (Math.round(mb / 512) / 2 || 0.5) + ' GB';
   }
   function withTimeout(p, ms) {
@@ -312,7 +312,7 @@
       kind: 'browser',
       test: function () { return navigator.gpu && typeof navigator.gpu.requestAdapter === 'function' ? null : false; },
       async: function () { return navigator.gpu.requestAdapter().then(function (a) { return !!a; }); },
-      can: 'use the graphics chip for AI', lack: 'This browser cannot use the graphics chip for AI, so it uses the processor instead.'
+      can: 'use the graphics chip for AI', lack: 'This browser cannot use the graphics chip for AI here.', wanted: 'Runs on the processor here, which takes longer than the graphics chip.'
     },
     'webgl2': {
       kind: 'browser', lazy: true,
@@ -359,8 +359,8 @@
     },
     'touch': { kind: 'device', test: function () { return (navigator.maxTouchPoints || 0) > 0 || 'ontouchstart' in window; }, can: 'use touch', lack: 'This device has no touch screen.' },
     'pointer-fine': { kind: 'device', test: function () { return window.matchMedia ? mq('(any-pointer: fine)') : null; }, can: 'use a mouse or trackpad', lack: 'This device has no mouse or trackpad, so fine placement is by touch.' },
-    'device-memory-4gb': { kind: 'device', test: function () { var m = memoryGB(); return m == null ? null : m >= 4; }, can: 'hold large work in memory', lack: function () { return cap1(env().deviceWord) + ' has less than 4 GB of memory.'; } },
-    'cpu-cores': { kind: 'device', test: function () { var n = cpuCores(); return n == null ? null : n >= 4; }, can: 'work on several things at once', lack: function () { return cap1(env().deviceWord) + ' has fewer than 4 processor cores, so heavy work is slower.'; } },
+    'device-memory-4gb': { kind: 'device', test: function () { var m = memoryGB(); return m == null ? null : m >= 4; }, can: 'hold large work in memory', guess: true, lack: experimentalText },
+    'cpu-cores': { kind: 'device', test: function () { var n = cpuCores(); return n == null ? null : n >= 4; }, can: 'work on several things at once', guess: true, lack: experimentalText },
     'secure-context': { kind: 'site', test: function () { return window.isSecureContext === true; }, can: 'use protected features', lack: 'This page is not on a secure connection, so some features are switched off.' },
     'in-app-browser': { kind: 'site', inferred: true, test: function () { return env().inApp; }, can: '', lack: 'This is an app’s built-in browser, which switches some features off.' },
     'standalone': { live: true, kind: 'site', test: function () { return mq('(display-mode: standalone)') || mq('(display-mode: minimal-ui)') || mq('(display-mode: fullscreen)') || mq('(display-mode: window-controls-overlay)') || navigator.standalone === true; }, can: 'run as an installed app', lack: 'JustEdit is not installed on this device.' },
@@ -379,6 +379,9 @@
     'dom-parser': { kind: 'browser', test: function () { return typeof window.DOMParser === 'function'; }, can: 'read documents', lack: 'This browser cannot read documents.' },
     'font-loading': { kind: 'browser', test: function () { return typeof window.FontFace === 'function' && !!document.fonts; }, can: 'load fonts on demand', lack: 'This browser cannot load fonts on demand, so some text uses a fallback font.' }
   };
+  /* Memory and processor numbers are rounded and capped by browsers, and what a feature needs is an estimate. So they never
+     say "will not work" and never block: at most this one line (docs/SUPPORT.md, "Guesses"). */
+  function experimentalText() { return 'Experimental. It may be slower on ' + env().deviceWord + '.'; }
   /* Capabilities another browser cannot change. */
   function suggestable(cap) { var c = CAPS[cap]; return !!c && c.kind === 'browser' && !!SUPPORT_MATRIX[cap]; }
 
@@ -496,6 +499,7 @@
       wants: list(d.wants),
       memoryMB: typeof d.memoryMB === 'number' && d.memoryMB > 0 ? d.memoryMB : 0,
       downloadMB: typeof d.downloadMB === 'number' && d.downloadMB > 0 ? d.downloadMB : 0,
+      engineMB: typeof d.engineMB === 'number' && d.engineMB > 0 ? d.engineMB : 0,
       note: typeof d.note === 'string' ? d.note.slice(0, 240) : '',
       degraded: typeof d.degraded === 'string' ? d.degraded.slice(0, 240) : (d.degraded === true ? 'A simpler version still works.' : ''),
       url: typeof d.url === 'string' ? d.url : '',
@@ -516,7 +520,7 @@
     { id: 'studio.pdf-export', name: 'Multi-page PDF export', group: 'Design Studio', url: 'studio/', needs: ['canvas-2d'], wants: ['fetch'], memoryMB: 400 },
     { id: 'studio.projects', name: 'Projects and version history', group: 'Design Studio', url: 'studio/', needs: ['indexeddb'], wants: ['compression-stream', 'persistent-storage', 'storage-estimate'], note: 'Designs are saved in this browser only.' },
     { id: 'studio.collage', name: 'Collage', group: 'Design Studio', url: 'studio/?tool=collage', needs: ['canvas-2d', 'fetch'], wants: ['intersection-observer', 'cache-storage'], memoryMB: 400 },
-    { id: 'studio.recipes', name: 'Recipes and batch', group: 'Design Studio', url: 'recipes/', needs: ['canvas-2d'], wants: ['compression-stream'], memoryMB: 400, note: 'Batch runs one photo at a time to save memory. Results download as a zip.' },
+    { id: 'studio.recipes', name: 'Recipes and batch', group: 'Design Studio', url: 'recipes/', needs: ['canvas-2d'], wants: ['compression-stream'], memoryMB: 400, note: 'Batch runs one photo at a time. Results download as a zip.' },
     { id: 'studio.background', name: 'Background photo editing', group: 'Design Studio', url: 'studio/', needs: ['canvas-2d'], wants: ['canvas-filter'], memoryMB: 300 },
     { id: 'studio.stock', name: 'Stock photo search', group: 'Design Studio', url: 'studio/', needs: ['online', 'fetch'], wants: ['createimagebitmap'], note: 'Needs a connection. Searches go to the photo provider you choose.' },
     { id: 'studio.eyedropper', name: 'Pick a colour from the screen', group: 'Design Studio', url: 'studio/', needs: [], wants: ['eyedropper'], note: 'Without it you can still pick colours from your design.' },
@@ -537,7 +541,7 @@
     { id: 'os.share-target', name: 'Receive photos from other apps', group: 'Offline and install', needs: ['share-target'], wants: ['standalone'], note: 'Works once JustEdit is installed.' },
     { id: 'os.file-handlers', name: 'Open files from the file manager', group: 'Offline and install', needs: ['file-handling'], wants: ['standalone'], note: 'Works once JustEdit is installed.' },
     /* On-device AI */
-    { id: 'ai.background-remover', name: 'Background remover', group: 'On-device AI', url: 'studio/?tool=cutout', needs: ['wasm', 'wasm-simd', 'worker', 'offscreen-canvas', 'createimagebitmap'], wants: ['cache-storage'], memoryMB: 400, downloadMB: 5, note: 'Downloads a small model from this site the first time. Larger, sharper options are checked in the studio.' },
+    { id: 'ai.background-remover', name: 'Background remover', group: 'On-device AI', url: 'studio/?tool=cutout', needs: ['wasm', 'wasm-simd', 'worker', 'offscreen-canvas', 'createimagebitmap'], wants: ['cache-storage'], memoryMB: 400, downloadMB: 5, engineMB: 11, note: 'Larger, sharper options are in the studio.' },
     /* Tools */
     { id: 'tool.image-compressor', name: 'Image compressor', group: 'Tools', url: 'image-compressor/', needs: ['canvas-2d'], wants: ['webp-encode'] },
     { id: 'tool.image-converter', name: 'Image converter', group: 'Tools', url: 'image-converter/', needs: ['canvas-2d'], wants: ['webp-encode'] },
@@ -623,10 +627,9 @@
   }
   function capUnknown(cap) {
     var c = CAPS[cap];
-    if (cap === 'device-memory-4gb') return 'This browser does not say how much memory ' + env().deviceWord + ' has.';
-    if (cap === 'cpu-cores') return 'This browser does not say how many processor cores ' + env().deviceWord + ' has.';
-    if (!c || !c.can) return 'We could not tell whether this browser supports everything this needs.';
-    return 'This browser does not say whether it can ' + c.can + '.';
+    if (c && c.guess) return experimentalText();
+    if (!c || !c.can) return 'Experimental here. Try it and see.';
+    return 'This browser does not say whether it can ' + c.can + '. Try it and see.';
   }
 
   function engineOf(os, b) { return os === 'ios' || b === 'safari' ? 'webkit' : b === 'firefox' ? 'gecko' : 'blink'; }
@@ -675,13 +678,16 @@
     var e = env();
     if (!def) return { id: id, name: id, status: 'unknown', reasons: ['This feature has not described what it needs yet.'], missing: [], unknown: [], suggest: [], canForce: true, forced: forced(id), label: LABELS.unknown };
     var reasons = [];
-    var missing = [], unknown = [], softMissing = [], wantMissing = [];
+    var missing = [], unknown = [], softMissing = [], wantMissing = [], guess = false, experimental = false;
     def.needs.forEach(function (cap) {
       var v = has(cap);
       if (v === false) { missing.push(cap); if (!CAPS[cap] || CAPS[cap].inferred) softMissing.push(cap); }
       else if (v !== true) unknown.push(cap);
     });
-    def.wants.forEach(function (cap) { if (has(cap) === false) wantMissing.push(cap); });
+    def.wants.forEach(function (cap) {
+      if (has(cap) !== false) return;
+      if (CAPS[cap] && CAPS[cap].guess) guess = true; else wantMissing.push(cap);
+    });
     var status, tone = null;
     if (missing.length) {
       status = 'unsupported';
@@ -692,38 +698,29 @@
     } else status = 'ok';
     if (status !== 'unsupported' && wantMissing.length) {
       if (status === 'ok') { status = 'limited'; tone = 'limits'; }
-      wantMissing.forEach(function (c) { reasons.push(capLack(c)); });
+      wantMissing.forEach(function (c) { reasons.push((CAPS[c] || {}).wanted || capLack(c)); });
     }
-    /* Memory and processor: estimates only, so at worst "limited" or "unknown", never a block. */
+    /* Memory and processor: guesses only, so never more than "experimental", and never a block or a question (gate). */
     if (def.memoryMB && status !== 'unsupported') {
-      var gb = memoryGB();
-      var word = cap1(e.deviceWord);
-      if (gb != null) {
-        if (gb < 8 && def.memoryMB > gb * 1024 * 0.25) {
-          if (status === 'ok') status = 'limited';
-          tone = 'slow';
-          reasons.push(word + ' may not have enough memory for ' + lowerName(def) + ' (needs ' + sizeText(def.memoryMB) + ').');
-        }
-      } else if (e.mobile && def.memoryMB >= 600) {
-        if (status === 'ok') status = 'unknown';
-        reasons.push(capUnknown('device-memory-4gb') + ' ' + cap1(lowerName(def)) + ' needs ' + sizeText(def.memoryMB) + ', so older devices may struggle.');
-      }
-      var cores = cpuCores();
-      if (cores != null && cores < 4 && def.memoryMB >= 300) {
-        if (status === 'ok') status = 'limited';
-        tone = 'slow';
-        reasons.push(capLack('cpu-cores'));
-      }
+      var gb = memoryGB(), cores = cpuCores();
+      if (gb != null ? gb < 8 && def.memoryMB > gb * 1024 * 0.25 : e.mobile && def.memoryMB >= 600) guess = true;
+      if (cores != null && cores < 4 && def.memoryMB >= 300) guess = true;
+    }
+    if (guess && status !== 'unsupported') {
+      if (status === 'ok') { status = 'limited'; experimental = true; }
+      reasons.push(experimentalText());
     }
     var past = history(id);
     if (past && past.ok && !missing.length) {
       /* It has worked here: that beats any estimate (but not an API that is missing now). */
       status = 'ok';
       tone = null;
+      experimental = false;
       reasons = ['This has worked on ' + e.deviceWord + ' before.'];
     } else if (past && past.fail) {
       if (status === 'ok') status = 'limited';
       tone = 'failed';
+      experimental = false;
       reasons.unshift('This did not work last time on ' + e.deviceWord + '.');
     }
     if (e.inApp && status !== 'ok') reasons.push(capLack('in-app-browser'));
@@ -732,12 +729,11 @@
     if (status === 'unsupported' && degradedPath) reasons.push(def.degraded);
     var sug = status === 'ok' ? [] : suggestFor(def, missing.length ? missing : wantMissing);
     var label = status === 'ok' ? LABELS.ok : status === 'unsupported' ? LABELS.unsupported : status === 'unknown' ? LABELS.unknown :
-      tone === 'failed' ? LABELS.failed : tone === 'slow' ? LABELS.slow : LABELS.limited;
-    return { id: id, name: def.name, group: def.group, status: status, reasons: dedupe(reasons), missing: missing.length ? missing : wantMissing, unknown: unknown, suggest: sug, canForce: canForce, forced: forced(id), label: label, def: def };
+      tone === 'failed' ? LABELS.failed : experimental ? LABELS.experimental : LABELS.limited;
+    return { experimental: experimental || status === 'unknown', id: id, name: def.name, group: def.group, status: status, reasons: dedupe(reasons), missing: missing.length ? missing : wantMissing, unknown: unknown, suggest: sug, canForce: canForce, forced: forced(id), label: label, def: def };
   }
-  function lowerName(def) { return /^[A-Z][a-z]/.test(def.name) && !/^(PDF|AI|QR|JPG|UUID)/.test(def.name) ? 'the ' + def.name.charAt(0).toLowerCase() + def.name.slice(1) : def.name; }
   function dedupe(a) { var seen = {}; return a.filter(function (x) { if (!x || seen[x]) return false; seen[x] = 1; return true; }); }
-  var LABELS = { ok: 'Runs well here', limited: 'Works, with limits', slow: 'May be slow here', unknown: 'Might work here', unsupported: 'Not available in this browser', failed: 'Did not work last time' };
+  var LABELS = { ok: 'Runs well here', limited: 'Works, with limits', experimental: 'Experimental', unknown: 'Experimental', unsupported: 'Not available in this browser', failed: 'Did not work last time' };
 
   function capsOf(id) { var d = defs[id]; return d ? d.needs.concat(d.wants) : []; }
   /* No async probe of this feature is still to run. */
@@ -747,6 +743,8 @@
 
   /* ---------- Gate ---------- */
   var openGate = null;
+  /* A guess about memory or speed never stands between a person and the feature: it runs. */
+  function runsAtOnce(r) { return r.status === 'ok' || (r.canForce && r.forced) || (r.status === 'limited' && r.experimental); }
   function gate(id, opts) {
     opts = opts || {};
     var run = typeof opts.run === 'function' ? opts.run : function () {};
@@ -758,10 +756,10 @@
        still see the user gesture. */
     if (settled(id)) {
       var now = check(id);
-      if (now.status === 'ok' || (now.canForce && now.forced)) return go();
+      if (runsAtOnce(now)) return go();
     }
     return checkAsync(id).then(function (r) {
-      if (r.status === 'ok' || (r.canForce && r.forced)) return go();
+      if (runsAtOnce(r)) return go();
       return new Promise(function (resolve, reject) {
         showGate(r, opts, function (choice, device) {
           if (choice === 'run') {
@@ -790,7 +788,7 @@
   };
   var HEAD = {
     limited: 'This works here, with limits',
-    unknown: 'This may not work here',
+    unknown: 'Experimental on this device',
     unsupported: 'Not available in this browser'
   };
   function showGate(r, opts, done) {
@@ -800,7 +798,7 @@
     /* The feature's own way round (e.g. "Download instead") is the safest choice when it cannot run here. */
     var fbPrimary = !!fb && (r.status === 'unsupported' || !r.canForce);
     var fbBtn = fb ? '<button type="button" class="lp-btn' + (fbPrimary ? ' lp-primary' : '') + '" data-ls-fallback>' + esc(fb) + '</button>' : '';
-    var sub = r.label === LABELS.failed ? 'It did not work last time on ' + env().deviceWord + '.' : r.label === LABELS.slow ? 'It may be slow on ' + env().deviceWord + '.' : HEAD[r.status] || '';
+    var sub = r.label === LABELS.failed ? 'It did not work last time on ' + env().deviceWord + '.' : HEAD[r.status] || '';
     var primaryRuns = r.status === 'limited' || (r.status === 'unknown' && r.canForce);
     var runLabel = r.status === 'limited' && r.label !== LABELS.failed ? 'Continue' : 'Try anyway';
     var sug = r.suggest.map(function (s) {
@@ -812,7 +810,7 @@
       '<div class="ls-gate-body">' +
         '<ul class="ls-reasons">' + r.reasons.map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
         (sug ? '<ul class="ls-suggest">' + sug + '</ul><button type="button" class="lp-btn lp-btn-sm ls-copylink" data-ls-copylink>' + ICON.copy + 'Copy link to open it there</button>' : '') +
-        (r.canForce && r.status !== 'limited' ? '<p class="ls-force-note">' + (r.status === 'unsupported' ? 'You can still try. If it does not work, nothing is lost.' : 'You can try it. If it does not work, nothing is lost and we will remember.') + '</p>' : '') +
+        (r.canForce && r.status !== 'limited' ? '<p class="ls-force-note">' + (r.status === 'unsupported' ? 'You can still try. Your work stays as it is.' : 'Try it. Your work stays as it is.') + '</p>' : '') +
         (r.canForce ? '<label class="ls-remember"><input type="checkbox" data-ls-never> <span>Don’t ask again on this device</span></label>' : '') +
       '</div>' +
       '<div class="lp-actions">' +
@@ -874,9 +872,11 @@
   }
 
   /* ---------- Badges and inline states ---------- */
+  /* "Experimental" is calm: it takes the neutral colour, never the warning one. */
+  function look(r) { return r.experimental && r.status === 'limited' ? 'unknown' : r.status; }
   function badge(id) {
     var r = check(id);
-    var el = h('<span class="ls-badge ls-' + r.status + '" data-le-badge-for="' + esc(id) + '">' + ICON[r.status] + '<span>' + esc(r.label) + '</span></span>');
+    var el = h('<span class="ls-badge ls-' + look(r) + '" data-le-badge-for="' + esc(id) + '">' + ICON[look(r)] + '<span>' + esc(r.label) + '</span></span>');
     el.title = r.reasons.join(' ');
     return el;
   }
@@ -954,12 +954,12 @@
     var installed = has('standalone') || !!(window.LEPwa && LEPwa.isInstalled && safeCall(LEPwa.isInstalled));
     var rows = [
       ['Browser', (e.inApp ? 'An app’s built-in browser' : (BROWSER_NAMES[e.browser] || 'Unknown browser') + (e.version ? ' ' + e.version : '')) + ' on ' + e.osName + (e.osVersion ? ' ' + e.osVersion : '')],
-      ['Memory', gb == null ? 'Not reported by this browser' : 'About ' + gb + ' GB' + (gb >= 8 ? ' or more' : '')],
-      ['Processor', cores == null ? 'Not reported by this browser' : cores + ' cores'],
+      ['Memory', gb == null ? 'Not reported by this browser' : gb + ' GB' + (gb >= 8 ? ' or more' : '') + ', rounded by the browser'],
+      ['Processor', cores == null ? 'Not reported by this browser' : cores + ' cores reported by the browser'],
       ['Storage', st ? 'About ' + fmtBytes(Math.max(0, st.quota - st.usage)) + ' free (' + fmtBytes(st.usage) + ' used)' : 'Not reported by this browser'],
       ['Installed', installed ? 'Yes' : 'No'],
       ['Screen', (has('touch') ? 'Touch' : 'No touch') + (has('pointer-fine') ? ', mouse or trackpad' : '')],
-      ['Largest image', 'About ' + Math.floor(maxCanvas().area / 1e6) + ' megapixels']
+      ['Largest image', 'Up to about ' + Math.floor(maxCanvas().area / 1e6) + ' megapixels']
     ];
     return rows;
   }
@@ -986,8 +986,8 @@
     return out;
   }
   function counts(rs) {
-    var c = { ok: 0, limited: 0, unknown: 0, unsupported: 0 };
-    rs.forEach(function (r) { c[r.status]++; });
+    var c = { ok: 0, limited: 0, experimental: 0, unknown: 0, unsupported: 0 };
+    rs.forEach(function (r) { c[r.status === 'limited' && r.experimental ? 'experimental' : r.status]++; });
     return c;
   }
   function reportText() {
@@ -996,11 +996,11 @@
       var lines = ['JustEdit device check', 'Date: ' + new Date().toISOString().slice(0, 10), 'Address: ' + location.origin + location.pathname, ''];
       deviceSummary(x[1]).forEach(function (r) { lines.push(r[0] + ': ' + r[1]); });
       var c = counts(rs);
-      lines.push('', 'Summary: ' + c.ok + ' run well, ' + c.limited + ' with limits, ' + c.unknown + ' uncertain, ' + c.unsupported + ' not available');
+      lines.push('', 'Summary: ' + c.ok + ' run well, ' + c.limited + ' with limits, ' + (c.experimental + c.unknown) + ' experimental, ' + c.unsupported + ' not available');
       grouped(rs).forEach(function (g) {
         lines.push('', g.name);
         g.items.forEach(function (r) {
-          lines.push('  [' + r.status + '] ' + r.name + (r.forced ? ' (tried anyway: ' + r.forced + ')' : ''));
+          lines.push('  [' + (r.experimental ? 'experimental' : r.status) + '] ' + r.name + (r.forced ? ' (tried anyway: ' + r.forced + ')' : ''));
           r.reasons.forEach(function (s) { lines.push('      ' + s); });
           if (r.missing.length) lines.push('      missing: ' + r.missing.join(', '));
           if (r.unknown.length) lines.push('      not reported: ' + r.unknown.join(', '));
@@ -1019,8 +1019,7 @@
   function rowHTML(r) {
     var d = r.def || {};
     var meta = [];
-    if (d.downloadMB) meta.push('Downloads ' + sizeText(d.downloadMB) + ' the first time');
-    if (d.memoryMB >= 300) meta.push('Uses ' + sizeText(d.memoryMB) + ' of memory');
+    if (d.downloadMB) meta.push('Downloads ' + sizeText(d.downloadMB) + ' once' + (d.engineMB ? ', plus the AI engine (' + sizeText(list(d.wants).indexOf('webgpu') >= 0 && has('webgpu') === true ? 29 : d.engineMB) + ' once, shared by the AI tools)' : ''));
     var reasons = r.status === 'ok' ? (r.reasons.length ? r.reasons : []) : r.reasons;
     /* Short form here; the full sentence is in "Works better in" and in the gate. */
     var named = r.suggest.filter(function (s) { return s.browser; }).map(function (s) { return s.browser; });
@@ -1030,9 +1029,9 @@
       (named.length ? (upd ? ' Also works in ' : 'Works in ') + joinAnd(named) + ' on ' + env().deviceWord + '.' : comp ? (upd ? ' Also works on a computer.' : 'Works on a computer.') : '');
     var sug = sugText ? '<p class="ls-row-sug">' + esc(sugText) + '</p>' : '';
     var name = d.url && !/^labs\//.test(d.url) ? '<a href="' + esc(BASE + d.url) + '">' + esc(r.name) + '</a>' : esc(r.name);
-    return '<li class="ls-row ls-' + r.status + '" data-feature="' + esc(r.id) + '">' +
-      '<span class="ls-ic">' + ICON[r.status] + '</span>' +
-      '<div class="ls-row-main"><div class="ls-row-top"><b>' + name + '</b><span class="ls-pill ls-' + r.status + '">' + esc(r.label) + '</span></div>' +
+    return '<li class="ls-row ls-' + look(r) + '" data-feature="' + esc(r.id) + '">' +
+      '<span class="ls-ic">' + ICON[look(r)] + '</span>' +
+      '<div class="ls-row-main"><div class="ls-row-top"><b>' + name + '</b><span class="ls-pill ls-' + look(r) + '">' + esc(r.label) + '</span></div>' +
       (reasons.length ? '<ul class="ls-row-why">' + reasons.map(function (s) { return '<li>' + esc(s) + '</li>'; }).join('') + '</ul>' : '') +
       sug +
       ((d.note || meta.length) ? '<p class="ls-row-note">' + esc([d.note].concat(meta).filter(Boolean).join(' · ')) + '</p>' : '') +
@@ -1056,7 +1055,7 @@
           '<dl class="ls-dl">' + summary.map(function (r) { return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>'; }).join('') + '</dl>' +
           '<p class="ls-counts"><span class="ls-ok">' + ICON.ok + c.ok + ' run well</span>' +
             (c.limited ? '<span class="ls-limited">' + ICON.limited + c.limited + ' with limits</span>' : '') +
-            (c.unknown ? '<span class="ls-unknown">' + ICON.unknown + c.unknown + ' uncertain</span>' : '') +
+            (c.experimental + c.unknown ? '<span class="ls-unknown">' + ICON.unknown + (c.experimental + c.unknown) + ' experimental</span>' : '') +
             (c.unsupported ? '<span class="ls-unsupported">' + ICON.unsupported + c.unsupported + ' not available</span>' : '') + '</p>' +
           (e.inApp ? '<p class="ls-inapp">' + esc(capLack('in-app-browser')) + ' Open this page in ' + (e.os === 'ios' ? 'Safari' : e.os === 'android' ? 'Chrome' : 'your browser') + ' for the full app.</p>' : '') +
         '</section>' +

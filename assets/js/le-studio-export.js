@@ -31,8 +31,7 @@
     'media-recorder': function () { return typeof window.MediaRecorder === 'function'; },
     'canvas-capture-stream': function () { return !!(window.HTMLCanvasElement && HTMLCanvasElement.prototype.captureStream); },
     'media-recorder-mp4': function () { return !!(window.MediaRecorder && MediaRecorder.isTypeSupported && MediaRecorder.isTypeSupported('video/mp4')); },
-    'webcodecs-video-encoder': function () { return typeof window.VideoEncoder === 'function'; },
-    'device-memory-4gb': function () { return navigator.deviceMemory == null ? null : navigator.deviceMemory >= 4; }
+    'webcodecs-video-encoder': function () { return typeof window.VideoEncoder === 'function'; }
   };
   var WHY = {
     'web-share-files': 'This browser cannot hand files to other apps.',
@@ -40,8 +39,7 @@
     'media-recorder': 'This browser cannot record video from the page.',
     'canvas-capture-stream': 'This browser cannot record the canvas.',
     'media-recorder-mp4': 'Videos will be WebM, which some apps do not accept.',
-    'webcodecs-video-encoder': 'Video encoding falls back to the slower recorder.',
-    'device-memory-4gb': 'This device may be short of memory for large exports.'
+    'webcodecs-video-encoder': 'Video encoding falls back to the slower recorder.'
   };
   var SUGGEST = {
     'export.share': [{ browser: 'Safari on iPhone and Mac, Chrome on Android, Edge on Windows', reason: 'They open the share sheet with files.' }],
@@ -87,7 +85,7 @@
     var r = check(id);
     if (r.status === 'ok' || r.status === 'limited') return safe();
     var box = c.h('<div class="sxe-gate"></div>');
-    box.appendChild(c.h('<p>' + c.esc(r.status === 'unsupported' ? 'Not available in this browser.' : 'This browser may not support this.') + '</p>'));
+    box.appendChild(c.h('<p>' + c.esc(r.status === 'unsupported' ? 'Not available in this browser.' : 'Experimental in this browser.') + '</p>'));
     if (r.reasons.length) box.appendChild(c.h('<ul>' + r.reasons.map(function (t) { return '<li>' + c.esc(t) + '</li>'; }).join('') + '</ul>'));
     (r.suggest || []).forEach(function (s) { box.appendChild(c.h('<p class="sxe-muted">Works in ' + c.esc(s.browser) + '. ' + c.esc(s.reason || '') + '</p>')); });
     var row = c.h('<div class="sxe-gate-act"></div>');
@@ -1147,7 +1145,7 @@
     n.querySelector('button').onclick = function () { signal.cancelled = true; n.querySelector('span').textContent = 'Stopping…'; };
     host.appendChild(n);
     return {
-      set: function (f, text) { n.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; if (text) n.querySelector('span').textContent = text; },
+      set: function (f, text) { if (window.LE && LE.fb) LE.fb.progress(null, f); n.querySelector('i').style.width = Math.round(Math.max(0, Math.min(1, f)) * 100) + '%'; if (text) n.querySelector('span').textContent = text; },
       done: function () { n.remove(); }
     };
   }

@@ -124,8 +124,8 @@ Classic sharper or Classic smallest by quality, then speed; High accuracy only w
 
 ### Sizes per option and language route
 
-1 MB = 1,048,576 bytes. The standard reader adds onnxruntime-web (`assets/vendor/ort/`, 2.8 MB, or the WebGPU build, 6.9 MB,
-for the medium line finder where `LE.support` reports WebGPU). The classic engine is 3.7 MB (`assets/vendor/tesseract/`).
+1 MB = 1,048,576 bytes. The standard reader adds onnxruntime-web (`assets/vendor/ort/`, 10.7 MB, or the WebGPU build, 27.4 MB,
+for the medium line finder where `LE.support` reports WebGPU). The classic engine is 3.7 MB (`assets/vendor/tesseract/`). The engine is sent uncompressed (CloudFront compresses up to 10 MB), so add 7.9 MB (20.5 MB with WebGPU) to the engine figures below.
 
 | Route | Quick | Balanced | Most accurate |
 |---|---|---|---|

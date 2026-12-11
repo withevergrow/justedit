@@ -33,7 +33,7 @@
   };
 
   var defs = global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || [];
-  var DEF = { id: DL_ID, name: 'Open iPhone photos (HEIC)', group: 'Design Studio', needs: ['wasm', 'worker'], wants: ['cache-storage'], memoryMB: 250, downloadMB: 1.4, note: 'Optional download (libheif with libde265, LGPL-3.0), only in browsers that cannot open HEIC themselves. About 250 MB for a 12-megapixel photo.' };
+  var DEF = { id: DL_ID, name: 'Open iPhone photos (HEIC)', group: 'Design Studio', needs: ['wasm', 'worker'], wants: ['cache-storage'], memoryMB: 250, downloadMB: 1.4, note: 'Optional download (libheif with libde265, LGPL-3.0), only in browsers that cannot open HEIC themselves.' };
   if (!defs.some(function (x) { return x.id === DEF.id; })) defs.push(DEF);
   if (LE.support && LE.support.define) { try { LE.support.define(DEF); } catch (e) {} }
 

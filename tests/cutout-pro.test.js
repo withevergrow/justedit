@@ -106,14 +106,14 @@ cases['pro options load only when the options are opened, and speak plainly'] = 
 };
 
 cases['device classes: ladder, folds and "Try anyway" follow what the device can run'] = async ({ browser, base, h }) => {
-  /* A computer without WebGPU: pro options folded under "Needs a more powerful device", no Try anyway (it cannot run). */
+  /* A computer without WebGPU: pro options folded under "Cannot run in this browser", no Try anyway (it cannot run). */
   let page = await studio(browser, base, h, { gpu: 'none' });
   await openOptions(page);
   let list = await cards(page);
   h.assert.equal(byGroup(list, 'ladder').join(','), 'u2netp,u2net-int8', 'No-GPU ladder');
   h.assert.equal(byGroup(list, 'weak').sort().join(','), 'ben2,birefnet,birefnet-lite');
   list.filter((c) => c.group === 'weak').forEach((c) => {
-    h.assert(/Needs a computer with a recent graphics card/.test(c.text), 'Weak line: ' + c.text);
+    h.assert(/needs a graphics card that this browser can use, and none was found/.test(c.text), 'Weak line: ' + c.text);
     h.assert(!c.tryAnyway, 'Try anyway offered for a certain no: ' + c.id);
   });
   h.assert(await page.evaluate(() => !document.querySelector('.sxc-weak').open), 'The fold starts closed');
@@ -124,17 +124,18 @@ cases['device classes: ladder, folds and "Try anyway" follow what the device can
   await openOptions(page);
   list = await cards(page);
   h.assert.equal(byGroup(list, 'weak').sort().join(','), 'ben2,birefnet,birefnet-lite', 'Old GPU');
-  h.assert(/too old/.test(await page.evaluate(() => document.querySelector('.sxc-opt[data-model="birefnet"] .sxc-about').textContent)), 'Reason in About');
+  h.assert(/lacks a feature this option needs/.test(await page.evaluate(() => document.querySelector('.sxc-opt[data-model="birefnet"] .sxc-about').textContent)), 'Reason in About');
   await page.context().close();
 
-  /* A 4 GB phone with a modern graphics chip: the small large option runs, the big ones are folded with Try anyway. */
+  /* A 4 GB phone with a modern graphics chip: nothing is folded away on a guess. The big ones are
+     offered, marked experimental, and never picked on their own. */
   page = await studio(browser, base, h, { vp: 'small', mem: 4 });
   await openOptions(page);
   list = await cards(page);
   h.assert.equal(byGroup(list, 'ladder')[0], 'u2netp');
-  const weak = list.filter((c) => c.group === 'weak');
-  h.assert(weak.some((c) => c.id === 'birefnet'), 'Best detail should be folded on a 4 GB phone: ' + JSON.stringify(list.map((c) => [c.id, c.group])));
-  weak.forEach((c) => h.assert(c.tryAnyway && /May be too much for this phone/.test(c.text), 'Weak on phone: ' + c.text));
+  h.assert.equal(list.filter((c) => c.group === 'weak').length, 0, 'Folded on a guess: ' + JSON.stringify(list.map((c) => [c.id, c.group])));
+  const heavy = list.find((c) => c.id === 'birefnet');
+  h.assert(heavy && /Experimental\. It may be slower on this phone/.test(heavy.text) && !/memory|may not|too much/i.test(heavy.text), 'Best on a phone: ' + JSON.stringify(heavy));
   h.assert(PRO.indexOf(await page.evaluate(() => LEStudioCutout.state().recommended)) < 0, 'A large option recommended on a phone');
   h.assert(await h.noOverflow(page), 'Sideways scroll at 360 px');
   const small = await page.evaluate(() => [...document.querySelectorAll('.sxc-pick[role="radio"], .sxc-fold > summary, .sxc-other > summary, .sxc-link')]
@@ -176,7 +177,7 @@ cases['a copy of the app without the large files says so instead of failing'] = 
 cases['large download: asks first, refuses without space, cancel keeps nothing, a failed run recovers'] = async ({ browser, base, h }) => {
   const page = await studio(browser, base, h);
   await openOptions(page);
-  const BYTES = 70000000;   /* over the 60 MB automatic limit (docs/DOWNLOADS.md) */
+  const BYTES = 70000000;   /* plus the 11 MB engine; */   /* over the 60 MB automatic limit (docs/DOWNLOADS.md) */
   /* This case covers the remover's own question (.sxc-confirm), used where the shared download manager is not on the
      page. With LE.downloads present the manager asks instead (its sheet; covered by "download policy … shared manager
      used"), and the run waited on that unanswered sheet until the 90 s limit. */
@@ -202,7 +203,7 @@ cases['large download: asks first, refuses without space, cancel keeps nothing, 
   await page.evaluate(() => LEStudioCutout.run(null, { model: 'fake-pro' }));
   await page.waitForSelector('.sxc-confirm');
   const ask = await page.textContent('.sxc-confirm');
-  h.assert(/Large one-time download \(about 7\d MB\)/.test(ask) && /Best on Wi-Fi/.test(ask) && /nothing half-finished is kept/.test(ask), 'Confirm text: ' + ask);
+  h.assert(/Large one-time download \(about 8\d MB\)/.test(ask) && /Best on Wi-Fi/.test(ask) && /nothing half-finished is kept/.test(ask), 'Confirm text: ' + ask);
   h.assert(!JARGON.test(ask), 'Jargon in the question: ' + ask);
   h.assert(!page.proHits.some((x) => /^GET fake/.test(x)), 'Fetched before consent');
   await page.click('.sxc-confirm-no');
@@ -287,7 +288,7 @@ cases['download policy: quality first, quiet small downloads, better one fetched
   });
   h.assert(seen.log.pick && seen.log.pick.length && seen.log.pick.every((o) => o.id && typeof o.quality === 'number' && typeof o.speed === 'number' && o.bytes > 0 && o.supportId && typeof o.cached === 'boolean'), 'pick() options: ' + JSON.stringify(seen.log.pick));
   h.assert.equal(seen.picked, 'u2net_human_seg-int8', 'pick() decides the automatic option');
-  h.assert(seen.log.request.some((r) => r.id === 'u2net_human_seg-int8' && r.kind === 'model' && r.bytes === 44212602 && r.name && !/u2net|onnx/i.test(r.name)), 'request(): ' + JSON.stringify(seen.log.request));
+  h.assert(seen.log.request.some((r) => r.id === 'u2net_human_seg-int8' && r.kind === 'model' && (r.bytes === 44212602 || r.bytes === 44212602 + 11210254) && r.name && !/u2net|onnx/i.test(r.name)), 'request(): ' + JSON.stringify(seen.log.request));
   h.assert(seen.after === null && !seen.cached, 'A declined request must not download or change the design: ' + JSON.stringify(seen));
   h.assert.noErrors(page);
 };

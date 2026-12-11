@@ -348,7 +348,7 @@ cases['Design Studio: the dialog on a phone: the picture on top, Library and Set
     h.assert(await page.isVisible('.sxml-host .sx-lab-lib'), 'and back');
     const foot = await page.evaluate(() => Array.from(document.querySelectorAll('.sx-modal-foot .sx-lab-btn')).filter((b) => b.offsetParent).map((b) => Math.round(b.getBoundingClientRect().top)));
     h.assert(foot.length === 3 && new Set(foot).size === 1, 'Copy, Download and Add to design sit in one row: ' + foot);
-    const small = await page.evaluate(() => Array.from(document.querySelectorAll('.sxml-card button')).filter((b) => b.offsetParent && b.getBoundingClientRect().height < 40 && !b.closest('.sx-lab-sec-h, summary')).map((b) => b.textContent.trim()).slice(0, 5));
+    const small = await page.evaluate(() => Array.from(document.querySelectorAll('.sxml-card button')).filter((b) => b.offsetParent && b.offsetHeight < 40 && !b.closest('.sx-lab-sec-h, summary')).map((b) => b.textContent.trim()).slice(0, 5));
     h.assert(!small.length, 'nothing smaller than 40 px to tap: ' + small.join(', '));
     h.assert(await reads(h, page, '.sx-modal-foot [data-mu="add"]'), 'the primary button reads in ' + theme);
     await h.noOverflow(page);

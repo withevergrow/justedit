@@ -93,7 +93,7 @@ function instrument() {
       var shown = null;
       /* (a hold longer than 120 ms pauses the fade until the release) */
       ov.forEach(function (o) { var at = r.tc && r.td && r.tc - r.td > 120 ? Math.max(o.at, r.tc + 30) : o.at; if (!/is-new/.test(o.cls) && (o.gone == null || o.gone > at) && (shown == null || at < shown)) shown = at; });
-      return { td: r.td || null, tc: r.tc || null, frame: !!r.frame, press: r.b != null && r.a !== r.b, active: !!r.active, first: first, shown: shown, busyAt: r.busyAt || null,
+      return { land: window.LE && LE.fb ? LE.fb.stats.land : 0, eaten: window.LE && LE.fb ? LE.fb.stats.eaten : 0, td: r.td || null, tc: r.tc || null, frame: !!r.frame, press: r.b != null && r.a !== r.b, active: !!r.active, first: first, shown: shown, busyAt: r.busyAt || null,
         focus: document.activeElement !== r.focus, now: performance.now(), dog: window.LE && LE.fb ? LE.fb.stats.dog : 0 };
     },
     idle: function () { return !(window.LE && LE.fb && LE.fb.pending().length) && !document.querySelector('.le-fb:not(.is-out):not(.is-ok):not(.is-new):not(.is-bad)'); },
@@ -165,7 +165,7 @@ function surfaces() {
   TOOLS_Q.forEach((id) => S.push({ name: 'studio-tool-' + id, url: '/studio/?tool=' + id, prep: async (p) => { await studioReady(p); await p.waitForTimeout(2500); }, root: 'dialog[open], .sl-lab, .lab, #sx-panel, .sx-pop, .bw, .bn' }));
   let makers = [];
   try { makers = JSON.parse(fs.readFileSync(path.join(ROOT, 'assets/data/makers-index.json'), 'utf8')).map((m) => m.id); } catch (e) {}
-  makers.filter((_, i) => i % 8 === 0).forEach((id) => S.push({ name: 'studio-maker-' + id, url: '/studio/?make=' + id, prep: async (p) => { await studioReady(p); await p.waitForTimeout(2500); }, root: '#sx-panel, dialog[open], .mk, .sx-pop' }));
+  makers.filter((_, i) => arg('lean', false) ? i % 8 === 0 : true).forEach((id) => S.push({ name: 'studio-maker-' + id, url: '/studio/?make=' + id, prep: async (p) => { await studioReady(p); await p.waitForTimeout(2500); }, root: '#sx-panel, dialog[open], .mk, .sx-pop' }));
   S.push({ name: 'pdf-start', url: '/pdf-studio/', prep: (p) => p.waitForFunction(() => window.PS || window.LEPdfStudio, null, { timeout: 60000 }).catch(() => {}) });
   const pdfOpen = async (p) => {
     await p.waitForFunction(() => window.PS && window.LE && window.LE.pdf && window.PS.addFiles, null, { timeout: 60000 });
@@ -235,7 +235,10 @@ async function run(o) {
   let base = o.base || arg('base', ''), server = null;
   if (!base) { const s = await h.serve(); base = s.base; server = s.server; }
   fs.mkdirSync(SHOTS, { recursive: true });
-  const browser = o.browser || await chromium.launch();
+  /* --browser webkit: the same presses in WebKit. It has no CPU or network throttle and no held touch, so the press is a
+     held mouse button at the same point and the page runs at full speed. */
+  const WK = (o.browserName || arg('browser', 'chromium')) === 'webkit';
+  const browser = o.browser || await (WK ? require('playwright').webkit : chromium).launch();
   const vp = h.VIEWPORTS[VP];
   const helper = await (await browser.newContext()).newPage();
   const list = surfaces().filter((s) => !ONLY || ONLY.test(s.name)).filter((_, i) => i % SHARD[1] === SHARD[0]);
@@ -257,7 +260,11 @@ async function run(o) {
     page.on('dialog', (d) => d.dismiss().catch(() => {}));
     page.on('filechooser', () => {});
     page.setDefaultTimeout(15000);
-    const cdp = await ctx.newCDPSession(page);
+    const cdp = !WK ? await ctx.newCDPSession(page) : { send: async (m, a) => {
+      if (m === 'Page.captureScreenshot') return { data: (await page.screenshot()).toString('base64') };
+      if (m === 'Input.dispatchTouchEvent') { if (a.type === 'touchStart') { await page.mouse.move(a.touchPoints[0].x, a.touchPoints[0].y); await page.mouse.down(); } else if (a.type === 'touchEnd') await page.mouse.up(); }
+      return {};
+    } };
     const sres = { surface: S.name, url: S.url, items: [], skipped: '' };
     results.push(sres);
     const load = async () => {
@@ -316,7 +323,7 @@ async function run(o) {
         if (!r) { item.left = true; item.ms = Date.now() - tUp; }
         else {
           const ref = r.tc || r.td || 0;
-          item.press = r.press;
+          item.press = r.press; item.land = r.land; item.eaten = r.eaten;
           item.frame = r.frame;
           item.change = r.first != null ? Math.round(r.first - ref) : null;
           item.busy = r.shown != null ? Math.round(r.shown - ref) : null;

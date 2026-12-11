@@ -578,7 +578,7 @@ cases['nothing is fetched or stored before the person starts; plan() only looks'
   h.assert.equal(JSON.stringify(p.files.map((f) => f.id)), JSON.stringify(['ppocr6-small-det', 'ppocr6-small-rec', 'ppocr6-small-rec-dict', 'ppocr5-arabic-rec', 'ppocr5-arabic-rec-dict', 'ai-engine']));
   h.assert(p.files.every((f) => f.cached === false) && p.notCached === p.bytes && p.bytes > 40e6, 'plan sizes: ' + JSON.stringify(p));
   const m = await page.evaluate(() => LE.ocrPaddle.plan({ langs: ['eng'], tier: 'medium', webgpu: true }));
-  h.assert(m.bytes > 139e6 && m.bytes < 150e6, 'high accuracy about 139 MB + engine: ' + m.bytes);
+  h.assert(m.bytes > 139e6 && m.bytes < 170e6, 'high accuracy about 139 MB + engine: ' + m.bytes);
   h.assert.equal((await engineRequests(page)).length, 0, 'plan() fetched something');
   h.assert.equal(await page.evaluate(() => caches.has('le-models-v1')), false, 'plan() created the model cache');
   h.assert.noErrors(page);
@@ -795,7 +795,7 @@ cases['the download question counts the classic data and the engine, and fails c
   });
   h.assert.equal(r.e1, 'needs-download');
   h.assert.equal(r.asked[0].id, 'ocr-small-hin', 'the question id names the tier and languages');
-  h.assert(r.asked[0].bytes >= r.files + 5e6 + 2.9e6 - 1, 'models + engine + classic data: ' + JSON.stringify(r));
+  h.assert(r.asked[0].bytes >= r.files + 5e6 + 11210254 - 1, 'models + engine + classic data: ' + JSON.stringify(r));
   h.assert.equal(r.e2, 'needs-download', 'a failing question downloads nothing');
   h.assert.equal(r.e3, 'needs-download', 'no download manager: High accuracy (over 60 MB) is asked, not fetched');
   h.assert.equal(r.cache, 0, 'nothing was stored');

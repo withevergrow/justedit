@@ -107,13 +107,16 @@
     var s = S.status, U = LE.upscale;
     if (!s || !U) return { ok: true, text: 'Checking this device…' };
     if (s.ai !== 'ready' && s.ai !== 'download') return { ok: false, text: (s.reasons && s.reasons[0]) || 'Cannot run here.' };
-    if (S.w * S.h > U.aiMaxPixels(s.ep)) return { ok: false, text: 'This photo (' + Math.round(S.w * S.h / 1e5) / 10 + ' megapixels) is larger than the AI method handles ' + (s.ep === 'webgpu' ? 'on this graphics card' : 'without a graphics card') + ' (' + U.aiMaxPixels(s.ep) / 1e6 + '). Use Standard, or crop it first.' };
-    var where = s.ep === 'webgpu' ? 'on the graphics card' : 'on the processor', t = ' This photo takes ' + took(U.estimate(S.w, S.h, s.ep)) + '.';
-    if (s.ai === 'ready') return { ok: true, text: 'Rebuilds fine texture and cleans up blur. Ready. Runs offline ' + where + '.' + t };
-    return { ok: true, text: 'Rebuilds fine texture and cleans up blur. Downloads ' + mb(s.modelBytes || s.downloadBytes) + ' once from ' + (s.source || 'this site') + (s.engineBytes ? ' (and the ' + mb(s.engineBytes) + ' AI engine from this site)' : '') + ', then works offline. Runs ' + where + '.' + t };
+    if (S.w * S.h > U.aiMaxPixels(s.ep)) return { ok: false, text: 'This photo is ' + Math.round(S.w * S.h / 1e5) / 10 + ' megapixels. The AI method takes up to ' + U.aiMaxPixels(s.ep) / 1e6 + '. Use Standard, or crop it first.' };
+    var long = S.w * S.h > U.aiAutoPixels(s.ep);
+    var where = s.ep === 'webgpu' ? 'on the graphics card' : 'on the processor', t = ' This photo takes ' + took(U.estimate(S.w, S.h, s.ep)) + '.' + (long ? ' Experimental at this size.' : '');
+    if (s.ai === 'ready') return { ok: true, long: long, text: 'Rebuilds fine texture and cleans up blur. Ready. Runs offline ' + where + '.' + t };
+    return { ok: true, long: long, text: 'Rebuilds fine texture and cleans up blur. Downloads ' + mb(s.modelBytes || s.downloadBytes) + ' once from ' + (s.source || 'this site') + (s.engineBytes ? ' (and the ' + mb(s.engineBytes) + ' AI engine from this site)' : '') + ', then works offline. Runs ' + where + '.' + t };
   }
   function sync() {
     var ai = aiState(), aiRow = q('[data-tw-m="ai"]'), aiIn = aiRow.querySelector('input'), stdIn = q('[data-tw-m="classic"] input');
+    /* A photo larger than the AI method picks on its own: Standard is selected, AI is one tap away. */
+    if (ai.long) { if (S.method === 'auto') S.method = 'classic'; } else if (S.method === 'ai') S.method = 'auto';
     if (!ai.ok && S.method !== 'classic') S.method = 'classic';
     q('[data-tw-ai]').textContent = ai.text;
     aiRow.classList.toggle('is-off', !ai.ok); aiIn.disabled = !ai.ok || S.busy; stdIn.disabled = S.busy;
@@ -138,7 +141,7 @@
   }
   function reset() { if (S.out) { S.out = null; S.res = null; say('Changed. Press Upscale to make a new one.'); } sync(); draw(); }
   q('[data-tw-factor]').addEventListener('click', function (e) { var b = e.target.closest('button'); if (!b || b.disabled || S.busy) return; var f = +b.getAttribute('data-factor'); if (f === S.factor) return; S.factor = f; reset(); });
-  [].forEach.call(work.querySelectorAll('input[name="tw-up-method"]'), function (i) { i.addEventListener('change', function () { if (!i.checked || S.busy) return; S.method = i.value; reset(); }); });
+  [].forEach.call(work.querySelectorAll('input[name="tw-up-method"]'), function (i) { i.addEventListener('change', function () { if (!i.checked || S.busy) return; S.method = i.value === 'classic' ? 'classic' : aiState().long ? 'ai' : 'auto'; reset(); }); });
 
   /* ---------- Drawing: the result (or the photo), fitted or at full detail around the centre ---------- */
   var show = { original: false }, drawQ = 0;
@@ -186,7 +189,7 @@
     busy.hidden = false; setStage('Getting ready…', null); sync(); draw();
     var img = S.img, factor = S.factor;
     return engine().then(function (U) {
-      return U.run(img, { factor: factor, method: S.method === 'classic' ? 'classic' : 'auto', signal: S.ac.signal, onProgress: function (p) {
+      return U.run(img, { factor: factor, method: S.method, signal: S.ac.signal, onProgress: function (p) {
         var f = Math.max(0, Math.min(1, p.fraction || 0));
         if (p.stage === 'download') setStage('Downloading the AI model… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0), p.total ? (p.loaded || 0) / p.total : null);
         else if (p.stage === 'start') setStage('Starting the AI engine…', null);

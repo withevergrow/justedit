@@ -441,19 +441,19 @@
         },
         {
           "title": "Read the summary",
-          "text": "Under **This device and browser** you see your browser, memory, processor, storage, whether JustEdit is installed, the screen type and the largest image it can handle. Below it are three counts: how many run well, how many have limits and how many are not available.",
+          "text": "Under **This device and browser** you see your browser, memory, processor, storage, whether JustEdit is installed, the screen type and the largest image it can handle. Below it are three counts: how many run well, how many have limits and how many are not available. A count for **Experimental** shows when there are any.",
           "shot": { "name": "device-summary", "alt": "The This device and browser table, three counts reading 44 run well, 2 with limits and 2 not available, and the start of the Design Studio list.", "caption": "Your device, then the counts." }
         },
         {
           "title": "Go through the lists",
-          "text": "Each feature is listed under Design Studio, PDF Studio, Sharing, Offline and install, On-device AI and Tools, with a label: **Runs well here**, **Works, with limits** or **Not available in this browser**. Where something is missing, a line says why and what would fix it.",
+          "text": "Each feature is listed under Design Studio, PDF Studio, Sharing, Offline and install, On-device AI and Tools, with a label: **Runs well here**, **Works, with limits**, **Experimental** or **Not available in this browser**. Where something is missing, a line says why and what would fix it.",
           "shot": { "name": "device-limits", "alt": "The Sharing and Offline and install lists. Share to other apps is marked Not available in this browser, and Recipe share links is marked Works, with limits, each with a short reason.", "caption": "A red mark means not available, an amber mark means limits." }
         }
       ],
       "sections": [
         {
-          "title": "Memory notes",
-          "text": "Some features show how much memory they use, such as about 300 MB for the Design Studio. A device with less memory may handle fewer big jobs at once."
+          "title": "What Experimental means",
+          "text": "**Experimental** means a feature is heavy, or untested on a device like yours. It may be slower. You can always use it. Only something the browser is missing is marked **Not available in this browser**."
         },
         {
           "title": "Features that need the app installed",

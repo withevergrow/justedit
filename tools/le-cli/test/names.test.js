@@ -136,6 +136,15 @@ test('home folder: the old one only when it is the only one', () => {
   assert.strictEqual(ask([]), '.justedit');
   assert.strictEqual(ask(['.localeditor']), '.localeditor');
   assert.strictEqual(ask(['.localeditor', '.justedit']), '.justedit');
+  /* doctor and serve say why when it is the old one. */
+  const note = (dirs, d) => {
+    const h = fs.mkdtempSync(path.join(HOME_TMP, 'h-'));
+    dirs.forEach((x) => fs.mkdirSync(path.join(h, x)));
+    return spawnSync(process.execPath, ['-p', 'require(' + JSON.stringify(path.join(CLI, 'lib', 'home.js')) + ').oldNote(require("path").join(require("os").homedir(), ' + JSON.stringify(d) + ', "run"))'], { env: Object.assign({}, process.env, { HOME: h, USERPROFILE: h }), encoding: 'utf8' }).stdout.trim();
+  };
+  assert.match(note(['.localeditor'], '.localeditor'), /earlier version of JustEdit.*A new install uses ~\/\.justedit/);
+  assert.strictEqual(note([], '.justedit'), '');
+  assert.strictEqual(note(['.localeditor'], 'elsewhere'), '');
 });
 
 test('justedit, je and le are the same command', () => {

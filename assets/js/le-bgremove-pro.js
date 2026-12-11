@@ -41,7 +41,7 @@
       /* Our export is hosted on Evergrow's Hugging Face repository (pinned commit), then this site, then the backup on agents.justedit.io. */
       sha256: 'a54aed0d803540a32019fabb3d2b0503a702e189d76ace0ef60a0ec2c8164f88',
       sources: [{ host: 'huggingface', url: 'https://huggingface.co/withevergrow/justedit-models/resolve/fb80ea0d7d0139576b03805c6d8ba8c4571eda02/pro/birefnet-1024-fp16.onnx' }, { host: 'site', url: 'assets/models/pro/birefnet-1024-fp16.onnx' }, { host: 'site', url: 'https://agents.justedit.io/models/a54aed0d803540a32019fabb3d2b0503a702e189d76ace0ef60a0ec2c8164f88/birefnet-1024-fp16.onnx' }],
-      about: { model: 'BiRefNet (Swin-L backbone), 1024 px input, half precision; exported by JustEdit', licence: 'MIT (code and weights)', source: 'github.com/ZhengPeng7/BiRefNet', notes: 'Trained on DIS5K, DUTS, HRSOD, UHRSD, P3M and others; some of these datasets are for research use only. Needs a recent graphics card with plenty of memory.' }
+      about: { model: 'BiRefNet (Swin-L backbone), 1024 px input, half precision; exported by JustEdit', licence: 'MIT (code and weights)', source: 'github.com/ZhengPeng7/BiRefNet', notes: 'Trained on DIS5K, DUTS, HRSOD, UHRSD, P3M and others; some of these datasets are for research use only. Needs a graphics card (WebGPU).' }
     },
     {
       id: 'ben2', label: 'Best for people', level: 'best', rank: 5, quality: 3,
@@ -54,7 +54,7 @@
       sha256: '22cea62108ff53b7ccc20f7a008bf30494228d84b1687f29ecbe76936a998101',
       sources: [{ host: 'huggingface', url: 'https://huggingface.co/PramaLLC/BEN2/resolve/e48a20765fb421d19dcdb0bf3cc61e802ca5ec8f/BEN2_Base.onnx' }, { host: 'site', url: 'assets/models/pro/ben2-1024-fp16.onnx' }, { host: 'site', url: 'https://agents.justedit.io/models/22cea62108ff53b7ccc20f7a008bf30494228d84b1687f29ecbe76936a998101/ben2-1024-fp16.onnx' }],
       norm: { mean: [0, 0, 0], std: [1, 1, 1] },
-      about: { model: 'BEN2 base (Background Erase Network), 1024 px input, half precision; converted by JustEdit', licence: 'MIT (code and weights)', source: 'huggingface.co/PramaLLC/BEN2', notes: 'Trained on DIS5K and a private dataset of the authors; DIS5K is for research use only. Needs a recent graphics card.' }
+      about: { model: 'BEN2 base (Background Erase Network), 1024 px input, half precision; converted by JustEdit', licence: 'MIT (code and weights)', source: 'huggingface.co/PramaLLC/BEN2', notes: 'Trained on DIS5K and a private dataset of the authors; DIS5K is for research use only. Needs a graphics card (WebGPU).' }
     }
   ];
   /* Exact artefact sizes (scripts/fetch-models.js writes these files; keep both in step). */
@@ -67,7 +67,7 @@
        generic one otherwise). The WebGPU probe is asynchronous; LE.bgRemove.support() uses checkAsync. */
     var defs = global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || [];
     var sdef = { id: d.supportId, name: 'Background remover: ' + d.label.toLowerCase(), group: 'On-device AI', needs: NEEDS.slice(), wants: ['device-memory-4gb', 'cache-storage'],
-      memoryMB: d.memoryMB, downloadMB: d.downloadMB, note: d.bestFor + '. Uses the graphics card.' };
+      memoryMB: d.memoryMB, downloadMB: d.downloadMB, engineMB: 29, note: d.bestFor + '. Uses the graphics card.' };
     if (!defs.some(function (x) { return x && x.id === sdef.id; })) defs.push(sdef);   /* le-support.js turns push() into define() */
   });
   DEFS.forEach(function (d) {
@@ -110,7 +110,7 @@
       s.reasons = (s.reasons || []).slice();
       if (s.status !== 'unsupported' && m.fp16 && g.adapter === true && g.f16 === false) {
         s.status = 'unsupported'; s.canForce = false;
-        s.reasons.unshift('The graphics chip in this device is too old for this option.');
+        s.reasons.unshift('The graphics chip in this device lacks a feature this option needs (half precision).');
       }
       /* The largest single tensor (the full-resolution decoder layer) must fit one GPU buffer. */
       if (s.status !== 'unsupported' && m.bufferMB && g.bufferMB != null && g.bufferMB < m.bufferMB) {

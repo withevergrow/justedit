@@ -257,6 +257,7 @@
         if (st.cancelled) { var err = new Error('Cancelled'); err.cancelled = true; throw err; }
         var pct = total ? Math.round(done / total * 100) : 0;
         $('.ps-prog-bar i', box).style.width = pct + '%';
+        if (window.LE && LE.fb) LE.fb.progress(null, total ? done / total : null);   /* the pressed button shows the same share */
         if (sub != null) $('.ps-prog-sub', box).textContent = sub;
         else if (total) $('.ps-prog-sub', box).textContent = done + ' of ' + total;
       },

@@ -253,7 +253,7 @@
   "export.motion.size": {
     "title": "Size",
     "short": "How big the video or GIF is. Smaller files send faster.",
-    "long": "Sizes are capped for this device so it does not run out of memory. For GIFs, Small or Medium keep the file under the 15 MB many apps accept.",
+    "long": "The largest sizes are kept smaller on phones so making them stays smooth. For GIFs, Small or Medium keep the file under the 15 MB many apps accept.",
     "where": [
       "WhatsApp (Small GIF)",
       "Instagram (Full MP4)"

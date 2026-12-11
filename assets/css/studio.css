@@ -31,10 +31,12 @@
   font-size: 14px;
 }
 /* --sheet-h (the room kept for the phone sheet) is read by two elements only: the canvas area and the sheet. Registered as
-   not inherited and handed to those two, a write on the root restyles the root and them, not every element of the studio
-   (that restyle was the largest single cost of a sheet coming to rest). Browsers without @property inherit it as before. */
+   not inherited, so a write on the root restyles the root, not every element of the studio (that restyle was the largest
+   single cost of a sheet coming to rest). The script writes the same value on those two elements themselves
+   (le-motion.js reserve, le-studio.js sheetRoomSet). They must not get it by `--sheet-h: inherit`: WebKit does not
+   restyle a child that inherits a registered, non-inherited property when the parent's value changes, so on iPhone the
+   sheet and the canvas kept their old size after every change of sheet size (docs/PANELS.md). */
 @property --sheet-h { syntax: "<length>"; inherits: false; initial-value: 0px; }
-.sx > .sx-main, .sx > .sx-panel { --sheet-h: inherit; }
 .sx button { font: inherit; color: inherit; }
 .sx, .sx-pop, .sx-modal { --ring: 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-ring); }
 .sx :focus-visible, .sx-pop :focus-visible, .sx-modal :focus-visible { outline: none; box-shadow: var(--ring); }
