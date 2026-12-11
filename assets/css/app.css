@@ -4062,6 +4062,14 @@ body.xp-body .sx-pop, .sx-stage.is-dragging ~ .sx-pop, body.is-dragging .sx-pop 
   background: radial-gradient(60% 140% at 0% 0%, color-mix(in srgb, var(--accent, #6B4EFF) 12%, transparent), transparent 70%), var(--surface); }
 .le-sx .sx-top > svg { width: 22px; height: 22px; flex: none; color: var(--accent, #6B4EFF); }
 .le-sx .sx-top input { flex: 1; min-width: 0; padding: 10px 0; border: 0; background: none; font-size: 19px; font-weight: 560; }
+/* Empty the box (shown once it holds text) and, on a phone, a Close that can be seen: both 44 px. */
+.le-sx .sx-clear, .le-sx .sx-shut { flex: none; min-width: 44px; height: 44px; padding: 0; border: 0; border-radius: 999px; background: none; color: var(--muted); font: inherit; cursor: pointer; }
+.le-sx .sx-clear { display: grid; place-items: center; }
+.le-sx .sx-clear[hidden] { display: none; }
+.le-sx .sx-clear svg { width: 18px; height: 18px; }
+.le-sx .sx-shut { display: none; padding: 0 14px; border: 1px solid var(--line); color: var(--ink); font-size: 14px; font-weight: 600; }
+.le-sx .sx-clear:hover, .le-sx .sx-shut:hover { background: var(--surface-2); color: var(--ink); }
+.le-sx .sx-clear:active, .le-sx .sx-shut:active { transform: scale(0.97); }
 .le-sx .sx-top kbd { flex: none; padding: 3px 8px; border-radius: 7px; font: 600 12px/1.4 var(--font); color: var(--muted); background: var(--surface-2); border: 1px solid var(--line); }
 .le-sx .sx-body { flex: 1; overflow: auto; overscroll-behavior: contain; padding: 6px 18px 22px; }
 .le-sx .sx-sec h3 { margin: 18px 2px 10px; font: 700 12px/1 var(--font); letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
@@ -4147,6 +4155,8 @@ body.xp-body .sx-pop, .sx-stage.is-dragging ~ .sx-pop, body.is-dragging .sx-pop 
 @media (max-width: 640px) {
   .le-dialog.le-sx { margin-top: 10px; border-radius: 22px; max-height: calc(100dvh - 20px); }
   .le-sx .sx-top kbd { display: none; }
+  .le-sx .sx-shut { display: inline-flex; align-items: center; }
+  .le-sx .sx-top { gap: 8px; padding: 10px 10px 10px 14px; }
   .le-sx .sx-body { padding: 4px 12px 18px; }
   .le-sx .sx-bento { grid-template-columns: 1fr 1fr; }
   .le-sx .sx-big { grid-column: span 2; grid-row: auto; }

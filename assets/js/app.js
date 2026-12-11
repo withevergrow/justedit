@@ -1412,7 +1412,7 @@
       /* le-sx: the visual browser layout (app.css). */
       dialog.setAttribute('aria-label', 'Search tools');
       dialog.className = 'le-dialog le-sx';
-      dialog.innerHTML = '<form method="dialog"><div class="sx-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></svg><input type="search" placeholder="Search tools, topics and studios" aria-label="Search tools" data-i18n-attr="placeholder:search.placeholder;aria-label:header.search" autocomplete="off" enterkeyhint="go"><kbd>Esc</kbd></div><div class="sx-body"></div><p class="empty-search hidden" data-i18n="search.none">No tools match. Try “resize”, “sign” or “collage”.</p><div class="sx-try"></div></form>';
+      dialog.innerHTML = '<form method="dialog"><div class="sx-top"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-3.6-3.6"/></svg><input type="search" placeholder="Search tools, topics and studios" aria-label="Search tools" data-i18n-attr="placeholder:search.placeholder;aria-label:header.search" autocomplete="off" enterkeyhint="go"><button type="button" class="sx-clear" aria-label="Clear the search" title="Clear the search" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button><kbd>Esc</kbd><button type="button" class="sx-shut">Close</button></div><div class="sx-body"></div><p class="empty-search hidden" data-i18n="search.none">No tools match. Try “resize”, “sign” or “collage”.</p><div class="sx-try"></div></form>';
       document.body.appendChild(dialog);
       IT.tr(dialog);
       dialog.addEventListener('close', function () { covered(false); });
@@ -1426,7 +1426,12 @@
         if (hit) hit.run();
       });
       var input = dialog.querySelector('input');
-      input.addEventListener('input', function () { paintSearch(input.value); });
+      /* A way out that can be seen (a phone has no Esc key and the edge beside the box is thin), and one tap to empty the box. */
+      var clear = dialog.querySelector('.sx-clear');
+      var clearShown = function () { clear.hidden = !input.value; };
+      dialog.querySelector('.sx-shut').addEventListener('click', function () { dialog.close(); });
+      clear.addEventListener('click', function () { input.value = ''; clearShown(); paintSearch(''); input.focus(); });
+      input.addEventListener('input', function () { clearShown(); paintSearch(input.value); });
       input.addEventListener('keydown', function (e) {
         var links = [].slice.call(dialog.querySelectorAll('a'));
         var i = links.findIndex(function (a) { return a.getAttribute('aria-selected') === 'true'; });
@@ -1452,7 +1457,7 @@
     loadFind().then(function () { var i = dialog.querySelector('input'); if (i.value.trim()) paintSearch(i.value); }).catch(function () {});
     dialog.showModal();
     covered(true);
-    dialog.querySelector('input').value = '';
+    dialog.querySelector('input').value = ''; dialog.querySelector('.sx-clear').hidden = true;
     dialog.querySelector('input').focus();
   }
 
