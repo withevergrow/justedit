@@ -197,3 +197,17 @@ checked after each step. A failure prints the seed, the step and the five steps 
 What it cannot show: Playwright WebKit on Windows has no worker OffscreenCanvas, so the removal run itself is
 tested in Chromium only; real iOS memory pressure and Safari's toolbar resize are not reproduced. Check those on a
 device.
+
+## Adding a photo, and the menus that list photos
+
+A photo added to an open design is always a new picture on top (`addFiles`, `placeImage` in `le-studio.js`): up to 70% of
+the page, centred, selected, one undo step, "Photo added" with Undo. It goes into a picture only where `ctx.frameTarget()`
+says so: an empty slot, a photo in a shape, a collage or grid cell, and never one that covers the page
+(`ctx.coversPage`). A template's page-filling photo is a photo slot, so "has a slot" alone must never mean "replace it".
+
+Every change to this device's photos is the window event `le-photos`: `{ id }` from `LE.project.putAsset` (any route),
+`{ removed }` from `LE.project.gc`, `{ waiting }` while a photo is read (`ctx.adding()` lists those: the shimmer tiles),
+`{ look }` when the tab is looked at again. A menu that lists photos listens and changes its own tiles in place; nothing
+calls `renderPanel` for it. While such a menu is open on a phone, adding a photo leaves the sheet at half (not its peek),
+so the new tile is in view.
+Tests: `tests/photo-add.test.js`.

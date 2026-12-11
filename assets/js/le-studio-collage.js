@@ -1541,7 +1541,7 @@
     function useUpload(id) { c.replaceImage(id).then(function (meta2) { if (meta2) c.closeModal(); }); }
     function paintUploads() {
       body.innerHTML = '';
-      var mine = uploadIds(c);
+      var mine = uploadIds(c).reverse();   /* the latest first */
       var g = c.h('<div class="sx-rep-grid"></div>');
       mine.forEach(function (id) {
         var name = (c.S.project.assets[id] && c.S.project.assets[id].name) || 'Photo';
@@ -1589,6 +1589,13 @@
     }
     paintTabs();
     paint();
+    var t = 0;
+    window.addEventListener('le-photos', function on(e) {
+      if (!root.isConnected) { window.removeEventListener('le-photos', on); return; }
+      if (repTab !== 'uploads' || !e.detail || !(e.detail.id || e.detail.removed)) return;
+      clearTimeout(t);
+      t = setTimeout(function () { if (root.isConnected && repTab === 'uploads') paintUploads(); }, 60);
+    });
   }
   function openReplace(c) {
     var l = c.one();
@@ -1797,7 +1804,8 @@
   function slotUnder(c, at) {
     var id = at && c.scene.hitTest(at.x, at.y);
     var l = id && c.L(id);
-    return l && l.type === 'image' && l.slot ? l : null;
+    /* (a template's photo that fills the page is its background: a drop there adds a picture) */
+    return l && l.type === 'image' && l.slot && !(l.src && c.coversPage && c.coversPage(l)) ? l : null;
   }
 
   hook('init', function (c) { studio = c; bindChrome(c); });
@@ -1809,10 +1817,10 @@
   hook('drop', function (c, d) {
     var l = slotUnder(c, d.at);
     if (!l) return false;
-    var file = (d.files || []).filter(function (f) { return !f.type || /^image\//.test(f.type); })[0];
+    var pics = (d.files || []).filter(function (f) { return !f.type || /^image\//.test(f.type); }), file = pics[0];
     if (!file && !d.asset) return false;
     c.scene.select([l.id]);
-    c.replaceImage(file || d.asset);
+    c.replaceImage(file || d.asset).then(function () { if (pics.length > 1) c.addFiles(pics.slice(1), { at: d.at }); });   /* the rest are added */
     return true;
   });
   hook('toolbar', function (c, kind, l) {

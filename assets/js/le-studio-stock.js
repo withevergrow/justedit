@@ -2061,10 +2061,11 @@
     });
   }
 
-  /* After adding a photo: one tap to the full editor (Remove background, Adjust, Filters, Effects… in Edit photo). */
+  /* Add and edit: the full editor (Remove background, Adjust, Filters, Effects… in Edit photo). */
   function editNow(c, id) { if (c && id && typeof c.editPhoto === 'function') c.editPhoto(id); }
   function addedToast(c, id) {
-    if (c && c.toast) c.toast('Added to the design', { action: { label: 'Edit photo', fn: function () { if (c.L(id)) editNow(c, id); } } });
+    if (c && c.addedToast) c.addedToast('Photo added');
+    if (id && c && c.inView) c.inView(id);
   }
 
   function closeAll() {

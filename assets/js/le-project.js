@@ -807,10 +807,15 @@
       }, Promise.resolve()).catch(function () {});
     });
   }
+  /* Tells every list of photos on the page (window event "le-photos", detail { id } or { removed }) that it changed. */
+  function photosTold(detail) { try { window.dispatchEvent(new CustomEvent('le-photos', { detail: detail })); } catch (e) { /* no page */ } }
   function putAsset(info) {
+    return keepAsset(info).then(function (m) { if (m && /^image\//.test(m.type || '')) photosTold({ id: m.id }); return m; });
+  }
+  function keepAsset(info) {
     var blob = info.blob;
     return hash(blob).then(function (id) {
-      if (held[id]) return meta(held[id]);
+      if (held[id]) { held[id].lastUsed = now(); return meta(held[id]); }
       var quiet = function () { return Date.now() - silentAt < 60000; };
       return (quiet() ? Promise.resolve(null) : get('assets', id).catch(function () { return null; })).then(function (old) {
         var t = now();
@@ -1013,7 +1018,7 @@
         }
         if (a.refs !== n) { a.refs = n; return put('assets', a); }
         return null;
-      })).then(function () { return { removed: removed, freed: freed }; });
+      })).then(function () { if (removed) photosTold({ removed: removed }); return { removed: removed, freed: freed }; });
     });
   }
 

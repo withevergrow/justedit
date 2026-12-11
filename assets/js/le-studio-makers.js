@@ -869,6 +869,7 @@
       '<label class="btn btn-ink mk-device">' + c.ic('plus') + '<span>From this device</span><input type="file" accept="image/*"' + (inp.type === 'photos' ? ' multiple' : '') + ' hidden></label></div>');
     var grid = menu.querySelector('.mk-picker-grid');
     var ids = c.S && c.S.project ? Object.keys(c.S.project.assets || {}) : Object.keys(c.mem || {});
+    ids.reverse();   /* the latest first */
     ids.slice(0, 40).forEach(function (id) {
       var b = el('<button type="button" class="mk-pick" aria-label="Use this photo"></button>');
       c.thumbUrl(id).then(function (u) { if (u) { var im = new Image(); im.alt = ''; im.src = u; b.appendChild(im); } });

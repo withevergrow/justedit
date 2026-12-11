@@ -2820,7 +2820,7 @@
     var pol = ingestPolicy();
     var tooBig = function () { return new Error('That photo is too large for this browser.'); };
     var name = file.name || 'photo';
-    var large = false;
+    var large = false, small = null;
     return decode(file, name).then(function (canvas) {
       /* Device support: a very large photo is where memory runs out first. Ask (via LE.support) only when the
          verdict is not ok; a cancel releases the decoded pixels. */
@@ -2862,10 +2862,12 @@
       var blob = pair.file;
       var source = blob.source || file.source;
       return makeThumb(pair.canvas, 240).then(function (thumb) {
+        small = thumb;
         var info = { blob: blob, name: blob.name || name, type: blob.type || 'image/png', width: pair.canvas.width, height: pair.canvas.height, thumb: thumb };
         if (source) info.source = source;
         return LE.project.putAsset(info);
       }).then(function (meta) {
+        if (small && !urlCache.get(meta.id)) urlCache.set(meta.id, URL.createObjectURL(small));   /* its tile needs no read back */
         S.mem[meta.id] = { meta: meta, canvas: pair.canvas, saved: true, at: Date.now() };   /* saved: it is in the store, so it can be let go and read again (releasePhotos) */
         scene.addAsset(meta.id, pair.canvas);
         if (S.project) S.project.assets[meta.id] = meta;
@@ -2947,15 +2949,13 @@
     if (proj.length) { importProject(proj[0]); return Promise.resolve(); }
     var imgs = files.filter(function (f) { return !f.type || /^image\//.test(f.type); });
     if (!imgs.length) { toast('Choose an image file.'); return Promise.resolve(); }
-    var chain = Promise.resolve();
-    var added = [];
-    if (!S.project && !opts.trayOnly) {
-      var first = imgs.shift();
-      chain = chain.then(function () { return newFromPhoto(first); });
-    }
     /* One picture chosen while a photo frame is selected goes into the frame, as a stock photo does. */
     var frame = !opts.trayOnly && !opts.at && S.project && imgs.length === 1 ? frameTarget() : null;
-    var said = '';
+    /* The Photos list shows a shimmering tile for each one at once (le-studio-photos.js), until it is read. */
+    var waits = imgs.map(function (f) { return { id: newId('wait'), name: f.name || 'photo' }; });
+    S.adding = (S.adding || []).concat(waits);
+    photosChanged({ waiting: waits.length });
+    if (photoMenu() && isPhone() && S.sheet === 'peek') openSheet('half');   /* picked from the menu: the new tiles are in view */
     /* A photo still decoding shows a shimmering stand-in on the canvas (at the drop point, else the middle) after 150 ms,
        so a big phone picture never looks like nothing happened. */
     var wait = null, waitT = S.project && !opts.trayOnly && imgs.length ? setTimeout(function () {
@@ -2971,53 +2971,89 @@
       E.stage.appendChild(wait);
     }, 150) : 0;
     var unwait = function () { clearTimeout(waitT); if (wait && wait.parentNode) wait.parentNode.removeChild(wait); wait = null; };
-    imgs.forEach(function (f) {
-      chain = chain.then(function () {
-        return ingest(f).then(function (meta) {
-          if (!S.project) newBlankFromMeta(meta);
-          if (opts.trayOnly) return;
-          var cur = frame && L(frame.id), m = S.mem[meta.id];
-          if (cur && m && cur.type === 'image') {
-            patch(cur.id, { src: meta.id, crop: coverCrop(m.canvas.width, m.canvas.height, null, cur.w, cur.h, null) });
-            if (cur.id === S.baseId) studio().baseRegion = { x: 0, y: 0, w: 1, h: 1 };
-            said = 'Photo placed in the frame';
-            return;
-          }
-          var busy = !opts.at && scene.layers().some(function (l) { return !l.hidden; });
-          added.push(placeImage(meta.id, opts.at, busy));
-          if (!opts.at) said = imgs.length > 1 ? 'Photos added to the page' : 'Photo added to the page';
-        });
-      }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+    var chain = Promise.resolve(), ready = [], failed = '';
+    imgs.forEach(function (f, i) {
+      chain = chain.then(function () { return ingest(f); }).then(function (meta) {
+        if (!S.project) { newBlankFromMeta(meta); return; }   /* nothing open: the first photo is the design, the rest go on it */
+        ready.push(meta.id);
+      }).catch(function (err) { failed = (err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'; }).then(function () {
+        S.adding = S.adding.filter(function (w) { return w !== waits[i]; });
+        photosChanged({ waiting: 0 });
+      });
     });
-    chain = chain.then(unwait, function (err) { unwait(); throw err; });
     return chain.then(function () {
-      if (added.length > 1) scene.select(added);
-      if (said) toast(said);
-      if (opts.trayOnly) toast('Added to Uploads');
+      unwait();
+      if (opts.trayOnly) { if (ready.length) toast('Added to Uploads'); }
+      else if (ready.length && S.project) {
+        var cur = frame && L(frame.id), m = S.mem[ready[0]];
+        if (cur && m && cur.type === 'image') {
+          patch(cur.id, { src: ready[0], crop: coverCrop(m.canvas.width, m.canvas.height, null, cur.w, cur.h, null) });
+          if (cur.id === S.baseId) studio().baseRegion = { x: 0, y: 0, w: 1, h: 1 };
+          addedToast('Photo placed in the frame');
+        } else {
+          if (S.preview) cancelPreview();
+          var ids = batch(function () { return ready.map(function (id, i) { return placeImage(id, opts.at, i); }); }).filter(Boolean);
+          if (ids.length) { scene.select(ids); addedToast(ids.length > 1 ? ids.length + ' photos added' : 'Photo added'); inView(ids[ids.length - 1]); }
+        }
+      }
+      if (failed) toast(failed);
       markDirty();
-      if (S.panel === 'uploads') renderPanel(true);
-    }).catch(function (err) { toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
+    }).catch(function (err) { unwait(); toast((err && err.message) || 'Could not open that file. Use a JPG, PNG or WebP picture.'); });
   }
-  function placeImage(id, at, small) {
+  /* What was added, and the one tap that takes it back. */
+  function addedToast(msg) { toast(msg || 'Photo added', { action: { label: 'Undo', fn: function () { cmd('undo'); } } }); }
+  /* The menus that list photos (Photos, Elements › Photos, Background › Photo...) draw what changed: window event "le-photos".
+     LE.project.putAsset says it for every photo kept, by whichever route; here: one is being read, or is done. */
+  function photosChanged(detail) { try { window.dispatchEvent(new CustomEvent('le-photos', { detail: detail || {} })); } catch (e) { /* the list is right when it is opened again */ } }
+  /* A menu that shows this device's photos is open. */
+  function photoMenu() { return !!S.panel && (S.panel === 'uploads' || (S.panel === 'elements' && !!E.panelBody.querySelector('.ph-results'))); }
+  /* A picture just added that is off the screen (zoomed in or scrolled away): the whole page comes back into view. */
+  function inView(id) {
+    setTimeout(function () {
+      var r = L(id) && !S.pointer ? scene.screenRect(id) : null;
+      if (!r) return;
+      var sc = E.sceneEl.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (x < sc.left || x > sc.right || y < sc.top || y > sc.bottom) { S.autoFit = true; fit(); }
+    }, 420);
+  }
+  /* A photo added to the page is a new picture on top: up to 70% of the page either way, in its own proportions, centred
+     (a small step aside when a picture already sits exactly there), or at a drop point. nth: the nth of several dropped together. */
+  function placeImage(id, at, nth) {
     var m = S.mem[id];
     if (!m) return null;
     var d = doc();
-    /* small: an upload onto a page that already has things on it comes in at about a quarter of the page width, in a clear
-       spot, instead of covering the design. */
-    var k = small ? 0.25 : 0.62;
-    var s = Math.min(d.width * k / m.canvas.width, d.height * (small ? 0.4 : 0.62) / m.canvas.height);
+    var s = Math.min(d.width * 0.7 / m.canvas.width, d.height * 0.7 / m.canvas.height);
     var w = m.canvas.width * s, hh = m.canvas.height * s;
-    if (small && !at) at = freeSpot(w, hh);
-    var x = at ? at.x - w / 2 : (d.width - w) / 2;
-    var y = at ? at.y - hh / 2 : (d.height - hh) / 2;
+    var step = Math.min(d.width, d.height) * 0.04, cx = d.width / 2, cy = d.height / 2;
+    if (at) { cx = at.x + step * (nth || 0); cy = at.y + step * (nth || 0); }
+    else {
+      var pics = scene.layers().filter(function (l) { return l.type === 'image' && !l.hidden && !coversPage(l); });
+      var taken = function (x, y) { return pics.some(function (l) { return Math.abs(l.x + l.w / 2 - x) < step / 2 && Math.abs(l.y + l.h / 2 - y) < step / 2; }); };
+      var most = [[1, 1], [-1, -1], [1, -1], [-1, 1]];
+      for (var i = 0, x = cx, y = cy; taken(x, y) && i < 24; i++) {
+        var q = most[(i / 3 | 0) % 4], far = (i % 3 + 1 + (i / 12 | 0) * 0.5) * step;
+        x = cx + q[0] * Math.min(far, (d.width - w) / 2 || far); y = cy + q[1] * Math.min(far, (d.height - hh) / 2 || far);
+        if (!taken(x, y)) { cx = x; cy = y; break; }
+      }
+    }
     scene.setTool('select');
-    return scene.add({ type: 'image', src: id, x: x, y: y, w: w, h: hh, name: (m.meta.name || 'Photo').replace(/\.[^.]+$/, '').slice(0, 40) });
+    return scene.add({ type: 'image', src: id, x: cx - w / 2, y: cy - hh / 2, w: w, h: hh, name: (m.meta.name || 'Photo').replace(/\.[^.]+$/, '').slice(0, 40) });
   }
-  /* The selected photo frame (a masked photo, a collage slot or a frame placeholder), or null. */
+  /* A layer that fills the page reads as the page's background, whatever made it (a template's photo slot, a photo opened
+     as a design). */
+  function coversPage(l) {
+    var d = doc();
+    return !!l && l.w >= d.width * 0.9 && l.h >= d.height * 0.9 && l.x <= d.width * 0.06 && l.y <= d.height * 0.06;
+  }
+  /* The selected photo frame a photo should go into, or null: an empty slot, a photo in a shape, a collage or grid cell.
+     A finished picture is never swapped for the one being added: not a template's photo that only happens to be a slot
+     (200 of the templates have one filling the page: adding a photo replaced the background), nor one covering the page. */
   function frameTarget() {
     var l = one();
     if (!l || l.locked || l.type !== 'image') return null;
-    return (l.mask && l.mask !== 'none') || l.slot || l.name === 'Photo cell' || l.name === 'Frame' ? l : null;
+    if (!l.src) return l;
+    if (coversPage(l)) return null;
+    return (l.mask && l.mask !== 'none' && l.mask !== 'rounded-rectangle') || l.name === 'Photo cell' || l.name === 'Frame' || (l.slot && scene._isCollageCell && scene._isCollageCell(l)) ? l : null;
   }
   function replaceSpec(input) {
     if (!input) return null;
@@ -5092,7 +5128,8 @@
     if (S.silent || S.preview) return;
     /* Something was added: lower the phone sheet so the new thing is in view (and selected) above it. */
     var n = layerCount();
-    if (n > S.layerCount && !S.pointer) peekSheet();
+    /* (a photo added from a menu of photos: half the screen, so the menu shows it too) */
+    if (n > S.layerCount && !S.pointer) { var last = scene.layers()[n - 1]; if (last && last.type === 'image' && photoMenu()) { if (isPhone() && S.sheet === 'full') openSheet('half'); } else peekSheet(); }
     S.layerCount = n;
     styleNewPaths();
     markDirty();
@@ -5164,6 +5201,11 @@
   document.addEventListener('change', keepBump, true);
   [E.panelBody, E.pop, E.modal].forEach(function (n) { if (!n) return; n.addEventListener('click', keepBump, true); n.addEventListener('keydown', keepBump, true); });
   window.addEventListener('storage', keepBump);
+  window.addEventListener('le-photos', function (e) { if (!(e.detail && e.detail.look)) keepBump(); });
+  /* Photos added or deleted in another tab: looked up again when this one is looked at. */
+  document.addEventListener('visibilitychange', function () { if (document.visibilityState === 'visible') photosChanged({ look: true }); });
+  window.addEventListener('focus', function () { photosChanged({ look: true }); });
+  window.addEventListener('pageshow', function (e) { if (e.persisted) photosChanged({ look: true }); });
   scene.on('tool', onTool);
   scene.on('edit-text', function (e) { S.editing = !!e.editing; placeMini(); renderToolbar(); textFocus(e); });
   /* Phone: editing words zooms in on them, above the keyboard, like the big mobile editors (the page never shrinks to make room).
@@ -5308,7 +5350,7 @@
     /* Over a template's photo a dropped picture takes its place (le-studio-collage.js drop hook): say so before the drop. */
     if (E.drop.hidden || !S.project) return;
     var at = docPoint(e.clientX, e.clientY), hit = scene.hitTest(at.x, at.y), l = hit && L(hit);
-    var swap = !!(l && l.type === 'image' && l.slot);
+    var swap = !!(l && l.type === 'image' && l.slot && !(l.src && coversPage(l)));
     if (E.drop._swap === swap) return;
     E.drop._swap = swap;
     E.drop.classList.toggle('is-swap', swap);
@@ -5730,6 +5772,7 @@
       live: function (gen) { return PM.gen === gen; },
       settle: function () { clearTimeout(PM.dog); panelSettle(); return panelCheck(true); }
     },
+    addedToast: addedToast, frameTarget: frameTarget, coversPage: coversPage, inView: inView, photosChanged: photosChanged, adding: function () { return (S.adding || []).slice(); },
     pickFiles: pickFiles, addFiles: addFiles, ingest: ingest, isUserPhoto: isUserPhoto, replaceImage: replaceImage, openReplace: openReplace, thumbUrl: thumbUrl, mem: S.mem, startCrop: startCrop, cropRatio: cropRatio, startTextEdit: startTextEdit,
     size: {
       preview: previewSize, commit: commitSize, cancel: cancelPreview, apply: applySizeNow, reset: resetSize, revert: revertSize, compare: compareSizes, compute: computeResize,
@@ -5938,8 +5981,17 @@
       if (ho && ho.done) return ho.done;
       if (ho && ho.meta && ho.meta.kind === 'svg') return addHandoffSvg(ho.meta);
       if (ho && ho.blob) {
-        var name = (ho.meta && ho.meta.name) || 'photo.png';
-        return newFromPhoto(new File([ho.blob], name, { type: ho.blob.type || 'image/png' })).then(function () {
+        var name = (ho.meta && ho.meta.name) || 'photo.png', hoFile = new File([ho.blob], name, { type: ho.blob.type || 'image/png' }), hoLast = null;
+        try { hoLast = localStorage.getItem('le-studio-last'); } catch (e) {}
+        return newFromPhoto(hoFile).then(function () {
+          /* From the Gallery, with a design left open earlier: it may have been meant for that one. */
+          if (hoLast && ho.meta && ho.meta.from === 'gallery') {
+            var made = S.project.id;
+            toast('Opened as a new design.', { action: { label: 'Add to your last design', fn: function () {
+              var untouched = S.project && S.project.id === made && !S.canUndo;
+              openProject(hoLast).then(function () { if (untouched) LE.project.remove(made).catch(function () {}); return addFiles([hoFile]); }, function () {});
+            } }, ms: 9000 });
+          }
           /* A cut-out made on the background remover page: kept for le-studio-cutout.js, which checks it and puts it on this photo. */
           var hc = ho.meta && ho.meta.cutout;
           if (hc && typeof hc === 'object' && hc.mask instanceof Blob && S.baseId) {
