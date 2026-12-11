@@ -9,6 +9,8 @@ import pyclipper
 
 from tf.geom import to_clip, from_clip, area, orient, union, boolean, offset, soften, circle
 from tf.draw import normalize
+from tf.pen import notch as pen_notch
+from tf.effects import _stout as stout
 
 
 def _ellipse(cx, cy, rx, ry, n=64):
@@ -88,41 +90,11 @@ def round_all(polys, P, name, r=20, rin=0, **kw):
     return normalize(res)
 
 
-def notch(polys, P, name, depth=0.5, width=0.16, min_angle=25, max_angle=120, **kw):
-    """Cut a narrow V notch into every concave corner sharper than max_angle (the crotch of A, V, N, M, K...)
+def notch(polys, P, name, depth=0.5, spread=20, max_angle=105, **kw):
+    """Cut a narrow V notch into every sharp inside corner (the crotch of A, V, N, M, K, the joins of bowls),
     so the joins read as cut wood type."""
     st = P.stc if name[:1].isupper() else P.st
-    cuts = []
-    for p in polys:
-        a = area(p)
-        n = len(p)
-        if n < 4:
-            continue
-        for i in range(n):
-            prev, cur, nxt = p[i - 1], p[i], p[(i + 1) % n]
-            v1 = prev - cur
-            v2 = nxt - cur
-            l1, l2 = np.linalg.norm(v1), np.linalg.norm(v2)
-            if l1 < 6 or l2 < 6:
-                continue
-            cross = v1[0] * v2[1] - v1[1] * v2[0]
-            ang = math.degrees(math.acos(np.clip(np.dot(v1, v2) / (l1 * l2), -1, 1)))
-            concave = (cross > 0) if a > 0 else (cross < 0)
-            if not concave or ang < min_angle or ang > max_angle:
-                continue
-            bis = -(v1 / l1 + v2 / l2)
-            bl = np.linalg.norm(bis)
-            if bl < 1e-6:
-                continue
-            bis /= bl
-            nrm = np.array([-bis[1], bis[0]])
-            d = st * depth
-            w = st * width
-            cuts.append(np.array([cur - bis * 2 + nrm * w / 2, cur + bis * d, cur - bis * 2 - nrm * w / 2]))
-    if not cuts:
-        return polys
-    res = boolean([to_clip(p) for p in polys], [to_clip(orient(c, True)) for c in cuts], pyclipper.CT_DIFFERENCE)
-    return normalize(res)
+    return normalize([to_clip(p) for p in pen_notch(polys, st * depth, spread, max_angle)])
 
 
 def woodcut(polys, P, name, bites=0.010, depth=(0.10, 0.24), width=(0.12, 0.30), chip=0.5, seed=5, **kw):
@@ -172,7 +144,7 @@ def woodcut(polys, P, name, bites=0.010, depth=(0.10, 0.24), width=(0.12, 0.30),
     if not cuts:
         return polys
     res = boolean([to_clip(p) for p in polys], [to_clip(orient(c, True)) for c in cuts], pyclipper.CT_DIFFERENCE)
-    return normalize(res)
+    return normalize(stout(res, 4))                   # no splinter left standing between a bite and a corner
 
 
 EFFECTS = {'dotcounter': dotcounter, 'round': round_all, 'notch': notch, 'woodcut': woodcut}

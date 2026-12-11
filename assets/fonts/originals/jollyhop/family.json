@@ -45,8 +45,8 @@
  },
  "bytes": {
   "400": {
-   "woff2": 62052,
-   "woff": 72484
+   "woff2": 49880,
+   "woff": 60304
   }
  },
  "metrics": {
@@ -93,9 +93,15 @@
     [
      "rough",
      {
-      "amp": 3.2,
-      "wave": 40,
+      "amp": 2.4,
+      "wave": 62,
       "marks": false
+     }
+    ],
+    [
+     "smooth",
+     {
+      "sigma": 6
      }
     ]
    ]

@@ -189,6 +189,27 @@ function fontGeo(page) {
 });
 
 /* Wide screens keep the three columns: no sheet wrapper, no grip, the library first. */
+cases['390x844 a tap whose finger drifts a few px is still a tap on what is in a sheet'] = async ({ browser, base, h }) => {
+  const page = await h.newDesign(browser, base, 'phone', 'Instagram post');
+  const cdp = await page.context().newCDPSession(page);
+  for (const dy of [0, -4, 4, -9, 9]) {
+    await h.openPanel(page, 'apps');
+    const tile = page.locator('#sx-panel-body [data-app="watermark"]');
+    await tile.scrollIntoViewIfNeeded();
+    await page.waitForTimeout(700);
+    const b = await tile.boundingBox(), x = b.x + b.width / 2, y = b.y + b.height / 2;
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x, y, id: 1 }] });
+    for (let i = 1; i <= 2; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: y + dy * i / 2, id: 1 }] }); await page.waitForTimeout(16); }
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForFunction(() => !document.querySelector('#sx-panel-body [data-app="watermark"]'), null, { timeout: 6000 }).catch(() => {});
+    h.assert.equal(await page.locator('#sx-panel-body [data-app="watermark"]').count(), 0, 'a tap that drifts ' + dy + ' px opens the app');
+    await page.evaluate(() => window.LEStudio.closePanel());
+    await page.waitForTimeout(400);
+  }
+  h.assert.noErrors(page);
+  await page.context().close();
+};
+
 cases['desktop: the lab dialog keeps its columns (no phone sheet)'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/studio/?tool=word-art', 'desktop');
   await page.waitForSelector('.sx-modal-card.is-lab', { timeout: 20000 });

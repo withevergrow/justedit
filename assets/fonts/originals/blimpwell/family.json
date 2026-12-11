@@ -52,12 +52,12 @@
  },
  "bytes": {
   "400": {
-   "woff2": 28584,
-   "woff": 34480
+   "woff2": 34756,
+   "woff": 41600
   },
   "700": {
-   "woff2": 28424,
-   "woff": 34280
+   "woff2": 35200,
+   "woff": 42136
   }
  },
  "metrics": {
@@ -76,7 +76,7 @@
  "built": "tools/typefoundry/build_display.py",
  "parameters": {
   "base": {
-   "st": 140,
+   "st": 214,
    "ratio": 0.96,
    "wid": 1.34,
    "sq": 0.56,
@@ -85,12 +85,15 @@
    "diagcut": "round",
    "round_join": true,
    "aperture": 0.78,
-   "xh": 600,
-   "cap": 715,
+   "xh": 652,
+   "cap": 772,
+   "asc": 800,
+   "desc": -205,
+   "lift": -30,
    "spacing": 0.44,
    "join": 0.95,
-   "balloon": 30,
-   "swell": 0.5,
+   "swell": 0.42,
+   "grow": 0.2,
    "kern": 1.1,
    "jitter": 0.3,
    "seed": 17,
@@ -98,13 +101,20 @@
     "a": 1,
     "g": 1,
     "y": "curve"
-   }
+   },
+   "fx": [
+    [
+     "smooth",
+     {
+      "sigma": 5
+     }
+    ]
+   ]
   },
   "instances": {
    "400": {},
    "700": {
-    "st": 156,
-    "balloon": 40,
+    "st": 252,
     "wid": 1.4,
     "spacing": 0.38
    }

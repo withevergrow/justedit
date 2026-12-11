@@ -18,9 +18,10 @@ def I(key, style, wclass, italic=False, **p):
 
 
 GEO_SANS = dict(engine='geo', sx=2.0, bowl='full', gterm='v', ratio=0.94, cap=700, xh=510, asc=740, desc=-200, wid=1.0,
-                ap=48, ap_e=40, ap_s=40, ap_r=52, ap_f=48, ap_j=50, ap_g=50, ap_G=36, ap_3=40, ap_2=30, ap_6=44,
+                ap=48, ap_C=58, ap_e=40, ap_s=40, ap_r=52, ap_f=48, ap_j=50, ap_g=50, ap_G=36, ap_3=40, ap_2=30, ap_6=44,
                 apexw=0.12, join=1.0, spacing=1.0, v={'a': 1, 'g': 1, 'j': 'straight', 'G': 'bar', 'R': 'diag', 'one': 'flag'},
-                terms={'S': 'h', 's': 'h', 'dollar': 'h', 'section': 'h'})
+                terms={'S': 'h', 's': 'h', 'dollar': 'h', 'section': 'h', 'two': 'flat', 'three': 'flat', 'five': 'flat', 'six': 'flat', 'nine': 'flat',
+                       'question': 'flat', 'sterling': 'flat', 'J': 'flat', 'g': 'flat', 'germandbls': 'flat', 'ae': 'flat', 'longs': 'flat'})
 
 SET2 = [
     # ------------------------------------------------------------------ geometric sans, hairline to black
@@ -119,9 +120,9 @@ SET2 = [
                    ratio=0.84, wid=1.12, ap=12, ap_e=10, ap_s=14, ap_a=14, ap_r=36, ap_f=22, ap_j=22, ap_g=22, ap_G=12,
                    ap_2=10, ap_3=12, ap_6=14, apexw=1.0, spacing=0.84, diag=0.86, ebarh=0.74, two_r=0.34,
                    v={'a': 2, 'g': 1, 'R': 'leg', 'G': 'spur', 't': 'plain'},
-                   fx2=[('notch', {'depth': 0.55, 'width': 0.13, 'max_angle': 80})]),
+                   fx2=[('notch', {'depth': 0.46, 'spread': 24, 'max_angle': 58})]),
          instances=[I('400', 'Regular', 400, st=150, grow=0.85),
-                    I('700', 'Bold', 700, st=190, grow=0.95, ratio=0.8, fx2=[('notch', {'depth': 0.6, 'width': 0.12, 'max_angle': 80})])]),
+                    I('700', 'Bold', 700, st=190, grow=0.95, ratio=0.8, fx2=[('notch', {'depth': 0.42, 'spread': 24, 'max_angle': 58})])]),
     # ------------------------------------------------------------------ boxy semi-condensed poster caps
     dict(name='Billbox', genre='Boxy semi-condensed poster caps', ref=[9],
          sample='BIG STAGE NIGHT', category='display', engine='geo',
