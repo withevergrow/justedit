@@ -1,7 +1,7 @@
 /* The studio's menus on a phone, by finger (the short version of tests/qa/studio-menu-crawl.js; the checks are in
-   tests/lib/menu-crawl.js). Real touches through Chromium's touch input, so a list that only a script can scroll fails here. */
+   tests/lib/studio-menu-crawl.js). Real touches through Chromium's touch input, so a list that only a script can scroll fails here. */
 'use strict';
-const mc = require('./lib/menu-crawl');
+const mc = require('./lib/studio-menu-crawl');
 const touch = require('./lib/touch');
 const cases = {};
 

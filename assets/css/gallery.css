@@ -188,7 +188,7 @@ body.ga-is-start .ga-bar-tools, body.ga-is-start .ga-search, body.ga-is-start [d
 
 /* ---------- menu ---------- */
 .ga-menu {
-  position: fixed; z-index: 40; min-width: 220px; max-width: min(320px, calc(100vw - 16px)); max-height: calc(100vh - 16px); overflow-y: auto;
+  position: fixed; z-index: 40; min-width: 220px; max-width: min(320px, calc(100vw - 16px)); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); overflow-y: auto;
   padding: 4px; border-radius: 16px; background: var(--pop-bg, var(--surface)); border: 1px solid var(--line); box-shadow: var(--le-shadow-pop);
   animation: ga-pop 140ms var(--le-ease-ui, ease-out);
 }
@@ -216,7 +216,7 @@ body:not(.ga-selecting) .ga-toast { bottom: 24px; }
 
 /* ---------- dialog ---------- */
 .ga-dlg {
-  width: min(480px, calc(100vw - 24px)); max-height: min(86vh, 880px); padding: 0; border: 1px solid var(--line); border-radius: 24px;
+  width: min(480px, calc(100vw - 24px)); max-height: min(86vh, 880px); max-height: min(86dvh, 880px); padding: 0; border: 1px solid var(--line); border-radius: 24px;
   background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg); overflow: hidden;
 }
 .ga-dlg.is-wide { width: min(720px, calc(100vw - 24px)); }
@@ -368,7 +368,7 @@ body.ga-drop .ga-main::after {
 @media (max-width: 900px) {
   .ga-app { --side-w: 0px; grid-template: "top" var(--top-h) "main" 1fr / minmax(0, 1fr); }
   .ga-side {
-    position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; max-height: 78vh; border: 1px solid var(--line); border-bottom: 0;
+    position: fixed; z-index: 20; left: 0; right: 0; bottom: 0; max-height: 78vh; max-height: 78dvh; border: 1px solid var(--line); border-bottom: 0;
     border-radius: 24px 24px 0 0; box-shadow: var(--shadow-lg); transform: translateY(105%); visibility: hidden;
     transition: transform 220ms var(--ease-drawer, cubic-bezier(0.32, 0.72, 0, 1)), visibility 0s 220ms;
     padding-bottom: env(safe-area-inset-bottom);
@@ -420,7 +420,7 @@ body.ga-drop .ga-main::after {
   .ga-sb { flex: 1; min-width: 0; font-size: 10.5px; }
   .ga-start-list { grid-template-columns: 1fr; }
   .ga-start-art { width: 56px; height: 56px; border-radius: 16px; }
-  .ga-dlg { width: 100vw; max-width: 100vw; max-height: 92vh; margin: auto 0 0; border-radius: 24px 24px 0 0; border-bottom: 0; }
+  .ga-dlg { width: 100vw; max-width: 100vw; max-height: 92vh; max-height: 92dvh; margin: auto 0 0; border-radius: 24px 24px 0 0; border-bottom: 0; }
   .ga-dlg-grip { display: block; flex: none; height: 18px; margin-bottom: -10px; cursor: grab; touch-action: none; }
   .ga-dlg-grip::before { content: ""; display: block; width: 40px; height: 5px; margin: 9px auto 0; border-radius: 99px; background: var(--border); }
   .ga-dlg-head { touch-action: none; }

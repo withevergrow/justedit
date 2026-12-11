@@ -146,7 +146,7 @@ tab or a tile (`le-feedback.css`).
 ## Menus under a finger (December 2026, the owner's iPhone)
 
 Earlier fixes were proven by scripts that read the page's state. These rules are proven by a finger and by pictures
-(`tests/lib/menu-crawl.js`), for everything that opens: a panel, a page inside it, a popover, a dialog, a full-screen editor.
+(`tests/lib/studio-menu-crawl.js`), for everything that opens: a panel, a page inside it, a popover, a dialog, a full-screen editor.
 
 - **Opening starts at the top, at a useful height.** A panel opened from a tab, from a tile, or closed and opened again starts
   at its top. A place in a list is kept only for a redraw and for Back to the panel one came from (`S.cameBack`,

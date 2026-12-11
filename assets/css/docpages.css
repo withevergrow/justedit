@@ -11,7 +11,7 @@
 .dp-toc-toggle { width: 100%; justify-content: center; user-select: none; }
 .dp-toc-toggle svg { width: 18px; height: 18px; }
 .dp-js .dp-toc:not(.is-open) .dp-toc-body { display: none; }
-.dp-toc.is-open .dp-toc-body { margin-top: var(--s-3); padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); max-height: 60vh; overflow-y: auto; overscroll-behavior: contain; }
+.dp-toc.is-open .dp-toc-body { margin-top: var(--s-3); padding: var(--s-3); border: 1px solid var(--line); border-radius: var(--r-lg); background: var(--surface); max-height: 60vh; max-height: 60dvh; overflow-y: auto; overscroll-behavior: contain; }
 @media (min-width: 960px) {
   .dp-toc { position: sticky; top: var(--hc-top); align-self: start; max-height: calc(100vh - var(--hc-top) - 16px); overflow-y: auto; overscroll-behavior: contain; padding-right: var(--s-2); scrollbar-width: thin; }
   .dp-toc-toggle { display: none; }

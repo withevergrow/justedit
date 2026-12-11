@@ -46,13 +46,13 @@
 
 /* ---------- Preview dialog: a code editor window with the block in a Markdown look ---------- */
 html.aq-locked { overflow: hidden; }
-.aq-modal { width: min(880px, calc(100vw - 48px)); max-width: none; max-height: min(86vh, 900px); margin: auto; padding: 0; border: 0; border-radius: 24px; background: transparent; color: #E6E8EE; overflow: visible; }
+.aq-modal { width: min(880px, calc(100vw - 48px)); max-width: none; max-height: min(86vh, 900px); max-height: min(86dvh, 900px); margin: auto; padding: 0; border: 0; border-radius: 24px; background: transparent; color: #E6E8EE; overflow: visible; }
 .aq-modal::backdrop { background: rgba(10, 12, 20, 0.56); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .aq-modal[open] { animation: aq-in 200ms var(--ease-out, ease-out); }
 .aq-modal[open]::backdrop { animation: aq-fade 200ms ease-out; }
 @keyframes aq-in { from { opacity: 0; transform: scale(0.96) translateY(8px); } to { opacity: 1; transform: none; } }
 @keyframes aq-fade { from { opacity: 0; } to { opacity: 1; } }
-.aq-m-win { display: flex; flex-direction: column; max-height: min(86vh, 900px); border-radius: 24px; background: #12141C; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06); overflow: hidden; }
+.aq-m-win { display: flex; flex-direction: column; max-height: min(86vh, 900px); max-height: min(86dvh, 900px); border-radius: 24px; background: #12141C; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 40px 100px -30px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.06); overflow: hidden; }
 .aq-m-head { display: flex; align-items: center; gap: 12px; padding: 16px 16px 16px 20px; }
 .aq-m-t { display: grid; gap: 2px; min-width: 0; margin-right: auto; }
 .aq-m-t h3 { margin: 0; font-size: 18px; line-height: 1.2; color: #fff; letter-spacing: -0.01em; }

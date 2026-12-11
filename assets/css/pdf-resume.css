@@ -75,7 +75,7 @@ body.rsm-open { overflow: hidden; }
 
 /* the popover editor (On the page) */
 .rsm-pop {
-  position: absolute; z-index: 3; width: min(440px, calc(100% - 16px)); max-height: min(70vh, 640px); overflow: auto;
+  position: absolute; z-index: 3; width: min(440px, calc(100% - 16px)); max-height: min(70vh, 640px); max-height: min(70dvh, 640px); overflow: auto;
   border-radius: var(--r-lg, 18px); background: var(--surface); color: var(--ink); box-shadow: var(--shadow-lg), 0 0 0 1px var(--line);
   animation: rsm-pop-in var(--dur-2) var(--ease-out);
 }
@@ -319,7 +319,7 @@ textarea.rsm-input { min-height: 96px; line-height: 1.5; resize: vertical; }
   .rsm-main { padding: 22px 16px 0; }
   .rsm-nav { margin-inline: -16px; padding-inline: 16px; }
   .rsm-step-hint { margin-bottom: 18px; }
-  .rsm-pop { position: fixed; left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 72vh; }
+  .rsm-pop { position: fixed; left: 8px !important; right: 8px; top: auto !important; bottom: 8px; width: auto; max-height: 72vh; max-height: 72dvh; }
 }
 @media (max-width: 560px) {
   .rsm-grid2 { grid-template-columns: minmax(0, 1fr); }

@@ -1,903 +1,643 @@
-/* Every menu of the Design Studio on a phone, opened by a finger and looked at (tests/qa/studio-menu-crawl.js is the long
-   run, tests/studio-menus.test.js the short one).
+/* The menu crawl: every menu, sheet, dialog, popover, drawer, dropdown, accordion and tab on a page, opened by a real
+   touch and judged by what is on the screen (tests/qa/menu-crawl.js runs it over the site, tests/menus.test.js over a few
+   pages). Nothing here asks the page whether it thinks it is open: a surface counts as shown when hiding it changes the
+   pixels where it lies, as on top when a touch at its points would land in it, and as scrollable when a finger dragged
+   from nine points moves it to its end and back.
 
-   A "surface" is anything that opens: a panel in the sheet, a page or tab inside it, a popover, an option sheet, a
-   dialog, a full-screen editor, a mode on the canvas. The crawl finds them by tapping (nothing is listed by hand, so a new
-   menu is found by itself), remembers the taps that led there, and checks each one as a person would meet it:
-
-     seen     a screenshot shows it: inside the screen, opaque, on top, changed pixels, its first row and its way out;
-     rests    it does not depend on an animation to be visible (the final state is the resting style);
-     scroll   a real finger (Chromium's touch input through CDP) drags up from a 3 x 3 grid of points on the content and from
-              every slider, chip row and picture: the content scrolls or the sheet rises, to the very end and back, the last
-              row comes clear of the tab bar, and the page behind does not move;
-     type     no field is under 16 px (iOS zooms the page for those) and a field can still be seen and typed in with the
-              keyboard's share of the screen taken away;
-     close    every way out leaves nothing behind (Close, the backdrop, Escape, a pull down), and five fast reopens end open;
-     turn     it survives the phone being turned and turned back.
-
-   WebKit has no touch drag in Playwright: there the finger's part is read instead (touch-action up the tree, a cancelled
-   touchmove) and the list is moved by the wheel. */
+   What one opening goes through (depth 'open' stops after 3; 'full' does all):
+     1 tap the opener (touchscreen), wait for the page to rest
+     2 find what came up: a dialog, a popover, a new layer, the region the opener controls, a details body, a tab's panel
+     3 pixels: shown, whole, on top, first row and close button in view, opens at its top; then close it and compare the
+       page with how it was (locks, inert, focus, scroll position, classes left behind)
+     4 nine fingers (3 x 3) drag up from its scroller: each must scroll it or lift the sheet; one goes on to the very end
+       and back; the page behind must not move. In every engine the same points are also read for touch-action
+     5 a field: 16 px type (iOS zooms the page under that), still in view with the keyboard's room taken away, takes text
+     6 closes by its button, the backdrop, Escape and Back; opened and closed five times fast it still shows
+     7 the phone is turned while it is open, and turned back
+   WebKit has no touch drag in Playwright: step 4 there is the reading of touch-action only. */
 'use strict';
-const touch = require('./touch');
+const fs = require('fs');
+const path = require('path');
+
+const ROOT = path.resolve(__dirname, '..', '..');
 
 /* ---------- in the page ---------- */
 function install() {
   if (window.__mc) return;
-  var BASE = { 'sx-head': 1, 'sx-tabs': 1, 'sx-main': 1, 'sx-rail': 1, 'sx': 1, 'sx-toast': 1 };
-  function cs(e) { return getComputedStyle(e); }
-  function rectOf(e) { var r = e.getBoundingClientRect(); return { x: r.left, y: r.top, w: r.width, h: r.height, r: r.right, b: r.bottom }; }
-  function shown(e) {
+  var gen = 0;
+  function vis(e) {
     if (!e || !e.isConnected) return false;
     var r = e.getBoundingClientRect();
     if (r.width < 2 || r.height < 2) return false;
-    var s = cs(e);
-    if (s.visibility !== 'visible' || s.display === 'none') return false;
-    return r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+    var cs = getComputedStyle(e);
+    return cs.display !== 'none' && cs.visibility !== 'hidden';
   }
-  function text(e, n) { return (e.getAttribute('aria-label') || e.innerText || e.textContent || e.getAttribute('title') || '').replace(/\s+/g, ' ').trim().slice(0, n || 40); }
-  function fb(e) { return !!(e.closest && e.closest('.le-fb, .le-fb-note, .le-fb-top, [class*="le-fb-"], .le-wave, .le-orb, #sx-toast, .sx-coach, .skip')); }
-  /* The outermost box that floats over the editor at a point: a fixed (or top-layer) ancestor that is not the editor itself. */
-  function rootAt(n) {
-    var out = null;
-    for (var e = n; e && e !== document.body && e.nodeType === 1; e = e.parentElement) {
-      if (e.id === 'sx') break;
-      if (e.id && BASE[e.id]) { if (!out) out = null; continue; }
-      var p = cs(e).position;
-      if (p === 'fixed' || e.tagName === 'DIALOG' || e.hasAttribute('popover')) out = e;
+  function rectOf(e) { var r = e.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; }
+  function name(e) {
+    if (!e) return '-';
+    var c = typeof e.className === 'string' ? e.className : (e.className && e.className.baseVal) || '';
+    return e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') + (c ? '.' + c.trim().split(/\s+/).slice(0, 2).join('.') : '');
+  }
+  function label(e) {
+    var t = (e.getAttribute('aria-label') || e.innerText || e.getAttribute('title') || e.value || '').replace(/\s+/g, ' ').trim();
+    return t.slice(0, 40) || name(e);
+  }
+  function isLayer(e, cs) {
+    if (e.tagName === 'DIALOG') return e.open;
+    if (e.hasAttribute('popover')) { try { return e.matches(':popover-open'); } catch (err) { return false; } }
+    var role = e.getAttribute('role');
+    if (role === 'dialog' || role === 'menu' || role === 'listbox' || role === 'alertdialog') return true;
+    if (cs.position === 'fixed') return true;
+    if (cs.position === 'absolute' && cs.zIndex !== 'auto' && +cs.zIndex >= 2) return true;
+    return false;
+  }
+  function layers() {
+    var out = [], all = document.body.getElementsByTagName('*');
+    for (var i = 0; i < all.length; i++) {
+      var e = all[i];
+      if (e.tagName === 'SCRIPT' || e.tagName === 'STYLE' || e.tagName === 'svg' || e.tagName === 'path') continue;
+      var cs = getComputedStyle(e);
+      if (cs.display === 'none') continue;
+      if (!isLayer(e, cs)) continue;
+      var r = e.getBoundingClientRect();
+      var shown = cs.visibility !== 'hidden' && r.width >= 120 && r.height >= 40 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
+      out.push([e, shown]);
     }
     return out;
   }
-  function panelKey() {
-    var C = window.LEStudio, id = C && C.S.panel;
-    if (!id) return '';
-    var b = document.getElementById('sx-panel-body');
-    var tab = b && b.querySelector('[role="tab"][aria-selected="true"], .sx-tabs2 [aria-pressed="true"], .pk-tabs [aria-selected="true"]');
-    var pg = b && b.querySelector('.pk-page:not([hidden]) > .pk-head .pk-title, .pk-crumb, .sx-back + h3, .sx-sub-title');
-    var back = b && b.querySelector('.sx-back, [data-back], .pk-back');
-    var h = document.querySelector('#sx-panel .sx-panel-title, #sx-panel-title, #sx-panel h2');
-    return 'panel:' + id + (tab ? '/' + text(tab, 24) : '') + (pg && shown(pg) ? '>' + text(pg, 24) : '') + (back && shown(back) ? '<' : '') + (h ? ' "' + text(h, 28) + '"' : '');
-  }
-  function describe(el) {
-    if (el.id === 'sx-panel') return panelKey();
-    var t = el.querySelector('h1, h2, h3, [class*="title"], strong, legend');
-    var cls = (typeof el.className === 'string' ? el.className : '').trim().split(/\s+/).filter(function (c) { return !/^(is-|le-moving|has-)/.test(c); }).slice(0, 2).join('.');
-    var name = el.getAttribute('aria-label') || (t && shown(t) ? text(t, 32) : '');
-    if (!name) { var bs = [].slice.call(el.querySelectorAll('button, a')).filter(function (b) { return !/close/i.test(text(b, 14)); }).slice(0, 3).map(function (b) { return text(b, 14); }); name = bs.join(','); }
-    return (el.id === 'sx-pop' ? 'pop' : el.id === 'sx-modal' ? 'modal' : el.tagName === 'DIALOG' ? 'dialog' : 'box') + ':' + (el.id && !/^sx-(pop|modal)$/.test(el.id) ? '#' + el.id : cls) + ' "' + name + '"';
-  }
-  /* Everything open now, bottom to top. */
-  function surfaces() {
-    var seen = [], out = [], C = window.LEStudio;
-    function add(el, kind) { if (!el || seen.indexOf(el) >= 0 || fb(el) || !shown(el)) return; seen.push(el); out.push({ key: describe(el), kind: kind || 'box', el: el }); }
-    var st = document.getElementById('sx-start');
-    if (st && !st.hidden && shown(st)) { seen.push(st); out.push({ key: 'start "' + text(st.querySelector('h1, h2') || st, 30) + '"', kind: 'start', el: st }); }
-    if (C && C.S.panel) add(document.getElementById('sx-panel'), 'panel');
-    for (var gy = 0; gy < 11; gy++) for (var gx = 0; gx < 5; gx++) {
-      var n = document.elementFromPoint((gx + 0.5) * innerWidth / 5, (gy + 0.5) * innerHeight / 11);
-      var r = n && rootAt(n);
-      if (r && r.id !== 'sx-panel') add(r, 'box');
+  function chainOpacity(e) { var o = 1; for (; e && e.nodeType === 1; e = e.parentElement) o *= parseFloat(getComputedStyle(e).opacity); return Math.round(o * 100) / 100; }
+  function scrollerIn(s) {
+    var best = null, bestRoom = 8, list = [s].concat([].slice.call(s.getElementsByTagName('*')));
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i], room = e.scrollHeight - e.clientHeight;
+      if (room <= bestRoom || e.clientHeight < 60) continue;
+      var oy = getComputedStyle(e).overflowY;
+      if ((oy === 'auto' || oy === 'scroll') && vis(e)) { best = e; bestRoom = room; }
     }
-    [].forEach.call(document.querySelectorAll('dialog[open], [popover]'), function (d) { try { if (d.tagName === 'DIALOG' || d.matches(':popover-open')) add(d, 'box'); } catch (e) {} });
-    var mode = C && C.modes && C.modes.active && C.modes.active();
-    if (mode) out.push({ key: 'mode:' + mode, kind: 'mode', el: document.querySelector('.sx-modebar:not([hidden])') || document.getElementById('sx-main') });
-    return out;
-  }
-  function keys() { return surfaces().map(function (s) { return s.key; }); }
-  function topSurface() { var s = surfaces(); return s[s.length - 1] || null; }
-
-  /* What can be tapped inside el (or on the resting editor when el is null). */
-  function sigOf(e) {
-    var a = ['data-cmd', 'data-panel-btn', 'data-s', 'data-act', 'data-tab', 'data-app', 'data-id', 'data-k', 'data-tool', 'data-mode-act', 'data-go', 'data-open', 'data-page'];
-    for (var i = 0; i < a.length; i++) if (e.hasAttribute(a[i])) return a[i] + '=' + e.getAttribute(a[i]);
-    return '';
-  }
-  function clsOf(e) { return e.tagName.toLowerCase() + '.' + (typeof e.className === 'string' ? e.className : '').trim().split(/\s+/).filter(function (c) { return c && !/^(is-|has-|le-)/.test(c); }).sort().join('.') + (e.getAttribute('role') ? '[' + e.getAttribute('role') + ']' : ''); }
-  function hit(e) {
-    var r = e.getBoundingClientRect(), x = Math.min(innerWidth - 2, Math.max(2, r.left + r.width / 2)), y = Math.min(innerHeight - 2, Math.max(2, r.top + r.height / 2));
-    var n = document.elementFromPoint(x, y);
-    return n && (e.contains(n) || n.contains(e)) ? { x: x, y: y } : null;
-  }
-  function tappables(scope) {
-    var host = scope || document.getElementById('sx');
-    var list = [].slice.call(host.querySelectorAll('button, [role="button"], [role="tab"], [role="menuitem"], [role="option"], summary, select, a[href^="#"], [data-cmd], [data-panel-btn]'));
-    var out = [], groups = {}, helpSeen = false;
-    list.forEach(function (e) {
-      if (e.disabled || e.getAttribute('aria-disabled') === 'true' || !shown(e) || fb(e)) return;
-      if (!scope && rootAt(e) && rootAt(e).id !== 'sx') return;
-      var c = clsOf(e);
-      (groups[c] = groups[c] || []).push(e);
-    });
-    Object.keys(groups).forEach(function (c) {
-      var g = groups[c];
-      /* a wall of like things (photos, fonts, swatches, templates): the first two stand for the rest, unless each has a name of its own */
-      var named = g.filter(function (e) { return sigOf(e); }).length === g.length;
-      var take = g.length > 8 && !named ? g.slice(0, 2) : g.length > 24 ? g.slice(0, 24) : g;
-      var helps = g.filter(function (e) { return e.classList.contains('le-help-i'); });
-      if (helps.length) take = take.filter(function (e) { return !e.classList.contains('le-help-i') || e === helps[0] && !helpSeen; });
-      if (helps.length) helpSeen = true;   /* the "i" beside every control opens the same card: one stands for all */
-      take.forEach(function (e) { out.push(e); });
-    });
-    return out.map(function (e) {
-      var same = out.filter(function (x) { return clsOf(x) === clsOf(e) && text(x) === text(e) && sigOf(x) === sigOf(e); });
-      return { cls: clsOf(e), sig: sigOf(e), label: text(e), nth: same.indexOf(e), tag: e.tagName, y: Math.round(e.getBoundingClientRect().top) };
-    });
-  }
-  function find(d, scopeTop) {
-    var top = scopeTop ? topSurface() : null;
-    var host = (top && top.kind !== 'mode' && top.kind !== 'start' ? top.el : null) || document.body;
-    function all(h) {
-      return [].slice.call(h.querySelectorAll(d.tag ? d.tag.toLowerCase() + ', [role], [data-cmd], [data-panel-btn]' : '*')).filter(function (e) {
-        return clsOf(e) === d.cls && sigOf(e) === d.sig && (d.sig || text(e) === d.label) && !e.disabled;
-      });
-    }
-    var c = all(host);
-    if (!c.length && host !== document.body) c = all(document.body);
-    var vis = c.filter(shown);
-    return (vis.length ? vis : c)[Math.min(d.nth || 0, Math.max(0, (vis.length ? vis : c).length - 1))] || null;
-  }
-  /* Where to put the finger for a control: scrolled into view first, and null when something lies over it. */
-  function point(d, scopeTop) {
-    var e = find(d, scopeTop);
-    if (!e) return { err: 'gone' };
-    if (!shown(e) || !hit(e)) { try { e.scrollIntoView({ block: 'center', inline: 'center' }); } catch (x) {} }
-    var p = hit(e);
-    if (!p) { var r = e.getBoundingClientRect(), n = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2); return { err: 'covered', by: n ? clsOf(n) : 'nothing', x: r.left + r.width / 2, y: r.top + r.height / 2 }; }
-    return p;
-  }
-
-  function opacityChain(e) { var o = 1; for (var n = e; n && n.nodeType === 1; n = n.parentElement) o *= parseFloat(cs(n).opacity); return o; }
-  function scrollers(root) {
-    var out = [];
-    [root].concat([].slice.call(root.querySelectorAll('*'))).forEach(function (e) {
-      if (e.scrollHeight <= e.clientHeight + 8 || e.clientHeight < 60 || e.clientWidth < 80) return;
-      var oy = cs(e).overflowY;
-      if ((oy !== 'auto' && oy !== 'scroll') || !shown(e)) return;
-      out.push(e);
-    });
-    return out;
-  }
-  function visRect(e) {
-    var r = e.getBoundingClientRect(), x0 = Math.max(0, r.left), y0 = Math.max(0, r.top), x1 = Math.min(innerWidth, r.right), y1 = Math.min(innerHeight, r.bottom);
-    for (var p = e.parentElement; p && p !== document.documentElement; p = p.parentElement) {
-      var s = cs(p);
-      if (s.overflowY !== 'visible' || s.overflowX !== 'visible') { var q = p.getBoundingClientRect(); x0 = Math.max(x0, q.left); y0 = Math.max(y0, q.top); x1 = Math.min(x1, q.right); y1 = Math.min(y1, q.bottom); }
-    }
-    return { x: x0, y: y0, w: Math.max(0, x1 - x0), h: Math.max(0, y1 - y0) };
-  }
-  function mainScroller(root) {
-    var best = null, area = 0;
-    scrollers(root).forEach(function (e) { var v = visRect(e), a = v.w * v.h; if (a > area) { area = a; best = e; } });
     return best;
   }
-  /* Why a finger at a point could not scroll: the touch-action of everything from it up to the list. */
-  function panY(n, stop) {
-    for (; n && n.nodeType === 1; n = n.parentElement) {
-      var ta = cs(n).touchAction;
-      if (ta === 'none' || (/pan-x/.test(ta) && !/pan-y/.test(ta))) return clsOf(n) + ' has touch-action: ' + ta;
-      if (n === stop) break;
-    }
-    return '';
+  function inside(a, b) { return !!(a && b && (a === b || b.contains(a))); }
+  function hits(e, x, y) { var t = document.elementFromPoint(x, y); return inside(t, e) || inside(e, t); }
+  function clearMarks(all) {
+    ['data-mc-first', 'data-mc-close', 'data-mc-sc', 'data-mc-field'].concat(all ? ['data-mc-s'] : []).forEach(function (k) { [].forEach.call(document.querySelectorAll('[' + k + ']'), function (n) { n.removeAttribute(k); }); });
   }
-  /* The look of a surface, as numbers. */
-  function measure() {
-    var top = topSurface();
-    if (!top) return null;
-    var el = top.el, r = rectOf(el), m = { key: top.key, kind: top.kind, rect: r, faults: [], notes: [] };
-    var W = innerWidth, H = innerHeight;
-    if (top.kind === 'mode' || top.kind === 'start') { m.scroll = null; }
-    if (r.y < -1 || r.b > H + 1 || r.x < -1 || r.r > W + 1) m.faults.push('off screen: ' + Math.round(r.x) + ',' + Math.round(r.y) + ' ' + Math.round(r.w) + 'x' + Math.round(r.h) + ' in ' + W + 'x' + H);
-    var op = opacityChain(el);
-    if (op < 0.99) m.faults.push('see-through: opacity ' + op.toFixed(2));
-    if (r.h < 60 && top.kind !== 'mode') m.faults.push('only ' + Math.round(r.h) + ' px tall');
-    /* on top */
-    var pts = [[0.5, 0.5], [0.2, 0.25], [0.8, 0.25], [0.2, 0.8], [0.8, 0.8]], under = 0, by = '';
-    pts.forEach(function (p) {
-      var x = r.x + r.w * p[0], y = r.y + r.h * p[1];
-      if (x < 0 || y < 0 || x >= W || y >= H) return;
-      var n = document.elementFromPoint(x, y);
-      if (n && top.kind === 'panel' && n.closest('#sx-tabs')) return;   /* the sheet lies behind the tab bar by design; its last row is checked at the end of the list */
-      if (n && !el.contains(n) && !fb(n) && cs(el).pointerEvents !== 'none') { under++; by = clsOf(n); }
-    });
-    if (under >= 2 && top.kind !== 'mode') m.faults.push('covered by ' + by);
-    /* a way out that can be seen and touched */
-    var outs = [].slice.call(el.querySelectorAll('[data-close], .sx-pop-x, [aria-label="Close"], [data-mode-act], [data-cmd="closePanel"], .sx-panel-x, .pk-close, button')).filter(function (b) { return /^(close|done|cancel|back|x|apply|finish|not now|got it|ok|save|use)/i.test(text(b)) || b.hasAttribute('data-close') || b.hasAttribute('data-mode-act'); });
-    var okOut = outs.filter(function (b) { return shown(b) && hit(b); });
-    m.close = okOut[0] ? { label: text(okOut[0], 16), at: hit(okOut[0]), cls: clsOf(okOut[0]) } : null;
-    if (outs.length && !okOut.length && outs.some(shown)) m.faults.push('its Close cannot be seen or touched (' + text(outs[0], 16) + ')');
-    if (!outs.length) m.notes.push('no close control of its own');
-    /* starts at the top */
-    var sc = top.kind === 'mode' ? null : mainScroller(el);
-    if (sc) {
-      var v = visRect(sc);
-      m.scroll = { top: Math.round(sc.scrollTop), max: Math.round(sc.scrollHeight - sc.clientHeight), vis: v, cls: clsOf(sc) };
-      if (sc.scrollTop > 2) m.faults.push('opens scrolled ' + Math.round(sc.scrollTop) + ' px down');
-      if (v.h < 90) m.faults.push('its list shows only ' + Math.round(v.h) + ' px');
-    }
-    /* cut labels, small targets, things past the edge */
-    var cut = [], tiny = [], past = [];
-    [].forEach.call(el.querySelectorAll('button, [role="tab"], a, label, h2, h3, .sx-val, select'), function (b) {
-      if (!shown(b) || fb(b)) return;
-      var q = b.getBoundingClientRect();
-      var inX = false;
-      for (var p = b.parentElement; p && p !== el.parentElement; p = p.parentElement) { var ox = cs(p).overflowX; if ((ox === 'auto' || ox === 'scroll') && p.scrollWidth > p.clientWidth + 2) { inX = true; break; } }
-      if (!inX && (q.right > W + 1 || q.left < -1) && q.width < W * 1.5) past.push(text(b, 18));
-      if (/BUTTON|A|SELECT/.test(b.tagName) || b.getAttribute('role') === 'tab') {
-        if ((q.width < 30 || q.height < 30) && !b.closest('.sx-sw, [class*="swatch"]') && hit(b)) tiny.push(text(b, 14) + ' ' + Math.round(q.width) + 'x' + Math.round(q.height));
+  window.__mc = {
+    /* everything that might open something, one or two of a kind */
+    openers: function (max, per) {
+      var sel = 'button, [role="button"], summary, [role="tab"], [aria-haspopup], [aria-expanded], [popovertarget], [data-menu], [data-search]';
+      var seen = {}, out = [], all = document.querySelectorAll(sel), n = 0;
+      for (var i = 0; i < all.length && out.length < max; i++) {
+        var e = all[i];
+        if (!vis(e) || e.disabled || e.closest('[inert]') || e.closest('dialog[open]')) continue;
+        if (e.tagName === 'A' && !e.hasAttribute('aria-haspopup') && !e.hasAttribute('aria-expanded')) continue;
+        if (e.type === 'submit' || e.closest('label') && e.closest('label').querySelector('input[type=file]')) continue;
+        if (e.querySelector && e.querySelector('input[type=file]')) continue;
+        var strong = e.matches('summary, [role="tab"], [aria-haspopup], [aria-expanded], [popovertarget], [data-menu], [data-search], [aria-controls]');
+        var c = typeof e.className === 'string' ? e.className.replace(/\b(is-[\w-]+|active|on|open|selected|current)\b/g, '').trim() : '';
+        var sig = e.tagName + '.' + c + (strong ? '!' : '') + (c ? '' : ':' + label(e));
+        seen[sig] = (seen[sig] || 0) + 1;
+        if (seen[sig] > per) continue;
+        e.setAttribute('data-mc', String(++n));
+        out.push({ id: n, sig: sig, label: label(e), strong: strong, name: name(e) });
       }
-      var s = cs(b);
-      [b].concat([].slice.call(b.querySelectorAll('span, strong, small, b'))).forEach(function (t) {
-        if (t.children.length && t !== b) return;
-        var st = t === b ? s : cs(t);
-        if (t.scrollWidth > t.clientWidth + 2 && st.overflowX !== 'visible' && st.textOverflow !== 'ellipsis' && st.whiteSpace === 'nowrap' && t.clientWidth > 0 && text(t)) cut.push(text(t, 22));
+      return out;
+    },
+    /* bring an opener into reach; say where to touch it */
+    aim: function (id) {
+      var e = document.querySelector('[data-mc="' + id + '"]');
+      if (!e || !vis(e)) return null;
+      var r = e.getBoundingClientRect();
+      if (r.top < 70 || r.bottom > innerHeight - 20) { e.scrollIntoView({ block: 'center', inline: 'nearest' }); r = e.getBoundingClientRect(); }
+      var x = r.left + r.width / 2, y = r.top + r.height / 2;
+      if (x < 0 || x > innerWidth || y < 0 || y > innerHeight) return null;
+      return { x: Math.round(x), y: Math.round(y), reach: hits(e, x, y), over: name(document.elementFromPoint(x, y)) };
+    },
+    /* before the tap: what is on screen now */
+    snap: function (id) {
+      gen++;
+      layers().forEach(function (p) { p[0].__mcVis = p[1] ? gen : 0; p[0].__mcSeen = gen; });
+      var e = document.querySelector('[data-mc="' + id + '"]');
+      window.__mcBefore = e ? { exp: e.getAttribute('aria-expanded'), sel: e.getAttribute('aria-selected'), pressed: e.getAttribute('aria-pressed') } : {};
+      clearMarks(true);
+      return gen;
+    },
+    /* after the tap: what came up */
+    found: function (id) {
+      var e = document.querySelector('[data-mc="' + id + '"]'), fresh = [], s = null, kind = '';
+      layers().forEach(function (p) { if (p[1] && p[0].__mcVis !== gen && !p[0].closest('.toast, .le-fb, .le-fb-note, [data-fb-layer], .le-wave, [role="status"], [role="tooltip"], .pv-ov, .ps-page, .pv-page, canvas') && !/le-fb|toast|tooltip|le-orb|le-wave/.test(p[0].className)) fresh.push(p[0]); });
+      fresh = fresh.filter(function (a) { return !fresh.some(function (b) { return b !== a && b.contains(a); }); });
+      var top = fresh.filter(function (a) { return a.tagName === 'DIALOG' || a.hasAttribute('popover'); })[0];
+      if (top) { s = top; kind = top.tagName === 'DIALOG' ? 'dialog' : 'popover'; }
+      if (!s && fresh.length) {
+        fresh.sort(function (a, b) { var ra = a.getBoundingClientRect(), rb = b.getBoundingClientRect(); return rb.width * rb.height - ra.width * ra.height; });
+        /* a scrim comes up with its sheet: the sheet is the one with things in it */
+        s = fresh.filter(function (a) { return a.querySelector('button, a, input, li, p, h2, h3'); })[0] || fresh[0];
+        kind = 'layer';
+      }
+      var b = window.__mcBefore || {};
+      if (!s && e) {
+        if (e.tagName === 'SUMMARY' && e.parentElement.open) { s = e.parentElement; kind = 'details'; }
+        var ctl = e.getAttribute('aria-controls'), tgt = ctl && document.getElementById(ctl);
+        if (!s && tgt && vis(tgt) && (e.getAttribute('aria-expanded') === 'true' || e.getAttribute('aria-selected') === 'true') && (b.exp !== e.getAttribute('aria-expanded') || b.sel !== e.getAttribute('aria-selected'))) { s = tgt; kind = e.getAttribute('role') === 'tab' ? 'tab' : 'region'; }
+      }
+      var said = e && ((e.getAttribute('aria-expanded') === 'true' && b.exp !== 'true') ? 'expanded' : (e.getAttribute('aria-selected') === 'true' && b.sel !== 'true') ? 'selected' : '');
+      if (!s) return { none: true, said: said, url: location.href };
+      s.setAttribute('data-mc-s', '1');
+      return { kind: kind, name: name(s), said: said, modal: s.tagName === 'DIALOG' && s.matches(':modal'), url: location.href };
+    },
+    /* the surface, measured */
+    measure: function () {
+      var s = document.querySelector('[data-mc-s]');
+      if (!s || !vis(s)) return { gone: true };
+      clearMarks(false);
+      var r = s.getBoundingClientRect(), cs = getComputedStyle(s), vw = innerWidth, vh = innerHeight;
+      var layer = s.tagName === 'DIALOG' || s.hasAttribute('popover') || cs.position === 'fixed' || cs.position === 'absolute';
+      var out = { rect: rectOf(s), layer: layer, opacity: chainOpacity(s), vw: vw, vh: vh, scrollY: Math.round(scrollY) };
+      out.cut = layer && (r.top < -1 || r.left < -1 || r.bottom > vh + 1 || r.right > vw + 1) ? [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)].join(',') : '';
+      /* on top: five points of the part in view */
+      var x0 = Math.max(0, r.left), x1 = Math.min(vw, r.right), y0 = Math.max(0, r.top), y1 = Math.min(vh, r.bottom), under = [];
+      [[0.5, 0.5], [0.2, 0.25], [0.8, 0.25], [0.2, 0.8], [0.8, 0.8]].forEach(function (p) {
+        var x = x0 + (x1 - x0) * p[0], y = y0 + (y1 - y0) * p[1], t = document.elementFromPoint(x, y);
+        if (!inside(t, s)) under.push(name(t));
       });
-    });
-    if (cut.length) m.notes.push('cut labels: ' + cut.slice(0, 4).join(' | '));
-    if (tiny.length) m.notes.push('small targets: ' + tiny.slice(0, 5).join(' | ') + (tiny.length > 5 ? ' +' + (tiny.length - 5) : ''));
-    if (past.length) m.faults.push('past the edge: ' + past.slice(0, 4).join(' | '));
-    /* fields under 16 px make iOS zoom the page */
-    var small = [];
-    [].forEach.call(el.querySelectorAll('input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not([type="button"]), textarea, select, [contenteditable="true"]'), function (f) {
-      if (!shown(f)) return;
-      var fs = parseFloat(cs(f).fontSize);
-      if (f.tagName === 'INPUT' && f.value && f.scrollWidth > f.clientWidth + 2) cut.push('the value "' + f.value.slice(0, 12) + '" in its ' + Math.round(f.clientWidth) + ' px box');
-      if (fs < 16) small.push((f.getAttribute('aria-label') || f.placeholder || f.name || f.tagName).slice(0, 18) + ' ' + fs + 'px');
-    });
-    var cutV = cut.filter(function (c) { return /^the value/.test(c); });
-    if (cutV.length) m.notes.push('cut values: ' + cutV.slice(0, 4).join(' | '));
-    if (small.length) m.faults.push('fields under 16 px (iOS zooms): ' + small.slice(0, 4).join(' | ') + (small.length > 4 ? ' +' + (small.length - 4) : ''));
-    return m;
-  }
-  /* Is it visible only because an animation holds it there? Ends the animations and looks again. */
-  function rests() {
-    var top = topSurface();
-    if (!top || !top.el.getAnimations) return [];
-    var out = [], anims = [];
-    try { anims = top.el.getAnimations({ subtree: true }); } catch (e) { return []; }
-    var paused = anims.filter(function (a) { return a.playState === 'paused' && a.effect && a.effect.target && !fb(a.effect.target) && !/sk|skel|orb|wave|spin/.test(String(a.animationName || '')); });
-    if (paused.length) out.push('paused animation' + (paused.length > 1 ? 's' : '') + ': ' + paused.slice(0, 3).map(function (a) { return (a.animationName || 'transition') + ' on ' + clsOf(a.effect.target); }).join(', '));
-    var el = top.el, before = opacityChain(el), r0 = el.getBoundingClientRect();
-    var mine = anims.filter(function (a) { var t = a.effect && a.effect.target; return t && (t === el || (t.contains(el))) || (t && t.parentElement === el); });
-    var infos = mine.map(function (a) { var t = a.effect.target; return { a: a, t: t, o: parseFloat(cs(t).opacity), r: t.getBoundingClientRect() }; });
-    infos.forEach(function (i) { if (i.a.playState === 'finished' || i.a.playState === 'paused') try { i.a.cancel(); } catch (e) {} });
-    infos.forEach(function (i) {
-      if (i.a.playState !== 'idle') return;
-      var o = parseFloat(cs(i.t).opacity), r = i.t.getBoundingClientRect();
-      if (o < i.o - 0.05) out.push('rests at opacity ' + o + ' without its animation ' + (i.a.animationName || '') + ' (' + clsOf(i.t) + ')');
-      if (Math.abs(r.top - i.r.top) > 8 || Math.abs(r.left - i.r.left) > 8) out.push('rests ' + Math.round(r.top - i.r.top) + ' px away without its animation ' + (i.a.animationName || '') + ' (' + clsOf(i.t) + ')');
-    });
-    void before; void r0;
-    return out;
-  }
-  /* Points for the finger on the list: a 3 x 3 grid, plus one on each kind of thing that might take the drag for itself. */
-  function dragPoints(keep) {
-    var top = topSurface();
-    if (!top || top.kind === 'mode') return null;
-    var sc = mainScroller(top.el);
-    if (!sc) return { none: true };
-    if (!keep) sc.scrollTop = 0;
-    var v = visRect(sc), pts = [];
-    function what(x, y) {
-      var n = document.elementFromPoint(x, y);
-      if (!n || !top.el.contains(n)) return null;
-      var k = n.closest('input[type="range"]') ? 'slider' : n.closest('input, textarea, select') ? 'field' : n.closest('img, canvas, video, picture') ? 'picture' : n.closest('button, a, [role="button"]') ? 'button' : 'row';
-      return { x: Math.round(x), y: Math.round(y), on: k, cls: clsOf(n), inList: sc.contains(n), block: panY(n, sc) };
-    }
-    [0.18, 0.5, 0.82].forEach(function (fy) { [0.15, 0.5, 0.85].forEach(function (fx) { var p = what(v.x + v.w * fx, v.y + v.h * fy); if (p) { p.grid = true; pts.push(p); } }); });
-    var kinds = {};
-    [].forEach.call(sc.querySelectorAll('input[type="range"], img, canvas, button, [role="slider"], [draggable="true"], select, input[type="text"], textarea'), function (e) {
-      var k = e.matches('input[type="range"], [role="slider"]') ? 'slider' : e.matches('img, canvas') ? 'picture' : e.matches('[draggable="true"]') ? 'draggable' : e.matches('select, input, textarea') ? 'field' : 'button';
-      if ((kinds[k] || 0) >= (k === 'slider' ? 2 : 1)) return;
-      var q = e.getBoundingClientRect();
-      var x = q.left + q.width / 2, y = q.top + q.height / 2;
-      if (x < v.x + 4 || x > v.x + v.w - 4 || y < v.y + 30 || y > v.y + v.h - 8) return;
-      var p = what(x, y);
-      if (p && (e.contains(document.elementFromPoint(x, y)))) { p.on = k; kinds[k] = (kinds[k] || 0) + 1; pts.push(p); }
-    });
-    [].forEach.call(sc.querySelectorAll('*'), function (e) {
-      if (kinds.hrow || e.scrollWidth <= e.clientWidth + 12 || e.clientHeight < 24) return;
-      var ox = cs(e).overflowX;
-      if (ox !== 'auto' && ox !== 'scroll') return;
-      var q = e.getBoundingClientRect(), x = q.left + q.width / 2, y = q.top + q.height / 2;
-      if (y < v.y + 30 || y > v.y + v.h - 8) return;
-      var p = what(x, y);
-      if (p) { p.on = 'chip row'; kinds.hrow = 1; pts.push(p); }
-    });
-    return { pts: pts, vis: v, max: Math.round(sc.scrollHeight - sc.clientHeight), cls: clsOf(sc) };
-  }
-  function scrollState() {
-    var top = topSurface(), C = window.LEStudio;
-    var sc = top && top.kind !== 'mode' ? mainScroller(top.el) : null;
-    var r = top ? top.el.getBoundingClientRect() : null;
-    var view = null;
-    try { var v = C.scene.view(); view = [Math.round(v.panX), Math.round(v.panY), Math.round(v.zoom * 1000)].join(','); } catch (e) {}
-    var vals = top ? [].map.call(top.el.querySelectorAll('input[type="range"]'), function (i) { return i.value; }).join(',') : '';
-    return {
-      key: top ? top.key : '', top: sc ? Math.round(sc.scrollTop) : -1, max: sc ? Math.round(sc.scrollHeight - sc.clientHeight) : -1,
-      y: r ? Math.round(r.top) : 0, h: r ? Math.round(r.height) : 0, page: Math.round(window.scrollY + (document.scrollingElement ? document.scrollingElement.scrollTop : 0) + document.body.scrollTop),
-      sx: Math.round(document.getElementById('sx').getBoundingClientRect().top), view: view, vals: vals, sheet: C && C.S.sheet, n: surfaces().length
-    };
-  }
-  function setScroll(px) { var top = topSurface(); var sc = top && mainScroller(top.el); if (sc) sc.scrollTop = px < 0 ? sc.scrollHeight : px; }
-  /* The last thing in the list, at the end of the scroll: is it clear of whatever lies over the foot of the screen? */
-  function endReach() {
-    var top = topSurface(), sc = top && mainScroller(top.el);
-    if (!sc) return null;
-    var v = visRect(sc), last = null, lb = -1;
-    [].forEach.call(sc.querySelectorAll('button, input, select, textarea, a, img, p, li, label, [role]'), function (e) {
-      if (fb(e)) return;
-      var det = e.closest('details:not([open])'); if (det && !e.closest('summary')) return;   /* in a closed fold */
-      var q = e.getBoundingClientRect();
-      if (q.width < 2 || q.height < 2 || cs(e).visibility !== 'visible' || cs(e).position === 'sticky' || cs(e).position === 'fixed') return;
-      for (var p = e.parentElement; p && p !== sc; p = p.parentElement) {
-        var ps = cs(p), pp = ps.position;
-        if (pp === 'sticky' || pp === 'fixed') return;
-        if (ps.overflowY !== 'visible' && p.getBoundingClientRect().bottom < q.bottom - 1) return;   /* cut off by a box of its own */
+      out.covered = under;
+      /* the first thing in it, and the way out */
+      var first = null, list = s.querySelectorAll('h1, h2, h3, [role="heading"], input:not([type=hidden]), button, a[href], li, label, p, summary');
+      for (var i = 0; i < list.length; i++) if (vis(list[i]) && chainOpacity(list[i]) > 0.1) { first = list[i]; break; }
+      if (first) { var fr = first.getBoundingClientRect(); first.setAttribute('data-mc-first', '1'); out.first = { name: name(first), rect: rectOf(first), inView: fr.top >= -1 && fr.bottom <= vh + 1 && fr.left >= -1 && fr.right <= vw + 1, reach: hits(first, fr.left + fr.width / 2, fr.top + Math.min(fr.height / 2, 20)) }; }
+      var close = null, bs = s.querySelectorAll('button, [role="button"], a');
+      for (i = 0; i < bs.length && !close; i++) {
+        var b = bs[i], t = ((b.getAttribute('aria-label') || '') + ' ' + (b.innerText || '') + ' ' + (b.getAttribute('title') || '')).trim();
+        if (vis(b) && (/^(close|done|cancel|dismiss|not now|no thanks|got it|ok|back)\b/i.test(t) || b.hasAttribute('data-close') || /\bclose\b/i.test(b.getAttribute('aria-label') || '') || /(^|[\s-_])close($|[\s-_])/.test(typeof b.className === 'string' ? b.className : ''))) close = b;
       }
-      if (q.bottom > lb) { lb = q.bottom; last = e; }
-    });
-    if (!last) return null;
-    var q = last.getBoundingClientRect(), x = Math.min(innerWidth - 3, Math.max(3, q.left + q.width / 2)), y = q.bottom - Math.min(6, q.height / 2);
-    var n = y < innerHeight ? document.elementFromPoint(x, y) : null;
-    var ok = !!n && (last.contains(n) || n.contains(last) || sc.contains(n) && Math.abs(n.getBoundingClientRect().bottom - q.bottom) < 40);
-    return { ok: ok && q.bottom <= v.y + v.h + 1, last: clsOf(last) + ' "' + text(last, 20) + '"', bottom: Math.round(q.bottom), listBottom: Math.round(v.y + v.h), by: n && !ok ? clsOf(n) : '', screen: innerHeight };
-  }
-  /* What is left behind once everything is closed. */
-  function leftovers(baseline) {
-    var out = [], C = window.LEStudio;
-    var ks = keys().filter(function (k) { return (baseline || []).indexOf(k) < 0; });
-    if (ks.length) out.push('still open: ' + ks.join('; '));
-    try { var bad = C.panels.check(true); if (bad && bad.length) out.push('state: ' + bad.join('; ')); } catch (e) {}
-    var inert = [].slice.call(document.querySelectorAll('[inert]')).filter(function (e) { return shown(e); });
-    if (inert.length) out.push('left inert: ' + inert.slice(0, 3).map(clsOf).join(', '));
-    ['html', 'body', '#sx', '#sx-main', '#sx-tabs', '#sx-head'].forEach(function (s) {
-      var e = document.querySelector(s);
-      if (e && cs(e).pointerEvents === 'none') out.push(s + ' takes no touches');
-    });
-    if (window.scrollY || document.body.scrollTop || document.documentElement.scrollTop) out.push('the page is scrolled ' + (window.scrollY || document.body.scrollTop || document.documentElement.scrollTop));
-    var tabs = document.getElementById('sx-tabs');
-    if (tabs && shown(tabs) && !(C.modes && C.modes.active())) {
-      var b = tabs.querySelector('[data-panel-btn]');
-      if (b && !hit(b)) out.push('the tab bar cannot be touched');
+      if (close) { var cr = close.getBoundingClientRect(); close.setAttribute('data-mc-close', '1'); out.close = { name: name(close), label: label(close), rect: rectOf(close), inView: cr.top >= -1 && cr.bottom <= vh + 1 && cr.left >= -1 && cr.right <= vw + 1, reach: hits(close, cr.left + cr.width / 2, cr.top + cr.height / 2), x: Math.round(cr.left + cr.width / 2), y: Math.round(cr.top + cr.height / 2) }; }
+      /* opens at its top */
+      var mid = [];
+      [s].concat([].slice.call(s.getElementsByTagName('*'))).forEach(function (n) { if (n.scrollTop > 2 && n.scrollHeight > n.clientHeight + 4 && vis(n)) mid.push(name(n) + ' at ' + Math.round(n.scrollTop)); });
+      out.midway = mid;
+      var sc = scrollerIn(s);
+      if (sc) { sc.setAttribute('data-mc-sc', '1'); var q = sc.getBoundingClientRect(); out.scroller = { name: name(sc), rect: rectOf(sc), room: sc.scrollHeight - sc.clientHeight, top: Math.round(sc.scrollTop), contain: getComputedStyle(sc).overscrollBehaviorY }; }
+      var f = null, fs = s.querySelectorAll('input:not([type=hidden]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=file]):not([type=color]):not([type=button]):not([type=submit]), textarea');
+      for (i = 0; i < fs.length && !f; i++) if (vis(fs[i]) && !fs[i].disabled && !fs[i].readOnly) f = fs[i];
+      if (f) { f.setAttribute('data-mc-field', '1'); var q2 = f.getBoundingClientRect(); out.field = { name: name(f), rect: rectOf(f), font: parseFloat(getComputedStyle(f).fontSize), x: Math.round(q2.left + q2.width / 2), y: Math.round(q2.top + q2.height / 2) }; }
+      return out;
+    },
+    /* a point in the scroller: what is under a finger there, and may it scroll */
+    point: function (x, y) {
+      var sc = document.querySelector('[data-mc-sc]'), s = document.querySelector('[data-mc-s]'), t = document.elementFromPoint(x, y);
+      if (!t || !s || !inside(t, s)) return { out: true, name: name(t) };
+      var dead = '', n = t;
+      for (; n && n.nodeType === 1; n = n.parentElement) {
+        var ta = getComputedStyle(n).touchAction;
+        if (ta === 'none' || (/pan-x/.test(ta) && !/pan-y/.test(ta))) { var r = n.getBoundingClientRect(); dead = name(n) + ' ' + Math.round(r.width) + 'x' + Math.round(r.height) + ' touch-action:' + ta; break; }
+        if (n === s) break;
+      }
+      return { name: name(t), range: t.tagName === 'INPUT' && t.type === 'range', dead: dead, small: dead && n ? (function () { var r = n.getBoundingClientRect(); return r.width * r.height <= 72 * 72 || /grip|handle|thumb|knob|grab/.test(String(n.className)); })() : false };
+    },
+    at: function () {
+      var sc = document.querySelector('[data-mc-sc]'), s = document.querySelector('[data-mc-s]');
+      if (!s || !vis(s)) return { gone: true, scrollY: Math.round(scrollY) };
+      var r = s.getBoundingClientRect();
+      return { top: Math.round(r.top), h: Math.round(r.height), st: sc ? Math.round(sc.scrollTop) : 0, room: sc ? sc.scrollHeight - sc.clientHeight : 0, scrollY: Math.round(scrollY) };
+    },
+    rewind: function () { var sc = document.querySelector('[data-mc-sc]'); if (sc) sc.scrollTop = 0; },
+    hide: function (what, on) {
+      var e = document.querySelector(what === 'surface' ? '[data-mc-s]' : what === 'first' ? '[data-mc-first]' : '[data-mc-close]');
+      if (e) { if (on) e.style.setProperty('visibility', 'hidden', 'important'); else e.style.removeProperty('visibility'); }
+    },
+    /* the page as a whole: what an open thing may leave behind */
+    state: function (id) {
+      var e = id ? document.querySelector('[data-mc="' + id + '"]') : null, h = document.documentElement, b = document.body, a = document.activeElement;
+      var open = 0;
+      try { open = [].filter.call(document.querySelectorAll(':popover-open'), function (n) { return !/le-fb|le-orb|le-wave|toast/.test(String(n.className)); }).length; } catch (err) {}
+      return {
+        dialogs: document.querySelectorAll('dialog[open]').length, pops: open, inert: [].filter.call(document.querySelectorAll('[inert]'), function (n) { var r = n.getBoundingClientRect(); return r.width * r.height > 12000; }).length,
+        hidden: document.querySelectorAll('main[aria-hidden="true"], header[aria-hidden="true"], .le-app[aria-hidden="true"], .le-main[aria-hidden="true"]').length,
+        lock: getComputedStyle(h).overflowY + '/' + getComputedStyle(b).overflowY + '/' + getComputedStyle(b).position + '/' + (b.style.top || '') + '/' + getComputedStyle(b).touchAction,
+        /* classes that say where the page is scrolled to or how it was last touched are not left-overs */
+        cls: (h.className + ' ' + b.className).split(/\s+/).filter(function (c) { return c && !/^(le-kbd|lh-still|lh-marquee-on|hp-hero-on|rl-cta-on|le-panelux|[a-z]+-hero-on|le-scrolled|is-scrolled|le-touch|le-mouse)$/.test(c); }).sort().join(' '), scrollY: Math.round(scrollY),
+        top: e && vis(e) ? Math.round(e.getBoundingClientRect().top) : null,
+        focus: e ? inside(a, e) : false, active: name(a), surface: !!(document.querySelector('[data-mc-s]') && vis(document.querySelector('[data-mc-s]'))),
+        reach: e && vis(e) ? (function () { var r = e.getBoundingClientRect(); return r.top < 0 || r.bottom > innerHeight ? true : hits(e, r.left + r.width / 2, r.top + r.height / 2); })() : true
+      };
+    },
+    outside: function () {
+      /* a point of the screen that is not the surface: where a tap on the backdrop goes */
+      var s = document.querySelector('[data-mc-s]');
+      if (!s) return null;
+      var r = s.getBoundingClientRect(), pts = [[innerWidth / 2, 12], [12, innerHeight / 2], [innerWidth - 12, innerHeight / 2], [innerWidth / 2, innerHeight - 12], [12, 12]];
+      for (var i = 0; i < pts.length; i++) { var x = pts[i][0], y = pts[i][1]; if (x < r.left - 6 || x > r.right + 6 || y < r.top - 6 || y > r.bottom + 6) return { x: Math.round(x), y: Math.round(y) }; }
+      return null;
     }
-    return out;
-  }
-  function fields() {
-    var top = topSurface();
-    if (!top) return [];
-    return [].slice.call(top.el.querySelectorAll('input:not([type="range"]):not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="color"]):not([type="hidden"]):not([type="button"]):not([readonly]):not([disabled]), textarea:not([disabled])')).filter(shown).slice(0, 2).map(function (f, i) {
-      f.setAttribute('data-mc-field', String(i));
-      if (!hit(f)) { try { f.scrollIntoView({ block: 'center' }); } catch (e) {} }
-      var p = hit(f);
-      return { i: i, at: p, name: (f.getAttribute('aria-label') || f.placeholder || f.type).slice(0, 24), type: f.type || 'textarea' };
-    });
-  }
-  function fieldSeen(i) {
-    var f = document.querySelector('[data-mc-field="' + i + '"]');
-    if (!f) return { gone: true };
-    var q = f.getBoundingClientRect(), vv = window.visualViewport;
-    var bottom = vv ? vv.offsetTop + vv.height : innerHeight;
-    return { focused: document.activeElement === f, top: Math.round(q.top), bottom: Math.round(q.bottom), room: Math.round(bottom), seen: q.top >= 0 && q.bottom <= bottom + 1, hit: !!hit(f), value: f.value };
-  }
-  window.__mc = { surfaces: surfaces, keys: keys, tappables: function (inTop) { var t = inTop ? topSurface() : null; return tappables(t && t.kind !== 'mode' && t.kind !== 'start' ? t.el : t && t.kind === 'start' ? t.el : null); },
-    point: point, measure: measure, rests: rests, dragPoints: dragPoints, scrollState: scrollState, setScroll: setScroll, endReach: endReach, leftovers: leftovers, fields: fields, fieldSeen: fieldSeen,
-    topRect: function () { var t = topSurface(); return t ? rectOf(t.el) : null; } };
-}
-
-/* ---------- in node ---------- */
-const SIZES = { '390x844': [390, 844], '390x664': [390, 664], '375x667': [375, 667], '360x740': [360, 740], '844x390': [844, 390] };
-/* Controls the crawl does not press: they leave the page, throw the design away or ask the system for something. */
-const SKIP = /^(data-cmd=(newDesign|delete|deleteAll|present|install|reload|signOut|print|fullscreen|mode:expert|undo|redo)|data-s=(open|photo))$/;
-const SKIP_LABEL = /^(delete|remove$|start again|start over|new design|print|install|update now|reload|present|play|record|expert|sign in|open in|paste|use my camera|take a photo|upload|choose (a )?(file|photo)|add (a |your )?photo|browse)/i;
-
-function Crawler(o) {
-  const self = this;
-  self.o = Object.assign({ engine: 'chromium', size: '390x844', theme: 'light', base: '', depth: 3, level: 'full', out: null, log: () => {} }, o);
-  self.found = {};       // key -> { key, path, ctx }
-  self.results = [];
-  self.n = 0;
-  self.t0 = Date.now();
-  self.taps = 0;
-}
-Crawler.prototype.open = async function (browser) {
-  const [w, h] = SIZES[this.o.size] || this.o.size.split('x').map(Number);
-  this.w = w; this.h = h;
-  this.ctx = await browser.newContext({ viewport: { width: w, height: h }, isMobile: this.o.engine === 'chromium', hasTouch: true, deviceScaleFactor: 1, serviceWorkers: 'block', colorScheme: this.o.theme,
-    userAgent: this.o.engine === 'webkit' ? 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Mobile/15E148 Safari/604.1' : undefined });
-  const theme = this.o.theme;
-  await this.ctx.addInitScript((t) => {
-    try {
-      if (!localStorage.getItem('le-makers-mode')) localStorage.setItem('le-makers-mode', '{"*":"full"}');
-      if (!localStorage.getItem('le-photo-setup')) localStorage.setItem('le-photo-setup', '"seen"');
-      localStorage.setItem('theme', t); localStorage.setItem('le-theme', t);
-    } catch (e) {}
-  }, theme);
-  await this.load();
-};
-Crawler.prototype.load = async function () {
-  if (this.page) await this.page.close().catch(() => {});
-  const page = this.page = await this.ctx.newPage();
-  page.errors = [];
-  page.on('pageerror', (e) => page.errors.push(e.message));
-  page.on('dialog', (d) => d.dismiss().catch(() => {}));
-  page.on('filechooser', () => {});
-  page.on('download', (d) => d.cancel().catch(() => {}));
-  page.setDefaultTimeout(15000);
-  await page.goto(this.o.base + '/studio/', { waitUntil: 'load' });
-  await page.waitForFunction(() => window.LEStudio && window.LEStudio.scene && window.LEStudio.useSample, null, { timeout: 30000 });
-  if (this.o.theme === 'dark') await page.evaluate(() => { document.documentElement.setAttribute('data-theme', 'dark'); });
-  await page.evaluate(install);
-  this.fingers = this.o.engine === 'chromium' ? await touch.real(page) : touch.synth(page);
-  this.g = touch.gestures(page, this.fingers);
-};
-Crawler.prototype.ev = function (name, ...args) { return this.page.evaluate(([n, a]) => { return window.__mc[n].apply(null, a); }, [name, args]); };
-Crawler.prototype.wait = function (ms) { return this.page.waitForTimeout(ms); };
-/* Until nothing moves: no sheet on its way, no pending panel. */
-Crawler.prototype.settle = async function (ms) {
-  await this.wait(Math.min(ms == null ? 160 : ms, 160));
-  let last = null, same = 0;
-  for (let i = 0; i < 28; i++) {
-    const st = await this.page.evaluate(() => {
-      const C = window.LEStudio, p = C.panels.state ? C.panels.state() : {};
-      const busy = !!(p.pending || document.querySelector('.le-moving, .sheet-drag, .is-closing, .is-drag, #sx-panel-body .le-load-wait, .le-load-wait'));
-      const an = document.getAnimations ? document.getAnimations().filter((x) => x.playState === 'running' && x.effect && x.effect.getTiming && x.effect.getTiming().iterations !== Infinity && x.effect.target && !(x.effect.target.closest && x.effect.target.closest('.le-fb, .le-orb, .le-wave, .le-skel, .skel, #sx-main'))).length : 0;
-      return { busy: busy || an > 0, key: window.__mc ? window.__mc.keys().join('+') : '' };
-    }).catch(() => null);
-    if (!st) break;
-    if (!st.busy && st.key === last) { if (++same >= 1) break; } else same = 0;
-    last = st.key;
-    await this.wait(70);
-  }
-};
-/* The resting editor in one of five states. Soft first; a new page when anything is left open. */
-/* A state can also be "photo|<script>": the resting editor, then the script (a way straight into a deep place, so the
-   search goes on from there: "photo|LEStudio.openPanel('apps')"). What the script opens counts as the resting state. */
-Crawler.prototype.reset = async function (ctxFull, hard) {
-  const bar = ctxFull.indexOf('|'), ctxName = bar < 0 ? ctxFull : ctxFull.slice(0, bar), ctxJs = bar < 0 ? '' : ctxFull.slice(bar + 1);
-  const soft = async () => {
-    if (!/\/studio\/(\?|#|$)/.test(this.page.url())) return false;
-    if (!(await this.page.evaluate(() => !!(window.__mc && window.LEStudio)).catch(() => false))) return false;
-    const open = await this.ev('keys').catch(() => []);
-    for (let i = 0; i < Math.min(3, open.length); i++) { await this.page.keyboard.press('Escape').catch(() => {}); await this.wait(50); }
-    return this.page.evaluate(async (name) => {
-      const C = window.LEStudio;
-      try { C.closePop(); C.closeModal(); } catch (e) {}
-      try { const m = C.modes.active(); if (m) C.modes.leave(m, 'cancel'); } catch (e) {}
-      try { document.querySelectorAll('dialog[open]').forEach((d) => d.close()); } catch (e) {}
-      try { if (C.S.panel) C.closePanel(); } catch (e) {}
-      try { C.scene.setTool && C.scene.setTool('select'); } catch (e) {}
-      if (name === 'start') { try { C.showStart(); } catch (e) { return false; } return true; }
-      try { C.useSample(); } catch (e) { return false; }
-      await new Promise((r) => setTimeout(r, 120));
-      try { if (C.S.panel) C.closePanel(); } catch (e) {}
-      const sc = C.scene, ls = sc.layers();
-      if (name === 'text') { C.addText({ text: 'Hello there' }); }
-      else if (name === 'shape') { C.addShape('rect'); }
-      else if (name === 'none') { sc.select([]); }
-      else if (ls[0]) sc.select([ls[0].id]);
-      await new Promise((r) => setTimeout(r, 150));
-      if (name === 'text' && sc._commitEdit) { try { sc._commitEdit(true); } catch (e) {} }
-      return true;
-    }, ctxName).catch(() => false);
   };
-  let ok = !hard && await soft();
-  if (ok) {
-    await this.settle(350);
-    await this.page.evaluate(() => { const C = window.LEStudio; try { C.closePop(); C.closeModal(); if (C.S.panel) C.closePanel(); } catch (e) {} });
-    await this.settle(300);
-    const open = await this.ev('keys').catch(() => ['?']);
-    const want = ctxName === 'start' ? 1 : 0;
-    if (open.length > want || (ctxName === 'start') !== (open.length === 1 && /^start/.test(open[0]))) ok = false;
+}
+
+/* ---------- pixels (a page of the lab browser does the counting) ---------- */
+async function lab(chromium) {
+  const b = await chromium.launch();
+  const p = await b.newPage();
+  await p.setContent('<canvas id="a"></canvas><canvas id="b"></canvas>');
+  async function diff(bufA, bufB, rect) {
+    return p.evaluate(async ([a, b, r]) => {
+      async function px(src, id) { const im = await createImageBitmap(await (await fetch('data:image/png;base64,' + src)).blob()); const c = document.getElementById(id); c.width = im.width; c.height = im.height; const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0); return { x, w: im.width, h: im.height }; }
+      const A = await px(a, 'a'), B = await px(b, 'b');
+      const x0 = Math.max(0, r.x), y0 = Math.max(0, r.y), x1 = Math.min(A.w, r.x + r.w), y1 = Math.min(A.h, r.y + r.h);
+      if (x1 - x0 < 2 || y1 - y0 < 2) return { share: 0, area: 0 };
+      const da = A.x.getImageData(x0, y0, x1 - x0, y1 - y0).data, db = B.x.getImageData(x0, y0, x1 - x0, y1 - y0).data;
+      let n = 0;
+      for (let i = 0; i < da.length; i += 4) if (Math.abs(da[i] - db[i]) > 10 || Math.abs(da[i + 1] - db[i + 1]) > 10 || Math.abs(da[i + 2] - db[i + 2]) > 10) n++;
+      return { share: n / (da.length / 4), area: (x1 - x0) * (y1 - y0) };
+    }, [bufA.toString('base64'), bufB.toString('base64'), rect]);
   }
-  if (!ok) {
-    await this.load();
-    ok = await soft();
-    await this.settle(500);
-    await this.page.evaluate(() => { const C = window.LEStudio; try { C.closePop(); C.closeModal(); if (C.S.panel) C.closePanel(); } catch (e) {} });
-    await this.settle(300);
+  return { diff, close: () => b.close() };
+}
+
+/* ---------- fingers ---------- */
+async function drag(page, from, to, opts) {
+  opts = opts || {};
+  const cdp = await page.context().newCDPSession(page);
+  const pt = (p) => [{ x: Math.round(p.x), y: Math.round(p.y), id: 1 }];
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: pt(from) });
+  const n = opts.steps || 8;
+  for (let i = 1; i <= n; i++) { await cdp.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: pt({ x: from.x + (to.x - from.x) * i / n, y: from.y + (to.y - from.y) * i / n }) }); await page.waitForTimeout(12); }
+  await page.waitForTimeout(opts.hold == null ? 160 : opts.hold);   /* the finger rests before it lifts: no fling, so the next tap is a tap */
+  const seen = opts.probe ? await opts.probe() : null;   /* what the screen shows with the finger still down */
+  await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+  await cdp.detach().catch(() => {});
+  await page.waitForTimeout(opts.rest == null ? 380 : opts.rest);
+  return seen;
+}
+
+const slug = (s) => String(s).replace(/^\/|\/$/g, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 48) || 'home';
+
+/* A file for a page that works on one: its first file field gets a photo or a PDF, by what it accepts. */
+async function giveFile(page) {
+  const inp = await page.$('main input[type=file], body input[type=file]');
+  if (!inp) return false;
+  const acc = (await inp.getAttribute('accept')) || '';
+  const pdf = path.join(ROOT, 'scripts', 'fixtures', 'sample.pdf');
+  const photo = path.join(ROOT, 'assets', 'photos', 'collage', 'arch-01.jpg');
+  const f = /pdf/.test(acc) && !/image|jpe?g|png/.test(acc) ? pdf : photo;
+  if (!fs.existsSync(f)) return false;
+  try { await inp.setInputFiles(f); } catch (e) { return false; }
+  await page.waitForTimeout(2500);
+  return true;
+}
+
+/* Pages whose menus only exist with work open: how to get there. */
+const PREP = {
+  '/pdf-studio/': async (page) => {
+    await page.waitForFunction(() => window.PS && window.LE && window.LE.pdf && window.PS.addFiles, null, { timeout: 60000 });
+    const b64 = fs.readFileSync(path.join(ROOT, 'tests', 'fixtures', 'pdf-bulk', 'form-template.pdf')).toString('base64');
+    await page.evaluate(async (b) => { const bin = Uint8Array.from(atob(b), (c) => c.charCodeAt(0)); await window.PS.addFiles([new File([bin], 'Form.pdf', { type: 'application/pdf' })]); }, b64);
+    await page.waitForSelector('.ps-page canvas, .ps-pages canvas, canvas', { timeout: 60000 }).catch(() => {});
+    await page.waitForTimeout(1500);
+  },
+  '/recipes/studio/': async (page) => {
+    await page.waitForSelector('#rx-samples button', { timeout: 20000 });
+    await page.tap('#rx-samples button');
+    await page.waitForTimeout(2500);
+    const tiles = await page.$$('.rx-tile');
+    if (tiles[1]) { await tiles[1].tap(); await page.waitForTimeout(2000); }
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(500);
   }
-  if (ctxJs) { await this.page.evaluate(ctxJs).catch(() => {}); await this.settle(700); }
-  this.baseline = await this.ev('keys').catch(() => []);
-  return ok;
-};
-Crawler.prototype.tapAt = async function (p) {
-  if (this.o.engine === 'chromium') await this.g.tap(p);
-  else { await this.page.touchscreen.tap(p.x, p.y); await this.wait(60); }
-};
-/* One tap on a described control. */
-Crawler.prototype.tap = async function (d, inTop) {
-  let p = await this.ev('point', d, !!inTop);
-  if (p.err) { await this.wait(250); p = await this.ev('point', d, !!inTop); }
-  if (p.err) return p;
-  await this.wait(40);
-  p = await this.ev('point', d, !!inTop);
-  if (p.err) return p;
-  await this.tapAt(p);
-  this.taps++;
-  return p;
-};
-/* Opens a surface again by its taps. */
-Crawler.prototype.replay = async function (s) {
-  await this.reset(s.ctx);
-  for (let i = 0; i < s.path.length; i++) {
-    const r = await this.tap(s.path[i], i > 0 || s.ctx.indexOf('|') > 0);
-    if (r.err) return { err: 'step ' + (i + 1) + ' (' + (s.path[i].label || s.path[i].sig) + '): ' + r.err + (r.by ? ' by ' + r.by : '') };
-    await this.settle(i === s.path.length - 1 ? 520 : 420);
-  }
-  const keys = await this.ev('keys');
-  if (keys.indexOf(s.key) < 0 && !keys.some((k) => k.split(' "')[0] === s.key.split(' "')[0])) return { err: 'opened ' + (keys.join(' + ') || 'nothing') + ' instead' };
-  return { ok: true };
-};
-Crawler.prototype.shot = async function (name) {
-  if (!this.o.out) return null;
-  const f = require('path').join(this.o.out, name + '.png');
-  await this.page.screenshot({ path: f }).catch(() => {});
-  return f;
 };
 
-/* A finger dragged from a to b the way a thumb does it: a few moves, then a lift. Chromium only. */
-Crawler.prototype.swipe = async function (a, dy, o) {
-  o = o || {};
-  await this.g.drag(a, { x: a.x + (o.dx || 0), y: a.y + dy }, { steps: o.steps || 7, pace: o.pace || 14, rest: o.rest == null ? 260 : o.rest });
-};
-/* The finger's part, read from the page (WebKit): would a touch here be allowed to scroll? */
-Crawler.prototype.touchRead = function (p) {
-  return this.page.evaluate((q) => {
-    const n = document.elementFromPoint(q.x, q.y);
-    if (!n) return { prevented: false };
-    const mk = (type, y) => { const ev = new Event(type, { bubbles: true, cancelable: true, composed: true }); const t = [{ identifier: 7, target: n, clientX: q.x, clientY: y, pageX: q.x, pageY: y }]; Object.defineProperty(ev, 'touches', { value: t }); Object.defineProperty(ev, 'targetTouches', { value: t }); Object.defineProperty(ev, 'changedTouches', { value: t }); return ev; };
-    const a = mk('touchstart', q.y); n.dispatchEvent(a);
-    const b = mk('touchmove', q.y - 30); n.dispatchEvent(b);
-    const c = mk('touchend', q.y - 30); n.dispatchEvent(c);
-    return { prevented: a.defaultPrevented || b.defaultPrevented };
-  }, p);
-};
+/* ---------- one page ---------- */
+async function crawlPage(o) {
+  /* o: { browser, engine, base, url, size: [w, h], theme, depth, lab, out, max, per, file, prep, log } */
+  const [w, h] = o.size, engine = o.engine || 'chromium', full = o.depth === 'full';
+  const ctx = await o.browser.newContext({
+    viewport: { width: w, height: h }, hasTouch: true, isMobile: true, deviceScaleFactor: 1, serviceWorkers: 'block', colorScheme: o.theme === 'dark' ? 'dark' : 'light', reducedMotion: 'no-preference',
+    userAgent: 'Mozilla/5.0 (iPhone; CPU iPhone OS 17_4 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.4 Mobile/15E148 Safari/604.1'
+  });
+  await ctx.addInitScript((t) => { try { localStorage.setItem('le-theme', t); localStorage.setItem('it-theme', t); localStorage.setItem('le-welcome-seen', '1'); } catch (e) {} }, o.theme === 'dark' ? 'dark' : 'light');
+  const res = { url: o.url, size: w + 'x' + h, theme: o.theme || 'light', engine, surfaces: [], faults: [], notes: [], errors: [], taps: 0 };
+  const tag = slug(o.url) + (o.file ? '+file' : '') + '__' + w + 'x' + h + '-' + (o.theme === 'dark' ? 'dark' : 'light') + '-' + engine;
+  const fault = (s, what, detail) => { res.faults.push({ surface: s, what, detail: detail || '' }); if (o.log) o.log('    FAULT ' + s + ': ' + what + (detail ? ' (' + detail + ')' : '')); };
+  const note = (s, what) => res.notes.push({ surface: s, what });
+  let page;
+  const load = async () => {
+    if (page) await page.close().catch(() => {});
+    page = await ctx.newPage();
+    page.on('pageerror', (e) => res.errors.push(String(e.message).slice(0, 160)));
+    page.on('dialog', (d) => d.dismiss().catch(() => {}));
+    await page.goto(o.base + o.url, { waitUntil: 'load', timeout: 45000 });
+    await page.waitForTimeout(900);
+    if (o.prep) await o.prep(page);
+    if (o.file) { if (PREP[o.url]) await PREP[o.url](page).catch((e) => res.errors.push('prep: ' + String(e.message).slice(0, 120))); else await giveFile(page); }
+    await page.evaluate(install);
+  };
+  const shot = async (name) => { const buf = await page.screenshot({ animations: 'disabled', caret: 'hide' }).catch(() => null); if (buf && name && o.out) fs.writeFileSync(path.join(o.out, name + '.png'), buf); return buf; };
+  const state = (id) => page.evaluate((i) => window.__mc.state(i), id);
+  const tap = async (x, y) => { await page.touchscreen.tap(x, y); res.taps++; };
+  const settle = (ms) => page.waitForTimeout(ms || 520);
+  let lastTop = null;
+  const openIt = async (id) => {
+    const a = await page.evaluate((i) => window.__mc.aim(i), id);
+    if (!a || !a.reach) return { skip: a ? 'covered by ' + a.over : 'out of reach' };
+    await page.waitForTimeout(80);
+    const a2 = await page.evaluate((i) => window.__mc.aim(i), id);
+    if (!a2) return { skip: 'moved away' };
+    await page.evaluate((i) => window.__mc.snap(i), id);
+    lastTop = (await state(id)).top;
+    await tap(a2.x, a2.y);
+    await settle();
+    if (!page.url().startsWith(o.base + o.url.split('#')[0].split('?')[0]) || await page.evaluate(() => !window.__mc).catch(() => true)) return { left: true };
+    return page.evaluate((i) => window.__mc.found(i), id);
+  };
+  const closeAll = async () => {
+    for (let i = 0; i < 3; i++) {
+      const s = await state();
+      if (!s.dialogs && !s.pops && !s.surface) return true;
+      await page.keyboard.press('Escape'); await settle(380);
+    }
+    const s = await state();
+    return !s.dialogs && !s.pops && !s.surface;
+  };
 
-/* The checks on the surface that is open now. `s` is its record; faults and notes are added to it. */
-Crawler.prototype.check = async function (s) {
-  const self = this, page = this.page, chromium = this.o.engine === 'chromium';
-  const level = this.o.level;
-  const slug = String(++this.n).padStart(3, '0') + '-' + s.key.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').slice(0, 60).toLowerCase();
-  s.shot = await this.shot(slug);
-  const m = await this.ev('measure');
-  if (!m) { s.faults.push('nothing is open'); return; }
-  s.rect = m.rect; s.kind = m.kind; s.closeBtn = m.close; s.scroll = m.scroll;
-  m.faults.forEach((f) => s.faults.push(f));
-  m.notes.forEach((f) => s.notes.push(f));
-  if (level === 'look') { (await this.ev('rests')).forEach((f) => s.faults.push(f)); return; }
+  try {
+    await load();
+    const base0 = await state();
+    const ops = await page.evaluate(([m, p]) => window.__mc.openers(m, p), [o.max || 30, o.per || 2]);
+    if (o.log) o.log('  ' + o.url + (o.file ? ' (with a file)' : '') + ' ' + res.size + ' ' + res.theme + ' ' + engine + ': ' + ops.length + ' controls');
+    for (const op of ops) {
+      let relabel = false;
+      const before = await state(op.id);
+      let f, aimed = null;
+      try { f = await openIt(op.id); aimed = lastTop; } catch (e) { f = { left: true }; }
+      if (f.left) { await load(); await page.evaluate(([m, p]) => window.__mc.openers(m, p), [o.max || 30, o.per || 2]); continue; }
+      if (f.skip) { if (op.strong) note(op.label, 'not tapped: ' + f.skip); continue; }
+      if (f.none) {
+        if (f.said === 'expanded') note(op.label, 'says expanded, nothing new found on screen');
+        const s1 = await state(op.id);
+        if (s1.cls !== before.cls || s1.lock !== before.lock) { await closeAll(); }
+        continue;
+      }
+      const sname = op.label + ' -> ' + f.kind + ' ' + f.name;
+      const rec = { opener: op.label, kind: f.kind, name: f.name, checks: {} };
+      res.surfaces.push(rec);
+      if (o.log) o.log('    ' + sname);
+      let m = await page.evaluate(() => window.__mc.measure());
+      /* an entrance still running (a dialog whose script had to be fetched first opens late) is given 1.5 s to end */
+      for (let i = 0; i < 10 && !m.gone && m.opacity < 0.99; i++) { await page.waitForTimeout(150); m = await page.evaluate(() => window.__mc.measure()); }
+      if (m.gone) { fault(sname, 'opened and went away at once'); continue; }
+      /* --- pixels --- */
+      const A = await shot(tag + '__' + String(res.surfaces.length).padStart(2, '0') + '-' + slug(op.label));
+      await page.evaluate(() => window.__mc.hide('surface', true));
+      const B = await shot();
+      await page.evaluate(() => window.__mc.hide('surface', false));
+      if (A && B && o.lab) {
+        const d = await o.lab.diff(A, B, m.rect);
+        rec.checks.drawn = Math.round(d.share * 1000) / 10;
+        if (d.area > 0 && d.share < 0.004) fault(sname, 'not on screen: hiding it changes ' + rec.checks.drawn + '% of its pixels', 'opacity ' + m.opacity + ', rect ' + JSON.stringify(m.rect));
+      }
+      if (m.opacity < 0.99) fault(sname, 'rests at opacity ' + m.opacity);
+      if (m.cut) fault(sname, 'cut by the screen', 'box ' + m.cut + ' in ' + m.vw + 'x' + m.vh);
+      if (m.covered.length >= 3 && (m.layer || (m.rect.y >= 0 && m.rect.y + m.rect.h <= h))) fault(sname, 'not on top: a touch on it lands on ' + m.covered.slice(0, 2).join(', '));
+      if (m.first && m.layer && (!m.first.inView || !m.first.reach)) fault(sname, 'its first row is ' + (!m.first.inView ? 'out of view' : 'under something'), m.first.name + ' ' + JSON.stringify(m.first.rect));
+      if (m.close && m.layer && (!m.close.inView || !m.close.reach)) fault(sname, 'its close button is ' + (!m.close.inView ? 'out of view' : 'under something'), m.close.name + ' ' + JSON.stringify(m.close.rect));
+      if (m.midway.length) fault(sname, 'opens scrolled, not at its top', m.midway.join('; '));
+      if (m.close && A && o.lab) {
+        await page.evaluate(() => window.__mc.hide('close', true));
+        const C = await shot();
+        await page.evaluate(() => window.__mc.hide('close', false));
+        if (C) { const d = await o.lab.diff(A, C, m.close.rect); if (d.area > 0 && d.share < 0.01 && m.close.inView) fault(sname, 'its close button cannot be seen', m.close.name); }
+      }
+      /* by where the opener is on the screen: a page that is still loading pictures changes scrollY without moving */
+      const mid = await state(op.id);
+      if (m.layer && mid.top != null && aimed != null && Math.abs(mid.top - aimed) > 3) fault(sname, 'the page behind jumped when it opened', 'its opener went from ' + aimed + ' to ' + mid.top);
+      rec.rect = m.rect; rec.scroller = m.scroller ? m.scroller.name + ' +' + m.scroller.room : '';
 
-  /* --- the finger on the list --- */
-  const dp = await this.ev('dragPoints');
-  if (dp && dp.pts && dp.max > 12) {
-    s.scrollMax = dp.max;
-    const dead = [], blockedSlider = [];
-    for (const p of dp.pts) {
-      if (!p.inList) continue;
-      await this.ev('setScroll', 0);
-      const a = await this.ev('scrollState');
-      if (a.key !== s.key && a.key.split(' "')[0] !== s.key.split(' "')[0]) break;
-      let moved = false, why = p.block, lifted = false;
-      if (chromium) {
-        const dy = -Math.min(210, Math.max(120, p.y - 70));   /* a thumb's swipe: about 200 px in a fifth of a second */
-        await this.swipe(p, dy, { steps: 6, pace: 9 });
-        let b = await this.ev('scrollState');
-        if (b.key !== a.key) { s.faults.push('a drag up from the ' + p.on + ' at ' + p.x + ',' + p.y + ' changed what is open (' + b.key + ')'); break; }
-        if (b.page || b.sx) s.faults.push('the page behind moved ' + (b.page || b.sx) + ' px with a drag on the ' + p.on);
-        if (b.vals !== a.vals && p.on !== 'slider') s.notes.push('a vertical drag on the ' + p.on + ' at ' + p.x + ',' + p.y + ' changed a slider');
-        if (b.vals !== a.vals && p.on === 'slider') blockedSlider.push(p.x + ',' + p.y);
-        if (b.view !== a.view && s.kind !== 'panel') s.notes.push('the canvas moved under a drag on the ' + p.on);
-        lifted = b.h > a.h + 20 || b.y < a.y - 20;
-        moved = b.top > a.top + 15 || lifted;
-        if (!moved && b.max <= 12) moved = true;   /* it has risen to its full height and all of it shows */
-        if (!moved && lifted === false && b.max > 12) {
-          /* once more: the first drag may have been taken as the sheet's (already full) */
-          await this.swipe(p, dy, { steps: 6, pace: 9 });
-          b = await this.ev('scrollState');
-          moved = b.top > a.top + 15 || b.h > a.h + 20;
+      /* --- nine fingers --- */
+      if (m.scroller && m.layer) {
+        const q = m.scroller.rect, x0 = Math.max(0, q.x), x1 = Math.min(w, q.x + q.w), y0 = Math.max(0, q.y), y1 = Math.min(h, q.y + q.h);
+        const dead = [], idle = [];
+        for (let gy = 0; gy < 3; gy++) for (let gx = 0; gx < 3; gx++) {
+          const x = Math.round(x0 + (x1 - x0) * (0.14 + 0.36 * gx)), y = Math.round(y0 + (y1 - y0) * (0.3 + 0.3 * gy));
+          const pt = await page.evaluate(([x, y]) => window.__mc.point(x, y), [x, y]);
+          if (pt.out) continue;
+          if (pt.dead) { (pt.small ? rec : rec).checks.handles = (rec.checks.handles || 0) + (pt.small ? 1 : 0); if (!pt.small) dead.push(x + ',' + y + ' ' + pt.dead); continue; }
+          if (!full || engine !== 'chromium') continue;
+          await page.evaluate(() => window.__mc.rewind());
+          const a0 = await page.evaluate(() => window.__mc.at());
+          if (a0.gone) break;
+          const dist = Math.max(60, Math.min(170, y - y0 - 6, (y1 - y0) * 0.6));
+          /* judged with the finger still down: a short pull on a sheet is let go back to where it was, and that is right */
+          const held = await drag(page, { x, y }, { x: x + 3, y: y - dist }, { probe: () => page.evaluate(() => window.__mc.at()) });
+          const a1 = await page.evaluate(() => window.__mc.at());
+          if (a1.gone) { idle.push(x + ',' + y + ' ' + pt.name + ': the drag closed it'); await openIt(op.id); continue; }
+          const moved = a1.st > a0.st + 12 || a1.top < a0.top - 12 || a1.h > a0.h + 12 || (held && !held.gone && (held.st > a0.st + 12 || held.top < a0.top - 12 || held.h > a0.h + 12));
+          if (!moved) idle.push(x + ',' + y + ' on ' + pt.name);
+          if (Math.abs(a1.scrollY - a0.scrollY) > 2) fault(sname, 'a drag on it moved the page behind', a0.scrollY + ' to ' + a1.scrollY + ' from ' + pt.name);
         }
-        if (lifted) {
-          /* the sheet rose: from the same place the list must now scroll */
-          await this.settle(300);
-          const c0 = await this.ev('scrollState');
-          if (c0.max > 12) {
-            const q = Object.assign({}, p, { y: Math.min(p.y, this.h - 120) });
-            await this.swipe(q, -150);
-            const c1 = await this.ev('scrollState');
-            if (!(c1.top > c0.top + 15) && !(c1.h > c0.h + 20)) s.notes.push('after the sheet rose, a second drag at ' + q.x + ',' + q.y + ' did not scroll');
+        if (dead.length) fault(sname, 'a finger here cannot scroll it (touch-action)', dead.slice(0, 3).join(' | '));
+        if (idle.length) fault(sname, 'a drag from ' + idle.length + ' of 9 points moved nothing', idle.slice(0, 4).join(' | '));
+        rec.checks.points = 9 - idle.length - dead.length;
+        if (full && engine === 'chromium' && !(await page.evaluate(() => window.__mc.at())).gone) {
+          /* on to the very end, and back */
+          const cx = Math.round((x0 + x1) / 2), cy = Math.round(y0 + (y1 - y0) * 0.7);
+          let a = await page.evaluate(() => window.__mc.at()), n = 0;
+          for (; n < 40; n++) {
+            const m2 = await page.evaluate(() => { const sc = document.querySelector('[data-mc-sc]'); const r = sc.getBoundingClientRect(); return { y0: Math.max(0, r.top), y1: Math.min(innerHeight, r.bottom) }; });
+            const yy = Math.round(m2.y0 + (m2.y1 - m2.y0) * 0.8), d2 = Math.max(60, (m2.y1 - m2.y0) * 0.62);
+            await drag(page, { x: cx, y: yy }, { x: cx + 3, y: yy - d2 }, { rest: 260 });
+            const b = await page.evaluate(() => window.__mc.at());
+            if (b.gone || (b.st <= a.st && b.top >= a.top && b.h <= a.h)) { a = b; break; }
+            a = b;
           }
-          /* back to where the sheet was for the next point */
-          if (s.kind === 'panel') await this.restoreSheet(a.sheet);
-          else { const re0 = await this.replay(s); if (re0.err) break; }
-        }
-      } else {
-        const t = await this.touchRead(p);
-        moved = !p.block && !t.prevented;
-        if (t.prevented) why = (why ? why + '; ' : '') + 'touchmove is cancelled';
-      }
-      if (!moved) dead.push('the ' + p.on + ' at ' + p.x + ',' + p.y + ' (' + p.cls.slice(0, 40) + ')' + (why ? ': ' + why : ''));
-    }
-    if (blockedSlider.length) s.faults.push('a vertical drag starting on a slider moved the slider (' + blockedSlider.join(' ') + ')');
-    if (dead.length) s.faults.push('a finger here does not scroll: ' + dead.slice(0, 4).join(' | ') + (dead.length > 4 ? ' +' + (dead.length - 4) : ''));
-
-    /* to the very end, and back */
-    await this.ev('setScroll', 0);
-    const c = { x: dp.vis.x + dp.vis.w * 0.5, y: dp.vis.y + dp.vis.h * 0.7 };
-    let st = await this.ev('scrollState'), stuck = 0, drags = 0;
-    if (chromium) {
-      while (drags < 60 && stuck < 3) {
-        const before = st.top, hBefore = st.h;
-        const v = await this.ev('dragPoints', true);
-        if (!v || !v.vis) break;
-        const from = { x: v.vis.x + v.vis.w * 0.5, y: v.vis.y + v.vis.h * 0.78 };
-        await this.swipe(from, -Math.max(170, v.vis.h * 0.62), { steps: 5, pace: 10, rest: 200 });
-        st = await this.ev('scrollState');
-        drags++;
-        if (process.env.MC_DEBUG) console.log('   drag', drags, JSON.stringify(from), JSON.stringify(st));
-        if (drags === 6 && st.max - st.top > 1200 && st.top > 300) { await this.ev('setScroll', st.max - 500); st = await this.ev('scrollState'); }   /* a long list: the finger has shown it scrolls; on to its last screen */
-        if (st.top <= before + 2 && st.h <= hBefore + 2) stuck++; else stuck = 0;
-        if (st.max > 0 && st.top >= st.max - 2) break;
-        if (st.key !== s.key && st.key.split(' "')[0] !== s.key.split(' "')[0]) break;
-      }
-      void c;
-    } else {
-      for (let i = 0; i < 40; i++) { await page.mouse.move(c.x, c.y); await page.mouse.wheel(0, 600); await this.wait(60); st = await this.ev('scrollState'); if (st.top >= st.max - 2) break; }
-    }
-    if (st.max > 2 && st.top < st.max - 4) s.faults.push('the end of the list cannot be reached: stops at ' + st.top + ' of ' + st.max);
-    else {
-      const er = await this.ev('endReach');
-      s.endShot = await this.shot(slug + '-end');
-      if (er && !er.ok) s.faults.push('the last row (' + er.last + ') ends at ' + er.bottom + ' px, the list at ' + er.listBottom + (er.by ? ', under ' + er.by : ''));
-    }
-    if (chromium) {
-      /* back to the top with the finger */
-      let back = 0;
-      st = await this.ev('scrollState');
-      while (st.top > 2 && back < 60) {
-        const vis = (await this.page.evaluate(() => { const t = window.__mc.surfaces(); return t.length ? window.__mc.topRect() : null; }));
-        if (!vis) break;
-        const top0 = st.top;
-        const from = { x: dp.vis.x + dp.vis.w * 0.5, y: Math.max(vis.y + 90, Math.min(this.h - 140, vis.y + vis.h * 0.35)) };
-        await this.swipe(from, Math.min(this.h - from.y - 30, 300), { steps: 5, pace: 10, rest: 200 });
-        st = await this.ev('scrollState');
-        back++;
-        if (st.key !== s.key && st.key.split(' "')[0] !== s.key.split(' "')[0]) { s.faults.push('scrolling back up closed it at ' + top0 + ' px from the top'); break; }
-        if (st.top >= top0 - 2) { s.faults.push('scrolling back up stops at ' + st.top + ' px'); break; }
-        if (back === 4 && st.top > 900) { await this.ev('setScroll', 400); st = await this.ev('scrollState'); }
-      }
-    }
-  } else if (dp && dp.none && chromium && s.kind === 'panel') {
-    /* nothing to scroll: a drag up still has to do something sensible (lift the sheet) and never move the page */
-    const r = await this.ev('topRect'), a = await this.ev('scrollState');
-    if (r && r.h > 160) {
-      await this.swipe({ x: r.x + r.w / 2, y: r.y + Math.min(r.h * 0.6, r.h - 40) }, -120);
-      const b = await this.ev('scrollState');
-      if (b.page || b.sx) s.faults.push('the page behind moved with a drag on a sheet that has nothing to scroll');
-      await this.restoreSheet(a.sheet);
-    }
-  }
-  if (level === 'scroll') { (await this.ev('rests')).forEach((f) => s.faults.push(f)); return; }
-
-  /* --- typing with the keyboard's share of the screen gone --- */
-  let re = await this.replay(s);
-  if (!re.err) {
-    await this.ev('fields');   /* brings the first field into view; the panel's top row may fold away as it scrolls */
-    await this.wait(500);
-    const fs = await this.ev('fields');
-    for (const f of fs.slice(0, 1)) {
-      if (!f.at) { s.notes.push('the field "' + f.name + '" could not be brought under a finger'); continue; }
-      await this.tapAt(f.at);
-      await this.wait(250);
-      await page.setViewportSize({ width: this.w, height: Math.max(260, this.h - 300) });
-      await this.settle(450);
-      let fsn = await this.ev('fieldSeen', f.i);
-      if (fsn.gone) { s.notes.push('the field "' + f.name + '" went away when the keyboard came'); }
-      else {
-        if (!fsn.focused) s.notes.push('the field "' + f.name + '" is not focused after a tap');
-        if (!fsn.seen || !fsn.hit) { s.faults.push('with the keyboard up the field "' + f.name + '" is out of sight (' + fsn.top + ' to ' + fsn.bottom + ' of ' + fsn.room + ')'); s.kbShot = await this.shot(slug + '-kb'); }
-        if (fsn.focused && /text|search|textarea|number|email|url|tel/.test(f.type)) {
-          await page.keyboard.type(f.type === 'number' ? '7' : 'ab');
-          const after = await this.ev('fieldSeen', f.i);
-          if (!after.gone && after.value === fsn.value) s.notes.push('typing in "' + f.name + '" changed nothing');
+          if (a.gone) fault(sname, 'dragging to its end closed it');
+          else {
+            if (a.st < a.room - 3) fault(sname, 'does not scroll to its end by touch', 'stops at ' + a.st + ' of ' + a.room);
+            const y0p = a.scrollY;
+            for (n = 0; n < 40 && a.st > 0; n++) {
+              const m2 = await page.evaluate(() => { const sc = document.querySelector('[data-mc-sc]'); const r = sc.getBoundingClientRect(); return { y0: Math.max(0, r.top), y1: Math.min(innerHeight, r.bottom) }; });
+              const yy = Math.round(m2.y0 + (m2.y1 - m2.y0) * 0.25), d2 = Math.max(60, (m2.y1 - m2.y0) * 0.6);
+              await drag(page, { x: cx, y: yy }, { x: cx + 3, y: yy + d2 }, { rest: 260 });
+              const b = await page.evaluate(() => window.__mc.at());
+              if (b.gone) { a = b; break; }
+              if (b.st >= a.st) { a = b; break; }
+              a = b;
+            }
+            if (!a.gone && a.st > 0) fault(sname, 'does not scroll back to its top by touch', 'stays at ' + a.st);
+            if (!a.gone && Math.abs(a.scrollY - y0p) > 2) fault(sname, 'scrolling it moved the page behind');
+            rec.checks.end = true;
+          }
+          if ((await page.evaluate(() => window.__mc.at())).gone) { await closeAll(); await openIt(op.id).catch(() => {}); }
+          await page.evaluate(() => window.__mc && window.__mc.rewind());
         }
       }
-      await page.setViewportSize({ width: this.w, height: this.h });
-      await this.settle(450);
-      const back = await this.ev('measure');
-      if (back) back.faults.filter((x) => /off screen|covered|Close cannot/.test(x)).forEach((x) => s.faults.push('after the keyboard went: ' + x));
-    }
-  }
 
-  /* --- every way out, and nothing left behind --- */
-  const ways = ['escape', 'x', 'backdrop', 'pull', 'back'];
-  for (const way of ways) {
-    re = await this.replay(s);
-    if (re.err) { s.notes.push('could not reopen for "' + way + '": ' + re.err); continue; }
-    const mm = await this.ev('measure');
-    if (!mm) continue;
-    /* closed while scrolled down (the way before this one), it opens at its top again */
-    if (mm.scroll && mm.scroll.top > 2) s.faults.push('closed and opened again it starts ' + mm.scroll.top + ' px down');
-    await this.ev('setScroll', 400);
-    await this.wait(120);
-    if (way === 'escape') { await page.keyboard.press('Escape'); }
-    else if (way === 'x') { if (!mm.close) continue; await this.tapAt(mm.close.at); }
-    else if (way === 'backdrop') {
-      if (mm.kind === 'mode' || mm.kind === 'start' || mm.rect.y < 70) continue;
-      await this.tapAt({ x: this.w / 2, y: Math.max(60, Math.min(mm.rect.y - 24, 150)) });
-    } else if (way === 'pull') {
-      if (!chromium || mm.kind === 'mode' || mm.kind === 'start' || mm.rect.y < 40) continue;
-      await this.swipe({ x: this.w / 2, y: mm.rect.y + 9 }, Math.min(this.h - mm.rect.y - 20, 420), { steps: 6, pace: 8, rest: 300 });
-    }
-    else if (way === 'back') {
-      await this.wait(900);   /* the studio keeps one history entry while something is open (le-studio.js, "Back closes") */
-      await page.evaluate(() => history.back());
-      await this.wait(500);
-      if (!/\/studio\//.test(page.url()) || !(await page.evaluate(() => !!window.__mc).catch(() => false))) { s.faults.push('Back left the studio instead of closing it'); await this.load(); continue; }
-    }
-    await this.settle(650);
-    const left = await this.ev('leftovers', this.baseline);
-    const still = left.filter((x) => /^still open/.test(x) && x.indexOf(s.key.split(' "')[0]) >= 0);
-    if (way === 'x' && still.length) s.faults.push('its ' + mm.close.label + ' button did not close it');
-    else if (way === 'escape' && still.length && mm.kind !== 'panel') s.notes.push('Escape does not close it');
-    else if (way === 'pull' && still.length) s.notes.push('a pull down on its top edge does not close it');
-    else if (way === 'backdrop' && still.length && mm.kind !== 'panel') s.notes.push('a tap outside does not close it');
-    else if (way === 'back' && still.length) s.faults.push('Back does not close it');
-    left.filter((x) => !/^still open/.test(x)).forEach((x) => s.faults.push('after ' + way + ': ' + x));
-  }
-
-  /* --- five fast reopens --- */
-  if (s.path.length && s.closeBtn) {
-    await this.reset(s.ctx);
-    let ok = true;
-    for (let i = 0; i < s.path.length - 1 && ok; i++) { const r = await this.tap(s.path[i], i > 0 || s.ctx.indexOf('|') > 0); if (r.err) ok = false; await this.settle(420); }
-    const last = s.path[s.path.length - 1];
-    if (ok) {
-      for (let i = 0; i < 5; i++) {
-        const r = await this.tap(last, s.path.length > 1 || s.ctx.indexOf('|') > 0);
-        if (r.err) { await this.wait(200); continue; }
-        await this.wait(90);
-        if (i < 4) { const mm = await this.ev('measure'); if (mm && mm.close && (mm.key === s.key || mm.key.split(' "')[0] === s.key.split(' "')[0])) { await this.tapAt(mm.close.at); await this.wait(70); } }
+      /* --- a finger beside it: the page behind stays where it is --- */
+      if (full && engine === 'chromium' && (f.kind === 'dialog' || f.kind === 'popover' || f.kind === 'layer') && !(await page.evaluate(() => window.__mc.measure())).gone) {
+        const pt = await page.evaluate(() => window.__mc.outside());
+        if (pt) {
+          const t0 = (await state(op.id)).top, y0s = await page.evaluate(() => Math.round(scrollY));
+          const dy = pt.y > h / 2 ? -160 : 160;
+          await drag(page, pt, { x: pt.x + 2, y: pt.y + dy });
+          const t1 = (await state(op.id)).top, y1s = await page.evaluate(() => Math.round(scrollY));
+          if (t0 != null && t1 != null ? Math.abs(t1 - t0) > 3 : Math.abs(y1s - y0s) > 3) fault(sname, 'a drag beside it scrolls the page behind', 'by ' + (t0 != null && t1 != null ? t1 - t0 : y1s - y0s) + ' px');
+          if ((await page.evaluate(() => window.__mc.measure())).gone) { await closeAll(); await openIt(op.id).catch(() => {}); }
+        }
       }
-      await this.settle(900);
-      const keys = await this.ev('keys');
-      const isOpen = keys.some((k) => k.split(' "')[0] === s.key.split(' "')[0]);
-      const mm = isOpen ? await this.ev('measure') : null;
-      if (!isOpen) s.notes.push('after five fast taps it is ' + (keys.length ? 'on ' + keys.join(' + ') : 'closed'));
-      else if (mm) mm.faults.filter((x) => /off screen|see-through|covered|only \d+ px/.test(x)).forEach((x) => s.faults.push('after five fast reopens: ' + x));
-      const bad = await page.evaluate(() => { try { return window.LEStudio.panels.check(true); } catch (e) { return []; } });
-      if (bad.length) s.faults.push('after five fast reopens: ' + bad.join('; '));
-      s.fastShot = await this.shot(slug + '-fast');
-    }
-  }
 
-  /* --- A, then B: with this open, a tab of the tab bar (when it can be touched) opens that panel and nothing of this stays --- */
-  re = await this.replay(s);
-  if (!re.err) {
-    const other = /panel:text/.test(s.key) ? 'elements' : 'text';
-    const p = await page.evaluate((id) => { const b = document.querySelector('#sx-tabs [data-panel-btn="' + id + '"]'); if (!b) return null; const r = b.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; const n = document.elementFromPoint(x, y); return n && b.contains(n) ? { x, y } : null; }, other);
-    if (p) {
-      await this.tapAt(p);
-      await this.settle(700);
-      const keys = await this.ev('keys');
-      const mine = keys.filter((k) => k.split(' "')[0] === s.key.split(' "')[0]);
-      if (!keys.some((k) => k.indexOf('panel:' + other) === 0)) s.notes.push('with it open, the ' + other + ' tab opened ' + (keys.join(' + ') || 'nothing'));
-      else if (mine.length && s.kind !== 'mode') s.faults.push('two things open at once: it stays open over the ' + other + ' panel');
-      const bad = await page.evaluate(() => { try { return window.LEStudio.panels.check(true); } catch (e) { return []; } });
-      if (bad.length) s.faults.push('after the ' + other + ' tab: ' + bad.join('; '));
-    }
-  }
-
-  /* --- turned and turned back --- */
-  re = await this.replay(s);
-  if (!re.err) {
-    await page.setViewportSize({ width: this.h, height: this.w });
-    await this.settle(900);
-    const t1 = await this.ev('measure');
-    s.turnShot = await this.shot(slug + '-turned');
-    if (!t1) s.notes.push('turning the phone closed it');
-    else t1.faults.filter((x) => /off screen|see-through|covered|Close cannot|only \d+ px|shows only/.test(x)).forEach((x) => s.faults.push('turned: ' + x));
-    await page.setViewportSize({ width: this.w, height: this.h });
-    await this.settle(900);
-    const t2 = await this.ev('measure');
-    if (t2) t2.faults.filter((x) => /off screen|see-through|covered|Close cannot|only \d+ px|shows only/.test(x)).forEach((x) => s.faults.push('turned back: ' + x));
-    const bad = await page.evaluate(() => { try { return window.LEStudio.panels.check(true); } catch (e) { return []; } });
-    if (bad.length) s.faults.push('turned back: ' + bad.join('; '));
-    (await this.ev('rests')).forEach((f) => s.faults.push(f));
-  }
-};
-Crawler.prototype.restoreSheet = async function (name) {
-  await this.page.evaluate((n) => { const C = window.LEStudio; try { if (C.S.panel && n && C.S.sheet !== n && C.sheet) C.sheet(n); } catch (e) {} }, name).catch(() => {});
-  await this.settle(380);
-};
-
-/* Finds what opens from the surface at `path` (already open) and goes into each new one. */
-Crawler.prototype.explore = async function (ctxName, path, depth, parentKey) {
-  const self = this;
-  const inTop = path.length > 0 || ctxName.indexOf('|') > 0;
-  let list = await this.ev('tappables', inTop);
-  list = list.filter((d) => !SKIP.test(d.sig) && !SKIP_LABEL.test(d.label) && !(d.tag === 'SELECT'));
-  if (this.o.only && depth === 0) list = list.filter((d) => this.o.only.test(d.sig + ' ' + d.label));
-  /* from the resting editor: the tab bar and the tool strip first, the header last (its search leads everywhere) */
-  if (depth === 0) list.sort((a, b) => b.y - a.y);
-  if (this.o.part && depth === 0) list = list.filter((d, i) => i % this.o.part[1] === this.o.part[0] - 1);
-  const before = await this.ev('keys');
-  let dirty = false;
-  for (const d of list) {
-    if (this.o.max && Object.keys(this.found).length >= this.o.max) return;
-    if (this.stop && this.stop()) return;
-    if (dirty) {
-      await this.reset(ctxName);
-      let ok = true;
-      for (let i = 0; i < path.length && ok; i++) { const r = await this.tap(path[i], i > 0 || ctxName.indexOf('|') > 0); if (r.err) ok = false; await this.settle(420); }
-      if (!ok) { this.o.log('  (lost the way back to ' + (parentKey || ctxName) + ')'); return; }
-      dirty = false;
-    }
-    const url = this.page.url();
-    const r = await this.tap(d, inTop).catch((e) => ({ err: String(e.message || e).split('\n')[0] }));
-    if (r.err) { if (r.err === 'covered' && depth === 0) this.o.log('  covered: ' + (d.label || d.sig) + ' by ' + r.by); continue; }
-    await this.settle(480);
-    if (this.page.url().split('?')[0].split('#')[0] !== url.split('?')[0].split('#')[0] || !(await this.page.evaluate(() => !!window.__mc).catch(() => false))) {
-      this.o.log('  left the page: ' + (d.label || d.sig));
-      await this.load(); dirty = true; continue;
-    }
-    const after = await this.ev('keys');
-    const fresh = after.filter((k) => before.indexOf(k) < 0);
-    if (!fresh.length) {
-      if (after.length < before.length) dirty = true;   /* it closed what we were in */
-      continue;
-    }
-    dirty = true;
-    const key = fresh[fresh.length - 1];
-    if (this.found[key]) continue;
-    if (this.o.claim && !this.o.claim(key)) { this.found[key] = { key }; continue; }   /* another process has it */
-    const s = { key, ctx: ctxName, path: path.concat([d]), from: parentKey || ctxName, faults: [], notes: [], depth };
-    this.found[key] = s;
-    this.results.push(s);
-    this.o.log('[' + this.results.length + '] ' + Math.round((Date.now() - this.t0) / 1000) + 's ' + key + '   <- ' + s.path.map((p) => p.label || p.sig).join(' > '));
-    try { await this.check(s); } catch (e) { s.faults.push('the check threw: ' + String(e.message || e).split('\n')[0]); }
-    s.faults = Array.from(new Set(s.faults)); s.notes = Array.from(new Set(s.notes));
-    s.faults.forEach((f) => this.o.log('      FAULT ' + f));
-    if (this.o.onResult) this.o.onResult(s);
-    if (depth + 1 < this.o.depth) {
-      const re = await this.replay(s);
-      if (!re.err) await this.explore(ctxName, s.path, depth + 1, key);
-    }
-  }
-};
-/* Visits a list of surfaces found by an earlier crawl (their taps) and checks each. */
-Crawler.prototype.visit = async function (list) {
-  for (const src of list) {
-    if (this.stop && this.stop()) return;
-    const s = { key: src.key, ctx: src.ctx, path: src.path, from: src.from, faults: [], notes: [], depth: src.depth };
-    const re = await this.replay(s);
-    this.results.push(s);
-    if (re.err) { s.missing = re.err; this.o.log('[' + this.results.length + '] ' + s.key + '   NOT OPENED: ' + re.err); if (this.o.onResult) this.o.onResult(s); continue; }
-    this.o.log('[' + this.results.length + '] ' + s.key);
-    try { await this.check(s); } catch (e) { s.faults.push('the check threw: ' + String(e.message || e).split('\n')[0]); }
-    s.faults = Array.from(new Set(s.faults)); s.notes = Array.from(new Set(s.notes));
-    s.faults.forEach((f) => this.o.log('      FAULT ' + f));
-    if (this.o.onResult) this.o.onResult(s);
-  }
-};
-Crawler.prototype.crawl = async function (ctxNames) {
-  for (const c of ctxNames) {
-    this.o.log('--- from: ' + c + ' ---');
-    await this.reset(c, true);
-    if (c.indexOf('|') > 0) {
-      const keys = await this.ev('keys');
-      const key = keys[keys.length - 1];
-      if (!key) { this.o.log('  (opened nothing)'); continue; }
-      if (!this.found[key] && (!this.o.claim || this.o.claim(key))) {
-        const s = { key, ctx: c, path: [], from: c, faults: [], notes: [], depth: 0 };
-        this.found[key] = s; this.results.push(s);
-        this.o.log('[' + this.results.length + '] ' + Math.round((Date.now() - this.t0) / 1000) + 's ' + key);
-        try { await this.check(s); } catch (e) { s.faults.push('the check threw: ' + String(e.message || e).split('\n')[0]); }
-        s.faults = Array.from(new Set(s.faults)); s.notes = Array.from(new Set(s.notes));
-        s.faults.forEach((x) => this.o.log('      FAULT ' + x));
-        if (this.o.onResult) this.o.onResult(s);
-        await this.reset(c);
+      /* --- a field --- */
+      const m3 = full ? await page.evaluate(() => window.__mc.measure()) : m;
+      if (m3.field && !m3.gone) {
+        if (m3.field.font < 16 && !(await page.evaluate(() => { const v = document.querySelector('meta[name="viewport"]'); return !!v && /maximum-scale=1/.test(v.content); }))) fault(sname, 'a field with ' + m3.field.font + 'px type: iOS zooms the page when it is touched', m3.field.name);
+        if (full) {
+          await tap(m3.field.x, m3.field.y); await settle(300);
+          const word = await page.evaluate(() => { const f = document.querySelector('[data-mc-field]'); return f && (f.type === 'number' || f.inputMode === 'numeric' || f.inputMode === 'decimal' || /^[\d\s.,-]+$/.test(f.value || '')) ? '7' : 'pdf'; });
+          await page.keyboard.type(word); await settle(200);
+          const val = await page.evaluate(() => { const f = document.querySelector('[data-mc-field]'); return f ? f.value : null; });
+          if (val !== null && val.indexOf(word) < 0) fault(sname, 'its field takes no typing', m3.field.name);
+          /* the keyboard takes the lower 300 px: is the field still above it, or can it be brought there */
+          await page.setViewportSize({ width: w, height: Math.max(260, h - 300) }); await settle(400);
+          const kb = await page.evaluate(() => { const f = document.querySelector('[data-mc-field]'); if (!f) return null; f.scrollIntoView({ block: 'nearest' }); const r = f.getBoundingClientRect(); return { top: Math.round(r.top), bottom: Math.round(r.bottom), vh: innerHeight, reach: document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === f }; });
+          if (kb && (kb.top < 0 || kb.bottom > kb.vh)) fault(sname, 'with the keyboard up its field is out of view', JSON.stringify(kb));
+          await shot(tag + '__' + String(res.surfaces.length).padStart(2, '0') + '-' + slug(op.label) + '-kb');
+          await page.setViewportSize({ width: w, height: h }); await settle(300);
+          await page.evaluate(() => { const f = document.querySelector('[data-mc-field]'); if (f && typeof f.value === 'string') { f.value = ''; f.dispatchEvent(new Event('input', { bubbles: true })); } });
+        }
       }
-    }
-    await this.explore(c, [], 0, null);
-  }
-};
 
-module.exports = { install, Crawler, SIZES };
+      /* --- turned while open --- */
+      if (full && m.layer) {
+        await page.setViewportSize({ width: h, height: w }); await settle(600);
+        const t = await page.evaluate(() => window.__mc.measure());
+        await shot(tag + '__' + String(res.surfaces.length).padStart(2, '0') + '-' + slug(op.label) + '-turned');
+        if (t.gone) note(sname, 'closes when the phone is turned');
+        else {
+          if (t.cut) fault(sname, 'turned: cut by the screen', 'box ' + t.cut + ' in ' + t.vw + 'x' + t.vh);
+          if (t.close && (!t.close.inView || !t.close.reach)) fault(sname, 'turned: its close button is out of reach', JSON.stringify(t.close.rect));
+          if (t.first && !t.first.inView && !t.scroller) fault(sname, 'turned: its first row is out of view and it does not scroll');
+        }
+        await page.setViewportSize({ width: w, height: h }); await settle(600);
+        const t2 = await page.evaluate(() => window.__mc.measure());
+        if (!t.gone && !t2.gone && t2.cut) fault(sname, 'turned back: cut by the screen', 'box ' + t2.cut);
+        if (t.gone || t2.gone) { await closeAll(); await openIt(op.id).catch(() => {}); }
+      }
+
+      /* --- ways out --- */
+      /* (turning the phone moves a long page: from here the opener's place is the one it has now) */
+      if (full) { const now = await state(op.id); if (now.top != null) lastTop = now.top; }
+      const closedOk = async (how) => {
+        const s = await state(op.id), bad = [];
+        if (s.surface && f.kind !== 'tab' && f.kind !== 'details' && f.kind !== 'region') return 'still open';
+        if (s.dialogs > before.dialogs) bad.push('a dialog is still open');
+        if (s.pops > before.pops) bad.push('a popover is still open');
+        if (s.inert > before.inert) bad.push('something is left inert');
+        if (s.hidden > before.hidden) bad.push('the page is left aria-hidden');
+        if (s.lock !== before.lock) bad.push('scroll lock left on: ' + s.lock + ' was ' + before.lock);
+        /* only classes that say something is open or locked: a page may well be in another state after a button */
+        const left = s.cls.split(' ').filter((c) => before.cls.split(' ').indexOf(c) < 0 && /open|lock|modal|cover|menu|sheet|scroll|drawer|dialog|busy|drag/.test(c));
+        if (left.length && f.kind !== 'tab') bad.push('classes left on the page: ' + left.join(' '));
+        if (s.top != null && lastTop != null && Math.abs(s.top - lastTop) > 3 && f.kind !== 'tab' && f.kind !== 'details' && f.kind !== 'region') bad.push('the page moved: its opener is at ' + s.top + ', was at ' + lastTop);
+        if (!s.reach) bad.push('its opener cannot be touched any more');
+        if (bad.length) fault(sname, 'after closing by ' + how + ': ' + bad.join('; '));
+        else if (!s.focus && (f.kind === 'dialog' || f.kind === 'popover')) note(sname, 'focus is on ' + s.active + ' after closing by ' + how);
+        return bad.length ? 'dirty' : '';
+      };
+      const reopen = async () => { const r = await openIt(op.id).catch(() => ({ none: true })); return !(r.none || r.skip || r.left); };
+      const layerish = f.kind === 'dialog' || f.kind === 'popover' || f.kind === 'layer';
+      if (!layerish) {
+        /* an accordion or a tab: tap again, it must not break the page */
+        if (f.kind === 'details' || f.kind === 'region') { const a = await page.evaluate((i) => window.__mc.aim(i), op.id); if (a && a.reach) { await tap(a.x, a.y); await settle(380); } }
+        await closedOk('a second tap');
+        continue;
+      }
+      /* Escape */
+      await page.keyboard.press('Escape'); await settle(420);
+      let r = await closedOk('Escape');
+      rec.checks.esc = r === '';
+      if (r === 'still open') { note(sname, 'Escape does not close it'); }
+      let open = r === 'still open';
+      if (full || r === 'still open') {
+        /* its own button */
+        if (!open) open = await reopen();
+        if (open) {
+          const mm = await page.evaluate(() => window.__mc.measure());
+          if (mm.close && mm.close.reach) {
+            await tap(mm.close.x, mm.close.y); await settle(460);
+            r = await closedOk('its button "' + mm.close.label + '"');
+            rec.checks.button = r === '';
+            if (r === 'still open') fault(sname, 'its close button does not close it', mm.close.label);
+            open = r === 'still open';
+          } else if (!mm.gone && !mm.close) note(sname, 'has no close button');
+        }
+        /* the backdrop */
+        if (!open) open = await reopen();
+        if (open) {
+          const pt = await page.evaluate(() => window.__mc.outside());
+          if (pt) {
+            await tap(pt.x, pt.y); await settle(460);
+            r = await closedOk('a tap beside it');
+            rec.checks.backdrop = r === '';
+            if (r === 'still open') note(sname, 'a tap beside it does not close it');
+            open = r === 'still open';
+          }
+        }
+      }
+      if (open) { const ok = await closeAll(); if (!ok) { fault(sname, 'cannot be closed: not by Escape, its button or a tap beside it'); await load(); await page.evaluate(([m, p]) => window.__mc.openers(m, p), [o.max || 30, o.per || 2]); relabel = true; } }
+      if (full && !relabel) {
+        /* five times fast, then once more: it must still show */
+        for (let i = 0; i < 5; i++) {
+          const a = await page.evaluate((i) => window.__mc.aim(i), op.id);
+          if (!a) break;
+          await tap(a.x, a.y); await page.waitForTimeout(70);
+          await page.keyboard.press('Escape'); await page.waitForTimeout(70);
+        }
+        await settle(500); await closeAll();
+        if (await reopen()) {
+          const mm = await page.evaluate(() => window.__mc.measure());
+          const A2 = await shot(tag + '__' + String(res.surfaces.length).padStart(2, '0') + '-' + slug(op.label) + '-again');
+          await page.evaluate(() => window.__mc.hide('surface', true));
+          const B2 = await shot();
+          await page.evaluate(() => window.__mc.hide('surface', false));
+          if (mm.gone) fault(sname, 'after five fast openings it no longer opens');
+          else if (A2 && B2 && o.lab) { const d = await o.lab.diff(A2, B2, mm.rect); if (d.area > 0 && d.share < 0.004) fault(sname, 'after five fast openings it is not on screen', 'opacity ' + mm.opacity); else if (mm.opacity < 0.99) fault(sname, 'after five fast openings it rests at opacity ' + mm.opacity); if (mm.cut) fault(sname, 'after five fast openings it is cut', mm.cut); }
+          /* Back */
+          const u0 = page.url();
+          await page.goBack({ timeout: 4000, waitUntil: 'commit' }).catch(() => {});
+          await settle(500);
+          const here = page.url() === u0 || page.url().split('#')[0] === u0.split('#')[0];
+          if (here && await page.evaluate(() => !!window.__mc).catch(() => false)) {
+            const s = await state(op.id);
+            rec.checks.back = !s.surface;
+            if (s.surface) { note(sname, 'Back does not close it'); await closeAll(); } else await closedOk('Back');
+          } else {
+            rec.checks.back = false;
+            note(sname, 'Back leaves the page instead of closing it');
+            await load(); await page.evaluate(([m, p]) => window.__mc.openers(m, p), [o.max || 30, o.per || 2]);
+          }
+        } else fault(sname, 'after five fast openings it no longer opens');
+        await closeAll();
+      }
+      const end = await state(op.id);
+      if (end.dialogs || end.pops || end.lock !== base0.lock) { await load(); await page.evaluate(([m, p]) => window.__mc.openers(m, p), [o.max || 30, o.per || 2]); }
+    }
+    res.openers = ops.length;
+  } catch (e) {
+    res.errors.push('crawl: ' + String(e && e.message).slice(0, 200));
+  }
+  await ctx.close().catch(() => {});
+  return res;
+}
+
+/* One of each kind of page: the sitemap grouped by the scripts and stylesheets a page loads. */
+function kinds() {
+  const sm = path.join(ROOT, 'sitemap.xml');
+  const urls = fs.existsSync(sm) ? [...fs.readFileSync(sm, 'utf8').matchAll(/<loc>https?:\/\/[^/]+(\/[^<]*)<\/loc>/g)].map((m) => m[1]) : [];
+  const by = {};
+  urls.forEach((u) => {
+    const f = path.join(ROOT, u, u.endsWith('/') ? 'index.html' : '');
+    if (!fs.existsSync(f)) return;
+    const t = fs.readFileSync(f, 'utf8');
+    const sig = [...t.matchAll(/(?:src|href)="[^"]*assets\/(?:js|css)\/([^"?]+)"/g)].map((m) => m[1]).filter((x) => !/^(app|le-skins|le-footer|le-motion)\.(js|css)$/.test(x)).sort().join(',');
+    (by[sig] = by[sig] || []).push(u);
+  });
+  return { urls, kinds: Object.keys(by).map((k) => by[k]) };
+}
+
+module.exports = { install, lab, drag, crawlPage, kinds, giveFile, slug, ROOT, PREP };

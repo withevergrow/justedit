@@ -1,4 +1,4 @@
-/* Every menu of the Design Studio on a phone, opened by a finger and looked at. See tests/lib/menu-crawl.js for what is
+/* Every menu of the Design Studio on a phone, opened by a finger and looked at. See tests/lib/studio-menu-crawl.js for what is
    checked. Not part of the regression run (it takes a long time); tests/studio-menus.test.js is the short version.
 
      node tests/qa/studio-menu-crawl.js [--browser chromium|webkit] [--size 390x844] [--theme light|dark]
@@ -15,7 +15,7 @@ const fs = require('fs');
 const path = require('path');
 if (!process.env.PLAYWRIGHT_BROWSERS_PATH && fs.existsSync(path.join(__dirname, '..', '..', 'node_modules', 'playwright-core', '.local-browsers'))) process.env.PLAYWRIGHT_BROWSERS_PATH = '0';
 const h = require('../lib/harness');
-const mc = require('../lib/menu-crawl');
+const mc = require('../lib/studio-menu-crawl');
 
 const arg = (n, d) => { const i = process.argv.indexOf('--' + n); return i > 0 ? process.argv[i + 1] : d; };
 const engine = arg('browser', 'chromium'), size = arg('size', '390x844'), theme = arg('theme', 'light');

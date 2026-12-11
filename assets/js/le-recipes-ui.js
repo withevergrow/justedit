@@ -1343,6 +1343,12 @@
         tap: function () {}   /* the click that follows closes it, as Enter does */
       });
       grab.addEventListener('click', function () { if (Date.now() - sheetMoved > 400) closeSheet(); });
+      /* Turned or resized while open: the height it rests at was measured for the old screen. */
+      window.addEventListener('resize', function () {
+        if (!document.body.classList.contains('rx-sheet-on') || sheetDrv.moving()) return;
+        if (phone() && sheetAt === 'full') { sheetDrv.jump(sizes().full); return; }
+        sheetAt = 'half'; sheetDrv.forget(); document.body.style.removeProperty('--rx-sheet-h'); panel.style.height = '';
+      });
       return;
     }
     /* Pull the sheet down by its handle to close it. */
