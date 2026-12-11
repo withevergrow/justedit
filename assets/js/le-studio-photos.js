@@ -44,7 +44,7 @@
   function slotTarget(c) {
     var l = c && c.S && c.S.project && c.one ? c.one() : null;
     if (!l || l.locked) return null;
-    if (l.type === 'image' && ((l.mask && l.mask !== 'none') || l.slot || l.name === 'Photo cell' || l.name === 'Frame')) return l;
+    if (l.type === 'image') return c.frameTarget ? c.frameTarget() : null;   /* (le-studio.js: never a picture that fills the page) */
     if (l.type === 'shape' && l.name === 'Photo cell') return l;
     return null;
   }
@@ -70,7 +70,7 @@
     if (l.type === 'image') {
       c.patch(l.id, { src: id, crop: c.coverCrop(m.canvas.width, m.canvas.height, null, l.w, l.h, null) });
       if (l.id === c.S.baseId && c.studio) c.studio().baseRegion = { x: 0, y: 0, w: 1, h: 1 };
-      c.toast('Photo placed in the frame');
+      c.addedToast('Photo placed in the frame');
       return l.id;
     }
     /* A grid cell: the drop hooks (le-studio-tools.js) put the photo in its place. */
@@ -81,6 +81,7 @@
     var nid = c.placeImage(id, at || null);
     if (nid && c.scene.select) c.scene.select([nid]);
     if (c.markDirty) c.markDirty();
+    if (nid && c.inView) c.inView(nid);
     return nid;
   }
   /* One click: fill the selected frame, else add to the page (or open as a new design when none is open). */
@@ -92,8 +93,8 @@
     if (!c.S.project) return LE.project.getAsset(it.id).then(function (blob) { return c.newFromPhoto(new File([blob], it.name || 'photo', { type: blob.type || 'image/png' })); }).catch(fail(c));
     return asset(c, it, kind).then(function (m) {
       var nid = place(c, m.id);
-      /* The panel stays on Photos (more may follow); the toast is the one tap to every photo tool. */
-      if (nid) c.toast('Added to the design', { action: { label: 'Edit photo', fn: function () { if (c.L(nid) && c.editPhoto) c.editPhoto(nid); } } });
+      /* The panel stays on Photos (more may follow). */
+      if (nid) c.addedToast('Photo added');
       return nid;
     }, fail(c));
   }
@@ -143,14 +144,26 @@
     asset(c, it, kind).then(function (m) {
       if (!m) return;
       if (c.fire('drop', { at: d.at, asset: m.id, files: [] })) return;   /* frames, grid cells, collage slots */
-      place(c, m.id, d.at);
+      if (place(c, m.id, d.at)) c.addedToast('Photo added');
     }, fail(c));
     return true;
   });
 
+  /* A photo still being read: a shimmering tile in its place. */
+  function waiting(it) {
+    var n = div('ph-item is-adding');
+    n.setAttribute('role', 'listitem');
+    n.setAttribute('data-kind', 'wait');
+    n.setAttribute('data-key', 'mine:' + it.id);
+    n.setAttribute('aria-busy', 'true');
+    n.setAttribute('aria-label', 'Adding ' + it.name);
+    n.innerHTML = '<span class="pk-cell"><span class="pk-cell-art"><span class="skel"></span></span></span>';
+    return n;
+  }
   /* ---------- One photo cell: picture, credit on hover, ⋯ menu, drag ---------- */
   function cell(c, it, kind, list, cls) {
     var Sx = S();
+    if (it.pending) return waiting(it);
     var own = kind === 'mine' || kind === 'folder';
     var name = own ? String(it.name || 'Photo').replace(/\.[^.]+$/, '') : (it.alt || 'Photo');
     var credit = kind === 'mine' ? name : kind === 'folder' ? it.path + ' · ' + it.folderName : Sx.credit(it);
@@ -171,7 +184,7 @@
     var img = new Image();
     img.alt = '';
     img.decoding = 'async';
-    img.loading = 'lazy';
+    img.loading = kind === 'mine' ? 'eager' : 'lazy';   /* (a photo of this device is already here) */
     img.draggable = false;
     img.referrerPolicy = 'no-referrer';
     img.onload = function () { sk.remove(); };
@@ -256,14 +269,33 @@
     if (pop && pop.el) pop.el.classList.add('ph-pop');
   }
   /* A grid of cells, three or four to a row (the panel kit's columns), arrow keys move between them. */
-  function grid(c, host, items, kind, list) {
+  /* have: cells already on the page by data-key, used again as they are (their picture does not load twice). */
+  function grid(c, host, items, kind, list, have) {
     var g = div('pk-grid ph-grid');
     g.setAttribute('role', 'list');
     g.style.setProperty('--cols', 3);
-    items.forEach(function (it) { g.appendChild(cell(c, it, it.provider === 'folder' ? 'folder' : kind, list)); });
+    items.forEach(function (it) { g.appendChild(cellOf(c, it, kind, list, have)); });
     rove(g);
     host.appendChild(g);
     return g;
+  }
+  function keyOf(it, kind) { return it.provider === 'folder' || kind !== 'mine' ? it.key : 'mine:' + it.id; }
+  function cellOf(c, it, kind, list, have) { return (have && have[keyOf(it, kind)]) || cell(c, it, it.provider === 'folder' ? 'folder' : kind, list); }
+  function cellsIn(host) { var m = {}; [].forEach.call(host.querySelectorAll('.ph-item[data-key]'), function (n) { m[n.getAttribute('data-key')] = n; }); return m; }
+  /* Brings a grid to these items in place: new ones go in, gone ones come out, the rest are not touched. */
+  function tidy(c, g, items, kind) {
+    var have = cellsIn(g);
+    items.forEach(function (it, i) { var n = cellOf(c, it, kind, null, have); if (g.children[i] !== n) g.insertBefore(n, g.children[i] || null); });
+    while (g.children.length > items.length) g.removeChild(g.lastElementChild);
+  }
+  /* Runs fn (which changes what is above node) without moving node under the finger. */
+  function still(c, node, fn) {
+    var sc = c.E && c.E.panelBody, on = sc && sc.contains(node) && sc.scrollTop > 0;
+    var t = on ? node.getBoundingClientRect().top : 0;
+    fn();
+    if (!on) return;
+    var by = node.getBoundingClientRect().top - t;
+    if (Math.abs(by) > 1) sc.scrollTop += by;
   }
   function rove(g) {
     g.addEventListener('keydown', function (e) {
@@ -293,7 +325,9 @@
       list = (list || []).filter(function (a) { return a && a.id && !/^background-removal-mask/.test(a.name || ''); });
       var a = list.filter(function (x) { return inDesign.indexOf(x.id) >= 0; }).map(function (x) { x.inDesign = true; return x; });
       var b = list.filter(function (x) { return inDesign.indexOf(x.id) < 0; });
-      return a.concat(b);
+      /* photos still being read come first, the latest picked first of all: where they will be once they are in */
+      var w = (c.adding ? c.adding() : []).reverse().map(function (x) { return { id: x.id, name: x.name, pending: true }; });
+      return w.concat(a, b);
     }).catch(function () { return []; });
   }
   function words(s) { return String(s || '').toLowerCase().replace(/\.[a-z0-9]{2,5}$/, '').split(/[^a-z0-9À-ɏ]+/).filter(Boolean); }
@@ -452,7 +486,7 @@
     mineW.setAttribute('data-group', 'mine');
     freeW.setAttribute('data-group', 'free');
     root.appendChild(mineW); root.appendChild(freeW); root.appendChild(emptyW);
-    var gen = 0, counts = {}, mineSig = '';
+    var gen = 0, counts = {}, mineSig = '', fresh = {};   /* fresh: added while this search is on the page, shown whatever the words */
     function settle() {
       emptyW.textContent = '';
       var q = view.q();
@@ -464,22 +498,35 @@
       return minePhotos(c).then(function (list) {
         if (my !== gen || !root.isConnected) return;
         var q = view.q(), chip = view.chip();
-        var hits = list.filter(function (a) { return nameMatch(a, q) && (!chip || nameMatch(a, view.chipName())); });
+        var hits = list.filter(function (a) { return a.pending || fresh[a.id] || (nameMatch(a, q) && (!chip || nameMatch(a, view.chipName()))); });
         /* Photos from your folders follow this device's photos, found by file and folder names. */
         var fh = F() ? F().search((q + ' ' + (chip ? view.chipName() : '')).trim()) : [];
         var n = cols(view.host) * 2;
         var sig = q + '|' + chip + '|' + hits.map(function (a) { return a.id; }).join(',') + '|' + fh.length + ':' + fh.slice(0, n).map(function (a) { return a.key; }).join(',');
         if (!force && sig === mineSig) return;
         mineSig = sig;
-        mineW.textContent = '';
-        var total = hits.length + fh.length;
+        var total = hits.length + fh.length, items = hits.concat(fh).slice(0, n);
         counts.mine = total;
+        /* Already on the page: only what changed is drawn (the panel is not built again, nothing moves under the finger). */
+        var g0 = mineW.querySelector('.ph-grid'), all0 = mineW.querySelector('.pk-more');
+        if (!force && g0 && total && !!all0 === total > n) {
+          still(c, freeW, function () { tidy(c, g0, items, 'mine'); });
+          if (all0) all0.textContent = 'All ' + total.toLocaleString();
+          settle();
+          return;
+        }
+        var have = cellsIn(mineW);
+        if (!force) { still(c, freeW, function () { build(have); }); return; }
+        build(null);
+        function build(have) {
+        mineW.textContent = '';
         if (!total) { settle(); return; }
         var body = pk().section(mineW, { title: 'Your photos', count: total, help: 'photos-yours', more: total > n ? function () { view.onMore('mine'); } : null });
         var inD = hits.filter(function (a) { return a.inDesign; }).length;
         if (inD && inD < hits.length && !q) body.parentNode.setAttribute('data-in-design', String(inD));
-        grid(c, body, hits.concat(fh).slice(0, n), 'mine');
+        grid(c, body, items, 'mine', null, have);
         settle();
+        }
       });
     }
     function drawFree() {
@@ -637,6 +684,7 @@
     }
     function draw() {
       gen++;
+      fresh = {};
       counts = {};
       mineSig = '';
       emptyW.textContent = '';
@@ -652,6 +700,15 @@
       foT = setTimeout(function () { if (root.isConnected) drawMine(false); }, 120);
     }
     winOn('le-folders', onFolders, root);
+    /* A photo was added, deleted or is being read, by any route: the same, at once. */
+    var phT = 0;
+    function onPhotos(e) {
+      if (!root.isConnected) { window.removeEventListener('le-photos', onPhotos); return; }
+      if (e.detail && e.detail.id) fresh[e.detail.id] = 1;
+      clearTimeout(phT);
+      phT = setTimeout(function () { if (root.isConnected) drawMine(false); }, 50);
+    }
+    winOn('le-photos', onPhotos, root);
     draw();
     return { draw: draw, mine: function () { return drawMine(false); }, node: root };
   }
@@ -745,6 +802,12 @@
       onF.t = setTimeout(function () { paint(cur, true); }, 150);
     };
     winOn('le-folders', onF, null, function () { return host; });
+    var onP = function () {
+      if (!host || !host.isConnected) { window.removeEventListener('le-photos', onP); return; }
+      clearTimeout(onP.t);
+      onP.t = setTimeout(function () { paint(cur, true); }, 50);
+    };
+    winOn('le-photos', onP, null, function () { return host; });
     return pk().drill(body, {
       id: 'mine', title: 'Your photos',
       search: { placeholder: 'Search your photos and folders', label: 'Search your photos and folders', value: q || '', onInput: function (v) { cur = v; pages = {}; paint(v); } },
@@ -768,23 +831,28 @@
       minePhotos(c).then(function (list) {
         if (!host.isConnected) return;
         var fl = folderRows();
-        var hits = list.filter(function (a) { return nameMatch(a, v); });
+        var hits = list.filter(function (a) { return a.pending || nameMatch(a, v); });
         var next = v + '|' + hits.map(function (a) { return a.id + (a.inDesign ? '*' : ''); }).join(',') + '|' + fl.map(function (f) { return f.id + ':' + f.ver + ':' + (f.state === 'ready' || f.state === 'scanning' ? 'r' : f.state); }).join(',');
         if (keep && next === sig) return;
         sig = next;
-        var y = keep ? body.scrollTop : 0;
+        var y = keep ? body.scrollTop : 0, have = keep ? cellsIn(photosHost) : null, foc = keep && photosHost.contains(document.activeElement) ? document.activeElement : null;
+        var mark = null;
+        if (y) for (var k in have) { var mt = have[k].getBoundingClientRect().top; if (mt >= body.getBoundingClientRect().top) { mark = { key: k, top: mt }; break; } }
         photosHost.textContent = '';
         var byF = fl.map(function (f) { return { f: f, items: F().items(f.id, v) }; }).filter(function (x) { return x.items.length; });
         if (!hits.length && !byF.length) { pk().empty(photosHost, v ? { q: v } : { title: 'No photos yet', text: 'Photos you add stay on this device and show up here to use again.' }); return; }
-        var inD = hits.filter(function (a) { return a.inDesign; }), rest = hits.filter(function (a) { return !a.inDesign; });
-        if (inD.length) grid(c, pk().section(photosHost, { title: 'In this design', count: inD.length, help: 'uploads.indesign' }), inD, 'mine');
-        if (rest.length) grid(c, pk().section(photosHost, { title: inD.length ? 'Your other photos' : 'On this device', count: rest.length, help: 'uploads.all' }), rest.slice(0, 300), 'mine');
+        var inD = hits.filter(function (a) { return a.inDesign || a.pending; }), rest = hits.filter(function (a) { return !a.inDesign && !a.pending; });
+        if (inD.length) grid(c, pk().section(photosHost, { title: 'In this design', count: inD.length, help: 'uploads.indesign' }), inD, 'mine', null, have);
+        if (rest.length) grid(c, pk().section(photosHost, { title: inD.length ? 'Your other photos' : 'On this device', count: rest.length, help: 'uploads.all' }), rest.slice(0, 300), 'mine', null, have);
         byF.forEach(function (x) {
           var sec = pk().section(photosHost, { title: x.f.name, count: x.items.length, desc: x.f.session ? 'From your folder, for this tab only' : 'From your folder' });
           if (sec.parentNode) sec.parentNode.setAttribute('data-folder', x.f.id);
           paged(c, sec, x.items, { root: body, at: pages[x.f.id], onPage: function (n) { pages[x.f.id] = n; } });
         });
         if (keep) body.scrollTop = y;
+        var at = mark && cellsIn(photosHost)[mark.key];   /* the picture under the finger stays there */
+        if (at) body.scrollTop += at.getBoundingClientRect().top - mark.top;
+        if (foc && foc.isConnected) try { foc.focus({ preventScroll: true }); } catch (e) {}
       });
     }
   }
@@ -973,16 +1041,29 @@
     sec.querySelector('.el-sec-b').appendChild(strip);
     for (var i = 0; i < 6; i++) { var s = div('ph-item is-strip'); s.innerHTML = '<span class="pk-cell"><span class="pk-cell-art"><span class="skel"></span></span></span>'; strip.appendChild(s); }
     host.appendChild(sec);
-    Promise.all([minePhotos(c), S().find('', { limit: 10 })]).then(function (both) {
+    var sig = null, t = 0;
+    paint();
+    var onP = function () {
+      if (!sec.isConnected) { window.removeEventListener('le-photos', onP); return; }
+      clearTimeout(t);
+      t = setTimeout(paint, 50);
+    };
+    winOn('le-photos', onP, sec);
+    function paint() { Promise.all([minePhotos(c), S().find('', { limit: 10 })]).then(function (both) {
       if (!sec.isConnected) return;
+      var mine = both[0].filter(function (a) { return a.inDesign || a.pending; }).slice(0, 3);
+      var now = mine.map(function (a) { return a.id; }).join();
+      if (now === sig) return;
+      sig = now;
+      var x = strip.scrollLeft;
       strip.textContent = '';
-      var mine = both[0].filter(function (a) { return a.inDesign; }).slice(0, 3);
-      mine.forEach(function (a) { strip.appendChild(cell(c, a, 'mine', null, 'is-strip')); });
+      mine.forEach(function (a) { var n = cell(c, a, 'mine', null, 'is-strip'); n.classList.add('is-strip'); strip.appendChild(n); });
       var free = both[1].items.slice(0, 10 - mine.length);
       free.forEach(function (it) { strip.appendChild(cell(c, it, 'stock', free, 'is-strip')); });
-      if (!strip.children.length) sec.remove();
-      else rove(strip);
-    });
+      strip.scrollLeft = x;
+      if (!strip.children.length) { sec.remove(); return; }
+      if (!strip._rove) { strip._rove = true; rove(strip); }
+    }); }
   }
 
   /* ---------- Free vectors online (Elements › Illustrations, after the bundled ones; Elements search) ----------
