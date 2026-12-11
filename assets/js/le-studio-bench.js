@@ -244,6 +244,7 @@
       var n = root.querySelector('.bench-busy'), bar = n.querySelector('.bench-bar');
       stop = onStop || null;
       root.classList.toggle('is-busy', !!text);
+      if (window.LE && LE.fb) LE.fb.work(cv, !!text);   /* the photo as it is, under the sweep (docs/FEEDBACK.md) */
       n.hidden = !text;
       if (!text) return;
       n.querySelector('p').textContent = text;

@@ -161,6 +161,7 @@
       } });
     };
     var job = bg.gate ? bg.gate(id, { title: 'Remove background', run: go }) : go();
+    if (LE.fb) LE.fb.stale(cv, Promise.resolve(job));
     return Promise.resolve(job).then(function (res) {
       S.busy = false; busy.hidden = true;
       if (!res || !res.mask) throw coded('engine');

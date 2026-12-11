@@ -2086,6 +2086,14 @@
     if (f && f.key === key && f.html === S.tbHtml && f.first === t.firstElementChild && f.n === t.childElementCount) return;
     S.tbOverflow = [];
     var items = [].slice.call(t.querySelectorAll(':scope > [data-pri], :scope > button'));
+    /* (3) the same buttons with another colour on a swatch (a gradient tapped, a fill dragged): the last answer holds. */
+    var sig = String(S.tbHtml || '').replace(/ style="[^"]*"/g, '');
+    if (f && f.key === key && f.sig === sig && f.st && f.st.length === t.childElementCount) {
+      t.classList.toggle('is-tight', f.tight);
+      f.st.forEach(function (x, i) { var n = t.children[i]; n.hidden = x[0]; n.classList.toggle('is-bare', x[1]); if (x[2]) S.tbOverflow.push(n); });
+      f.html = S.tbHtml; f.first = t.firstElementChild; f.n = t.childElementCount;
+      return;
+    }
     var more = t.querySelector(':scope > [data-cmd="more"], :scope > [data-cmd="tbMore"]');
     /* a page toolbar's More only appears when something overflowed; a selection's More is always there */
     var onDemand = more && more.getAttribute('data-cmd') === 'tbMore' && t.getAttribute('data-kind') === 'page';
@@ -2149,14 +2157,16 @@
     /* tidy separators next to hidden items */
     var vis = [].slice.call(t.children).filter(function (n) { return !n.hidden && !n.classList.contains('sx-grow'); });
     vis.forEach(function (n, i) { if (n.classList.contains('sx-tb-sep') && (i === 0 || i === vis.length - 1 || vis[i - 1].classList.contains('sx-tb-sep'))) n.hidden = true; });
-    S.tbFit = { key: key, html: S.tbHtml, first: t.firstElementChild, n: t.childElementCount };
+    S.tbFit = { key: key, html: S.tbHtml, first: t.firstElementChild, n: t.childElementCount, sig: sig, tight: t.classList.contains('is-tight'),
+      st: [].map.call(t.children, function (n) { return [n.hidden, n.classList.contains('is-bare'), S.tbOverflow.indexOf(n) >= 0]; }) };
   }
   /* One read pass over the row, More showing. Items are measured while the row overflows, so anything that can shrink is
      already at its smallest. null when the row does not add up (an item with margins of its own, a wrapped row). */
   function tbMeasure(t) {
     var more = t.querySelector(':scope > [data-cmd="more"], :scope > [data-cmd="tbMore"]');
     if (more) more.hidden = false;
-    var kids = [].slice.call(t.children).filter(function (n) { return !n.hidden; });
+    /* (a phone's stylesheet hides the separators: counting their margins made every phone toolbar look wrong, and slow) */
+    var kids = [].slice.call(t.children).filter(function (n) { return !n.hidden && n.getClientRects().length; });
     if (!kids.length) return null;
     var room = t.clientWidth + 1, full = t.scrollWidth;
     if (full <= room) return { over: false };

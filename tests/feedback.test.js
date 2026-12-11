@@ -33,7 +33,7 @@ const overlay = (page) => page.evaluate(() => { const o = document.querySelector
 cases['never a tag in a page, within its size budget, and there on every kind of page'] = async ({ browser, base, h }) => {
   const js = fs.readFileSync(path.join(ROOT, 'assets/js/le-feedback.js')), css = fs.readFileSync(path.join(ROOT, 'assets/css/le-feedback.css'));
   const gz = (b) => zlib.gzipSync(b, { level: 9 }).length;
-  h.assert(gz(js) <= 9.5 * 1024, 'le-feedback.js is ' + gz(js) + ' bytes gzip (aim 6 KB, never past 9.5)');
+  h.assert(gz(js) <= 11 * 1024, 'le-feedback.js is ' + gz(js) + ' bytes gzip (aim 6 KB, never past 11: previews, 11 December)');
   h.assert(gz(css) <= 4 * 1024, 'le-feedback.css is ' + gz(css) + ' bytes gzip (budget 4 KB)');
   ['index.html', 'studio/index.html', 'pdf-studio/index.html', 'image-compressor/index.html', 'recipes/index.html'].forEach((f) => {
     h.assert(!/le-feedback\.(js|css)/.test(fs.readFileSync(path.join(ROOT, f), 'utf8')), f + ' loads le-feedback as a tag');

@@ -271,7 +271,7 @@
     if (thumbs[key]) { art.style.backgroundImage = 'url("' + thumbs[key] + '")'; art.classList.add('is-in'); return Promise.resolve(); }
     return LE.motifBoot.load(c && c.scene).then(function (M) { return M.preview(thumbSpec(spec), w, h, { dpr: Math.min(2, window.devicePixelRatio || 1) }); }).then(function (cv) {
       if (!cv) return;
-      try { thumbs[key] = cv.toDataURL('image/png'); } catch (e) { return; }
+      try { thumbs[key] = cv.toDataURL('image/png'); cv.width = cv.height = 0; } catch (e) { return; }   /* iPhones count every canvas until it is collected */
       art.style.backgroundImage = 'url("' + thumbs[key] + '")';
       art.classList.add('is-in');
     }).catch(function () {});
@@ -468,9 +468,9 @@
     /* A change to what the motifs are (set, picks, style, colours baked into colourful icons): rebuild them, then redraw. */
     var busy = 0, busyT = 0;
     function setBusy(on) {
-      if (on) { busy++; if (!busyT) busyT = setTimeout(function () { busyT = 0; if (busy) cv.classList.add('is-busy'); }, 300); return; }
+      if (on) { busy++; if (!busyT) busyT = setTimeout(function () { busyT = 0; if (busy) { if (LE.fb) LE.fb.work(cv, true); else cv.classList.add('is-busy'); } }, 1); return; }
       busy = Math.max(0, busy - 1);
-      if (!busy) { clearTimeout(busyT); busyT = 0; cv.classList.remove('is-busy'); }
+      if (!busy) { clearTimeout(busyT); busyT = 0; cv.classList.remove('is-busy'); if (LE.fb) LE.fb.work(cv, false); }
     }
     function refresh() {
       var my = ++st.tok, s = spec();

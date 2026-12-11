@@ -280,6 +280,8 @@
     /* ---------- Drawing: one render at a time, the newest request wins ---------- */
     var want = null, running = false, lastFull = 0, slow = 0, turn = 0;
     var BUSY_AFTER = 140, GIVE_UP = 20000;
+    var heavy = false;
+    function working(on) { frame.classList.toggle('is-busy', on); if (LE.fb) LE.fb.work(art, on); else art.classList.toggle('is-busy', on); }
     function draw(fast) {
       want = { fast: !!fast, spec: st.spec };
       if (!running) pump();
@@ -302,10 +304,16 @@
       running = true;
       clearTimeout(slow);
       /* the last picture stays, dimmed, until the new one is ready */
-      slow = setTimeout(function () { frame.classList.add('is-busy'); art.classList.add('is-busy'); }, BUSY_AFTER);
+      slow = setTimeout(function () { working(true); }, BUSY_AFTER);
       var size = previewSize();
-      var made;
-      try { made = W.render(job.spec, { size: job.fast ? Math.min(640, size) : size, fast: job.fast }); } catch (e) { made = Promise.reject(e); }
+      var made = function () {
+        var t1 = Date.now(), r = W.render(job.spec, { size: job.fast ? Math.min(640, size) : size, fast: job.fast });
+        if (!job.fast) heavy = Date.now() - t1 > BUSY_AFTER;
+        return r;
+      };
+      /* one that held the page up last time lets a frame out first, so the picture is seen waiting */
+      if (heavy && !job.fast) { working(true); made = new Promise(function (res) { setTimeout(res, 40); }).then(made); }
+      else try { made = made(); } catch (e) { made = Promise.reject(e); }
       within(Promise.resolve(made), GIVE_UP).then(function (cv) {
         if (!st.alive || mine !== turn || job.spec.style !== st.style) return;
         if (!cv.width || !cv.height) throw new Error('That could not be drawn. Try other words.');
@@ -327,8 +335,7 @@
       }).then(function () {
         if (mine !== turn) return;
         clearTimeout(slow);
-        frame.classList.remove('is-busy');
-        art.classList.remove('is-busy');
+        working(false);
         running = false;
         if (Date.now() - t0 > 900 && job.fast) settleDelay = 400;
         if (want) pump();
@@ -709,7 +716,7 @@
         var cover = sid === 'rebus' && !spec && !st.kept[sid] ? 'rebus/type-notes' : sid;
         poster.src = W.root + 'assets/photos/wordart/' + cover + '.webp';
         fit();
-      } else { clearTimeout(slow); slow = setTimeout(function () { frame.classList.add('is-busy'); art.classList.add('is-busy'); }, BUSY_AFTER); }
+      } else { clearTimeout(slow); slow = setTimeout(function () { working(true); }, BUSY_AFTER); }
       note.textContent = 'Getting ' + info.name + ' ready';
       root.classList.add('is-loading');
       return within(W.load(sid), GIVE_UP).then(function (def) {
@@ -738,7 +745,7 @@
       }, function (err) {
         if (!st.alive || st.style !== sid) return false;
         root.classList.remove('is-loading');
-        clearTimeout(slow); frame.classList.remove('is-busy'); art.classList.remove('is-busy');
+        clearTimeout(slow); working(false);
         note.textContent = info.name;
         fail((err && err.message) || 'That style did not load. Check your connection and try again.', function () { fine(); setStyle(sid, spec, fromHistory); });
         return false;

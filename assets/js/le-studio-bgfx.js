@@ -175,7 +175,7 @@
       raf = 0;
       try { B.render(id, ST.p, { w: ps.w, h: ps.h, src: src, canvas: cv, preview: true }); } catch (e) { /* a broken setting never breaks the panel */ }
     }
-    function redraw() { if (!raf) raf = requestAnimationFrame(draw); }
+    function redraw() { if (!raf) raf = requestAnimationFrame(function () { if (LE.fb) LE.fb.redraw(cv, draw); else draw(); }); }
     var acts = head.querySelector('.bgx-acts');
     var rb = U().btn(c, 'Randomise', 'dice', 'btn btn-gold bgx-randomise', function () {
       push();

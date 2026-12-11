@@ -1079,7 +1079,10 @@
         var key = renderKey(ref);
         p._busy = true;
         var c = null;
-        try { c = await renderRef(ref, scale); }
+        /* A page whose picture changes (an edit, a rotation) keeps the old one under the sweep; a zoom only sharpens it. */
+        var drawn = renderRef(ref, scale);
+        if (p._key !== key && LE.fb) LE.fb.stale(p._canvas, drawn);
+        try { c = await drawn; }
         catch (e) { p._failed = key; }
         p._busy = false;
         if (!c || p._tok !== token || !p.isConnected) continue;

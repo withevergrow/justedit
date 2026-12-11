@@ -470,7 +470,9 @@
       var cv = document.createElement('canvas'); cv.width = w; cv.height = hh;
       var x = cv.getContext('2d'), img = x.createImageData(w, hh);
       img.data.set(px); x.putImageData(img, 0, 0);
-      return 'url("' + cv.toDataURL('image/png') + '")';
+      var u = cv.toDataURL('image/png');
+      cv.width = cv.height = 0;   /* iPhones count every canvas until it is collected */
+      return 'url("' + u + '")';
     } catch (e) { return ''; }
   }
   function readable(o) {
