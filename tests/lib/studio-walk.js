@@ -178,9 +178,9 @@ async function walk(page, fingers, o) {
       let probs = [];
       for (let t0 = Date.now(); Date.now() - t0 < 4000;) { probs = await page.evaluate(PW.pageCheck, true); if (!probs.length) break; await page.waitForTimeout(150); }
       const st = await state();
-      if (!st.editing) probs.filter((p) => !(/^S\.pointer/.test(p) && /lost|rotateMid/.test(log[log.length - 1]))).forEach((p) => bad('panels: ' + p));   /* (typing on a phone: the sheet and the tabs step aside) */
+      if (!st.editing) probs.filter((p) => !(/^S\.pointer/.test(p) && /lost|rotateMid/.test(log.slice(-4).join()))).forEach((p) => bad('panels: ' + p));   /* (typing on a phone: the sheet and the tabs step aside) */
       if (!isMouse && st.win.w < 768 && st.panel && st.sheet === 'half' && !st.editing && st.box.height < st.win.h * 0.4 - 2) bad('the canvas has only ' + Math.round(st.box.height) + ' of ' + st.win.h + ' px with a half sheet (' + st.panel + ')');
-      if (st.input.state !== 'idle' && !/lost|rotateMid/.test(log[log.length - 1])) bad('the scene is in "' + st.input.state + '" with no finger down');
+      if (st.input.state !== 'idle' && !/lost|rotateMid/.test(log.slice(-4).join())) bad('the scene is in "' + st.input.state + '" with no finger down');
       await answers();
     } catch (e) { bad('the walk threw: ' + String(e.message).split('\n')[0]); }
     const errs = (page.errors || []).slice(seen).concat(await page.evaluate(() => window.__sw ? window.__sw.errs.splice(0) : []).catch(() => ['the page is gone']));

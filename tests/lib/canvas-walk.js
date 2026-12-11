@@ -24,7 +24,7 @@ function pageState() {
   const handles = [].map.call(selEl.querySelectorAll('.le-h'), (n) => {
     const b = n.getBoundingClientRect(), cs = getComputedStyle(n), cx = b.left + b.width / 2, cy = b.top + b.height / 2;
     const own = { w: n.offsetWidth, h: n.offsetHeight };
-    const shown = selEl.classList.contains('is-on') && cs.display !== 'none' && b.width > 0;
+    const shown = selEl.classList.contains('is-on') && cs.display !== 'none' && cs.visibility !== 'hidden' && b.width > 0;
     const e = shown ? document.elementFromPoint(cx, cy) : null;
     const hit = e ? (e.closest && e.closest('.le-h') ? e.closest('.le-h').getAttribute('data-h') : (e.id || e.className || e.tagName)) : null;
     return { name: n.getAttribute('data-h'), x: cx, y: cy, w: own.w, h: own.h, shown, hit: String(hit), label: n.getAttribute('aria-label') || '' };

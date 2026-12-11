@@ -2044,7 +2044,7 @@
     if (this._pend) this._flushInput();
     if (!this._gesture) return;
     this._finish(false);
-    Object.keys(this._pointers).forEach(function (k) { this._pointers[k].off = true; }, this);
+    this._pointers = {};
     this._gestureSync();
   };
   P.undo = function () {
