@@ -56,6 +56,8 @@
 .ai-prog { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 4px 8px; padding: 0 12px 12px 68px;
   animation: ai-in var(--pk-dur, 200ms) var(--pk-ease-out, ease-out); }
 .ai-prog[hidden] { display: none; }
+.ai-prog { position: relative; }
+.ai-prog > .ai-orb { position: absolute; left: 40px; top: 0; color: var(--primary, #0369DA); }
 .ai-prog-t { grid-column: 1; font-size: 12px; color: var(--ink); font-variant-numeric: tabular-nums; }
 .ai-bar { grid-column: 1; grid-row: 2; position: relative; height: 4px; border-radius: 99px; background: var(--surface-2); overflow: hidden; }
 .ai-bar i { position: absolute; left: 0; top: 0; bottom: 0; width: 0; border-radius: inherit; background: var(--accent); transition: width 200ms var(--pk-ease-out, ease-out); }

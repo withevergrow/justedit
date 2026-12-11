@@ -294,6 +294,8 @@
     pr.setAttribute('role', 'status');
     pr.setAttribute('aria-live', 'polite');
     pr.innerHTML = '<span class="ai-prog-t"></span><span class="ai-bar"><i></i></span>';
+    /* the thinking orb beside the words (docs/FEEDBACK.md) */
+    if (LE.fb && LE.fb.think) LE.fb.think(pr.insertBefore(el('span', 'ai-orb'), pr.firstChild), '', 20);
     var x = el('button', 'btn btn-ghost btn-sm ai-cancel', 'Cancel');
     x.type = 'button';
     x.onclick = function () { cancel(); };
