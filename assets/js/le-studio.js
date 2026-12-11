@@ -1853,6 +1853,19 @@
     var typed = t.tagName === 'TEXTAREA' || t.isContentEditable || (t.tagName === 'INPUT' && !/^(range|checkbox|radio|file|color|button|submit|image|reset|hidden)$/.test(t.type));
     if (typed) guard('sheet for typing', function () { openSheet('full'); });
   });
+  /* ... and a field far down the list is brought into the upper half of the sheet (the keyboard has the lower half). Only
+     the list moves, never the page. */
+  E.panelBody.addEventListener('focusin', function (e) {
+    var t = e.target;
+    if (!t || !isPhone() || !coarse() || !S.panel) return;
+    if (!(t.tagName === 'TEXTAREA' || t.isContentEditable || (t.tagName === 'INPUT' && !/^(range|checkbox|radio|file|color|button|submit|image|reset|hidden)$/.test(t.type)))) return;
+    setTimeout(function () {
+      if (document.activeElement !== t || !E.panelBody.contains(t)) return;
+      var r = t.getBoundingClientRect(), b = E.panelBody.getBoundingClientRect(), vh = window.visualViewport ? window.visualViewport.height : innerHeight;
+      var limit = Math.min(b.bottom, vh, b.top + innerHeight * 0.42);
+      if (r.bottom > limit) E.panelBody.scrollTop += r.top - (b.top + 96);
+    }, 380);
+  });
   var refreshPanelSoon = debounce(function () {
     var spec = PANELS[S.panel];
     if (!spec || !spec.doc || S.pointer || S.preview) return;
