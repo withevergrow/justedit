@@ -6,6 +6,7 @@
 const fs = require('fs');
 const path = require('path');
 const PAGES = require('./build-pages'); // category hubs and feature pages (assets/data/site.json)
+const ENGINE_FILES = require('../assets/js/le-ai-engine.js').FILES; // the AI engine's compressed copies
 const FILES = require('../assets/js/le-files.js'); // names and types of our own files
 const ROOT = path.resolve(__dirname, '..');
 const SITE = 'https://justedit.io/';
@@ -554,7 +555,7 @@ function walk(dir, out = []) {
    assets/media/: the home page's screen-recording clips (fetched only when they scroll near, never on Save-Data).
    help/: the help centre's guides (a few hundred pages; read online, kept by the worker once opened). Its front page,
    help/index.html with help.css and le-help.js, is precached so a Help link works offline (about 60 KB to transfer). */
-const ON_DEMAND = /^assets\/i18n\/(?!en\.json$)|^embed\/|^help\/(?!index\.html$)|^assets\/js\/le-embed\.js$|^assets\/css\/embed\.css$|^assets\/js\/expert\/mock-fx\.js$|^tools\/(?!index\.html$)|^agent-kit\/|^examples\/|^assets\/vendor\/raw-decoder\/|^assets\/vendor\/heic-decoder\/|^assets\/js\/raw\/(?!le-raw-studio\.js$)|^assets\/fonts\/originals\/|^assets\/vendor\/tesseract\/|^assets\/vendor\/pdf-lib-crypt|^assets\/vendor\/ort|^labs\/|^assets\/fonts\/library\/|^assets\/fonts\/(cjk|previews)\/|^assets\/data\/fonts-(cjk|details)\.json$|^assets\/data\/(lucide|phosphor|emoji)\.json$|^assets\/data\/withicons\/|^assets\/data\/templates\/gallery\/|^assets\/data\/resume\/|^assets\/data\/xmas\/|^assets\/data\/text-layouts\.json$|^assets\/photos\/|^assets\/data\/collages\/|^assets\/data\/illustrations\/|^assets\/data\/3d\/|^assets\/vendor\/three\/|^assets\/vendor\/maplibre\/|^assets\/models\/|^assets\/screenshots\/|^assets\/downloads\/|^assets\/media\/|^assets\/js\/le-pet-brain(?:-worker)?\.js$|^assets\/data\/pet-brain\.json$|^assets\/data\/models\.json$|^assets\/js\/pets\/|^assets\/css\/agents-landing\.css$|^assets\/img\/agents\/[\w-]+\.webp$/;
+const ON_DEMAND = /^assets\/i18n\/(?!en\.json$)|^embed\/|^help\/(?!index\.html$)|^assets\/js\/le-embed\.js$|^assets\/css\/embed\.css$|^assets\/js\/expert\/mock-fx\.js$|^tools\/(?!index\.html$)|^agent-kit\/|^examples\/|^assets\/vendor\/raw-decoder\/|^assets\/vendor\/heic-decoder\/|^assets\/js\/raw\/(?!le-raw-studio\.js$)|^assets\/fonts\/originals\/|^assets\/vendor\/tesseract\/|^assets\/vendor\/pdf-lib-crypt|^assets\/vendor\/ort|^assets\/engine\/|^labs\/|^assets\/fonts\/library\/|^assets\/fonts\/(cjk|previews)\/|^assets\/data\/fonts-(cjk|details)\.json$|^assets\/data\/(lucide|phosphor|emoji)\.json$|^assets\/data\/withicons\/|^assets\/data\/templates\/gallery\/|^assets\/data\/resume\/|^assets\/data\/xmas\/|^assets\/data\/text-layouts\.json$|^assets\/photos\/|^assets\/data\/collages\/|^assets\/data\/illustrations\/|^assets\/data\/3d\/|^assets\/vendor\/three\/|^assets\/vendor\/maplibre\/|^assets\/models\/|^assets\/screenshots\/|^assets\/downloads\/|^assets\/media\/|^assets\/js\/le-pet-brain(?:-worker)?\.js$|^assets\/data\/pet-brain\.json$|^assets\/data\/models\.json$|^assets\/js\/pets\/|^assets\/css\/agents-landing\.css$|^assets\/img\/agents\/[\w-]+\.webp$/;
 /* The agents.justedit.io landing's own files (assets/css/agents-landing.css, assets/img/agents/*.webp) are on demand: the
    landing is not part of the offline editor. They ship with assets/* to both buckets (scripts/deploy.sh). */
 /* If one of these fails to download, the new version is not installed (the old one keeps working). */
@@ -636,6 +637,8 @@ function saveGzCache() {
 function fileInfo(f) {
   const raw = fs.statSync(path.join(ROOT, f)).size;
   const gzip = gzipSize(f);
+  /* The AI engine travels as its Brotli copy (assets/engine/). */
+  if (ENGINE_FILES[f]) return { u: asUrl(f), raw, gzip, transfer: ENGINE_FILES[f].packed };
   /* CloudFront compresses text between 1,000 bytes and 10 MB; everything else travels as is. */
   return { u: asUrl(f), raw, gzip, transfer: TEXT_EXT.test(f) && raw >= 1000 && raw <= 10000000 ? Math.min(gzip, raw) : raw };
 }
@@ -1159,7 +1162,7 @@ function swMain(VERSION, ASSETS, CRITICAL, EXPERT_FILES, PARTS) {
      put it. Files already kept are skipped, at most 400, four at a time; the browser's own cache usually answers. */
   function keepHome(url) {
     var p = url.pathname;
-    if (/\/sw\.js$/.test(p) || p.indexOf('/__') >= 0 || p.indexOf('/assets/models/') >= 0 || p.indexOf('/assets/vendor/') >= 0 || p.indexOf('/assets/media/') >= 0) return null;
+    if (/\/sw\.js$/.test(p) || p.indexOf('/__') >= 0 || p.indexOf('/assets/engine/') >= 0 || p.indexOf('/assets/models/') >= 0 || p.indexOf('/assets/vendor/') >= 0 || p.indexOf('/assets/media/') >= 0) return null;
     if (/\/assets\/data\/templates\/gallery\/previews\/[\w-]+\.webp$/.test(p)) return 'preview';
     if (/\/assets\/data\/templates\/gallery\/catalog(\.json|\/)/.test(p)) return RT.assets;
     if (p.indexOf('/assets/fonts/library/') >= 0 || p.indexOf('/assets/fonts/originals/') >= 0) return RT.fonts;
@@ -1272,7 +1275,8 @@ function swMain(VERSION, ASSETS, CRITICAL, EXPERT_FILES, PARTS) {
     if (req.method === 'POST' && /\/(pdf-)?studio\/$/.test(url.pathname) && url.searchParams.has('share-target')) { e.respondWith(receiveShare(e, url)); return; }
     if (req.method !== 'GET' || req.headers.has('range')) return;
     var p = url.pathname;
-    if (/\/sw\.js$/.test(p) || p.indexOf('/__share/') >= 0) return;
+    /* assets/engine/: the AI engine's compressed copies and their switch; le-ai-engine.js checks and keeps them itself. */
+    if (/\/sw\.js$/.test(p) || p.indexOf('/__share/') >= 0 || p.indexOf('/assets/engine/') >= 0) return;
     if (p.indexOf('/assets/models/') >= 0) { e.respondWith(caches.open(RT.models).then(function (c) { return c.match(req, { ignoreSearch: true }); }).then(function (hit) { return hit || fetch(req); })); return; }
     if (p.indexOf('/assets/vendor/ort') >= 0 || p.indexOf('/assets/vendor/raw-decoder/') >= 0 || p.indexOf('/assets/vendor/heic-decoder/') >= 0 || p.indexOf('/assets/vendor/tesseract/') >= 0) { e.respondWith(runtime(e, RT.models, false, false)); return; }
     if (p.indexOf('/assets/fonts/library/') >= 0 || p.indexOf('/assets/fonts/originals/') >= 0) { e.respondWith(runtime(e, RT.fonts, false, true)); return; }
@@ -1310,6 +1314,11 @@ function swMain(VERSION, ASSETS, CRITICAL, EXPERT_FILES, PARTS) {
     });
   }
   function fetchFile(j, f) {
+    var E = self.LEAiEngine, url = new URL(f.u, self.location).href;   /* assets/js/le-ai-engine.js: the engine's compressed copy */
+    if (!E || !E.has(url)) return fetchPlain(j, f);
+    return E.download(url, { signal: j.ctrl.signal, onBytes: function (n) { j.loaded += n; packPost(j); } }).then(function (done) { if (!done) return fetchPlain(j, f); });
+  }
+  function fetchPlain(j, f) {
     var name = homeOf(f.u);
     return fetch(new Request(f.u, { cache: 'reload', credentials: 'same-origin', signal: j.ctrl.signal })).then(function (res) {
       if (!res.ok) throw new Error(String(res.status));
@@ -1428,6 +1437,7 @@ function swSource(opts = {}) {
   const version = opts.version || VERSION;
   const files = opts.files || precacheList();
   return `/* JustEdit service worker, version ${version}. Generated by scripts/build.js; edit the generator, not this file. */\n` +
+    fs.readFileSync(path.join(ROOT, 'assets/js/le-ai-engine.js'), 'utf8').trim() + '\n' +
     `(${swMain.toString()})(${JSON.stringify(version)}, ${JSON.stringify(files)}, ${JSON.stringify(opts.critical || CRITICAL)}, ${JSON.stringify(opts.expert || expertOnDemand())}, ${JSON.stringify(opts.parts || workerParts())});\n`;
 }
 

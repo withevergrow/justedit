@@ -86,7 +86,9 @@ http.createServer((req, res) => {
     const v = stampOf(Math.max(latest(), st.mtimeMs));
     body = Buffer.from(body.toString('utf8').replace(/(version )\d+/, '$1' + v).replace(/\}\)\("\d+",/, '})("' + v + '",'));
   }
-  send(res, 200, { 'Content-Type': type, 'Content-Length': body.length }, req.method === 'HEAD' ? '' : body);
+  /* The AI engine's copies are Brotli files: sent with the header the live site sends (scripts/deploy.sh). */
+  const br = /^\/assets\/engine\/[\w-]+\.wasm$/.test(rel) ? { 'Content-Encoding': 'br' } : {};
+  send(res, 200, Object.assign({ 'Content-Type': type, 'Content-Length': body.length }, br), req.method === 'HEAD' ? '' : body);
 }).listen(PORT, '127.0.0.1', () => {
   console.log(`JustEdit preview: http://127.0.0.1:${PORT}/  (serving ${ROOT}, never cached)`);
   console.log('After saving a change, switch back to the tab: it offers the new version. Your saved work is kept.');

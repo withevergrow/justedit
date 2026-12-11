@@ -6,6 +6,7 @@
  */
 (function () {
   'use strict';
+  try { importScripts('le-ai-engine.js'); } catch (e) { /* the engine then comes from its full file */ }
   var ort = null, session = null, spec = {};
   var MEAN = [0.485, 0.456, 0.406], STD = [0.229, 0.224, 0.225];
   function now() { return self.performance.now(); }
@@ -20,6 +21,7 @@
     ort.env.wasm.simd = true; ort.env.wasm.proxy = false; ort.env.logLevel = 'error';
     ort.env.wasm.numThreads = (self.crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined') ? Math.max(1, m.threads || 1) : 1;
     spec = m.spec || {};
+    if (self.LEAiEngine) await self.LEAiEngine.ready(ort.env.wasm.wasmPaths.wasm);
     session = await ort.InferenceSession.create(new Uint8Array(m.bytes), { executionProviders: ['wasm'], graphOptimizationLevel: 'all', logSeverityLevel: 3 });
     return { ep: 'wasm', startMs: now() - t0, inputs: session.inputNames, outputs: session.outputNames };
   }

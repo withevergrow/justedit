@@ -11,6 +11,7 @@
  */
 (function () {
   'use strict';
+  try { importScripts('le-ai-engine.js'); } catch (e) { /* the engine then comes from its full file */ }
 
   var ort = null, kind = '', sessions = {}, specs = {}, ep = 'wasm';
 
@@ -53,6 +54,7 @@
     ort.env.logLevel = 'error';
     var threads = (self.crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined') ? Math.max(1, m.threads || 1) : 1;
     ort.env.wasm.numThreads = threads;
+    if (self.LEAiEngine) await self.LEAiEngine.ready(ort.env.wasm.wasmPaths.wasm);
     var t1 = now(), warm = {};
     specs = m.specs;
     for (var key in m.bytes) {

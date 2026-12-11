@@ -177,7 +177,7 @@ cases['a copy of the app without the large files says so instead of failing'] = 
 cases['large download: asks first, refuses without space, cancel keeps nothing, a failed run recovers'] = async ({ browser, base, h }) => {
   const page = await studio(browser, base, h);
   await openOptions(page);
-  const BYTES = 70000000;   /* plus the 11 MB engine; */   /* over the 60 MB automatic limit (docs/DOWNLOADS.md) */
+  const BYTES = 70000000;   /* plus the 2 MB engine; */   /* over the 60 MB automatic limit (docs/DOWNLOADS.md) */
   /* This case covers the remover's own question (.sxc-confirm), used where the shared download manager is not on the
      page. With LE.downloads present the manager asks instead (its sheet; covered by "download policy … shared manager
      used"), and the run waited on that unanswered sheet until the 90 s limit. */
@@ -203,7 +203,7 @@ cases['large download: asks first, refuses without space, cancel keeps nothing, 
   await page.evaluate(() => LEStudioCutout.run(null, { model: 'fake-pro' }));
   await page.waitForSelector('.sxc-confirm');
   const ask = await page.textContent('.sxc-confirm');
-  h.assert(/Large one-time download \(about 8\d MB\)/.test(ask) && /Best on Wi-Fi/.test(ask) && /nothing half-finished is kept/.test(ask), 'Confirm text: ' + ask);
+  h.assert(/Large one-time download \(about 72 MB\)/.test(ask) && /Best on Wi-Fi/.test(ask) && /nothing half-finished is kept/.test(ask), 'Confirm text: ' + ask);
   h.assert(!JARGON.test(ask), 'Jargon in the question: ' + ask);
   h.assert(!page.proHits.some((x) => /^GET fake/.test(x)), 'Fetched before consent');
   await page.click('.sxc-confirm-no');
@@ -288,7 +288,7 @@ cases['download policy: quality first, quiet small downloads, better one fetched
   });
   h.assert(seen.log.pick && seen.log.pick.length && seen.log.pick.every((o) => o.id && typeof o.quality === 'number' && typeof o.speed === 'number' && o.bytes > 0 && o.supportId && typeof o.cached === 'boolean'), 'pick() options: ' + JSON.stringify(seen.log.pick));
   h.assert.equal(seen.picked, 'u2net_human_seg-int8', 'pick() decides the automatic option');
-  h.assert(seen.log.request.some((r) => r.id === 'u2net_human_seg-int8' && r.kind === 'model' && (r.bytes === 44212602 || r.bytes === 44212602 + 11210254) && r.name && !/u2net|onnx/i.test(r.name)), 'request(): ' + JSON.stringify(seen.log.request));
+  h.assert(seen.log.request.some((r) => r.id === 'u2net_human_seg-int8' && r.kind === 'model' && (r.bytes === 44212602 || r.bytes === 44212602 + 1801878) && r.name && !/u2net|onnx/i.test(r.name)), 'request(): ' + JSON.stringify(seen.log.request));
   h.assert(seen.after === null && !seen.cached, 'A declined request must not download or change the design: ' + JSON.stringify(seen));
   h.assert.noErrors(page);
 };

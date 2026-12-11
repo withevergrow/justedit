@@ -2,6 +2,7 @@
 * text=auto eol=lf
 # Third-party files and test fixtures are kept exactly as they came
 assets/vendor/** -text
+assets/engine/*.wasm -text
 tests/fixtures/** -text
 # Sample lists are compared byte for byte with what the form loads (tests/makers-print.test.js)
 *.csv text eol=lf

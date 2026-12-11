@@ -26,7 +26,7 @@ if (!fs.existsSync(path.join(REPO, 'studio', 'index.html'))) {
 
 const SKIP_TOP = new Set(['.git', '.github', '.claude', '.benchtmp', 'secrets', 'dist', 'node_modules', 'tests', 'scripts', 'infra', 'tools', 'labs', 'agent-kit', 'sw.js']);
 const SKIP = [
-  /^assets\/models\//, /^assets\/vendor\/ort/, /^assets\/vendor\/tesseract\//, /^assets\/screenshots\//,
+  /^assets\/models\//, /^assets\/vendor\/ort/, /^assets\/engine\//, /^assets\/vendor\/tesseract\//, /^assets\/screenshots\//,
   /* Website-only media: page and tool usage clips, launch GIFs and design-review files. */
   /^assets\/media\//, /^docs\/(launch|redesign)\//,
   /(^|\/)\.[^/]+$/, /\.md$/

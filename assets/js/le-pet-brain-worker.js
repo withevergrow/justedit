@@ -7,6 +7,7 @@
  */
 (function () {
   'use strict';
+  try { importScripts('le-ai-engine.js'); } catch (e) { /* the engine then comes from its full file */ }
   var ort = null, session = null, vocab = null, MAXLEN = 64, CLS = 101, SEP = 102, UNK = 100;
   function post(id, ok, payload) { var m = payload || {}; m.id = id; m.ok = ok; self.postMessage(m, m.buf ? [m.buf] : []); }
 
@@ -20,6 +21,7 @@
     ort = self.ort;
     ort.env.wasm.wasmPaths = { mjs: m.ortBase + 'ort-wasm-simd-threaded.module.js', wasm: m.ortBase + 'ort-wasm-simd-threaded.wasm' };
     ort.env.wasm.simd = true; ort.env.wasm.proxy = false; ort.env.logLevel = 'error'; ort.env.wasm.numThreads = 1;
+    if (self.LEAiEngine) await self.LEAiEngine.ready(ort.env.wasm.wasmPaths.wasm);
     session = await ort.InferenceSession.create(new Uint8Array(m.bytes), { executionProviders: ['wasm'], graphOptimizationLevel: 'all', logSeverityLevel: 3 });
     return { startMs: performance.now() - t0, inputs: session.inputNames, outputs: session.outputNames, vocab: vocab.size };
   }

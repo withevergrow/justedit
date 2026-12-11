@@ -19,6 +19,7 @@
  */
 (function () {
   'use strict';
+  try { importScripts('le-ai-engine.js'); } catch (e) { /* the engine then comes from its full file */ }
   var ort = null, session = null, ep = 'wasm', inName = 'input', outName = 'output';
 
   function post(id, ok, payload, transfer) { var m = payload || {}; m.id = id; m.ok = ok; self.postMessage(m, transfer || []); }
@@ -49,6 +50,7 @@
     ort.env.wasm.simd = true;
     ort.env.wasm.proxy = false;
     ort.env.wasm.numThreads = (self.crossOriginIsolated && typeof SharedArrayBuffer !== 'undefined') ? Math.min(4, self.navigator.hardwareConcurrency || 1) : 1;
+    if (self.LEAiEngine) await self.LEAiEngine.ready(ort.env.wasm.wasmPaths.wasm);
     try {
       session = await ort.InferenceSession.create(new Uint8Array(m.bytes), { executionProviders: [ep], graphOptimizationLevel: 'all' });
     } catch (e) {
@@ -57,6 +59,7 @@
         ort = self.ort;
         ort.env.wasm.wasmPaths = { mjs: m.ortBase + 'ort-wasm-simd-threaded.module.js', wasm: m.ortBase + 'ort-wasm-simd-threaded.wasm' };
         ep = 'wasm';
+        if (self.LEAiEngine) await self.LEAiEngine.ready(ort.env.wasm.wasmPaths.wasm);
         session = await ort.InferenceSession.create(new Uint8Array(m.bytes), { executionProviders: ['wasm'], graphOptimizationLevel: 'all' });
       } else throw new Error('session create failed: ' + explain(e));
     }

@@ -43,8 +43,8 @@
     'face_blendshapes': ['assets/models/maps/face_blendshapes.onnx', 992811]
   };
   /* The engine every model runs on, downloaded once and shared: [path, bytes]. Upscale and enhance use the graphics card's own
-     engine when the browser offers WebGPU. Over 10 MB, so the server sends them uncompressed. */
-  var ENGINES = { wasm: ['assets/vendor/ort/ort-wasm-simd-threaded.wasm', 11210254], gpu: ['assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', 28747738] };
+     engine when the browser offers WebGPU. The sizes are what downloads: the compressed copies (le-ai-engine.js). */
+  var ENGINES = { wasm: ['assets/vendor/ort/ort-wasm-simd-threaded.wasm', 1801878], gpu: ['assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', 4182412] };
   /* Any background-remover model will do; the first is what a first run usually downloads (le-studio-cutout.js autoPick), the
      small one where the larger is experimental or the line is metered (cutFirst). */
   var CUT = ['u2net-int8', 'u2netp', 'u2net_human_seg-int8', 'birefnet-lite-1024-fp16', 'ben2-1024-fp16', 'birefnet-1024-fp16'];

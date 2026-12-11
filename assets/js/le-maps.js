@@ -89,9 +89,9 @@
 
   /* Sizes are filled from the files themselves the first time a HEAD says so; until then the numbers above are the plan. */
   var SUPPORT = [
-    { id: 'maps.depth', name: 'Depth map', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 450, downloadMB: 16, engineMB: 11, note: 'Takes a few seconds a photo, longer on a phone.' },
-    { id: 'maps.face', name: 'Face map', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 400, downloadMB: 4, engineMB: 11, note: 'Face points are computed on this device and never sent anywhere.' },
-    { id: 'maps.faceparts', name: 'Hair and skin detail', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 400, downloadMB: 8, engineMB: 11, note: 'Optional add-on to the face map.' }
+    { id: 'maps.depth', name: 'Depth map', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 450, downloadMB: 16, engineMB: 2, note: 'Takes a few seconds a photo, longer on a phone.' },
+    { id: 'maps.face', name: 'Face map', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 400, downloadMB: 4, engineMB: 2, note: 'Face points are computed on this device and never sent anywhere.' },
+    { id: 'maps.faceparts', name: 'Hair and skin detail', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 400, downloadMB: 8, engineMB: 2, note: 'Optional add-on to the face map.' }
   ];
   (function declare() {
     var defs = global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || [];
@@ -238,7 +238,7 @@
   }
 
   /* ---------- the download policy (docs/DOWNLOADS.md): LE.downloads decides; without it, quietly up to 60 MB ---------- */
-  var ENGINE_BYTES = 11210254;
+  var ENGINE_BYTES = 1801878;
   async function missingBytes(ids) {
     var c = await openCache(), bytes = 0;
     for (var i = 0; i < ids.length; i++) {

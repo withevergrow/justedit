@@ -23,7 +23,7 @@ function serve() {
       if (!file.startsWith(ROOT)) { res.writeHead(403); res.end(); return; }
       fs.readFile(file, (err, buf) => {
         if (err) { res.writeHead(404); res.end('Not found'); return; }
-        res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+        res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-store', ...(/^\/assets\/engine\/[\w-]+\.wasm$/.test(p) ? { 'Content-Encoding': 'br' } : {}) });
         res.end(buf);
       });
     });

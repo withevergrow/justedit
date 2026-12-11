@@ -96,9 +96,9 @@ cases['plan() sizes and routes for each quality; looking fetches and stores noth
     };
     out.want = {
       fast: eb + 4113088, better: eb + 5199098,
-      small: b('ppocr6-small-det') + b('ppocr6-small-rec') + b('ppocr6-small-rec-dict') + 11210254,
-      medium: b('ppocr6-medium-det') + b('ppocr6-medium-rec') + b('ppocr6-medium-rec-dict') + (gpu ? 28747738 : 11210254),
-      ara: b('ppocr6-small-det') + b('ppocr5-arabic-rec') + b('ppocr5-arabic-rec-dict') + 11210254 + eb + 1432056
+      small: b('ppocr6-small-det') + b('ppocr6-small-rec') + b('ppocr6-small-rec-dict') + 1801878,
+      medium: b('ppocr6-medium-det') + b('ppocr6-medium-rec') + b('ppocr6-medium-rec-dict') + (gpu ? 4182412 : 1801878),
+      ara: b('ppocr6-small-det') + b('ppocr5-arabic-rec') + b('ppocr5-arabic-rec-dict') + 1801878 + eb + 1432056
     };
     out.cache = await caches.has('le-models-v1');
     return out;
@@ -111,7 +111,7 @@ cases['plan() sizes and routes for each quality; looking fetches and stores noth
   h.assert.equal(r.small.notCached, r.want.small, 'nothing is on the device yet');
   h.assert(r.small.engine === 'paddle' && r.small.route.det === 'ppocr6-small-det' && r.small.route.rec[0] === 'ppocr6-small-rec', 'Standard route ' + JSON.stringify(r.small.route));
   h.assert.equal(r.medium.bytes, r.want.medium, 'High accuracy size');
-  h.assert(Math.abs(r.small.bytes / 1048576 - 40.3) < 1, 'Standard is about 40 MB: ' + r.small.bytes);
+  h.assert(Math.abs(r.small.bytes / 1048576 - 31.4) < 1, 'Standard is about 31 MB: ' + r.small.bytes);
   h.assert.equal(r.ara.bytes, r.want.ara, 'Arabic: line finder, Arabic reader and classic line reads');
   h.assert.equal(r.ara.engine, 'hybrid');
   h.assert(r.ara.files.some((f) => f.id === 'ocr-ara') && r.ara.files.some((f) => f.id === 'ocr-engine'), 'Arabic files ' + JSON.stringify(r.ara.files));
@@ -253,7 +253,7 @@ cases['options: sizes and setups follow the languages (Hindi, Russian, several l
   h.assert.equal(r.rus, 'fast,small,small-best', 'Russian setups');
   h.assert.equal(r.mix, 'fast,small,medium', 'English and Hindi together');
   h.assert.equal(r.rusEng, 'fast,small,medium-best', 'English and Russian together');
-  h.assert.equal(r.mixBal, r.engBal + r.hinBal - r.det - 11210254, 'shared files are counted once: ' + JSON.stringify(r));
+  h.assert.equal(r.mixBal, r.engBal + r.hinBal - r.det - 1801878, 'shared files are counted once: ' + JSON.stringify(r));
   h.assert(r.rusBest.tier === 'small-best' && r.rusBest.choice === 'best' && r.rusBest.lineData === 'best' && r.rusBest.files.some((f) => f.id === 'ocr-best-rus') && !r.rusBest.files.some((f) => f.id === 'ocr-rus'), 'Russian Most accurate reads lines with the sharper data: ' + JSON.stringify(r.rusBest.files));
   h.assert.equal(r.alias, 'medium', 'the old id still plans its setup');
   ['id', 'label', 'sub', 'bytes', 'notCached', 'cached', 'support', 'speed', 'accuracy', 'perPage', 'setup'].forEach((k) => h.assert(r.shape.split(',').includes(k), 'choices() has ' + k + ': ' + r.shape));

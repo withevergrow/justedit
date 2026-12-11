@@ -863,7 +863,7 @@
       "faq": [
         ["Why is it labelled Beta?", "Results depend on the photo. It works best on one clear subject that stands out from its background. Crowded scenes, fine hair and glass can need touching up with the brush."],
         ["Which option should I choose?", "Start with the one the panel recommends. Quick suits products with clean edges, More detail suits busy edges and thin parts, and the people option suits portraits and groups. The larger options on capable computers suit hair, plants and busy photos."],
-        ["How big are the downloads?", "Quick is about 5 MB, and More detail and People and portraits are about 44 MB each. The larger options are about 109 to 481 MB, and the panel tells you before it fetches one. The first use also fetches the AI engine (11 MB, or 29 MB for the larger options). Each downloads once and then works offline. In Settings you can choose to be asked before every download."],
+        ["How big are the downloads?", "Quick is about 5 MB, and More detail and People and portraits are about 44 MB each. The larger options are about 109 to 481 MB, and the panel tells you before it fetches one. The first use also fetches the AI engine (2 MB, or 4 MB for the larger options). Each downloads once and then works offline. In Settings you can choose to be asked before every download."],
         ["What if it cannot find a subject?", "It says so and changes nothing. You can try a more detailed option, or cut the subject out by hand with the brush."],
         ["Does it change my original photo?", "No. The cut-out is a mask on top of the photo, so you can switch back to the original at any time."]
       ],
@@ -1801,7 +1801,7 @@
       "privacy": "Photos are edited by your browser on this device, using your graphics hardware. The depth map comes from a small model that downloads from this site once, runs on your device and is listed in the storage manager. Nothing you edit is sent anywhere.",
       "faq": [
         ["How good is the depth map?", "It is a small model’s estimate of relative distance, not a measurement. It separates a subject from the ground and the background well and gives faces and large objects a believable roundness. It is weaker on hair, thin things and flat walls, so keep light and relief settings moderate."],
-        ["How big is the download and how long does it take?", "The depth model is about 16 MB and downloads once from this site. The first use also fetches the 11 MB AI engine. After that a map takes a few seconds on a computer and longer on a phone."],
+        ["How big is the download and how long does it take?", "The depth model is about 16 MB and downloads once from this site. The first use also fetches the 2 MB AI engine. After that a map takes a few seconds on a computer and longer on a phone."],
         ["Will it fix a badly lit photo?", "It can add and shift light and soften light that is already there. It cannot remove hard shadows or bring back what was lost in dark or blown-out areas."],
         ["Does it work on my phone?", "It opens on a phone with a compact layout, but Expert mode is designed for a larger screen. The effects need WebGL 2, which most current phones and computers have; the Device check page shows what your browser supports."]
       ],
@@ -4214,7 +4214,7 @@
       "panel": "apps",
       "panelOpts": {"app": "erase"},
       "art": "edit",
-      "does": ["Paint with a brush, or let it find the people and things in the photo and tap the one to remove", "Only the painted part changes; every other pixel stays exactly as it was", "Quick (about 40 MB, downloaded once) works on phones and computers", "Best (about 240 MB, downloaded once) gives a cleaner fill, with a graphics card your browser can use", "Undo any step, compare before and after, then download or keep designing"],
+      "does": ["Paint with a brush, or let it find the people and things in the photo and tap the one to remove", "Only the painted part changes; every other pixel stays exactly as it was", "Quick (about 30 MB, downloaded once) works on phones and computers", "Best (about 212 MB, downloaded once) gives a cleaner fill, with a graphics card your browser can use", "Undo any step, compare before and after, then download or keep designing"],
       "steps": ["Open a photo in the studio and choose Remove objects.", "Paint over what should go, or tap something it found.", "Press Remove, then use the photo in your design or download it."],
       "privacy": "Your photo never leaves this device. The AI model is downloaded once, when you press Remove for the first time, and then runs offline in your browser.",
       "faq": [

@@ -50,7 +50,7 @@ cases['Quick on a 2 GB phone: no memory claim, no question, the real size, and i
     warn: document.querySelectorAll('.sxc-verdict.is-warn, .sxc-verdict.is-err').length, rec: LEStudioCutout.state().recommended }));
   h.assert(!CLAIM.test(r.all), 'a memory claim: ' + r.all);
   h.assert(!/Experimental/.test(r.quick), 'Quick is small: ' + r.quick);
-  h.assert(/about 16 MB\)/.test(r.quick) && /4\.6 MB \(4,574,861 bytes\), once/.test(r.quick), 'Quick sizes: ' + r.quick);
+  h.assert(/about 6 MB\)/.test(r.quick) && /4\.6 MB \(4,574,861 bytes\), once/.test(r.quick), 'Quick sizes: ' + r.quick);
   h.assert.equal(r.warn, 0, 'no alarming colour');
   h.assert.equal(r.rec, 'u2netp', 'nothing heavy is picked on its own');
   const s = await page.evaluate(() => LE.bgRemove.support('u2netp'));
@@ -119,14 +119,16 @@ cases['the device check on a 2 GB phone: experimental in a calm colour, sizes on
     bg: document.querySelector('[data-feature="ai.background-remover"]').innerText }));
   h.assert(!CLAIM.test(r.text) && !/Uses about/.test(r.text), 'claims: ' + (CLAIM.exec(r.text) || [])[0]);
   h.assert(r.pills.length && r.pills.every((c) => /ls-unknown/.test(c) && !/ls-limited/.test(c)), 'pills: ' + r.pills.join(' | '));
-  h.assert(/Downloads about 5 MB once, plus the AI engine \(about 11 MB once/.test(r.bg), r.bg);
+  h.assert(/Downloads about 5 MB once, plus the AI engine \(about 2 MB once/.test(r.bg), r.bg);
   const t = await page.evaluate(() => LE.support.reportText());
   h.assert(/\[experimental\]/.test(t) && /experimental, /.test(t), 'the copied report says it too');
 };
 
 cases['sizes shown equal the real files: models.json, the engine files and the code agree'] = async ({ browser, base, h }) => {
   const size = (f) => fs.statSync(path.join(ROOT, f)).size;
-  const wasm = size('assets/vendor/ort/ort-wasm-simd-threaded.wasm'), gpu = size('assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm');
+  /* The engine downloads as its compressed copy (assets/js/le-ai-engine.js). */
+  const E = require('../assets/js/le-ai-engine.js').FILES, copy = (k) => size(E[k].copy);
+  const wasm = copy('assets/vendor/ort/ort-wasm-simd-threaded.wasm'), gpu = copy('assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm');
   const js = (f) => fs.readFileSync(path.join(ROOT, 'assets/js', f), 'utf8');
   ['le-bgremove.js', 'le-upscale.js', 'le-inpaint.js', 'le-maps.js', 'le-ocr-paddle.js', 'le-pdf-ocr.js', 'le-studio-cutout.js', 'le-studio-ai.js'].forEach((f) => h.assert(js(f).indexOf(String(wasm)) > 0, f + ' has the engine size ' + wasm));
   ['le-bgremove.js', 'le-upscale.js', 'le-inpaint.js', 'le-enhance.js', 'le-ocr-paddle.js', 'le-pdf-ocr.js', 'le-studio-cutout.js', 'le-studio-ai.js'].forEach((f) => h.assert(js(f).indexOf(String(gpu)) > 0, f + ' has the graphics engine size ' + gpu));

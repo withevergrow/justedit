@@ -62,7 +62,7 @@
   };
   [SHARP, FACES].forEach(function (m) { m.url = new URL(m.key, ROOT).href; });
 
-  var ENGINE = 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', ENGINE_BYTES = 28747738;
+  var ENGINE = 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', ENGINE_BYTES = 4182412;
   /* How long cleaning a photo may take, and the most pixels that go through the model. */
   var BUDGET = { quick: { ms: 40000, px: 6e6, floor: 2e5 }, best: { ms: 45000, px: 3e6, floor: 2e5 } };
   var TILE = { quick: { tile: 244, pad: 10 }, wasm: { tile: 156, pad: 10 }, best: { tile: 208, pad: 24, feather: 14 } };
@@ -70,8 +70,8 @@
   var FACE = 512, MAX_FACES = 10;
 
   (global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || []).push(
-    { id: 'studio.enhance', name: 'Photo enhancer', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb'], memoryMB: 700, downloadMB: 5, engineMB: 11, note: 'Uses the graphics card when the browser offers one (WebGPU), the processor otherwise.' },
-    { id: 'studio.enhance-best', name: 'Photo enhancer, Best', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker', 'webgpu'], wants: ['device-memory-8gb'], memoryMB: 2000, downloadMB: 67, engineMB: 29, note: 'Needs a graphics card the browser can use. Faces are one more download (170 MB), and it asks first.' });
+    { id: 'studio.enhance', name: 'Photo enhancer', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb'], memoryMB: 700, downloadMB: 5, engineMB: 2, note: 'Uses the graphics card when the browser offers one (WebGPU), the processor otherwise.' },
+    { id: 'studio.enhance-best', name: 'Photo enhancer, Best', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker', 'webgpu'], wants: ['device-memory-8gb'], memoryMB: 2000, downloadMB: 67, engineMB: 4, note: 'Needs a graphics card the browser can use. Faces are one more download (170 MB), and it asks first.' });
   function describe() {
     if (!global.LEPwa || typeof global.LEPwa.describeModel !== 'function') return;
     global.LEPwa.describeModel(SHARP.id, { name: 'Photo enhancer (Best)', about: 'Real-ESRGAN x4plus (BSD-3-Clause)' });
@@ -151,6 +151,7 @@
     h = hosts[name] = { worker: new Worker(url), pending: {}, model: null, ep: null, perPixel: 0 };
     h.worker.onmessage = function (e) {
       var d = e.data, p = h.pending[d.id];
+      if (d.type === 'engine') { if (h.onEngine) h.onEngine(d); return; }   /* the AI engine's own download (le-ai-engine.js) */
       if (!p) return;
       if (d.type === 'progress') { if (p.onProgress) p.onProgress(d); return; }
       delete h.pending[d.id];
@@ -192,6 +193,7 @@
     if (o.signal && o.signal.aborted) throw cancelled();
     if (o.onProgress) o.onProgress({ stage: 'start', fraction: null, what: model.id });
     h = host('ai', AI_WORKER);
+    h.onEngine = o.onProgress ? function (d) { o.onProgress(d.fraction >= 1 ? { stage: 'start', fraction: null, what: 'ai-engine' } : { stage: 'download', loaded: d.loaded, total: d.total, fraction: d.fraction, what: 'ai-engine' }); } : null;
     var info = await call(h, 'init', { bytes: bytes, ep: ep, ortBase: new URL('assets/vendor/ort/', ROOT).href, webgpuBase: ep === 'wasm' ? null : new URL('assets/vendor/ort-webgpu/', ROOT).href }, [bytes]);
     h.model = model.id; h.ep = info.ep;
     return h;

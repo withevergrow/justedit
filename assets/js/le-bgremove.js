@@ -61,8 +61,8 @@
    *   about       { model, licence, source, notes }          technical facts, shown only behind "About this option"
    */
   var MODELS = [];
-  /* The engine files' sizes (assets/vendor/ort, ort-webgpu). Over 10 MB, so CloudFront sends them uncompressed. */
-  var ENGINE_WASM = 11210254, ENGINE_GPU = 28747738;
+  /* What the engine files take to download: their compressed copies (assets/engine/, le-ai-engine.js FILES.packed). */
+  var ENGINE_WASM = 1801878, ENGINE_GPU = 4182412;
   var QUALITY = ['', 'Good', 'Better', 'Best'];
   function normDef(d) {
     if (!d || typeof d !== 'object' || !/^[\w.-]{1,60}$/.test(d.id || '')) return null;
@@ -110,7 +110,7 @@
   global.LE_BGREMOVE_MODELS = { push: function (d) { return addModel(d); } };
   if (!global.LEPwa) global.addEventListener('le-pwa-ready', function () { MODELS.forEach(declare); }, { once: true });
 
-  var worker = null, current = null, seq = 0, pending = {};
+  var worker = null, current = null, seq = 0, pending = {}, onEngine = null;   /* onEngine: the AI engine's own download (le-ai-engine.js) */
 
   function abs(p) { return new URL(p, cfg.root).href; }
   function find(id) { for (var i = 0; i < MODELS.length; i++) if (MODELS[i].id === id) return MODELS[i]; return null; }
@@ -337,6 +337,7 @@
     worker = new Worker(cfg.worker);
     worker.onmessage = function (e) {
       var d = e.data, p = pending[d.id];
+      if (d.type === 'engine') { if (onEngine) onEngine(d); return; }
       if (!p) return;
       delete pending[d.id];
       if (d.ok) p.resolve(d); else p.reject(new Error(d.error || 'Worker error'));
@@ -426,6 +427,7 @@
         if (o.signal && o.signal.aborted) throw aborted();
         if (onProgress) onProgress({ fraction: 1, stage: 'starting', cached: got.cached });
         startWorker();
+        onEngine = onProgress ? function (d) { onProgress(d.fraction >= 1 ? { fraction: 1, stage: 'starting', cached: got.cached } : { stage: 'engine', loaded: d.loaded, total: d.total, fraction: d.fraction, cached: false }); } : null;
         var onAbort = function () { killWorker(aborted()); };
         if (o.signal) o.signal.addEventListener('abort', onAbort, { once: true });
         try {
@@ -444,6 +446,7 @@
           if (/fetch|import|load|network/i.test((e && e.message) || '') && navigator.onLine === false) throw coded('You are offline, and the AI engine has not been downloaded yet.', 'offline', e);
           throw coded(isMemory(e) ? 'This device ran out of memory while starting the model.' : 'The AI engine could not start: ' + ((e && e.message) || e), isMemory(e) ? 'memory' : 'engine', e);
         } finally {
+          onEngine = null;
           if (o.signal) o.signal.removeEventListener('abort', onAbort);
         }
       })();

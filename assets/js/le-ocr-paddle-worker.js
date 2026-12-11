@@ -15,6 +15,7 @@
  */
 (function () {
   'use strict';
+  try { importScripts('le-ai-engine.js'); } catch (e) { /* the engine then comes from its full file */ }
   var ort = null, ep = 'wasm', gpuBase = null, ortBase = null, sessions = {};
   var DET_MEAN = [0.485, 0.456, 0.406], DET_STD = [0.229, 0.224, 0.225];
   function now() { return self.performance.now(); }
@@ -45,6 +46,7 @@
     }
     if (!ort) useWasm();
     settings();
+    if (self.LEAiEngine) await self.LEAiEngine.ready(ort.env.wasm.wasmPaths.wasm);
     return { ep: ep, threads: ort.env.wasm.numThreads };
   }
 

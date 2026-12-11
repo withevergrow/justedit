@@ -57,7 +57,7 @@
     sha256: '1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6',
     label: 'Object remover (Best)', licence: 'Apache-2.0 (LaMa, Samsung AI Center)', source: 'github.com/advimman/lama'
   };
-  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 11210254, gpuBytes: 28747738 };
+  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 1801878, gpuBytes: 4182412 };
   var TIERS = {
     quick: { id: 'quick', name: 'Quick', model: QUICK, kind: 'migan', ep: 'wasm', engine: ENGINE.wasm, engineBytes: ENGINE.wasmBytes },
     best: { id: 'best', name: 'Best', model: BEST, kind: 'lama', ep: 'webgpu', engine: ENGINE.gpu, engineBytes: ENGINE.gpuBytes }
@@ -68,8 +68,8 @@
   var MAX_VIEW = 9e6;     /* pixels: a bigger part of the photo is filled a little smaller and enlarged */
 
   (global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || []).push(
-    { id: 'studio.object-remover', name: 'Object remover', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker'], wants: ['device-memory-4gb'], memoryMB: 600, downloadMB: 28, engineMB: 11, note: 'Runs on the processor.' },
-    { id: 'studio.object-remover-best', name: 'Object remover, Best', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker', 'webgpu'], wants: ['device-memory-8gb'], memoryMB: 2000, downloadMB: 208, engineMB: 29, note: 'Needs a graphics card the browser can use (WebGPU).' });
+    { id: 'studio.object-remover', name: 'Object remover', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker'], wants: ['device-memory-4gb'], memoryMB: 600, downloadMB: 28, engineMB: 2, note: 'Runs on the processor.' },
+    { id: 'studio.object-remover-best', name: 'Object remover, Best', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker', 'webgpu'], wants: ['device-memory-8gb'], memoryMB: 2000, downloadMB: 208, engineMB: 4, note: 'Needs a graphics card the browser can use (WebGPU).' });
   function describe() {
     if (!global.LEPwa || typeof global.LEPwa.describeModel !== 'function') return;
     global.LEPwa.describeModel(QUICK.id, { name: 'Object remover (Quick)', about: 'MI-GAN (MIT)' });
@@ -131,7 +131,7 @@
   }
 
   /* ---------- the model and its worker ---------- */
-  var worker = null, loaded = null, seq = 0, pending = {};
+  var worker = null, loaded = null, seq = 0, pending = {}, onEngine = null;   /* onEngine: the AI engine's own download (le-ai-engine.js) */
   function kill(err) {
     if (worker) { worker.terminate(); worker = null; }
     loaded = null;
@@ -142,6 +142,7 @@
     worker = new Worker(WORKER);
     worker.onmessage = function (e) {
       var d = e.data, p = pending[d.id];
+      if (d.type === 'engine') { if (onEngine) onEngine(d); return; }
       if (!p || d.type === 'progress') return;
       delete pending[d.id];
       if (d.ok) p.resolve(d); else p.reject(coded(d.error || 'The object remover stopped.', /memory|allocation|code \d+|out of/i.test(d.error || '') ? 'memory' : 'engine'));
@@ -172,12 +173,13 @@
     if (signal && signal.aborted) throw cancelled();
     if (onProgress) onProgress({ stage: 'start', fraction: 0 });
     if (worker) kill();
+    onEngine = onProgress ? function (d) { onProgress(d.fraction >= 1 ? { stage: 'start', fraction: 0 } : { loaded: d.loaded, total: d.total, fraction: d.fraction, cached: false }); } : null;
     try {
       await call('init', { bytes: bytes, kind: t.kind, ep: t.ep, ortBase: new URL('assets/vendor/ort/', ROOT).href, webgpuBase: new URL('assets/vendor/ort-webgpu/', ROOT).href }, [bytes]);
     } catch (e) {
       if (!isAbort(e) && t.id === 'best') { kill(e); broken.best = 'The Best model could not start on this graphics card.'; }
       throw e;
-    }
+    } finally { onEngine = null; }
     loaded = t.id;
   }
 

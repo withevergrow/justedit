@@ -57,12 +57,12 @@
     var load = LE.lazy ? LE.lazy(FETCHER) : new Promise(function (res, rej) { var s = document.createElement('script'); s.src = FETCHER; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     return load.then(function () { if (!LE.modelFetch) throw coded('The downloader did not load.', 'download'); return LE.modelFetch; });
   }
-  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 11210254, gpuBytes: 28747738 };
+  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 1801878, gpuBytes: 4182412 };
   var SIMD = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]);
 
   /* Device-support declaration (LE.support reads LE_SUPPORT_DEFS) and the storage manager's name for the cached model. */
   (global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || []).push({ id: 'studio.upscale-ai', name: 'AI upscale', group: 'On-device AI',
-    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb'], memoryMB: 700, downloadMB: 5, engineMB: 11,
+    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb'], memoryMB: 700, downloadMB: 5, engineMB: 2,
     note: 'Uses the graphics card when the browser offers one (WebGPU), the processor otherwise.' });
   function describe() { if (global.LEPwa && typeof global.LEPwa.describeModel === 'function') global.LEPwa.describeModel(TAG, { name: 'AI upscale', about: 'Real-ESRGAN general x4v3 (BSD-3-Clause)' }); }
   if (global.LEPwa) describe(); else global.addEventListener('le-pwa-ready', describe, { once: true });
@@ -147,12 +147,13 @@
   }
 
   /* ---------- worker ---------- */
-  var worker = null, seq = 0, pending = {}, loaded = null;
+  var worker = null, seq = 0, pending = {}, loaded = null, onEngine = null;   /* onEngine: the AI engine's own download (le-ai-engine.js) */
   function start() {
     if (worker) return;
     worker = new Worker(WORKER);
     worker.onmessage = function (e) {
       var d = e.data;
+      if (d.type === 'engine') { if (onEngine) onEngine(d); return; }
       if (d.type === 'progress') { var j = pending[d.id]; if (j && j.onProgress) j.onProgress(d); return; }
       var p = pending[d.id];
       if (!p) return;
@@ -181,7 +182,9 @@
     var bytes = await modelBytes(onProgress, signal);
     if (signal && signal.aborted) throw cancelled();
     if (onProgress) onProgress({ stage: 'start', fraction: 0 });
-    var info = await call('init', { bytes: bytes, ep: g ? 'auto' : 'wasm', ortBase: new URL('assets/vendor/ort/', ROOT).href, webgpuBase: g ? new URL('assets/vendor/ort-webgpu/', ROOT).href : null }, [bytes]);
+    onEngine = onProgress ? function (d) { onProgress(d.fraction >= 1 ? { stage: 'start', fraction: 0 } : { stage: 'download', loaded: d.loaded, total: d.total, fraction: d.fraction }); } : null;
+    var info;
+    try { info = await call('init', { bytes: bytes, ep: g ? 'auto' : 'wasm', ortBase: new URL('assets/vendor/ort/', ROOT).href, webgpuBase: g ? new URL('assets/vendor/ort-webgpu/', ROOT).href : null }, [bytes]); } finally { onEngine = null; }
     loaded = { ep: info.ep, threads: info.threads };
     return loaded;
   }
