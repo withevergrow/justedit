@@ -2075,7 +2075,8 @@
       var left = tbSolve(m, items, more, gone, pri);
       /* within 2 px of the edge the page decides, not the sums */
       still = Math.abs(left - m.room) <= 2 ? over() : left > m.room;
-      if (still && left <= m.room) tbLoops();
+      if (m.tie) { gone.forEach(function (n) { n.hidden = false; }); gone = []; tbLoops(); }
+      else if (still && left <= m.room) tbLoops();
     } else {
       if (onDemand) more.hidden = true;
       still = over();
@@ -2158,6 +2159,7 @@
     });
     out.slice().sort(function (a, b) { return pri(a) - pri(b) || items.indexOf(a) - items.indexOf(b); }).forEach(function (n) {
       show(n);
+      if (Math.abs(total - room) <= 2) m.tie = true;
       if (total > room) hide(n); else out.splice(out.indexOf(n), 1);
     });
     out.forEach(function (n) { n.hidden = true; gone.push(n); });

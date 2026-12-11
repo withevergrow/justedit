@@ -476,3 +476,5 @@
 @media (max-width: 767px) and (prefers-reduced-motion: reduce) {
   #sx-panel-body :is(.sx-sticky, .el-head, .sxe-tabs, .s3-bar, .pk-search, .sf-search) { transition: none !important; }
 }
+/* A button's small (i) keeps clear of its words. */
+.sx-panel-body .btn:has(> .le-help-i.is-corner) { padding-right: 24px; }
