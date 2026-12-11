@@ -2193,4 +2193,5 @@ html:not(.lh-still) .lh-demo:not(.is-saved) .lh-d-saved { opacity: 0; }
 .lh-cta-pdf svg { width: 18px; height: 18px; flex: none; }
 @media (hover: hover) { .lh-cta-pdf:hover { background: var(--surface-2, #f4f4f2); } }
 @media (max-width: 520px) { .lh-cta > .btn { flex: 1 1 100%; justify-content: center; } }
-.le-covered .lh-home, .le-covered .lh-home :is(*, *::before, *::after) { animation-play-state: paused !important; }
+/* Never the thing that covers the page: a dialog inside .lh-home (the search) would be stopped on the first, see-through frame of its own opening. */
+.le-covered .lh-home :not(dialog, dialog *, [popover], [popover] *), .le-covered .lh-home :not(dialog, dialog *)::before, .le-covered .lh-home :not(dialog, dialog *)::after { animation-play-state: paused !important; }
