@@ -588,15 +588,15 @@
       ds.set.call(this, v);
     } });
   })(w.HTMLImageElement && w.HTMLImageElement.prototype, w.HTMLImageElement && Object.getOwnPropertyDescriptor(w.HTMLImageElement.prototype, 'src'));
-  if (w.MutationObserver) new MutationObserver(function (recs) {
+  if (w.MutationObserver) [d.head, d.body].forEach(function (n) { new MutationObserver(function (recs) {
     if (!who()) return;
     recs.forEach(function (r) {
       [].forEach.call(r.addedNodes, function (n) {
         if (/le-orb/.test(n.src || n.href)) return;   /* our own */
-        if ((n.tagName === 'SCRIPT' && n.src) || (n.tagName === 'LINK' && n.rel === 'stylesheet' && !n.hasAttribute('data-le-css'))) until(n, 'code');
+        if ((n.tagName === 'SCRIPT' && n.src && n.parentNode === d.head) || (n.tagName === 'LINK' && n.rel === 'stylesheet' && !n.hasAttribute('data-le-css'))) until(n, 'code');
       });
     });
-  }).observe(d.head, { childList: true });
+  }).observe(n, { childList: true }); });
   var mods = {};
   w.addEventListener('le-load', function (e) {
     var x = e.detail || {}, P = who();
