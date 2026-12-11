@@ -117,6 +117,14 @@
   function coded(msg, code, cause) { var e = new Error(msg); e.code = code; if (cause) e.cause = cause; return e; }
   function aborted() { var e = new Error('Cancelled'); e.name = 'AbortError'; e.code = 'cancelled'; return e; }
   function isAbort(e) { return e && (e.name === 'AbortError' || e.code === 'cancelled'); }
+  function text(e) { return String(e && ((e && e.message) || e)); }
+  function isLost(e) { return /(device|adapter|context)\b.{0,24}\blost|lost.{0,24}(device|context)|DXGI_ERROR_DEVICE/i.test(text(e)); }
+  /* What stopped it: 'lost' (the graphics card), 'timeout', 'memory' or 'engine'. */
+  function faultOf(e) { return (e && /^(lost|timeout|memory)$/.test(e.code || '')) ? e.code : isLost(e) ? 'lost' : /timed? ?out/i.test(text(e)) ? 'timeout' : !(e && e.code === 'engine') && isMemory(e) ? 'memory' : 'engine'; }
+  function gpuSeen(a) {   /* the same note as LE.support: a card that has answered before is not a missing feature */
+    if (a) { try { localStorage.setItem('le-gpu-ok', '1'); } catch (e) { /* private window */ } return true; }
+    try { return localStorage.getItem('le-gpu-ok') === '1'; } catch (e) { return false; }
+  }
   function isMemory(e) { return /out of memory|memory|heap|allocation|RangeError|code \d+/i.test(String(e && ((e && e.message) || e))); }
 
   /* ---------- device budget ---------- */
@@ -165,7 +173,7 @@
     /* navigator.gpu only says the browser has WebGPU; whether this device has a usable adapter is known after asking. */
     if (m.runtime !== 'webgpu' || r.status === 'unsupported' || !navigator.gpu || typeof navigator.gpu.requestAdapter !== 'function') return Promise.resolve(r);
     return navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).then(function (a) {
-      if (!a) { r.status = 'unsupported'; r.canForce = false; r.reasons.unshift('This browser has WebGPU, but found no graphics adapter it can use on this device.'); }
+      if (!gpuSeen(a)) { r.status = 'unsupported'; r.canForce = false; r.reasons.unshift('This browser has WebGPU, but found no graphics adapter it can use on this device.'); }
       return r;
     }, function () { return r; });
   }
@@ -174,7 +182,7 @@
     var m = find(id);
     opts = opts || {};
     if (m && LE.support && typeof LE.support.gate === 'function') {
-      return LE.support.gate(m.supportId, { title: opts.title || 'Remove background', run: opts.run });
+      return LE.support.gate(m.supportId, { title: opts.title || 'Remove background', run: opts.run, again: opts.again });
     }
     return support(id).then(function (r) {
       if (r.status === 'unsupported' && !opts.force) throw coded(r.reasons[0] || 'This browser cannot run the background remover.', 'unsupported');
@@ -244,7 +252,14 @@
     return (LE.lazy ? LE.lazy(src) : new Promise(function (res, rej) { var s = document.createElement('script'); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); }))
       .then(function () { if (!LE.modelFetch) throw coded('The downloader did not load.', 'download'); return LE.modelFetch; });
   }
-  async function modelBytes(m, onProgress, useCache, signal) {
+  /* A file that is not there, or arrived wrong, is a download that failed: nothing about this device. */
+  function modelBytes(m, onProgress, useCache, signal) {
+    return bytesOf(m, onProgress, useCache, signal).catch(function (e) {
+      if (e && /^(missing|integrity)$/.test(e.code || '')) throw coded(e.message, 'download', e);
+      throw e;
+    });
+  }
+  async function bytesOf(m, onProgress, useCache, signal) {
     if (!m.sha256 && useCache && m.bytes && m.bytes <= LARGE) {
       /* This site's own copy, pinned by the build (assets/data/models.json): checked like every other source. */
       var F1 = await fetcher(), pin = await F1.pinned(m.path, cfg.root);
@@ -310,9 +325,11 @@
   /* ---------- worker plumbing ---------- */
   function call(type, payload, transfer) {
     return new Promise(function (resolve, reject) {
-      if (!worker) { reject(coded('The engine stopped.', 'memory')); return; }
+      if (!worker) { reject(coded('The engine stopped.', 'engine')); return; }
       var id = ++seq;
-      pending[id] = { resolve: resolve, reject: reject };
+      var p = pending[id] = { resolve: function (v) { clearTimeout(p.t); resolve(v); }, reject: function (e) { clearTimeout(p.t); reject(e); } };
+      p.arm = function () { clearTimeout(p.t); p.t = setTimeout(function () { killWorker(coded('The model timed out.', 'timeout')); }, cfg.timeout || 300000); };
+      p.arm();
       var msg = payload || {}; msg.id = id; msg.type = type;
       worker.postMessage(msg, transfer || []);
     });
@@ -337,7 +354,7 @@
     worker = new Worker(cfg.worker);
     worker.onmessage = function (e) {
       var d = e.data, p = pending[d.id];
-      if (d.type === 'engine') { if (onEngine) onEngine(d); return; }
+      if (d.type === 'engine') { Object.keys(pending).forEach(function (k) { pending[k].arm(); }); if (onEngine) onEngine(d); return; }
       if (!p) return;
       delete pending[d.id];
       if (d.ok) p.resolve(d); else p.reject(new Error(d.error || 'Worker error'));
@@ -345,7 +362,7 @@
     worker.onerror = function (e) {
       if (e && e.preventDefault) e.preventDefault();
       var msg = (e && e.message) || 'The engine stopped';
-      killWorker(coded(msg, isMemory(msg) ? 'memory' : 'engine'));
+      killWorker(coded(msg, faultOf(msg)));
     };
   }
 
@@ -361,10 +378,16 @@
   /* ---------- public API ---------- */
   var API = LE.bgRemove = {
     shared: true,
+    /* What is remembered about an option, { failed, crashed }: it never hides one, it only stops an automatic pick. */
+    past: function (id) {
+      var m = find(id), h = m && LE.support && LE.support.history ? LE.support.history(m.supportId) : null;
+      return h && h.fail ? { failed: true, crashed: !!h.crash } : { failed: false, crashed: false };
+    },
     CACHE: CACHE,
     config: function (o) {
       if (o && o.root) cfg.root = new URL(o.root, location.href).href;
       if (o && o.worker) cfg.worker = new URL(o.worker, location.href).href;
+      if (o && o.timeout) cfg.timeout = +o.timeout;   /* how long one answer from the engine may take, ms */
       return cfg;
     },
     models: function () { return MODELS.map(function (m) { return Object.assign({}, m, { url: abs(m.path) }); }); },
@@ -444,7 +467,8 @@
           if (worker) killWorker(e);
           if (isAbort(e)) throw aborted();
           if (/fetch|import|load|network/i.test((e && e.message) || '') && navigator.onLine === false) throw coded('You are offline, and the AI engine has not been downloaded yet.', 'offline', e);
-          throw coded(isMemory(e) ? 'This device ran out of memory while starting the model.' : 'The AI engine could not start: ' + ((e && e.message) || e), isMemory(e) ? 'memory' : 'engine', e);
+          var ft = faultOf(e);
+          throw coded(ft === 'memory' ? 'This device ran out of memory while starting the model.' : 'The AI engine could not start: ' + ((e && e.message) || e), ft, e);
         } finally {
           onEngine = null;
           if (o.signal) o.signal.removeEventListener('abort', onAbort);
@@ -499,9 +523,12 @@
           if (isAbort(e) || (opts.signal && opts.signal.aborted)) throw aborted();
           if (e.code === 'offline' || e.code === 'download' || e.code === 'unsupported' || e.code === 'quota') throw e;
           /* Only real memory failures say "memory": a load error also tears the worker down, so !worker proves nothing. */
-          var mem = e.code === 'memory' || (e.code !== 'engine' && isMemory(e));
-          if (tries === 0 && mem && maxSide > 512) { tries++; maxSide = Math.round(maxSide / 2); API.unload(); continue; }
-          throw coded(mem ? 'This device ran out of memory for this photo.' : ((e && e.message) || 'The cut-out failed.'), mem ? 'memory' : (e.code || 'engine'), e);
+          var fault = faultOf(e), mem = fault === 'memory';
+          API.unload();   /* everything goes before any other try: the worker, the model, the graphics memory */
+          if (tries === 0 && mem && maxSide > 512) { tries++; maxSide = Math.round(maxSide / 2); await new Promise(function (go) { setTimeout(go, 150); }); if (opts.signal && opts.signal.aborted) throw aborted(); continue; }
+          var bad = coded(mem ? 'This device ran out of memory for this photo.' : ((e && e.message) || 'The cut-out failed.'), e.code && e.code !== 'engine' && fault === 'engine' ? e.code : fault, e);
+          bad.maxSide = maxSide;
+          throw bad;
         }
       }
       var coverage = res.stats && res.stats.coverage != null ? res.stats.coverage : null;

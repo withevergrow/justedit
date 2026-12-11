@@ -108,6 +108,8 @@
     '.cxe-model{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 10px;border:1px solid var(--border,#D2D2D7);border-radius:var(--radius-xs,10px);background:var(--surface,#fff);color:inherit;font:inherit;text-align:left;cursor:pointer}',
     '.cxe-model[aria-pressed="true"]{border-color:var(--primary,#0369DA);background:var(--selected-bg,#E6F0FB)}',
     '.cxe-model strong{display:block;font-size:var(--text-sm,.875rem)}',
+    '.cxe-model[aria-disabled="true"]{cursor:default;color:var(--muted,#5E5E63);background:transparent}',
+    '.cxe-ask .btn{margin:0 8px 8px 0}',
     '.cxe-model em{font-style:normal;font-size:11px;color:var(--muted,#5E5E63)}',
     '.cxe-model .cxe-tag{margin-left:auto;font-size:10px;font-weight:600;padding:2px 7px;border-radius:999px;background:var(--accent-soft,rgba(3,105,218,.1));color:var(--accent,#035FC5);white-space:nowrap}',
     '.cxe-row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:44px}',
@@ -222,7 +224,7 @@
   }
   /* The next model to try: the detector's suggestions this device has, then any better one, never the one just used. */
   function altModel() {
-    var rows = E.modelRows || [], ids = rows.map(function (r) { return r.m.id; });
+    var rows = good(), ids = rows.map(function (r) { return r.m.id; });
     var order = ((E.det && E.det.suggestModels) || []).concat(['ben2', 'birefnet', 'u2net_human_seg-int8', 'u2net-int8', 'u2netp']);
     var people = E.det && E.det.people && E.det.people.length;
     if (!people) order = order.filter(function (id) { return id !== 'u2net_human_seg-int8'; });
@@ -249,43 +251,61 @@
   function touch() { return !!(window.matchMedia && matchMedia('(pointer:coarse)').matches); }
 
   /* ================================================================ the model */
-  function models() {
+  function models() {   /* every option, always: what failed before keeps its place, what this browser lacks says why */
     return remover().then(function (bg) {
       var list = bg.models().filter(function (m) { return m.listed !== false; });
       return Promise.all(list.map(function (m) {
-        return Promise.all([bg.support(m.id).catch(function () { return { status: 'unsupported' }; }), bg.isCached(m.id).catch(function () { return false; })])
-          .then(function (r) { return { m: m, ok: r[0].status === 'ok', cached: r[1] }; });
-      })).then(function (rows) { return rows.filter(function (r) { return r.ok; }); });
+        var chk = m.tier === 'pro' && LE.bgRemovePro ? LE.bgRemovePro.check(m.id) : bg.support(m.id);
+        return Promise.all([chk.catch(function () { return { status: 'unknown' }; }), bg.isCached(m.id).catch(function () { return false; })])
+          .then(function (r) { return { m: m, off: r[0].status === 'unsupported', ok: r[0].status === 'ok' && !r[0].failed, cached: r[1], why: (r[0].reasons || [])[0] || '' }; });
+      }));
     });
   }
   function modelName(m) { return m.label || m.name || m.id; }
-  function runModel(id, confirmed) {
+  /* What is remembered about an option (LE.support): it never hides one, it only stops an automatic pick. */
+  function pastOf(id) {
+    return LE.bgRemove && LE.bgRemove.past ? LE.bgRemove.past(id) : {};
+  }
+  function good() { return (E.modelRows || []).filter(function (r) { return r.ok && !pastOf(r.m.id).failed; }); }
+  function freeAll() {
+    ['bgRemove', 'enhance', 'inpaint', 'upscale', 'maps'].forEach(function (k) { var x = LE[k]; if (x && typeof x.unload === 'function') { try { x.unload(); } catch (e) { /* not loaded */ } } });
+  }
+  /* o: { again: the person chose this knowing it stopped, maxSide: a smaller working size, instead: what Quick stands in for } */
+  function runModel(id, confirmed, o) {
     if (!E) return Promise.resolve();
+    o = o || {};
+    if (!o.again && pastOf(id).crashed) { failed(LE.bgRemove.model(id), { code: 'crash' }); return Promise.resolve(); }
     return remover().then(function (bg) {
       var m = bg.model(id);
       if (!m) return;
       return bg.isCached(id).then(function (have) {
         if (!have && !confirmed && m.bytes) { askDownload(m); return; }
-        E.model = id; paintModels(); hideAsk();
+        E.model = id; paintModels(); hideAsk(); E.trying = { instead: o.instead };
         if (E.ac) E.ac.abort();
-        var ac = E.ac = new AbortController();
+        var ac = E.ac = new AbortController(), S = LE.support;
+        if (o.again) freeAll();
+        var keep = S && S.guard ? function (fn) { return S.guard(m.supportId, fn); } : function (fn) { return fn(); };
         busy('Preparing ' + modelName(m) + '…', 0, true);
         var tipEl = E.root.querySelector('.cxe-tip'); if (tipEl) { tipEl.hidden = true; E.tip = null; }
-        return bg.cutout(E.photo, {
-          model: id, signal: ac.signal, matte: E.matte,
+        return keep(function () { return bg.cutout(E.photo, {
+          model: id, signal: ac.signal, matte: E.matte, maxSide: o.maxSide || undefined,
           onProgress: function (p) {
             if (p.total && !p.cached && !p.stage) busy('Downloading ' + modelName(m) + ' · ' + mb(p.loaded || 0) + ' of ' + mb(p.total) + ', once only', p.fraction || (p.loaded / p.total), false);
             else busy(p.stage === 'running' ? 'Finding the subject…' + (m.speed === 'slow' ? ' This can take a minute.' : '') : 'Starting ' + modelName(m) + '…', 0, true);
           }
-        }).then(function (res) {
+        }); }).then(function (res) {
           if (!E || ac !== E.ac) return;
           E.ac = null;
           busy(null);
           if (!res || !res.mask) { failed(m, null); return; }
+          if (S && S.reportSuccess) S.reportSuccess(m.supportId);
           E.base = alphaOf(res.mask, E.w, E.h);
           E.ran = { model: id, coverage: res.coverage, band: res.band }; E.failed = null; hideAsk();
           (E.modelRows || []).forEach(function (r) { if (r.m.id === id) r.cached = true; }); paintModels();
           status('Cut out with ' + modelName(m) + '.');
+          /* never another quality or a smaller size without saying so */
+          if (o.instead && o.instead !== id) used(bg.model(o.instead), modelName(m) + ' was used instead of ' + modelName(bg.model(o.instead)) + '.');
+          else if (res.retried || o.maxSide) used(m, modelName(m) + ' ran at a smaller size, to fit in this device\u2019s memory.');
           recompute(true);
           return findSubjects();
         });
@@ -297,10 +317,35 @@
       failed(LE.bgRemove && LE.bgRemove.model(E.model || '') || { id: E.model, label: E.model }, e);
     });
   }
+  /* What was used instead, with the way back beside it. */
+  function used(m, text) {
+    status(text);
+    var a = E.root.querySelector('.cxe-ask'), b = document.createElement('button');
+    a.hidden = false; a.innerHTML = '<p>' + esc(text) + '</p>';
+    b.type = 'button'; b.className = 'btn btn-sm'; b.textContent = 'Try ' + modelName(m) + ' again'; b.setAttribute('data-act', 'again');
+    b.onclick = function () { mark(); runModel(m.id, false, { again: true }); };
+    a.appendChild(b);
+  }
   /* A run that found nothing or stopped: say it plainly and offer the next model (a finished state, not a spinner). */
   function failed(m, e) {
     var code = e && e.code, name = m ? modelName(m) : 'This model';
     E.failed = { model: m && m.id, code: code || 'no-subject' };
+    if (code && code !== 'no-subject') {
+      var ran = { memory: name + ' ran out of memory on this photo.', lost: name + ' lost the graphics card before it finished.', timeout: name + ' did not finish in time.', crash: name + ' stopped last time.',
+        download: name + ' could not be downloaded.', offline: 'You are offline and ' + name + ' is not on this device yet.', quota: 'There is not enough free space on this device for ' + name + '.' }[code] || name + ' stopped before it finished.';
+      var smaller = code === 'memory' && e.maxSide ? Math.max(256, Math.round(e.maxSide / 2)) : 0, prior = E.trying && E.trying.instead;
+      status(E.base ? 'Your cut-out is as it was.' : 'Pick an option below to start.');
+      var box = E.root.querySelector('.cxe-ask'), act = function (label, cls, id, fn) {
+        var b = document.createElement('button'); b.type = 'button'; b.className = 'btn btn-sm ' + cls; b.textContent = label; b.setAttribute('data-act', id); b.onclick = fn; box.appendChild(b);
+      };
+      box.hidden = false;
+      box.innerHTML = '<p>' + esc(ran + (code === 'crash' ? ' Try again?' : ' Nothing was changed.') + (smaller ? ' Try again runs it at a smaller working size.' : '')) + '</p>';
+      act('Try again', 'btn-gold', 'again', function () { mark(); runModel(m.id, true, { again: true, maxSide: smaller, instead: prior }); });
+      if (m && m.id !== 'u2netp') act('Use Quick', 'btn-ghost', 'quick', function () { mark(); runModel('u2netp', true, { again: true, instead: m.id }); });
+      act('Cancel', 'btn-ghost', 'dismiss', hideAsk);
+      paintModels();
+      return;
+    }
     var why = code === 'offline' ? 'You are offline and ' + name + ' is not on this device yet.'
       : code === 'quota' ? 'There is not enough free space on this device for ' + name + '.'
       : !e || code === 'no-subject' ? name + ' could not find the subject in this photo.'
@@ -493,15 +538,17 @@
     E.modelRows.forEach(function (r) {
       var m = r.m, b = document.createElement('button');
       b.type = 'button'; b.className = 'cxe-model'; b.setAttribute('data-model', m.id); b.setAttribute('aria-pressed', String(E.model === m.id));
-      var hint = [m.bestFor || m.qualityLabel || '', r.cached ? 'on this device' : (m.bytes ? mb(m.bytes) + ' download' : '')].filter(Boolean).join(' · ');
+      var past = r.off ? {} : pastOf(m.id);
+      var hint = r.off ? r.why || 'This browser cannot run it.' : [past.failed ? (past.crashed ? 'It stopped last time. You can try again.' : 'Didn\u2019t finish last time. You can try again.') : '', m.bestFor || m.qualityLabel || '', r.cached ? 'on this device' : (m.bytes ? mb(m.bytes) + ' download' : '')].filter(Boolean).join(' · ');
       b.innerHTML = '<span><strong>' + esc(modelName(m)) + '</strong><em>' + esc(hint) + '</em></span>' + (suggestedHere() === m.id ? '<span class="cxe-tag">Suggested</span>' : (m.tier === 'pro' ? '<span class="cxe-tag">Pro</span>' : ''));
-      b.onclick = function () { if (E.model !== m.id || !E.base) { mark(); runModel(m.id); } };
+      if (r.off) b.setAttribute('aria-disabled', 'true');
+      b.onclick = function () { if (r.off) { status(hint, true); return; } if (E.model !== m.id || !E.base) { mark(); runModel(m.id); } };
       host.appendChild(b);
     });
   }
   /* The detector's pick when this device has it, else its next choice that is here. */
   function suggestedHere() {
-    var ids = (E.modelRows || []).map(function (r) { return r.m.id; }), list = (E.det && E.det.suggestModels) || (E.suggested ? [E.suggested] : []);
+    var ids = good().map(function (r) { return r.m.id; }), list = (E.det && E.det.suggestModels) || (E.suggested ? [E.suggested] : []);
     for (var i = 0; i < list.length; i++) if (ids.indexOf(list[i]) >= 0) return list[i];
     return null;
   }
@@ -807,16 +854,17 @@
               if (had) { paintModels(); return; }
               /* Soft hair edges only where there is hair: people; a product or scene gets a crisp edge (not saved as a preference). */
               if (ed.det && ed.det.kind && ['portrait', 'group', 'mixed', 'animal'].indexOf(ed.det.kind) < 0) { ed.matte = false; ed.root.querySelector('[data-k="matte"]').checked = false; }
-              var bg = LE.bgRemove, cached = rows.filter(function (r) { return r.cached; }).map(function (r) { return r.m.id; });
-              var has = function (x) { return x && rows.some(function (r) { return r.m.id === x; }); };
+              var bg = LE.bgRemove, free = good(), cached = free.filter(function (r) { return r.cached; }).map(function (r) { return r.m.id; });
+              var has = function (x) { return x && free.some(function (r) { return r.m.id === x; }); };
               var want = has(ed.suggested) ? ed.suggested : null, rec = null;
               try { rec = bg.recommend({ people: !!(ed.det && ed.det.people && ed.det.people.length), cached: cached }); } catch (e) { rec = null; }
-              var id = want && cached.indexOf(want) >= 0 ? want : (cached.indexOf(rec) >= 0 ? rec : cached[0] || (has(rec) ? rec : rows[0] && rows[0].m.id));
+              var id = want && cached.indexOf(want) >= 0 ? want : (cached.indexOf(rec) >= 0 ? rec : cached[0] || (has(rec) ? rec : free[0] ? free[0].m.id : 'u2netp'));
               if (want && want !== id) status('Suggested for this photo: ' + modelName(bg.model(want)) + '. Starting with one already on this device; pick it below to download it.');
               paintModels();
               if (ed.wave) { ed.wave.stop(); ed.wave = null; }
               busy(null);
-              if (id) runModel(id, cached.indexOf(id) >= 0 || ((bg.model(id) || {}).bytes || 0) < 12e6);
+              if (id && !pastOf(id).failed) runModel(id, cached.indexOf(id) >= 0 || ((bg.model(id) || {}).bytes || 0) < 12e6);
+              else if (id) status('Pick an option below to start.');
             };
             /* ask the detector first, quickly, so the suggestion can steer the first run */
             if (had) return pick();

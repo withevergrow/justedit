@@ -108,8 +108,8 @@ cases['verdict rules: missing need, unknown need, wants, memory, success and fai
   h.assert.equal(r['t.mem'].status, 'ok', 'a desktop with plenty of memory');
   h.assert.equal(r.afterSuccess.status, 'ok', 'a recorded success is ok');
   h.assert.equal(r.successButMissing.status, 'unsupported', 'a recorded success does not beat an API that is definitely missing now');
-  h.assert.equal(r.afterFail.status, 'limited');
-  h.assert(/did not work last time/.test(r.afterFail.reasons[0]), 'a recorded failure warns');
+  h.assert.equal(r.afterFail.status, 'ok', 'a failure says nothing about what this browser can do');
+  h.assert(r.afterFail.failed && /Didn\u2019t finish last time\. You can try again/.test(r.afterFail.reasons[0]), 'a recorded failure is a neutral note');
   h.assert.equal(r.unknownFeature.status, 'unknown');
 
   /* Memory: low memory warns; unknown memory never blocks. */
@@ -203,7 +203,7 @@ cases['gate runs at once when ok, asks otherwise, and remembers "Try anyway"'] =
   await page.click('dialog.ls-gate [data-ls-run]');
   h.assert.equal(await page.evaluate(() => p4), 'failed');
   const after = await page.evaluate(() => ({ c: LE.support.check('t.maybe'), stored: JSON.parse(localStorage.getItem('le-support')) }));
-  h.assert(/did not work last time/.test(after.c.reasons.join(' ')), 'failure remembered');
+  h.assert(/Didn\u2019t finish last time/.test(after.c.reasons.join(' ')), 'failure remembered');
   h.assert(after.stored.never['t.maybe'], '"Don\'t ask again" stored on the device');
   h.assert.noErrors(page);
 };

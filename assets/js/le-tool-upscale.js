@@ -183,7 +183,14 @@
     m.classList.toggle('is-wait', f == null);
     m.querySelector('i').style.width = f == null ? '' : Math.round(f * 100) + '%';
   }
-  function run() {
+  /* Under the message: the way on. Both methods stay where they were. */
+  function ways(list) {
+    var b = q('[data-tw-err]'), row = h('<div class="tw-err-act"></div>');
+    list.forEach(function (x) { var t = h('<button type="button" class="btn btn-sm"></button>'); t.textContent = x[0]; t.onclick = x[1]; row.appendChild(t); });
+    b.appendChild(row);
+  }
+  function run(how) {
+    var method = typeof how === 'string' ? how : S.method;
     if (!S.img || S.busy) return Promise.resolve();
     hideErr(); say('');
     S.busy = true; S.ac = new AbortController(); S.out = null; S.res = null;
@@ -192,7 +199,7 @@
     if (view.getBoundingClientRect().bottom < 240 && view.scrollIntoView) view.scrollIntoView({ block: 'center', behavior: window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
     sync(); draw();
     var img = S.img, factor = S.factor, job = engine().then(function (U) {
-      return U.run(img, { factor: factor, method: S.method, signal: S.ac.signal, onProgress: function (p) {
+      return U.run(img, { factor: factor, method: method, signal: S.ac.signal, onProgress: function (p) {
         var f = Math.max(0, Math.min(1, p.fraction || 0));
         if (p.stage === 'download') setStage('Downloading the AI model, once only… ' + mb(p.loaded || 0) + ' of ' + mb(p.total || 0), p.total ? (p.loaded || 0) / p.total : null);
         else if (p.stage === 'start') setStage('Starting the AI engine…', null);
@@ -204,12 +211,15 @@
       S.out = r.canvas; S.res = { method: r.method, ep: r.ep, ms: r.ms, note: r.note || '', factor: factor };
       sync(); draw();
       say(px(r.canvas.width, r.canvas.height) + '. ' + (r.method === 'ai' ? 'AI detail on the ' + (r.ep === 'webgpu' ? 'graphics card' : 'processor') : 'Standard') + ', ' + (r.ms / 1000).toFixed(1) + ' s.' + (r.note ? ' ' + r.note : ''));
+      if (r.aiFailed) { showErr(['Standard was used', r.note]); ways([['Try AI detail again', function () { run(); }], ['Keep this one', hideErr]]); }
       if (LE.upscale) LE.upscale.status().then(function (s) { S.status = s; sync(); }, function () {});
       try { dlBtn.focus({ preventScroll: true }); } catch (e) { /* fine */ }
     }, function (e) {
       S.busy = false; busy.hidden = true; sync(); draw();
       if (e && (e.code === 'cancelled' || e.name === 'AbortError')) { say('Cancelled. Nothing changed.'); return; }
-      showErr(['The upscale did not work', (e && e.code && e.message) || 'Something went wrong. Nothing was changed. Standard may still work here.']);
+      var ai = method !== 'classic';
+      showErr([ai ? 'AI detail did not finish' : 'The upscale did not finish', (e && e.code === 'memory' ? 'It ran out of memory on this photo.' : (e && e.code && e.message) || 'It stopped before it finished.') + ' Nothing was changed.']);
+      ways([['Try again', function () { run(method); }]].concat(ai ? [['Use Standard', function () { run('classic'); }]] : [], [['Cancel', hideErr]]));
       if (LE.upscale) LE.upscale.status().then(function (s) { S.status = s; sync(); }, function () {});
     });
     return LE.fb ? LE.fb.stale(cv, job) : job;

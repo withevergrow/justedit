@@ -99,7 +99,7 @@ cases['a browser feature that really is missing is explained, and does not run']
   h.assert(!r.ran && r.sheet && /cannot run|too old/.test(r.sheet) && !r.again, 'explained: ' + JSON.stringify(r));
   /* It failed here: that is known, so it may be said. */
   const f = await page.evaluate(() => { LE.support.define({ id: 't.f', name: 'F', needs: ['canvas-2d'] }); LE.support.reportFailure('t.f', new Error('out of memory')); return LE.support.check('t.f'); });
-  h.assert(f.label === 'Did not work last time' && !f.experimental, JSON.stringify(f));
+  h.assert(f.label === 'Didn\u2019t finish last time' && f.failed && f.status === 'ok' && !f.experimental, JSON.stringify(f));
 };
 
 cases['a person without a graphics card is told which fact stops Best'] = async ({ browser, base, h }) => {

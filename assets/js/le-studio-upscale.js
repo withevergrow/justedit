@@ -39,7 +39,7 @@
     var img = c.targetImage();
     c.S._appTarget = img ? img.id + '|' + img.src : '';
     if (!img || !img.src || !srcCanvas(c, img)) return U.noImage ? U.noImage(c, body, 'upscale it') : body.appendChild(note(c, 'Select a photo first.'));
-    if (ST.forId !== img.id + '|' + img.src) { ST.forId = img.id + '|' + img.src; ST.result = null; }
+    if (ST.forId !== img.id + '|' + img.src) { ST.forId = img.id + '|' + img.src; ST.result = null; ST.error = null; }
     var cv = srcCanvas(c, img), W = cv.width, H = cv.height;
     var lim = LE.upscale.limits(W, H);
     if (!lim[ST.factor].ok && lim[2].ok) ST.factor = 2;
@@ -55,6 +55,7 @@
 
     if (ST.job) { root.appendChild(progressView(c)); return; }
     if (ST.result) { root.appendChild(resultView(c, img)); return; }
+    if (ST.error) root.appendChild(warning(c, img));
 
     /* Size */
     var sz = c.ui.section('Make it');
@@ -127,7 +128,19 @@
     return wrap;
   }
 
-  function start(c, img) {
+  /* The run did not finish: what happened, and what to do. Both methods stay where they were. */
+  function warning(c, img) {
+    var e = ST.error, ai = e.method !== 'classic';
+    var w = h(c, '<div class="sxc-alert" role="alert"><strong>' + (ai ? 'AI detail did not finish' : 'The upscale did not finish') + '</strong><p>' + c.esc((e.memory ? (ai ? 'AI detail' : 'It') + ' ran out of memory on this photo.' : e.message) + ' Nothing was changed.') + '</p><div class="sxc-alert-act"></div></div>');
+    var act = w.querySelector('.sxc-alert-act'), add = function (label, cls, fn) { var b = h(c, '<button type="button" class="btn btn-sm' + cls + '"><span>' + c.esc(label) + '</span></button>'); b.onclick = fn; act.appendChild(b); };
+    add('Try again', '', function () { ST.error = null; start(c, img, e.method); });
+    if (ai) add('Use Standard', ' btn-ghost', function () { ST.error = null; start(c, img, 'classic'); });
+    add('Cancel', ' btn-ghost', function () { ST.error = null; c.renderPanel(true); });
+    return w;
+  }
+  function start(c, img, how) {
+    var method = how || ST.method;
+    ST.error = null;
     var cv = srcCanvas(c, img);
     if (!cv) return;
     var ac = new AbortController();
@@ -136,7 +149,7 @@
     var shim = LE.aiWorkingLayer ? LE.aiWorkingLayer(c, img.id, { text: 'Enlarging photo', delay: 120 }) : null;
     var unshim = function () { if (shim) shim.stop(); shim = null; };
     c.renderPanel(true);
-    LE.upscale.run(cv, { factor: ST.factor, method: ST.method, signal: ac.signal, onProgress: function (p) {
+    LE.upscale.run(cv, { factor: ST.factor, method: method, signal: ac.signal, onProgress: function (p) {
       if (!ST.job) return;
       ST.job.p = p;
       if (shim) { shim.setText(p.stage === 'download' ? 'Downloading ' + mb(p.total || 0) + ', once only' : 'Enlarging photo'); shim.setProgress(p.stage === 'download' ? p.fraction : p.tiles ? (p.done || 0) / p.tiles : null); }
@@ -146,14 +159,15 @@
       if (shim && shim.done) { shim.done(); shim = null; }
       unshim();
       ST.job = null;
-      ST.result = { canvas: r.canvas, method: r.method, ep: r.ep, ms: r.ms, note: r.note, factor: ST.factor, layer: img.id, src: img.src };
+      ST.result = { canvas: r.canvas, method: r.method, ep: r.ep, ms: r.ms, note: r.note, aiFailed: r.aiFailed, factor: ST.factor, layer: img.id, src: img.src };
       if (r.note) c.toast(r.note);
       refreshStatus(c);
       c.renderPanel(true);
     }, function (e) {
       unshim();
       ST.job = null;
-      c.toast(e && e.code === 'cancelled' ? 'Cancelled. Nothing changed.' : (e && e.message) || 'The upscale did not work.');
+      if (e && e.code === 'cancelled') c.toast('Cancelled. Nothing changed.');
+      else ST.error = { method: method, memory: !!e && e.code === 'memory', message: (e && e.message) || 'It stopped before it finished.' };
       refreshStatus(c).then(function () { c.renderPanel(true); });
     });
   }
@@ -176,6 +190,11 @@
     var how = r.method === 'ai' ? 'AI detail on the ' + (r.ep === 'webgpu' ? 'graphics card' : 'processor') : 'Standard (Lanczos)';
     wrap.appendChild(h(c, '<p class="sxu-done"><b>' + c.esc(px(cv.width, cv.height)) + '</b><small>' + c.esc(how + ' · ' + (r.ms / 1000).toFixed(1) + ' s') + '</small></p>'));
     if (r.note) wrap.appendChild(note(c, r.note, 'is-warn'));
+    if (r.aiFailed) {
+      var re = h(c, '<button type="button" class="btn btn-sm sx-block"><span>Try AI detail again</span></button>');
+      re.onclick = function () { ST.result = null; start(c, img); };
+      wrap.appendChild(re);
+    }
     var use = h(c, '<button type="button" class="btn btn-gold sx-block" data-le-help="upscale-use">' + c.ic('check') + '<span>Use in design</span></button>');
     use.onclick = function () { apply(c, use); };
     var dl = h(c, '<button type="button" class="btn btn-ghost sx-block">' + c.ic('download') + '<span>Download the enlarged photo</span></button>');

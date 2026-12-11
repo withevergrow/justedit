@@ -106,7 +106,7 @@ cases['pro options load only when the options are opened, and speak plainly'] = 
 };
 
 cases['device classes: ladder, folds and "Try anyway" follow what the device can run'] = async ({ browser, base, h }) => {
-  /* A computer without WebGPU: pro options folded under "Cannot run in this browser", no Try anyway (it cannot run). */
+  /* A computer without WebGPU: pro options under "Cannot run in this browser", in view with the reason, no Try anyway (it cannot run). */
   let page = await studio(browser, base, h, { gpu: 'none' });
   await openOptions(page);
   let list = await cards(page);
@@ -116,7 +116,7 @@ cases['device classes: ladder, folds and "Try anyway" follow what the device can
     h.assert(/needs a graphics card that this browser can use, and none was found/.test(c.text), 'Weak line: ' + c.text);
     h.assert(!c.tryAnyway, 'Try anyway offered for a certain no: ' + c.id);
   });
-  h.assert(await page.evaluate(() => !document.querySelector('.sxc-weak').open), 'The fold starts closed');
+  h.assert(await page.evaluate(() => document.querySelector('.sxc-weak').open), 'What cannot run stays in view');
   await page.context().close();
 
   /* A graphics card without half precision: the same fold. */
