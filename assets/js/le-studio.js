@@ -1433,7 +1433,7 @@
     var title = shellTitle(S.panel, S.panelOpts) || (typeof spec.title === 'function' ? spec.title(ctx, S.panelOpts) : spec.title);
     E.panelHead.innerHTML = (S.panelOpts.back ? '<button type="button" class="sx-iconbtn has-label" data-cmd="panelBack" aria-label="Back" title="Back">' + ic('back') + '<span>Back</span></button>' : '') +
       '<div class="sx-panel-title"><span class="sx-eyebrow">' + esc(spec.eyebrow || 'Studio') + '</span><h2>' + esc(title) + '</h2></div>' +
-      '<button type="button" class="sx-iconbtn sx-pin has-label" data-cmd="pinPanel" aria-pressed="' + (S.pinned === S.panel) + '" aria-label="Keep this panel open" title="Keep this panel open when you select things">' + ic('pin') + '<span>Keep open</span></button>' +
+      '<button type="button" class="sx-iconbtn sx-pin has-label" data-cmd="pinPanel" aria-pressed="' + (S.pinned === S.panel) + '" aria-label="Pin this panel" title="Pin: this panel stays here when you pick something in your design">' + ic('pin') + '<span>' + (S.pinned === S.panel ? 'Pinned' : 'Pin') + '</span></button>' +
       '<button type="button" class="sx-iconbtn has-label" data-cmd="closePanel" aria-label="Close panel" title="Close panel">' + ic('x') + '<span>Close</span></button>';
     E.panel.setAttribute('aria-label', String(title || 'Tool panel'));
     var same = KEEP.built && KEEP.built.id === S.panel && KEEP.built.opts === S.panelOpts;   /* drawn again in place: nothing to keep */
@@ -1470,6 +1470,13 @@
     markRail();
     markScrollers();
     setTimeout(markScrollers, 400);
+    if (S.sheet === 'peek' && Date.now() - (S.sheetAt || 0) < 900) setTimeout(wholeRows, 360);
+  }
+  /* A panel that drew itself while the sheet rose to its peek (its code was still downloading): the peek fits its rows. */
+  function wholeRows() {
+    if (!isPhone() || !S.panel || S.sheet !== 'peek' || S.scrub || !root.classList.contains('sheet-open') || root.classList.contains('sheet-drag')) return;
+    var px = sheetSnaps().peek;
+    if (Math.abs(px - sheetRoom()) > 6) setSheet(px, true);
   }
   /* Edit photo (spec §7.6): Adjust · Filters · Looks are one rail item. Until a real PANELS.photo exists (WP4), the shell puts
      the segmented tabs on top of whichever of the three panels is open; a tab opens its panel. */
@@ -1516,10 +1523,29 @@
     var tabsH = E.tabs.offsetHeight || 64, headH = E.head.offsetHeight || 52;
     tabsRow = E.tabs.offsetHeight;   /* the tab bar's row, for the tool strip that rides on the sheet (sheetTabsH) */
     var avail = innerHeight - tabsH - headH;
-    /* spec §6.17: half is 56 % (add panels show their first row of tiles), full 92 %. The sheet rises from the bottom edge,
-       over the tab bar (as the big mobile editors do), so each size adds the tab bar's height and its top stays where it was.
+    /* spec §6.17: half is 56 % (add panels show their first row of tiles), full 92 %. The sheet rises from the bottom edge
+       behind the tab bar, which stays in view at peek and half (one tap moves to another panel; at full it steps aside), so
+       each size adds the tab bar's height.
        With no design open yet (the start screen) full means the whole screen under the header: a page of its own. */
-    return { peek: Math.round(Math.min(avail * 0.3, 148)) + tabsH, half: Math.round(avail * 0.56) + tabsH, full: S.project ? Math.round(avail * 0.92) + tabsH : innerHeight - headH };
+    return { peek: peekRows(Math.round(Math.min(avail * 0.3, 148)), Math.round(avail * 0.36)) + tabsH, half: Math.round(avail * 0.56) + tabsH, full: S.project ? Math.round(avail * 0.92) + tabsH : innerHeight - headH };
+  }
+  /* The peek shows whole rows: from `base` px it grows (to `max` at most) to the first height that cuts no control or tile in
+     half. Read when a motion starts and when the sheet rests, never per frame. */
+  function peekRows(base, max) {
+    if (!isPhone() || !S.panel || !E.panel || E.panel.hidden) return base;
+    var chrome = E.grip.offsetHeight + E.panelHead.offsetHeight, top = E.panelBody.getBoundingClientRect().top;
+    if (!chrome || E.panelBody.scrollTop > 4) return base;
+    var edges = [], rows = [].slice.call(E.panelBody.querySelectorAll('button, input, select, textarea, label, h3, h4, a, canvas, img'), 0, 60);
+    rows.forEach(function (n) {
+      var r = n.getBoundingClientRect();
+      if (r.height > 4 && r.width > 4 && r.top - top < max) edges.push([r.top - top, r.bottom - top]);
+    });
+    var tries = [base - chrome].concat(edges.map(function (e) { return Math.ceil(e[1]) + 10; })).filter(function (v) { return v >= base - chrome && v <= max - chrome; }).sort(function (a, b) { return a - b; });
+    for (var i = 0; i < tries.length; i++) {
+      var v = tries[i];
+      if (!edges.some(function (e) { return e[0] < v - 6 && e[1] > v + 1; })) return chrome + v;
+    }
+    return base;
   }
   /* Speed plan M1 (the seam with le-motion.js). With the sheet driver the sheet keeps one box height while it moves and
      is carried by `transform` on the panel alone: the finger writes one property per frame, `--sheet-h` on the root is
@@ -1641,6 +1667,7 @@
     if (typeof name === 'number') name = name ? 'full' : 'half';
     if (SNAPS.indexOf(name) < 0) name = 'half';
     S.sheet = name;
+    S.sheetAt = Date.now();
     root.classList.add('sheet-open');
     root.setAttribute('data-sheet', name);
     setSheet(sheetSnaps()[name], true, opt);
@@ -1911,13 +1938,14 @@
     } else if (kind === 'preview') {
       html = '<span class="sx-tb-label">' + ic('resize') + 'Previewing size</span>';
     } else if (kind === 'image') {
-      var repl = (l && (l.slot || !l.src)) ? 'Replace photo' : 'Replace';
+      var repl = 'Replace photo';
       /* "Remove background" comes from the cut-out module's photo-tools hook; it is renamed here (spec §5.6). */
       var cut = withPri(fire('photo-tools', l) || '', 1).replace('<span>Remove BG</span>', '<span>Remove background</span>');
       /* phone: every button is labelled. The accessible name starts with the visible label (WCAG 2.5.3, label in name). */
       if (ph && cut && cut.indexOf('<span>') < 0) {
-        cut = cut.replace('</button>', '<span>Cut out</span></button>').replace('class="sx-tb', 'class="sx-tb has-text')
-          .replace(/aria-label="([^"]*)"/, function (m, a) { return 'aria-label="' + (/options/i.test(a) ? 'Cut out options' : 'Cut out: remove background (Beta)') + '"'; });
+        var had = /aria-label="[^"]*options/i.test(cut);   /* this photo has its background removed already */
+        cut = cut.replace('</button>', had ? '<span>Cut-out</span></button>' : '<span class="sx-tb-2">Remove background</span></button>').replace('class="sx-tb', 'class="sx-tb has-text')
+          .replace(/aria-label="([^"]*)"/, 'aria-label="' + (had ? 'Cut-out options' : 'Remove background (Beta)') + '"');
       }
       html = tb('editPhoto', 'adjust', 'Edit photo', { text: ph ? 'Edit' : true, pri: 1 }) + cut + tb('crop', 'crop', 'Crop', { text: true, pri: 1 }) +
         tb('filters', 'filters', 'Filters', { text: true, pri: 2 }) + SEP + tb('replace', 'replace', repl, { text: ph ? 'Replace' : repl, cls: (l && l.slot) ? 'is-primary' : '', pri: (l && l.slot) ? 1 : 2 }) +
@@ -1962,9 +1990,10 @@
     } else {
       var bg = doc().background || {};
       /* Nothing selected: page actions (spec §5.2). Adding things lives in the rail, not here. */
-      html = S.project ? tb('resize', 'resize', 'Resize', { text: true, pri: 1 }) + swatch('pageBg', bg.type === 'gradient' ? { type: 'gradient', kind: bg.kind, colors: bg.colors, angle: bg.angle } : (bg.color || '#ffffff'), 'Background color', 1, 'Background') + (fire('toolbar', 'page') || '') +
+      var pic = pagePhoto();
+      html = S.project ? (pic ? tb('editPagePhoto', 'adjust', 'Edit photo', { text: true, pri: 1 }) : '') + tb('resize', 'resize', 'Resize', { text: true, pri: 1 }) + swatch('pageBg', bg.type === 'gradient' ? { type: 'gradient', kind: bg.kind, colors: bg.colors, angle: bg.angle } : (bg.color || '#ffffff'), 'Background color', 1, 'Background') + (fire('toolbar', 'page') || '') +
         (bgRemovable() && !ph ? tb('bgRemove', 'trash', 'Remove background', { text: true, pri: 2 }) : '') + SEP +
-        tb('replaceAll', 'swap', 'Swap colours & fonts', { text: ph ? 'Swap' : true, pri: 2 }) + tb('pagesPanel', 'pages', 'Pages', { text: true, pri: 2 }) + '<span class="sx-grow"></span>' +
+        tb('replaceAll', 'palette', ph ? 'Colours and fonts: change them everywhere' : 'Swap colours & fonts', { text: ph ? 'Colours' : true, pri: 2 }) + tb('pagesPanel', 'pages', 'Pages', { text: true, pri: 2 }) + '<span class="sx-grow"></span>' +
         tb('tbMore', 'more', 'More', { text: !ph, short: 'More', pri: 0, hidden: true, popup: 'menu' }) : '';
     }
     /* Plain names for buttons other modules add (spec §5.6). */
@@ -3766,6 +3795,7 @@
       case 'replace': openReplace(); break;
       case 'adjust': openPanel('adjust'); break;
       case 'editPhoto': closePop(); editPhoto(); break;   /* the toolbar's Edit photo: the home of every photo tool */
+      case 'editPagePhoto': closePop(); var pp = pagePhoto(); if (pp) editPhoto(pp); break;   /* nothing selected: the photo of this page */
       case 'photoPage': closePop(); editPhoto(null, { page: arg }); break;   /* a page of Edit photo (adjust, filters, looks, effects, plain) */
       case 'filters': openPanel('filters'); break;
       case 'effects': openPanel('effects'); break;
@@ -4139,17 +4169,18 @@
     var L = [];
     function add(tab, o) { o.tab = tab; L.push(o); }
     add('file', { cmd: 'newDesign', icon: 'plus', t: 'New design', d: 'Start fresh with a blank page' });
-    if (cmds.startChooser) add('file', { cmd: 'startChooser', icon: 'sparkle', t: 'What are you making?', d: 'Pick a job, get the right sizes' });
     add('file', { cmd: 'openPhoto', icon: 'image', t: 'Open photo…', d: 'Edit a photo from this device', k: 'Ctrl O' });
-    if (rawCmd('rawOpen')) add('file', { cmd: 'rawOpen', icon: 'image', t: 'Open RAW photo…', d: 'Develop a camera RAW file' });
-    if (rawCmd('hdrMerge')) add('file', { cmd: 'hdrMerge', icon: 'layers', t: 'Merge to HDR…', d: 'Blend bracketed shots into one' });
-    add('file', { cmd: 'importProject', icon: 'file', t: 'Import a design file…', d: 'Open a design pack or design file' });
     add('file', { cmd: 'projects', icon: 'projects', t: 'Your designs', d: 'Everything saved on this device' });
+    if (cmds.startChooser) add('file', { cmd: 'startChooser', icon: 'sparkle', t: 'What are you making?', d: 'Pick a job, get the right sizes' });
+    /* more: under a "More" heading, after what everyone needs */
+    add('file', { cmd: 'importProject', icon: 'file', t: 'Import a design file…', d: 'A design you saved as a file before', more: 1 });
+    if (rawCmd('rawOpen')) add('file', { cmd: 'rawOpen', icon: 'image', t: 'Open RAW photo…', d: 'An unprocessed photo from a camera', more: 1 });
+    if (rawCmd('hdrMerge')) add('file', { cmd: 'hdrMerge', icon: 'layers', t: 'Merge to HDR…', d: 'Blend a dark and a bright shot into one', more: 1 });
     var ho = handoverRole();
-    if (ho && cmds.handoverSend) add('file', ho === 'agents' ? { cmd: 'handoverSend', icon: 'share', t: 'Open in my studio', d: 'A copy on justedit.io, after a check', off: none && why } : { cmd: 'handoverSend', icon: 'share', t: 'Send to agent studio', d: 'A copy on agents.justedit.io, after a check', off: none && why });
+    if (ho && cmds.handoverSend) add('file', ho === 'agents' ? { cmd: 'handoverSend', icon: 'share', t: 'Open in my studio', d: 'A copy on justedit.io, after a check', more: 1, off: none && why } : { cmd: 'handoverSend', icon: 'share', t: 'Send to agent studio', d: 'A copy on agents.justedit.io, after a check', more: 1, off: none && why });
     add('save', { cmd: 'checkpoint', icon: 'save', t: 'Save a version', d: 'A named copy you can go back to', k: 'Ctrl S', off: none && why });
     add('save', { cmd: 'history', icon: 'history', t: 'Version history', d: 'See and restore earlier versions' });
-    add('save', { cmd: 'exportProject', icon: 'file', t: 'Download a copy of the file', d: 'A design pack (.jepack) to back up or move', off: none && why });
+    add('save', { cmd: 'exportProject', icon: 'file', t: 'Download a copy of the file', d: 'A backup you can open on any device', off: none && why });
     if (LE.design) {
       add('save', { cmd: 'saveDesignFile', icon: 'save', t: 'Save as an open design file', d: 'Readable JSON for code and tools', off: none && why });
       add('save', { cmd: 'shareTemplate', icon: 'share', t: 'Share as a template link', d: 'A link others can open and remix', off: none && why });
@@ -4174,12 +4205,12 @@
     add('help', { cmd: 'shortcuts', icon: 'keyboard', t: 'Keyboard shortcuts', d: 'Every key on one sheet', k: '?' });
     add('help', { cmd: 'trustPanel', icon: 'shield', t: 'Privacy proof', d: 'See that nothing leaves this device' });
     if (window.LEWelcome) add('help', { cmd: 'welcome', icon: 'sparkle', t: 'Show the welcome again', d: 'Privacy, photo sources and offline use' });
-    if (window.LEAgent) add('help', { cmd: 'agentMode', icon: 'sparkle', t: 'Agent mode…', d: 'Let an AI agent drive the editor' });
-    if (rawCmd('rawLicence')) add('help', { cmd: 'rawLicence', icon: 'file', t: 'Camera RAW licence', d: 'The licence of the RAW engine' });
+    if (window.LEAgent) add('help', { cmd: 'agentMode', icon: 'sparkle', t: 'Agent mode…', d: 'Let an AI agent drive the editor', more: 1 });
+    if (rawCmd('rawLicence')) add('help', { cmd: 'rawLicence', icon: 'file', t: 'Camera RAW licence', d: 'The licence of the RAW engine', more: 1 });
     add('help', { href: '../recipes/', icon: 'recipes', t: 'Recipe library', d: 'Ready-made looks and edits' });
     add('help', { href: '../pdf-studio/', icon: 'file', t: 'Go to PDF Studio', d: 'Sign, fill, merge and convert PDFs' });
     add('help', { href: '../', icon: 'home', t: 'JustEdit home', d: 'Every tool and studio', home: 1 });
-    return L;
+    return L.filter(function (o) { return !o.more; }).concat(L.filter(function (o) { return o.more; }));
   }
   function mmCard(o) {
     var tag = o.href ? 'a' : 'button';
@@ -4204,7 +4235,7 @@
         MM_TABS.map(function (t, i) { return '<button type="button" role="tab" id="sx-mm-tab-' + t[0] + '" data-mm-tab="' + t[0] + '" aria-controls="sx-mm-panel" aria-selected="' + (t[0] === tab) + '" tabindex="' + (t[0] === tab ? 0 : -1) + '" title="' + t[1] + ' (' + (i + 1) + ')">' + t[1] + '</button>'; }).join('') +
       '</div>' +
       '<div class="sx-mm-panel" id="sx-mm-panel" role="tabpanel" aria-labelledby="sx-mm-tab-' + tab + '">' +
-        '<div class="sx-mm-grid">' + items.map(mmCard).join('') + '</div>' +
+        '<div class="sx-mm-grid">' + items.filter(function (o) { return !o.more; }).map(mmCard).join('') + '<h3 class="sx-mm-sub">More</h3>' + items.filter(function (o) { return o.more; }).map(mmCard).join('') + '</div>' +
         '<p class="sx-mm-none" hidden>No commands match.</p>' +
       '</div></div>';
     openPop(el, html, { cls: 'sx-pop-app', label: 'Menu', focus: false });
@@ -4227,6 +4258,7 @@
     m.querySelector('[role="tabpanel"]').setAttribute('aria-labelledby', 'sx-mm-tab-' + tab);
     var n = 0;
     [].forEach.call(m.querySelectorAll('.sx-mm-card'), function (c) { var on = c.getAttribute('data-tab') === tab; c.hidden = !on; if (on) c.style.setProperty('--n', n++); });
+    m.querySelector('.sx-mm-sub').hidden = !m.querySelector('.sx-mm-sub ~ .sx-mm-card[data-tab="' + tab + '"]');
     mmIndicator(m);
     mmEnter(m, dir);
     try { localStorage.setItem(MM_KEY, tab); } catch (e) {}
@@ -4250,6 +4282,7 @@
     var q = text.trim().toLowerCase();
     if (!q) { mmShow(m, m.getAttribute('data-tab'), 0); return; }
     m.classList.add('is-search');
+    m.querySelector('.sx-mm-sub').hidden = true;
     var words = q.split(/\s+/), n = 0;
     [].forEach.call(m.querySelectorAll('.sx-mm-card'), function (c) {
       var hay = c.getAttribute('data-q');
@@ -4521,12 +4554,20 @@
     AUTO.opts = null; AUTO.prev = null;
     openPanel('photo', Object.assign({}, opts || {}));
   }
+  /* The photo "Edit photo" means when nothing is selected: the design's own photo, or the only one on the page. */
+  function pagePhoto() {
+    if (!S.project) return null;
+    var b = baseLayer();
+    if (b) return b.id;
+    var ims = scene.layers().filter(function (l) { return l.type === 'image' && l.src && !l.model3d && !l.hidden; });
+    return ims.length === 1 ? ims[0].id : null;
+  }
   function pinPanel() {
     S.pinned = S.pinned === S.panel ? null : S.panel;
     var b = E.panelHead.querySelector('[data-cmd="pinPanel"]');
-    if (b) b.setAttribute('aria-pressed', String(!!S.pinned && S.pinned === S.panel));
+    if (b) { b.setAttribute('aria-pressed', String(!!S.pinned && S.pinned === S.panel)); var bt = b.querySelector('span'); if (bt) bt.textContent = S.pinned ? 'Pinned' : 'Pin'; }
     if (S.pinned) { AUTO.opts = null; AUTO.prev = null; }
-    toast(S.pinned ? 'Panel pinned: selecting on the canvas keeps it open.' : 'Panel unpinned.', { ms: 2200 });
+    toast(S.pinned ? 'Pinned. This panel stays open.' : 'Unpinned.', { ms: 2200 });
   }
   function layerCount() { return scene._doc && scene._doc.layers ? scene._doc.layers.length : 0; }
   /* ---------- Quiet chrome during a gesture (speed plan S1) ----------
@@ -5200,7 +5241,9 @@
     var m = TOOL_MAP[t];
     var id = typeof m === 'string' ? m : m[0];
     var opts = typeof m === 'string' ? {} : m[1];
-    openPanel(id, opts);
+    /* a link may carry a search (the site search's "Free photos of beach": ?tool=free-photos&find=beach) */
+    var pq = id === 'photos' ? (new URLSearchParams(location.search).get('find') || '').slice(0, 80) : '';
+    openPanel(id, pq ? Object.assign({}, opts, { q: pq }) : opts);
     if (opts.crop && S.project) { var b = targetImage(); if (b) startCrop(b.id); }
   }
 

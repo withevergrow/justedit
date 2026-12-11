@@ -407,6 +407,8 @@ html.lsg-locked .sx-coach { display: none; }
 
 /* Notes added with the photo library setup: the one-click setup line, the Openverse tip (dismissable), its daily budget,
    and Openverse's "not endorsed" line under the credits. */
+.lsg-setup-acts { display: flex; gap: 8px; }
+@media (pointer: coarse) { .lsg-setup-acts .btn { min-height: 44px; } }
 .lsg-setup-line, .lsg-nudge { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; }
 .lsg-nudge > span { flex: 1 1 200px; min-width: 0; }
 .lsg-nudge-x { width: 32px; height: 32px; flex: none; margin-left: auto; }

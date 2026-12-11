@@ -460,7 +460,7 @@
   function starts(c) {
     var coarse = c.coarse && c.coarse();
     return [
-      { id: 'open', s: 'open', icon: 'photo', t: 'Open a photo', l: "Edit, cut out, post", primary: true, help: 'home.start.open', run: function () { openPhoto(c); } },
+      { id: 'open', s: 'open', icon: 'photo', t: 'Open a photo', l: "Edit, crop, share", primary: true, help: 'home.start.open', run: function () { openPhoto(c); } },
       { id: 'social', s: 'sizes', icon: 'tpl', t: 'Social post', l: 'Pick a size', help: 'home.start.social', run: function () { sizeSheet(c); } },
       { id: 'cutout', s: 'cutout', icon: 'cut', t: 'Remove a background', l: 'One tap', help: 'home.start.cutout', run: function () { removeBackground(c); } },
       { id: 'invoice', icon: 'doc', t: 'Invoice or quote', l: 'Tax worked out', help: 'home.start.invoice', href: pdfUrl('panel=documents') },

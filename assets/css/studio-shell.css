@@ -108,6 +108,7 @@
 .is-start #sx-head :is(.sx-head-act, .sx-mode) { display: none; }
 /* ...and no "Untitled design" for a design nobody made yet (the privacy status stays: it opens the privacy proof). */
 .sx-no-design #sx-head .sx-name { display: none; }
+.sx-no-design #sx-head .sx-head-search { display: none; }   /* the start screen's own search box is the one search there (the / and Ctrl+K keys still work) */
 #sx-head .sx-home-t { display: none; margin: 0 10px 0 4px; font-size: 16px; --le-wm-ink: var(--side-strong, var(--ink)); }
 .sx-no-design #sx-head .sx-home-t { display: inline; }
 
@@ -279,6 +280,8 @@
 .sx-pop .sx-mm-card:disabled { cursor: default; }
 .sx-pop .sx-mm-card:disabled > :is(.sx-mm-tile, .sx-mm-t, .sx-mm-key) { opacity: 0.42; }
 .sx-pop .sx-mm-card:focus-visible { outline: none; box-shadow: inset 0 0 0 1px var(--line, transparent), 0 0 0 2px var(--surface), 0 0 0 4px var(--focus-ring, var(--accent)); }
+.sx-mm-sub { grid-column: 1 / -1; margin: 8px 2px 0; font-size: 13px; font-weight: 650; color: var(--muted); }
+.sx-mm-sub[hidden] { display: none; }
 .sx-mm-none { margin: 0; padding: 28px 8px; text-align: center; font-size: 13px; color: var(--muted); }
 
 @media (hover: hover) and (pointer: fine) {

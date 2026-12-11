@@ -2506,7 +2506,9 @@ kbd {
   box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
   transition: none;
 }
-.le-top.is-scrolled { box-shadow: var(--shadow-sm); }
+.le-top.is-scrolled { box-shadow: var(--shadow-sm); background: var(--bar-bg); }
+/* Over page text the pill is close to solid: headings showed through it (more so in Safari, whose blur is weaker). */
+@supports (color: color-mix(in srgb, red, blue)) { .le-top.is-scrolled { background: color-mix(in srgb, var(--bar-solid, var(--surface)) 94%, transparent); } }
 @media (min-width: 640px) { .le-top { --le-pill-inset: 12px; } }
 /* The pill floats over the page rather than taking a full-width band of its own: the content reserves the 64 px, so a
    page that opens with a full-width hero has its background run up behind the pill to the top of the window, with no
@@ -2625,8 +2627,15 @@ kbd {
 .le-top :is(a, button):focus-visible { outline: var(--focus-w) solid var(--focus-ring); outline-offset: 2px; }
 /* Phones: logo, the page title once the big one has scrolled away, search, menu. Theme and the primary action live in
    the menu (the drawer). */
+.le-ic-l { display: none; font: 600 11px/1.1 var(--font); letter-spacing: 0; }
+@media (max-width: 639px) {
+  /* No icon-only buttons (docs/UI-CRAFT.md, override 1): the word sits under the icon, as in the studio's header. */
+  .le-top :is(.le-search, .le-icon) { display: inline-flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; width: auto; min-width: 48px; height: 46px; padding: 0 6px; }
+  .le-top .le-theme { display: none; }
+  .le-top .le-ic-l { display: block; white-space: nowrap; }
+}
 .le-theme { display: none; }
-@media (min-width: 480px) { .le-theme { display: inline-grid; } }
+@media (min-width: 640px) { .le-theme { display: inline-grid; } }
 
 @media (min-width: 640px) {
   .le-search {
@@ -4088,9 +4097,9 @@ body.xp-body .sx-pop, .sx-stage.is-dragging ~ .sx-pop, body.is-dragging .sx-pop 
 .le-sx .sx-hero .sx-txt { align-content: center; padding: 18px 22px; }
 .le-sx .sx-hero .sx-txt b { font-size: 22px; letter-spacing: -0.02em; }
 .le-sx .sx-hero .sx-txt span { font-size: 14px; -webkit-line-clamp: 3; }
-.le-sx .sx-hero .sx-txt::after { content: "Enter to open"; margin-top: 8px; font: 600 12px/1 var(--font); color: var(--accent, #6B4EFF); }
+@media (hover: hover) { .le-sx .sx-hero .sx-txt::after { content: "Enter to open"; margin-top: 8px; font: 600 12px/1 var(--font); color: var(--accent, #6B4EFF); } }
 .le-sx .sx-has-local .sx-hero .sx-txt::after { content: none; }
-.le-sx .sx-has-local .sx-sec:first-child .sx-row:first-child > a::after { content: "Enter to open"; font: 600 12px/1 var(--font); color: var(--accent, #6B4EFF); }
+@media (hover: hover) { .le-sx .sx-has-local .sx-sec:first-child .sx-row:first-child > a::after { content: "Enter to open"; font: 600 12px/1 var(--font); color: var(--accent, #6B4EFF); } }
 /* Guides: compact rows. */
 .le-sx .sx-rows { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 4px 12px; }
 .le-sx .sx-row > a { display: grid; gap: 4px; padding: 8px 12px; border-radius: 12px; }
