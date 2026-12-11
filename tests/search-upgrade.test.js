@@ -225,6 +225,18 @@ cases['help centre: the gradient pin and guide previews with a picture and area'
   await page.close();
 };
 
+cases['home on a phone: the Search button opens a search box that can be seen and typed in'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/', 'phone');
+  await page.waitForTimeout(800);
+  await page.locator('header [aria-label*="earch"]:visible').first().tap();
+  await page.waitForSelector('dialog.le-sx[open] input');
+  await page.waitForFunction(() => getComputedStyle(document.querySelector('dialog.le-sx')).opacity === '1', null, { timeout: 3000 });
+  h.assert(await page.evaluate(() => { const i = document.querySelector('dialog.le-sx input'), r = i.getBoundingClientRect(); return document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2) === i; }), 'nothing lies over the box');
+  await page.keyboard.type('sign pdf');
+  h.assert.equal(await page.inputValue('dialog.le-sx input'), 'sign pdf', 'it has the focus');
+  h.assert.noErrors(page);
+};
+
 cases['phone: quick search and the header search keep the pin, no Expert features, nothing wider than the screen'] = async ({ browser, base, h }) => {
   const page = await studio(browser, base, h, 'phone');
   await quickOpen(page);
