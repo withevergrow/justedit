@@ -1,0 +1,316 @@
+'use strict';
+/* The look of a wait (docs/FEEDBACK.md, "What a person sees"): on a slow device it must be plain, in one look, that
+   something is happening, at the place the person is looking.
+   - a tapped card shows a 28 px spinner ring on a disc, a sweep and a running bar; a button shows a spinner beside its
+     label (or in its place when there is no room) and keeps its size; real progress is a percentage in the button;
+   - measured in pixels: the pressed card or button has visibly changed 200 ms after the tap, on dark, light, photo and
+     coloured cards, keeps moving until the work is done, and is back as it was afterwards;
+   - nothing is shown for work that ends within 120 ms; once shown it stays at least 300 ms;
+   - in the studio the words are a pill at the foot of the canvas with the share done, and a sweep lies on the page;
+   - real moments (an element tile, an AI row, a stock photo, a filter) on a slowed device and link pass the same measure;
+   - the studio shows its shape before any script has arrived; reduced motion pulses instead of turning. */
+const cases = {};
+const ready = (page) => page.waitForFunction(() => window.LE && LE.fb && document.querySelector('link[data-le-feedback]') && document.querySelector('link[data-le-feedback]').sheet, null, { timeout: 20000 });
+
+/* How many pixels differ between two PNG shots (a sum of channel differences over 24 counts). */
+async function diff(page, a, b) {
+  return page.evaluate(async ([a, b]) => {
+    const load = (s) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.src = 'data:image/png;base64,' + s; });
+    const [ia, ib] = await Promise.all([load(a), load(b)]);
+    const c = document.createElement('canvas'); c.width = ia.width; c.height = ia.height;
+    const x = c.getContext('2d', { willReadFrequently: true });
+    x.drawImage(ia, 0, 0); const da = x.getImageData(0, 0, c.width, c.height).data;
+    x.clearRect(0, 0, c.width, c.height); x.drawImage(ib, 0, 0); const db = x.getImageData(0, 0, c.width, c.height).data;
+    let n = 0;
+    for (let i = 0; i < da.length; i += 4) if (Math.abs(da[i] - db[i]) + Math.abs(da[i + 1] - db[i + 1]) + Math.abs(da[i + 2] - db[i + 2]) > 24) n++;
+    return n;
+  }, [a.toString('base64'), b.toString('base64')]);
+}
+const clipOf = (b) => ({ x: Math.max(0, Math.floor(b.x)), y: Math.max(0, Math.floor(b.y)), width: Math.max(1, Math.floor(b.width)), height: Math.max(1, Math.floor(b.height)) });
+const shot = (page, clip) => page.screenshot({ clip, animations: 'allow' });
+
+async function bench(browser, base, h, vp, opts) {
+  const page = await h.open(browser, base, '/image-compressor/', vp || 'phone', opts);
+  await ready(page);
+  await page.evaluate(() => {
+    const box = document.createElement('div');
+    box.id = 'fbx';
+    box.style.cssText = 'position:fixed;inset:0;z-index:99;background:var(--bg,#fff);padding:12px;display:flex;flex-wrap:wrap;gap:10px;align-content:flex-start;align-items:flex-start';
+    const cards = [['dark', '#111', '#fff'], ['light', '#fff', '#111'], ['photo', 'url(/assets/photos/collage/arch-01.jpg) center/cover', '#fff'], ['gold', '#E8B93C', '#111'], ['blue', '#0369DA', '#fff']];
+    box.innerHTML = cards.map((c) => '<button type="button" id="c-' + c[0] + '" style="width:110px;height:120px;border:0;border-radius:14px;background:' + c[1] + ';color:' + c[2] + '">Card</button>').join('') +
+      '<button type="button" id="c-row" style="width:340px;height:64px;border:0;border-radius:14px;background:var(--surface,#fff);color:inherit;text-align:left;padding:0 16px">Remove background</button>' +
+      '<button type="button" class="btn btn-primary" id="b-primary">Download</button><button type="button" class="btn btn-secondary" id="b-second">Add photos</button><button type="button" class="btn btn-ghost" id="b-ghost">Reset</button>' +
+      '<button type="button" class="btn btn-primary" id="b-icon"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m0 0l-4-4m4 4l4-4M4 21h16"/></svg> Save</button>';
+    document.body.appendChild(box);
+    window.__ms = 1500;
+    box.addEventListener('click', (e) => { const b = e.target.closest('button'); if (b) LE.fb.busy(b, new Promise((r) => setTimeout(r, window.__ms))); });
+  });
+  await page.waitForTimeout(300);
+  return page;
+}
+
+cases['a waiting card shows a 28 px ring on a disc, a sweep and a bar; a button a spinner beside its label; no size changes; progress is a percentage'] = async ({ browser, base, h }) => {
+  for (const vp of ['phone', 'desktop']) {
+    const page = await bench(browser, base, h, vp);
+    const read = (id) => page.evaluate((id) => {
+      const el = document.getElementById(id), o = [...document.querySelectorAll('.le-fb:not(.is-out)')].filter((x) => { const a = x.getBoundingClientRect(), b = el.getBoundingClientRect(); return Math.abs(a.left - b.left) < 6 && Math.abs(a.top - b.top) < 6 && Math.abs(a.width - b.width) < 12; })[0];
+      if (!o) return null;
+      const s = o.querySelector('s'), sr = s.getBoundingClientRect(), ring = getComputedStyle(s, '::after'), er = el.getBoundingClientRect();
+      const rg = document.createRange(), tn = [...el.childNodes].filter((n) => n.nodeType === 3 && n.nodeValue.trim())[0]; rg.selectNode(tn); const tr = rg.getBoundingClientRect(), svg = el.querySelector('svg'), ir = svg && svg.getBoundingClientRect();
+      return { cls: o.className, op: +getComputedStyle(o).opacity, disc: Math.round(sr.width), ring: Math.round(sr.width - 2 * parseFloat(ring.top)), spin: ring.animationName, sweep: o.querySelector('u') ? getComputedStyle(o.querySelector('u')).animationName : getComputedStyle(o, '::after').animationName, bar: getComputedStyle(o.querySelector('i')).animationName,
+        inside: sr.left >= er.left - 1 && sr.right <= er.right + 1 && sr.top >= er.top - 1 && sr.bottom <= er.bottom + 1, overText: sr.right > tr.left + 1 && sr.left < tr.right - 1, onIcon: !!ir && Math.abs(sr.left + sr.width / 2 - ir.left - ir.width / 2) < 2, mid: Math.abs(sr.left + sr.width / 2 - er.left - er.width / 2) < 2, w: el.offsetWidth, hgt: el.offsetHeight, text: el.textContent.trim() };
+    }, id);
+    for (const id of ['c-dark', 'c-photo', 'c-row', 'b-primary', 'b-second', 'b-icon']) {
+      const size = await page.evaluate((id) => { const e = document.getElementById(id); return [e.offsetWidth, e.offsetHeight]; }, id);
+      await page.locator('#' + id).click();
+      await page.waitForTimeout(330);
+      const o = await read(id);
+      h.assert(o && o.op > 0.9 && o.spin === 'le-fb-spin' && o.inside, vp + ' ' + id + ': a turning spinner inside the control: ' + JSON.stringify(o));
+      h.assert(o.w === size[0] && o.hgt === size[1], vp + ' ' + id + ': the size is steady');
+      if (/^c-/.test(id)) {
+        const small = id === 'c-row';   /* a row is 64 px high: its ring is the smaller one, 22 px */
+        h.assert(/is-card/.test(o.cls) && o.ring >= (small ? 20 : 26) && o.ring <= 30 && o.disc >= (small ? 32 : 40) && /^le-(fb-sweep|wave-a)$/.test(o.sweep) && o.bar === 'le-fb-run', vp + ' ' + id + ': a ring on a disc, a sweep and a running bar: ' + JSON.stringify(o));
+        h.assert(id === 'c-row' ? !o.mid : o.mid, vp + ' ' + id + ': the ring is ' + (id === 'c-row' ? 'at the end of a row' : 'in the middle of a card'));
+      } else if (id === 'b-icon') h.assert(o.onIcon && !o.overText, vp + ' b-icon: the spinner is over the icon, clear of the label: ' + JSON.stringify(o));
+      else h.assert(!o.overText || /is-mid/.test(o.cls), vp + ' ' + id + ': the spinner is beside the label, or takes its place: ' + JSON.stringify(o));
+    }
+    /* real progress: the label becomes the share done and comes back */
+    await page.evaluate(() => { window.__ms = 1200; });
+    await page.waitForFunction(() => !LE.fb.pending().length);
+    await page.locator('#b-ghost').click();
+    await page.waitForTimeout(250);
+    const w0 = await page.evaluate(() => { const b = document.getElementById('b-ghost'), w = b.offsetWidth; LE.fb.progress(b, 0.4); return w; });
+    const mid = await page.evaluate(() => { const b = document.getElementById('b-ghost'); return { t: b.textContent.trim(), w: b.offsetWidth }; });
+    h.assert(mid.t === '40%' && mid.w === w0, vp + ': the button says 40% at the same width: ' + JSON.stringify(mid));
+    await page.waitForFunction(() => !LE.fb.pending().length && document.getElementById('b-ghost').textContent.trim() === 'Reset', null, { timeout: 5000 });
+    h.assert.noErrors(page);
+    await page.context().close();
+  }
+};
+
+cases['in pixels: every card and button has visibly changed 200 ms after the tap, keeps moving, and is back as it was when the work is done'] = async ({ browser, base, h }) => {
+  for (const theme of ['light', 'dark']) {
+    const page = await bench(browser, base, h, 'phone', { colorScheme: theme });
+    for (const [id, min] of [['c-dark', 500], ['c-light', 500], ['c-photo', 500], ['c-gold', 500], ['c-blue', 500], ['c-row', 400], ['b-primary', 80], ['b-second', 80], ['b-ghost', 60], ['b-icon', 80]]) {
+      const loc = page.locator('#' + id), clip = clipOf(await loc.boundingBox());
+      await page.mouse.move(2, 800);
+      const a = await shot(page, clip);
+      const t0 = Date.now();
+      await loc.tap();
+      await page.waitForTimeout(Math.max(0, 200 - (Date.now() - t0)));
+      const b = await shot(page, clip);
+      await page.waitForTimeout(140);
+      const c = await shot(page, clip);
+      const seen = await diff(page, a, b), moving = await diff(page, b, c);
+      h.assert(seen >= min, theme + ' ' + id + ': only ' + seen + ' pixels had changed 200 ms after the tap (at least ' + min + ')');
+      h.assert(moving >= 12, theme + ' ' + id + ': the wait does not move (' + moving + ' pixels between two looks)');
+      await page.waitForFunction(() => !LE.fb.pending().length && !document.querySelector('.le-fb'), null, { timeout: 6000 });
+      await page.waitForTimeout(160);
+      const z = await diff(page, a, await shot(page, clip));
+      h.assert(z < 12, theme + ' ' + id + ': the control is not back as it was (' + z + ' pixels)');
+    }
+    h.assert.noErrors(page);
+    await page.context().close();
+  }
+};
+
+cases['nothing is shown for work that ends within 120 ms; once shown it stays at least 300 ms; a tick closes a wait that put something on the canvas'] = async ({ browser, base, h }) => {
+  const page = await bench(browser, base, h, 'desktop');
+  await page.evaluate(() => {
+    window.__seen = 0;
+    const tick = () => { [...document.querySelectorAll('.le-fb')].forEach((o) => { if (+getComputedStyle(o).opacity > 0.05) window.__seen++; }); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+    window.__ms = 90;
+  });
+  await page.locator('#b-primary').click();
+  await page.waitForTimeout(500);
+  h.assert.equal(await page.evaluate(() => window.__seen), 0, 'work of 90 ms shows no wait at all');
+  await page.evaluate(() => { window.__ms = 190; window.__t = []; const b = document.getElementById('c-dark'); b.addEventListener('pointerup', () => { const t0 = performance.now(), look = () => { const o = [...document.querySelectorAll('.le-fb')].some((x) => +getComputedStyle(x).opacity > 0.5); window.__t.push([Math.round(performance.now() - t0), o ? 1 : 0]); if (performance.now() - t0 < 900) requestAnimationFrame(look); }; look(); }); });
+  await page.locator('#c-dark').click();
+  await page.waitForTimeout(1100);
+  const t = await page.evaluate(() => window.__t), on = t.filter((x) => x[1]);
+  h.assert(on.length > 3, 'work of 190 ms is shown: ' + JSON.stringify(t.slice(0, 12)));
+  const span = on[on.length - 1][0] - on[0][0];
+  h.assert(span >= 280 && span < 650, 'once shown, the wait stays about 300 ms (it was ' + span + ' ms)');
+  h.assert(await page.evaluate(() => !LE.fb.pending().length && !document.getElementById('c-dark').hasAttribute('aria-busy')), 'the control itself is free as soon as the work ends');
+  h.assert.noErrors(page);
+  await page.context().close();
+};
+
+cases['studio: the words are a pill at the foot of the canvas with the share done, a sweep lies on the page, a tick ends it, phone and desktop'] = async ({ browser, base, h }) => {
+  for (const vp of ['phone', 'desktop']) {
+    const page = await h.studioWithSample(browser, base, vp);
+    await ready(page);
+    await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); c.scene.select([]); });
+    await page.waitForTimeout(400);
+    await page.evaluate(() => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.id = 'fbt'; b.className = 'btn btn-ghost'; b.textContent = 'Clean up';
+      document.getElementById('sx-tool').appendChild(b);
+      b.addEventListener('click', () => { LE.fb.busy(b, new Promise((r) => { window.__done = r; }), { label: 'Removing background' }); });
+    });
+    await page.locator('#fbt').click({ force: true });
+    await page.waitForSelector('.le-fb-note.is-pill', { timeout: 4000 });
+    await page.evaluate(() => LE.fb.progress(document.getElementById('fbt'), 0.45));
+    const st = await page.evaluate(() => {
+      const n = document.querySelector('.le-fb-note.is-pill'), r = n.getBoundingClientRect(), s = document.getElementById('sx-stage').getBoundingClientRect(), sw = document.querySelector('.le-fb.is-sweep'), pg = window.LEStudio.scene.pageRect(), q = sw && sw.getBoundingClientRect();
+      const under = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+      return { text: n.textContent, spin: getComputedStyle(n.querySelector('s'), '::after').animationName, inStage: r.left >= s.left && r.right <= s.right && r.bottom <= s.bottom + 1 && r.top > s.top + s.height / 2, mid: Math.abs(r.left + r.width / 2 - s.left - s.width / 2) < 3, pe: getComputedStyle(n).pointerEvents,
+        through: !!under && !under.closest('.le-fb-note'), sweep: !!q && Math.abs(q.left - pg.left) < 3 && Math.abs(q.width - pg.width) < 3 && getComputedStyle(sw, '::after').animationName === 'le-fb-sweep', sweepPe: sw ? getComputedStyle(sw).pointerEvents : '' };
+    });
+    h.assert(/^Removing background… 45%$/.test(st.text) && st.spin === 'le-fb-spin', vp + ': the pill says what and how far, with the spinner: ' + JSON.stringify(st));
+    h.assert(st.inStage && st.mid, vp + ': the pill is at the foot of the canvas, in the middle: ' + JSON.stringify(st));
+    h.assert(st.pe === 'none' && st.through, vp + ': the pill takes no touches');
+    h.assert(st.sweep && st.sweepPe === 'none', vp + ': a sweep lies on the page and takes no touches: ' + JSON.stringify(st));
+    await page.evaluate(() => { window.LEStudio.addText ? window.LEStudio.scene.add({ type: 'text', text: 'Done', x: 40, y: 40, size: 48 }) : 0; window.__done(); });
+    await page.waitForFunction(() => !document.querySelector('.le-fb-note:not(.is-sr)') && !document.querySelector('.le-fb.is-sweep:not(.is-out)') && !LE.fb.pending().length, null, { timeout: 5000 });
+    h.assert(await page.evaluate(() => !document.querySelector('.le-fb-at')), vp + ': nothing is left on the canvas');
+    h.assert.noErrors(page);
+    await page.context().close();
+  }
+};
+
+/* Real moments, slowed 4x with every request held 1.2 s: the pressed thing must pass the same measure. */
+cases['real moments on a slow device: an element tile, an AI row, a stock photo, a text layout and the Download button change at once and keep moving'] = async ({ browser, base, h }) => {
+  const list = [['elements', '#sx-panel .sx-tile.el-item', 300], ['ai', '#sx-panel .ai-go', 400], ['uploads', '#sx-panel .ph-cell', 400], ['text', '#sx-panel .tl-card', 400], ['', '#sx-head [data-cmd=export]', 60]];
+  const page = await h.studioWithSample(browser, base, 'phone');
+  await ready(page);
+  const cdp = await page.context().newCDPSession(page);
+  let hold = false;
+  await page.route('**/*', async (r) => { if (hold) await new Promise((res) => setTimeout(res, 1200)); r.fallback().catch(() => {}); });
+  const seenAll = [];
+  for (const [panel, sel, min] of list) {
+    await page.evaluate(() => { const c = window.LEStudio, t = c.scene.layers().filter((l) => l.type === 'image')[0]; if (t) c.scene.select([t.id]); });
+    if (panel) await h.openPanel(page, panel); else await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); });
+    await page.waitForTimeout(900);
+    const loc = page.locator(sel).filter({ visible: true }).first();
+    await loc.scrollIntoViewIfNeeded().catch(() => {});
+    await page.waitForTimeout(300);
+    const clip = clipOf(await loc.boundingBox());
+    const a = await shot(page, clip);
+    hold = true;
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
+    const pt = { x: clip.x + Math.min(clip.width / 2, 300), y: clip.y + clip.height / 2 };
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [pt] });
+    await page.waitForTimeout(50);
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    await page.waitForTimeout(200);
+    const b = await shot(page, clip);
+    const busy = await page.evaluate(() => LE.fb.pending().length);
+    await page.waitForTimeout(120);
+    const c = await shot(page, clip);
+    await cdp.send('Emulation.setCPUThrottlingRate', { rate: 1 });
+    const seen = await diff(page, a, b), moving = await diff(page, b, c);
+    seenAll.push(sel + ' ' + seen + '/' + moving + (busy ? ' busy' : ''));
+    h.assert(seen >= min, sel + ': only ' + seen + ' pixels of the pressed control (or what replaced it) had changed about 200 ms after the tap');
+    if (busy) h.assert(moving >= 12, sel + ': it says it is working but nothing moves (' + moving + ' pixels)');
+    hold = false;
+    await page.waitForFunction(() => !LE.fb.pending().length, null, { timeout: 30000 });
+    h.assert.equal(await page.evaluate(() => LE.fb.stats.dog), 0, sel + ': the wait ended by itself');
+    await page.keyboard.press('Escape');
+    await page.evaluate(() => { const c = window.LEStudio; if (c.closeModal) try { c.closeModal(); } catch (e) {} });
+    await page.waitForTimeout(400);
+  }
+  await page.context().close();
+};
+
+cases['the studio shows its shape before any script has arrived, and the shape goes when the studio is there; reduced motion pulses'] = async ({ browser, base, h }) => {
+  for (const vp of ['phone', 'desktop']) {
+    const ctx = await browser.newContext({ viewport: h.VIEWPORTS[vp], isMobile: h.VIEWPORTS[vp].isMobile, hasTouch: h.VIEWPORTS[vp].hasTouch, serviceWorkers: 'block' });
+    await ctx.route(/\.js(\?|$)/, (r) => r.abort());
+    const page = await ctx.newPage();
+    await page.goto(base + '/studio/', { waitUntil: 'load' }).catch(() => {});
+    const st = await page.evaluate(() => {
+      const b = document.getElementById('sx-boot'), r = b.getBoundingClientRect(), say = b.querySelector('.sx-boot-say'), sr = say.getBoundingClientRect(), shape = [...b.querySelectorAll('.skel')].filter((x) => x.getClientRects().length)[0];
+      const top = document.elementFromPoint(sr.left + sr.width / 2, sr.top + sr.height / 2);
+      return { w: r.width, hgt: r.height, say: say.textContent, sayIn: sr.width > 60 && sr.bottom <= innerHeight && (top === say || say.contains(top) || getComputedStyle(b).pointerEvents === 'none'), spin: getComputedStyle(say.querySelector('.le-orb > span > span')).animationName, dots: say.querySelectorAll('.le-orb i').length, shape: shape ? Math.round(shape.getBoundingClientRect().height) : 0, sweep: shape ? getComputedStyle(shape, '::after').animationName : '', head: getComputedStyle(document.getElementById('sx-head'), '::before').content !== 'none' };
+    });
+    h.assert(st.w > 300 && st.hgt > 300 && st.shape > 80 && st.sweep === 'le-skel-sweep', vp + ': the page shape is there and sweeps before any script: ' + JSON.stringify(st));
+    h.assert(st.say === 'Opening the studio…' && st.sayIn && st.spin === 'le-orb-turn' && st.dots === 22 && st.head, vp + ': it says what is happening, with the thinking orb turning, and the top bar has its shape: ' + JSON.stringify(st));
+    await ctx.close();
+    const page2 = await h.open(browser, base, '/studio/', vp);
+    await page2.waitForFunction(() => window.LEStudio && window.LEStudio.scene);
+    h.assert(await page2.evaluate(() => !document.getElementById('sx-boot').getClientRects().length), vp + ': the shape is gone once the studio is there');
+    await page2.context().close();
+  }
+  const page = await bench(browser, base, h, 'phone', { reducedMotion: 'reduce' });
+  await page.locator('#c-photo').click();
+  await page.waitForTimeout(300);
+  const rm = await page.evaluate(() => { const o = document.querySelector('.le-fb.is-card'); return { spin: getComputedStyle(o.querySelector('s'), '::after').animationName, sweep: getComputedStyle(o, '::after').display }; });
+  h.assert(rm.spin === 'le-fb-pulse' && rm.sweep === 'none', 'reduced motion: the ring pulses and nothing sweeps: ' + JSON.stringify(rm));
+  await page.context().close();
+};
+
+/* The thinking orb and the wave (assets/js/le-orb.js, assets/css/le-orb.css): asked for the first time something thinks. */
+cases['the thinking orb: not loaded until something thinks, 22 dots that turn and breathe by transform and opacity alone, a tick at the end, small files'] = async ({ browser, base, h }) => {
+  const fs = require('fs'), path = require('path'), zlib = require('zlib'), ROOT = path.resolve(__dirname, '..');
+  const gz = (f) => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
+  h.assert(gz('assets/js/le-orb.js') + gz('assets/css/le-orb.css') <= 5.5 * 1024, 'the orb and the wave together are ' + (gz('assets/js/le-orb.js') + gz('assets/css/le-orb.css')) + ' bytes gzip (budget 5.5 KB for both files)');
+  const src = fs.readFileSync(path.join(ROOT, 'assets/js/le-orb.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'assets/css/le-orb.css'), 'utf8');
+  h.assert(!/requestAnimationFrame\(function \w* ?\(\) \{[^}]*requestAnimationFrame|getImageData|getContext|backdrop-filter|filter: blur/.test(src), 'no frame loop, no canvas, no blur and no backdrop filter');
+  const page = await bench(browser, base, h, 'phone');
+  h.assert(await page.evaluate(() => !window.LE.orb && !document.querySelector('script[src*="le-orb"]')), 'the orb is not loaded before anything thinks');
+  await page.evaluate(() => { document.getElementById('c-row').setAttribute('data-fb-think', ''); window.__ms = 2500; });
+  await page.locator('#c-row').click();
+  await page.waitForFunction(() => window.LE.orb && document.querySelector('.le-fb s.is-orb .le-orb i') && document.querySelector('.le-fb-note s.is-orb .le-orb i'), null, { timeout: 8000 });
+  const st = await page.evaluate(() => {
+    const o = document.querySelector('.le-fb s.is-orb .le-orb'), turn = getComputedStyle(o.firstChild.firstChild), cs = getComputedStyle(o), r = o.getBoundingClientRect(), host = o.parentNode.getBoundingClientRect();
+    return { dots: o.querySelectorAll('i').length, turn: turn.animationName, breathe: cs.animationName, w: Math.round(r.width / (new DOMMatrix(cs.transform).a || 1)), mid: Math.abs(r.left + r.width / 2 - host.left - host.width / 2) < 2, ring: getComputedStyle(o.parentNode, '::after').display, pill: !!document.querySelector('.le-fb-note s.is-orb .le-orb') };
+  });
+  h.assert(st.dots === 22 && st.turn === 'le-orb-turn' && st.breathe === 'le-orb-breathe' && st.mid && st.ring === 'none' && st.pill, 'an AI wait carries the orb on the control and in the pill, in place of the ring: ' + JSON.stringify(st));
+  const kf = await page.evaluate(() => { const out = []; [...document.styleSheets].forEach((s) => { if (!/le-orb/.test(s.href || '')) return; [...s.cssRules].forEach((r) => { if (r.type === 7) [...r.cssRules].forEach((k) => { for (let i = 0; i < k.style.length; i++) out.push(k.style[i]); }); }); }); return [...new Set(out)]; });
+  h.assert(kf.length && kf.every((p) => p === 'transform' || p === 'opacity'), 'only transform and opacity are animated: ' + kf.join(', '));
+  await page.evaluate(() => { const o = LE.orb(null, 'searching', 40); o.id = 'ox'; document.getElementById('fbx').appendChild(o); LE.orb.done(o); });
+  await page.waitForTimeout(400);
+  const dn = await page.evaluate(() => { const o = document.getElementById('ox'); return { tick: getComputedStyle(o, '::after').content !== 'none', gone: +getComputedStyle(o.firstChild).opacity < 0.1, size: o.offsetWidth }; });
+  h.assert(dn.tick && dn.gone && dn.size === 40, 'done: the ball draws in and a tick takes its place: ' + JSON.stringify(dn));
+  /* any picture can wear the wave: LE.fb.wave */
+  await page.evaluate(() => { window.__hw = LE.fb.wave(document.getElementById('c-photo'), { small: true, text: 'Enhancing' }); window.__hw.setProgress(0.3); });
+  await page.waitForSelector('#c-photo > .le-wave.is-own.is-fine.is-on', { timeout: 4000 });
+  const wv = await page.evaluate(() => { const c = document.getElementById('c-photo'), w = c.querySelector('.le-wave'), a = c.getBoundingClientRect(), b = w.getBoundingClientRect(); return { fit: Math.abs(a.left - b.left) < 1 && Math.abs(a.width - b.width) < 1 && Math.abs(a.height - b.height) < 1, text: c.querySelector('.le-wave-pill').textContent, pe: getComputedStyle(w).pointerEvents }; });
+  h.assert(wv.fit && wv.text === 'Enhancing… 30%' && wv.pe === 'none', 'LE.fb.wave covers a picture, says how far, takes no touches: ' + JSON.stringify(wv));
+  await page.evaluate(() => window.__hw.stop());
+  await page.waitForFunction(() => !document.querySelector('#c-photo .le-wave, #c-photo .le-wave-pill'), null, { timeout: 2000 });
+  h.assert.noErrors(page);
+  await page.context().close();
+  const rm = await bench(browser, base, h, 'phone', { reducedMotion: 'reduce' });
+  const still = await rm.evaluate(() => new Promise((res) => LE.fb.kit(() => { const o = LE.orb(null, '', 28); document.getElementById('fbx').appendChild(o); requestAnimationFrame(() => res({ turn: getComputedStyle(o.firstChild.firstChild).animationName, pulse: getComputedStyle(o).animationName })); })));
+  h.assert(still.turn === 'none' && still.pulse === 'le-orb-pulse', 'reduced motion: it holds still and pulses gently: ' + JSON.stringify(still));
+  await rm.context().close();
+};
+
+cases['the wave: one overlay exactly over the layer being worked on (its size, turn and corners), no touches, a pill with the share done, a last pass when done'] = async ({ browser, base, h }) => {
+  for (const vp of ['phone', 'desktop']) {
+    const page = await h.studioWithSample(browser, base, vp);
+    await ready(page);
+    const id = await page.evaluate(() => { const c = window.LEStudio; if (c.S.panel) c.closePanel(); const l = c.scene.layers().filter((x) => x.type === 'image')[0]; return l.id; });
+    await page.evaluate((id) => { const s = window.LEStudio.scene; if (s.update) s.update(id, { rotation: 12, radius: 20 }); else if (s.patch) s.patch(id, { rotation: 12, radius: 20 }); s.select([]); }, id);
+    await page.waitForTimeout(400);
+    await page.evaluate((id) => { window.__w = LE.aiWorkingLayer(window.LEStudio, id, { text: 'Removing the background on this device' }); window.__w.setProgress(0.45); }, id);
+    await page.waitForSelector('.le-wave.is-own.is-on', { timeout: 8000 });
+    await page.waitForTimeout(350);
+    const st = await page.evaluate((id) => {
+      const c = window.LEStudio, l = c.scene.layer(id), z = c.scene.zoom(), wv = document.querySelector('.le-wave.is-own'), r = c.scene.screenRect(id), q = wv.getBoundingClientRect(), pill = document.querySelector('.le-wave-pill'), pr = pill.getBoundingClientRect(), cs = getComputedStyle(wv);
+      const m = new DOMMatrix(cs.transform), under = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2);
+      return { rot: Math.round(Math.atan2(m.b, m.a) * 180 / Math.PI), want: Math.round(l.rotation || 0), w: Math.abs(wv.offsetWidth - l.w * z) < 2, hgt: Math.abs(wv.offsetHeight - l.h * z) < 2, over: Math.abs(q.left - r.left) < 3 && Math.abs(q.top - r.top) < 3 && Math.abs(q.width - r.width) < 4, radius: parseFloat(cs.borderRadius), wantR: (l.radius || 0) * z,
+        pe: cs.pointerEvents, through: !!under && !under.closest('.le-wave, .le-wave-pill'), band: getComputedStyle(wv.firstChild).animationName, dots: getComputedStyle(wv.firstChild.firstChild).animationName, canvas: !!wv.querySelector('canvas'), text: pill.textContent, mid: Math.abs(pr.left + pr.width / 2 - r.left - r.width / 2) < 3, orb: !!pill.querySelector('.le-orb i'), old: !!document.querySelector('.le-shim') };
+    }, id);
+    h.assert(st.over && st.w && st.hgt && st.rot === st.want && Math.abs(st.radius - st.wantR) < 1.5, vp + ': the wave has the layer\'s place, size, turn and corners: ' + JSON.stringify(st));
+    h.assert(st.pe === 'none' && st.through && !st.canvas && !st.old, vp + ': it takes no touches, draws on no canvas, and the older overlay is not used: ' + JSON.stringify(st));
+    h.assert(st.band === 'le-wave-a' && st.dots === 'le-wave-b', vp + ': the band glides and the dots stand still under it: ' + JSON.stringify(st));
+    h.assert(st.text === 'Removing the background on this device… 45%' && st.mid && st.orb, vp + ': the pill says what and how far, with the orb: ' + JSON.stringify(st));
+    /* it follows the canvas when the view changes */
+    await page.evaluate(() => { const s = window.LEStudio.scene; if (s.zoomTo) s.zoomTo(s.zoom() * 0.8); else if (s.setZoom) s.setZoom(s.zoom() * 0.8); window.dispatchEvent(new Event('resize')); });
+    await page.waitForTimeout(500);
+    const follow = await page.evaluate((id) => { const r = window.LEStudio.scene.screenRect(id), q = document.querySelector('.le-wave.is-own').getBoundingClientRect(); return Math.abs(q.left - r.left) < 3 && Math.abs(q.width - r.width) < 4; }, id);
+    h.assert(follow, vp + ': the wave follows the layer when the view changes');
+    await page.evaluate(() => window.__w.done());
+    await page.waitForTimeout(150);
+    h.assert(await page.evaluate(() => { const w = document.querySelector('.le-wave.is-own'); return !!w && w.classList.contains('is-done') && getComputedStyle(w.firstChild).animationIterationCount === '1'; }), vp + ': done plays one last pass');
+    await page.waitForFunction(() => !document.querySelector('.le-wave, .le-wave-pill'), null, { timeout: 3000 });
+    h.assert.noErrors(page);
+    await page.context().close();
+  }
+};
+
+module.exports = cases;

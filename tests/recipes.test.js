@@ -518,8 +518,16 @@ cases['/recipes/studio/ look cards are large before and after previews, with and
 
 cases['/recipes/studio/ the working overlay shows while a look renders and leaves nothing behind'] = async ({ browser, base, h }) => {
   const page = await studioWithSample(browser, base, h, 'desktop');
-  h.assert(!(await page.evaluate(() => !!window.LE.aiShimmer)), 'the overlay is not loaded before it is needed');
-  /* Watch every overlay: record when one is put on the page. */
+  h.assert(!(await page.evaluate(() => !!window.LE.aiShimmer)), 'the older overlay is not loaded');
+  /* The page's own overlay is the shared wave now (assets/js/le-orb.js, docs/FEEDBACK.md). Watch every one put on the page. */
+  await page.evaluate(() => new Promise((ok) => LE.fb.kit(ok)));
+  await page.evaluate(() => {
+    window.__wv = { attached: 0, shown: 0 };
+    const real = LE.wave;
+    LE.wave = Object.assign(function (t, o) { window.__wv.attached++; return real(t, Object.assign({}, o, { delay: 0 })); }, real);
+    new MutationObserver((ms) => ms.forEach((m) => m.addedNodes.forEach((n) => { if (n.nodeType === 1 && n.classList.contains('le-wave')) window.__wv.shown++; }))).observe(document.body, { childList: true, subtree: true });
+  });
+  /* The older canvas overlay stays in the tree for pages without le-feedback.js; it is checked directly below. */
   await page.evaluate(() => new Promise((ok) => { const s = document.createElement('script'); s.src = '../../assets/js/le-ai-shimmer.js'; s.onload = ok; document.head.appendChild(s); }));
   await page.evaluate(() => {
     window.__shim = { attached: 0, shown: 0 };
@@ -529,7 +537,8 @@ cases['/recipes/studio/ the working overlay shows while a look renders and leave
   });
   await pickLook(page, 'x-noir');
   await wait(400);
-  const r = await page.evaluate(() => ({ attached: window.__shim.attached, shown: window.__shim.shown, left: document.querySelectorAll('[data-le-shimmer], .le-shim-cv').length, live: LE.aiShimmer.count() }));
+  await wait(900);
+  const r = await page.evaluate(() => ({ attached: window.__wv.attached, shown: window.__wv.shown, left: document.querySelectorAll('[data-le-shimmer], .le-shim-cv, .le-wave, .le-wave-pill').length, live: LE.aiShimmer.count() }));
   h.assert(r.attached >= 1 && r.shown >= 1, 'an overlay was attached during the render: ' + JSON.stringify(r));
   h.assert(r.left === 0 && r.live === 0, 'no overlay or canvas is left after: ' + JSON.stringify(r));
   /* Directly: a canvas over the photo while it runs, the pill text, gone after stop(). */

@@ -10,18 +10,24 @@ never as tags, so no page waits for them.
 | Moment | What happens | Where |
 |---|---|---|
 | Press | The control gives a little (scale 0.97; wide cards and rows 0.985) in the same frame, by CSS `:active` alone. Controls that already press by `transform` keep their own amount. On a phone sheet it dims instead (a control that changes size under the finger can lose the next tap). | stylesheet |
-| Waiting | If the work is not finished, the control itself shows it within 150 ms: a soft veil and a moving bar in the control's own ink colour, laid over it. Its size and label stay. It is `aria-busy`, and a second press does not start the work again. | script |
-| After 1 s | One plain sentence next to the control: what is happening ("Downloading collage…", "Reading your file…", "Preparing your file…", "Opening the page…"), or real progress when the feature gives it ("3 of 12"). | script |
+| Waiting, a card | If the work is not finished after 120 ms, the tapped card, tile, picture or row itself shows it: a soft dim, a light sweep, a 28 px spinner ring (brand blue on a white disc, so it reads on dark, light, coloured cards and photos) and a running bar along its foot. It stays until the result is there, then a tick. A row carries the ring at its end. | script |
+| Waiting, a button | The same veil and bar in the button's own ink, and the spinner inside the button: over its icon, or beside its label where there is room, or in the label's place. The size never changes. With real progress the label is the share done ("40%"). It is `aria-busy`, and a second press does not start the work again. | script |
+| After half a second | One plain sentence with the spinner: what is happening ("Downloading collage…", "Reading your file…", "Removing background… 45%"), with real progress when the feature gives it. In the studios it is a pill at the foot of the canvas (the lowest part of it that nothing covers; it takes no touches), and a light sweep lies on the layer the work is for, or on the page. A press on the rail keeps its words beside it. Elsewhere the words are next to the control. | script |
+| Opening the studio | The page's first paint already has the studio's shape: a top bar, the rail or tabs, a page (or the start cards) under a sweep and "Opening the studio…" with the spinner. It is markup and CSS (`#sx-boot`, studio-shell.css "Before the scripts"), shown while the top bar is still empty, so no script has to arrive first or take it away. | page |
+| Thinking | Where JustEdit is thinking (an AI job, a model on its way, a studio opening) the ring gives way to the thinking orb: a small ball of 22 dots that turns and breathes, looks about while it searches, and draws in to a tick when done. Ordinary cards and buttons keep the ring. | `le-orb.js`, `le-orb.css` |
+| A picture being worked on | The wave lies exactly over that picture (a layer on the canvas with its size, turn and corners, a preview, a card, a page thumbnail): a fine field of dots, a soft band of light gliding across on a slant with a fainter one behind it, tinted blue to violet to warm, a thin lit edge, and a pill with the orb, the words and the share done. When the result lands it makes one last quicker pass and fades; on failure or Stop it only fades. It takes no touches. | `le-orb.js`, `le-orb.css` |
 | After 8 s | A calmer line ("Still working. A slow connection or an older phone takes longer.") and **Stop** when the job can be stopped (page changes can; a feature passes `stop`). | script |
 | Done | A tick over the control's icon (or on its corner) for about 900 ms; a copy says "Copied" in the label; a short vibration on Android. A new layer on the studio page gets a ring for a moment. | script |
 | Failed | The control comes back, a red wash and one shake, plain words and **Try again**. | script |
 
 Typing, sliders, canvas moves, undo and keyboard shortcuts get nothing added: only pointer presses on controls are
-watched, and a press that finishes at once never shows a wait.
+watched. Work that ends within 120 ms never shows a wait (no flashing); a wait that was shown stays at least 300 ms.
+There is one spinner, one sweep and one bar everywhere; only `transform` and `opacity` move. With reduced motion the
+ring and the canvas wash pulse gently in opacity and nothing sweeps or turns.
 
 ## How it works
 
-- **The overlay is laid at pointerdown, its fade held back 150 ms.** The veil and the bar move by `opacity` and
+- **The overlay is laid at pointerdown, its fade held back 120 ms.** The veil and the bar move by `opacity` and
   `transform` only, so once a frame has gone to the compositor they appear and keep moving even while a long job blocks
   the page's own thread. No handler is delayed to "paint first". 50 ms after the click, if no work is pending, the
   overlay is removed without ever being seen. A hold longer than 120 ms pauses the fade until the finger lifts.
@@ -76,6 +82,31 @@ watched, and a press that finishes at once never shows a wait.
 - **Screen readers**: `aria-busy` on the control; one polite live region says the 1 s sentence, the 8 s sentence, a
   failure, and a done word. Nothing else is announced.
 
+## The thinking orb and the wave
+
+Both live in one small kit, `assets/js/le-orb.js` and `assets/css/le-orb.css` (about 5 KB gzip together), which no page
+links: `le-feedback.js` fetches it the first time something thinks or a picture is worked on (`LE.fb.kit(fn)`), and
+until it is here the ring turns and the plain sweep runs. The studio's first paint carries the orb's markup and a few
+rules of its own in studio-shell.css, so it needs no extra file.
+
+- **Orb**: `LE.orb(el, state, size)` (state `''` working or `'searching'`; 20 to 56 px; colour is `currentColor`),
+  `LE.orb.done(el)`. The dots are placed on a sphere by 3D transforms; only `transform` and `opacity` are animated, so
+  it keeps turning while the page's thread is busy. It rests when off screen. Reduced motion: still, a gentle pulse.
+  A wait shows it by itself when the pressed control is inside `.ai-card` or `[data-fb-think]`, or the feature passes
+  `{ think: true }`. The idea is from github.com/yogesharc/thinking-orbs (MIT); none of its code is used.
+- **Wave**: `LE.fb.wave(target, { text, delay, rect, box, small, before })` gives `{ setProgress, setText, done, stop }`.
+  `rect()` (a client rect) covers one layer instead of the whole target and `box()` adds its own size, turn and corner
+  radius; the studio's `LE.aiWorkingLayer(c, id, opts)` passes both. It is placed again on touch, scroll, resize and a
+  few times a second, never per frame. Three layers of CSS, no canvas, no blur, no backdrop filter. Every
+  `LE.fb.stale` preview, every waiting card and the sweep on the canvas wear the same look once the kit is here.
+  It replaces the canvas overlay of `le-ai-shimmer.js`, which stays only as the fallback for a page without
+  `le-feedback.js`.
+- `LE.fb.label('Opening “Name”')` gives the wait of the control that was just pressed its words (false if there is none).
+- When the pressed control leaves the page (its sheet closes) with the work still going, the wait moves to the canvas:
+  the wave on the page and the pill, until the result is there.
+- A handler that keeps the page's thread busy for seconds straight after the tap leaves no frame for any overlay on a
+  slow phone. Such a handler must use `LE.fb.run(el, fn)`, which paints one frame of the wait and then starts.
+
 ## For features
 
 ```js
@@ -84,7 +115,8 @@ LE.fb.run(el, fn, opts);            // busy at once, one frame painted, then fn 
 LE.fb.track(promise, el);           // the same without options; without el, the control that was just pressed
 LE.fb.progress(el, 0.25, '3 of 12'); // real progress only; null for unknown; el null: the control last pressed
 LE.fb.ok(el, 'Saved');  LE.fb.fail(el, 'That file could not be read.', retryFn);
-LE.fb.stale(previewEl, promise);    // the old picture stays, dimmed under a sweep, until the new one is ready
+LE.fb.stale(previewEl, promise);    // the old picture stays, dimmed under the wave, until the new one is ready
+LE.fb.wave(pictureEl, { text: 'Enhancing on this device' });   // -> { setProgress, setText, done, stop }
 LE.fb.work(previewEl, true);        // the same for code with a busy flag; false lifts it
 LE.fb.redraw(previewEl, draw);      // draws on the page's thread: at once, or after a frame of sweep if it took over 150 ms last time
 LE.fb.pop(el);  LE.fb.ring(rect);   // a new item
@@ -108,3 +140,11 @@ for images, and `LE.fb.stale` for previews.
 - `--browser webkit` runs the same presses in WebKit (no throttle there; a held mouse button stands in for the finger).
 - `node tests/qa/feedback-shots.js` photographs every state, light and dark, phone and desktop.
 - `node tests/run.js feedback` is the fast version and the behaviour tests.
+- `node tests/run.js loading-look` measures the look in pixels: 200 ms after a tap the pressed card or button (dark,
+  light, photo, coloured; real studio tiles, AI rows, photos, layouts and Download on a slowed device) has visibly
+  changed, keeps moving until the work ends and is back as it was; the pill, the sweep, the 300 ms minimum and the
+  studio's first paint.
+- `node tests/qa/loading-strips.js --vp phone|desktop [--browser webkit] [--tag after]` records what a person sees in
+  about sixty slow moments (opening the studio, a 12 MP photo, AI jobs, templates, downloads, the PDF Studio) as rows
+  of frames with the time of the first change and the longest stretch in which nothing moved. `--old dir` serves
+  earlier copies of files for a "before".
