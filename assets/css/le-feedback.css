@@ -18,11 +18,32 @@
   :where(.sx-pop.is-sheet, #sx-panel-body, .ps-panel) :where(button, a[href], [role="button"], [data-cmd]):where(:not(:disabled)):where(:active, [data-le-down]) { scale: none; filter: opacity(0.7); }
 }
 
-/* Waiting: a veil and a moving bar laid over the very thing that was pressed (its size, corners and ink colour are set
-   inline). It is put on screen at the press with its fade held back 150 ms (--d), so a job that blocks the page still
-   gets its busy state on time; a job that finishes first never shows it. */
-.le-fb { position: fixed; inset: auto; z-index: 2147483000; box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; pointer-events: none; contain: strict; opacity: 0; animation: le-fb-in 90ms linear var(--d, 150ms) forwards; }
-.le-fb::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.07; }
+/* Waiting: a veil, a spinner and a moving bar laid over the very thing that was pressed (its size, corners and ink colour
+   are set inline). It is put on screen at the press with its fade held back 120 ms (--d), so a job that blocks the page
+   still gets its busy state on time; a job that finishes first never shows it. */
+.le-fb { position: fixed; inset: auto; z-index: 2147483000; box-sizing: border-box; margin: 0; padding: 0; border: 0; background: none; overflow: hidden; pointer-events: none; contain: strict; opacity: 0; animation: le-fb-in 80ms linear var(--d, 120ms) forwards; }
+.le-fb::before { content: ""; position: absolute; inset: 0; background: currentColor; opacity: 0.12; }
+/* The one spinner: a ring with a quarter in full ink, turning. In a button it sits on a disc of the button's own colour
+   (--c), over its icon or beside its label (--x, --y); on a card it is 28 px, brand blue, on a white disc in the middle,
+   so it reads on a dark, a light, a coloured card and on a photo alike. */
+.le-fb > s, .le-fb-note > s { position: absolute; left: var(--x, 50%); top: var(--y, 50%); width: 22px; height: 22px; margin: -11px 0 0 -11px; border-radius: 50%; background: var(--c, transparent); text-decoration: none; }
+.le-fb > s::after, .le-fb-note > s::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, currentColor 24%, transparent); border-top-color: currentColor; animation: le-fb-spin 0.8s linear infinite; }
+.le-fb > s.is-orb::after, .le-fb-note > s.is-orb::after { display: none; }
+s.is-orb > .le-orb { position: absolute; left: 50%; top: 50%; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); }
+@keyframes le-fb-spin { to { transform: rotate(360deg); } }
+@keyframes le-fb-pulse { from { opacity: 0.4; } to { opacity: 1; } }
+.le-fb.is-mid::before { background: var(--c, currentColor); opacity: 0.8; }
+.le-fb.is-card { color: var(--primary, #0369DA) !important; }
+.le-fb.is-card::before { background: #0B1526; opacity: 0.3; }
+.le-fb.is-card::after, .le-fb.is-sweep::after { content: ""; position: absolute; inset: 0; background: linear-gradient(100deg, transparent 30%, rgba(255, 255, 255, 0.5) 50%, transparent 70%); animation: le-fb-sweep 1.4s linear infinite; }
+.le-fb.is-card > s { width: 44px; height: 44px; margin: -22px 0 0 -22px; background: #fff; box-shadow: 0 0 0 1px rgba(11, 21, 38, 0.08), 0 4px 14px rgba(11, 21, 38, 0.28); }
+.le-fb.is-card > s::after { inset: 8px; border-width: 3.5px; }
+.le-fb.is-card.is-sm > s { width: 34px; height: 34px; margin: -17px 0 0 -17px; }
+.le-fb.is-card.is-sm > s::after { inset: 6px; border-width: 3px; }
+.le-fb.is-card > i { height: 4px; opacity: 1; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.7); }
+/* The canvas while something is on its way to it: a light sweep over the layer (or the page) it will change. */
+.le-fb.is-sweep::before { display: none; }
+.le-fb.is-sweep > i { height: 4px; color: var(--primary, #0369DA); opacity: 1; }
 .le-fb > i { position: absolute; left: 0; right: 0; bottom: 0; height: 3px; background: currentColor; opacity: 0.9; transform-origin: 0 50%; animation: le-fb-run 1.15s cubic-bezier(0.45, 0, 0.55, 1) infinite; }
 .le-fb[dir="rtl"] > i { transform-origin: 100% 50%; animation-direction: reverse; }
 .le-fb.is-out { animation: le-fb-out 110ms linear forwards; }
@@ -45,7 +66,8 @@
 
 /* Done: a tick over the control's icon (or at its end) for about 900 ms. Failed: a red wash, once. New: a ring that fades. */
 .le-fb.is-ok, .le-fb.is-bad, .le-fb.is-new { overflow: visible; contain: layout; animation: le-fb-hold 900ms linear forwards; }
-.le-fb.is-ok::before, .le-fb.is-ok > i, .le-fb.is-bad > i, .le-fb.is-new > i { display: none; }
+.le-fb.is-ok::before, .le-fb.is-ok::after, .le-fb.is-bad::after, .le-fb.is-ok > i, .le-fb.is-bad > i, .le-fb.is-new > i { display: none; }
+.le-fb > b.is-big { width: 32px; height: 32px; margin: -16px 0 0 -16px; }
 .le-fb.is-bad { animation-duration: 600ms; }
 .le-fb.is-bad::before { border-radius: inherit; background: var(--err, #C92F33); opacity: 0.18; }
 .le-fb.is-new { box-shadow: 0 0 0 2px var(--primary, #0369DA), 0 0 0 6px color-mix(in srgb, var(--primary, #0369DA) 24%, transparent); }
@@ -58,6 +80,9 @@
 
 /* What is happening, in plain words: after a second of waiting, next to the control. Also the one live region. */
 .le-fb-note { position: fixed; inset: auto; z-index: 2147483001; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; width: max-content; max-width: min(320px, calc(100vw - 16px)); margin: 0; padding: 8px 12px; border: 0; border-radius: 12px; background: var(--ink, #1D1D1F); color: var(--bg, #fff); box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.4); font: 550 13px/1.35 var(--font, system-ui, sans-serif); font-variant-numeric: tabular-nums; text-align: start; overflow: visible; animation: le-fb-in 140ms linear both; }
+/* While it works the words carry the same spinner, and in a studio they are a pill at the foot of the canvas. */
+.le-fb-note.is-pill { padding-inline-start: 38px; border-radius: 999px; min-height: 36px; }
+.le-fb-note > s { left: 20px; top: 18px; }
 .le-fb-note small { flex-basis: 100%; font-size: 12px; font-weight: 400; opacity: 0.82; }
 /* The words take no touches, only their button does: they can sit over a tab or a tile and it still answers. */
 .le-fb-note { pointer-events: none; }
@@ -70,7 +95,9 @@
 @media (prefers-reduced-motion: reduce) {
   :where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], label):where(:active, [data-le-down]) { scale: none; opacity: 0.8; }
   .le-fb > i { animation: none; transform: none; opacity: 0.5; }
-  .le-fb.is-stale > i { display: none; }
+  .le-fb.is-stale > i, .le-fb.is-card::after, .le-fb.is-sweep::after { display: none; }
+  .le-fb > s::after, .le-fb-note > s::after { animation: le-fb-pulse 0.9s ease-in-out infinite alternate; }
+  .le-fb.is-sweep::before { display: block; background: var(--primary, #0369DA); animation: le-fb-pulse 0.9s ease-in-out infinite alternate; opacity: 0.12; }
   .le-fb.is-p > i { transform: scaleX(var(--p, 0)); transition: none; }
   .le-fb > b, .le-fb > b svg { animation: none; stroke-dashoffset: 0; }
 }

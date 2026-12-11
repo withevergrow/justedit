@@ -360,7 +360,9 @@
       return pick.then(function (m) {
         if (!m) return null;
         busy = true;
-        var tick = setTimeout(function () { c.toast('Opening “' + t.name + '”…', { ms: 1600 }); }, 250);
+        /* the wait says it on the canvas until the design is there (docs/FEEDBACK.md); without it, a toast */
+        var said = window.LE && LE.fb && LE.fb.label && LE.fb.label('Opening “' + t.name + '”');
+        var tick = said ? 0 : setTimeout(function () { c.toast('Opening “' + t.name + '”…', { ms: 1600 }); }, 250);
         return parse(id).then(function (res) {
           if (!res.ok) { showErrors(c, t, res.errors); return null; }
           if (m === 'new' || !c.S.project) return asNew(c, res, t);

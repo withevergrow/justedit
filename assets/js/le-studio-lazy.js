@@ -52,22 +52,29 @@
   M.defer({ id: 'aishimmer', src: JS + 'le-ai-shimmer.js', css: CSS + 'le-ai-shimmer.css', label: 'working overlay' });
   LE.aiWorking = function (target, opts) {
     var h = null, off = false, f = null, tx = null;
-    M.need('aishimmer').then(function () {
-      if (off || !LE.aiShimmer) return;
-      h = LE.aiShimmer.attach(target, opts);
+    var go = function () {
+      if (off || !(LE.wave || LE.aiShimmer)) return;
+      h = LE.wave ? LE.wave(target, opts) : LE.aiShimmer.attach(target, opts);
       if (tx) h.setText(tx);
       if (f != null) h.setProgress(f);
-    }, function () {});
+    };
+    /* The shared wave (le-orb.js, docs/FEEDBACK.md) when the feedback script is here; else the older dotted overlay. */
+    if (LE.fb && LE.fb.kit) LE.fb.kit(go); else M.need('aishimmer').then(go, function () {});
     return {
       setProgress: function (v) { f = v; if (h) h.setProgress(v); },
       setText: function (t) { tx = t; if (h) h.setText(t); },
-      stop: function () { off = true; if (h) h.stop(); h = null; }
+      stop: function () { off = true; if (h) h.stop(); h = null; },
+      /* the result is there: one last pass of the light, then it fades */
+      done: function () { off = true; if (h) (h.done || h.stop)(); h = null; }
     };
   };
   LE.aiWorkingLayer = function (c, id, opts) {
     var host = c && c.E && c.E.sceneEl;
     if (!host || !c.scene || !c.scene.screenRect) return LE.aiWorking(null);
-    return LE.aiWorking(host, Object.assign({ rect: function () { return c.scene.screenRect(id); } }, opts || {}));
+    var l = c.scene.layer ? c.scene.layer(id) : null;
+    return LE.aiWorking(host, Object.assign({ rect: function () { return c.scene.screenRect(id); },
+      /* the layer's own size, turn and corners (read once: it does not change while it is worked on) */
+      box: function () { var z = c.scene.zoom ? c.scene.zoom() : 0; return l && z && l.w > 0 && l.h > 0 ? { w: l.w * z, h: l.h * z, rot: l.rotation || 0, radius: (l.radius || 0) * z } : null; } }, opts || {}));
   };
   (P._rail = P._rail || []).push({ id: 'ai', label: 'AI tools', icon: 'sparkle', order: 65 });
   M.defer({ id: 'stock', src: JS + 'le-stock.js', label: 'stock photos', rerender: ['apps', 'uploads'] /* (not Elements: it shows no stock photos; a redraw there lost the keyboard place) */, wrap: { uploads: function (o) { return o.tab === 'stock'; } }, idle: 9, features: ['studio.uploads'] });

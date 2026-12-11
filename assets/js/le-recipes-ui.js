@@ -417,6 +417,8 @@
       if (f != null) h.setProgress(f);
     }
     /* Once the overlay's script is here it attaches in the same moment (its own delay keeps quick jobs from flickering). */
+    /* The shared wave (docs/FEEDBACK.md) when the feedback script is here. */
+    if (LE.fb && LE.fb.wave) return LE.fb.wave(box, { text: text, delay: delay == null ? 140 : delay });
     if (LE.aiShimmer) go();
     else if (JS_DIR) LE.lazy(JS_DIR + 'le-ai-shimmer.js').then(go, function () {});
     return {

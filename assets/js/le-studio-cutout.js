@@ -210,7 +210,7 @@
     refresh(c);
     /* The working overlay over the photo on the canvas (le-ai-shimmer.js); the panel keeps its own progress and Cancel. */
     job.shim = LE.aiWorkingLayer ? LE.aiWorkingLayer(c, l.id, { text: 'Removing the background on this device', delay: 120 }) : null;
-    var unshim = function (v) { if (job.shim) job.shim.stop(); job.shim = null; return v; };
+    var unshim = function (v, bad) { if (job.shim) job.shim[bad ? 'stop' : 'done'](); job.shim = null; return v; };
     return remover().then(function (bg) {
       var info = bg.model(model);
       return bg.gate(model, {
@@ -275,7 +275,7 @@
       }
       refresh(c);
       return null;
-    }).then(unshim, function (e) { unshim(); throw e; });
+    }).then(function (v) { return unshim(v); }, function (e) { unshim(0, 1); throw e; });
   }
   function cancel() {
     if (ST.run) ST.run.abort.abort();
