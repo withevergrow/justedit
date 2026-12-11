@@ -684,10 +684,10 @@ const HS = {
     cats: [['popular', 'Popular'], ['edit', 'Edit & Retouch'], ['crop', 'Crop & Resize'], ['effects', 'Effects'], ['convert', 'Convert'], ['make', 'Templates & makers']],
     /* Kinds by entry id (an entry may have several). Anything in a "Templates" or "Quick makers" group is also "make". */
     tags: {
-      popular: ['background-remover', 'photo-editor', 'photo-enhancer', 'object-remover', 'collage-maker', 'social-sizes', 'template-gallery', 'text-on-photos', 'upscale-image', 'passport-size-photo-maker', 'tool:image-compressor', 'tool:image-resizer', 'tool:image-cropper', 'compress-image-to-50kb'],
+      popular: ['background-remover', 'photo-editor', 'photo-enhancer', 'object-remover', 'collage-maker', 'social-sizes', 'template-gallery', 'text-on-photos', 'upscale-image', 'photo-to-sketch', 'passport-size-photo-maker', 'tool:image-compressor', 'tool:image-resizer', 'tool:image-cropper', 'compress-image-to-50kb'],
       edit: ['photo-editor', 'photo-enhancer', 'object-remover', 'photo-backgrounds', 'text-on-photos', 'background-remover', 'font-library', 'brand-kit', 'expert', 'colour-grading', 'portrait-retouching', 'raw-develop', 'hdr-merge', 'product-shadows', 'upscale-image', 'upscale', 'compare', 'redact-photo', 'meme', 'tool:image-filters', 'tool:watermark-image', 'tool:color-picker', 'tool:photo-privacy'],
       crop: ['social-sizes', 'export-every-size', 'thumbnail-maker', 'carousel-maker', 'passport-size-photo-maker', 'resize-signature', 'compress-image-to-10kb', 'compress-image-to-20kb', 'compress-image-to-50kb', 'compress-image-to-100kb', 'compress-image-to-200kb', 'tool:image-compressor', 'tool:image-resizer', 'tool:image-cropper', 'tool:rotate-flip-image', 'upscale'],
-      effects: ['batch-edit', 'colour-grading', 'creative-effects', 'film-looks', 'photo-backgrounds', 'product-shadows', 'frames', 'collage-maker', 'recap-collage', 'photobooth-strip', 'tool:image-filters', 'tool:svg-shape-generator'],
+      effects: ['photo-to-sketch', 'photo-to-painting', 'photo-to-cartoon', 'batch-edit', 'colour-grading', 'creative-effects', 'film-looks', 'photo-backgrounds', 'product-shadows', 'frames', 'collage-maker', 'recap-collage', 'photobooth-strip', 'tool:image-filters', 'tool:svg-shape-generator'],
       convert: ['heic-to-jpg', 'png-to-jpg', 'jpg-to-png', 'webp-to-png', 'webp-to-jpg', 'png-to-webp', 'jpg-to-webp', 'avif-to-jpg', 'tool:image-converter', 'tool:image-to-base64', 'tool:favicon-generator', 'export-every-size', 'open-design-format', 'embed-design', 'template-links'],
     },
     tagGroups: { make: /templates|makers/i },
@@ -1274,6 +1274,9 @@ const INLINE_TOOLS = {
     js: ['le-tool-kit.js', 'le-tool-upscale.js'], loading: 'Getting the upscaler ready…' },
   pdflock: { title: 'Password-protect a PDF here', cta: 'Protect a PDF now', studio: 'Open the PDF Studio', css: ['le-tool-pages.css'],
     js: ['le-tool-kit.js', 'le-tool-pdflock.js'], loading: 'Getting the PDF lock ready…' },
+  /* Photo to art (docs/ART.md): three pages, one tool; each opens on its own group of styles (toolOpts.group). */
+  art: { title: 'Turn a photo into art here', cta: 'Choose a photo now', studio: 'Open the Design Studio', css: ['le-tool-pages.css', 'le-art.css'],
+    js: ['le-tool-kit.js', 'le-tool-art.js'], loading: 'Getting the studio corner ready…' },
 };
 function toolScripts(e) {
   if (!e || !e.tool || !INLINE_TOOLS[e.tool]) return '';
