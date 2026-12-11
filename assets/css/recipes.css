@@ -87,28 +87,39 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
 .rx-strength label b { font-weight: 700; }
 .rx-strength .rx-muted-s { margin: 0; }
 
-/* Look cards: a before and after of the same picture, split down the middle (hover or drag moves the split) */
+/* Look cards: the finished look, whole. With a mouse or the keyboard, a small button shows the original in the card. */
 .rx-looks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+.rx-card { position: relative; min-width: 0; display: grid; align-content: start; }
 .rx-tile { display: grid; gap: 7px; padding: 0; border: 0; background: none; color: var(--ink); text-align: left; cursor: pointer; min-width: 0; }
 .rx-tile-art {
-  --s: 50%; position: relative; display: block; aspect-ratio: var(--rx-card-ar, 4 / 3); border-radius: 12px; overflow: hidden; isolation: isolate;
+  position: relative; display: block; aspect-ratio: var(--rx-card-ar, 4 / 3); border-radius: 12px; overflow: hidden; isolation: isolate;
   background: var(--surface-2); box-shadow: inset 0 0 0 1px var(--border);
   transition: transform 0.2s var(--ease-out, ease);
 }
-/* Skeleton: a soft light sweep across the card until its before and after are drawn (never a flat grey box). */
+/* Skeleton: a soft light sweep across the card until its picture is drawn (never a flat grey box). */
 .rx-tile-art::before { content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(100deg, transparent 25%, var(--rx-sheen, rgba(255, 255, 255, 0.75)) 50%, transparent 75%); transform: translateX(-100%); animation: rx-sweep 1.25s cubic-bezier(0.45, 0, 0.25, 1) infinite; }
 :root[data-theme="dark"] .rx-tile-art { --rx-sheen: rgba(255, 255, 255, 0.09); }
 .rx-tile.is-ready .rx-tile-art::before, .rx-tile.is-failed .rx-tile-art::before { animation: none; opacity: 0; }
 .rx-tile-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 180ms var(--ease-out, ease); }
-.rx-tile-art img.is-after { clip-path: inset(0 0 0 var(--s)); transition: opacity 180ms var(--ease-out, ease), clip-path 0.18s var(--ease-out, ease); }
 .rx-tile.is-ready .rx-tile-art img { opacity: 1; }
-/* the divider is as wide as the picture and slides by transform (--s is a share of that width); the line itself is its left edge */
-.rx-tile-line { position: absolute; top: 0; bottom: 0; left: 0; width: 100%; transform: translateX(var(--s)); opacity: 0; transition: opacity 0.3s, transform 0.18s var(--ease-out, ease); z-index: 1; pointer-events: none; }
-.rx-tile-line::before { content: ""; position: absolute; top: 0; bottom: 0; left: -1px; width: 2px; background: #fff; box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.25), 0 0 8px rgba(0, 0, 0, 0.25); }
-.rx-tile.is-ready .rx-tile-line { opacity: 1; }
-.rx-ba { position: absolute; left: 6px; right: 6px; bottom: 6px; display: flex; justify-content: space-between; pointer-events: none; z-index: 2; opacity: 0; transition: opacity 0.3s; }
-.rx-tile.is-ready .rx-ba { opacity: 1; }
-.rx-ba span { padding: 2px 7px; border-radius: 999px; background: rgba(23, 19, 31, 0.62); color: #fff; font-size: 10.5px; font-weight: 700; letter-spacing: 0.02em; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.rx-tile.is-ready .rx-tile-art img.is-before { opacity: 0; transition-duration: 120ms; }
+.rx-tile.is-ready.is-orig .rx-tile-art img.is-before { opacity: 1; }
+/* Show original: an eye (the cards are too narrow for words: its tooltip and name say it) over the picture's corner, shown on hover and focus; a touch screen has none */
+.rx-over { display: none; }
+@media (hover: hover) and (min-width: 761px) {
+  .rx-over { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: var(--rx-card-ar, 4 / 3); display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px; box-sizing: border-box; pointer-events: none; z-index: 1; }
+  .rx-orig {
+    display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); background: rgba(23, 19, 31, 0.66); color: #fff;
+    cursor: pointer; user-select: none; -webkit-user-select: none; pointer-events: auto; opacity: 0; transition: opacity 140ms var(--ease-out, ease);
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .rx-orig svg { width: 17px; height: 17px; }
+  .rx-tile:not(.is-ready) + .rx-over { visibility: hidden; }
+  .rx-card:hover .rx-orig, .rx-orig:focus-visible, .rx-orig[aria-pressed="true"] { opacity: 1; }
+  .rx-orig:focus-visible { outline: 2px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 4px var(--focus-ring, #3F67D9); }
+  .rx-orig:hover { background: rgba(23, 19, 31, 0.86); }
+  .rx-orig[aria-pressed="true"] { background: #fff; color: #17131F; }
+}
 .rx-tile.is-failed .rx-tile-art::after { content: "Preview not available"; position: absolute; inset: 0; display: grid; place-items: center; padding: 6px; font-size: 11px; color: var(--muted); text-align: center; }
 .rx-tile.is-none .rx-tile-art { background-color: var(--surface-2); }
 .rx-tile[aria-pressed="true"] .rx-tile-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--gold, #C9A54C); }
@@ -133,7 +144,7 @@ body:not(.rx-has-photo) .rx-need-photo { opacity: 0.4; pointer-events: none; }
 @media (prefers-reduced-motion: reduce) {
   .rx-tile-art, .rx-tile-art::before, .rx-sample-pic::before, .rx-tile.is-busy .rx-tile-art::before, .rx-sample.is-busy .rx-sample-pic::before { animation: none; transition: none; }
   .rx-tile-art::before, .rx-sample-pic::before { transform: none; opacity: 0.5; }
-  .rx-tile-art img.is-after, .rx-tile-line, .rx-tb, .rx-chip, .rx-tab, .rx-sample-pic { transition: none; }
+  .rx-tile-art img, .rx-orig, .rx-tb, .rx-chip, .rx-tab, .rx-sample-pic { transition: none; }
   .rx-tile:active .rx-tile-art, .rx-sample:active .rx-sample-pic, .rx-tb:active, .rx-chip:active, .rx-tab:active { transform: none; }
 }
 
@@ -343,8 +354,6 @@ body.rx-opening .rx-sample:not(.is-busy) { opacity: 0.5; pointer-events: none; t
   .rx-tile-name { font-size: 13px; }
   /* A portrait photo: three cards across, so a whole row (picture and name) fits in the sheet */
   .rx-looks.is-tall { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
-  .rx-looks.is-tall .rx-ba { left: 4px; right: 4px; bottom: 4px; }
-  .rx-looks.is-tall .rx-ba span { padding: 2px 5px; }
   .rx-looks.is-tall .rx-tile-name { font-size: 12.5px; }
   .rx-stagebar { padding: 6px; }
   /* the sheet's rounded top overlaps the stage by 18 px: keep the zoom bar clear of it */

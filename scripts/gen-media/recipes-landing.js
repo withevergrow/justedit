@@ -8,7 +8,7 @@
      recipe ld         JSON-LD: CollectionPage, BreadcrumbList, ItemList of every recipe shown, HowTo, FAQPage
      recipe answer     the short answer under the headline (number of recipes)
      recipe hero       the recipe panel beside the hero film: one entry per hero look, and the look buttons
-     recipe signature  eight bold looks, each a before/after on its own photo
+     recipe signature  eight bold looks, each shown finished on its own photo
      recipe moods      one photo in six looks (warm, cool, bright and airy, moody, black and white, film)
      recipe how        a real recipe taken apart
      recipe index      the occasion index
@@ -107,6 +107,17 @@ function pair(o) {
           <input class="rl-ba-range" type="range" min="0" max="100" value="50" aria-label="${esc(o.label)}">
         </div>`;
 }
+/* A recipe card: the finished look only. With a mouse or the keyboard, its button shows the original (fetched then). */
+function one(o) {
+  const [w, h] = webpSize(o.after);
+  return `<div class="rl-one"><img src="../${o.after}" width="${w}" height="${h}" alt="${esc(o.altAfter)}" loading="lazy" decoding="async">
+          <button type="button" class="rl-orig" data-rl-orig="../${o.before}" aria-pressed="false" aria-label="Show original: ${esc(o.name)}" title="Show original">${EYE}<span>Original</span></button></div>`;
+}
+const EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+function packCard(look) {
+  const cover = look.metadata.cover;
+  return one({ before: PHOTOS + cover + '.webp', after: PHOTOS + cover + '-after.webp', name: look.metadata.name, altAfter: look.metadata.name + ' applied at ' + strengthOf(look) + '%' });
+}
 function packPair(look, size, lazy) {
   const cover = look.metadata.cover;
   return pair({ before: PHOTOS + cover + '.webp', after: PHOTOS + cover + '-after.webp', size, lazy,
@@ -150,9 +161,8 @@ function signatureHTML(d, cr) {
     const s = stockInfo(w.metadata.cover);
     const subject = (s.alt || 'The photo').replace(/\.$/, '');
     return `        <article class="rl-sig rl-rv" data-recipe="${w.metadata.id}" style="--d:${i % 4}">
-          ${pair({ before: PHOTOS + 'sig-' + w.metadata.id + '.webp', after: PHOTOS + 'sig-' + w.metadata.id + '-after.webp', size: 'sig', lazy: true,
-            altBefore: subject + ', as shot', altAfter: subject + ', with the ' + w.metadata.name + ' recipe at ' + strengthOf(w) + '%',
-            label: 'Compare ' + w.metadata.name + ': before and after' })}
+          ${one({ before: PHOTOS + 'sig-' + w.metadata.id + '.webp', after: PHOTOS + 'sig-' + w.metadata.id + '-after.webp', name: w.metadata.name,
+            altAfter: subject + ', with the ' + w.metadata.name + ' recipe at ' + strengthOf(w) + '%' })}
           <div class="rl-sig-text">
             <span class="rl-num">${num(i + 1)}</span>
             <h3>${esc(w.metadata.name)}</h3>
@@ -243,7 +253,7 @@ function packHTML(cr) {
         </article>
         <div class="rl-cards">
 ${rest.map((l, j) => `          <article class="rl-card rl-rv" data-recipe="${l.metadata.id}" style="--d:${j + 1}">
-            ${packPair(l, 'sm', true)}
+            ${packCard(l)}
             <h3>${esc(l.metadata.name)}</h3>
             <p>${esc(l.metadata.description)}</p>
             ${chips(l)}

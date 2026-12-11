@@ -112,7 +112,7 @@ cases['Adjust: Brightness, Contrast, Saturation and Warmth in view, the rest in 
   h.assert.noErrors(page);
 };
 
-cases['Filters show the person\'s own photo in every tile; Looks show before and after, with Save and Share at the end'] = async ({ browser, base, h }) => {
+cases['Filters show the person\'s own photo in every tile; Looks show the finished look, with Save and Share at the end'] = async ({ browser, base, h }) => {
   const page = await photo(browser, base, h);
   await h.openPanel(page, 'filters');
   await page.waitForSelector('#sx-panel-body .lk-card');
@@ -121,8 +121,28 @@ cases['Filters show the person\'s own photo in every tile; Looks show before and
   await page.waitForFunction(() => { const a = document.querySelector('#sx-panel-body .lk-card .lk-art'); return a && /url\(/.test(a.style.backgroundImage); }, null, { timeout: 15000 });
   await h.openPanel(page, 'recipes');
   await page.waitForSelector('#sx-panel-body .sxr-card');
-  const split = await page.evaluate(() => { const c = document.querySelector('#sx-panel-body .sxr-card .sxr-art'); return !!(c && c.querySelector('.is-before') && c.querySelector('.is-after') && c.querySelector('.sxr-split')); });
-  h.assert(split, 'a recipe tile is a before and after split');
+  await page.waitForFunction(() => document.querySelectorAll('#sx-panel-body .sxr-card.has-art').length >= 4, null, { timeout: 20000 });
+  const tile = await page.evaluate(() => { const a = document.querySelector('#sx-panel-body .sxr-card .sxr-art'); return { imgs: a.querySelectorAll('img').length, split: document.querySelectorAll('#sx-panel-body .sxr-split').length, clip: getComputedStyle(a.querySelector('img')).clipPath, nested: document.querySelectorAll('#sx-panel-body .sxr-card button button').length }; });
+  h.assert(tile.imgs === 1 && tile.split === 0 && tile.clip === 'none' && tile.nested === 0, 'a recipe tile is the finished look, whole: ' + JSON.stringify(tile));
+  /* The Original button on a tile: hold, click and keyboard show the photo without the look; the look is not applied. */
+  const card = '#sx-panel-body .sxr-card[data-id="golden-hour"]', orig = card + ' .sxr-orig';
+  await page.locator(card).scrollIntoViewIfNeeded();
+  await page.waitForSelector(card + '.has-art');
+  const shows = (v) => page.waitForFunction(([c, v]) => { const i = document.querySelector(c + ' img.is-before'); return i ? i.naturalWidth > 0 && getComputedStyle(i).opacity === (v ? '1' : '0') : !v; }, [card, v], { timeout: 8000 });
+  await page.hover(card);
+  await page.waitForFunction((o) => getComputedStyle(document.querySelector(o)).opacity === '1', orig);
+  h.assert((await page.locator(orig).boundingBox()).height >= 28, 'at least 28 px tall');
+  await page.hover(orig);
+  await page.mouse.down(); await shows(true); await page.waitForTimeout(450);
+  await page.mouse.up(); await shows(false);
+  await page.click(orig); await shows(true);
+  h.assert.equal(await page.getAttribute(orig, 'aria-pressed'), 'true', 'a click keeps the original');
+  await page.click(orig); await shows(false);
+  await page.focus(card + ' .sxr-more'); await page.keyboard.press('Tab');
+  h.assert(await page.evaluate((o) => document.activeElement === document.querySelector(o), orig), 'Tab reaches it');
+  await page.keyboard.press('Enter'); await shows(true);
+  await page.keyboard.press('Enter'); await shows(false);
+  h.assert(!(await page.evaluate(() => !!((window.LEStudio.L(window.__img).adjust || {}).recipe))), 'the look is not applied');
   const end = await page.locator('#sx-panel-body .sxr-endrow button').allInnerTexts();
   h.assert.equal(end.map((t) => t.trim()).join(','), 'Save this look,Share', 'Save this look and Share sit at the end');
   h.assert.noErrors(page);

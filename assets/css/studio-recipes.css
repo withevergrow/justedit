@@ -51,19 +51,28 @@
   box-shadow: inset 0 0 0 1px var(--line, rgba(0, 0, 0, 0.06));
   margin-bottom: 6px;
 }
-.sxr-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.25s var(--ease-out, ease), clip-path 0.3s var(--ease-out, ease); }
+.sxr-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.2s var(--ease-out, ease); }
 .sxr-art img[src] { opacity: 1; }
-.sxr-art .is-after { clip-path: inset(0 0 0 50%); }
+.sxr-art img.is-before { opacity: 0; transition-duration: 120ms; }
+.sxr-card.is-orig .sxr-art img.is-before { opacity: 1; }
 /* the selected photo: its own shape (--sxr-card-ar, le-studio-recipes.js), shown whole */
 .sxr-grid.is-photo .sxr-art img { object-fit: contain; }
-.sxr-split { position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15); transition: left 0.3s var(--ease-out, ease), opacity 0.2s; }
-.sxr-card:not(.has-art) .sxr-split { opacity: 0; }
-@media (hover: hover) and (pointer: fine) {
-  .sxr-card-main:hover .sxr-art .is-after, .sxr-card.is-on .sxr-art .is-after { clip-path: inset(0 0 0 0); }
-  .sxr-card-main:hover .sxr-split, .sxr-card.is-on .sxr-split { left: 0; opacity: 0; }
+/* Show original: an eye (the cards are too narrow for words: its tooltip and name say it) over the picture's corner, shown on hover and focus; a touch screen has none */
+.sxr-over { display: none; }
+@media (hover: hover) and (min-width: 768px) {
+  .sxr-over { position: absolute; top: 0; left: 0; right: 0; aspect-ratio: var(--sxr-card-ar, 4 / 3); display: flex; align-items: flex-end; justify-content: flex-end; padding: 6px; box-sizing: border-box; pointer-events: none; }
+  .sxr-orig {
+    display: grid; place-items: center; width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28); background: rgba(19, 19, 19, 0.62); color: #fff;
+    cursor: pointer; user-select: none; -webkit-user-select: none; pointer-events: auto; opacity: 0; transition: opacity 0.15s;
+    backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
+  }
+  .sxr-orig .sx-ic { width: 17px; height: 17px; }
+  .sxr-card:not(.has-art) .sxr-over { visibility: hidden; }
+  .sxr-card:hover .sxr-orig, .sxr-orig:focus-visible, .sxr-orig[aria-pressed="true"] { opacity: 1; }
+  .sxr-orig:focus-visible { outline: 2px solid #fff; outline-offset: -1px; box-shadow: 0 0 0 4px var(--focus-ring, #3F67D9); }
+  .sxr-orig:hover { background: rgba(19, 19, 19, 0.82); }
+  .sxr-card .sxr-orig[aria-pressed="true"] { background: #fff; color: #17131F; }
 }
-.sxr-card.is-on .sxr-art .is-after { clip-path: inset(0 0 0 0); }
-.sxr-card.is-on .sxr-split { opacity: 0; }
 .sxr-card.is-on .sxr-art { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); }
 .sxr-card.is-flash .sxr-art { animation: sxr-flash 1.2s var(--ease-out, ease) 1; }
 @keyframes sxr-flash { 0%, 40% { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--primary); } 100% { box-shadow: inset 0 0 0 1px var(--line, rgba(0, 0, 0, 0.06)); } }
@@ -79,6 +88,7 @@
   background: rgba(19, 19, 19, 0.55); color: #fff; cursor: pointer; backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
   opacity: 0.92; transition: opacity 0.15s, transform 0.15s;
 }
+.sxr-card .sxr-more, .sxr-card .sxr-orig { color: #fff; } /* over ".sx button { color: inherit }" (dark on dark) */
 .sxr-more:hover { opacity: 1; transform: scale(1.06); }
 .sxr-more:focus-visible { outline: 2px solid #fff; outline-offset: 1px; }
 .sxr-more .sx-ic { width: 18px; height: 18px; }
@@ -118,7 +128,7 @@
 }
 .sxr-compare canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; }
 .sxr-compare .is-after { clip-path: inset(0 0 0 var(--split)); }
-.sxr-compare .sxr-split { left: var(--split); transition: none; }
+.sxr-split { position: absolute; top: 0; bottom: 0; left: var(--split); width: 2px; margin-left: -1px; background: rgba(255, 255, 255, 0.9); box-shadow: 0 0 0 0.5px rgba(0, 0, 0, 0.15); }
 .sxr-compare input[type="range"] { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; cursor: ew-resize; margin: 0; }
 .sxr-compare input[type="range"]:focus-visible + .sxr-tag, .sxr-compare:focus-within { box-shadow: inset 0 0 0 2px var(--primary); }
 .sxr-tag { position: absolute; top: 8px; padding: 3px 8px; border-radius: 99px; background: rgba(19, 19, 19, 0.6); color: #fff; font-size: 11px; font-weight: 700; pointer-events: none; }
@@ -221,7 +231,7 @@
   .sxr-menu-item { min-height: 48px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .sxr-art, .sxr-art img, .sxr-split { animation: none; transition: none; }
+  .sxr-art, .sxr-art img, .sxr-orig { animation: none; transition: none; }
 }
 
 /* Expert looks (recipes 2.0) */

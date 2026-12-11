@@ -567,9 +567,9 @@
   }
 
   /* ---------- Looks tab ----------
-     Each card is a before and after of the same picture: the original on the left, the look on the right, split down the
-     middle (hover or drag across the card to move the split). The picture is the person's photo when one is open, else one
-     of the six sample photos, a different one card to card. Cards draw lazily (in view, one at a time, when the page is
+     Each card shows the finished look only, on the whole picture; with a mouse or the keyboard a small eye button on
+     the card shows the picture without it. The picture is the person's photo when one is open, else one of the six sample
+     photos, a different one card to card. Cards draw lazily (in view, one at a time, when the page is
      idle) on small canvases, cached per look and picture, so scrolling stays smooth. */
   var CARD_W = 360, CARD_H = 270;
   /* With the person's photo open the cards take the photo's own shape (a portrait photo gets portrait cards), drawn whole,
@@ -587,7 +587,7 @@
     return c;
   }
   var thumbs = {};     /* look key -> object URL of the look's picture */
-  var bases = {};      /* picture key -> Promise<{ canvas, url }> (the "before") */
+  var bases = {};      /* picture key -> Promise<{ canvas, url }> (the original) */
   var tq = [], tbusy = false;
   var idleRun = window.requestIdleCallback ? function (f) { requestIdleCallback(f, { timeout: 250 }); } : function (f) { setTimeout(f, 16); };
   function coverCrop(src, w, h) {
@@ -604,7 +604,7 @@
     var key = baseKey(sampleId);
     if (!bases[key]) {
       if (!ST.photo) {
-        /* A sample: the small picture is already the card's size and is its own "before" (no re-encode). The browser's
+        /* A sample: the small picture is already the card's size and is its own original (no re-encode). The browser's
            image cache shares it with the sample buttons and the preload in the page head. */
         var small = sampleUrl(sampleId);
         bases[key] = loadImg(small).then(function (img) { return { canvas: coverCrop(img, CARD_W, CARD_H), url: small }; }, function () {
@@ -637,38 +637,53 @@
   function lookKey(wf, bk) { return bk + '|' + wf.metadata.id + '|' + JSON.stringify(wf.steps).length + '|' + (wf.fx ? JSON.stringify(wf.fx).length : 0); }
   function thumbFor(tile, wf) {
     var sample = tile._sample, bk = baseKey(sample), key = lookKey(wf, bk);
-    if (thumbs[key] != null && bases[bk]) { bases[bk].then(function (b) { showThumb(tile, b.url, thumbs[key]); }); return; }
+    if (thumbs[key] != null) { showThumb(tile, thumbs[key]); return; }
     tq.push(function () {
       if (bk !== baseKey(sample) || !tile.isConnected) return Promise.resolve();
+      if (thumbs[key] != null) { showThumb(tile, thumbs[key]); return Promise.resolve(); }
       return baseFor(sample).then(function (b) {
-        if (thumbs[key] != null) { showThumb(tile, b.url, thumbs[key]); return; }
         return fullLook(wf).then(function (full) {
           return render(b.canvas, lookAt(full, defaultStrength(full)));
         }).then(function (res) {
           return blobUrl(res.canvas).then(function (u) { release(res.canvas); thumbs[key] = u; });
-        }).then(function () { if (bk === baseKey(sample)) showThumb(tile, b.url, thumbs[key]); });
+        }).then(function () { if (bk === baseKey(sample)) showThumb(tile, thumbs[key]); });
       }).catch(function () { tile.classList.add('is-failed'); });
     });
     pumpThumbs();
   }
-  function showThumb(tile, before, after) {
-    var imgs = tile.querySelectorAll('.rx-tile-art img');
-    if (!before || (imgs.length > 1 && !after)) { tile.classList.add('is-failed'); return; }
-    var left = imgs.length;
-    var done = function () { if (!--left) tile.classList.add('is-ready'); };
-    imgs[0].onload = done; imgs[0].src = before;
-    if (imgs[1]) { imgs[1].onload = done; imgs[1].src = after; }
+  function showThumb(tile, url) {
+    if (!url) { tile.classList.add('is-failed'); return; }
+    var img = tile.querySelector('.rx-tile-art img');
+    img.onload = function () { tile.classList.add('is-ready'); };
+    img.src = url;
   }
-  /* Hover or drag across a card to move its before and after line. */
-  function wireSplit(t) {
-    var art = t.querySelector('.rx-tile-art');
-    art.addEventListener('pointermove', function (e) {
-      if (e.pointerType !== 'mouse' && !e.buttons) return;
-      var r = art.getBoundingClientRect();
-      if (r.width) art.style.setProperty('--s', Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * 100) + '%');
+  /* The small eye button on a card: hold it, or click it (Enter on the keyboard), to see the original there; let go,
+     or click again, for the look. It never picks the card. */
+  function wirePeek(btn, show) {
+    var on = false, was = false, at = 0;
+    function set(v) { if (v === on) return; on = v; btn.setAttribute('aria-pressed', String(v)); show(v); }
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      was = on; at = Date.now();
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      set(true);
     });
-    art.addEventListener('pointerleave', function () { art.style.removeProperty('--s'); });
+    btn.addEventListener('pointercancel', function () { set(false); });
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(e.detail ? !was && Date.now() - at < 350 : !on); });
+    return set;
   }
+  /* The original in a card: the card's own base picture, put there the first time it is asked for. */
+  function showOriginal(tile, on) {
+    tile.classList.toggle('is-orig', on);
+    if (!on || tile.querySelector('img.is-before')) return;
+    baseFor(tile._sample).then(function (b) {
+      if (tile.querySelector('img.is-before')) return;
+      var img = document.createElement('img');
+      img.alt = ''; img.className = 'is-before'; img.src = b.url;
+      tile.querySelector('.rx-tile-art').appendChild(img);
+    }, function () {});
+  }
+  var EYE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="3"/></svg>';
   function defaultStrength(wf) { return wf.parameters && wf.parameters[0] && wf.parameters[0].default != null ? wf.parameters[0].default : 100; }
   /* A look alone at a strength, as a composed recipe (for thumbnails). */
   function lookAt(wf, strength) {
@@ -756,9 +771,8 @@
       t.className = 'rx-tile';
       t.dataset.id = wf.metadata.id;
       t.setAttribute('aria-pressed', String(!!ST.look && ST.look.metadata.id === wf.metadata.id));
-      t.setAttribute('aria-label', wf.metadata.name + ', ' + groupLabel(wf) + '. Before and after preview');
-      t.innerHTML = '<span class="rx-tile-art"><img alt="" class="is-before"><img alt="" class="is-after"><i class="rx-tile-line" aria-hidden="true"></i>' +
-        '<span class="rx-ba" aria-hidden="true"><span>Before</span><span>After</span></span>' + (isX(wf) ? '<span class="rx-xtag">Expert</span>' : '') + '</span>' +
+      t.setAttribute('aria-label', wf.metadata.name + ', ' + groupLabel(wf));
+      t.innerHTML = '<span class="rx-tile-art"><img alt="" class="is-after">' + (isX(wf) ? '<span class="rx-xtag">Expert</span>' : '') + '</span>' +
         '<span class="rx-tile-t"><span class="rx-tile-name">' + esc(wf.metadata.name) + '</span><span class="rx-tile-g">' + esc(groupLabel(wf)) + '</span></span>';
       t._wf = wf;
       t._sample = SAMPLES[(i + 1) % SAMPLES.length].id;
@@ -766,12 +780,18 @@
       t.addEventListener('click', function () {
         if (pendingLook === wf.metadata.id) return;
         var m = LE.userRecipes.get(wf.metadata.id) && !R.isBuiltin(wf.metadata.id) ? 'mine' : 'builtin';
+        peek(false);
         var done = lookBusy(wf.metadata.id);
         paintPressed();
         ensurePhoto(wf, t._sample).then(function () { return chooseLook(wf, m); }).then(done, done);
       });
-      wireSplit(t);
-      grid.appendChild(t);
+      /* The Original button sits over the picture, beside the card's own button (never inside it). */
+      var box = document.createElement('div');
+      box.className = 'rx-card';
+      box.appendChild(t);
+      box.insertAdjacentHTML('beforeend', '<span class="rx-over"><button type="button" class="rx-orig" aria-pressed="false" aria-label="Show original: ' + esc(wf.metadata.name) + '" title="Show original">' + EYE + '</button></span>');
+      var peek = wirePeek(box.querySelector('.rx-orig'), function (on) { showOriginal(t, on); });
+      grid.appendChild(box);
       if (tio) tio.observe(t); else thumbFor(t, wf);
     });
     $('rx-looks-empty').hidden = list.length > 0;

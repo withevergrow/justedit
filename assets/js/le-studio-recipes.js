@@ -342,13 +342,15 @@
     ST.cache[key] = url;
     while (ST.cacheKeys.length > 120) delete ST.cache[ST.cacheKeys.shift()];
   }
-  function renderThumb(src, srcKey, steps, cb) {
+  function renderThumb(src, srcKey, steps, cb, first) {
     var key = srcKey + '|' + JSON.stringify(steps);
     if (ST.cache[key]) { cb(ST.cache[key]); return; }
     var token = ST.token;
-    queue.push({
+    queue[first ? 'unshift' : 'push']({
       token: token,
       run: function () {
+        /* Several cards can wait for the same picture: it is drawn once. */
+        if (ST.cache[key]) { cb(ST.cache[key]); return; }
         return LE.applySteps(src, steps).then(function (res) {
           var url = res.canvas.toDataURL('image/jpeg', 0.84);
           release(res.canvas);
@@ -541,28 +543,52 @@
     });
   }
 
-  /* ---------- Recipe list ---------- */
+  /* ---------- Recipe list: each card shows the finished look; its eye button shows the photo without it ---------- */
+  /* The small eye button on a card: hold it, or click it (Enter on the keyboard), to see the original there; let go,
+     or click again, for the look. It never picks the card. */
+  function wirePeek(btn, show) {
+    var on = false, was = false, at = 0;
+    function set(v) { if (v === on) return; on = v; btn.setAttribute('aria-pressed', String(v)); show(v); }
+    btn.addEventListener('pointerdown', function (e) {
+      if (e.button) return;
+      was = on; at = Date.now();
+      try { btn.setPointerCapture(e.pointerId); } catch (err) {}
+      set(true);
+    });
+    btn.addEventListener('pointercancel', function () { set(false); });
+    btn.addEventListener('click', function (e) { e.stopPropagation(); set(e.detail ? !was && Date.now() - at < 350 : !on); });
+    return set;
+  }
+  /* The photo without the recipe, in one card: drawn (once for all cards) the first time it is asked for. */
+  function cardOriginal(c, card, layer, wf, base, on) {
+    card.classList.toggle('is-orig', on);
+    if (!on || card.querySelector('img.is-before')) return;
+    var src = sourceFor(c, layer, wf);
+    renderThumb(src.canvas, src.key, R.lookSteps(base.adjust, base.filter), function (url) {
+      if (card.querySelector('img.is-before')) return;
+      var img = document.createElement('img');
+      img.className = 'is-before'; img.alt = ''; img.src = url;
+      card.querySelector('.sxr-art').appendChild(img);
+    }, true);
+  }
   function cardArt(c, card, layer, wf, base) {
     var src = sourceFor(c, layer, wf);
-    var before = card.querySelector('.is-before'), after = card.querySelector('.is-after');
-    var baseSteps = R.lookSteps(base.adjust, base.filter);
+    var after = card.querySelector('.is-after');
     var res = combine(base, wf, strengthOf(wf));
     var afterSteps = R.lookSteps(res.adjust, res.filter);
-    renderThumb(src.canvas, src.key, baseSteps, function (url) { before.src = url; card.classList.add('has-before'); });
     renderThumb(src.canvas, src.key, afterSteps, function (url) { after.src = url; card.classList.add('has-art'); });
   }
   /* An Expert look's card: drawn through the renderer when it is already here (it is never downloaded for a thumbnail). */
   function cardArtV2(c, card, layer, wf, base) {
-    var src = sourceFor(c, layer, wf), before = card.querySelector('.is-before'), after = card.querySelector('.is-after');
+    var src = sourceFor(c, layer, wf), after = card.querySelector('.is-after');
     var baseSteps = R.lookSteps(base.adjust, base.filter);
-    renderThumb(src.canvas, src.key, baseSteps, function (url) {
-      before.src = url; card.classList.add('has-before');
-      if (!after.getAttribute('src')) { after.src = url; card.classList.add('has-art'); }
-    });
-    if (!(LE.fx && LE.fx.apply)) return;
+    /* Without the renderer, the card shows the photo as it is. */
+    function plain() { renderThumb(src.canvas, src.key, baseSteps, function (url) { if (!after.getAttribute('src')) { after.src = url; card.classList.add('has-art'); } }); }
+    if (!(LE.fx && LE.fx.apply)) { plain(); return; }
     var token = ST.token;
     prepare(c, wf).then(function (rec) {
-      if (token !== ST.token || !rec) return;
+      if (token !== ST.token) return;
+      if (!rec) { plain(); return; }
       var key = src.key + '|fx|' + rec.wf.metadata.id + rec.key + JSON.stringify(baseSteps);
       if (ST.cache[key]) { after.src = ST.cache[key]; card.classList.add('has-art'); return; }
       queue.push({ token: token, run: function () {
@@ -575,7 +601,7 @@
         });
       } });
       pump();
-    }).catch(function () {});
+    }).catch(function () { if (token === ST.token) plain(); });
   }
   function renderList(c, body, o) {
     cancelThumbs();
@@ -642,14 +668,17 @@
       var x2 = isV2(wf);
       var card = c.h('<div class="sxr-card' + (on ? ' is-on' : '') + '" role="listitem" data-id="' + esc(id) + '">' +
         '<button type="button" class="sxr-card-main" aria-pressed="' + !!on + '" aria-label="' + esc((on ? 'Applied: ' : 'Apply ') + wf.metadata.name) + '">' +
-        '<span class="sxr-art"><img class="is-before" alt=""><img class="is-after" alt=""><i class="sxr-split" aria-hidden="true"></i>' + (on ? '<span class="sxr-badge">' + c.ic('check') + '</span>' : '') + (x2 ? '<span class="sxr-tag">Expert</span>' : '') + '</span>' +
+        '<span class="sxr-art"><img class="is-after" alt="">' + (on ? '<span class="sxr-badge">' + c.ic('check') + '</span>' : '') + (x2 ? '<span class="sxr-tag">Expert</span>' : '') + '</span>' +
         '<span class="sxr-name">' + esc(wf.metadata.name) + '</span>' +
         '<span class="sxr-meta">' + esc(yours ? 'Yours' : R.categoryLabel(wf.metadata.category)) + ' · ' + (x2 ? (wf.fx.length ? wf.fx.length + ' effect' + (wf.fx.length === 1 ? '' : 's') : 'Expert look') : wf.steps.length + ' step' + (wf.steps.length === 1 ? '' : 's')) + '</span></button>' +
-        '<button type="button" class="sxr-more" aria-label="More for ' + esc(wf.metadata.name) + '" title="More">' + c.ic('more') + '</button></div>');
+        '<button type="button" class="sxr-more" aria-label="More for ' + esc(wf.metadata.name) + '" title="More">' + c.ic('more') + '</button>' +
+        '<span class="sxr-over"><button type="button" class="sxr-orig" aria-pressed="false" aria-label="Show original: ' + esc(wf.metadata.name) + '" title="Show original">' + c.ic('eye') + '</button></span></div>');
       card._wf = wf;
       card._text = (wf.metadata.name + ' ' + wf.metadata.description + ' ' + wf.metadata.tags.join(' ') + ' ' + R.categoryLabel(wf.metadata.category)).toLowerCase();
       card._mine = yours;
+      var peek = wirePeek(card.querySelector('.sxr-orig'), function (show) { cardOriginal(c, card, layer, wf, base, show); });
       card.querySelector('.sxr-card-main').onclick = function () {
+        peek(false);
         var cur = c.targetImage();
         if (!cur) { c.toast('Select a photo first, then tap a recipe.'); return; }
         if (marker(cur) && marker(cur).id === id) { var s = appliedIn.querySelector('.sxr-applied input[type=range]'); if (s) s.focus(); return; }
