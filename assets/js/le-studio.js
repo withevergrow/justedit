@@ -1970,7 +1970,8 @@
     /* Plain names for buttons other modules add (spec §5.6). */
     html += fireAll('toolbar-add', kind, l).replace('>Make field<', '>Make it fillable<').replace('<span>Redact</span>', '<span>Hide parts</span>');
     var custom = fire('toolbar', kind, l);
-    if (typeof custom === 'string') html = custom + (/data-cmd="(tbMore|more)"/.test(custom) ? '' : tb('tbMore', 'more', 'More', { pri: 0, hidden: true, popup: 'menu' }));
+    /* 'toolbar-keep': chips that stay on a toolbar a module draws itself (Back to background, le-studio-bgkeep.js). */
+    if (typeof custom === 'string') html = custom + fireAll('toolbar-keep', kind, l) + (/data-cmd="(tbMore|more)"/.test(custom) ? '' : tb('tbMore', 'more', 'More', { pri: 0, hidden: true, popup: 'menu' }));
     /* Same toolbar as before (an autosave, a re-select): leave the DOM alone so keyboard focus and hover stay put. */
     if (html === S.tbHtml && kind === E.tool.getAttribute('data-kind') && E.tool.childElementCount) { fitToolbar(); return; }
     var act = document.activeElement;

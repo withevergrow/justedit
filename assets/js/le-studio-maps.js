@@ -96,7 +96,8 @@
   /* ---------- State of the open maker ---------- */
   function fresh() {
     return { theme: 'original', show: { labels: true, roads: true, buildings: true, water: true, parks: true, pois: true }, font: '', aspect: 'square', shape: 'ellipse',
-      pins: [], pinStyle: 'classic', join: false, credit: true, center: [-0.1276, 51.5072], zoom: 12, bearing: 0, place: 'London', vw: 0, editId: null, brand: null };
+      pins: [], pinStyle: 'classic', join: false, credit: true, center: [-0.1276, 51.5072], zoom: 12, bearing: 0, place: 'London', vw: 0, editId: null, brand: null,
+      colors: null, thick: 1, bg: false, pageAr: 1 };
   }
   var ST = fresh();
   var live = null;   /* { map, host, stage, ... } of the preview on screen */
@@ -104,10 +105,15 @@
 
   function fontOf() { var t = G.theme(ST.theme); return ST.font || (t && t.font) || 'Inter'; }
   function styleNow() {
-    var pinsGeo = G.pinsGeo(ST.pins, G.palette(ST.theme, ST.brand).pin);
-    return G.style(ST.theme, { show: ST.show, font: fontOf(), brand: ST.brand, pins: pinsGeo, route: ST.join && ST.pins.length > 1 ? G.routeLine(ST.pins) : null });
+    var pinCol = G.palette(ST.theme, ST.brand, ST.colors).pin;
+    var pinsGeo = G.pinsGeo(ST.pins, pinCol);
+    return G.style(ST.theme, { show: ST.show, font: fontOf(), brand: ST.brand, colors: ST.colors, thick: ST.thick, pinColor: pinCol, pins: pinsGeo, route: ST.join && ST.pins.length > 1 ? G.routeLine(ST.pins) : null });
   }
-  function aspectOf(id) { var a = G.ASPECTS.filter(function (x) { return x[0] === id; })[0]; return a ? a[2] : 1; }
+  /* The page background as a map (le-studio-bgkeep.js keeps what an element was when it became the background):
+     the maker then draws at the page's proportions and Update redraws the background, one undo step. */
+  var BG = '@background';
+  function bgMapOf(c) { var d = c.doc && c.doc(), b = d && d.background; return b && b.type === 'image' && b.from && b.from.layer && b.from.layer.geomap ? b.from.layer : null; }
+  function aspectOf(id) { if (ST.bg) return ST.pageAr || 1; var a = G.ASPECTS.filter(function (x) { return x[0] === id; })[0]; return a ? a[2] : 1; }
   function hexColors(c) {
     var out = [];
     (c.docColors ? c.docColors() : []).forEach(function (x) { if (/^#[0-9a-f]{6}$/i.test(x)) out.push(x.toUpperCase()); else if (/^#[0-9a-f]{3}$/i.test(x)) out.push(('#' + x[1] + x[1] + x[2] + x[2] + x[3] + x[3]).toUpperCase()); });
@@ -158,11 +164,15 @@
   function open(c, host, opts) {
     opts = opts || {};
     destroy();
-    var editL = opts.edit ? c.L(opts.edit) : null;
+    var bgMode = (opts.edit === BG || opts.background === true) && !!c.S.project;
+    var editL = bgMode ? bgMapOf(c) : opts.edit ? c.L(opts.edit) : null;
+    if (bgMode && !editL && (ST.editId || ST.bg)) ST = fresh();
     if (editL && editL.geomap) {
       var gm = editL.geomap;
       ST = fresh();
-      ST.editId = editL.id;
+      ST.editId = bgMode ? BG : editL.id;
+      ST.colors = G.colorsOf(gm.colors);
+      ST.thick = G.thickOf(gm.thick) || 1;
       ST.theme = G.theme(gm.theme) ? gm.theme : 'original';
       ST.show = Object.assign({}, ST.show, gm.show || {});
       ST.font = gm.font || '';
@@ -175,12 +185,15 @@
       ST.place = gm.place || '';
       ST.brand = gm.brand || null;
       ST.credit = false;
-    } else if (ST.editId) { var keep = ST; ST = fresh(); ST.theme = keep.theme; ST.shape = keep.shape; ST.aspect = keep.aspect; }
+    } else if (ST.editId || (ST.bg && !bgMode)) { var keep = ST; ST = fresh(); ST.theme = keep.theme; if (!keep.bg) { ST.shape = keep.shape; ST.aspect = keep.aspect; } }
     if (pending) { ST.theme = pending; pending = null; }
     if (opts.theme && G.theme(opts.theme)) ST.theme = opts.theme;
     if (ST.theme === 'brand' && !ST.brand) ST.brand = hexColors(c);
+    ST.bg = bgMode;
+    if (bgMode) { var pd = c.doc(); ST.pageAr = Math.max(0.2, Math.min(5, pd.width / Math.max(1, pd.height))); ST.shape = 'none'; }
 
-    var root = c.h('<div class="gm" data-gm-mode="' + (ST.editId ? 'edit' : 'add') + '"></div>');
+    var root = c.h('<div class="gm" data-gm-mode="' + (ST.editId ? 'edit' : 'add') + '"' + (bgMode ? ' data-gm-target="background"' : '') + '></div>');
+    if (bgMode) root.appendChild(c.h('<p class="sx-note gm-bgnote" role="note">' + (ST.editId ? 'This map is the page background. Change it here, then press Update background.' : 'Pick a place and a look. The map will fill the page as its background.') + '</p>'));
     host.appendChild(root);
     var form = c.h('<form class="gm-find" role="search" data-pk-noswipe><label class="gm-q">' + SVG(IC.search) + '<input type="search" class="sx-input" name="q" placeholder="Search a place" aria-label="Search a place, then press Enter" autocomplete="off" enterkeyhint="search"></label><button type="submit" class="btn btn-secondary gm-go">Search</button></form>');
     root.appendChild(form);
@@ -217,6 +230,8 @@
     root.appendChild(secs);
     function section(title, cls, help) { var s = c.ui.section(title); s.classList.add('gm-sec'); if (cls) s.classList.add(cls); if (help) s.setAttribute('data-le-help', help); secs.appendChild(s); return s.querySelector('.sx-sec-body'); }
 
+    /* Editing a map that is already made: its colours come first (one tap away); a new map starts with the themes. */
+    var colorsBody = ST.editId ? section('Colours', 'gm-sec-colors', 'maps.colors') : null;
     var themeBody = section('Theme', 'gm-sec-theme', 'maps.theme');
     var themeGrid = c.h('<div class="gm-themes" role="radiogroup" aria-label="Map theme"></div>');
     themeBody.appendChild(themeGrid);
@@ -229,6 +244,15 @@
       });
     }
     drawThemes();
+
+    /* Colours by part, ready-made sets and road thickness (le-studio-maps-colors.js). */
+    var colorsUi = null;
+    if (window.LEStudioMapColors) {
+      colorsUi = window.LEStudioMapColors.section(c, colorsBody || section('Colours', 'gm-sec-colors', 'maps.colors'), {
+        G: G, state: function () { return ST; }, designColors: function () { return hexColors(c); },
+        change: function (colors, thick) { ST.colors = G.colorsOf(colors); ST.thick = G.thickOf(thick) || 1; art.innerHTML = G.thumb(ST.theme, ST.brand, ST.colors); syncPins(); restyle(true); }
+      });
+    }
 
     var shapeBody = section('Shape', 'gm-sec-shape', 'maps.shape');
     var shapeGrid = c.h('<div class="gm-shapes" role="radiogroup" aria-label="Map shape"></div>');
@@ -245,12 +269,13 @@
     aspectRow.classList.add('gm-aspect');
     aspectRow.setAttribute('aria-label', 'Map proportions');
     shapeBody.appendChild(aspectRow);
+    if (bgMode) shapeBody.parentNode.hidden = true;   /* the background has the page's own shape */
 
     var pinBody = section('Pins', 'gm-sec-pins');
     var pinRow = c.h('<div class="gm-pins" role="radiogroup" aria-label="Pin style"></div>');
     pinBody.appendChild(pinRow);
     [['none', 'No pin']].concat(G.PINS).forEach(function (pn) {
-      var col = G.palette(ST.theme, ST.brand).pin;
+      var col = G.palette(ST.theme, ST.brand, ST.colors).pin;
       var b = c.h('<button type="button" class="gm-pin" role="radio" data-pin="' + pn[0] + '" aria-checked="' + (ST.pinStyle === pn[0]) + '" aria-label="' + esc(pn[1]) + '" title="' + esc(pn[1]) + '">' + (pn[0] === 'none' ? SVG(IC.x) : G.pinSvg(pn[0], col)) + '</button>');
       b.onclick = function () {
         ST.pinStyle = pn[0];
@@ -274,7 +299,7 @@
       pinNote.textContent = n ? (n === 1 ? 'One pin. Search another place or press Pin centre to add more.' : n + ' pins.') : 'Search a place to pin it, or press Pin centre.';
       joinT.hidden = n < 2;
       clearB.hidden = !n;
-      var col = G.palette(ST.theme, ST.brand).pin;
+      var col = G.palette(ST.theme, ST.brand, ST.colors).pin;
       [].forEach.call(pinRow.querySelectorAll('[data-pin]'), function (b) { var id = b.getAttribute('data-pin'); if (id !== 'none') b.innerHTML = G.pinSvg(id, col); });
     }
     syncPins();
@@ -306,14 +331,21 @@
     }
 
     var foot = c.h('<div class="pk-footer gm-foot"></div>');
-    var addB = c.h('<button type="button" class="btn btn-primary is-primary gm-add" disabled><span>' + (ST.editId ? 'Update map' : 'Add to design') + '</span></button>');
+    var addB = c.h('<button type="button" class="btn btn-primary is-primary gm-add" disabled><span>' + (bgMode ? (ST.editId ? 'Update background' : 'Set as background') : ST.editId ? 'Update map' : 'Add to design') + '</span></button>');
     foot.appendChild(addB);
+    /* A new map can also go straight to the page background. */
+    var bgB = null;
+    if (!ST.editId && !bgMode) {
+      bgB = c.h('<button type="button" class="btn btn-ghost gm-asbg" disabled><span>Set as background</span></button>');
+      foot.appendChild(bgB);
+    }
     root.appendChild(foot);
 
     function mark(box, q, attr, v) { [].forEach.call(box.querySelectorAll(q), function (b) { b.setAttribute('aria-checked', String(b.getAttribute(attr) === v)); }); }
     function sizeStage() {
       var r = aspectOf(ST.aspect);
       stage.style.aspectRatio = String(Math.round(r * 1000) / 1000);
+      if (bgMode) stage.style.maxWidth = 'calc(52vh * ' + (Math.round(r * 1000) / 1000) + ')';   /* a tall page: the preview stays on screen */
       clip();
       if (live && live.map) requestAnimationFrame(function () { if (live && live.map) live.map.resize(); });
     }
@@ -328,19 +360,23 @@
     function setTheme(id) {
       if (!G.theme(id)) return;
       ST.theme = id;
+      ST.colors = null;   /* a theme is a fresh look: colours picked by hand go back to the theme's */
+      if (colorsUi) colorsUi.sync();
       if (id === 'brand') ST.brand = hexColors(c);
       mark(themeGrid, '[data-theme]', 'data-theme', id);
-      art.innerHTML = G.thumb(id, ST.brand);
+      art.innerHTML = G.thumb(id, ST.brand, ST.colors);
       fillFonts();
       syncPins();
       restyle();
     }
-    function restyle() {
-      if (!live || !live.map) { art.innerHTML = G.thumb(ST.theme, ST.brand); return; }
+    /* soft: only colours or widths changed. The style is compared with the one on screen, so the tiles already here stay
+       (nothing is downloaded again, and it works offline for the area already loaded). */
+    function restyle(soft) {
+      if (!live || !live.map) { art.innerHTML = G.thumb(ST.theme, ST.brand, ST.colors); return; }
       var mine = live;
-      loadFont(fontOf()).then(function () { if (live === mine && mine.map) mine.map.setStyle(styleNow(), { diff: false }); });
+      loadFont(fontOf()).then(function () { if (live === mine && mine.map) mine.map.setStyle(styleNow(), { diff: soft === true }); });
     }
-    art.innerHTML = G.thumb(ST.theme, ST.brand);
+    art.innerHTML = G.thumb(ST.theme, ST.brand, ST.colors);
     sizeStage();
 
     /* the view */
@@ -430,10 +466,20 @@
         if (map.touchZoomRotate && map.touchZoomRotate.disableRotation) map.touchZoomRotate.disableRotation();
         map.on('styleimagemissing', function (e) { addImage(map, e.id); });
         map.on('moveend', function () { var ce = map.getCenter(); ST.center = [ce.lng, ce.lat]; ST.zoom = map.getZoom(); ST.bearing = map.getBearing(); ST.vw = mapEl.clientWidth; });
-        map.once('load', function () { stage.removeAttribute('aria-busy'); stage.classList.add('is-live'); addB.disabled = false; });
+        map.once('load', function () { stage.removeAttribute('aria-busy'); stage.classList.add('is-live'); addB.disabled = false; if (bgB) bgB.disabled = false; });
         map.on('error', function (e) { if (e && e.error && /Failed to fetch|NetworkError|40\d|50\d/.test(String(e.error.message || e.error))) status.textContent = 'Some map tiles did not download. Check your connection.'; });
         live = { map: map, host: root, stage: stage };
-        live.ro = window.ResizeObserver ? new ResizeObserver(function () { clip(); try { map.resize(); } catch (er) {} }) : null;
+        /* The preview got wider or narrower after it was made (the panel settled, the phone turned): the same area stays in view. */
+        var lastW = w;
+        live.ro = window.ResizeObserver ? new ResizeObserver(function () {
+          clip();
+          try {
+            map.resize();
+            var nw = mapEl.clientWidth;
+            if (nw && lastW && Math.abs(nw - lastW) > 0.5) map.jumpTo({ zoom: map.getZoom() + Math.log(nw / lastW) / Math.LN2 });
+            if (nw) lastW = nw;
+          } catch (er) { /* the map is going away */ }
+        }) : null;
         if (live.ro) live.ro.observe(stage);
         live.watch = setInterval(function () { if (!root.isConnected) destroy(); }, 1500);
         tools.hidden = false;
@@ -448,16 +494,18 @@
     }
     if (consent() === 'allow') start(); else ask();
 
-    addB.onclick = function () {
-      if (!live || !live.map || addB.disabled) return;
-      addB.disabled = true;
-      addB.setAttribute('aria-busy', 'true');
-      var was = addB.querySelector('span').textContent;
-      addB.querySelector('span').textContent = 'Drawing the map…';
-      place(c).then(null, function (err) {
+    function go(btn, asBg) {
+      if (!live || !live.map || btn.disabled) return;
+      [addB, bgB].forEach(function (b) { if (b) b.disabled = true; });
+      btn.setAttribute('aria-busy', 'true');
+      var was = btn.querySelector('span').textContent;
+      btn.querySelector('span').textContent = 'Drawing the map…';
+      (asBg ? placeBg(c) : place(c)).then(null, function (err) {
         c.toast((err && err.message) || 'The map could not be drawn. Try again.');
-      }).then(function () { if (addB.isConnected) { addB.disabled = false; addB.removeAttribute('aria-busy'); addB.querySelector('span').textContent = was; } });
-    };
+      }).then(function () { [addB, bgB].forEach(function (b) { if (b && b.isConnected) b.disabled = false; }); if (btn.isConnected) { btn.removeAttribute('aria-busy'); btn.querySelector('span').textContent = bgMode && ST.editId === BG ? 'Update background' : was; } });
+    }
+    addB.onclick = function () { go(addB, bgMode); };
+    if (bgB) bgB.onclick = function () { go(bgB, true); };
   }
   /* A shape's outline at w × h (the studio's own shapes), for the preview's clip and the picker. */
   function safePath(sp, w, h) {
@@ -503,7 +551,56 @@
       map.on('error', function () {});
     });
   }
+  function metaNow() {
+    var map0 = live.map, ce = map0.getCenter();
+    return { lat: ce.lat, lng: ce.lng, zoom: map0.getZoom(), bearing: map0.getBearing(), theme: ST.theme, aspect: ST.aspect, vw: map0.getContainer().clientWidth,
+      show: ST.show, font: ST.font || undefined, place: ST.place || undefined, pins: ST.pins, join: ST.join, brand: ST.theme === 'brand' ? ST.brand : undefined,
+      colors: ST.colors || undefined, thick: ST.thick !== 1 ? ST.thick : undefined };
+  }
+  /* The map as the page background: drawn at the page's proportions (when the maker is on the background) or cut to cover
+     it, in one undo step. What it was drawn from stays with the background (background.from), so Edit map opens it again. */
+  function placeBg(c) {
+    if (!c.S.project) c.newDesign(1080, 1080, 'Untitled design');
+    var d = c.doc(), W = d.width, H = d.height;
+    var small = !!(window.matchMedia && window.matchMedia('(max-width: 760px), (pointer: coarse)').matches);
+    var target = Math.round(Math.min(small ? 2560 : 4096, Math.max(800, 2 * Math.max(W, H))));
+    var meta = metaNow();
+    var name = ('Map' + (ST.place ? ' · ' + ST.place : '')).slice(0, 40);
+    var wasEdit = ST.editId === BG;
+    /* one credit line is enough: a page that already carries it gets no second one */
+    var hasCredit = (d.layers || []).some(function (x) { return x.type === 'text' && /OpenStreetMap/i.test(String(x.text || '')); });
+    var withCredit = !wasEdit && ST.credit && !hasCredit;
+    return snapshot(target).then(function (shot) {
+      var file = new File([shot.blob], 'map-' + ST.theme + '.png', { type: 'image/png' });
+      file.source = G.source(ST.place);
+      return c.ingest(file);
+    }).then(function (asset) {
+      var prev = c.scene.background ? c.scene.background() : JSON.parse(JSON.stringify(c.doc().background || {}));
+      var keep = prev && prev.type === 'image' && prev.from && prev.from.layer && prev.from.layer.geomap ? prev : null;
+      var layer = keep ? JSON.parse(JSON.stringify(prev.from.layer)) : { type: 'image', x: 0, y: 0, w: W, h: H, mask: 'none' };
+      layer.geomap = meta; layer.name = name; layer.src = '';
+      var plain = prev && prev.color && !/^rgba\(\s*0\s*,\s*0\s*,\s*0\s*,\s*0\s*\)$/.test(prev.color) && prev.type !== 'gradient' ? prev.color : '#ffffff';
+      var next = keep ? Object.assign({}, prev) : { type: 'image', fit: 'cover', color: plain };
+      next.src = asset.id;
+      /* a fresh picture: the old framing belonged to the old one */
+      ['crop', 'x', 'y', 'scale', 'rotation', 'flipX', 'flipY'].forEach(function (k) { delete next[k]; });
+      next.from = { layer: layer };
+      c.batch(function () {
+        c.scene.setBackground(next);
+        if (withCredit) {
+          var fs = Math.max(11, Math.round(Math.min(W, H) * 0.02));
+          c.scene.add({ type: 'text', text: G.CREDIT, name: 'Map credit', font: 'Inter', weight: 500, size: fs, color: G.palette(ST.theme, ST.brand, ST.colors).label, align: 'right', x: W * 0.4 - fs, y: H - fs * 2.2, w: W * 0.6, h: Math.round(fs * 1.3), lineHeight: 1.2 });
+        }
+      });
+      if (ST.bg) ST.editId = BG;
+      c.toast(wasEdit ? 'Map background updated' : 'Map set as the background. Keep “© OpenStreetMap contributors” with it when you share.', { ms: wasEdit ? 3000 : 6000, action: { label: 'Undo', fn: function () { c.scene.undo(); } } });
+      c.markDirty();
+      if (c.renderToolbar) c.renderToolbar();
+      return BG;
+    });
+  }
   function place(c) {
+    if (ST.bg) return placeBg(c);
     var editL = ST.editId ? c.L(ST.editId) : null;
     if (ST.editId && !editL) ST.editId = null;
     if (!c.S.project) c.newDesign(1080, 1080, 'Untitled design');
@@ -514,8 +611,7 @@
     if (!editL && h > k.H * 0.8) { h = k.H * 0.8; w = h * ar; }
     var target = Math.round(Math.min(4096, Math.max(800, 2 * Math.max(w, h))));
     var map0 = live.map, ce = map0.getCenter();
-    var meta = { lat: ce.lat, lng: ce.lng, zoom: map0.getZoom(), bearing: map0.getBearing(), theme: ST.theme, aspect: ST.aspect, vw: map0.getContainer().clientWidth,
-      show: ST.show, font: ST.font || undefined, place: ST.place || undefined, pins: ST.pins, join: ST.join, brand: ST.theme === 'brand' ? ST.brand : undefined };
+    var meta = metaNow();
     return snapshot(target).then(function (shot) {
       var file = new File([shot.blob], 'map-' + ST.theme + '.png', { type: 'image/png' });
       file.source = G.source(ST.place);
@@ -553,13 +649,14 @@
 
   /* ---------- Wiring ---------- */
   P.maps = {
-    eyebrow: 'Elements', title: function (c) { var o = c.S.panelOpts || {}; return o.edit ? 'Edit map' : 'Map'; }, sheet: 'full',
-    render: function (c, body, o) { o = o || c.S.panelOpts || {}; open(c, body, { edit: o.edit, theme: o.theme }); }
+    eyebrow: 'Elements', title: function (c) { var o = c.S.panelOpts || {}; return o.edit === BG ? 'Edit map background' : o.background ? 'Map background' : o.edit ? 'Edit map' : 'Map'; }, sheet: 'full',
+    render: function (c, body, o) { o = o || c.S.panelOpts || {}; open(c, body, { edit: o.edit, theme: o.theme, background: o.background }); }
   };
   var CMDS = P._cmds = P._cmds || {};
   CMDS.geomap = function (c, arg) {
     var l = c.one();
     if (arg === 'edit' && l && l.geomap) { c.openPanel('maps', { edit: l.id, sheet: 'full' }); return; }
+    if (arg === 'background') { c.openPanel('maps', bgMapOf(c) ? { edit: BG, sheet: 'full' } : { background: true, sheet: 'full' }); return; }
     c.openPanel('elements', { tab: 'maps' });
   };
   (P._hooks = P._hooks || {})['panel-close'] = P._hooks['panel-close'] || [];

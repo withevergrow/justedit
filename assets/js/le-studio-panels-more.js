@@ -441,7 +441,10 @@
     var hasArt = d.layers.some(function (l) { return c.isBgLayer && c.isBgLayer(l); });
     var what = hasArt ? 'Waves or blobs' : pb.type === 'image' ? (sp === 'texture' ? 'Texture' : 'Photo') : sp === 'motif' || sp === 'pattern' ? 'Pattern' : pb.type === 'gradient' || sp ? 'Gradient' : 'Plain colour';
     var pageRow = c.h('<div class="sx-row-between sx-layers-bg"><span class="sx-note">Page background: <b></b></span></div>');
+    var kept = window.LEStudioBgKeep && window.LEStudioBgKeep.describe ? window.LEStudioBgKeep.describe(c) : null;   /* a map, a 3D object, a drawing: say so, and offer its editor */
+    if (kept && kept.name && kept.kind !== 'colour') what = kept.name;
     pageRow.querySelector('b').textContent = what;
+    if (kept && kept.editable && kept.kind !== 'colour') pageRow.appendChild(btn(c, kept.editLabel, 'adjust', 'btn btn-ghost btn-sm sx-layers-bgedit', function () { window.LEStudioBgKeep.edit(c); }));
     if (c.bgRemovable && c.bgRemovable()) pageRow.appendChild(btn(c, 'Remove background', 'trash', 'btn btn-ghost btn-sm sx-layers-bgrm', function () { c.removeBackground(); }));
     else pageRow.appendChild(btn(c, 'Change background', 'background', 'btn btn-ghost btn-sm', function () { c.openPanel('background'); }));
     body.appendChild(pageRow);

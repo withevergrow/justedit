@@ -1019,6 +1019,35 @@
     if (bg.filter && typeof bg.filter.name === 'string' && /^[a-z-]{1,30}$/.test(bg.filter.name)) out.filter = { name: bg.filter.name, intensity: clamp(num(bg.filter.intensity, 100), 0, 100) };
     if (bg.tile && typeof bg.tile === 'object') out.tile = { size: clamp(num(bg.tile.size, 0.25), 0.02, 4), gap: clamp(num(bg.tile.gap, 0), 0, 1) };
   }
+  /* What an element was before it became the page background (background.from, le-studio-bgkeep.js), so Edit map and Take
+     off the background can bring it back. One layer through the layer gate, and only two kinds: a map or a 3D object (a
+     picture layer kept without a picture of its own: the background's src is the picture) or a drawing (an svg layer).
+     It never points at a stored file, never sits in a group and carries no link, animation or template field. */
+  var BG_FROM_KEYS = ['id', 'type', 'name', 'x', 'y', 'w', 'h', 'rotation', 'opacity', 'blend', 'flipX', 'flipY'];
+  function bgFrom(v) {
+    if (!v || typeof v !== 'object' || Array.isArray(v)) return null;
+    var src = v.layer;
+    if (!src || typeof src !== 'object' || Array.isArray(src) || (src.type !== 'image' && src.type !== 'svg')) return null;
+    var l;
+    try { l = sanitizeLayer(src, []); } catch (e) { l = null; }
+    if (!l) return null;
+    var o = {};
+    BG_FROM_KEYS.forEach(function (k) { o[k] = l[k]; });
+    if (l.type === 'image') {
+      if (!l.geomap && !l.model3d) return null;
+      o.src = '';
+      o.mask = l.mask || 'none';
+      o.radius = l.radius || 0;
+      if (l.geomap) o.geomap = l.geomap;
+      if (l.model3d) o.model3d = l.model3d;
+    } else {
+      if (!l.svg && !l.assetId) return null;
+      if (l.svg && l.svg.length > 400000) return null;   /* a drawing this large stays a plain picture */
+      ['assetId', 'svg', 'color', 'strokeWidth', 'source', 'shadow'].forEach(function (k) { if (l[k] != null) o[k] = l[k]; });
+      if (l.fx && !(JSON.stringify(l.fx).match(/[a-f0-9]{64}/) || []).length) o.fx = l.fx;   /* effects, unless they point at stored files */
+    }
+    return { layer: o };
+  }
   function sanitizeDoc(doc, errors) {
     if (!doc || typeof doc !== 'object' || Array.isArray(doc)) { errors.push('A page could not be read.'); return null; }
     var bg = doc.background && typeof doc.background === 'object' ? doc.background : {};
@@ -1040,6 +1069,7 @@
     if (bg.src && idOk(bg.src, 80)) out.background.src = bg.src;
     if (bg.fit) out.background.fit = oneOf(bg.fit, ['cover', 'contain', 'fill', 'tile'], 'cover');
     if (out.background.type === 'image') photoBg(bg, out.background);
+    if (out.background.type === 'image' && out.background.src && bg.from != null) { var from = bgFrom(bg.from); if (from) out.background.from = from; }
     var spec = bgSpec(bg.spec);
     if (spec) out.background.spec = spec;
     var layers = Array.isArray(doc.layers) ? doc.layers : [];
@@ -1405,7 +1435,7 @@
     dropCards: function (store, keys) { return CARD_STORES[store] && keys.length ? dropAll(store, keys) : Promise.resolve(); },
     snapshot: snapshot, versions: versions, versionList: versionList, version: version, keepCount: keepCount, setKeepCount: setKeepCount, restore: restore, ledger: ledger, log: log, usage: usage, gc: gc, brandKit: brandKit, saveBrandKit: saveBrandKit,
     putAsset: putAsset, getAsset: getAsset, assetRecord: assetRecord, assets: assets,
-    validate: validate, sanitizeSvg: sanitizeSvg, linkOf: linkSpec, exportFile: exportFile, readFile: readFile, importFile: importFile
+    validate: validate, bgFrom: bgFrom, sanitizeSvg: sanitizeSvg, linkOf: linkSpec, exportFile: exportFile, readFile: readFile, importFile: importFile
   };
   /* The storage manager may have loaded first; take its "versions kept" setting now (it calls setKeepCount on change). */
   try { if (window.LEPwa && typeof LEPwa.limits === 'function') setKeepCount(LEPwa.limits().versions); } catch (e) { /* defaults stand */ }

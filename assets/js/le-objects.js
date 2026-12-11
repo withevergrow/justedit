@@ -851,6 +851,7 @@
   }
   /* Maps (docs/MAPS.md): an image layer with geomap { lat, lng, zoom, bearing, theme, aspect, vw, show, font, place, pins, join,
      brand, credit } is a picture of an OpenStreetMap view; le-studio-maps.js draws it again from these values ("Edit map"). */
+  var GM_PARTS = ['land', 'water', 'roads', 'parks', 'buildings', 'labels', 'pin'];
   var GM_SHOW = ['labels', 'roads', 'buildings', 'water', 'parks', 'pois'], GM_PINS = { classic: 1, heart: 1, star: 1, dot: 1, flag: 1, paw: 1 };
   function geomapOf(m) {
     if (!m || typeof m !== 'object' || Array.isArray(m)) return null;
@@ -876,6 +877,14 @@
     if (m.join === true && pins.length > 1) o.join = true;
     var br = Array.isArray(m.brand) ? m.brand.map(col).filter(Boolean).slice(0, 6) : [];
     if (br.length) o.brand = br;
+    /* Colours by part and road thickness (the map editor's Colours section): only these seven keys, each #RRGGBB. */
+    if (m.colors && typeof m.colors === 'object' && !Array.isArray(m.colors)) {
+      var cs = {}, cn = 0;
+      GM_PARTS.forEach(function (k) { var c = col(m.colors[k]); if (c) { cs[k] = c; cn++; } });
+      if (cn) o.colors = cs;
+    }
+    var th = Number(m.thick);
+    if (isFinite(th) && Math.abs(th - 1) > 0.004) o.thick = Math.round(clamp(th, 0.4, 2.5) * 100) / 100;
     o.credit = '© OpenStreetMap contributors';
     return o;
   }

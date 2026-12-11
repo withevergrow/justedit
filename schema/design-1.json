@@ -260,6 +260,37 @@
             "id": { "description": "Pattern or texture id (with type pattern / texture).", "type": "string", "maxLength": 60 },
             "fg": { "$ref": "#/$defs/color" },
             "bg": { "$ref": "#/$defs/color" },
+            "from": {
+              "description": "With type image: what this background was made from, so the studio can edit it again (Edit map) or take it off the background as an element. Only a map or a 3D object (an image layer without src: the background's src is its picture) or a drawing (an svg or icon layer).",
+              "type": "object",
+              "required": ["layer"],
+              "properties": {
+                "layer": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "required": ["type"],
+                      "properties": {
+                        "type": { "const": "image" },
+                        "id": { "$ref": "#/$defs/id" },
+                        "name": { "type": "string", "maxLength": 120 },
+                        "x": { "type": "number" }, "y": { "type": "number" }, "w": { "type": "number" }, "h": { "type": "number" },
+                        "rotation": { "type": "number" }, "opacity": { "type": "number", "minimum": 0, "maximum": 1 },
+                        "flipX": { "type": "boolean" }, "flipY": { "type": "boolean" },
+                        "mask": { "type": "string", "pattern": "^[\\w-]{1,40}$" },
+                        "radius": { "type": "number", "minimum": 0 },
+                        "geomap": { "$ref": "#/$defs/imageLayer/properties/geomap" },
+                        "model3d": { "$ref": "#/$defs/imageLayer/properties/model3d" }
+                      },
+                      "anyOf": [{ "required": ["geomap"] }, { "required": ["model3d"] }],
+                      "additionalProperties": false
+                    },
+                    { "allOf": [{ "$ref": "#/$defs/layer" }, { "properties": { "type": { "enum": ["svg", "icon"] } } }] }
+                  ]
+                }
+              },
+              "additionalProperties": false
+            },
             "spec": { "description": "Gradient, pattern or texture recipe the studio can redraw at any size; with \"type\": \"color\", an icon / emoji pattern { \"kind\": \"motif\", … } (#/$defs/motif); with \"type\": \"gradient\", a rich gradient { \"kind\": \"rich\", … } (#/$defs/richGradient), colors and angle being its plain fallback.", "type": "object" }
           },
           "additionalProperties": false
@@ -541,6 +572,8 @@
             "pins": { "type": "array", "maxItems": 20, "items": { "type": "object", "required": ["lat", "lng"], "properties": { "lat": { "type": "number" }, "lng": { "type": "number" }, "style": { "enum": ["classic", "heart", "star", "dot", "flag", "paw"] }, "color": { "$ref": "#/$defs/color" } }, "additionalProperties": false } },
             "join": { "type": "boolean" },
             "brand": { "type": "array", "maxItems": 6, "items": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } },
+            "colors": { "description": "Colours by part; a part left out keeps the theme's colour.", "type": "object", "properties": { "land": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "water": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "roads": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "parks": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "buildings": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "labels": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" }, "pin": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" } }, "additionalProperties": false },
+            "thick": { "description": "Road thickness, times the theme's own.", "type": "number", "minimum": 0.4, "maximum": 2.5, "default": 1 },
             "credit": { "type": "string" }
           },
           "additionalProperties": false
