@@ -69,7 +69,7 @@
       },
       spec: {},
       about: { model: 'MediaPipe BlazeFace short-range, Face Landmarker v2 (478 points) and Blendshape v2, float16 weights', licence: 'Apache-2.0 (code and weights)', source: 'storage.googleapis.com/mediapipe-models/face_landmarker', notes: 'Computed on this device. Not used to identify anyone.' } },
-    { id: 'face-parts', kind: 'parts', label: 'Hair and skin detail', bestFor: 'Keeps hair and beard out of skin smoothing', quality: 2, speed: 'fast', downloadMB: 9,
+    { id: 'face-parts', kind: 'parts', label: 'Hair and skin detail', bestFor: 'Keeps hair and beard out of skin smoothing', quality: 2, speed: 'fast', downloadMB: 8,
       supportId: 'maps.faceparts', tier: 'standard', runtime: 'wasm', memoryMB: 400,
       files: { parts: { path: 'assets/models/maps/selfie_multiclass.onnx', bytes: 8356582 } },
       spec: {},
@@ -89,9 +89,9 @@
 
   /* Sizes are filled from the files themselves the first time a HEAD says so; until then the numbers above are the plan. */
   var SUPPORT = [
-    { id: 'maps.depth', name: 'Depth map', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 450, downloadMB: 19, note: 'Needs about 450 MB while it runs. About 1 to 3 seconds per photo on a computer, 3 to 12 on a phone.' },
-    { id: 'maps.face', name: 'Face map', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 400, downloadMB: 7, note: 'About half a second per face on a computer. Face points are computed on this device and never sent anywhere.' },
-    { id: 'maps.faceparts', name: 'Hair and skin detail', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 400, downloadMB: 9, note: 'Optional add-on to the face map.' }
+    { id: 'maps.depth', name: 'Depth map', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 450, downloadMB: 16, engineMB: 11, note: 'Takes a few seconds a photo, longer on a phone.' },
+    { id: 'maps.face', name: 'Face map', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 400, downloadMB: 4, engineMB: 11, note: 'Face points are computed on this device and never sent anywhere.' },
+    { id: 'maps.faceparts', name: 'Hair and skin detail', group: 'On-device AI', needs: NEEDS, wants: ['cache-storage'], memoryMB: 400, downloadMB: 8, engineMB: 11, note: 'Optional add-on to the face map.' }
   ];
   (function declare() {
     var defs = global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || [];
@@ -148,9 +148,10 @@
     else { var simd = false; try { simd = WebAssembly.validate(SIMD); } catch (e) { /* ignore */ } if (!simd) { status = 'unsupported'; reasons.push('This browser lacks WebAssembly SIMD.'); } }
     if (typeof Worker === 'undefined') { status = 'unsupported'; reasons.push('This browser cannot run background workers.'); }
     if (typeof OffscreenCanvas === 'undefined') { status = 'unsupported'; reasons.push('This browser lacks OffscreenCanvas.'); }
-    var mem = navigator.deviceMemory;
-    if (status === 'ok' && mem && mem * 1024 < m.memoryMB * 2.5) { status = 'limited'; reasons.push('This device reports ' + mem + ' GB of memory; this needs about ' + m.memoryMB + ' MB while it runs.'); }
-    return { status: status, reasons: reasons, canForce: status !== 'unsupported' };
+    /* Memory numbers are guesses (rounded by the browser, estimated by us): never a warning, at most "experimental". */
+    var mem = navigator.deviceMemory, experimental = status === 'ok' && !!mem && mem < 8 && mem * 1024 < m.memoryMB * 2.5;
+    if (experimental) { status = 'limited'; reasons.push('Experimental. It may be slower on this device.'); }
+    return { status: status, experimental: experimental, reasons: reasons, canForce: status !== 'unsupported' };
   }
   function support(kind) {
     var m = firstOf(kind) || find(kind);
@@ -237,7 +238,7 @@
   }
 
   /* ---------- the download policy (docs/DOWNLOADS.md): LE.downloads decides; without it, quietly up to 60 MB ---------- */
-  var ENGINE_BYTES = 2900000;
+  var ENGINE_BYTES = 11210254;
   async function missingBytes(ids) {
     var c = await openCache(), bytes = 0;
     for (var i = 0; i < ids.length; i++) {
@@ -777,7 +778,7 @@
       var m = find(id), c = await openCache(), bytes = 0, need = false;
       if (m) for (var k in m.files) { if (!(c && await c.match(abs(m.files[k].path)))) { bytes += m.files[k].bytes || m.downloadMB * 1e6 / Object.keys(m.files).length; need = true; } }
       var engine = !!(c && await c.match(abs('assets/vendor/ort/ort-wasm-simd-threaded.wasm')));
-      return { bytes: bytes + (engine ? 0 : 2900000), model: need, engine: !engine, cached: !need };
+      return { bytes: bytes + (engine ? 0 : ENGINE_BYTES), model: need, engine: !engine, cached: !need };
     },
     depth: depth, depthMap: depthMap, refineDepth: refineDepth, normals: normals, normalsData: normalsData,
     face: face, faces: faces, faceMask: faceMask, partsFor: partsFor, segments: segments,

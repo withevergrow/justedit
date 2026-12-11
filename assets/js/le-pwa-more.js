@@ -933,7 +933,7 @@
     var dl = body.querySelector('[data-lp-downloads]');
     if (dl) LE.downloads.renderSettings(dl);
   }
-  function tierName(t) { return t === 'older' ? 'device (lighter settings to save memory)' : t === 'modern' ? 'phone or tablet' : 'computer'; }
+  function tierName(t) { return t === 'older' ? 'device (lighter settings)' : t === 'modern' ? 'phone or tablet' : 'computer'; }
   function catHTML(c) {
     var empty = !c.bytes && !(c.items && c.items.length) && !(c.keys && c.keys.length);
     var count = c.count ? plural(c.count, c.unit) : '';
@@ -976,7 +976,7 @@
   }
   function memoryHTML(m, r) {
     var rows = [];
-    if (m.deviceMemoryGB) rows.push(['Device memory', 'About ' + m.deviceMemoryGB + ' GB' + (m.deviceMemoryGB >= 8 ? ' or more' : '')]);
+    if (m.deviceMemoryGB) rows.push(['Device memory', m.deviceMemoryGB + ' GB' + (m.deviceMemoryGB >= 8 ? ' or more' : '') + ', rounded by the browser']);
     if (m.heapUsed) rows.push(['This page is using', fmt(m.heapUsed) + ' of ' + fmt(m.heapLimit)]);
     m.editors.forEach(function (e) { if (e.stats && e.stats.text) rows.push([e.name, e.stats.text]); });
     if (r.version) rows.push(['App version', r.version]);

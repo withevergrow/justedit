@@ -32,10 +32,10 @@
   /* ---------------------------------------------------------------- support declarations */
   var defs = global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || [];
   [
-    { id: 'raw.dng', name: 'Open phone and DNG RAW photos', group: 'Design Studio', needs: ['worker'], wants: [], memoryMB: 450, note: 'Built-in reader. About 450 MB for a 24-megapixel file at full size; the half-size preview needs a quarter of that.', degraded: 'Opens a half-size version instead.' },
+    { id: 'raw.dng', name: 'Open phone and DNG RAW photos', group: 'Design Studio', needs: ['worker'], wants: [], memoryMB: 450, note: 'Built-in reader.', degraded: 'Opens a half-size version instead.' },
     { id: 'raw.develop', name: 'Develop RAW photos (exposure, white balance, highlights, tone)', group: 'Design Studio', needs: ['webgl2', 'worker'], wants: ['canvas-max-area'], memoryMB: 900, note: 'Needs WebGL 2. Large files are worked on at reduced size and refined at export.' },
-    { id: 'raw.camera', name: 'Camera RAW support (Canon, Nikon, Sony, Fujifilm and more)', group: 'Design Studio', needs: ['wasm', 'worker'], wants: ['cache-storage'], memoryMB: 700, downloadMB: 0.8, note: 'Optional download (LibRaw, LGPL-2.1). About 700 MB for a 24-megapixel photo at full size; half size needs about a third of that.', degraded: 'Opens the half-size version instead.' },
-    { id: 'hdr.merge', name: 'Merge bracketed photos to HDR', group: 'Design Studio', needs: ['worker'], wants: ['canvas-max-area'], memoryMB: 1500, note: 'Merging bracketed photos works at up to about 8 megapixels (3 on phones); at full size five 24-megapixel photos would need several gigabytes.', degraded: 'Merges at a smaller size.' }
+    { id: 'raw.camera', name: 'Camera RAW support (Canon, Nikon, Sony, Fujifilm and more)', group: 'Design Studio', needs: ['wasm', 'worker'], wants: ['cache-storage'], memoryMB: 700, downloadMB: 0.8, note: 'Optional download (LibRaw, LGPL-2.1).', degraded: 'Opens the half-size version instead.' },
+    { id: 'hdr.merge', name: 'Merge bracketed photos to HDR', group: 'Design Studio', needs: ['worker'], wants: ['canvas-max-area'], memoryMB: 1500, note: 'Merging bracketed photos works at up to about 8 megapixels (3 on phones).', degraded: 'Merges at a smaller size.' }
   ].forEach(function (d) { if (!defs.some(function (x) { return x.id === d.id; })) defs.push(d); });
   if (LE.support && LE.support.define) defs.forEach(function (d) { try { LE.support.define(d); } catch (e) { } });
 

@@ -122,8 +122,12 @@ cases['verdict rules: missing need, unknown need, wants, memory, success and fai
     const v = await p.evaluate(() => { LE.support.define({ id: 't.mem', name: 'Detailed model', group: 'ai', needs: ['canvas-2d'], memoryMB: 1000 }); return LE.support.check('t.mem'); });
     h.assert(v.status !== 'unsupported', 'memory never blocks (' + mem + ')');
     h.assert(v.canForce, 'memory verdicts can be forced');
-    if (mem === 2) { h.assert.equal(v.status, 'limited'); h.assert(/may not have enough memory for the detailed model \(needs about 1 GB\)/i.test(v.reasons.join(' ')), v.reasons.join(' ')); }
-    if (mem === undefined && ua === UA.iphone) h.assert.equal(v.status, 'unknown', 'unknown memory on a phone is ambiguity');
+    /* A guess is never a claim: one calm line, no numbers, and the feature runs without a question. */
+    h.assert(!/memory|MB|GB|struggle|may not/i.test(v.reasons.join(' ') + v.label), 'no memory claim: ' + v.label + ' ' + v.reasons.join(' '));
+    const ran = await p.evaluate(() => LE.support.gate('t.mem', { run: () => 'ran' }).then((x) => x + !!document.querySelector('dialog.ls-gate')));
+    h.assert.equal(ran, 'ranfalse', 'runs at once');
+    if (mem === 2) { h.assert.equal(v.status, 'limited'); h.assert(v.experimental && v.label === 'Experimental' && /^Experimental\. It may be slower on this phone\.$/.test(v.reasons.join(' ')), v.reasons.join(' ')); }
+    if (mem === undefined && ua === UA.iphone) h.assert(v.status === 'limited' && v.experimental, 'unknown memory on a phone is experimental: ' + v.status);
     if (mem === undefined && ua === UA.linux) h.assert.equal(v.status, 'ok', 'unknown memory on a computer is fine');
     await ctx.close();
   }

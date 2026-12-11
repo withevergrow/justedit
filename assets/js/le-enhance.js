@@ -62,7 +62,7 @@
   };
   [SHARP, FACES].forEach(function (m) { m.url = new URL(m.key, ROOT).href; });
 
-  var ENGINE = 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', ENGINE_BYTES = 7200000;
+  var ENGINE = 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', ENGINE_BYTES = 28747738;
   /* How long cleaning a photo may take, and the most pixels that go through the model. */
   var BUDGET = { quick: { ms: 40000, px: 6e6, floor: 2e5 }, best: { ms: 45000, px: 3e6, floor: 2e5 } };
   var TILE = { quick: { tile: 244, pad: 10 }, wasm: { tile: 156, pad: 10 }, best: { tile: 208, pad: 24, feather: 14 } };
@@ -70,8 +70,8 @@
   var FACE = 512, MAX_FACES = 10;
 
   (global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || []).push(
-    { id: 'studio.enhance', name: 'Photo enhancer', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb'], memoryMB: 700, downloadMB: 5, note: 'Uses the graphics card when the browser offers one (WebGPU), the processor otherwise.' },
-    { id: 'studio.enhance-best', name: 'Photo enhancer, Best', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker', 'webgpu'], wants: ['device-memory-8gb'], memoryMB: 2000, downloadMB: 67, note: 'Needs a graphics card the browser can use. Faces are one more download.' });
+    { id: 'studio.enhance', name: 'Photo enhancer', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb'], memoryMB: 700, downloadMB: 5, engineMB: 11, note: 'Uses the graphics card when the browser offers one (WebGPU), the processor otherwise.' },
+    { id: 'studio.enhance-best', name: 'Photo enhancer, Best', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker', 'webgpu'], wants: ['device-memory-8gb'], memoryMB: 2000, downloadMB: 67, engineMB: 29, note: 'Needs a graphics card the browser can use. Faces are one more download (170 MB), and it asks first.' });
   function describe() {
     if (!global.LEPwa || typeof global.LEPwa.describeModel !== 'function') return;
     global.LEPwa.describeModel(SHARP.id, { name: 'Photo enhancer (Best)', about: 'Real-ESRGAN x4plus (BSD-3-Clause)' });
@@ -104,14 +104,15 @@
       return navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).then(function (a) {
         if (!a) return 'This device has no graphics card the browser can use.';
         var room = a.limits ? Math.min(a.limits.maxStorageBufferBindingSize || 0, a.limits.maxBufferSize || 0) / 1048576 : 0;
-        if (room && room < 120) return 'The graphics card in this device is too small for it.';
-        if (navigator.deviceMemory && navigator.deviceMemory < 4) return 'This device does not have enough memory for it.';
-        if (LE.perf && LE.perf.mode && LE.perf.mode() === 'saver') return 'Battery and memory saving is on in Settings.';
+        if (room && room < 120) return 'The graphics card in this device does not have the room it needs.';
+        if (LE.perf && LE.perf.mode && LE.perf.mode() === 'saver') return 'Battery saver is on in Settings. Switch it off to use Best.';
         return '';
       });
     }).catch(function () { return 'The graphics card did not answer.'; });
     return gpuP;
   }
+  /* A guess (browsers round and cap what they report): Best is offered all the same, marked experimental. */
+  function experimental() { return !!(navigator.deviceMemory && navigator.deviceMemory < 4); }
   function cached(url) {
     if (!global.caches) return Promise.resolve(false);
     return caches.open(CACHE).then(function (c) { return c.match(url); }).then(function (r) { return !!r; }, function () { return false; });
@@ -122,7 +123,7 @@
       var off = function (why) { return { state: 'unsupported', why: why, downloadBytes: 0 }; };
       return {
         quick: up.ai === 'unsupported' || up.ai === 'missing' ? off(up.reasons[0] || 'It cannot run here.') : { state: up.ai, why: '', downloadBytes: up.downloadBytes || 0 },
-        best: no ? off(no) : { state: r[2] ? 'ready' : 'download', why: '', downloadBytes: (r[2] ? 0 : SHARP.bytes) + eng },
+        best: no ? off(no) : { state: r[2] ? 'ready' : 'download', why: '', experimental: experimental(), downloadBytes: (r[2] ? 0 : SHARP.bytes) + eng },
         faces: no || broken.faces ? off(no || broken.faces) : { state: r[3] ? 'ready' : 'download', why: '', downloadBytes: (r[3] ? 0 : FACES.bytes) }
       };
     });
@@ -135,7 +136,7 @@
     var out = { 1: { ok: true, width: w, height: h, why: '' } }, cap = MAX_PX[device()], edge = LE.upscale.limits(w, h);
     [2, 4].forEach(function (f) {
       var px = w * f * h * f, why = edge[f].ok ? '' : edge[f].why;
-      if (!why && px > cap) why = 'That would be ' + Math.round(px / 1e6) + ' megapixels, more than this device can hold.';
+      if (!why && px > cap) why = 'That would be ' + Math.round(px / 1e6) + ' megapixels. JustEdit makes up to ' + Math.round(cap / 1e6) + ' here.';
       out[f] = { ok: !why, width: w * f, height: h * f, why: why };
     });
     return out;

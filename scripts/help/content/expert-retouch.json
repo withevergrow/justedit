@@ -637,11 +637,7 @@
         },
         {
           "title": "Allow camera RAW support",
-          "text": "DNG files open with JustEdit's own reader. Other camera files (Nikon, Canon, Sony and others) use an extra decoder that is downloaded the first time, and its licence is shown. A question may first say **This may not work here**. Click **Try anyway**. If you tick **Don't ask again on this device**, it will not ask again.",
-          "shot": {
-            "name": "raw-support",
-            "alt": "The Camera RAW support question, saying This may not work here, with the Try anyway button ringed."
-          }
+          "text": "DNG files open with JustEdit's own reader. Other camera files (Nikon, Canon, Sony and others) use an extra decoder that is downloaded the first time, and its licence is shown. If your browser is missing something, a question says what it is first."
         },
         {
           "title": "Wait for the picture",

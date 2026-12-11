@@ -42,7 +42,11 @@
     'face_landmarks': ['assets/models/maps/face_landmarks.onnx', 2557688],
     'face_blendshapes': ['assets/models/maps/face_blendshapes.onnx', 992811]
   };
-  /* Any background-remover model will do; the first is what a first run usually downloads (le-studio-cutout.js autoPick). */
+  /* The engine every model runs on, downloaded once and shared: [path, bytes]. Upscale and enhance use the graphics card's own
+     engine when the browser offers WebGPU. Over 10 MB, so the server sends them uncompressed. */
+  var ENGINES = { wasm: ['assets/vendor/ort/ort-wasm-simd-threaded.wasm', 11210254], gpu: ['assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', 28747738] };
+  /* Any background-remover model will do; the first is what a first run usually downloads (le-studio-cutout.js autoPick), the
+     small one where the larger is experimental or the line is metered (cutFirst). */
   var CUT = ['u2net-int8', 'u2netp', 'u2net_human_seg-int8', 'birefnet-lite-1024-fp16', 'ben2-1024-fp16', 'birefnet-1024-fp16'];
   /* Where the cut-out's own module keeps the run's model id: its bytes give the download line in MB. */
   var BY_MODEL = { 'u2net-int8': 'u2net-int8', u2netp: 'u2netp', 'u2net_human_seg-int8': 'u2net_human_seg-int8' };
@@ -60,9 +64,9 @@
       kw: 'detect objects subjects select magic several people pets keep remove', run: openPick },
     { id: 'erase', group: 'photos', name: 'Remove objects', desc: 'Paint over a person, sign or mark and it is gone.', icon: 'eraser', art: 'icon', photo: true, need: [['migan-512', 'lama-512']], opens: true,
       kw: 'object remover erase eraser people person photobomber text date stamp wire blemish clean up inpaint delete magic', run: function (c) { c.cmd('eraseObjects'); return Promise.resolve({ opened: true }); } },
-    { id: 'photofix', group: 'photos', name: 'Enhance a photo', desc: 'Clears up dark, grainy, blurry and old photos.', icon: 'wand', art: 'enhance', photo: true, need: [['realesr-general-x4v3']], opens: true,
+    { id: 'photofix', group: 'photos', name: 'Enhance a photo', desc: 'Clears up dark, grainy, blurry and old photos.', icon: 'wand', art: 'enhance', photo: true, gpu: true, need: [['realesr-general-x4v3']], opens: true,
       kw: 'enhance enhancer improve quality sharpen unblur deblur denoise noise grain restore old face clear dark', run: function (c) { c.cmd('enhancePhoto'); return Promise.resolve({ opened: true }); } },
-    { id: 'upscale', group: 'photos', name: 'Make it bigger and sharper', desc: 'Up to 4 times the pixels, for print or a large screen.', icon: 'upscale', art: 'up', photo: true, need: [['realesr-general-x4v3']], opens: true,
+    { id: 'upscale', group: 'photos', name: 'Make it bigger and sharper', desc: 'Up to 4 times the pixels, for print or a large screen.', icon: 'upscale', art: 'up', photo: true, gpu: true, need: [['realesr-general-x4v3']], opens: true,
       kw: 'upscale enlarge resolution sharpen hd bigger quality print', run: openUpscale },
     { id: 'enhance', group: 'photos', name: 'Fix light and colour', desc: 'One tap evens out a dark or dull photo.', icon: 'adjust', art: 'enhance', photo: true, need: null,
       kw: 'auto enhance brighten fix exposure colour color dull dark improve', run: runEnhance },
@@ -92,15 +96,23 @@
       var paths = (keys || []).map(function (r) { try { return new URL(r.url).pathname; } catch (e) { return ''; } });
       var have = {};
       Object.keys(FILES).forEach(function (id) { var p = FILES[id][0]; have[id] = paths.some(function (x) { return x.slice(-p.length) === p; }); });
+      Object.keys(ENGINES).forEach(function (k) { var p = ENGINES[k][0]; have['engine-' + k] = paths.some(function (x) { return x.slice(-p.length) === p; }); });
       ST.have = have; ST.haveAt = Date.now();
       return have;
     }, function () { return (ST.have = {}); });
   }
   /* Bytes still to download for a tool, or 0 when it is ready. */
+  function cutFirst() {
+    var S = LE.support, gb = S && S.memoryGB ? S.memoryGB() : null, cores = S && S.cpuCores ? S.cpuCores() : null, cn = navigator.connection;
+    var small = gb != null ? gb < 4 : !!(S && S.env && S.env().mobile);
+    var metered = !!(cn && (cn.saveData || cn.type === 'cellular' || /(^|-)2g$|^3g$/.test(cn.effectiveType || '')));
+    return small || metered || (cores != null && cores < 4) ? 'u2netp' : CUT[0];
+  }
   function missing(t) {
     if (!t.need) return 0;
-    var have = ST.have || {}, sum = 0;
-    t.need.forEach(function (g) { if (!g.some(function (id) { return have[id]; })) sum += FILES[g[0]][1]; });
+    var have = ST.have || {}, sum = 0, eng = t.gpu && LE.support && LE.support.has && LE.support.has('webgpu') === true ? 'gpu' : 'wasm';
+    t.need.forEach(function (g) { if (!g.some(function (id) { return have[id]; })) sum += FILES[g === CUT ? cutFirst() : g[0]][1]; });
+    if (sum && !have['engine-' + eng]) sum += ENGINES[eng][1];
     return sum;
   }
   function mb(bytes) { return Math.max(1, Math.round(bytes / 1e6)) + ' MB'; }

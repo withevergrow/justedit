@@ -57,12 +57,12 @@
     var load = LE.lazy ? LE.lazy(FETCHER) : new Promise(function (res, rej) { var s = document.createElement('script'); s.src = FETCHER; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
     return load.then(function () { if (!LE.modelFetch) throw coded('The downloader did not load.', 'download'); return LE.modelFetch; });
   }
-  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 2900000, gpuBytes: 7200000 };
+  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 11210254, gpuBytes: 28747738 };
   var SIMD = new Uint8Array([0, 97, 115, 109, 1, 0, 0, 0, 1, 5, 1, 96, 0, 1, 123, 3, 2, 1, 0, 10, 10, 1, 8, 0, 65, 0, 253, 15, 253, 98, 11]);
 
   /* Device-support declaration (LE.support reads LE_SUPPORT_DEFS) and the storage manager's name for the cached model. */
   (global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || []).push({ id: 'studio.upscale-ai', name: 'AI upscale', group: 'On-device AI',
-    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb'], memoryMB: 700, downloadMB: 5,
+    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb'], memoryMB: 700, downloadMB: 5, engineMB: 11,
     note: 'Uses the graphics card when the browser offers one (WebGPU), the processor otherwise.' });
   function describe() { if (global.LEPwa && typeof global.LEPwa.describeModel === 'function') global.LEPwa.describeModel(TAG, { name: 'AI upscale', about: 'Real-ESRGAN general x4v3 (BSD-3-Clause)' }); }
   if (global.LEPwa) describe(); else global.addEventListener('le-pwa-ready', describe, { once: true });
@@ -77,19 +77,20 @@
     if (LE.perf && LE.perf.mode && LE.perf.mode() === 'saver') t = t === 'desktop' ? 'modern' : 'older';
     return t;
   }
-  /* Output caps: pixels the device can hold twice over (result + canvas), and the browser's canvas edge. */
+  /* Output caps JustEdit keeps to on each kind of device, so a result and its canvas stay safe to hold. */
   var MAX_PX = { desktop: 64e6, modern: 32e6, older: 16e6 };
   var MAX_EDGE = { desktop: 16384, modern: 8192, older: 4096 };
-  /* AI input cap: beyond this the WASM path takes many minutes; WebGPU is fine up to the output cap. */
-  var AI_IN_PX = { webgpu: 8e6, wasm: 1.5e6 };
+  /* AI input: up to AUTO_PX the AI method is picked on its own; beyond that the processor takes many minutes, so it only
+     runs when the person asks for it (marked experimental), up to MAX_IN_PX. */
+  var AUTO_PX = { webgpu: 8e6, wasm: 1.5e6 }, MAX_IN_PX = 8e6;
   /* Rough time for the AI method, measured on a desktop (WASM, one core: about 0.2 ms per input pixel; WebGPU about 50x faster). */
   function estimate(w, h, ep) { return Math.round(w * h * (ep === 'webgpu' ? 0.000004 : 0.0002)); }
   function limits(w, h) {
     var t = tier(), out = {};
     [2, 4].forEach(function (f) {
       var W = w * f, H = h * f, why = '';
-      if (Math.max(W, H) > MAX_EDGE[t]) why = 'The result (' + W + ' × ' + H + ' px) would be wider than this browser can draw (' + MAX_EDGE[t] + ' px).';
-      else if (W * H > MAX_PX[t]) why = 'The result would be ' + Math.round(W * H / 1e6) + ' megapixels, more than this device can hold (' + Math.round(MAX_PX[t] / 1e6) + ').';
+      if (Math.max(W, H) > MAX_EDGE[t]) why = 'The result (' + W + ' × ' + H + ' px) would be wider than the ' + MAX_EDGE[t] + ' px JustEdit makes here.';
+      else if (W * H > MAX_PX[t]) why = 'The result would be ' + Math.round(W * H / 1e6) + ' megapixels. JustEdit makes up to ' + Math.round(MAX_PX[t] / 1e6) + ' here.';
       out[f] = { ok: !why, width: W, height: H, why: why };
     });
     return out;
@@ -116,7 +117,7 @@
     var r = [];
     var simd = false;
     try { simd = typeof WebAssembly === 'object' && WebAssembly.validate(SIMD); } catch (e) { simd = false; }
-    if (!simd) r.push('This browser cannot run WebAssembly SIMD, which the AI model needs. A current Chrome, Edge, Firefox or Safari can.');
+    if (!simd) r.push('This browser is too old for the AI method (it has no WebAssembly SIMD). A current Chrome, Edge, Firefox or Safari can run it.');
     if (typeof Worker !== 'function') r.push('This browser cannot run background workers.');
     return r;
   }
@@ -215,9 +216,9 @@
         if (st.ai === 'unsupported' || st.ai === 'missing') {
           if (method === 'ai') throw coded(st.reasons[0], st.ai);
           useAi = false; note = st.reasons[0];
-        } else if (w * h > AI_IN_PX[st.ep]) {
-          if (method === 'ai') throw coded('This photo is too large for the AI method on this device (' + Math.round(w * h / 1e6 * 10) / 10 + ' megapixels; up to ' + AI_IN_PX[st.ep] / 1e6 + ').', 'too-big');
-          useAi = false; note = 'The photo is too large for the AI method on this device, so the standard method was used.';
+        } else if (w * h > (method === 'ai' ? MAX_IN_PX : AUTO_PX[st.ep])) {
+          if (method === 'ai') throw coded('This photo is ' + Math.round(w * h / 1e6 * 10) / 10 + ' megapixels. The AI method takes photos up to ' + MAX_IN_PX / 1e6 + '.', 'too-big');
+          useAi = false; note = 'The AI method would take a long time on a photo this size, so the standard method was used.';
         } else {
           try { ep = (await loadAi(o.onProgress, signal)).ep; }
           catch (e) {
@@ -245,7 +246,7 @@
 
   LE.upscale = {
     model: MODEL, CACHE: CACHE,
-    status: status, limits: limits, gpu: gpu, available: available, estimate: estimate, aiMaxPixels: function (ep) { return AI_IN_PX[ep] || AI_IN_PX.wasm; },
+    status: status, limits: limits, gpu: gpu, available: available, estimate: estimate, aiMaxPixels: function () { return MAX_IN_PX; }, aiAutoPixels: function (ep) { return AUTO_PX[ep] || AUTO_PX.wasm; },
     prefetch: function (onProgress, signal) { return modelBytes(onProgress, signal).then(function (b) { return { bytes: b.byteLength }; }); },
     run: run,
     isCached: function () { return cachedModel().then(function (r) { return !!r; }); },

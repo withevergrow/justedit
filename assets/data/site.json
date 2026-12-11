@@ -857,13 +857,13 @@
       "panel": "cutout",
       "tool": "remover",
       "art": "background",
-      "does": ["Quality options: Quick (about 5 MB), More detail and People and portraits (about 44 MB each), and on a computer with a recent graphics card, larger and sharper ones", "Recommends the best option this device can run, and says whether each one will run before you use it", "Brush to erase or restore edges, or to cut a subject out by hand", "Put the subject on a transparent, colour or blurred backdrop, with an optional outline", "Your original photo is kept: show it again at any time"],
+      "does": ["Quality options: Quick (about 5 MB), More detail and People and portraits (about 44 MB each), and, with a graphics card your browser can use, larger and sharper ones", "Recommends an option for this device, and says when one cannot run here", "Brush to erase or restore edges, or to cut a subject out by hand", "Put the subject on a transparent, colour or blurred backdrop, with an optional outline", "Your original photo is kept: show it again at any time"],
       "steps": ["Drop a photo on this page, or open one in the studio and choose Remove background.", "Check the option it recommends. The first time, its model is fetched to this device: a small one downloads quietly with a progress chip, and a large one asks first.", "Touch up the edges with the brush, choose a backdrop and download."],
       "privacy": "The model is downloaded from this site to this browser once and runs on this device. Your photo is never sent to a server. Models are listed in the storage manager, where you can delete them.",
       "faq": [
         ["Why is it labelled Beta?", "Results depend on the photo. It works best on one clear subject that stands out from its background. Crowded scenes, fine hair and glass can need touching up with the brush."],
         ["Which option should I choose?", "Start with the one the panel recommends. Quick suits products with clean edges, More detail suits busy edges and thin parts, and the people option suits portraits and groups. The larger options on capable computers suit hair, plants and busy photos."],
-        ["How big are the downloads?", "Quick is about 5 MB, and More detail and People and portraits are about 44 MB each. The larger options are about 109 to 481 MB, and the panel tells you before it fetches one. Each downloads once and then works offline. In Settings you can choose to be asked before every download."],
+        ["How big are the downloads?", "Quick is about 5 MB, and More detail and People and portraits are about 44 MB each. The larger options are about 109 to 481 MB, and the panel tells you before it fetches one. The first use also fetches the AI engine (11 MB, or 29 MB for the larger options). Each downloads once and then works offline. In Settings you can choose to be asked before every download."],
         ["What if it cannot find a subject?", "It says so and changes nothing. You can try a more detailed option, or cut the subject out by hand with the brush."],
         ["Does it change my original photo?", "No. The cut-out is a mask on top of the photo, so you can switch back to the original at any time."]
       ],
@@ -1801,7 +1801,7 @@
       "privacy": "Photos are edited by your browser on this device, using your graphics hardware. The depth map comes from a small model that downloads from this site once, runs on your device and is listed in the storage manager. Nothing you edit is sent anywhere.",
       "faq": [
         ["How good is the depth map?", "It is a small model’s estimate of relative distance, not a measurement. It separates a subject from the ground and the background well and gives faces and large objects a believable roundness. It is weaker on hair, thin things and flat walls, so keep light and relief settings moderate."],
-        ["How big is the download and how long does it take?", "The depth model is about 16 MB and downloads once from this site. After that a map takes a few seconds on a computer and longer on a phone. It needs a fair amount of memory while it runs."],
+        ["How big is the download and how long does it take?", "The depth model is about 16 MB and downloads once from this site. The first use also fetches the 11 MB AI engine. After that a map takes a few seconds on a computer and longer on a phone."],
         ["Will it fix a badly lit photo?", "It can add and shift light and soften light that is already there. It cannot remove hard shadows or bring back what was lost in dark or blown-out areas."],
         ["Does it work on my phone?", "It opens on a phone with a compact layout, but Expert mode is designed for a larger screen. The effects need WebGL 2, which most current phones and computers have; the Device check page shows what your browser supports."]
       ],
@@ -4182,7 +4182,7 @@
       "tool": "upscale",
       "panelOpts": {"app": "upscale"},
       "art": "edit",
-      "does": ["2× or 4× bigger", "AI detail with a model of about 5 MB, downloaded once when you first use it, then offline", "Standard method with no download, for a quick enlargement", "Shows how long this photo will take on this device before it starts", "Keeps your crop and edits; download the design or just the enlarged photo"],
+      "does": ["2× or 4× bigger", "AI detail with a 5 MB model and the AI engine, downloaded once when you first use it, then offline", "Standard method with no download, for a quick enlargement", "Shows how long this photo will take on this device before it starts", "Keeps your crop and edits; download the design or just the enlarged photo"],
       "steps": ["Drop a photo on this page, or open one in the studio and choose Upscale.", "Choose 2× or 4× and the method.", "Wait for the result, compare it with the original, and download."],
       "privacy": "Your photo never leaves this device. The AI model is downloaded once, when you ask for it, and then runs offline in your browser.",
       "faq": [
@@ -4214,7 +4214,7 @@
       "panel": "apps",
       "panelOpts": {"app": "erase"},
       "art": "edit",
-      "does": ["Paint with a brush, or let it find the people and things in the photo and tap the one to remove", "Only the painted part changes; every other pixel stays exactly as it was", "Quick (about 30 MB, downloaded once) works on any phone or computer", "Best (about 215 MB, downloaded once) gives a cleaner fill on computers with a graphics card", "Undo any step, compare before and after, then download or keep designing"],
+      "does": ["Paint with a brush, or let it find the people and things in the photo and tap the one to remove", "Only the painted part changes; every other pixel stays exactly as it was", "Quick (about 40 MB, downloaded once) works on phones and computers", "Best (about 240 MB, downloaded once) gives a cleaner fill, with a graphics card your browser can use", "Undo any step, compare before and after, then download or keep designing"],
       "steps": ["Open a photo in the studio and choose Remove objects.", "Paint over what should go, or tap something it found.", "Press Remove, then use the photo in your design or download it."],
       "privacy": "Your photo never leaves this device. The AI model is downloaded once, when you press Remove for the first time, and then runs offline in your browser.",
       "faq": [
@@ -4247,7 +4247,7 @@
       "panel": "apps",
       "panelOpts": {"app": "enhance"},
       "art": "edit",
-      "does": ["Looks at your photo and says what it found, such as dark, grainy, blurry or small", "Fixes light and colour at once, with no download", "Takes out grain, blur and blocky squares with AI on your device", "Makes faces clear again in old and blurry photos (Best quality, on computers with a graphics card)", "Keeps the size, or makes the photo 2× or 4× bigger"],
+      "does": ["Looks at your photo and says what it found, such as dark, grainy, blurry or small", "Fixes light and colour at once, with no download", "Takes out grain, blur and blocky squares with AI on your device", "Makes faces clear again in old and blurry photos (Best quality, with a graphics card your browser can use)", "Keeps the size, or makes the photo 2× or 4× bigger"],
       "steps": ["Open a photo in the studio and choose Enhance photo.", "Press Enhance and wait while it works on your device.", "Change any strength, compare, and use or download the photo."],
       "privacy": "Your photo never leaves this device. The AI models are downloaded once, when you ask for them, and then run offline in your browser.",
       "faq": [
@@ -5099,7 +5099,7 @@
       ["Do I need to sign up?", "No. Open the Design Studio and start. There is no account to create, and nothing you add is uploaded."],
       ["Can I open my Canva designs in JustEdit?", "Not directly. Canva designs live in your Canva account and JustEdit cannot read them. Download a design from Canva as a PDF or PNG: a PDF opens in the PDF Studio, where you can edit its text and pages, and a PNG opens as a photo you can design on. The layers do not come across, so rebuild anything you want to keep editing from a JustEdit template."],
       ["Does it work offline?", "Yes. After your first visit the studio is kept in your browser, so it opens and works without a connection. Install it from the menu to get an app icon. A few extras, such as the high-quality cut-out model and some fonts, download the first time you use them."],
-      ["Is the background remover really free?", "Yes. It runs on your device, so there is no charge per photo and no credits to buy. On a computer with a recent graphics card you can choose a higher-quality model for hair; it downloads once."],
+      ["Is the background remover really free?", "Yes. It runs on your device, so there is no charge per photo and no credits to buy. With a graphics card your browser can use, you can choose a higher-quality model for hair; it downloads once."],
       ["Can my team edit a design together?", "Not at the same time. JustEdit is made for one person on one device. You can send a design file or a template link, and the other person opens it in their own browser."]
       ],
       "showcaseTitle": "Everything the Design Studio does for designers",
@@ -5191,7 +5191,7 @@
       ["Can I open PSD files?", "No. JustEdit opens JPG, PNG and WebP photos, and camera RAW files in Expert mode. Save a flattened PNG or JPG from Photoshop to keep working on it here."],
       ["Does it have layers and masks?", "Yes. Every design is made of layers you can reorder, hide, group and lock. Expert mode adds blend modes, masks, match colour and light wrap for compositing."],
       ["How can an online editor work without uploading my photos?", "It loads like a website, but the editing code runs in your browser on your device. Your photos are read from your disk, edited in memory and saved back to your downloads; they are never sent to a server. After your first visit it also works offline."],
-      ["Will it run on my computer?", "It runs in a current version of Chrome, Edge, Safari or Firefox on Windows, macOS, Linux, Android and iOS. Large photos and the high-quality cut-out need more memory and a recent graphics card; the device check shows what your browser supports."]
+      ["Will it run on my computer?", "It runs in a current version of Chrome, Edge, Safari or Firefox on Windows, macOS, Linux, Android and iOS. The high-quality cut-out needs a graphics card your browser can use; the device check shows what your browser supports."]
       ],
       "expertTitle": "Expert mode, recorded in the app",
       "expertLine": "Layers, curves, masks, blend modes and healing: real screen recordings of Expert mode.",

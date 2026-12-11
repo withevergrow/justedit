@@ -114,7 +114,7 @@
   function errorCopy(code) {
     return ({
       'no-subject': ['No clear subject found', 'This works best with one person, pet or object that stands out from the background. Nothing was changed. You can cut it out by hand with the brush.'],
-      memory: ['Not enough memory', 'This device ran out of memory, even after trying a smaller size. Nothing was changed. Close other tabs or apps and try again, or use Quick.'],
+      memory: ['Not enough memory', 'This device ran out of memory just now, even after trying a smaller size. Nothing was changed. Close other tabs or apps and try again, or use Quick.'],
       quota: ['Not enough free space', 'This download needs more free space than this device has right now. Nothing was downloaded. Free up some space, or use Quick, which is small.'],
       offline: ['You are offline', 'The background remover has not been downloaded on this device yet. Connect once to download it; after that it works offline.'],
       download: ['Download did not finish', 'The model could not be downloaded. Check your connection and try again.'],
@@ -175,7 +175,7 @@
               return allowDownload(m, 'Remove a photo background', agentQuiet).then(function (d) {
                 if (d === 'go') return go();
                 if (d === 'needs' || (agentQuiet && d === 'ask')) {
-                  var mb = Math.round(bytesOf(m) / 1048576);
+                  var mb = Math.round(bytesOf(m) / 1e6);
                   ST.error = { layerId: l.id, model: model, code: 'needs-download', downloadMB: mb, message: 'The ' + plainName(m) + ' model (' + mb + ' MB) is not on this device; downloading it needs the person to approve.' };
                   return null;
                 }
@@ -322,13 +322,14 @@
   function bytesOf(m) { return m.bytes || (m.downloadMB || 0) * 1e6; }
   /* 'go' (download now, quietly), 'ask' (show the one question), or 'no' (the shared manager said no). */
   function allowDownload(m, reason, quiet) {
-    var d = dl();
+    /* What really comes down: the model, and the engine it runs on when that is not here yet. */
+    var d = dl(), total = bytesOf(m) + (engineMissing(m) ? engineBytes(m) : 0);
     if (d) {
-      return Promise.resolve(d.request({ id: m.id, name: plainName(m), bytes: bytesOf(m), kind: 'model', reason: reason, quiet: !!quiet }))
+      return Promise.resolve(d.request({ id: m.id, name: plainName(m), bytes: total, kind: 'model', reason: reason, quiet: !!quiet }))
         .then(function (r) { return r && r.ok ? 'go' : r && r.why === 'ask' && quiet ? 'needs' : 'no'; }, function () { return 'no'; });
     }
     if (lsGet(ASKED_KEY, {})[m.id]) return Promise.resolve('go');
-    return Promise.resolve(bytesOf(m) <= (metered() ? METERED_LIMIT : AUTO_LIMIT) ? 'go' : 'ask');
+    return Promise.resolve(total <= (metered() ? METERED_LIMIT : AUTO_LIMIT) ? 'go' : 'ask');
   }
   /* Background fetches for next time happen only when no question would be needed. */
   function silentOk(m) {
@@ -388,7 +389,7 @@
   /* ---------- the option chooser (plain words; built from the LE.bgRemove registry only) ----------
    * One decision at most. The panel pre-selects the option recommended for this device; "Other quality options" shows a
    * three-step ladder (Quick, Better, Best) where each step is the best option this device can run for that quality,
-   * then "More choices" (the other options that run here), "Needs a more powerful device" and "Not on this copy of the app"
+   * then "More choices" (the other options that run here), "Cannot run in this browser" and "Not on this copy of the app"
    * folded away. Model names, sizes and licences stay behind "About this option". The large options (tier 'pro',
    * assets/js/le-bgremove-pro.js) are loaded only once "Other quality options" is opened. */
   var LEVELS = [['quick', 'Quick', 1], ['better', 'Better', 2], ['best', 'Best', 3]];
@@ -404,15 +405,17 @@
   function verdict(c, r) {
     if (!r) return ['', ''];
     var d = deviceWord(c);
-    if (r.status === 'ok') return ['ok', 'Works well on this ' + d];
-    if (r.status === 'limited') return ['warn', 'May be slow on this ' + d];
-    if (r.status === 'unknown') return ['warn', 'Might work on this ' + d];
+    /* Only what is known is said: a guess about memory or speed is "Experimental", in the calm colour. */
+    if (r.status === 'ok') return ['ok', 'Works on this ' + d];
+    if (r.label === 'Did not work last time') return ['warn', 'Did not work last time on this ' + d];
+    if (r.status === 'limited' || r.status === 'unknown') return ['exp', 'Experimental. It may be slower on this ' + d];
     if (r.status === 'unsupported') return ['err', 'Not supported in this browser'];
     return ['', ''];
   }
   /* Whole MB the first use downloads: the option itself plus its engine when missing. */
+  function engineBytes(m) { return m.runtime === 'webgpu' ? 28747738 : 11210254; }
   function mbOf(m, engineMissing) {
-    var engine = engineMissing ? (m.runtime === 'webgpu' ? 7.2e6 : 2.9e6) : 0;
+    var engine = engineMissing ? engineBytes(m) : 0;
     return Math.max(1, Math.round(((m.bytes || (m.downloadMB || 0) * 1e6) + engine) / 1e6));
   }
   function engineMissing(m) { return m.runtime === 'webgpu' ? !ST.gpuEngine : ST.engineMissing; }
@@ -423,7 +426,7 @@
     var n = mbOf(m, engineMissing(m));
     if (m.sources && m.sources[0] && m.sources[0].host === 'huggingface') return (isLarge(m) ? 'Large one-time download' : 'One-time download') + ' (about ' + n + ' MB) from Hugging Face, checked before use.' + (isLarge(m) ? ' Best on Wi-Fi.' : '') + ' Stays on this device and works offline.';
     if (isLarge(m)) return 'Large one-time download (about ' + n + ' MB). Best on Wi-Fi. Stays on this device and works offline.';
-    return (n < 15 ? 'Small one-time' : 'One-time') + ' download (about ' + n + ' MB). Stays on this device and works offline.';
+    return (n < 20 ? 'Small one-time' : 'One-time') + ' download (about ' + n + ' MB). Stays on this device and works offline.';
   }
   function meter(m, dotsOnly) {
     var q = levelRank(m), name = LEVELS[q - 1][1], dots = '';
@@ -434,8 +437,7 @@
     var r = ST.checks[m.id];
     if (ST.avail[m.id] === false) return false;
     if (!r) return m.tier !== 'pro';
-    /* Large options: "may be slow" is fine on a computer; on a phone it is folded away (with "Try anyway"). */
-    if (m.tier === 'pro') return r.status === 'ok' || (r.status === 'limited' && !(studio && studio.isPhone()));
+    /* Only a confirmed "cannot run here" folds an option away; anything else is offered, marked experimental if need be. */
     return r.status !== 'unsupported';
   }
   /* Ladder, more choices, folded groups. */
@@ -493,8 +495,7 @@
     var a = m.about || {}, chk = ST.checks[m.id];
     return el(c, '<details class="sxc-about"><summary>About this option</summary><dl>' +
       (a.model ? '<dt>Model</dt><dd>' + c.esc(a.model) + '</dd>' : '') + (a.licence ? '<dt>Licence</dt><dd>' + c.esc(a.licence) + '</dd>' : '') +
-      '<dt>Download</dt><dd>' + (m.bytes ? (m.bytes / 1048576).toFixed(1) + ' MB (' + m.bytes.toLocaleString('en') + ' bytes)' : m.downloadMB + ' MB') + '</dd>' +
-      '<dt>Memory while running</dt><dd>about ' + (m.memoryMB >= 1000 ? (m.memoryMB / 1000).toFixed(1) + ' GB' : m.memoryMB + ' MB') + '</dd>' +
+      '<dt>Download</dt><dd>' + (m.bytes ? (m.bytes / 1e6).toFixed(1) + ' MB (' + m.bytes.toLocaleString('en') + ' bytes), once' : m.downloadMB + ' MB, once') + ', plus the ' + Math.round(engineBytes(m) / 1e6) + ' MB AI engine the AI tools share</dd>' +
       '<dt>Engine</dt><dd>' + (m.runtime === 'webgpu' ? 'ONNX Runtime Web 1.31, WebGPU (graphics card)' : 'ONNX Runtime Web, WebAssembly (processor)') + '</dd>' +
       (a.source ? '<dt>Source</dt><dd>' + c.esc(a.source) + '</dd>' : '') + (a.notes ? '<dt>Notes</dt><dd>' + c.esc(a.notes) + '</dd>' : '') +
       (chk && chk.reasons && chk.reasons.length ? '<dt>This device</dt><dd>' + c.esc(chk.reasons.join(' ')) + '</dd>' : '') + '</dl></details>');
@@ -535,9 +536,8 @@
     return node;
   }
   function weakLine(c, m, chk) {
-    var sure = !chk || chk.status === 'unsupported';
-    if (m.runtime === 'webgpu') return sure ? 'Needs a computer with a recent graphics card.' : 'May be too much for this ' + deviceWord(c) + '. Best on a computer with a recent graphics card.';
-    return sure ? 'This browser cannot run it.' : 'May not run well on this ' + deviceWord(c) + '.';
+    if (m.runtime === 'webgpu') return (chk && chk.reasons && chk.reasons[0]) || 'It needs a graphics card this browser can use.';
+    return (chk && chk.reasons && chk.reasons[0]) || 'This browser cannot run it.';
   }
   function fold(c, cls, title, items) {
     var d = el(c, '<details class="sxc-fold ' + cls + '"><summary>' + c.esc(title) + ' <span class="sxc-count">' + items.length + '</span></summary><div class="sxc-foldbody"></div></details>');
@@ -558,14 +558,14 @@
       if (g.more.some(function (m) { return m.id === chosen(); })) more.open = true;
       host.appendChild(more);
     }
-    if (g.weak.length) host.appendChild(fold(c, 'sxc-weak', 'Needs a more powerful device', g.weak.map(function (m) { return card(c, m, 'weak', m.label, ctx); })));
+    if (g.weak.length) host.appendChild(fold(c, 'sxc-weak', 'Cannot run in this browser', g.weak.map(function (m) { return card(c, m, 'weak', m.label, ctx); })));
     if (g.missing.length) host.appendChild(fold(c, 'sxc-missing', 'Not available on this copy of the app', g.missing.map(function (m) { return card(c, m, 'missing', m.label, ctx); })));
   }
   function askCopy(c, m, ready) {
     if (ready) return 'Ready on this device. It works offline, and your photo stays on this device.';
     var n = mbOf(m, engineMissing(m));
     if (isLarge(m)) return 'Large one-time download (about ' + n + ' MB). Best on Wi-Fi. It stays on this device and then works offline. Your photo is never uploaded.';
-    return 'Downloads ' + (n < 15 ? 'a small helper' : 'a helper') + ' once (about ' + n + ' MB). It stays on this device and works offline. Your photo is never uploaded.';
+    return 'Downloads ' + (n < 20 ? 'a small helper' : 'a helper') + ' once (about ' + n + ' MB). It stays on this device and works offline. Your photo is never uploaded.';
   }
   function firstUseNote(c, node) {
     node.textContent = 'Runs on this device; your photo is never uploaded.';
@@ -753,7 +753,7 @@
         var chk = ST.checks[m.id];
         var p = chk ? Promise.resolve(chk) : bg.support(m.id).then(function (r) { ST.checks[m.id] = r; return r; });
         p.then(function (r) {
-          if (!others.isConnected || r.status !== 'ok') return;
+          if (!others.isConnected || !(r.status === 'ok' || r.experimental)) return;
           others.appendChild(btn(c, displayName(m).replace(/ quality$/, ''), null, 'sx-chip sxc-try', function () { run(c, id, { model: m.id }); }));
           others.lastChild.setAttribute('aria-label', 'Run again with ' + displayName(m));
           redo.classList.add('has-choices');

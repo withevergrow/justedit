@@ -18,10 +18,6 @@ module.exports = {
     await p.keyboard.press('Escape'); await t.pause(400);
     const [chooser] = await Promise.all([p.waitForEvent('filechooser'), p.locator('.sx-toast-act', { hasText: 'Choose a photo' }).click()]);
     await chooser.setFiles(file);
-    await p.getByRole('button', { name: 'Try anyway' }).waitFor({ timeout: 30000 });
-    await t.pause(600);
-    await t.shot('raw-support', { ring: p.getByRole('button', { name: 'Try anyway' }) });
-    await p.getByRole('button', { name: 'Try anyway' }).click();
     await L.rawLayer(p);
     await p.addStyleTag({ content: '.sx-toast{display:none!important}' });
     await p.evaluate(() => window.LEStudio.scene.select([]));

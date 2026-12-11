@@ -1100,7 +1100,7 @@
     return { tier: t, choice: CHOICE_OF[t] || 'balanced', reasons: [] };
   }
   /* onnxruntime-web, as le-ocr-paddle.js counts it */
-  var ORT = { wasm: { path: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', bytes: 2900000 }, gpu: { path: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', bytes: 7200000 } };
+  var ORT = { wasm: { path: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', bytes: 11210254 }, gpu: { path: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', bytes: 28747738 } };
   var lastAuto = {};
 
   /* data: 'fast' | 'best', or a function (language id) -> one of them */
@@ -1712,11 +1712,11 @@
     note: 'Reads the text in scanned pages on this device, so you can search, select and copy it.'
   }, {
     id: 'ocr.paddle-small', name: 'Read scans: Balanced', group: 'PDF Studio',
-    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['cache-storage'], memoryMB: 600, downloadMB: 34,
+    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['cache-storage'], memoryMB: 600, downloadMB: 31, engineMB: 11,
     note: 'The standard text reader for scans and phone photos, on this device.'
   }, {
     id: 'ocr.paddle-medium', name: 'Read scans: Most accurate', group: 'PDF Studio',
-    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb', 'cache-storage'], memoryMB: 1400, downloadMB: 146,
+    needs: ['wasm', 'wasm-simd', 'worker'], wants: ['webgpu', 'device-memory-4gb', 'cache-storage'], memoryMB: 1400, downloadMB: 139, engineMB: 11,
     note: 'A larger, slower text reader for hard pages. Best on a computer.'
   });
 })(window);
@@ -2478,7 +2478,7 @@
       /* before the reader's table loads, the brackets hold a placeholder, so they do not appear later and move the card */
       var size = off ? '' : t.cached ? 'on this device' : t.notCached && (known || t.setup === 'fast') ? mbSize(t.notCached) : known ? '' : 'size in a moment';
       var nid = P + '-c-' + id, did = P + '-c-' + id + '-d';
-      var srText = (t.recommended ? 'Recommended. ' : '') + 'Speed ' + LEVEL[t.speed] + ', accuracy ' + LEVEL[t.accuracy] + ', ' + t.perPage + '.' + (off ? ' ' + (t.why || 'Not on this device') + '.' : t.support === 'limited' ? ' May be slow on this device.' : '');
+      var srText = (t.recommended ? 'Recommended. ' : '') + 'Speed ' + LEVEL[t.speed] + ', accuracy ' + LEVEL[t.accuracy] + ', ' + t.perPage + '.' + (off ? ' ' + (t.why || 'Not on this device') + '.' : t.support === 'limited' ? ' Experimental. It may be slower on this device.' : '');
       var b = button('por-tier por-choice' + (on ? ' is-on' : ''),
         '<span class="por-choice-ic" aria-hidden="true"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' + CHOICE_IC[id] + '</svg></span>' +
         '<span class="por-choice-main">' +
@@ -2487,7 +2487,7 @@
           '<span class="por-tier-sub">' + esc(t.sub) + '</span>' +
           '<span class="por-meters">' + bars(t.speed, 'Speed', 'is-speed') + bars(t.accuracy, 'Accuracy', 'is-acc') + '</span>' +
           '<span class="por-choice-time">' + esc(t.perPage) + '</span>' +
-          (off ? '<span class="por-choice-warn">' + esc(t.why || 'Not on this device') + '</span>' : t.support === 'limited' ? '<span class="por-choice-warn">May be slow on this device</span>' : '') +
+          (off ? '<span class="por-choice-warn">' + esc(t.why || 'Not on this device') + '</span>' : t.support === 'limited' ? '<span class="por-choice-warn is-exp">Experimental. It may be slower on this device</span>' : '') +
           '<span class="por-sr" id="' + did + '">' + esc(t.sub + '. ' + srText) + '</span>' +
         '</span>' +
         '<span class="por-choice-dot" aria-hidden="true"></span>',

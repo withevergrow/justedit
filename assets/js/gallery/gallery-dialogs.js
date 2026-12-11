@@ -299,7 +299,7 @@
         '<div class="ga-row"><label class="ga-field ga-field-sm"><span>Where</span><select id="ga-b-wmpos"><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="tr">Top right</option><option value="tl">Top left</option><option value="c">Middle</option><option value="tile">All over</option></select></label>' +
         '<label class="ga-field ga-field-sm"><span>Strength</span><input type="range" id="ga-b-wmop" min="15" max="100" value="60"></label></div>', !!L.watermark) +
       opRow('cutout', 'Remove the background', 'Saved as PNG with a clear background',
-        '<p class="ga-help">Uses the background remover on this device. The first time it downloads a small model (about 5 MB) and keeps it for next time.</p>', false) +
+        '<p class="ga-help">Uses the background remover on this device. The first time it downloads about 16 MB once (a small model and the AI engine) and keeps it for next time.</p>', false) +
       opRow('convert', 'Change the format', 'JPG, PNG, WebP or AVIF',
         '<div class="ga-seg" role="radiogroup" aria-label="Format">' + [['image/jpeg', 'JPG'], ['image/png', 'PNG'], ['image/webp', 'WebP'], ['image/avif', 'AVIF']].map(function (r) { return '<label><input type="radio" name="ga-b-type" value="' + r[0] + '"' + ((L.type || 'image/jpeg') === r[0] ? ' checked' : '') + '><span>' + r[1] + '</span></label>'; }).join('') + '</div>', !!L.convert) +
       opRow('compress', 'Make the files smaller', 'Pick a quality or a size each file stays under',

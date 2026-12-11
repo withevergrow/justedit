@@ -865,7 +865,7 @@
         },
         {
           "title": "Press Remove",
-          "text": "Press the blue **Remove** button. The first time, it also says how much it will download (about 30 MB for **Quick**), once, and the AI model is then kept on your device. When it finishes the line says \"Done.\" and **Use photo** and **Download** turn on. Press **Before and after** and drag the line to compare. Only the area you painted changes. The rest of the photo stays exactly as it was.",
+          "text": "Press the blue **Remove** button. The first time, it also says how much it will download (about 40 MB for **Quick**: the model and the AI engine), once. Both are then kept on your device. When it finishes the line says \"Done.\" and **Use photo** and **Download** turn on. Press **Before and after** and drag the line to compare. Only the area you painted changes. The rest of the photo stays exactly as it was.",
           "shot": {
             "name": "remove-objects-result",
             "alt": "Before and after of the garden photo: on the Before side a footbridge stands at the left edge, on the After side it is gone and the water and bank continue.",
@@ -891,7 +891,7 @@
         },
         {
           "title": "Quick or Best",
-          "text": "**Quick** is good for small things and plain backgrounds and runs on any device. It downloads about 30 MB once. **Best** is cleaner on big things, people and busy backgrounds. It downloads 208 MB once and needs a graphics card that your browser can use. If this device has none, the **Best** choice is greyed out and says so. Each choice says how big its download is, or \"Ready. Works offline.\" once it is on your device.",
+          "text": "**Quick** is good for small things and plain backgrounds and runs in any current browser. It downloads about 40 MB once. **Best** is cleaner on big things, people and busy backgrounds. It downloads about 240 MB once and needs a graphics card that your browser can use. If this device has none, the **Best** choice is greyed out and says so. Each choice says how big its download is, or \"Ready. Works offline.\" once it is on your device.",
           "note": "Both work offline after the download. Your photo is not uploaded."
         },
         {
@@ -968,11 +968,11 @@
         },
         {
           "title": "Choose size and quality",
-          "text": "Under **Size**, choose **Same size**, **2× bigger** or **4× bigger**. Each shows the new size in pixels. Under **Quality**, **Quick** cleans and sharpens and runs on any device. **Best** draws finer detail and makes faces clear, but takes longer and needs a graphics card your browser can use."
+          "text": "Under **Size**, choose **Same size**, **2× bigger** or **4× bigger**. Each shows the new size in pixels. Under **Quality**, **Quick** cleans and sharpens and runs in any current browser. **Best** draws finer detail and makes faces clear, but takes longer and needs a graphics card your browser can use."
         },
         {
           "title": "Press Enhance photo",
-          "text": "Press the blue **Enhance photo** button. The first time it also says how much it will download, once. **Quick** downloads about 5 to 12 MB. When it finishes, press **Before and after** or drag the line across the photo to compare.",
+          "text": "Press the blue **Enhance photo** button. The first time it also says how much it will download, once. **Quick** downloads about 16 MB, or about 34 MB when it uses your graphics card. When it finishes, press **Before and after** or drag the line across the photo to compare.",
           "shot": {
             "name": "enhance-result",
             "alt": "Before and after of the grainy family photo: on the left the Before side is dark, flat and noisy, on the right the After side is brighter, cleaner and has stronger colour. The Use photo button is ringed.",
@@ -991,7 +991,7 @@
         },
         {
           "title": "Best and faces",
-          "text": "**Best** downloads 67 MB plus a small engine once, and the button shows the total. If your photo has faces, it first says how many it found and asks before a further 170 MB download, once. Press **Skip faces** to enhance the rest without it. If this device has no graphics card the browser can use, the **Best** choice is greyed out and says why.",
+          "text": "**Best** downloads about 96 MB once (a 67 MB model and the AI engine), and the button shows the total. If your photo has faces, it first says how many it found and asks before a further 170 MB download, once. Press **Skip faces** to enhance the rest without it. If this device has no graphics card the browser can use, the **Best** choice is greyed out and says why.",
           "note": "Both qualities work offline after the download. Your photo is not uploaded."
         },
         {

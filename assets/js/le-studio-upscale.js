@@ -75,15 +75,19 @@
     var aiText = aiLine(s, W, H);
     if (aiOk && s && W * H > LE.upscale.aiMaxPixels(s.ep)) {
       aiOk = false;
-      aiText = 'This photo (' + Math.round(W * H / 1e5) / 10 + ' MP) is larger than the AI method handles ' + (s.ep === 'webgpu' ? 'on this graphics card' : 'without a graphics card') + ' (' + LE.upscale.aiMaxPixels(s.ep) / 1e6 + ' MP). Crop it first, or use Standard.';
+      aiText = 'This photo is ' + Math.round(W * H / 1e5) / 10 + ' megapixels. The AI method takes up to ' + LE.upscale.aiMaxPixels(s.ep) / 1e6 + '. Crop it first, or use Standard.';
     }
+    /* Larger than the AI method picks on its own here: Standard is selected, and AI is one tap away, marked experimental. */
+    var long = !!(aiOk && s && W * H > LE.upscale.aiAutoPixels(s.ep));
+    if (long) { aiText = 'Experimental at this size. ' + aiText; if (ST.method === 'auto') ST.method = 'classic'; }
+    else if (ST.method === 'ai') ST.method = 'auto';
     if (!aiOk && ST.method !== 'classic') ST.method = 'classic';
     function card(id, title, line, status, disabled, badge) {
       var on = (ST.method === 'auto' ? 'ai' : ST.method) === id;
       var b = h(c, '<button type="button" class="sxu-method" role="radio" data-method="' + id + '" data-le-help="upscale-' + id + '" aria-checked="' + on + '"' + (disabled ? ' aria-disabled="true"' : '') + '>' +
         '<span class="sxu-radio" aria-hidden="true"></span><span class="sxu-m-t"><b>' + c.esc(title) + (badge ? ' <em class="sxu-badge">' + c.esc(badge) + '</em>' : '') + '</b><small>' + c.esc(line) + '</small>' +
         '<span class="sxu-status' + (disabled ? ' is-off' : '') + '">' + c.esc(status) + '</span></span></button>');
-      b.onclick = function () { if (disabled) { c.toast(status); return; } ST.method = id === 'ai' ? 'auto' : 'classic'; c.renderPanel(true); };
+      b.onclick = function () { if (disabled) { c.toast(status); return; } ST.method = id === 'ai' ? (long ? 'ai' : 'auto') : 'classic'; c.renderPanel(true); };
       return b;
     }
     group.appendChild(card('ai', 'AI detail', 'Rebuilds fine texture and cleans up blur and JPEG blocks. Best for photos.', aiText, !aiOk, 'Real-ESRGAN'));
@@ -131,7 +135,7 @@
     var shim = LE.aiWorkingLayer ? LE.aiWorkingLayer(c, img.id, { text: 'Enlarging on this device', delay: 120 }) : null;
     var unshim = function () { if (shim) shim.stop(); shim = null; };
     c.renderPanel(true);
-    LE.upscale.run(cv, { factor: ST.factor, method: ST.method === 'classic' ? 'classic' : 'auto', signal: ac.signal, onProgress: function (p) {
+    LE.upscale.run(cv, { factor: ST.factor, method: ST.method, signal: ac.signal, onProgress: function (p) {
       if (!ST.job) return;
       ST.job.p = p;
       if (shim) shim.setProgress(p.tiles ? (p.done || 0) / p.tiles : null);

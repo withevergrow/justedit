@@ -8,7 +8,7 @@
   "upscale-ai": {
     "title": "AI detail (Real-ESRGAN)",
     "short": "Rebuilds texture and cleans up blur and JPEG blocks.",
-    "long": "An on-device AI model (Real-ESRGAN, open licence) predicts the missing detail. It downloads about 5 MB the first time and then works offline. It runs on the graphics card when your browser offers one (fast), otherwise on the processor (slower; a large photo can take a few minutes).",
+    "long": "An on-device AI model (Real-ESRGAN, open licence) predicts the missing detail. The first use downloads a 5 MB model and the AI engine (11 MB, or 29 MB for the graphics card), once. Then it works offline. It runs on the graphics card when your browser offers one, otherwise on the processor, which is slower. The time is shown first.",
     "where": ["Photos of people, products and places", "Low-resolution pictures from the web or old phones", "JPEGs with visible blocks"]
   },
   "upscale-classic": {

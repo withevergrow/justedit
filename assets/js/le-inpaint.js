@@ -57,7 +57,7 @@
     sha256: '1faef5301d78db7dda502fe59966957ec4b79dd64e16f03ed96913c7a4eb68d6',
     label: 'Object remover (Best)', licence: 'Apache-2.0 (LaMa, Samsung AI Center)', source: 'github.com/advimman/lama'
   };
-  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 2900000, gpuBytes: 7200000 };
+  var ENGINE = { wasm: 'assets/vendor/ort/ort-wasm-simd-threaded.wasm', gpu: 'assets/vendor/ort-webgpu/ort-wasm-simd-threaded.asyncify.wasm', wasmBytes: 11210254, gpuBytes: 28747738 };
   var TIERS = {
     quick: { id: 'quick', name: 'Quick', model: QUICK, kind: 'migan', ep: 'wasm', engine: ENGINE.wasm, engineBytes: ENGINE.wasmBytes },
     best: { id: 'best', name: 'Best', model: BEST, kind: 'lama', ep: 'webgpu', engine: ENGINE.gpu, engineBytes: ENGINE.gpuBytes }
@@ -68,8 +68,8 @@
   var MAX_VIEW = 9e6;     /* pixels: a bigger part of the photo is filled a little smaller and enlarged */
 
   (global.LE_SUPPORT_DEFS = global.LE_SUPPORT_DEFS || []).push(
-    { id: 'studio.object-remover', name: 'Object remover', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker'], wants: ['device-memory-4gb'], memoryMB: 600, downloadMB: 28, note: 'Runs on the processor.' },
-    { id: 'studio.object-remover-best', name: 'Object remover, Best', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker', 'webgpu'], wants: ['device-memory-8gb'], memoryMB: 2000, downloadMB: 208, note: 'Needs a graphics card the browser can use (WebGPU).' });
+    { id: 'studio.object-remover', name: 'Object remover', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker'], wants: ['device-memory-4gb'], memoryMB: 600, downloadMB: 28, engineMB: 11, note: 'Runs on the processor.' },
+    { id: 'studio.object-remover-best', name: 'Object remover, Best', group: 'On-device AI', needs: ['wasm', 'wasm-simd', 'worker', 'webgpu'], wants: ['device-memory-8gb'], memoryMB: 2000, downloadMB: 208, engineMB: 29, note: 'Needs a graphics card the browser can use (WebGPU).' });
   function describe() {
     if (!global.LEPwa || typeof global.LEPwa.describeModel !== 'function') return;
     global.LEPwa.describeModel(QUICK.id, { name: 'Object remover (Quick)', about: 'MI-GAN (MIT)' });
@@ -96,9 +96,8 @@
       return navigator.gpu.requestAdapter({ powerPreference: 'high-performance' }).then(function (a) {
         if (!a) return { ok: false, why: 'This device has no graphics card the browser can use.' };
         var room = a.limits ? Math.min(a.limits.maxStorageBufferBindingSize || 0, a.limits.maxBufferSize || 0) / 1048576 : 0;
-        if (room && room < 120) return { ok: false, why: 'The graphics card in this device is too small for it.' };
-        if (navigator.deviceMemory && navigator.deviceMemory < 4) return { ok: false, why: 'This device does not have enough memory for it.' };
-        if (LE.perf && LE.perf.mode && LE.perf.mode() === 'saver') return { ok: false, why: 'Battery and memory saving is on in Settings.' };
+        if (room && room < 120) return { ok: false, why: 'The graphics card in this device does not have the room it needs.' };
+        if (LE.perf && LE.perf.mode && LE.perf.mode() === 'saver') return { ok: false, why: 'Battery saver is on in Settings. Switch it off to use Best.' };
         return { ok: true, why: '' };
       });
     }).catch(function () { return { ok: false, why: 'The graphics card did not answer.' }; });
@@ -121,7 +120,8 @@
     var can = why ? Promise.resolve(why) : broken[t.id] ? Promise.resolve(broken[t.id]) : t.ep === 'webgpu' ? gpu().then(function (g) { return g.ok ? '' : g.why; }) : Promise.resolve('');
     return Promise.all([can, cached(t.model.url), cached(new URL(t.engine, ROOT).href)]).then(function (r) {
       if (r[0]) return { state: 'unsupported', why: r[0], downloadBytes: 0, modelBytes: 0, cached: r[1] };
-      return { state: r[1] ? 'ready' : 'download', why: '', modelBytes: r[1] ? 0 : t.model.bytes, downloadBytes: (r[1] ? 0 : t.model.bytes) + (r[2] ? 0 : t.engineBytes), cached: r[1] };
+      /* deviceMemory is a guess (rounded, capped): Best is offered all the same, marked experimental. */
+      return { state: r[1] ? 'ready' : 'download', why: '', experimental: t.ep === 'webgpu' && !!(navigator.deviceMemory && navigator.deviceMemory < 4), modelBytes: r[1] ? 0 : t.model.bytes, downloadBytes: (r[1] ? 0 : t.model.bytes) + (r[2] ? 0 : t.engineBytes), cached: r[1] };
     });
   }
   function status() { return Promise.all([one(TIERS.quick), one(TIERS.best)]).then(function (r) { return { quick: r[0], best: r[1] }; }); }
