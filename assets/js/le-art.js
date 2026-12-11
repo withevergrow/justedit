@@ -35,7 +35,7 @@
      cartoon      edge-keeping smoothing, soft brightness steps and flow lines (Winnemoeller, Olsen, Gooch 2006);
                   the smoothing is a guided filter (He, Sun, Tang 2010)
      low poly     Delaunay triangulation (Bowyer 1981, Watson 1981) of points placed by detail
-     mosaic       Voronoi cells of points placed by detail */
+     glass        Voronoi cells of points placed by detail */
 (function (root) {
   'use strict';
   var IS_WORKER = typeof WorkerGlobalScope !== 'undefined' && typeof self !== 'undefined' && self instanceof WorkerGlobalScope;
@@ -728,10 +728,10 @@
         if (!col) {
           var d = 1 - T[i];
           if (d > 0.4) { var m2 = streak(u, v, c2, s2, 40, 1.5, seed + 2), t2 = sstep(0.4, 0.75, d); m = m + (Math.max(m, m2) - m) * t2; }
-          var g = Math.pow(d, 1.15) * (0.22 + 1.15 * sstep(0.28, 0.72, m)) * (0.72 + 0.56 * grain) * sstep(0.06, 0.3, d) + d * 0.2;
-          if (g > 0.93) g = 0.93; ln *= 0.92; if (ln > 0.9) ln = 0.9;
+          var g = Math.pow(d < 0 ? 0 : d, 1.1) * (0.5 + 0.72 * sstep(0.18, 0.82, m)) * (0.74 + 0.52 * grain) * sstep(0.08, 0.42, d) * 0.8 + d * 0.27;
+          if (g > 0.86) g = 0.86; ln *= 0.9; if (ln > 0.88) ln = 0.88;
           var dark = 1 - (1 - g) * (1 - ln);
-          put(out, j, pc[0] * pap * (1 - dark) + 0.16 * dark, pc[1] * pap * (1 - dark) + 0.16 * dark, pc[2] * pap * (1 - dark) + 0.185 * dark);
+          put(out, j, pc[0] * pap * (1 - dark) + 0.19 * dark, pc[1] * pap * (1 - dark) + 0.19 * dark, pc[2] * pap * (1 - dark) + 0.215 * dark);
         } else {
           var r = col[0][i], gg = col[1][i], b = col[2][i], mx = Math.max(r, gg, b), mn = Math.min(r, gg, b), need = Math.max(1 - T[i], (mx - mn) * 1.2);
           var m3 = streak(u, v, c2, s2, 40, 1.6, seed + 2), tex = 0.5 * sstep(0.25, 0.75, m) + 0.5 * sstep(0.25, 0.75, m3);
@@ -763,7 +763,7 @@
         var v = (bd.y0 + y) / so;
         for (var x = 0; x < W; x++, i++, j += 4) {
           var u = x / so, tooth = 0.55 * vnoise(u * 0.5, v * 0.5, 21) + 0.3 * vnoise(u * 0.17, v * 0.17, 22) + 0.15 * vnoise(u * 1.3, v * 1.3, 23);
-          var d = 1 - T[i], sm = streak(u, v, c1, s1, 90, 7, seed + 4), dep = Math.pow(d, 1.25) * (0.8 + 0.4 * sm);
+          var d = 1 - T[i], sm = streak(u, v, c1, s1, 90, 7, seed + 4), dep = Math.pow(d < 0 ? 0 : d, 1.25) * (0.8 + 0.4 * sm);
           var g = dep * (0.3 + 0.95 * sstep(0.32, 0.68, tooth + (dep - 0.45) * 1.1)) + d * 0.1;
           var ln = (1 - E[i]) * (0.35 + 1.0 * sstep(0.25, 0.65, tooth + (1 - E[i]) * 0.45));
           if (g > 0.96) g = 0.96; if (ln > 0.95) ln = 0.95;
@@ -879,39 +879,6 @@
           var grid = 0.1 * sstep(0.35 + aa, 0.35 - aa, Math.min(gx1, gy1)) + 0.14 * sstep(0.6 + aa, 0.6 - aa, Math.min(gx2, gy2));
           var ln = (1 - sstep(0.5 - e, 0.5 + e, E[i])) * (0.82 + 0.18 * fib) + (1 - G[i]) * 0.5 * st + (1 - T[i]) * 0.05, k = clamp(ln + grid, 0, 1), sh = 0.86 + 0.26 * mot + 0.04 * fib;
           put(out, j, 0.06 * sh + (0.93 - 0.06 * sh) * k, 0.2 * sh + (0.96 - 0.2 * sh) * k, 0.5 * sh + (1 - 0.5 * sh) * k);
-        }
-      }
-      bd.alpha();
-    } });
-
-  /* ----- Chalk on a board ----- */
-  style('chalk', { name: 'Chalkboard', group: 'sketch', ctl: ['line', 'colour'], def: { strength: 60, detail: 50, line: 45, colour: 'bw' },
-    an: function* (c, o) {
-      var s = c.s;
-      var b = yield* drawBase(c, o, { gr: 4, eps: 0.015, flow: 2.8, se: 1.0 + 1.3 * o.line, sm: 3.2, tau: 0.983, phi: 45 + 220 * o.detail, smear: 6 });
-      var Ts = guided(b.Ln, [b.Ln], c.w, c.h, Math.max(2, Math.round(6 * s)), 0.02)[0]; yield 0.95;
-      var f = fields(c, { E: b.E, T: Ts });
-      if (o.colour !== 'bw') f.C = c.smooth(6 * s, 0.03, c.rgbN());
-      return f;
-    },
-    comp: function (f, o, bd) {
-      var W = bd.W, rows = bd.rows, so = bd.so, out = bd.out, T = bd.up(f.T), E = bd.up(f.E), seed = o.seed | 0, st = o.strength;
-      var a1 = (-55 + (hash(1, 1, seed) - 0.5) * 30) * ANG, c1 = Math.cos(a1), s1 = Math.sin(a1);
-      var col = f.C ? [bd.up(f.C[0]), bd.up(f.C[1]), bd.up(f.C[2])] : null, soft = o.colour === 'soft';
-      for (var y = 0, i = 0, j = 0; y < rows; y++) {
-        var v = (bd.y0 + y) / so;
-        for (var x = 0; x < W; x++, i++, j += 4) {
-          var u = x / so, tooth = 0.6 * vnoise(u * 0.55, v * 0.55, 81) + 0.4 * vnoise(u * 0.19, v * 0.19, 82), dust = fbm(u / 110, v / 110, 83, 3);
-          var lraw = 1 - E[i], ln = lraw * (0.3 + 1.0 * sstep(0.28, 0.6, tooth + lraw * 0.5));
-          var br = sstep(0.62 - 0.2 * st, 1, T[i]), m = streak(u, v, c1, s1, 50, 2.2, seed + 3);
-          var sh = br * br * (0.7 + 0.3 * sstep(0.35, 0.7, m)) * sstep(0.3, 0.62, tooth + br * 0.35) * (0.3 + 0.4 * st);
-          var k = 1 - (1 - clamp(ln, 0, 0.95)) * (1 - clamp(sh, 0, 0.9));
-          var bs = 0.8 + 0.5 * dust + 0.06 * tooth, br0 = 0.105 * bs, bg0 = 0.15 * bs, bb0 = 0.135 * bs, cr = 0.95, cg = 0.95, cb = 0.92;
-          if (col) {
-            var r = col[0][i], g = col[1][i], b = col[2][i], mx = Math.max(r, g, b, 0.001), sat = soft ? 0.45 : 0.85;
-            cr = 0.95 + (r / mx - 0.95) * sat; cg = 0.95 + (g / mx - 0.95) * sat; cb = 0.92 + (b / mx - 0.92) * sat;
-          }
-          put(out, j, br0 + (cr - br0) * k, bg0 + (cg - bg0) * k, bb0 + (cb - bb0) * k);
         }
       }
       bd.alpha();
@@ -1280,7 +1247,7 @@
       bd.alpha();
     } });
 
-  /* ----- Mosaic and stained glass: Voronoi cells, more of them where there is detail ----- */
+  /* ----- Stained glass: Voronoi cells, more of them where there is detail ----- */
   function* cellAn(c, o, glass) {
     var w = c.w, h = c.h, n = c.n, s = c.s, rgb = c.rgbN(), seed = o.seed | 0; yield 0.05;
     var base = glass ? 58 - 30 * o.detail : 40 - 22 * o.detail, pts = detailSites(c, base, 2, (glass ? 0.022 : 0.018) - 0.012 * o.detail, seed), ns = pts.length / 2; yield 0.3;
@@ -1321,17 +1288,11 @@
           r = (r * 0.5 + C[0][i] * 0.5) * glow * tx; g = (g * 0.5 + C[1][i] * 0.5) * glow * tx; b = (b * 0.5 + C[2][i] * 0.5) * glow * tx;
           var hl = 0.06 + 0.05 * sstep(gw * 0.2, 0, e);
           put(out, j, hl + (r - hl) * m, hl + (g - hl) * m, hl * 1.1 + (b - hl * 1.1) * m);
-        } else {
-          var ddx = u - X[k1], ddy = v - Y[k1], dl = Math.sqrt(d1) + 1e-4, bev = 1 - sstep(gw * 0.5, gw * 0.5 + 2.6, e), sh = 1 + 0.16 * bev * (-(ddx + ddy) / dl * 0.7071) + 0.05 * (vnoise(u * 0.6, v * 0.6, 131) - 0.5);
-          var gr = 0.8 + 0.08 * vnoise(u * 0.8, v * 0.8, 132);
-          put(out, j, gr + (r * sh - gr) * m, gr * 0.98 + (g * sh - gr * 0.98) * m, gr * 0.94 + (b * sh - gr * 0.94) * m);
         }
       }
     }
     bd.alpha();
   }
-  style('mosaic', { name: 'Mosaic', group: 'more', q: 0.6, ctl: ['line', 'colour'], def: { strength: 55, detail: 60, line: 35, colour: 'full' },
-    an: function* (c, o) { return yield* cellAn(c, o, false); }, comp: function (f, o, bd) { cellComp(f, o, bd, false); } });
   style('glass', { name: 'Stained glass', group: 'more', q: 0.6, ctl: ['line', 'colour'], def: { strength: 60, detail: 55, line: 45, colour: 'full' },
     an: function* (c, o) { return yield* cellAn(c, o, true); }, comp: function (f, o, bd) { cellComp(f, o, bd, true); } });
 
