@@ -1703,7 +1703,7 @@
     ov = { node: node, view: view, close: close, layer: layer };
     dragSheet(node, close);
     requestAnimationFrame(function () { node.classList.add('is-on'); });
-    setTimeout(function () { if (opts.connect == null && !window.__lePlsOpen) field.focus(); }, 40);
+    setTimeout(function () { if (opts.connect == null && !window.__lePlsOpen) (window.matchMedia && matchMedia('(pointer: coarse)').matches ? node.querySelector('.lsg-close') : field).focus({ preventScroll: true }); }, 40);
     boot();
     if (opts.connect != null) openConnect(opts.connect, view);
     return ov;
@@ -2418,7 +2418,7 @@
       if (mode === 'add' && hasProject && !sel) acts.appendChild(el('<p class="lsg-fine">To replace a photo, select it on the page, then open the gallery again.</p>'));
     }
     show(it);
-    setTimeout(function () { var p = node.querySelector('.lsg-primary'); if (p) p.focus(); }, 40);
+    setTimeout(function () { var p = node.querySelector('.lsg-primary'); if (p) p.focus({ preventScroll: true }); }, 40);
     return lb;
   }
   function maxEdge() { try { if (LE.perf && LE.perf.level) { var l = LE.perf.level(); return l === 'high' ? 2400 : l === 'low' ? 1000 : 1600; } } catch (e) {} return 1600; }

@@ -472,10 +472,14 @@
     requestAnimationFrame(function () { if (t._n === turn) t.classList.add('is-on'); });
     if (opts.action) t.querySelector('button').onclick = function (e) { e.stopPropagation(); hideToast(); opts.action.fn(); };
     t.onclick = function (e) { if (!e.target.closest('button')) hideToast(); };
+    t._passing = !!opts.passing;
     clearTimeout(t._t);
     t._t = setTimeout(hideToast, opts.ms || (opts.action ? 6500 : 2600));
   }
   window.addEventListener('le-note', function (e) { if (e.detail !== 'studio' && E.toast && !E.toast.hidden) hideToast(); });
+  /* A word about how the page opened ("Restored your last design") goes with the first press anywhere else: it stayed for its
+     six seconds over whatever menu or dialog that press opened. */
+  document.addEventListener('click', function (e) { var t = E.toast; if (t && t._passing && !t.hidden && !t.contains(e.target)) { t._passing = false; hideToast(); } }, true);
   function hideToast() { E.toast._n = (E.toast._n || 0) + 1; E.toast.classList.remove('is-on'); setTimeout(function () { if (!E.toast.classList.contains('is-on')) { E.toast.hidden = true; document.body.classList.remove('sx-toasting'); } }, 240); }
 
   /* Popovers: menus are keyboard menus (focus moves in, arrows move, Esc or Tab returns to the button that opened them). */
@@ -547,7 +551,7 @@
     var top = Infinity, bottom = -Infinity;
     scene.selection().forEach(function (id) { var r = scene.screenRect && scene.screenRect(id); if (r && r.height) { top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); } });
     if (top === Infinity) return;
-    var limit = innerHeight - p.offsetHeight - 12, head = E.head.getBoundingClientRect().bottom + 8;
+    var limit = innerHeight - p.offsetHeight - 28, head = E.head.getBoundingClientRect().bottom + 8;
     if (bottom <= limit) return;
     var dy = Math.max(limit - bottom, head - top);
     if (dy >= 0) return;
@@ -637,7 +641,8 @@
       });
     }
     var f = m.querySelector('.sx-modal-body button, .sx-modal-body input') || m.querySelector('button, input');
-    if (f) setTimeout(function () { if (!m.hidden && !m.contains(document.activeElement)) f.focus(); }, 30);
+    /* never by a scroll: on a phone on its side the first field is far down, and the box opened in the middle of itself */
+    if (f) setTimeout(function () { if (!m.hidden && !m.contains(document.activeElement)) f.focus({ preventScroll: true }); }, 30);
     return body;
   }
   /* Big dialogs (opts.big: many fields, a preview beside the form): at least 80% of the screen (1280 px at most), a full-screen sheet on a phone,
@@ -1884,12 +1889,14 @@
        behind the tab bar, which stays in view at peek and half (one tap moves to another panel; at full it steps aside), so
        each size adds the tab bar's height.
        With no design open yet (the start screen) full means the whole screen under the header: a page of its own. */
-    return { peek: peekRows(Math.round(Math.min(avail * 0.3, 148)), Math.round(avail * 0.36)) + tabsH, half: halfSnap(Math.round(avail * 0.56) + tabsH, headH), full: S.project ? innerHeight - 8 : innerHeight - headH };
+    return { peek: peekRows(Math.round(Math.min(avail * 0.3, 148)), Math.round(avail * 0.36)) + tabsH, half: halfSnap(Math.round(avail * (lowPhone() ? 0.75 : 0.56)) + tabsH, headH), full: S.project ? innerHeight - 8 : innerHeight - headH };
   }
+  /* A small phone on its side (an iPhone SE is 667 x 331 there): the canvas keeps a quarter, so half still shows a few rows. Under 720 px (an iPhone in Safari with its bars: 664) it keeps a third. */
+  function lowPhone() { return innerHeight < 480; }
   /* Half, with the 40 % of the screen the canvas keeps: the header above it, the tool strip below it. */
   function halfSnap(px, headH) {
     if (!S.project) return px;
-    return Math.max(160, Math.min(px, innerHeight - headH - (E.tool ? E.tool.offsetHeight : 0) - Math.ceil(innerHeight * 0.4)));
+    return Math.max(160, Math.min(px, innerHeight - headH - (E.tool ? E.tool.offsetHeight : 0) - Math.ceil(innerHeight * (lowPhone() ? 0.25 : innerHeight < 720 ? 0.34 : 0.4))));
   }
   /* The peek shows whole rows: from `base` px it grows (to `max` at most) to the first height that cuts no control or tile in
      half. Read when a motion starts and when the sheet rests, never per frame. */
@@ -2331,7 +2338,7 @@
       html = (S.editing && (ph || (isTablet() && coarse())) ? tb('textDone', 'check', 'Done', { text: true, cls: 'is-primary', pri: 0 }) : '') +
         '<button type="button" class="sx-tb sx-tb-font' + (ph ? ' has-text' : '') + '" data-cmd="font" data-pri="1" aria-label="Font: ' + esc(fam) + '" title="Font"><span style="font-family:' + esc(fontCss(fam)) + '">' + esc(ph ? 'Aa' : fam) + '</span>' + ic('chev') + (ph ? '<small>Font</small>' : '') + '</button>' +
         '<span class="sx-tb-size" data-pri="1"><button type="button" class="sx-tb" data-cmd="size:-" aria-label="Smaller text" title="Smaller">' + ic('minus') + '</button><input type="number" id="sx-fsize" min="4" max="2000" value="' + Math.round(l.size) + '" aria-label="Font size"><button type="button" class="sx-tb" data-cmd="size:+" aria-label="Bigger text" title="Bigger">' + ic('plus') + '</button></span>' +
-        swatch('textColor', l.fill || l.color, 'Text color', 1, 'Colour') + SEP +
+        swatch('textColor', l.fill || l.color, 'Text colour', 1, 'Colour') + SEP +
         tb('bold', 'bold', 'Bold (Ctrl+B)', { pressed: (l.weight || 400) >= 600, pri: 1, short: 'Bold' }) + tb('italic', 'italic', 'Italic (Ctrl+I)', { pressed: !!l.italic, pri: 3, short: 'Italic' }) +
         tb('underline', 'underline', 'Underline (Ctrl+U)', { pressed: !!l.underline, pri: 3, short: 'Underline' }) + tb('strike', 'strike', 'Strikethrough', { pressed: !!l.strike, pri: 3, short: 'Strike' }) +
         tb('align', l.align === 'center' ? 'alignC' : l.align === 'right' ? 'alignR' : 'alignL', 'Alignment', { pri: 2, short: 'Align' }) + tb('list', 'list', 'Bulleted list', { pri: 3, short: 'List' }) + tb('spacing', 'spacing', 'Spacing', { text: true, pri: 2, popup: 'dialog' }) + SEP +
@@ -3459,6 +3466,7 @@
     flushSave();
     return LE.project.open(id).then(function (p) { return startProject(p, opts); }).catch(function (err) { toast((err && err.message) || 'Could not open that design.'); throw err; });
   }
+  function overPage() { return !E.modal.hidden || [].some.call(document.querySelectorAll('dialog[open], [aria-modal="true"]'), function (n) { return n.getClientRects().length > 0; }); }
   function startProject(p, opts) {
     opts = opts || {};
     cancelPreview();
@@ -3472,7 +3480,8 @@
       S.thumbKept[p.id] = !opts.fresh;   /* a stored design has a list picture already; a zoomed-in save keeps it */
       healThumb(p);
       if (missing) toast(missing + ' photo' + (missing > 1 ? 's are' : ' is') + ' missing from this device.');
-      else if (opts.toast) toast(opts.toast, opts.action ? { action: opts.action } : null);
+      /* (not over a dialog that opened meanwhile: it is about the page behind it) */
+      else if (opts.toast && !overPage()) toast(opts.toast, opts.action ? { action: opts.action, passing: true } : null);
       if (S.panel) renderPanel(true);
       return p;
     });
@@ -4295,7 +4304,7 @@
       case 'resetLayer': resetLayer(l); closePop(); break;
       case 'removeBg': closePop(); editPhoto(null, { page: 'plain' }); break;   /* plain-colour removal: a page of Edit photo, not the page background */
       case 'size': if (l && l.type === 'text') patch(ids, { size: Math.max(4, Math.round(l.size * (arg === '+' ? 1.1 : 1 / 1.1))) }, 'size' + S.gesture); renderToolbarSoon(); break;
-      case 'textColor': colorPop(el, { value: l.fill || l.color, gradient: true, title: 'Text color', onChange: function (v, k) { if (typeof v === 'string') patch(ids, { color: v, fill: null }, k); else if (v && v.colors) patch(ids, { fill: { type: v.type, colors: v.colors, angle: v.angle || 0 }, color: v.colors[0] }, k); renderToolbarSoon(); } }); break;
+      case 'textColor': colorPop(el, { value: l.fill || l.color, gradient: true, title: 'Text colour', onChange: function (v, k) { if (typeof v === 'string') patch(ids, { color: v, fill: null }, k); else if (v && v.colors) patch(ids, { fill: { type: v.type, colors: v.colors, angle: v.angle || 0 }, color: v.colors[0] }, k); renderToolbarSoon(); } }); break;
       case 'bold': patch(ids, { weight: (l.weight || 400) >= 600 ? 400 : 700 }); renderToolbar(); break;
       case 'italic': patch(ids, { italic: !l.italic }); renderToolbar(); break;
       case 'underline': patch(ids, { underline: !l.underline }); renderToolbar(); break;
@@ -5227,7 +5236,7 @@
       fit();
       var to = scene.view();
       S.fitting = true; scene.setView(from.zoom, from.panX, from.panY); S.fitting = false;
-      animView(to.zoom, to.panX, to.panY, 300, function () { if (TF === t) { TF = null; S.autoFit = t.autoFit !== false; if (S.autoFit) fit(); } });
+      animView(to.zoom, to.panX, to.panY, 300, function () { if (TF === t) { TF = null; S.autoFit = t.autoFit !== false; if (S.autoFit) fit(); if (!E.pop.hidden) { S.popShift = null; popReveal(E.pop); } } });   /* (Colour tapped while typing: what it colours shows above its sheet) */
     }, 300);   /* the sheet takes 0.28 s to come back */
   }
 
@@ -5254,6 +5263,17 @@
     if (!a || e.defaultPrevented || e.button !== 0 || e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     goHome(e, a);
   });
+  /* The text bar while words are being typed. A press there used to take the focus from the words, which ended the typing and
+     drew the bar again under the finger, so the button never got its click: the first tap on Font, Colour or More did
+     nothing. The press leaves the focus alone; the click ends the typing first where what opens needs the room of the
+     keyboard (Bold, Align and the like go on typing). */
+  E.tool.addEventListener('mousedown', function (e) { if (S.editing && (isPhone() || coarse()) && e.target.closest('button, #sx-fsize')) e.preventDefault(); });
+  E.tool.addEventListener('click', function (e) {
+    if (!S.editing || !(isPhone() || coarse()) || !scene._commitEdit) return;
+    var b = e.target.closest('[data-cmd]'), f = e.target.closest('#sx-fsize');
+    if (f) { scene._commitEdit(true); f = E.tool.querySelector('#sx-fsize'); if (f) f.focus({ preventScroll: true }); }
+    else if (b && !/^(textDone|bold|italic|underline|strike|align|list|size)(:|$)/.test(b.getAttribute('data-cmd'))) scene._commitEdit(true);
+  }, true);
   root.addEventListener('click', function (e) {
     var p = e.target.closest('[data-panel-btn]');
     if (p) {
@@ -5828,6 +5848,8 @@
   function openTool(t) {
     var m = TOOL_MAP[t];
     if (!m) { if (PANELS[t] && t.charAt(0) !== '_') openPanel(t); return; }
+    /* Crop on a phone (the search): the crop, not the Adjust sheet over the half of the picture being cropped */
+    if (isPhone() && S.project && typeof m !== 'string' && m[1] && m[1].crop) { var ci = targetImage(); if (ci) { startCrop(ci.id); return; } }
     openPanel(typeof m === 'string' ? m : m[0], typeof m === 'string' ? {} : Object.assign({}, m[1]));
   }
   function applyToolParam() {
@@ -5966,8 +5988,8 @@
            click away: the start screen leads with it, and the toast opens it. */
         S.freshLast = last;
         setTimeout(function () {
-          if (S.project || S.freshLast !== last) return;
-          toast('Your last design is saved in Your designs.', { action: { label: 'Open it', fn: function () { openProject(last).catch(function () {}); } }, ms: 7000 });
+          if (S.project || S.freshLast !== last || overPage()) return;
+          toast('Your last design is saved in Your designs.', { action: { label: 'Open it', fn: function () { openProject(last).catch(function () {}); } }, ms: 7000, passing: true });
         }, 600);
         return null;
       }
