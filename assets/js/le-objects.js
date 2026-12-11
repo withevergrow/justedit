@@ -1405,6 +1405,14 @@
     var k = 1 + (gx * w + gy * h) / (w * w + h * h);
     return Math.max(8 / Math.min(w, h), k);
   }
+  /* The handles stand round the box as it is seen; the sums work in the thing's own, mirrored frame. So on a mirrored
+     thing the right-hand handle is its own left side: without this it shrank when it was pulled out. */
+  function ownHandle(handle, l) {
+    var swap = {};
+    if (l.flipX) { swap.e = 'w'; swap.w = 'e'; }
+    if (l.flipY) { swap.n = 's'; swap.s = 'n'; }
+    return handle.replace(/[nsew]/g, function (k) { return swap[k] || k; });
+  }
   function resizeLocal(start, handle, worldDx, worldDy, lock) {
     var rot = start.rotation || 0;
     var rad = -rot * Math.PI / 180;
@@ -4847,7 +4855,7 @@
       if (ch && ch !== 'rotate' && ch !== 'move' && this._crop.frame) {
         /* A handle: move that side of the crop window (and the frame with it), out to the whole photo and beyond. */
         var sc = this._crop;
-        this._gesture = { type: 'crop', handle: ch, start: this._cropLocal(), anchor: this._toFullLocal(doc.x, doc.y),
+        this._gesture = { type: 'crop', handle: ownHandle(ch, sc), start: this._cropLocal(), anchor: this._toFullLocal(doc.x, doc.y),
           s0: { cx: sc.cx, cy: sc.cy, fw: sc.fw, fh: sc.fh, rot: sc.rot, flipX: sc.flipX, flipY: sc.flipY } };
         return;
       }
@@ -5566,7 +5574,7 @@
       this._gesture = {
         type: 'resize',
         mode: 'local',
-        handle: handle,
+        handle: ownHandle(handle, single),
         anchor: doc,
         id: single.id,
         start: JSON.parse(JSON.stringify(single))

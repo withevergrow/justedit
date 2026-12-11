@@ -206,6 +206,36 @@ cases['sizing a photo with fingers draws the bitmap it has; the new one is made 
   await page.context().close();
 };
 
+cases['a mirrored photo: the corner goes with the finger, the opposite one stays, in resizing and in cropping, turned or not'] = async ({ browser, base, h }) => {
+  const page = await W.openPhone(browser, base, 'chromium');
+  const f = T.synth(page), G = T.gestures(page, f), id = (await get(page)).layers[0].id;
+  for (const p of [{ flipX: true }, { flipY: true }, { flipX: true, flipY: true, rotation: 30 }]) {
+    await page.evaluate(([i, q]) => { const c = window.LEStudio, s = c.scene; s.setTool('select'); c.closePanel(); c.patch(i, Object.assign({ flipX: false, flipY: false, rotation: 0, x: 280, y: 200, w: 360, h: 240 }, q)); s.select([i]); }, [id, p]);
+    await W.settle(page);
+    const at = (st, k) => { const l = Object.assign({}, M.byId(st, id), { flipX: false, flipY: false }); return M.toScreen(st, M.toWorld(l, l.w * k[0], l.h * k[1])); };
+    for (const [name, own, opp] of [['se', [1, 1], [0, 0]], ['nw', [0, 0], [1, 1]]]) {
+      const st = await get(page), k = st.handles.find((x) => x.name === name), a0 = at(st, own), b0 = at(st, opp), c = at(st, [0.5, 0.5]);
+      const d = { x: (a0.x - c.x) * 0.3, y: (a0.y - c.y) * 0.3 };
+      await G.drag(k, { x: k.x + d.x, y: k.y + d.y }, { steps: 6 });
+      const e = await get(page), a1 = at(e, own), b1 = at(e, opp);
+      h.assert(Math.hypot(b1.x - b0.x, b1.y - b0.y) < 0.5, JSON.stringify(p) + ' ' + name + ': the opposite corner moved ' + Math.hypot(b1.x - b0.x, b1.y - b0.y).toFixed(1));
+      h.assert(Math.hypot(a1.x - a0.x - d.x, a1.y - a0.y - d.y) < 2, JSON.stringify(p) + ' ' + name + ': the corner is ' + Math.hypot(a1.x - a0.x - d.x, a1.y - a0.y - d.y).toFixed(1) + ' px from the finger');
+    }
+    /* cropping: the right-hand handle pulled in brings the right-hand side in */
+    await page.evaluate((i) => { const s = window.LEStudio.scene; s.select([i]); s._beginCrop(s._find(i)); }, id);
+    await W.settle(page);
+    const st = await get(page), e0 = at(st, [1, 0.5]), w0 = at(st, [0, 0.5]);
+    const kb = await page.evaluate(() => { const r = document.querySelector('.le-crop .le-h[data-h="e"]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+    await G.drag(kb, { x: kb.x + (w0.x - e0.x) * 0.2, y: kb.y + (w0.y - e0.y) * 0.2 }, { steps: 6 });
+    const e = await get(page), w1 = at(e, [0, 0.5]), e1 = at(e, [1, 0.5]);
+    h.assert(Math.hypot(w1.x - w0.x, w1.y - w0.y) < 1, JSON.stringify(p) + ' crop: the other side stays: ' + Math.hypot(w1.x - w0.x, w1.y - w0.y).toFixed(1));
+    h.assert(Math.hypot(e1.x - e0.x, e1.y - e0.y) > 8, JSON.stringify(p) + ' crop: the side that was pulled moved');
+    await page.evaluate(() => window.LEStudio.scene._cancelCrop());
+  }
+  h.assert.noErrors(page);
+  await page.context().close();
+};
+
 cases['iPad: the handles stay out from under the floating panel and the small bar'] = async ({ browser, base, h }) => {
   for (const viewport of [{ width: 810, height: 1080 }, { width: 844, height: 390 }]) {
     const page = await W.openPhone(browser, base, 'chromium', 'iPhone 13', null, { viewport });

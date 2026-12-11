@@ -278,12 +278,12 @@ async function walk(page, fingers, o) {
         if (!hd || !hd.shown || hd.hit !== name) { log.push(tag + ' skipped (handle ' + name + ' under ' + (hd && hd.hit) + ')'); continue; }
         const d = { x: rnd.range(-40, 40), y: rnd.range(-40, 40) };
         if (!onScreen(st, { x: hd.x + d.x, y: hd.y + d.y }, 10)) { lost = wasLost; log.push(tag + ' skipped'); continue; }
-        const opp = { nw: [1, 1], ne: [0, 1], se: [0, 0], sw: [1, 0] }[name], fix0 = toWorld(one, one.w * opp[0], one.h * opp[1]);
+        const opp = { nw: [1, 1], ne: [0, 1], se: [0, 0], sw: [1, 0] }[name], seen = (x) => Object.assign({}, x, { flipX: false, flipY: false }), fix0 = toWorld(seen(one), one.w * opp[0], one.h * opp[1]);   /* (the handles stand round the box as it is seen, also on a mirrored thing) */
         await G.drag(hd, { x: hd.x + d.x, y: hd.y + d.y }, { steps: 6 });
         await settle(page);
         const a = await state(), n = byId(a, one.id);
         if (!n) { bad('the resized thing is gone'); continue; }
-        const fix1 = toWorld(n, n.w * opp[0], n.h * opp[1]);
+        const fix1 = toWorld(seen(n), n.w * opp[0], n.h * opp[1]);
         if (Math.hypot(fix1.x - fix0.x, fix1.y - fix0.y) > 0.05 + 0.002 * Math.max(one.w, one.h)) bad('resizing from ' + name + ' moved the opposite corner by ' + Math.hypot(fix1.x - fix0.x, fix1.y - fix0.y).toFixed(2));
         if (!(n.w >= 7.99) || !(n.h >= 7.99)) bad('resized below the smallest size: ' + [n.w, n.h]);
         if (n.flipX !== one.flipX || n.flipY !== one.flipY) bad('resizing flipped the thing');
