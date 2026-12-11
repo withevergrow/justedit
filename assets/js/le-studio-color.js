@@ -1507,7 +1507,7 @@
       var cols = c.S.project ? scanColors(c).map(function (e) { return e.color; }) : [];
       if (!cols.length) { c.toast('Open a design first.'); return; }
       var merged = kit.colors.concat(cols.filter(function (x) { return kit.colors.indexOf(x) < 0; })).slice(0, 40);
-      saveKit(c, Object.assign({}, kit, { colors: merged })).then(function () { c.toast('Brand kit has ' + merged.length + ' colours'); });
+      saveKit(c, Object.assign({}, kit, { colors: merged })).then(function () { c.toast('Brand kit has ' + merged.length + (merged.length === 1 ? ' colour.' : ' colours.')); });
     }), 'brand.fromdesign'));
     host.appendChild(s1);
     var s2 = hpc(c.ui.section('Brand fonts'), 'brand.fonts');

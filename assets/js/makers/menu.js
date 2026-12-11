@@ -589,7 +589,8 @@
       var wide = 0;
       str(it.name).split(/\s+/).forEach(function (word) { if (word.length > 5) wide = Math.max(wide, fitT(Object.assign({ w: 100000 }, nspec, { text: word })).textWidth); });
       wide = Math.ceil(wide * 1.02) + 2;
-      if (wide > nameW && !center && il !== 'inline' && pw) { il = 'inline'; nameW = tw; }
+      var forced = false;
+      if (wide > nameW && !center && il !== 'inline' && pw) { forced = il; il = 'inline'; nameW = tw; }
       if (wide > nameW) nspec.size = Math.max(z.n * 0.6, z.n * nameW / wide);
       var nfit = fitT(Object.assign({ w: nameW }, nspec));
       var lineH = nspec.size * 1.16, lastTop = (nfit.lineCount - 1) * lineH;
@@ -625,7 +626,14 @@
       if (pw) {
         if (il === 'inline') {
           var ix = markRow ? tx + lastW + z.u * 0.6 : after + z.u * 0.3;
-          if (ix + pw <= w) parts.push({ k: 'text', spec: Object.assign({}, pspec, { align: 'left' }), x: ix, y: lastTop + (z.n - z.p) * 0.8, w: pw + 2, fit: pf });
+          /* The name took the full width only because of a long word: its price still lines up on the right with
+             the others (on the last line when there is room, otherwise on a line of its own). */
+          if (forced) {
+            var fits = ix + gap * 0.4 + pw <= w, fy = fits ? lastTop : nameH;
+            parts.push({ k: 'text', spec: pspec, x: w - pw - 2, y: fy + (z.n - z.p) * 0.8, w: pw + 2, fit: pf });
+            if (forced === 'leader' && fits && !markRow) { var fx1 = after + z.u * 0.25, fx2 = w - pw - z.u * 0.5; if (fx2 - fx1 > z.u * 1.2) parts.push({ k: 'leader', x: fx1, y: lastTop + lineH * 0.7, w: fx2 - fx1, s: z.u }); }
+            if (!fits) nameH += pf.height;
+          } else if (ix + pw <= w) parts.push({ k: 'text', spec: Object.assign({}, pspec, { align: 'left' }), x: ix, y: lastTop + (z.n - z.p) * 0.8, w: pw + 2, fit: pf });
           else { parts.push({ k: 'text', spec: Object.assign({}, pspec, { align: 'left' }), x: tx, y: nameH, w: pw + 2, fit: pf }); nameH += pf.height; }
         } else {
           var py = il === 'leader' ? lastTop : 0;
@@ -1108,7 +1116,11 @@
       var bodyX = I.x, bodyW = I.w, side = null;
       if (F.side) { side = { x: I.x, y: I.y, w: I.w * 0.27, h: I.h }; bodyX = I.x + side.w + base * 2; bodyW = I.w - side.w - base * 2; }
       var hh = side ? 0 : header(hdBox, I.h * F.head - (heroH ? I.h * 0.05 : 0));
-      var ft = side ? { h: 0 } : footerH(I, true, I.h * (F.foot || 0.2) * 1.6);
+      /* Art Deco: the stepped corners of the border reach 21 units in from each edge, further than the words' own
+         margin, so the footer (opening hours on the left, the code and "ORDER HERE" on the right) stays between them. */
+      var FI = I;
+      if (T.orn === 'deco' && !F.side) { var du = Math.min(W, H) / 100, dIn = Math.max(0, 22.4 * du - I.x); FI = { x: I.x + dIn, y: I.y, w: I.w - 2 * dIn, h: I.h }; }
+      var ft = side ? { h: 0 } : footerH(FI, true, I.h * (F.foot || 0.2) * 1.6);
       var B = { x: bodyX, y: I.y + (hh ? hh + base * 1.6 : 0), w: bodyW, h: I.h - (hh ? hh + base * 1.6 : 0) - (ft.h ? ft.h + base * 1.2 : 0) };
       if (side) {
         /* A wide board: the name, the code and the details down the left, the menu in columns on the right. */
@@ -1145,7 +1157,7 @@
         if (T.il !== 'center' && T.sh !== 'index') L.push(env.svg({ id: 'column-rule', name: 'Column rule', x: gx - 1, y: B.y + base * 0.6, w: 2, h: B.h - base * 1.2, markup: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2 100" preserveAspectRatio="none"><path d="M1 0V100" stroke="' + T.ruleC + '" stroke-width="1" opacity=".7"/></svg>' }));
       }
       var res = flow(bl, boxes, { more: true });
-      footerDraw(I, ft);
+      footerDraw(FI, ft);
       finish(p);
       /* Continuation pages */
       var guard = 0;
