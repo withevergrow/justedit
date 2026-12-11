@@ -245,7 +245,7 @@ cases['the studio shows its shape before any script has arrived, and the shape g
 cases['the thinking orb: not loaded until something thinks, a globe of fine dots that turns and breathes by transform and opacity alone, a tick at the end, small files'] = async ({ browser, base, h }) => {
   const fs = require('fs'), path = require('path'), zlib = require('zlib'), ROOT = path.resolve(__dirname, '..');
   const gz = (f) => zlib.gzipSync(fs.readFileSync(path.join(ROOT, f)), { level: 9 }).length;
-  h.assert(gz('assets/js/le-orb.js') + gz('assets/css/le-orb.css') <= 5.5 * 1024, 'the orb and the wave together are ' + (gz('assets/js/le-orb.js') + gz('assets/css/le-orb.css')) + ' bytes gzip (budget 5.5 KB for both files)');
+  h.assert(gz('assets/js/le-orb.js') + gz('assets/css/le-orb.css') <= 4.3 * 1024, 'the orb and the wave together are ' + (gz('assets/js/le-orb.js') + gz('assets/css/le-orb.css')) + ' bytes gzip (budget 4.3 KB for both files)');
   const src = fs.readFileSync(path.join(ROOT, 'assets/js/le-orb.js'), 'utf8') + fs.readFileSync(path.join(ROOT, 'assets/css/le-orb.css'), 'utf8');
   h.assert(!/requestAnimationFrame\(function \w* ?\(\) \{[^}]*requestAnimationFrame|getImageData|getContext|backdrop-filter|filter: blur/.test(src), 'no frame loop, no canvas, no blur and no backdrop filter');
   const page = await bench(browser, base, h, 'phone');

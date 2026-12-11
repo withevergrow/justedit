@@ -99,6 +99,7 @@
     P.o = null;
     if (P.sw) { clear(P.sw); P.sw.el.remove(); P.sw = null; }
     if (P.an) P.an.remove();
+    if (P.top) P.top.remove();
     if (o) {
       /* once seen, it stays at least 300 ms: a flash reads as a fault */
       var seenFor = now() - P.at, hold = P.b && seenFor > 0 && seenFor < MIN && !P.tk ? MIN - seenFor : 0;
@@ -422,6 +423,8 @@
   function going(P) {
     if (!P || P.dead || P.go) return;
     P.go = 1;
+    /* a slim line along the top edge until the next page paints */
+    (P.top = d.body.appendChild(d.createElement('div'))).className = 'le-fb-top';
     P.stop = function () { w.stop(); };
     add(P, new Promise(function (res) { P.end = res; setTimeout(res, 12000); }), 'go');
   }

@@ -1,14 +1,10 @@
-/* The thinking orb: LE.orb(el, state, size) turns el (or a new span) into a small globe of fine dots that turns and
-   breathes. state: '' (working) | 'searching' (a wave of light passes over the dots). LE.orb.done(el): it draws in and
-   a tick takes its place. Styles and what it is for: assets/css/le-orb.css, docs/FEEDBACK.md. Asked for by
-   le-feedback.js the first time something thinks (LE.fb.kit); no script runs while it turns. ES2018, no dependencies. */
+/* The thinking orb (LE.orb) and the wave (LE.wave). What they are, their options and why they are built this way:
+   docs/FEEDBACK.md, "The thinking orb and the wave". Fetched by le-feedback.js on first need. Comments are kept short
+   here on purpose: the file ships as it is, and its size is tested. */
 (function (w) {
   'use strict';
   var d = w.document, LE = w.LE = w.LE || {};
   if (LE.orb || !d) return;
-  /* n dots spread evenly over a sphere (a golden-angle spiral), tipped towards the eye and drawn flat as two small
-     pictures: the far half (faint, fine) and the near half (brighter and larger the nearer a dot is). The two turn
-     against each other at different speeds, which reads as a turning globe and costs two small layers. */
   var made = {};
   function ball(n) {
     if (made[n]) return made[n];
@@ -30,17 +26,11 @@
     if (size) el.style.setProperty('--s', (size = Math.max(16, Math.min(56, size))) + 'px');
     var b = ball(size && size < 24 ? 26 : 48);
     if (!el.firstChild) { el.innerHTML = b[0] + b[1]; if (io) io.observe(el); }
-    /* searching: the near dots once more, bright, seen through a band that crosses the globe */
     if (state && !el.querySelector('span')) el.insertAdjacentHTML('beforeend', '<span>' + b[1] + '</span>');
     return el;
   };
   LE.orb.done = function (el) { if (el) el.classList.add('is-done'); };
   LE.orb.ball = ball;
-  /* The wave: LE.wave(target, opts) -> { setProgress(0..1 | null), setText(text), done(), stop() }. It covers target, or
-     with opts.rect (a function giving a client rect) one layer on a canvas; opts.box() may add { w, h, rot, radius } so it
-     keeps the layer's own size, turn and corners. opts.text: a pill with the orb, the words and the share done.
-     opts.delay: ms before it shows (a stop() before then shows nothing). opts.small: a card or thumbnail. It is placed
-     again when the page is touched, scrolled or resized and a few times a second, never every frame. */
   LE.wave = function (target, opts) {
     opts = opts || {};
     var none = function () {}, me = { setProgress: none, setText: none, done: none, stop: none };
@@ -95,11 +85,10 @@
     }
     me.setProgress = function (f) { frac = f == null || !isFinite(f) ? null : Math.max(0, Math.min(1, f)); say(); };
     me.setText = function (t) { label = t || label; say(); };
-    me.done = function () { end('is-done', 760); };
+    me.done = function () { end('is-done', 800); };
     me.stop = function () { end('', 260); };
     if (opts.delay) timer = setTimeout(show, opts.delay); else show();
     return me;
   };
-  /* A feedback overlay (a waiting card, a preview being redrawn, the page on the canvas) takes the same look. */
   LE.wave.dress = function (o, small) { if (o && o.isConnected && !o.querySelector('u')) { o.classList.add('le-wave'); if (small) o.classList.add('is-fine'); o.insertAdjacentHTML('beforeend', '<u><u></u></u>'); } };
 })(window);

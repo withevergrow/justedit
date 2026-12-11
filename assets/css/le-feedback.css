@@ -30,6 +30,9 @@
 .le-fb > s::after, .le-fb-note > s::after { content: ""; position: absolute; inset: 3px; border-radius: 50%; border: 2.5px solid color-mix(in srgb, currentColor 24%, transparent); border-top-color: currentColor; animation: le-fb-spin 0.8s linear infinite; }
 .le-fb > s.is-orb::after, .le-fb-note > s.is-orb::after { display: none; }
 s.is-orb > .le-orb { position: absolute; left: 50%; top: 50%; margin: calc(var(--s) / -2) 0 0 calc(var(--s) / -2); }
+/* A page change: a slim line grows along the top edge (fast, then slower; it never claims to be done). */
+.le-fb-top { position: fixed; left: 0; top: 0; z-index: 2147483000; width: 100%; height: 3px; background: var(--primary, #0369DA); transform-origin: 0 0; pointer-events: none; animation: le-fb-top 10s cubic-bezier(0.1, 0.7, 0.2, 1) both; }
+@keyframes le-fb-top { from { transform: scaleX(0); } to { transform: scaleX(0.92); } }
 @keyframes le-fb-spin { to { transform: rotate(360deg); } }
 @keyframes le-fb-pulse { from { opacity: 0.4; } to { opacity: 1; } }
 .le-fb.is-mid::before { background: var(--c, currentColor); opacity: 0.8; }
@@ -93,6 +96,7 @@ s.is-orb > .le-orb { position: absolute; left: 50%; top: 50%; margin: calc(var(-
 [data-le-fb] { cursor: progress; }
 
 @media (prefers-reduced-motion: reduce) {
+  .le-fb-top { animation: le-fb-pulse 0.9s ease-in-out infinite alternate; }
   :where(button, a[href], summary, select, [role="button"], [role="tab"], [role="menuitem"], [role="option"], [role="switch"], [data-cmd], [data-act], [data-fb], input[type="button"], input[type="submit"], label):where(:active, [data-le-down]) { scale: none; opacity: 0.8; }
   .le-fb > i { animation: none; transform: none; opacity: 0.5; }
   .le-fb.is-stale > i, .le-fb.is-card::after, .le-fb.is-sweep::after { display: none; }
