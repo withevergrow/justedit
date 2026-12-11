@@ -154,7 +154,7 @@
       });
     }).then(function (cv) {
       if (!cv) return;
-      try { thumbs[p.id] = cv.toDataURL('image/png'); } catch (e) { return; }
+      try { thumbs[p.id] = cv.toDataURL('image/png'); cv.width = cv.height = 0; } catch (e) { return; }
       art.style.backgroundImage = 'url("' + thumbs[p.id] + '")';
     }).catch(function () {});
     return b;

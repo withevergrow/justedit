@@ -64,7 +64,7 @@
       return M.preview(thumbSpec(spec), w, h, { dpr: Math.min(2, window.devicePixelRatio || 1) });
     }).then(function (cv) {
       if (!cv) return;
-      try { thumbs[key] = cv.toDataURL('image/png'); } catch (e) { return; }
+      try { thumbs[key] = cv.toDataURL('image/png'); cv.width = cv.height = 0; } catch (e) { return; }   /* iPhones count every canvas until it is collected */
       art.style.backgroundImage = 'url("' + thumbs[key] + '")';
     }).catch(function () {});
   }
@@ -143,7 +143,7 @@
   function thumbUrl(c, spec, w, h) {
     var s = clean(spec);
     if (!s) return Promise.resolve('');
-    return engine(c).then(function (M) { return M.preview(thumbSpec(s), w, h, { dpr: Math.min(2, window.devicePixelRatio || 1) }); }).then(function (cv) { try { return cv ? cv.toDataURL('image/png') : ''; } catch (e) { return ''; } }).catch(function () { return ''; });
+    return engine(c).then(function (M) { return M.preview(thumbSpec(s), w, h, { dpr: Math.min(2, window.devicePixelRatio || 1) }); }).then(function (cv) { try { var u = cv ? cv.toDataURL('image/png') : ''; if (cv) cv.width = cv.height = 0; return u; } catch (e) { return ''; } }).catch(function () { return ''; });
   }
   /* What a tap on a pattern does here: the page background (as before) or a patterned element. */
   var TAP = 'bg';

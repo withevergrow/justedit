@@ -278,8 +278,8 @@ function videoHTML(m, R, first) {
     <div class="hc-frame-bar" aria-hidden="true"><i></i><i></i><i></i><span>Screen recording, no sound</span></div>
     <div class="hc-frame-view" style="aspect-ratio:${m.w}/${m.h}">
       <video muted playsinline loop controls preload="none" width="${m.w}" height="${m.h}" ${first ? 'poster' : 'data-poster'}="${R}${m.pic}" aria-label="${esc(m.alt)}">
-        <source src="${R}${m.webm}" type="video/webm">
-        <source src="${R}${m.mp4}" type="video/mp4">
+        <source data-src="${R}${m.webm}" type="video/webm">
+        <source data-src="${R}${m.mp4}" type="video/mp4">
       </video>
       <button type="button" class="hc-vbtn" data-hc-vbtn hidden>${icon('play', 'hc-i-play')}${icon('pause', 'hc-i-pause')}<span>Play</span></button>
     </div>

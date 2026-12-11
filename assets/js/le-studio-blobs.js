@@ -38,10 +38,39 @@
   function isV2(s) { var sh = B.shape(s && s.shape); return !!(sh && sh.v2); }
   /* Thumbnails draw when they scroll near (a full grid is 275 tiles). */
   var IO = null;
+  /* On a phone a tile is a picture of the blob, not the blob: a browser draws an SVG's blur again on every paint, and a
+     screen of them held an iPhone for seconds. Made one at a time through one small canvas. */
+  var COARSE = window.matchMedia && matchMedia('(pointer: coarse)').matches, flat = [], flatOn = false, flatCv = null, FLAT = {};
+  function setSrc(img, src) {
+    if (!COARSE || !/^data:image\/svg/.test(src)) { img.src = src; return; }
+    if (FLAT[src]) { img.src = FLAT[src]; return; }
+    flat.push([img, src]);
+    flatNext();
+  }
+  function flatNext() {
+    if (flatOn) return;
+    var job = flat.shift();
+    if (!job) return;
+    flatOn = true;
+    var img = job[0], src = job[1], im = new Image();
+    var end = function (u) { if (u && u !== src) FLAT[src] = u; img.src = u || src; setTimeout(function () { flatOn = false; flatNext(); }, 16); };
+    if (!img.isConnected) { flatOn = false; img.src = src; flatNext(); return; }
+    im.onload = function () {
+      try {
+        var k = Math.min(2, window.devicePixelRatio || 1) * Math.max(64, Math.min(200, img.clientWidth || 120)) / Math.max(im.naturalWidth, im.naturalHeight);
+        flatCv = flatCv || document.createElement('canvas');
+        flatCv.width = Math.max(1, Math.round(im.naturalWidth * k)); flatCv.height = Math.max(1, Math.round(im.naturalHeight * k));
+        flatCv.getContext('2d').drawImage(im, 0, 0, flatCv.width, flatCv.height);
+        flatCv.toBlob(function (b) { end(b && URL.createObjectURL(b)); });
+      } catch (e) { end(src); }
+    };
+    im.onerror = function () { end(src); };
+    im.src = src;
+  }
   function lazySrc(img, fn) {
-    if (typeof IntersectionObserver === 'undefined') { img.src = fn(); return; }
+    if (typeof IntersectionObserver === 'undefined') { setSrc(img, fn()); return; }
     img.__src = fn;
-    if (!IO) IO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; IO.unobserve(e.target); var f = e.target.__src; e.target.__src = null; if (f) e.target.src = f(); }); }, { rootMargin: '320px 0px' });
+    if (!IO) IO = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; IO.unobserve(e.target); var f = e.target.__src; e.target.__src = null; if (f) setSrc(e.target, f()); }); }, { rootMargin: '320px 0px' });
     IO.observe(img);
     ioWatched.push(img);
     /* Thumbnails of a grid that was drawn again or closed are no longer watched (the observer kept them alive). */
@@ -154,7 +183,7 @@
     b.querySelector('.sxb-name').textContent = p.name;
     b.setAttribute('aria-label', p.name + ', ' + p.colors.join(' and ') + ' ' + (B.shape(p.spec.shape) || {}).name.toLowerCase());
     var im = b.querySelector('img');
-    if (THUMBS[p.id]) im.src = THUMBS[p.id]; else lazySrc(im, function () { return thumb(p); });
+    if (THUMBS[p.id] && !COARSE) im.src = THUMBS[p.id]; else lazySrc(im, function () { return thumb(p); });
     b.onclick = function () { onPick(p, b); };
     return b;
   }

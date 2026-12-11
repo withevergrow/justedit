@@ -396,7 +396,7 @@ ${REVEAL_JS}
    without script, under reduced motion, or in print (pages.css). Each is released from the class after it has played. */
 const REVEAL_JS = `<script>(function(){if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;var S='.pg-sec .k-section-head,.pg-sec .k-card,.pg-sec .k-frame,.pg-sec .k-faq,.pg-sec .pg-sample-parts,.pg-group .k-card',vh=innerHeight,els=[].filter.call(document.querySelectorAll(S),function(el){return !el.closest('.pg-hx,.pg-hero,.hp-dir-list')&&!(el.parentElement&&el.parentElement.closest(S))&&el.getBoundingClientRect().top>vh*0.92});if(!els.length)return;var io=new IntersectionObserver(function(x){var k=0;x.forEach(function(i){if(!i.isIntersecting)return;var el=i.target;io.unobserve(el);el.style.transitionDelay=Math.min(k++,6)*50+'ms';el.classList.add('is-in');setTimeout(function(){el.classList.remove('pg-rv','is-in');el.style.transitionDelay=''},1500)})},{threshold:0.1,rootMargin:'0px 0px -6% 0px'});els.forEach(function(el){el.classList.add('pg-rv');io.observe(el)})})();</script>`;
 
-const CLIP_JS = `<script>(function(){var v=document.querySelector('[data-pg-video]');if(!v)return;var b=document.querySelector('[data-pg-vbtn]'),f=v.parentNode,s=v.querySelectorAll('source'),io='IntersectionObserver' in window,auto=io&&!!b&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData),m=auto&&!!v.getAttribute('data-m')&&matchMedia('(max-width: 600px)').matches,p=false,ready=false;function rdy(){f.classList.add('is-ready')}f.classList.add('pg-fade');v.addEventListener('loadeddata',rdy);setTimeout(rdy,3000);function poster(){if(!v.getAttribute('poster')){v.setAttribute('poster',m?v.getAttribute('data-mp'):v.getAttribute('data-poster'));var im=new Image();im.onload=rdy;im.src=v.getAttribute('poster')}if(m)f.classList.add('is-m')}function go(){if(p)return;if(!ready){ready=true;if(m){s[0].src=v.getAttribute('data-m')+'.webm';s[1].src=v.getAttribute('data-m')+'.mp4';v.load()}}v.play().catch(function(){})}if(!io){poster();return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){poster();o.disconnect()}},{rootMargin:'600px 0px'}).observe(v);if(!auto)return;v.removeAttribute('controls');b.hidden=false;function t(){b.setAttribute('aria-pressed',p?'true':'false');b.lastChild.textContent=p?'Play':'Pause';f.classList.toggle('is-paused',p)}b.addEventListener('click',function(){p=!p;if(p)v.pause();else go();t()});new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting)go();else v.pause()})},{threshold:0.35}).observe(v);t()})();</script>`;
+const CLIP_JS = `<script>(function(){var v=document.querySelector('[data-pg-video]');if(!v)return;var b=document.querySelector('[data-pg-vbtn]'),f=v.parentNode,io='IntersectionObserver' in window,auto=io&&!!b&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!(navigator.connection&&navigator.connection.saveData),m=auto&&!!v.getAttribute('data-m')&&matchMedia('(max-width: 600px)').matches,p=false,ready=false;function rdy(){f.classList.add('is-ready')}f.classList.add('pg-fade');v.addEventListener('loadeddata',rdy);setTimeout(rdy,3000);function poster(){if(!v.getAttribute('poster')){v.setAttribute('poster',m?v.getAttribute('data-mp'):v.getAttribute('data-poster'));var im=new Image();im.onload=rdy;im.src=v.getAttribute('poster')}if(m)f.classList.add('is-m')}function go(){if(p)return;if(!ready){ready=true;}v.play().catch(function(){})}if(!io){poster();return}new IntersectionObserver(function(x,o){if(x[0].isIntersecting){poster();o.disconnect()}},{rootMargin:'600px 0px'}).observe(v);if(!auto)return;v.removeAttribute('controls');b.hidden=false;function t(){b.setAttribute('aria-pressed',p?'true':'false');b.lastChild.textContent=p?'Play':'Pause';f.classList.toggle('is-paused',p)}b.addEventListener('click',function(){p=!p;if(p)v.pause();else go();t()});new IntersectionObserver(function(x){x.forEach(function(i){if(i.isIntersecting)go();else v.pause()})},{threshold:0.35}).observe(v);t()})();</script>`;
 
 function crumbs(trail) {
   const items = trail.map((t, i) => i === trail.length - 1
@@ -562,8 +562,8 @@ function clipHTML(e, clip) {
           ${sectionHead('pg-clip-title', 'See it work', 'What does it look like?', `A short screen recording of ${esc(clip.where)}, without sound.`)}
           <figure class="k-frame k-frame--device pg-clip-frame${clip.tall ? ' is-tall' : ''}">
             <video class="pg-vid" muted playsinline loop controls preload="none" width="${clip.size[0]}" height="${clip.size[1]}" data-poster="../${clip.poster}" data-pg-video${mBase ? ` data-m="${mBase}" data-mp="${mPoster}"` : ''} aria-label="${esc(clip.label)}">
-              <source src="../${clip.base}.webm" type="video/webm">
-              <source src="../${clip.base}.mp4" type="video/mp4">
+              <source data-src="../${clip.base}.webm" type="video/webm">
+              <source data-src="../${clip.base}.mp4" type="video/mp4">
             </video>
             <button type="button" class="pg-vbtn" data-pg-vbtn aria-pressed="false" hidden><svg class="pg-i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pg-i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Pause</span></button>
           </figure>
@@ -1608,8 +1608,8 @@ function altClipHTML(c, clip) {
   const mPoster = clip.m ? '../' + clip.poster.replace('.webp', '-m.webp') : '';
   return `<figure class="pg-stage k-frame k-frame--device pg-alt-frame" data-alt-frame>
               <video class="pg-vid pg-alt-vid" muted playsinline loop controls preload="none" width="${clip.size[0]}" height="${clip.size[1]}" poster="../${clip.poster}" data-alt-video${mBase ? ` data-m="${mBase}" data-mp="${mPoster}"` : ''} aria-label="${esc(clip.label)}">
-                <source src="../${clip.base}.webm" type="video/webm">
-                <source src="../${clip.base}.mp4" type="video/mp4">
+                <source data-src="../${clip.base}.webm" type="video/webm">
+                <source data-src="../${clip.base}.mp4" type="video/mp4">
               </video>
               <script>(function(){var v=document.currentScript.previousElementSibling;if(v.getAttribute('data-m')&&matchMedia('(max-width: 600px)').matches){v.poster=v.getAttribute('data-mp');v.width=480;v.height=600;v.parentNode.classList.add('is-m')}})();</script>
               <button type="button" class="pg-vbtn" data-alt-vbtn aria-pressed="false" hidden><svg class="pg-i-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg><svg class="pg-i-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.5v15l12-7.5z"/></svg><span>Pause</span></button>
@@ -1618,8 +1618,8 @@ function altClipHTML(c, clip) {
 }
 /* Plays while on screen, pauses off screen; phones get the 480 x 600 cut. Reduced motion, Save-Data or no IntersectionObserver:
    the poster stays and the Play button starts it. A tap on the video plays or pauses it. */
-const ALT_CLIP_JS = `<script>(function(){var v=document.querySelector('[data-alt-video]'),b=document.querySelector('[data-alt-vbtn]');if(!v||!b)return;var f=v.parentNode,s=v.querySelectorAll('source'),m=f.classList.contains('is-m'),io='IntersectionObserver' in window,still=!io||matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData),p=still,ready=false,seen=false;
-function load(){if(ready)return;ready=true;if(m){s[0].src=v.getAttribute('data-m')+'.webm';s[1].src=v.getAttribute('data-m')+'.mp4';v.load()}}
+const ALT_CLIP_JS = `<script>(function(){var v=document.querySelector('[data-alt-video]'),b=document.querySelector('[data-alt-vbtn]');if(!v||!b)return;var f=v.parentNode,m=f.classList.contains('is-m'),io='IntersectionObserver' in window,still=!io||matchMedia('(prefers-reduced-motion: reduce)').matches||!!(navigator.connection&&navigator.connection.saveData),p=still,ready=false,seen=false;
+function load(){if(ready)return;ready=true;}
 function go(){if(p)return;load();var q=v.play();if(q&&q.catch)q.catch(function(){})}
 function t(){b.setAttribute('aria-pressed',p?'true':'false');b.lastChild.textContent=p?'Play':'Pause';b.setAttribute('aria-label',(p?'Play':'Pause')+' the screen recording');f.classList.toggle('is-paused',p)}
 v.removeAttribute('controls');b.hidden=false;t();
@@ -1704,7 +1704,7 @@ function altVideo(clip, label, cls, m) {
   const base = m && clip.m ? clip.base + '-m' : clip.base;
   const poster = m && clip.m ? clip.poster.replace('.webp', '-m.webp') : clip.poster;
   const [w, h] = imgSize(poster);
-  return `<video class="${cls}" muted playsinline loop preload="none" width="${w}" height="${h}" data-poster="../${poster}" data-lz-video aria-label="${esc(label)}"><source src="../${base}.webm" type="video/webm"><source src="../${base}.mp4" type="video/mp4"></video>`;
+  return `<video class="${cls}" muted playsinline loop preload="none" width="${w}" height="${h}" data-poster="../${poster}" data-lz-video aria-label="${esc(label)}"><source data-src="../${base}.webm" type="video/webm"><source data-src="../${base}.mp4" type="video/mp4"></video>`;
 }
 function altClip(name) {
   const c = CLIPS[name]; if (!c) throw new Error('unknown clip ' + name);

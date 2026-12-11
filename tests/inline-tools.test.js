@@ -274,6 +274,8 @@ cases['gradient page: All shapes lists every shape with a picture; grainy and wa
   h.assert(n >= 24, 'every shape: ' + n);
   h.assert.equal(await page.locator('.tw-shape').count(), n);
   await page.click('[data-tw-shapes] > summary');
+  /* Tiles are drawn when they come near the screen. */
+  for (let i = 0; i < n; i++) await page.locator('.tw-shape').nth(i).evaluate((e) => e.scrollIntoView({ block: 'center' }));
   await page.waitForFunction((k) => document.querySelectorAll('.tw-shape.is-drawn').length === k, n, { timeout: 30000 });
   const groups = await page.$$eval('.tw-shape-group h4', (a) => a.map((e) => e.textContent));
   h.assert(groups[0] === 'Grainy' && groups.includes('Waves and scenes'), 'groups: ' + groups.join());

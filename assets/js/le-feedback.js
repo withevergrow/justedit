@@ -30,8 +30,17 @@
     ((el.closest && el.closest('dialog[open]')) || d.body).appendChild(n);
     if (n.showPopover) try { n.setAttribute('popover', 'manual'); n.showPopover(); } catch (e) { n.removeAttribute('popover'); }
   }
+  /* A preview's overlay is not in the top layer: it lies right after the picture, so a sheet or a toolbar over the picture
+     stays clear of it, and it is cut off and scrolled where the picture is. */
+  function pin(o, r) {
+    var s = o.style;
+    s.position = 'absolute'; s.left = s.top = '0px'; s.width = s.height = '100px';
+    var b = o.getBoundingClientRect(), kx = b.width / 100 || 1, ky = b.height / 100 || 1;
+    s.left = (r.left - b.left) / kx + 'px'; s.top = (r.top - b.top) / ky + 'px'; s.width = r.width / kx + 'px'; s.height = r.height / ky + 'px';
+  }
   function place(P) {
     var r = P.el.getBoundingClientRect(), s = P.o.style;
+    if (s.position) { pin(P.o, r); return r; }
     s.left = r.left + 'px'; s.top = r.top + 'px'; s.width = r.width + 'px'; s.height = r.height + 'px';
     return r;
   }
@@ -48,7 +57,11 @@
     o.innerHTML = '<i></i>';
     if (cs.direction === 'rtl') o.dir = 'rtl';
     o.style.cssText = 'border-radius:' + cs.borderRadius + ';color:' + cs.color + ';--d:' + Math.max(0, Math.round(delay)) + 'ms';
-    put(o, el);
+    if (/is-stale/.test(o.className)) {
+      o.style.position = 'absolute';
+      o.style.zIndex = /^-?\d+$/.test(cs.zIndex) ? cs.zIndex : 'auto';
+      (el.parentElement.tagName === 'PICTURE' ? el.parentElement : el).insertAdjacentElement('afterend', o);
+    } else put(o, el);
     place(P);
     return o;
   }
@@ -114,7 +127,7 @@
         P.life = now();
         if (soft) P.pn--;
         if (bad && mine && !(e && e.name === 'AbortError')) P.bad = e || 1;
-        if (--P.n <= 0) setTimeout(function () { if (P.n <= 0 && !P.dead) finish(P); }, GRACE);
+        if (--P.n <= 0) setTimeout(function () { if (P.n <= 0 && !P.dead) finish(P); }, P.quick ? 0 : GRACE);
       };
     };
     p.then(end(0), end(1));
@@ -244,6 +257,11 @@
   if (w.PerformanceObserver) try { new w.PerformanceObserver(function () { var t = now(); live.forEach(function (P) { P.life = t; }); }).observe({ type: 'resource' }); } catch (e) {}
   var cap = { capture: true, passive: true };
   d.addEventListener('touchstart', function () {}, cap);
+  /* acted: the last thing the person did; sliding: a slider is held (its preview gets the bar only, so it can be judged). */
+  var acted = -1e9, sliding = false;
+  ['pointerdown', 'pointerup', 'pointercancel', 'keydown', 'change'].forEach(function (k) {
+    w.addEventListener(k, function (e) { acted = now(); if (k.slice(0, 7) === 'pointer') sliding = k === 'pointerdown' && !!e.target && e.target.type === 'range'; }, cap);
+  });
   w.addEventListener('pointerdown', function (e) {
     touch = e.pointerType === 'touch';
     if (e.button || !e.isPrimary) return;
@@ -252,7 +270,6 @@
     if (!t || find(t)) return;
     var P = down = press(t);
     show(P, WAIT);
-    /* A finger: browsers hold :active back for a moment in case it is a scroll. A button-sized control answers at once. */
     /* A finger: browsers hold :active back in case it is a scroll. A button-sized control answers at once, a wide one
        30 ms later (a delay in the stylesheet, so a busy page cannot hold it up). */
     /* (a link in a line of text cannot be scaled: it dims) */
@@ -442,6 +459,31 @@
     if (IT) { hook(IT, 'download', '', 1); hook(IT, 'celebrate', '', 1); hook(IT, 'copy', '', 'Copied'); hook(IT, 'loadImage', 'file'); hook(IT, 'loadPixels', 'file'); hook(IT, 'canvasToBlob', 'save'); }
     if (navigator.clipboard) hook(navigator.clipboard, 'writeText', '', 'Copied');
     if (LE.exportImage) hook(LE, 'exportImage', 'save');
+    photos(LE.Scene && LE.Scene.prototype);
+  }
+  /* Filters, looks and adjustments on a photo in a design: the scene keeps the last picture until the new one is made; a
+     change the person made that takes longer lies under the sweep, over that photo. A photo that took long last time lets
+     a frame out first. */
+  function photos(proto) {
+    var f = proto && proto._processImage;
+    if (!f || f.__fb) return;
+    proto._processImage = function (layer, max, preview) {
+      var s = this, a = arguments, c = preview && layer && !layer._fxRaw && s._imageCache && s._imageCache[layer.id], r = null;
+      if (c && c.canvas && !s.__fbOn && now() - acted < 1500) try { r = s.screenRect(layer.id); } catch (e) {}
+      if (!r || r.width < 40 || r.height < 40 || !s.el || !s.el.isConnected) return f.apply(s, a);
+      var go = function () { var t = now(), p = Promise.resolve(f.apply(s, a)), end = function () { s.__fbMs = now() - t; }; p.then(end, end); return p; };
+      var n = d.createElement('div'), out = (s.__fbMs || 0) < WAIT ? go() : frame().then(go);
+      n.style.pointerEvents = 'none';
+      n.className = 'le-fb-at';
+      s.el.appendChild(n);
+      pin(n, r);
+      s.__fbOn = 1;
+      var off = function () { s.__fbOn = 0; n.remove(); LE.fb.clear(n); };
+      LE.fb.stale(n, out);
+      out.then(off, off);
+      return out;
+    };
+    proto._processImage.__fb = 1;
   }
   wire();
   w.addEventListener('load', wire);
@@ -472,6 +514,21 @@
     if (o.keep) P.keep = 1;
     return add(P, p, o.kind, 1);
   }
+  function frame() { return new Promise(function (res) { w.requestAnimationFrame(function () { setTimeout(res, 0); }); setTimeout(res, 120); }); }
+  function stale(el, p) {
+    if (!el || !el.isConnected || !p || !p.then) return p;
+    busy(el, p.then(function () {}, function () {}), { cls: sliding ? 'is-lag' : 'is-stale', keep: true, once: false });
+    var P = find(el);
+    if (P) P.quick = 1;
+    return p;
+  }
+  var works = w.WeakMap && new WeakMap(), costs = w.WeakMap && new WeakMap(), later = w.WeakMap && new WeakMap();
+  function work(el, on) {
+    if (!works || !el) return;
+    var end = works.get(el);
+    if (on && !end) stale(el, new Promise(function (res) { works.set(el, res); }));
+    else if (!on && end) { works.delete(el); end(); }
+  }
   LE.fb = {
     busy: busy,
     /* A promise the dispatcher found, not one a feature vouched for: it is followed, never guarded, and a rejection is not shown. */
@@ -494,7 +551,18 @@
     },
     ok: ok,
     fail: fail,
-    stale: function (el, p) { return busy(el, p, { cls: 'is-stale' }); },
+    stale: stale,
+    work: work,
+    /* A preview drawn on the page's own thread: at once while that is quick (no delay is added), and once it has taken over
+       150 ms, after a frame that shows the old picture under the sweep. Calls that arrive in that frame become one. */
+    redraw: function (el, fn) {
+      var run = function (f) { var t = now(); try { return f(); } finally { if (costs) costs.set(el, now() - t); work(el, false); } };
+      if (!costs || !el || !el.isConnected || !(costs.get(el) >= WAIT)) return run(fn);
+      if (later.has(el)) { later.set(el, fn); return; }
+      later.set(el, fn);
+      work(el, true);
+      frame().then(function () { var f = later.get(el); later.delete(el); run(f); });
+    },
     ring: function (r) {
       var o = d.createElement('div');
       o.className = 'le-fb is-new';

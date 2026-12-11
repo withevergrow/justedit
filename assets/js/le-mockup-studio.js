@@ -478,7 +478,9 @@
     /* the next frame; a slow device (a redraw over 45 ms) redraws at most every 120 ms, at once when it has been idle */
     function schedule() {
       if (dead || raf || timer) return;
-      var wait = cost > 45 ? Math.min(120, cost) - (Date.now() - lastDraw) : 0;
+      var wait = cost > 45 ? Math.min(120, cost) - (Date.now() - lastDraw) : 0, FB = global.LE && global.LE.fb;
+      /* a redraw of over 150 ms: the last picture lies under the sweep meanwhile */
+      if (cost > 150 && FB && Date.now() >= quickUntil) { timer = setTimeout(function () { timer = 0; FB.redraw(cv, draw); }, Math.max(0, wait)); return; }
       if (wait > 4) timer = setTimeout(function () { timer = 0; raf = global.requestAnimationFrame(draw); }, wait);
       else raf = global.requestAnimationFrame(draw);
     }

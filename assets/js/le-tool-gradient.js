@@ -74,6 +74,30 @@
   /* ---------- Controls ---------- */
   var types = GE.typeSwitch({ value: S.spec.type, items: TYPES, label: 'Gradient type', onChange: function (id) { setType(id); } });
   q('[data-tw-types]').appendChild(types.el);
+  /* The small pictures: drawn when near the screen, in the worker, shown as images (no canvas is kept for any of them), and
+     after the big picture, which always goes first. The picture a tile has stays until its new one is ready. */
+  function near(n) { var r = n.getBoundingClientRect(), H = window.innerHeight; return r.width > 0 && r.bottom > -H && r.top < 2 * H; }
+  var tileIO = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { tileIO.unobserve(e.target); drawTile(e.target); } });
+  }, { rootMargin: '200px 0px' }) : null;
+  function queueTile(b, spec, w, hh) { b._want = { spec: spec, w: w, h: hh }; if (tileIO) { tileIO.unobserve(b); tileIO.observe(b); } else drawTile(b); }
+  function drawTile(b) {
+    var job = b._want;
+    if (!job || b._busy === job) return;
+    b._busy = job;
+    var again = function () { if (b._busy === job) b._busy = null; if (b._want && tileIO) { tileIO.unobserve(b); tileIO.observe(b); } };
+    G.pixelsAsync(job.spec, job.w, job.h, { wanted: function () { return b._want === job && near(b); } }).then(function (px) {
+      if (!px) { again(); return null; }
+      return G.pictureUrl(px, job.w, job.h).then(function (u) {
+        if (b._want !== job || !u) { if (u) URL.revokeObjectURL(u); again(); return; }
+        var old = b._url;
+        b._url = u; b._want = null; b._busy = null;
+        b.querySelector('.tw-pic').style.backgroundImage = 'url("' + u + '")';
+        b.classList.add('is-drawn');
+        if (old) setTimeout(function () { URL.revokeObjectURL(old); }, 1000);
+      });
+    }).catch(function () { b._busy = null; });
+  }
   /* All shapes: a tile per shape with its own picture, painted in the current colours the first time the list opens. */
   var shapesBox = q('[data-tw-shapes]'), shapeTiles = {}, allTypes = (G.allTypes || G.types || []).slice();
   q('[data-tw-count]').textContent = String(allTypes.length);
@@ -85,7 +109,7 @@
       var g = h('<div class="tw-shape-group"><h4 class="tw-sub-h"></h4><div class="tw-shape-grid" role="list"></div></div>');
       g.querySelector('h4').textContent = f;
       groups[f].forEach(function (t) {
-        var b = h('<button type="button" class="tw-shape" role="listitem" aria-pressed="false"><canvas width="72" height="54" aria-hidden="true"></canvas><span></span></button>');
+        var b = h('<button type="button" class="tw-shape" role="listitem" aria-pressed="false"><i class="tw-pic" aria-hidden="true"></i><span></span></button>');
         b.querySelector('span').textContent = t.name;
         b.setAttribute('data-type', t.id);
         b.addEventListener('click', function () { setType(t.id); });
@@ -101,17 +125,7 @@
     var key = S.spec.colors.join() + '|' + (S.spec.stops || []).join();
     if (key === shapesKey) return;
     shapesKey = key;
-    allTypes.forEach(function (t, i) {
-      var spec = G.withType(S.spec, t.id), b = shapeTiles[t.id];
-      setTimeout(function () {
-        if (shapesKey !== key) return;
-        G.pixelsAsync(spec, 72, 54).then(function (px) {
-          if (shapesKey !== key) return;
-          var cv = b.querySelector('canvas'), x = cv.getContext('2d'), img = x.createImageData(72, 54);
-          img.data.set(px); x.putImageData(img, 0, 0); b.classList.add('is-drawn');
-        }, function () {});
-      }, i * 25);
-    });
+    allTypes.forEach(function (t) { queueTile(shapeTiles[t.id], G.withType(S.spec, t.id), 72, 54); });
   }
   shapesBox.addEventListener('toggle', paintShapes);
   function markShape() {
@@ -190,18 +204,13 @@
   })();
   (function drawPresets() {
     var box = q('[data-tw-presets]');
-    presetList.forEach(function (p, i) {
-      var b = h('<button type="button" class="tw-preset" role="listitem"><canvas width="96" height="96" aria-hidden="true"></canvas><span></span></button>');
+    presetList.forEach(function (p) {
+      var b = h('<button type="button" class="tw-preset" role="listitem"><i class="tw-pic" aria-hidden="true"></i><span></span></button>');
       b.querySelector('span').textContent = p.name;
       b.setAttribute('aria-label', 'Use ' + p.name + ', a ' + ((G.type(p.type) || {}).name || p.type).toLowerCase() + ' gradient');
       b.onclick = function () { var n = clone(p.spec); delete n.id; if (!n.kind) n.kind = 'rich'; set(G.clean(n) || n); bar.select(0); };
       box.appendChild(b);
-      setTimeout(function () {
-        G.pixelsAsync(p.spec, 96, 96).then(function (px) {
-          var cv = b.querySelector('canvas'), x = cv.getContext('2d'), img = x.createImageData(96, 96);
-          img.data.set(px); x.putImageData(img, 0, 0); b.classList.add('is-drawn');
-        }, function () {});
-      }, 60 + i * 30);
+      queueTile(b, p.spec, 96, 96);
     });
   })();
 

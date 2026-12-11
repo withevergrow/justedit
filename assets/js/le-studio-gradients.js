@@ -46,11 +46,18 @@
   function fillable(l) { return !!l && !l.locked && ((l.type === 'shape' && l.shape !== 'line' && l.shape !== 'dashed-line') || l.type === 'text'); }
   function selFillable(c) { return (c.sel ? c.sel() : []).map(function (id) { return c.L(id); }).filter(fillable); }
   function bgOf(s) { return { type: 'gradient', kind: 'linear', colors: s.colors.slice(0, 8), angle: Math.round(s.angle), color: s.colors[0], spec: s }; }
+  /* The toolbar's colour swatch follows the picture: a tap on a gradient shows the gradient first. */
+  var tbDue = false;
+  function toolbarSoon(c) {
+    if (tbDue) return;
+    tbDue = true;
+    setTimeout(function () { tbDue = false; c.renderToolbar(); }, 160);
+  }
   function setPage(c, spec, key) {
     var s = clean(spec);
     if (!s) return null;
     c.scene.setBackground(bgOf(s), key ? { coalesce: key } : null);
-    if (!key && c.renderToolbar) c.renderToolbar();
+    if (!key && c.renderToolbar) toolbarSoon(c);
     return s;
   }
   function setFill(c, ids, spec, key) {
@@ -80,27 +87,30 @@
 
   /* ---------- Pictures: the real engine, in its worker, turned into small cached images ---------- */
   var urls = P._urlCache ? P._urlCache('gradients', 360) : null, memo = {};
-  function pic(spec, w, h) {
+  function pic(spec, w, h, wanted) {
     var G = LE.grad, k = G.key(spec) + '|' + [spec.grain, spec.grainSize, spec.noise].join(',') + '|' + w + 'x' + h;
     var hit = urls ? urls.get(k) : memo[k];
     if (hit) return Promise.resolve(hit);
-    return G.pixelsAsync(spec, w, h).then(function (px) {
-      var cv = document.createElement('canvas');
-      cv.width = w; cv.height = h;
-      var x = cv.getContext('2d'), img = x.createImageData(w, h);
-      img.data.set(px);
-      x.putImageData(img, 0, 0);
-      return new Promise(function (res) {
-        var done = function (b) { var u = b ? URL.createObjectURL(b) : cv.toDataURL('image/jpeg', 0.9); res(urls ? urls.set(k, u) : (memo[k] = u)); };
-        if (cv.toBlob) cv.toBlob(done, 'image/webp', 0.92); else done(null);
-      });
+    return G.pixelsAsync(spec, w, h, { wanted: wanted }).then(function (px) {
+      return px ? G.pictureUrl(px, w, h).then(function (u) { return u && urls ? urls.set(k, u) : (memo[k] = u); }) : null;
     });
+  }
+  /* A tile whose turn came after it scrolled away is drawn when it is back on screen. */
+  function near(n) { var r = n.getBoundingClientRect(), H = window.innerHeight; return r.width > 0 && r.bottom > -H && r.top < 2 * H; }
+  var back = null;
+  function again(n, fn) {
+    if (!('IntersectionObserver' in window)) { n._now = true; fn(); return; }
+    if (!n.isConnected) return;
+    if (!back) back = new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; back.unobserve(e.target); var f = e.target._again; e.target._again = null; if (f) f(); }); });
+    n._again = fn;
+    back.observe(n);
   }
   function paintArt(node, spec, w, h) {
     if (!node || !spec) return;
     node.classList.add('is-wait');
-    pic(spec, w, h).then(function (u) {
+    pic(spec, w, h, function () { return node._keep || node._now || (node.isConnected && near(node)); }).then(function (u) {
       if (!node.isConnected && !node._keep) return;
+      if (u === null) { again(node, function () { paintArt(node, spec, w, h); }); return; }
       node.style.backgroundImage = 'url("' + u + '")';
       node.classList.remove('is-wait');
     }, function () { node.classList.remove('is-wait'); });
@@ -251,6 +261,10 @@
       if (!n._p) return;
       var r = n.querySelector('.sxg-art'), k = dpr(), w = n._big ? 168 : 150, hh = n._studio ? w * aspect(c) : w * 0.75;
       if (n._studio) r.style.aspectRatio = '1 / ' + aspect(c).toFixed(3);
+      /* No more pixels than the tile shows. */
+      var cw = r.clientWidth;
+      if (cw && cw < w) { hh = hh * cw / w; w = cw; }
+      if (now) r._now = true;
       paintArt(r, n._p.spec, Math.round(w * k), Math.round(hh * k));
     };
     if (c.ui.lazy && !now) c.ui.lazy(grid, paint); else [].forEach.call(grid.querySelectorAll('[data-lazy]'), paint);

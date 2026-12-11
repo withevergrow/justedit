@@ -823,18 +823,17 @@
     }
 
     /* ---------- Drawing ---------- */
-    var raf = 0, slow = 0, lastSvg = '', busyT = 0, famT = 0;
+    var raf = 0, slow = 0, lastSvg = '', famT = 0;
     function heavy() { return heavyOf(current()); }
     function render() {
-      if (heavy()) { clearTimeout(slow); clearTimeout(busyT); busyT = setTimeout(function () { art.classList.add('is-busy'); }, 300); slow = setTimeout(paint, 120); return; }
+      if (heavy()) { clearTimeout(slow); if (global.LE && global.LE.fb) global.LE.fb.work(art, true); slow = setTimeout(paint, 120); return; }
       if (!raf) raf = requestAnimationFrame(function () { raf = 0; paint(); });
     }
     function paint() {
       var t = target(), F = FAM(t.family), x = current();
-      clearTimeout(busyT);
-      try { lastSvg = S.svg(x, { title: st.name }); } catch (e) { console.error(e); art.classList.remove('is-busy'); return; }
+      if (global.LE && global.LE.fb) setTimeout(function () { global.LE.fb.work(art, false); }, 0);
+      try { lastSvg = S.svg(x, { title: st.name }); } catch (e) { console.error(e); return; }
       art.innerHTML = lastSvg;
-      art.classList.remove('is-busy');
       var svg = art.firstElementChild;
       if (svg) { svg.removeAttribute('width'); svg.removeAttribute('height'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('focusable', 'false'); }
       art.classList.toggle('has-bg', isMix(x) ? !!x.bgOn : !!x.style.bgOn);

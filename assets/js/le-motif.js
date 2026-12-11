@@ -415,11 +415,14 @@
     return Promise.all(jobs);
   }
   /* A finished picture of a pattern (thumbnails, previews): resolves once every motif is drawn. */
+  /* Gallery pictures are drawn one to a task, so a shelf of them never holds the page up. */
+  var turns = Promise.resolve();
+  function turn() { return (turns = turns.then(function () { return new Promise(function (res) { setTimeout(res, 0); }); })); }
   function preview(spec, w, h, o) {
     spec = clean(spec);
     if (!spec) return Promise.resolve(null);
     var pics = picsOf(spec);
-    return Promise.all(pics.map(function (p) { return p.done || p; })).then(function () {
+    return Promise.all(pics.map(function (p) { return p.done || p; })).then(turn).then(function () {
       var cv = (o && o.canvas) || document.createElement('canvas');
       var dpr = (o && o.dpr) || 1;
       cv.width = Math.max(1, Math.round(w * dpr)); cv.height = Math.max(1, Math.round(h * dpr));
@@ -427,7 +430,9 @@
       x.setTransform(dpr, 0, 0, dpr, 0, 0);
       var W = (o && o.areaW) || w, H = (o && o.areaH) || h;
       if (W !== w || H !== h) { var k = Math.max(w / W, h / H); x.translate((w - W * k) / 2, (h - H * k) / 2); x.scale(k, k); }
-      paint(x, spec, W, H, { export: false });
+      /* Drawn as an export is: nothing of a tile in a gallery is kept (34 of them held 150 canvases and 69 MB on an iPhone). */
+      paint(x, spec, W, H, { export: true });
+      pics.forEach(function (p) { Object.keys(p.sprites).forEach(function (k) { p.sprites[k].width = p.sprites[k].height = 0; }); p.sprites = {}; p.n = 0; });
       return cv;
     });
   }

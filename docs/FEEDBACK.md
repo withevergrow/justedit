@@ -67,6 +67,11 @@ watched, and a press that finishes at once never shows a wait.
   preview it feeds (the element marked `data-fb="preview"`, else the largest canvas or made picture in the same
   dialog, popover, `[data-fb-root]` or `main`, else on the page) under a slow sweep until the work ends. A change that
   starts no work shows nothing; nothing is said.
+- **A preview's sweep lies under what covers the picture** (it is placed right after it, not in the top layer), shows after
+  150 ms, says nothing, lifts as soon as the work ends, and while a slider is held is only the bar. Wired: photos in a
+  design (filters, looks, adjustments: `photos()` in le-feedback.js), the photo workspace (enhance, remove objects,
+  cut-out editor), the upscale and background pages, PDF pages whose picture changes, makers, word art, shape, mockup,
+  pattern and glass studios, recipes. Upscale and cut-out in a design keep their own shimmer over the photo.
 - **Reduced motion**: no scale, no moving bar, no shake; the veil, the still bar, the tick and the words still show.
 - **Screen readers**: `aria-busy` on the control; one polite live region says the 1 s sentence, the 8 s sentence, a
   failure, and a done word. Nothing else is announced.
@@ -80,6 +85,8 @@ LE.fb.track(promise, el);           // the same without options; without el, the
 LE.fb.progress(el, 0.25, '3 of 12'); // real progress only; null for unknown; el null: the control last pressed
 LE.fb.ok(el, 'Saved');  LE.fb.fail(el, 'That file could not be read.', retryFn);
 LE.fb.stale(previewEl, promise);    // the old picture stays, dimmed under a sweep, until the new one is ready
+LE.fb.work(previewEl, true);        // the same for code with a busy flag; false lifts it
+LE.fb.redraw(previewEl, draw);      // draws on the page's thread: at once, or after a frame of sweep if it took over 150 ms last time
 LE.fb.pop(el);  LE.fb.ring(rect);   // a new item
 LE.fb.clear(el);
 ```
