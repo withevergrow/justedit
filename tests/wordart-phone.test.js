@@ -301,4 +301,42 @@ cases['words from a text layer, or a word art picture already on the page, count
   await page.context().close();
 };
 
+/* Owner, 11 Dec 2026: every drawer on a phone opens to the full screen, with a top that slides away as the list scrolls.
+   The makers' drawer (word art, mockups, patterns) rises over the dialog's title row; Add stays under it. The shape studio
+   keeps its Add in the title row on a phone, so that row stays. */
+cases['the maker drawer pulls up to the full screen, its top rows slide away on the way down and return on the way up'] = async ({ browser, base, h }) => {
+  const page = await studio(browser, base, h);
+  await page.evaluate(() => window.LEStudio.useSample());
+  await page.waitForFunction(() => window.LEStudio.scene.layers().length > 0);
+  const geo = () => page.evaluate(() => { const root = document.querySelector('.sx-lab'), s = root.querySelector('.sx-lab-sheet').getBoundingClientRect(), g = root.querySelector('.sx-lab-grip').getBoundingClientRect(), t = root.querySelector('.sx-lab-tabs').getBoundingClientRect(), f = document.querySelector('.sx-modal-foot').getBoundingClientRect(); const add = [...document.querySelectorAll('.sx-modal-card button')].filter((b) => b.offsetParent && /^Add to (design|page)/.test(b.textContent.trim()))[0]; const ar = add ? add.getBoundingClientRect() : null; const hit = ar ? document.elementFromPoint(ar.left + ar.width / 2, ar.top + ar.height / 2) : null; return { at: root.getAttribute('data-sheet'), top: Math.round(s.top), bottom: Math.round(s.bottom), foot: Math.round(f.top), grip: Math.round(g.top), tabs: Math.round(t.top), away: root.classList.contains('is-top-away'), addReach: !!(hit && add.contains(hit)), vh: innerHeight }; });
+  for (const cmd of ['wordArt:brush', 'mockupLab', 'shapeLab']) {
+    await page.evaluate((c) => window.LEStudio.cmd(c), cmd);
+    await page.waitForSelector('.sx-lab-sheet', { timeout: 30000 });
+    await page.waitForTimeout(1500);
+    const g = await page.locator('.sx-lab-grip').boundingBox();
+    await h.touchDrag(page, { x: g.x + g.width / 2, y: g.y + g.height / 2 }, { x: g.x + g.width / 2, y: 24 }, 12);
+    await page.waitForTimeout(800);
+    let a = await geo();
+    h.assert.equal(a.at, 'full', cmd + ': the grip pulls it to full');
+    if (cmd === 'shapeLab') h.assert(a.top > 16 && a.top < 70, cmd + ': full stops under the row with Add: ' + JSON.stringify(a));
+    else h.assert(a.top <= 16, cmd + ': full is the whole screen: ' + JSON.stringify(a));
+    h.assert(a.addReach, cmd + ': Add can still be pressed at full');
+    h.assert(a.grip <= a.tabs && Math.abs(a.bottom - a.foot) <= 1, cmd + ': the grip is the top edge and the sheet ends at the footer: ' + JSON.stringify(a));
+    await h.touchDrag(page, { x: 195, y: a.vh - 240 }, { x: 195, y: a.vh - 560 }, 14);
+    await page.waitForTimeout(600);
+    a = await geo();
+    h.assert(a.away && a.at === 'full', cmd + ': scrolled down, the top rows are away: ' + JSON.stringify(a));
+    await h.touchDrag(page, { x: 195, y: a.vh - 440 }, { x: 195, y: a.vh - 370 }, 8);
+    await page.waitForTimeout(600);
+    a = await geo();
+    h.assert(!a.away, cmd + ': a little way up, they are back');
+    await page.evaluate(() => { const b = document.querySelector('.sx-modal-card [aria-label="Close"], .sx-modal-card .sx-modal-close'); if (b) b.click(); });
+    await page.waitForTimeout(500);
+    if (await page.evaluate(() => !document.getElementById('sx-modal').hidden)) { await page.keyboard.press('Escape'); await page.waitForTimeout(500); }
+    h.assert(await page.evaluate(() => document.getElementById('sx-modal').hidden), cmd + ': the dialog closes');
+  }
+  h.assert.noErrors(page);
+  await page.context().close();
+};
+
 module.exports = cases;

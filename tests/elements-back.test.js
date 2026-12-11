@@ -90,6 +90,23 @@ const isKind = (kind) => kind === 'blobs' ? 'blob' : null;
       s = await view(page, kind);
       h.assert(s.panel !== panel || s.view === 'list', 'Delete leaves the editor: ' + JSON.stringify(s));
       h.assert.equal(await page.evaluate(() => window.LEStudio.scene.layers().length), before, 'and the page is as before');
+      /* Undo of the add takes the thing away while its editor is open: back to the list */
+      await page.evaluate(([p, t]) => window.LEStudio.openPanel(p, { back: 'elements', backOpts: { tab: t } }), [panel, tab]);
+      await page.waitForTimeout(400);
+      await page.evaluate((k) => {
+        const body = document.getElementById('sx-panel-body');
+        [...body.querySelectorAll(k === 'blobs' ? '.sxb-panel button' : '.sxw-grid button')].filter((b) => b.querySelector('img'))[0].click();
+      }, kind);
+      await page.waitForFunction((k) => !!document.querySelector(k === 'blobs' ? '.sxb-ed-top' : '.sxw-ed-top'), kind, { timeout: 15000 });
+      await page.waitForTimeout(400);
+      const mid = await page.evaluate(() => window.LEStudio.scene.layers().length);
+      if (mid > before) {
+        for (let i = 0; i < 6 && await page.evaluate(() => window.LEStudio.scene.layers().length) > before; i++) { await page.evaluate(() => window.LEStudio.cmd('undo')); await page.waitForTimeout(350); }
+        await page.waitForTimeout(300);
+        s = await view(page, kind);
+        h.assert.equal(await page.evaluate(() => window.LEStudio.scene.layers().length), before, 'Undo took it off the page');
+        h.assert(s.panel !== panel || s.view === 'list', 'Undo leaves the editor: ' + JSON.stringify(s));
+      }
       /* Back in the header returns to Elements */
       await page.evaluate(([p, t]) => window.LEStudio.openPanel(p, { back: 'elements', backOpts: { tab: t } }), [panel, tab]);
       await page.waitForTimeout(300);
@@ -154,6 +171,37 @@ cases['Gradients and Patterns opened from Elements have Back to Elements; the ra
     await page.evaluate(() => window.LEStudio.openPanel('background'));
     await page.waitForTimeout(300);
     h.assert.equal(await page.locator('#sx-panel-head [data-cmd="panelBack"]').count(), 0, vp + ': Background from the rail has no Back');
+    await page.context().close();
+  }
+};
+
+cases['3D objects: the editor of a new object has Back to 3D objects, and clearing the selection returns there'] = async ({ browser, base, h }) => {
+  for (const vp of ['desktop', 'phone']) {
+    const page = await h.studioWithSample(browser, base, vp);
+    await h.settle(page);
+    await page.evaluate(() => window.LEStudio.openPanel('elements'));
+    await page.waitForFunction(() => (window.LE.elementsCategories || []).some((x) => x.id === '3d'), null, { timeout: 20000 });
+    const add = async () => {
+      await page.evaluate(() => window.LE.elementsCategories.filter((x) => x.id === '3d')[0].open(window.LEStudio));
+      await page.waitForFunction(() => window.LEStudio.S.panel === 'threed' && [...document.querySelectorAll('#sx-panel-body button')].some((b) => b.querySelector('img') && b.getBoundingClientRect().width > 50), null, { timeout: 30000 });
+      const n = await page.evaluate(() => window.LEStudio.scene.layers().length);
+      await page.evaluate(() => [...document.querySelectorAll('#sx-panel-body button')].filter((b) => b.querySelector('img') && !b.classList.contains('le-help-i') && b.getBoundingClientRect().width > 50)[0].click());
+      await page.waitForFunction((k) => window.LEStudio.scene.layers().length > k && window.LEStudio.S.panel === 'edit', n, { timeout: 30000 });
+      await page.waitForTimeout(400);
+    };
+    await add();
+    h.assert(await page.locator('#sx-panel-head [data-cmd="panelBack"]').count(), vp + ': the 3D editor has Back in its header');
+    await page.evaluate(() => document.querySelector('#sx-panel-head [data-cmd="panelBack"]').click());
+    await page.waitForFunction(() => window.LEStudio.S.panel === 'threed', null, { timeout: 5000 });
+    h.assert(await page.locator('#sx-panel-head [data-cmd="panelBack"]').count(), vp + ': and 3D objects still has Back to Elements');
+    /* a click on the empty part of the canvas clears the selection: back to 3D objects */
+    await add();
+    const spot = await page.evaluate(() => { const st = document.getElementById('sx-stage').getBoundingClientRect(), pg = document.querySelector('#sx-stage canvas').getBoundingClientRect(); const c = window.LEStudio, l = c.one(); return { x: Math.round(st.left + 6), y: Math.round(Math.min(st.bottom - 6, Math.max(st.top + 6, pg.top - 12))), st: [st.left, st.top, st.width, st.height] }; });
+    if (vp === 'phone') await page.touchscreen.tap(spot.x, spot.y); else await page.mouse.click(spot.x, spot.y);
+    await page.waitForFunction(() => !window.LEStudio.one(), null, { timeout: 5000 });
+    await page.waitForFunction(() => window.LEStudio.S.panel === 'threed', null, { timeout: 5000 }).catch(() => {});
+    h.assert.equal(await page.evaluate(() => window.LEStudio.S.panel), 'threed', vp + ': clearing the selection returns to 3D objects');
+    h.assert.noErrors(page, [/status of 404/, /WebGL/]);
     await page.context().close();
   }
 };

@@ -161,7 +161,7 @@ function fontGeo(page) {
     await h.touchDrag(page, { x: 195, y: g.y + 10 }, { x: 195, y: g.y - 300 }, 10);
     await page.waitForTimeout(700);
     let b = await st();
-    h.assert(b.at === 'full' && Math.abs(b.top - b.rootTop) <= 1, 'grip up: the whole dialog ' + JSON.stringify(b));
+    h.assert(b.at === 'full' && b.top <= 16, 'grip up: the whole screen, over the title row ' + JSON.stringify(b));
     g = await page.locator('.sx-lab-grip').boundingBox();
     await h.touchDrag(page, { x: 195, y: g.y + 10 }, { x: 195, y: g.y + 640 }, 10);
     await page.waitForTimeout(700);

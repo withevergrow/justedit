@@ -234,6 +234,7 @@
   /* the stage on top, then the tabs, then the open pane (the shell lists the library first) */
   .ss-root .sx-lab-stage { order: -2; }
   .ss-root .sx-lab-tabs { order: -1; }
+  .ss-root .sx-lab-sheet > .sx-lab-tabs { order: 0; }   /* in the drawer the grip is the top edge, then the tabs */
   .ss-top { min-height: 52px; padding: 6px 8px 6px 10px; gap: 8px; }
   .ss-crumb a, .ss-crumb span { display: none; }
   .ss-theme { display: none !important; }

@@ -214,7 +214,10 @@
    full (the whole dialog, for a long list). It moves by transform (LE.motion.sheet); --lab-sheet-h is the size it rests at,
    written once per motion, and the stage fills what is left above it (it runs 20 px under the sheet's round corners). */
 @media (max-width: 760px) {
-  .sx-lab.is-sheet { --lab-sheet-h: 52%; position: relative; display: block; overflow: hidden; }
+  /* (the sheet may rise over the dialog's title row at full, so the lab does not clip it; the stage clips itself) */
+  .sx-lab.is-sheet { --lab-sheet-h: 52%; position: relative; display: block; overflow: visible; z-index: 2; }
+  .sx-modal-card.is-lab .sx-modal-body:has(> .sx-lab.is-sheet), .sx-modal-card.is-lab .sx-modal-body.has-lab-sheet { overflow: visible; }
+  .sx-lab.is-sheet > .sx-lab-stage { overflow: hidden; }
   .sx-lab.is-sheet > .sx-lab-stage { position: absolute; left: 0; right: 0; top: 0; bottom: calc(var(--lab-sheet-h) - 20px); height: auto; }
   .sx-lab.is-sheet > .sx-lab-stage .sx-lab-stage-canvas { padding-bottom: 84px; }
   .sx-lab.is-sheet > .sx-lab-stage .sx-lab-stagebar { bottom: 30px; }

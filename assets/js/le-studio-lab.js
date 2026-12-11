@@ -62,7 +62,12 @@
     function sizes() {
       var L = root.clientHeight, top = Math.round(wrap.querySelector('.sx-lab-tabs').offsetHeight + grip.offsetHeight);
       var stageH = Math.round(Math.min(window.innerHeight * 0.5, L * 0.6));   /* the picture gets half the screen */
-      return { peek: Math.max(top + 120, Math.round(L * 0.3)), half: Math.max(top + 160, L - stageH + 20), full: L };
+      /* Full is the whole screen but a sliver, like every other drawer on a phone (le-studio.js sheetSizes): it rides up over
+         the dialog's title row; the footer with Add stays under it. A maker that keeps its Add in the title row on a phone
+         (the shape studio) keeps that row: there full is the room under it. */
+      var card = root.closest ? root.closest('.sx-modal-card') : null, headAdd = card && card.querySelector('.sx-modal-head .sx-lab-btn.is-primary');
+      var full = headAdd && headAdd.offsetParent ? L : Math.max(L, Math.round(root.getBoundingClientRect().bottom - 8));
+      return { peek: Math.max(top + 120, Math.round(L * 0.3)), half: Math.max(top + 160, L - stageH + 20), full: full };
     }
     function go(name, fl) {
       at = name;
@@ -95,6 +100,23 @@
       }
     }
     lay(on());
+    /* The sheet's top, as on every phone drawer (studio-shell.css, "The sheet's top"): scrolled down, the rows that stay at
+       the top of a pane (search, chips) slide away and the list has the whole sheet; scrolled up a little, they are back. */
+    [lib, insp].forEach(function (pane) {
+      var topY = 0, away = function (v) { if (root.classList.contains('is-top-away') !== v) root.classList.toggle('is-top-away', v); };
+      pane.addEventListener('scroll', function () {
+        var y = pane.scrollTop, dy = y - topY;
+        if (!on()) { topY = y; away(false); return; }
+        if (y < 72) { topY = y; away(false); return; }
+        if (Math.abs(dy) < 8) return;   /* a resting finger trembles */
+        topY = y;
+        var a = document.activeElement;
+        if (dy > 0 && a && a.matches && a.matches('input, textarea') && a.closest('.sx-lab-pane-top, .sx-lab-search') && pane.contains(a)) return;   /* typing a search: it stays */
+        away(dy > 0);
+      }, { passive: true });
+      pane.addEventListener('focusin', function (e) { if (e.target.closest && e.target.closest('.sx-lab-pane-top, .sx-lab-search, .sx-lab-chips')) away(false); });
+    });
+    root.addEventListener('click', function (e) { if (e.target.closest && e.target.closest('.sx-lab-tabs')) root.classList.remove('is-top-away'); });
     function changed() { if (!root.isConnected) { if (mq.removeEventListener) mq.removeEventListener('change', changed); else mq.removeListener(changed); return; } lay(mq.matches); }
     if (mq) { if (mq.addEventListener) mq.addEventListener('change', changed); else mq.addListener(changed); }
     /* the dialog's room changed (the footer filled in after opening, a turn of the phone, the keyboard): the same size,

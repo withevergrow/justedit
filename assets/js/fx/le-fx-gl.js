@@ -859,7 +859,9 @@
       blur: function (radius, opts) {
         opts = opts || {};
         var src = opts.source || g.source, rel = src.w / env.rw;
-        var out = run.blur(src, radius * env.sx * rel, radius * env.sy * rel, opts.edge);
+        /* (env.spread: a picture with see-through edges is given room around it, and its Gaussian blur fades into that room
+           instead of dragging the edge pixels outwards) */
+        var out = run.blur(src, radius * env.sx * rel, radius * env.sy * rel, opts.edge || (env.spread && def.id === 'gaussian-blur' && !opts.source ? 'transparent' : undefined));
         if (out === src) { var copy = run.handle(rel, src.space); run.pass(BLUR_DOWN, { u_src: src }, copy, 'copy'); return copy; }
         return out;
       },
@@ -1049,9 +1051,31 @@
         out = tiles(out, W2, H2, { job: { source: out, box: job.box, assets: job.assets, layer: job.layer, colorSpace: job.colorSpace }, box: box, sx: sx2, sy: sy2, draft: draft, entries: stageB, alpha: false, gate: true, pad: growOf(stageB, Math.max(sx2, sy2), job.pad, job.box), key: null });
       }
     } else {
-      out = tiles(source, W, H, { job: job, box: box, sx: sx, sy: sy, draft: draft, entries: stageA, entriesB: stageB, alpha: hasAlpha || stageB.length > 0, gate: stageB.length > 0, pad: growOf(stageB, sc, job.pad, job.box), key: job.key });
+      /* A picture whose own edge is see-through (a PNG cut-out, a sticker) gets room for its Gaussian blur to spread into; a
+         photo that fills its frame keeps the frame (its edge is extended, as before). */
+      var spread = 0;
+      if (!floatSrc && !job.quad && !job.cut && !job.clip) {
+        stageA.forEach(function (e) { if (e.def.id === 'gaussian-blur' && e.p.radius > 0 && (e.amount == null || e.amount >= 1) && !e.mask && (!e.blend || e.blend === 'normal')) spread = Math.max(spread, M.blurReach(e.p.radius * sc)); });
+        if (spread && !openEdge(src)) spread = 0;
+      }
+      out = tiles(source, W, H, { job: job, box: box, sx: sx, sy: sy, draft: draft, entries: stageA, entriesB: stageB, alpha: hasAlpha || stageB.length > 0, gate: stageB.length > 0, pad: Math.max(growOf(stageB, sc, job.pad, job.box), spread), spread: spread > 0, key: job.key ? job.key + (spread ? '|spread' : '') : job.key });
     }
     return out;
+  }
+  /* Is any pixel on the picture's border see-through? Looked at once per picture (a small copy), kept on it. */
+  function openEdge(src) {
+    try {
+      var stamp = src._fxStamp || 0;
+      if (src._fxOpen && src._fxOpen.at === stamp) return src._fxOpen.v;
+      var w = src.naturalWidth || src.width, h = src.naturalHeight || src.height, k = Math.min(1, 256 / Math.max(w, h)), c = makeCanvas(Math.max(2, Math.round(w * k)), Math.max(2, Math.round(h * k))), x = c.getContext('2d');
+      x.imageSmoothingEnabled = false;
+      x.drawImage(src, 0, 0, c.width, c.height);
+      var d = x.getImageData(0, 0, c.width, c.height).data, v = false, i, j;
+      for (i = 0; i < c.width && !v; i++) v = d[i * 4 + 3] < 250 || d[((c.height - 1) * c.width + i) * 4 + 3] < 250;
+      for (j = 0; j < c.height && !v; j++) v = d[j * c.width * 4 + 3] < 250 || d[(j * c.width + c.width - 1) * 4 + 3] < 250;
+      try { src._fxOpen = { at: stamp, v: v }; } catch (e) { /* not cacheable */ }
+      return v;
+    } catch (e2) { return false; }
   }
   function growOf(list, sc, forced, box) {
     var pad = forced ? forced * sc : 0;
@@ -1205,7 +1229,7 @@
     eachTile({ W: W, H: H, pad: pad, reach: reach, spatial: reach > 0 }, function (t) {
       var env = {
         rw: t.rw, rh: t.rh, sx: o.sx, sy: o.sy, dm: [1 / o.sx, 0, 0, 1 / o.sy], dt: [t.x0 / o.sx, t.y0 / o.sy], box: o.box, abs: [t.x0, t.y0], grid: t.grid,
-        img: t.img, draft: o.draft, crop: job.crop || [0, 0, 1, 1], frame: job.frame || null, p3: p3, hinv: hinv, assets: job.assets, layer: job.layer, subjectCanvas: job.subject || (job.cut ? job.cut.alpha : null), scene: null, stats: stats, whole: whole2
+        img: t.img, draft: o.draft, spread: !!o.spread, crop: job.crop || [0, 0, 1, 1], frame: job.frame || null, p3: p3, hinv: hinv, assets: job.assets, layer: job.layer, subjectCanvas: job.subject || (job.cut ? job.cut.alpha : null), scene: null, stats: stats, whole: whole2
       };
       var run;
       var cacheKey = o.key && t.single && job.preview ? M.hash([o.key, W, H, t.x0, t.y0, t.rw, t.rh, o.draft ? 1 : 0, S.caps.float ? 1 : 0, job.quad ? JSON.stringify(job.quad) : '', p3 ? 'p3' : ''].join('|')) : null;
@@ -1523,6 +1547,16 @@
       if (!rec) return null;
       if (rec.canvas) return rec.canvas;
       if (rec.image && rec.image.complete && (rec.image.naturalWidth || rec.image.width)) return rec.image;
+      /* Known but not decoded yet (a mask picture just after a design opens). The draw that asked goes on without it, so
+         when it arrives everything drawn from it is forgotten and the page drawn again: a layer mask of kind "asset" used
+         to stay unmasked, because the picture drawn without it was kept. */
+      if (!rec._fxWait) {
+        rec._fxWait = true;
+        var again = function () { rec._fxWait = false; if (rec.canvas || (rec.image && rec.image.complete && (rec.image.naturalWidth || rec.image.width))) FX.touch(); };
+        if (rec.ready && typeof rec.ready.then === 'function') rec.ready.then(again, function () { rec._fxWait = false; });
+        else if (rec.image && rec.image.addEventListener) rec.image.addEventListener('load', again, { once: true });
+        else rec._fxWait = false;
+      }
       return null;
     };
   }
@@ -1607,6 +1641,8 @@
     for (var i = 0; i <= upto && i < L.length; i++) {
       var l = L[i], c;
       parts.push(FX.keyOf(l));
+      /* the pictures its masks read: a draw made before one was there is not the draw with it */
+      if (l.layerMask || (l.fx && l.fx.length)) { var aid = FX.assetsOf(l); for (var q = 0; q < aid.length; q++) { var rq = scene._assets && scene._assets[aid[q]]; parts.push(rq && (rq.canvas || (rq.image && rq.image.complete)) ? ident(rq.canvas || rq.image) : '-'); } }
       if (l.type === 'image') { c = scene._imageCache[l.id]; parts.push(c ? ident(c.canvas) + (c.key === scene._imageKey(l) ? '' : '~') : ident(sceneAsset(scene)(l.src))); }
       else if (l.type === 'svg') { c = scene._svgCache[l.id]; parts.push(c ? ident(c.image) + ':' + c.key : '-'); }
     }
