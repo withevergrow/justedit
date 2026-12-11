@@ -139,7 +139,7 @@ cases['device classes: ladder, folds and "Try anyway" follow what the device can
   h.assert(PRO.indexOf(await page.evaluate(() => LEStudioCutout.state().recommended)) < 0, 'A large option recommended on a phone');
   h.assert(await h.noOverflow(page), 'Sideways scroll at 360 px');
   const small = await page.evaluate(() => [...document.querySelectorAll('.sxc-pick[role="radio"], .sxc-fold > summary, .sxc-other > summary, .sxc-link')]
-    .filter((x) => x.offsetParent).map((x) => Math.round(x.getBoundingClientRect().height)).filter((hh) => hh < 44));
+    .filter((x) => x.offsetParent).map((x) => x.offsetHeight).filter((hh) => hh < 44));
   h.assert.equal(small.length, 0, 'Targets under 44 px: ' + small.join(','));
   h.assert.noErrors(page);
 };

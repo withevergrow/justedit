@@ -352,6 +352,34 @@
     global.addEventListener('pagehide', function () { all('away'); });
     if (d && d.addEventListener) d.addEventListener('visibilitychange', function () { if (d.hidden) all('away'); });
   }
+  /* A tap on a sheet that is still on its way counts. The sheet goes on under the finger, so the browser's click lands on
+     whatever is there by then: the gap between two tiles, the next tile, the header. The click goes to the control the
+     finger came down on. (A press that becomes a drag, or is held, is left alone.) */
+  function tapOnMoving(e, moving) {
+    var b = e.isPrimary && e.pointerType !== 'mouse' && moving() && e.target.closest ? e.target.closest('button, a[href], [role="button"], [role="tab"], [role="option"], label') : null;
+    if (!b || b.closest('input, select, textarea')) return;
+    var id = e.pointerId, x = e.clientX, y = e.clientY, t0 = Date.now(), t = 0, sent = false;
+    function off() {
+      global.clearTimeout(t);
+      global.removeEventListener('pointerup', lift, true); global.removeEventListener('pointercancel', gone, true); global.removeEventListener('pointerdown', next, true); global.removeEventListener('click', click, true);
+    }
+    function gone(ev) { if (ev.pointerId === id) off(); }
+    function next(ev) { if (ev !== e) off(); }
+    function lift(ev) {
+      if (ev.pointerId !== id) return;
+      if (Math.abs(ev.clientX - x) >= TAP_SLOP || Math.abs(ev.clientY - y) >= TAP_SLOP || Date.now() - t0 > 500) { off(); return; }
+      t = global.setTimeout(off, 350);
+    }
+    function click(ev) {
+      if (sent) return;
+      if (!ev.isTrusted || !b.isConnected || b.contains(ev.target)) { off(); return; }
+      sent = true;
+      ev.preventDefault(); ev.stopImmediatePropagation();
+      off();
+      if (!b.disabled) b.click();
+    }
+    global.addEventListener('pointerup', lift, true); global.addEventListener('pointercancel', gone, true); global.addEventListener('pointerdown', next, true); global.addEventListener('click', click, true);
+  }
   function grab(o) {
     var st = null, eat = 0, dog = 0;
     var handles = [].concat(o.handles || []).filter(Boolean);
@@ -520,6 +548,7 @@
       /* The click a drag on a tile would end with is dropped (eat). Only that one: a phone sends no click after a drag,
          so the mark is taken off by the next press and can never swallow the tap that follows. */
       host.addEventListener('pointerdown', function () { eat = 0; }, true);
+      host.addEventListener('pointerdown', function (e) { if (o.sheet && o.sheet.moving) tapOnMoving(e, o.sheet.moving); }, true);
       host.addEventListener('pointerdown', onBody);
       host.addEventListener('touchmove', function (e) { if (st && st.on && st.mode === 'body' && e.cancelable) e.preventDefault(); }, { passive: false });
       host.addEventListener('click', function (e) { if (eat && Date.now() - eat < 400) { eat = 0; e.preventDefault(); e.stopPropagation(); } }, true);

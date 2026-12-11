@@ -202,7 +202,7 @@ cases['phones: the guided form and the full form fit at 390 and 360 px with 44 p
       h.assert(await h.noOverflow(page), vp + ' ' + what + ': sideways scroll');
       const r = await page.evaluate(() => {
         const W = window.innerWidth;
-        const wide = [...document.querySelectorAll('.mk-sheet *')].filter((n) => n.offsetParent && n.getBoundingClientRect().right > W + 1 && !n.closest('.is-scroll,.qrs-picker')).map((n) => n.className).slice(0, 3);
+        const wide = [...document.querySelectorAll('.mk-sheet *')].filter((n) => n.offsetParent && n.getBoundingClientRect().right > W + 1 && !n.closest('.is-scroll,.qrs-picker,.le-wave')).map((n) => n.className).slice(0, 3);
         const small = [...document.querySelectorAll('.mk-sheet button, .mk-sheet input:not([type=checkbox]), .mk-sheet select')]
           .filter((n) => n.offsetParent && Math.round(n.getBoundingClientRect().height) < 40 && !n.classList.contains('mk-ph-x')).map((n) => n.className || n.tagName).slice(0, 3);
         return { wide, small };

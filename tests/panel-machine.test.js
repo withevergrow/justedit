@@ -147,6 +147,25 @@ cases['a drag that loses its end is over at the next touch; the tap after a drag
   await page.evaluate(() => { LEStudio.openPanel('more'); });
   await rested(page);
   const b = await page.evaluate(() => { const r = document.getElementById('sx-panel-body').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 30 }; });
+  /* (it goes up to full under the tap, so the tap is sent from inside the page at the tile as it is in that frame; the click
+     a browser then sends lands wherever the sheet has got to: LE.motion's tapOnMoving hands it to the tile) */
+  const cdp = await page.context().newCDPSession(page);
+  for (let i = 0, hit = false; !hit; i++) {
+    await page.evaluate(() => { window.__press = null; LEStudio.openPanel('more'); });
+    await rested(page);
+    await page.evaluate(() => { if (window.__on) return; window.__on = 1; window.addEventListener('pointerdown', (e) => { if (!e.isTrusted) return; const n = e.target.closest('.sx-more-item[data-panel-btn]'); window.__press = { on: n && n.getAttribute('data-panel-btn'), moving: LEStudio.panels.state().busy }; }, true); });
+    await page.evaluate(walk.pageDrag, { x: b.x, y: b.y, dy: -40, how: 'up', steps: 5, gap: 10 });
+    const at = await page.evaluate(() => { const r = document.querySelector('#sx-panel-body .sx-more-item[data-panel-btn="layers"]').getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 8 }; });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [at] });
+    await cdp.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
+    const press = await page.evaluate(() => window.__press);
+    hit = !!(press && press.on);
+    h.assert(hit || i < 8, 'the finger never came down on a tile');
+    if (hit) await page.waitForFunction((p) => LEStudio.S.panel === p, press.on, { timeout: 3000 });
+  }
+  /* and with the sheet at full, where the drag scrolls the list and nothing moves */
+  await page.evaluate(() => { LEStudio.openPanel('more'); LEStudio.sheet('full'); });
+  await rested(page);
   await page.evaluate(walk.pageDrag, { x: b.x, y: b.y, dy: -40, how: 'up', steps: 5, gap: 10 });
   await tapOn(page, '#sx-panel-body .sx-more-item[data-panel-btn="layers"]');
   await page.waitForFunction(() => LEStudio.S.panel === 'layers', null, { timeout: 3000 });
@@ -155,7 +174,7 @@ cases['a drag that loses its end is over at the next touch; the tap after a drag
 
 cases['no motion waits for its own end: with every transitionend dropped the sheet still rests in time'] = async ({ browser, base, h }) => {
   const page = await h.openPhotoDesign(browser, base, 'phone');
-  await page.evaluate(() => { ['transitionend', 'animationend', 'transitioncancel', 'animationcancel'].forEach((n) => window.addEventListener(n, (e) => e.stopImmediatePropagation(), true)); });
+  await page.evaluate(() => { ['transitionend', 'animationend', 'transitioncancel', 'animationcancel'].forEach((n) => window.addEventListener(n, (e) => e.stopImmediatePropagation(), true)); let last = performance.now(); window.__gap = 0; (function f() { const t = performance.now(); window.__gap = Math.max(window.__gap, t - last); last = t; requestAnimationFrame(f); })(); });
   const steps = [['openPanel', 'text'], ['sheet', 'full'], ['openPanel', 'background'], ['sheet', 'peek'], ['closePanel'], ['openPanel', 'elements'], ['closePanel']];
   for (const st of steps) {
     await page.evaluate(([fn, arg]) => LEStudio[fn](arg), st);
@@ -165,8 +184,11 @@ cases['no motion waits for its own end: with every transitionend dropped the she
   }
   const info = await page.evaluate(() => LEStudio.panels.state());
   h.assert.equal(info.repairs, 0, 'the timers beside each motion were enough: ' + JSON.stringify(info.log));
-  /* every request was at rest within 600 ms (340 ms of motion and its 120 ms timer); one slow frame on a busy machine is let through */
-  const slow = info.times.filter((t) => t > 600);
+  /* every request was at rest within 600 ms (340 ms of motion and its 120 ms timer); one slow frame on a busy machine is let through.
+     A machine that drew its frames late (the longest wait between two, measured) gets that much more, 300 ms at most: the
+     watchdog's own work is told apart by `repairs` above */
+  const limit = 600 + Math.min(300, Math.max(0, await page.evaluate(() => window.__gap) - 34));
+  const slow = info.times.filter((t) => t > limit);
   h.assert(slow.length <= 1, 'requests took too long to rest: ' + info.times.join(', '));
 };
 

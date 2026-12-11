@@ -463,6 +463,21 @@ cases['"Open in the editor" hands the code to the studio as an editable QR eleme
 };
 
 /* ---------- the studio's QR element ---------- */
+cases['studio: a code added while the new design is still being saved is saved too'] = async ({ browser, base, h }) => {
+  const page = await h.open(browser, base, '/studio/', 'desktop');
+  await page.waitForFunction(() => window.LEStudio && LEStudio.cmd && LE.project && LE.project.save);
+  await page.evaluate(() => { const save = LE.project.save; window.__wrote = null; LE.project.save = function (p, o) { const n = p.pages[0].layers.length; return new Promise((r) => setTimeout(r, 2000)).then(() => save.call(LE.project, p, o)).then((x) => { window.__wrote = n; return x; }); }; });
+  await page.evaluate(() => { LEStudio.cmd('addQr'); });
+  await page.waitForSelector('.sx-qr .qr-fields input');
+  await page.fill('.sx-qr .qr-fields input', 'https://example.com/first');
+  await page.waitForFunction(() => document.querySelector('.sx-qr .qr-status').getAttribute('data-state') === 'ok');
+  await page.click('.sx-modal [data-qr-go]');
+  await page.waitForFunction(() => !LEStudio.S.dirty && window.__wrote != null, null, { timeout: 12000 });
+  const r = await page.evaluate(() => ({ wrote: window.__wrote, has: LEStudio.S.project.pages[0].layers.length }));
+  h.assert(r.wrote === 1 && r.has === 1, 'it says saved, but the saved design has no code in it: ' + JSON.stringify(r));
+  h.assert.noErrors(page);
+};
+
 cases['studio: a plain code is stored and drawn as before; a styled one survives save, reopen and the design file'] = async ({ browser, base, h }) => {
   const page = await h.open(browser, base, '/studio/', 'desktop');
   await page.waitForFunction(() => window.LEStudio && LEStudio.cmd);
@@ -489,6 +504,8 @@ cases['studio: a plain code is stored and drawn as before; a styled one survives
   await page.waitForFunction(() => document.querySelector('.sx-qr .qr-status').getAttribute('data-state') === 'ok');
   await page.click('.sx-modal [data-qr-go]');
   await page.waitForFunction(() => !document.querySelector('.sx-qr'));
+  /* the change reaches the saved design by itself */
+  await page.waitForFunction((id) => { const l = LEStudio.S.project.pages[0].layers.find((x) => x.id === id), live = LEStudio.scene.toJSON().layers.find((x) => x.id === id); return !LEStudio.S.dirty && l && l.svg === live.svg; }, plain.id, { timeout: 15000 });
   const out = await page.evaluate(async (id) => {
     const p = LEStudio.S.project, meta = JSON.parse(JSON.stringify(p.meta.studio.qr[id]));
     const safe = LE.project.validate ? LE.project.validate(JSON.parse(JSON.stringify(p))) : null;

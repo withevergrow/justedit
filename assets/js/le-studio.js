@@ -3489,6 +3489,7 @@
   function markDirty() {
     if (!S.project || S.preview || S.noSave) return;
     S.dirty = true;
+    S.edits = (S.edits || 0) + 1;
     setSave('dirty');
     clearTimeout(S.saveTimer);
     S.saveTimer = setTimeout(autoSave, 700);
@@ -3513,15 +3514,17 @@
     clearTimeout(S.saveTimer);
     if (!S.project || S.preview || S.noSave) return Promise.resolve(); /* S.noSave: headless agent sessions (le-agent.js) */
     syncProject();
-    var p = S.project;
+    var p = S.project, edits = S.edits;
     var tp = listThumb(p, 360);
     return tp.then(function (thumb) {
       if (thumb) S.thumbs[p.id] = thumb;
       return LE.project.save(p, { thumb: thumb, created: opts.created }).then(function () {
         keepBump();   /* a panel that lists saved work (designs, versions, storage) is built again after a save */
         if (S.project !== p) return;
-        S.dirty = false;
-        setSave('saved');
+        /* A change made while this save was on its way is not in it: it stays unsaved, and its own autosave (markDirty's
+           timer) writes it. Calling it saved here lost it until the next change. */
+        if (S.edits === edits) { S.dirty = false; setSave('saved'); }
+        else if (S.dirty) { clearTimeout(S.saveTimer); S.saveTimer = setTimeout(autoSave, 700); }
         /* Nothing drawn yet: the work is saved, and its picture (with the first version) follows a moment later, once. */
         if (!thumb && !S.thumbs[p.id] && S.bareOnce !== p.id) { S.bareOnce = p.id; setTimeout(function () { if (S.project === p) markDirty(); }, 400); if (!opts.snapshot) return; }
         if (Date.now() - S.lastSnap > 30000 || opts.snapshot) {

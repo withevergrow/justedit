@@ -107,6 +107,8 @@ async function settled(page) {
   let m = [];
   for (let i = 0; i < 6; i++) {
     await page.waitForTimeout(i ? 400 : 450);
+    /* a page's 24 px slide that a busy machine has not drawn yet is put at its end: the panel is measured at rest */
+    await page.evaluate(() => document.getAnimations().forEach((a) => { const n = a.effect && a.effect.target; if (n && n.closest && n.closest('#sx-panel-body') && isFinite(a.effect.getComputedTiming().endTime)) a.finish(); }));
     m = await page.evaluate(measure);
     if (!m.length) break;
   }
